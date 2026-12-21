@@ -34,41 +34,35 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The cooperative offered Teodor a loom with a faster shuttle and a frame that would not need yearly
-    adjustment. He thanked its visitors, though his mother's loom still carried the groove of her foot
-    in the left treadle. The faster shuttle, he conceded, could make more cloth per day. Yet the village's
-    orders specified his mother's pattern, and a sample woven on the new loom blurred the small border
-    that marked it.
+  - The village's current orders specified a particular pattern. The cooperative offered Teodor a loom
+    with a faster shuttle and a frame that would not need yearly adjustment; a trial sample from it blurred
+    a small border. That border marked the pattern woven on his mother's loom, whose left treadle still
+    carried the groove of her foot. Teodor conceded that the faster shuttle could make more cloth per day.
 stem:
 - type: paragraph
   text: What specific risk does the sample from the new loom pose to Teodor's ability to fulfill the village's current orders?
 options:
-  A: He is attached to the treadle his mother wore down, even apart from questions of output.
-  B: The sample blurs the pattern’s border, regardless of whether the village still wants that pattern.
-  C: The village orders the pattern, and the faster loom’s sample blurs its identifying border.
-  D: He expects the offered frame to need yearly repairs that would interrupt production.
+  A: The orders specify his mother's pattern, and its treadle bears the groove of her foot.
+  B: The trial sample blurs a border, and the faster shuttle can produce more cloth per day.
+  C: The orders specify his mother's pattern, and the trial sample blurs the border that identifies it.
+  D: The frame needs yearly adjustment, and the orders specify his mother's pattern.
 key: C
 support:
   quotes:
-  - a sample woven on the new loom blurred the small border that marked it
-  - the village's orders specified his mother's pattern
+  - a trial sample from it blurred a small border
+  - That border marked the pattern woven on his mother's loom
 rationale:
 - type: paragraph
-  text: Choice C is correct. The village's current orders specify his mother's pattern, and the sample from
-    the new loom blurs the border that identifies it. That defect could keep Teodor from delivering the
-    pattern the village ordered.
+  text: Choice C is correct. The orders require the pattern woven on his mother's loom, and the trial sample blurs its identifying border. Together, those details show why this loom may prevent Teodor from meeting the current order.
 - type: paragraph
-  text: 'Choice A focuses on attachment to the worn treadle, which does not identify a risk to fulfilling
-    the orders. Choice B mentions the blurred border but ignores that current orders specify the pattern.
-    Choice D reverses the offer: the new frame would not need yearly adjustment.'
+  text: 'Choice A pairs the required pattern with the worn treadle, which does not establish a production risk. Choice B pairs the blurred border with faster output but never connects the border to the order. Choice D reverses the offer: the new frame would not need yearly adjustment.'
 distractors:
 - option: A
   error: irrelevant-attachment
-  note: The worn treadle may suggest attachment, but it does not describe a risk to fulfilling the village's
-    current orders.
+  note: The ordered pattern and the worn treadle do not establish a risk to producing what the village requires.
 - option: B
   error: ignores-current-orders
-  note: Mentions the blurred border but leaves out that the village's current orders specify the pattern it identifies.
+  note: Pairs a blurred border with faster output but omits that the border identifies the pattern the orders require.
 - option: D
   error: reverses-frame-offer
-  note: The offered frame would not need yearly adjustment.
+  note: 'Reverses the stated offer: the frame would not need yearly adjustment.'

@@ -20,9 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: 'The teaching case, the city of Torvale, its bishop and every date are invented for this
-    form; no published text or historical account was consulted, quoted or adapted. Copy edit: gpt-6-luna
-    (openai) clarified the distinction between the recorded construction date and the date of the first raid.'
+  statement: 'The teaching case, the city of Torvale, its bishop and every date are invented for this form; no published text or historical account was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) clarified the construction and raid chronology.'
   registered:
     settings:
     - Torvale
@@ -35,47 +33,35 @@ passage:
   kind: text
   paragraphs:
   - In a teaching case about the invented city of Torvale, historians have long explained its walls as
-    a defense against the raiders of the 1420s. But the city's records date the start of construction to 1409,
-    more than a decade before the first recorded raid, when the city and its bishop began a dispute over
-    who could collect tolls at the gates. On this reading, the walls first asserted control of the gates,
-    and the raiders later gave them a defensive purpose that earlier historians took for the original
-    one.
+    a defense against the raiders of the 1420s. The city's building accounts record work beginning in 1409,
+    the same year the city and its bishop disputed who could collect tolls at the gates; the first recorded
+    raid came in 1421. One interpretation therefore treats the walls as an assertion of control over the
+    gates at first, while allowing that they later served a defensive purpose.
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It presents the familiar defense account, notes that the city's records date construction to 1409
-    before the first recorded raid, and offers an earlier gate-control purpose followed by later defense.
-  B: It presents the familiar defense account, notes that the city's records date construction to 1409
-    before the first recorded raid, and offers an earlier defensive purpose followed by later gate control.
-  C: It presents the familiar defense account, then dates construction before the raids and treats gate
-    control as the walls’ continuing purpose after the raids began.
-  D: It presents the familiar defense account, then uses the toll dispute to confirm that defense against
-    the raids was the walls’ original purpose.
+  A: It gives a defense-based explanation, presents a construction date that precedes the first recorded raid and coincides with a toll dispute, then proposes gate control as the initial purpose while retaining a later defensive use.
+  B: It gives a defense-based explanation, presents a construction date that precedes the first recorded raid and coincides with a toll dispute, then proposes defense as the initial purpose and gate control as the later use.
+  C: It gives a defense-based explanation, presents a construction date before the first recorded raid, then proposes that gate control was the walls' sole purpose throughout their history.
+  D: It gives a defense-based explanation, presents the toll dispute and early construction date, then treats those details as confirmation that the walls were built in response to the later raids.
 key: A
 support:
   quotes:
-  - the city's records date the start of construction to 1409, more than a decade before the first recorded raid
-  - the raiders later gave them a defensive purpose
+  - record work beginning in 1409, the same year the city and its bishop disputed who could collect tolls at the gates
+  - the first recorded raid came in 1421
 rationale:
 - type: paragraph
-  text: Choice A is correct. The passage first gives historians’ defense explanation, then notes that
-    construction began before the first recorded raid during a dispute over gate tolls. It offers the
-    interpretation that the walls first asserted gate control and later acquired a defensive use.
+  text: Choice A is correct. The passage first gives the long-standing defense account, then places the start of construction in 1409, alongside a toll dispute and twelve years before the first recorded raid in 1421. It uses that chronology to motivate an interpretation in which the walls initially asserted gate control but could later serve defensively.
 - type: paragraph
-  text: Choice B preserves the sequence of claims but reverses the two purposes. Choice C says gate control continued after the raids began, but the passage does not establish that continued
-    purpose; it also omits the later defensive purpose the passage explicitly describes. Choice D treats the toll dispute
-    as confirmation of the familiar account, although the passage uses it to motivate a different account.
+  text: Choice B reverses the proposed order of the purposes. Choice C makes gate control the only purpose, although the interpretation leaves room for a later defensive use. Choice D reads the toll dispute and early construction as support for a response to raids that occurred later, reversing the role of the chronology in the passage.
 distractors:
 - option: B
   error: reverses-purpose-sequence
-  note: Keeps the passage’s sequence of claim, evidence, and revision but assigns the two purposes to
-    the opposite stages.
+  note: Keeps the claim, evidence and revised account structure but assigns the proposed purposes to the opposite stages.
 - option: C
-  error: unsupported-continuation
-  note: Extends the gate-control purpose beyond the construction period without evidence and omits the later
-    defensive purpose the passage does support.
+  error: erases-later-use
+  note: Makes gate control the sole purpose and excludes the interpretation's allowance for later defense.
 - option: D
-  error: misstates-evidence-role
-  note: Treats the toll dispute as support for the familiar account, although it is the evidence behind
-    the alternative account.
+  error: reverses-chronology
+  note: Treats construction begun in 1409 as a response to a raid first recorded in 1421, contrary to the timeline.
