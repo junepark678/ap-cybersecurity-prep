@@ -13,155 +13,154 @@ slot:
   figure: none
   practice_points: [1, 1, 6, 1]
 stem:
-  - {type: paragraph, text: 'Let \(f(t)=\frac{1}{1+t^{3}}\) for \(t\ge 0\). Give exact answers and show your work.'}
-params: {numerator: 1, offset: 1, power: 3, lower: 0}
+  - {type: paragraph, text: 'Let (F(x)=int_{0}^{x}arctan(t),dt) for (0le xle 1). Give exact answers and show your work.'}
+params: {lower: 0, endpoint: 1, retained_terms: 3}
 bindings:
-  - {in: stem, text: 'Let \(f(t)=\frac{<<numerator>>}{<<offset>>+t^{<<power>>}}\) for \(t\ge <<lower>>\).'}
+  - {in: stem, text: 'Let (F(x)=\int_{<<lower>>}^{x}\arctan(t)\,dt) for (0\le x\le <<endpoint>>).'}
 parts:
   - part: a
     slot: {strand: u10-series-operations, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['2.C-2.E', '1.E-1.F', '4.A-4.E']}
     stem:
-      - {type: paragraph, text: 'For \(0\le x< 1\), write \(\int_{0}^{x} f(t)\,dt\) as a power series. Give a formula for its terms and list the first 4 nonzero terms.'}
-    task: 'write \(\int_{0}^{x} f(t)\,dt\) as a power series.'
-    skeleton: Expand the rational integrand about zero and integrate the resulting powers over a variable interval.
+      - {type: paragraph, text: 'Start with the Maclaurin series for (arctan(t)). For (0<x<1), integrate term by term to write (F(x)) as a power series. Give a formula for the general term and list the first four nonzero terms.'}
+    task: 'write (F(x)) as a power series by termwise integration.'
+    skeleton: Start from the arctangent Maclaurin series, justify termwise integration on the interval, and integrate each power.
     params: {radius: 1, displayed_terms: 4}
     bindings:
-      - {in: stem, text: 'For \(<<lower>>\le x< <<radius>>\), write \(\int_{<<lower>>}^{x} f(t)\,dt\) as a power series.'}
-      - {in: stem, text: 'Give a formula for its terms and list the first <<displayed_terms>> nonzero terms.'}
-    answer: {text: '\(\sum_{n=0}^{\infty}\frac{(-1)^n x^{3n+1}}{3n+1}=x-\frac{x^4}{4}+\frac{x^7}{7}-\frac{x^{10}}{10}+\cdots\).'}
+      - {in: stem, text: 'For (0<x< <<radius>>), integrate term by term to write (F(x)) as a power series.'}
+      - {in: stem, text: 'Give a formula for the general term and list the first <<displayed_terms>> nonzero terms.'}
+    answer: {text: '\(F(x)=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}=\frac{x^2}{2}-\frac{x^4}{12}+\frac{x^6}{30}-\frac{x^8}{56}+\cdots\).'}
     solution:
-      - {type: paragraph, text: 'For \(0\le t<1\), the geometric ratio is \(-t^3\), so \(f(t)=\sum_{n=0}^{\infty}(-1)^n t^{3n}\). The series converges uniformly on \([0,x]\) for each \(x<1\), since the term magnitudes are bounded by those of the convergent geometric series with ratio \(x^3\). Integrating gives \(\int_0^x t^{3n}\,dt=\frac{x^{3n+1}}{3n+1}\) for each \(n\).'}
-      - {type: math-display, tex: '\int_{0}^{x} f(t)\,dt=\sum_{n=0}^{\infty}\frac{(-1)^n x^{3n+1}}{3n+1}=x-\frac{x^4}{4}+\frac{x^7}{7}-\frac{x^{10}}{10}+\cdots'}
-      - {type: paragraph, text: 'The coefficients of \(f\) can also be found by multiplying its proposed series by \(1+t^3\). The constant coefficient must be \(1\), the coefficients of \(t\) and \(t^2\) are zero, and each later coefficient is the negative of the one three degrees earlier. This gives the same terms for integration.'}
+      - {type: paragraph, text: 'For (|t|<1), the familiar Maclaurin series is (arctan(t)=sum_{n=0}^{\infty}(-1)^n t^{2n+1}/(2n+1)). For each fixed (0<x<1), this power series converges uniformly on ([0,x]) (choose (r) with (x<r<1); the power series converges uniformly on ([0,r])), so it may be integrated term by term.'}
+      - {type: math-display, tex: '\int_0^x\arctan(t)\,dt=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}=\frac{x^2}{2}-\frac{x^4}{12}+\frac{x^6}{30}-\frac{x^8}{56}+\cdots'}
+      - {type: paragraph, text: 'Integrating the term with index (n) gives ((-1)^n x^{2n+2}/((2n+1)(2n+2))), since (int_0^x t^{2n+1},dt=x^{2n+2}/(2n+2)).'}
     methods:
-      - {name: integrate-geometric-series, summary: Expand the integrand using the geometric series and integrate the powers from zero to x.}
-      - {name: match-reciprocal-coefficients, summary: 'Multiply the series for the integrand by its denominator, match coefficients and integrate.'}
-    space: {pages: 1, fits: 'The expansion, termwise integral and first four terms fit in a short response.'}
+      - {name: integrate-arctangent-series, summary: 'Start from the arctangent Maclaurin series and integrate each term on ([0,x]).'}
+      - {name: termwise-power-series-integration, summary: 'Use uniform convergence on each closed interval ([0,x]) with (x<1) to integrate termwise.'}
+    space: {pages: 1, fits: 'The familiar series, justification, integrated formula and first four terms fit in a short response.'}
     rubric:
       - id: a1
         skill_group: 2.C-2.E
         kind: procedure
-        earns: 'Establishes the expansion \(f(t)=\sum_{n=0}^{\infty}(-1)^n t^{3n}\) on the stated domain, or derives equivalent coefficients by a valid method.'
-        not_earned: 'Uses an incorrect ratio, signs, or powers in the expansion of \(f\).'
-        methods: [integrate-geometric-series, match-reciprocal-coefficients]
+        earns: 'States or correctly uses the Maclaurin series (arctan(t)=sum_{n=0}^{\infty}(-1)^n t^{2n+1}/(2n+1)) for (|t|<1).'
+        not_earned: 'Uses incorrect signs, powers, or coefficients for the arctangent series.'
+        methods: [integrate-arctangent-series, termwise-power-series-integration]
         examples:
-          earning: {response: '\(f(t)=1-t^3+t^6-t^9+\cdots\) by the geometric series with ratio \(-t^3\).', verdict: 'Earned: the terms follow from the correct ratio.'}
-          not_earning: {response: '\(f(t)=1+t^3+t^6+t^9+\cdots\).', verdict: 'Not earned: the ratio must be negative.'}
+          earning: {response: '(arctan(t)=t-t^3/3+t^5/5-cdots).', verdict: 'Earned: this is the arctangent Maclaurin series.'}
+          not_earning: {response: '(arctan(t)=t+t^3/3+t^5/5+cdots).', verdict: 'Not earned: the signs must alternate.'}
       - id: a2
         skill_group: 1.E-1.F
-        kind: procedure
-        earns: 'Correctly integrates the terms of the student’s proposed expansion from \(0\) to \(x\), or gives equivalent antiderivative coefficient relations and uses the integral’s value at \(x=0\).'
-        not_earned: 'Integrates the student’s powers incorrectly, or includes a nonzero constant term.'
-        methods: [integrate-geometric-series, match-reciprocal-coefficients]
+        kind: justification
+        earns: 'Justifies termwise integration for each (0<x<1), for example by uniform convergence of the power series on ([0,x]), or gives an equivalent valid justification.'
+        not_earned: 'Does not justify exchanging the infinite sum and integral, or gives an invalid justification.'
+        methods: [integrate-arctangent-series, termwise-power-series-integration]
         depends: {rule: follows, point: a1}
         examples:
-          earning: {response: 'Using my expansion \(1+t^3+t^6+\cdots\), the integrated terms are \(x+x^4/4+x^7/7+\cdots\).', verdict: 'Earned: the powers and denominators follow from the student’s expansion despite the earlier sign error.'}
-          not_earning: {response: 'From \(1-t^3+t^6+\cdots\), I get \(x-x^3/3+x^6/6+\cdots\).', verdict: 'Not earned: the exponents on the nonconstant terms of the integrand must increase by one.'}
+          earning: {response: 'For fixed (x<1), choose (r) with (x<r<1); the power series converges uniformly on ([0,r]), hence on ([0,x]), so termwise integration is valid.', verdict: 'Earned: uniform convergence justifies integration term by term.'}
+          not_earning: {response: 'A power series can always be integrated term by term at any endpoint.', verdict: 'Not earned: the response gives an unsupported and overbroad claim.'}
       - id: a3
         skill_group: 4.A-4.E
         kind: notation
-        earns: 'Gives a general term or summation formula and lists the first four nonzero terms in ascending powers, consistent with the student’s integrated series. An equivalent reindexing or exact coefficient form also earns the point.'
-        not_earned: 'Omits the general term or shows fewer than four terms, or the listed terms disagree with the stated term formula.'
-        methods: [integrate-geometric-series, match-reciprocal-coefficients]
+        earns: 'Gives the integrated general term and first four nonzero terms consistently: (\sum_{n=0}^{\infty}(-1)^n x^{2n+2}/((2n+1)(2n+2))=x^2/2-x^4/12+x^6/30-x^8/56+\cdots), or an equivalent form.'
+        not_earned: 'Omits the general term or four terms, or has inconsistent powers, coefficients, or signs.'
+        methods: [integrate-arctangent-series, termwise-power-series-integration]
         depends: {rule: follows, point: a2}
         examples:
-          earning: {response: '\(\sum_{n=0}^{\infty}\frac{(-1)^n x^{3n+1}}{3n+1}=x-x^4/4+x^7/7-x^{10}/10+\cdots\).', verdict: 'Earned: the general formula and its first four terms agree.'}
-          not_earning: {response: '\(\sum_{n=0}^{\infty}\frac{(-1)^n x^{3n+1}}{3n+1}=x-x^4/4+x^7/7+\cdots\).', verdict: 'Not earned: only three nonzero terms are listed.'}
+          earning: {response: '(sum_{n=0}^{infty}(-1)^n x^{2n+2}/((2n+1)(2n+2))=x^2/2-x^4/12+x^6/30-x^8/56+cdots).', verdict: 'Earned: the formula and four terms agree.'}
+          not_earning: {response: '(sum_{n=0}^{infty}(-1)^n x^{2n+2}/((2n+1)(2n+2))=x^2/2-x^4/12+x^6/30+cdots).', verdict: 'Not earned: only three nonzero terms are shown.'}
   - part: b
     slot: {strand: u10-alt-error, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
     stem:
-      - {type: paragraph, text: 'The power series for \(\int_{0}^{x} f(t)\,dt\) also represents the integral at \(x=1\). Approximate the integral at that endpoint by summing the first 4 nonzero terms. Give and justify an upper bound for the absolute error that is no greater than the magnitude of the first omitted term.'}
-    task: 'Approximate the integral at that endpoint by summing the first 4 nonzero terms.'
-    skeleton: Evaluate an integrated geometric partial sum at an endpoint and justify a first-omitted-term error bound.
-    params: {endpoint: 1, retained_terms: 4}
+      - {type: paragraph, text: 'The power series from part (a) also represents (F(1)). Does the sum of its first three nonzero terms overestimate or underestimate (F(1))? Prove that the absolute error is less than (1/50).'}
+    task: 'determine whether the three-term endpoint approximation overestimates or underestimates, and prove an absolute error bound.'
+    skeleton: Evaluate the three-term partial sum and bound the remaining alternating tail by its first omitted term.
+    params: {endpoint: 1, retained_terms: 3, error_bound_denominator: 50}
     bindings:
-      - {in: stem, text: 'The power series for \(\int_{<<lower>>}^{x} f(t)\,dt\) also represents the integral at \(x=<<endpoint>>\).'}
-      - {in: stem, text: 'Approximate the integral at that endpoint by summing the first <<retained_terms>> nonzero terms.'}
-      - {in: stem, text: 'Give and justify an upper bound for the absolute error that is no greater than the magnitude of the first omitted term.'}
-    answer: {text: 'The four-term approximation is \(1-\frac14+\frac17-\frac1{10}=\frac{111}{140}\). The absolute error is at most \(\frac{1}{13}\).', value: '111/140'}
+      - {in: stem, text: 'The power series from part (a) also represents (F(<<endpoint>>)).'}
+      - {in: stem, text: 'Does the sum of its first <<retained_terms>> nonzero terms overestimate or underestimate (F(<<endpoint>>))? Prove that the absolute error is less than (1/<<error_bound_denominator>>).'}
+    answer: {text: 'The sum is (1/2-1/12+1/30=9/20), and it overestimates (F(1)). The alternating tail has magnitude less than its first omitted term, (1/56<1/50).', value: '9/20'}
     solution:
-      - {type: math-display, tex: 'S_4=1-\frac14+\frac17-\frac1{10}=\frac{140-35+20-14}{140}=\frac{111}{140}'}
-      - {type: paragraph, text: 'At \(x=1\), the signs alternate and the term magnitudes \(1/(3n+1)\) decrease to zero. The alternating series error bound gives \(\lvert E_4\rvert\le\frac{1}{13}\), the magnitude of the term with \(n=4\).'}
-      - {type: paragraph, text: 'Alternatively, finite geometric division gives \(f(t)=1-t^3+t^6-t^9+\frac{t^{12}}{1+t^3}\). On \([0,1]\), the remainder is between \(0\) and \(t^{12}\), so after integration \(0\le E_4\le\int_0^1 t^{12}\,dt=\frac{1}{13}\). More generally the integrated remainder after \(N\) terms has magnitude at most \(1/(3N+1)\), which tends to zero and explains the endpoint identity.'}
+      - {type: math-display, tex: 'S_3=\frac12-\frac1{12}+\frac1{30}=\frac9{20}'}
+      - {type: paragraph, text: 'The next term is (-1/56), and the remaining terms alternate with decreasing magnitudes tending to zero. Thus the tail (F(1)-S_3) is negative, so (S_3) overestimates (F(1)). Its absolute value is less than (1/56), and (1/56<1/50), proving the requested strict bound.'}
+      - {type: paragraph, text: 'Equivalently, the alternating tail begins with a negative term and its magnitude is bounded by the magnitude (1/56) of that term; since (1/56<1/50), the strict error bound follows.'}
     methods:
-      - {name: alternating-series-error-bound, summary: Evaluate the endpoint partial sum and bound its error by the first omitted term.}
-      - {name: integrate-finite-geometric-remainder, summary: Integrate the finite geometric identity and bound its remainder on the closed interval.}
-    space: {pages: 1, fits: The partial sum and a justified bound fit in a short response.}
+      - {name: alternating-tail-sign-and-bound, summary: Use the alternating endpoint terms to determine the tail sign and bound its magnitude.}
+      - {name: endpoint-series-remainder, summary: Bound the remainder after the third term using the decreasing magnitudes of the endpoint series.}
+    space: {pages: 1, fits: The exact partial sum, direction of error and strict bound fit in a short response.}
     rubric:
       - id: b1
         skill_group: 3.B-3.D
         kind: justification
-        earns: 'Shows that the endpoint series alternates with magnitudes decreasing to zero, or establishes a valid remainder representation and pointwise inequality for an alternative bound.'
-        not_earned: 'Leaves a required hypothesis unverified or begins from an invalid remainder inequality.'
-        methods: [alternating-series-error-bound, integrate-finite-geometric-remainder]
+        earns: 'Establishes that the endpoint series has alternating signs and decreasing positive term magnitudes tending to zero.'
+        not_earned: 'Leaves a required alternating-series hypothesis unverified or states it incorrectly.'
+        methods: [alternating-tail-sign-and-bound, endpoint-series-remainder]
         examples:
-          earning: {response: 'At \(x=1\) the signs alternate and \(1/(3n+1)\) decreases to zero.', verdict: 'Earned: these conditions justify applying the alternating series error bound.'}
-          not_earning: {response: 'The signs alternate, so the error bound applies.', verdict: 'Not earned: the response must also establish that the magnitudes decrease to zero.'}
+          earning: {response: 'At (x=1), the terms alternate, and (1/((2n+1)(2n+2))) decreases to zero.', verdict: 'Earned: the response states the needed endpoint properties.'}
+          not_earning: {response: 'The terms alternate, so the alternating estimate applies.', verdict: 'Not earned: decreasing magnitudes tending to zero are not established.'}
       - id: b2
         skill_group: 3.B-3.D
         kind: justification
-        earns: 'Obtains the bound \(1/13\) from the first omitted term or from a remainder inequality, or justifies a tighter bound by a valid method.'
-        not_earned: 'Reports an unjustified bound or one larger than the first omitted term.'
-        methods: [alternating-series-error-bound, integrate-finite-geometric-remainder]
+        earns: 'Uses the negative first omitted term to show the three-term partial sum is greater than (F(1)), and bounds the absolute error strictly by (1/56<1/50).'
+        not_earned: 'Gives the wrong over/under direction or fails to prove the strict requested bound.'
+        methods: [alternating-tail-sign-and-bound, endpoint-series-remainder]
+        depends: {rule: follows, point: b1}
         examples:
-          earning: {response: 'There are four retained terms starting at \(n=0\), so the alternating series estimate is \(\lvert E_4\rvert\le 1/(3\cdot4+1)=1/13\).', verdict: 'Earned: the response applies the estimate at the correct omitted index.'}
-          not_earning: {response: 'The next term is \(1/13\), so the error is at most \(1/40\).', verdict: 'Not earned: the next-term estimate gives \(1/13\), and the actual error is at least \(\int_0^1 t^{12}/2\,dt=1/26>1/40\).'}
+          earning: {response: 'The tail starts with (-1/56), so the partial sum is an overestimate, and the tail magnitude is less than (1/56<1/50).', verdict: 'Earned: the sign and strict error bound are both justified.'}
+          not_earning: {response: 'The partial sum underestimates, and its error is at most (1/56).', verdict: 'Not earned: the first omitted term is negative, so the partial sum is an overestimate.'}
       - id: b3
         skill_group: 3.E-3.G
-        kind: justification
-        earns: 'Shows that the approximation is the sum of the four correct endpoint terms, expressed as \(1-1/4+1/7-1/10\), \(111/140\) with supporting work, or an equivalent exact form.'
-        not_earned: 'Gives an incorrect or unsupported partial sum.'
-        methods: [alternating-series-error-bound, integrate-finite-geometric-remainder]
+        kind: procedure
+        earns: 'Evaluates the first three endpoint terms as (1/2-1/12+1/30=9/20), or an equivalent exact computation.'
+        not_earned: 'Gives an incorrect or unsupported three-term sum.'
+        methods: [alternating-tail-sign-and-bound, endpoint-series-remainder]
         examples:
-          earning: {response: 'Evaluating the first four integrated terms at \(x=1\) gives \(1-1/4+1/7-1/10=111/140\).', verdict: 'Earned: the displayed terms justify the approximation.'}
-          not_earning: {response: 'The four-term approximation is \(1-1/4+1/7+1/10=139/140\).', verdict: 'Not earned: the sign of the fourth term is incorrect.'}
+          earning: {response: '(1/2-1/12+1/30=15/30-2.5/30+1/30=13.5/30=9/20).', verdict: 'Earned: the exact sum is (9/20).'}
+          not_earning: {response: '(1/2-1/12+1/30=13/30).', verdict: 'Not earned: the fractions were combined incorrectly.'}
   - part: c
     slot: {strand: u10-absolute-conditional, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
     stem:
-      - {type: paragraph, text: 'Consider the power series \(\sum_{n=0}^{\infty}\frac{(-x)^n}{3n+1}\). At \(x=1\), does this series converge absolutely, converge conditionally, or diverge? Justify your answer.'}
-    task: 'does this series converge absolutely, converge conditionally, or diverge?'
-    skeleton: Classify convergence by testing the alternating endpoint series and its absolute-value series.
-    params: {start: 0, stride: 3, shift: 1, test_point: 1}
+      - {type: paragraph, text: 'At (x=1), does the power series for (F(x)) converge absolutely, converge conditionally, or diverge? Justify your answer.'}
+    task: 'classify convergence of the endpoint power series.'
+    skeleton: Apply the alternating series test to the signed series and compare its absolute-value series with a convergent p-series.
+    params: {start: 0, test_point: 1, p: 2}
     bindings:
-      - {in: stem, text: 'Consider the power series \(\sum_{n=<<start>>}^{\infty}\frac{(-x)^n}{<<stride>>n+<<shift>>}\).'}
-      - {in: stem, text: 'At \(x=<<test_point>>\), does this series converge absolutely, converge conditionally, or diverge?'}
-    answer: {text: 'The series converges conditionally at \(x=1\).'}
+      - {in: stem, text: 'At (x=<<test_point>>), does the power series for (F(x)) converge absolutely, converge conditionally, or diverge?'}
+    answer: {text: 'The series converges conditionally at (x=1).'}
     solution:
-      - {type: paragraph, text: 'At \(x=1\), the terms are \((-1)^n/(3n+1)\). Their magnitudes decrease to zero, so the series converges by the Alternating Series Test.'}
-      - {type: paragraph, text: 'The positive terms satisfy \(\frac1{3n+1}\ge\frac1{3(n+1)}\) for \(n\ge0\). The series of absolute values diverges by comparison with a constant multiple of the harmonic series. Therefore convergence is conditional. Limit comparison with \(1/n\) for \(n\ge1\) also works, since the ratio tends to \(1/3\).'}
-      - {type: paragraph, text: 'One can also show convergence by grouping consecutive pairs. The pair with indices \(2k\) and \(2k+1\) has sum \(\frac{3}{(6k+1)(6k+4)}\), whose series converges by comparison with \(1/k^2\) for \(k\ge1\). The unpaired term tends to zero, so the full sequence of partial sums converges.'}
+      - {type: paragraph, text: 'At (x=1), the series is (sum_{n=0}^{\infty}(-1)^n/((2n+1)(2n+2))). Its positive term magnitudes decrease to zero, so the alternating series test proves convergence.'}
+      - {type: paragraph, text: 'The absolute-value series is (sum_{n=0}^{\infty}1/((2n+1)(2n+2))). For (nge0), (2n+1ge n+1) and (2n+2ge n+1), so each term is at most (1/(n+1)^2). The comparison p-series converges, hence the endpoint series converges absolutely.'}
     methods:
-      - {name: alternating-series-and-comparison, summary: Use the Alternating Series Test and a harmonic or integral comparison for the absolute values.}
-      - {name: pair-terms-and-compare, summary: 'Show convergence of the paired sums and check the unpaired term tends to zero, then test the absolute values separately.'}
-    space: {pages: 1, fits: The endpoint substitution and both convergence arguments fit in a short response.}
+      - {name: alternating-test-and-p-series-comparison, summary: Apply the alternating series test and compare absolute values with a convergent p-series.}
+      - {name: direct-endpoint-comparison, summary: Establish signed convergence and absolute convergence using standard series tests.}
+    space: {pages: 1, fits: The endpoint substitution and convergence comparison fit in a short response.}
     rubric:
       - id: c1
         skill_group: 3.B-3.D
         kind: justification
-        earns: 'Shows that substitution at \(x=1\) gives the terms \((-1)^n/(3n+1)\) or equivalent terms.'
-        not_earned: 'Uses an incorrect endpoint series or does not show the substitution.'
-        methods: [alternating-series-and-comparison, pair-terms-and-compare]
+        earns: 'Substitutes (x=1) to identify the terms as ((-1)^n/((2n+1)(2n+2))), or gives the equivalent alternating endpoint series.'
+        not_earned: 'Uses an incorrect endpoint series or does not identify the endpoint terms.'
+        methods: [alternating-test-and-p-series-comparison, direct-endpoint-comparison]
         examples:
-          earning: {response: '\(x=1\) gives \(1-1/4+1/7-1/10+\cdots\).', verdict: 'Earned: the terms and signs at the endpoint are correct.'}
-          not_earning: {response: '\(x=1\) gives \(1+1/4+1/7+1/10+\cdots\).', verdict: 'Not earned: the endpoint terms must alternate.'}
+          earning: {response: '(x=1) gives (1/2-1/12+1/30-1/56+cdots).', verdict: 'Earned: the endpoint terms are correct.'}
+          not_earning: {response: '(x=1) gives (1/2+1/12+1/30+1/56+cdots).', verdict: 'Not earned: the signs alternate.'}
       - id: c2
         skill_group: 3.B-3.D
         kind: justification
-        earns: 'Justifies convergence by the Alternating Series Test with decreasing magnitudes tending to zero, or by another valid convergence argument.'
-        not_earned: 'Claims convergence without a valid test or incorrectly applies a test.'
-        methods: [alternating-series-and-comparison, pair-terms-and-compare]
+        earns: 'Justifies convergence of the signed endpoint series, for example by the alternating series test with decreasing magnitudes tending to zero.'
+        not_earned: 'Claims convergence without a valid argument or misapplies a convergence test.'
+        methods: [alternating-test-and-p-series-comparison, direct-endpoint-comparison]
+        depends: {rule: follows, point: c1}
         examples:
-          earning: {response: 'The signs alternate and \(1/(3n+1)\) decreases to zero, so the series converges.', verdict: 'Earned: the response establishes the hypotheses of the Alternating Series Test.'}
-          not_earning: {response: 'The terms go to zero, so the series converges.', verdict: 'Not earned: terms tending to zero alone do not prove convergence.'}
+          earning: {response: 'The magnitudes (1/((2n+1)(2n+2))) decrease to zero, so the alternating series converges.', verdict: 'Earned: the alternating series test applies.'}
+          not_earning: {response: 'The terms tend to zero, therefore the series converges.', verdict: 'Not earned: terms tending to zero alone are insufficient.'}
       - id: c3
         skill_group: 3.E-3.G
         kind: justification
-        earns: 'Shows divergence of the series of absolute values by a valid comparison, integral test or equivalent argument and concludes conditional convergence. For example, compare against \(1/(3(n+1))\) from below or use limit comparison with \(1/n\).'
-        not_earned: 'Omits an argument for absolute-value divergence or gives an inconsistent classification.'
-        methods: [alternating-series-and-comparison, pair-terms-and-compare]
+        earns: 'Shows absolute convergence by comparing (1/((2n+1)(2n+2))le1/(n+1)^2) for (nge0), or by another valid convergent p-series comparison, and classifies the series as absolutely convergent.'
+        not_earned: 'Omits the absolute-value test, compares in the wrong direction, or gives an inconsistent classification.'
+        methods: [alternating-test-and-p-series-comparison, direct-endpoint-comparison]
         examples:
-          earning: {response: 'For \(n\ge0\), \(1/(3n+1)\ge1/(3(n+1))\), so the absolute-value series diverges by harmonic comparison. The original series converges conditionally.', verdict: 'Earned: the comparison is in the correct direction and the classification follows.'}
-          not_earning: {response: 'The absolute-value terms are smaller than \(1/n\) for \(n\ge1\), so their series converges absolutely.', verdict: 'Not earned: an upper bound by terms of a divergent series does not establish convergence.'}
+          earning: {response: 'Since ((2n+1)(2n+2)ge(n+1)^2), the absolute terms are at most (1/(n+1)^2); the p-series converges, so the endpoint series converges absolutely.', verdict: 'Earned: the comparison is to a convergent p-series in the correct direction.'}
+          not_earning: {response: 'The absolute-value terms are at least (1/(n+1)^2), so the series converges.', verdict: 'Not earned: a lower bound by a convergent series does not prove convergence.'}
