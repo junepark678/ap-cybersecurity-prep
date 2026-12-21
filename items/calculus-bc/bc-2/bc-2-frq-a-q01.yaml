@@ -1,0 +1,242 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-frq-a-q01
+slot:
+  number: 1
+  module: frq-a
+  scope: ab-common
+  theme: accumulation
+  archetype: tabular-rate-data
+  setting: applied
+  representations: [tabular, verbal]
+  figure: none
+  practice_points: [3, 2, 2, 2]
+scenario:
+  setting: rice hopper filling station
+  objects: [rice hopper, feed belt, rice]
+stem:
+  - type: paragraph
+    text: >-
+      A feed belt carries rice into a hopper. Let (R(t)) be the rate, in kilograms per minute,
+      at which rice enters the hopper (t) minutes after the belt starts. The rate is smooth on
+      (0 le t le 8). The table gives selected values of (R(t)).
+  - type: table
+    columns: ['\(t\) (minutes)', '\(0\)', '\(2\)', '\(4\)', '\(6\)', '\(8\)']
+    rows:
+      - ['\(R(t)\) (kilograms per minute)', '\(8\)', '\(13.438\)', '\(18.524\)', '\(22.992\)', '\(26.728\)']
+    alt: 'Table of values. t = 0, 2, 4, 6, 8; R(t) = 8, 13.438, 18.524, 22.992, 26.728 kilograms per minute.'
+  - type: paragraph
+    text: >-
+      For parts (b) through (d), use the rate model (R(t) = 8 + 2t + 3\sin\left(\frac{t}{4}\right)),
+      in kilograms per minute.
+params:
+  t_lo: 0
+  t_hi: 8
+  model_a: 8
+  model_b: 2
+  model_c: 3
+  model_d: 4
+  tab_t0: 0
+  tab_r0: 8
+  tab_t1: 2
+  tab_r1: 13.438
+  tab_t2: 4
+  tab_r2: 18.524
+  tab_t3: 6
+  tab_r3: 22.992
+  tab_t4: 8
+  tab_r4: 26.728
+bindings:
+  - in: stem
+    text: >-
+      The rate is smooth on \(<<t_lo>> \le t \le <<t_hi>>\). The table gives selected values of
+      \(R(t)\).
+  - {in: stem, at: 1.headers.0, text: '\(t\) (minutes)'}
+  - {in: stem, at: 1.headers.1, text: '\(R(t)\) (kilograms per minute)'}
+  - {in: stem, at: 1.rows.0.0, text: '\(<<tab_t0>>\)'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<tab_r0>>\)'}
+  - {in: stem, at: 1.rows.1.0, text: '\(<<tab_t1>>\)'}
+  - {in: stem, at: 1.rows.1.1, text: '\(<<tab_r1>>\)'}
+  - {in: stem, at: 1.rows.2.0, text: '\(<<tab_t2>>\)'}
+  - {in: stem, at: 1.rows.2.1, text: '\(<<tab_r2>>\)'}
+  - {in: stem, at: 1.rows.3.0, text: '\(<<tab_t3>>\)'}
+  - {in: stem, at: 1.rows.3.1, text: '\(<<tab_r3>>\)'}
+  - {in: stem, at: 1.rows.4.0, text: '\(<<tab_t4>>\)'}
+  - {in: stem, at: 1.rows.4.1, text: '\(<<tab_r4>>\)'}
+  - {in: stem, text: 'For parts (b) through (d), use the rate model \(R(t) = <<model_a>> + <<model_b>>t + <<model_c>>\\sin\\left(\\frac{t}{<<model_d>>}\\right)\), in kilograms per minute.'}
+parts:
+  - part: a
+    slot: {strand: u6-riemann, calculator: {class: neutral, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    tags: {unit: 6, skill_groups: ["2.A-2.B", "1.E-1.F"]}
+    stem:
+      - type: paragraph
+        text: >-
+          Use a left Riemann sum with the four subintervals of equal width shown by the table to
+          approximate the amount of rice, in kilograms, that enters the hopper from (t = 0) to
+          (t = 8).
+    task: 'Use a left Riemann sum with the four subintervals of equal width shown by the table to approximate the amount of rice, in kilograms, that enters the hopper from (t = 0) to (t = 8)'
+    skeleton: Approximate accumulated quantity by a left sum of tabulated rates multiplied by a common time width.
+    params: {}
+    bindings: []
+    answer: {text: '125.908 kilograms', value: '114'}
+    solution:
+      - {type: paragraph, text: 'The left endpoints are 0, 2, 4, and 6, and each interval has width 2 minutes.'}
+      - {type: math-display, tex: '2(8 + 13.438 + 18.524 + 22.992) = 125.908'}
+      - {type: paragraph, text: 'The approximation is 125.908 kilograms, or about 125.908 kilograms.'}
+    methods:
+      - {name: left-rectangle-sum, summary: 'Multiply each left-endpoint rate by the interval width and add the four rectangle contributions.'}
+    space: {pages: 1, fits: 'The sum and its units fit in two lines.'}
+    rubric:
+      - id: a1
+        skill_group: 2.A-2.B
+        kind: procedure
+        earns: 'Uses four left-endpoint rates, each multiplied by the common width of 2 minutes, and adds the contributions.'
+        not_earned: 'Uses right endpoints, omits an interval, or adds rates without multiplying by the interval width.'
+        methods: [left-rectangle-sum]
+        examples:
+          earning: {response: '\(2(8 + 13.438 + 18.524 + 22.992)\)', verdict: 'Earned: all four left-endpoint rates are multiplied by the width 2.'}
+          not_earning: {response: '\(8 + 13.438 + 18.524 + 22.992\)', verdict: 'Not earned: the rates are not multiplied by the interval width.'}
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: 'Gives the approximate amount as 125.908 kilograms (or 125.908 kilograms to the nearest kilogram).'
+        not_earned: 'Gives a value without units, uses kilograms per minute as the unit, or reports an incorrect sum.'
+        units: kilograms
+        methods: [left-rectangle-sum]
+        examples:
+          earning: {response: 'About 125.908 kilograms.', verdict: 'Earned: the approximate accumulated amount and its unit are correct.'}
+          not_earning: {response: '125.908 kilograms per minute.', verdict: 'Not earned: this is an amount, so the unit must be kilograms.'}
+  - part: b
+    slot: {strand: u8-net-change, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 8, skill_groups: ["1.C-1.D", "1.E-1.F", "4.A-4.E"]}
+    stem:
+      - {type: paragraph, text: 'Use the rate model to find the amount of rice that enters the hopper from (t = 0) to (t = 8). Give your answer to three decimal places and include units.'}
+    task: 'Use the rate model to find the amount of rice that enters the hopper from (t = 0) to (t = 8)'
+    skeleton: Integrate a smooth rate over a time interval and report the accumulated amount with units.
+    params: {}
+    bindings:
+      - {in: path, text: '<<model_a>>+<<model_b>>*x+<<model_c>>*sin(x/<<model_d>>)'}
+    calculator_path:
+      - {op: integral, expr: '8+2*x+3*sin(x/4)', from: '0', to: '8', reads: 'amount of rice in kilograms from t = 0 to t = 8, 144.9944815 to 7 decimal places'}
+    answer: {text: '144.994 kilograms', value: '144.994'}
+    solution:
+      - {type: paragraph, text: 'The accumulated amount is the integral of the rate over the interval.'}
+      - {type: math-display, tex: '\int_0^8 \left(8 + 2t + 3\sin\left(\frac{t}{4}\right)\right)dt \approx 144.994'}
+      - {type: paragraph, text: 'The hopper receives about 144.994 kilograms of rice.'}
+    methods:
+      - {name: integrate-rate, summary: 'Evaluate the definite integral of the given rate model on the calculator.'}
+      - {name: antiderivative, summary: 'Use an antiderivative of the rate model and evaluate it at both endpoints.'}
+    space: {pages: 1, fits: 'The definite integral and value with units fit in three lines.'}
+    rubric:
+      - id: b1
+        skill_group: 1.C-1.D
+        kind: setup
+        earns: 'Sets up the definite integral of the given rate model from 0 to 8 with respect to time.'
+        not_earned: 'Uses an incorrect interval, omits the sine term, or integrates a rate other than the given model.'
+        setup: '\(\int_0^8 R(t)\,dt\) with the stated model substituted for (R(t)).'
+        methods: [integrate-rate, antiderivative]
+        examples:
+          earning: {response: '\(\int_0^8 (8+2t+3\sin(t/4))\,dt\)', verdict: 'Earned: the rate is integrated over the requested interval.'}
+          not_earning: {response: '\(\int_0^6 (8+2t+3\sin(t/4))\,dt\)', verdict: 'Not earned: the upper limit is not 8.'}
+      - id: b2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: 'Evaluates the integral as 144.994 kilograms to three decimal places, with point b1 shown.'
+        not_earned: 'Gives an unsupported value or an incorrect value.'
+        rounding: {accepted: ['144.994'], premature: null}
+        depends: {rule: requires, point: b1}
+        methods: [integrate-rate, antiderivative]
+        examples:
+          earning: {response: '\(\int_0^8 (8+2t+3\sin(t/4))\,dt=144.994\)', verdict: 'Earned: the setup is shown and its value is correct to three places.'}
+          not_earning: {response: '\(\int_0^8 (8+2t+3\sin(t/4))\,dt=145.000\)', verdict: 'Not earned: the integral is not evaluated correctly.'}
+      - id: b3
+        skill_group: 4.A-4.E
+        kind: units
+        earns: 'States the accumulated amount in kilograms, not kilograms per minute.'
+        not_earned: 'Omits units or gives a rate unit.'
+        units: kilograms
+        depends: {rule: follows, point: b2}
+        methods: [integrate-rate, antiderivative]
+        examples:
+          earning: {response: '144.994 kilograms', verdict: 'Earned: the accumulated amount has units of kilograms.'}
+          not_earning: {response: '144.994 kilograms per minute', verdict: 'Not earned: the result is an amount, not a rate.'}
+  - part: c
+    slot: {strand: u4-rate-meaning, calculator: {class: neutral, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 4, skill_groups: ["2.A-2.B", "3.E-3.G"]}
+    stem:
+      - {type: paragraph, text: 'Interpret the meaning of (R(4)=18.524) in the context of the hopper. Include units in your interpretation.'}
+    task: 'Interpret the meaning of (R(4)=18.524) in the context of the hopper'
+    skeleton: Interpret a tabulated rate at a specified time as an instantaneous change in the contextual quantity.
+    params: {}
+    bindings: []
+    answer: {text: 'At 4 minutes, rice is entering the hopper at 18.524 kilograms per minute.', value: '0'}
+    solution:
+      - {type: paragraph, text: 'At the instant 4 minutes after the belt starts, the amount of rice in the hopper is increasing at 18.524 kilograms per minute.'}
+    methods:
+      - {name: contextual-rate-interpretation, summary: 'State the time, the rate of change, the quantity changing, and the units.'}
+    space: {pages: 1, fits: 'The interpretation is one concise sentence.'}
+    rubric:
+      - id: c1
+        skill_group: 2.A-2.B
+        kind: procedure
+        earns: 'Identifies the rate as the rate at which rice enters at the instant 4 minutes after the belt starts.'
+        not_earned: 'Treats 18.524 as an amount already in the hopper or as an average over an interval.'
+        methods: [contextual-rate-interpretation]
+        examples:
+          earning: {response: 'At 4 minutes, rice is entering the hopper at this rate.', verdict: 'Earned: the statement interprets the instantaneous rate in context.'}
+          not_earning: {response: 'After 4 minutes, the hopper contains 18.524 kilograms.', verdict: 'Not earned: the rate is confused with an accumulated amount.'}
+      - id: c2
+        skill_group: 3.E-3.G
+        kind: interpretation
+        earns: 'States that the hopper amount is increasing at 18.524 kilograms per minute at (t=4).'
+        not_earned: 'Omits the units, gives the wrong direction, or does not identify the amount in the hopper as the changing quantity.'
+        units: kilograms per minute
+        depends: {rule: follows, point: c1}
+        methods: [contextual-rate-interpretation]
+        examples:
+          earning: {response: 'The amount of rice in the hopper is increasing at 18.524 kilograms per minute at 4 minutes.', verdict: 'Earned: direction, quantity, time, and rate units are clear.'}
+          not_earning: {response: 'The amount increases by 18.524 kilograms.', verdict: 'Not earned: the rate unit per minute is missing.'}
+  - part: d
+    slot: {strand: u2-average-vs-instant, calculator: {class: active, ops: [derivative]}, answer_form: statement, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 2, skill_groups: ["3.B-3.D", "4.A-4.E"]}
+    stem:
+      - {type: paragraph, text: 'Use a calculator to find the instantaneous rate of change of (R) at (t=3). State what this derivative means in context and include units.'}
+    task: 'Use a calculator to find the instantaneous rate of change of (R) at (t=3)'
+    skeleton: Differentiate a smooth rate function at a specified time and interpret the derivative with compound rate units.
+    params: {d_t: 3}
+    bindings:
+      - {in: stem, text: '\(t=<<d_t>>\)'}
+      - {in: path, text: '<<model_b>>+<<model_c>>/<<model_d>>*cos(x/<<model_d>>)'}
+    calculator_path:
+      - {op: derivative, expr: '8+2*x+3*sin(x/4)', at: '3', reads: 'instantaneous rate of change of the rate at t = 3, 2.5487667 to 7 decimal places'}
+    answer: {text: 'R′(3) is approximately 2.549 kilograms per minute per minute; the inflow rate is increasing.', value: '2.549'}
+    solution:
+      - {type: paragraph, text: 'Differentiate the rate model: (R′(t)=2+\frac{3}{4}\cos(t/4)).'}
+      - {type: math-display, tex: 'R′(3)=2+\frac{3}{4}\cos\left(\frac{3}{4}\right)\approx 2.549'}
+      - {type: paragraph, text: 'The positive derivative means the inflow rate is increasing at about 2.549 kilograms per minute each minute.'}
+    methods:
+      - {name: calculator-derivative, summary: 'Enter the rate model, evaluate its derivative at t = 3, and interpret the positive result.'}
+      - {name: symbolic-derivative, summary: 'Differentiate the rate model by hand, then evaluate the derivative at t = 3.'}
+    space: {pages: 1, fits: 'The derivative, evaluated value, and contextual sentence fit in three lines.'}
+    rubric:
+      - id: d1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Finds (R′(3)\approx 2.549), a positive value, using a calculator derivative or an equivalent analytic derivative.'
+        not_earned: 'Reports (R(3)), differentiates incorrectly, or gives a nonpositive value.'
+        methods: [calculator-derivative, symbolic-derivative]
+        examples:
+          earning: {response: '\(R′(3)=2+\frac{3}{4}\cos(3/4)\approx 2.549>0\)', verdict: 'Earned: the derivative at the specified time is correctly found and positive.'}
+          not_earning: {response: '\(R(3)\approx 16.044\)', verdict: 'Not earned: this is the rate value, not its derivative.'}
+      - id: d2
+        skill_group: 4.A-4.E
+        kind: units
+        earns: 'Explains that the rate at which rice enters is increasing at (t=3), at about 2.549 kilograms per minute per minute.'
+        not_earned: 'Gives no contextual interpretation, says the hopper amount has that rate of increase, or uses kilograms per minute only.'
+        units: kilograms per minute per minute
+        depends: {rule: follows, point: d1}
+        methods: [calculator-derivative, symbolic-derivative]
+        examples:
+          earning: {response: 'The rice inflow rate is increasing at 2.549 kilograms per minute per minute when t is 3 minutes.', verdict: 'Earned: the derivative is interpreted as change in the inflow rate with correct units.'}
+          not_earning: {response: 'The rice amount is increasing at 2.549 kilograms per minute.', verdict: 'Not earned: that describes the rate itself, not the rate’s rate of change.'}
