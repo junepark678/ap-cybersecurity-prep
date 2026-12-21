@@ -126,9 +126,13 @@ def test_rejects_a_link_to_the_wrong_skill(collection):
         check_collection(root, profile)
 
 
-def test_rejects_worked_answer_inside_practice(collection):
+@pytest.mark.parametrize("placement", ["intro", "inside", "end"])
+def test_rejects_worked_answer_inside_practice(collection, placement):
     root, profile = collection
     sheet = root / "practice/m-a.md"
-    sheet.write_text(sheet.read_text() + "\n### Worked answer\n\nThe solution is 4.\n")
+    text = sheet.read_text()
+    offset = {"intro": text.index("## "), "inside": text.index("## M-A-02"), "end": len(text)}
+    solution = "\n### Worked answer\n\nThe solution is 4.\n\n"
+    sheet.write_text(text[:offset] + solution + text[offset:])
     with pytest.raises(ValueError, match="unexpected subheading on practice page"):
         check_collection(root, profile)

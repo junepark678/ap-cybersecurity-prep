@@ -80,6 +80,12 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
         for role in ("practice", "guides", "answers"):
             source = Path(role, f"{slug}.md")
             nodes = page(root, source)
+            if role == "practice" and any(
+                child.type == "heading" and (child is not block or child.tag != "h2")
+                for block in nodes
+                for child in block.walk()
+            ):
+                raise ValueError(f"{source}: unexpected subheading on practice page")
             if any(node.tag in {"h4", "h5", "h6"} for node in nodes):
                 raise ValueError(f"{source}: use only a title, skill headings and subheadings")
             _, sections = split_sections(nodes, "h2", source)
@@ -106,8 +112,6 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
                 where = f"{source} / {heading}"
                 require_body(body, where)
                 if role == "practice":
-                    if any(node.type == "heading" for node in body):
-                        raise ValueError(f"{where}: unexpected subheading on practice page")
                     practice_targets[skill_id] = f"../practice/{slug}.md#{_slug(heading)}"
                 if role == "guides":
                     subintro, parts = split_sections(body, "h3", source)
