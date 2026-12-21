@@ -378,3 +378,13 @@ def test_a_duplicate_with_a_tight_log_base_and_mixed_fractions_is_found(tmp_path
     )
     (finding,) = scan(tmp_path, first, second)
     assert finding.score == 1.0
+
+
+def test_form_three_decimal_key_matches_only_unrelated_coordinates() -> None:
+    # 5.0 for the absolute value integral matches a midpoint graph's (5, 0)
+    # and the digits across (0.5, 0.25) on the shared particle path.
+    hits = find_leaks(bc_bank(BC_ITEMS.parent / "bc-3"))
+    assert {(hit.source, hit.target, hit.where, hit.phrase) for hit in hits} == {
+        ("bc-3-mcq-a-q23", target, "stimulus", "5 0")
+        for target in ["bc-3-mcq-a-q05", *(f"bc-3-frq-a-q02/{part}" for part in "abcd")]
+    }
