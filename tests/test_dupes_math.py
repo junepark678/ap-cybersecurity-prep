@@ -179,22 +179,24 @@ def bc_bank(root: Path = BC_ITEMS) -> Any:
     return bank
 
 
-def test_the_loader_reads_every_bc_field_of_the_pilot_records() -> None:
+def test_the_loader_reads_every_bc_field_of_the_drafted_records() -> None:
     bank = bc_bank()
+    sources = {
+        path.stem: yaml.safe_load(path.read_text(encoding="utf-8"))
+        for path in BC_ITEMS.glob("*.yaml")
+    }
+    questions = {name for name in sources if "-frq-" in name}
     items = [unit for unit in bank.units if unit.kind == "item"]
-    assert len(bank.units) == 16 and len(items) == 8
+    assert sorted(unit.id for unit in items) == sorted(set(sources) - questions)
+    parts = [unit for unit in bank.units if unit.kind == "frq-part"]
+    assert len(parts) == sum(len(sources[name]["parts"]) for name in questions)
     for unit in items:
         assert unit.exam == "bc-1", unit.id
         assert unit.body and len(unit.options) == 4, unit.id
         assert unit.explanation, f"{unit.id} was loaded without its solution"
         assert unit.key_text, unit.id
     with_figure = {unit.id: unit for unit in items if unit.context}
-    assert sorted(with_figure) == [
-        "bc-1-mcq-a-q05",
-        "bc-1-mcq-a-q07",
-        "bc-1-mcq-b-q09",
-        "bc-1-mcq-b-q11",
-    ]
+    assert set(with_figure) == {name for name in sources if name in {u.id for u in items} and "figure" in sources[name]}
     # The alt text and the long description both reach the comparison and the leak search.
     q07 = with_figure["bc-1-mcq-a-q07"]
     assert " short segment of equal length " in q07.fields["stimulus"]  # the alt text

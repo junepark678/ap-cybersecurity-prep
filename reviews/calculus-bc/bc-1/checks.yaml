@@ -1,12 +1,12 @@
 # Plan-phase check ledger of bc-1 (protocol bc-checks/1). It records only checks that
 # happened: the structural validator run (bc-1-E001) and the independent editorial plan review
-# (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Eight
-# pilot items are `drafted` (issue #355): each has an author-side row with its machine record and
-# screens and no solve yet. Two free-response questions (bc-1-frq-a-q02 and bc-1-frq-b-q01, issue
-# #356) are `drafted` the same way, with one row for each of their eight parts: the reference
-# earns every point (`solvers: []`, no self-solve counted as independent), the machine record
-# comes from tests/bc_machine_frq.py and the five screens are filled by the author. The other
-# 38 slots are `planned` and have no row.
+# (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Drafted
+# multiple-choice items (issue #355 and later batches) each have an author-side row with its
+# machine record and screens. Two free-response questions (bc-1-frq-a-q02 and bc-1-frq-b-q01,
+# issue #356) are `drafted` the same way, with one row for each of their eight parts: the
+# reference earns every point (`solvers: []`, no self-solve counted as independent), the machine
+# record comes from tests/bc_machine_frq.py and the five screens are filled by the author.
+# Planned slots have no row.
 # A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
 # "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-1`.
 schema_version: 1
@@ -20,25 +20,25 @@ inventory:
   state: planned
 - id: bc-1-mcq-a-q02
   slot_sha256: 544252b20eda51bc909dfe5660eca99d6d4b05192995226a645d738fb635ac0e
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q03
   slot_sha256: ed03cc7273135f9322af6cef0cce66a849e50f821547fd515118459f875c13e1
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q04
   slot_sha256: d420db9d443e125c515be9676d3be887f2d9c925bca6835d175a5adee46301db
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q05
   slot_sha256: 2dbf83b742d25cd23ddeeaa9217a1cf0cd637d59da4acde42fc2254fca62b409
   state: drafted
 - id: bc-1-mcq-a-q06
   slot_sha256: 4e5c83d624e4f7ed20bd6db717a8a756f6f911cbfe39e8d420aefff11f7c44d6
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q07
   slot_sha256: c350126b92c4b4974b213923f4977136c58c6e98b2dc3b400d4718698dc89052
   state: drafted
 - id: bc-1-mcq-a-q08
   slot_sha256: 70b14d5e1cf8761cf375c8f087be942b23b3323ba6ef3438023fc87469bdc9eb
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q09
   slot_sha256: eedb4008acf728bd7e0d15f1c6fcbff12c15bd7272a8da800fe17835cdec151c
   state: planned
@@ -47,22 +47,22 @@ inventory:
   state: drafted
 - id: bc-1-mcq-a-q11
   slot_sha256: 357e7605a30ae2aac7968b01ff00af99c73a9210faa3531370340c9b70ad6597
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q12
   slot_sha256: 7bad4272d1baaaabd840e49b217818cbccab5ac9954f526a28e49ea58eb476b7
   state: planned
 - id: bc-1-mcq-a-q13
   slot_sha256: c2a15005b55144815f828bd6dd4a0943b8edb20888fccfca7eb527414135bd12
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q14
   slot_sha256: a308db14b6c27793f9bee4f4c5baf2eb0c8301a6e5789b368bf521b5d3709847
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q15
   slot_sha256: f4977d07f987dcdaaafa59ce5bd812f02811cc2ac505c24bf2112e707800f591
   state: planned
 - id: bc-1-mcq-a-q16
   slot_sha256: 7568925ef8cb4ded9b949c776df5302f89f6fa2c2bd9b94a935a9a4dea57e522
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q17
   slot_sha256: 4bcc886c7606788d1ceb29dbc346e384511055658d6676917e3d3c05a0287b8d
   state: planned
@@ -71,13 +71,13 @@ inventory:
   state: drafted
 - id: bc-1-mcq-a-q19
   slot_sha256: a7f822251e660857a0fa998e376a3fc61d154b07b852156a46a5ffc5070d1c0b
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q20
   slot_sha256: 9e2f4720619cc209d68593066006e689bafd9a574f48da3a606f4d00dc843ce6
   state: planned
 - id: bc-1-mcq-a-q21
   slot_sha256: a5e78409a98d6b28b9a33c03c5f5a02e0d158c8e42cbab2da26539457539ff92
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q22
   slot_sha256: 8083f6349e42765c5dffb3a2bfdb576481d98e80f4bf355230aff77e4d59602a
   state: planned
@@ -95,19 +95,19 @@ inventory:
   state: planned
 - id: bc-1-mcq-a-q27
   slot_sha256: 4b5ecc0282bd2511bab0a3660da2484a023e5f806d591619901762b4a2a7d699
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q28
   slot_sha256: 21dfa67b2649116efa1fff7ad7df90a4d99f7c2592c90670c996ff169c05ea92
   state: planned
 - id: bc-1-mcq-a-q29
   slot_sha256: 0d92aecb19ac4d475415fe9b7d49d0d73cac871a84976b6929090dd0e2def4b1
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q01
   slot_sha256: f3c2af2369043cf6777eb4772203499606ded40774d2c0a88b6bf17b922bfca2
   state: planned
 - id: bc-1-mcq-b-q02
   slot_sha256: 520495a1d9bc43f13ad7276302af184f7c74cbc5ca45502a14f94d0f22c22df0
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q03
   slot_sha256: 5f3165705a6e867c50d0c5b709a803717a43a8ba50ad5ee73c33a4a652df6034
   state: planned
@@ -125,7 +125,7 @@ inventory:
   state: planned
 - id: bc-1-mcq-b-q08
   slot_sha256: 6c78949b4ff8e049686f867256a8557ab71ed2ad975971b2ac429c9a96b66c2a
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q09
   slot_sha256: 473349860172d978a95e2172559e20e28c074167fee74e8c13c36c92cb5e21b4
   state: drafted
@@ -514,6 +514,607 @@ rows:
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q02
+  response_format: choice-4
+  item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: A
+  key_value: '0.80'
+  solves: []
+  machine:
+    kind: exact
+    reference: '0.8'
+    methods:
+    - exact-conjugate
+    - numeric-square-root-derivative
+    agreement: '1.7e-14'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q03
+  response_format: choice-4
+  item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: B
+  key_value: '126'
+  solves: []
+  machine:
+    kind: exact
+    reference: '126'
+    methods:
+    - exponential-antiderivative
+    - gauss-kronrod
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q04
+  response_format: choice-4
+  item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: B
+  key_value: '18.0'
+  solves: []
+  machine:
+    kind: exact
+    reference: '18'
+    methods:
+    - shifted-geometric-sum
+    - numeric-partial-sum
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q06
+  response_format: choice-4
+  item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: C
+  key_value: '77'
+  solves: []
+  machine:
+    kind: exact
+    reference: '77'
+    methods:
+    - table-chain-rule
+    - numeric-hermite-composition
+    agreement: '2.1e-10'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q08
+  response_format: choice-4
+  item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: D
+  key_value: '4.00'
+  solves: []
+  machine:
+    kind: exact
+    reference: '4'
+    methods:
+    - parametric-velocity-ratio
+    - numeric-parametric-secant
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q11
+  response_format: choice-4
+  item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: C
+  key_value: '10.00'
+  solves: []
+  machine:
+    kind: exact
+    reference: '10'
+    methods:
+    - twice-lhopital
+    - numeric-centered-limit
+    agreement: '7.0e-12'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q13
+  response_format: choice-4
+  item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: D
+  key_value: '27'
+  solves: []
+  machine:
+    kind: exact
+    reference: '27'
+    methods:
+    - double-angle-averages
+    - gauss-kronrod
+    agreement: '1.3e-16'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q14
+  response_format: choice-4
+  item_hash: bd090970f22df20cda3c3178247d970339d517950441616c58ffb11ef607e8e8
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: B
+  key_value: (5,\infty)
+  solves: []
+  machine:
+    kind: exact
+    reference: (5,∞)
+    methods:
+    - second-derivative-sign
+    - numeric-second-derivative-root
+    agreement: '5.8e-12'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: Checked nested intervals. Only the key gives all x-values with positive second derivative.
+        Each proper subinterval omits values required by the stem.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q16
+  response_format: choice-4
+  item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: C
+  key_value: '0.300'
+  solves: []
+  machine:
+    kind: exact
+    reference: '0.3'
+    methods:
+    - scaled-log-derivative
+    - numeric-log-differences
+    agreement: '6.8e-15'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q19
+  response_format: choice-4
+  item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: A
+  key_value: '-0.65'
+  solves: []
+  machine:
+    kind: exact
+    reference: '-0.65'
+    methods:
+    - implicit-differentiation
+    - numeric-explicit-branch
+    agreement: '3.5e-14'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q21
+  response_format: choice-4
+  item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: D
+  key_value: '4.0'
+  solves: []
+  machine:
+    kind: exact
+    reference: '4'
+    methods:
+    - improper-power-antiderivative
+    - compactified-gauss-kronrod
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q27
+  response_format: choice-4
+  item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: A
+  key_value: '-26'
+  solves: []
+  machine:
+    kind: exact
+    reference: '-26'
+    methods:
+    - oriented-signed-triangles
+    - numeric-midpoints-on-shifted-graph
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: clear
+      detail: The offline SVG was generated and read back. Its marked vertices and signed areas agree
+        with the checked geometry and its accessible description.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q29
+  response_format: choice-4
+  item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: A
+  key_value: '-1.600'
+  solves: []
+  machine:
+    kind: exact
+    reference: '-1.6'
+    methods:
+    - exact-polar-product-rule
+    - numeric-cartesian-velocity
+    agreement: '1.3e-13'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-b-q02
+  response_format: choice-4
+  item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: D
+  key_value: '111.5'
+  solves: []
+  machine:
+    kind: exact
+    reference: '111.5'
+    methods:
+    - unequal-width-trapezoids
+    - numeric-piecewise-linear-flow
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-b-q08
+  response_format: choice-4
+  item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
+  author:
+    model: gpt-6-2-sol
+    family: openai
+  key: A
+  key_value: '18'
+  solves: []
+  machine:
+    kind: exact
+    reference: '18'
+    methods:
+    - growth-quadratic-vertex
+    - numeric-growth-rate-stationary-point
+    agreement: '1.1e-12'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The BC bank duplicate and leak scan returned zero candidates.
+    clues:
+      result: clear
+      detail: All four options have the same notation style. Each wrong choice follows a distinct named
+        error and its value is recomputed.
+    figure:
+      result: n/a
+      detail: No figure in the slot.
+    scope:
+      result: n/a
+      detail: Multiple-choice item.
+    time:
+      result: n/a
+      detail: Author-side row. Timing is recorded with the independent solves.
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q02

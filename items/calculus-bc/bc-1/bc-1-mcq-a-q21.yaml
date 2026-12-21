@@ -1,0 +1,68 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q21
+slot:
+  number: 21
+  module: mcq-a
+  unit: 6
+  strand: u6-improper
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: improper-integral-power
+stem:
+- type: paragraph
+  text: Evaluate the integral. \(\int_{0}^{\infty}\frac{1500}{(x+5)^{4}}\,dx\).
+options:
+  A: \(0.0\)
+  B: \(0.8\)
+  C: \(3.0\)
+  D: \(4.0\)
+key: D
+solution:
+- type: paragraph
+  text: For finite \(b>0\), the integral from \(0\) to \(b\) is \(4-\frac{500}{(b+5)^3}\), by evaluating
+    the antiderivative \(-\frac{500}{(x+5)^3}\). The second term tends to zero as \(b\to\infty\), so the
+    improper integral equals \(4\).
+methods:
+- name: finite-upper-bound-then-limit
+  summary: Use the power rule on a finite interval and take the limit of the upper endpoint term.
+- name: translation-to-p-integral
+  summary: Shift the variable to turn the integrand into a reciprocal power with a positive lower bound.
+distractors:
+- option: A
+  error: evaluate-at-infinity-only
+  note: Use only the limit of the upper antiderivative value.
+- option: B
+  error: keep-original-power
+  note: Divide by the new exponent but keep the original exponent in the antiderivative.
+- option: C
+  error: divide-by-original-power
+  note: Raise the exponent correctly but divide by the magnitude of the original exponent.
+skeleton: Evaluate the shifted reciprocal-power antiderivative on a truncated interval and let its upper
+  bound tend to infinity.
+params:
+  lo: 0
+  scale: 1500
+  shift: 5
+  power: 4
+bindings:
+- in: stem
+  at: '0'
+  text: Evaluate the integral. \(\int_{<<lo>>}^{\infty}\frac{<<scale>>}{(x+<<shift>>)^{<<power>>}}\,dx\).
+task: Evaluate the integral.

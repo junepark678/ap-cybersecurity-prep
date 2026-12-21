@@ -63,14 +63,6 @@ def figure_labels(spec: dict[str, Any] | None) -> list[str]:
     return list(bc_items.figure_input_map(spec)) if spec else []
 
 
-def _written(text: str) -> Any:
-    """A coordinate of a figure spec: an integer, or a decimal as the spec writes it (a string)."""
-    try:
-        return int(text)
-    except ValueError:
-        return text
-
-
 def set_figure_input(spec: dict[str, Any], label: str, text: str) -> None:
     part, *rest = label.split(".")
     if part == "curves":
@@ -78,8 +70,7 @@ def set_figure_input(spec: dict[str, Any], label: str, text: str) -> None:
         if rest[1] == "label":
             curve["label"]["text"] = text
         elif rest[1] == "data":
-            # a data curve (the free-response figure): `x,y x,y ...`, each number as written
-            curve["data"] = [[_written(v) for v in pair.split(",")] for pair in text.split()]
+            curve["data"][int(rest[2])][int(rest[3])] = text
         else:
             curve["expr"] = text
     elif part == "polar" and rest[0] == "theta":

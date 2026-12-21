@@ -512,7 +512,7 @@ def test_each_part_has_its_own_hash(items: dict[str, dict[str, Any]]) -> None:
     assert len(set(parts.values())) == 8
     assert all(len(v) == 64 for v in parts.values())
     mcq = {k: v for k, v in current.items() if "/" not in k}
-    assert len(mcq) == 8
+    assert len(mcq) == len(items) - len(QUESTIONS)
 
 
 def test_what_the_scorer_reads_enters_the_part_hash(items: dict[str, dict[str, Any]]) -> None:
@@ -568,7 +568,9 @@ def test_the_hashes_command_lists_every_item_and_part(capsys: pytest.CaptureFixt
     code, out, err = run(capsys, "items", "hashes", "bc-1")
     assert code == 0, err
     listed = yaml.safe_load(out)
-    assert len(listed) == 16 and f"{Q01}/d" in listed and "bc-1-mcq-b-q11" in listed
+    items, _ = bc_items.load_form_items(ITEMS, "bc-1")
+    assert sorted(listed) == sorted(bc_items.hashes(items, BASE))
+    assert f"{Q01}/d" in listed and "bc-1-mcq-b-q11" in listed
 
 
 # -- the projection, conform and keys --------------------------------------------------------------

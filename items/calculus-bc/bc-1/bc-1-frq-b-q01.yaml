@@ -48,7 +48,18 @@ params:
 bindings:
   - {in: stem, text: 'The function \(f\) is differentiable on the closed interval \([<<lo>>, <<hi>>]\) and \(f(<<at_zero>>) = <<f_zero>>\).'}
   - {in: stem, text: 'The graph of \(f''\), the derivative of \(f\), consists of line segments and is shown.'}
-  - {in: figure, at: curves.fprime.data, text: '<<v1x>>,<<v1y>> <<v2x>>,<<v2y>> <<v3x>>,<<v3y>> <<v4x>>,<<v4y>> <<v5x>>,<<v5y>> <<v6x>>,<<v6y>>'}
+  - {in: figure, at: curves.fprime.data.0.0, text: '<<v1x>>'}
+  - {in: figure, at: curves.fprime.data.0.1, text: '<<v1y>>'}
+  - {in: figure, at: curves.fprime.data.1.0, text: '<<v2x>>'}
+  - {in: figure, at: curves.fprime.data.1.1, text: '<<v2y>>'}
+  - {in: figure, at: curves.fprime.data.2.0, text: '<<v3x>>'}
+  - {in: figure, at: curves.fprime.data.2.1, text: '<<v3y>>'}
+  - {in: figure, at: curves.fprime.data.3.0, text: '<<v4x>>'}
+  - {in: figure, at: curves.fprime.data.3.1, text: '<<v4y>>'}
+  - {in: figure, at: curves.fprime.data.4.0, text: '<<v5x>>'}
+  - {in: figure, at: curves.fprime.data.4.1, text: '<<v5y>>'}
+  - {in: figure, at: curves.fprime.data.5.0, text: '<<v6x>>'}
+  - {in: figure, at: curves.fprime.data.5.1, text: '<<v6y>>'}
   - {in: figure, at: curves.fprime.label, text: 'y = f′(x)'}
 parts:
   - part: a

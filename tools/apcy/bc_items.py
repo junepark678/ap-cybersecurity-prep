@@ -476,7 +476,8 @@ def param_values(item: dict[str, Any]) -> dict[str, Fraction]:
 
 def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
     """The strings of a figure spec that carry its mathematics, by label: curve, field and polar
-    expressions (`curves.<id>.expr`, `field.expr`, `polar.expr`), the polar interval
+    expressions (`curves.<id>.expr`, `field.expr`, `polar.expr`), data vertices
+    (`curves.<id>.data.<vertex>.<coordinate>`), the polar interval
     (`polar.theta.0`, `polar.theta.1`), the axis of revolution (`axis.x`, `axis.y`), the bounds
     of a shaded region (`region.from`, `region.to`) and the text of each label a student reads
     (`curves.<id>.label`, `polar.label`, `axis.label`). Drawing extents (a curve's domain, the
@@ -485,8 +486,9 @@ def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
     for curve in spec.get("curves", []):
         if "expr" in curve:
             out[f"curves.{curve['id']}.expr"] = str(curve["expr"])
-        if "data" in curve:
-            out[f"curves.{curve['id']}.data"] = " ".join(f"{x},{y}" for x, y in curve["data"])
+        for index, point in enumerate(curve.get("data", [])):
+            for axis, coordinate in enumerate(point):
+                out[f"curves.{curve['id']}.data.{index}.{axis}"] = str(coordinate)
         if "label" in curve:
             out[f"curves.{curve['id']}.label"] = str(curve["label"]["text"])
     if "field" in spec:

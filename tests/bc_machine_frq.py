@@ -107,11 +107,10 @@ Q01_SHARED = [
         "stem",
         r"The graph of \(f'\), the derivative of \(f\), consists of line segments and is shown.",
     ),
-    bound(
-        "figure",
-        "<<v1x>>,<<v1y>> <<v2x>>,<<v2y>> <<v3x>>,<<v3y>> <<v4x>>,<<v4y>> <<v5x>>,<<v5y>> "
-        "<<v6x>>,<<v6y>>",
-        "curves.fprime.data",
+    *(
+        bound("figure", f"<<v{i + 1}{axis}>>", f"curves.fprime.data.{i}.{j}")
+        for i in range(6)
+        for j, axis in enumerate("xy")
     ),
     bound("figure", "y = f′(x)", "curves.fprime.label"),
 ]
