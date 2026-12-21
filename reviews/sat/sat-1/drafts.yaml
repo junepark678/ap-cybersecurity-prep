@@ -6948,6 +6948,34 @@ editorial:
   report: reviews/sat/sat-1/editorial/math-round-sixteen.md
   findings:
   - sat-1-F118
+- id: sat-1-E025
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r2-lower-q02
+  source_sha256: 531f7b7ce94a1253ab5637e25d7a8c3dff6074a3e8227c1ac6379dd422d52666
+  verdict: pass
+  report: reviews/sat/sat-1/editorial/reading-round-seventeen.md
+  findings: []
+- id: sat-1-E026
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m2-upper-q07
+  source_sha256: 939632b8b19fd1fa73e81be2d12ba2e858a495d785daa94f275ce4f5578817eb
+  verdict: pass
+  report: reviews/sat/sat-1/editorial/math-round-seventeen.md
+  findings: []
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7732,7 +7760,7 @@ findings:
 - id: sat-1-F118
   item: sat-1-m2-upper-q07
   kind: duplicate
-  status: open
+  status: fixed
   summary: C07 and B07 share the full graphing solution and the same two-intersection sum prompt. The
     algebraic solutions differ. The permitted graphing route uses the same steps for either nonlinear
     graph and either coordinate.

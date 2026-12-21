@@ -209,3 +209,13 @@ positives. The chess explanation gives a partial meaning clue for the word
 [Math editor](../sat-1/editorial/math-round-sixteen-cross.md) cleared the
 mixture question but flagged two items whose full graphing solution is to
 read two intersections and add a pair of coordinates. Revise the upper task.
+
+## Final check at 06f5e10c
+
+Inventory `a8e734292070a6ea7dc7f5adf975ae5ee96c5509a270e0db559e9379eceef5d1`
+covers all 10,731 pairs. The chess distractor now refers to embarrassment.
+The editor checked the earlier objection and all 13 refreshed pairs, with
+no open dispute among 444 detector matches. The [upper Math recheck](../sat-1/editorial/math-round-seventeen-cross.md)
+distinguishes a coordinate sum from finding a midpoint and its horizontal
+distance to a vertex. The [student reading](../sat-1/editorial/reading-round-seventeen.md)
+also supports the revised chess item.

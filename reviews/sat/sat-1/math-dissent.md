@@ -19,3 +19,11 @@ Adding a + b = 2 and a − b = 14 gives a = 8, then b = −6. The intercepts (8,
 ## Binding
 
 The archived module digest and primary hashes are in `blind-results.md` at `dbc4a584`. The supplemental packet was `a6a19be23c711812710c896f77e440ab4ddf44abbb8da5c2903c4624bb0fb606`. The measured return was `6aaf47209170a2d0e6047c9e39d9e43c28f1146f39a3351c0bedc53f0b25d8f1`. The [next sitting](editorial/timed-fifteen.md) used changed questions and produced a new disagreement on question 7. That version was also retired. Only answers for the latest hashes appear in the [current timing report](blind-results.md#m2-upper).
+
+In [round sixteen](editorial/timed-sixteen.md), a different height-sum
+problem also had a disagreement between the submitted value and the
+calculation. The [editor](editorial/math-round-sixteen-cross.md) found
+a repeated solution path. The next revision changed the task to measuring
+the horizontal distance between a midpoint and a vertex. Both fresh answers
+agree with the new key. No original or intermediate dissent was overwritten
+or recoded as agreement.
