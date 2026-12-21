@@ -22,10 +22,12 @@ import { useAnnotateTool, type WholeBlocks } from '../screens/annotate';
 import { PlanAction, PlanAlert, PlanPage } from '../screens/plan';
 import { Choices, NumericResponse, PaperParts, PaperResponse, TypedResponse, type ChoiceState, type Question } from '../screens/question';
 import { t, text } from '../text/catalogue';
+import { useShortcuts } from './keys';
 import {
   activePart, includedName, nextEnds, ownerOf, partsDone, planBreak, planDirectionLines, planEarlyEnd, planFrameView, planIntroTime,
   planLeaveWords, planNavigatorGrid, planReviewGrid, routed, sectionHeading, sittingSubject, type PlanPolicy, type PlanQuestion,
 } from './plan-frame';
+import { regionShortcuts } from './sitting-keys';
 
 /** What the shell gives the sitting to draw its results with: the session, its state and the way to judge a criterion. */
 export interface PlanResultsView {
@@ -411,6 +413,22 @@ function Confirm({ title, before, acknowledge, confirm, onCancel, onConfirm }: {
   </Dialog>;
 }
 
+/**
+ * F6 and Shift+F6 in a plan sitting (#481): the legacy sitting's region keys (`regionShortcuts`) through the shell's
+ * one key dispatcher, so the frame's regions are cycled by the same rule, in the same order (`regions.ts`). It is
+ * drawn only with the working frame, and only until a timed part's clock reaches 0, so the dispatcher is installed only
+ * while a part runs: an intro, a break, the unscheduled break, results, a part whose time is up while a failed save
+ * waits for Retry, and every other page of the sitting have no shortcut and no Control + comma prefix.
+ * Behind a modal dialog the dispatcher runs nothing (the dialog keeps focus), and in a typing field only the region
+ * keys act, by a chord that cannot type, so no other key a field takes is intercepted. `screen` is the open prompt or
+ * the review page; moving between them cancels an armed prefix (DEC-64).
+ */
+function PlanRegionKeys({ screen }: { screen: string }) {
+  const shortcuts = useMemo(() => regionShortcuts(() => true), []);
+  useShortcuts(shortcuts, screen);
+  return null;
+}
+
 type Panel = 'directions' | 'navigator' | 'more' | null;
 type Dialogs = 'pause' | 'leave' | 'end' | null;
 
@@ -746,6 +764,9 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
           view={{ eliminatorMode, onEliminator: setEliminatorMode, ratio, onRatio: setRatio }} highlights={tool.view} figures={figures} />}
     </ExamFrame>
     {alerts}
+    {/* Once a timed section's clock reaches 0 the section is over, even while a failed save keeps the frame on screen
+        for Retry, so the region keys go with the rest of the part. An untimed section has no clock (null). */}
+    {session.remaining() !== 0 ? <PlanRegionKeys screen={screen} /> : null}
   </>;
 }
 
