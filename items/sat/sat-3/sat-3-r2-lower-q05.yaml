@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q05
+slot:
+  number: 5
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: scene-function
+  concept: repeated-setting
+  evidence_kind: shift-in-attention
+  direction: reinterpret
+passage:
+  kind: text
+  paragraphs:
+  - At first, the narrator of a short story describes the train station only through its loudspeaker announcements
+    and the polished shoes of hurried commuters. When the narrator waits there again years later with
+    a child, the same announcements sound distant, and the child is fascinated by rainwater gathering
+    between the platform stones. The second scene returns to the setting, but redirects the reader's attention
+    toward how the narrator's experience of it has changed.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the second scene in the text as a whole?
+options:
+  A: It explains how the station was constructed.
+  B: It revisits the station to show a changed perspective.
+  C: It introduces a conflict between the narrator and the child.
+  D: It shows that the station has become busier over time.
+key: B
+support:
+  quotes:
+  - the same announcements sound distant
+rationale:
+- type: paragraph
+  text: Choice B is correct. The later scene uses the same station but different sounds and details to
+    show how the narrator now experiences it.
+- type: paragraph
+  text: Choice A is incorrect. Neither scene gives information about the station's construction.
+- type: paragraph
+  text: Choice C is incorrect. The child is curious about the rainwater; no disagreement is described.
+- type: paragraph
+  text: Choice D is incorrect. The changed details concern the narrator's attention, not the number of
+    commuters.
+distractors:
+- option: A
+  error: target-error-1
+  note: Neither scene gives information about the station's construction.
+- option: C
+  error: target-error-2
+  note: The child is curious about the rainwater; no disagreement is described.
+- option: D
+  error: target-error-3
+  note: The changed details concern the narrator's attention, not the number of commuters.

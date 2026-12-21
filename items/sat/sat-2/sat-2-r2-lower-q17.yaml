@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q17
+slot:
+  number: 17
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: agreement
+  concept: plural-subject
+  evidence_kind: present-tense-description
+  direction: finite-verb
+passage:
+  kind: text
+  paragraphs:
+  - A restoration crew found a row of ceramic tiles beneath layers of later flooring.
+    The tiles, though worn at the edges, ______ their original blue pattern remarkably
+    well. The crew photographed the surface before lifting any pieces for closer examination.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of
+    Standard English?
+options:
+  A: preserve
+  B: preserves
+  C: preserved
+  D: preserving
+key: A
+support:
+  quotes:
+  - A restoration crew found a row of ceramic tiles beneath layers of later flooring.
+    The tiles, though worn at the edges, ______ their original blue pattern remarkably
+    well. The crew photographed the surface before lifting any pieces for closer examination.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. The plural subject tiles takes the plural present-tense
+    verb preserve; the passage describes the pattern the tiles retain now.
+- type: paragraph
+  text: Choice B is incorrect. The singular verb does not agree with the plural subject
+    tiles.
+- type: paragraph
+  text: Choice C is incorrect. The past tense conflicts with the present description
+    of what the tiles retain.
+- type: paragraph
+  text: Choice D is incorrect. The participle cannot serve as the sentence's finite
+    verb on its own.
+distractors:
+- option: B
+  error: singular-for-plural
+  note: The singular verb does not agree with the plural subject tiles.
+- option: C
+  error: past-for-present
+  note: The past tense conflicts with the present description of what the tiles retain.
+- option: D
+  error: participle-as-finite-verb
+  note: The participle cannot serve as the sentence's finite verb on its own.

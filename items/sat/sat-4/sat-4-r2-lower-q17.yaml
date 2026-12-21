@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q17
+slot:
+  number: 17
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: possessive
+  concept: plural-possession
+  evidence_kind: apostrophe-placement
+  direction: noun-number
+passage:
+  kind: text
+  paragraphs:
+  - A regional archive recently digitized a collection of shipyard maps. The drawings show how docks expanded
+    as new cargo routes opened, while handwritten notes identify repair sheds and storage yards. The ______
+    are worn, so the conservators made protective sleeves. Each sleeve bears a label that identifies the
+    map inside. Staff members added a reference grid before comparing sheets drawn at different scales.
+    The collection now includes a short guide explaining the symbols used on each sheet. Researchers can
+    request a high-resolution copy when a faint annotation matters to their work. The project makes fragile
+    records easier to consult without repeated handling.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: maps' edges
+  B: map's edges
+  C: maps edges
+  D: maps's edges
+key: A
+support:
+  quotes:
+  - The drawings show how docks expanded as new cargo routes opened, while handwritten notes identify
+    repair sheds and storage yards.
+  convention: plural-possessive
+rationale:
+- type: paragraph
+  text: Choice A is correct. The plural possessive ‘maps’ edges’ correctly shows that the edges belong
+    to multiple maps. The singular possessive would refer to one map, the version without an apostrophe
+    fails to mark possession, and the doubled apostrophe form is not standard.
+- type: paragraph
+  text: Choice B is incorrect. The plural noun ‘maps’ refers to multiple drawings, so the singular possessive
+    ‘map’s’ identifies the wrong number.
+- type: paragraph
+  text: Choice C is incorrect. A possessive apostrophe is needed to show that the edges belong to the
+    maps.
+- type: paragraph
+  text: Choice D is incorrect. The regular plural ‘maps’ forms its possessive with an apostrophe after
+    the s, not apostrophe-s.
+distractors:
+- option: B
+  error: singular-possessive
+  note: The plural noun ‘maps’ refers to multiple drawings, so the singular possessive ‘map’s’ identifies
+    the wrong number.
+- option: C
+  error: missing-possessive-apostrophe
+  note: A possessive apostrophe is needed to show that the edges belong to the maps.
+- option: D
+  error: malformed-plural-possessive
+  note: The regular plural ‘maps’ forms its possessive with an apostrophe after the s, not apostrophe-s.

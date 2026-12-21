@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q11
+slot:
+  number: 11
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-paired-weekly-measures
+  concept: eelgrass-plastic-boom
+  evidence_kind: two-inlet-counts
+  direction: identify-consistent-difference
+passage:
+  kind: text
+  paragraphs:
+  - A marine ecologist studying a sheltered inlet wondered whether a floating mesh boom reduced the amount
+    of plastic reaching a small eelgrass bed. She placed collection nets just beyond the boom and at a
+    similar unprotected inlet nearby. The nets were emptied on the same schedule over four weeks, and
+    the graph shows the average number of plastic pieces collected per week. Wind and tides varied during
+    the study, so the comparison matters more than any single week’s count.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the graph?
+options:
+  A: The boom inlet had more collected pieces in each week.
+  B: The two inlets had equal counts in every week.
+  C: The boom inlet had fewer collected pieces in each of the four weeks shown.
+  D: The boom caused the entire difference in counts, regardless of wind or tides.
+key: C
+support:
+  quotes:
+  - the comparison matters more than any single week’s count
+rationale:
+- type: paragraph
+  text: Choice C is correct. Every paired weekly count is lower at the boom inlet, which is the relevant
+    consistent comparison.
+- type: paragraph
+  text: Choice A is incorrect. The graph shows fewer pieces at the boom inlet in every week, not more.
+- type: paragraph
+  text: Choice B is incorrect. The two inlets have different counts in each week shown.
+- type: paragraph
+  text: Choice D is incorrect. The graph supports a consistent difference during the study, but does not
+    rule out every other cause.
+distractors:
+- option: A
+  error: trend-reversal
+  note: The graph shows fewer pieces at the boom inlet in every week, not more.
+- option: B
+  error: unsupported-equality
+  note: The two inlets have different counts in each week shown.
+- option: D
+  error: cause-overclaim
+  note: The graph supports a consistent difference during the study, but does not rule out every other
+    cause.
+figure:
+  spec: figures/sat-2-r1-q11.fig.yaml
+  svg: figures/sat-2-r1-q11.svg
+  alt: 'Bar graph: Plastic pieces in weekly inlet nets. The horizontal axis shows Study week, with the
+    categories 1, 2, 3 and 4; the vertical axis shows Pieces collected from 0 to 12. It shows Boom inlet
+    and Unprotected inlet.'
+  long_description: 'Boom inlet by study week: 1: 5; 2: 4; 3: 6; 4: 3. Unprotected inlet by study week:
+    1: 9; 2: 8; 3: 10; 4: 7.'
