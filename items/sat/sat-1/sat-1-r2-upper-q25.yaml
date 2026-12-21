@@ -42,9 +42,9 @@ stem:
 - type: paragraph
   text: The student wants one concise sentence that identifies the garden and its roof area, then describes its measured effect on storm runoff with the storm's year. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Pinecrest Academy's rooftop garden, planted in 2019, was above a roof about 8 degrees Celsius cooler than the neighboring bare roof on one hot day that summer.
-  B: In one large storm in 2022, Pinecrest Academy's rooftop garden held back about 60 percent of the rain falling on the roof, according to the school's flow meter.
-  C: Pinecrest Academy's rooftop garden, planted in 2019, has beds of sedum and native grasses chosen to survive dry spells.
+  A: Planted in 2019 across about 400 square meters, Pinecrest Academy's garden held back about 60 percent of the rain in every storm, while the roof was 8 degrees Celsius cooler on one hot day.
+  B: Planted in 2019 across about 400 square meters, Pinecrest Academy's garden held back about 60 percent of the rain in one large storm; its roof was about 8 degrees Celsius cooler on one hot day.
+  C: Across about 400 square meters, Pinecrest Academy's garden held back about 60 percent of the rain in one large storm in 2022, as measured by the school's flow meter.
   D: In one large storm in 2022, Pinecrest Academy's rooftop garden, planted on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the roof.
 key: D
 support:
@@ -55,14 +55,14 @@ rationale:
 - type: paragraph
   text: Choice D is correct. It identifies the rooftop garden at Pinecrest Academy and gives its area, then combines the measured runoff result with the 2022 storm context. Those details meet both requirements without shifting to the garden's planting or cooling effect.
 - type: paragraph
-  text: Choice A identifies the garden but reports cooling rather than runoff and omits the area. Choice B gives the quantified runoff result and storm year, but omits the garden's area. Choice C identifies the garden and its planting, but gives no measured runoff effect or storm year.
+  text: Choice A combines the area and both measured outcomes, but improperly generalizes the runoff result from one large storm to every storm. Choice B combines the area, the runoff result, and the separate temperature comparison, but omits the storm's year. Choice C gives the area and correctly bounded flow-meter result with its year, but omits when the garden was planted; D alone meets the full goal.
 distractors:
 - option: A
-  error: wrong-effect-temperature
-  note: Identifies the garden but reports cooling rather than its measured runoff effect and omits the roof area.
+  error: runoff-scope-overclaim
+  note: Extends a result measured in one large storm to every storm, which the notes do not support.
 - option: B
-  error: area-omitted
-  note: Gives the quantified runoff result with its storm year, but omits the garden's roof area.
+  error: storm-year-omitted
+  note: Includes the one-storm runoff result and separate cooling comparison but leaves out the storm's stated year.
 - option: C
-  error: description-without-effect
-  note: Identifies the garden and its planting, but gives no measured runoff result or storm year.
+  error: planting-year-omitted
+  note: Gives the runoff result with its scope and year and the roof area, but omits when the garden was planted.
