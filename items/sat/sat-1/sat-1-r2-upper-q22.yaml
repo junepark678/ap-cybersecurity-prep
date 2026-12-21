@@ -35,10 +35,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "For instance, high-desert moss survives months dried out, then greens after rain."
-  B: "Meanwhile, high-desert moss continues growing while dried, then greens after rain."
-  C: "Therefore, high-desert moss must have grown throughout the drought before greening after rain."
-  D: "Similarly, high-desert moss greens after rain, revealing that growth continued during the dry months."
+  A: "For instance, high-desert moss survives months dried out, then resumes growth after rain."
+  B: "Meanwhile, high-desert moss survives months dried out, then resumes growth after rain."
+  C: "For instance, high-desert moss continues growing through months of drought, then greens after rain."
+  D: "Therefore, high-desert moss continues growing through months of drought, then greens after rain."
 key: A
 support:
   quotes:
@@ -46,17 +46,17 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The prior claims distinguish survival during dormancy from the return of growth after rain. Choice A supplies a high-desert example that supports both parts: the moss survives while dried, and greening marks renewed activity. For instance introduces that illustration. Choice B uses the right relation but wrongly says growth continues during dormancy; C wrongly infers that growth continued; D correctly notes survival but wrongly treats the rain as merely revealing ongoing growth.
+    Choice A is correct. The prior claims distinguish survival during dormancy from the return of growth after rain. Choice A supplies an example that supports both parts: the moss survives while dried, and growth resumes after rain. For instance introduces that illustration. Choice B has the same sound inference but uses a simultaneous-event transition instead of introducing an example. Choice C introduces an example but wrongly says growth continues during dormancy; D makes that same unsupported claim and presents it as a consequence.
 - type: paragraph
   text: >-
-    Choice B's transition suits an accompanying event, but its claim that growth continues while dried contradicts dormancy. Choice C wrongly presents continued growth as a consequence, despite correctly recognizing survival. Choice D's comparison is not the needed example, and its claim that green color marks uninterrupted growth confuses resumed activity with growth during dormancy.
+    Choice B's transition suits an accompanying event, but the sentence supplies an example rather than a parallel event. Choice C uses the fitting example transition but wrongly claims growth continues during dormancy. Choice D wrongly claims continued growth and presents it as a consequence, although the text says drought halts growth.
 distractors:
 - option: B
   error: time-shift-for-example
-  note: The simultaneous-event transition could connect related observations, but the sentence wrongly claims growth continues during dormancy.
+  note: The sentence gives the right example and inference, but Meanwhile signals a simultaneous event rather than an example.
 - option: C
   error: result-for-example
-  note: The survival inference is sound, but the sentence incorrectly says the moss grew throughout the drought.
+  note: For instance fits an example, but the sentence incorrectly says the moss grew throughout the drought.
 - option: D
   error: likeness-for-example
-  note: The sentence wrongly says growth continued during the dry months instead of resuming after rain.
+  note: The sentence wrongly says growth continued during the dry months and presents that unsupported claim as a consequence.

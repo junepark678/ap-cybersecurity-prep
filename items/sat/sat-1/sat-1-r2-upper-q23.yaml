@@ -33,15 +33,15 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a teaching case about the invented town of Tarrow, popular accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council passed the law three months later. The council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made. ______
+  - In a teaching case about the invented town of Tarrow, popular accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council passed the law three months later. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "Even so, this evidence weakens the speech's credited role in the law's adoption."
-  B: "Similarly, this evidence strengthens the speech's credited role in the law's adoption."
-  C: "For example, this evidence strengthens the speech's credited role in the law's adoption."
-  D: "As a result, this evidence strengthens the speech's credited role in the law's adoption."
+  A: "Even so, the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made, weakening the speech's credited role in the law's adoption."
+  B: "Similarly, the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made, weakening the speech's credited role in the law's adoption."
+  C: "Even so, the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made, strengthening the speech's credited role in the law's adoption."
+  D: "Similarly, the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made, strengthening the speech's credited role in the law's adoption."
 key: A
 support:
   quotes:
@@ -49,17 +49,17 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The admired speech and the law's passage three months later may seem to support the mayor's credited role, but the minutes document drafting and a decision before the speech. Even so marks the turn from that apparent chronology to evidence that weakens the credit. Choice B reverses the evidence's impact; C introduces evidence as an example and also reverses its impact; D treats the implication as a result and reverses its impact.
+    Choice A is correct. The admired speech and the law's passage three months later may seem to support the mayor's credited role. The minutes then establish that drafting and the decision preceded the speech, so the evidence weakens that credit. Even so marks the turn from the persuasive chronology to its counterevidence. Choice B gives the right inference but frames the minutes as parallel support; C uses the right turn but reverses the inference; D makes both errors.
 - type: paragraph
   text: >-
-    Choice B signals parallel support, but wrongly says the evidence strengthens the speech's credited role. Choice C's example transition does not fit the passage's move from chronology to its impact, and it likewise reverses that impact. Choice D's result transition is unsupported, and it wrongly says the evidence strengthens the speech's role.
+    Choice B's inference matches the minutes, but Similarly signals parallel information rather than counterevidence. Choice C uses a suitable countering transition but wrongly says the minutes strengthen the speech's role. Choice D uses the parallel transition and makes the same wrong inference.
 distractors:
 - option: B
-  error: addition-for-counter
-  note: The parallel-support relation and claim that the evidence strengthens the speech's role conflict with the minutes' earlier drafting and decision.
+  error: parallel-for-counter
+  note: The inference is sound, but the parallel-support relation misses the turn from chronology to counterevidence.
 - option: C
-  error: example-for-counter
-  note: The evidence undercuts rather than strengthens the speech's credited role, and is not introduced as an example.
+  error: reverses-counterevidence
+  note: Even so signals a counterturn, but the minutes weaken rather than strengthen the speech's credited role.
 - option: D
-  error: result-for-counter
-  note: The result relation is unsupported, and the evidence weakens rather than strengthens the mayor's credited role.
+  error: addition-for-counter
+  note: Similarly misses the counterturn, and the minutes weaken rather than strengthen the speech's credited role.

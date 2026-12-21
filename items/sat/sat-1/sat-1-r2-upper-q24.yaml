@@ -33,31 +33,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The Fenrow Regional Dictionary editor required a quotation of actual use for each word, except obsolete terms, for which a dated archival citation was accepted. In 1986, all 960 current and 40 obsolete entries included dated archival citations, but none included quotations of ordinary speech. ______
+  - The Fenrow Regional Dictionary editor required a quotation showing actual use for each current word; for obsolete terms, a dated archival citation was accepted instead. In 1986, all 960 current entries had dated archival citations but no quotations of ordinary speech, while the 40 obsolete entries had dated archival citations. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "Even so, the editor accepted the current entries and returned the obsolete ones."
-  B: "At first, the editor accepted the obsolete entries and returned the current ones."
+  A: "Accordingly, the editor accepted the current entries and returned the obsolete ones."
+  B: "Even so, the editor accepted the obsolete entries and returned the current ones."
   C: "Accordingly, the editor accepted the obsolete entries and returned the current ones."
-  D: "Meanwhile, the editor accepted the current entries and returned the obsolete ones."
+  D: "Even so, the editor accepted the current entries and returned the obsolete ones."
 key: C
 support:
   quotes:
-  - a quotation of actual use for each word
+  - a quotation showing actual use for each current word
 rationale:
 - type: paragraph
-  text: Choice C is correct. Dated archival citations meet the exception for obsolete terms, but current terms require quotations of actual use. Since neither group includes ordinary speech quotations, accepting the obsolete entries and returning the current ones follows from the rule. Accordingly marks that consequence. Choice A reverses which entries are accepted; B gives the valid action but an initial-time transition unsupported by any later change; D combines a simultaneous transition with the reversed action.
+  text: Choice C is correct. Dated archival citations qualify the obsolete entries, while the 960 current entries lack the required quotations showing actual use. Returning the current entries and accepting the obsolete ones follows directly from the rule, so Accordingly marks the consequence. Choice A uses that consequence transition but reverses the actions; B gives the right actions but frames them as surprising; D combines that contrast with the reversed actions.
 - type: paragraph
-  text: Choice A's contrast does not fit a response directly required by the rule, and it reverses which entries are accepted. Choice B accurately gives the actions required by the rule, but no initial response or later change is described. Choice D gives a simultaneous relation while reversing the actions required for obsolete and current entries.
+  text: Choice A presents a consequence but reverses which entries qualify. Choice B gives the right actions, but Even so wrongly frames the direct consequence as a surprising contrast. Choice D has the same mismatched contrast and reversed actions.
 distractors:
 - option: A
-  error: contrast-for-consequence
-  note: Reverses the rule's required actions; obsolete entries qualify for acceptance, while current entries need ordinary speech quotations.
+  error: reverses-required-action
+  note: 'Accordingly fits the rule''s consequence, but this choice reverses it: obsolete entries qualify for acceptance and current entries lack required quotations.'
 - option: B
-  error: initial-time-for-consequence
-  note: Gives the actions required by the rule, but implies an initial response followed by a later change that the passage never describes.
+  error: contrast-misapplied
+  note: The actions fit the rule, but Even so wrongly frames its direct consequence as a surprising contrast.
 - option: D
-  error: simultaneity-for-consequence
-  note: Uses a simultaneous relation but reverses the actions required for obsolete and current entries.
+  error: contrast-for-consequence
+  note: Even so signals a contrast, and this choice also reverses the actions required by the rule.
