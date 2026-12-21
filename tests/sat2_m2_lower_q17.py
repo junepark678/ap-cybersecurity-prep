@@ -165,40 +165,57 @@ def q20():
 
 def q21():
     item = load("sat-2-m2-lower-q21")
-    m, a, n, c = inputs(
+    x_min, lower_slope, lower_intercept = inputs(
         item,
-        "m",
-        "a",
-        "n",
-        "c",
-        task=r"Which value is the smallest integer \(k\) for which the system \(4x-2 < y < 4x+3k-20\) has at least one solution \((x,y)\)?",  # noqa: E501
+        "x_min",
+        "lower_slope",
+        "lower_intercept",
+        task=r"Which value is the smallest integer \(k\) for which there is a real pair \((x,y)\) satisfying \(x \ge 2\), \(y > 3x+8\), and \(y \le k-x\)?",
         bindings=[
             bound(
                 "stem",
-                "Which value is the smallest integer \\(k\\) for which the system \\(<<m>>x-<<a>> < y < <<m>>x+<<n>>k-<<c>>\\) has at least one solution \\((x,y)\\)?",  # noqa: E501
+                r"Which value is the smallest integer \(k\) for which there is a real pair \((x,y)\) satisfying \(x \ge <<x_min>>\), \(y > <<lower_slope>>x+<<lower_intercept>>\), and \(y \le k-x\)?",
             )
         ],
     )
-    threshold = (c - a) / n
+    gap_slope = lower_slope + 1
+    threshold = gap_slope * x_min + lower_intercept
     answer = threshold.numerator // threshold.denominator + 1
+    need(gap_slope > 0, "the strict gap must increase as x increases")
     need(
-        n * answer > c - a and n * (answer - 1) <= c - a,
-        "strict-boundary threshold does not yield the least integer",
+        answer - 1 <= threshold < answer,
+        "strict threshold does not yield the least integer",
     )
-    need((m * 0 - a) < (m * 0 + n * answer - c), "at k answer no y interval exists")
+    need(
+        lower_slope * x_min + lower_intercept
+        < answer - x_min,
+        "the y interval is empty at the least integer",
+    )
     opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == answer])
+    keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
-        "divides-by-wrong-value": Fraction(4),
-        "drops-constant-term": Fraction(5),
+        "ignores-x-lower-bound": lower_intercept + 1,
+        "reverses-x-term": (lower_slope - 1) * x_min + lower_intercept + 1,
         "includes-strict-boundary": threshold,
     }
-    for d in item["distractors"]:
-        need(opts[d["option"]] == wrong[d["error"]], f"q21 distractor {d['error']} not reproduced")
+    for distractor in item["distractors"]:
+        need(
+            opts[distractor["option"]] == wrong[distractor["error"]],
+            f"q21 distractor {distractor['error']} not reproduced",
+        )
+    need(
+        opts == {"A": Fraction(9), "B": Fraction(13), "C": Fraction(16), "D": Fraction(17)},
+        "q21 option values changed unexpectedly",
+    )
     return record(
         "exact",
-        f"{n}k>{c - a}, so least integer k={answer}",
-        ["interval nonemptiness", "strict inequality threshold"],
+        f"k>{gap_slope}x+{lower_intercept}; x≥{x_min} gives "
+        f"k>{threshold}, so least integer k={answer}",
+        [
+            "combine strict and inclusive y-bounds",
+            "use the x-domain endpoint",
+            "retain strictness at the integer threshold",
+        ],
         [Fraction(answer)],
     )
 
