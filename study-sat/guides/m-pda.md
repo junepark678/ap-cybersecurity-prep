@@ -24,9 +24,9 @@ A percent is a part per 100. For a percent change, divide the change by the orig
 
 ### Worked example
 
-A library recorded 120 visits one week and 102 the next. It lost 18 visits.
-Divide by the original count to get 18/120 = 0.15, a 15% decrease.
-Check by keeping 85% of the original visits. Multiplying 120 by 0.85 gives 102.
+A library recorded 150 visits one week and 132 the next. It lost 18 visits.
+Divide by the original count to get 18/150 = 0.12, a 12% decrease.
+Check the result by finding 12% of 150 and subtracting those 18 visits from 150 to recover 132.
 
 For a share rising from 20% to 32%, the difference is 12 percentage points.
 Relative to the original share, the increase is 12/20 = 60%.
