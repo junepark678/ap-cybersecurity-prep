@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: standard-english
+  evidence_kind: local-sentence-structure
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - Engineers tested a pavement mix containing crushed glass from discarded bottles. They varied the glass
+    share while keeping the cement and sand amounts fixed, then measured how much water each sample absorbed.
+    Mixes with a moderate glass share absorbed less water than the control, but the highest-glass mix
+    performed less consistently. The team repeated that mix using glass sorted into narrower size bands.
+    ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The second trial which used more uniform glass pieces, produced more consistent measurements.
+  B: The second trial, which used more uniform glass pieces produced more consistent measurements.
+  C: The second trial; which used more uniform glass pieces; produced more consistent measurements.
+  D: The second trial, which used more uniform glass pieces, produced more consistent measurements.
+key: D
+support:
+  quotes:
+  - Engineers tested a pavement mix containing crushed glass from discarded bottles.
+  convention: modifier-delimiters
+rationale:
+- type: paragraph
+  text: Choice D is correct. The nonessential relative clause is correctly enclosed with commas, and the
+    singular trial takes produced.
+- type: paragraph
+  text: Choice A is incorrect. The clause is nonessential and needs an opening comma after trial.
+- type: paragraph
+  text: Choice B is incorrect. The nonessential clause needs a closing comma before the main verb produced.
+- type: paragraph
+  text: Choice C is incorrect. The semicolon would wrongly divide the subject from its predicate.
+distractors:
+- option: A
+  error: missing-opening-comma
+  note: The clause is nonessential and needs an opening comma after trial.
+- option: B
+  error: subject-verb-disagreement
+  note: The nonessential clause needs a closing comma before the main verb produced.
+- option: C
+  error: semicolon-misuse
+  note: The semicolon would wrongly divide the subject from its predicate.

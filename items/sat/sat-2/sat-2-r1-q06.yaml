@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q06
+slot:
+  number: 6
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-function
+  concept: transit-boarding-layout
+  evidence_kind: problem-response
+  direction: adjust-and-evaluate
+passage:
+  kind: text
+  paragraphs:
+  - A city transit agency piloted a boarding zone that let riders with mobility devices enter before other
+    passengers. At two busy stops, the marked space reduced crowding near bus doors, but some riders queued
+    outside the painted boundary and blocked the curb ramp. Staff moved the queue markers and added a
+    sign directing passengers to leave the ramp clear. The agency then compared boarding times and observed
+    whether the adjusted layout remained accessible.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the final two sentences?
+options:
+  A: They adjust the layout, then assess the change.
+  B: They claim the pilot ended delays at every stop.
+  C: They show the agency dropping priority boarding.
+  D: They propose rebuilding the bus doors.
+key: A
+support:
+  quotes:
+  - moved the queue markers
+  - compared boarding times
+rationale:
+- type: paragraph
+  text: Choice A is correct. The agency adjusts its layout, then assesses the change.
+- type: paragraph
+  text: Choice B is incorrect. The pilot is not said to end delays at every stop.
+- type: paragraph
+  text: Choice C is incorrect. The agency adjusts the policy; it does not drop it.
+- type: paragraph
+  text: Choice D is incorrect. No door reconstruction is proposed.
+distractors:
+- option: B
+  error: overstates-result
+  note: The pilot is not said to end delays at every stop.
+- option: C
+  error: invented-decision
+  note: The agency adjusts the policy; it does not drop it.
+- option: D
+  error: unsupported-project
+  note: No door reconstruction is proposed.

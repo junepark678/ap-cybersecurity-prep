@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q21
+slot:
+  number: 21
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-connection
+  concept: contrast-conjunction
+  evidence_kind: sensor-speed-versus-prior-test
+  direction: mark-contrast
+passage:
+  kind: text
+  paragraphs:
+  - A marine laboratory tests water samples from several coves each month. Its new sensor can detect a
+    trace mineral in minutes ______ earlier tests required a technician to prepare each sample overnight.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ' whereas,'
+  B: ; whereas
+  C: ', whereas'
+  D: ', earlier'
+key: C
+support:
+  quotes:
+  - A marine laboratory tests water samples from several coves each month. Its new sensor can detect a
+    trace mineral in minutes ______ earlier tests required a technician to prepare each sample overnight.
+  convention: whereas-clause
+rationale:
+- type: paragraph
+  text: Choice C is correct. ‘Whereas’ contrasts the sensor's speed with the earlier process, and the
+    comma separates the clauses.
+- type: paragraph
+  text: Choice A is incorrect. The comma belongs before ‘whereas,’ which introduces the contrasting clause.
+- type: paragraph
+  text: Choice B is incorrect. The clause beginning with ‘whereas’ is subordinate and cannot follow a
+    semicolon as an independent sentence.
+- type: paragraph
+  text: Choice D is incorrect. A comma alone cannot join the two independent clauses.
+distractors:
+- option: A
+  error: conjunction-punctuation
+  note: The comma belongs before ‘whereas,’ which introduces the contrasting clause.
+- option: B
+  error: dependent-clause-after-semicolon
+  note: The clause beginning with ‘whereas’ is subordinate and cannot follow a semicolon as an independent
+    sentence.
+- option: D
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.

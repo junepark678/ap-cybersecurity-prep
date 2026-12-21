@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: inference-from-replication
+  concept: materials-process
+  evidence_kind: cross-batch-pattern
+  direction: identify-likely-cause
+passage:
+  kind: text
+  paragraphs:
+  - A ceramicist testing glazes kept a notebook of kiln results. One glaze appeared gray when the kiln
+    cooled quickly, but the same mixture looked blue after a slower cooling cycle. At first she suspected
+    that a trace mineral in the clay was responsible. She then repeated both cooling schedules with several
+    batches from different clay suppliers. The color shift followed the cooling schedule in every batch,
+    while the suppliers' clays varied in mineral content. She now plans to adjust cooling time before
+    changing her recipe.
+stem:
+- type: paragraph
+  text: What is most reasonably inferred about the ceramicist's view of the color shift?
+options:
+  A: She has proved that mineral content can never affect glaze color.
+  B: She plans to stop testing different cooling schedules.
+  C: Cooling time seems more likely than mineral content to explain the shift.
+  D: She believes every supplier's clay contains the same minerals.
+key: C
+support:
+  quotes:
+  - The color shift followed the cooling schedule in every batch
+rationale:
+- type: paragraph
+  text: Choice C is correct. The effect followed cooling time across suppliers with varying mineral content,
+    prompting her to adjust cooling before altering the recipe.
+- type: paragraph
+  text: Choice A is incorrect. The repeated trials favor cooling time here but do not rule out mineral
+    effects in all cases.
+- type: paragraph
+  text: Choice B is incorrect. Her plan to adjust cooling time indicates that she intends to work with
+    that variable.
+- type: paragraph
+  text: Choice D is incorrect. The passage says the suppliers' clays varied in mineral content.
+distractors:
+- option: A
+  error: overgeneralized-conclusion
+  note: The repeated trials favor cooling time here but do not rule out mineral effects in all cases.
+- option: B
+  error: opposite-plan
+  note: Her plan to adjust cooling time indicates that she intends to work with that variable.
+- option: D
+  error: contradicted-variation
+  note: The passage says the suppliers' clays varied in mineral content.

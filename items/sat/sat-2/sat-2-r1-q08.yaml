@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q08
+slot:
+  number: 8
+  module: r1
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-text-synthesis
+  concept: polar-snow-sensor
+  evidence_kind: cross-study-qualification
+  direction: shared-cause-with-method-difference
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - 'A research team monitoring a polar station found that its rooftop sensor recorded less snow than
+      a nearby ground gauge. Text 1 attributes the difference to wind: the roof sits above a drift-prone
+      ledge, and gusts may sweep snow away before measurement. The team recommends relocating the instrument
+      before using its readings to estimate snowfall.'
+  - label: Text 2
+    paragraphs:
+    - Text 2 reports that a similar rooftop sensor at an inland station closely matched ground measurements
+      during calm periods. Its authors note that the match weakened on exposed days, when gusts redirected
+      snow around the roof. They conclude rooftop sensors can be useful if local wind conditions are measured
+      alongside snowfall.
+stem:
+- type: paragraph
+  text: How would the researchers in Text 2 most likely respond to the recommendation in Text 1?
+options:
+  A: They would measure wind before deciding to move the sensor.
+  B: They would trust the sensor because it matched elsewhere.
+  C: They would rule out wind as a source of error.
+  D: They would use the sensor only during storms.
+key: A
+support:
+  quotes:
+  - attributes the difference to wind
+  - match weakened on exposed days
+  - useful if local wind conditions are measured
+rationale:
+- type: paragraph
+  text: Choice A is correct. They would measure local wind before deciding whether relocation is needed.
+- type: paragraph
+  text: Choice B is incorrect. One calm-period match does not establish general accuracy.
+- type: paragraph
+  text: Choice C is incorrect. Text 2 links exposed-day wind with poorer agreement.
+- type: paragraph
+  text: Choice D is incorrect. The text supports measuring wind, not storm-only use.
+distractors:
+- option: B
+  error: overgeneralizes-comparison
+  note: One calm-period match does not establish general accuracy.
+- option: C
+  error: denies-mechanism
+  note: Text 2 links exposed-day wind with poorer agreement.
+- option: D
+  error: unsupported-condition
+  note: The text supports measuring wind, not storm-only use.

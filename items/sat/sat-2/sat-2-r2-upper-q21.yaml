@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: conjunction-choice
+  concept: concessive-clause
+  evidence_kind: positive-result-and-evidence-limit
+  direction: signal-contrast
+passage:
+  kind: text
+  paragraphs:
+  - A cooperative of potters is testing a glaze made from crushed local stone. The first batch cooled
+    unevenly, so the makers changed the kiln's vent timing and recorded the temperature at several points.
+    The second batch showed a smoother finish across the test tiles. The cooperative hopes to repeat the
+    trial before offering the glaze to members, ______ the results still come from only two firings.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: because
+  B: therefore
+  C: and
+  D: although
+key: D
+support:
+  quotes:
+  - showed a smoother finish
+  - only two firings
+  convention: concessive-subordinator
+rationale:
+- type: paragraph
+  text: Choice D is correct. Although introduces the contrast between the encouraging finish and the limitation
+    that only two firings have been observed.
+- type: paragraph
+  text: Choice A is incorrect. The small number of firings limits confidence; it does not cause the cooperative
+    to repeat the trial.
+- type: paragraph
+  text: Choice B is incorrect. The clause states a limitation that contrasts with the promising finish,
+    rather than a consequence of it.
+- type: paragraph
+  text: Choice C is incorrect. A plain addition fails to express the concession between the promising
+    result and the limited evidence.
+distractors:
+- option: A
+  error: cause-for-concession
+  note: The small number of firings limits confidence; it does not cause the cooperative to repeat the
+    trial.
+- option: B
+  error: result-for-concession
+  note: The clause states a limitation that contrasts with the promising finish, rather than a consequence
+    of it.
+- option: C
+  error: coordination-erases-contrast
+  note: A plain addition fails to express the concession between the promising result and the limited
+    evidence.

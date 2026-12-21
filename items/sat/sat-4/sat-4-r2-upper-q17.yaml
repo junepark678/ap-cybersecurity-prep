@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: conjunctive-adverb
+  evidence_kind: independent-clauses
+  direction: conclusion-after-evidence
+passage:
+  kind: text
+  paragraphs:
+  - A coastal council's archive includes handwritten tide logs from several villages. The logs often record
+    unusual high-water marks, but their authors used different local reference points, so an entry of
+    3 meters in one village may not be directly comparable with the same figure elsewhere. A recent catalog
+    preserves each village's original labels and adds a shared datum where survey notes make conversion
+    possible.______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The catalog therefore keeps the local measurements, identifying which entries can be compared.
+  B: The catalog therefore keeps the local measurements while identifying which entries can be compared.
+  C: The catalog, therefore keeps the local measurements while identifying which entries can be compared.
+  D: The catalog; therefore, keeps the local measurements while identifying which entries can be compared.
+key: B
+support:
+  quotes:
+  - A coastal council's archive includes handwritten tide logs from several villages
+  convention: independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice B is correct. A period separates two complete sentences; therefore properly introduces
+    the conclusion in the second.
+- type: paragraph
+  text: Choice A is incorrect. The comma joins the complete preceding sentence to another independent
+    clause without a conjunction.
+- type: paragraph
+  text: Choice C is incorrect. The inserted conjunctive adverb therefore needs a comma after it as well
+    as before it.
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot separate the subject The catalog from its verb keeps.
+distractors:
+- option: A
+  error: comma-splice
+  note: The comma joins the complete preceding sentence to another independent clause without a conjunction.
+- option: C
+  error: missing-pair-comma
+  note: The inserted conjunctive adverb therefore needs a comma after it as well as before it.
+- option: D
+  error: semicolon-in-clause
+  note: A semicolon cannot separate the subject The catalog from its verb keeps.
