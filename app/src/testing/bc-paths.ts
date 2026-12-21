@@ -41,6 +41,8 @@ export function verticalWindow(id: string, step: Graph): [number, number] {
   if (id === 'bc-3-mcq-b-q09.1' || id === 'bc-3-mcq-b-q10.1' || step.reads.includes('vertical window')) {
     throw new Error(`Missing or invalid vertical window for ${id}`);
   }
+  if (id === 'bc-4-frq-a-q01.a.1') return [0, 4];
+  if (id.startsWith('bc-4-mcq-b-q02.')) return [-0.15, 0.15];
   return [-10, 10];
 }
 
@@ -63,6 +65,11 @@ export function tolerance(op: Step['op'], target: number) {
   }
 }
 
+// B10 and B12 explicitly carry a ten-place constant into the second input.
+const angle = 0.22;
+const dr = 9.3162433111;
+const r = 3 * Math.exp(2 * angle);
+
 // Constants are computed from closed forms or independent high precision quadrature/root solving.
 export const expected: Record<string, number> = {
   'bc-2-mcq-b-q01.1': 2.957885715089195, 'bc-2-mcq-b-q03.1': Math.cos(1), 'bc-2-mcq-b-q03.2': Math.acos(2 / Math.PI),
@@ -83,4 +90,51 @@ export const expected: Record<string, number> = {
   'bc-3-mcq-b-q09.1': 27.57276138258758, 'bc-3-mcq-b-q10.1': 0.8647532499,
   'bc-3-mcq-b-q10.2': -0.420708118193714, 'bc-3-mcq-b-q11.1': 1.4592,
   'bc-3-mcq-b-q12.1': 0.5, 'bc-3-mcq-b-q12.2': 1 / Math.LN2 - 1,
+  'bc-4-frq-a-q01.a.1': 1.2026640546945782, 'bc-4-frq-a-q01.a.2': 1.894841268474686,
+  'bc-4-frq-a-q01.b.1': 14.372013901612638, 'bc-4-frq-a-q01.c.1': 0.7998002057992584,
+  'bc-4-frq-a-q02.b.1': 10.497143944165908, 'bc-4-frq-a-q02.c.1': 0.7107946877744653, 'bc-4-frq-a-q02.d.1': 0.9094367536391651 * 2.5,
+  'bc-4-mcq-b-q02.1': 0.4784643545215925, 'bc-4-mcq-b-q02.2': 0.4784643545215925,
+  'bc-4-mcq-b-q03.1': 5.3072345268521195, 'bc-4-mcq-b-q04.1': Math.sqrt(Math.PI / 2), 'bc-4-mcq-b-q04.2': 0.8991848528874594,
+  'bc-4-mcq-b-q05.1': 11.182493960703473, 'bc-4-mcq-b-q05.2': 11.544159384734947,
+  'bc-4-mcq-b-q07.1': 65.21757421489272, 'bc-4-mcq-b-q08.1': 2.483804010265885, 'bc-4-mcq-b-q09.1': 399.5833333333333,
+  'bc-4-mcq-b-q10.1': 9.316243311068016, 'bc-4-mcq-b-q10.2': (dr * Math.sin(angle) + r * Math.cos(angle)) / (dr * Math.cos(angle) - r * Math.sin(angle)),
+  'bc-4-mcq-b-q12.1': 10.741587115077477, 'bc-4-mcq-b-q12.2': 10.7415871151 * 3 / 56,
+  'bc-4-mcq-b-q13.1': 3.356693980033321, 'bc-4-mcq-b-q13.2': 1.1942858431775514,
 };
+
+type Feature = { x: number; y?: number };
+type Search = {
+  range: [string, string];
+  kind: 'intersection' | 'minimum' | 'maximum' | 'root';
+  features: Feature[];
+};
+
+// The plot operation asks for a crossing in BC-2 and two troughs in BC-4.
+export function graphSearches(id: string, step: Graph): Search[] {
+  const target = { x: expected[id]! };
+  const left = { x: -0.4353654417881856, y: -0.06308097705751019 };
+  const right = { ...target, y: -0.0996128402855512 };
+  if (step.op === 'plot') {
+    if (id === 'bc-4-mcq-b-q02.1') return [{ range: ['-3', '3'], kind: 'minimum', features: [left, right] }];
+    if (id === 'bc-2-mcq-b-q10.1') return [{ range: ['-1', '2'], kind: 'root', features: [target] }];
+    throw new Error('Missing plot reference for ' + id);
+  }
+  const range = step.interval;
+  if (id === 'bc-4-mcq-b-q02.2') {
+    const heights = [...step.reads.matchAll(/approximately ([−-]?\d+\.\d+)/g)]
+      .map(match => Number(match[1]!.replace('−', '-')));
+    if (heights.length !== 2 || [right, left].some((point, i) => Number(point.y.toFixed(6)) !== heights[i])) {
+      throw new Error('Invalid heights in ' + id);
+    }
+    return [
+      { range, kind: 'minimum', features: [right] },
+      { range: [String(-Number(range[1])), String(-Number(range[0]))], kind: 'minimum', features: [left] },
+    ];
+  }
+  if (id === 'bc-4-frq-a-q01.a.1') {
+    return [{ range, kind: 'intersection', features: [{ ...target, y: 2.702664054694578 }] }];
+  }
+  const kind = step.op === 'intersect' ? 'intersection' : step.op === 'root' ? 'root'
+    : id === 'bc-3-mcq-b-q09.1' ? 'maximum' : 'minimum';
+  return [{ range, kind, features: [target] }];
+}
