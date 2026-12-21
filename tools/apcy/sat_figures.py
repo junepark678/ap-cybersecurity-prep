@@ -47,6 +47,12 @@ FILLS = ("#555555", "#bdbdbd")
 SVG_NS = "http://www.w3.org/2000/svg"
 MARGIN = {"left": 62, "right": 24, "top": 40, "bottom": 62}
 CATEGORY_WIDTH = 56
+# A graph of two series carries a legend: a row of its own under the title, so that the title, the
+# legend and the vertical axis title never share a line, and a frame wide enough for both.
+LEGEND_ROW = 22
+TITLE_CHARACTER_WIDTH = 7.4  # bold 12 px sans-serif, rounded up
+LEGEND_CHARACTER_WIDTH = 7
+LEGEND_ENTRY_PAD = 34  # the swatch, its gap and the space before the next entry
 BAR_FRACTION = 0.62
 SVG_BYTE_CAP = svg_safe.MAX_BYTES
 MINUS = "−"
@@ -171,7 +177,9 @@ class _Frame:
     def __init__(self, spec: dict[str, Any]) -> None:
         self.scale = float(spec.get("scale", 32))
         self.ymin, self.ymax = float(_number(spec["y"]["min"])), float(_number(spec["y"]["max"]))
-        self.left, self.top = MARGIN["left"], MARGIN["top"]
+        self.legend = len(spec.get("series", [])) > 1
+        self.left = MARGIN["left"]
+        self.top = MARGIN["top"] + (LEGEND_ROW if self.legend else 0)
         if spec["kind"] == "scatterplot":
             self.xmin, self.xmax = (
                 float(_number(spec["x"]["min"])),
@@ -186,7 +194,16 @@ class _Frame:
             self.xmin = self.xmax = 0.0
         self.height = (self.ymax - self.ymin) * self.scale
         self.total_width = self.left + self.width + MARGIN["right"]
+        if self.legend:
+            title = TITLE_CHARACTER_WIDTH * len(spec["title"])
+            wide = max(title, self.legend_width(spec))
+            self.total_width = max(self.total_width, math.ceil(self.left + wide + 8))
         self.total_height = self.top + self.height + MARGIN["bottom"]
+
+    def legend_width(self, spec: dict[str, Any]) -> float:
+        return sum(
+            LEGEND_CHARACTER_WIDTH * len(s["label"]) + LEGEND_ENTRY_PAD for s in spec["series"]
+        )
 
     def py(self, y: float) -> float:
         return self.top + (self.ymax - y) * self.scale
@@ -332,23 +349,23 @@ def _axis_titles(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
         f'text-anchor="middle" fill="{INK}">{_escape(spec["x_label"])}</text>'
     )
     add(
-        f'<text class="y-title" x="{_text(frame.left)}" y="34" text-anchor="start" '
-        f'fill="{INK}" font-style="italic">{_escape(spec["y_label"])}</text>'
+        f'<text class="y-title" x="{_text(frame.left)}" y="{_text(frame.top - 6)}" '
+        f'text-anchor="start" fill="{INK}" font-style="italic">{_escape(spec["y_label"])}</text>'
     )
 
 
 def _legend(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
-    x = frame.left + frame.width - 120 * len(spec["series"])
+    left = float(frame.left)
     for index, series in enumerate(spec["series"]):
-        left = x + 120 * index
         add(
-            f'<rect class="swatch" x="{_text(left)}" y="10" width="12" height="12" '
+            f'<rect class="swatch" x="{_text(left)}" y="30" width="12" height="12" '
             f'fill="{FILLS[index]}" stroke="{INK}" stroke-width="1"/>'
         )
         add(
-            f'<text class="legend" x="{_text(left + 18)}" y="21" '
+            f'<text class="legend" x="{_text(left + 18)}" y="40" '
             f'fill="{INK}">{_escape(series["label"])}</text>'
         )
+        left += LEGEND_CHARACTER_WIDTH * len(series["label"]) + LEGEND_ENTRY_PAD
 
 
 def _bars(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:

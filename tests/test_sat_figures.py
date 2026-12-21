@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import copy
 import math
+import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
@@ -51,6 +53,72 @@ def line() -> dict[str, Any]:
         "y": {"min": 0, "max": 40, "step": 10},
         "scale": 24,
     }
+
+
+def two_series(kind: str, narrow: bool = False) -> dict[str, Any]:
+    """Two series. The wide fixture has six categories and a long title, each wide enough for the
+    legend; the narrow one has three categories and a short title, so only the legend can widen
+    the frame."""
+    spec = bar()
+    spec.update(
+        kind=kind,
+        title="Fish counts" if narrow else "Average fish species counted per reef in a long survey",
+        categories=["Small", "Medium", "Large"] if narrow else [1, 2, 3, 4, 5, 6],
+        series=[
+            {"id": "first", "label": "Protected area", "values": [8, 14, 22, 20, 18, 16]},
+            {"id": "second", "label": "Open waters", "values": [6, 8, 10, 12, 12, 8]},
+        ],
+        y={"min": 0, "max": 24, "step": 2},
+    )
+    if narrow:
+        for series in spec["series"]:
+            series["values"] = series["values"][:3]
+    return spec
+
+
+def boxes(svg: str) -> dict[str, list[tuple[float, float, float, float]]]:
+    """The (left, top, right, bottom) of the title, legend texts, swatches and vertical axis title,
+    with text widths taken at 7.4 pixels a character (the bold title) or 7 (the rest)."""
+    root = ET.fromstring(svg)
+    ns = "{http://www.w3.org/2000/svg}"
+    out: dict[str, list[tuple[float, float, float, float]]] = {}
+    for node in root.iter():
+        name = node.tag.removeprefix(ns)
+        kind = node.get("class")
+        if name == "text" and kind in ("title", "legend", "y-title"):
+            x, y = float(node.get("x", 0)), float(node.get("y", 0))
+            width = (7.4 if kind == "title" else 7) * len(node.text or "")
+            out.setdefault(kind, []).append((x, y - 12, x + width, y + 3))
+        if name == "rect" and kind == "swatch":
+            x, y = float(node.get("x", 0)), float(node.get("y", 0))
+            out.setdefault("swatch", []).append((x, y, x + 12, y + 12))
+    return out
+
+
+@pytest.mark.parametrize("narrow", [False, True])
+@pytest.mark.parametrize("kind", ["bar-graph", "line-graph"])
+def test_a_two_series_graph_keeps_its_title_legend_and_axis_title_apart(
+    kind: str, narrow: bool
+) -> None:
+    spec = two_series(kind, narrow)
+    svg = sat_figures.render(spec)
+    assert sat_figures.check_svg(spec, svg) == []
+    width = float(re.search(r'viewBox="0 0 ([\d.]+) ', svg).group(1))  # type: ignore[union-attr]
+    found = boxes(svg)
+    assert len(found["swatch"]) == 2 and len(found["legend"]) == 2
+    every = [b for group in found.values() for b in group]
+    assert all(0 <= left and right <= width for left, _, right, _ in every)
+    ordered = sorted(found["swatch"] + found["legend"] + found["title"] + found["y-title"])
+    for first in ordered:
+        for second in ordered:
+            if first is second:
+                continue
+            apart = first[2] <= second[0] or second[2] <= first[0]
+            apart = apart or first[3] <= second[1] or second[3] <= first[1]
+            assert apart, (first, second)
+
+
+@pytest.mark.parametrize("path", [BAR, FUNCTION])
 
 
 @pytest.mark.parametrize("path", [BAR, FUNCTION, POLYGON, TRIANGLE])

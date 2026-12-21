@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q06
+slot:
+  number: 6
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Tomas
+fingerprint:
+  task_shape: identify-purpose-of-text
+  concept: feelings-about-new-home
+  evidence_kind: narrative-arc
+  direction: change-over-time
+passage:
+  kind: text
+  paragraphs:
+  - When Tomas first moved to the mountain village, the cold wind rattled his window all night and the smell of woodsmoke followed him into every room. He wrote to his cousin each week to ask when he could come home. By the next spring, though, he had learned to read the clouds over the far ridge, and on the evening the first spring rain arrived he stood on the porch long after supper, watching the sky and hoping it would last.
+stem:
+- type: paragraph
+  text: Which choice best states the main purpose of the text?
+options:
+  A: To trace how a character's feelings about a new home change over time.
+  B: To describe the hardships that mountain weather causes newcomers.
+  C: To explain how mountain residents learn to predict the rain.
+  D: To show how a character's friendship with his cousin fades.
+key: A
+support:
+  quotes:
+  - By the next spring, though, he had learned to read the clouds over the far ridge
+rationale:
+- type: paragraph
+  text: Choice A is correct. The first sentences show Tomas unhappy in the mountain village and asking to go home, and the last sentence shows him on the porch hoping the rain will last. The text moves from his discomfort to his attachment, which is a change in his feelings about his new home.
+- type: paragraph
+  text: 'Choice B overstates one part of the text: the wind and smoke appear only at the beginning, and the text then turns away from them. Choice C treats a single detail, reading the clouds, as the purpose, though the text never explains how residents predict rain. Choice D goes beyond the text, which mentions the cousin only as the person Tomas writes to and never says the friendship fades.'
+distractors:
+- option: B
+  error: one-part-as-whole
+  note: Treats the wind and smoke of the opening sentence as the purpose, though the text moves on to Tomas's growing attachment.
+- option: C
+  error: detail-as-purpose
+  note: Takes the detail of reading the clouds as the whole point, though the text never explains how anyone predicts rain.
+- option: D
+  error: unsupported-claim
+  note: Says the friendship with the cousin fades, which the text never states; the cousin is only the person Tomas writes to.

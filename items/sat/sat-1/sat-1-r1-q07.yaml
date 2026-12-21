@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Lessing Quay
+fingerprint:
+  task_shape: function-of-sentence
+  concept: weights-dispute-and-rule
+  evidence_kind: problem-then-solution
+  direction: show-dispute
+passage:
+  kind: text
+  paragraphs:
+  - For most of the nineteenth century, merchants in the grain port of Lessing Quay weighed their goods on whatever scales they owned, and a sack that counted as a full measure at one warehouse could come up short at the next. Buyers complained, and sellers blamed one another. In 1871, the town council required every scale to be checked and stamped each year by an official inspector. Within a decade, complaints to the council about unfair weights had nearly disappeared.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the second sentence in the text as a whole?
+options:
+  A: It introduces a remedy that the council later decides against.
+  B: It describes the dispute that the council's new rule was meant to settle.
+  C: It offers evidence that merchants had already agreed on one standard.
+  D: It contrasts conditions in Lessing Quay with those in a rival port.
+key: B
+support:
+  quotes:
+  - Buyers complained, and sellers blamed one another.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The first sentence describes scales that gave different weights, the second reports the resulting quarrel between buyers and sellers, and the third reports the council's rule requiring every scale to be checked and stamped. The second sentence therefore describes the dispute that the rule was meant to settle.
+- type: paragraph
+  text: Choice A is wrong because the council adopts its remedy in the third sentence and the fourth says complaints nearly disappeared, so the remedy was not rejected. Choice C contradicts the text, since buyers and sellers were quarreling and had not agreed on a standard. Choice D is wrong because no other port is mentioned anywhere in the text.
+distractors:
+- option: A
+  error: misdescribed-sequence
+  note: Says the council turns the remedy down, but the third sentence has the council adopt it and the fourth reports that it worked.
+- option: C
+  error: reverses-meaning
+  note: Claims merchants shared one standard, but the first two sentences describe unequal weights and a quarrel over them.
+- option: D
+  error: unmentioned-comparison
+  note: Invents a comparison with a rival port, which does not appear anywhere in the text.

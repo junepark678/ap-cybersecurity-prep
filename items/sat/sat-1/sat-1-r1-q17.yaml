@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q17
+slot:
+  number: 17
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Orsa Basin
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: comma-before-conjunction
+  evidence_kind: compound-sentence
+  direction: join-clauses
+passage:
+  kind: text
+  paragraphs:
+  - Astronomers have long valued the Orsa Basin, a high desert plateau where several weather stations have never recorded a drop of ______ the dry air and clear skies make it one of the best sites in the region for building telescopes.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: rain, which
+  B: rain,
+  C: 'rain: and'
+  D: rain, and
+key: D
+support:
+  convention: comma-before-coordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice D is correct. With the word rain restored, the words up to rain and the words after the blank are each a complete clause, and and is a coordinating conjunction. A comma followed by and joins two such clauses correctly.
+- type: paragraph
+  text: Choice A puts the relative pronoun which after the first clause, but which would need a role in the clause it begins, and the words that follow already supply a subject (the dry air and clear skies) and an object (it), so which has no role and the two clauses are fused. Choice B joins the two clauses with only a comma, a comma splice. Choice C follows the first clause with a colon and and, and a colon must introduce an explanation or a list, not a conjunction.
+distractors:
+- option: A
+  error: relative-pronoun-without-role
+  note: Which would need a grammatical role in the clause it begins, but the words that follow are already a complete clause with its own subject and object, so which has no role.
+- option: B
+  error: comma-splice
+  note: Two complete clauses joined by a comma alone, with no conjunction to join them.
+- option: C
+  error: colon-with-conjunction
+  note: A colon introduces an explanation or a list, not a coordinating conjunction.

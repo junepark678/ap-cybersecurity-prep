@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q10
+slot:
+  number: 10
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: identify-main-idea
+  concept: inherited-template-and-learning
+  evidence_kind: revised-hypothesis
+  direction: combined-influences
+passage:
+  kind: text
+  paragraphs:
+  - Field biologists once assumed that the songs of a certain warbler were fixed at birth, since young birds raised in silence still produced a rough version of the adult song. A later set of recordings, made in several valleys, complicated that view. Birds that grew up near neighbors with distinctive local phrases added those phrases to their own songs, while isolated birds never did.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: Warblers appear to be born with the outline of their song, and hearing other singers supplies the local detail.
+  B: Warblers learn their songs entirely from other singers, and the rough version in silent birds is only practice.
+  C: The warbler's song is fixed at birth, and hearing neighbors has no effect on what the birds sing.
+  D: Isolated warblers sing less accurately than their neighbors, so inherited song templates are unreliable.
+key: A
+support:
+  quotes:
+  - still produced a rough version of the adult song
+  - added those phrases to their own songs, while isolated birds never did
+rationale:
+- type: paragraph
+  text: Choice A is correct. The first observation, that birds raised in silence still produced a rough version of the adult song, points to something inborn. The second, that birds near neighbors added local phrases while isolated birds never did, shows that hearing other singers matters too. Only A accounts for both observations.
+- type: paragraph
+  text: 'Choice B accounts for the second observation but contradicts the first: birds raised in silence heard no singers, yet they still produced a rough version of the song. Choice C is the earlier assumption, which the later recordings contradict, since local phrases appeared only in birds that heard neighbors. Choice D compares the accuracy of isolated and neighboring birds, which the text never measures.'
+distractors:
+- option: B
+  error: ignores-silent-birds
+  note: Accounts for the effect of neighbors but cannot explain the rough adult song that birds raised in silence still produced.
+- option: C
+  error: ignores-neighbor-phrases
+  note: Restates the earlier assumption, which the later recordings contradict by showing that local phrases appear only in birds that heard neighbors.
+- option: D
+  error: unsupported-comparison
+  note: Compares how accurately isolated and neighboring birds sing, which the text never measures, and draws a conclusion the passage does not state.

@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Maren
+fingerprint:
+  task_shape: choose-pronoun
+  concept: possessive-relative-pronoun
+  evidence_kind: whose-versus-contractions
+  direction: match-function
+passage:
+  kind: text
+  paragraphs:
+  - Maren, a beekeeper ______ hives line the north fence of the orchard, has kept bees for thirty years. She says she can tell a healthy colony from a failing one by the pitch of its hum alone, even before she lifts the lid.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: who's
+  B: whom
+  C: that's
+  D: whose
+key: D
+support:
+  convention: possessive-relative-pronoun
+rationale:
+- type: paragraph
+  text: Choice D is correct. The pronoun must show that the hives belong to the beekeeper and introduce the clause that describes her, and whose does both as a possessive relative pronoun.
+- type: paragraph
+  text: Choice A is the contraction of who is, which would leave the clause with two verbs and no possessor of the hives. Choice B is the objective form, which cannot show possession before the noun hives. Choice C is the contraction of that is, which supplies a verb where the noun hives needs a possessive before it, so that's hives is not a grammatical noun phrase.
+distractors:
+- option: A
+  error: contraction-of-who-is
+  note: Who's means who is, so it supplies a verb where the sentence needs a possessive before the noun hives.
+- option: B
+  error: objective-case
+  note: Whom is the objective form and cannot show that the hives belong to the beekeeper.
+- option: C
+  error: contraction-of-that-is
+  note: That's means that is, which supplies a verb where the noun hives needs a possessive before it.
