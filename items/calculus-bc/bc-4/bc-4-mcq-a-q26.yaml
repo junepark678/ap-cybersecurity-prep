@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q26
+slot:
+  number: 26
+  module: mcq-a
+  unit: 6
+  strand: u6-parts
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: formula, concept: parts-definite-log}
+stem:
+- type: paragraph
+  text: Evaluate \(\int_{1}^{e}\ln x\,dx\)
+options:
+  A: \(1\)
+  B: \(3\)
+  C: \(5\)
+  D: \(7\)
+key: A
+solution:
+- type: paragraph
+  text: Integration by parts with \(u=\ln x\) and \(dv=dx\) gives the antiderivative \(x\ln x-x\). Evaluating from \(<<lower>>\) to \(e\) gives \((e-e)-(0-1)=1\).
+methods:
+- name: integration-by-parts
+  summary: Set the logarithm as the differentiated factor and evaluate the resulting antiderivative at the endpoints.
+- name: verify-antiderivative
+  summary: Differentiate \(x\ln x-x\) to recover \(\ln x\), then evaluate at the bounds.
+distractors:
+- option: B
+  error: omit-negative-lower-endpoint
+  note: Uses the upper endpoint contribution and adds one instead of subtracting the lower endpoint value of negative one.
+- option: C
+  error: use-upper-log-value-only
+  note: Treats the upper endpoint logarithm value as the integral result and adds the interval contribution incorrectly.
+- option: D
+  error: multiply-endpoint-contributions
+  note: Multiplies endpoint-related values instead of subtracting the lower antiderivative value.
+skeleton: Integrate a natural logarithm by parts and evaluate its elementary antiderivative at the stated bounds.
+params: {lower: 1}
+bindings:
+- {in: stem, at: '0', text: 'Evaluate \(\int_{<<lower>>}^{e}\ln x\,dx\)'}
+task: 'Evaluate \(\int_{1}^{e}\ln x\,dx\)'

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q25
+slot:
+  number: 25
+  module: mcq-a
+  unit: 9
+  strand: u9-parametric-second
+  skill_group: 1.E-1.F
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: table, concept: parametric-concavity-from-table}
+stem:
+- type: paragraph
+  text: What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=1\) for the parametric curve shown in the table?
+- type: table
+  columns: ['\(t\)', '\(1\)']
+  rows:
+  - ['\(x''(t)\)', '\(2\)']
+  - ['\(y''(t)\)', '\(3\)']
+  - ['\(x''''(t)\)', '\(1\)']
+  - ['\(y''''(t)\)', '\(5\)']
+  alt: "Table of values. t = 1; x'(t) = 2; y'(t) = 3; x''(t) = 1; y''(t) = 5."
+options:
+  A: \(-0.875\)
+  B: \(0.375\)
+  C: \(0.625\)
+  D: \(0.875\)
+key: D
+solution:
+- type: paragraph
+  text: For a parametric curve, \(\frac{d^2y}{dx^2}=\frac{x'(t)y''(t)-y'(t)x''(t)}{(x'(t))^3}\). Substituting the table values gives \(\frac{2\cdot5-3\cdot1}{2^3}=\frac{7}{8}\).
+methods:
+- name: parametric-second-derivative
+  summary: Use the quotient rule expression for the second derivative of a parametric curve and substitute the table values.
+- name: differentiate-dy-dx
+  summary: Differentiate \(y'(t)/x'(t)\) with respect to t and divide by \(x'(t)\).
+distractors:
+- option: A
+  error: reverse-determinant-order
+  note: Reverses the numerator terms in the parametric second derivative formula.
+- option: B
+  error: omit-subtraction-term
+  note: Subtracts the second product from the first but uses an incorrect product value.
+- option: C
+  error: omit-second-derivative-factor
+  note: Uses the first derivative values as though they were both second derivative factors.
+skeleton: Compute parametric concavity from a table by forming the determinant in the numerator and cubing the horizontal velocity.
+params: {t_value: 1, x_prime: 2, y_prime: 3, x_doubleprime: 1, y_doubleprime: 5}
+bindings:
+- {in: stem, at: '0', text: 'What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=<<t_value>>\) for the parametric curve shown in the table?'}
+- {in: stem, at: 1.columns.0, text: '\(t\)'}
+- {in: stem, at: 1.columns.1, text: '\(<<t_value>>\)'}
+- {in: stem, at: 1.rows.0.0, text: '\(x''(t)\)'}
+- {in: stem, at: 1.rows.0.1, text: '\(<<x_prime>>\)'}
+- {in: stem, at: 1.rows.1.0, text: '\(y''(t)\)'}
+- {in: stem, at: 1.rows.1.1, text: '\(<<y_prime>>\)'}
+- {in: stem, at: 1.rows.2.0, text: '\(x''''(t)\)'}
+- {in: stem, at: 1.rows.2.1, text: '\(<<x_doubleprime>>\)'}
+- {in: stem, at: 1.rows.3.0, text: '\(y''''(t)\)'}
+- {in: stem, at: 1.rows.3.1, text: '\(<<y_doubleprime>>\)'}
+task: 'What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=1\) for the parametric curve shown in the table?'
