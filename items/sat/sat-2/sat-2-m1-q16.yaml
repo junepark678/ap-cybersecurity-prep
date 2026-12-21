@@ -49,8 +49,8 @@ distractors:
   error: uses-one-unit-rate
   note: Starts from f(2) and adds the rate of change once, despite the input increasing by 11.
 - option: B
-  error: uses-input-gap-as-output-change
-  note: Starts from f(8) and adds the rate of change once, despite the input increasing by 5.
+  error: applies-rate-once-at-second-point
+  note: Adds the rate of change once to f(8), despite the input increasing by 5.
 - option: C
   error: uses-target-as-input-change
   note: Adds the rate of change times the gap from input 2 to input 13 onto f(8), mixing the two reference
