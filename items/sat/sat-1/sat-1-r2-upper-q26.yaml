@@ -56,13 +56,16 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D reports the 412 total loans during 1890–1910 and both non-overlapping business categories (180 shop or dairy loans and 88 sewing-business loans); all loans in that period were to women. A switches from loans to women borrowers, B narrows the period without evidence, and C makes a claim about money despite having only loan counts.
+  text: >-
+    Choice D is correct. D reports the 1890–1910 total of 412 loans and the 180 shop or dairy loans and 88 sewing-business loans, correctly identifying the categories as non-overlapping. Choice A, Choice B, and Choice C report those same full-period counts but each adds an unsupported claim: Choice A about a majority of women borrowers, Choice B about the shorter 1890–1905 period, and Choice C about the majority of dollars lent.
 - type: paragraph
-  text: Choice A wrongly infers a majority of borrowers; Choice B applies the counts to a shorter period; and Choice C makes an unsupported claim about money lent. Choice D alone reports the requested total and each of the two non-overlapping category counts for the same full period. Since all 412 loans in that period were to women, its wording does not leave the recipients ambiguous.
+  text: >-
+    Each choice gives the same 1890–1910 total (412) and category counts (180 shop or dairy loans and 88 sewing-business loans); D alone adds no unsupported inference and explicitly identifies the categories as non-overlapping. A wrongly infers a majority of women borrowers from loan counts, B wrongly applies the counts to 1890–1905, and C infers a majority of dollars without loan amounts. The note that all loans were to women does not establish a majority of women borrowers.
 distractors:
 - option: A
   error: denominator-switched
-  note: The combined business count is a majority of loans, but the notes give no total number of women borrowers.
+  note: >-
+    The counts cover 1890–1910, but a majority of loans for business does not establish that most women borrowers used loans for business; the notes give no total number of women borrowers.
 - option: B
   error: period-overreach
   note: The stated counts cover 1890–1910 and do not establish the proportion in 1890–1905.

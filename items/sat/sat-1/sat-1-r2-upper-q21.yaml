@@ -49,14 +49,14 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The sentence compares the arguments in the early essays with the arguments in the later ones, so the pronoun must stand for that parallel set of plural arguments, and those does.
 - type: paragraph
-  text: Choice A is singular and cannot stand for plural arguments. Choice B is grammatical as an object pronoun and could refer to the early arguments, but that would compare the early arguments with themselves rather than with the later arguments. Choice C is a relative pronoun and cannot complete the comparison. The sentence compares the arguments in the early essays with the arguments in the later essays; those correctly supplies the plural pronoun for the second set in that logical comparison.
+  text: Choice A is singular and cannot stand for plural arguments. In the full phrase ‘them in her later ones,’ Choice B's object pronoun them can refer back to the early arguments, but it does not supply the parallel second set meant by ‘in her later ones’; it would leave the comparison without a distinct later set of arguments. Choice C is a relative pronoun and cannot complete the comparison. The sentence compares the arguments in the early essays with the arguments in the later essays; those correctly supplies the plural pronoun for the second set in that logical comparison.
 distractors:
 - option: A
   error: singular-for-plural
   note: Is singular, but the thing being compared is the plural arguments.
 - option: B
   error: wrong-referent
-  note: Grammatically possible, but it points back to the early arguments and yields the illogical comparison of those arguments with themselves instead of the later arguments.
+  note: In ‘them in her later ones,’ them can point back to the early arguments, but that does not provide the parallel second set of arguments in the later essays; object case after than alone does not complete the intended comparison.
 - option: C
   error: relative-pronoun
   note: Is a relative pronoun that introduces a clause, so the comparison has no noun phrase to stand against the arguments.

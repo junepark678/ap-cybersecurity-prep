@@ -62,7 +62,7 @@ distractors:
   note: Gives both dates and the garden area, but changes the measured denominator from rain falling on the whole roof to rain falling on the garden.
 - option: B
   error: storm-year-omitted
-  note: Gives both dates and the garden area, but assigns the 2022 storm measurement to 2019, the planting year.
+  note: Repeats 2019 as the storm year and omits the 2022 measurement date, although 2019 is the planting year.
 - option: C
   error: planting-year-omitted
   note: Gives the planting year, garden area, and storm year, but extends a one-storm result to every large storm.
