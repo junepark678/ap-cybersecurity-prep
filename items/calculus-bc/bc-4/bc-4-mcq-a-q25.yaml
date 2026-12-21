@@ -22,7 +22,7 @@ slot:
   fingerprint: {task_shape: compute, given: table, concept: parametric-concavity-from-table}
 stem:
 - type: paragraph
-  text: What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=1\) for the parametric curve shown in the table?
+  text: What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=<<t_value>>\) for a parametric curve whose derivatives are given in the table?
 - type: table
   columns: ['\(t\)', '\(1\)']
   rows:
@@ -50,15 +50,15 @@ distractors:
   error: reverse-determinant-order
   note: Reverses the numerator terms in the parametric second derivative formula.
 - option: B
-  error: omit-subtraction-term
-  note: Subtracts the second product from the first but uses an incorrect product value.
+  error: use-second-product-only
+  note: Uses only the second product in the numerator, giving \(-y'x''/(x')^3=-3/8\), then reports its magnitude as (3/8).
 - option: C
-  error: omit-second-derivative-factor
-  note: Uses the first derivative values as though they were both second derivative factors.
+  error: use-y-double-prime-as-numerator
+  note: Uses \(y''/(x')^3=5/8\) as the numerator, omitting the determinant calculation.
 skeleton: Compute parametric concavity from a table by forming the determinant in the numerator and cubing the horizontal velocity.
 params: {t_value: 1, x_prime: 2, y_prime: 3, x_doubleprime: 1, y_doubleprime: 5}
 bindings:
-- {in: stem, at: '0', text: 'What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=<<t_value>>\) for the parametric curve shown in the table?'}
+- {in: stem, at: '0', text: 'What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=<<t_value>>\) for a parametric curve whose derivatives are given in the table?'}
 - {in: stem, at: 1.columns.0, text: '\(t\)'}
 - {in: stem, at: 1.columns.1, text: '\(<<t_value>>\)'}
 - {in: stem, at: 1.rows.0.0, text: '\(x''(t)\)'}
@@ -69,4 +69,4 @@ bindings:
 - {in: stem, at: 1.rows.2.1, text: '\(<<x_doubleprime>>\)'}
 - {in: stem, at: 1.rows.3.0, text: '\(y''''(t)\)'}
 - {in: stem, at: 1.rows.3.1, text: '\(<<y_doubleprime>>\)'}
-task: 'What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=1\) for the parametric curve shown in the table?'
+task: 'What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=1\) for a parametric curve whose derivatives are given in the table?'
