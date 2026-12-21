@@ -24,50 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: rail-timetable-order-not-date
-  evidence_kind: useful-evidence-with-dating-limit
-  direction: summarizes-balanced-value
+  concept: sequence-evidence-without-dating
+  evidence_kind: cross-record-sequence-and-date-limit
+  direction: infers-use-and-limit-of-records
 passage:
   kind: text
   paragraphs:
-  - A regional rail museum has timetable cards from a line that closed before the current station
-    names were adopted. Volunteers matched several abbreviations to locations using a later directory,
-    but the cards carry no dates. A catalog entry describes the cards as evidence of stop sequence,
-    not of when service changes occurred. ______ they show which stops followed others, but not
-    the year a route changed.
+  - A regional rail museum holds timetable cards from a line that closed before today’s station
+    names were adopted. Volunteers used a later directory to match the cards’ abbreviations to locations,
+    and the cards list several stops in sequence. A catalog note confirms that none of the cards
+    bears a date. ______ the records establish a route’s stop order, but they do not show when its
+    service changed.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: By contrast,
+  A: Even so,
   B: Meanwhile,
-  C: In other words,
-  D: Conversely,
+  C: Taken together,
+  D: For example,
 key: C
 support:
   convention: transition-logic
   quotes:
-  - evidence of stop sequence, not of when service changes occurred.
+  - Volunteers used a later directory to match the cards’ abbreviations to locations, and the cards
+    list several stops in sequence.
+  - A catalog note confirms that none of the cards bears a date.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The clause restates the catalog entry’s distinction between stop order
-    and dating.
+  text: Choice C is correct. The directory identifies locations, the cards provide their sequence,
+    and the catalog note establishes the absence of dates; the combined evidence supports stop order
+    but not a service-change date.
 - type: paragraph
-  text: Choice A is incorrect. The last clause restates the catalog entry instead of contrasting
-    two accounts.
+  text: Choice A is incorrect. The conclusion synthesizes what the records establish; it does not
+    concede a point against an obstacle.
 - type: paragraph
-  text: Choice B is incorrect. The final clause paraphrases the catalog entry rather than adding
+  text: Choice B is incorrect. The sentence combines information from records; it does not introduce
     a concurrent event.
 - type: paragraph
-  text: Choice D is incorrect. The final clause explains the catalog entry; it does not reverse
-    the preceding claim.
+  text: Choice D is incorrect. The final sentence states the general use and limit of the records,
+    rather than offering an instance of an earlier claim.
 distractors:
 - option: A
-  error: cause-mismatch
-  note: The last clause restates the catalog entry instead of contrasting two accounts.
+  error: concession-mismatch
+  note: The conclusion synthesizes what the records establish; it does not concede a point against
+    an obstacle.
 - option: B
-  error: parallel-mismatch
-  note: The final clause paraphrases the catalog entry rather than adding a concurrent event.
+  error: simultaneity-mismatch
+  note: The sentence combines information from records; it does not introduce a concurrent event.
 - option: D
-  error: comparison-mismatch
-  note: The final clause explains the catalog entry; it does not reverse the preceding claim.
+  error: example-mismatch
+  note: The final sentence states the general use and limit of the records, rather than offering
+    an instance of an earlier claim.
