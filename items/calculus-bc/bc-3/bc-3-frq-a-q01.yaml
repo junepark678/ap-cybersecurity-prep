@@ -50,7 +50,7 @@ parts:
         kind: answer
         earns: 'With the setup in a1, gives both times (1.000) and (3.000) seconds.'
         not_earned: 'Gives only one zero, an incorrect time, or gives the times without the required setup.'
-        rounding: {accepted: ['1.000', '3.000']}
+        rounding: {accepted: ['1.000', '3.000'], premature: '1.000'}
         depends: {rule: requires, point: a1}
         methods: [solve-velocity-zero, calculator-roots]
         examples:
@@ -90,7 +90,7 @@ parts:
       - id: b2
         skill_group: '4.A-4.E'
         kind: units
-        earns: 'With a correct setup, gives the displacement as (1.333) meters or (rac{4}{3}) meters.'
+        earns: 'With a correct setup, gives the displacement as (1.333) meters or (\frac{4}{3}) meters.'
         not_earned: 'Gives an incorrect displacement, omits units, or gives units of meters per second.'
         units: meters
         depends: {rule: requires, point: b1}
@@ -169,7 +169,7 @@ parts:
         kind: answer
         earns: 'Differentiates velocity and obtains (a(2)=0.000) meters per second squared.'
         not_earned: 'Gives an incorrect acceleration or reports velocity instead of acceleration.'
-        rounding: {accepted: ['0.000']}
+        rounding: {accepted: ['0.000'], premature: '0.000'}
         methods: [differentiate-velocity, calculator-derivative]
         examples:
           earning: {response: '(a(t)=2t-4), so (a(2)=0.000).', verdict: 'Earned: the derivative is evaluated at the requested time.'}
