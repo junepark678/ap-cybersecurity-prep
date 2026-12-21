@@ -357,15 +357,30 @@ def _axis_titles(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
 def _legend(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
     left = float(frame.left)
     for index, series in enumerate(spec["series"]):
+        if spec["kind"] == "line-graph":
+            # Match the plotted series encoding in the legend: line style plus marker fill.
+            dash = ' stroke-dasharray="5 3"' if index else ""
+            marker_fill = INK if index == 0 else "none"
+            add(
+                f'<line class="swatch" x1="{_text(left)}" y1="36" '
+                f'x2="{_text(left + 16)}" y2="36" stroke="{INK}" stroke-width="2"{dash}/>'
+            )
+            add(
+                f'<circle class="swatch-marker" cx="{_text(left + 8)}" cy="36" r="3.5" '
+                f'fill="{marker_fill}" stroke="{INK}" stroke-width="1.25"/>'
+            )
+            text_left, spacing = left + 22, 4
+        else:
+            add(
+                f'<rect class="swatch" x="{_text(left)}" y="30" width="12" height="12" '
+                f'fill="{FILLS[index]}" stroke="{INK}" stroke-width="1"/>'
+            )
+            text_left, spacing = left + 18, 0
         add(
-            f'<rect class="swatch" x="{_text(left)}" y="30" width="12" height="12" '
-            f'fill="{FILLS[index]}" stroke="{INK}" stroke-width="1"/>'
-        )
-        add(
-            f'<text class="legend" x="{_text(left + 18)}" y="40" '
+            f'<text class="legend" x="{_text(text_left)}" y="40" '
             f'fill="{INK}">{_escape(series["label"])}</text>'
         )
-        left += LEGEND_CHARACTER_WIDTH * len(series["label"]) + LEGEND_ENTRY_PAD
+        left += LEGEND_CHARACTER_WIDTH * len(series["label"]) + LEGEND_ENTRY_PAD + spacing
 
 
 def _bars(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
@@ -410,9 +425,13 @@ def _lines(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
                 f'data-category="{_escape(str(spec["categories"][index]))}" '
                 f'data-value="{_text(number)}" cx="{_text(frame.cx(index))}" '
                 f'cy="{_text(frame.py(number))}" r="4" '
-                f'fill="{INK if s == 0 else "#ffffff"}" stroke="{INK}" stroke-width="1.6"/>'
+                f'fill="{INK if s == 0 else "none"}" stroke="{INK}" stroke-width="1.6"/>'
             )
-            if spec.get("value_labels"):
+            tied_to_earlier_series = s > 0 and any(
+                _number(values[index]) == _number(value)
+                for values in [previous["values"] for previous in spec["series"][:s]]
+            )
+            if spec.get("value_labels") and not tied_to_earlier_series:
                 add(
                     f'<text class="value-label" x="{_text(frame.cx(index))}" '
                     f'y="{_text(frame.py(number) - 9)}" '
