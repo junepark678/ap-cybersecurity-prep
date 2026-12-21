@@ -23,55 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: conjunction-choice
-  concept: concessive-clause
-  evidence_kind: positive-result-and-evidence-limit
-  direction: signal-contrast
+  task_shape: correlative-conjunction-agreement
+  concept: agreement-with-nearest-plural-subject
+  evidence_kind: intervening-noun-phrase
+  direction: match-verb-to-nearest-subject
 passage:
   kind: text
   paragraphs:
-  - A cooperative of potters is testing a glaze made from crushed local stone. The first batch cooled
-    unevenly, so the makers changed the kiln's vent timing and recorded the temperature at several
-    points. The second batch showed a smoother finish across the test tiles. The cooperative hopes
-    to repeat the trial before offering the glaze to members, ______ the results still come from
-    only two firings.
+  - A marine science team compared two maps of a protected cove drawn twenty years apart. The newer
+    map shows a wider band of eelgrass along the eastern shore, while the western edge remains nearly
+    unchanged. Neither the map labels nor the field notes ______ the date of the expansion. The
+    team will publish both maps with their survey dates so that later researchers can compare the
+    shorelines.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: because
-  B: therefore
-  C: and
-  D: although
+  A: shows
+  B: has shown
+  C: was showing
+  D: show
 key: D
 support:
   quotes:
-  - showed a smoother finish
-  - only two firings
-  convention: concessive-subordinator
+  - Neither the map labels nor the field notes
+  - the date of the expansion
+  convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. “Although” marks the concession: despite the smoother finish, evidence
-    from only two firings remains limited.'
+  text: Choice D is correct. The plural verb agrees with “notes,” the nearer subject in the neither/nor
+    construction.
 - type: paragraph
-  text: Choice A is incorrect. The limited number of firings is a reason to repeat the trial, not
-    the relation expressed by “because” between the clauses as written.
+  text: Choice A is incorrect. The verb is too singular for the plural subject “notes,” which is
+    nearest to it.
 - type: paragraph
-  text: Choice B is incorrect. “Therefore” is a conjunctive adverb; preceded only by a comma, it
-    creates a comma splice between independent clauses.
+  text: Choice B is incorrect. The singular “has” does not agree with plural “notes.”
 - type: paragraph
-  text: Choice C is incorrect. “And” merely adds the limitation and does not clearly express the
-    contrast between the promising finish and the limited evidence.
+  text: Choice C is incorrect. This singular verb does not agree with plural “notes,” and the past
+    progressive does not fit a statement about what the records contain.
 distractors:
 - option: A
-  error: cause-misstates-clause-relation
-  note: The limited number of firings is a reason to repeat the trial, not the relation expressed
-    by “because” between the clauses as written.
+  error: singular-verb-with-plural-subject
+  note: The verb is too singular for the plural subject “notes,” which is nearest to it.
 - option: B
-  error: comma-splice-with-conjunctive-adverb
-  note: “Therefore” is a conjunctive adverb; preceded only by a comma, it creates a comma splice
-    between independent clauses.
+  error: singular-auxiliary-with-plural-subject
+  note: The singular “has” does not agree with plural “notes.”
 - option: C
-  error: addition-for-concession
-  note: “And” merely adds the limitation and does not clearly express the contrast between the promising
-    finish and the limited evidence.
+  error: singular-verb-and-mismatched-aspect
+  note: This singular verb does not agree with plural “notes,” and the past progressive does not
+    fit a statement about what the records contain.

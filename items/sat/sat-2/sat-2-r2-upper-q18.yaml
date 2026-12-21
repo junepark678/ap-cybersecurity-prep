@@ -23,57 +23,49 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: parallel-series
-  concept: colon-introduces-procedure
+  task_shape: complete-clause-colon
+  concept: colon-before-enumeration
   evidence_kind: list-structure
-  direction: maintain-parallel-actions
+  direction: general-to-specific
 passage:
   kind: text
   paragraphs:
-  - A materials laboratory is comparing methods for strengthening woven flax. In one trial, the
-    team used three ______ it applied a thin resin film, twisted neighboring fibers together, and
-    briefly steamed the fabric before drying. The team will measure tensile strength and flexibility
-    after repeated wetting, since a fabric that resists tearing but becomes brittle may be unsuitable
-    for outdoor use. Results from a pilot run suggest that the steam-treated samples retain more
-    flexibility than expected.
+  - A field notebook from an early mountain survey records three vegetation bands on the north slope
+    ______ below the tree line, dwarf shrubs near the ridge, and bare rock at the summit. The surveyor
+    mapped each boundary after snowmelt, when the edges were easiest to see. Decades later, a second
+    team used the notebook to compare the bands with newer photographs.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: steps, it applied a thin resin film, twisted neighboring fibers together, and briefly steamed
-    the fabric before drying
-  B: 'steps: it applied a thin resin film, twisted neighboring fibers together, and briefly steamed
-    the fabric before drying'
-  C: steps; because it applied a thin resin film, twisted neighboring fibers together, and briefly
-    steamed the fabric before drying
-  D: steps; it applied a thin resin film, twisted neighboring fibers together, and briefly steamed
-    the fabric before drying
+  A: ','
+  B: ;
+  C: .
+  D: ':'
 key: D
 support:
   quotes:
-  - the team used three steps
-  - it applied a thin resin film, twisted neighboring fibers together, and briefly steamed the fabric
-    before drying
-  convention: parallel-series
+  - records three vegetation bands on the north slope
+  - below the tree line, dwarf shrubs near the ridge, and bare rock at the summit
+  convention: colon-introduces-list
 rationale:
 - type: paragraph
-  text: Choice D is correct. The semicolon correctly separates two related independent clauses,
-    so it is also grammatical here; the colon is needed to frame the second clause as the promised
-    list of steps.
+  text: Choice D is correct. The complete clause promises a list, and a colon introduces the three
+    vegetation bands that follow.
 - type: paragraph
-  text: Choice A is incorrect. The comma creates a splice between two independent clauses.
-- type: paragraph
-  text: Choice B is incorrect. The colon introduces the specific steps after a complete clause.
-- type: paragraph
-  text: Choice C is incorrect. A semicolon cannot join an independent clause to a dependent “because”
+  text: Choice A is incorrect. A comma does not properly introduce this list after the complete
     clause.
+- type: paragraph
+  text: Choice B is incorrect. The words after the blank are a list, not an independent clause.
+- type: paragraph
+  text: Choice C is incorrect. A period would leave the following list as a sentence fragment.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma creates a splice between two independent clauses.
+  error: comma-before-list
+  note: A comma does not properly introduce this list after the complete clause.
 - option: B
-  error: finite-verb-in-gerund-series
-  note: The colon introduces the specific steps after a complete clause.
+  error: semicolon-before-fragment
+  note: The words after the blank are a list, not an independent clause.
 - option: C
-  error: semicolon-before-dependent-clause
-  note: A semicolon cannot join an independent clause to a dependent “because” clause.
+  error: period-before-fragment
+  note: A period would leave the following list as a sentence fragment.
