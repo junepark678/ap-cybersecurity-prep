@@ -150,3 +150,93 @@ Author: Claude Sonnet 5.5 (`claude-sonnet-5-5`). Every finding was accepted and 
 - **E-16 (fixed).** `tests/test_sat_items.py`: new helper `assert_figure_block`; the module test, the partial-plan test and the scaffold-compile test now assert that q13's projected passage is exactly one paragraph then one figure, that the stem has none, that `src`, `sha256` and both texts equal the record and the SVG bytes, and that the SVG is copied into the plan and the compiled output.
 
 Key changes: none (the letters of all 23 keys are unchanged; r1 stays A 6, B 7, C 7, D 7). New registry names: Veskan Confederation, Salt Harbor, Karsley Accord, Maren.
+
+## Re-check (round 2)
+
+| Field | Review |
+|---|---|
+| Reviewer | `gpt-6.3-astra` (OpenAI family) |
+| Author | Claude Sonnet 5.5 (`claude-sonnet-5-5`, Claude family) |
+| Date | 2026-12-21 |
+| Branch | `sd0-4-sat1-r1` |
+| Previous head | `103b9df484730f3ea4bfd785850a4c3fc4be8ca4` |
+| Reviewed head | `c292d0cf9c730787dc68f015efdc92ad1609f93a` |
+| Scope | #368, E-1 through E-16, author response, changed items and tests, legend rendering and single-series compatibility |
+| Verdict | **CHANGES** |
+
+I recorded the 15 answers below before opening the response, report, keys, rationales and distractor notes. All 15 agree with the keys. Each has one best answer. The remaining issues concern explanations, difficulty, option cues and regression coverage. This ROOM-CLEAN review is separate from the sealed solves in #370.
+
+### Student-view results
+
+All IDs below begin with `sat-1-r1-`. Each slot echo, pretest flag, subject, stimulus type and length, graphic, format and time allocation passed the mechanical checks. The fit column gives my editorial judgment and the planned seconds. The clue column includes manual checks.
+
+| ID | Mine | Key | Agree? | Distractors and evidence | Clues | Fit | Result |
+|---|---|---|---|---|---|---|---|
+| q05 | D | D | Yes | Regular sweeps still leave gaps | Clear | Hard 65 | Pass |
+| q10 | A | A | Yes | Only A integrates the rough song and local phrases | Clear | Hard 80 | Pass |
+| q11 | C | C | Yes | Only a decline after opening supports diversion | Clear | Easy 70 | Pass |
+| q13 | D | D | Yes | Gaps of 1, 5 and 12. Revise C and its explanation | B/D differ by one numeral | Below hard 100 | E-1, E-9 |
+| q14 | B | B | Yes | The change of demeanor supports pleasure | Clear | Easy 70 | Pass |
+| q15 | C | C | Yes | Complete records in one town give no baseline for the other | Only C avoids “show that” and a volume claim | Below hard 90 | E-8 |
+| q17 | D | D | Yes | Two full clauses. Revise the explanation of A | Clear | Medium 45 | E-2 |
+| q18 | A | A | Yes | The second comma closes the intervening clause | Clear | Hard 55, pretest | Pass |
+| q20 | D | D | Yes | Possessive relative required. Revise the explanation of C | Clear | Medium 45 | E-17 |
+| q21 | B | B | Yes | The engineers alone can perform the survey | Clear | Medium 45 | Pass |
+| q22 | B | B | Yes | Plural subject and past opening. Revise the explanation of A | Clear | Hard 55, lower end | E-4 |
+| q23 | C | C | Yes | Wide roots explain the extent of water collection | Clear | Easy 40 | Pass |
+| q24 | D | D | Yes | The value of the collection reverses the expectation | Sole contrast | Below hard 60 | E-8 |
+| q26 | A | A | Yes | Both comparisons use averages | Clear | Medium 75 | Pass |
+| q27 | C | C | Yes | Ferry limit, bridge and growth. B invents the county’s motive | Clear | Hard 85 | Pass |
+
+### Findings and disposition
+
+Paths beginning with qNN denote `items/sat/sat-1/sat-1-r1-qNN.yaml`. Closed rows retain their original triage for traceability. Only partial and new rows count toward the verdict.
+
+| ID | Triage | Status | Evidence and action |
+|---|---|---|---|
+| E-1 | REALISTIC | Partial | The committed q13 SVG is legible at 313 × 508. Title, legend and axis title have separate baselines at 22, 40 and 56. Both swatches are fully visible. The test still misses loss of legend-based widening. See the probe below. |
+| E-2 | REALISTIC | Partial | q17:35,40–43,49–55. The semicolon ambiguity is gone and D restores both clauses. The rationale says the words following “which” cannot form a clause, while its note correctly calls them a complete clause. In “the dry air and clear skies make it one of the best sites,” the subject and object are already supplied. Explain why “which” has no grammatical role there and change the run-on label. |
+| E-3 | REALISTIC | Closed | q21:35,40–43,49–61. A report, a plan and a condition cannot survey the shore. The new C removes the competing human subject. |
+| E-4 | REALISTIC | Partial | q22:35,40–43,49–55. The opening fixes the time, and the first conjunct is plural. The explanation, error name and note still say that “mortar” is nearest to the verb. “Three bronze lamps” comes immediately after the blank. Explain that “was” is singular and fails even for the first conjunct. Remove the proximity claim. |
+| E-5 | REALISTIC | Closed | q20:35,40–43. “Whose” introduces the relative clause and expresses possession. The collective antecedent is gone. A separate new issue with the explanation is E-17. |
+| E-6 | REALISTIC | Closed | q26:38–39,45,56. “Averaged” now governs both measures, and the other group is compared on the same basis. |
+| E-7 | REALISTIC | Closed | q27:39–41,46–61,69–72. B and C mention both developments. C supplies the capacity constraint and subsequent increase. Support cites notes 2, 3 and 4, and D’s explanation matches its content. |
+| E-8 | REALISTIC | Partial | q10:32,37–40,48–60 now requires integration of the two observations. q15:36,41–44 and q24:35,40–43,50–62 retain shortcuts detailed below. |
+| E-9 | REALISTIC | Partial | q13:42–45,52–64. The graph is now necessary. B and D form a conspicuous pair and the explanation endorses an unsupported causal claim in C. See below. |
+| E-10 | REALISTIC | Closed | q11:35,40–43,49–62. All four findings can come from the ledgers. A varies season, B reverses direction and D changes the period. |
+| E-11 | REALISTIC | Closed | q18:24–29,38,43–46 and `registry/scenarios.yaml:94–97`. The novel, confederation and accord are registered and the fictional setting is explicit. The tested punctuation survives. |
+| E-12 | REALISTIC | Closed | q23:32. “A brief shower may wet only the surface layer” limits the premise to a possible outcome. |
+| E-13 | REALISTIC | Closed | q05:26,32,47–53. The fingerprint, one sweep per turn and steady spin distinguish intermittent reception from erratic timing for this pulsar. |
+| E-14 | REALISTIC | Closed | q14:47–53. Both explanations now weigh the smile against the lack of evidence that the conductor minded the delay. |
+| E-15 | REALISTIC | Closed | `tests/test_dupes_sat.py:25–31`. Sorted IDs match all form-level item stems. The test passed on a temporary 33-record bank including a second form and excluding figure specs. |
+| E-16 | REALISTIC | Closed | `tests/test_sat_items.py:110–125,317–321,360–363`. All three tests rejected the same in-memory deletion of the q13 passage figure that escaped them in round 1. I also compared the actual plan and compiled SVG bytes with the source. Both matched. |
+| E-17 | REALISTIC | New | q20:51,59–61. The rationale says “that’s” cannot refer to a person. “A beekeeper that’s experienced” is grammatical. The problem here is that the contraction supplies a verb where the noun “hives” needs a possessive determiner. Remove the restriction on human referents from the explanation and note. |
+
+### Details for the remaining findings
+
+- **E-1.** `tools/apcy/sat_figures.py:188–199,348–359` and `tests/test_sat_figures.py:55–66,88–105`. Both bar and line tests fail on the old renderer, but their six categories and long title each independently supply enough width for the legend. Replacing `_Frame.legend_width` with a function returning zero in memory still passed both tests. With q13’s three categories and the short title “Fish counts,” that mutation shrank the viewport from 313 to 254 pixels and cut off “Open waters” in the native rendering. SVG read-back still passed. Retain the long-title fixture and add a short-title, three-category case using the same legend so the right-edge assertion actually exercises this branch.
+- **E-8.** In q15, A, B and D all begin “show that” and infer a trade volume. C alone starts “reveal how” and qualifies what can be learned. The lead-in is neutral now, but the options advertise the cautious answer. Give a rival parallel phrasing and a plausible limitation that fails for a specific reason, such as the claim that complete years at Orlen permit a comparison for just those years. In q24, deleting the opening sentence still leaves “many were undated” directly before a thirty-year spending history. That alone favors “Even so,” the sole concession. “In addition” has no distinct local attraction beyond adding information. Give the middle sentence a local implication that favors a competing connector and make the opening context necessary to resolve it.
+- **E-9.** B and D are identical except for 8 versus 12. A reader can skip the small and medium bars and subtract 10 from 22. Use a competing comparison that forces a check across sizes without duplicating the entire keyed sentence. C’s four means already imply a widening gap from 1 to 5, so the note’s “says nothing” overstates its weakness. More importantly, C says “protection raised the count,” the rationale calls it accurate and the note repeats the causation. A comparison of different reefs supports the hypothesis without establishing causation. Describe the observed differences and explain that C omits the largest size and leaves the change in gaps implicit. The remaining shared skill with q12 does not by itself reveal D.
+
+### Verification
+
+- `git fetch origin`, `git rev-parse`, detached checkout of the requested head and `git diff --check 103b9df4 HEAD` succeeded. I compared the scratchpad report with the committed text before its author response. The only difference was a blank separator.
+- Python/YAML checks confirmed 15/15 recorded answers, no changes to any of the 32 drafted keys, and r1 counts of A 6, B 7, C 7, D 7. The only adjacent repeat is BB at q21–22. No period of 2–4 repeats across eight positions. I found no new cross-item answer disclosure.
+- `apcy blueprint sat items check sat-1`, `ledger sat-1` and `figures sat-1` passed for 32 records, 32 rows and 3 figures. `apcy dupes items/sat` reported zero pairs and zero leak candidates. The mechanical clue screen passed throughout. It does not detect the option cues discussed above.
+- I rendered the committed SVG with `rsvg-convert` and checked the six labels against the spec and description. I loaded the previous renderer from `git show` in memory and compared UTF-8 SVG bytes for the single-series bar and line fixtures, scatterplot and function graph. All four were identical across heads. The test mutations and temporary bank were confined to the detached checkout.
+- `python -m pytest -p no:cacheprovider -q tests/test_sat_*.py tests/test_dupes_sat.py` passed **598 tests**. I used the existing environment with this worktree’s tools and tests on the import path. No tracked changes were made.
+
+### Round 2 verdict
+
+**CHANGES** — 11 closed, 5 partial, 0 still open without progress, 1 new. The 6 remaining REALISTIC findings are E-1, E-2, E-4, E-8, E-9 and E-17. No CONTRIVED findings. The existing keys can be retained.
+
+### Author response (round 2)
+
+All six findings were accepted and fixed; none was declined. Item hashes and ledger rows are regenerated. Keys and their positions are unchanged (r1 stays A 6, B 7, C 7, D 7).
+
+- **E-1 (fixed).** `tests/test_sat_figures.py`: the two-series layout test now runs on a wide fixture (six categories, long title) and a narrow one (three categories, the short title "Fish counts"), for bar and line graphs. Only the legend can widen the narrow frame. With `wide = title` substituted for `max(title, self.legend_width(spec))` in `_Frame`, the two narrow cases fail; with the committed generator all four pass.
+- **E-2 (fixed).** `sat-1-r1-q17.yaml`: the rationale now says that which would need a role in the clause it begins, and that the words after the blank already supply a subject and an object, so which has no role and the clauses are fused. The error is renamed `relative-pronoun-without-role` and the note says the same.
+- **E-4 (fixed).** `sat-1-r1-q22.yaml`: the proximity claim is removed. Choice A is singular and so cannot agree with the plural subject (three bronze lamps is plural by itself, and so is the compound). The error is renamed `singular-verb-for-plural-subject` and the note agrees.
+- **E-8 (fixed).** `sat-1-r1-q15.yaml`: all four options now share one cautious phrasing ("suggest" or "indicate"). A and B carry a flawed reason, and D is a plausible limitation that fails for a specific reason: it gives up the size of the difference but still infers the direction from Dunmere's missing records. C no longer stands out by its wording. `sat-1-r1-q24.yaml`: the second sentence is now neutral to favourable ("many of them listing what was paid for goods"), so "In addition," is a real local attraction. The key is "In fact,", which needs the expectation in the first sentence to resolve it, and the rationale says why each rival fails.
+- **E-9 (fixed).** `sat-1-r1-q13.yaml`: B no longer differs from D by one numeral; it says the difference was largest on medium reefs (5 against 12 on large reefs). C is now a plain report of four means for two sizes, with no causal wording. The rationale describes "the observed difference" and no longer calls protection the cause; it explains that C omits the large reefs and leaves the change in differences implicit, and that A concerns size only.
+- **E-17 (fixed).** `sat-1-r1-q20.yaml`: the rationale and the note for C now say that "that's" supplies a verb where the noun hives needs a possessive; the claim about human referents is gone.

@@ -48,11 +48,11 @@ rationale:
 - type: paragraph
   text: 'Choice B is correct. The verb comes before its subject, which is the compound three bronze lamps and a small stone mortar. Two or more items joined by and are plural, so the verb must be plural, and the crate was opened in the past, so the verb must be past: were.'
 - type: paragraph
-  text: Choice A has the right tense but is singular, agreeing only with the nearest noun, mortar, and ignoring the lamps. Choice C is plural but present, which does not fit the past event of the crate being opened. Choice D is plural, but the present perfect also does not fit that past event.
+  text: 'Choice A has the right tense but is singular, and a singular verb cannot agree with a plural subject: three bronze lamps is already plural, and the compound with the mortar is plural as well. Choice C is plural but present, which does not fit the past event of the crate being opened. Choice D is plural, but the present perfect also does not fit that past event.'
 distractors:
 - option: A
-  error: agrees-with-nearest-noun
-  note: Singular, agreeing only with the nearest noun mortar and overlooking the lamps joined to it by and.
+  error: singular-verb-for-plural-subject
+  note: 'Singular, so it fails to agree with the plural subject: three bronze lamps is plural by itself, and the compound with the mortar is plural too.'
 - option: C
   error: present-tense-plural
   note: Plural, so it agrees with the compound subject, but the present tense does not fit a crate that was opened in the past.

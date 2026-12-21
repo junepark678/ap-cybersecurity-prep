@@ -48,7 +48,7 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The pronoun must show that the hives belong to the beekeeper and introduce the clause that describes her, and whose does both as a possessive relative pronoun.
 - type: paragraph
-  text: Choice A is the contraction of who is, which would leave the clause with two verbs and no possessor of the hives. Choice B is the objective form, which cannot show possession before the noun hives. Choice C is the contraction of that is, and it too lacks possession and cannot refer to a person.
+  text: Choice A is the contraction of who is, which would leave the clause with two verbs and no possessor of the hives. Choice B is the objective form, which cannot show possession before the noun hives. Choice C is the contraction of that is, which supplies a verb where the noun hives needs a possessive before it, so that's hives is not a grammatical noun phrase.
 distractors:
 - option: A
   error: contraction-of-who-is
@@ -58,4 +58,4 @@ distractors:
   note: Whom is the objective form and cannot show that the hives belong to the beekeeper.
 - option: C
   error: contraction-of-that-is
-  note: That's means that is, which supplies a verb and no possessor, and that does not refer to a person here.
+  note: That's means that is, which supplies a verb where the noun hives needs a possessive before it.
