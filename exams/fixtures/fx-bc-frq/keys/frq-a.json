@@ -24,7 +24,88 @@
           "points": 1,
           "text": "Rubric point for part (d) of synthetic prompt 1: the response shows the step this point rewards."
         }
-      ]
+      ],
+      "feedback": {
+        "version": 1,
+        "parts": [
+          {
+            "part": "a",
+            "unit": 6,
+            "skill_groups": ["1.E-1.F"],
+            "criteria": [{
+              "id": "a1",
+              "skill_group": "1.E-1.F",
+              "examples": {
+                "earning": {
+                  "response": "Uses \\(\\frac{4}{2}(6+9)+\\frac{4}{2}(9+7)+\\frac{4}{2}(7+10)\\) litres.",
+                  "verdict": "Earned: each interval has width \\(4\\) and both endpoint rates contribute."
+                },
+                "not_earning": {
+                  "response": "Uses \\(4(9+7+10)\\) litres.",
+                  "verdict": "Not earned: this uses right endpoints for a rectangle sum."
+                }
+              }
+            }]
+          },
+          {
+            "part": "b",
+            "unit": 6,
+            "skill_groups": ["3.E-3.G"],
+            "criteria": [{
+              "id": "b1",
+              "skill_group": "3.E-3.G",
+              "examples": {
+                "earning": {
+                  "response": "The total volume of water that flowed into the tank during the first 12 minutes, measured in litres.",
+                  "verdict": "Earned: the integral accumulates the volume over the given time."
+                },
+                "not_earning": {
+                  "response": "The rate at the end of the first 12 minutes, in litres per minute.",
+                  "verdict": "Not earned: the integral gives an accumulated volume."
+                }
+              }
+            }]
+          },
+          {
+            "part": "c",
+            "unit": 8,
+            "skill_groups": ["1.E-1.F"],
+            "criteria": [{
+              "id": "c1",
+              "skill_group": "1.E-1.F",
+              "examples": {
+                "earning": {
+                  "response": "Averages with \\(\\frac{1}{12}\\int_0^{12} R(t)\\,dt\\).",
+                  "verdict": "Earned: the total volume is divided by the elapsed time."
+                },
+                "not_earning": {
+                  "response": "Averages the rate at the two endpoints.",
+                  "verdict": "Not earned: the endpoint average omits the rates within the interval."
+                }
+              }
+            }]
+          },
+          {
+            "part": "d",
+            "unit": 5,
+            "skill_groups": ["3.E-3.G"],
+            "criteria": [{
+              "id": "d1",
+              "skill_group": "3.E-3.G",
+              "examples": {
+                "earning": {
+                  "response": "The mean value theorem gives a point with \\(r'(c) = \\frac{7-9}{8-4} = -\\frac{1}{2}\\).",
+                  "verdict": "Earned: the derivative at some interior time equals the secant slope."
+                },
+                "not_earning": {
+                  "response": "The rates at both ends are positive, so the derivative stays positive.",
+                  "verdict": "Not earned: a positive rate can decrease over the interval."
+                }
+              }
+            }]
+          }
+        ]
+      }
     }
   },
   "fx-bc-frq-frq-a-q02": {

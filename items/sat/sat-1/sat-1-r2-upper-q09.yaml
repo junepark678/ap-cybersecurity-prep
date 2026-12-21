@@ -35,44 +35,46 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At the Maddox Memory Laboratory, volunteers learned forty word pairs and marked which they could already
-    recall confidently. Half then slept eight hours and half stayed awake. The next day, recall rates
-    for the marked pairs were similar in the two groups; for unmarked pairs, the sleep group recalled
-    about three quarters and the awake group about half. The experiment did not assign volunteers to subgroups
-    based on any trait other than this initial confidence marking.
+  - At the Maddox Memory Laboratory, volunteers learned forty word pairs and each volunteer marked
+    individual pairs they could already recall confidently. Half then slept eight hours and half stayed
+    awake. The next day, recall rates for marked pairs were similar in the two groups; for unmarked
+    pairs, the sleep group recalled about three quarters and the awake group about half.
 stem:
 - type: paragraph
-  text: Which choice describes a conclusion about subgroup differences that is supported by the results
-    without assuming a cause?
+  text: Which choice correctly compares the sleep group with the awake group for both classes of pairs,
+    without inferring a cause?
 options:
-  A: If the near-equal rates for confident pairs recur, recall in that subgroup appears similar across
-    groups.
-  B: If the gap for unconfident pairs recurs, a sleep-related difference in that subgroup is established.
-  C: If confident volunteers later forget pairs, their confidence explains the later forgetting.
-  D: If the split recurs, higher recall is linked to initially unconfident pairs, without proving sleep
-    effects.
+  A: For marked pairs, the awake group recalled a larger share; for unmarked pairs, the sleep group recalled a larger share.
+  B: The sleep group recalled a larger share than the awake group for both marked and unmarked pairs.
+  C: Within the sleep group, a larger share of marked pairs than unmarked pairs was recalled; within the awake group, the shares were nearly equal.
+  D: For marked pairs, the groups recalled nearly equal shares; for unmarked pairs, the sleep group recalled a larger share than the awake group.
 key: D
 support:
   quotes:
-  - recall rates for the marked pairs were similar
+  - recall rates for marked pairs were similar
   - for unmarked pairs, the sleep group recalled about three quarters and the awake group about half
 rationale:
 - type: paragraph
-  text: Choice D is correct. A alone follows the near-equal rates for confident pairs, and B alone tracks
-    the gap for unconfident pairs, but each leaves out the other subgroup and B overstates causation.
-    Only D combines both results to locate the observed difference while preserving the study’s limits.
+  text: >-
+    Choice D is correct. It compares the sleep and awake groups for both classes: their recall shares
+    were nearly equal for marked pairs, while the sleep group recalled a larger share of unmarked pairs
+    (about three quarters versus about half). This reports the observed comparison without claiming sleep
+    caused it.
 - type: paragraph
-  text: Choice A reports only the near-equal confident subgroup, so it cannot locate the overall difference.
-    Choice B reports the other subgroup but improperly says the group contrast is caused by sleep. Choice
-    C invents a causal role for confidence, which was only used to mark pairs.
+  text: >-
+    Choice A reverses the comparison for marked pairs; the groups' shares there were nearly equal, not
+    higher for the awake group. Choice B incorrectly extends the sleep group's advantage to marked pairs,
+    overlooking their nearly equal shares. Choice C compares marked with unmarked pairs within each group
+    instead of comparing the two groups for both classes, and its claim about the awake group's within-group
+    shares is unsupported. D alone gives the reported group comparison for both classes.
 distractors:
 - option: A
-  error: reports-one-subgroup
-  note: The near-equal rates are accurate but alone do not explain the contrast with initially unconfident
-    pairs.
+  error: reverses-groups
+  note: >-
+    Reverses the comparison for marked pairs: the text reports nearly equal shares in the two groups.
 - option: B
-  error: causal-overstatement
-  note: The unconfident-pair gap is reported, but it does not establish that sleep caused the difference.
+  error: aggregate-overgeneralized
+  note: Incorrectly extends the sleep group's advantage to marked pairs, where the groups recalled nearly equal shares.
 - option: C
-  error: invented-causal-role
-  note: Confidence was a way of marking pairs, not a manipulated cause of later forgetting.
+  error: within-group-comparison
+  note: Compares marked with unmarked pairs within each group rather than comparing sleep with awake for both classes; the claimed awake-group pattern is unsupported.

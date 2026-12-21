@@ -255,7 +255,7 @@ class RowParser {
     const token = this.take();
     switch (token.kind) {
       case 'number':
-        return this.make({ type: 'number', value: token.value!, span: token.span });
+        return this.make({ type: 'number', value: token.value!, span: token.span, literal: token.text });
       case 'name':
         return this.peek().kind === '(' ? this.parseCall(token, depth) : this.make({ type: 'name', name: token.text, span: token.span });
       case '(': {

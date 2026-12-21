@@ -275,6 +275,35 @@ test.describe('totals while a judgment is still being saved', () => {
   }));
   const release = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event('release-plan-lock')));
 
+  test('a focused summary link hands focus to the marking heading when a delayed clear removes it', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl);
+    await importAttempt(page, finishedAttempt('held-focus', (_, key) => key, judgedAll(1)));
+    await resume(page);
+    await markTab(page).click();
+    const selected = page.getByRole('tab', { name: /^Section 3, question 1/ });
+    await selected.focus();
+    await page.keyboard.press('Shift+Tab');
+    const summary = page.getByRole('link', { name: text.planMarkSummary });
+    await expect(summary).toBeFocused();
+    const heading = page.getByRole('heading', { name: text.planMarkQuestions, exact: true });
+    await hold(page);
+    try {
+      // Keep the link focused as the clear starts. This base hides the link on the first saving render.
+      await decision(page, 'point-a', 'Unjudged').evaluate(radio => (radio as HTMLInputElement).click());
+      await expect(figure(page, 'saving')).toHaveText(text.planResultsPending);
+      await expect(summary).toHaveCount(0);
+      await expect(heading).toBeFocused();
+      expect((await savedAttempts(page))[0].snapshot.state.decisions[WRITTEN[0].id]['point-a']).toBe(1);
+      await shot('held-clear-focus', 'viewport');
+    } finally {
+      await release(page);
+    }
+    await expect(figure(page, 'saving')).toHaveText('15/16 criteria judged overall.');
+    await expect(heading).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(selected).toBeFocused();
+  });
+
   for (const [name, choice, after] of [
     ['clearing an earned decision', 'Unjudged', 'withheld'],
     ['changing an earned decision to not earned', 'Not earned', '97.4%'],

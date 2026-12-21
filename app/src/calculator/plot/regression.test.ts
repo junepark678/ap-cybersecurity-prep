@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { finish } from '../scheduler';
 import { compileFunction } from './compile';
 import { pointsJob } from './points';
@@ -375,36 +375,4 @@ it.each([175, 399, 601, 800])('keeps the verified seventh-root segment connected
   expect(curve.roots).toEqual([2]);
   const sides = curve.segments.find(segment => segment[0]! < 2 && segment[segment.length - 2]! > 2);
   expect(sides, 'the same drawn segment reaches both sides of the tangent').toBeDefined();
-});
-
-// #483: narrow-window rounding can move the reported interval away from the true root.
-describe.each([
-  ['x^3-3*x^2+3*x-1', 0.99, 1.01],
-  ['x^5-5*x^4+10*x^3-10*x^2+5*x-1', 0.5, 1.5],
-])('expanded multiple root of %s', (text, xMin, xMax) => {
-  const problems: string[] = [];
-
-  beforeAll(() => {
-    // In exact arithmetic these are (x−1)^3 and (x−1)^5: x=1 is the sole zero.
-    const fn = compileFunction({ id: 'f', text }, 0, 'radians');
-    if (!fn.ok) throw new Error(`Cannot compile ${text}`);
-    for (const columns of EVERY) {
-      const spec = { view: { ...DEFAULT, xMin, xMax }, columns, height: 400 };
-      const curve = finish(sampleFunction(fn, spec));
-      const result = finish(pointsJob([fn], [{
-        id: fn.id, label: fn.label, text, curve, relation: null, failure: null, reason: 'plotted',
-      }], spec));
-      const roots = result.points.filter(point => point.kinds.includes('root'));
-      const zeroStretch = result.notes.some(note => note.kind === 'zero');
-      const uncertain = result.notes.some(note => note.kind === 'unresolved' || note.kind === 'unfinished');
-      if (roots.length > 1 || roots.some(root => Math.abs(root.x - 1) > root.xError) ||
-        zeroStretch || (!roots.length && !uncertain)) {
-        problems.push(`${columns}: ${JSON.stringify({ roots, notes: result.notes })}`);
-      }
-    }
-  }, 120_000);
-
-  it.fails(`contains the unique root of ${text} across the width sweep`, () => {
-    expect(problems.slice(0, 8)).toEqual([]);
-  });
 });

@@ -45,7 +45,7 @@ stem:
 options:
   A: Although a 1955 fire left the pipes and bellows intact, the 2018 restorers kept the hand-pumped bellows and added no electric blower because the report says the uneven air supply was part of the organ's original construction.
   B: Because a 1955 fire left the pipes and bellows intact, the 2018 restorers kept the hand-pumped bellows and added no electric blower; their report also says its uneven air supply was part of the original sound.
-  C: In 2018 the restorers kept the hand-pumped bellows and added no electric blower because hand pumping produced the slightly uneven air supply that they believed was part of the organ's original sound.
+  C: In 2018 the restorers kept the hand-pumped bellows and added no electric blower because their report says they believed hand pumping produced a slightly uneven air supply that was part of the organ's original sound.
   D: In 2018 the restorers kept the hand-pumped bellows and added no electric blower because their report established that hand pumping's uneven air supply was part of the organ's original sound.
 key: C
 support:
@@ -54,9 +54,9 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: "Choice C is correct. It states the restorers' decision from note 3 and attributes the explanation to their report in note 4: they believed hand pumping's slightly uneven air supply was part of the organ's original sound. It therefore includes the action and the documented reason."
+  text: "Choice C is correct. It states the restorers' decision from note 3 and explicitly attributes the explanation to their report in note 4: the report says they believed hand pumping's slightly uneven air supply was part of the organ's original sound. It therefore includes the action and the reason as they reported it, without presenting their belief as established fact."
 - type: paragraph
-  text: Choice A gives the decision and report attribution but changes the report's claim about original sound into a claim about original construction. Choice B mentions the fire's survival evidence and report's sound evidence but wrongly makes the fire the cause; the notes never link it to the decision. Choice D states the decision and report's explanation but turns the restorers' belief into an established fact. Choice C states both actions and attributes the reason to what the restorers believed, matching the evidence.
+  text: Choice A gives the decision and report attribution but changes the report's claim about original sound into a claim about original construction. Choice B mentions the fire's survival evidence and report's sound evidence but wrongly makes the fire the cause; the notes never link it to the decision. Choice D states the decision and report's explanation but turns the restorers' belief into an established fact. Choice C states both actions and expressly attributes the reported reason to the restorers' belief, matching the notes.
 distractors:
 - option: A
   error: sound-confused-with-construction

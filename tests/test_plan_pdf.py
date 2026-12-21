@@ -748,6 +748,20 @@ def test_student_documents_refuse_key_or_rubric_text():
     assert books["review-frq-a"].withheld == []
 
 
+def test_examples_are_withheld_from_student_print_documents():
+    books = _frq_documents()
+    verdict = r"Earned: each interval has width \(4\) and both endpoint rates contribute."
+    for name, doc in books.items():
+        assert "both endpoint rates contribute" not in _plain(doc)
+        if name.startswith(("booklet-", "responses-", "sheet-")):
+            assert verdict in doc.withheld
+            doc.check_withheld_source()
+            with pytest.raises(ValueError, match="key or rubric"):
+                doc.check_withheld(
+                    "Earned: each interval has width 4 and both endpoint rates contribute."
+                )
+
+
 def test_response_booklet_pages_are_blank_frames(tmp_path):
     if not os.environ.get("APCY_PDF_PROOFS"):
         pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")

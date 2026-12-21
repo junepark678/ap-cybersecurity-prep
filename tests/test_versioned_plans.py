@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -12,6 +13,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import pytest
+from apcy.validate import main as validate_main
 from apcy.versioned import (
     compile_plan,
     enterable_numeric_key,
@@ -405,12 +407,64 @@ def test_fx_bc_frq_written_parts_compile_without_keys(tmp_path: Path) -> None:
             assert [part["part"] for part in item["parts"]] == list("abcd"[: len(item["parts"])])
             assert all(part["stem"] for part in item["parts"])
         student = (out / "plan.js").read_text() + (out / f"questions/{module}.js").read_text()
-        for words in ("Worked answer", "Rubric point", "rationale", "criteria"):
+        for words in (
+            "Worked answer", "Rubric point", "rationale", "criteria", "skill_groups", "feedback",
+            "both endpoint rates contribute", "right endpoints for a rectangle sum",
+        ):
             assert words not in student
         answers = read_script(out / f"answers/{module}.js")["payload"]
         for item in questions["items"]:
             criteria = answers["items"][item["id"]]["scoring"]["criteria"]
             assert [c["id"] for c in criteria] == [f"{part['part']}1" for part in item["parts"]]
+
+
+@pytest.mark.parametrize(
+    ("fields", "value", "code"),
+    [
+        (["version"], 2, "schema.invalid"),
+        (["parts", 0, "unit"], 11, "schema.invalid"),
+        (["parts", 0, "part"], "b", "rubric.feedback-parts"),
+        (["parts", 0, "skill_groups"], ["1.A-1.B"], "schema.invalid"),
+        (["parts", 0, "skill_groups"], ["4.A-4.E"], "rubric.feedback-skills"),
+        (["parts", 0, "criteria", 0, "id"], "b1", "rubric.feedback-criteria"),
+        (["parts", 0, "criteria", 0, "examples"], {"earning": {}}, "schema.invalid"),
+        (["parts", 0, "criteria", 0, "examples", "earning", "response"], " \ufeff",
+         "rubric.feedback-examples"),
+        (["parts", 0, "criteria", 0, "examples", "earning", "verdict"], "Not earned: wrong label.",
+         "rubric.feedback-verdict"),
+        (["parts", 0, "criteria", 0, "examples", "not_earning", "response"], r"\(x",
+         "math.delimiter"),
+        (["parts", 0, "criteria", 0, "examples", "earning", "verdict"], r"Earned: \(\frac{2}\)",
+         "math.syntax"),
+    ],
+)
+def test_compile_and_validate_refuse_invalid_written_feedback(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], fields: list, value: object, code: str
+) -> None:
+    source = tmp_path / "source"
+    shutil.copytree(ROOT / "exams/fixtures/fx-bc-frq", source)
+    path = source / "keys/frq-a.json"
+    answers = json.loads(path.read_text())
+    feedback = answers["fx-bc-frq-frq-a-q01"]["scoring"]["feedback"]
+    for field in fields[:-1]:
+        feedback = feedback[field]
+    feedback[fields[-1]] = value
+    write_json(path, answers)
+    output = tmp_path / "compiled"
+    message = rf"{code} keys\.frq-a/fx-bc-frq-frq-a-q01/scoring/feedback"
+    with pytest.raises(ValueError, match=message):
+        compile_plan(source, output)
+    assert not output.exists()
+    assert validate_main([str(source)]) == 1
+    assert re.search(message, capsys.readouterr().err)
+
+
+def test_validate_accepts_a_plan_directory_and_plan_json(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    source = ROOT / "exams/fixtures/fx-bc-frq"
+    assert validate_main([str(source), str(source / "plan.json")]) == 0
+    assert "ok (2 target(s))" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(
