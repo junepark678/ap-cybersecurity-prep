@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, recordCspViolations, test } from './fixtures.ts';
 import { repoRoot } from './support/paths.ts';
+import {
+  assistiveClick, characterMiddle, collected, countedClick, doubleClickReleasedAt, drag, holdWeakly, onePixelDrag, outside, pressEnterOn,
+  scriptedClickInside, selectedText, selectionReaches, shiftClick,
+} from './support/choice-gestures.ts';
 import { paragraphs, planVersioned, visitVersionedRuns } from '../src/render/versioned-plan.ts';
 import type { VersionedBlock } from '../src/content/versioned.ts';
 import { mathLabText } from '../src/text/math-lab.ts';
@@ -555,6 +559,298 @@ test.describe('formulas in schema-v2 content', () => {
     await page.locator('#leave').click();
     await page.locator('#leave').click();
     await expect(radio('C')).toBeChecked();
+  });
+
+  test.describe('a gesture that selects text in a choice changes nothing (#447, ADR 0005 section 5)', () => {
+    const label = (page: Page, letter: string) => page.locator(`#screen label[data-letter="${letter}"]`);
+    const radio = (page: Page, letter: string) => page.locator(`#screen input[type="radio"][value="${letter}"]`);
+    const letterOf = (page: Page, letter: string) => label(page, letter).locator('.MathLab__letter');
+    /** The response on screen: the lab keeps it in the attempt, drawn again on reopening; there are no strikes. */
+    async function expectState(page: Page, selected: string) {
+      for (const letter of ['A', 'B', 'C', 'D']) {
+        if (letter === selected) await expect(radio(page, letter), `${letter} checked`).toBeChecked();
+        else await expect(radio(page, letter), `${letter} not checked`).not.toBeChecked();
+      }
+    }
+    /** The same after leaving the question screen and opening it again, which draws it from the attempt. */
+    async function expectAfterReopening(page: Page, selected: string) {
+      await page.locator('#leave').click();
+      await expect(page.locator('#screen')).toHaveCount(0);
+      await page.locator('#leave').click();
+      await expectState(page, selected);
+    }
+    /** C chosen: where each gesture starts. */
+    async function chosenC(page: Page, appUrl: string) {
+      await openLab(page, appUrl);
+      await radio(page, 'C').check();
+      await expectState(page, 'C');
+    }
+    /** B's letter, and a point in the gap between the B and C labels, outside every choice. */
+    async function points(page: Page) {
+      const middle = await characterMiddle(letterOf(page, 'B'), 0);
+      const [b, c] = [(await label(page, 'B').boundingBox())!, (await label(page, 'C').boundingBox())!];
+      const gap = { x: Math.round(middle.x), y: Math.round((b.y + b.height + c.y) / 2) };
+      expect(await outside(page, gap, 'label'), 'the gap is outside every choice').toBe(true);
+      return { letter: { x: Math.round(middle.x), y: middle.y }, gap };
+    }
+
+    test('a double click on a formula whose second press is released in the gap below the choice (R19)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { gap } = await points(page);
+      const numerator = (await label(page, 'B').locator('mfrac > :first-child').boundingBox())!;
+      await doubleClickReleasedAt(page, { x: Math.round(numerator.x + numerator.width / 2), y: Math.round(numerator.y + numerator.height / 2) }, gap);
+      await expectState(page, 'C');
+      expect(await selectionReaches(label(page, 'B')), 'the double click selected text in B').toBe(true);
+      await expectAfterReopening(page, 'C');
+    });
+
+    test('a 1 px drag across a character (R20)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      await onePixelDrag(page, letterOf(page, 'B'), 0);
+      await expectState(page, 'C');
+      expect(await selectedText(page), 'the letter').toBe('B');
+      await expectAfterReopening(page, 'C');
+      // A single click still chooses at once.
+      await label(page, 'B').locator('mfrac > :first-child').click();
+      await expect(radio(page, 'B'), 'no wait for a second click').toBeChecked({ timeout: 250 });
+    });
+
+    test('a Shift-click that extends a selection in the choice (R20)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      // A drag from B's letter over its formula, then a Shift-click past the formula, inside the label.
+      const { letter } = await points(page);
+      const formula = (await label(page, 'B').locator('mfrac').boundingBox())!;
+      await drag(page, { x: letter.x - 3, y: letter.y }, { x: Math.round(formula.x + formula.width / 2), y: letter.y });
+      const dragged = await selectedText(page);
+      await shiftClick(page, { x: Math.round(formula.x + formula.width + 30), y: letter.y });
+      await expectState(page, 'C');
+      expect((await selectedText(page)).length, 'the Shift-click extended the selection').toBeGreaterThan(dragged.length);
+      expect(await selectionReaches(label(page, 'B'))).toBe(true);
+      await expectAfterReopening(page, 'C');
+    });
+
+    test('assistive technology chooses even after a drag left text selected in the choice (R22)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { letter, gap } = await points(page);
+      await drag(page, { x: letter.x - 3, y: letter.y }, gap);
+      await expectState(page, 'C');
+      expect(await selectionReaches(label(page, 'B'))).toBe(true);
+      await assistiveClick(label(page, 'B'));
+      await expectState(page, 'B');
+      await expectAfterReopening(page, 'B');
+    });
+
+    test('the click a label hands its radio is part of the same activation, so a double click still puts back the answer', async ({ page, appUrl, browserName }) => {
+      await chosenC(page, appUrl);
+      // Every click that reaches a radio, with its count.
+      await page.evaluate(() => {
+        const counts: number[] = [];
+        (window as unknown as { radioClicks: number[] }).radioClicks = counts;
+        document.addEventListener('click', event => { if ((event.target as Element).matches('input[type="radio"]')) counts.push(event.detail); }, true);
+      });
+      const radioClicks = () => page.evaluate(() => (window as unknown as { radioClicks: number[] }).radioClicks);
+      const { letter } = await points(page);
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      // WebKit hands the label's click to the radio as a click with no count, which alone would count as a change the
+      // gesture did not make. Chromium hands it on with the click's own count.
+      expect(await radioClicks(), 'the label handed its click to the radio').toEqual([browserName === 'webkit' ? 0 : 1]);
+      await countedClick(page, 2);
+      await expectState(page, 'C');
+      expect(await selectionReaches(label(page, 'B')), 'the double click selected the letter').toBe(true);
+      expect(await radioClicks(), 'the refused second click is not handed on').toHaveLength(1);
+      await expectAfterReopening(page, 'C');
+    });
+
+    test('assistive technology choosing between the clicks of a double click keeps its answer, after reopening too (R25)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { letter } = await points(page);
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      await assistiveClick(label(page, 'A'));
+      await expectState(page, 'A');
+      await countedClick(page, 2);
+      await expectState(page, 'A');
+      expect(await selectionReaches(label(page, 'B')), 'the double click selected B\'s letter').toBe(true);
+      await expectAfterReopening(page, 'A');
+    });
+
+    test('assistive technology choosing during the second press keeps its answer through a third click, after reopening too (R25)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { letter } = await points(page);
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      await page.mouse.down({ clickCount: 2 });
+      await assistiveClick(label(page, 'A'));
+      await expectState(page, 'A');
+      await page.mouse.up({ clickCount: 2 });
+      await expectState(page, 'A');
+      await countedClick(page, 3);
+      await expectState(page, 'A');
+      expect(await selectionReaches(label(page, 'B')), 'the triple click selected B\'s text').toBe(true);
+      await expectAfterReopening(page, 'A');
+    });
+
+    test('assistive technology chooses while a press that selects text is held, and that press then chooses nothing (R22)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const d = await characterMiddle(letterOf(page, 'D'), 0);
+      await page.mouse.move(Math.round(d.x) - 3, d.y);
+      await page.mouse.down();
+      await page.mouse.move(Math.round(d.x) + 40, d.y, { steps: 4 });
+      expect(await selectionReaches(label(page, 'D')), 'the held press selects text in D').toBe(true);
+      await assistiveClick(label(page, 'A'));
+      await expectState(page, 'A');
+      await page.mouse.up();
+      await expectState(page, 'A');
+      await expectAfterReopening(page, 'A');
+    });
+
+    test('Space on a radio while a press that selects text is held keeps that answer, after reopening too (R24)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { letter } = await points(page);
+      await page.mouse.move(letter.x - 3, letter.y);
+      await page.mouse.down();
+      await page.mouse.move(letter.x + 30, letter.y, { steps: 4 });
+      expect(await selectionReaches(label(page, 'B')), 'the held press selects text in B').toBe(true);
+      // A native radio takes Space (Enter does not check one); focus comes to D's radio while the press is held.
+      await radio(page, 'D').focus();
+      await page.keyboard.press('Space');
+      await expectState(page, 'D');
+      await page.mouse.up();
+      await expectState(page, 'D');
+      await expectAfterReopening(page, 'D');
+    });
+
+    test('a script choosing another answer inside the first click\'s activation keeps its change, after reopening too (R29)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { letter } = await points(page);
+      // Once B's radio has taken the click its label handed on, a script clicks A's label in the same dispatch.
+      await scriptedClickInside(page, '#screen input[type="radio"][value="B"]', '#screen label[data-letter="A"]');
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'A');
+      await countedClick(page, 2);
+      await expectState(page, 'A');
+      expect(await selectionReaches(label(page, 'B')), 'the double click selected the letter').toBe(true);
+      await expectAfterReopening(page, 'A');
+    });
+
+    test('Enter on an unrelated control between the clicks of a double click still lets it put the answer back (R30)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { letter } = await points(page);
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      // Remove Highlight, from the keyboard: a click with no count that, with nothing highlighted, changes nothing.
+      await pressEnterOn(page.locator('#unhighlight'));
+      await expectState(page, 'B');
+      await countedClick(page, 2);
+      await expectState(page, 'C');
+      expect(await selectionReaches(label(page, 'B')), 'the double click selected the letter').toBe(true);
+      await expectAfterReopening(page, 'C');
+    });
+
+    /** Attempt `n`, chosen from the keyboard as a student who tabbed to the toggle does. */
+    async function switchAttempt(page: Page, n: number) {
+      await pressEnterOn(page.locator(`#attempt-toggle [data-value="${n}"]`));
+      await expect(page.locator('main.MathLab')).toHaveAttribute('data-attempt', String(n));
+    }
+    /** Each attempt's response, read by switching to it, after leaving the question screen and opening it again. */
+    async function expectAttempts(page: Page, responses: Record<number, string>) {
+      await page.locator('#leave').click();
+      await expect(page.locator('#screen')).toHaveCount(0);
+      await page.locator('#leave').click();
+      for (const [n, selected] of Object.entries(responses)) {
+        await switchAttempt(page, Number(n));
+        await expectState(page, selected);
+      }
+    }
+
+    test('a press held on a choice while the attempt changes chooses nothing in the new attempt (R33)', async ({ page, appUrl }) => {
+      await openLab(page, appUrl);
+      await expectState(page, '');
+      const { letter } = await points(page);
+      await page.mouse.move(letter.x, letter.y);
+      await page.mouse.down();
+      await switchAttempt(page, 2);
+      await expectState(page, '');
+      await page.mouse.up();
+      await expectState(page, '');
+      await expectAttempts(page, { 1: '', 2: '' });
+    });
+
+    /** The layout, chosen from the keyboard. */
+    async function chooseLayout(page: Page, layout: 'column' | 'split') {
+      await pressEnterOn(page.locator(`#layout-toggle [data-value="${layout}"]`));
+      await expect(page.locator('#screen .MathLab__split')).toHaveCount(layout === 'split' ? 1 : 0);
+    }
+
+    test('a press held on a choice while the attempt changes chooses nothing in the new attempt, in the split layout (R33)', async ({ page, appUrl }) => {
+      await openLab(page, appUrl);
+      await chooseLayout(page, 'split');
+      await expectState(page, '');
+      const { letter } = await points(page);
+      await page.mouse.move(letter.x, letter.y);
+      await page.mouse.down();
+      await switchAttempt(page, 2);
+      expect(await outside(page, letter, 'label[data-letter="B"]'), 'the release lands on the new attempt\'s B').toBe(false);
+      await page.mouse.up();
+      await expectState(page, '');
+      await expectAttempts(page, { 1: '', 2: '' });
+    });
+
+    for (const layout of ['column', 'split'] as const) {
+      test(`a press held on a choice while Next opens another question chooses nothing there, in the ${layout} layout (R34)`, async ({ page, appUrl }) => {
+        // Questions 4 and 5 draw their choices in the same place in both layouts.
+        await openLab(page, appUrl);
+        await chooseLayout(page, layout);
+        await goTo(page, 3);
+        await expectState(page, '');
+        const { letter } = await points(page);
+        await page.mouse.move(letter.x, letter.y);
+        await page.mouse.down();
+        await pressEnterOn(page.locator('#next'));
+        await expect(page.locator('#screen')).toHaveAttribute('data-item', steps[4].item.id);
+        expect(await outside(page, letter, 'label[data-letter="B"]'), 'the release lands on question 5\'s B').toBe(false);
+        await page.mouse.up();
+        await expectState(page, '');
+        await expectAfterReopening(page, '');
+        await goTo(page, 3);
+        await expectState(page, '');
+      });
+    }
+
+    test('a double click whose second press is held while the attempt changes puts nothing into the new attempt (R33)', async ({ page, appUrl }) => {
+      await openLab(page, appUrl);
+      // Attempt 2 answers B; attempt 1 answers C.
+      await switchAttempt(page, 2);
+      await radio(page, 'B').check();
+      await switchAttempt(page, 1);
+      await radio(page, 'C').check();
+      await expectState(page, 'C');
+      const { letter } = await points(page);
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      await page.mouse.down({ clickCount: 2 });
+      await switchAttempt(page, 2);
+      await expectState(page, 'B');
+      await page.mouse.up({ clickCount: 2 });
+      await expectState(page, 'B');
+      // Attempt 1 keeps the first click's B: its gesture ended with its choices, before any press selected text.
+      await expectAttempts(page, { 1: 'B', 2: 'B' });
+    });
+
+    test('keeps no choice the layout replaced while a gesture was unfinished (R31)', async ({ page, appUrl, browserName }) => {
+      await chosenC(page, appUrl);
+      await holdWeakly(label(page, 'B'), 'B');
+      const { letter } = await points(page);
+      // One click, which a second could still join, then the split layout from the keyboard: the same question, drawn
+      // with new labels.
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      await pressEnterOn(page.locator('#layout-toggle [data-value="split"]'));
+      await expect(page.locator('#screen .MathLab__split')).toHaveCount(1);
+      await page.mouse.move(5, 5);
+      await expect.poll(collected(page, browserName, 'B'), { timeout: 15_000 }).toBe(true);
+    });
   });
 
   test('answers load only with the results, which draw explanation and rubric formulas', async ({ page, appUrl, shot }) => {

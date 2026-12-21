@@ -4,8 +4,8 @@ import { rangeFor, runsOf, scopeText } from '../render/dom-contract';
 import { draw, unmount } from '../testing/annotation-view';
 import { full, harness } from '../testing/session-support';
 import {
-  annotationScope as key, annotationsFor, choiceGesture, clickChoice, defaultStyle, firstOverlap, removeAnnotation,
-  restoreAnchor, saveAnnotation, selectionAnchor, type Anchor,
+  annotationScope as key, annotationsFor, defaultStyle, firstOverlap, removeAnnotation, restoreAnchor, saveAnnotation,
+  selectionAnchor, type Anchor,
 } from './index';
 
 const host = document.createElement('div');
@@ -265,61 +265,4 @@ it('keeps nested and coincident marks flat and restores the original markup on r
     draw(host, blocks, annotationsFor({}, stem));
     expect(scope.isEqualNode(original)).toBe(true);
   }
-});
-
-describe('a click on a choice whose text can be selected', () => {
-  const choice = (text: string) => {
-    const element = document.createElement('div');
-    element.textContent = text;
-    host.append(element);
-    return element;
-  };
-  const click = (detail: number, x = 10, y = 10) => new MouseEvent('click', { detail, clientX: x, clientY: y });
-  const select = (element: Element | null) => {
-    const selection = document.getSelection()!;
-    if (element) selection.selectAllChildren(element);
-    else selection.removeAllRanges();
-  };
-  afterEach(() => { select(null); host.replaceChildren(); });
-
-  it('chooses at once on a plain click, and on a click inside text a drag left selected', () => {
-    const b = choice('two words');
-    const gesture = choiceGesture<string>();
-    expect(clickChoice(gesture, click(1), b, 'C')).toEqual({ act: 'choose' });
-    select(b);
-    expect(clickChoice(gesture, click(1), b, 'B')).toEqual({ act: 'choose' });
-    expect(clickChoice(gesture, click(0), b, 'B'), 'a click with no count, as assistive technology sends').toEqual({ act: 'choose' });
-  });
-
-  it('chooses nothing when a drag ends with text selected in the choice', () => {
-    const b = choice('two words');
-    const gesture = choiceGesture<string>();
-    gesture.start = { x: 10, y: 10 };
-    select(b);
-    expect(clickChoice(gesture, click(1, 60, 10), b, 'C')).toEqual({ act: 'none' });
-    expect(gesture.first).toBeNull();
-  });
-
-  it('puts back the state from before a double click that selects a word, once, and a triple click too', () => {
-    const b = choice('two words');
-    const gesture = choiceGesture<string>();
-    expect(clickChoice(gesture, click(1), b, 'C')).toEqual({ act: 'choose' });
-    select(b);
-    expect(clickChoice(gesture, click(2), b, 'B')).toEqual({ act: 'restore', before: 'C' });
-    expect(clickChoice(gesture, click(3), b, 'C'), 'the third click restores nothing more').toEqual({ act: 'none' });
-    select(null);
-    expect(clickChoice(gesture, click(1), b, 'C')).toEqual({ act: 'choose' });
-    expect(clickChoice(gesture, click(2), b, 'B'), 'the second click of a triple click selects nothing yet').toEqual({ act: 'choose' });
-    select(b);
-    expect(clickChoice(gesture, click(3), b, 'C'), 'the first click\'s state, not the second\'s').toEqual({ act: 'restore', before: 'C' });
-  });
-
-  it('treats a double click that selects nothing as two clicks, and never restores another choice\'s state', () => {
-    const [b, c] = [choice('two words'), choice('three words')];
-    const gesture = choiceGesture<string>();
-    expect(clickChoice(gesture, click(1), b, 'C')).toEqual({ act: 'choose' });
-    expect(clickChoice(gesture, click(2), b, 'B')).toEqual({ act: 'choose' });
-    select(c);
-    expect(clickChoice(gesture, click(2), c, 'B'), 'a selecting click on another choice').toEqual({ act: 'none' });
-  });
 });
