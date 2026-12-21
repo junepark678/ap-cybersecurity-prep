@@ -1,0 +1,72 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q09
+slot:
+  number: 9
+  module: mcq-a
+  unit: 6
+  strand: u6-improper
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: classify
+    given: formula
+    concept: improper-convergence-by-limit-definition
+stem:
+- type: paragraph
+  text: Which statement correctly describes the following improper integral?
+- type: math-display
+  tex: \int_{2}^{\infty}6e^{4-2x}\,dx
+options:
+  A: It diverges because the upper limit of integration is infinite.
+  B: It converges to \(0\) because the integrand approaches \(0\).
+  C: It converges to \(6\) because the antiderivative is \(-6e^{4-2x}\).
+  D: It converges to \(3\) because the integrals over finite intervals approach \(3\).
+key: D
+solution:
+- type: paragraph
+  text: For \(b>2\), an antiderivative gives \(\int_{2}^{b}6e^{4-2x}\,dx=3-3e^{4-2b}\).
+    The exponential term tends to zero as \(b\to\infty\), so the improper integral converges to \(3\).
+methods:
+- name: finite-bound-limit
+  summary: Evaluate the integral up to a finite upper bound, then let the bound tend to infinity.
+- name: exponential-substitution
+  summary: Substitute \(u=e^{4-2x}\) in the finite integral to obtain \(3\int_{e^{4-2b}}^1du\),
+    whose limit is \(3\).
+distractors:
+- option: A
+  error: unbounded-means-divergent
+  note: Assume every integral over an unbounded interval diverges.
+- option: B
+  error: limit-is-integral
+  note: Report the limiting integrand value instead of accumulated area.
+- option: C
+  error: omit-chain-factor
+  note: Integrate the exponential without dividing by the magnitude of the exponent derivative.
+skeleton: Evaluate the exponential integral up to a finite bound and take the bound to infinity.
+params:
+  lower: 2
+  scale: 6
+  offset: 4
+  decay: 2
+bindings:
+- in: stem
+  at: '0'
+  text: Which statement correctly describes the following improper integral?
+- in: stem
+  at: '1'
+  text: \[\int_{<<lower>>}^{\infty}<<scale>>e^{<<offset>>-<<decay>>x}\,dx\]
+task: Which statement correctly describes the following improper integral?
