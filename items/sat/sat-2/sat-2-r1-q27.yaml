@@ -20,11 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
-    practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: goal-directed-synthesis
-  concept: student-activity-and-school-benefits
+  concept: student-growing-and-water-conservation
   evidence_kind: selected-notes
   direction: integrated-purpose
 passage:
@@ -37,37 +37,47 @@ passage:
   - Produce from the greenhouse is served in the cafeteria twice each month.
 stem:
 - type: paragraph
-  text: The student wants to highlight how the greenhouse combines student activity with a practical benefit for
-    the school. Which choice best uses relevant information from the notes to accomplish this goal?
+  text: The student wants to connect students’ greenhouse work with the school's reduced reliance
+    on treated water. Which choice best uses relevant information from the notes to accomplish this
+    goal?
 options:
-  A: The school opened a rooftop greenhouse in 2021, and collected rainwater now supplies most irrigation there.
-  B: During the academic year, students tend leafy greens whose harvest cafeteria staff serve twice monthly.
-  C: Using collected rainwater for most watering reduces the school’s reliance on treated supplies.
-  D: Students tend greens; rainwater covers most irrigation, and the produce reaches cafeteria meals twice monthly.
+  A: The school opened its rooftop greenhouse in 2021, where collected rainwater supplies most irrigation
+    and helps reduce the school's reliance on treated water.
+  B: Students grow leafy greens during the academic year, and the resulting produce is served in
+    the school cafeteria twice each month.
+  C: Collected rainwater supplies most irrigation in the rooftop greenhouse, lowering the school's
+    reliance on treated water for this regular growing program.
+  D: As students grow leafy greens during the school year, collected rainwater supplies most greenhouse
+    irrigation and reduces the school's reliance on treated water.
 key: D
 support:
   notes:
-  - 1
   - 2
   - 3
-  - 4
+  quotes:
+  - Students grow leafy greens in the greenhouse during the academic year.
+  - Collected rainwater supplies most irrigation, reducing the school’s reliance on treated water.
 rationale:
 - type: paragraph
-  text: Choice D is correct. It connects student activity with water conservation and the regular use of greenhouse
-    produce in school meals.
+  text: Choice D is correct. It links student activity to the specific practical benefit named in
+    the goal and accurately describes the rainwater supply.
 - type: paragraph
-  text: Choice A mentions the opening and water use but omits student participation and the cafeteria benefit.
+  text: Choice A is incorrect. It reports the opening and rainwater use but does not connect the
+    resource benefit with students' greenhouse work.
 - type: paragraph
-  text: Choice B gives student activity and cafeteria use but omits the water conservation benefit.
+  text: Choice B is incorrect. It connects student activity with cafeteria use, but the stated goal
+    is reduced reliance on treated water.
 - type: paragraph
-  text: Choice C describes water conservation but omits student activity and produce served at school.
+  text: Choice C is incorrect. It states the practical benefit but omits students' work in the greenhouse.
 distractors:
 - option: A
-  error: partial-growth-and-resource
-  note: This omits student activity and cafeteria use.
+  error: opening-and-resource
+  note: It reports the opening and rainwater use but does not connect the resource benefit with
+    students' greenhouse work.
 - option: B
-  error: partial-activity-and-food
-  note: This omits water conservation.
+  error: activity-and-meals
+  note: It connects student activity with cafeteria use, but the stated goal is reduced reliance
+    on treated water.
 - option: C
   error: resource-only
-  note: This omits student participation and cafeteria use.
+  note: It states the practical benefit but omits students' work in the greenhouse.

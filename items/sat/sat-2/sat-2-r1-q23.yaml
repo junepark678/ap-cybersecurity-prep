@@ -20,50 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
-    practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: synthesis-inference-transition
+  concept: market-records-geographic-reach
   evidence_kind: historical-documents
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - Historian Mara compared two town council petitions from different decades. The earlier petition asks that a
-    market square remain open on Sundays; the later one requests benches and a public clock there. Both documents
-    describe the square as a place where residents exchange news. ______
+  - Historian Lena compared two inventories from a coastal town's annual market, one kept by the
+    harbor office and one by the merchants' guild. The harbor list records stalls assigned near
+    the docks, while the guild's list names vendors who paid for shared storage. Both documents
+    also note that sellers came from several nearby villages. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For example, Mara argues that residents valued the square as a civic gathering place.
-  B: Meanwhile, Mara argues that residents valued the square as a civic gathering place.
-  C: However, Mara argues that residents valued the square as a civic gathering place.
-  D: Taken together, the petitions suggest that residents valued the square as a civic gathering place.
+  A: For example, the inventories suggest that the market drew participants from beyond the town
+    itself.
+  B: By contrast, the inventories suggest that the market drew participants from beyond the town
+    itself.
+  C: Earlier, the inventories suggest that the market drew participants from beyond the town itself.
+  D: Read together, the inventories suggest that the market drew participants from beyond the town
+    itself.
 key: D
 support:
   quotes:
-  - Both documents describe the square as a place where residents exchange news
+  - Both documents also note that sellers came from several nearby villages.
   convention: conclusion-transition
 rationale:
 - type: paragraph
-  text: Choice D is correct. Taken together introduces an inference supported by the recurring descriptions across
-    both petitions.
+  text: Choice D is correct. The matching references to vendors from nearby villages support an
+    inference about the market's reach.
 - type: paragraph
-  text: Choice A is incorrect. For example would introduce a specific instance, while this sentence draws a conclusion
-    from both documents.
+  text: Choice A is incorrect. The sentence infers a broader pattern from both records rather than
+    giving one instance of that pattern.
 - type: paragraph
-  text: Choice B is incorrect. Meanwhile indicates simultaneous events rather than an inference from the records.
+  text: Choice B is incorrect. The two records are not presented as opposing evidence; both mention
+    vendors from nearby villages.
 - type: paragraph
-  text: Choice C is incorrect. However signals contrast, but the final sentence synthesizes the petitions.
+  text: Choice C is incorrect. The passage supplies no earlier event or point in time for this inference.
 distractors:
 - option: A
   error: example-mismatch
-  note: The sentence draws a conclusion from both sources rather than supplying an example.
+  note: The sentence infers a broader pattern from both records rather than giving one instance
+    of that pattern.
 - option: B
-  error: chronology-mismatch
-  note: No simultaneous events are being described.
-- option: C
   error: contrast-mismatch
-  note: The final claim synthesizes the evidence instead of opposing it.
+  note: The two records are not presented as opposing evidence; both mention vendors from nearby
+    villages.
+- option: C
+  error: sequence-mismatch
+  note: The passage supplies no earlier event or point in time for this inference.
