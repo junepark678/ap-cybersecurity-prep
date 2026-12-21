@@ -4,6 +4,8 @@
 //   [data-apcy-scope="<id>"]   one scope: a stem, an option, a stimulus, a source, a prompt, directions or an explanation
 //   [data-apcy-block="<path>"] one block of the scope ("0", "1", "2.0" for the first block of a message or excerpt body)
 //   [data-apcy-o="<start>"]    one run: an element whose only child is one text node, starting at that offset
+//   [data-apcy-figure]         a figure (ADR 0008): its image, caption and description are not text of the scope. It
+//                              holds no runs, and a selection that starts or ends inside it is refused.
 //   [data-apcy-o][data-apcy-atom="<source>"]
 //                              one atomic run (#342): a formula, whose model text is its source string and whose
 //                              drawing is MathML. A selection that starts or ends inside it takes the whole formula,
@@ -18,6 +20,8 @@ export const SCOPE_ATTRIBUTE = 'data-apcy-scope';
 export const ANNOTATIONS_ATTRIBUTE = 'data-apcy-annotations';
 export const BLOCK_ATTRIBUTE = 'data-apcy-block';
 export const OFFSET_ATTRIBUTE = 'data-apcy-o';
+/** On a v2 figure block (ADR 0008): no selection may start or end inside it. */
+export const FIGURE_ATTRIBUTE = 'data-apcy-figure';
 /** On an atomic run: its model text, the formula's source exactly as the package holds it. */
 export const ATOM_ATTRIBUTE = 'data-apcy-atom';
 /** On an atomic run: what a quotation of it reads, in place of its source. */

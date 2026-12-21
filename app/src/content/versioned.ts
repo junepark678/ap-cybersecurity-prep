@@ -160,6 +160,38 @@ function checkDiagrams(item: QuestionItem, itemPath: string): VersionedProblem[]
   return problems;
 }
 
+/** A figure block (ADR 0008): an SVG file of the package, named by its path and digest, with its texts. */
+export type VersionedFigure = Extract<VersionedBlock, { type: 'figure' }>;
+
+/** The plain-text fields of a figure block, in the compiler's order. */
+const FIGURE_TEXTS = ['alt', 'long_description', 'caption'] as const;
+const MATH_DELIMITER = /\\[()[\]]/;
+const CONTROL = /\p{Cc}/u;
+
+/**
+ * Whether a figure's alt text, long description or caption is plain text (ADR 0008 section 1), as the compiler checks
+ * it (`figure_text_problem` in tools/apcy/versioned.py): no math delimiter, no blank text, no control character. A long
+ * description is paragraphs split at line breaks, none of them blank; the alt text and the caption are one line each.
+ */
+export function figureTextOk(field: typeof FIGURE_TEXTS[number], value: string): boolean {
+  if (MATH_DELIMITER.test(value)) return false;
+  const lines = field === 'long_description' ? value.split('\n') : [value];
+  return lines.every(line => line.trim() !== '' && !CONTROL.test(line));
+}
+
+/** Every figure block of an item's stem and its written parts' stems, with its path. */
+function figuresOf(item: QuestionItem, itemPath: string): [string, VersionedFigure][] {
+  return stemsOf(item, itemPath).flatMap(([stemPath, stem]) => stem.flatMap((block, index) =>
+    block.type === 'figure' ? [[`${stemPath}[${index}]`, block] as [string, VersionedFigure]] : []));
+}
+
+function checkFigureTexts(item: QuestionItem, itemPath: string): VersionedProblem[] {
+  return figuresOf(item, itemPath).flatMap(([path, block]) => FIGURE_TEXTS.flatMap(field => {
+    const value = block[field];
+    return value === undefined || figureTextOk(field, value) ? [] : [{ code: 'figure.text', path: `${path}.${field}` }];
+  }));
+}
+
 /** Every formula-bearing field of an item, in the compiler's order (ADR 0005 section 3). */
 function checkItemMath(item: QuestionItem, itemPath: string): VersionedProblem[] {
   const fields: [string, MathProblem | null][] = [];
@@ -196,7 +228,7 @@ export function checkVersionedPlan(value: unknown, profiles: Readonly<Record<str
     const path = `modules.${module.id}.items.${item.id}`;
     if (item.kind === 'choice' && item.options?.length !== profile.option_count)
       problems.push({ code: 'profile.option-count', path });
-    problems.push(...checkDiagrams(item, path), ...checkItemMath(item, path));
+    problems.push(...checkDiagrams(item, path), ...checkFigureTexts(item, path), ...checkItemMath(item, path));
   }
   return problems;
 }
@@ -287,7 +319,7 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
       const manifest = await read(entry, 'plan');
       if (!validateVersionedManifestShape(manifest)) throw new VersionedDataError('schema.invalid', 'plan');
       const { manifest_hash, ...manifestBody } = manifest;
-      const { plan, profile, plan_hash, asset_hashes } = manifestBody;
+      const { plan, profile, plan_hash, asset_hashes, figures = {} } = manifestBody;
       if (plan_hash !== entry.hash || manifest_hash !== entry.manifestHash || await digest(manifestBody) !== manifest_hash)
         throw new VersionedDataError('hash.mismatch', 'plan');
       if (`${plan.program}/${plan.edition}/${plan.form}` !== entry.id)
@@ -333,8 +365,14 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
             throw new VersionedDataError('questions.mismatch', mid);
           for (const item of value.items) {
             const path = `modules.${mid}.items.${item.id}`;
-            const [problem] = [...checkDiagrams(item, path), ...checkItemMath(item, path)];
+            const [problem] = [...checkDiagrams(item, path), ...checkFigureTexts(item, path), ...checkItemMath(item, path)];
             if (problem) throw new VersionedDataError(problem.code, problem.path);
+            // A figure names a file of the package's inventory by its digest (ADR 0008 section 3). The bytes were
+            // checked when the package was compiled and catalogued; the app never reads or hashes them.
+            for (const [figurePath, figure] of figuresOf(item, path)) {
+              if (!Object.prototype.hasOwnProperty.call(figures, figure.src) || figures[figure.src] !== figure.sha256)
+                throw new VersionedDataError('figure.inventory', `${figurePath}.src`);
+            }
           }
           await verifyAsset('questions', mid, value);
           return value;

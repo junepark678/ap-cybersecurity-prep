@@ -22,7 +22,8 @@ from apcy.pdf.documents import documents
 from apcy.pdf.math import cmap, resolved_math_font
 from apcy.pdf.report import ERRORS, Report
 from apcy.pdf.student import PrivateMaterial
-from apcy.versioned import package_from_plan
+from apcy.svg_safe import check_svg
+from apcy.versioned import package_with_figures
 from apcy.yamlio import LoadError, load_json
 
 TEMPLATE = Path(__file__).with_name("booklet.latex").resolve()
@@ -211,12 +212,13 @@ def _run(
     check: bool,
     report: Report,
     sources: dict[str, tuple[Path, ...]],
-    versioned: tuple[dict, dict[str, plan.PlanDocument]] | None = None,
+    versioned: tuple[dict, dict[str, plan.PlanDocument], dict[str, bytes]] | None = None,
 ) -> list[dict]:
     projections = {}
+    staged: dict[str, bytes] = {}
     if versioned:
-        manifest, books = versioned
-        figures = set()
+        manifest, books, staged = versioned
+        figures = {src for doc in books.values() for src in doc.figures}
         inventory = _plan_inventory(books)
         # Before typesetting, the authored text with its math still in TeX (#360). The extracted
         # text of each PDF is checked again after.
@@ -260,7 +262,14 @@ def _run(
         evidence.write_bytes(canonical)
         with TemporaryDirectory(prefix="apcy-pdf-") as tmp:
             work = Path(tmp)
-            version = prepare(root, figures, work)
+            source = root
+            if versioned:
+                # ADR 0008: the exact bytes the compile checked, staged here, never reread.
+                source = work / "staged"
+                for src in sorted(figures):
+                    (source / src).parent.mkdir(parents=True, exist_ok=True)
+                    (source / src).write_bytes(staged[src])
+            version = prepare(source, figures, work)
             # Each TeX job has a unique basename. Share the read-only fonts and figures.
             with ThreadPoolExecutor(max_workers=4 if sources else 1) as pool:
                 jobs = {
@@ -313,10 +322,15 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
         if not report.failures:
             try:
                 if is_plan:
-                    manifest, assets = package_from_plan(root)
-                    books = plan.documents(manifest, assets)
+                    manifest, assets, staged = package_with_figures(root)
+                    sizes = {
+                        src: (drawing.width, drawing.height)
+                        for src, data in staged.items()
+                        for drawing in [check_svg(data, src)]
+                    }
+                    books = plan.documents(manifest, assets, sizes)
                     outputs.extend(name + ext for name in books for ext in (".log", ".pdf"))
-                    versioned = manifest, books
+                    versioned = manifest, books, staged
                 pages = _run(root, proof, paper, check, report, sources, versioned)
             except ERRORS as error:
                 report.record("input", str(root), error)

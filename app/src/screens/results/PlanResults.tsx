@@ -3,7 +3,7 @@ import { annotationsFor, planAnnotationStore, planScope, planSurface, type Annot
 import { Disclosure, Segmented, Tabs, tabIds, tabPanel } from '../../components';
 import type { VersionedAnswers, VersionedQuestions } from '../../content/types';
 import { numericGraderOf, type PlanSession, type PlanState } from '../../engine/plan-session';
-import { PlanBlocks } from '../../render';
+import { PlanBlocks, type FigureSource } from '../../render';
 import { paragraphs } from '../../render/versioned-plan';
 import { t, text } from '../../text/catalogue';
 import { planBreakdown } from './breakdown';
@@ -56,8 +56,8 @@ function progressOf(frqs: readonly FrqView[]) {
   return { decided, total, done: total > 0 && decided === total && frqs.every(frq => frq.criteria !== null) };
 }
 
-function Question({ frq, prompt, exam, onJudge, shown, saving, highlights }: {
-  frq: FrqView; prompt: VersionedQuestions['items'][number] | undefined; exam: string; onJudge: Judge; shown: Shown; saving: boolean;
+function Question({ frq, prompt, figures, onJudge, shown, saving, highlights }: {
+  frq: FrqView; prompt: VersionedQuestions['items'][number] | undefined; figures?: FigureSource; onJudge: Judge; shown: Shown; saving: boolean;
   highlights: AnnotationStore;
 }) {
   const [worked, setWorked] = useState(false);
@@ -70,11 +70,11 @@ function Question({ frq, prompt, exam, onJudge, shown, saving, highlights }: {
       <h4 id={domId('mark-prompt', key)}>{text.planMarkPrompt}</h4>
       {/* The prompt's saved highlights, painted to read: nothing reopens them here (ADR 0007). A written part's stem
           (#360) is drawn outside the stem surface, so it has none; the rubric and the worked answer are not annotatable. */}
-      {prompt ? <PlanBlocks blocks={prompt.stem} scope={domId('mark-stem', key)} exam={exam}
+      {prompt ? <PlanBlocks blocks={prompt.stem} scope={domId('mark-stem', key)} figures={figures}
         annotations={{ ...annotationsFor(highlights, planScope(key, planSurface.stem)), reopen: false }} /> : null}
       {prompt?.parts?.map(part => <div class="PlanMark__part" key={part.part} data-part={part.part}>
         <h5 class="PlanMark__partTitle">{t('paperPart', { part: part.part })}</h5>
-        <PlanBlocks blocks={part.stem} scope={domId('mark-part', key, part.part)} exam={exam} />
+        <PlanBlocks blocks={part.stem} scope={domId('mark-part', key, part.part)} figures={figures} />
       </div>)}
     </section>
     <section class="PlanMark__block" aria-labelledby={domId('mark-response', key)}>
@@ -90,7 +90,7 @@ function Question({ frq, prompt, exam, onJudge, shown, saving, highlights }: {
             <span class="PlanMark__number">{t('planMarkCriterion', { number: index + 1 })}</span>
             <span class="PlanMark__points">{criterion.points === 1 ? text.planMarkCriterionPointOne : t('planMarkCriterionPoints', { points: criterion.points })}</span>
             {/* The criterion is answer content: its formulas are drawn as MathML, as the prompt's are (ADR 0005). */}
-            <PlanBlocks blocks={paragraphs([criterion.text])} scope={domId('mark-criterion', key, criterion.id)} exam={exam} class="PlanMark__text" />
+            <PlanBlocks blocks={paragraphs([criterion.text])} scope={domId('mark-criterion', key, criterion.id)} class="PlanMark__text" />
           </div>
           <Segmented name={domId('judge', key, criterion.id)} size={COMPACT} hideLegend
             legend={t('planMarkCriterionName', { number: index + 1, part, question: frq.item.number })}
@@ -109,14 +109,14 @@ function Question({ frq, prompt, exam, onJudge, shown, saving, highlights }: {
       </Disclosure>
       <div id={domId('worked', key)} hidden={!worked} aria-label={text.planMarkWorked} role="region">
         {worked ? frq.worked === null ? <p>{text.planMarkNoWorked}</p>
-          : <PlanBlocks blocks={paragraphs([frq.worked])} scope={domId('mark-worked', key)} exam={exam} class="PlanMark__answer" /> : null}
+          : <PlanBlocks blocks={paragraphs([frq.worked])} scope={domId('mark-worked', key)} class="PlanMark__answer" /> : null}
       </div>
     </section>
   </div>;
 }
 
-function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, shown, saving, onSummary }: {
-  frqs: FrqView[]; questions: Loaded['questions']; exam: string; state: PlanState; selected: string; onSelect: (id: string) => void;
+function Marking({ frqs, questions, figures, state, selected, onSelect, onJudge, shown, saving, onSummary }: {
+  frqs: FrqView[]; questions: Loaded['questions']; figures?: FigureSource; state: PlanState; selected: string; onSelect: (id: string) => void;
   onJudge: Judge; shown: Shown; saving: boolean; onSummary: () => void;
 }) {
   const progress = progressOf(frqs);
@@ -142,7 +142,7 @@ function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, sh
           <span class="PlanMark__count" aria-hidden={saving ? 'true' : undefined}>{saving ? text.planMarkSavingCount : t('planMarkTabCount', { decided: frq.decided, total: frq.criteria?.length ?? 0 })}</span></>
       }))} />
     {frqs.map(frq => <div key={frq.item.id} {...tabPanel(MARKS, frq.item.id, selected)}>
-      {frq.item.id === selected ? <Question frq={frq} prompt={promptOf(frq)} exam={exam} onJudge={onJudge} shown={shown} saving={saving}
+      {frq.item.id === selected ? <Question frq={frq} prompt={promptOf(frq)} figures={figures} onJudge={onJudge} shown={shown} saving={saving}
         highlights={highlights} /> : null}
     </div>)}
   </div>;
@@ -154,7 +154,7 @@ function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, sh
  * the attempt, so it survives leaving, restoring, export and import, and it belongs to this attempt alone. The
  * totals, the practice composite among them, stay withheld until every criterion is judged.
  */
-export function PlanResults({ session, state, onJudge }: { session: PlanSession; state: PlanState; onJudge: Judge }) {
+export function PlanResults({ session, state, onJudge, figures }: { session: PlanSession; state: PlanState; onJudge: Judge; figures?: FigureSource }) {
   // A judgment is not part of the sitting until the session accepts it, and the save can take a while. Until every
   // outstanding one has settled the totals could be of a decision the student has already changed, so they are not
   // shown. The radio shows the choice meanwhile, so the control does not spring back; it follows the session once the
@@ -233,7 +233,7 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
         : <Summary breakdown={breakdown} onScoring={() => { if (model.frqs.length) choose(MARK); }} />}
     </section>
     {model.frqs.length ? <section {...tabPanel(VIEWS, MARK, view)} class="PlanResults__panel">
-      {view === MARK ? <Marking frqs={model.frqs} questions={questions} exam={session.manifest.plan.form} state={state} onJudge={judge} shown={shown} saving={pending} onSummary={() => choose(SUMMARY)}
+      {view === MARK ? <Marking frqs={model.frqs} questions={questions} figures={figures} state={state} onJudge={judge} shown={shown} saving={pending} onSummary={() => choose(SUMMARY)}
         selected={model.frqs.some(frq => frq.item.id === question) ? question : model.frqs[0]?.item.id ?? ''} onSelect={setQuestion} /> : null}
     </section> : null}
   </section>;

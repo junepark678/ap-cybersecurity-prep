@@ -1,7 +1,8 @@
 // The build-generated plan catalogue (#435): one entry per compiled v2 plan, which Home lists beside the legacy forms
 // as `APCY_DATA.planCatalogue` (docs/contracts.md). A compiled plan is a directory holding plan.js and its assets, as
 // `apcy compile-plan` writes it.
-import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { lstat, readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 
@@ -18,6 +19,8 @@ export const FIXTURE_PLANS = ['fx-paper4', 'fx-branch', 'fx-math', 'fx-bc-timed'
 export const FIXTURE_DISPLAY = 'e2e/fixtures/plans/catalogue.json';
 
 const SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const FIGURE_SRC = /^figures\/[a-z0-9][a-z0-9._-]*\.svg$/;
+const SHA256 = /^[a-f0-9]{64}$/;
 const isRecord = value => !!value && typeof value === 'object' && !Array.isArray(value);
 const title = (value, where) => {
   if (typeof value !== 'string' || !value.trim()) throw new Error(`plan display: ${where} must be a non-blank title`);
@@ -58,9 +61,39 @@ export async function readPlanDisplay(file) {
 }
 
 /**
+ * A compiled plan's figure files against its manifest's inventory (ADR 0008 section 3): each listed file is a regular
+ * file in a real `figures` directory whose bytes have the digest the manifest names, and the directory holds nothing
+ * else. A plan with no figures has neither the inventory nor the directory. The app never hashes a figure, so this is
+ * where an installed plan's figures are checked, as `apcy compile-plan` and `apcy render --check` check them.
+ */
+async function checkFigures(directory, relative, figures) {
+  const folder = resolve(directory, 'figures');
+  const listing = await lstat(folder).catch(() => null);
+  if (figures === undefined) {
+    if (listing) throw new Error(`${relative}/figures must not exist: the plan lists no figures`);
+    return;
+  }
+  if (!isRecord(figures) || !Object.keys(figures).length) throw new Error(`${relative}/plan.js lists an empty or malformed figure inventory`);
+  if (!listing?.isDirectory()) throw new Error(`${relative}/figures must be a directory, not a link or a file`);
+  const present = (await readdir(folder)).map(name => `figures/${name}`).sort();
+  const listed = Object.keys(figures).sort();
+  if (present.join('\n') !== listed.join('\n'))
+    throw new Error(`${relative}/figures holds ${present.join(', ') || 'nothing'}; the manifest lists ${listed.join(', ')}`);
+  for (const [src, digest] of Object.entries(figures)) {
+    if (!FIGURE_SRC.test(src) || typeof digest !== 'string' || !SHA256.test(digest))
+      throw new Error(`${relative}/plan.js lists ${src} without a figure path and a SHA-256 digest`);
+    const file = resolve(directory, src);
+    if (!(await lstat(file)).isFile()) throw new Error(`${relative}/${src} must be a regular file`);
+    const actual = createHash('sha256').update(await readFile(file)).digest('hex');
+    if (actual !== digest) throw new Error(`${relative}/${src} has SHA-256 ${actual}; the manifest names ${digest}`);
+  }
+}
+
+/**
  * A compiled plan's catalogue entry, read from its plan.js envelope: the tuple identity, the app-relative directory,
  * the plan and manifest hashes, the plan's title and profile, and how many sections its path has (a route counts once).
  * The build's checked display input (`planDisplay`) adds the program and edition titles and the form number it gives.
+ * Its figure files are checked against the manifest's digests first (`checkFigures`).
  */
 export async function readCompiledPlan(directory, relative, display = { programs: {}, forms: {} }) {
   const registry = {};
@@ -68,8 +101,9 @@ export async function readCompiledPlan(directory, relative, display = { programs
   const keys = Object.keys(registry).filter(key => key.endsWith('/plan'));
   if (keys.length !== 1) throw new Error(`${relative}/plan.js must register exactly one plan`);
   const envelope = registry[keys[0]];
-  const { plan, manifest_hash: manifestHash } = envelope.payload;
+  const { plan, manifest_hash: manifestHash, figures } = envelope.payload;
   if (`${envelope.exam_id}/plan` !== keys[0]) throw new Error(`${relative}/plan.js registers ${keys[0]} for ${envelope.exam_id}`);
+  await checkFigures(directory, relative, figures);
   const [program, edition, form] = envelope.exam_id.split('/');
   const names = display.programs[program];
   const programTitle = names?.title;

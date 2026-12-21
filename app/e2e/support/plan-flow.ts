@@ -19,8 +19,8 @@ export const planEntry = async (form: string): Promise<PlanEntry> =>
   readCompiledPlan(join(planFixtures, form), `exams/${form}`, await readPlanDisplay(join(appRoot, FIXTURE_DISPLAY)));
 
 /**
- * Serve a plan catalogue of `entries` alone and their forms' assets from the compiled fixtures. Returns the asset
- * paths requested, relative to exams/, in order.
+ * Serve a plan catalogue of `entries` alone and their forms' assets and figure files (ADR 0008) from the compiled
+ * fixtures. Returns the paths requested, relative to exams/, in order.
  */
 export async function routePlans(page: Page, entries: readonly PlanEntry[]) {
   const requests: string[] = [];
@@ -28,12 +28,13 @@ export async function routePlans(page: Page, entries: readonly PlanEntry[]) {
     contentType: 'application/javascript', body: `self.APCY_DATA={planCatalogue:${JSON.stringify(entries)}};`,
   }));
   const forms = entries.map(entry => entry.directory.slice('exams/'.length));
-  await page.route(new RegExp(`/exams/(?:${forms.join('|')})/.+\\.js$`), route => {
+  await page.route(new RegExp(`/exams/(?:${forms.join('|')})/.+\\.(?:js|svg)$`), route => {
     // The suffix after the last /exams/, so the path holds under file:// too, where the app sits deeper than the root.
     const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
     const path = pathname.slice(pathname.lastIndexOf('/exams/') + '/exams/'.length);
     requests.push(path);
-    return route.fulfill({ contentType: 'application/javascript', path: join(planFixtures, path) });
+    const contentType = path.endsWith('.svg') ? 'image/svg+xml' : 'application/javascript';
+    return route.fulfill({ contentType, path: join(planFixtures, path) });
   });
   return requests;
 }

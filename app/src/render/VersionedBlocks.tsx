@@ -1,20 +1,22 @@
-// One renderer for schema-v2 content (#342): directions, stems, choices, tables, flow diagrams, explanations and rubric
-// criteria, with formulas drawn as native MathML in the vendored math face (ADR 0005). Every string from a package is a
-// child string or a formula built element by element (render/math.ts), so nothing in content becomes markup. Runs keep
-// the offsets of versioned-plan.ts, and a formula is one atomic run, so selection and highlights take it whole.
+// One renderer for schema-v2 content (#342): directions, stems, choices, tables, flow diagrams, figures, explanations
+// and rubric criteria, with formulas drawn as native MathML in the vendored math face (ADR 0005). Every string from a
+// package is a child string or a formula built element by element (render/math.ts), so nothing in content becomes
+// markup, and a figure is an <img> of an SVG file the compiler checked (ADR 0008), so it can neither run script nor
+// fetch anything. Runs keep the offsets of versioned-plan.ts, and a formula is one atomic run, so selection and
+// highlights take it whole; a figure has no runs.
 import type { ComponentChildren, JSX, RefObject } from 'preact';
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { VersionedBlock } from '../content/versioned';
 import { fillMath, mathText } from '../text/math';
 import type { BlocksVariant } from './Blocks';
 import {
-  ANNOTATIONS_ATTRIBUTE, ATOM_ATTRIBUTE, BLOCK_ATTRIBUTE, BREAK_ATTRIBUTE, OFFSET_ATTRIBUTE, SAY_ATTRIBUTE, SCOPE_ATTRIBUTE,
-  type AnnotationLayer,
+  ANNOTATIONS_ATTRIBUTE, ATOM_ATTRIBUTE, BLOCK_ATTRIBUTE, BREAK_ATTRIBUTE, FIGURE_ATTRIBUTE, OFFSET_ATTRIBUTE, SAY_ATTRIBUTE,
+  SCOPE_ATTRIBUTE, type AnnotationLayer,
 } from './dom-contract';
 import { markClass, paintRuns, runProps, stopProps } from './highlights';
 import { mathElement, mathLayout } from './math';
 import type { HighlightStop, Run } from './plan';
-import { planVersioned, TRAILING_PUNCTUATION, visitVersionedRuns, type PlannedVBlock } from './versioned-plan';
+import { planVersioned, TRAILING_PUNCTUATION, visitVersionedRuns, type PlannedVBlock, type PlannedVFigure } from './versioned-plan';
 import './Blocks.css';
 import './Math.css';
 
@@ -217,7 +219,60 @@ function FlowDiagram({ block }: { block: Extract<PlannedVBlock, { type: 'diagram
   </figure>;
 }
 
-function BlockView({ block }: { block: PlannedVBlock }) {
+/**
+ * Where a v2 scope's figures are (ADR 0008 section 4): the validated catalogue directory of the package, and its
+ * inventory of figure files by digest as the manifest lists it. The directory is always the catalogue's, never made
+ * from a form id.
+ */
+export interface FigureSource { directory: string; inventory: Readonly<Record<string, string>> }
+
+const SEGMENT = '[a-z0-9]+(?:-[a-z0-9]+)*';
+const FIGURE_DIRECTORY = new RegExp(`^exams(?:/${SEGMENT})+$`);
+const FIGURE_SRC = /^figures\/[a-z0-9][a-z0-9._-]*\.svg$/;
+
+/**
+ * The page-relative URL of a figure: the package's directory and the figure's path in it. Null where the directory or
+ * the path is not one the catalogue and the schema allow, or the package's inventory does not list the file by the
+ * digest the block names; the figure is then shown as its fallback box.
+ */
+export function versionedFigureUrl(source: FigureSource | undefined, figure: { src: string; sha256: string }): string | null {
+  if (!source || !FIGURE_DIRECTORY.test(source.directory) || !FIGURE_SRC.test(figure.src)) return null;
+  const listed = Object.prototype.hasOwnProperty.call(source.inventory, figure.src) && source.inventory[figure.src] === figure.sha256;
+  return listed ? `${source.directory}/${figure.src}` : null;
+}
+
+/**
+ * A figure (ADR 0008 section 4): the image at its own size, never wider than the column, in a box that scrolls sideways
+ * when the column is narrower than 15rem; its caption under it; and its long description in a disclosure after it,
+ * closed until opened. An image that cannot be shown leaves a box with its alt text in its place, and the description
+ * still opens. None of it is text of the scope: no runs, and a selection that starts or ends in it is refused
+ * (`FIGURE_ATTRIBUTE`, ADR 0007).
+ */
+function FigureView({ block, figures }: { block: PlannedVFigure; figures?: FigureSource }) {
+  const url = versionedFigureUrl(figures, block);
+  const [broken, setBroken] = useState<string | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  // The image is sized once it has loaded: a resize of it measures again.
+  useScrollRegion(box, mathText.figureScroll, scrolls, element => [element.firstElementChild]);
+  const missing = fillMath(mathText.figureMissing, { alt: block.alt });
+  return <div class="PlanFigure" {...blockAttributes(block)} {...{ [FIGURE_ATTRIBUTE]: '' }}>
+    <figure class="PlanFigure__figure">
+      <div class="PlanFigure__scroll" ref={box}>
+        {url !== null && broken !== url
+          ? <img class="PlanFigure__image" src={url} alt={block.alt} draggable={false} onError={() => setBroken(url)} />
+          : <div class="PlanFigure__missing" role="img" aria-label={missing}>{missing}</div>}
+      </div>
+      {block.caption === undefined ? null : <figcaption class="PlanFigure__caption">{block.caption}</figcaption>}
+    </figure>
+    <details class="PlanFigure__description">
+      {/* WebKit leaves a summary out of the tab order unless it is given a place in it. */}
+      <summary class="PlanFigure__summary" tabIndex={0}>{mathText.figureDescription}</summary>
+      <div class="PlanFigure__text">{block.description.map((line, index) => <p class="PlanFigure__paragraph" key={index}>{line}</p>)}</div>
+    </details>
+  </div>;
+}
+
+function BlockView({ block, figures }: { block: PlannedVBlock; figures?: FigureSource }) {
   switch (block.type) {
     case 'paragraph': return <p class="Blocks__paragraph" {...blockAttributes(block)}><Runs runs={block.text} /></p>;
     case 'formula': return <div class={`Blocks__formula Blocks__formula--${block.run.math?.display ? 'display' : 'inline'}`} {...blockAttributes(block)}>
@@ -234,6 +289,7 @@ function BlockView({ block }: { block: PlannedVBlock }) {
       </div>
     </figure>;
     case 'diagram': return <FlowDiagram block={block} />;
+    case 'figure': return <FigureView block={block} figures={figures} />;
   }
 }
 
@@ -245,6 +301,8 @@ export interface VersionedBlocksProps {
   annotations?: AnnotationLayer;
   variant?: BlocksVariant;
   class?: string;
+  /** The package the scope's figures come from. Without it a figure shows its fallback box. */
+  figures?: FigureSource;
 }
 
 /** One scope of v2 content. Planning is a single pass, redone on each render; Preact's diff keeps the DOM in place. */
@@ -258,7 +316,7 @@ export function versionedWithSeparateStops(props: VersionedBlocksProps) {
   return { content: renderVersioned(props, stops), stops };
 }
 
-function renderVersioned({ blocks, scope, annotations, variant = 'stem', class: extra }: VersionedBlocksProps, stops?: HighlightStop[]) {
+function renderVersioned({ blocks, scope, annotations, variant = 'stem', class: extra, figures }: VersionedBlocksProps, stops?: HighlightStop[]) {
   const plan = planVersioned(blocks);
   if (annotations?.records.length) {
     const entries: [Run, string][] = [];
@@ -266,6 +324,7 @@ function renderVersioned({ blocks, scope, annotations, variant = 'stem', class: 
     paintRuns(entries, annotations, stops);
   }
   return <div class={`Blocks Blocks--${variant} Blocks--versioned${extra ? ` ${extra}` : ''}`} {...{ [SCOPE_ATTRIBUTE]: scope, [ANNOTATIONS_ATTRIBUTE]: annotations?.scope }}>
-    {plan.map(block => <BlockView key={block.path} block={block} />)}
+    {/* A figure is keyed by its scope and file too: the next prompt's figure is a new one, with its description closed. */}
+    {plan.map(block => <BlockView key={block.type === 'figure' ? `${block.path} ${scope} ${block.src}` : block.path} block={block} figures={figures} />)}
   </div>;
 }
