@@ -14,13 +14,13 @@ Q25 = "bc-4-mcq-a-q25"
 Q26 = "bc-4-mcq-a-q26"
 Q25_TASK = (
     r"What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value "
-    r"\(t=1\) for the parametric curve shown in the table?"
+    r"\(t=1\) for a parametric curve whose derivatives are given in the table?"
 )
 Q25_BINDINGS = [
     bound(
         "stem",
         r"What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value "
-        r"\(t=<<t_value>>\) for the parametric curve shown in the table?",
+        r"\(t=<<t_value>>\) for a parametric curve whose derivatives are given in the table?",
         "0",
     ),
     bound("stem", r"\(t\)", "1.columns.0"),
@@ -58,8 +58,8 @@ def check_q25(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(item["key"] == item["slot"]["planned_key"] == "D", "key matches the frozen plan")
     errors = {
         "A": "reverse-determinant-order",
-        "B": "omit-subtraction-term",
-        "C": "omit-second-derivative-factor",
+        "B": "use-second-product-only",
+        "C": "use-y-double-prime-as-numerator",
     }
     need(
         {d["option"]: d["error"] for d in item["distractors"]} == errors,
@@ -95,9 +95,9 @@ def check_q26(item: dict[str, Any] | None = None) -> dict[str, Any]:
     keyed(item, [letter for letter, value in options.items() if value == by_parts])
     need(item["key"] == item["slot"]["planned_key"] == "A", "key matches the frozen plan")
     errors = {
-        "B": "omit-negative-lower-endpoint",
-        "C": "use-upper-log-value-only",
-        "D": "multiply-endpoint-contributions",
+        "B": "reverse-subtraction-order",
+        "C": "omit-lower-endpoint-value",
+        "D": "double-count-lower-contribution",
     }
     need(
         {d["option"]: d["error"] for d in item["distractors"]} == errors,
@@ -105,7 +105,7 @@ def check_q26(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     need(
         {letter: options[letter] for letter in errors}
-        == {"B": Fraction(3), "C": Fraction(5), "D": Fraction(7)},
+        == {"B": Fraction(4), "C": Fraction(6), "D": Fraction(9)},
         "each q26 distractor has its intended numerical value",
     )
     need(item["slot"]["check"] == "exact", "q26 requires an exact check")

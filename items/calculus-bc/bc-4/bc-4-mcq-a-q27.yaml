@@ -29,14 +29,14 @@ stem:
 - type: paragraph
   text: What is the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
 options:
-  A: \(0.1\)
+  A: \(0.2\)
   B: \(0.5\)
   C: \(0.866\)
   D: \(1.047\)
 key: B
 solution:
 - type: paragraph
-  text: The Maclaurin series for \(\sin x\) is \(\sum_{n=0}^{\infty}\frac{(-1)^n x^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\).
+  text: The Maclaurin series for \(\sin x\) is \(\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}\).
     Substituting \(x=\pi/6\) gives the displayed series, so its sum is \(\sin(\pi/6)=1/2\).
 methods:
 - name: recognize-sine-series
@@ -46,14 +46,14 @@ methods:
   summary: Compare the powers and factorials with the sine expansion, then substitute pi/6.
 distractors:
 - option: A
-  error: decimal-place-evaluation-error
-  note: Makes an arithmetic or decimal-place error while evaluating the exact value 1/2.
+  error: substitute-rounded-angle
+  note: Substitutes 0.2 for \(\pi/6\) and reports \(\sin(0.2)\approx0.2\).
 - option: C
   error: confuse-sine-and-cosine
-  note: Uses cos(pi/6)=sqrt(3)/2 instead of sin(pi/6)=1/2.
+  note: Uses \(\cos(\pi/6)=\sqrt{3}/2\) instead of \(\sin(\pi/6)=1/2\).
 - option: D
-  error: report-angle-as-sine-value
-  note: Reports pi/3 as a decimal instead of evaluating sine at the given angle pi/6.
+  error: report-angle-rounded
+  note: Reports the angle \(\pi/3\) in radians, rounded to 1.047, instead of evaluating sine at \(\pi/6\).
 skeleton: Recognize the Maclaurin series for sine and evaluate it at a familiar angle.
 params:
   start: 0

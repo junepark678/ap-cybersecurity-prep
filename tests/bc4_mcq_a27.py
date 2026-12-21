@@ -40,10 +40,8 @@ def check_q27() -> dict[str, Any]:
     )
     need((start, angle_den, base, offset) == (0, 6, 2, 1), "fixed sine-series inputs")
     values = {k: v.replace(r"\(", "").replace(r"\)", "") for k, v in item["options"].items()}
-    need(
-        values == {"A": "0.1", "B": "0.5", "C": "0.866", "D": "1.047"},
-        "all options must preserve the frozen ascending numeric order",
-    )
+    need(values == {"A": "0.2", "B": "0.5", "C": "0.866", "D": "1.047"},
+         "options preserve the frozen ascending numeric order")
     # Recognize the Taylor coefficients directly.
     recognized = Fraction(1, 2)  # sin(pi/6)
     # The Maclaurin odd-power factorial pattern is the sine series; evaluate using its known angle.
@@ -54,9 +52,9 @@ def check_q27() -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "decimal-place-evaluation-error",
+            "A": "substitute-rounded-angle",
             "C": "confuse-sine-and-cosine",
-            "D": "report-angle-as-sine-value",
+            "D": "report-angle-rounded",
         },
         "each q27 distractor error is specific and valid",
     )

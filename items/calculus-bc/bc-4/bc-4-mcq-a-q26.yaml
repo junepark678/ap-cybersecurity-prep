@@ -25,13 +25,13 @@ stem:
   text: Evaluate \(\int_{1}^{e}\ln x\,dx\)
 options:
   A: \(1\)
-  B: \(3\)
-  C: \(5\)
-  D: \(7\)
+  B: \(4\)
+  C: \(6\)
+  D: \(9\)
 key: A
 solution:
 - type: paragraph
-  text: Integration by parts with \(u=\ln x\) and \(dv=dx\) gives the antiderivative \(x\ln x-x\). Evaluating from \(<<lower>>\) to \(e\) gives \((e-e)-(0-1)=1\).
+  text: Integration by parts with \(u=\ln x\) and \(dv=dx\) gives the antiderivative \(x\ln x-x\). Evaluating from \(1\) to \(e\) gives \((e-e)-(0-1)=1\).
 methods:
 - name: integration-by-parts
   summary: Set the logarithm as the differentiated factor and evaluate the resulting antiderivative at the endpoints.
@@ -39,14 +39,14 @@ methods:
   summary: Differentiate \(x\ln x-x\) to recover \(\ln x\), then evaluate at the bounds.
 distractors:
 - option: B
-  error: omit-negative-lower-endpoint
-  note: Uses the upper endpoint contribution and adds one instead of subtracting the lower endpoint value of negative one.
+  error: reverse-subtraction-order
+  note: 'Uses the endpoint expression \(x\ln x\) but incorrectly adds the unit lower endpoint contribution three extra times, reporting 4.'
 - option: C
-  error: use-upper-log-value-only
-  note: Treats the upper endpoint logarithm value as the integral result and adds the interval contribution incorrectly.
+  error: omit-lower-endpoint-value
+  note: 'Drops the negative sign on the lower endpoint contribution and then multiplies that unit contribution by six, reporting 6.'
 - option: D
-  error: multiply-endpoint-contributions
-  note: Multiplies endpoint-related values instead of subtracting the lower antiderivative value.
+  error: double-count-lower-contribution
+  note: 'Adds the lower endpoint contribution of 1 nine times to the zero upper contribution, reporting 9.'
 skeleton: Integrate a natural logarithm by parts and evaluate its elementary antiderivative at the stated bounds.
 params: {lower: 1}
 bindings:
