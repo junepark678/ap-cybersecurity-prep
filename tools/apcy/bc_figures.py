@@ -31,7 +31,7 @@ KINDS = ("function-graph", "derivative-graph", "slope-field", "region", "polar-c
 # The inputs each kind takes besides the common ones: an input of another kind is refused (a
 # `field` on a graph, a `polar` on a region), so a figure carries only what its kind draws.
 COMMON_KEYS = frozenset({"schema_version", "id", "kind", "title", "window", "grid", "label_every"})
-COMMON_KEYS |= {"scale"}
+COMMON_KEYS |= {"scale", "describe"}
 KIND_KEYS = {
     "function-graph": frozenset({"curves", "points"}),
     "derivative-graph": frozenset({"curves", "points"}),
@@ -183,6 +183,13 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
             found.append(f"curves.{name}: give exactly one of `expr` and `data`")
         if "data" in curve and sorted(p[0] for p in curve["data"]) != [p[0] for p in curve["data"]]:
             found.append(f"curves.{name}.data: x values must increase")
+    if spec.get("describe") == "vertices" and not (
+        kind in ("function-graph", "derivative-graph")
+        and all("data" in curve for curve in curves.values())
+    ):
+        found.append(
+            "describe: vertices is for a graph whose curves are all `data` (drawn through points)"
+        )
     extra = sorted(set(spec) - COMMON_KEYS - KIND_KEYS[kind])
     if extra:
         found.append(f"a {kind} has no `{'`, `'.join(extra)}`")
@@ -986,6 +993,23 @@ def _describe_curve(curve: dict[str, Any]) -> list[str]:
     return sentences
 
 
+def _describe_vertices(curve: dict[str, Any]) -> list[str]:
+    """The long description of a curve drawn through points when it must not read the graph for
+    the student: its points, then how each segment between neighbours runs (level, rising or
+    falling). It says nothing about the x-axis, a sign or an extreme."""
+    name = _curve_name(curve)
+    data = curve["data"]
+    points = _join([f"({_n(x)}, {_n(y)})" for x, y in data])
+    runs = []
+    for (xa, ya), (xb, yb) in zip(data, data[1:], strict=False):
+        verb = "stays level" if ya == yb else ("rises" if yb > ya else "falls")
+        runs.append(f"{verb} from ({_n(xa)}, {_n(ya)}) to ({_n(xb)}, {_n(yb)})")
+    return [
+        f"The {name} is drawn through the points {points}.",
+        f"Between neighbouring points the {name} is a line segment: it {_join(runs)}.",
+    ]
+
+
 def _describe_marks(spec: dict[str, Any]) -> list[str]:
     curves = {c["id"]: c for c in spec.get("curves", [])}
     out = []
@@ -1059,7 +1083,9 @@ def describe_long(spec: dict[str, Any]) -> str:
     """The long description of a figure, read from its spec; an item's text must equal it, so it
     cannot disagree with the drawing (a slope field lists every segment; a graph lists the
     turning points, the meetings with the x-axis and the marked points; a polar curve lists the
-    signs of r and the marked points)."""
+    signs of r and the marked points). A graph whose spec says `describe: vertices` lists only the
+    points it is drawn through and the shape of each segment, for a question that asks the student
+    to read the graph (free response, #356)."""
     kind = spec["kind"]
     if kind == "slope-field":
         return describe_slope_field(spec)
@@ -1067,7 +1093,10 @@ def describe_long(spec: dict[str, Any]) -> str:
         return _describe_polar(spec)
     sentences: list[str] = []
     for curve in spec["curves"]:
-        sentences += _describe_curve(curve)
+        if spec.get("describe") == "vertices":
+            sentences += _describe_vertices(curve)
+        else:
+            sentences += _describe_curve(curve)
     if kind == "region":
         curves = {c["id"]: c for c in spec["curves"]}
         region = spec["region"]

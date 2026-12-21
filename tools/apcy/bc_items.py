@@ -1203,6 +1203,20 @@ def solution_text(item: dict[str, Any]) -> str:
     return "\n\n".join(parts)
 
 
+def _plan_slots(modules: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The plan's slots: each drafted module in order, and the skippable practice break after the
+    module the profile names (#336) when a module follows it (a break that ends the plan is no
+    break)."""
+    slots: list[dict[str, Any]] = []
+    for index, module in enumerate(modules):
+        slots.append({"type": "module", "module": module["id"]})
+        if module["id"] == K.BREAK_AFTER and index + 1 < len(modules):
+            slots.append(
+                {"type": "break", "minutes": K.BREAK_MINUTES, "skippable": K.BREAK_SKIPPABLE}
+            )
+    return slots
+
+
 def plan_source(form: Form, items: dict[str, dict[str, Any]], base: Path, out: Path) -> Path:
     """Write the schema-v2 authoring directory of the drafted items and return it.
 
@@ -1284,7 +1298,7 @@ def plan_source(form: Form, items: dict[str, dict[str, Any]], base: Path, out: P
         "form": form["form"],
         "profile": "calculus-bc/1",
         "title": f"Calculus BC practice form {form['form'][3:]} (drafted items only)",
-        "slots": [{"type": "module", "module": m["id"]} for m in modules],
+        "slots": _plan_slots(modules),
         "modules": modules,
     }
     (out / "plan.json").write_text(

@@ -1120,7 +1120,7 @@ rows:
 - item: bc-1-frq-a-q02
   part: a
   response_format: paper
-  item_hash: 21aff392014c11abeae1eba23bd7e439ca8310a72badaf27edb261e37d82889f
+  item_hash: 2af41a6fc0a3a3aac1062bd30e30a03d3696b442a01dc2f6928f983e5e54072b
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -1148,9 +1148,9 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items and the eight free-response parts (stems, figure text,
-        answers, solutions) found no pair at or above the report limit (0.50) and no leak candidate for
-        this part.
+      detail: 'apcy dupes over the 23 multiple-choice items and 8 free-response parts of form 1: no pair at
+        or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
+        or figure text.'
     clues:
       result: clear
       detail: The stem gives both rates and the time; the part names dy/dx, so no wording points to a
@@ -1169,7 +1169,7 @@ rows:
 - item: bc-1-frq-a-q02
   part: b
   response_format: paper
-  item_hash: 6942efd72f52496cf1a529a0246b1ee96aae56f782a87bf9f04b804de5c9f77f
+  item_hash: 43fd6f79224f331761b3d77af240578e88534dcf83c2aae054020f9dedd8ef22
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -1198,9 +1198,9 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items and the eight free-response parts (stems, figure text,
-        answers, solutions) found no pair at or above the report limit (0.50) and no leak candidate for
-        this part.
+      detail: 'apcy dupes over the 23 multiple-choice items and 8 free-response parts of form 1: no pair at
+        or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
+        or figure text.'
     clues:
       result: clear
       detail: The part asks increasing or decreasing, so a guess is right half the time; the reason point
@@ -1220,7 +1220,7 @@ rows:
 - item: bc-1-frq-a-q02
   part: c
   response_format: paper
-  item_hash: b80ca1a8696f5cb43504e7a9a230cc7de07d059edfe99205b8a06bfdc1a5e164
+  item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -1248,9 +1248,9 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items and the eight free-response parts (stems, figure text,
-        answers, solutions) found no pair at or above the report limit (0.50) and no leak candidate for
-        this part.
+      detail: 'apcy dupes over the 23 multiple-choice items and 8 free-response parts of form 1: no pair at
+        or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
+        or figure text.'
     clues:
       result: clear
       detail: The limits 0 and 5 are in the stem; the part says distance, not displacement, and asks for
@@ -1269,7 +1269,7 @@ rows:
 - item: bc-1-frq-a-q02
   part: d
   response_format: paper
-  item_hash: 376e63096d8929a6f9bb47f0aba135c9f7ff0b146116ffbd0b6619882e18bfac
+  item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -1300,9 +1300,9 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items and the eight free-response parts (stems, figure text,
-        answers, solutions) found no pair at or above the report limit (0.50) and no leak candidate for
-        this part.
+      detail: 'apcy dupes over the 23 multiple-choice items and 8 free-response parts of form 1: no pair at
+        or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
+        or figure text.'
     clues:
       result: clear
       detail: 'The rail at 25 equals the height 19 plus 6 that the motion reaches at t = 6 without its
@@ -1323,7 +1323,7 @@ rows:
 - item: bc-1-frq-b-q01
   part: a
   response_format: paper
-  item_hash: 271809544e567e9373c77446be02ab9432e364c367d56986369e72227c7dbed1
+  item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -1351,18 +1351,19 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes found no pair at or above the report limit (0.50). Four leak candidates, all
-        one kind: the key of bc-1-mcq-a-q23 (2.2, read as the words `2 2`) matches `(-2, 2)` in this figure''s
-        long description. Judged a tokenisation artefact: the two quantities are unrelated.'
+      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates, one artefact pinned
+        in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23, read as the words `2 2`, against `(-2, 2)`
+        in this figure''s description; unrelated quantities.'
     clues:
       result: clear
-      detail: The graph gives the vertices; the values of g(-3) and g(4) are not on it. The long description
-        lists coordinates of the vertices only.
+      detail: The graph gives the vertices; g(-3) = -2 and g(4) = -4 are accumulated areas and are not on it.
+        The values -2 and -4 that appear as vertex coordinates are values of f', not of g. The long description
+        lists the points and the shape of each segment and nothing else.
     figure:
       result: clear
-      detail: 'Generated from its spec and read back by the figure checker (half-grid-unit rule) and by
-        this question''s machine check from the SVG alone: the polyline is the spec''s data, every mark
-        is on it and on a grid intersection. The alt text states no answer.'
+      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure checker (half-grid-unit
+        rule) and by this question''s machine check from the SVG alone. The alt text and the long description
+        state no part''s key (rule `frq figure disclosure`).'
     scope:
       result: clear
       detail: 'Every part uses only the accumulation function, the first and second derivative tests and
@@ -1376,7 +1377,7 @@ rows:
 - item: bc-1-frq-b-q01
   part: b
   response_format: paper
-  item_hash: cc7fcda1de0d298e227f1f10518d1bd427b996bdc42526b8dbfebdad913cfb52
+  item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -1405,19 +1406,19 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes found no pair at or above the report limit (0.50). Four leak candidates, all
-        one kind: the key of bc-1-mcq-a-q23 (2.2, read as the words `2 2`) matches `(-2, 2)` in this figure''s
-        long description. Judged a tokenisation artefact: the two quantities are unrelated.'
+      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates, one artefact pinned
+        in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23, read as the words `2 2`, against `(-2, 2)`
+        in this figure''s description; unrelated quantities.'
     clues:
       result: clear
-      detail: 'The generated long description names the axis crossings x = -1 and x = 3, as the graph
-        shows them; it does not say which is a minimum. Whether screen-reader text should name zeros is
-        the figure generator''s decision (#448): unsettled.'
+      detail: 'The generated description no longer names the axis crossings (the earlier text said f'' crosses
+        the x-axis from below to above at x = 3, which is the key and its reason): with `describe: vertices`
+        it lists the six vertices and the shape of each segment, so the student reads the zero from the graph.'
     figure:
       result: clear
-      detail: 'Generated from its spec and read back by the figure checker (half-grid-unit rule) and by
-        this question''s machine check from the SVG alone: the polyline is the spec''s data, every mark
-        is on it and on a grid intersection. The alt text states no answer.'
+      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure checker (half-grid-unit
+        rule) and by this question''s machine check from the SVG alone. The alt text and the long description
+        state no part''s key (rule `frq figure disclosure`).'
     scope:
       result: clear
       detail: 'Every part uses only the accumulation function, the first and second derivative tests and
@@ -1431,7 +1432,7 @@ rows:
 - item: bc-1-frq-b-q01
   part: c
   response_format: paper
-  item_hash: ec221bbd4f502d331341c37ce655d255a2284ef52f4ef51df06ed79b04232d3c
+  item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -1459,18 +1460,19 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes found no pair at or above the report limit (0.50). Four leak candidates, all
-        one kind: the key of bc-1-mcq-a-q23 (2.2, read as the words `2 2`) matches `(-2, 2)` in this figure''s
-        long description. Judged a tokenisation artefact: the two quantities are unrelated.'
+      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates, one artefact pinned
+        in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23, read as the words `2 2`, against `(-2, 2)`
+        in this figure''s description; unrelated quantities.'
     clues:
       result: clear
-      detail: The stem and the description give no slope; the interval (-2, 0) is the only segment that
-        falls, which the graph shows, and no wording of the description names concavity.
+      detail: 'The description gives the vertices and that the segment from (-2, 2) to (0, -2) falls: the content
+        of the picture. The part turns it into concavity of f; no wording names concavity or the interval (-2,
+        0), and the disclosure rule finds no key in either text.'
     figure:
       result: clear
-      detail: 'Generated from its spec and read back by the figure checker (half-grid-unit rule) and by
-        this question''s machine check from the SVG alone: the polyline is the spec''s data, every mark
-        is on it and on a grid intersection. The alt text states no answer.'
+      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure checker (half-grid-unit
+        rule) and by this question''s machine check from the SVG alone. The alt text and the long description
+        state no part''s key (rule `frq figure disclosure`).'
     scope:
       result: clear
       detail: 'Every part uses only the accumulation function, the first and second derivative tests and
@@ -1484,7 +1486,7 @@ rows:
 - item: bc-1-frq-b-q01
   part: d
   response_format: paper
-  item_hash: 20ed54cdd69fb2eddfe9469fa56b60f5fdbca045e4518cae44696d1445a734c5
+  item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -1515,19 +1517,18 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes found no pair at or above the report limit (0.50). Four leak candidates, all
-        one kind: the key of bc-1-mcq-a-q23 (2.2, read as the words `2 2`) matches `(-2, 2)` in this figure''s
-        long description. Judged a tokenisation artefact: the two quantities are unrelated.'
+      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates, one artefact pinned
+        in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23, read as the words `2 2`, against `(-2, 2)`
+        in this figure''s description; unrelated quantities.'
     clues:
       result: clear
-      detail: 'The candidates -4, -1, 3 and 6 are not listed anywhere; the values of f are not on the
-        graph. The answer -2 is also the value of f'' on two segments, which is what a solver who reads
-        the graph for the answer would write: the rubric names this error (d2).'
+      detail: The key -2 is a value of f at x = 3. The coordinates (0, -2) and (2, -2) in the description are
+        values of f', a different quantity. No extreme, candidate or value of f is stated in either text.
     figure:
       result: clear
-      detail: 'Generated from its spec and read back by the figure checker (half-grid-unit rule) and by
-        this question''s machine check from the SVG alone: the polyline is the spec''s data, every mark
-        is on it and on a grid intersection. The alt text states no answer.'
+      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure checker (half-grid-unit
+        rule) and by this question''s machine check from the SVG alone. The alt text and the long description
+        state no part''s key (rule `frq figure disclosure`).'
     scope:
       result: clear
       detail: 'Every part uses only the accumulation function, the first and second derivative tests and

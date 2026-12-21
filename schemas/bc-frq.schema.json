@@ -241,11 +241,11 @@
         },
         "depends": {
           "type": "object",
-          "required": ["rule", "on"],
+          "required": ["rule", "point"],
           "additionalProperties": false,
           "properties": {
             "rule": { "enum": ["requires", "follows"] },
-            "on": { "type": "string", "pattern": "^[a-d][1-4](?![\\s\\S])" }
+            "point": { "type": "string", "pattern": "^[a-d][1-4](?![\\s\\S])" }
           }
         },
         "examples": {

@@ -250,11 +250,17 @@ def check_q01_figure(item: dict[str, Any], vertices: list[Point]) -> None:
         need(window["y"][0] <= y <= window["y"][1], f"{y} is outside the window")
     for mark in spec["points"]:
         need(mark["mark"] == "filled", f"mark {mark} is not filled")
-    # The long description names the zeros the exact methods find below.
-    zeros = zeros_of(vertices)
+    # The long description lists the vertices and the shape of each segment and nothing the parts
+    # ask for: no crossing of the axis, no sign change and none of the zeros found below.
     wording = item["figure"]["long_description"].replace("−", "-")
-    for x in zeros:
-        need(f"x = {num(x)}" in wording, f"the long description omits the zero x = {x}")
+    for x, y in vertices:
+        need(
+            f"({num(x)}, {num(y)})" in wording, f"the long description omits the vertex ({x}, {y})"
+        )
+    for word in ("cross", "touch", "x-axis", "sign", "minimum", "maximum", "concave"):
+        need(word not in wording, f"the long description says {word!r}")
+    for x in zeros_of(vertices):
+        need(f"x = {num(x)}" not in wording, f"the long description states the zero x = {x}")
 
 
 def zeros_of(points: list[Point]) -> list[Fraction]:
@@ -511,20 +517,22 @@ def decimal_part(
     part: dict[str, Any], value: float, second: float, methods: list[str], premature: float | None
 ) -> dict[str, Any]:
     """The machine record of a decimal-3 part, with the rubric's accepted value and premature
-    rounding held to what the mathematics gives (rounded and truncated agree: the rubric accepts
-    either spelling)."""
+    rounding held to what the mathematics gives (the rubric accepts the rounded value and, when it
+    differs, the truncated value: BC-A4)."""
     out = numeric_record(value, second, methods)
     rounded, truncated = rounded_text(value), truncated_text(value)
-    answer_point = next(c for c in part["rubric"] if c["kind"] == "answer")
-    need(rounded == truncated, f"rounded {rounded} and truncated {truncated} differ")
+    carriers = [c for c in part["rubric"] if "rounding" in c]
+    need(len(carriers) == 1, "one point carries the decimal value")
+    point = carriers[0]
     need(part["answer"]["value"] == rounded, f"the answer value is not {rounded}")
-    need(answer_point["rounding"]["accepted"] == [rounded], "the accepted values")
+    wanted = [rounded] if rounded == truncated else [rounded, truncated]
+    need(point["rounding"]["accepted"] == wanted, f"the accepted values are not {wanted}")
     if premature is None:
-        need(answer_point["rounding"]["premature"] is None, "the rubric names a premature value")
+        need(point["rounding"]["premature"] is None, "the rubric names a premature value")
     else:
         text = f"{premature:.3f}"
-        need(answer_point["rounding"]["premature"] == text, f"premature is {text}")
-        need(text != rounded, "premature rounding does not change the answer")
+        need(point["rounding"]["premature"] == text, f"premature is {text}")
+        need(text not in wanted, "premature rounding does not change the answer")
     return out
 
 
@@ -578,6 +586,9 @@ def check_q02() -> dict[str, dict[str, Any]]:
     )
     a_record["calc_path"] = "pending"
     need(abs(round_half(early) - 5.207) < 1e-12, "premature rounding gives 5.207")
+    need(round_half(xp(ta)) == 0.752, "x'(4) rounds to 0.752")
+    need(rounded_text(yp(ta) / round_half(xp(ta))) == "5.207", "rounding x'(4) alone gives 5.207")
+    need(rounded_text(round_half(yp(ta)) / xp(ta)) == "5.210", "rounding y'(4) alone leaves 5.210")
     need(rounded_text(1 / slope) == "0.192", "the reciprocal named in the rubric")
 
     # (b) the speed at t = 2: its rate of change, by closed form and by a difference quotient of
@@ -636,7 +647,7 @@ def check_q02() -> dict[str, dict[str, Any]]:
     c_record["calc_path"] = "pending"
     need(
         "meters" in part_c["answer"]["text"]
-        and next(c for c in part_c["rubric"] if c["kind"] == "answer")["units"] == "meters",
+        and next(c for c in part_c["rubric"] if c["id"] == "c2")["units"] == "meters",
         "units",
     )
 

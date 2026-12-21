@@ -60,6 +60,16 @@ OTHER_QUESTION = re.compile(
     r"\b(?:question\s*(?:\d|one|two|three|four|five|six)\b|bc-\d-frq|bc-\d-mcq)", re.IGNORECASE
 )
 DECIMAL_3 = re.compile(r"^-?\d+\.\d{3}$")
+# An equation of a name and a number in a reference answer: `x = 3`, `g(-3) = -2`.
+CLAUSE = re.compile(r"[A-Za-z][A-Za-z0-9']*(?:\([^)]*\))?\s*=\s*[-\u2212]?\d+(?:\.\d+)?")
+# The points whose work a calculator-active part's answer point must show (bc-tech.md:35-37).
+SETUP_KINDS = ("setup", "procedure")
+# Mathematics in rubric prose belongs in a formula (ADR 0005): an equals or order sign, a power,
+# a prime, a radical, an integral, a slash between names or a minus sign before a number.
+PROSE_MATH = re.compile(
+    r"[=<>^\u222b\u221a\u2248\u2264\u2265\u2032\u2033]|''|\bsqrt\(|\b[a-zA-Z]'(?=[(\s=,.;)])|"
+    r"(?<=\w)/(?=\w)|\u2212\s?\d"
+)
 
 
 def is_frq(item: dict[str, Any]) -> bool:
@@ -371,6 +381,87 @@ def _independence_rules(item: dict[str, Any]) -> list[Violation]:
 # -- rubric --------------------------------------------------------------------------------------
 
 
+def _plain(text: str) -> str:
+    """A response with its formula marks, spaces and minus spellings removed, to compare work."""
+    text = text.replace("\\(", "").replace("\\)", "").replace("\u2212", "-")
+    return "".join(text.split()).lower()
+
+
+def _contains(response: str, work: str) -> bool:
+    return _plain(work) in _plain(response)
+
+
+def _rounding_rules(
+    part: dict[str, Any], crit: dict[str, Any], at: str, decimal: bool
+) -> list[Violation]:
+    """The precision rules of the point that carries a decimal value (BC-A4): the value is
+    accepted to three places rounded and truncated, a value from rounding an intermediate result
+    is not, and the two examples show it."""
+    if not decimal:
+        return [
+            Violation(
+                "frq rubric",
+                at,
+                "`rounding` is present",
+                "`rounding` in a decimal-3 part only",
+                "BC-A4: three places, rounded or truncated accepted; premature rounding noted",
+            )
+        ]
+    found: list[Violation] = []
+    answer = part["answer"]
+    accepted = crit["rounding"]["accepted"]
+    expected = answer["values"].get(crit["id"]) if "values" in answer else answer.get("value")
+    if expected is not None and accepted[0] != expected:
+        found.append(
+            Violation(
+                "frq rubric",
+                at,
+                f"accepted {accepted}",
+                f"the rounded value {expected!r} first",
+                "BC-A4: the rounded value, then the truncated value when it differs",
+            )
+        )
+    for extra in accepted[1:]:
+        first, second = Fraction(accepted[0]), Fraction(extra)
+        if abs(first - second) != Fraction(1, 1000) or abs(second) >= abs(first):
+            found.append(
+                Violation(
+                    "frq rubric",
+                    at,
+                    f"accepted {accepted}",
+                    "the rounded value and, when it differs, the truncated value",
+                    "BC-A4: the truncated value is one unit of the third place nearer zero",
+                )
+            )
+    premature = crit["rounding"]["premature"]
+    if premature in accepted:
+        found.append(
+            Violation(
+                "frq rubric", at, f"premature {premature} is accepted", "a value not accepted"
+            )
+        )
+    texts = {kind: e["response"].replace("\u2212", "-") for kind, e in crit["examples"].items()}
+    if not any(a in texts["earning"] for a in accepted):
+        found.append(
+            Violation(
+                "frq example",
+                f"{at} earning",
+                "no accepted value in the earning response",
+                f"one of {accepted}",
+            )
+        )
+    if any(a in texts["not_earning"] for a in accepted):
+        found.append(
+            Violation(
+                "frq example",
+                f"{at} not_earning",
+                "an accepted value in the non-earning response",
+                "a response that does not state an accepted value",
+            )
+        )
+    return found
+
+
 def _rubric_rules(
     item: dict[str, Any], part: dict[str, Any], plan: dict[str, Any]
 ) -> list[Violation]:
@@ -383,7 +474,7 @@ def _rubric_rules(
     ids = [c["id"] for c in part["rubric"]]
     by_id = {c["id"]: c for c in part["rubric"]}
     decimal = plan["answer_form"] == K.DECIMAL_FORM
-    uses_setup = bool(set(plan["calculator"]["ops"]) & set(K.FRQ_SETUP_OPS))
+    active = plan["calculator"]["class"] == "active"
     for position, crit in enumerate(part["rubric"]):
         at = f"{where} point {crit['id']}"
         unknown = [m for m in crit["methods"] if m not in names]
@@ -424,95 +515,68 @@ def _rubric_rules(
             found.append(
                 Violation("frq rubric", at, "no `units`", "the units a units point requires")
             )
-        wants_rounding = decimal and crit["kind"] == "answer"
-        if wants_rounding != ("rounding" in crit):
-            found.append(
-                Violation(
-                    "frq rubric",
-                    at,
-                    "`rounding` is absent" if wants_rounding else "`rounding` is present",
-                    "`rounding` on the answer point of a decimal-3 part and nowhere else",
-                    "BC-A4: three places, rounded or truncated accepted; premature rounding noted",
-                )
-            )
-        if wants_rounding and "rounding" in crit:
-            accepted = crit["rounding"]["accepted"]
-            if part["answer"].get("value") != accepted[0]:
-                found.append(
-                    Violation(
-                        "frq rubric",
-                        at,
-                        f"accepted {accepted}",
-                        f"the answer's value {part['answer'].get('value')!r} first",
-                    )
-                )
-            premature = crit["rounding"]["premature"]
-            if premature in accepted:
-                found.append(
-                    Violation(
-                        "frq rubric",
-                        at,
-                        f"premature {premature} is accepted",
-                        "a value not accepted",
-                    )
-                )
-            texts = {kind: e["response"].replace("−", "-") for kind, e in crit["examples"].items()}
-            if not any(a in texts["earning"] for a in accepted):
-                found.append(
-                    Violation(
-                        "frq example",
-                        f"{at} earning",
-                        "no accepted value in the earning response",
-                        f"one of {accepted}",
-                    )
-                )
-            if any(a in texts["not_earning"] for a in accepted):
-                found.append(
-                    Violation(
-                        "frq example",
-                        f"{at} not_earning",
-                        "an accepted value in the non-earning response",
-                        "a response that does not state an accepted value",
-                    )
-                )
+        if "rounding" in crit:
+            found += _rounding_rules(part, crit, at, decimal)
         dep = crit.get("depends")
         if dep is not None:
-            if dep["on"] not in ids[:position]:
+            if dep["point"] not in ids[:position]:
                 found.append(
                     Violation(
                         "frq depends",
                         at,
-                        f"depends on {dep['on']}",
+                        f"depends on {dep['point']}",
                         f"an earlier point of the part: {ids[:position]}",
                         "no part depends on another part",
                     )
                 )
             elif (
                 dep["rule"] == "requires"
-                and by_id[dep["on"]].get("depends", {}).get("rule") == "requires"
+                and by_id[dep["point"]].get("depends", {}).get("rule") == "requires"
             ):
                 found.append(
                     Violation(
                         "frq depends",
                         at,
-                        f"requires {dep['on']}, which itself requires another point",
+                        f"requires {dep['point']}, which itself requires another point",
                         "a requirement one link long",
                     )
                 )
-    if uses_setup:
-        setups = [c["id"] for c in part["rubric"] if c["kind"] == "setup"]
+    if decimal and not any("rounding" in c for c in part["rubric"]):
+        found.append(
+            Violation(
+                "frq rubric",
+                where,
+                "no point carries `rounding`",
+                "`rounding` on the point that carries the decimal value",
+                "BC-A4: three places, rounded or truncated accepted; premature rounding noted",
+            )
+        )
+    if active:
+        shown = [c["id"] for c in part["rubric"] if c["kind"] in SETUP_KINDS]
         for crit in part["rubric"]:
-            if crit["kind"] != "answer":
+            if crit["kind"] != "answer" or not shown:
                 continue
             dep = crit.get("depends") or {}
-            if dep.get("rule") != "requires" or dep.get("on") not in setups:
+            if dep.get("rule") != "requires" or dep.get("point") not in shown:
                 found.append(
                     Violation(
                         "frq depends",
                         f"{where} point {crit['id']}",
-                        "an answer point that does not require the setup point",
-                        "a written answer from a calculator shows the setup and the value",
-                        "bc-tech.md:34-37: the answer point requires the setup point",
+                        "an answer point that does not require the setup or procedure point",
+                        f"requires one of {shown}: a calculator result needs its setup",
+                        "bc-tech.md:35-37: the student shows the setup that produced the value",
+                    )
+                )
+            elif not _contains(
+                crit["examples"]["earning"]["response"],
+                by_id[dep["point"]]["examples"]["earning"]["response"],
+            ):
+                found.append(
+                    Violation(
+                        "frq example",
+                        f"{where} point {crit['id']} earning",
+                        f"an earning response without the work of point {dep['point']}",
+                        f"a response that shows the earning work of {dep['point']} and the value",
                     )
                 )
     for name in sorted(set(names) - credited):
@@ -560,20 +624,90 @@ def _answer_rules(
         )
     if check == "editorial" and ("value" in answer or "values" in answer or "interval" in answer):
         found.append(Violation("frq answer", where, "a machine value", "none: an editorial answer"))
-    space = part["space"]
-    blocks = part["solution"]
-    chars = sum(len(b.get("text", b.get("tex", ""))) for b in blocks)
-    if len(blocks) > SOLUTION_BLOCKS_PER_PAGE or chars > SOLUTION_CHARS_PER_PAGE:
-        found.append(
-            Violation(
-                "frq space",
-                where,
-                f"{len(blocks)} blocks, {chars} characters for {space['pages']} page",
-                f"at most {SOLUTION_BLOCKS_PER_PAGE} blocks and "
-                f"{SOLUTION_CHARS_PER_PAGE} characters",
-                "ADR 0006: one page for each part; the worked solution must fit it",
+    return found
+
+
+def advisories(item: dict[str, Any]) -> list[str]:
+    """Notes that never fail a check. The response space of a part is one booklet page (ADR 0006)
+    and a worked solution longer than a page of handwriting is probably too long: the limits are
+    a proxy for the page, so a long solution is a warning to read it again, not a defect."""
+    notes = []
+    for part in item["parts"]:
+        blocks = part["solution"]
+        chars = sum(len(b.get("text", b.get("tex", ""))) for b in blocks)
+        if len(blocks) > SOLUTION_BLOCKS_PER_PAGE or chars > SOLUTION_CHARS_PER_PAGE:
+            notes.append(
+                f"{item['id']}/{part['part']}: frq space: {len(blocks)} blocks and {chars} "
+                f"characters of worked solution for {part['space']['pages']} page "
+                f"(about {SOLUTION_BLOCKS_PER_PAGE} blocks and {SOLUTION_CHARS_PER_PAGE} "
+                "characters fit one page of handwriting)"
             )
-        )
+    return notes
+
+
+def _prose_math(item: dict[str, Any]) -> list[Violation]:
+    """Mathematics in the prose of a rubric criterion or its examples sits inside a formula."""
+    found: list[Violation] = []
+    for i, part in enumerate(item["parts"]):
+        for k, crit in enumerate(part["rubric"]):
+            base = f"parts[{i}].rubric[{k}]."
+            texts = [(base + n, crit[n]) for n in ("earns", "not_earned", "setup") if n in crit]
+            for kind, example in crit["examples"].items():
+                texts.append((f"{base}examples.{kind}.response", example["response"]))
+                texts.append((f"{base}examples.{kind}.verdict", example["verdict"]))
+            for path, text in texts:
+                outside = bi.FORMULA_SPAN.sub(" ", text)
+                match = PROSE_MATH.search(outside)
+                if match:
+                    near = outside[max(0, match.start() - 12) : match.end() + 12]
+                    found.append(
+                        Violation(
+                            "frq math",
+                            f"{item['id']} {path}",
+                            f"mathematics outside a formula: {near!r}",
+                            "ADR 0005 notation: write it between \\( and \\)",
+                            "the rubric is drawn through the #342 renderer",
+                        )
+                    )
+    return found
+
+
+def _squash(text: str) -> str:
+    return "".join(text.replace("\u2212", "-").split())
+
+
+def _disclosure(item: dict[str, Any]) -> list[Violation]:
+    """The figure's alt text and long description never state a part's key: a part asks the
+    student to read the graph, and a screen reader is told only what the picture is."""
+    figure = item.get("figure")
+    if figure is None:
+        return []
+    found: list[Violation] = []
+    for field in ("alt", "long_description"):
+        text = _squash(figure[field])
+        for part in item["parts"]:
+            answer = part["answer"]
+            for clause in CLAUSE.findall(answer["text"]):
+                if _squash(clause) in text:
+                    found.append(
+                        Violation(
+                            "frq figure disclosure",
+                            f"{item['id']}/{part['part']} {field}",
+                            f"the key `{clause}` is stated",
+                            "a description that reads no part's answer from the graph",
+                        )
+                    )
+            if "interval" in answer:
+                low, high = answer["interval"]
+                if re.search(rf"[(\[]{re.escape(low)},{re.escape(high)}[)\]]", text):
+                    found.append(
+                        Violation(
+                            "frq figure disclosure",
+                            f"{item['id']}/{part['part']} {field}",
+                            f"the interval ({low}, {high}) is stated",
+                            "a description that reads no part's answer from the graph",
+                        )
+                    )
     return found
 
 
@@ -602,6 +736,8 @@ def check_frq(item: dict[str, Any], plan: dict[str, Any] | None, base: Path) -> 
     found += param_problems(item, base)
     found += _text_rules(item)
     found += _independence_rules(item)
+    found += _prose_math(item)
+    found += _disclosure(item)
     has = "scenario" in item
     if plan["setting"] == "applied" and not has:
         found.append(Violation("item scenario", where, "no scenario", "a setting and its objects"))
@@ -740,10 +876,10 @@ def criterion_text(crit: dict[str, Any]) -> str:
     dep = crit.get("depends")
     if dep is not None:
         if dep["rule"] == "requires":
-            text.append(f"Point {dep['on']} must be earned.")
+            text.append(f"Point {dep['point']} must be earned.")
         else:
             text.append(
-                f"Judged against the student's own work for point {dep['on']}, "
+                f"Judged against the student's own work for point {dep['point']}, "
                 "even if that work is wrong."
             )
     return " ".join(text)
@@ -760,7 +896,15 @@ def plan_item(item: dict[str, Any]) -> dict[str, Any]:
     stem = []
     for block in item["stem"]:
         if block["type"] == "figure":
-            stem.append({"type": "paragraph", "text": "Figure. " + item["figure"]["alt"]})
+            # No figure block exists yet (#448): until it does, the paragraph carries the alt text
+            # and the long description, so the question can be solved from the text alone.
+            figure = item["figure"]
+            stem.append(
+                {
+                    "type": "paragraph",
+                    "text": f"Figure. {figure['alt']} {figure['long_description']}",
+                }
+            )
         else:
             stem.append(dict(block))
     return {

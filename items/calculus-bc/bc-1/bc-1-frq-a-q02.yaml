@@ -87,8 +87,8 @@ parts:
           full calculator value.
       - name: separate-values-then-divide
         summary: >-
-          Evaluate x'(4) and y'(4) separately, then divide the stored values; rounding either one
-          to three places first gives 5.207 and loses the point.
+          Evaluate x'(4) and y'(4) separately, then divide the stored values; rounding x'(4) to
+          0.752 first gives 5.207 and loses the point (rounding y'(4) alone leaves 5.210).
     space:
       pages: 1
       fits: 'Two lines: the quotient of the rates and its value.'
@@ -97,39 +97,51 @@ parts:
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Writes the slope as the quotient of the rates, dy/dx = (dy/dt) / (dx/dt) = y'(4) / x'(4),
-          with the given expressions or their values at t = 4.
+          Writes the slope as the quotient of the rates,
+          \(\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{y'(4)}{x'(4)}\), with the given expressions
+          or their values at \(t = 4\).
         not_earned: >-
-          The reciprocal (x'(t) / y'(t)), a difference or a product of the rates, or the slope of
-          the position found from y(4) / x(4).
+          The reciprocal \(\frac{x'(t)}{y'(t)}\), a difference or a product of the rates, or the
+          slope of the position found from \(\frac{y(4)}{x(4)}\).
         methods: [quotient-of-rates, separate-values-then-divide]
         examples:
           earning:
-            response: 'dy/dx = y′(4) / x′(4) = 3.9158 / 0.7516'
-            verdict: 'Earned: the slope is the quotient of the two rates at t = 4.'
+            response: >-
+              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.9158}{0.7516}\)
+            verdict: >-
+              Earned: the slope is the quotient of the two rates at \(t = 4\).
           not_earning:
-            response: 'dy/dx = x′(4) / y′(4) = 0.7516 / 3.9158'
-            verdict: 'Not earned: the quotient is inverted, so it is dx/dy.'
+            response: >-
+              \(\frac{dy}{dx} = \frac{x'(4)}{y'(4)} = \frac{0.7516}{3.9158}\)
+            verdict: >-
+              Not earned: the quotient is inverted, so it is \(\frac{dx}{dy}\).
       - id: a2
         skill_group: 1.E-1.F
         kind: answer
         earns: >-
-          States dy/dx = 5.210 at t = 4. The value is accepted rounded (5.210) or truncated (5.210),
-          and as a longer decimal that agrees with it to three places.
+          States \(\frac{dy}{dx} = 5.210\) at \(t = 4\), with the quotient of the rates shown (point
+          a1). The value is accepted rounded or truncated to three places (5.210 either way), and
+          as a longer decimal that agrees with it to three places.
         not_earned: >-
-          Any other value, including 5.207 (x'(4) and y'(4) rounded to three places before dividing)
-          and 0.192 (the reciprocal).
+          A bare value with no quotient of the rates shown, or any other value, including 5.207
+          (\(x'(4)\) rounded to 0.752 before dividing) and 0.192 (the reciprocal).
         rounding:
           accepted: ['5.210']
           premature: '5.207'
+        depends: {rule: requires, point: a1}
         methods: [quotient-of-rates, separate-values-then-divide]
         examples:
           earning:
-            response: 'dy/dx = 5.210'
-            verdict: 'Earned: the value is correct to three decimal places.'
+            response: >-
+              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.9158}{0.7516} = 5.210\)
+            verdict: >-
+              Earned: the quotient of the rates is shown and the value is correct to three places.
           not_earning:
-            response: 'dy/dx = 5.207'
-            verdict: 'Not earned: x′(4) and y′(4) were rounded before dividing.'
+            response: >-
+              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.916}{0.752} = 5.207\)
+            verdict: >-
+              Not earned: the rates were rounded to three places before dividing, so the value is
+              5.207.
   - part: b
     slot:
       strand: u9-planar-motion
@@ -190,37 +202,48 @@ parts:
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Finds the rate of change of the speed at t = 2 (about −0.505), or the sign of
-          x'(2) x''(2) + y'(2) y''(2) (about −2.326), from the speed function or the components.
+          Finds the rate of change of the speed at \(t = 2\) (about \(-0.505\)), or the sign of
+          \(x'(2)x''(2) + y'(2)y''(2)\) (about \(-2.326\)), from the speed function or the
+          components.
         not_earned: >-
-          The derivative of a component (x''(2) or y''(2)) used as the rate of change of the speed,
-          or the speed itself (4.611) presented as the rate.
+          The derivative of a component (\(x''(2)\) or \(y''(2)\)) used as the rate of change of the
+          speed, or the speed itself (4.611) presented as the rate.
         methods: [derivative-of-speed, velocity-dot-acceleration]
         examples:
           earning:
-            response: 'd/dt of the speed at t = 2 is −0.505'
-            verdict: 'Earned: the derivative of the speed at t = 2 is found.'
+            response: >-
+              The derivative of the speed at \(t = 2\) is \(-0.505\).
+            verdict: >-
+              Earned: the derivative of the speed at \(t = 2\) is found.
           not_earning:
-            response: 'x″(2) = −1.262, so the speed is changing at that rate'
-            verdict: 'Not earned: the derivative of one component is not the derivative of the speed.'
+            response: >-
+              \(x''(2) = -1.262\), so the speed is changing at that rate.
+            verdict: >-
+              Not earned: the derivative of one component is not the derivative of the speed.
       - id: b2
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Concludes that the speed is decreasing at t = 2 because the derivative of the speed (or
-          the sum x'x'' + y'y'') is negative at t = 2.
+          Concludes that the speed is decreasing at \(t = 2\) because the derivative of the speed
+          (or the sum \(x'x'' + y'y''\)) is negative at \(t = 2\).
         not_earned: >-
           A conclusion without the sign reason, a reason that says only that the velocity or one
           component is decreasing, or the wrong conclusion.
         methods: [derivative-of-speed, velocity-dot-acceleration]
-        depends: {rule: requires, on: b1}
+        depends: {rule: requires, point: b1}
         examples:
           earning:
-            response: 'The speed is decreasing because its derivative is −0.505, which is negative.'
-            verdict: 'Earned: the sign of the derivative of the speed is the stated reason.'
+            response: >-
+              The speed is decreasing because its derivative at \(t = 2\) is \(-0.505\), which is
+              negative.
+            verdict: >-
+              Earned: the sign of the derivative of the speed is the stated reason.
           not_earning:
-            response: 'The speed is decreasing because y′ is positive and x′ is getting smaller.'
-            verdict: 'Not earned: the reason is about the components, not the sign of the derivative of the speed.'
+            response: >-
+              The speed is decreasing because \(y'\) is positive and \(x'\) is getting smaller.
+            verdict: >-
+              Not earned: the reason is about the components, not the sign of the derivative of the
+              speed.
   - part: c
     slot:
       strand: u9-parametric-arc-length
@@ -277,45 +300,55 @@ parts:
         skill_group: 1.C-1.D
         kind: setup
         earns: >-
-          Writes the definite integral of the speed from t = 0 to t = 5: the integrand
-          sqrt((x')^2 + (y')^2) with the given expressions, and the limits 0 and 5.
+          Writes the definite integral of the speed from \(t = 0\) to \(t = 5\): the integrand
+          \(\sqrt{(x')^2 + (y')^2}\) with the given expressions, and the limits 0 and 5.
         not_earned: >-
           An integrand without the square root or with the sum of the rates, wrong limits, or the
-          integral of the speed over the wrong interval; the integral of x' or y' alone.
+          integral of the speed over the wrong interval; the integral of \(x'\) or \(y'\) alone.
         setup: >-
-          The integral of sqrt((x'(t))^2 + (y'(t))^2) dt from 0 to 5, written with the given
-          expressions (the expressions may be in terms of t or typed as a calculator would read them).
+          The integral of \(\sqrt{(x'(t))^2 + (y'(t))^2}\) with respect to \(t\) from 0 to 5,
+          written with the given expressions (the expressions may be in terms of \(t\) or typed as
+          a calculator would read them).
         methods: [arc-length-integral]
         examples:
           earning:
-            response: '∫ from 0 to 5 of sqrt((2 + 3cos(t/2))² + (1 + 3sin(t/3))²) dt'
-            verdict: 'Earned: the integrand is the speed and the limits are 0 and 5.'
+            response: >-
+              \(\int_0^5 \sqrt{\left(2 + 3\cos\frac{t}{2}\right)^2 + \left(1 + 3\sin\frac{t}{3}\right)^2}\,dt\)
+            verdict: >-
+              Earned: the integrand is the speed and the limits are 0 and 5.
           not_earning:
-            response: '∫ from 0 to 5 of ((2 + 3cos(t/2)) + (1 + 3sin(t/3))) dt'
-            verdict: 'Not earned: the integrand is the sum of the rates, not the speed.'
+            response: >-
+              \(\int_0^5 \left(\left(2 + 3\cos\frac{t}{2}\right) + \left(1 + 3\sin\frac{t}{3}\right)\right)dt\)
+            verdict: >-
+              Not earned: the integrand is the sum of the rates, not the speed.
       - id: c2
         skill_group: 4.A-4.E
         kind: answer
         earns: >-
-          States 22.367 meters. The value is accepted rounded or truncated to three places (22.367
-          either way) and as a longer decimal that agrees with it to three places, with the unit
-          meters.
+          States 22.367 meters, with the integral of point c1 shown. The value is accepted rounded
+          or truncated to three places (22.367 either way) and as a longer decimal that agrees with
+          it to three places, with the unit meters.
         not_earned: >-
-          Any other value, a correct value without units (the point is not earned), or units that
-          are not a length.
+          A bare value with no integral shown, any other value, a correct value without units, or
+          units that are not a length.
         units: meters
         rounding:
           accepted: ['22.367']
           premature: null
-        depends: {rule: requires, on: c1}
+        depends: {rule: requires, point: c1}
         methods: [arc-length-integral]
         examples:
           earning:
-            response: '22.367 meters'
-            verdict: 'Earned: the value is correct to three places and the unit is a length.'
+            response: >-
+              \(\int_0^5 \sqrt{\left(2 + 3\cos\frac{t}{2}\right)^2 + \left(1 + 3\sin\frac{t}{3}\right)^2}\,dt = 22.367\) meters
+            verdict: >-
+              Earned: the integral is shown, the value is correct to three places and the unit is a
+              length.
           not_earning:
-            response: '22.37 meters'
-            verdict: 'Not earned: the value is rounded to two places, not three.'
+            response: >-
+              \(\int_0^5 \sqrt{\left(2 + 3\cos\frac{t}{2}\right)^2 + \left(1 + 3\sin\frac{t}{3}\right)^2}\,dt = 22.37\) meters
+            verdict: >-
+              Not earned: the value is rounded to two places, not three.
   - part: d
     slot:
       strand: u9-planar-motion
@@ -378,58 +411,71 @@ parts:
         skill_group: 3.B-3.D
         kind: setup
         earns: >-
-          Writes y(6) as the initial height plus the integral of y' from 0 to 6, with the initial
-          height 10 and the given y'(t) (an antiderivative found by hand, 19 + t − 9 cos(t/3), is
-          the same setup).
+          Writes \(y(6)\) as the initial height plus the integral of \(y'\) from 0 to 6, with the
+          initial height 10 and the given \(y'(t)\) (an antiderivative found by hand,
+          \(19 + t - 9\cos\frac{t}{3}\), is the same setup).
         not_earned: >-
-          The integral alone without the starting height 10, an integral of x' or of the speed, or
-          wrong limits.
+          The integral alone without the starting height 10, an integral of \(x'\) or of the speed,
+          or wrong limits.
         setup: >-
-          y(6) = 10 + the integral from 0 to 6 of y'(t) dt, with the given y'(t); or y(t) found by
-          antiderivative with y(0) = 10 and then evaluated at 6.
+          \(y(6) = 10 + \int_0^6 y'(t)\,dt\) with the given \(y'(t)\); or \(y(t)\) found by
+          antiderivative with \(y(0) = 10\) and then evaluated at \(t = 6\).
         methods: [initial-plus-integral, antiderivative-by-hand]
         examples:
           earning:
-            response: 'y(6) = 10 + ∫ from 0 to 6 of (1 + 3sin(t/3)) dt'
-            verdict: 'Earned: the starting height and the integral of y′ from 0 to 6.'
+            response: >-
+              \(y(6) = 10 + \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt\)
+            verdict: >-
+              Earned: the starting height and the integral of \(y'\) from 0 to 6.
           not_earning:
-            response: 'y(6) = ∫ from 0 to 6 of (1 + 3sin(t/3)) dt'
-            verdict: 'Not earned: the starting height 10 is missing.'
+            response: >-
+              \(y(6) = \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt\)
+            verdict: >-
+              Not earned: the starting height 10 is missing.
       - id: d2
         skill_group: 1.E-1.F
         kind: answer
         earns: >-
-          States y(6) = 28.745 (accepted rounded or truncated to three places, and as a longer
-          decimal that agrees with it to three places).
+          States \(y(6) = 28.745\), with the setup of point d1 shown (accepted rounded or truncated
+          to three places, and as a longer decimal that agrees with it to three places).
         not_earned: >-
-          Any other value, including 18.745 (the change in height without the starting height).
+          A bare value with no setup shown, or any other value, including 18.745 (the change in
+          height without the starting height).
         rounding:
           accepted: ['28.745']
           premature: null
-        depends: {rule: requires, on: d1}
+        depends: {rule: requires, point: d1}
         methods: [initial-plus-integral, antiderivative-by-hand]
         examples:
           earning:
-            response: 'y(6) = 28.745'
-            verdict: 'Earned: the value is correct to three decimal places.'
+            response: >-
+              \(y(6) = 10 + \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt = 28.745\)
+            verdict: >-
+              Earned: the setup is shown and the value is correct to three places.
           not_earning:
-            response: 'y(6) = 18.745'
-            verdict: 'Not earned: the value is the change in height, not the height.'
+            response: >-
+              \(y(6) = \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt = 18.745\)
+            verdict: >-
+              Not earned: the value is the change in height, not the height.
       - id: d3
         skill_group: 3.E-3.G
         kind: interpretation
         earns: >-
-          Says the robot is above the guard rail at t = 6, comparing the y-coordinate with 25. A
-          conclusion that agrees with the student's own y(6) earns the point.
+          Says the robot is above the guard rail at \(t = 6\), comparing the \(y\)-coordinate with
+          25. A conclusion that agrees with the student's own \(y(6)\) earns the point.
         not_earned: >-
-          No comparison with y = 25, a conclusion that disagrees with the student's own value, or
-          "above" with no comparison given.
-        depends: {rule: follows, on: d2}
+          No comparison with \(y = 25\), a conclusion that disagrees with the student's own value,
+          or "above" with no comparison given.
+        depends: {rule: follows, point: d2}
         methods: [initial-plus-integral, antiderivative-by-hand]
         examples:
           earning:
-            response: 'Since 28.745 > 25, the robot is above the guard rail.'
-            verdict: 'Earned: the y-coordinate is compared with 25 and the conclusion follows.'
+            response: >-
+              Since \(28.745 > 25\), the robot is above the guard rail.
+            verdict: >-
+              Earned: the \(y\)-coordinate is compared with 25 and the conclusion follows.
           not_earning:
-            response: 'The robot is above the rail.'
-            verdict: 'Not earned: no comparison of the y-coordinate with 25 is shown.'
+            response: >-
+              The robot is above the rail.
+            verdict: >-
+              Not earned: no comparison of the \(y\)-coordinate with 25 is shown.

@@ -196,7 +196,10 @@ def test_the_loader_reads_every_bc_field_of_the_drafted_records() -> None:
         assert unit.explanation, f"{unit.id} was loaded without its solution"
         assert unit.key_text, unit.id
     with_figure = {unit.id: unit for unit in items if unit.context}
-    assert set(with_figure) == {name for name in sources if name in {u.id for u in items} and "figure" in sources[name]}
+    drawn = {
+        name for name, source in sources.items() if name not in questions and "figure" in source
+    }
+    assert set(with_figure) == drawn
     # The alt text and the long description both reach the comparison and the leak search.
     q07 = with_figure["bc-1-mcq-a-q07"]
     assert " short segment of equal length " in q07.fields["stimulus"]  # the alt text
@@ -218,17 +221,26 @@ def test_the_loader_reads_each_part_of_a_bc_free_response_question() -> None:
         assert unit.explanation and unit.key_text and unit.context, unit.id
     assert {unit.group for unit in parts} == {"bc-1:bc-1-frq-a-q02", "bc-1:bc-1-frq-b-q01"}
     figure = [unit for unit in parts if unit.id.startswith("bc-1-frq-b-q01")]
-    assert all(" crosses the x axis " in unit.fields["stimulus"] for unit in figure)
+    assert all(" falls from " in unit.fields["stimulus"] for unit in figure)
+    assert not any(" crosses " in unit.fields["stimulus"] for unit in figure)
+
+
+ADJUDICATED_LEAKS = {
+    ("bc-1", "bc-1-mcq-a-q23", "key", "2 2", f"bc-1-frq-b-q01/{part}", "stimulus")
+    for part in "abcd"
+}
 
 
 def test_an_explanation_that_reaches_another_bc_stem_is_reported(tmp_path: Path) -> None:
     root = tmp_path / "bc-1"
     shutil.copytree(BC_ITEMS, root)
-    # The key of q23 (2.2) reads as the words `2 2`, which the coordinates `(-2, 2)` in the
-    # long description of the free-response figure repeat: four known artefacts, no other leak.
-    baseline = find_leaks(bc_bank(root))
-    assert {(x.source, x.what, x.phrase) for x in baseline} == {("bc-1-mcq-a-q23", "key", "2 2")}
-    assert {x.target.split("/")[0] for x in baseline} == {"bc-1-frq-b-q01"}
+    # The one adjudicated leak: the key of q23 (2.2) reads as the words `2 2`, which the
+    # coordinates `(-2, 2)` in the long description of the free-response figure repeat once for
+    # each of its four parts. The two are unrelated quantities. The set is pinned exactly: a new
+    # candidate, or one of these gone, changes the committed adjudication and fails here.
+    assert {
+        (x.exam, x.source, x.what, x.phrase, x.target, x.where) for x in find_leaks(bc_bank(root))
+    } == ADJUDICATED_LEAKS
     # The solution of q18 states a distinctive run of words; put it in the stem of q23.
     q18 = yaml.safe_load((root / "bc-1-mcq-a-q18.yaml").read_text(encoding="utf-8"))
     q23_path = root / "bc-1-mcq-a-q23.yaml"

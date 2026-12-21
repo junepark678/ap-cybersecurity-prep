@@ -18,6 +18,7 @@ from apcy import bc_conform, bc_frq, bc_items
 from apcy.blueprint import schema_violations
 from apcy.blueprint_cli import blueprint_main
 from apcy.versioned import compile_plan
+from apcy.yamlio import load_yaml
 
 BC = Path("blueprints/calculus-bc")
 ITEMS = Path("items/calculus-bc")
@@ -136,43 +137,91 @@ def test_no_question_depends_on_another_question_or_on_an_earlier_part(
 
 
 def write_copy(tmp_path: Path, name: str, edit: Callable[[dict[str, Any]], None]) -> Path:
-    data = yaml.safe_load((BASE / f"{name}.yaml").read_text(encoding="utf-8"))
+    data = load_yaml(BASE / f"{name}.yaml")
     edit(data)
     target = tmp_path / f"{name}.yaml"
     target.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
     return target
 
 
-SCHEMA_CASES: list[tuple[str, Callable[[dict[str, Any]], None]]] = [
-    ("an unknown question field", lambda d: d.update(note="x")),
-    ("an unknown part field", lambda d: d["parts"][0].update(note="x")),
-    ("two pages of response space", lambda d: d["parts"][0]["space"].update(pages=2)),
-    ("an unknown criterion kind", lambda d: d["parts"][0]["rubric"][0].update(kind="guess")),
+SCHEMA_CASES: list[tuple[str, Callable[[dict[str, Any]], None], str]] = [
+    ("an unknown question field", lambda d: d.update(note="x"), "(whole file)"),
+    ("an unknown part field", lambda d: d["parts"][0].update(note="x"), "parts[0]"),
+    (
+        "two pages of response space",
+        lambda d: d["parts"][0]["space"].update(pages=2),
+        "parts[0].space.pages",
+    ),
+    (
+        "an unknown criterion kind",
+        lambda d: d["parts"][0]["rubric"][0].update(kind="guess"),
+        "parts[0].rubric[0].kind",
+    ),
     (
         "an unknown example field",
         lambda d: d["parts"][0]["rubric"][0]["examples"]["earning"].update(x=1),
+        "parts[0].rubric[0].examples.earning",
     ),
-    ("a criterion with no example", lambda d: d["parts"][0]["rubric"][0].pop("examples")),
-    ("two parts only", lambda d: d.update(parts=d["parts"][:2])),
-    ("a skill group that is not one", lambda d: d["parts"][0]["tags"].update(skill_groups=["x"])),
+    (
+        "a criterion with no example",
+        lambda d: d["parts"][0]["rubric"][0].pop("examples"),
+        "parts[0].rubric[0].examples",
+    ),
+    ("two parts only", lambda d: d.update(parts=d["parts"][:2]), "parts"),
+    (
+        "a skill group that is not one",
+        lambda d: d["parts"][0]["tags"].update(skill_groups=["x"]),
+        "parts[0].tags.skill_groups[0]",
+    ),
     (
         "a premature value with a wrong shape",
-        lambda d: d["parts"][0]["rubric"][0].update(
+        lambda d: d["parts"][0]["rubric"][1].update(
             rounding={"accepted": ["5.2"], "premature": None}
         ),
+        "parts[0].rubric[1].rounding.accepted[0]",
     ),
-    ("a trailing newline in the id", lambda d: d.update(id=d["id"] + "\n")),
+    ("a trailing newline in the id", lambda d: d.update(id=d["id"] + "\n"), "id"),
+    (
+        "the old dependency key `on`",
+        lambda d: d["parts"][0]["rubric"][1].update(depends={"rule": "requires", "on": "a1"}),
+        "parts[0].rubric[1].depends",
+    ),
+    (
+        "a dependency with no point",
+        lambda d: d["parts"][0]["rubric"][1].update(depends={"rule": "requires"}),
+        "parts[0].rubric[1].depends.point",
+    ),
 ]
 
 
-@pytest.mark.parametrize(("label", "edit"), SCHEMA_CASES, ids=[c[0] for c in SCHEMA_CASES])
+def schema_locations(problems: list[Any]) -> set[str]:
+    """Where each schema violation sits inside the record (the violation's place without the path
+    of the file)."""
+    return {v.where.split(" ", 1)[1] if " " in v.where else v.where for v in problems}
+
+
+@pytest.mark.parametrize(
+    ("label", "edit", "location"), SCHEMA_CASES, ids=[c[0] for c in SCHEMA_CASES]
+)
 def test_the_schema_is_closed_and_strict(
-    tmp_path: Path, label: str, edit: Callable[[dict[str, Any]], None]
+    tmp_path: Path, label: str, edit: Callable[[dict[str, Any]], None], location: str
 ) -> None:
     path = write_copy(tmp_path, Q02, edit)
     data, problems = bc_items.load_item(path)
     assert data is None and problems, label
     assert {v.rule for v in problems} == {"item schema"}
+    assert location in schema_locations(problems), (label, schema_locations(problems))
+
+
+def test_an_unedited_copy_passes_the_schema(tmp_path: Path) -> None:
+    """The control of the cases above: the copy the cases edit is itself valid, so each case fails
+    for its own edit and for no other reason (a loader that reads a key such as `on` as a boolean
+    would fail every copy)."""
+    for name in QUESTIONS:
+        path = write_copy(tmp_path, name, lambda data: None)
+        data, problems = bc_items.load_item(path)
+        assert problems == [] and data is not None, name
+        assert data == load_yaml(BASE / f"{name}.yaml")
 
 
 def test_the_schema_is_chosen_by_the_id() -> None:
@@ -212,14 +261,14 @@ def reuse_name(item: dict[str, Any]) -> None:
 
 def set_depends(letter: str, point: str, rule: str, on: str) -> Callable[[dict[str, Any]], None]:
     def edit(item: dict[str, Any]) -> None:
-        criterion(item, letter, point)["depends"] = {"rule": rule, "on": on}
+        criterion(item, letter, point)["depends"] = {"rule": rule, "point": on}
 
     return edit
 
 
 def chain(item: dict[str, Any]) -> None:
-    criterion(item, "d", "d2")["depends"] = {"rule": "requires", "on": "d1"}
-    criterion(item, "d", "d3")["depends"] = {"rule": "requires", "on": "d2"}
+    criterion(item, "d", "d2")["depends"] = {"rule": "requires", "point": "d1"}
+    criterion(item, "d", "d3")["depends"] = {"rule": "requires", "point": "d2"}
 
 
 def without(letter: str, point: str, field: str) -> Callable[[dict[str, Any]], None]:
@@ -400,7 +449,6 @@ RULE_CASES: list[tuple[str, str, Callable[[dict[str, Any]], None], str]] = [
         lambda i: part(i, "a")["answer"].update(value="-2"),
         "frq answer",
     ),
-    ("a solution too long for one page", Q01, too_long, "frq space"),
     (
         "a number of a part stem that is no param",
         Q02,
@@ -441,6 +489,80 @@ RULE_CASES: list[tuple[str, str, Callable[[dict[str, Any]], None], str]] = [
         Q02,
         lambda i: part(i, "a").pop("calculator_path"),
         "item calculator",
+    ),
+    (
+        "a calculator answer that does not need its procedure",
+        Q02,
+        without("a", "a2", "depends"),
+        "frq depends",
+    ),
+    (
+        "a calculator answer that needs a point that is no setup or procedure",
+        Q02,
+        set_depends("c", "c2", "requires", "c2"),
+        "frq depends",
+    ),
+    (
+        "an earning answer example without the required work",
+        Q02,
+        lambda i: criterion(i, "a", "a2")["examples"]["earning"].update(
+            response=r"\(\frac{dy}{dx} = 5.210\)"
+        ),
+        "frq example",
+    ),
+    (
+        "an earning answer example with the work of another point",
+        Q02,
+        lambda i: criterion(i, "d", "d2")["examples"]["earning"].update(
+            response=r"\(y(6) = \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt = 28.745\)"
+        ),
+        "frq example",
+    ),
+    (
+        "rounding on a part that is not decimal",
+        Q01,
+        lambda i: criterion(i, "a", "a1").update(
+            rounding={"accepted": ["-2.000"], "premature": None}
+        ),
+        "frq rubric",
+    ),
+    (
+        "an equals sign outside a formula in a criterion",
+        Q02,
+        lambda i: criterion(i, "a", "a1").update(
+            earns=criterion(i, "a", "a1")["earns"] + " That is x = 3."
+        ),
+        "frq math",
+    ),
+    (
+        "a prime outside a formula in an example",
+        Q01,
+        lambda i: criterion(i, "b", "b2")["examples"]["earning"].update(
+            response="f' goes from negative to positive at x, so f has a minimum there."
+        ),
+        "frq math",
+    ),
+    (
+        "a minus before a number outside a formula",
+        Q01,
+        lambda i: criterion(i, "a", "a1").update(
+            not_earned=criterion(i, "a", "a1")["not_earned"] + " Not \u22122."
+        ),
+        "frq math",
+    ),
+    (
+        "a long description that states a key",
+        Q01,
+        lambda i: i["figure"].update(
+            long_description=i["figure"]["long_description"] + " It crosses the x-axis at x = 3."
+        ),
+        "frq figure disclosure",
+    ),
+    (
+        "an alt text that states a key",
+        Q01,
+        lambda i: i["figure"].update(alt=i["figure"]["alt"] + " The minimum is at x = 3."),
+        "frq figure disclosure",
     ),
     (
         "a calculator path on a part with none",
@@ -500,6 +622,123 @@ def test_the_scenario_is_registered_under_bc_1(items: dict[str, dict[str, Any]])
     changed = copy.deepcopy(items[Q02])
     changed["scenario"]["objects"] = ["an unregistered object"]
     assert bc_items.registry_rules([changed], bc_items.REGISTRY_PATH)
+
+
+# -- precision and advisories ------------------------------------------------------------------
+
+
+def decimal_part(value: str, accepted: list[str], premature: str | None) -> dict[str, Any]:
+    return {
+        "answer": {"value": value},
+        "rubric": [
+            {
+                "id": "a1",
+                "kind": "answer",
+                "rounding": {"accepted": accepted, "premature": premature},
+                "examples": {
+                    "earning": {"response": accepted[0]},
+                    "not_earning": {"response": "0.000"},
+                },
+            }
+        ],
+    }
+
+
+def rounding_rules(value: str, accepted: list[str], premature: str | None) -> list[str]:
+    record = decimal_part(value, accepted, premature)
+    crit = record["rubric"][0]
+    return [v.measured for v in bc_frq._rounding_rules(record, crit, "a1", True)]  # noqa: SLF001
+
+
+def test_rounded_and_truncated_values_that_differ_are_both_accepted() -> None:
+    """BC-A4: 22.3678 is 22.368 rounded and 22.367 truncated; the rubric takes either."""
+    assert rounding_rules("22.368", ["22.368", "22.367"], None) == []
+    assert rounding_rules("-1.235", ["-1.235", "-1.234"], "-1.200") == []
+    assert rounding_rules("5.210", ["5.210"], "5.207") == []
+
+
+@pytest.mark.parametrize(
+    ("value", "accepted"),
+    [
+        ("22.368", ["22.368", "22.366"]),  # two places apart
+        ("22.368", ["22.368", "22.369"]),  # farther from zero than the rounded value
+        ("22.368", ["22.367", "22.368"]),  # the rounded value is not first
+        ("-1.235", ["-1.235", "-1.236"]),  # farther from zero
+    ],
+)
+def test_an_accepted_value_must_be_the_rounded_or_the_truncated_value(
+    value: str, accepted: list[str]
+) -> None:
+    assert rounding_rules(value, accepted, None)
+
+
+def test_a_premature_value_is_never_accepted() -> None:
+    assert rounding_rules("22.368", ["22.368", "22.367"], "22.367")
+
+
+def test_the_decimal_point_may_be_a_procedure_point(items: dict[str, dict[str, Any]]) -> None:
+    """The precision rules go on whichever point carries the decimal evidence: moving them from
+    the answer point to the procedure point of part a breaks no rule."""
+
+    def move(item: dict[str, Any]) -> None:
+        rounding = criterion(item, "a", "a2").pop("rounding")
+        first = criterion(item, "a", "a1")
+        first["rounding"] = rounding
+        first["examples"]["earning"]["response"] = first["examples"]["earning"]["response"].replace(
+            r"\)", r" = 5.210\)"
+        )
+        second = criterion(item, "a", "a2")["examples"]["earning"]
+        second["response"] = second["response"].replace(r"\)", r" = 5.210\)")
+
+    form_data, _ = bp.load_form(BC / "bc-1.yaml")
+    assert violations(form_data, items, Q02, move) == set()
+
+
+def test_a_decimal_part_needs_the_precision_rules_on_some_point(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    assert "frq rubric" in violations(
+        form, items, Q02, lambda i: criterion(i, "c", "c2").pop("rounding")
+    )
+
+
+def test_a_long_solution_is_a_warning_and_never_a_failure(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    assert bc_frq.advisories(items[Q01]) == []
+    long = copy.deepcopy(items[Q01])
+    too_long(long)
+    assert violations(form, items, Q01, too_long) == set()
+    (note,) = bc_frq.advisories(long)
+    assert note.startswith(f"{Q01}/a: frq space:")
+
+
+def test_the_check_command_prints_the_warning_and_still_passes(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    root = tmp_path / "items"
+    shutil.copytree(ITEMS, root)
+    path = root / "bc-1" / f"{Q01}.yaml"
+    text = path.read_text(encoding="utf-8")
+    extra = "".join(
+        f"      - type: paragraph\n        text: Another line of the working {n}.\n"
+        for n in range(13)
+    )
+    marker = "    solution:\n"
+    assert marker in text
+    path.write_text(text.replace(marker, marker + extra, 1), encoding="utf-8")
+    code, out, err = run(
+        capsys,
+        "items",
+        "check",
+        "bc-1",
+        "--items",
+        str(root),
+        "--registry",
+        "registry/scenarios.yaml",
+    )
+    assert code == 0, err
+    assert "frq space" in err and "warning" in err
 
 
 # -- hashes ----------------------------------------------------------------------------------------
@@ -685,6 +924,43 @@ def test_the_plan_source_is_a_v2_paper_item_with_parts_and_a_scoring_record(
     assert (source / f"figures/{Q01}.svg").is_file()
     digest = compile_plan(source, tmp_path / "package")
     assert len(digest) == 64 and (tmp_path / "package").is_dir()
+
+
+def test_the_plan_has_the_skippable_break_after_mcq_b(
+    form: bp.Form, items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    source = bc_items.plan_source(form, items, BASE, tmp_path / "plan")
+    plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
+    kinds = [s["module"] if s["type"] == "module" else s["type"] for s in plan["slots"]]
+    assert kinds == ["mcq-a", "mcq-b", "break", "frq-a", "frq-b"]
+    assert plan["slots"][2] == {"type": "break", "minutes": 10, "skippable": True}
+    # No break without the module it follows, and none that ends the plan.
+    for kept, name in (("mcq-a", "plan-a"), ("mcq-b", "plan-b")):
+        only = {k: v for k, v in items.items() if v["slot"]["module"] == kept}
+        source = bc_items.plan_source(form, only, BASE, tmp_path / name)
+        plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
+        assert [s["type"] for s in plan["slots"]] == ["module"]
+    both = {k: v for k, v in items.items() if v["slot"]["module"].startswith("mcq")}
+    source = bc_items.plan_source(form, both, BASE, tmp_path / "plan-mcq")
+    plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
+    assert [s["type"] for s in plan["slots"]] == ["module", "module"]
+
+
+def test_the_plan_text_carries_the_vertices_until_a_figure_block_exists(
+    form: bp.Form, items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    """The figure paragraph holds the alt text and the vertex-only long description, so the
+    compiled question can be solved from its text (#448 adds the figure block), and neither says
+    where the graph meets the axis."""
+    source = bc_items.plan_source(form, items, BASE, tmp_path / "plan")
+    plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
+    module = next(m for m in plan["modules"] if m["id"] == "frq-b")
+    paragraph = next(b for b in module["items"][0]["stem"] if b["text"].startswith("Figure."))
+    for vertex in ("(−4, 2)", "(−2, 2)", "(0, −2)", "(2, −2)", "(4, 2)", "(6, 2)"):
+        assert vertex in paragraph["text"]
+    assert "falls from (−2, 2) to (0, −2)" in paragraph["text"]
+    for word in ("cross", "x-axis", "x = 3", "x = −1"):
+        assert word not in paragraph["text"]
 
 
 def test_the_student_plan_holds_no_key_or_rubric_text(

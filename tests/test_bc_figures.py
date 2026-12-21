@@ -416,3 +416,55 @@ def test_a_sampled_crossing_is_not_a_zero_interval() -> None:
         _graph([{"id": "f", "expr": "x+(abs(x-1)-abs(x+1))/2", "domain": [-2, 2]}])
     )
     assert "lies on the x-axis from x = −1 to x = 1" in interval and "crosses" not in interval
+
+
+# -- the vertex-only long description (free response, #356) ---------------------------------------
+
+
+def _zigzag(**extra: Any) -> dict[str, Any]:
+    spec = _graph([{"id": "f", "data": [[-2, 2], [0, -2], [2, -2], [4, 2]]}])
+    spec.update(extra)
+    return spec
+
+
+def test_the_default_long_description_of_a_data_curve_still_names_the_crossings() -> None:
+    """The option is per figure: a spec without it reads exactly as before, so the hash of every
+    multiple-choice figure is unchanged."""
+    text = figures.describe_long(_zigzag())
+    assert "crosses the x-axis from above to below at x = -1" in text.replace("−", "-")
+    assert "crosses the x-axis from below to above at x = 3" in text
+
+
+def test_a_vertex_only_description_lists_the_points_and_the_segment_shapes() -> None:
+    spec = _zigzag(describe="vertices")
+    assert figures.spec_problems(spec) == []
+    text = figures.describe_long(spec)
+    assert "drawn through the points (−2, 2), (0, −2), (2, −2) and (4, 2)" in text
+    assert (
+        "falls from (−2, 2) to (0, −2), stays level from (0, −2) to (2, −2) "
+        "and rises from (2, −2) to (4, 2)"
+    ) in text
+    for word in ("cross", "touch", "x-axis", "above", "below", "positive", "negative"):
+        assert word not in text
+    assert figures.describe_alt(spec) == figures.describe_alt(_zigzag())
+    figures.render(spec)
+
+
+def test_the_committed_free_response_figure_uses_the_vertex_only_description() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-frq-b-q01.fig.yaml")
+    assert spec["describe"] == "vertices"
+    assert "x-axis" not in figures.describe_long(spec)
+    assert figures.check_svg(spec, (ITEMS / "bc-1-frq-b-q01.svg").read_text(encoding="utf-8")) == []
+
+
+@pytest.mark.parametrize(
+    "spec",
+    [
+        _graph([{"id": "f", "expr": "x", "domain": [-1, 1]}]),
+        _zigzag(kind="region"),
+    ],
+    ids=["an expression curve", "a region"],
+)
+def test_the_vertex_only_option_needs_a_graph_drawn_through_points(spec: dict[str, Any]) -> None:
+    spec["describe"] = "vertices"
+    assert any("describe: vertices" in p for p in figures.spec_problems(spec))

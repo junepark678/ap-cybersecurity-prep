@@ -424,7 +424,7 @@ theme, archetype, setting, representations, figure, practice points), `stem` (th
 | `stem` | the part's own stem. The figure marker is only in the shared stem. |
 | `task`, `skeleton`, `params`, `bindings`, `calculator_path` | as for a multiple-choice item, for this part (see decision 1 and the params rules). A part's params and bindings may use the question's params; a param name is used once in the whole question. |
 | `answer` | `text` (the reference answer as the worked solution states it; the ledger's `reference_answer`) and what the machine check recomputes: `value` (one number), `values` (a number for each answer point of the part, by point id: part a of `bc-1-frq-b-q01` asks for two values and has two answer points) or `interval` (two end points). |
-| `solution`, `methods` | the worked solution of the part, and every in-scope method with a one-sentence summary (the alternative methods a scorer must accept). |
+| `solution`, `methods` | the worked solution of the part, and every in-scope method with a one-sentence summary (the alternative methods a scorer must accept). A part with one in-scope method lists that one: the record needs every method the course accepts for the part, not two of them. |
 | `space` | `pages` (always 1, ADR 0006: one booklet page for each part) and `fits`, why the worked solution fits that page. |
 | `rubric` | one criterion for each blueprint point of the part (F2). |
 
@@ -443,7 +443,11 @@ rubric for the question: it cannot be compared with the plan point by point.
 `kind` are compared with the blueprint (`bc items check`: `frq rubric`). A criterion states:
 
 * `earns`: what earns the point, in one or two sentences, including the answers the course accepts in
-  other forms (a closed or half-open interval, an equivalent expression);
+  other forms (an equivalent expression, an inequality for an interval). A form the question rules out
+  is never accepted: a question that asks for an *open* interval is not answered by a closed one, and
+  `not_earned` says so, so no rule of the rubric contradicts the question. Every valid method of the part
+  earns the point it credits, so a rule that rejects what one method legitimately omits (a sign chart
+  needs only two of the four candidates) states the condition under which the omission is allowed;
 * `not_earned`: what does not earn it, with the named errors the question invites (a premature value,
   an inverted quotient, a missing starting value);
 * `methods`: the names of the part's methods that earn it (every method of the part earns at least one
@@ -455,6 +459,12 @@ rubric for the question: it cannot be compared with the plan point by point.
 * `examples`: an `earning` and a `not_earning` response, each with a one-line verdict that begins
   `Earned:` or `Not earned:`. A scorer calibrates on them; a checker finds a rubric that earns what it
   says it does not.
+
+Mathematics in any of these strings is written in ADR 0005 notation between `\( \)`, as in the stems
+(`frq math` refuses an equals or order sign, a prime, a power, a radical, an integral, a slash between
+names or a minus sign before a number outside a formula): the criteria are drawn through the #342
+renderer, so `\(f'(x) = 0\)` reads as a formula and `f'(x) = 0` as text. A student's response in an
+example is written the same way, so that the package can show it when it has the field.
 
 **Reason.** The point is the unit of the plan, of the ledger (`points[{id, reference, solvers}]`) and of
 the answers record (criterion ids are point ids, so the three agree by construction). A criterion that
@@ -478,8 +488,13 @@ and frq-b never reads frq-a. A point may depend on an *earlier point of the same
   earlier wrong value earns it (d2 of `bc-1-frq-b-q01` evaluates the student's own candidates; d3 of
   `bc-1-frq-a-q02` compares the student's own height with the rail).
 
-An answer point of a part whose calculator work uses `integral`, `root` or `intersect` must `require` the
-part's setup point (`bc-tech.md:34-37`: the answer needs the setup written).
+In a part whose calculator class is `active`, every `answer` point must `require` one of the part's
+`setup` or `procedure` points (`frq depends`), whatever operation the calculator performs: a result
+produced by a calculator earns only with the mathematical setup that produced it (`bc-tech.md:35-37`).
+So a bare "dy/dx = 5.210" does not earn the answer point of `bc-1-frq-a-q02/a`; the quotient of the
+rates must be shown (a1). The earning example of such an answer point must contain the earning work of
+the point it requires and then the value (`frq example`, read with formula marks, spaces and the minus
+spelling removed), so the example a scorer calibrates on is never a bare answer.
 
 **Reason.** The blueprint says every question in frq-b stands alone, and ADR 0006 gives each part its own
 page and its own scoring. Within a part the scoring guidelines of a free-response question do carry an
@@ -492,12 +507,17 @@ would zero the rest of the part).
 
 ### F4: rounding, units and notation (BC-A4)
 
-**Choice.** The answer point of a `decimal-3` part carries `rounding`: `accepted` (the three-decimal
-value; the truncated value as well when it differs, at most two) and `premature` (the value a solver
-gets by rounding an intermediate value to three places, which is *not* earned; `null` when no such value
-arises). The machine check holds `accepted` to the rounded and the truncated value, the earning example to
+**Choice.** The point that carries the decimal value of a `decimal-3` part carries `rounding`: `accepted`
+(the rounded three-decimal value, and the truncated value as well when it differs: at most two, the
+truncated one a thousandth nearer zero) and `premature` (the value a solver gets by rounding an
+intermediate value to three places, which is *not* earned; `null` when no such value arises). The point is
+whichever one holds the decimal evidence: usually the `answer` point, but a part whose decimal value is
+read from a `procedure` or `interpretation` point puts `rounding` there (`frq rubric` requires it on at
+least one point of a `decimal-3` part and nowhere else). The machine check holds `accepted` to the rounded
+and the truncated value (`tests/bc_machine_frq.py` accepts both when they differ), the earning example to
 an accepted value, the non-earning example to none, and `premature` to the value it recomputes by rounding
-the named intermediate values. A `units` point or an answer point with `units` names the unit. A minus is
+the named intermediate values: in `bc-1-frq-a-q02/a`, rounding x'(4) to 0.752 gives 5.207, and rounding
+y'(4) alone leaves 5.210, which is why the rubric names x'(4) only. A `units` point or an answer point with `units` names the unit. A minus is
 written U+2212 outside a formula, as in the items (`item minus`); formulas use `\( \)` and ADR 0005.
 
 **Reason.** BC-A4 accepts rounded or truncated three-decimal answers and records premature rounding as not
@@ -530,13 +550,23 @@ a check that reads the answer from the record without recomputing it.
 vertices), generated by `bc_figures.py` like any other, with every vertex marked and on a grid
 intersection. The half-grid-unit rule of the generator is machine-checked again from the SVG alone in
 `tests/bc_machine_frq.py` (the mark is on the drawn polyline and on the grid, the polyline is the spec's
-data). The figure's data are bound as one input (`curves.<id>.data`, `x,y x,y ...`) so every vertex is a
-param. The alt text and the long description are generated and must equal the record, as for an item.
+data). The figure's data are bound one coordinate at a time (`curves.<id>.data.<vertex>.<coordinate>`, as the
+multiple-choice figures are), so every vertex is a param. The alt text and the long description are
+generated and must equal the record, as for an item. A part that asks the student to read the graph
+(where it crosses the axis, which segment falls) must not be answered by the generated text, so the
+figure spec may say `describe: vertices`: the long description then lists the points the curve is drawn
+through and the shape of each segment (level, rising or falling) and nothing about the x-axis, a sign or
+an extreme. The default is unchanged (every multiple-choice figure keeps its text and its hash), the
+option is allowed only on a graph whose curves are all `data`, and `frq figure disclosure` fails a
+question whose alt text or long description states a part's key (an equation in the reference answer, such
+as `x = 3`, or the answer interval). Until a figure block exists (#448), `bc items plan` puts the alt text
+*and* the long description in the figure paragraph, so the compiled question can be solved from its text.
 
 **Reason.** A piecewise linear f' is the usual way to give an accumulation question exact answers, and
 the same generator and the same checks then apply. **Rejected.** A new figure block for the package
-(#448 owns it): `bc items plan` keeps its behaviour, an alt-text paragraph and the SVG copied beside
-`plan.json`.
+(#448 owns it): `bc items plan` keeps its behaviour, a figure paragraph and the SVG copied beside
+`plan.json`. The plan source also carries the break of the profile (`break_after: mcq-b`): a ten-minute
+`break` slot with `skippable: true` after the `mcq-b` module (#336: practice breaks stay skippable).
 
 ### F7: what `bc items check` compares with the plan
 
@@ -552,7 +582,9 @@ the same generator and the same checks then apply. **Rejected.** A new figure bl
 | numbers | every number of a stem is a param written by a binding (shared stem: the question's params; part stem: those and the part's own) |
 | answer | a value, values or an interval as the answer form and the check need; a decimal value has three places |
 | rubric | F2 to F4 |
-| the solution | one page (F8) |
+| the solution | one page (F8): a warning, not a failure |
+| figure texts | the alt text and the long description state no part's key (F6) |
+| rubric text | mathematics inside `\( \)` (F2) |
 | skeleton | one for each part, different from every other part and every item of the batch |
 
 The record is then projected (`bc items projection`): the projection carries the question's `archetype`,
@@ -565,12 +597,14 @@ valid. `apcy blueprint bc conform` and `keys` read the projection, never the pla
 ### F8: the response space
 
 **Choice.** Each part has one booklet page (`space.pages: 1`, ADR 0006) and a sentence saying why its worked
-solution fits (`fits`). The check `frq space` holds the solution to at most 12 blocks and 1500 characters.
+solution fits (`fits`). `bc items check` warns (`warning: ... frq space`, exit status unchanged) when the
+solution has more than 12 blocks or 1500 characters.
 
 **Reason.** A part with a worked solution that runs to a page of algebra is a part that cannot be
 answered in the space, and the check is the cheap proxy that catches it. **Rejected.** Measuring handwriting
 (there is no metric); several pages for a long part (ADR 0006 gives one page, and a long part is a plan
-error to report).
+error to report); a failure at the limit (a count of blocks and characters is a proxy for a page of
+handwriting, so a failure would reject a part that does fit).
 
 ### F9: the ledger rows
 
@@ -590,10 +624,16 @@ the row's `clues` (and `duplicate`) screen: (1) the leak candidates of `apcy dup
 alt text and the long description against the key (a generated text may state what the figure shows, and
 may not state the answer); (3) every number of the answer against the stems and the figure text of the
 other parts and questions; (4) any constant of the stem that the answer makes obvious (a boundary value that
-is the answer without the oscillating term). Form 1 now has eight items and eight parts: no failing pair,
+is the answer without the oscillating term). Form 1 now has 23 multiple-choice items and eight parts: no failing pair,
 no pair at the report limit, and four leak candidates of one kind (the key `2.2` of `bc-1-mcq-a-q23`, read
-as the words `2 2`, against the coordinates `(-2, 2)` in a figure's long description), judged a
-tokenisation artefact.
+as the words `2 2`, against the coordinates `(-2, 2)` in the long description of the free-response
+figure, once for each of its four parts), judged a tokenisation artefact. That adjudication is pinned
+exactly (`ADJUDICATED_LEAKS` in `tests/test_dupes_math.py`: item, field, phrase, target and place), so a
+new candidate, or a changed one, fails the test and no baseline absorbs it. Step (2) is a rule for a
+free-response figure (`frq figure disclosure`); read by hand over the five multiple-choice figures, it
+found one disclosure outside this issue: the generated long description of `bc-1-mcq-a-q05` states
+"crosses the x-axis from above to below at x = 3", which is that item's key, and the generator's default
+text for it cannot change here (every multiple-choice figure hash stays) so it is reported, not edited.
 
 ### Drafting a question: the steps
 
@@ -615,7 +655,7 @@ tokenisation artefact.
 | Id | Parts | Points | Figure | Checks of the parts |
 |---|---|---|---|---|
 | `bc-1-frq-a-q02` (frq 2, BC, parametric motion, applied) | a, b, c, d | 2, 2, 2, 3 = 9 | none | a `numeric` (decimal-3), b `numeric` (statement), c `numeric` (decimal-3, setup point), d `numeric` (decimal-3, setup point), all calculator active |
-| `bc-1-frq-b-q01` (frq 3, AB-common, a graph of f') | a, b, c, d | 2, 2, 2, 3 = 9 | `figures/bc-1-frq-b-q01.svg` (derivative graph from `data`) | a, b, c, d all `exact` (two exact values, a number, an interval, a number), no calculator |
+| `bc-1-frq-b-q01` (frq 3, AB-common, a graph of f') | a, b, c, d | 2, 2, 2, 3 = 9 | `figures/bc-1-frq-b-q01.svg` (derivative graph from `data`, `describe: vertices`) | a, b, c, d all `exact` (two exact values, a number, an interval, a number), no calculator |
 
 ## Unsettled
 
@@ -640,11 +680,12 @@ tokenisation artefact.
   source record and are not in the compiled package: #362 owns the package and runtime fields, and the
   answers record carries the criteria text and the per-part solutions only. The examples are therefore
   not shown to a scorer in the app yet.
-* **Free response: the long description names the zeros.** The generated long description of a
-  derivative graph states where the curve crosses the axis, so a screen-reader user is told what
-  part (b) of `bc-1-frq-b-q01` asks the sighted solver to read. This is what the figure shows, and the
-  generator (not these records) decides what its text says; the screen is recorded as `clear` with this
-  noted, and the owner of #448 should rule on it.
+* **The long description of a multiple-choice figure can state its key.** The default generated text
+  of a derivative graph names where the curve crosses the axis. For `bc-1-frq-b-q01` that disclosed the
+  answer to part (b), so its spec says `describe: vertices` (F6). `bc-1-mcq-a-q05` has the same default
+  text and its key is that crossing (x = 3); its figure is an `expr` curve, which the vertex option does
+  not cover, and its hash may not move here. The owner of #448 and of the multiple-choice items should
+  rule on what a generated description may say.
 * **Free response: `structural` and `editorial` parts.** The four other questions of `bc-1` have
   `expression` (structural) and `statement` (editorial) parts; the two pilot questions have neither.
   The rubric, the ledger and the rules are the same, a structural part needs the substitution helper
@@ -652,7 +693,7 @@ tokenisation artefact.
   refuses one). Neither is exercised by a committed question.
 * **Free response: the page limit is a proxy.** `frq space` counts blocks and characters of the worked
   solution, not handwriting; 12 blocks and 1500 characters is a judgement to revise once a scorer has
-  marked a handwritten page.
+  marked a handwritten page. It is a warning and never fails `bc items check`.
 * **Free response: no self-solve.** The reference solution is the author's, so each point is
   `reference: true` with `solvers: []`; nothing in these rows is an independent solve.
 * **Shells.** The shell method is used as a check on b-q09 though it is outside the course's required
