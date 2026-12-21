@@ -14,10 +14,10 @@ slot:
   practice_points: [4, 0, 4, 1]
 stem:
   - {type: paragraph, text: 'For x at least 1, consider the following function:'}
-  - {type: math-display, tex: 'f(x) = \frac{\ln x}{x^2}'}
+  - {type: math-display, tex: 'f(x) = \frac{\ln x}{x^{2}}'}
 params: {lower: 1, exponent: 2}
 bindings:
-  - {in: stem, at: '1', text: 'f(x) = \frac{\ln x}{x^{<<exponent>>}}'}
+  - {in: stem, at: '1', text: '\[f(x) = \frac{\ln x}{x^{<<exponent>>}}\]'}
   - {in: stem, text: 'For x at least <<lower>>, consider the following function:'}
 parts:
   - part: a
