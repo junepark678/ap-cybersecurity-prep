@@ -20,40 +20,35 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: difference-squared-binomial-expansion
+  task_shape: paired-square-linear-coefficient
   concept: polynomial-identities
   evidence_kind: symbolic-expression
   direction: simplify
 stem:
 - type: paragraph
-  text: Evaluate \((x+5)^2-(x-5)^2\) when \(x=2\).
+  text: For every value of x, \((x+5)^2-(x-5)^2=ax\). What is the value of a?
 rationale:
 - type: paragraph
-  text: Expanding gives 20x; at x = 2 this is 40. Alternatively, use U² − V² = (U − V)(U + V) with U =
-    x + 5 and V = x − 5, yielding 10·2x = 20x = 40.
+  text: Expanding and collecting like terms gives x² + 2ax + a² − (x² − 2ax + a²) = 4ax, so a = 4 × 5 = 20. Alternatively, the difference of squares is ((x + 5) − (x − 5))((x + 5) + (x − 5)) = 10 × 2x = 20x; its coefficient is 20.
 distractors:
 - value: '10'
-  error: drops-coefficient
-  note: Evaluates the difference (x + 5) − (x − 5) but omits the second factor from the difference-of-squares
-    identity, reporting 10.
-- value: '20'
-  error: half-linear-term
-  note: Keeps only one of the two equal linear contributions after expansion, then evaluates 10x at x
-    = 2.
+  error: omits-second-factor-variable
+  note: Uses only the first difference-of-squares factor, 10, and drops the second factor 2x, reporting 10 as the coefficient.
+- value: '0'
+  error: combines-opposite-linear-terms
+  note: Treats the two linear terms as +2ax and −2ax after subtracting the second square, so they cancel and the reported coefficient is 0.
 - value: '100'
-  error: squares-constants-only
-  note: Squares only the difference of the constants, (5 − (−5))² = 100, and omits the variable terms.
-skeleton: Simplify a difference of squared binomials by expansion or the difference-of-squares identity.
+  error: squares-first-factor
+  note: Squares the constant first factor 10 and ignores the second factor 2x, reporting 10² = 100.
+skeleton: Find the coefficient in a polynomial identity by expansion or the difference-of-squares identity.
 params:
   a: 5
-  xval: 2
-task: Evaluate
+  power: 2
+task: What is the value of a?
 bindings:
 - in: stem
-  text: Evaluate \((x+<<a>>)^2-(x-<<a>>)^2\) when \(x=<<xval>>\).
+  text: For every value of x, \((x+<<a>>)^<<power>>-(x-<<a>>)^<<power>>=ax\). What is the value of a?
 key:
-- '40'
+- '20'

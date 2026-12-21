@@ -16,9 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q06") if item is None else item
-    fee, rate, miles, total = checks.inputs(
+    rate, miles, total = checks.inputs(
         item,
-        "fee",
         "rate",
         "miles",
         "total",
@@ -26,19 +25,17 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                (
-                    "A delivery service charges a fixed fee of <<fee>> dollars "
-                    "plus <<rate>> dollars per mile. The total charge for a trip "
-                    "of <<miles>> miles was <<total>> dollars. What was the fixed fee?"
-                ),
+                "A delivery service charges a fixed fee plus <<rate>> dollars per mile. "
+                "The total charge for a trip of <<miles>> miles was <<total>> dollars. "
+                "What was the fixed fee?",
             )
         ],
     )
     answer = total - rate * miles
-    checks.need(answer == fee and fee + rate * miles == total, "fixed-fee model does not balance")
+    checks.need(answer == 7 and answer + rate * miles == total, "fixed-fee model does not balance")
     wrong = {
-        "reports-variable-cost": rate * miles,
-        "adds-rate-to-fee": fee + rate,
+        "reports-mileage-charge": rate * miles,
+        "subtracts-rate-once": total - rate,
         "reports-total": total,
     }
     for d in item["distractors"]:
@@ -47,37 +44,45 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "exact",
         f"{total} − {rate}·{miles} = {answer}",
-        ["subtract mileage charge", "verify total = fee + rate·miles"],
+        ["subtract the mileage charge", "verify fee + mileage charge = total"],
         key,
     )
 
 
 def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q07") if item is None else item
-    a, x = checks.inputs(
+    a, power = checks.inputs(
         item,
         "a",
-        "xval",
-        task="Evaluate",
+        "power",
+        task="What is the value of a?",
         bindings=[
-            checks.bound("stem", r"Evaluate \((x+<<a>>)^2-(x-<<a>>)^2\) when \(x=<<xval>>\).")
+            checks.bound(
+                "stem",
+                "For every value of x, \\((x+<<a>>)^<<power>>-(x-<<a>>)^<<power>>=ax\\). "
+                "What is the value of a?",
+            )
         ],
     )
-    direct = (x + a) ** 2 - (x - a) ** 2
-    identity = (2 * a) * (2 * x)
-    checks.need(direct == identity, "expansion and difference-of-squares disagree")
+    checks.need(power == 2, "identity must compare squares")
+    coefficient_by_expansion = 4 * a
+    coefficient_by_difference_of_squares = (2 * a) * 2
+    checks.need(
+        coefficient_by_expansion == coefficient_by_difference_of_squares,
+        "expansion and difference-of-squares disagree",
+    )
     wrong = {
-        "drops-coefficient": 2 * a,
-        "half-linear-term": 2 * a * x,
-        "squares-constants-only": (2 * a) ** 2,
+        "omits-second-factor-variable": 2 * a,
+        "combines-opposite-linear-terms": Fraction(0),
+        "squares-first-factor": (2 * a) ** 2,
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
-    key = checks.entry_checks(item, [direct])
+    key = checks.entry_checks(item, [coefficient_by_expansion])
     return checks.record(
         "exact",
-        f"(x+a)^2−(x−a)^2=4ax={direct}",
-        ["expand both squares", "apply U²−V²=(U−V)(U+V)"],
+        f"(x+a)^2−(x−a)^2=4ax; coefficient {coefficient_by_expansion}",
+        ["expand and collect like terms", "factor as (U−V)(U+V)"],
         key,
     )
 
@@ -182,7 +187,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     left, right = (Fraction(p["x"]) for p in spec["points"])
     checks.need([left, right] == [8, 15], "marked zero source data differs")
     checks.need(
-        spec["window"]["y"][1] - spec["window"]["y"][0] <= 44
+        spec["window"]["x"] == [6, 17] and spec["window"]["y"] == [-16, 20]
         and int(svg.split('height="')[1].split('"')[0]) <= 520
         and int(svg.split('width="')[1].split('"')[0]) <= 520,
         "graph exceeds compact dimensions",
@@ -198,7 +203,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == min(left, right)])
     wrong = {
-        "misreads-intercept": Fraction(5),
+        "reports-y-coordinate": Fraction(0),
         "confuses-window-bound-with-zero": Fraction(6),
         "chooses-larger-zero": max(left, right),
     }
@@ -222,9 +227,9 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem",
                 (
-                    "A school randomly assigns <<students>> volunteers to either a new study "
-                    "routine or the usual routine. After <<weeks>> weeks, the first group "
-                    "has a higher average quiz score. "
+                    "A recreation center randomly assigns <<students>> adult volunteers to either "
+                    "a coached balance class or a self-guided class. After <<weeks>> weeks, the "
+                    "coached group has a higher average balance-test score. "
                     "Which conclusion is best supported?"
                 ),
             )
@@ -233,15 +238,16 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(students > 0 and weeks > 0, "study counts must be positive")
     checks.need(
         item["key"] == "B",
-        "random assignment supports causation for participants, not schoolwide generalization",
+        "random assignment supports causation for the volunteers, not centerwide generalization",
     )
     checks.need(
         "causal effect" in item["options"]["B"] and "volunteers" in item["options"]["B"],
         "key overstates or understates the inference",
     )
     checks.need(
-        "all students" in item["options"]["A"]
-        and "every student" in item["options"]["C"]
+        "all students" not in item["options"]["A"]
+        and "everyone at the recreation center" in item["rationale"][1]["text"]
+        and "every volunteer" in item["options"]["C"]
         and "cannot provide evidence" in item["options"]["D"],
         "distractors do not express the stated inference errors",
     )
@@ -260,8 +266,12 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def records() -> dict[str, dict[str, Any]]:
     return {
-        f"sat-2-m2-lower-q{i:02d}": fn()
-        for i, fn in enumerate((q06, q07, q08, q09, q10, q11), start=6)
+        "sat-2-m2-lower-q06": q06(),
+        "sat-2-m2-lower-q07": q07(),
+        "sat-2-m2-lower-q08": q08(),
+        "sat-2-m2-lower-q09": q09(),
+        "sat-2-m2-lower-q10": q10(),
+        "sat-2-m2-lower-q11": q11(),
     }
 
 
@@ -274,10 +284,29 @@ def test_changed_key_is_rejected() -> None:
     item["key"] = ["8"]
     with pytest.raises(checks.CheckFailure):
         q06(item)
+    item = checks.load("sat-2-m2-lower-q07")
+    item["key"] = ["21"]
+    with pytest.raises(checks.CheckFailure):
+        q07(item)
 
 
 def test_changed_param_is_rejected() -> None:
+    item = checks.load("sat-2-m2-lower-q06")
+    item["params"]["rate"] = 4
+    with pytest.raises(checks.CheckFailure):
+        q06(item)
+    item = checks.load("sat-2-m2-lower-q07")
+    item["params"]["a"] = 6
+    with pytest.raises(checks.CheckFailure):
+        q07(item)
     item = checks.load("sat-2-m2-lower-q10")
     item["params"]["sum"] = 24
+    with pytest.raises(checks.CheckFailure):
+        q10(item)
+
+
+def test_q10_changed_key_is_rejected() -> None:
+    item = checks.load("sat-2-m2-lower-q10")
+    item["key"] = "A"
     with pytest.raises(checks.CheckFailure):
         q10(item)

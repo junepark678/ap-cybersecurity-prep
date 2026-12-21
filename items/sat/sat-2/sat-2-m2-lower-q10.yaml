@@ -39,15 +39,15 @@ rationale:
   text: Choice C is correct. The graph crosses the x-axis at x = 8 and x = 15, so its smaller zero is
     8. Algebraically, x² − 23x + 120 = (x − 8)(x − 15), confirming both intercepts and their order.
 - type: paragraph
-  text: Choice A is incorrect. Misreads the horizontal grid position of the left intercept as x = 5.
+  text: Choice A is incorrect. Reports the y-coordinate shared by both x-intercepts instead of their x-coordinates.
 - type: paragraph
   text: Choice B is incorrect. Mistakes the left edge of the displayed x-window, x = 6, for a zero.
 - type: paragraph
   text: Choice D is incorrect. Identifies both x-intercepts but selects the larger one.
 distractors:
 - option: A
-  error: misreads-intercept
-  note: Misreads the horizontal grid position of the left intercept as x = 5.
+  error: reports-y-coordinate
+  note: Reports the y-coordinate shared by both x-intercepts instead of their x-coordinates.
 - option: B
   error: confuses-window-bound-with-zero
   note: Mistakes the left edge of the displayed x-window, x = 6, for an x-intercept.
@@ -70,7 +70,7 @@ bindings:
   at: curves.f.label
   text: f
 options:
-  A: '5'
+  A: '0'
   B: '6'
   C: '8'
   D: '15'
