@@ -33,7 +33,7 @@ passage:
   - A municipal archive is digitizing council minutes that document debates over street lighting,
     market hours, and fountain repairs. The original volumes are too fragile for general circulation,
     so searchable scans are being prepared for local researchers. The project has indexed its first
-    decade ______
+    decade______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -41,7 +41,7 @@ options:
   A: ', but staff are still scanning the remaining volumes.'
   B: ', staff are still scanning the remaining volumes.'
   C: ; but staff are still scanning the remaining volumes.
-  D: ' but staff are still scanning the remaining volumes.'
+  D: ' but, staff are still scanning the remaining volumes.'
 key: A
 support:
   quotes:
@@ -49,24 +49,24 @@ support:
   convention: comma-coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice A is correct. The comma belongs before the coordinating conjunction “but,” which
-    joins the two independent clauses and marks the contrast between the completed decade and the
-    ongoing work. The period closes the sentence.
+  text: Choice A is correct. A comma belongs before “but” because it joins the independent clauses
+    “The project has indexed its first decade” and “staff are still scanning the remaining volumes.”
 - type: paragraph
-  text: Choice B is incorrect. The comma alone cannot join these two independent clauses.
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot be followed by the coordinating conjunction “but”
-    at this clause boundary.
+  text: Choice C is incorrect. The semicolon already joins the independent clauses, so “but” cannot
+    follow it as a second boundary marker.
 - type: paragraph
-  text: Choice D is incorrect. When “but” joins these independent clauses, a comma is required before
-    the conjunction.
+  text: Choice D is incorrect. The comma after “but” improperly separates the conjunction from its
+    subject “staff.”
 distractors:
 - option: B
   error: comma-splice
-  note: The comma alone cannot join these two independent clauses.
+  note: A comma alone cannot join the two independent clauses.
 - option: C
   error: semicolon-before-coordinator
-  note: A semicolon cannot be followed by the coordinating conjunction “but” at this clause boundary.
+  note: The semicolon already joins the independent clauses, so “but” cannot follow it as a second
+    boundary marker.
 - option: D
-  error: missing-comma-before-coordinator
-  note: When “but” joins these independent clauses, a comma is required before the conjunction.
+  error: comma-after-coordinator
+  note: The comma after “but” improperly separates the conjunction from its subject “staff.”

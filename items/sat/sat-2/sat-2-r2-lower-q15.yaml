@@ -24,50 +24,48 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: punctuation
-  concept: contrastive-subordinator-clause-boundary
-  evidence_kind: contrast-clauses
-  direction: clause-boundary
+  concept: commas-separate-three-parallel-items
+  evidence_kind: parallel-list
+  direction: punctuation
 passage:
   kind: text
   paragraphs:
-  - At a coastal field station, researchers placed identical seedling trays at three distances from
-    the surf. After a week, the leaves nearest the shore showed the most salt damage ______ trays
-    farthest inland showed the least.
+  - At a teaching farm, students collect soil from several plots before comparing how crops grow.
+    For each plot, they record ______ and enter the measurements on a single sheet so the results
+    can be checked side by side.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', because'
-  B: ', whereas'
-  C: ; whereas
-  D: ', unless'
+  A: the pH, moisture level; and shade
+  B: the pH, moisture level, and shade
+  C: the pH; moisture level, and shade
+  D: the pH moisture level, and shade
 key: B
 support:
   quotes:
-  - After a week, the leaves nearest the shore showed the most salt damage ______ trays farthest
-    inland showed the least.
-  convention: subordinating-conjunction
+  - For each plot, they record
+  - and enter the measurements on a single sheet
+  convention: comma-separation-in-series
 rationale:
 - type: paragraph
-  text: Choice B is correct. Whereas introduces a dependent clause that contrasts with the preceding
-    independent clause; the comma marks the clause boundary.
+  text: Choice B is correct. The sentence names three parallel measurements, and commas separate
+    the items in the series.
 - type: paragraph
-  text: Choice A is incorrect. Because would frame the inland observation as a cause, although the
-    passage presents two contrasting observations.
+  text: Choice A is incorrect. A semicolon is not needed to separate these short items in a simple
+    series.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot directly precede the subordinating conjunction
-    whereas; the second clause is dependent.
+  text: Choice C is incorrect. The semicolon incorrectly divides the first two items in the series.
 - type: paragraph
-  text: Choice D is incorrect. Unless makes the inland observation a condition rather than a comparison.
+  text: Choice D is incorrect. A comma is needed between “pH” and “moisture level” to separate the
+    first two items.
 distractors:
 - option: A
-  error: unsupported-cause
-  note: Because would frame the inland observation as a cause, although the passage presents two
-    contrasting observations.
+  error: semicolon-in-series
+  note: A semicolon is not needed to separate these short items in a simple series.
 - option: C
-  error: misused-semicolon
-  note: A semicolon cannot directly precede the subordinating conjunction whereas; the second clause
-    is dependent.
+  error: misplaced-semicolon
+  note: The semicolon incorrectly divides the first two items in the series.
 - option: D
-  error: illogical-condition
-  note: Unless makes the inland observation a condition rather than a comparison.
+  error: missing-list-comma
+  note: A comma is needed between “pH” and “moisture level” to separate the first two items.
