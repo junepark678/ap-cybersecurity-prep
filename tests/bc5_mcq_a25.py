@@ -16,11 +16,12 @@ Q27 = "bc-5-mcq-a-q27"
 
 
 def check_q25(item: dict[str, Any]) -> dict[str, Any]:
-    start, end, time, power, bend = inputs(
+    start, end, time, x_power, power, bend = inputs(
         item,
         "t_start",
         "t_end",
         "time",
+        "x_power",
         "y_power",
         "bend",
         task="in which direction is the particle moving?",
@@ -29,28 +30,29 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
                 "stem",
                 r"A particle follows the path shown for "
                 r"\(<<t_start>>\leq t\leq <<t_end>>\), with "
-                r"\(x(t)=t^2+<<bend>>t\) and \(y(t)=t^<<y_power>>\). "
+                r"\(x(t)=t^<<x_power>>+<<bend>>t\) and \(y(t)=t^<<y_power>>\). "
                 r"At \(t=<<time>>\), in which direction is the particle moving?",
                 "0",
             ),
-            bound("figure", "t^2+<<bend>>*t", "parametric.x"),
+            bound("figure", "t^<<x_power>>+<<bend>>*t", "parametric.x"),
             bound("figure", "t^<<y_power>>", "parametric.y"),
             bound("figure", "<<t_start>>", "parametric.domain.0"),
             bound("figure", "<<t_end>>", "parametric.domain.1"),
         ],
     )
     need(
-        (start, end, time, power, bend) == (-2, Fraction(3, 2), -1, 3, Fraction(1, 10)),
+        (start, end, time, x_power, power, bend)
+        == (Fraction(-6, 5), Fraction(-4, 5), -1, 2, 3, Fraction(1, 10)),
         "frozen parametric path and time",
     )
     # Route 1: differentiate the parameterization at the stated time.
-    velocity = (2 * time + bend, power * time ** (power - 1))
+    velocity = (x_power * time ** (x_power - 1) + bend, power * time ** (power - 1))
     # Route 2: compare positions symmetrically around the time; the positive scale
     # factor does not change the component signs.
     h = Fraction(1, 1000)
 
     def x(t: Fraction) -> Fraction:
-        return t * t + bend * t
+        return t**x_power + bend * t
 
     def y(t: Fraction) -> Fraction:
         return t**power
@@ -65,13 +67,13 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
     spec = spec_of(item)
     need(
         spec["kind"] == "parametric-path"
-        and spec["parametric"] == {"x": "t^2+0.1*t", "y": "t^3", "domain": [-2, 1.5]},
+        and spec["parametric"] == {"x": "t^2+0.1*t", "y": "t^3", "domain": [-1.2, -0.8]},
         "figure plots the stated path and domain",
     )
     need(
-        item["figure"]["long_description"].find("(about 1.15, about −1.42)") >= 0
-        and item["figure"]["long_description"].find("(about 0.04, about −0.02)") >= 0
-        and item["figure"]["long_description"].find("(about 0.45, about 0.24)") >= 0,
+        "(1.1, about −1.33)" in item["figure"]["long_description"]
+        and "(0.9, −1)" in item["figure"]["long_description"]
+        and "(0.72, about −0.73)" in item["figure"]["long_description"],
         "figure description gives correctly ordered checkpoints",
     )
     expected = {
@@ -125,7 +127,7 @@ def check_q26(item: dict[str, Any]) -> dict[str, Any]:
                 "stem",
                 r"What is the minimum distance from the point "
                 r"\( (<<point_x>>,<<point_y>>) \) to the parabola "
-                r"\(y=x^<<parabola_power>>\), rounded to the nearest thousandth?",
+                r"\(y=x^<<parabola_power>>\)?",
                 "0",
             )
         ],
@@ -144,15 +146,15 @@ def check_q26(item: dict[str, Any]) -> dict[str, Any]:
         py**2 > squared_distance,
         "the vertex candidate is farther than the nonzero stationary points",
     )
-    expected = {"A": r"\(2.000\)", "B": r"\(2.136\)", "C": r"\(3.400\)", "D": r"\(4.250\)"}
+    expected = {"A": r"\(2\)", "B": r"\(3.75\)", "C": r"\(4\)", "D": r"\(4.25\)"}
     need(item["options"] == expected, "all distance choices")
     keyed(item, ["A"])
     need(item["key"] == item["slot"]["planned_key"] == "A", "key matches frozen plan")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "B": "wrong-stationary-coordinate",
-            "C": "test-nonminimizing-point",
+            "B": "confuse-coordinate-with-distance",
+            "C": "forget-square-root",
             "D": "compare-at-vertex-only",
         },
         "all q26 distractor diagnoses",
@@ -161,12 +163,11 @@ def check_q26(item: dict[str, Any]) -> dict[str, Any]:
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
             "B": (
-                "Uses the nearby candidate x²=3 instead of the stationary value x²=15/4; "
-                "then D²=3+(3−17/4)²=73/16, so D=√73/4≈2.136."
+                "Reports the minimizing value x²=3.75 as the distance instead of taking "
+                "the square root of D²=4."
             ),
             "C": (
-                "Tests x=1 instead of a minimizing candidate; then "
-                "D²=1+(1−17/4)²=185/16, so D=√185/4≈3.400."
+                "Finds the minimum squared distance D²=4 but forgets to take its square root."
             ),
             "D": "Evaluates the distance at x = 0, giving the vertical distance 4.25.",
         },
