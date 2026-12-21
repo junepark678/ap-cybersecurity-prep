@@ -36,29 +36,27 @@ stem:
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice D is correct. The graph passes through (0, 4), so the tank starts with
-    4 liters. From (0, 4) to (2, 8), the amount rises 4 liters in 2 minutes, a rate
-    of 2 liters per minute. Thus W = 2t + 4. The same rate is visible from (2, 8)
-    to (4, 12).
-- type: paragraph
-  text: Choice A swaps the vertical intercept and rate. Choice B uses the 4-liter
-    rise over two minutes as a rate of 4. Choice C uses the amount 8 at t = 2 as the
-    starting amount.
+  text: Choice D is correct. At t = 0 the graph shows 5 liters, and from (0, 5) to
+    (2, 11) the amount rises 6 liters in 2 minutes, so the rate is 3 liters per
+    minute. Therefore W = 3t + 5. Choice A swaps the rate and starting amount. Choice
+    B uses the 6-liter rise over 2 minutes as a rate of 6 and omits the initial 5
+    liters. Choice C keeps the correct initial amount but reads the rise over 2
+    minutes as a rate of 5 by treating the initial amount as the rate.
 distractors:
 - option: A
   error: swaps-rate-and-start
   note: Swaps the graph’s vertical intercept and rate.
 - option: B
   error: uses-rise-as-rate
-  note: Uses the 4-liter rise over two minutes as a rate of 4.
+  note: Uses the 6-liter rise over two minutes as a rate of 6 and omits the initial amount.
 - option: C
   error: uses-later-amount-as-start
-  note: Uses the plotted amount 8 at t = 2 as the starting amount.
+  note: Keeps the starting amount but mistakenly uses that amount as the rate.
 skeleton: Read the initial value and constant rate from a line graph to select a contextual
   linear model.
 params:
-  rate: 2
-  start: 4
+  rate: 3
+  start: 5
 task: Which equation gives the amount W, in liters, after t minutes?
 bindings:
 - in: stem
@@ -69,14 +67,14 @@ bindings:
   at: curves.line.expr
   text: <<rate>>*x+<<start>>
 options:
-  A: W = 4t + 2
-  B: W = 4t + 0
-  C: W = 2t + 8
-  D: W = 2t + 4
+  A: W = 5t + 3
+  B: W = 6t + 0
+  C: W = 5t + 5
+  D: W = 3t + 5
 key: D
 figure:
   spec: figures/sat-2-m2-lower-q02.fig.yaml
   svg: figures/sat-2-m2-lower-q02.svg
   alt: Graph of the curve line on the interval from x = 0 to 6, with no marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 4), rises
-    to (6, 16).
+  long_description: Reading from left to right, the curve line starts at (0, 5), rises
+    to (6, 23).

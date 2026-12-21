@@ -8,13 +8,13 @@ window:
   - 6
   y:
   - 0
-  - 18
+  - 24
 grid:
-  step: 2
+  step: 3
 scale: 16
 curves:
 - id: line
-  expr: 2*x+4
+  expr: 3*x+5
   domain:
   - 0
   - 6

@@ -49,7 +49,8 @@ rationale:
   text: Choice B is incorrect. Using only the slope term gives \(2.8(5)=14\), omitting
     the intercept.
 - type: paragraph
-  text: Choice D is incorrect. Using a slope of 3.2 instead of 2.8 gives 3.2(5)+2=18.
+  text: Choice D is incorrect. Extending only the last observed interval adds its
+    5-meter rise from day 3 to day 4 once more, giving 14 + (14 − 9) = 19 meters.
 distractors:
 - option: A
   error: uses-week-four-input
@@ -58,8 +59,8 @@ distractors:
   error: omits-intercept
   note: 'Uses only the slope term: 2.8(5) = 14, omitting the intercept.'
 - option: D
-  error: overstates-slope
-  note: 'Uses an incorrectly computed slope of 3.2: 3.2(5) + 2 = 18.'
+  error: projects-last-rise
+  note: 'Extends only the last observed rise: 14 + (14 − 9) = 19.'
 skeleton: Fit a least-squares line to paired measurements and evaluate it at a later
   input.
 params:
@@ -96,7 +97,7 @@ options:
   A: '13.2'
   B: '14.0'
   C: '16.0'
-  D: '18.0'
+  D: '19.0'
 key: C
 calculator_path:
 - op: evaluate
