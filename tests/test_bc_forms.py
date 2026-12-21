@@ -297,9 +297,10 @@ def test_committed_ledger_is_frozen_by_both_plan_events(name: str) -> None:
     ledger = load_yaml(ledger_path(name))
     current = bp.file_sha256(BC / f"{name}.yaml")
     assert ledger["blueprint_sha256"] == current
-    plan = {e["kind"]: e for e in ledger["events"] if e["phase"] == "plan"}
+    plan_events = [e for e in ledger["events"] if e["phase"] == "plan"]
+    assert len(plan_events) == 2
+    plan = {e["kind"]: e for e in plan_events}
     assert set(plan) == {"structural", "editorial"}
-    assert [e["kind"] for e in ledger["events"]].count("editorial") == 1
     for kind, event in plan.items():
         assert event["source_sha256"] == current, kind
         assert event["verdict"] == "pass", kind
