@@ -20,55 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-based-inference
-  concept: erosion-and-recognizability
+  concept: inference-from-repeated-care
   evidence_kind: observed-surface-differences
   direction: possible-explanation
 passage:
   kind: text
   paragraphs:
-  - A geologist comparing impact craters on two nearby plateaus initially expected the older surface to
-    hold more small craters, since it had been exposed to incoming debris for longer. Yet the survey found
-    fewer small craters there than on the younger plateau. The older surface also showed many shallow
-    depressions whose edges had softened, while the younger surface's small craters had sharper rims.
-    The geologist proposed that windblown grit may gradually wear down small craters until they are difficult
-    to distinguish from the surrounding ground, though larger craters remain visible.
+  - In Liora Fen’s short story, a child visits her grandfather’s workshop and watches him stop midway
+    through carving a wooden bird. He sets the unfinished piece beside a window, where its shadow
+    falls across a row of completed birds. The child notices that he turns the unfinished bird each
+    evening to keep its shadow from covering the smallest carving. When she later asks why he left
+    it incomplete, he answers only that the smallest bird should remain visible.
 stem:
 - type: paragraph
   text: Which choice is best supported by the text?
 options:
-  A: The older plateau probably experienced fewer impacts than the younger one.
-  B: Windblown grit may help explain why the older plateau has fewer recognizable small craters.
-  C: The younger plateau's small craters are likely older because their rims remain sharp.
-  D: Large craters on the older plateau formed after its small craters disappeared.
+  A: He values the unfinished carving more than the completed birds.
+  B: He is arranging the workshop so each object can be seen.
+  C: He has forgotten how he intended to finish the wooden bird.
+  D: He plans to give the smallest carving to the child.
 key: B
 support:
   quotes:
-  - windblown grit may gradually wear down small craters until they are difficult to distinguish
+  - turns the unfinished bird each evening to keep its shadow from covering the smallest carving
 rationale:
 - type: paragraph
-  text: Choice B is correct. The text reports softened shallow depressions on the older plateau and proposes
-    that windblown grit makes small craters harder to distinguish.
+  text: Choice B is correct. His repeated adjustments prevent one carving’s shadow from hiding another,
+    indicating that he considers how objects interact visually.
 - type: paragraph
-  text: Choice A is incorrect. The initial expectation assumes longer exposure could mean more impacts,
-    and the text offers erosion as an explanation for the count difference.
+  text: Choice A is incorrect. His attention centers on the shadow’s effect on the smallest completed
+    bird, not on the unfinished carving itself.
 - type: paragraph
-  text: Choice C is incorrect. The sharper rims are on the younger plateau, and no claim says they indicate
-    greater age.
+  text: Choice C is incorrect. His evening adjustments show that he has not forgotten the unfinished
+    piece’s placement.
 - type: paragraph
-  text: Choice D is incorrect. The passage says larger craters remain visible, not that they formed after
-    small ones disappeared.
+  text: Choice D is incorrect. The story does not indicate that he intends to give any carving to
+    the child.
 distractors:
 - option: A
   error: unsupported
-  note: The initial expectation assumes longer exposure could mean more impacts, and the text offers erosion
-    as an explanation for the count difference.
+  note: His attention centers on the shadow’s effect on the smallest completed bird, not on the
+    unfinished carving itself.
 - option: C
   error: reversal
-  note: The sharper rims are on the younger plateau, and no claim says they indicate greater age.
+  note: His evening adjustments show that he has not forgotten the unfinished piece’s placement.
 - option: D
   error: unsupported-sequence
-  note: The passage says larger craters remain visible, not that they formed after small ones disappeared.
+  note: The story does not indicate that he intends to give any carving to the child.

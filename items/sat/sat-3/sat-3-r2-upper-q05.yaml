@@ -20,56 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: text-organization
-  concept: chronological-case-to-qualification
+  concept: inherited-object-changing-function
   evidence_kind: paragraph-progression
   direction: technology-limitation
 passage:
   kind: text
   paragraphs:
-  - In the first part of her essay, a cartographer describes how a river shifted course after a flood,
-    forcing residents to redraw property maps. She then recounts how a later survey used stone markers
-    to restore a stable boundary. The essay's closing section turns to current mapping software, which
-    can update a boundary quickly but cannot decide whose account of an old marker is trustworthy. By
-    moving from a physical change, to a historical remedy, to a modern tool's limits, the essay shows
-    that accurate maps depend on both measurement and judgment.
+  - In a novel about a family-run observatory, the narrator first describes a brass key passed from
+    one generation to the next. Years later, a flood damages the observatory. The youngest sibling
+    returns carrying the key. The narrator does not say whether it still opens the main door. Instead,
+    the sibling uses it to unlock a cabinet containing the original star charts.
 stem:
 - type: paragraph
   text: Which choice best describes the organization of the text?
 options:
-  A: It presents a sequence of increasingly precise measurement techniques and endorses the latest one.
-  B: It contrasts two rivers to show that natural changes make property maps unreliable.
-  C: It follows a boundary problem across time, ending by identifying a limit that technology alone cannot
-    resolve.
-  D: It introduces a modern mapping dispute and then supplies historical details that settle it.
+  A: It traces an inherited object through changing circumstances, showing how it helps preserve
+    the family’s work.
+  B: It compares two generations’ observing methods and concludes that the older method was more
+    reliable.
+  C: It introduces a flood, then shifts to an unrelated account of how star charts were first made.
+  D: It explains why the youngest sibling rejects the family observatory and its inherited traditions.
 key: C
 support:
   quotes:
-  - By moving from a physical change, to a historical remedy, to a modern tool's limits
+  - the sibling uses it to unlock a cabinet containing the original star charts
 rationale:
 - type: paragraph
-  text: Choice C is correct. The passage moves from flood-related boundary change to a historical remedy
-    and then to a current tool whose limitation leads to the concluding point about judgment.
+  text: Choice C is correct. The key connects the flood episode to the family’s charts; their origins
+    are not described.
 - type: paragraph
-  text: Choice A is incorrect. The essay does not rank or endorse techniques; it notes a limitation of
-    current software.
+  text: Choice A is incorrect. The key passes between generations and later opens the cabinet that
+    protects the charts.
 - type: paragraph
-  text: Choice B is incorrect. Only one river is discussed, and the focus is how a boundary was mapped
-    over time.
+  text: Choice B is incorrect. The passage does not compare observing methods or judge their reliability.
 - type: paragraph
-  text: Choice D is incorrect. The historical account precedes the modern tool discussion, and the old-marker
-    question remains unresolved by software.
+  text: Choice D is incorrect. The sibling returns to the observatory and uses an inherited object
+    to preserve its work.
 distractors:
 - option: A
   error: unsupported
-  note: The essay does not rank or endorse techniques; it notes a limitation of current software.
+  note: The key passes between generations and later opens the cabinet that protects the charts.
 - option: B
   error: wrong-structure
-  note: Only one river is discussed, and the focus is how a boundary was mapped over time.
+  note: The passage does not compare observing methods or judge their reliability.
 - option: D
   error: reversal
-  note: The historical account precedes the modern tool discussion, and the old-marker question remains
-    unresolved by software.
+  note: The sibling returns to the observatory and uses an inherited object to preserve its work.
