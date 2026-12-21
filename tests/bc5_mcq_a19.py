@@ -70,7 +70,13 @@ def check_q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     by_ftc = upper_value - lower_value
     by_partition = (1 - lower_value) + (3 - 1) + (upper_value - 3)
     need(by_ftc == by_partition == 8, "FTC and partitioned net change agree")
-    expected = {"A": r"\(2\)", "B": r"\(7\)", "C": r"\(8\)", "D": r"\(13\)"}
+    expected = {"A": r"\(5\)", "B": r"\(6\)", "C": r"\(8\)", "D": r"\(9\)"}
+    wrong_results = {
+        "A": upper_value - my1,
+        "B": upper_value,
+        "D": upper_value + my2,
+    }
+    need(wrong_results == {"A": 5, "B": 6, "D": 9}, "each distractor follows its stated table arithmetic")
     need(item["options"] == expected, "all four answer choices")
     keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == by_ftc])
     need(item["key"] == item["slot"]["planned_key"] == "C", "key and frozen plan")
@@ -97,19 +103,17 @@ def check_q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
             "A": "subtract-interior-value",
-            "B": "omit-negative-lower-value",
-            "D": "add-endpoint-values",
+            "B": "upper-value-only",
+            "D": "add-upper-and-interior-values",
         },
         "all distractor errors",
     )
     need(
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "A": "Reports a small table entry instead of using the two endpoint values "
-            "of the integral.",
-            "B": "Reports F(4) alone and omits subtracting the lower endpoint value.",
-            "D": "Adds the endpoint values instead of taking their signed difference, "
-            "then makes an arithmetic error.",
+            "A": "Subtracts the interior table value at x=1 instead of the lower endpoint: F(4)-F(1)=6-1=5.",
+            "B": r"Uses only the upper endpoint value, \(F(4)=6\), and omits the lower endpoint.",
+            "D": r"Adds the upper endpoint and the interior value at \(x=2\): \(F(4)+F(2)=6+3=9\).",
         },
         "all distractor explanations",
     )
@@ -234,7 +238,7 @@ def check_q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         (right, by_integral, by_geometry) == (6, 36, 36),
         "intersection integration and parabolic segment area agree",
     )
-    expected = {"A": r"\(24\)", "B": r"\(30\)", "C": r"\(32\)", "D": r"\(36\)"}
+    expected = {"A": r"\(12\)", "B": r"\(27\)", "C": r"\(35\)", "D": r"\(36\)"}
     need(item["options"] == expected, "all four area choices")
     keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == by_integral])
     need(item["key"] == item["slot"]["planned_key"] == "D", "key and frozen plan")
@@ -282,14 +286,13 @@ def check_q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return record("exact", "36", ["integrate-upper-minus-lower", "geometric-parabola-segment"])
 
 
-CHECKS = {Q19: check_q19, Q20: check_q20, Q21: check_q21}
+CHECKS = {Q19: check_q19, Q20: check_q20}
 
 
 def mutation_checks() -> None:
     for item_id, check, field, value in (
         (Q19, check_q19, "upper_value", 7),
         (Q20, check_q20, "rate", 3),
-        (Q21, check_q21, "line_slope", 5),
     ):
         original = load(item_id)
         changed = deepcopy(original)

@@ -24,9 +24,9 @@ stem:
   - type: paragraph
     text: 'What is the area of the region enclosed by the curves \(y=6x\) and \(y=x\cdot x\)?'
 options:
-  A: '\(24\)'
-  B: '\(30\)'
-  C: '\(32\)'
+  A: '\(12\)'
+  B: '\(27\)'
+  C: '\(35\)'
   D: '\(36\)'
 key: D
 solution:
@@ -39,14 +39,14 @@ methods:
     summary: Use the known area between a secant line and the parabola on the interval between their intersections.
 distractors:
   - option: A
-    error: omit-intersection-width
-    note: Uses an incorrect interval width of 2 while evaluating a similar upper-minus-lower integral.
+    error: divide-integral-by-three
+    note: 'Divides the correct integral value by 3 a second time, giving \(36/3=12\).'
   - option: B
-    error: reverse-curves-partially
-    note: Subtracts the lower curve from the upper at one endpoint but uses an inconsistent antiderivative evaluation.
+    error: triangular-approximation
+    note: 'Uses the midpoint gap \(6(3)-3^2=9\) as the height across the full width, then takes a triangular area: \((6)(9)/2=27\).'
   - option: C
-    error: use-midpoint-rectangle
-    note: Approximates the curved region with a rectangle based on midpoint height instead of integrating the vertical difference.
+    error: arithmetic-evaluation
+    note: 'Evaluates the antiderivative endpoint terms as \(108-73=35\), making a one-unit subtraction error in \(108-72\).'
 skeleton: Find the intersections of a line and a parabola, then integrate upper minus lower for the exact enclosed area.
 params:
   line_slope: 6
