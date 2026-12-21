@@ -141,12 +141,12 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {distractor["error"]: distractor["option"] for distractor in item["distractors"]}
     need(options[wrong["reports-difference"]] == d, "difference distractor is not reproduced")
     need(
-        options[wrong["reports-y-coordinate"]] == (s - d) / 2,
-        "reported-y distractor is not reproduced",
+        options[wrong["assumes-equal-shares"]] == s / 2,
+        "equal-shares distractor is not reproduced",
     )
     need(
-        options[wrong["stops-before-dividing"]] == s + d,
-        "stopping-before-division distractor is not reproduced",
+        options[wrong["reports-twice-y"]] == s - d,
+        "twice-y distractor is not reproduced",
     )
     return record(
         "exact",
