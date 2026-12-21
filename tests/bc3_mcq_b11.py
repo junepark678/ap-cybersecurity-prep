@@ -219,13 +219,16 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
         )
     analytic = math.pi * (b * b + 0.5) - 4 * b
     need(abs(by_quadrature - analytic) < 1e-10, "quadrature and analytic polar areas disagree")
+    areas = [by_quadrature, *wrong.values()]
+    need(
+        all(abs(x - y) > 1e-9 for i, x in enumerate(areas) for y in areas[i + 1 :]),
+        "polar area choices must have distinct values",
+    )
     return record(
         "structural",
         item["key"],
         ["minimum-radius-polar-area", "symmetry-split-quadrature"],
         "0",
-        computed_area=round(by_quadrature, 9),
-        distractor_areas={d["error"]: round(wrong[d["error"]], 9) for d in item["distractors"]},
     )
 
 
