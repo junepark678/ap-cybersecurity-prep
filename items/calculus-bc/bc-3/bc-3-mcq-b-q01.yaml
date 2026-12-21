@@ -22,18 +22,22 @@ slot:
   fingerprint: {task_shape: estimate, given: formula, concept: limit-estimate-by-table}
 stem:
   - type: paragraph
-    text: 'Use a calculator table to estimate \(\lim_{x\to 0}\frac{\sin(3x)}{3x}\). Choose values of \(x\) close to 0 from both sides. Give the estimate to the nearest thousandth.'
+    text: 'Use a calculator table to estimate \(\lim_{x\to 0}\frac{\sin(3x)}{4x}\). Choose values of x close to 0 from both sides. Give the estimate to the nearest thousandth.'
+  - type: table
+    columns: [x, ratio]
+    rows: [['−0.01', '0.749906'], ['−0.001', '0.749999'], ['0.001', '0.749999'], ['0.01', '0.749906']]
+    alt: 'Table of values.'
 options:
   A: '\(0.000\)'
-  B: '\(0.731\)'
-  C: '\(1.000\)'
-  D: '\(2.718\)'
+  B: '\(0.500\)'
+  C: '\(0.750\)'
+  D: '\(0.875\)'
 key: C
 solution:
   - type: paragraph
-    text: 'For nonzero \(x\), set \(u=3x\). As \(x\) approaches 0 from either side, \(u\) also approaches 0, and the standard limit \(\sin u/u=1\) applies. Calculator table values close to 0 from the left and right approach 1.'
+    text: 'Rewrite as (3/4)·sin(3x)/(3x). The standard sine limit is 1, so the limit is 3/4. The table confirms values near 0.750 from both sides.'
   - type: math-display
-    tex: '\lim_{x\to 0}\frac{\sin(3x)}{3x}=1.000'
+    tex: '\lim_{x\to 0}\frac{\sin(3x)}{4x}=\frac34=0.750'
 methods:
   - name: two-sided-table-estimate
     summary: Compare calculator values at small negative and positive inputs approaching zero.
@@ -44,18 +48,28 @@ distractors:
     error: substitute-the-limit-point
     note: 'Substitute x=0 directly and treat the undefined quotient as 0.'
   - option: B
-    error: use-sine-of-three-as-numerator-limit
-    note: 'Evaluate sin(3x) as though its limiting value were sin(1), then compare it with a denominator treated as 2; this fails to track both factors approaching zero.'
+    error: double-denominator-coefficient
+    note: 'Treat the denominator as 6x instead of 4x, giving the limit 3/6=0.500.'
   - option: D
-    error: omit-the-denominator-factor
-    note: 'Use the small-angle approximation sin(3x)≈3x but omit division by 3x, reporting the e.'
+    error: round-ratio-coarsely
+    note: 'Round the small-angle numerator and denominator to coarse values 0.7 and 0.8, obtaining 0.875.'
 calculator_path:
   - op: table
-    expr: sin(3*x)/(3*x)
-    reads: Values on both sides of zero approach 1.000.
+    expr: sin(3*x)/(4*x)
+    reads: Values on both sides of zero approach 0.750.
 skeleton: Estimate a two-sided trigonometric limit by tabulating nearby inputs.
-params: {factor: 3, point: 0}
+params: {factor: 3, denominator_factor: 4, point: 0}
 bindings:
-  - {in: stem, at: '0', text: 'Use a calculator table to estimate \(\lim_{x\to <<point>>}\frac{\sin(<<factor>>x)}{<<factor>>x}\). Choose values of \(x\) close to 0 from both sides. Give the estimate to the nearest thousandth.'}
-  - {in: path, text: 'sin(<<factor>>*x)/(<<factor>>*x)'}
+  - {in: stem, at: '0', text: 'Use a calculator table to estimate \(\lim_{x\to <<point>>}\frac{\sin(<<factor>>x)}{<<denominator_factor>>x}\). Choose values of x close to 0 from both sides. Give the estimate to the nearest thousandth.'}
+  - {in: path, text: 'sin(<<factor>>*x)/(<<denominator_factor>>*x)'}
+  - {in: stem, at: 1.columns.0, text: x}
+  - {in: stem, at: 1.columns.1, text: ratio}
+  - {in: stem, at: 1.rows.0.0, text: '−0.01'}
+  - {in: stem, at: 1.rows.0.1, text: '0.749906'}
+  - {in: stem, at: 1.rows.1.0, text: '−0.001'}
+  - {in: stem, at: 1.rows.1.1, text: '0.749999'}
+  - {in: stem, at: 1.rows.2.0, text: '0.001'}
+  - {in: stem, at: 1.rows.2.1, text: '0.749999'}
+  - {in: stem, at: 1.rows.3.0, text: '0.01'}
+  - {in: stem, at: 1.rows.3.1, text: '0.749906'}
 task: 'Give the estimate to the nearest thousandth.'

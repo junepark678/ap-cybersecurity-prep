@@ -31,9 +31,9 @@ options:
 key: D
 solution:
   - type: paragraph
-    text: 'A calculator evaluates the definite integral directly as approximately 1.432. As a check, integration by parts gives the antiderivative x ln(1+x²) − 2x + 2 arctan(x), whose change from 0 to 1 is ln(2) − 2 + π/2.'
+    text: 'A calculator evaluates the definite integral directly as approximately 1.432. As a check, integration by parts gives the antiderivative x ln(1+x²) − 2x + 2 arctan(x), whose change from 0 to 2 is 2 ln(5) − 4 + 2 arctan(2).'
   - type: math-display
-    tex: '\int_0^2\ln(1+x^2)\,dx=\ln 2-2+\frac{\pi}{2}\approx1.432'
+    tex: '\int_0^2\ln(1+x^2)\,dx=2\ln 5-4+2\arctan(2)\approx1.432'
 methods:
   - name: numerical-definite-integral
     summary: Enter the logarithmic integrand and evaluate the definite integral on the given interval.

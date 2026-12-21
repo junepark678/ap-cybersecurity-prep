@@ -22,20 +22,20 @@ slot:
   fingerprint: {task_shape: compute, given: words, concept: net-amount-from-two-rates}
 stem:
   - type: paragraph
-    text: 'At a brewery cooling vat, the amount of heat removed during the first <<duration>> hours is modeled by the rate \(R(t)=18e^{-0.4t}\) kilojoules per hour, and heat entering the vat is modeled by \(S(t)=3+2t\) kilojoules per hour. What is the net amount of heat removed over these 2 hours? Give your answer to the nearest thousandth of a kilojoule.'
+    text: 'At a brewery cooling vat, heat is removed at rate \(R(t)=18e^{-0.4t}\) kilojoules per hour, while heat enters at rate \(S(t)=3+2t\) kilojoules per hour. What is the net amount removed over the first 2 hours? Give your answer to the nearest thousandth of a kilojoule.'
 options:
-  A: '\(18.000\)'
-  B: '\(22.753\)'
-  C: '\(25.247\)'
-  D: '\(28.753\)'
+  A: '\(34.780\)'
+  B: '\(14.780\)'
+  C: '\(24.780\)'
+  D: '\(18.780\)'
 key: B
 solution:
   - type: paragraph
     text: 'Net heat removed is the integral of the removal rate minus the entering rate. Integrate the difference over 0≤t≤2; subtracting S is necessary because incoming heat offsets the amount removed.'
   - type: math-display
-    tex: '\int_0^2\left(18e^{-0.4t}-(3+2t)\right)\,dt=22.753'
+    tex: '\int_0^2\left(18e^{-0.4t}-(3+2t)\right)\,dt=45(1-e^{-0.8})-10\approx14.780'
   - type: paragraph
-    text: 'The signed net amount is approximately 22.753 kilojoules.'
+    text: 'The signed net amount is approximately 14.780 kilojoules.'
 methods:
   - name: integrate-net-rate
     summary: Subtract the entering rate from the removal rate, then integrate over the elapsed time.
@@ -44,25 +44,25 @@ methods:
 distractors:
   - option: A
     error: add-the-entering-rate
-    note: 'Integrate R(t)+S(t), treating heat entering as additional heat removed.'
+    note: 'Integrate R(t)+S(t), treating entering heat as additional heat removed: 24.780+10=34.780.'
   - option: C
     error: integrate-removal-only
-    note: 'Integrate R(t) but omit the incoming heat.'
+    note: 'Integrate R(t) but omit incoming heat: 45(1−e^(−0.8))≈24.780.'
   - option: D
     error: subtract-the-wrong-rate-sign
-    note: 'Use an incorrect positive contribution from S with its integral doubled through an endpoint-rate substitution.'
+    note: 'Subtract 3+2t as though the linear rate were constant at its initial value 3: 24.780−6=18.780.'
 calculator_path:
   - op: integral
     expr: 18*exp(-0.4*x)-(3+2*x)
     from: '0'
     to: '2'
-    reads: 'The signed net heat removed is approximately 22.753 kilojoules.'
+    reads: 'The signed net heat removed is approximately 14.780 kilojoules.'
 scenario:
   setting: brewery cooling vat heat balance
   objects: [cooling vat, heat-removal coil, temperature monitor]
 skeleton: Integrate the difference between heat removal and heat entry to find net heat removed.
 params: {duration: 2, removal_scale: 18, decay_rate: 0.4, entering_base: 3, entering_slope: 2}
 bindings:
-  - {in: stem, at: '0', text: 'At a brewery cooling vat, the amount of heat removed during the first <<duration>> hours is modeled by the rate \(R(t)=<<removal_scale>>e^{-<<decay_rate>>t}\) kilojoules per hour, and heat entering the vat is modeled by \(S(t)=<<entering_base>>+<<entering_slope>>t\) kilojoules per hour.'}
-  - {in: path, text: '<<removal_scale>>*exp(-<<decay_rate>>*t)-(<<entering_base>>+<<entering_slope>>*t)'}
-task: 'What is the net amount of heat removed over these 2 hours?'
+  - {in: stem, at: '0', text: 'At a brewery cooling vat, heat is removed at rate \(R(t)=<<removal_scale>>e^{-<<decay_rate>>t}\) kilojoules per hour, while heat enters at rate \(S(t)=<<entering_base>>+<<entering_slope>>t\) kilojoules per hour. What is the net amount removed over the first <<duration>> hours? Give your answer to the nearest thousandth of a kilojoule.'}
+  - {in: path, text: '<<removal_scale>>*exp(-<<decay_rate>>*x)-(<<entering_base>>+<<entering_slope>>*x)'}
+task: 'What is the net amount removed over the first 2 hours?'
