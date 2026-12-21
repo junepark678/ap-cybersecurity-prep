@@ -8,180 +8,210 @@ stem:
   - type: paragraph
     text: >-
       A service cart moves along a straight aisle in a greenhouse. Its velocity \(v(t)\), in
-      meters per second, \\(t\\) seconds after it leaves the propagation bench, is modeled by
-      \(v(t)=t^2-4t+3\) for \\(0\leq t\leq4\\).
-params: {t_start: 0, t_end: 4, v_b: 4, v_c: 3}
+      meters per second, \(t\) seconds after it leaves the propagation bench, is modeled by
+      \(v(t)=t^2-4.1252t+3.3756\) for \(0\le t\le 4\).
+params: {t_start: 0, t_end: 4, v_power: 2, v_b: '4.1252', v_c: '3.3756'}
 bindings:
-  - {in: stem, at: '0', text: 'A service cart moves along a straight aisle in a greenhouse. Its velocity (v(t)), in meters per second, (t) seconds after it leaves the propagation bench, is modeled by (v(t)=t^2-<<v_b>>t+<<v_c>>) for \(<<t_start>>\leq t\leq<<t_end>>\).'}
+  - in: stem
+    at: '0'
+    text: >-
+      A service cart moves along a straight aisle in a greenhouse. Its velocity \(v(t)\), in
+      meters per second, \(t\) seconds after it leaves the propagation bench, is modeled by
+      \(v(t)=t^<<v_power>>-<<v_b>>t+<<v_c>>\) for \(<<t_start>>\le t\le <<t_end>>\).
 parts:
   - part: a
     slot: {strand: u4-rectilinear-motion, calculator: {class: active, ops: [root]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 4, skill_groups: ["1.C-1.D", "1.E-1.F"]}
-    stem: [{type: paragraph, text: 'Find the time, to the nearest thousandth of a second, when the cart is momentarily at rest.'}]
-    task: 'Find the time, to the nearest thousandth of a second, when the cart is momentarily at rest.'
-    skeleton: Solve a quadratic velocity equation numerically for the instants when a moving object is at rest.
+    stem:
+      - {type: paragraph, text: 'Find the first time when the cart is momentarily at rest. Give your answer to the nearest thousandth of a second.'}
+    task: 'Find the first time when the cart is momentarily at rest.'
+    skeleton: Find the earliest zero of a quadratic velocity on the modeled time interval.
     params: {}
     bindings:
-      - {in: stem, text: 'Find the time, to the nearest thousandth of a second, when the cart is momentarily at rest.'}
-      - {in: path, text: 'x^2-<<v_b>>*x+<<v_c>>'}
+      - {in: stem, text: 'Find the first time when the cart is momentarily at rest. Give your answer to the nearest thousandth of a second.'}
+      - {in: path, text: 'x^<<v_power>>-<<v_b>>*x+<<v_c>>'}
     calculator_path:
-      - {op: root, expr: 'x^2-4*x+3', interval: ['0', '4'], reads: 'the first time the cart is momentarily at rest, 1.000 seconds'}
-    answer: {text: 'The cart is momentarily at rest at \(t=1.000\) seconds and \(t=3.000\) seconds.', value: '1.000'}
+      - {op: root, expr: 'x^2-4.1252*x+3.3756', interval: ['0', '2'], reads: 'first time at rest in seconds, 1.125 to 3 decimal places'}
+    answer: {text: 'The cart is first momentarily at rest at approximately \(t=1.125\) seconds.', value: '1.125'}
     solution:
-      - {type: math-display, tex: 'v(t)=t^2-4t+3=(t-1)(t-3)=0'}
-      - {type: paragraph, text: 'Thus the cart is momentarily at rest at \(t=1\) and \(t=3\) seconds.'}
+      - {type: paragraph, text: 'At rest, the cart has zero velocity.'}
+      - {type: math-display, tex: 't^2-4.1252t+3.3756=(t-1.1252)(t-3)=0'}
+      - {type: paragraph, text: 'The zeros in the modeled interval are \(t=1.1252\) and \(t=3\). The cart is first momentarily at rest at approximately \(t=1.125\) seconds.'}
     methods:
-      - {name: solve-velocity-zero, summary: 'Set the velocity equal to zero and solve the resulting equation.'}
-      - {name: calculator-roots, summary: 'Find the zeros of the velocity function on the stated time interval.'}
-    space: {pages: 1, fits: 'The velocity equation and its two solutions fit in a few lines.'}
+      - {name: solve-velocity-zero, summary: 'Solve the velocity equation algebraically and choose the smaller root in the modeled interval.'}
+      - {name: calculator-roots, summary: 'Find the first zero of the velocity graph, reading from left to right on the modeled interval.'}
+    space: {pages: 1, fits: 'The velocity equation, its roots, and the first stop fit in a few lines.'}
     rubric:
       - id: a1
         skill_group: '1.C-1.D'
         kind: setup
-        earns: 'Sets the velocity equal to zero, \(t^2-4t+3=0\), or gives an equivalent equation for the times when the cart is at rest.'
-        not_earned: 'Sets position equal to zero or solves an equation that is not equivalent to (v(t)=0).'
-        setup: 'Set the given velocity function equal to zero.'
+        earns: 'Sets up \(t^2-4.1252t+3.3756=0\) or identifies the first horizontal-axis intercept of the given velocity graph as the target.'
+        not_earned: 'Sets position equal to zero or uses a different function to locate the time.'
+        setup: 'Set the given velocity equal to zero or identify the first zero on its graph.'
         methods: [solve-velocity-zero, calculator-roots]
         examples:
-          earning: {response: '\(t^2-4t+3=0\)', verdict: 'Earned: the velocity is set equal to zero.'}
-          not_earning: {response: '(s(t)=0)', verdict: 'Not earned: position zero does not identify when the cart is at rest.'}
+          earning: {response: '\(t^2-4.1252t+3.3756=0\)', verdict: 'Earned: the given velocity is set equal to zero.'}
+          not_earning: {response: 'Set the cart’s position equal to zero.', verdict: 'Not earned: this tests location rather than rest.'}
       - id: a2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'With the setup in a1, gives both times (1.000) and (3.000) seconds.'
-        not_earned: 'Gives only one zero, an incorrect time, or gives the times without the required setup.'
-        rounding: {accepted: ['1.000', '3.000'], premature: '1.001'}
+        earns: 'With the setup in a1, identifies \(t=1.125\) seconds as the first time at rest.'
+        not_earned: 'Gives a later time, leaves the first time unidentified, or gives the correct time without supporting setup.'
+        rounding: {accepted: ['1.125'], premature: null}
         depends: {rule: requires, point: a1}
         methods: [solve-velocity-zero, calculator-roots]
         examples:
-          earning: {response: '\(t^2-4t+3=0\), so \(t=1.000\) and \(t=3.000\) seconds.', verdict: 'Earned: the correct setup and both roots are given.'}
-          not_earning: {response: '\(t^2-4t+3=0\), so \(t=1.000\) seconds.', verdict: 'Not earned: the second time at rest is omitted.'}
+          earning: {response: '\(t^2-4.1252t+3.3756=0\) gives zeros at \(t=1.1252\) and \(t=3\). The first is at approximately \(t=1.125\) seconds.', verdict: 'Earned: the response shows the equation and selects the earliest zero.'}
+          not_earning: {response: '\(t^2-4.1252t+3.3756=0\), so the first stop is at \(t=3.000\) seconds.', verdict: 'Not earned: this is the later stop.'}
   - part: b
     slot: {strand: u8-motion-integral, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 8, skill_groups: ["1.C-1.D", "4.A-4.E"]}
-    stem: [{type: paragraph, text: 'Find the cart’s displacement, in meters, from \(t=0\) to \(t=4\). Give your answer to the nearest thousandth.'}]
+    stem:
+      - {type: paragraph, text: 'Find the cart’s displacement, in meters, from \(t=0\) to \(t=4\). Give your answer to the nearest thousandth.'}
     task: 'Find the cart’s displacement, in meters, from \(t=0\) to \(t=4\).'
     skeleton: Integrate a polynomial velocity over a time interval to find signed displacement.
     params: {}
     bindings:
-      - {in: stem, text: 'Find the cart’s displacement, in meters, from \(t=<<displace_left>>\) to \(t=<<displace_right>>\). Give your answer to the nearest thousandth.'}
-      - {in: path, text: 'x^2-<<v_b>>*x+<<v_c>>'}
+      - {in: stem, text: 'Find the cart’s displacement, in meters, from \(t=<<t_start>>\) to \(t=<<t_end>>\). Give your answer to the nearest thousandth.'}
+      - {in: path, text: 'x^<<v_power>>-<<v_b>>*x+<<v_c>>'}
     calculator_path:
-      - {op: integral, expr: 'x^2-4*x+3', from: '0', to: '4', reads: 'the signed displacement in meters, 1.3333333 to 7 decimal places'}
-    answer: {text: 'The cart’s displacement is approximately (1.333) meters.', value: '1.333'}
+      - {op: integral, expr: 'x^2-4.1252*x+3.3756', from: '0', to: '4', reads: 'signed displacement in meters, 1.8341333 to 7 decimal places'}
+    answer: {text: 'The cart’s displacement is approximately \(1.834\) meters.', value: '1.834'}
     solution:
-      - {type: math-display, tex: '\int_0^4 \(t^2-4t+3\)\,dt=\left[\frac{t^3}{3}-2t^2+3t\right]_0^4=\frac{4}{3}\approx1.333'}
-      - {type: paragraph, text: 'The signed displacement is approximately (1.333) meters.'}
+      - {type: math-display, tex: '\int_0^4 v(t)\,dt=\left[\frac{t^3}{3}-2.0626t^2+3.3756t\right]_0^4=\frac{3439}{1875}\approx 1.834'}
+      - {type: paragraph, text: 'The cart’s displacement is approximately \(1.834\) meters.'}
     methods:
-      - {name: integrate-velocity, summary: 'Evaluate the definite integral of velocity over the stated interval.'}
-      - {name: antiderivative-endpoints, summary: 'Evaluate an antiderivative of velocity at both endpoints and subtract.'}
+      - {name: integrate-velocity, summary: 'Evaluate the definite integral of the given velocity on a calculator.'}
+      - {name: antiderivative-endpoints, summary: 'Evaluate a velocity antiderivative at both endpoints and subtract.'}
     space: {pages: 1, fits: 'The definite integral, evaluation, and units fit in a few lines.'}
     rubric:
       - id: b1
         skill_group: '1.C-1.D'
         kind: setup
-        earns: 'Sets up ∫₀⁴ (v(t),dt), or an equivalent antiderivative evaluation, for displacement.'
-        not_earned: 'Uses an incorrect interval or integrates a function other than the given velocity.'
-        setup: 'Integrate the given velocity from zero to four seconds.'
+        earns: 'Sets up \(\int_0^4 v(t)\,dt\) or the equivalent endpoint difference of a velocity antiderivative.'
+        not_earned: 'Uses incorrect limits or integrates speed in place of velocity.'
+        setup: 'Integrate the given velocity over the full time interval.'
         methods: [integrate-velocity, antiderivative-endpoints]
         examples:
-          earning: {response: '(\int_0^4 \(t^2-4t+3\)\,dt)', verdict: 'Earned: the given velocity is integrated over the requested interval.'}
-          not_earning: {response: '(\int_0^3 \(t^2-4t+3\)\,dt)', verdict: 'Not earned: the upper endpoint is not the requested time.'}
+          earning: {response: '\(\int_0^4 v(t)\,dt\)', verdict: 'Earned: the given velocity is integrated over the requested interval.'}
+          not_earning: {response: '\(\int_0^4 |v(t)|\,dt\)', verdict: 'Not earned: this integral gives total distance.'}
       - id: b2
         skill_group: '4.A-4.E'
         kind: units
-        earns: 'With a correct setup, gives the displacement as (1.333) meters or \(\frac{4}{3}\) meters.'
-        not_earned: 'Gives an incorrect displacement, omits units, or gives units of meters per second.'
+        earns: 'With the setup in b1, reports the displacement as \(1.834\) meters.'
+        not_earned: 'Omits the setup or gives an incorrect value or unit. Rounding \(\frac{1}{3}\) to \(0.333\) in the antiderivative gives \(1.813\) meters and loses this point.'
         units: meters
+        rounding: {accepted: ['1.834'], premature: '1.813'}
         depends: {rule: requires, point: b1}
         methods: [integrate-velocity, antiderivative-endpoints]
         examples:
-          earning: {response: '(\int_0^4 v(t)\,dt=\frac{4}{3}) meters.', verdict: 'Earned: the displacement and its units are correct.'}
-          not_earning: {response: '(\int_0^4 v(t)\,dt=\frac{4}{3}) meters per second.', verdict: 'Not earned: displacement has units of meters.'}
+          earning: {response: '\(\int_0^4 v(t)\,dt\approx 1.834\) meters.', verdict: 'Earned: the signed integral, decimal value, and displacement units are correct.'}
+          not_earning: {response: '\(\int_0^4 v(t)\,dt\approx 1.813\) meters.', verdict: 'Not earned: rounding the cubic coefficient early changes the displacement.'}
   - part: c
     slot: {strand: u4-rectilinear-motion, calculator: {class: neutral, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
     tags: {unit: 4, skill_groups: ["2.C-2.E", "3.E-3.G", "3.B-3.D"]}
-    stem: [{type: paragraph, text: 'Describe the direction of the cart’s motion on each interval between the times when it is momentarily at rest, and state whether it changes direction at either such time.'}]
-    task: 'Describe the direction of the cart’s motion on each interval between the times when it is momentarily at rest, and state whether it changes direction at either such time.'
-    skeleton: Determine motion direction from the signs of a quadratic velocity on intervals separated by its zeros.
+    stem:
+      - type: paragraph
+        text: >-
+          On the open interval \(0 < t < 4\), when is the cart moving in the positive direction,
+          and when is it moving in the negative direction? At what times does it change
+          direction? Justify your answers.
+    task: >-
+      On the open interval \(0 < t < 4\), when is the cart moving in the positive direction,
+      and when is it moving in the negative direction? At what times does it change
+      direction?
+    skeleton: Determine direction and reversals from the signs of a quadratic velocity on intervals separated by its zeros.
     params: {}
-    bindings: []
-    answer: {text: 'The cart moves in the positive direction on \(0<t<1\), in the negative direction on \(1<t<3\), and in the positive direction on \(3<t<4\); it changes direction at both \(t=1\) and \(t=3\).'}
+    bindings:
+      - in: stem
+        text: >-
+          On the open interval \(<<t_start>> < t < <<t_end>>\), when is the cart moving in the positive direction,
+          and when is it moving in the negative direction? At what times does it change
+          direction? Justify your answers.
+    answer:
+      text: >-
+        The cart moves in the positive direction on \((0,1.1252)\) and \((3,4)\)
+        and in the negative direction on \((1.1252,3)\). It changes direction at \(t=1.1252\) and \(t=3\) seconds.
     solution:
-      - {type: paragraph, text: 'Since (v(t)=(t-1)(t-3)), velocity is positive on \(0<t<1\), negative on \(1<t<3\), and positive on \(3<t<4\). Its sign changes at both zeros, so the cart changes direction at \(t=1\) and \(t=3\).'}
+      - type: paragraph
+        text: >-
+          Since \(v(t)=(t-1.1252)(t-3)\), the factors have the same sign when \(t<1.1252\) or \(t>3\)
+          and opposite signs when \(1.1252<t<3\). Hence the cart moves in the positive direction
+          on \((0,1.1252)\) and \((3,4)\) and in the negative direction on \((1.1252,3)\).
+          The signs switch at both zeros, so it changes direction at \(t=1.1252\) and \(t=3\) seconds.
     methods:
-      - {name: analyze-velocity-sign, summary: 'Determine the sign of velocity on each interval and check whether the sign changes at each zero.'}
-      - {name: test-interval-values, summary: 'Evaluate velocity at one time in each interval and compare the signs on either side of each zero.'}
+      - {name: analyze-velocity-sign, summary: 'Use the signs of the two linear factors to find the signs of velocity and the reversals.'}
+      - {name: test-interval-values, summary: 'Locate all zeros, then test one time in each interval of the continuous velocity.'}
     space: {pages: 1, fits: 'The factorization, three sign intervals, and conclusion fit in a few lines.'}
     rubric:
       - id: c1
         skill_group: '2.C-2.E'
         kind: procedure
-        earns: 'Correctly identifies positive velocity on \(0<t<1\), negative velocity on \(1<t<3\), and positive velocity on \(3<t<4\), or gives equivalent directional descriptions.'
-        not_earned: 'Reverses any interval’s direction or does not distinguish the three intervals.'
+        earns: 'Identifies positive motion on \((0,1.1252)\) and \((3,4)\) and negative motion on \((1.1252,3)\), or gives an equivalent sign chart.'
+        not_earned: 'Reverses a direction, uses an incorrect boundary, or omits an interval.'
         methods: [analyze-velocity-sign, test-interval-values]
         examples:
-          earning: {response: 'Positive on \(0<t<1\), negative on \(1<t<3\), and positive on \(3<t<4\).', verdict: 'Earned: all three velocity signs are correct.'}
-          not_earning: {response: 'Positive on \(0<t<1\) and \(1<t<3\), then negative on \(3<t<4\).', verdict: 'Not earned: the velocity sign on the middle interval is incorrect.'}
+          earning: {response: 'Positive on \((0,1.1252)\) and \((3,4)\), negative on \((1.1252,3)\).', verdict: 'Earned: all three intervals are labeled correctly.'}
+          not_earning: {response: 'Positive on \((0,1.1252)\), negative on \((1.1252,4)\).', verdict: 'Not earned: the response misses the final positive interval.'}
       - id: c2
         skill_group: '3.E-3.G'
         kind: justification
-        earns: 'Uses the velocity sign changes at both zeros to conclude that the cart changes direction at \(t=1\) and \(t=3\).'
-        not_earned: 'Claims a direction change solely because velocity is zero, without identifying a sign change, or misses either time.'
+        earns: 'With the correct directions in c1, concludes that the cart reverses at \(t=1.1252\) and \(t=3\) because the velocity changes sign at each time.'
+        not_earned: 'Omits a reversal or cites only zero velocity as the reason for reversing.'
         depends: {rule: requires, point: c1}
         methods: [analyze-velocity-sign, test-interval-values]
         examples:
-          earning: {response: 'Velocity changes from positive to negative at \(t=1\) and from negative to positive at \(t=3\), so direction changes at both times.', verdict: 'Earned: each direction change is supported by a sign change.'}
-          not_earning: {response: 'The cart changes direction at \(t=1\) because (v(1)=0).', verdict: 'Not earned: zero velocity alone does not establish a direction change.'}
+          earning: {response: 'On \((0,1.1252)\), \((1.1252,3)\), and \((3,4)\), the signs of velocity are \(+,-,+\). It reverses at \(t=1.1252\) and \(t=3\) because velocity changes sign at both times.', verdict: 'Earned: both reversals follow from the correct sign chart.'}
+          not_earning: {response: 'The cart changes direction at \(t=1.1252\) and \(t=3\) because \(v(1.1252)=v(3)=0\).', verdict: 'Not earned: a zero alone does not show a sign change.'}
       - id: c3
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Supports the interval signs with a valid sign analysis, factorization, or test values in the intervals.'
-        not_earned: 'Lists directions without evidence about the sign of velocity.'
-        depends: {rule: follows, point: c1}
+        earns: 'Justifies the velocity signs on all three intervals, for example by comparing the signs of the factors or testing within each interval after locating all zeros.'
+        not_earned: 'Lists the signs or directions with no evidence for the signs on the intervals.'
         methods: [analyze-velocity-sign, test-interval-values]
         examples:
-          earning: {response: 'Because (v(t)=(t-1)(t-3)), the factors give signs (+,-,+) on the three successive intervals.', verdict: 'Earned: the factor signs justify the stated directions.'}
-          not_earning: {response: 'It goes forward, backward, then forward.', verdict: 'Not earned: no velocity sign reasoning is given.'}
+          earning: {response: 'The continuous function \(v(t)=(t-1.1252)(t-3)\) has zeros only at \(1.1252\) and \(3\). The test values \(v(0.5)=1.563\), \(v(2)=-0.8748\), and \(v(3.5)=1.1874\) give the signs on the successive intervals.', verdict: 'Earned: the zeros and test values justify the three interval signs.'}
+          not_earning: {response: 'The velocity signs are \(+,-,+\) on the successive intervals.', verdict: 'Not earned: the response gives no evidence for these signs.'}
   - part: d
     slot: {strand: u8-motion-integral, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 8, skill_groups: ["1.E-1.F", "4.A-4.E"]}
-    stem: [{type: paragraph, text: 'Find the cart’s acceleration at \(t=2\) seconds, in meters per second squared. Give your answer to the nearest thousandth.'}]
+    stem:
+      - {type: paragraph, text: 'Find the cart’s acceleration at \(t=2\) seconds, in meters per second squared. Show your setup and give your answer to the nearest thousandth.'}
     task: 'Find the cart’s acceleration at \(t=2\) seconds, in meters per second squared.'
     skeleton: Differentiate a polynomial velocity function and evaluate acceleration at a specified time.
     params: {accel_time: 2}
     bindings:
-      - {in: stem, text: 'Find the cart’s acceleration at \(t=<<accel_time>>\) seconds, in meters per second squared.'}
-      - {in: path, text: 'x^2-<<v_b>>*x+<<v_c>>'}
+      - {in: stem, text: 'Find the cart’s acceleration at \(t=<<accel_time>>\) seconds, in meters per second squared. Show your setup and give your answer to the nearest thousandth.'}
+      - {in: path, text: 'x^<<v_power>>-<<v_b>>*x+<<v_c>>'}
     calculator_path:
-      - {op: derivative, expr: 'x^2-4*x+3', at: '2', reads: 'the cart acceleration in meters per second squared at t = 2, 0.000 to 3 decimal places'}
-    answer: {text: 'The cart’s acceleration at \(t=2\) is (0.000) meters per second squared.', value: '0.000'}
+      - {op: derivative, expr: 'x^2-4.1252*x+3.3756', at: '2', reads: 'acceleration in meters per second squared at t = 2, -0.125 to 3 decimal places'}
+    answer: {text: 'The cart’s acceleration at \(t=2\) is \(-0.125\) meters per second squared.', value: '-0.125'}
     solution:
-      - {type: math-display, tex: "a(t)=v\\prime(t)=2t-4,\\qquad a(2)=0"}
-      - {type: paragraph, text: 'The cart’s acceleration at \(t=2\) seconds is (0) meters per second squared.'}
+      - {type: math-display, tex: "a(t)=v'(t)=2t-4.1252,\\qquad a(2)=-0.1252"}
+      - {type: paragraph, text: 'The cart’s acceleration at \(t=2\) is \(-0.125\) meters per second squared.'}
     methods:
-      - {name: differentiate-velocity, summary: 'Differentiate the velocity function and evaluate at the specified time.'}
-      - {name: calculator-derivative, summary: 'Evaluate the derivative of the velocity function at the specified time on a calculator.'}
-    space: {pages: 1, fits: 'The derivative and its value with units fit in a few lines.'}
+      - {name: differentiate-velocity, summary: 'Differentiate the given velocity algebraically and substitute the requested time.'}
+      - {name: calculator-derivative, summary: 'Evaluate the derivative of the given velocity at the requested time on a calculator.'}
+    space: {pages: 1, fits: 'The derivative setup and its value with units fit in a few lines.'}
     rubric:
       - id: d1
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Differentiates velocity and obtains (a(2)=0.000) meters per second squared.'
-        not_earned: 'Gives an incorrect acceleration or reports velocity instead of acceleration.'
-        rounding: {accepted: ['0.000'], premature: '0.001'}
+        earns: 'Shows that acceleration is \(v''(2)\), or shows an equivalent derivative setup, and evaluates it as \(-0.125\).'
+        not_earned: 'Gives a bare value, calculates velocity in place of acceleration, or gives an incorrect acceleration.'
+        rounding: {accepted: ['-0.125'], premature: null}
         methods: [differentiate-velocity, calculator-derivative]
         examples:
-          earning: {response: '(a(t)=2t-4), so (a(2)=0.000).', verdict: 'Earned: the derivative is evaluated at the requested time.'}
-          not_earning: {response: '(v(2)=-1).', verdict: 'Not earned: this is velocity, not acceleration.'}
+          earning: {response: '\(a(2)=v''(2)=2(2)-4.1252\approx -0.125\)', verdict: 'Earned: the response shows and evaluates the derivative at the requested time.'}
+          not_earning: {response: '\(v(2)=-0.8748\)', verdict: 'Not earned: the response evaluates velocity in place of its derivative.'}
       - id: d2
         skill_group: '4.A-4.E'
         kind: units
-        earns: 'Labels the acceleration value in meters per second squared.'
-        not_earned: 'Omits units or gives meters per second.'
+        earns: 'Labels the reported acceleration in meters per second squared or equivalent units, even if its value is incorrect.'
+        not_earned: 'Omits acceleration units, gives incompatible units, or gives no acceleration value.'
         units: meters per second squared
         depends: {rule: follows, point: d1}
         methods: [differentiate-velocity, calculator-derivative]
         examples:
-          earning: {response: 'The acceleration is (0.000) meters per second squared.', verdict: 'Earned: the units are those of acceleration.'}
-          not_earning: {response: 'The acceleration is (0.000) meters per second.', verdict: 'Not earned: these are velocity units.'}
+          earning: {response: 'My acceleration at \(t=2\) is \(-0.124\) meters per second squared.', verdict: 'Earned: the reported acceleration is labeled with acceleration units.'}
+          not_earning: {response: 'The acceleration at \(t=2\) is \(-0.125\) meters per second.', verdict: 'Not earned: the response gives velocity units.'}
