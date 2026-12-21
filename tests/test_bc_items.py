@@ -957,13 +957,13 @@ def test_the_accessible_texts_are_generated_from_the_inputs(
 def test_table_alt_names_columns_for_numeric_first_cells() -> None:
     numeric_first = {
         "columns": [r"\(x\)", r"\(f''(x)\)"],
-        "rows": [[r"\(-3/2\)", r"\(-12\)"], [r"\(0.5\)", r"\(4\)" ]],
+        "rows": [[r"\(-3/2\)", r"\(-12\)"], [r"\(0.5\)", r"\(4\)"]],
     }
     assert bc_items.table_alt(numeric_first) == (
         "Table of values. x = −3/2, f''(x) = −12; x = 0.5, f''(x) = 4."
     )
     row_header = {
         "columns": [r"\(n\)", r"\(a_n\)"],
-        "rows": [[r"\(n=1\)", r"\(2\)"], [r"\(n=2\)", r"\(4\)" ]],
+        "rows": [[r"\(n=1\)", r"\(2\)"], [r"\(n=2\)", r"\(4\)"]],
     }
     assert bc_items.table_alt(row_header) == "Table of values. n = a_n; n=1 = 2; n=2 = 4."

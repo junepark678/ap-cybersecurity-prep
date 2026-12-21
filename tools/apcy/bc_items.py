@@ -906,7 +906,9 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
             if item["options"][letter] != f"Graph {letter}":
                 found.append(
                     Violation(
-                        "item figure", f"{where} option {letter}", item["options"][letter],
+                        "item figure",
+                        f"{where} option {letter}",
+                        item["options"][letter],
                         f"Graph {letter}",
                     )
                 )

@@ -193,6 +193,7 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
     )
     need(base > 1, "both radial curves must remain positive")
     b = float(base)
+
     # Integrate half the square of the smaller radius, split where sin changes sign.
     def f(t: float) -> float:
         return 0.5 * (b - abs(math.sin(t))) ** 2

@@ -133,14 +133,14 @@ def _graph_option_descriptions(data: dict[str, Any]) -> dict[str, str] | None:
     if not isinstance(description, str):
         return None
     matches = list(re.finditer(r"(?m)(?:^|\s)([A-D]):\s*", description))
-    if len(matches) != len(OPTION_LETTERS) or {
-        match.group(1) for match in matches
-    } != set(OPTION_LETTERS):
+    if len(matches) != len(OPTION_LETTERS) or {match.group(1) for match in matches} != set(
+        OPTION_LETTERS
+    ):
         return None
     result = {}
     for index, match in enumerate(matches):
         end = matches[index + 1].start() if index + 1 < len(matches) else len(description)
-        text = description[match.end():end].strip()
+        text = description[match.end() : end].strip()
         if not text:
             return None
         result[match.group(1)] = text

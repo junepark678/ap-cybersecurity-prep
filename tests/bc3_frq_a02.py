@@ -150,8 +150,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "c: horizontal rate is positive",
     )
     need(
-        c["answer"]["text"]
-        == rf"No. The horizontal velocity is \({horizontal}\) meter per second "
+        c["answer"]["text"] == rf"No. The horizontal velocity is \({horizontal}\) meter per second "
         "throughout the interior of the interval.",
         "c: the answer must rule out a zero horizontal velocity over the interval",
     )
