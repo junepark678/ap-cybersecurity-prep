@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: data-evidence-selection
-  concept: compare-method-gains
+  concept: compare-method-gains-by-subtraction
   evidence_kind: paired-interval-gains
   direction: test-claim
 passage:
@@ -38,42 +38,41 @@ stem:
 - type: paragraph
   text: Which choice most effectively uses data from the graph to support the project lead’s claim?
 options:
-  A: At trial 4, the camera stand averaged more readable lines per page than the flatbed scanner.
-  B: From trial 2 to trial 4, the camera stand gained more readable lines per page than the flatbed
-    scanner.
-  C: From trial 1 to trial 3, the camera stand gained more readable lines per page than the flatbed
-    scanner.
-  D: From trial 2 to trial 4, the flatbed scanner gained more readable lines per page than the camera
-    stand.
+  A: At trial 4, the camera stand averaged 50 readable lines per page and the flatbed scanner averaged
+    29.
+  B: From trial 2 to trial 4, the camera stand gained 25 readable lines per page and the flatbed
+    scanner gained 13.
+  C: From trial 1 to trial 3, the camera stand gained 26 readable lines per page and the flatbed
+    scanner gained 15.
+  D: From trial 2 to trial 4, the camera stand gained 13 readable lines per page and the flatbed
+    scanner gained 25.
 key: B
 support:
   quotes:
   - The graph reports average readable lines per page at each trial
-  - The project lead argues that the camera stand produced a larger gain than the flatbed scanner
-    from trial 2 to trial 4.
+  - from trial 2 to trial 4
 rationale:
 - type: paragraph
-  text: Choice B is correct. The graph’s trial 2 and trial 4 values show a larger increase for the
-    camera stand than for the flatbed scanner over that same interval.
+  text: Choice B is correct. The graph shows the camera stand rising from 25 to 50 (a gain of 25)
+    and the scanner from 16 to 29 (a gain of 13) over trials 2–4.
 - type: paragraph
-  text: Choice A is incorrect. This compares the methods at one trial and does not compare their
-    gains from trial 2.
+  text: Choice A is incorrect. These are the trial-4 values; the claim compares increases from trial
+    2 to trial 4.
 - type: paragraph
-  text: Choice C is incorrect. The claim concerns gains between trials 2 and 4, not trials 1 and
-    3.
+  text: Choice C is incorrect. Those gains use trials 1 and 3, while the claim specifies trials
+    2 and 4.
 - type: paragraph
-  text: Choice D is incorrect. The graph shows the camera stand’s increase is larger over the stated
-    interval.
+  text: Choice D is incorrect. The graph gives gains of 25 for the camera stand and 13 for the scanner.
 distractors:
 - option: A
-  error: endpoint-only
-  note: This compares the methods at one trial and does not compare their gains from trial 2.
+  error: endpoint-values-instead-of-gains
+  note: These are the trial-4 values; the claim compares increases from trial 2 to trial 4.
 - option: C
   error: wrong-interval
-  note: The claim concerns gains between trials 2 and 4, not trials 1 and 3.
+  note: Those gains use trials 1 and 3, while the claim specifies trials 2 and 4.
 - option: D
-  error: reverses-comparison
-  note: The graph shows the camera stand’s increase is larger over the stated interval.
+  error: reverses-series-gains
+  note: The graph gives gains of 25 for the camera stand and 13 for the scanner.
 figure:
   spec: figures/sat-3-r1-q12.fig.yaml
   svg: figures/sat-3-r1-q12.svg

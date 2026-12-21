@@ -53,25 +53,25 @@ support:
     value each time
 rationale:
 - type: paragraph
-  text: Choice C is correct. Across repeated runs at an unchanged chamber setting, the first gauge
-    climbs while the checked comparison gauge remains stable, suggesting the first gauge may not
-    give consistent readings.
+  text: Choice C is correct. At an unchanged chamber setting, the first gauge climbs over repeated
+    runs, indicating that its readings may vary.
 - type: paragraph
   text: Choice A is incorrect. The passage gives no design purpose for the first gauge.
 - type: paragraph
-  text: Choice B is incorrect. The records do not establish the first gauge’s error amount or a
-    fixed offset.
+  text: Choice B is incorrect. The changing readings suggest inconsistency, but the records do not
+    show whether the gauge reads above or below true pressure.
 - type: paragraph
-  text: Choice D is incorrect. The scientist uses the stable second gauge, while the first gauge’s
-    reading climbs across repeated runs.
+  text: Choice D is incorrect. The scientist chooses the stable second gauge for the comparison;
+    the first gauge climbs across runs.
 distractors:
 - option: A
   error: invented-purpose
   note: The passage gives no design purpose for the first gauge.
 - option: B
-  error: unsupported-precision
-  note: The records do not establish the first gauge’s error amount or a fixed offset.
+  error: unsupported-direction-of-bias
+  note: The changing readings suggest inconsistency, but the records do not show whether the gauge
+    reads above or below true pressure.
 - option: D
   error: reverses-evidence
-  note: The scientist uses the stable second gauge, while the first gauge’s reading climbs across
-    repeated runs.
+  note: The scientist chooses the stable second gauge for the comparison; the first gauge climbs
+    across runs.

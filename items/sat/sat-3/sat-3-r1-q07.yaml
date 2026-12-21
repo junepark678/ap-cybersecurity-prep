@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: organization-of-text
-  concept: catalog-method-and-condition
+  concept: method-grouping-within-group-condition
   evidence_kind: conflicting-measurements
   direction: qualification
 passage:
@@ -39,37 +39,39 @@ stem:
 - type: paragraph
   text: Which choice best describes the organization of the text?
 options:
-  A: presents a disagreement between two stations, then resolves it by accepting the station with
-    the longer record
-  B: introduces a new camera system, then traces how it replaces pressure sensors over time
-  C: compares wave heights from successive storms, then identifies a change in storm intensity
-  D: groups pressure-sensor readings and camera estimates, then notes a condition that may affect
-    some camera readings
+  A: groups readings by method, then flags heavy spray as a condition affecting both pressure sensors
+    and cameras
+  B: groups readings by method, then uses the spray flag to resolve disagreements between the two
+    methods
+  C: groups readings according to whether heavy spray occurred, then distinguishes pressure sensors
+    from cameras within each group
+  D: groups pressure-sensor and camera-based readings, then flags spray as a condition affecting
+    camera estimates
 key: D
 support:
   quotes:
   - sorts reports from several buoy stations by the method used to estimate wave height
-  - groups readings from pressure sensors; a second gathers readings inferred from camera images
   - flags records made during heavy spray, when the shoreline could be hard to distinguish
 rationale:
 - type: paragraph
-  text: Choice D is correct. The passage first separates estimates by measurement method and then
-    describes a condition flagged within the camera group.
+  text: Choice D is correct. The first two sections group reports by measurement method; the spray
+    flag applies to records in the camera section.
 - type: paragraph
-  text: Choice A is incorrect. The catalog keeps both methods’ estimates and does not select one
-    as correct.
+  text: Choice A is incorrect. The flag is within the camera section and does not say spray affects
+    pressure sensors.
 - type: paragraph
-  text: Choice B is incorrect. No new system or replacement is described; both methods remain represented.
+  text: Choice B is incorrect. The catalog preserves separate estimates and never says the flag
+    resolves a disagreement.
 - type: paragraph
-  text: Choice C is incorrect. The estimates concern the same storm and differ by measurement method,
-    not successive storms.
+  text: Choice C is incorrect. The sections are organized by method; spray is only a flag within
+    the camera section.
 distractors:
 - option: A
-  error: unsupported-resolution
-  note: The catalog keeps both methods’ estimates and does not select one as correct.
+  error: overgeneralizes-condition
+  note: The flag is within the camera section and does not say spray affects pressure sensors.
 - option: B
-  error: invented-replacement
-  note: No new system or replacement is described; both methods remain represented.
+  error: invented-resolution
+  note: The catalog preserves separate estimates and never says the flag resolves a disagreement.
 - option: C
-  error: confuses-method-with-time
-  note: The estimates concern the same storm and differ by measurement method, not successive storms.
+  error: reverses-organization
+  note: The sections are organized by method; spray is only a flag within the camera section.
