@@ -1,0 +1,11 @@
+schema_version: 1
+id: bc-2-frq-a-q02
+kind: polar-curve
+title: Polar curve on a concentric-circle grid
+window: {x: [-4, 4], y: [-4, 4]}
+grid: {step: 1}
+scale: 42
+polar:
+  expr: "2+cos(x)"
+  theta: ["0", "2*pi"]
+  label: {text: r = 2 + cos θ, x: "0.2", y: "3.2"}
