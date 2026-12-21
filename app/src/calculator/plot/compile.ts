@@ -16,8 +16,6 @@ export interface PlotFunction { readonly id: string; readonly text: string; read
 
 /** What a graph needs from a function: its name for readouts, and a step-wise evaluator at one x. */
 export interface PlottableFunction {
-  /** A generated fit carries fit uncertainty as well as evaluation error. */
-  readonly fitted?: true;
   readonly ok: true;
   readonly id: string;
   readonly text: string;

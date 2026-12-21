@@ -2,31 +2,19 @@
 
 **Overall result: Pass.** Both file browsers pass the pinned corpora, the crossing probes and the interaction matrix. The calculator is within the amended ADR 0004 budget. The offline development AppImage passes Fedora smoke. [Issue #351](https://github.com/junepark678/ap-cybersecurity-prep/issues/351)
 
-## PR #479 ordinary-function retest
+## PR #479 shipping retest
 
-The cancellation check preserves the previous path for roots with a reliable local signal. It rechecks candidates only when propagated error exceeds one rounding unit at half the viewport's y span and neither nearby sample gives a reliable sign. Local zero stretches also need reliable opposite signs outside the stretch before they are marked unresolved. Domain endpoints use the same one-sided settling check as before.
-
-The frozen fixture from `123290d4` compares full root records and all notes, including zero-stretch endpoints and printed intervals, for 30 functions at 10 widths from 160 to 1,300. The set includes all 16 named review cases and 14 other ordinary functions. All 300 views matched exactly. The previous head differed in 72 of those views. An additional comparison at every integer width found zero mismatches in 34,230 views (`differential-all.json`). Separately, the expanded cubic and quintic passed the unique-root property at all 1,141 widths each. Of 2,282 views, 2,001 report one interval containing x = 1 and 281 report an unresolved root. None reports a zero stretch.
-
-The offline qualification passed all 20 Chromium and WebKit cases. Both deliberate browser mutations and the over-budget build failed as expected. The bundle used 213,313 B of the 262,144 B cap. The Python corpora passed 162 tests. Plot Vitest recorded 543 passes and one todo. Full Vitest recorded 3,771 passes, two skips, one todo and the two known exam-1 clearance failures. TypeScript, ESLint, the development build, Ruff, the clean-room guard and the diff check passed. The committed qualification build was byte-identical to the tested build apart from its revision manifest.
-
-Repeat with `npx --no-install vitest run src/calculator/plot/{ordinary-points,regression}.test.ts` in `app`. The current browser and check evidence is under `/home/june/.cache/apcy-fix-tmp/me1-7/round5/`.
-
-## PR #479 final review retest
-
-The calculator revision `538f9c0284a59c0c18e4328c9230cf016de29f38` passes the offline browser qualification. Fresh evidence is under `/home/june/.cache/apcy-fix-tmp/me1-7/round4/`.
+Point discovery uses the root and zero-stretch behavior of `123290d4`. The offline browser qualification runs the pinned probes from that revision. The sampler keeps the off-centre audit fix for verified vertical tangents.
 
 | Finding | Disposition and retest |
 | --- | --- |
-| Solitary roots and zero stretches under cancellation | Fixed for the reported cases. A point's error interval must cover a rounding-safe crossing, or its zero must be certified. A local stretch of ambiguous zero samples is marked unresolved. The expanded cubic at 261 columns and the quintic at 505 columns contain x = 1 in their reported intervals. The quintic at 537 columns reports an unresolved location. Repeat the browser qualification and the width sweep in `app/src/calculator/plot/regression.test.ts`. |
-| Scaled seventh-root connectivity | Fixed at 175 and 399 columns. The off-centre audit retains continuity when the samples agree with the previously verified monotone change within the pixel allowance. The regression checks connectivity, roots and breaks at both widths and retains the controls for poles and steps. |
-| Remaining width-specific cancellation and odd-root cases | Accepted documented limitation. A cancellation band can widen a root interval or make the root unresolved. Some view grids can still leave a gap around a steep odd-root tangent when verification runs out of resolution. Repeat the browser probes and the odd-root and cancellation sweeps in `app/src/calculator/plot/regression.test.ts` with the relevant view. |
+| Expanded multiple roots under cancellation | **Accepted documented limitation.** Expanded multiple roots in narrow windows can show a root displaced by up to about 1e-3, with an interval that may exclude the true root. Rounding can also produce an apparent zero stretch. The uncertainty-band work is tracked in [#483](https://github.com/junepark678/ap-cybersecurity-prep/issues/483). From `app`, run `npx --no-install vitest run src/calculator/plot/regression.test.ts -t 'contains the unique root'`. The two expected-failure sweeps use x ∈ [0.99, 1.01] for the expanded cubic and x ∈ [0.5, 1.5] for the expanded quintic. |
+| Scaled seventh-root connectivity | The audit preserves the verified continuous segment at 175 and 399 columns. At extreme zoom or scale, a grid can still leave a gap or unresolved location when verification runs out of resolution. From `app`, run `npx --no-install vitest run src/calculator/plot/regression.test.ts -t 'verified seventh-root'`. |
+| `cos(1/x)` aliasing | **Accepted documented limitation** at 471 and 473 columns. Repeat those widths in the default view or run `npx --no-install vitest run src/calculator/plot/sweep.test.ts` from `app`. |
 
-The ordinary-function sweep checked 11 functions at every width from 160 through 1,300, for 12,551 views. It found no missing or spurious roots and no spurious unresolved notes (`ordinary-final.json`). The browser run passed 18 required file cases and two probe suites across Chromium and WebKit. Both deliberate browser mutations failed at their intended assertions. The bundle measured 195,965 B JS and 17,349 B CSS, or 213,314 B of the 262,144 B cap. The over-budget control failed as intended. The four independent Python corpora passed 162 tests. Full Vitest recorded 3,741 passes, two skips, one todo and the two known exam-1 clearance failures. TypeScript, ESLint, the development build, Ruff, the clean-room guard and the diff check passed.
+The frozen fixture compares exact root records and notes from `123290d4`. It covers 33 functions at 10 widths, including the expanded quadratic touch, scaled cosine touch and integer-scaled floor plateau. Run `npx --no-install vitest run src/calculator/plot/ordinary-points.test.ts` from `app`.
 
-Of the 85 views used for the previous step-count comparison, 62 point searches gained between 1 and 818 steps. The plot and overlap counts were unchanged in all 85 views (`steps.diff`).
-
-To repeat, use the commands in Reproduce with `q="$TMPDIR/me1-7/round4"`. Run `npx --no-install vitest run src/calculator/plot` from `app` for the plot-specific checks.
+Fresh evidence is under `/home/june/.cache/apcy-fix-tmp/me1-7/round6/`. Earlier cancellation-validation experiments are recorded in `round4/` and `round5/`.
 
 ## PR #479 review retest
 

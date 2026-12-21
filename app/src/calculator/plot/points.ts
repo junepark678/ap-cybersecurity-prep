@@ -988,35 +988,6 @@ function* offGraph(fn: PlottableFunction, x: number, xText: string, budget: Budg
   return (yield* valueOf(fn, x, budget)) === undefined ? x : null;
 }
 
-/** One rounding unit at the vertical half-span, independent of where zero sits in the view. */
-function windowRoundoff(context: Context): number {
-  const { yMin, yMax } = context.spec.view;
-  return EPS * ((yMax - yMin) / 2);
-}
-
-function* reliableSign(fn: PlottableFunction, x: number, budget: Budget): Generator<void, number> {
-  const y = yield* valueOf(fn, x, budget);
-  if (y === undefined || y === 0) return 0;
-  const error = yield* roundingBound([fn], x, budget);
-  return error !== null && Math.abs(y) > POINTS.roundingFactor * error ? Math.sign(y) : 0;
-}
-
-/** A local zero band between reliable opposite signs may be a rounded crossing. */
-function* cancelledStretch(
-  fn: PlottableFunction, { from, to }: Span, context: Context, budget: Budget,
-): Generator<void, boolean> {
-  const { xMin, xMax } = context.spec.view;
-  if (fn.fitted || from <= xMin || to >= xMax) return false;
-  for (const fraction of [0.25, 0.5, 0.75]) {
-    const bound = yield* roundingBound([fn], from + (to - from) * fraction, budget);
-    if (bound === null || bound <= windowRoundoff(context)) continue;
-    const left = yield* reliableSign(fn, Math.max(xMin, from - 2 * context.dx), budget);
-    const right = yield* reliableSign(fn, Math.min(xMax, to + 2 * context.dx), budget);
-    return left * right < 0;
-  }
-  return false;
-}
-
 /**
  * The stretches where `fn` is zero, each said once (`zero`): the exact ones the sampler found, and those zero to within
  * rounding (`flatsOf`), which take in any exact one inside them. Returns what `flatsOf` found, with every stretch said covered.
@@ -1025,23 +996,11 @@ function* zeroStretches(
   fn: PlottableFunction, rows: readonly PlottableFunction[], curve: Curve, ids: readonly string[], context: Context, budget: Budget, found: Found
 ): Generator<void, Flats> {
   const flats = yield* flatsOf(fn, rows, curve, context, budget);
-  const stretches: Flat[] = [];
-  const ambiguous: Span[] = [];
-  for (const flat of flats.flats) {
-    if (rows.length === 1 && (yield* cancelledStretch(fn, flat, context, budget))) ambiguous.push(flat);
-    else stretches.push(flat);
-  }
+  const stretches: Flat[] = [...flats.flats];
   for (const [first, last] of curve.zeroSpans) {
     if (inFlat(flats.covered, first, context) && inFlat(flats.covered, last, context)) continue;
-    if (rows.length === 1 && (yield* cancelledStretch(fn, { from: first, to: last }, context, budget))) {
-      ambiguous.push({ from: first, to: last });
-    } else {
-      stretches.push(yield* stretchOf(fn, first, last, y => y === 0, context, budget));
-    }
+    stretches.push(yield* stretchOf(fn, first, last, y => y === 0, context, budget));
   }
-  if (ambiguous.length) found.notes.push({
-    kind: 'unresolved', ids, at: ambiguous.map(({ from, to }) => from + (to - from) / 2),
-  });
   // A stretch is said once: the sampler can find one stretch of exact zeros on each side of a hole, and each runs across it.
   const said: Flat[] = [];
   for (const stretch of stretches.sort((a, b) => a.from - b.from)) {
@@ -1054,7 +1013,7 @@ function* zeroStretches(
   }
   for (const stretch of said) found.notes.push({ kind: 'zero', ids, ...stretch });
   // Every x of a stretch said in words is covered, exact ones too: an end of a domain there is no point of its own.
-  return { ...flats, flats: flats.flats.filter(flat => !ambiguous.includes(flat)), covered: [...flats.covered, ...ambiguous, ...said] };
+  return { ...flats, covered: [...flats.covered, ...said.map(({ from, to }) => ({ from, to }))] };
 }
 
 /**
@@ -1082,36 +1041,9 @@ function* zerosBeside(
   return [...zeros, ...flats.crossings].sort((a, b) => a.x - b.x);
 }
 
-/**
- * Only recheck candidates with appreciable evaluation error and no clear local signal. Sampling at a fixed fraction
- * of a column distinguishes a rounding band from a steep crossing or ordinary touch with a tiny reported interval.
- */
-function* cancellationAt(
-  fn: PlottableFunction, zero: CheckedZero, context: Context, budget: Budget,
-): Generator<void, boolean> {
-  if (fn.fitted) return false;
-  const bound = yield* roundingBound([fn], zero.x, budget);
-  if (bound === null || bound <= windowRoundoff(context)) return false;
-  const probe = context.dx / 65536;
-  return !(yield* reliableSign(fn, zero.x - probe, budget)) && !(yield* reliableSign(fn, zero.x + probe, budget));
-}
-
-/** Require a containing bracket for a rounding-affected candidate. */
-function* containingZero(
-  fn: PlottableFunction, zero: CheckedZero, context: Context, budget: Budget,
-): Generator<void, CheckedZero | null> {
-  const reach = Math.max(zero.xError, 2 * context.dx);
-  for (let d = zero.xError; ; d = Math.min(2 * d, reach)) {
-    const left = yield* reliableSign(fn, zero.x - d, budget);
-    const right = yield* reliableSign(fn, zero.x + d, budget);
-    if (left * right < 0) return { ...zero, xError: d, touch: false };
-    if (d >= reach) return null;
-  }
-}
-
 /** A separating sign must survive rounding before nearby candidates can be reported as two roots. */
 function* distinctZeros(
-  fn: PlottableFunction, zeros: readonly CheckedZero[], ends: readonly DomainEnd[], context: Context, budget: Budget, found: Found,
+  fn: PlottableFunction, zeros: readonly CheckedZero[], context: Context, budget: Budget, found: Found,
 ): Generator<void, CheckedZero[]> {
   const ordered = [...zeros].sort((a, b) => a.x - b.x);
   const ambiguous = new Set<CheckedZero>();
@@ -1125,28 +1057,10 @@ function* distinctZeros(
     ambiguous.add(a);
     ambiguous.add(b);
   }
-  const roots: CheckedZero[] = [];
-  const widened: CheckedZero[] = [];
-  for (const zero of ordered) {
-    if (ambiguous.has(zero)) continue;
-    // domainEnds already checks the approach from the defined side.
-    if (ends.some(end => !end.open && end.zero && knownIn([zero], end.x, end.xError, context)) ||
-      !(yield* cancellationAt(fn, zero, context, budget))) {
-      roots.push(zero);
-    } else {
-      const checked = yield* containingZero(fn, zero, context, budget);
-      if (checked) widened.push(checked);
-      else ambiguous.add(zero);
-    }
-  }
-  for (const zero of widened) {
-    if (roots.some(root => Math.abs(root.x - zero.x) <= root.xError + zero.xError)) ambiguous.add(zero);
-    else roots.push(zero);
-  }
   if (ambiguous.size) {
     found.notes.push({ kind: 'unresolved', ids: [fn.id], at: [...ambiguous].map(zero => zero.x) });
   }
-  return roots.sort((a, b) => a.x - b.x);
+  return ordered.filter(zero => !ambiguous.has(zero));
 }
 
 function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, budget: Budget, found: Found): Generator<void> {
@@ -1166,14 +1080,12 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
   }
   const tops = yield* topsOf(fn, turns, true, context, budget, found);
   yield* rootsBesideTurns(fn, tops, zeros, ids, context, budget, found);
-  const ends = yield* domainEnds(fn, curve, context, budget);
-  const roots = yield* distinctZeros(fn, zeros, ends, context, budget, found);
-  for (const zero of roots) {
+  for (const zero of yield* distinctZeros(fn, zeros, context, budget, found)) {
     found.points.push(pointOf(['root'], ids, zero.x, 0, zero.xError, 0, zero.touch));
   }
 
   // Endpoints; one where f is zero is a root too.
-  for (const end of ends) {
+  for (const end of yield* domainEnds(fn, curve, context, budget)) {
     if (end.zero && inFlat(flats.covered, end.x, context)) continue;
     if (end.open) { found.notes.push({ kind: 'gap', ids, at: Number(end.xText), atText: end.xText }); continue; }
     const root = end.zero && !knownIn(zeros, end.x, end.xError, context);
