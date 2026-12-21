@@ -6,6 +6,14 @@
 
 Divide numerator and denominator by \(n\) to get \(a_n\to2\). Since the terms do not approach zero, the series diverges by the divergence test.
 
+**Calculator lab — Trace geometric partial sums**
+
+The sequence row gives \(S_n=\sum_{k=1}^n(1/2)^k\). Its traced values are
+\(S_1=0.5\), \(S_3=0.875\), and \(S_5=0.96875\). By the finite geometric
+formula, \(S_5=\frac{(1/2)(1-1/32)}{1-1/2}=31/32=0.96875\), independently
+matching the trace. The trace displays only five finite sums; it is evidence
+for these entries and does not by itself prove the infinite series converges.
+
 ## Geometric series
 
 Here \(a=4\) and \(r=-1/2\). Since \(|r|<1\), the sum is \(a/(1-r)=4/(3/2)=8/3\).

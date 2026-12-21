@@ -12,6 +12,30 @@ For \(y'=2-x\), sketch or describe the slope marks at \(x=0,1,2\), and state the
 
 Check whether \(y=4e^{-2x}\) solves \(y'=-2y\), \(y(0)=4\). Show both checks.
 
+**Calculator lab — Check a proposed solution**
+
+For \(y=2x^3-3x^2+1\), check the proposed value of \(y'\) at \(x=1\).
+Predict the derivative by hand and substitute into the derivative definition. Use
+the calculator as a numerical check, then explain why agreement at one sample
+does not prove an identity on an interval. Derivative values have units of
+\(y\)-units per \(x\)-unit.
+
+In a section that allows graphing, open **Calculator** and choose **Graphing**
+under **Mode** if needed. Start with an empty workspace, select **Radians**, and
+press **Reset view**. Type each row and press **Enter** after each.
+
+```text
+f(x)=2*x^3-3*x^2+1
+derivative(2*x^3-3*x^2+1,1)
+```
+
+Read the displayed scalar value and its accessible text label. State what it
+checks and what it cannot establish.
+
+**Paper route.** Differentiate the polynomial term by term, then evaluate at
+\(x=1\). Compare the result with the calculator sample; the derivative formula
+establishes equality for every \(x\), while one numerical sample does not.
+
 ## Separable differential equations
 
 Solve \(dy/dx=2xy\), \(y(0)=5\), and verify by differentiation.

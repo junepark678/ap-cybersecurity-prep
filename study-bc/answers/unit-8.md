@@ -6,6 +6,14 @@
 
 The net change is \(\int_0^2(3t-2)dt=[1.5t^2-2t]_0^2=2\) \(\text{m}^3\). The final amount is \(40+2=42\) \(\text{m}^3\).
 
+**Calculator lab — Net inflow over a time interval**
+
+The antiderivative is \(\tfrac32t^2-2t\); evaluating from 0 to 2 gives
+\(6-4=2\,\text{m}^3\). The calculator row
+`integral(3*x-2,0,2)` gives \(2\). The rate is negative from 0 to \(2/3\) and
+positive from \(2/3\) to 2, but the positive signed area is larger, so the net
+change is positive. Adding the starting volume gives \(42\,\text{m}^3\).
+
 ## Motion from velocity by integration
 
 Displacement is \(\int_0^4(3-t)dt=[3t-t^2/2]_0^4=4\) m. Thus \(s(4)=-2+4=2\) m.
