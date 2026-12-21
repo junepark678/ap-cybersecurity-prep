@@ -869,8 +869,8 @@ def criterion_text(crit: dict[str, Any]) -> str:
         premature = crit["rounding"]["premature"]
         if premature is not None:
             line += (
-                f" Rounding intermediate values to three places gives {premature}, "
-                "which is not earned."
+                f" The value {premature}, from rounding an intermediate value to three places "
+                "first, is not earned."
             )
         text.append(line)
     dep = crit.get("depends")
