@@ -35,8 +35,15 @@ type Judge = (id: string, criterion: string, value: 0 | 1 | null) => Promise<boo
 
 function Response({ frq }: { frq: FrqView }) {
   const { response } = frq;
+  // A handwritten question in written parts (#360): each part's completion mark, in the question's order.
+  if (frq.item.kind === 'paper' && frq.item.parts) {
+    const done = Array.isArray(response) ? response as readonly string[] : [];
+    return <ul class="PlanMark__parts">{frq.item.parts.map(part => <li key={part} data-part={part} data-done={done.includes(part) ? '' : undefined}>
+      {t(done.includes(part) ? 'planMarkPartDone' : 'planMarkPartNot', { part })}
+    </li>)}</ul>;
+  }
   if (frq.item.kind === 'paper') return <p>{response === true ? text.planMarkPaperDone : text.planMarkPaperNot}</p>;
-  const written = response && typeof response === 'object'
+  const written = response && typeof response === 'object' && 'paragraphs' in response
     ? response.paragraphs.map(paragraph => paragraph.runs.map(run => run.text).join('')).join('\n') : typeof response === 'string' ? response : '';
   return written.trim() ? <p class="PlanMark__written">{written}</p> : <p>{text.planMarkNoResponse}</p>;
 }
@@ -60,6 +67,10 @@ function Question({ frq, prompt, exam, onJudge, shown, saving }: {
     <section class="PlanMark__block" aria-labelledby={domId('mark-prompt', key)}>
       <h4 id={domId('mark-prompt', key)}>{text.planMarkPrompt}</h4>
       {prompt ? <PlanBlocks blocks={prompt.stem} scope={domId('mark-stem', key)} exam={exam} /> : null}
+      {prompt?.parts?.map(part => <div class="PlanMark__part" key={part.part} data-part={part.part}>
+        <h5 class="PlanMark__partTitle">{t('paperPart', { part: part.part })}</h5>
+        <PlanBlocks blocks={part.stem} scope={domId('mark-part', key, part.part)} exam={exam} />
+      </div>)}
     </section>
     <section class="PlanMark__block" aria-labelledby={domId('mark-response', key)}>
       <h4 id={domId('mark-response', key)}>{text.planMarkResponse}</h4>

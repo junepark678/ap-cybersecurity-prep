@@ -5,6 +5,7 @@ import { full } from '../../testing/session-support';
 import { t, text } from '../../text/catalogue';
 import { ChoiceGroup, Choices, type ChoiceGroupProps } from './Choices';
 import { QuestionPane, type QuestionPaneProps } from './QuestionPane';
+import { PaperParts, type PaperPartsProps } from './Responses';
 
 type Json = Record<string, any>;
 type Visit = (node: VNode<Json> | string) => void;
@@ -243,5 +244,55 @@ describe('the answer choices (#78)', () => {
     const tree = group({ question: hostile });
     expect(words(radios(tree)[0])).toContain('<img src=x onerror=alert(1)>');
     expect(nodes(tree).some(node => Object.keys(node.props ?? {}).some(prop => /^(dangerouslySetInnerHTML|innerHTML)$/.test(prop)))).toBe(false);
+  });
+});
+
+describe('a handwritten question in written parts (#360)', () => {
+  const parts = ['a', 'b', 'c'].map(part => ({ part, content: `Stem of part ${part}` }));
+  const draw = (props: Partial<PaperPartsProps> = {}) => PaperParts({
+    id: 'paper-q3', number: 3, parts, done: ['b'], calculator: 'off', section: 'Section 1', onDone: () => {}, ...props,
+  });
+  const inputs = (tree: unknown) => nodes(tree).filter(node => node.type === 'input');
+
+  it('heads each part, says which booklet page it is written on, and gives it its own mark, with nothing typed', () => {
+    const tree = draw();
+    const all = words(tree);
+    expect(all).toEqual(expect.arrayContaining([
+      t('paperPartsLead', { number: 3 }), text.paperPartsHint, text.paperPartsNoCalculator,
+      ...['a', 'b', 'c'].flatMap(part => [t('paperPart', { part }), `Stem of part ${part}`, t('paperPartWhere', { number: 3, part }),
+        t('paperPartDone', { part })]),
+      t('paperPartsProgress', { done: 1, total: 3 }),
+    ]));
+    expect(byClass(tree, 'PaperParts__list')[0].props['aria-label']).toBe(t('paperPartsList', { number: 3 }));
+    const items = byClass(tree, 'PaperPart');
+    expect(items.map(item => [item.props['data-part'], item.props['data-done']])).toEqual([['a', undefined], ['b', ''], ['c', undefined]]);
+    // Each part is a region named by its own heading.
+    const sections = byClass(tree, 'PaperPart__section');
+    const headings = byClass(tree, 'PaperPart__title');
+    expect(sections.map(section => section.props['aria-labelledby'])).toEqual(headings.map(heading => heading.props.id));
+    expect(new Set(headings.map(heading => heading.props.id)).size).toBe(3);
+    expect(inputs(tree).map(input => [input.props.type, input.props.checked, input.props.disabled])).toEqual([
+      ['checkbox', false, false], ['checkbox', true, false], ['checkbox', false, false],
+    ]);
+    expect(nodes(tree).filter(node => node.type === 'textarea' || (node.type === 'input' && node.props.type !== 'checkbox'))).toEqual([]);
+    expect(words(draw({ done: ['a', 'b', 'c'] }))).toContain(t('paperPartsProgressAll', { total: 3 }));
+  });
+
+  it('states a permitted calculator by its kind, and reports each mark by part', () => {
+    expect(words(draw({ calculator: 'graphing' }))).toContain(t('paperPartsCalculator', { mode: text.calculatorGraphing }));
+    expect(words(draw({ calculator: 'switchable' }))).toContain(t('paperPartsCalculator', { mode: text.calculatorSwitchable }));
+    const marks: [string, boolean][] = [];
+    const tree = draw({ onDone: (part, done) => marks.push([part, done]) });
+    inputs(tree).forEach((input, index) => input.props.onChange({ currentTarget: { checked: index !== 1 } }));
+    expect(marks).toEqual([['a', true], ['b', false], ['c', true]]);
+  });
+
+  it('shows an earlier section\'s question to read: its marks fixed and no calculator line', () => {
+    const tree = draw({ readOnly: true, calculator: 'graphing' });
+    const all = words(tree);
+    expect(all).toEqual(expect.arrayContaining([t('paperPartsReadOnlyLead', { section: 'Section 1' }), text.paperPartsReadOnlyHint,
+      t('paperPartWhereReadOnly', { number: 3, part: 'a' })]));
+    expect(byClass(tree, 'PaperParts__calculator')).toEqual([]);
+    expect(inputs(tree).every(input => input.props.disabled === true)).toBe(true);
   });
 });

@@ -184,4 +184,44 @@
   .Response__status { display: flex; align-items: flex-start; gap: 6px; margin: 0; max-width: 60ch; color: var(--colour-danger);
     font-size: var(--type-control); font-weight: var(--weight-medium); line-height: 20px; }
   .Response__statusIcon { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+
+  /*
+   * A handwritten question in written parts (#360, own design). The guide sits on a pale sheet with a pencil, so the
+   * one instruction that matters, answer by hand in the booklet, is read before the parts. Each part echoes the
+   * question bar: a light grey bar with its heading, "Part (a)", and a tick with the word "complete" once marked, never
+   * colour alone. Its stem reads in the stem face; under it, the booklet page it is written on and its mark share a
+   * row that wraps in a narrow column. Nothing here is fixed in width, so 200% zoom and a narrow column only reflow.
+   */
+  .PaperParts { justify-items: stretch; gap: var(--block-gap); width: 100%; }
+  .PaperParts__guide {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 12px 16px;
+    border-left: 4px solid var(--colour-ink); border-radius: 0 var(--choice-radius) var(--choice-radius) 0;
+    background: var(--colour-sheet-body);
+  }
+  .PaperParts__guideIcon { width: 20px; height: 20px; margin-top: 2px; }
+  .PaperParts__guideText { display: grid; gap: 6px; min-width: 0; }
+  .PaperParts__lead { margin: 0; font-size: var(--type-reading); font-weight: var(--weight-medium); line-height: var(--line-stem); }
+  .PaperParts__hint { margin: 0; font-size: var(--type-control); line-height: 20px; }
+  .PaperParts__calculator { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: var(--type-control);
+    font-weight: var(--weight-medium); line-height: 20px; }
+  .PaperParts__calculatorIcon { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+  .PaperParts__list { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .PaperPart__section { display: grid; gap: 12px; min-width: 0; }
+  .PaperPart__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
+    min-height: var(--bar-height); padding: 0 10px 0 0; background: var(--colour-bar); }
+  .PaperPart__title {
+    display: flex; align-items: center; align-self: stretch; margin: 0; padding: 0 10px;
+    border-left: 4px solid var(--colour-ink); font-size: var(--type-pill); font-weight: var(--weight-bold); line-height: 20px;
+  }
+  .PaperPart__state { display: inline-flex; align-items: center; gap: 4px; color: var(--colour-accent);
+    font-size: var(--type-control); font-weight: var(--weight-medium); line-height: 20px; }
+  .PaperPart__stateIcon { width: 16px; height: 16px; }
+  .PaperPart__stem { min-width: 0; }
+  .PaperPart__foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 24px;
+    padding-top: 10px; border-top: 1px dashed var(--colour-rule); }
+  .PaperPart__where { display: flex; align-items: flex-start; gap: 8px; flex: 1 1 18em; min-width: 0; margin: 0;
+    font-size: var(--type-control); line-height: 20px; }
+  .PaperPart__whereIcon { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+  .PaperPart__foot .Checkbox { flex: 0 1 auto; min-width: 0; }
+  .PaperParts__progress { margin: 0; font-size: var(--type-control); font-weight: var(--weight-medium); line-height: 20px; }
 }

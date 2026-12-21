@@ -1,0 +1,99 @@
+{
+  "fx-bc-frq-frq-b-q01": {
+    "rationale": "Worked answer for synthetic prompt 3: each part is set up, carried out and stated with units.",
+    "scoring": {
+      "points": 3,
+      "criteria": [
+        {
+          "id": "a1",
+          "points": 1,
+          "text": "Rubric point for part (a) of synthetic prompt 3: the response shows the step this point rewards."
+        },
+        {
+          "id": "b1",
+          "points": 1,
+          "text": "Rubric point for part (b) of synthetic prompt 3: the response shows the step this point rewards."
+        },
+        {
+          "id": "c1",
+          "points": 1,
+          "text": "Rubric point for part (c) of synthetic prompt 3: the response shows the step this point rewards."
+        }
+      ]
+    }
+  },
+  "fx-bc-frq-frq-b-q02": {
+    "rationale": "Worked answer for synthetic prompt 4: each part is set up, carried out and stated with units.",
+    "scoring": {
+      "points": 3,
+      "criteria": [
+        {
+          "id": "a1",
+          "points": 1,
+          "text": "Rubric point for part (a) of synthetic prompt 4: the response shows the step this point rewards."
+        },
+        {
+          "id": "b1",
+          "points": 1,
+          "text": "Rubric point for part (b) of synthetic prompt 4: the response shows the step this point rewards."
+        },
+        {
+          "id": "c1",
+          "points": 1,
+          "text": "Rubric point for part (c) of synthetic prompt 4: the response shows the step this point rewards."
+        }
+      ]
+    }
+  },
+  "fx-bc-frq-frq-b-q03": {
+    "rationale": "Worked answer for synthetic prompt 5: each part is set up, carried out and stated with units.",
+    "scoring": {
+      "points": 4,
+      "criteria": [
+        {
+          "id": "a1",
+          "points": 1,
+          "text": "Rubric point for part (a) of synthetic prompt 5: the response shows the step this point rewards."
+        },
+        {
+          "id": "b1",
+          "points": 1,
+          "text": "Rubric point for part (b) of synthetic prompt 5: the response shows the step this point rewards."
+        },
+        {
+          "id": "c1",
+          "points": 1,
+          "text": "Rubric point for part (c) of synthetic prompt 5: the response shows the step this point rewards."
+        },
+        {
+          "id": "d1",
+          "points": 1,
+          "text": "Rubric point for part (d) of synthetic prompt 5: the response shows the step this point rewards."
+        }
+      ]
+    }
+  },
+  "fx-bc-frq-frq-b-q04": {
+    "rationale": "Worked answer for synthetic prompt 6: each part is set up, carried out and stated with units.",
+    "scoring": {
+      "points": 3,
+      "criteria": [
+        {
+          "id": "a1",
+          "points": 1,
+          "text": "Rubric point for part (a) of synthetic prompt 6: the response shows the step this point rewards."
+        },
+        {
+          "id": "b1",
+          "points": 1,
+          "text": "Rubric point for part (b) of synthetic prompt 6: the response shows the step this point rewards."
+        },
+        {
+          "id": "c1",
+          "points": 1,
+          "text": "Rubric point for part (c) of synthetic prompt 6: the response shows the step this point rewards."
+        }
+      ]
+    }
+  }
+}

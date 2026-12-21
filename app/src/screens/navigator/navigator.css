@@ -90,4 +90,21 @@
     background: var(--colour-page); box-shadow: var(--shadow-popup); }
   .ReviewCard__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .ReviewCard__title { margin: 0; font-size: var(--type-popup-title); font-weight: var(--weight-bold); line-height: 24px; white-space: nowrap; }
+
+  /*
+   * The review page's written parts (#360, own design): under the card, at the card's width, each handwritten
+   * question's name (a link that opens it), its count and each part with a tick or an empty mark and a word, so the
+   * state never rests on colour.
+   */
+  .PartsReview { width: min(var(--card-width), 100%); margin-top: 24px; font-family: var(--font-ui); }
+  .PartsReview__title { margin: 0; font-size: var(--type-popup-title); font-weight: var(--weight-bold); line-height: 24px; }
+  .PartsReview__guidance { margin: 4px 0 0; font-size: var(--type-control); line-height: 20px; }
+  .PartsReview__list { display: grid; gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .PartsReview__row { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--colour-divider); border-radius: var(--radius-popup); }
+  .PartsReview__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+  .PartsReview__count { font-size: var(--type-control); line-height: 20px; }
+  .PartsReview__parts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; }
+  .PartsReview__part { display: inline-flex; align-items: center; gap: 6px; font-size: var(--type-control); line-height: 20px; }
+  .PartsReview__part[data-done] { font-weight: var(--weight-medium); }
+  .PartsReview__icon { flex: none; width: 16px; height: 16px; }
 }

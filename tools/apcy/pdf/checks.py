@@ -120,6 +120,8 @@ def inspect(
     elif isinstance(material, PlanDocument):
         with report.check("references", pdf.name):
             material.check_references(content)
+        with report.check("leak", pdf.name):
+            material.check_withheld(content)
     elif pdf.stem in STUDENT_DOCUMENTS:
         with report.check("leak", pdf.name):
             material.check(content)

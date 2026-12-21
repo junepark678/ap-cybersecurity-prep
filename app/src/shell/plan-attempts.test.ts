@@ -39,7 +39,7 @@ function fixture(form = 'fx-branch') {
     questions: vi.fn<OpenVersionedExam['questions']>(async mid => {
       const [first, ...rest] = plan.modules.find(module => module.id === mid)!.items;
       const prompt = (item: typeof first, index: number): Awaited<ReturnType<OpenVersionedExam['questions']>>['items'][number] => ({
-        ...item, number: index + 1, stem: [{ type: 'paragraph', text: 'Test prompt' }]
+        ...item as Omit<typeof item, 'parts'>, number: index + 1, stem: [{ type: 'paragraph', text: 'Test prompt' }]
       });
       return { items: [prompt(first, 0), ...rest.map((item, index) => prompt(item, index + 1))] };
     }),

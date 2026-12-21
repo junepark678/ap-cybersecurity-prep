@@ -33,6 +33,8 @@ export interface SubjectItem {
   letter?: string;
   pretest: boolean;
   subject: string | null;
+  /** A handwritten question's written parts by letter (#360), from the manifest; absent for an item without parts. */
+  parts?: readonly string[];
 }
 
 export interface SubjectPart {
@@ -130,7 +132,10 @@ function planPart(module: Module, label: string, numbers: ReadonlyMap<string, nu
   const items: SubjectItem[] = module.items.map(item => {
     const number = numbers.get(item.id);
     if (number === undefined) throw new RangeError(`No question asset gives a number for item ${item.id}`);
-    return { id: item.id, kind: item.kind, number, pretest: item.pretest === true, subject: item.subject ?? null };
+    return {
+      id: item.id, kind: item.kind, number, pretest: item.pretest === true, subject: item.subject ?? null,
+      ...(item.parts ? { parts: item.parts } : {}),
+    };
   });
   return {
     id: module.id, label, minutes: module.minutes, items, kinds: distinct(items.map(item => item.kind)),
