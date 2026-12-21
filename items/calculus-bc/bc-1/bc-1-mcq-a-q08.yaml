@@ -1,0 +1,68 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q08
+slot:
+  number: 8
+  module: mcq-a
+  unit: 9
+  strand: u9-parametric-derivative
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: parametric
+    concept: parametric-tangent-slope
+stem:
+- type: paragraph
+  text: A curve is given by \(x=2\sin t+3t\) and \(y=7\sin t+13t\). Find the tangent slope at the indicated
+    parameter. \(t=0\)
+options:
+  A: \(0.25\)
+  B: \(1.20\)
+  C: \(1.40\)
+  D: \(4.00\)
+key: D
+solution:
+- type: paragraph
+  text: Differentiate both coordinates with respect to \(t\). At \(t=0\), \(\frac{dx}{dt}=2+3=5\) and \(\frac{dy}{dt}=7+13=20\).
+    Since \(\frac{dx}{dt}\ne 0\), the slope is \(\frac{dy/dt}{dx/dt}=4\).
+methods:
+- name: parametric-differentiation
+  summary: Evaluate both velocity components and divide the vertical component by the horizontal component.
+distractors:
+- option: A
+  error: reverse-velocity-ratio
+  note: Divide the horizontal velocity by the vertical velocity.
+- option: B
+  error: negate-vertical-sine-derivative
+  note: Use negative cosine when differentiating the sine term of the vertical coordinate.
+- option: C
+  error: drop-vertical-linear-term
+  note: Use only the derivative of the sine term in the vertical coordinate.
+skeleton: Differentiate the sine-plus-linear coordinates with respect to the parameter and form the vertical-to-horizontal
+  velocity ratio.
+params:
+  x_trig: 2
+  x_linear: 3
+  y_trig: 7
+  y_linear: 13
+  at: 0
+bindings:
+- in: stem
+  at: '0'
+  text: A curve is given by \(x=<<x_trig>>\sin t+<<x_linear>>t\) and \(y=<<y_trig>>\sin t+<<y_linear>>t\).
+    Find the tangent slope at the indicated parameter. \(t=<<at>>\)
+task: Find the tangent slope at the indicated parameter.

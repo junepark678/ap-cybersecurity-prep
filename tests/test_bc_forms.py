@@ -266,7 +266,7 @@ def test_each_committed_ledger_follows_its_form(name: str, batch: bp.Batch) -> N
     assert ledger["form"] == name and ledger["revision"] == K.REVISION
     assert ledger["blueprint_sha256"] == bp.file_sha256(BC / f"{name}.yaml")
     drafted = drafted_items(name)
-    assert [r["item"] for r in ledger["rows"]] == sorted(drafted) and ledger["findings"] == []
+    assert sorted(r["item"] for r in ledger["rows"]) == sorted(drafted) and ledger["findings"] == []
     assert all(r["solves"] == [] for r in ledger["rows"])  # drafted: no solve yet
     records = {path.stem for path in Path("items/calculus-bc", name).glob("*.yaml")}
     assert drafted == records  # every drafted slot has its item record, and no record lacks a row

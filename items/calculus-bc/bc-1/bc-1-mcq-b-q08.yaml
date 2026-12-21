@@ -1,0 +1,80 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q08
+slot:
+  number: 37
+  module: mcq-b
+  unit: 7
+  strand: u7-logistic
+  skill_group: 2.A-2.B
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: applied
+  calculator:
+    class: neutral
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: interpret
+    given: de
+    concept: logistic-fastest-growth-level
+stem:
+- type: paragraph
+  text: In a fungal culture incubator, a colony spreads across a culture plate. Its area \(A\), in square
+    millimeters, follows \(\frac{dA}{dt}=3.2A\left(1-\frac{A}{130}\right)\), where \(t\) is measured in days.
+    The area at the start of observation is 47 square millimeters. By how many square millimeters has the
+    area increased from the start of observation when the colony's area is growing fastest?
+options:
+  A: \(18\)
+  B: \(47\)
+  C: \(83\)
+  D: \(104\)
+key: A
+solution:
+- type: paragraph
+  text: The growth rate as a function of \(A\) is a downward-opening quadratic with roots \(0\) and \(130\).
+    Its maximum is at their midpoint, \(A=65\). The area grows from \(47\) toward \(130\), so it reaches
+    \(65\) after observation starts. The increase is \(65-47=18\) square millimeters.
+methods:
+- name: vertex-of-growth-rate
+  summary: Use symmetry of the quadratic growth rate and subtract the starting area.
+- name: differentiate-growth-rate
+  summary: Differentiate the rate with respect to area, find its maximum and subtract the starting area.
+distractors:
+- option: B
+  error: report-starting-area
+  note: Report the area at the beginning of the observation.
+- option: C
+  error: use-total-growth-to-capacity
+  note: Subtract the starting area from the carrying capacity.
+- option: D
+  error: report-maximum-growth-rate
+  note: Report the maximum rate in square millimeters per day as an area.
+scenario:
+  setting: fungal culture incubator
+  objects:
+  - fungal colony
+  - culture plate
+skeleton: Find the area that maximizes a logistic growth rate and subtract the area at the start of observation.
+params:
+  rate: '3.2'
+  one: 1
+  capacity: 130
+  initial: 47
+bindings:
+- in: stem
+  at: '0'
+  text: Its area \(A\), in square millimeters, follows \(\frac{dA}{dt}=<<rate>>A\left(<<one>>-\frac{A}{<<capacity>>}\right)\),
+    where \(t\) is measured in days.
+- in: stem
+  at: '0'
+  text: The area at the start of observation is <<initial>> square millimeters.
+task: By how many square millimeters has the area increased from the start of observation when the colony's
+  area is growing fastest?
