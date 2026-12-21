@@ -130,8 +130,8 @@ M2_UPPER_PARAMS = [
     (5, "b: 30", "b: 31"),
     (6, "rate: 3", "rate: 4"),
     (7, "b: 7", "b: 8"),
-    (8, "xi: 8", "xi: 9"),
-    (9, "de: 10", "de: 11"),
+    (8, "a_sum: 2", "a_sum: 3"),
+    (9, "side_sum: 16", "side_sum: 17"),
     (10, "c: 3", "c: 4"),
     (11, "total: 12", "total: 13"),
     (12, "lo: '24.6'", "lo: '24.8'"),
@@ -142,7 +142,7 @@ M2_UPPER_PARAMS = [
     (17, "r: 5", "r: 6"),
     (18, "root_power: 5", "root_power: 4"),
     (19, "users: 24", "users: 25"),
-    (20, "line: 3", "line: 4"),
+    (20, "line_c: 26", "line_c: 27"),
     (21, "c: 14", "c: 15"),
     (22, "y2: 2", "y2: 3"),
 ]
@@ -384,8 +384,8 @@ def test_the_m2_upper_survey_item_refuses_a_result_that_is_not_beyond_chance(
 ) -> None:
     edit(
         copy_of_items / "sat-1-m2-upper-q19.yaml",
-        "larger than would be expected from random selection alone",
-        "smaller than would be expected from random selection alone",
+        "sampling variability in the difference would typically explain",
+        "sampling variability in the difference would not typically explain",
     )
     with pytest.raises(machine.CheckFailure, match="has no sentence"):
         machine.check_u19()
@@ -414,6 +414,7 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
         (15, r"\(3x - k > 2(x + 4)\)", r"\(3x - k < 2(x + 4)\)"),
         (15, r"the value of \(k\)?", r"the value of \(x\)?"),
         (17, "If the equation has infinitely many solutions", "If the equation has no solution"),
+        (17, r"(b + 23)x + b", r"(b + 22)x + b"),
         (21, r"x + 2y \le 14", r"x + 2y \ge 14"),
         (21, "greatest possible value", "least possible value"),
         (13, r"\(g(f(a)) = 50\)", r"\(f(g(a)) = 50\)"),
@@ -425,12 +426,16 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
             r"correspond to \(E\), \(D\) and \(F\)",
         ),
         (7, r"sum of the \(y\)-coordinates", r"sum of the \(x\)-coordinates"),
-        (8, r"\(x = 8\)", r"\(x = -8\)"),
+        (8, r"a+b=2", r"a+b=3"),
         (5, "reach the water", "reach its greatest height"),
         (16, r"\lvert x^2 - 6x \rvert = 5", r"x^2 - 6x = 5"),
         (18, r"\sqrt[4]{x^k}", r"\sqrt[4]{x^{-k}}"),
+        (18, r"\sqrt[3]{x^{3k-6}}", r"\sqrt[3]{x^{3k-5}}"),
         (18, "is equivalent to", "is greater than"),
-        (8, r"crosses the \(x\)-axis at \(x = 8\)", r"crosses the \(y\)-axis at \(x = 8\)"),
+        (8, r"a-b=14", r"a-b=15"),
+        (8, r"crosses the \(x\)-axis", r"crosses the \(y\)-axis"),
+        (9, "4 units longer", "4 units shorter"),
+        (10, "(x^3/y)", "(x^2/y)"),
         (3, r"Quadrilateral \(ABCE\) is a rectangle", r"Quadrilateral \(ABCD\) is a rectangle"),
         (3, r"midpoint of \(EC\)", r"midpoint of \(DC\)"),
         (6, "a fixed amount for each hour", "a fixed amount for each day"),
@@ -450,23 +455,23 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
         (12, "of the first sample mean", "of the population mean"),
         (
             12,
-            "all moths in the field is likely within 2.8",
-            "all moths in the field is likely within 1.4",
+            "all moths in the field is plausibly within 2.8",
+            "all moths in the field is plausibly within 1.4",
         ),
         (
             12,
-            "all moths in the field is likely within 1.4",
-            "all moths in the barn is likely within 1.4",
+            "all moths in the field is plausibly within 1.4",
+            "all moths in the barn is plausibly within 1.4",
         ),
         (
             12,
-            "is likely within 1.4 millimeters of the sample",
+            "is plausibly within 1.4 millimeters of the sample",
             "is unlikely to be within 1.4 millimeters of the sample",
         ),
         (
             12,
-            "each moth in the field is likely within 2.8",
-            "each moth in the field is likely within 1.4",
+            "each moth in the field is plausibly within 2.8",
+            "each moth in the field is plausibly within 1.4",
         ),
         (
             12,
@@ -478,13 +483,25 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
         (
             19,
             "The teachers who used the app had a lower mean weekly planning time than the teachers "
-            "who did not,",
+            "who did not",
             "The teachers who did not use the app had a lower mean weekly planning time than the "
             "teachers who did,",
         ),
-        (19, "than the teachers who did not, and", "than they had before using it, and"),
-        (19, "the difference was larger than would", "the difference was no larger than would"),
-        (19, "the difference was larger than would", "the difference was not larger than would"),
+        (
+            19,
+            "The teachers who used the app had a lower mean weekly planning time",
+            "The teachers who did not use the app had a lower mean weekly planning time",
+        ),
+        (
+            19,
+            "sampling variability in the difference would typically explain",
+            "sampling variability in the difference would not typically explain",
+        ),
+        (
+            19,
+            "sampling variability in the difference would typically explain",
+            "sampling variability in the difference would easily explain",
+        ),
         (
             19,
             "the survey says nothing about the other teachers in the district",

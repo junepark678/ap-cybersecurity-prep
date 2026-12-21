@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The linear equation with two constants and the four values are composed for this form from general knowledge of linear equations with infinitely many solutions; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: The linear equation with two constants and the four values are composed for this form from general knowledge of linear equations with infinitely many solutions; no published, practice or public-domain question was consulted, quoted or adapted. Edited by gpt-6-luna (openai).
 fingerprint:
   task_shape: difference-of-constants-for-infinitely-many-solutions
   concept: identical-sides-of-an-equation
@@ -28,7 +28,7 @@ fingerprint:
   direction: find-difference
 stem:
 - type: paragraph
-  text: In the equation \(a(3x - 4) + 5 = 12x + b\), \(a\) and \(b\) are constants. If the equation has infinitely many solutions, what is the value of \(b - a\)?
+  text: In the equation \(a(3x - 4) + 5 = (b + 23)x + b\), \(a\) and \(b\) are constants. If the equation has infinitely many solutions, what is the value of \(b - a\)?
 options:
   A: \(-15\)
   B: \(-11\)
@@ -37,7 +37,7 @@ options:
 key: A
 rationale:
 - type: paragraph
-  text: Choice A is correct. The left side is \(3ax - 4a + 5\). The equation has infinitely many solutions when both sides are the same expression, so the coefficients of \(x\) are equal, \(3a = 12\) and \(a = 4\), and the constant terms are equal, \(-4a + 5 = b\), so \(b = -11\). Then \(b - a = -11 - 4 = -15\).
+  text: 'Choice A is correct. The left side is \(3ax - 4a + 5\). Infinitely many solutions require both matching coefficients and matching constants: \(3a = b + 23\) and \(-4a + 5 = b\). Substituting gives \(3a = -4a + 28\), so \(a = 4\) and \(b = -11\). Then \(b - a = -11 - 4 = -15\).'
 - type: paragraph
   text: Choice B is incorrect because \(-11\) is the value of \(b\), not of \(b - a\). Choice C is incorrect because \(-7 = -11 + 4\) is \(b + a\). Choice D is incorrect because 15 is \(a - b\), the opposite of \(b - a\).
 distractors:
@@ -50,13 +50,13 @@ distractors:
 - option: D
   error: subtracts-in-the-wrong-order
   note: Finds a = 4 and b = -11 correctly but computes a - b = 4 - (-11) = 15, the opposite of b - a.
-skeleton: Match the coefficients of the variable and the constant terms on the two sides of a linear equation with infinitely many solutions, then combine the two constants as asked.
+skeleton: Match the variable coefficients and constant terms simultaneously in the identity, solve the linked constraints for both constants, then compute the requested difference.
 params:
   p: 3
   q: 4
   r: 5
-  s: 12
+  t: 23
 task: what is the value of \(b - a\)?
 bindings:
 - in: stem
-  text: \(a(<<p>>x - <<q>>) + <<r>> = <<s>>x + b\)
+  text: \(a(<<p>>x - <<q>>) + <<r>> = (b + <<t>>)x + b\)

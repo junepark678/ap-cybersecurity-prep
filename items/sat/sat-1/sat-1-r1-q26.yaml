@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
   registered:
     settings:
     - Pelham Creek
@@ -40,12 +41,12 @@ passage:
   - The group plans to plant native trees along two unshaded stretches next fall.
 stem:
 - type: paragraph
-  text: The student wants to show how shade was related to the temperature and the insect life of the streams. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to compare the shaded sites with the other four, unshaded sites to show how shade was related to both water temperature and the average number of insect species. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: The Pelham Creek sites shaded by tall trees averaged 11 degrees Celsius and 14 insect species each, against 17 degrees and 7 species at the other sites.
+  A: The two Pelham Creek sites shaded by tall trees averaged 11 degrees Celsius and 14 insect species each, compared with 17 degrees and 7 species at the other four sites.
   B: Volunteers with the Pelham Creek Watershed Group took the water's temperature and counted the insect species at each of six stream sites during one spring.
   C: To help the streams, the Pelham Creek Watershed Group plans to plant native trees along two unshaded stretches of stream next fall.
-  D: At the two Pelham Creek sites shaded by tall trees, the water averaged 11 degrees Celsius, while at the other four sites the average was 17 degrees.
+  D: At the two Pelham Creek sites shaded by tall trees, the water averaged 11 degrees Celsius, compared with 17 degrees at the other four sites.
 key: A
 support:
   notes:
@@ -53,9 +54,9 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice A is correct. It combines note 3, which gives the average water temperatures at the shaded and other sites, with note 4, which gives the average number of insect species at each, so it relates shade to both the temperature and the insect life of the streams.
+  text: 'Choice A is correct. It compares the two shaded sites with the other four unshaded sites and gives both measures for each group: average temperature (11 versus 17 degrees Celsius) and average insect species (14 versus 7). It therefore addresses both measures and the requested baseline.'
 - type: paragraph
-  text: Choice B draws on notes 1 and 2 and describes how the study was done, not how shade related to the streams. Choice C draws on note 5 and describes a plan, which says nothing about how shade related to temperature or insects. Choice D draws on note 3 alone, so it covers temperature but leaves out the insect life that the goal also names.
+  text: Choice B draws on notes 1 and 2 and describes how the study was done, not the results comparing shaded with unshaded sites. Choice C draws on note 5 and describes a future plan, not either measured result. Choice D draws on note 3 and correctly compares temperatures for the two groups, but omits the insect-species measure required by the goal.
 distractors:
 - option: B
   error: wrong-notes-method

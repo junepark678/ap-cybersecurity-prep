@@ -54,6 +54,8 @@
 </g>
 <text class="curve-label" x="54.4" y="422" text-anchor="start" fill="#111111" font-style="italic">Distance remaining</text>
 <circle class="mark" data-curve="f" data-x="0.0" data-y="15.0" cx="46" cy="58" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="point-label" x="54" y="50" fill="#111111">(0, 15)</text>
 <circle class="mark" data-curve="f" data-x="2.0" data-y="7.0" cx="102" cy="282" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="point-label" x="110" y="274" fill="#111111">(2, 7)</text>
 </g>
 </svg>
