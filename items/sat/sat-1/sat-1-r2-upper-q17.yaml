@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised three non-key punctuation options, their explanations, and distractor codes.
   registered:
     people:
     - Ilse Torrance
@@ -38,25 +39,26 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', Odile,'
-  B: Odile,
-  C: Odile
-  D: ', Odile'
+  A: Odile, who lived abroad
+  B: ', Odile, who lived abroad,'
+  C: Odile, who lived abroad,
+  D: ', Odile, who lived abroad'
 key: C
 support:
   convention: restrictive-appositive-no-commas
 rationale:
 - type: paragraph
-  text: Choice C is correct. The explorer had three sisters, so the words her sister do not say which one is meant, and the name Odile is needed to identify her. A name that is needed for identification takes no commas, and no comma separates the subject from its verb kept.
+  text: Choice C is correct. Because Ilse had three sisters, Odile is needed to identify which sister is meant and takes no comma before it. The separate clause who lived abroad adds nonessential information, so commas set it off on both sides before the main verb kept.
 - type: paragraph
-  text: Choice A sets the name off with two commas as if it were extra information, but with three sisters the name is needed. Choice B puts a comma between the subject and its verb. Choice D puts a single comma before the name, which splits the noun from the name that identifies it.
+  text: >-
+    Choice A leaves out the comma that should close the nonessential clause, so it runs into the main verb kept. Choice B wrongly sets the needed name off with a comma before it. Choice D combines both errors: a comma before the needed name and no closing comma for the explanatory clause.
 distractors:
 - option: A
-  error: commas-around-needed-name
-  note: Sets the name off as extra information, but with three sisters the name is needed to say which sister is meant.
+  error: missing-closing-comma
+  note: Fails to close the nonessential clause who lived abroad before the main verb kept.
 - option: B
-  error: comma-before-verb
-  note: Puts a comma between the subject, her sister Odile, and its verb kept.
+  error: comma-before-needed-name
+  note: Puts a comma before Odile even though the name is needed to identify which sister is meant.
 - option: D
-  error: single-comma-before-name
-  note: Puts a comma before the name only, which splits the noun sister from the name that identifies her.
+  error: comma-before-name-and-missing-closing-comma
+  note: Puts a comma before the identifying name and fails to close the nonessential clause.

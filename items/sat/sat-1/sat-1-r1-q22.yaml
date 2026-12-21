@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure, choices and explanations while retaining the original task.
   registered:
     objects:
     - Merrow
@@ -32,30 +33,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In 1998, divers working on the wreck of the Merrow, a trading vessel that sank off the coast in the third century, raised a sealed wooden crate from the seabed. When the crate was opened on deck, inside ______ three bronze lamps and a small stone mortar, all wrapped in straw.
+  - In 1998, divers working on the wreck of the Merrow, a trading vessel that sank off the coast in the third century, raised a sealed wooden crate from the seabed. When the crate was opened on deck, ______.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: was
-  B: were
-  C: are
-  D: have been
+  A: inside was, near a ledger, three bronze lamps and a small stone mortar, and beside the crate was a sealed account book
+  B: inside were, near a ledger, three bronze lamps and a small stone mortar, and beside the crate was a sealed account book
+  C: inside were, near a ledger, three bronze lamps and a small stone mortar, and beside the crate were a sealed account book
+  D: inside are, near a ledger, three bronze lamps and a small stone mortar, and beside the crate were a sealed account book
 key: B
 support:
   convention: subject-verb-agreement-inverted-compound-subject
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The verb comes before its subject, which is the compound three bronze lamps and a small stone mortar. Two or more items joined by and are plural, so the verb must be plural, and the crate was opened in the past, so the verb must be past: were.'
+  text: 'Choice B is correct. In the first phrase, the inverted subject is the compound three bronze lamps and a small stone mortar, so the past-tense verb is plural (were); the intervening singular noun ledger is not the subject. In the second phrase, the subject is a sealed account book, so the past-tense verb is singular (was); the nearby crate is not its subject.'
 - type: paragraph
-  text: 'Choice A has the right tense but is singular, and a singular verb cannot agree with a plural subject: three bronze lamps is already plural, and the compound with the mortar is plural as well. Choice C is plural but present, which does not fit the past event of the crate being opened. Choice D is plural, but the present perfect also does not fit that past event.'
+  text: 'Choice A uses past singular verbs, which fails agreement with the plural first subject. Choice C gives the first subject the correct plural past verb but uses plural were with the singular second subject. Choice D uses present are for the first past event, despite correct plural agreement, and plural were for the singular account book.'
 distractors:
 - option: A
-  error: singular-verb-for-plural-subject
-  note: 'Singular, so it fails to agree with the plural subject: three bronze lamps is plural by itself, and the compound with the mortar is plural too.'
+  error: both-singular
+  note: The first past verb is singular despite the compound subject; the second singular past verb agrees with the account book.
 - option: C
-  error: present-tense-plural
-  note: Plural, so it agrees with the compound subject, but the present tense does not fit a crate that was opened in the past.
+  error: second-subject-number
+  note: The first verb agrees in number and tense, but were is plural despite the singular subject a sealed account book.
 - option: D
-  error: present-perfect-plural
-  note: Plural, so it agrees with the compound subject, but the present perfect does not fit a crate that was opened in the past.
+  error: first-verb-tense-and-second-number
+  note: Are is present rather than past, and were is plural despite the singular subject a sealed account book.

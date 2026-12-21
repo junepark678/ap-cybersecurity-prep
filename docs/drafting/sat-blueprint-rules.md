@@ -425,8 +425,11 @@ holds the contract they must meet, the thresholds and the ledger rules.
   route are screened against each other and against the stage-1 module on every path through them,
   not only against the items visited together. Same-skill task lists are read side by side for
   paraphrase and reasoning clues.
-- *Review.* Independent human review stays mandatory below the similarity threshold. A reviewer is
-  never the author of the item, and an adjudication names the reviewer's model.
+- *Review.* Independently screen every item, including those below the similarity threshold.
+  A human reviewer or a separate non-author model editor may perform the screen. Record who did
+  each pass and which item hashes they saw. Read the student version first, then the key,
+  rationale and distractors. Keep this review separate from the blind solves. See the
+  [screening amendment](../decisions/0009-sat-screening.md) for the evidence requirements.
 - *Ledger rows.* One row for each detector hit or manual concern. Each rule fixes the ids it names:
   `prompt-similarity`, `stimulus-similarity`, `option-multiset`, `math-template`,
   `fingerprint-match` and `stem-identical` name exactly two distinct ids in sorted order (their

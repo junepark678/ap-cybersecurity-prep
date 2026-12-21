@@ -1,0 +1,33 @@
+# Reading and Writing editorial comparison
+
+The inventory contains 19 revised items, four in Module A and 15 in Module C. Module B supplies comparison items. The comparison covers all eight skills represented in the inventory. The keyed pass yields 11 passes and eight revisions. Three items need student-facing changes, and five need corrections to their keyed explanations.
+
+| Skill | Comparison across modules |
+| --- | --- |
+| RW-C-01 | A05 distinguishes an intermittent signal from a regular schedule. B01 uses regular arrivals as direct evidence of punctuality. B04 and C04 also use contrasting observations, but B04 asks readers to reconstruct a claim the recordings refute and C04 asks how an apparent result bears on a hypothesis before a confound is accounted for. B02, B03, and C01–C03 use behavior, elaboration, or explicit qualification to establish a trait. |
+| RW-C-02 | C05 and A07 both ask about a sentence's function. C05 uses a late contrast to illuminate a missing landmark, while A07 identifies the dispute that motivates a rule. B06 relates a detail to the scope of a public fountain's benefit. C06 tracks claim, dated evidence, and reinterpretation across the entire passage. A06 and B05 trace changes in characters' reactions or conduct. |
+| RW-C-03 | C07 and A08 each ask how one writer would respond to another's stated reason. Both reward retaining portions of both perspectives. A08 ranks historical preservation above ease for future choirs. C07 uses a concrete design decision to show how site context and resident advice can jointly inform the artist. B07 recognizes a specific case illustrating a general claim. |
+| RW-I-01 | A10 reconciles an inborn song pattern with learned phrases. B09 summarizes a causal chain about an ecosystem, while A09 interprets a repeated action as hope. C08 joins a stated demand and a production limitation. B08 retrieves an explicitly stated personal reason. C09 compares sleep and wake recall within two confidence categories and needs a key that states the group contrast. A10 and C09 both require accounting for two reported results, with different relationships between them. |
+| RW-I-02 | C13 infers dramatic importance from revision patterns, while A14 reads an emotional response from behavior and B13 infers recent presence from warm cider. C14 limits a causal inference from a staggered price timeline. A15 also asks what evidence cannot establish, using unequal records coverage rather than concurrent events. B14 uses an observed demographic pattern to infer migration. |
+| RW-I-03 | A13 and B11 compare conditions at matched sizes or times. A13 asks whether gaps widen with size, while B11 checks early gaps and a midday tie. C11 compares the height and timing of two maxima, which occur at different times. C12 compares two glass shares against a common baseline to show a strong and a smaller remaining effect. B12 reads an ordered acidity–richness relationship, and A12 subtracts matched treatment and control values before comparing the gains across species. A11 tests the timing and direction of a supporting observation. B10 and C10 choose quotations with claim-specific evidence. |
+| RW-S-01 | C16 and A18 share the operation of recognizing where an interruption ends before a main verb. C16 pairs dashes around a noun phrase, while A18 closes a nonrestrictive relative clause with a comma. C17 and B17 both produce an unpunctuated subject–verb boundary. C17 also requires deciding that a name identifies one of several sisters. B17 recognizes a long subject containing a relative clause. C18 uses a colon to introduce an explanation. A16–A17 and C15 join clauses under other rules. B15, B16, and B18 test a simple series, an introductory clause, and a series with internal commas. |
+| RW-E-01 | A27 combines prior transport limits with a dated rise in shipments to support a plausible explanation. B26 and B27 also contrast periods, but ask for changes in lighting procedure and critical opinion. C25 and B25 both require clear identification of the subject, and C25 adds a bounded measurement and date. A26 combines two quantitative comparisons, while C26 verifies the denominator and period of a single proportion. A25 connects operating hours to the intended readers. C27 depends on preserving attribution and the strength of the source's claim. |
+
+## Repeated reasoning
+
+A12 and A13 are the closest repetition. Both ask students to subtract values for two conditions inside each category and compare those gaps across categories. They occur in the same module. A13 adds a third category and asks for both the direction and the widening of the gap. Among items in different modules, B11 and A13 share matched comparisons, but the expected patterns differ. B11 and C11 use the same line conventions, but C11 needs peak-finding and independent height and time comparisons.
+
+A18 and C16 are the closest overlap across modules in grammatical reasoning. Both place an interruption between subject and main verb and ask students to close it. The phrase versus clause distinction and the different paired marks provide some variation. B17 and C17 share the subject–verb boundary, with restrictive naming adding a separate decision in C17. No pair in different modules has the same evidence relationship and answer operation throughout.
+
+## Revision concerns
+
+- **C08** permits a plausible sentimental answer as well as the keyed practical one. Ask specifically about the loom's ability to fill current orders.
+- **C09** should classify the word pairs by initial confidence and ask for the contrast between the two sets of pairs. The key should state that recall was similar for confident pairs and higher in the sleep group for unconfident pairs.
+- **C27** has no choice that gives the stated reason with the required report attribution and appropriate uncertainty. The key can name the report and preserve the restorers' belief.
+- **A13** should credit A's implied endpoint gaps. D is still the strongest choice because it states every gap.
+- **A27** should identify the invented motive in B without assuming the shipment increase began after the bridge opened.
+- **C06** should explain that C asserts continuing gate control beyond the evidence and omits the later defensive purpose.
+- **C14** should explain why the repeal is unsupported as a cause of the guild's ability to maintain prices.
+- **C25** should distinguish C by the missing rooftop identification and runoff denominator. The planting year is outside the stated goal.
+
+The A13 and C11 figures agree with their text equivalents. C12's table and text equivalent also agree. The line-and-marker conventions in the C11 and B11 graphs distinguish the two series in grayscale.

@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The rational expression and the four simplified forms are composed for this form from general knowledge of the laws of exponents; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: The rational expression and the four simplified forms are composed for this form from general knowledge of the laws of exponents; no published, practice or public-domain question was consulted, quoted or adapted. The editor gpt-6-luna linked the givens and revised the explanation.
 fingerprint:
   task_shape: simplify-quotient-with-power-of-a-product
   concept: laws-of-exponents
@@ -28,7 +28,7 @@ fingerprint:
   direction: find-equivalent-expression
 stem:
 - type: paragraph
-  text: For positive values of \(x\) and \(y\), \(\frac{(3x^2y)^3}{9xy^2}\) is equivalent to which of the following?
+  text: For positive values of \(x\) and \(y\), \(\frac{\left((x^3/y)(3y^2/x)\right)^3}{9xy^2}\) is equivalent to which of the following?
 options:
   A: \(27x^5y\)
   B: \(3x^5y\)
@@ -37,7 +37,7 @@ options:
 key: B
 rationale:
 - type: paragraph
-  text: Choice B is correct. Cubing each factor of the numerator gives \((3x^2y)^3 = 27x^6y^3\). Then \(\frac{27x^6y^3}{9xy^2} = \frac{27}{9} \cdot x^{6-1} \cdot y^{3-2} = 3x^5y\).
+  text: Choice B is correct. First, \((x^3/y)(3y^2/x)=3x^2y\), so cubing the product gives \((3x^2y)^3 = 27x^6y^3\). Then \(\frac{27x^6y^3}{9xy^2} = \frac{27}{9} \cdot x^{6-1} \cdot y^{3-2} = 3x^5y\).
 - type: paragraph
   text: Choice A is incorrect because 27 is the cube of 3, and the quotient of the coefficients, \(\frac{27}{9}\), is 3, not 27. Choice C is incorrect because it adds the exponents when dividing, \(6 + 1\) for \(x\) and \(3 + 2\) for \(y\), where the quotient needs \(6 - 1\) and \(3 - 2\). Choice D is incorrect because it is the cubed numerator \(27x^6y^3\) with no division by \(9xy^2\) at all.
 distractors:
@@ -50,14 +50,14 @@ distractors:
 - option: D
   error: numerator-only
   note: Cubes the numerator to 27x^6y^3 and stops, giving 27x^6y^3 with no division by 9xy^2.
-skeleton: Raise each factor of a product to the outer power, then divide the coefficients and subtract the exponents of each variable.
+skeleton: Simplify the inner quotient product, raise the resulting monomial to the outer power, then divide the coefficients and subtract the exponents of each variable.
 params:
   a: 3
-  b: 2
+  b: 3
   c: 3
   d: 9
   e: 2
 task: is equivalent to which of the following?
 bindings:
 - in: stem
-  text: \(\frac{(<<a>>x^<<b>>y)^<<c>>}{<<d>>xy^<<e>>}\)
+  text: \(\frac{\left((x^<<b>>/y)(<<a>>y^<<e>>/x)\right)^<<c>>}{<<d>>xy^<<e>>}\)

@@ -76,8 +76,10 @@ shared stem and rationale blocks written twice).
 **Choice.** `passage.kind` repeats the blueprint's stimulus kind. A `text` has `paragraphs`. A
 `paired-text` has two `texts` labelled `Text 1` and `Text 2`, each with `paragraphs`. A `notes`
 stimulus has a `lead` that ends in a colon and a list of `notes`. A table is `passage.table`
-(`columns`, `rows`, and `alt` generated from the cells by `sat_items.table_alt`); a bar or line
-graph in a Reading and Writing item is a `figure` that follows the passage. A blank is six
+(`columns`, `rows`, and `alt` generated from the cells by `sat_items.table_alt` in Reading and
+Writing, or `sat_items.math_table_alt` in Math); Math table rows name the first header and each
+remaining header with its value, such as `Commuter type Student, Bus 18, Bicycle 27, Car 13.`. A
+bar or line graph in a Reading and Writing item is a `figure` that follows the passage. A blank is six
 underscores, exactly one in a "completes the text" stem. The length is rule R8 (150 to 900 NFC code
 points), counting the paragraphs, the two texts or the lead and notes joined by one space; labels,
 the table, the alt text, the stem and the options are outside it.

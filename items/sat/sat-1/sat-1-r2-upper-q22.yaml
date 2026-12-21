@@ -20,40 +20,43 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted.
+  statement: >-
+    The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the transition choices and rationale to test an example relation.
 fingerprint:
   task_shape: choose-transition
-  concept: common-description-and-exception
-  evidence_kind: concession
-  direction: contradicts-description
+  concept: statement-followed-by-example
+  evidence_kind: illustration
+  direction: exemplifies-distinction
 passage:
   kind: text
   paragraphs:
-  - Mosses are often described as plants that can live only where water is always close at hand. ______ some mosses of the high desert survive months of drought by drying out almost completely and then turning green again within hours of the next rain.
+  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. Researchers distinguish those states when assessing recovery after drought. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: Nevertheless,
-  B: For example,
-  C: Therefore,
-  D: Similarly,
+  A: "For instance, high-desert moss survives months dried out, then resumes growth after rain."
+  B: "Meanwhile, high-desert moss survives months dried out, then resumes growth after rain."
+  C: "For instance, high-desert moss continues growing through months of drought, then greens after rain."
+  D: "Therefore, high-desert moss continues growing through months of drought, then greens after rain."
 key: A
 support:
   quotes:
-  - plants that can live only where water is always close at hand
+  - survival means the moss stayed alive
 rationale:
 - type: paragraph
-  text: Choice A is correct. The first sentence reports a common description of mosses as needing water at hand, and the second describes mosses that survive months of drought, which goes against that description. Nevertheless introduces a statement that holds in spite of what was just said.
+  text: >-
+    Choice A is correct. The prior claims distinguish survival during dormancy from the return of growth after rain. Choice A supplies an example that supports both parts: the moss survives while dried, and growth resumes after rain. For instance introduces that illustration. Choice B has the same sound inference but uses a simultaneous-event transition instead of introducing an example. Choice C introduces an example but wrongly says growth continues during dormancy; D makes that same unsupported claim and presents it as a consequence.
 - type: paragraph
-  text: Choice B would present drought survival as an example of the description, but it contradicts it. Choice C would present it as a result of needing water, which it is not. Choice D would suggest that the two sentences agree, when they do not.
+  text: >-
+    Choice B's transition suits an accompanying event, but the sentence supplies an example rather than a parallel event. Choice C uses the fitting example transition but wrongly claims growth continues during dormancy. Choice D wrongly claims continued growth and presents it as a consequence, although the text says drought halts growth.
 distractors:
 - option: B
-  error: example-for-contrast
-  note: Introduces an example of the description, but the second sentence goes against it.
+  error: time-shift-for-example
+  note: The sentence gives the right example and inference, but Meanwhile signals a simultaneous event rather than an example.
 - option: C
-  error: result-for-contrast
-  note: Signals a result of the description, but drought survival is not a consequence of needing constant water.
+  error: result-for-example
+  note: For instance fits an example, but the sentence incorrectly says the moss grew throughout the drought.
 - option: D
-  error: likeness-for-contrast
-  note: Signals that the second sentence matches the first, when it describes mosses that behave differently from the description.
+  error: likeness-for-example
+  note: The sentence wrongly says growth continued during the dry months and presents that unsupported claim as a consequence.
