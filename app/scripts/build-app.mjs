@@ -7,9 +7,9 @@ import { dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
 import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
 
-export async function buildApp({ release, loadExams }) {
+export async function buildApp({ release, loadExams, output = process.env.APCY_BUILD_OUT ?? 'dist' }) {
   // APCY_BUILD_OUT builds elsewhere (the build tests write a release build to a temporary directory).
-  const dist = resolve(process.env.APCY_BUILD_OUT ?? 'dist');
+  const dist = resolve(output);
   // ADR 0002 section 6: a release build fails before it writes anything unless every type role resolves to a vendored
   // WOFF2 face whose bytes match the manifest. APCY_FONT_MANIFEST names another manifest (the seeded-failure test).
   const fonts = checkFonts(readManifest().manifest, { release });

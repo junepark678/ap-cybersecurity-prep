@@ -363,6 +363,7 @@ const MUTANTS = [
   ['export writes outside Downloads', { exportEscapes: true }, ['export.download']],
   ['export accepts any blob', { exportAcceptAll: true }, ['export.rejected-urls']],
   ['import mangles the file', { importMangles: true }, ['import.file-input']],
+  ['v2 response missing from its saved record', { planLostChoice: true }, ['app.plan-sitting']],
   ['storage lost across a relaunch', { storageLost: true }, ['storage.roundtrip']],
   ['no data folder', { noDataFolder: true }, ['storage.location']],
   ['release identifier folder', { releaseFolder: true }, ['storage.location']],
