@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-source-scope
+  concept: council-minutes
+  evidence_kind: historical-evidence
+  direction: procedure-not-consensus
+passage:
+  kind: text
+  paragraphs:
+  - Council minutes record a proposed toll as ‘accepted without dissent.’ A historian first treated this
+    as broad agreement. Yet the volume notes two delegates left before the vote, and a later clerk’s margin
+    lists three petitions against the toll. The clerk copied the minutes years later, so the margin may
+    reflect later knowledge. No record identifies how absent delegates would have voted. The historian
+    distinguishes what the minutes establish about procedure from what they establish about public opinion.
+stem:
+- type: paragraph
+  text: What is the most defensible inference about the historian’s revised interpretation?
+options:
+  A: The absent delegates opposed the toll, as the petitions demonstrate.
+  B: The phrase may describe those present, but cannot establish every delegate’s or the public’s agreement.
+  C: The margin proves the petitions preceded the vote.
+  D: The council unanimously approved the toll because no dissent was recorded.
+key: B
+support:
+  quotes:
+  - accepted without dissent
+  - copied the minutes years later
+rationale:
+- type: paragraph
+  text: Choice B is correct. The phrase concerns the recorded vote; absent delegates and the uncertain
+    timing of the marginal note limit claims about broader opinion.
+- type: paragraph
+  text: Choice A is incorrect. No record identifies how either would vote.
+- type: paragraph
+  text: Choice C is incorrect. The clerk copied the minutes years later.
+- type: paragraph
+  text: Choice D is incorrect. The phrase cannot establish absent delegates’ or public views.
+distractors:
+- option: A
+  error: assigns-unknown-votes
+  note: No record identifies how either would vote.
+- option: C
+  error: ignores-timing
+  note: The clerk copied the minutes years later.
+- option: D
+  error: expands-scope
+  note: The phrase cannot establish absent delegates’ or public views.

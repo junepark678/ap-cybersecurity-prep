@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q11
+slot:
+  number: 11
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-with-confound
+  concept: seedling-watering
+  evidence_kind: table-counts
+  direction: association-caution
+passage:
+  kind: text
+  paragraphs:
+  - A botanist compared seedling survival under two watering schedules. Each group began with 40 seedlings
+    and received the same total water over 12 days; only timing differed. The table reports the number
+    alive at the end. One unusually warm afternoon occurred, but temperature was not separately controlled.
+  table:
+    columns:
+    - Schedule
+    - Alive
+    rows:
+    - - Daily
+      - '25'
+    - - Every third day
+      - '31'
+    alt: 'Table with the columns Schedule and then Alive. Daily: 25; Every third day: 31.'
+stem:
+- type: paragraph
+  text: Which conclusion is best supported?
+options:
+  A: Survival was higher with less frequent watering, but other influences were not ruled out.
+  B: The less frequent schedule caused higher survival in all conditions.
+  C: More frequent watering produced higher survival.
+  D: The schedules yielded equal survival because total water was equal.
+key: A
+support:
+  quotes:
+  - received the same total water over 12 days
+rationale:
+- type: paragraph
+  text: Choice A is correct. Equal-sized groups make survival comparable, and more seedlings survived
+    under less frequent watering. The warm afternoon was uncontrolled.
+- type: paragraph
+  text: Choice B is incorrect. One trial with an uncontrolled warm afternoon cannot establish a universal
+    effect.
+- type: paragraph
+  text: Choice C is incorrect. Fewer seedlings survived in that group.
+- type: paragraph
+  text: Choice D is incorrect. Equal input does not mean equal survival.
+distractors:
+- option: B
+  error: overstates-causality
+  note: One trial with an uncontrolled warm afternoon cannot establish a universal effect.
+- option: C
+  error: reverses-data
+  note: Fewer seedlings survived in that group.
+- option: D
+  error: confuses-input-outcome
+  note: Equal input does not mean equal survival.
