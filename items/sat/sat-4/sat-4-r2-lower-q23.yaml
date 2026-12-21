@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: process-result
+  evidence_kind: archive-workflow
+  direction: retrieval
+passage:
+  kind: text
+  paragraphs:
+  - A city library began lending portable audio recorders to residents documenting neighborhood stories.
+    Staff members show borrowers how to set levels and label each file before an interview. The library
+    also offers a quiet room for people who need a place to record. ______ This lets the archive preserve
+    recordings in a consistent format and makes them easier to find later. Borrowers can keep their original
+    files and may choose whether a copy is shared in the public collection.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Many residents first heard about the project at a summer street fair.
+  B: The recorders are small enough to fit in a coat pocket.
+  C: A neighborhood story can describe a recipe, a celebration, or a change in a local shop.
+  D: When a recorder is returned, staff transfer its files to the archive's storage system.
+key: D
+support:
+  quotes:
+  - A city library began lending portable audio recorders to residents documenting neighborhood stories.
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The sentence explains the process that leads directly to the stated benefits:
+    standard preservation and easier retrieval. The following sentence about borrowers'' originals and
+    sharing is a separate policy detail.'
+- type: paragraph
+  text: Choice A is incorrect. How residents learned about the project does not explain consistent storage
+    or retrieval.
+- type: paragraph
+  text: Choice B is incorrect. The devices' size does not connect with the archive's preservation process.
+- type: paragraph
+  text: Choice C is incorrect. These possible topics do not explain how recordings are preserved and found.
+distractors:
+- option: A
+  error: unrelated-timeline
+  note: How residents learned about the project does not explain consistent storage or retrieval.
+- option: B
+  error: irrelevant-description
+  note: The devices' size does not connect with the archive's preservation process.
+- option: C
+  error: examples-without-link
+  note: These possible topics do not explain how recordings are preserved and found.

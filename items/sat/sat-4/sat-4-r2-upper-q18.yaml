@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: independent-clause-joining
+  evidence_kind: two-independent-clauses
+  direction: related-details
+passage:
+  kind: text
+  paragraphs:
+  - A ballet studio is replacing its worn marley floor. The director has ruled out a glossy finish because
+    glare can make it harder for dancers to judge the floor's surface. She also wants a material that
+    can be rolled away when the room hosts other events.______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The supplier offered a matte vinyl surface; it can be stored in a compact roll.
+  B: The supplier offered a matte vinyl surface, it can be stored in a compact roll.
+  C: The supplier offered a matte vinyl surface it can be stored in a compact roll.
+  D: 'The supplier offered: a matte vinyl surface; it can be stored in a compact roll.'
+key: A
+support:
+  quotes:
+  - A ballet studio is replacing its worn marley floor
+  convention: semicolon-between-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice A is correct. Both clauses are independent and closely related, so a semicolon correctly
+    joins them.
+- type: paragraph
+  text: Choice B is incorrect. The comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. The two independent clauses run together without punctuation or a conjunction.
+- type: paragraph
+  text: Choice D is incorrect. The colon follows the incomplete verb phrase offered, so it separates the
+    verb from its direct object.
+distractors:
+- option: B
+  error: comma-splice
+  note: The comma alone cannot join the two independent clauses.
+- option: C
+  error: fused-sentence
+  note: The two independent clauses run together without punctuation or a conjunction.
+- option: D
+  error: explanation-colon
+  note: The colon follows the incomplete verb phrase offered, so it separates the verb from its direct
+    object.

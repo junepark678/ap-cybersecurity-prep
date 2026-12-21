@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q12
+slot:
+  number: 12
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-trends
+  concept: screen-and-moisture-loss
+  evidence_kind: two-timepoint-gap
+  direction: growing-treatment-difference
+passage:
+  kind: text
+  paragraphs:
+  - A horticulture group tested whether a reflective screen helps seedlings retain moisture during hot
+    afternoons. They placed matched trays under the screen or in an uncovered bed and measured the average
+    water lost from each tray over four hours. To learn whether any benefit depended on the potting mix,
+    the group repeated the test with two mixes. The plot reports water loss; a lower value indicates that
+    more moisture remained.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses data from the graph to support the claim that the reflective
+    screen reduced water loss increasingly over time?
+options:
+  A: The screened trays lost 29 milliliters by hour 4, compared with 50 milliliters in the uncovered bed.
+  B: By hour 1 the uncovered trays had lost 4 milliliters more, and by hour 4 they had lost 21 milliliters
+    more.
+  C: The screened trays lost 8 milliliters in the first hour and 23 by hour 3.
+  D: The uncovered trays lost 12 milliliters by hour 1 and 38 by hour 3, a 26-milliliter rise.
+key: B
+support:
+  quotes:
+  - The plot reports water loss; a lower value indicates that more moisture remained.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The gap between uncovered and screened trays grows from 12−8=4 milliliters
+    at hour 1 to 50−29=21 at hour 4.
+- type: paragraph
+  text: Choice A is incorrect. This shows a difference at hour 4 but does not establish that the gap widened
+    over time.
+- type: paragraph
+  text: Choice C is incorrect. These values track the screened trays but do not compare their loss with
+    the uncovered bed.
+- type: paragraph
+  text: Choice D is incorrect. This is an increase within the uncovered series, not evidence that the
+    difference between conditions grew.
+distractors:
+- option: A
+  error: endpoint-only
+  note: This shows a difference at hour 4 but does not establish that the gap widened over time.
+- option: C
+  error: one-series-only
+  note: These values track the screened trays but do not compare their loss with the uncovered bed.
+- option: D
+  error: within-series-change
+  note: This is an increase within the uncovered series, not evidence that the difference between conditions
+    grew.
+figure:
+  spec: figures/sat-3-r1-q12.fig.yaml
+  svg: figures/sat-3-r1-q12.svg
+  alt: 'Line graph: Water lost by seedlings over four hours. The horizontal axis shows Elapsed time (hours),
+    with the categories 0, 1, 2, 3 and 4; the vertical axis shows Water lost (milliliters) from 0 to 50.
+    It shows Reflective screen and Uncovered bed.'
+  long_description: 'Reflective screen by elapsed time (hours): 0: 0; 1: 8; 2: 16; 3: 23; 4: 29. Uncovered
+    bed by elapsed time (hours): 0: 0; 1: 12; 2: 25; 3: 38; 4: 50.'

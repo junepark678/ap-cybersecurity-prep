@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: semicolon-independent-clauses
+  evidence_kind: syntax-and-punctuation
+  direction: complete-sentence
+passage:
+  kind: text
+  paragraphs:
+  - When the observatory replaced its scratched eyepiece, the moon's edge appeared sharper ______ the
+    old lens had scattered light across the field of view.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to Standard English?
+options:
+  A: ', the old lens'
+  B: ; because the old lens
+  C: ': because the old lens'
+  D: ; the old lens
+key: D
+support:
+  quotes:
+  - When the observatory
+  convention: semicolon-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice D is correct. The first clause is independent, and the second explains the cause; a semicolon
+    joins the clauses.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join two independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. Because makes the following clause dependent, so the semicolon is not appropriate.
+- type: paragraph
+  text: Choice C is incorrect. The clause after the colon is dependent and does not explain a complete
+    clause in this construction.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join two independent clauses.
+- option: B
+  error: fragment-after-semicolon
+  note: Because makes the following clause dependent, so the semicolon is not appropriate.
+- option: C
+  error: misused-colon
+  note: The clause after the colon is dependent and does not explain a complete clause in this construction.

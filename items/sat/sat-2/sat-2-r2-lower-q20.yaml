@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q20
+slot:
+  number: 20
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: modifier
+  concept: infinitive-purpose
+  evidence_kind: historical-method
+  direction: logical-agent
+passage:
+  kind: text
+  paragraphs:
+  - A historian examining household inventories found that many contained lists of
+    tools but few descriptions of how those tools were used. ______ the historian
+    compared the inventories with workshop diaries, which recorded daily tasks in
+    greater detail.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of
+    Standard English?
+options:
+  A: Filling that gap,
+  B: To fill that gap,
+  C: That gap filled,
+  D: The gap was filled,
+key: B
+support:
+  quotes:
+  - A historian examining household inventories found that many contained lists of
+    tools but few descriptions of how those tools were used. ______ the historian
+    compared the inventories with workshop diaries, which recorded daily tasks in
+    great
+  convention: infinitive-of-purpose
+rationale:
+- type: paragraph
+  text: Choice B is correct. The infinitive phrase expresses the historian's purpose
+    in comparing inventories with diaries, directly addressing the lack of information
+    about use.
+- type: paragraph
+  text: Choice A is incorrect. This participial phrase would modify the historian
+    but does not form a complete, natural purpose construction with compared.
+- type: paragraph
+  text: Choice C is incorrect. This absolute phrase falsely suggests that the gap
+    was already filled before the comparison.
+- type: paragraph
+  text: Choice D is incorrect. This creates a complete clause that cannot be joined
+    to the following independent clause with only a comma.
+distractors:
+- option: A
+  error: misformed-purpose-participle
+  note: This participial phrase would modify the historian but does not form a complete,
+    natural purpose construction with compared.
+- option: C
+  error: false-absolute-phrase
+  note: This absolute phrase falsely suggests that the gap was already filled before
+    the comparison.
+- option: D
+  error: comma-splice
+  note: This creates a complete clause that cannot be joined to the following independent
+    clause with only a comma.
