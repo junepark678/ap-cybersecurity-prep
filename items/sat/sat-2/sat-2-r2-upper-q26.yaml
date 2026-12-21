@@ -40,16 +40,15 @@ passage:
   - Mara’s workshop also produced roof tiles.
 stem:
 - type: paragraph
-  text: Which choice combines the notes to report the hole pattern and sound finding without claiming
-    Mara’s intention?
+  text: Which choice summarizes the artifacts and the reconstruction study accurately?
 options:
-  A: Most surviving whistles had one hole, and Mara intentionally designed the few two-hole examples
+  A: Most whistles had two holes, and every reconstruction produced a lower second tone.
+  B: Most had one hole, a few two; reconstructions of two-hole whistles could yield a lower second
+    tone, but Mara’s intent was unknown.
+  C: Most whistles had one hole and a few two; Mara deliberately designed the two-hole whistles
     to produce a lower second tone.
-  B: Most surviving whistles had one hole; a few had two, whose reconstruction could yield a lower
-    tone. Mara’s intention remains unknown.
-  C: Most surviving whistles had two holes, and every reconstructed two-hole whistle produced a
-    lower second tone.
-  D: Mara’s shallow-pit firing produced a lower tone in two-hole whistles than in one-hole whistles.
+  D: Most whistles had one hole and a few two; shallow-pit firing caused the two-hole whistles to
+    produce a lower second tone.
 key: B
 support:
   notes:
@@ -57,28 +56,31 @@ support:
   - 4
   - 5
   quotes:
+  - Most surviving whistles have one finger hole; a few have two.
   - two-hole whistles could produce a lower second tone
   - The experiment did not establish whether Mara intended the lower tone.
 rationale:
 - type: paragraph
-  text: Choice B is correct. It preserves the hole counts, possible tone difference, and uncertainty
-    about intention.
+  text: Choice B is correct. It reports the observed hole pattern and qualified experimental result
+    without attributing an intention the study could not establish.
 - type: paragraph
-  text: Choice A is incorrect. The experiment did not establish whether Mara intended the tone.
+  text: Choice A is incorrect. The notes say most had one hole, and two-hole whistles could produce
+    a lower second tone, not that every trial did.
 - type: paragraph
-  text: Choice C is incorrect. The notes say most surviving whistles had one hole and that two-hole
-    whistles could produce a lower tone.
+  text: Choice C is incorrect. The experiment did not establish whether Mara intended the lower
+    tone.
 - type: paragraph
-  text: Choice D is incorrect. The experiment links the possible lower tone to hole count, not firing
-    method.
+  text: Choice D is incorrect. The notes give no link between firing method and tone; the tone result
+    came from a reconstruction experiment.
 distractors:
 - option: A
-  error: unsupported-intent
-  note: The experiment did not establish whether Mara intended the tone.
+  error: reversed-count-and-certainty
+  note: The notes say most had one hole, and two-hole whistles could produce a lower second tone,
+    not that every trial did.
 - option: C
-  error: reversed-count-certainty
-  note: The notes say most surviving whistles had one hole and that two-hole whistles could produce
-    a lower tone.
+  error: unsupported-intention
+  note: The experiment did not establish whether Mara intended the lower tone.
 - option: D
-  error: unsupported-cause
-  note: The experiment links the possible lower tone to hole count, not firing method.
+  error: unsupported-firing-cause
+  note: The notes give no link between firing method and tone; the tone result came from a reconstruction
+    experiment.

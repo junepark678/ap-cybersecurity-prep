@@ -30,10 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A local-history researcher reconstructed the schedule of a neighborhood lecture series from
-    dated programs. The first surviving program is from 1938, but a newspaper notice confirms that
-    the talks began earlier. By the time the library hosted the final lecture in 1942, organizers
-    ______ five seasons of talks in the same hall.
+  - A local-history researcher matched lecture programs to renovation records for a neighborhood
+    hall. The programs show that the organizers ended the series after its fifth season in 1940.
+    When the building was converted into a clinic in 1941, the organizers ______ five seasons of
+    talks there.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,30 +45,31 @@ options:
 key: A
 support:
   quotes:
-  - By the time the library hosted the final lecture in 1942
+  - ended the series after its fifth season in 1940
+  - converted into a clinic in 1941
   - five seasons of talks
   convention: past-perfect-sequence
 rationale:
 - type: paragraph
-  text: Choice A is correct. The five seasons were completed before the later past reference point,
-    the final lecture in 1942, so the past perfect marks the sequence.
+  text: Choice A is correct. The series had already ended after its fifth season before the hall
+    was converted; past perfect marks that earlier completed action.
 - type: paragraph
-  text: Choice B is incorrect. The sentence locates the completed seasons before a past event, not
-    in the present.
+  text: Choice B is incorrect. The passage places both events in the past, so simple present does
+    not fit.
 - type: paragraph
-  text: Choice C is incorrect. The singular present-perfect form does not agree with plural “organizers”
-    and does not fit the past reference point.
+  text: Choice C is incorrect. Present perfect does not fit the explicitly past sequence and the
+    plural subject “organizers.”
 - type: paragraph
-  text: Choice D is incorrect. This past-progressive form describes an ongoing action rather than
-    the completed seasons.
+  text: Choice D is incorrect. The series ended after its fifth season before the later conversion,
+    so the organizers were not still completing it then.
 distractors:
 - option: B
   error: present-for-past-sequence
-  note: The sentence locates the completed seasons before a past event, not in the present.
+  note: The passage places both events in the past, so simple present does not fit.
 - option: C
   error: present-perfect-for-past-reference
-  note: The singular present-perfect form does not agree with plural “organizers” and does not fit
-    the past reference point.
+  note: Present perfect does not fit the explicitly past sequence and the plural subject “organizers.”
 - option: D
-  error: ongoing-action-for-completed-total
-  note: This past-progressive form describes an ongoing action rather than the completed seasons.
+  error: progressive-for-prior-completion
+  note: The series ended after its fifth season before the later conversion, so the organizers were
+    not still completing it then.

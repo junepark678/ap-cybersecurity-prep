@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: correlative-conjunction-agreement
-  concept: agreement-with-nearest-plural-subject
+  concept: agreement-with-nearest-singular-subject
   evidence_kind: intervening-noun-phrase
   direction: match-verb-to-nearest-subject
 passage:
@@ -32,43 +32,43 @@ passage:
   paragraphs:
   - A marine science team compared two maps of a protected cove drawn twenty years apart. The newer
     map shows a wider band of eelgrass along the eastern shore, while the western edge remains nearly
-    unchanged. Neither the map labels nor the field notes ______ the date of the expansion. The
-    team will publish both maps with their survey dates so that later researchers can compare the
-    shorelines.
+    unchanged. Neither the survey notes nor the map label ______ when the expansion began. The team
+    will publish both maps with their survey dates for later comparison.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: shows
-  B: has shown
-  C: was showing
-  D: show
+  A: show
+  B: have shown
+  C: were showing
+  D: shows
 key: D
 support:
   quotes:
-  - Neither the map labels nor the field notes
-  - the date of the expansion
+  - Neither the survey notes nor the map label
+  - when the expansion began
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice D is correct. The plural verb agrees with “notes,” the nearer subject in the neither/nor
-    construction.
+  text: Choice D is correct. With “neither … nor,” the verb agrees with the nearer subject, singular
+    “map label”; “shows” is singular.
 - type: paragraph
-  text: Choice A is incorrect. The verb is too singular for the plural subject “notes,” which is
-    nearest to it.
+  text: Choice A is incorrect. The nearer subject, “map label,” is singular, so the plural verb
+    does not agree.
 - type: paragraph
-  text: Choice B is incorrect. The singular “has” does not agree with plural “notes.”
+  text: Choice B is incorrect. The nearer subject is singular “map label,” which requires “has,”
+    not “have.”
 - type: paragraph
-  text: Choice C is incorrect. This singular verb does not agree with plural “notes,” and the past
-    progressive does not fit a statement about what the records contain.
+  text: Choice C is incorrect. The nearer subject is singular “map label,” and the sentence states
+    what the label indicates rather than describing an ongoing past action.
 distractors:
 - option: A
-  error: singular-verb-with-plural-subject
-  note: The verb is too singular for the plural subject “notes,” which is nearest to it.
+  error: plural-verb-with-nearest-singular
+  note: The nearer subject, “map label,” is singular, so the plural verb does not agree.
 - option: B
-  error: singular-auxiliary-with-plural-subject
-  note: The singular “has” does not agree with plural “notes.”
+  error: plural-auxiliary-with-nearest-singular
+  note: The nearer subject is singular “map label,” which requires “has,” not “have.”
 - option: C
-  error: singular-verb-and-mismatched-aspect
-  note: This singular verb does not agree with plural “notes,” and the past progressive does not
-    fit a statement about what the records contain.
+  error: plural-verb-and-aspect-mismatch
+  note: The nearer subject is singular “map label,” and the sentence states what the label indicates
+    rather than describing an ongoing past action.

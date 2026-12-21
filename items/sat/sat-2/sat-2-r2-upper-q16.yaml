@@ -30,10 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a town council archive, a clerk compared two sets of meeting minutes from the same decade.
-    One set records debates over a new ferry schedule; the other lists motions about market hours.
-    The ______ request for a schedule change appears in both sets, though the dates differ. A historian
-    is checking whether the ledger dates match the labels on the boxes.
+  - A municipal archivist found two versions of a zoning amendment in the records of one town council.
+    The clerk had stamped the council’s copy with the date of the vote, but the duplicate lacked
+    a date. The archivist compared the handwriting on the ______ own copy with signatures in the
+    minutes to identify which version had been filed first.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,28 +45,29 @@ options:
 key: C
 support:
   quotes:
-  - a town council archive
-  - The ______ request for a schedule change appears in both sets
+  - records of one town council
+  - the ______ own copy
   convention: singular-possessive-noun
 rationale:
 - type: paragraph
-  text: Choice C is correct. The singular noun “council” owns the request, so the possessive apostrophe
-    belongs before the s.
+  text: Choice C is correct. The singular council possesses its own copy, so the singular possessive
+    is required before “own.”
 - type: paragraph
-  text: Choice A is incorrect. This spelling makes “councils” plural, but the passage describes
-    one town council.
+  text: Choice A is incorrect. This marks multiple councils as possessors, but the archive concerns
+    one council.
 - type: paragraph
-  text: Choice B is incorrect. The plural noun cannot modify “request” here without a possessive
-    apostrophe.
+  text: Choice B is incorrect. A bare plural cannot serve as the possessive determiner required
+    before “own.”
 - type: paragraph
-  text: Choice D is incorrect. The singular noun needs a possessive ending before “request.”
+  text: Choice D is incorrect. A bare noun cannot modify “own”; this position requires a possessive
+    determiner.
 distractors:
 - option: A
   error: plural-possessive
-  note: This spelling makes “councils” plural, but the passage describes one town council.
+  note: This marks multiple councils as possessors, but the archive concerns one council.
 - option: B
-  error: plural-noun-without-possessive
-  note: The plural noun cannot modify “request” here without a possessive apostrophe.
+  error: plural-noun
+  note: A bare plural cannot serve as the possessive determiner required before “own.”
 - option: D
-  error: singular-noun-without-possessive
-  note: The singular noun needs a possessive ending before “request.”
+  error: noun-adjunct-before-own
+  note: A bare noun cannot modify “own”; this position requires a possessive determiner.

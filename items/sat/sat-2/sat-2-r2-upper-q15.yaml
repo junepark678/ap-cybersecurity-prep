@@ -30,43 +30,44 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At a tidal marsh, a technician compared crab counts from three sampling stations. The inlet
-    station held the most juveniles, while the sheltered pools held fewer despite similar water
-    temperatures. Earlier surveys had predicted the opposite pattern; ______ inlet-side samples
-    did contain the most young crabs. Another season of sampling will show whether the pattern persists.
+  - Researchers predicted that a new coating would make ceramic filters clog sooner; ______ tests
+    showed that the coated filters remained permeable longer than untreated ones. The team repeated
+    the measurements with water from three sources.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: because,
   B: however,
-  C: therefore
+  C: therefore,
   D: although,
 key: B
 support:
   quotes:
-  - Earlier surveys had predicted the opposite pattern
-  - inlet-side samples did contain the most young crabs
+  - predicted that a new coating would make ceramic filters clog sooner
+  - tests showed that the coated filters remained permeable longer than untreated ones
   convention: conjunctive-adverb-after-semicolon
 rationale:
 - type: paragraph
-  text: Choice B is correct. The second independent clause contrasts directly with the earlier prediction;
-    the comma properly follows the conjunctive adverb after a semicolon.
+  text: Choice B is correct. The second independent clause reverses the earlier forecast; “however”
+    marks that contrast and takes a comma after the semicolon.
 - type: paragraph
-  text: Choice A is incorrect. A subordinating conjunction cannot follow the semicolon in this construction.
+  text: Choice A is incorrect. “Because” makes the following clause dependent, so the semicolon
+    cannot join it to the preceding clause.
 - type: paragraph
-  text: Choice C is incorrect. A conjunctive adverb needs a comma after it.
+  text: Choice C is incorrect. The second clause contradicts the forecast rather than following
+    from it as a consequence.
 - type: paragraph
-  text: Choice D is incorrect. Although introduces a dependent clause, but the following clause
-    is independent and no main clause completes it.
+  text: Choice D is incorrect. “Although” makes the clause dependent, and no main clause follows
+    to complete it.
 distractors:
 - option: A
-  error: misused-subordinator
-  note: A subordinating conjunction cannot follow the semicolon in this construction.
+  error: subordinator-after-semicolon
+  note: “Because” makes the following clause dependent, so the semicolon cannot join it to the preceding
+    clause.
 - option: C
-  error: missing-transition-comma
-  note: A conjunctive adverb needs a comma after it.
+  error: unsupported-consequence
+  note: The second clause contradicts the forecast rather than following from it as a consequence.
 - option: D
-  error: dependent-clause-fragment
-  note: Although introduces a dependent clause, but the following clause is independent and no main
-    clause completes it.
+  error: dependent-clause-without-main-clause
+  note: “Although” makes the clause dependent, and no main clause follows to complete it.
