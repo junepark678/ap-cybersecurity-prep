@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: frequency-selective-echo-reduction
+  evidence_kind: uneven-frequency-response-and-residual-echo
+  direction: reduce-without-eliminating
+passage:
+  kind: text
+  paragraphs:
+  - In a small concert hall, engineers tested wall panels made from two materials. Both reduced
+    the sharpest echoes, but measurements showed that the felt panels cut high-frequency reverberation
+    much more than low-frequency reverberation. The low notes remained audible after the panels
+    were installed, and the room still had a measurable echo. The felt therefore ______ the room's
+    reverberation without eliminating it.
+stem:
+- type: paragraph
+  text: Which choice best completes the text?
+options:
+  A: amplified
+  B: dampened
+  C: equalized
+  D: masked
+key: B
+support:
+  quotes:
+  - cut high-frequency reverberation much more than low-frequency reverberation
+  - The low notes remained audible
+  - still had a measurable echo
+rationale:
+- type: paragraph
+  text: Choice B is correct. The panels reduced the echo, especially at high frequencies, while
+    leaving some reverberation.
+- type: paragraph
+  text: Choice A is incorrect. The measured reverberation decreased rather than grew.
+- type: paragraph
+  text: Choice C is incorrect. The reduction was stronger for high frequencies, so the panels did
+    not make the reverberation uniform.
+- type: paragraph
+  text: Choice D is incorrect. Masking would make an echo harder to hear without reducing reverberation;
+    the measurements show an actual reduction.
+distractors:
+- option: A
+  error: reverses-effect
+  note: The measured reverberation decreased rather than grew.
+- option: C
+  error: overstates-uniformity
+  note: The reduction was stronger for high frequencies, so the panels did not make the reverberation
+    uniform.
+- option: D
+  error: changes-effect
+  note: Masking would make an echo harder to hear without reducing reverberation; the measurements
+    show an actual reduction.

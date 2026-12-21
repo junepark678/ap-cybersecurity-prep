@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: structural-function
+  concept: alternate-route-after-delay
+  evidence_kind: obstacle-and-later-resolution
+  direction: delayed-completion
+passage:
+  kind: text
+  paragraphs:
+  - In a poem, a courier crosses a mountain pass carrying a letter from a village to a town beyond
+    it. The opening lines dwell on the courier’s measured pace and the familiar milestones. Midway,
+    falling rock blocks the usual trail, and the courier spends the night in a shepherd’s shelter.
+    In the final section, a second route appears on an old boundary stone, and the courier reaches
+    the town after sunrise.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the poem’s final section?
+options:
+  A: It returns to the opening milestones to show that the courier has made no progress.
+  B: It shows the courier resume the journey by taking another route.
+  C: It introduces the boundary stone as the cause of the rockslide.
+  D: It shifts attention to the shepherd’s account of why the pass was built.
+key: B
+support:
+  quotes:
+  - falling rock blocks the usual trail
+  - a second route appears on an old boundary stone
+  - the courier reaches the town after sunrise
+rationale:
+- type: paragraph
+  text: Choice B is correct. The final section resolves the immediate problem created when falling
+    rock blocks the usual trail, while the delay until after sunrise makes the completion qualified
+    rather than effortless.
+- type: paragraph
+  text: Choice A is incorrect. The courier reaches the town after sunrise, so the journey advances
+    beyond its opening stage.
+- type: paragraph
+  text: Choice C is incorrect. The stone provides a second route; the text attributes the blockage
+    to falling rock.
+- type: paragraph
+  text: Choice D is incorrect. No account of the pass’s construction appears; the ending follows
+    the courier’s route.
+distractors:
+- option: A
+  error: reverses-event
+  note: The courier reaches the town after sunrise, so the journey advances beyond its opening stage.
+- option: C
+  error: invented-causation
+  note: The stone provides a second route; the text attributes the blockage to falling rock.
+- option: D
+  error: invented-subject
+  note: No account of the pass’s construction appears; the ending follows the courier’s route.

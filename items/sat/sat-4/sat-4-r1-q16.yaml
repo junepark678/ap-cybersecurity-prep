@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: join-independent-clauses
+  concept: purpose-clause-distinguishes-record-tool
+  evidence_kind: cause-and-result
+  direction: select-logical-connector
+passage:
+  kind: text
+  paragraphs:
+  - At a mountain weather station, technician Leena Ortiz compared a handwritten snow log with a
+    brass depth gauge used decades earlier. The log records daily measurements; the gauge is the
+    tool that produced them. A display places the two objects side by side, ______ visitors can
+    distinguish the record from the instrument.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: so that
+  B: although
+  C: because
+  D: and
+key: A
+support:
+  convention: subordinating-conjunction
+  quotes:
+  - A display places the two objects side by side, ______ visitors can distinguish the record from
+    the instrument.
+rationale:
+- type: paragraph
+  text: Choice A is correct. “So that” introduces the purpose clause explaining why the display
+    places the objects together.
+- type: paragraph
+  text: Choice B is incorrect. It introduces a contrast, but the sentence gives no opposing condition.
+- type: paragraph
+  text: Choice C is incorrect. It would make the display the reason visitors can distinguish the
+    objects, reversing the intended purpose relation.
+- type: paragraph
+  text: Choice D is incorrect. It coordinates two clauses without expressing the stated purpose
+    of the display.
+distractors:
+- option: B
+  error: concession-error
+  note: It introduces a contrast, but the sentence gives no opposing condition.
+- option: C
+  error: cause-direction-error
+  note: It would make the display the reason visitors can distinguish the objects, reversing the
+    intended purpose relation.
+- option: D
+  error: coordination-error
+  note: It coordinates two clauses without expressing the stated purpose of the display.
