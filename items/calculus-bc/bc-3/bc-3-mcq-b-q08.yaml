@@ -22,46 +22,59 @@ slot:
   fingerprint: {task_shape: compute, given: words, concept: speed-versus-velocity-at-time}
 stem:
 - type: paragraph
-  text: 'A test cart moves along a straight track. Its position (s(t)), in meters, (t) seconds after release, is (s(t)=t^3-6t^2+9t). What is the cart’s speed at (t=2), to the nearest thousandth?'
+  text: >-
+    A test cart moves along a straight track. Its position \(t\) seconds after release,
+    in meters, is \(s(t)=0.84t^3-5.72t^2+8.91t\).
+- type: paragraph
+  text: >-
+    What is the cart’s speed, in meters per second, at \(t=1.34\), to the nearest thousandth?
 options:
-  A: \(-3.000\)
-  B: \(3.000\)
-  C: \(0.000\)
-  D: \(2.000\)
+  A: \(-1.895\)
+  B: \(1.895\)
+  C: \(3.690\)
+  D: \(4.686\)
 key: B
 solution:
 - type: paragraph
-  text: 'Velocity is the derivative of position: (s''(t)=3t^2-12t+9). At (t=2), the velocity is (12-24+9=-3) meters per second. Speed is the magnitude of velocity, so the speed is (3.000) meters per second.'
+  text: >-
+    The derivative of position gives the signed velocity \(s'(t)=2.52t^2-11.44t+8.91\).
+    At \(t=1.34\) the velocity is \(-1.894688\) meters per second. The negative sign
+    indicates motion in the negative direction along the track. Taking the magnitude gives
+    a speed of \(1.895\) meters per second to the nearest thousandth.
 methods:
-- name: derivative-then-magnitude
-  summary: Differentiate position to obtain velocity, then take its absolute value for speed.
-- name: local-position-change
-  summary: Estimate the instantaneous position change near two seconds and report its magnitude.
+- name: power-rule-then-magnitude
+  summary: Apply the power rule to the position function, evaluate at the given time, and take the magnitude.
+- name: calculator-derivative-then-magnitude
+  summary: Evaluate the numerical derivative of the position function at the given time and take the magnitude.
 distractors:
 - option: A
   error: report-signed-velocity
-  note: Reports the velocity, −3 meters per second, instead of its magnitude.
+  note: Reports the signed velocity \(s'(1.34)\approx -1.895\) directly.
 - option: C
   error: evaluate-position
-  note: Differentiates velocity once more and reports acceleration at t = 2 instead of speed.
+  note: Substitutes into \(s\) to get the position \(s(1.34)\approx 3.690\) meters.
 - option: D
-  error: use-acceleration
-  note: Substitutes t = 2 into the position function and reports s(2) = 2 instead of speed.
+  error: take-acceleration-magnitude
+  note: Differentiates position twice and takes the magnitude \(|s''(1.34)|\approx 4.686\).
 calculator_path:
 - op: derivative
-  expr: x^3-6*x^2+9*x
-  at: '2'
-  reads: the signed velocity at two seconds, -3 meters per second; take its magnitude for the speed
+  expr: 0.84*x^3-5.72*x^2+8.91*x
+  at: '1.34'
+  reads: The derivative is approximately \(-1.894688\). Take its magnitude for the speed.
 scenario:
   setting: test cart straight-track trial
-  objects: [test cart, straight track, elapsed time]
+  objects: [test cart, straight track]
 skeleton: Differentiate a position model to find velocity, then distinguish signed velocity from speed.
-params: {cubic: 1, quadratic: 6, linear: 9, time: 2}
+params: {cubic: '0.84', quadratic: '5.72', linear: '8.91', cubic_power: 3, square_power: 2, time: '1.34'}
 bindings:
 - in: stem
-  text: 'A test cart moves along a straight track. Its position (s(t)), in meters, (t) seconds after release, is (s(t)=<<cubic>>t^3-<<quadratic>>t^2+<<linear>>t).'
+  at: '0'
+  text: >-
+    A test cart moves along a straight track. Its position \(t\) seconds after release,
+    in meters, is \(s(t)=<<cubic>>t^<<cubic_power>>-<<quadratic>>t^<<square_power>>+<<linear>>t\).
 - in: stem
-  text: 'What is the cart’s speed at (t=<<time>>), to the nearest thousandth?'
+  at: '1'
+  text: What is the cart’s speed, in meters per second, at \(t=<<time>>\), to the nearest thousandth?
 - in: path
-  text: 'x^3-<<quadratic>>*x^2+<<linear>>*x'
-task: What is the cart’s speed at t=2, to the nearest thousandth?
+  text: '<<cubic>>*x^<<cubic_power>>-<<quadratic>>*x^<<square_power>>+<<linear>>*x'
+task: What is the cart’s speed, in meters per second, at \(t=1.34\), to the nearest thousandth?
