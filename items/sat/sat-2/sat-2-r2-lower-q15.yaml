@@ -20,9 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the
-    author for this form; no published, practice or public-domain material was consulted,
-    quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: punctuation
   concept: subordinating-conjunction
@@ -31,14 +29,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'At a coastal field station, researchers tracked how salt spray affected seedlings.
-    They placed identical trays at three distances from the shore, then recorded leaf
-    damage each week. The pattern was clear: plants nearest the surf showed the most
-    damage, ______ those farthest inland had the least.'
+  - 'At a coastal field station, researchers tracked how salt spray affected seedlings. They placed identical trays at three distances from the shore, then recorded leaf damage each week. The pattern was clear: plants nearest the surf showed the most damage, ______ those farthest inland had the least.'
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of
-    Standard English?
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ; while
   B: while
@@ -47,33 +41,24 @@ options:
 key: B
 support:
   quotes:
-  - 'At a coastal field station, researchers tracked how salt spray affected seedlings.
-    They placed identical trays at three distances from the shore, then recorded leaf
-    damage each week. The pattern was clear: plants nearest the surf showed the most
-    damage, ______ those farthest inland had the least.'
+  - 'At a coastal field station, researchers tracked how salt spray affected seedlings. They placed identical trays at three distances from the shore, then recorded leaf damage each week. The pattern was clear: plants nearest the surf showed the most damage, ______ those farthest inland had the least.'
   convention: subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice B is correct. The two independent clauses are contrasted with the subordinating
-    conjunction while, which needs no punctuation before it here.
+  text: Choice B is correct. The comma printed before the blank properly introduces the contrastive while-clause.
 - type: paragraph
-  text: Choice A is incorrect. A semicolon cannot precede a subordinating conjunction
-    that joins its clause to the preceding one.
+  text: Choice A is incorrect. Adding a semicolon after the printed comma leaves two punctuation marks at the clause boundary.
 - type: paragraph
-  text: Choice C is incorrect. The comma would separate the main clause from its necessary
-    contrast clause without a reason for that pause.
+  text: Choice C is incorrect. It repeats the comma already printed before the blank.
 - type: paragraph
-  text: Choice D is incorrect. A colon cannot introduce a clause that completes the
-    sentence's comparison.
+  text: Choice D is incorrect. The printed comma followed by a colon creates competing boundary marks.
 distractors:
 - option: A
-  error: missing-series-comma
-  note: A semicolon cannot precede a subordinating conjunction that joins its clause
-    to the preceding one.
+  error: duplicated-boundary-mark
+  note: The printed comma already marks the boundary; a semicolon cannot follow it.
 - option: C
-  error: semicolon-in-short-series
-  note: The comma would separate the main clause from its necessary contrast clause
-    without a reason for that pause.
+  error: duplicated-comma
+  note: The choice supplies a second comma immediately after the printed comma.
 - option: D
-  error: colon-in-series
-  note: A colon cannot introduce a clause that completes the sentence's comparison.
+  error: competing-boundary-marks
+  note: The printed comma and added colon cannot both mark this boundary.

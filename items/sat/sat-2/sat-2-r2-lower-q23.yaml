@@ -20,9 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the
-    author for this form; no published, practice or public-domain material was consulted,
-    quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
   concept: evidence-to-recommendation
@@ -31,45 +29,36 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A museum's conservation team tested a light-sensitive pigment on sample tiles
-    before using it in a gallery restoration. The first samples faded quickly under
-    bright lamps, while those kept under lower-intensity lighting retained their color.
-    ______ the team recommended dimmer display lights for the restored tiles.
+  - A city orchestra compared two rehearsal schedules before planning its winter concert series. With one long weekly rehearsal, musicians missed more entrances near the end; two shorter sessions produced steadier ensemble timing. The director plans to use the shorter sessions for the next series. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For instance,
-  B: Given these results,
-  C: Nevertheless,
-  D: By contrast,
+  A: For instance, the orchestra has scheduled its first concert for December.
+  B: Given these results, the director will keep rehearsals short and hold them twice each week.
+  C: Nevertheless, the orchestra compared its timing during both schedules.
+  D: By contrast, the musicians also performed several pieces at the winter concert.
 key: B
 support:
   quotes:
-  - A museum's conservation team tested a light-sensitive pigment on sample tiles
-    before using it in a gallery restoration. The first samples faded quickly under
-    bright lamps, while those kept under lower-intensity lighting retained their color
+  - two shorter sessions produced steadier ensemble timing. The director plans to use the shorter sessions for the next series.
+  convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice B is correct. The recommendation follows from the observed relationship
-    between light intensity and fading.
+  text: Choice B is correct. It connects the director’s plan to the steadier timing observed with two shorter sessions.
 - type: paragraph
-  text: Choice A is incorrect. The recommendation is not an example of the fading
-    observations.
+  text: Choice A is incorrect. A concert date is an example of scheduling, not a reason for the rehearsal decision.
 - type: paragraph
-  text: Choice C is incorrect. The recommendation does not oppose the test results;
-    it responds to them.
+  text: Choice C is incorrect. Comparing the schedules is not contrary to the result that supports the plan.
 - type: paragraph
-  text: Choice D is incorrect. No contrast is being made between the recommendation
-    and the evidence that supports it.
+  text: Choice D is incorrect. Concert repertoire contrasts with neither the rehearsal evidence nor the decision.
 distractors:
 - option: A
-  error: example-for-recommendation
-  note: The recommendation is not an example of the fading observations.
+  error: example-without-reason
+  note: A date does not connect the recommendation to the rehearsal result.
 - option: C
-  error: opposition-for-support
-  note: The recommendation does not oppose the test results; it responds to them.
+  error: false-opposition
+  note: The comparison supplied evidence for the plan; it does not oppose it.
 - option: D
-  error: contrast-without-opposition
-  note: No contrast is being made between the recommendation and the evidence that
-    supports it.
+  error: irrelevant-contrast
+  note: Concert pieces do not contrast with the evidence or explain the choice.

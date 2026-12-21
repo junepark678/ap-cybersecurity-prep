@@ -20,73 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the
-    author for this form; no published, practice or public-domain material was consulted,
-    quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: growth-and-community-role
-  evidence_kind: origin-to-current-scale
-  direction: social-purpose-evidence
+  concept: growth-and-local-cultural-role
+  evidence_kind: origin-scale-survey
+  direction: historical-development
 passage:
   kind: notes
-  lead: 'A student is writing a museum panel about why a neighborhood''s annual night
-    market is memorable:'
+  lead: 'A student is preparing a local-history exhibit about a neighborhood music festival:'
   notes:
-  - The Kestrel Quay Night Market began in 2006 as a one-evening event organized by
-    local shopkeepers.
-  - It now runs on the first Friday of each month from May through September.
-  - About 40 food and craft stalls line the canal promenade during each market.
-  - A volunteer group collects reusable dishes and returns them to vendors after washing.
-  - In a 2024 survey, 78 percent of visitors said they came mainly to meet friends
-    and neighbors.
+  - The Harbor Steps Music Day began in 2011 as a performance by three local school groups.
+  - It now features 18 ensembles on three outdoor stages.
+  - The event takes place on one Saturday each June.
+  - A neighborhood association coordinates the performances with nearby businesses.
+  - In a 2025 survey, 81 percent of attendees said they came to hear performers they knew from the area.
 stem:
 - type: paragraph
-  text: The student wants to explain both how the market has grown and what makes
-    it a community gathering. Which choice most effectively uses relevant information
-    from the notes to accomplish this goal?
+  text: The student wants to explain both how the market has grown and what makes it a community gathering. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: The Kestrel Quay Night Market runs monthly from May through September, and volunteers
-    wash reusable dishes for vendors after each event, reducing the need for disposable
-    tableware.
-  B: In 2024, 78 percent of visitors said they came mainly to meet friends and neighbors
-    at the market, which has around 40 food and craft stalls along the canal promenade.
-  C: Local shopkeepers started the Kestrel Quay Night Market in 2006 as a one-evening
-    event, and a volunteer group now collects reusable dishes and returns them after
-    washing.
-  D: From one evening in 2006, the Kestrel Quay Night Market has grown into a monthly
-    summer event with about 40 stalls; a 2024 survey found most visitors come mainly
-    to meet friends and neighbors.
+  A: The festival takes place each June, and neighborhood groups coordinate performances with businesses along the waterfront.
+  B: A 2025 survey found that most attendees came to hear familiar local performers; today the program includes 18 ensembles.
+  C: Three school groups performed at the first festival in 2011, and a neighborhood association coordinates it today.
+  D: Since 2011, the festival has grown from three school groups to 18 ensembles on three stages; most attendees surveyed came to hear local performers.
 key: D
 support:
   notes:
   - 1
   - 2
-  - 3
+  - 4
   - 5
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sentence traces the event's growth from one evening
-    to recurring markets with many stalls and uses the survey to show its social role.
+  text: Choice D is correct. It shows growth from three school groups to 18 ensembles on three stages and uses survey evidence to show the festival’s neighborhood role.
 - type: paragraph
-  text: Choice A is incorrect. Describes the current schedule and a waste-reduction
-    practice but omits the event's growth and evidence of its social role.
+  text: Choice A is incorrect. It gives the recurring date and organizers but not the growth or survey evidence of community interest.
 - type: paragraph
-  text: Choice B is incorrect. Explains the social purpose and gives the current scale
-    but does not show how the market grew from its beginnings.
+  text: Choice B is incorrect. It gives current scale and community interest but not the change from the first event.
 - type: paragraph
-  text: Choice C is incorrect. Gives its origin and one operational detail but neither
-    its growth to a recurring 40-stall event nor its role as a gathering place.
+  text: Choice C is incorrect. It gives the original performers and an organizing detail but omits the current scale and attendees’ interest in local performers.
 distractors:
 - option: A
-  error: schedule-and-logistics
-  note: Describes the current schedule and a waste-reduction practice but omits the
-    event's growth and evidence of its social role.
+  error: schedule-and-organizing
+  note: It gives the date and organizers but omits growth and evidence of attendees’ community interest.
 - option: B
-  error: community-without-growth
-  note: Explains the social purpose and gives the current scale but does not show
-    how the market grew from its beginnings.
+  error: current-scale-without-origin
+  note: It gives current scale and survey evidence but not how the festival began or grew.
 - option: C
-  error: origin-and-practice
-  note: Gives its origin and one operational detail but neither its growth to a recurring
-    40-stall event nor its role as a gathering place.
+  error: origin-without-growth
+  note: It gives the first performers and organizer but omits current scale and the survey finding.

@@ -20,9 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the
-    author for this form; no published, practice or public-domain material was consulted,
-    quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: agreement
   concept: distributive-singular
@@ -31,13 +29,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A lab compared two methods for estimating soil moisture. The older method required
-    several measurements; the newer one needed only a single reading. For the pilot,
-    each volunteer ______ assigned one plot and asked to record the readings at dawn.
+  - A municipal archive tested two ways to index old council minutes. The earlier catalog used broad subject headings; the revised one added names and dates. For the pilot, each volunteer ______ assigned one box of records and asked to check the entries against the originals.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of
-    Standard English?
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: was
   B: were
@@ -46,32 +41,24 @@ options:
 key: A
 support:
   quotes:
-  - 'A lab compared two methods for estimating soil moisture. The older method required
-    several measurements; the newer one needed only a single reading. For the pilot,
-    each volunteer ______ assigned one plot and asked to record the readings at '
+  - For the pilot, each volunteer ______ assigned one box of records and asked to check the entries against the originals.
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The singular distributive subject each volunteer takes
-    the singular past-tense verb was.
+  text: Choice A is correct. The singular distributive subject each volunteer takes the singular past-tense verb was.
 - type: paragraph
-  text: Choice B is incorrect. The plural form does not agree with the singular subject
-    each volunteer.
+  text: Choice B is incorrect. The plural form does not agree with the singular subject each volunteer.
 - type: paragraph
-  text: Choice C is incorrect. This present-tense verb conflicts with the past-tense
-    context and is plural in agreement.
+  text: Choice C is incorrect. This present-tense verb conflicts with the past-tense context and is plural in agreement.
 - type: paragraph
-  text: Choice D is incorrect. This plural auxiliary does not agree with each volunteer
-    and shifts the verb construction away from the past-tense account.
+  text: Choice D is incorrect. This plural auxiliary does not agree with each volunteer and shifts the verb construction away from the past-tense account.
 distractors:
 - option: B
   error: plural-for-distributive-subject
   note: The plural form does not agree with the singular subject each volunteer.
 - option: C
   error: present-for-past
-  note: This present-tense verb conflicts with the past-tense context and is plural
-    in agreement.
+  note: This present-tense verb conflicts with the past-tense context and is plural in agreement.
 - option: D
   error: plural-auxiliary
-  note: This plural auxiliary does not agree with each volunteer and shifts the verb
-    construction away from the past-tense account.
+  note: This plural auxiliary does not agree with each volunteer and shifts the verb construction away from the past-tense account.

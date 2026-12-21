@@ -20,9 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the
-    author for this form; no published, practice or public-domain material was consulted,
-    quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
   concept: concession-with-benefit
@@ -31,50 +29,36 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A river restoration group wanted to choose a site for a trial planting. One candidate
-    had broad banks and easy road access, but its water level changed sharply after
-    storms. Another had narrower banks and required a longer walk from the road, yet
-    its water level stayed relatively steady. Because young plants are vulnerable
-    to sudden flooding, the group selected the second site. ______ volunteers could
-    carry equipment in smaller loads, and the stable water level reduced the risk
-    of losing the trial plants.
+  - A river restoration group wanted to choose a site for a trial planting. One candidate had broad banks and easy road access, but its water level changed sharply after storms. Another had narrower banks and required a longer walk from the road, yet its water level stayed relatively steady. Because young plants are vulnerable to sudden flooding, the group selected the second site. ______ volunteers could carry equipment in smaller loads. A temporary footbridge would let them move larger loads, but floodwater could damage young plants.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Even with that access drawback,
-  B: As a consequence of the site choice,
-  C: In comparison with the first site,
-  D: To give one example,
+  A: Despite that access drawback,
+  B: After making that choice,
+  C: Compared with the first site,
+  D: To illustrate the benefit,
 key: A
 support:
   quotes:
-  - A river restoration group wanted to choose a site for a trial planting. One candidate
-    had broad banks and easy road access, but its water level changed sharply after
-    storms. Another had narrower banks and required a longer walk from the roa
+  - Another had narrower banks and required a longer walk from the road, yet its water level stayed relatively steady. Because young plants are vulnerable to sudden flooding, the group selected the second site. ______ volunteers could carry equipment in smaller loads.
+  convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The next clause acknowledges a drawback already mentioned
-    before explaining why the stable site was still preferable.
+  text: Choice A is correct. The next clause acknowledges a drawback already mentioned before explaining why the stable site was still preferable.
 - type: paragraph
-  text: Choice B is incorrect. This introduces a consequence, but the clause describes
-    a drawback rather than a result of the selection.
+  text: Choice B is incorrect. It places the detail in time after the choice but does not express the contrast between inconvenient access and the group’s willingness to accept it.
 - type: paragraph
-  text: Choice C is incorrect. The sentence does not offer a parallel to the previous
-    reason; it adds a trade-off and a benefit.
+  text: Choice C is incorrect. The next sentence describes the selected site alone rather than comparing the two sites.
 - type: paragraph
-  text: Choice D is incorrect. The following statement does not specify one example
-    of the site's steady water level; it weighs access against stability.
+  text: Choice D is incorrect. The sentence acknowledges a drawback and then gives a workaround, rather than illustrating the stable water level.
 distractors:
 - option: B
-  error: false-cause
-  note: This introduces a consequence, but the clause describes a drawback rather
-    than a result of the selection.
+  error: sequence-for-concession
+  note: It gives timing but not the contrast between access and the reason for choosing the site.
 - option: C
-  error: false-comparison
-  note: The sentence does not offer a parallel to the previous reason; it adds a trade-off
-    and a benefit.
+  error: comparison-without-comparison
+  note: The following sentence does not directly compare the sites.
 - option: D
   error: example-for-concession
-  note: The following statement does not specify one example of the site's steady
-    water level; it weighs access against stability.
+  note: The statement acknowledges a drawback and offers a workaround rather than illustrating water stability.
