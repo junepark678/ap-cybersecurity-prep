@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q11
+slot:
+  number: 11
+  module: mcq-a
+  unit: 3
+  strand: u3-implicit
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: compute, given: implicit, concept: implicit-derivative-expression-trig}
+stem:
+  - type: paragraph
+    text: 'If \(\sin x-\sin y=0\), what is \(\frac{dy}{dx}\) at the point \((0,0)\)?'
+options:
+  A: '\(-1\)'
+  B: '\(0\)'
+  C: '\(1\)'
+  D: '\(2\)'
+key: C
+solution:
+  - type: paragraph
+    text: 'Differentiate implicitly: \(\cos x-\cos y\frac{dy}{dx}=0\). Thus \(\frac{dy}{dx}=\frac{\cos x}{\cos y}\). At \( (x,y)=(0,0)\), this gives \(\frac{dy}{dx}=1\), so choice C is correct.'
+methods:
+  - name: implicit-differentiation
+    summary: Differentiate each term with respect to x, treating y as a function of x, and substitute the point.
+  - name: tangent-slope-equation
+    summary: Collect the terms containing dy/dx and solve the resulting linear equation at the specified point.
+distractors:
+  - option: A
+    error: reverse-implicit-sign
+    note: 'Reverses the sign when isolating dy/dx, even though both cos(0) and cos(0) equal 1.'
+  - option: B
+    error: omit-trigonometric-derivative-factor
+    note: 'Treats the derivative as zero by overlooking the nonzero derivative contributions from both trigonometric terms.'
+  - option: D
+    error: add-implicit-derivative-terms
+    note: 'Adds the two unit contributions instead of equating them, producing 2.'
+skeleton: Differentiate a trigonometric implicit relation and evaluate the slope at a specified point.
+params: {x_value: 0, y_value: 0}
+bindings:
+  - {in: stem, at: '0', text: 'If \(\sin x-\sin y=0\), what is \(\frac{dy}{dx}\) at the point \((<<x_value>>,<<y_value>>)\)?'}
+task: 'If \(\sin x-\sin y=0\), what is \(\frac{dy}{dx}\) at the point \((0,0)\)?'
