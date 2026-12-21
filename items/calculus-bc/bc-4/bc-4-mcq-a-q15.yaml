@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q15
+slot:
+  number: 15
+  module: mcq-a
+  unit: 2
+  strand: u2-basic-rules
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: analyze, given: formula, concept: horizontal-tangent-polynomial}
+stem:
+- type: paragraph
+  text: At what positive value of \(x\) does the graph of \(f(x)=x^{3}-48x\) have a horizontal tangent?
+options:
+  A: \(-4\)
+  B: \(4\)
+  C: \(16\)
+  D: \(45\)
+key: B
+solution:
+- type: paragraph
+  text: A horizontal tangent occurs where \(f'(x)=0\). By the power rule, \(f'(x)=3x^2-48=3(x-4)(x+4)\), so the critical values are \(x=4\) and \(x=-4\). The positive value is \(x=4\).
+methods:
+- name: differentiate-and-factor
+  summary: Differentiate the polynomial to obtain \(f'(x)=3x^2-48\), factor it as \(3(x-4)(x+4)\), and select the positive zero \(x=4\).
+- name: set-derivative-equal-zero
+  summary: Apply the power rule term by term, solve the resulting quadratic and retain its positive solution.
+distractors:
+- option: A
+  error: use-negative-critical-value
+  note: Selects the negative derivative zero, although the question asks for the positive value.
+- option: C
+  error: forget-square-root
+  note: Solves 3x²=48 as x²=48/3=16, then reports x²=16 as x=16 without taking the square root.
+- option: D
+  error: wrong-transposition-and-no-square-root
+  note: From 3x²−48=0, incorrectly moves 3 by subtraction, writes x²=48−3=45 and reports x=45 without taking the square root.
+skeleton: Set the derivative of a polynomial equal to zero and select its positive root.
+params: {linear_coefficient: -48, degree: 3}
+bindings:
+- {in: stem, at: '0', text: 'At what positive value of \(x\) does the graph of \(f(x)=x^{<<degree>>}<<linear_coefficient>>x\) have a horizontal tangent?'}
+task: At what positive value of \(x\) does the graph of \(f(x)=x^{3}-48x\) have a horizontal tangent?

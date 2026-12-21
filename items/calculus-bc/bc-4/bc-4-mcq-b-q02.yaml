@@ -1,0 +1,72 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q02
+slot:
+  number: 31
+  module: mcq-b
+  unit: 5
+  strand: u5-concavity
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [plot, extremum]}
+  answer_form: exact-number
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: count, given: derivative-formula, concept: inflection-count-from-derivative-formula}
+stem:
+- type: paragraph
+  text: >-
+    On the interval \([-3,3]\), a function \(f\) has derivative
+    \(f'(x)=e^{-(x-0.25)^2}x^2(x^2-1)^3\).
+    At how many points of inflection of \(f\) on this interval is \(f'(x)<-0.08\)?
+options:
+  A: '\(1\)'
+  B: '\(3\)'
+  C: '\(5\)'
+  D: '\(7\)'
+key: A
+solution:
+- type: paragraph
+  text: >-
+    An inflection point of \(f\) occurs where \(f'\) changes from increasing to decreasing
+    or from decreasing to increasing. Plot \(f'\) and compare its local extrema with the
+    required height. The two minima below the horizontal axis have values about
+    \(-0.0631\) and \(-0.0996\). Only the second is below \(-0.08\), so exactly one
+    inflection point qualifies.
+methods:
+- name: graph-the-first-derivative
+  summary: Find the changes in monotonicity of the given first derivative and compare the corresponding heights with the cutoff.
+- name: second-derivative-sign-test
+  summary: Find sign-changing zeros of the second derivative numerically and check the first derivative at those zeros.
+distractors:
+- {option: B, error: count-first-derivative-zeros, note: Reports the three x-intercepts of the plotted first derivative as inflection points.}
+- {option: C, error: omit-the-height-condition, note: Counts all five turns of the first derivative across the full interval.}
+- {option: D, error: count-all-second-derivative-zeros, note: "Treats every second-derivative zero as sufficient and counts all seven candidates, including the two stationary crossings of the first derivative."}
+skeleton: Count turns of a plotted first derivative whose heights satisfy the given cutoff.
+params: {lower: -3, upper: 3, center: '0.25', square: 2, offset: 1, cube: 3, cutoff: '-0.08'}
+bindings:
+- in: stem
+  at: '0'
+  text: >-
+    On the interval \([<<lower>>,<<upper>>]\), a function \(f\) has derivative
+    \(f'(x)=e^{-(x-<<center>>)^<<square>>}x^<<square>>(x^<<square>>-<<offset>>)^<<cube>>\).
+- in: stem
+  at: '0'
+  text: 'At how many points of inflection of \(f\) on this interval is \(f''(x)<<<cutoff>>\)?'
+- {in: path, text: 'exp(-(x-<<center>>)^<<square>>)*x^<<square>>*(x^<<square>>-<<offset>>)^<<cube>>'}
+task: At how many points of inflection of \(f\) on this interval is \(f'(x)<-0.08\)?
+calculator_path:
+- op: plot
+  expr: exp(-(x-0.25)^2)*x^2*(x^2-1)^3
+  reads: On the stated interval, zoom in near the x-axis. The two troughs below it lie on opposite sides of the y-axis.
+- op: extremum
+  expr: exp(-(x-0.25)^2)*x^2*(x^2-1)^3
+  interval: ['0', '1']
+  reads: The right trough reaches approximately −0.099613. The left trough reaches approximately −0.063081 using the same minimum operation on the reflected interval.
