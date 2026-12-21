@@ -24,51 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: indexing-produces-search-result
-  evidence_kind: tradeoff-and-policy-response
-  direction: explain-policy
+  concept: street-name-tags-enable-retrieval
+  evidence_kind: cataloging-change-and-search-consequence
+  direction: explain-search-result
 passage:
   kind: text
   paragraphs:
-  - A small museum began scanning its paper accession cards so staff could search records without
-    handling fragile originals. The scans also revealed that several cards for one collection had
-    been filed under different spellings of a donor’s surname. Staff added a shared index linking
-    those variants to the same collection record. ______, a search using any one spelling now brings
-    up the full set of cards.
+  - A neighborhood history center cataloged several boxes of handwritten meeting minutes from a
+    former textile district. Some minutes used an older street name, while later pages used the
+    current name for the same block. Catalogers added both names as searchable tags on each relevant
+    record. ______, a visitor searching either name can find the minutes filed under both versions.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For example
-  B: Meanwhile
-  C: As a result
-  D: Even so
+  A: In the meantime
+  B: For instance
+  C: Consequently
+  D: Nevertheless
 key: C
 support:
   quotes:
-  - Staff added a shared index linking those variants to the same collection record.
-  - a search using any one spelling now brings up the full set of cards.
+  - Catalogers added both names as searchable tags on each relevant record.
+  - a visitor searching either name can find the minutes filed under both versions.
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. This marks the stated consequence: linking spelling variants lets
-    searches retrieve all related cards.'
+  text: Choice C is correct. The searchable tags produce the stated retrieval outcome, so this consequence
+    marker fits.
 - type: paragraph
-  text: Choice A is incorrect. This introduces an example of the indexing process, but the last
-    sentence gives its outcome.
+  text: Choice A is incorrect. This signals events happening at the same time, but the final sentence
+    reports what the tags make possible.
 - type: paragraph
-  text: Choice B is incorrect. This signals simultaneous events, while the index is presented as
-    producing the improved search.
+  text: Choice B is incorrect. This introduces an instance of tagging, whereas the final sentence
+    states the outcome of the change.
 - type: paragraph
-  text: Choice D is incorrect. This signals a concession, although the final sentence describes
-    an effect of the index.
+  text: Choice D is incorrect. This signals a contrast, but the final sentence follows from the
+    cataloging change.
 distractors:
 - option: A
-  error: wrong-example
-  note: This introduces an example of the indexing process, but the last sentence gives its outcome.
+  error: simultaneity-mismatch
+  note: This signals events happening at the same time, but the final sentence reports what the
+    tags make possible.
 - option: B
-  error: concession-mismatch
-  note: This signals simultaneous events, while the index is presented as producing the improved
-    search.
+  error: example-mismatch
+  note: This introduces an instance of tagging, whereas the final sentence states the outcome of
+    the change.
 - option: D
-  error: false-simultaneity
-  note: This signals a concession, although the final sentence describes an effect of the index.
+  error: concession-mismatch
+  note: This signals a contrast, but the final sentence follows from the cataloging change.

@@ -24,50 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: reason-clause
+  concept: resin-explains-moisture-retention
   evidence_kind: independent-and-dependent-clauses
   direction: join-reason
 passage:
   kind: text
   paragraphs:
-  - In a restoration lab, technicians compared varnished and unvarnished wood samples. The varnished
-    samples lost less moisture during the trial ______ the coating had slowed evaporation.
+  - In a materials lab, technicians weighed cedar strips before and after a humid week. Strips sealed
+    with a thin resin coating retained more water than untreated strips ______ the coating slowed
+    moisture loss through the wood surface.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: because of
+  A: because,
   B: because
-  C: despite
-  D: owing to
+  C: because;
+  D: because, so
 key: B
 support:
   quotes:
-  - The varnished samples lost less moisture during the trial ______ the coating had slowed evaporation.
+  - Strips sealed with a thin resin coating retained more water than untreated strips ______ the
+    coating slowed moisture loss through the wood surface.
   convention: subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice B is correct. Because introduces the finite clause “the coating had slowed evaporation”
-    as the reason the varnished samples lost less moisture.
+  text: Choice B is correct. Because introduces the finite clause giving the cause of the resin-sealed
+    samples’ lower moisture loss.
 - type: paragraph
-  text: Choice A is incorrect. Because of is a preposition and must be followed by a noun phrase;
-    it is followed here by the finite clause “the coating had slowed evaporation.”
+  text: Choice A is incorrect. The comma after because incorrectly separates the subordinating conjunction
+    from the finite clause it introduces.
 - type: paragraph
-  text: Choice C is incorrect. Despite must be followed by a noun phrase or an -ing form, not the
-    finite clause “the coating had slowed evaporation.”
+  text: Choice C is incorrect. A semicolon cannot separate because from the dependent clause it
+    introduces.
 - type: paragraph
-  text: Choice D is incorrect. Owing to must be followed by a noun phrase, not the finite clause
-    “the coating had slowed evaporation.”
+  text: Choice D is incorrect. Because and so redundantly mark the same reason and result.
 distractors:
 - option: A
-  error: because-of-before-clause
-  note: Because of is a preposition and must be followed by a noun phrase; it is followed here by
-    the finite clause “the coating had slowed evaporation.”
+  error: comma-splice
+  note: The comma after because incorrectly separates the subordinating conjunction from the finite
+    clause it introduces.
 - option: C
-  error: despite-before-clause
-  note: Despite must be followed by a noun phrase or an -ing form, not the finite clause “the coating
-    had slowed evaporation.”
+  error: semicolon-before-subordinator
+  note: A semicolon cannot separate because from the dependent clause it introduces.
 - option: D
-  error: owing-to-before-clause
-  note: Owing to must be followed by a noun phrase, not the finite clause “the coating had slowed
-    evaporation.”
+  error: double-causal-link
+  note: Because and so redundantly mark the same reason and result.

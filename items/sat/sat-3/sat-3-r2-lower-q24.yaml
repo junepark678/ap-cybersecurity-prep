@@ -24,54 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: decision-despite-budget-obstacle
-  evidence_kind: space-cost-and-transport-risk
-  direction: concede-cost
+  concept: depot-funding-despite-access-constraints
+  evidence_kind: constraints-followed-by-decision
+  direction: mark-concession
 passage:
   kind: text
   paragraphs:
-  - A city council reviewed a proposal to convert an unused rail depot into a public workshop. The
-    building’s narrow loading doors would make it difficult to move large equipment inside, and
-    widening them would exceed the current renovation budget. The plan would still provide affordable
-    work space for neighborhood craftspeople, a use that no nearby facility currently offers. ______,
-    council members voted to fund the workshop and postpone equipment upgrades.
+  - A city council considered converting an unused rail depot into a public workshop. The loading
+    doors are too narrow for large equipment, and widening them would exceed the current renovation
+    budget. The proposal includes no interim plan for moving such equipment into the building. ______,
+    council members voted to fund the workshop and defer equipment upgrades until a later budget
+    cycle.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For example
+  A: Specifically
   B: Even so
   C: As a result
   D: At the same time
 key: B
 support:
   quotes:
-  - widening them would exceed the current renovation budget.
-  - The plan would still provide affordable work space for neighborhood craftspeople
-  - council members voted to fund the workshop
+  - The loading doors are too narrow for large equipment, and widening them would exceed the current
+    renovation budget.
+  - council members voted to fund the workshop and defer equipment upgrades until a later budget
+    cycle.
 rationale:
 - type: paragraph
-  text: Choice B is correct. This marks the decision to proceed despite the access and budget obstacles
-    stated earlier.
+  text: Choice B is correct. This marks the decision as proceeding despite the immediately preceding
+    access and budget obstacles.
 - type: paragraph
-  text: Choice A is incorrect. This would present an example of the door problem, but the final
-    sentence gives the council’s decision.
+  text: Choice A is incorrect. This introduces a specific detail of a prior point, but the final
+    sentence reports a decision despite the constraints.
 - type: paragraph
-  text: Choice C is incorrect. This presents the vote as caused by the obstacles, though the stated
-    reason for proceeding is the workshop’s otherwise unavailable community use.
+  text: Choice C is incorrect. The obstacles do not cause the council to fund the project; the sentence
+    explicitly presents the vote as proceeding despite them.
 - type: paragraph
-  text: Choice D is incorrect. This signals concurrent events, while the vote responds to the trade-off
-    described in the passage.
+  text: Choice D is incorrect. This signals simultaneous events, but the final sentence reports
+    a decision in response to the prior constraints.
 distractors:
 - option: A
   error: unsupported-result
-  note: This would present an example of the door problem, but the final sentence gives the council’s
-    decision.
+  note: This introduces a specific detail of a prior point, but the final sentence reports a decision
+    despite the constraints.
 - option: C
   error: wrong-example
-  note: This presents the vote as caused by the obstacles, though the stated reason for proceeding
-    is the workshop’s otherwise unavailable community use.
+  note: The obstacles do not cause the council to fund the project; the sentence explicitly presents
+    the vote as proceeding despite them.
 - option: D
   error: false-simultaneity
-  note: This signals concurrent events, while the vote responds to the trade-off described in the
-    passage.
+  note: This signals simultaneous events, but the final sentence reports a decision in response
+    to the prior constraints.
