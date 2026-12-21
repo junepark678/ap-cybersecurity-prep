@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q19
+slot:
+  number: 19
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-connection
+  concept: coordinate-independent-clauses
+  evidence_kind: independent-clauses
+  direction: join-clauses
+passage:
+  kind: text
+  paragraphs:
+  - A regional archive cataloged decades of weather logs from a farming district. Researchers consult
+    the logs ______ they compare each year’s first-frost date with the planting season.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: because of
+  B: although
+  C: despite
+  D: and
+key: D
+support:
+  quotes:
+  - Researchers consult the logs ______ they compare each year’s first-frost date with the planting
+    season.
+  convention: independent-clause-connection
+rationale:
+- type: paragraph
+  text: Choice D is correct. And coordinates the independent clauses “Researchers consult the logs”
+    and “they compare each year’s first-frost date with the planting season.”
+- type: paragraph
+  text: Choice A is incorrect. Because makes “they compare each year’s first-frost date with the
+    planting season” dependent, so it cannot follow the complete main clause in this construction.
+- type: paragraph
+  text: Choice B is incorrect. Although makes the second clause subordinate, so it cannot follow
+    the complete main clause in this construction.
+- type: paragraph
+  text: Choice C is incorrect. Despite must be followed by a noun phrase or an -ing form, not the
+    finite clause “they compare each year’s first-frost date with the planting season.”
+distractors:
+- option: A
+  error: because-of-before-clause
+  note: Because makes “they compare each year’s first-frost date with the planting season” dependent,
+    so it cannot follow the complete main clause in this construction.
+- option: B
+  error: although-dependent-clause
+  note: Although makes the second clause subordinate, so it cannot follow the complete main clause
+    in this construction.
+- option: C
+  error: preposition-before-clause
+  note: Despite must be followed by a noun phrase or an -ing form, not the finite clause “they compare
+    each year’s first-frost date with the planting season.”

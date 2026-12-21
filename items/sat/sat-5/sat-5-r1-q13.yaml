@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q13
+slot:
+  number: 13
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-data-to-support-claim
+  concept: participation-and-change
+  evidence_kind: bar-graph
+  direction: matched-extremes
+passage:
+  kind: text
+  paragraphs:
+  - A regional council tested whether a small grant for home insulation reduced winter heating demand.
+    It compared average monthly electricity use in three districts before and after the grant program
+    began. The districts differed in building age, so the council treated the graph as an initial comparison
+    rather than proof that the grants alone caused any change. It plans to examine household participation
+    and weather records before deciding whether to expand the program.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses the graph to support the claim that the districts with more
+    grant participation saw larger declines in electricity use?
+options:
+  A: Cedar, with the most participating households, had the largest decline; Elm had the fewest participants
+    and smallest decline.
+  B: District Birch had more participating homes than District Elm, and both districts used less electricity
+    after the program began.
+  C: District Cedar’s electricity use declined after the program began, although its participation total
+    was not the largest.
+  D: District Elm had the fewest participating homes, but its electricity use fell more than Cedar’s.
+key: A
+support:
+  quotes:
+  - three districts before and after
+  - plans to examine household participation
+rationale:
+- type: paragraph
+  text: Choice A is correct. Cedar combines the highest participation with the largest drop, while Elm
+    combines the lowest participation with the smallest drop, matching the proposed pattern.
+- type: paragraph
+  text: Choice B is incorrect. This establishes two declines but does not show that larger participation
+    corresponds to larger declines.
+- type: paragraph
+  text: Choice C is incorrect. The graph gives Cedar the largest participation total, so this choice misstates
+    the comparison.
+- type: paragraph
+  text: Choice D is incorrect. Elm’s decline is smaller than Cedar’s in the graph.
+distractors:
+- option: B
+  error: paired-extremes
+  note: This establishes two declines but does not show that larger participation corresponds to larger
+    declines.
+- option: C
+  error: incomplete-comparison
+  note: The graph gives Cedar the largest participation total, so this choice misstates the comparison.
+- option: D
+  error: misranked-participation
+  note: Elm’s decline is smaller than Cedar’s in the graph.
+figure:
+  spec: figures/sat-5-r1-q13.fig.yaml
+  svg: figures/sat-5-r1-q13.svg
+  alt: 'Bar graph: Participation and heating-demand decline. The horizontal axis shows District, with
+    the categories Cedar, Birch and Elm; the vertical axis shows Households and demand (%) from 0 to 80.
+    It shows Participating households and Demand decline.'
+  long_description: 'Participating households by district: Cedar: 68; Birch: 44; Elm: 20. Demand decline
+    by district: Cedar: 18; Birch: 11; Elm: 4.'

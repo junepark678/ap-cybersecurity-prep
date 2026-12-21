@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organization-of-text
+  concept: catalog-method-and-condition
+  evidence_kind: conflicting-measurements
+  direction: qualification
+passage:
+  kind: text
+  paragraphs:
+  - 'A marine archive sorts reports from several buoy stations by the method used to estimate wave
+    height. Its first section groups readings from pressure sensors; a second gathers readings inferred
+    from camera images. Within the camera section, the catalog flags records made during heavy spray,
+    when the shoreline could be hard to distinguish. The two sections preserve separate estimates
+    of the same storm, while the flags identify conditions that may affect one method. '
+stem:
+- type: paragraph
+  text: Which choice best describes the organization of the text?
+options:
+  A: presents a disagreement between two stations, then resolves it by accepting the station with
+    the longer record
+  B: introduces a new camera system, then traces how it replaces pressure sensors over time
+  C: compares wave heights from successive storms, then identifies a change in storm intensity
+  D: groups pressure-sensor readings and camera estimates, then notes a condition that may affect
+    some camera readings
+key: D
+support:
+  quotes:
+  - sorts reports from several buoy stations by the method used to estimate wave height
+  - groups readings from pressure sensors; a second gathers readings inferred from camera images
+  - flags records made during heavy spray, when the shoreline could be hard to distinguish
+rationale:
+- type: paragraph
+  text: Choice D is correct. The passage first separates estimates by measurement method and then
+    describes a condition flagged within the camera group.
+- type: paragraph
+  text: Choice A is incorrect. The catalog keeps both methods’ estimates and does not select one
+    as correct.
+- type: paragraph
+  text: Choice B is incorrect. No new system or replacement is described; both methods remain represented.
+- type: paragraph
+  text: Choice C is incorrect. The estimates concern the same storm and differ by measurement method,
+    not successive storms.
+distractors:
+- option: A
+  error: unsupported-resolution
+  note: The catalog keeps both methods’ estimates and does not select one as correct.
+- option: B
+  error: invented-replacement
+  note: No new system or replacement is described; both methods remain represented.
+- option: C
+  error: confuses-method-with-time
+  note: The estimates concern the same storm and differ by measurement method, not successive storms.

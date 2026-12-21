@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: introductory-clause-punctuation
+  concept: introductory-dependent-clause-boundary
+  evidence_kind: punctuation
+  direction: comma-after-introductory-clause
+passage:
+  kind: text
+  paragraphs:
+  - An ecology lab installed temperature sensors beside a shallow stream to compare shaded and open
+    banks. The team first tested the probes in a bucket whose temperature was measured with a calibrated
+    thermometer. Several readings differed slightly, so the lab repeated the setup before collecting
+    field data. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Before the trial began the assistants checked each sensor.
+  B: Before the trial began, the assistants checks each sensor.
+  C: Before the trial began; the assistants checked each sensor.
+  D: Before the trial began, the assistants checked each sensor.
+key: D
+support:
+  convention: introductory-clause-comma
+  quotes:
+  - The team first tested the probes in a bucket whose temperature was measured with a calibrated
+    thermometer
+rationale:
+- type: paragraph
+  text: Choice D is correct. The introductory dependent clause is followed by a comma, and assistants
+    agrees with checked.
+- type: paragraph
+  text: Choice A is incorrect. The introductory dependent clause needs a comma to mark its boundary
+    before the main clause.
+- type: paragraph
+  text: Choice B is incorrect. Checks is singular, but its subject assistants is plural.
+- type: paragraph
+  text: Choice C is incorrect. The first clause is dependent and cannot stand before a semicolon
+    as an independent clause.
+distractors:
+- option: A
+  error: missing-introductory-comma
+  note: The introductory dependent clause needs a comma to mark its boundary before the main clause.
+- option: B
+  error: subject-verb-agreement
+  note: Checks is singular, but its subject assistants is plural.
+- option: C
+  error: semicolon-after-dependent-clause
+  note: The first clause is dependent and cannot stand before a semicolon as an independent clause.

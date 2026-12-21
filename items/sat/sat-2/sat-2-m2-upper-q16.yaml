@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q16
+slot:
+  number: 16
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: simplify-distributed-expression
+  concept: equivalent-expressions
+  evidence_kind: symbolic
+  direction: identify-expression
+stem:
+- type: paragraph
+  text: For every value of \(x\), the expression \(4(3x-2)-3(x+5)+7\) is equivalent to which expression?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Distributing gives \(12x-8-3x-15+7\), which combines to \(9x-16\). For an
+    independent check, at \(x=0\) the original is \(-16\), fixing the constant; its coefficient of \(x\)
+    is \(12-3=9\).
+- type: paragraph
+  text: Choice A is incorrect. Combines the variable terms correctly but omits the −8 from distributing
+    the first multiplier.
+- type: paragraph
+  text: Choice C is incorrect. Combines the constants correctly but leaves the first distributed x-term
+    as the full x-coefficient.
+- type: paragraph
+  text: Choice D is incorrect. Combines the x-terms correctly but changes the sign of the combined constant.
+distractors:
+- option: A
+  error: drops-one-constant
+  note: Combines the variable terms correctly but omits the −8 from distributing the first multiplier.
+- option: C
+  error: does-not-combine-variable-terms
+  note: Combines the constants correctly but leaves the first distributed x-term as the full x-coefficient.
+- option: D
+  error: constant-sign-error
+  note: Combines the x-terms correctly but changes the sign of the combined constant.
+skeleton: Distribute two multipliers, combine like terms, and identify the resulting linear expression.
+params:
+  a: 4
+  b: 3
+  c: 2
+  d: 3
+  e: 5
+  f: 7
+task: is equivalent to which expression?
+bindings:
+- in: stem
+  text: For every value of \(x\), the expression \(<<a>>(<<b>>x-<<c>>)-<<d>>(x+<<e>>)+<<f>>\) is equivalent
+    to which expression?
+options:
+  A: 9x − 8
+  B: 9x − 16
+  C: 12x − 16
+  D: 9x + 16
+key: B
