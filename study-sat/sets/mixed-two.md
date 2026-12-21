@@ -1,16 +1,15 @@
 # Timed mixed set 2
 
-Set a timer for **2 minutes 30 seconds** for Reading and Writing, then a
-fresh **3 minutes 15 seconds** for Math. Use scratch paper; mark answers to
-revisit before each timer ends. A calculator is allowed for Math. Print this
-sheet on its own and keep your work on paper.
+Allow **2 minutes 30 seconds** for Reading and Writing, then start a fresh
+timer for **3 minutes 15 seconds** of Math. Use a calculator only for Math.
+Write on paper and revisit marked questions before each timer ends.
 
 ## Reading and Writing
 
 ### R3. Field notes
 
 The archive's audio guide includes recordings made by local volunteers. Each
-track, along with a short note about its recording location, **are** available
+track, along with a short note about its recording location, ______ available
 at the listening station.
 
 Which choice best completes the sentence using Standard English conventions?
@@ -46,20 +45,18 @@ R3 ________ R4 ________
 
 ### M3. Roots of a model
 
-A model for the height, in meters, of a small water jet is
-\(h(t)=-2(t-1)(t-5)\), where \(t\) is the number of seconds after the jet
-starts. At what positive time does the model predict that the jet returns to
-ground level?
+A fountain display starts at \(t=0\) seconds. A jet switches on one second later. The height in meters of a droplet during its flight is modeled by
+\(h(t)=-2(t-1)(t-5)\), where \(t\) measures time from the start of the display. At what time does the droplet land back at ground level?
 
 - A. 1 second
-- B. 2 seconds
+- B. 3 seconds
 - C. 5 seconds
-- D. 10 seconds
+- D. 6 seconds
 
 ### M4. Recycled paper
 
-A print shop used 240 kilograms of paper in one month. In the next month,
-it used 15% less paper. How many kilograms did it use in the next month?
+A print shop used 275 kilograms of paper in one month. In the next month,
+it used 28% less paper. How many kilograms did it use in the next month?
 
 Enter one number without units. Use up to five characters, or six with a
 leading minus sign. Count the decimal point and fraction slash. If a decimal

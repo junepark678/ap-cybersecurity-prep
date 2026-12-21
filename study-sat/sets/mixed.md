@@ -1,10 +1,8 @@
-# Timed mixed set
+# Timed mixed set 1
 
-Set a timer for **2 minutes 30 seconds** for Reading and Writing. Use scratch
-paper and mark any answer you want to revisit before the timer ends. Then do
-Math as untimed SAT practice. A calculator is allowed for Math. Record every
-answer on this sheet or on paper; do not enter practice responses in an app
-field. Print this sheet on its own.
+Allow **2 minutes 30 seconds** for Reading and Writing, then start a fresh
+timer for **3 minutes 15 seconds** of Math. Use a calculator only for Math.
+Write on paper and revisit marked questions before each timer ends.
 
 ## Reading and Writing
 

@@ -1,6 +1,6 @@
 # Standard English Conventions
 
-[Study plan](../plan.md)
+[Study plan](../plan.md) · [Timed set 2](../sets/mixed-two.md)
 
 Scope is RW-S-01 and RW-S-02 in the SAT profile at `profiles/sat/1.json`. All passages and examples are original and invented.
 

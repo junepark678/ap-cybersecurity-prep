@@ -30,9 +30,8 @@ Review [RW-E-01 Rhetorical Synthesis](../guides/rw-e.md#rw-e-01-rhetorical-synth
 
 ## M3. Roots of a model
 
-**C. 5 seconds.** The jet is at ground level when \(h(t)=0\). From
-\(-2(t-1)(t-5)=0\), the zeros are \(t=1\) and \(t=5\). The model starts at
-the first zero and returns to ground at the other positive zero, \(t=5\).
+**C. 5 seconds.** The droplet is at ground level when \(h(t)=0\). From
+\(-2(t-1)(t-5)=0\), the zeros are \(t=1\) and \(t=5\). The droplet leaves the ground at \(t=1\) and lands at the other zero, \(t=5\).
 
 - **A** is the starting time at ground level, not the later return.
 - **B** is the midpoint of the two zeros; the height there is not zero.
@@ -42,13 +41,12 @@ Review [M-AM-01 Nonlinear functions](../guides/m-am.md#m-am-01-nonlinear-functio
 
 ## M4. Recycled paper
 
-**204 kg.** A 15% decrease leaves 85% of the original amount:
-\(240(0.85)=204\). The result is already an integer, so the numeric entry is
-`204`.
+**198 kg.** A 28% decrease leaves 72% of the original amount.
+Multiply \(275(0.72)=198\). Enter only the number. The entries
+`198` and `198.0` represent the same quantity and fit the width limit.
 
-A frequent error is to calculate only the decrease, \(240(0.15)=36\), and
-enter 36 rather than subtracting it from the original amount. Another is to
-add 15% and get 276, which describes an increase. Enter no units. The
-accepted exact entry is `204`.
+As a check, the shop saved \(275(0.28)=77\) kilograms. Subtracting
+that amount gives \(275-77=198\). Entering 77 would report only the
+savings. Adding 77 would describe an increase.
 
 Review [M-PDA-02 Percentages](../guides/m-pda.md#m-pda-02-percentages).

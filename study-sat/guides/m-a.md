@@ -1,6 +1,6 @@
 # Algebra study guide
 
-[Study plan](../plan.md)
+[Study plan](../plan.md) · [Timed set 1](../sets/mixed.md) · [Graphing lab](../sets/graphing.md)
 
 The examples and practice below are original, invented situations. This guide
 covers the five M-A skills in profile order.

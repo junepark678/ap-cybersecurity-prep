@@ -1,6 +1,6 @@
 # Problem-Solving and Data Analysis
 
-[Study plan](../plan.md) · [Practice](../practice/m-pda.md)
+[Study plan](../plan.md) · [Timed set 2](../sets/mixed-two.md) · [Regression lab](../sets/regression.md) · [Practice](../practice/m-pda.md)
 
 **Scope:** the seven M-PDA skills in `profiles/sat/1.json`. All situations and data in these lessons are original invented examples.
 

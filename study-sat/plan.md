@@ -83,6 +83,16 @@ places by rounding or truncating. For example, `7.186` and `7.187` both
 represent 7.1868 at the permitted length. Read back the entry and check the
 sign. If the question asks for a percentage, enter the number of percent.
 
+## Mix skills and practice with tools
+
+Try [timed set 1](sets/mixed.md) and [timed set 2](sets/mixed-two.md)
+on different days. Together they cover all eight domains. Use the skill
+codes in the keys to choose a guide for each question you missed.
+
+Open an untimed Math module for the [graphing](sets/graphing.md),
+[regression](sets/regression.md) and [reference and numeric entry](sets/reference.md)
+labs. Keep your responses on paper so they do not affect the practice attempt.
+
 ## Read or print offline
 
 Keep this folder and its subfolders together. A Markdown reader with math

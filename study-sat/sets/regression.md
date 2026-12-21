@@ -15,9 +15,11 @@ invented measurements.
 | 3 | 4 | 4.25 |
 | 4 | 5 | 5.50 |
 
+## Fit and check a line
+
 1. **Fit.** Open **Calculator**. Choose **Graphing** in the calculator's
    title bar, then expand **Fit paired data**. Copy each pair into the **x**
-   and **y** columns. Choose **Add data row** for row 4. Set **Model** to
+   and **y** columns. Choose **Add data row** for each new pair after the first. Set **Model** to
    **Linear**.
 2. **Interpret the model.** Record the displayed **m** and **b**. In one
    sentence, explain what **m** means for a 1-gram increase in mass.

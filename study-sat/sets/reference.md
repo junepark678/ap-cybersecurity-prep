@@ -1,10 +1,7 @@
 # Reference sheet and numeric entry
 
-**Practice time: about 8 minutes.** Use scratch paper and show enough work to
-explain your choices. For N1 and N2, use the app's Math **Reference** panel if
-available; otherwise use the descriptions and formulas you remember. For N3,
-practice on paper only: do not type in an answer field. Check the worked key
-after you finish all three tasks.
+Allow about 8 minutes. In an untimed Math module, open **Reference** for
+N1 and N2. Write all three responses on paper and show your work.
 
 ## N1. Identify the right labels
 
@@ -12,7 +9,7 @@ A right-triangular sign has legs of 12 cm and 5 cm. Find its area and the
 length of the slanted side across from the right angle. On the Reference
 Sheet, identify which triangle-area labels match the 12 cm base and 5 cm
 perpendicular height, and which Pythagorean label names the unknown side.
-Explain why the 13 cm result must be the hypotenuse.
+Explain how to identify the hypotenuse before calculating its length.
 
 ## N2. Choose and apply the volume formula
 
@@ -41,11 +38,9 @@ Record your work here:
 
 N1 ______________________________________________________________________
 
-__________________________________________________________________________
 
 N2 ______________________________________________________________________
 
-__________________________________________________________________________
 
 N3a ____________________________     N3b truncated ______________________
 

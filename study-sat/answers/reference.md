@@ -5,9 +5,9 @@
 ## N1. Identify the right labels
 
 **Area: 30 cm²; hypotenuse: 13 cm.** The Reference Sheet's triangle
-entry is \(A=\frac12 bh\). Here its labelled base \(b\) is 12 cm and its
+entry is \(A=\frac{1}{2} bh\). Here its labelled base \(b\) is 12 cm and its
 perpendicular height \(h\) is 5 cm, so
-\(A=\frac12(12)(5)=30\text{ cm}^2\). The side across from the right angle
+\(A=\frac{1}{2}(12)(5)=30\) cm². The side across from the right angle
 is labelled \(c\) in the Pythagorean theorem \(a^2+b^2=c^2\). Since the
 height is perpendicular to the base, those two lengths are the legs:
 \(12^2+5^2=169\), so the side across from the right angle, labelled \(c\),
@@ -20,12 +20,12 @@ and [M-GT-03 Right triangles and trigonometry](../guides/m-gt.md#m-gt-03-right-t
 
 ## N2. Choose and apply the volume formula
 
-**Cylinder: \(72\pi\text{ cm}^3\); cone: \(24\pi\text{ cm}^3\); difference:
-\(48\pi\text{ cm}^3\).** The sheet lists \(V=\pi r^2h\) for a cylinder
-and \(V=\frac13\pi r^2h\) for a cone. With \(r=3\) and \(h=8\),
+**Cylinder: \(72\pi\) cm³; cone: \(24\pi\) cm³; difference:
+\(48\pi\) cm³.** The sheet lists \(V=\pi r^2h\) for a cylinder
+and \(V=\frac{1}{3}\pi r^2h\) for a cone. With \(r=3\) and \(h=8\),
 \(\pi(3^2)(8)=72\pi\), while
-\(\frac13\pi(3^2)(8)=24\pi\). Subtracting gives
-\(72\pi-24\pi=48\pi\text{ cm}^3\). For matching radius and height,
+\(\frac{1}{3}\pi(3^2)(8)=24\pi\). Subtracting gives
+\(72\pi-24\pi=48\pi\) cm³. For matching radius and height,
 the cone has one third the cylinder's volume; the cylinder is three times
 the cone, so the difference is twice the cone's volume.
 

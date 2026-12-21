@@ -1,6 +1,6 @@
 # Expression of Ideas
 
-[Study plan](../plan.md)
+[Study plan](../plan.md) · [Timed set 2](../sets/mixed-two.md)
 
 Scope is RW-E-01 and RW-E-02 in the SAT profile at `profiles/sat/1.json`. All passages, facts, and examples here are original and invented.
 
