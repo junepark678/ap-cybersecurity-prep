@@ -30,8 +30,8 @@ fingerprint:
   direction: evaluate-claim
 stem:
 - type: paragraph
-  text: A school randomly assigns 80 volunteers to either a new study routine or the usual routine. After
-    6 weeks, the first group has a higher average quiz score. Which conclusion is best supported?
+  text: A recreation center randomly assigns 48 adult volunteers to either a coached balance class or a self-guided
+    class. After 5 weeks, the coached group has a higher average balance-test score. Which conclusion is best supported?
 rationale:
 - type: paragraph
   text: Choice B is correct. Random assignment to the two routines makes this a controlled experiment.
@@ -59,16 +59,16 @@ distractors:
   note: 'Confuses volunteer sampling with assignment: the students were randomly assigned to routines.'
 skeleton: Evaluate whether random assignment supports a causal conclusion from a comparison of group outcomes.
 params:
-  students: 80
-  weeks: 6
+  students: 48
+  weeks: 5
 task: Which conclusion is best supported?
 bindings:
 - in: stem
-  text: A school randomly assigns <<students>> volunteers to either a new study routine or the usual routine.
-    After <<weeks>> weeks, the first group has a higher average quiz score. Which conclusion is best supported?
+  text: A school randomly assigns <<students>> adult volunteers to either a coached balance class or a self-guided class.
+    After <<weeks>> weeks, the coached group has a higher average balance-test score. Which conclusion is best supported?
 options:
-  A: The new routine caused higher scores for all students at the school.
-  B: The results support a causal effect of the new routine for the volunteers studied.
-  C: The higher average proves that every student using the new routine scored higher.
+  A: The coached class caused higher scores for all students at the school.
+  B: The results support a causal effect of the coached class for the volunteers studied.
+  C: The higher average proves that every student using the coached class scored higher.
   D: The comparison cannot provide evidence about cause because the students chose to volunteer.
 key: B

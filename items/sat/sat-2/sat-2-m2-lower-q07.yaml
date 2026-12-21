@@ -33,27 +33,23 @@ stem:
   text: Evaluate \((x+5)^2-(x-5)^2\) when \(x=2\).
 rationale:
 - type: paragraph
-  text: Expanding gives 20x; at x = 2 this is 40. Alternatively, use U² − V² = (U − V)(U + V) with U =
-    x + 5 and V = x − 5, yielding 10·2x = 20x = 40.
+  text: Expanding gives \(x^2+10x+25-(x^2-10x+25)=20x\), so \(a=20\). Alternatively, use \(U^2-V^2=(U-V)(U+V)\) with \(U=x+5\), \(V=x-5\); the factors are 10 and 2x, again giving 20x.
 distractors:
 - value: '10'
   error: drops-coefficient
-  note: Evaluates the difference (x + 5) − (x − 5) but omits the second factor from the difference-of-squares
-    identity, reporting 10.
+  note: Uses only U−V=10 as the coefficient and omits the factor U+V=2x.
 - value: '20'
   error: half-linear-term
-  note: Keeps only one of the two equal linear contributions after expansion, then evaluates 10x at x
-    = 2.
+  note: Expands only one square’s linear term and reports its coefficient 5, omitting the matching contribution from the other square.
 - value: '100'
   error: squares-constants-only
-  note: Squares only the difference of the constants, (5 − (−5))² = 100, and omits the variable terms.
-skeleton: Simplify a difference of squared binomials by expansion or the difference-of-squares identity.
+  note: Incorrectly squares the coefficient 10 from the first binomial’s linear term, reporting 100.
+skeleton: Find a coefficient in a polynomial identity by expansion or the difference-of-squares identity.
 params:
   a: 5
-  xval: 2
-task: Evaluate
+task: What is the value of a?
 bindings:
 - in: stem
   text: Evaluate \((x+<<a>>)^2-(x-<<a>>)^2\) when \(x=<<xval>>\).
 key:
-- '40'
+- '20'

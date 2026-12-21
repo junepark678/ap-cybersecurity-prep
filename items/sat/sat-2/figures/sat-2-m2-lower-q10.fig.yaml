@@ -5,10 +5,10 @@ title: Quadratic function and its zeros
 window:
   x:
   - 6
-  - 17
+  - 19
   y:
   - -16
-  - 20
+  - 26
 grid:
   step: 1
 label_every: 2
@@ -18,7 +18,7 @@ curves:
   expr: x^2-23*x+120
   domain:
   - 6
-  - 17
+  - 19
   label:
     text: f
     x: 7

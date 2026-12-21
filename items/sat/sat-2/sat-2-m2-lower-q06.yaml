@@ -30,7 +30,7 @@ fingerprint:
   direction: solve-for-intercept
 stem:
 - type: paragraph
-  text: A delivery service charges a fixed fee of 7 dollars plus 3 dollars per mile. The total charge
+  text: A delivery service charges a fixed fee plus 3 dollars per mile. The total charge
     for a trip of 8 miles was 31 dollars. What was the fixed fee?
 rationale:
 - type: paragraph
@@ -48,14 +48,13 @@ distractors:
   note: Reports the entire trip charge instead of removing the mileage cost.
 skeleton: Use a linear equation in two variables to find a fixed charge from a total and a per-unit rate.
 params:
-  fee: 7
   rate: 3
   miles: 8
   total: 31
 task: What was the fixed fee?
 bindings:
 - in: stem
-  text: A delivery service charges a fixed fee of <<fee>> dollars plus <<rate>> dollars per mile. The
+  text: A delivery service charges a fixed fee plus <<rate>> dollars per mile. The
     total charge for a trip of <<miles>> miles was <<total>> dollars. What was the fixed fee?
 key:
 - '7'

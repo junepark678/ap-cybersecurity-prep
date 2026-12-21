@@ -16,9 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q06") if item is None else item
-    fee, rate, miles, total = checks.inputs(
+    rate, miles, total = checks.inputs(
         item,
-        "fee",
         "rate",
         "miles",
         "total",
@@ -27,7 +26,7 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem",
                 (
-                    "A delivery service charges a fixed fee of <<fee>> dollars "
+                    "A delivery service charges a fixed fee "
                     "plus <<rate>> dollars per mile. The total charge for a trip "
                     "of <<miles>> miles was <<total>> dollars. What was the fixed fee?"
                 ),
@@ -35,10 +34,10 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     answer = total - rate * miles
-    checks.need(answer == fee and fee + rate * miles == total, "fixed-fee model does not balance")
+    checks.need(answer == 7 and answer + rate * miles == total, "fixed-fee model does not balance")
     wrong = {
         "reports-variable-cost": rate * miles,
-        "adds-rate-to-fee": fee + rate,
+        "adds-rate-to-fee": answer + rate,
         "reports-total": total,
     }
     for d in item["distractors"]:
@@ -54,32 +53,18 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q07") if item is None else item
-    a, x = checks.inputs(
-        item,
-        "a",
-        "xval",
-        task="Evaluate",
-        bindings=[
-            checks.bound("stem", r"Evaluate \((x+<<a>>)^2-(x-<<a>>)^2\) when \(x=<<xval>>\).")
-        ],
-    )
-    direct = (x + a) ** 2 - (x - a) ** 2
-    identity = (2 * a) * (2 * x)
-    checks.need(direct == identity, "expansion and difference-of-squares disagree")
-    wrong = {
-        "drops-coefficient": 2 * a,
-        "half-linear-term": 2 * a * x,
-        "squares-constants-only": (2 * a) ** 2,
-    }
+    a, = checks.inputs(item, "a", task="What is the value of a?", bindings=[
+        checks.bound("stem", "For every value of \(x\), \(x+<<a>>)^2-(x-<<a>>)^2=ax\). What is the value of \(a\)?")
+    ])
+    expanded = 4 * a
+    difference_of_squares = (2 * a) * 2
+    checks.need(expanded == difference_of_squares, "expansion and difference-of-squares disagree")
+    wrong = {"drops-coefficient": 2 * a, "half-linear-term": a, "squares-constants-only": (2 * a) ** 2}
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
-    key = checks.entry_checks(item, [direct])
-    return checks.record(
-        "exact",
-        f"(x+a)^2−(x−a)^2=4ax={direct}",
-        ["expand both squares", "apply U²−V²=(U−V)(U+V)"],
-        key,
-    )
+    key = checks.entry_checks(item, [expanded])
+    return checks.record("exact", f"(x+a)^2−(x−a)^2=4ax; coefficient {expanded}",
+                         ["expand and collect terms", "apply U²−V²=(U−V)(U+V)"], key)
 
 
 def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -182,7 +167,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     left, right = (Fraction(p["x"]) for p in spec["points"])
     checks.need([left, right] == [8, 15], "marked zero source data differs")
     checks.need(
-        spec["window"]["y"][1] - spec["window"]["y"][0] <= 44
+        spec["window"]["x"][1] >= 19 and spec["window"]["y"][1] - spec["window"]["y"][0] <= 44
         and int(svg.split('height="')[1].split('"')[0]) <= 520
         and int(svg.split('width="')[1].split('"')[0]) <= 520,
         "graph exceeds compact dimensions",
