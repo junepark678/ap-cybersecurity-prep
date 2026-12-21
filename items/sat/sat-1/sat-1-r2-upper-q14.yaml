@@ -61,9 +61,7 @@ support:
 rationale:
 - type: paragraph
   text: Choice A is correct. The tax removal could lower an importer’s cost, but the guild’s price rule
-    and required charge coverage constrained the posted price while the guild remained. The later drop
-    coincided with both the guild’s dissolution and lower harbor charges, so neither fact alone establishes
-    the tax’s effect.
+    and required charge coverage constrained the posted price while the guild remained. The guild dissolved in 1845, but prices stayed level through that year and fell in 1846, when lower harbor charges also applied. Because the price drop followed both the guild's dissolution and the new harbor's lower charges, the passage cannot isolate the tax repeal's contribution.
 - type: paragraph
   text: Choice B assigns the later drop to the tax despite two intervening changes. Choice C turns a limited
     period of price control into a claim of no possible tax effect. Choice D says repeal of the tax enabled the guild to maintain its posted price, a causal link the passage
@@ -71,7 +69,7 @@ rationale:
 distractors:
 - option: B
   error: confounds-later-changes
-  note: Attributes the drop to the tax despite the guild’s dissolution and lower harbor charges.
+  note: Attributes the 1846 drop to the tax even though the guild dissolved in 1845, prices stayed level through 1845, and lower harbor charges applied when prices fell in 1846.
 - option: C
   error: overstates-no-effect
   note: The observed constraint does not establish that tax changes could never affect price.

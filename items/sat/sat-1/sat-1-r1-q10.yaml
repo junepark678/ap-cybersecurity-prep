@@ -48,7 +48,8 @@ rationale:
 - type: paragraph
   text: Choice A is correct. Both controlled rearing conditions produced the same rough song backbone, while only birds reared near adult singers added the adults' distinctive phrases. A accounts for both observations and preserves the joint inference that the song has a shared backbone and can acquire phrases through hearing singers.
 - type: paragraph
-  text: 'Choice B overstates the role of adult singers: birds reared without hearing adult songs still produced the shared backbone. Choice C overstates the shared backbone as the whole song, ignoring that distinctive phrases were added only in the rearing condition with adult singers. Choice D claims a difference in accuracy, though the observations compare song structure and phrases, not accuracy.'
+  text: >-
+    Choice B overstates the role of adult singers: birds reared without hearing adult songs still produced the shared backbone. Choice C overstates the shared backbone as the whole song, ignoring that distinctive phrases were added only in the rearing condition with adult singers. Choice D claims that isolated birds acquire a valley's distinctive phrases from local parents. The isolated birds heard no adult songs, and the valley-specific phrases appeared only in birds reared near singers.
 distractors:
 - option: B
   error: overstates-learning
@@ -58,4 +59,4 @@ distractors:
   note: Treats the shared backbone as the entire song and overlooks phrases added only by birds reared near adult singers.
 - option: D
   error: unsupported-accuracy-claim
-  note: Claims a difference in accuracy, which the controlled observations do not measure.
+  note: Claims isolated birds acquire a valley's distinctive phrases from local parents, but the isolated birds heard no adult songs and the observations do not identify local parents as a source.
