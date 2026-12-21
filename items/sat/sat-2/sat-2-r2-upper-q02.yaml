@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-completion
+  concept: limited-historical-label-evidence
+  evidence_kind: partial-surviving-evidence
+  direction: some-use-with-bounded-scope
+passage:
+  kind: text
+  paragraphs:
+  - 'In a novel about a coastal town, Inez studies a faded mural that residents have long called
+    a map of the harbor. Its painted lines do not match the present shoreline, but a retired boatbuilder
+    recognizes the names of three coves beneath the peeling blue. Inez labels the mural a ______
+    source for the town’s older place-names: the surviving labels may help her, though she cannot
+    use the image to reconstruct the coast.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: reliable
+  B: decorative
+  C: current
+  D: partial
+key: D
+support:
+  quotes:
+  - recognizes the names of three coves
+  - cannot use the image to reconstruct the coast
+rationale:
+- type: paragraph
+  text: Choice D is correct. Three surviving labels may supply some older place-names, but the shoreline
+    mismatch prevents the mural from serving as a complete map. “Partial” captures that limited
+    usefulness.
+- type: paragraph
+  text: Choice A is incorrect. The mismatch with the present shoreline gives Inez reason to doubt
+    using the image as a dependable map.
+- type: paragraph
+  text: Choice B is incorrect. The retired boatbuilder recognizes historical place-names in the
+    paint, so the mural supplies evidence beyond decoration.
+- type: paragraph
+  text: Choice C is incorrect. The faded names and shoreline mismatch concern the town’s past; the
+    mural does not depict the present coast.
+distractors:
+- option: A
+  error: overstates-reliability
+  note: The mismatch with the present shoreline gives Inez reason to doubt using the image as a
+    dependable map.
+- option: B
+  error: misstates-function
+  note: The retired boatbuilder recognizes historical place-names in the paint, so the mural supplies
+    evidence beyond decoration.
+- option: C
+  error: misstates-time
+  note: The faded names and shoreline mismatch concern the town’s past; the mural does not depict
+    the present coast.

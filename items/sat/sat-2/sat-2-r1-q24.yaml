@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: reversible-adhesive-trial-choice
+  evidence_kind: method-and-result
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - A conservation team tested two removable adhesives on fragments of a painted theater backdrop.
+    Under the same humidity and temperature, the first adhesive left a faint residue after removal,
+    while the second lifted cleanly. Because the backdrop's pigment is unusually sensitive to solvents,
+    conservators need a method that can be reversed without leaving material behind. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Nevertheless, the team selected the second adhesive for its next small trial.
+  B: Previously, the team selected the second adhesive for its next small trial.
+  C: Therefore, the team selected the second adhesive for its next small trial.
+  D: Similarly, the team selected the second adhesive for its next small trial.
+key: C
+support:
+  quotes:
+  - the second lifted cleanly
+  - conservators need a method that can be reversed without leaving material behind
+  convention: result-explanation-transition
+rationale:
+- type: paragraph
+  text: Choice C is correct. The clean removal described for the second adhesive matches the conservators'
+    stated need and supports the resulting choice.
+- type: paragraph
+  text: Choice A is incorrect. The selection follows from the second adhesive's clean removal rather
+    than conflicting with it.
+- type: paragraph
+  text: Choice B is incorrect. The selection is presented as the team's next step, not as an earlier
+    action.
+- type: paragraph
+  text: Choice D is incorrect. No earlier selection is given for the choice to parallel.
+distractors:
+- option: A
+  error: contrast-mismatch
+  note: The selection follows from the second adhesive's clean removal rather than conflicting with
+    it.
+- option: B
+  error: sequence-mismatch
+  note: The selection is presented as the team's next step, not as an earlier action.
+- option: D
+  error: comparison-mismatch
+  note: No earlier selection is given for the choice to parallel.

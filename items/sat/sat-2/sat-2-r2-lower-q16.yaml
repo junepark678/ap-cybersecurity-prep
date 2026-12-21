@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: independent-clauses-and-unsupported-causal-link
+  evidence_kind: archival-records
+  direction: clause-joining
+passage:
+  kind: text
+  paragraphs:
+  - For a public exhibit, a conservator summarized the pigment analysis in a short report. The conservator’s
+    report separates observations from interpretations ______ its pages are numbered in blue ink.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ','
+  B: ':'
+  C: ;
+  D: ', because'
+key: C
+support:
+  quotes:
+  - For a public exhibit, a conservator summarized the pigment analysis in a short report.
+  - The conservator’s report separates observations from interpretations ______ its pages are numbered
+    in blue ink.
+  convention: independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice C is correct. Both sides are independent clauses, and the semicolon joins the report’s
+    two related statements without adding a conjunction.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. The second clause does not explain or enumerate the first; it adds
+    a separate statement, so the colon misstates the relationship.
+- type: paragraph
+  text: Choice D is incorrect. Because makes the blue-ink page numbering a cause of the report’s
+    separation of observations from interpretations, a relationship the sentence does not establish.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join these two independent clauses.
+- option: B
+  error: unsupported-explanation-colon
+  note: The second clause does not explain or enumerate the first; it adds a separate statement,
+    so the colon misstates the relationship.
+- option: D
+  error: causal-subordinator
+  note: Because makes the blue-ink page numbering a cause of the report’s separation of observations
+    from interpretations, a relationship the sentence does not establish.
