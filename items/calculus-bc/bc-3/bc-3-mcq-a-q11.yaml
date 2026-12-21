@@ -27,35 +27,33 @@ slot:
     concept: separable-general-solution-implicit-form
 stem:
 - type: paragraph
-  text: 'Solve the differential equation dy/dx = (1+x^2)/(1+y^2) for its implicit general solution.'
+  text: Which equation is an implicit general solution of \(\frac{dy}{dx}=\frac{1+\cos(x)}{1+y^{2}}\)?
 options:
-  A: 'y+y^3/3 = x+x^3/3+C'
-  B: 'y+y^3/3 = x+x^2/2+C'
-  C: '1+y^2 = 1+x^2+C'
-  D: 'y^2/2+y^4/4 = x+x^3/3+C'
+  A: \(y+\frac{y^{3}}{3}=x-\sin(x)+C\)
+  B: \(y+\frac{y^{3}}{3}=x+\cos(x)+C\)
+  C: \(y+\frac{y^{3}}{3}=x+\sin(x)+C\)
+  D: \(y+\frac{y^{2}}{2}=x+\sin(x)+C\)
 key: C
 solution:
 - type: paragraph
-  text: Separate to (1+y²)dy=(1+x²)dx, then integrate each side to obtain y+y³/3=x+x³/3+C.
+  text: Separate the variables to get \((1+y^{2})\,dy=(1+\cos(x))\,dx\). Integrating gives \(y+\frac{y^{3}}{3}=x+\sin(x)+C\).
 methods:
-- name: primary-calculus-method
-  summary: Solve the stated calculus task using its defining procedure and check the requested quantity.
-- name: equivalent-representation
-  summary: Rewrite the data in an equivalent representation, then evaluate the requested result.
+- name: separate-and-integrate
+  summary: Integrate the polynomial in y and the trigonometric sum in x after separating.
+- name: implicit-differentiation
+  summary: Differentiate the resulting equation to recover the original differential equation.
 distractors:
- - option: A
-   error: omit-square-integral
-   note: Integrate x² as x²/2 rather than x³/3.
- - option: B
-   error: integrate-derivative-as-function
-   note: Treat the separated factors as direct equalities and omit integration.
- - option: D
-   error: integrate-extra-y-factor
-   note: Multiply the left integrand by y before integrating.
-skeleton: Solve the differential equation dy/dx = (1+x^2)/(1+y^2) for its implicit general solution.
-params: {item_number: 11}
+- option: A
+  error: negate-cosine-antiderivative
+  note: Integrate cosine as negative sine.
+- option: B
+  error: leave-cosine-unintegrated
+  note: Integrate the constant but carry cosine over unchanged.
+- option: D
+  error: keep-original-power
+  note: Divide the power of y by its exponent without increasing the exponent.
+skeleton: Separate a differential equation and integrate each factor to obtain an implicit general solution.
+params: {x_constant: 1, y_constant: 1, y_power: 2}
 bindings:
-- in: stem
-  at: '0'
-  text: '11'
-task: Solve the differential equation dy/dx = (1+x^2)/(1+y^2) for its implicit general solution.
+- {in: stem, at: '0', text: 'Which equation is an implicit general solution of \(\frac{dy}{dx}=\frac{<<x_constant>>+\cos(x)}{<<y_constant>>+y^{<<y_power>>}}\)?'}
+task: Which equation is an implicit general solution of \(\frac{dy}{dx}=\frac{1+\cos(x)}{1+y^{2}}\)?

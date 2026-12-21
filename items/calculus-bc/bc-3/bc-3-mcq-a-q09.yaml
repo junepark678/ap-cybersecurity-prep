@@ -27,41 +27,53 @@ slot:
     concept: derivative-value-from-drawn-tangent
 stem:
 - type: paragraph
-  text: "The graph of f and its tangent line at x = 1 are shown. Estimate f\'(1)."
+  text: The graph of \(f\) and its tangent line at \(x=1\) are shown. Estimate \(f'(1)\).
 - type: figure
 figure:
   spec: figures/bc-3-mcq-a-q09.fig.yaml
   svg: figures/bc-3-mcq-a-q09.svg
-  alt: A smooth increasing curve and a tangent line at the marked point, on axes with unit grid spacing.
-  long_description: The curve passes through (1, 2) and increases nearby. The tangent line passes through (1, 2) and (3, 6), with equal unit spacing on the axes.
+  alt: Graph of the curves y = f(x) and tangent line on the interval from x = −1 to 3, with 4 marked points.
+  long_description: >-
+    Reading from left to right, the curve y = f(x) starts at (−1, −0.5), rises to (3, 7.5).
+    The curve y = f(x) crosses the x-axis from below to above at x = about −0.33.
+    The curve tangent line is drawn through the points (−1, −2) and (3, 6).
+    The curve tangent line crosses the x-axis from below to above at x = 0.
+    The curve y = f(x) has the marked points (−1, −0.5), (1, 2) and (3, 7.5).
+    The curve tangent line has the marked points (3, 6).
 options:
-  A: '1'
-  B: '3/2'
-  C: '5/2'
-  D: '2'
+  A: \(0.00\)
+  B: \(0.50\)
+  C: \(1.25\)
+  D: \(2.00\)
 key: D
 solution:
 - type: paragraph
-  text: The tangent passes through (1, 2) and (3, 6), so its slope is (6−2)/(3−1)=2.
+  text: The tangent passes through \((1,2)\) and \((3,6)\), so \(f'(1)\) is approximately \(\frac{6-2}{3-1}=2\).
 methods:
-- name: primary-calculus-method
-  summary: Solve the stated calculus task using its defining procedure and check the requested quantity.
-- name: equivalent-representation
-  summary: Rewrite the data in an equivalent representation, then evaluate the requested result.
+- name: tangent-rise-over-run
+  summary: Read two points on the tangent line and divide the vertical change by the horizontal change.
+- name: curve-difference-quotient
+  summary: Use the local change of the curve to confirm the slope of the line.
 distractors:
- - option: A
-   error: use-y-coordinate
-   note: Report f(1)=2 instead of the tangent slope.
- - option: B
-   error: reverse-rise-run
-   note: Use the horizontal change as denominator incorrectly to obtain 3/2.
- - option: C
-   error: use-distant-curve-slope
-   note: Estimate a nearby secant using a point away from tangency, giving 5/2.
-skeleton: The graph of f and its tangent line at x = 1 are shown. Estimate f'(1).
-params: {item_number: 9}
+- option: A
+  error: use-tangent-intercept
+  note: Report the tangent's vertical intercept instead of its slope.
+- option: B
+  error: reverse-rise-and-run
+  note: Divide the horizontal change by the vertical change.
+- option: C
+  error: use-curve-secant
+  note: Use the curve's left endpoint and the point of tangency to find a secant slope.
+skeleton: Read two points on the drawn tangent line to find its slope.
+params: {touch_x: 1, touch_y: 2, linear: 2, quadratic: '0.375', power: 2, line_left_x: -1, line_left_y: -2, line_right_x: 3, line_right_y: 6}
 bindings:
-- in: stem
-  at: '0'
-  text: '9'
-task: The graph of f and its tangent line at x = 1 are shown. Estimate f'(1).
+- {in: stem, at: '0', text: 'The graph of \(f\) and its tangent line at \(x=<<touch_x>>\) are shown.'}
+- {in: stem, at: '0', text: "Estimate \\(f'(<<touch_x>>)\\)."}
+- {in: figure, at: curves.f.expr, text: '<<touch_y>>+<<linear>>*(x-<<touch_x>>)+<<quadratic>>*(x-<<touch_x>>)^<<power>>'}
+- {in: figure, at: curves.f.label, text: 'y = f(x)'}
+- {in: figure, at: curves.tangent.data.0.0, text: '<<line_left_x>>'}
+- {in: figure, at: curves.tangent.data.0.1, text: '<<line_left_y>>'}
+- {in: figure, at: curves.tangent.data.1.0, text: '<<line_right_x>>'}
+- {in: figure, at: curves.tangent.data.1.1, text: '<<line_right_y>>'}
+- {in: figure, at: curves.tangent.label, text: tangent line}
+task: Estimate \(f'(1)\).

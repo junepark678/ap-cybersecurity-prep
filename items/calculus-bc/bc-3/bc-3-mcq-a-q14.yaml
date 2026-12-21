@@ -22,37 +22,43 @@ slot:
   fingerprint: {task_shape: interpret, given: words, concept: logistic-carrying-capacity-from-description}
 stem:
 - type: paragraph
-  text: At a greenhouse nursery, a population of rare ferns grows logistically. The model has a stable carrying capacity of 1,200 plants. What does this capacity represent in the model?
+  text: >-
+    At a greenhouse nursery, a population of rare ferns grows logistically from an initial population of \(300\) plants.
+    The model has a carrying capacity of \(1200\) plants.
+    The nursery aims to raise \(1400\) plants and has bench space for \(1800\) plants.
+    According to the model, what number of ferns will the population approach over time?
 options:
-  A: The number of plants added during each week (plants per week)
-  B: The population level the fern population approaches as time increases (plants)
-  C: The initial number of plants in the nursery (plants)
-  D: The greatest weekly increase in the number of plants (plants per week)
+  A: \(300\)
+  B: \(1200\)
+  C: \(1400\)
+  D: \(1800\)
 key: B
 solution:
 - type: paragraph
-  text: In a logistic model, the carrying capacity is the limiting population level. As the population grows, it approaches 1,200 plants; the capacity is not a weekly rate or an initial value.
+  text: The population starts below the carrying capacity and grows toward it. The model therefore predicts that the population approaches \(1200\) plants.
 methods:
-- name: interpret-logistic-limit
-  summary: Identify carrying capacity as the upper limiting population in a logistic growth model.
-- name: distinguish-population-and-rate
-  summary: Separate a population level from its initial value and its rate of change.
+- name: logistic-equilibrium
+  summary: Identify the positive equilibrium and use the sign of the growth rate below it.
+- name: logistic-solution-limit
+  summary: Take the long-time limit of the logistic solution by letting its exponential term tend to zero.
 distractors:
 - option: A
-  error: confuse-capacity-with-increment
-  note: Treat the capacity as a fixed number added each week.
-- option: C
   error: confuse-capacity-with-initial-value
-  note: Read the limiting level as the population at the start.
+  note: Use the initial population as the limiting population.
+- option: C
+  error: confuse-capacity-with-production-goal
+  note: Use the nursery's goal as the predicted limit.
 - option: D
-  error: confuse-capacity-with-maximum-rate
-  note: Interpret a population level as the greatest growth rate.
+  error: confuse-capacity-with-bench-space
+  note: Use the number of plants that fit on the benches as the model's limiting population.
 skeleton: Interpret the carrying capacity in a logistic population model as its limiting population level.
-params: {capacity: 1200}
+params: {initial: 300, capacity: 1200, goal: 1400, bench_space: 1800}
 bindings:
-- {in: stem, at: '0', text: 'At a greenhouse nursery, a population of rare ferns grows logistically. The model has a stable carrying capacity of \(<<capacity>>\) plants.'}
-- {in: stem, at: '0', text: 'What does this capacity represent in the model?'}
-task: What does this capacity represent in the model?
+- {in: stem, at: '0', text: 'At a greenhouse nursery, a population of rare ferns grows logistically from an initial population of \(<<initial>>\) plants.'}
+- {in: stem, at: '0', text: 'The model has a carrying capacity of \(<<capacity>>\) plants.'}
+- {in: stem, at: '0', text: 'The nursery aims to raise \(<<goal>>\) plants and has bench space for \(<<bench_space>>\) plants.'}
+- {in: stem, at: '0', text: 'According to the model, what number of ferns will the population approach over time?'}
+task: According to the model, what number of ferns will the population approach over time?
 scenario:
   setting: greenhouse nursery
   objects: [rare fern population]

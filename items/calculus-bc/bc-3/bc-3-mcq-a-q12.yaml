@@ -27,35 +27,37 @@ slot:
     concept: derivative-as-limit-expression-choice
 stem:
 - type: paragraph
-  text: "Which limit expression equals f\'(a), assuming f is differentiable at a?"
+  text: Assume \(f\) is differentiable at \(x=3\). Which limit expression always equals \(f'(3)\)?
 options:
-  A: 'lim(h→0) [f(a+h)−f(a)]/h'
-  B: 'lim(h→0) [f(a+h)−f(a−h)]/h'
-  C: 'lim(h→0) [f(a+h)−f(a)]/h²'
-  D: 'lim(h→0) [f(a+h)−f(a)]/a'
+  A: \(\lim_{h\to 0}\frac{f(3+h)-f(3-h)}{h}\)
+  B: \(\lim_{h\to 0}\frac{f(3+h)-f(3)}{h}\)
+  C: \(\lim_{h\to 0}\frac{f(3+h)-f(3)}{h^{2}}\)
+  D: \(\lim_{h\to 0}\frac{f(3+h)-f(3)}{3}\)
 key: B
 solution:
 - type: paragraph
-  text: The derivative definition uses the change in output from a to a+h divided by the input change h.
+  text: The outputs at \(3+h\) and \(3\) differ by \(f(3+h)-f(3)\), and the input change is \(h\). The limit of this quotient as \(h\) approaches \(0\) is the derivative at \(3\).
 methods:
-- name: primary-calculus-method
-  summary: Solve the stated calculus task using its defining procedure and check the requested quantity.
-- name: equivalent-representation
-  summary: Rewrite the data in an equivalent representation, then evaluate the requested result.
+- name: derivative-definition
+  summary: Divide the change in output by the corresponding change in input and let the input change approach zero.
+- name: first-order-expansion
+  summary: Use differentiability to compare the leading output change in each numerator with its denominator.
 distractors:
- - option: A
-   error: symmetric-difference
-   note: Use a symmetric numerator but divide by h rather than 2h.
- - option: C
-   error: square-denominator
-   note: Divide by h², which is not the difference quotient.
- - option: D
-   error: wrong-input-change
-   note: Divide by the fixed input a rather than the increment h.
-skeleton: Which limit expression equals f'(a), assuming f is differentiable at a?
-params: {item_number: 12}
+- option: A
+  error: symmetric-difference
+  note: Use the two symmetric outputs but include only one increment in the denominator.
+- option: C
+  error: square-denominator
+  note: Divide by the square of the input change.
+- option: D
+  error: wrong-input-change
+  note: Divide by the base input instead of the input change.
+skeleton: Match the derivative definition by pairing the output change with the corresponding input increment.
+params: {base: 3}
 bindings:
+- {in: stem, at: '0', text: 'Assume \(f\) is differentiable at \(x=<<base>>\).'}
 - in: stem
   at: '0'
-  text: '12'
-task: Which limit expression equals f'(a), assuming f is differentiable at a?
+  text: >-
+    Which limit expression always equals \(f'(<<base>>)\)?
+task: Which limit expression always equals \(f'(3)\)?

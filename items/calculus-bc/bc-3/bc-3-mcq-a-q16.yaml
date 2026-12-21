@@ -22,17 +22,17 @@ slot:
   fingerprint: {task_shape: estimate, given: table, concept: rate-estimate-from-context-table}
 stem:
 - type: paragraph
-  text: 'A river gauge records the water depth at a footbridge. Based on the measurements, what is the average rate of change in depth from day 2 to day 6?'
+  text: 'A river gauge records the water depth at a footbridge. What is the average rate of change in depth, in centimeters per day, from day 2 to day 6?'
 - type: table
-  columns: [Day, 2, 4, 6]
+  columns: [Day, '2', '4', '6']
   rows:
-  - [Depth (cm), 31, 39, 43]
+  - [Depth (cm), '31', '39', '43']
   alt: 'Table of values. Day = 2, 4, 6; Depth (cm) = 31, 39, 43.'
 options:
-  A: \(3\) centimeters per day
-  B: \(8\) centimeters per day
-  C: \(12\) centimeters per day
-  D: \(43\) centimeters per day
+  A: \(3\)
+  B: \(8\)
+  C: \(12\)
+  D: \(43\)
 key: A
 solution:
 - type: paragraph
@@ -40,22 +40,23 @@ solution:
 methods:
 - name: average-rate-quotient
   summary: Subtract the initial depth from the final depth and divide by the elapsed days.
-- name: endpoint-slope
-  summary: Find the slope between the two endpoint measurements in the table.
+- name: weighted-subinterval-rates
+  summary: Average the rates on the two subintervals, weighting each by its elapsed time.
 distractors:
 - option: B
-  error: use-depth-change
-  note: Report only the total increase in depth and omit division by elapsed time.
+  error: use-first-depth-increase
+  note: Report the increase from the first measurement to the middle measurement.
 - option: C
-  error: divide-by-day-gap-minus-one
-  note: Divide the depth increase by three instead of the four days elapsed.
+  error: use-total-depth-increase
+  note: Report the total increase in depth and omit division by elapsed time.
 - option: D
   error: report-final-depth
   note: Give the final measured depth rather than a rate of change.
 skeleton: Divide the change in the measured quantity by the elapsed time between the selected table entries.
 params: {day_start: 2, day_mid: 4, day_end: 6, depth_start: 31, depth_mid: 39, depth_end: 43}
 bindings:
-- {in: stem, at: '0', text: 'A river gauge records the water depth at a footbridge. Based on the measurements, what is the average rate of change in depth from day <<day_start>> to day <<day_end>>?'}
+- {in: stem, at: '0', text: 'A river gauge records the water depth at a footbridge.'}
+- {in: stem, at: '0', text: 'What is the average rate of change in depth, in centimeters per day, from day <<day_start>> to day <<day_end>>?'}
 - {in: stem, at: 1.columns.0, text: Day}
 - {in: stem, at: 1.columns.1, text: '<<day_start>>'}
 - {in: stem, at: 1.columns.2, text: '<<day_mid>>'}
@@ -64,7 +65,7 @@ bindings:
 - {in: stem, at: 1.rows.0.1, text: '<<depth_start>>'}
 - {in: stem, at: 1.rows.0.2, text: '<<depth_mid>>'}
 - {in: stem, at: 1.rows.0.3, text: '<<depth_end>>'}
-task: what is the average rate of change in depth from day 2 to day 6?
+task: What is the average rate of change in depth, in centimeters per day, from day 2 to day 6?
 scenario:
   setting: river gauge at footbridge
   objects: [water depth measurements]

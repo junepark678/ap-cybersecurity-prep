@@ -27,35 +27,34 @@ slot:
     concept: partial-fraction-decomposition-constants
 stem:
 - type: paragraph
-  text: 'Write (3x+5)/((x+1)(x+2)) as partial fractions.'
+  text: The partial fraction decomposition of \(\frac{4x+7}{(x+1)(x+2)}\) is \(\frac{A}{x+1}+\frac{B}{x+2}\). What is the value of \(A\)?
 options:
-  A: '1/(x+1)+2/(x+2)'
-  B: '2/(x+1)+1/(x+2)'
-  C: '3/(x+1)+5/(x+2)'
-  D: '1/(x+1)+1/(x+2)'
+  A: \(1\)
+  B: \(3\)
+  C: \(7\)
+  D: \(11\)
 key: B
 solution:
 - type: paragraph
-  text: Set 3x+5=A(x+2)+B(x+1). At x=−1, A=2; at x=−2, B=1.
+  text: Clearing the denominators gives \(4x+7=A(x+2)+B(x+1)\). This polynomial identity holds for all \(x\), so substituting \(x=-1\) gives \(3=A\).
 methods:
-- name: primary-calculus-method
-  summary: Solve the stated calculus task using its defining procedure and check the requested quantity.
-- name: equivalent-representation
-  summary: Rewrite the data in an equivalent representation, then evaluate the requested result.
+- name: substitute-at-pole
+  summary: Clear the denominators and use the root that eliminates the other coefficient.
+- name: match-polynomial-coefficients
+  summary: Match the linear and constant coefficients and solve the resulting system.
 distractors:
- - option: A
-   error: swap-coefficients
-   note: Substitute at the roots but associate each solved coefficient with the other factor.
- - option: C
-   error: copy-numerator
-   note: Use the numerator coefficients directly without solving the identity.
- - option: D
-   error: match-leading-only
-   note: Choose coefficients whose sum is 2, failing to match the constant term.
-skeleton: Write (3x+5)/((x+1)(x+2)) as partial fractions.
-params: {item_number: 10}
+- option: A
+  error: swap-partial-fraction-coefficients
+  note: Find the coefficient of the other fraction by substituting the wrong root.
+- option: C
+  error: copy-numerator-constant
+  note: Use the constant from the numerator as the coefficient of the first fraction.
+- option: D
+  error: use-positive-pole-location
+  note: Evaluate the numerator at the positive shift instead of the negative root, while using the correct factor difference.
+skeleton: Clear the denominators of a partial fraction identity and isolate the requested coefficient.
+params: {linear: 4, constant: 7, first_shift: 1, second_shift: 2}
 bindings:
-- in: stem
-  at: '0'
-  text: '10'
-task: Write (3x+5)/((x+1)(x+2)) as partial fractions.
+- {in: stem, at: '0', text: 'The partial fraction decomposition of \(\frac{<<linear>>x+<<constant>>}{(x+<<first_shift>>)(x+<<second_shift>>)}\) is \(\frac{A}{x+<<first_shift>>}+\frac{B}{x+<<second_shift>>}\).'}
+- {in: stem, at: '0', text: 'What is the value of \(A\)?'}
+task: What is the value of \(A\)?

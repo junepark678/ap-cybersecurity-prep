@@ -39,8 +39,8 @@ methods:
   summary: Evaluate the first three derivatives and the function at zero, then use the Taylor coefficient factorials.
 distractors:
 - option: A
-  error: omit-factorial-on-cubic-term
-  note: Use the cubic numerator 8 without dividing by 3 factorial.
+  error: use-degree-in-place-of-factorial
+  note: Divide the cubic numerator by the degree instead of the degree factorial.
 - option: B
   error: omit-taylor-factorials
   note: Use powers of 2 as coefficients without the Taylor factorial denominators.
