@@ -1,6 +1,6 @@
 """A valid Calculus BC checks ledger built from a blueprint, for the ledger fixtures.
 
-The ledger is synthetic: its models are named `fixture-*`, and it holds hashes and structure, never
+The ledger is synthetic: it holds hashes and structure, never
 an answer, a solution or a rubric. It is built at test time because its hashes follow the blueprint.
 """
 
@@ -12,9 +12,9 @@ from typing import Any
 from apcy import bc_blueprint_constants as K
 from apcy.bc_blueprint import Form, Strands, item_records, slot_sha256
 
-AUTHOR = {"model": "fixture-author", "family": "fixture-a"}
-SOLVER_B = {"model": "fixture-solver-b", "family": "fixture-b"}
-SOLVER_C = {"model": "fixture-solver-c", "family": "fixture-c"}
+AUTHOR = {"model": "claude-sonnet-5-5", "family": "claude"}
+SOLVER_B = {"model": "gpt-6-2-astra", "family": "openai"}
+SOLVER_C = {"model": "claude-fable-5-2", "family": "claude"}
 EASY_MCQ = "bc-1-mcq-a-q01"
 HARD_MCQ = "bc-1-mcq-b-q07"
 FRQ_ITEM = "bc-1-frq-a-q01"
@@ -119,8 +119,14 @@ def build_base_ledger(form: Form, strands: Strands, blueprint_sha256: str) -> di
                 {"id": p["id"], "reference": True, "solvers": [True, True]} for p in part["points"]
             ],
             "solves": [
-                solve(SOLVER_B, "reference", frq_hash),
-                solve(SOLVER_C, "reference", frq_hash),
+                {
+                    **solve(SOLVER_B, "reference", frq_hash),
+                    "scorer": {"model": "claude-opus-5-5", "family": "claude"},
+                },
+                {
+                    **solve(SOLVER_C, "reference", frq_hash),
+                    "scorer": {"model": "claude-opus-5-5", "family": "claude"},
+                },
             ],
             "machine": machine("numeric", active=True),
             "screens": screens(),
