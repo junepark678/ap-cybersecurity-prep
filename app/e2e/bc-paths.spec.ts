@@ -23,10 +23,10 @@ function rounded(value: number, digits: number) {
   return Number(value.toPrecision(digits));
 }
 
-test.describe('BC-2, BC-3 and BC-4 active calculator paths @file', () => {
+test.describe('BC-2 through BC-5 active calculator paths @file', () => {
   test.skip(process.env.APCY_BC_PATHS !== '1', 'Set APCY_BC_PATHS=1 to run this offline qualification suite.');
 
-  for (const form of ['bc-2', 'bc-3', 'bc-4']) test(`replays ${form} through the standalone graphing calculator`, async ({ page, appUrl }) => {
+  for (const form of ['bc-2', 'bc-3', 'bc-4', 'bc-5']) test(`replays ${form} through the standalone graphing calculator`, async ({ page, appUrl }) => {
     await page.goto(new URL('gallery-calculator.html', appUrl).href);
     await page.getByRole('group', { name: 'Module calculator policy' }).getByRole('radio', { name: 'Graphing', exact: true }).check();
     const calculator = page.getByRole('region', { name: 'Calculator workspace' });
@@ -44,10 +44,13 @@ test.describe('BC-2, BC-3 and BC-4 active calculator paths @file', () => {
         await calculator.getByLabel('Step', { exact: true }).fill(String(increment));
         await calculator.getByRole('button', { name: 'Update table', exact: true }).click();
         const rows = calculator.locator('.Graph__table tbody tr');
-        for (const [index, x] of [-0.001, 0.001].entries()) {
+        const tableXs = form === 'bc-5' ? [start, start + increment, start + 2 * increment] : [-0.001, 0.001];
+        for (const [index, x] of tableXs.entries()) {
           const row = rows.nth(index + 1);
           await expect(row.locator('th')).toHaveText(String(x));
-          await expect(row.locator('td').first()).toHaveText(String(rounded(target, 6)));
+          const reference = form === 'bc-5'
+            ? (3 * x + Math.sin(x)) / Math.sqrt(7 * x ** 2 + 4) : target;
+          await expect(row.locator('td').first()).toHaveText(String(rounded(reference, 6)));
         }
       } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
         for (const { range: [left, right], kind, features } of graphSearches(id, step)) {

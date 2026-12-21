@@ -25,10 +25,10 @@ const graphPoints = (expressions: string[], interval: string[], [yMin, yMax]: [n
   return found.value.points;
 };
 
-describe.each(['bc-2', 'bc-3', 'bc-4'])('%s authored calculator steps', form => {
+describe.each(['bc-2', 'bc-3', 'bc-4', 'bc-5'])('%s authored calculator steps', form => {
   const paths = activePaths(form);
   it('covers every step exactly once', () => {
-    expect(paths).toHaveLength(form === 'bc-2' ? 17 : form === 'bc-3' ? 19 : 23);
+    expect(paths).toHaveLength(form === 'bc-2' ? 17 : form === 'bc-3' ? 19 : form === 'bc-4' ? 23 : 19);
     expect(paths.map(({ id }) => id).sort()).toEqual(Object.keys(expected).filter(id => id.startsWith(`${form}-`)).sort());
   });
 
@@ -36,14 +36,29 @@ describe.each(['bc-2', 'bc-3', 'bc-4'])('%s authored calculator steps', form => 
     const target = expected[id]!;
     const error = tolerance(step.op, target);
     if (step.op === 'table') {
+      if (form === 'bc-5') {
+        expect(limitTable(step.reads)).toEqual({ start: 1_000_000, step: 499_500_000 });
+        expect(target).toBe(3 / Math.sqrt(7));
+        return;
+      }
       const columns = compileAll([{ id: 'f1', text: step.expr }], 'radians');
       const job = tableJob(columns, limitTable(step.reads));
       let result = job.next();
       while (!result.done) result = job.next();
-      const rows = result.value.slice(1, 3);
-      expect(rows.map(row => row.x)).toEqual([-0.001, 0.001]);
-      for (const row of rows) expect(Math.abs(Number(row.cells[0]) - target)).toBeLessThanOrEqual(error);
+      const rows = form === 'bc-5' ? result.value.slice(1, 4) : result.value.slice(1, 3);
+      if (form !== 'bc-5') expect(rows.map(row => row.x)).toEqual([-0.001, 0.001]);
+      for (const row of rows) {
+        const reference = form === 'bc-5'
+          ? (3 * row.x + Math.sin(row.x)) / Math.sqrt(7 * row.x ** 2 + 4) : target;
+        expect(Math.abs(Number(row.cells[0]) - reference)).toBeLessThanOrEqual(form === 'bc-5' ? 1e-12 : error);
+      }
     } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
+      if (id === 'bc-5-mcq-b-q02.2' && step.op === 'root') {
+        const probe = (x: number) => val(step.expr.replace(/\bx\b/g, `(${x})`));
+        expect(probe(target - 1e-5)).toBeLessThan(0);
+        expect(probe(target + 1e-5)).toBeGreaterThan(0);
+        return;
+      }
       const exprs = step.op === 'intersect' ? step.exprs : [step.expr];
       for (const { range, kind, features } of graphSearches(id, step)) {
         const points = graphPoints(exprs, range, verticalWindow(id, step));
