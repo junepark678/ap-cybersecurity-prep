@@ -20,7 +20,9 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the essay and the portraitist are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage, the essay and the portraitist are invented for this form and written from the
+    author''s own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+    Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.'
 fingerprint:
   task_shape: complete-with-word
   concept: even-handed-assessment
@@ -29,7 +31,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'The art historian''s catalogue essay on the forgotten portraitist is ______: it neither inflates his modest talent into genius nor sneers at the stiffness of his figures, but sets out what he attempted, what his patrons wanted, and where the finished canvases fall short of both.'
+  - 'The art historian''s catalogue essay on the forgotten portraitist is ______: it neither inflates
+    his modest talent into genius nor sneers at the stiffness of his figures, but sets out what he attempted,
+    what his patrons wanted, and where the finished canvases fall short of both.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -45,16 +49,23 @@ support:
   - where the finished canvases fall short of both
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The essay neither exaggerates the painter''s talent nor mocks his figures, and it still identifies specific shortcomings: it sets out what he attempted and what his patrons wanted and says where the canvases fall short of both. Judicious means showing sound, balanced judgment, which describes the whole assessment.'
+  text: Choice D is correct. The essay neither exaggerates the painter’s talent nor mocks his figures;
+    it also compares the canvases with both the painter’s aims and his patrons’ wishes. Judicious describes
+    an assessment that weighs those standards without excusing the shortcomings.
 - type: paragraph
-  text: Choice A fits an essay that goes easy on the painter, but this essay does not excuse the canvases; it measures them against two standards and says where they fall short. Choice B fits an essay that sneers at the figures, which the essay is said not to do. Choice C means shy or uncertain, but the essay states its assessments plainly.
+  text: Choice A suggests that the essay overlooks faults, although it identifies where the canvases fall
+    short. Choice B suggests contempt, although the essay avoids sneering and considers the painter’s
+    aims. Choice C suggests uncertainty, although the essay states its judgments directly.
 distractors:
 - option: A
-  error: goes-easy-on-faults
-  note: Fits an essay that goes easy on the painter, but this essay measures the canvases against two standards and says where they fall short.
+  error: overlooks-shortcomings
+  note: Suggests that the essay excuses the painter, although it identifies how the canvases fall short
+    of both aims and patrons’ wishes.
 - option: B
-  error: matches-the-sneer
-  note: Fits an essay that sneers at the stiffness of the figures, which the text says this essay does not do.
+  error: mistakes-balance-for-contempt
+  note: Suggests contempt for the figures, although the essay avoids sneering while still judging the
+    work.
 - option: C
-  error: hesitant-for-balanced
-  note: Means shy or hesitant, but the essay is described as setting out plainly what the painter attempted and where he fell short.
+  error: mistakes-restraint-for-hesitation
+  note: Suggests uncertainty, although the essay directly compares the canvases with the painter’s aims
+    and patrons’ wishes.

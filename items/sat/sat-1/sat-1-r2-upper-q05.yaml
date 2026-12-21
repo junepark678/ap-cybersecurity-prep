@@ -20,7 +20,9 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and its characters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage and its characters are invented for this form and written from the author''s
+    own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit:
+    gpt-6-luna (openai) revised the item following independent editorial review.'
   registered:
     people:
     - Hollis
@@ -32,15 +34,20 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Hollis had spent his retirement building a model of the town where he was born, with every roofline in balsa and every lamp-post a bent pin. On the morning of the town's centenary he set it on a trestle table in the community hall, among the raffle prizes and lemon cakes. Then a child asked where the people were. Hollis, who had thought for an hour about the width of every alley, looked at the empty streets and, for the first time, saw how still they were.
+  - Hollis had spent his retirement building a model of the town where he was born, with every roofline
+    in balsa and every lamp-post a bent pin. On the morning of the town's centenary he set it on a trestle
+    table in the community hall, among the raffle prizes and lemon cakes. Then a child asked where the
+    people were. Hollis, who had thought for an hour about the width of every alley, looked at the empty
+    streets and, for the first time, saw how still they were.
 stem:
 - type: paragraph
   text: Which choice best describes the function of the final sentence in the text as a whole?
 options:
-  A: It adds one more example of the care that Hollis took over the construction of the model.
-  B: It shows Hollis seeing that his careful model leaves out the life of the town it represents.
-  C: It reports a criticism of the model that Hollis dismisses as unfair.
-  D: It explains why the model was set among the raffle prizes and the lemon cakes.
+  A: It returns to the care Hollis gave the model by recalling how precisely he planned its alleys.
+  B: It marks Hollis’s recognition that a detailed model of the town still lacks the people who gave it
+    life.
+  C: It shows Hollis deciding that the child’s question overlooks the model’s accurate streets and buildings.
+  D: It explains why Hollis chose the centenary gathering as the place to display the model.
 key: B
 support:
   quotes:
@@ -48,16 +55,23 @@ support:
   - saw how still they were
 rationale:
 - type: paragraph
-  text: Choice B is correct. The child asks where the people are, and the last sentence then shows Hollis looking at the empty streets and seeing how still they are, so it marks his recognition that a model built with such care still lacks the people who made the town live.
+  text: 'Choice B is correct. The child asks where the people are, and Hollis then looks at the empty
+    streets and sees their stillness. That moment changes how he sees the model: its carefully made streets
+    represent the town’s layout but omit its people.'
 - type: paragraph
-  text: Choice A reads the width of the alleys as the point, but that detail only shows how much thought he gave the model before the moment of recognition. Choice C has Hollis dismiss a criticism, whereas he sees the stillness himself. Choice D concerns where the model was placed, which the final sentence does not discuss.
+  text: Choice A draws on the earlier detail about planning the alleys, but the final sentence turns from
+    construction to Hollis’s realization. Choice C invents a defense of the model; Hollis instead notices
+    the emptiness himself. Choice D refers to the display setting, which the final sentence does not explain.
 distractors:
 - option: A
-  error: detail-for-turn
-  note: Mistakes the mention of the alleys for the point of the sentence, which is Hollis's new view of the model, not another detail of its making.
+  error: repeats-earlier-detail
+  note: Uses the alley-planning detail from earlier, while the final sentence presents Hollis’s changed
+    understanding of what the model leaves out.
 - option: C
-  error: invented-dismissal
-  note: Has Hollis reject a criticism, but he reacts to the child's question by looking at the streets and seeing for himself.
+  error: invented-defense
+  note: Has Hollis dismiss the child’s point, although he looks at the empty streets and recognizes their
+    stillness.
 - option: D
-  error: unrelated-explanation
-  note: Gives a reason for where the model was placed, which the final sentence does not address.
+  error: wrong-sentence-function
+  note: Connects the last sentence to the display setting, although it focuses on Hollis’s response to
+    the empty model.
