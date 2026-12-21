@@ -24,53 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: pilot-result-supports-expansion
-  evidence_kind: controlled-branch-comparison
-  direction: evidence-to-decision
+  concept: chronological-sequence-after-review
+  evidence_kind: process-sequence
+  direction: earlier-review-to-later-return
 passage:
   kind: text
   paragraphs:
-  - A city library tested two ways to remind patrons about returning borrowed tools. Branches that
-    sent a text reminder three days before the due date recorded more on-time returns than branches
-    that posted a notice at checkout. The pilot used the same return period and reminder wording
-    at every branch. ______, the library plans to expand the text reminder to its other branches
-    next season.
+  - The neighborhood council received a draft plan for converting an unused rail depot into a weekend
+    market. Members first reviewed the proposal’s site map and vendor-access notes; the planning
+    office then checked the draft against fire-lane and accessibility rules. ______, the office
+    sent the council a marked-up version for its next meeting.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: On that evidence
-  B: Even so
-  C: For example
-  D: In the meantime
+  A: Afterward
+  B: Nevertheless
+  C: For instance
+  D: Similarly
 key: A
 support:
   quotes:
-  - Branches that sent a text reminder three days before the due date recorded more on-time returns
-  - the library plans to expand the text reminder to its other branches next season
+  - the planning office then checked the draft against fire-lane and accessibility rules
+  - the office sent the council a marked-up version for its next meeting
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The higher on-time return rate in the text-reminder branches supports
-    the planned expansion.
+  text: 'Choice A is correct. “Afterward” signals the next event in the sequence: the planning office
+    checked the draft, then sent the council a marked-up version.'
 - type: paragraph
-  text: Choice B is incorrect. The plan follows the reported improvement rather than proceeding
-    despite a contrary result.
+  text: Choice B is incorrect. The marked-up version follows the office’s review; the passage gives
+    no obstacle or contrary circumstance.
 - type: paragraph
-  text: Choice C is incorrect. The final sentence draws a decision from the comparison; it does
-    not give an example of the preceding setup.
+  text: Choice C is incorrect. The marked-up version is the next step after review, not an example
+    of the access notes or safety rules.
 - type: paragraph
-  text: Choice D is incorrect. The pilot result motivates the expansion, and the passage gives no
-    intervening event or timing shift.
+  text: Choice D is incorrect. The office’s review and its later return of the draft are successive
+    actions, not parallel ones.
 distractors:
 - option: B
   error: concession
-  note: The plan follows the reported improvement rather than proceeding despite a contrary result.
+  note: The marked-up version follows the office’s review; the passage gives no obstacle or contrary
+    circumstance.
 - option: C
   error: illustration
-  note: The final sentence draws a decision from the comparison; it does not give an example of
-    the preceding setup.
+  note: The marked-up version is the next step after review, not an example of the access notes
+    or safety rules.
 - option: D
-  error: time-shift
-  note: The pilot result motivates the expansion, and the passage gives no intervening event or
-    timing shift.
+  error: comparison
+  note: The office’s review and its later return of the draft are successive actions, not parallel
+    ones.
