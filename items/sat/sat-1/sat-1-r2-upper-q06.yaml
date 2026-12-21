@@ -33,36 +33,39 @@ passage:
   kind: text
   paragraphs:
   - In a teaching case about the invented city of Torvale, historians have long explained its walls as
-    protection from the raiders of the 1420s. One historian objects that construction began in 1409, twelve
-    years before the first recorded raid in 1421, so that raid cannot explain the walls' original purpose.
-    She also notes that 1409 was the year the city and its bishop disputed who could collect tolls at the
-    gates. The historian therefore argues that the walls first asserted the city's control over the gates; their
-    later use against raiders remains possible.
+    protection from raiders. One historian compares that account with an explanation based on civic control;
+    construction
+    began in 1409, before the first recorded raid in 1421, and the city and its bishop disputed who could
+    collect gate tolls in 1409. The chronology weakens the claim that the recorded raid prompted the original
+    construction, while the toll dispute supports the historian's argument that the walls initially asserted
+    the city's control over the gates. The first recorded raid does not rule out earlier threats, and the walls
+    may later have served a defensive role.
 stem:
 - type: paragraph
   text: Which choice best describes how the historian develops the argument?
 options:
-  A: She cites the date gap against the raid explanation, then links construction to the toll dispute as evidence of initial gate control, while allowing later defense.
-  B: She treats the toll dispute as evidence of an initial defensive purpose, then uses the raid to argue that gate control became the later purpose.
-  C: She accepts the raid as the cause of construction, then cites the toll dispute to argue that the walls later regulated gate access.
-  D: She uses the early date to rule out any defensive role, then presents the toll dispute as proof of an exclusive gate-control purpose.
+  A: She weighs defense against gate control, using the dates to weaken the raid as the original trigger and the toll dispute to support initial civic control, while allowing later defense.
+  B: She weighs both accounts but treats the toll dispute as evidence for an initial defensive purpose and the recorded raid as proof that gate control came later.
+  C: She uses the date of the first recorded raid to establish that it prompted construction, then treats the toll dispute as evidence only about the walls' later use.
+  D: She favors the gate-control account, taking the first recorded raid's later date to prove there were no earlier threats and the toll dispute to establish that the walls never served defensively.
 key: A
 support:
   quotes:
-  - construction began in 1409, twelve
-    years before the first recorded raid in 1421
+  - construction began in 1409, before the first recorded raid in 1421
+  - disputed who could collect gate tolls in 1409
+  - may later have served a defensive role
 rationale:
 - type: paragraph
-  text: Choice A is correct. The historian first uses chronology to undercut the claim that the 1421 raid prompted construction begun in 1409. She then links the 1409 toll dispute to an initial gate-control purpose and explicitly allows later defense.
+  text: Choice A is correct. It compares the long-standing defensive explanation with the historian's gate-control explanation. The 1409 start date weakens the claim that the first recorded raid in 1421 prompted the original construction, while the contemporaneous toll dispute supports initial civic control. The historian leaves open both earlier threats and a later defensive use.
 - type: paragraph
-  text: Choice B assigns the toll dispute a defensive purpose and makes the later raid evidence for a subsequent toll-control role; the historian argues the reverse about the original purpose and does not use the raid that way. Choice C says the raid explains the original construction, which conflicts with her chronology-based objection. Choice D turns her rejection of the raid as the original cause into rejection of every defensive use, and overstates the toll dispute as proof.
+  text: Choice B accurately recognizes that the historian considers both accounts, but reverses the evidence; the toll dispute supports initial gate control, and she does not use the recorded raid to establish a later civic purpose. Choice C accurately notes that the raid is part of the earlier defensive explanation, but wrongly says the historian accepts it as the construction trigger and reduces the toll dispute to later use. Choice D correctly identifies the historian's preference for gate control, but overstates the date gap as proof against earlier threats and the toll dispute as proof against any later defense.
 distractors:
 - option: B
   error: misassigns-evidence-and-purpose
-  note: Makes the toll dispute support an initial defensive purpose and the raid support later gate control, contrary to the historian's reasoning.
+  note: Correctly identifies the historian's comparison of explanations but assigns the toll dispute and recorded raid to the wrong purposes and periods.
 - option: C
   error: accepts-challenged-cause
-  note: Treats the 1421 raid as explaining construction begun in 1409, the chronology the historian uses to challenge the familiar account.
+  note: Correctly recalls that the familiar account is defensive, but says the historian accepts the 1421 raid as the trigger despite the 1409 start date.
 - option: D
   error: overstates-rejection-and-evidence
-  note: Mistakes the historian's objection to the raid as the original cause for rejection of any later defense, and treats the toll dispute as proof of an exclusive purpose.
+  note: Correctly identifies the historian's preferred gate-control account, but treats the first recorded raid as proof no earlier threats existed and the toll dispute as proof of exclusive purpose.

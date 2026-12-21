@@ -31,10 +31,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'The art historian''s catalogue essay on the forgotten portraitist is ______: it praises the unusual
-    control of light in three canvases, then traces how the portraitist''s stiff poses failed to meet his
-    patrons'' requests for lively likenesses. The essay also notes that the painter deliberately used
-    rigid poses to signal civic formality, while distinguishing that aim from the patrons'' unmet requests.'
+  - 'The art historian''s catalogue essay on the forgotten portraitist is ______: it singles out the
+    unusual control of light in three canvases, yet notes that patrons repeatedly asked for more lively
+    likenesses after receiving portraits with stiff poses. The essay connects those poses to the painter''s
+    stated aim of signaling civic formality, while observing that this purpose did not fulfill the patrons'' requests.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -46,20 +46,21 @@ options:
 key: D
 support:
   quotes:
-  - praises the unusual control of light in three canvases
-  - distinguishing that aim from the patrons' unmet requests
+  - unusual control of light in three canvases
+  - patrons repeatedly asked for more lively likenesses
+  - stated aim of signaling civic formality
 rationale:
 - type: paragraph
-  text: Choice D is correct. The essay recognizes a specific artistic strength while identifying a concrete failure against the patrons' wishes. It then accounts for the stiffness as intentional civic signaling without treating that aim as satisfying the patrons. Judicious describes this reasoned assessment of evidence on both sides.
+  text: Choice D is correct. The essay's attention to the light suggests real praise, while the patrons' repeated requests indicate that the stiff poses did not succeed as lively likenesses. By relating the poses to the painter's civic aim without claiming that aim met the patrons' wishes, the essay weighs achievement, reception, and purpose. Judicious describes that considered assessment.
 - type: paragraph
-  text: Choice A suggests undue indulgence, but the essay explicitly says the poses failed to meet the patrons' requests. Choice B suggests contempt, but the essay praises control of light and explains the poses' civic purpose. Choice C suggests hesitation, but the essay makes definite judgments about both the technique and its reception.
+  text: Choice A suggests excessive leniency; although the essay recognizes a civic purpose, it still notes the patrons' repeated requests for livelier likenesses. Choice B suggests outright rejection; the essay singles out the control of light and connects the poses to an intentional aim. Choice C suggests uncertainty; the essay presents the painter's purpose and the patrons' response as distinct, definite considerations.
 distractors:
 - option: A
   error: overlooks-shortcomings
-  note: The essay says the poses failed to meet the patrons' requests, direct evidence that it does not overlook shortcomings.
+  note: The essay notes repeated requests for livelier likenesses, evidence that it does not excuse the poses' failure to satisfy the patrons.
 - option: B
   error: mistakes-balance-for-contempt
-  note: The essay praises the light and explains the rigid poses' civic purpose, evidence inconsistent with contemptuous dismissal.
+  note: The essay singles out the light and connects the poses to a civic aim, evidence inconsistent with outright rejection.
 - option: C
   error: mistakes-restraint-for-hesitation
-  note: The essay states that the poses failed the patrons' request and served a separate civic aim, so its assessment is definite rather than hesitant.
+  note: The essay clearly distinguishes the painter's stated purpose from the patrons' response, rather than expressing uncertainty about either.
