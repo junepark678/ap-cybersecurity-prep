@@ -102,7 +102,7 @@ async function beginTimed(page: Page) {
 
 /**
  * The frame's F6 regions in document order, the order F6 visits them where the sitting binds it (shell/regions.ts).
- * A plan sitting does not bind F6 yet; the legacy sitting below does, and is cycled for real.
+ * The legacy sitting below is cycled for real here; plan sittings are cycled in plan-regions.spec.ts (#481).
  */
 const regions = (page: Page) => page.locator('[data-region]').evaluateAll(list => list.map(element => element.getAttribute('data-region')));
 /** The F6 region focus is in. */
