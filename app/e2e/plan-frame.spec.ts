@@ -4,6 +4,9 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { pressCode } from './harness';
 import { modifiersOf, pagePlatform } from './support/keys';
+import {
+  characterMiddle, doubleClickReleasedAt, drag, onePixelDrag, outside, pressEnterOn, selectedText, selectionReaches,
+} from './support/choice-gestures';
 import { appRoot } from './support/paths';
 import { resumeFromHome, seedSitting, sittingRecord } from './support/sitting';
 import { KEY_ACTIONS } from '../src/shell/hooks/keymap.generated';
@@ -212,6 +215,157 @@ test('R21: a double click, triple click or drag over a choice\'s text never chan
   await page.keyboard.press('Space');
   await expect(choice('D')).toHaveAttribute('aria-checked', 'true');
   await expect.poll(() => saved(page, id)).toBe('D');
+});
+
+test.describe('a gesture that selects text in a live sitting\'s choice changes nothing (#447, ADR 0005 section 5)', () => {
+  // fx-branch's first section: four choice prompts whose options are their letters.
+  const item = (number: number) => `fx-branch-r1-q0${number}`;
+  const ITEM = item(1);
+  const pane = (page: Page, id: string) => page.locator(`.QuestionPane[data-item="${id}"]`);
+  const choice = (page: Page, letter: string) => page.locator(`.QuestionPane .Choice[data-option="${letter}"]`);
+  const words = (page: Page, letter: string) => choice(page, letter).locator('.Choice__text');
+  const items = async (page: Page) =>
+    ((await savedPlans(page))[0]?.snapshot.state.items ?? {}) as Record<string, { response: unknown; eliminated: string[] }>;
+
+  /** The first prompt open in a new untimed sitting, with nothing chosen. */
+  async function sitting(page: Page, appUrl: string) {
+    await open(page, appUrl);
+    await begin(page, BRANCH);
+    await startSection(page);
+    await expect(pane(page, ITEM)).toBeVisible();
+  }
+  /** C chosen and saved on the first prompt: where each gesture starts. */
+  async function chosenC(page: Page, appUrl: string) {
+    await sitting(page, appUrl);
+    await choice(page, 'C').click();
+    await expectState(page, 'C');
+  }
+  /** The open prompt's answer on screen, and the saved answer and strikes of `id`. */
+  async function expectState(page: Page, selected: string | null, id = ITEM) {
+    for (const letter of ['A', 'B', 'C', 'D'])
+      await expect(choice(page, letter), `${letter} checked`).toHaveAttribute('aria-checked', String(letter === selected));
+    await expect(page.locator('.QuestionPane .Choice--eliminated')).toHaveCount(0);
+    await expect.poll(async () => {
+      const value = (await items(page))[id];
+      return value && { response: value.response, eliminated: value.eliminated };
+    }).toEqual({ response: selected, eliminated: [] });
+  }
+  /** Reload, resume from Home and find `id` open with the same answer. */
+  async function expectAfterResume(page: Page, selected: string | null, id = ITEM) {
+    await page.reload();
+    await resumeButton(page, BRANCH, 1).press('Enter');
+    await expect(pane(page, id)).toBeVisible();
+    await expectState(page, selected, id);
+  }
+  /** The middle of B's text, and a point in the gap between B and C, outside every choice. */
+  async function points(page: Page) {
+    const middle = await characterMiddle(words(page, 'B'), 0);
+    const [b, c] = [await choice(page, 'B').boundingBox(), await choice(page, 'C').boundingBox()];
+    const gap = { x: Math.round(middle.x), y: Math.round((b!.y + b!.height + c!.y) / 2) };
+    expect(await outside(page, gap, '.Choice'), 'the gap is outside every choice').toBe(true);
+    return { text: { x: Math.round(middle.x), y: middle.y }, gap };
+  }
+
+  test('a double or triple click, with the second press released on the choice or in the gap below it, after resuming too (R19)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    await words(page, 'B').dblclick();
+    await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s text').toBe(true);
+    await words(page, 'B').click({ clickCount: 3 });
+    await expectState(page, 'C');
+    // On the chosen answer's own text, neither clears it (DEC-33).
+    await words(page, 'C').dblclick();
+    await expectState(page, 'C');
+    await words(page, 'C').click({ clickCount: 3 });
+    await expectState(page, 'C');
+    const { text: at, gap } = await points(page);
+    await doubleClickReleasedAt(page, at, gap);
+    await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B'))).toBe(true);
+    await expectAfterResume(page, 'C');
+    // A single click still chooses at once, and so does the keyboard.
+    await words(page, 'B').click();
+    await expect(choice(page, 'B'), 'no wait for a second click').toHaveAttribute('aria-checked', 'true', { timeout: 250 });
+    await expectState(page, 'B');
+    await choice(page, 'D').focus();
+    await page.keyboard.press('Space');
+    await expectState(page, 'D');
+  });
+
+  test('a drag across a choice\'s text, released on it or off it, and a 1 px drag across a character, after resuming too (R20)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const { text: at, gap } = await points(page);
+    // Each gesture starts with nothing selected: one that selects exactly what is already selected selects nothing new.
+    const unselect = () => page.evaluate(() => document.getSelection()!.removeAllRanges());
+    await drag(page, { x: at.x - 3, y: at.y }, { x: at.x + 6, y: at.y });
+    await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B')), 'the drag selected B\'s text').toBe(true);
+    await unselect();
+    await drag(page, { x: at.x - 3, y: at.y }, gap);
+    await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B'))).toBe(true);
+    await unselect();
+    await onePixelDrag(page, words(page, 'B'), 0);
+    await expectState(page, 'C');
+    expect(await selectedText(page), 'the one character').toBe('B');
+    await expectAfterResume(page, 'C');
+  });
+
+  for (const [name, start] of [['Next', 1], ['Back', 2]] as const) {
+    test(`a press held on a choice while ${name} opens another prompt chooses nothing there, after resuming too (R34)`, async ({ page, appUrl }) => {
+      const blank = async () => {
+        await expect(page.locator('.QuestionPane .Choice[aria-checked="true"]'), 'nothing chosen on screen').toHaveCount(0);
+        await expect.poll(async () => Object.values(await items(page)).map(value => value.response)).toEqual([null, null, null, null]);
+      };
+      await sitting(page, appUrl);
+      if (start === 2) {
+        await page.getByRole('button', { name: 'Next', exact: true }).click();
+        await expect(pane(page, item(2))).toBeVisible();
+      }
+      const { text: at } = await points(page);
+      await page.mouse.move(at.x, at.y);
+      await page.mouse.down();
+      await pressEnterOn(page.getByRole('button', { name, exact: true }));
+      await expect(pane(page, item(3 - start))).toBeVisible();
+      expect(await outside(page, at, '.Choice[data-option="B"]'), 'the release lands on the other prompt\'s B').toBe(false);
+      await page.mouse.up();
+      await blank();
+      await page.reload();
+      await resumeButton(page, BRANCH, 1).press('Enter');
+      await expect(pane(page, item(3 - start))).toBeVisible();
+      await blank();
+    });
+  }
+
+  for (const via of ['the left page', 'Home'] as const) {
+    test(`a press held on a choice while the attempt is left and resumed from ${via} chooses nothing, after resuming too (R33)`, async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { text: at } = await points(page);
+      // A press on B's letter, held after a 1 px move across it, which selects it.
+      await page.mouse.move(at.x - 1, at.y);
+      await page.mouse.down();
+      await page.mouse.move(at.x, at.y);
+      // Leave and resume from the keyboard while the press is held.
+      await page.getByRole('button', { name: 'More', exact: true }).press('Enter');
+      // The menu focuses its first row once it opens; move from there.
+      await expect(page.getByRole('menuitem').first()).toBeFocused();
+      await page.getByRole('menuitem', { name: 'Leave Attempt' }).press('Enter');
+      const dialog = page.getByRole('dialog', { name: 'Leave this attempt?' });
+      await dialog.getByRole('checkbox').press('Space');
+      await dialog.getByRole('button', { name: 'Leave Attempt', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { name: 'You left this attempt' })).toBeFocused();
+      await expect.poll(async () => (await savedPlans(page))[0]?.snapshot.state.left).toBe(true);
+      if (via === 'Home') {
+        await page.getByRole('button', { name: 'Back to Home', exact: true }).press('Enter');
+        await resumeButton(page, BRANCH, 1).press('Enter');
+      } else await page.getByRole('button', { name: `Resume ${BRANCH}`, exact: true }).press('Enter');
+      await expect(pane(page, ITEM)).toBeVisible();
+      expect(await outside(page, at, '.Choice[data-option="B"]'), 'the release lands on the resumed prompt\'s B').toBe(false);
+      await page.mouse.up();
+      await expectState(page, 'C');
+      await expectAfterResume(page, 'C');
+    });
+  }
 });
 
 test('a wide formula in a choice scrolls by keyboard without choosing it, and its full stop stays on its line', async ({ page, appUrl, shot }) => {
