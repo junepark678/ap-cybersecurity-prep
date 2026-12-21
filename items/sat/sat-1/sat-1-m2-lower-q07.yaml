@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q07
+slot:
+  number: 7
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 60
+  calculator_use: graph
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The parabola, the line and the question about their intersection points are composed for this form from general knowledge of systems of equations; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sum-of-intersection-x-coordinates-of-parabola-and-line
+  concept: equate-expressions-and-read-both-solutions
+  evidence_kind: symbolic
+  direction: find-sum
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, the graphs of \(y = x^2 - x - 4\) and \(y = 2x + 6\) intersect at two points. What is the sum of the \(x\)-coordinates of these two points?
+key:
+- '3'
+rationale:
+- type: paragraph
+  text: 'At an intersection point the two expressions for \(y\) are equal: \(x^2 - x - 4 = 2x + 6\), so \(x^2 - 3x - 10 = 0\) and \((x - 5)(x + 2) = 0\). The \(x\)-coordinates are 5 and \(-2\), and their sum is 3.'
+- type: paragraph
+  text: Graphing both equations shows the same two intersection points, \((5, 16)\) and \((-2, 2)\).
+distractors:
+- value: '7'
+  error: difference-instead-of-sum
+  note: Finds the x-coordinates 5 and -2 and subtracts them, 5 - (-2), instead of adding.
+- value: '-10'
+  error: product-instead-of-sum
+  note: Reports the constant term of x^2 - 3x - 10 = 0, which is the product of the x-coordinates.
+- value: '18'
+  error: sums-the-y-coordinates
+  note: Finds both intersection points correctly and adds their y-coordinates, 16 + 2, instead of their x-coordinates.
+calculator_path:
+- op: plot
+  expr: x^2-x-4
+  reads: the parabola opens upward, with its lowest point at x = 0.5
+- op: plot
+  expr: 2*x+6
+  reads: with the window extended so y reaches 20, the line meets the parabola at two points, with x-coordinates -2 and 5
+skeleton: Equate the two expressions for the dependent variable, solve the resulting quadratic for both solutions and add their first coordinates.
+params:
+  power: 2
+  const: 4
+  slope: 2
+  intercept: 6
+task: What is the sum of the \(x\)-coordinates of these two points?
+bindings:
+- in: stem
+  text: \(y = x^<<power>> - x - <<const>>\)
+- in: stem
+  text: \(y = <<slope>>x + <<intercept>>\)
+- in: path
+  text: x^<<power>>-x-<<const>>
+- in: path
+  text: <<slope>>*x+<<intercept>>

@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q13
+slot:
+  number: 13
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The exponential decay function and the four statements about it are composed for this form from general knowledge of exponential functions; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-the-factor-of-an-exponential-function
+  concept: percent-decay-from-a-multiplier
+  evidence_kind: symbolic
+  direction: choose-the-true-statement
+stem:
+- type: paragraph
+  text: The function \(f\) is defined by \(f(t) = 12000(0.85)^t\). Which of the following statements about \(f\) is true?
+options:
+  A: The value of \(f(t)\) decreases by 85% for each 1-unit increase in \(t\).
+  B: The value of \(f(t)\) decreases by 1,800 for each 1-unit increase in \(t\).
+  C: The value of \(f(t)\) decreases by 0.85% for each 1-unit increase in \(t\).
+  D: The value of \(f(t)\) decreases by 15% for each 1-unit increase in \(t\).
+key: D
+rationale:
+- type: paragraph
+  text: Choice D is correct. Each 1-unit increase in \(t\) multiplies \(f(t)\) by 0.85, which keeps 85% of the value and removes 100% - 85% = 15% of it.
+- type: paragraph
+  text: 'Choice A is incorrect because 85% is the part that remains, not the part removed. Choice B is incorrect because 1,800 is 15% of the starting value, 12000, but the amount removed changes each unit: the first drop is 1,800 and the second is 1,530. Choice C is incorrect because it reads the multiplier 0.85 as a percent.'
+distractors:
+- option: A
+  error: remaining-percent-as-decrease
+  note: Reads the multiplier 0.85 as an 85% decrease, when 85% of the value is what remains.
+- option: B
+  error: constant-drop-for-exponential
+  note: Takes 15% of the starting value, 1,800, as a constant amount removed each unit, as for a linear function.
+- option: C
+  error: multiplier-as-percent
+  note: Reads the multiplier 0.85 as 0.85 percent instead of 85 percent.
+skeleton: Read the constant multiplier of an exponential function as a percent, subtract it from one hundred percent to find the percent decrease and reject a constant-amount description.
+params:
+  start: 12000
+  factor: '0.85'
+task: Which of the following statements about \(f\) is true?
+bindings:
+- in: stem
+  text: \(f(t) = <<start>>(<<factor>>)^t\)

@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Ilse Torrance
+    - Odile
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: restrictive-appositive-no-commas
+  evidence_kind: one-of-several
+  direction: name-needed-to-identify
+passage:
+  kind: text
+  paragraphs:
+  - The explorer Ilse Torrance had three sisters, and all of them kept travel journals. Her sister ______ kept hers for fifty years, and historians quote it more often than the other two journals combined.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', Odile,'
+  B: Odile,
+  C: Odile
+  D: ', Odile'
+key: C
+support:
+  convention: restrictive-appositive-no-commas
+rationale:
+- type: paragraph
+  text: Choice C is correct. The explorer had three sisters, so the words her sister do not say which one is meant, and the name Odile is needed to identify her. A name that is needed for identification takes no commas, and no comma separates the subject from its verb kept.
+- type: paragraph
+  text: Choice A sets the name off with two commas as if it were extra information, but with three sisters the name is needed. Choice B puts a comma between the subject and its verb. Choice D puts a single comma before the name, which splits the noun from the name that identifies it.
+distractors:
+- option: A
+  error: commas-around-needed-name
+  note: Sets the name off as extra information, but with three sisters the name is needed to say which sister is meant.
+- option: B
+  error: comma-before-verb
+  note: Puts a comma between the subject, her sister Odile, and its verb kept.
+- option: D
+  error: single-comma-before-name
+  note: Puts a comma before the name only, which splits the noun sister from the name that identifies her.
