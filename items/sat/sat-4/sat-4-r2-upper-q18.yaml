@@ -20,51 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: independent-clause-joining
+  concept: semicolon-between-related-clauses
   evidence_kind: two-independent-clauses
   direction: related-details
 passage:
   kind: text
   paragraphs:
-  - A ballet studio is replacing its worn marley floor. The director has ruled out a glossy finish because
-    glare can make it harder for dancers to judge the floor's surface. She also wants a material that
-    can be rolled away when the room hosts other events.______
+  - A conservator is documenting a set of painted theater flats before they are moved into storage.
+    The inventory records the paint layers, frame dimensions, and any repairs visible under ordinary
+    light. A second inspection uses a portable lamp to reveal faint marks along the edges. The two
+    records serve different purposes ______ together they give future staff a fuller account of
+    each flat.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The supplier offered a matte vinyl surface; it can be stored in a compact roll.
-  B: The supplier offered a matte vinyl surface, it can be stored in a compact roll.
-  C: The supplier offered a matte vinyl surface it can be stored in a compact roll.
-  D: 'The supplier offered: a matte vinyl surface; it can be stored in a compact roll.'
+  A: '; '
+  B: ','
+  C: 'that '
+  D: 'because of '
 key: A
 support:
   quotes:
-  - A ballet studio is replacing its worn marley floor
-  convention: semicolon-between-independent-clauses
+  - The two records serve different purposes
+  - together they give future staff a fuller account
+  convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice A is correct. Both clauses are independent and closely related, so a semicolon correctly
-    joins them.
+  text: Choice A is correct. The words on both sides are independent clauses, and a semicolon correctly
+    joins these closely related complete thoughts.
 - type: paragraph
-  text: Choice B is incorrect. The comma alone cannot join the two independent clauses.
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. The two independent clauses run together without punctuation or a conjunction.
+  text: Choice C is incorrect. 'Purposes that together they give' does not form a grammatical relative
+    clause; 'that' cannot be followed by the subject 'they' in this construction.
 - type: paragraph
-  text: Choice D is incorrect. The colon follows the incomplete verb phrase offered, so it separates the
-    verb from its direct object.
+  text: Choice D is incorrect. 'Because of' must be followed by a noun phrase, not the clause 'together
+    they give future staff a fuller account.'
 distractors:
 - option: B
   error: comma-splice
-  note: The comma alone cannot join the two independent clauses.
+  note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: fused-sentence
-  note: The two independent clauses run together without punctuation or a conjunction.
+  error: invalid-relative-clause
+  note: '''That'' cannot introduce this relative clause before the separate subject ''they.'''
 - option: D
-  error: explanation-colon
-  note: The colon follows the incomplete verb phrase offered, so it separates the verb from its direct
-    object.
+  error: preposition-before-clause
+  note: '''Because of'' must be followed by a noun phrase, not a finite clause.'

@@ -20,51 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: punctuation-within-clause
-  concept: conjunctive-adverb
+  concept: future-perfect-passive-sequence
   evidence_kind: inserted-adverb
   direction: limit-causal-claim
 passage:
   kind: text
   paragraphs:
-  - In a greenhouse trial, seedlings received the same amount of water but were grown under lamps of different
-    colors. The blue-light group developed shorter stems than the red-light group, although both groups
-    produced a similar number of leaves. Researchers are repeating the trial with more seedlings to see
-    whether the stem difference persists.______
+  - A history class is transcribing a set of letters written during a regional rail strike. The
+    letters describe delayed deliveries, canceled meetings, and improvised routes between towns.
+    The students compare those accounts with dated station notices before writing a summary. By
+    the time the class presents its findings, each letter ______ checked against at least one notice
+    from the same week.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The first result, however does not establish that blue light alone caused the difference.
-  B: The first result, however, does not establish that blue light alone caused the difference.
-  C: The first result; however, does not establish that blue light alone caused the difference.
-  D: The first result, however, does not establish that blue light alone caused the difference,
+  A: was
+  B: will have been
+  C: are
+  D: will be
 key: B
 support:
   quotes:
-  - In a greenhouse trial, seedlings received the same amount of water but were grown under lamps of different
-    colors
-  convention: paired-commas-around-conjunctive-adverb
+  - By the time the class presents its findings, each letter
+  convention: tense-sequence
 rationale:
 - type: paragraph
-  text: Choice B is correct. The commas correctly set off however inside an independent clause, and the
-    statement avoids overstating the preliminary result.
+  text: Choice B is correct. “By the time the class presents” sets a future reference point; the
+    future perfect passive shows that each singular letter will already have undergone checking
+    by then.
 - type: paragraph
-  text: Choice A is incorrect. The inserted however requires a comma after it.
+  text: Choice A is incorrect. The past form places the checking before the future presentation
+    context.
 - type: paragraph
-  text: Choice C is incorrect. The semicolon incorrectly separates the subject from its predicate.
+  text: Choice C is incorrect. “Are” is plural and does not agree with the singular subject “each
+    letter.”
 - type: paragraph
-  text: Choice D is incorrect. A completed independent clause cannot end with a comma here.
+  text: Choice D is incorrect. “Will be checked” gives a future passive but does not express that
+    the checking will be completed by the presentation.
 distractors:
 - option: A
-  error: missing-closing-comma
-  note: The inserted however requires a comma after it.
+  error: past-tense
+  note: The past form places the checking before the future presentation context.
 - option: C
-  error: semicolon-in-clause
-  note: The semicolon incorrectly separates the subject from its predicate.
+  error: plural-agreement
+  note: “Are” is plural and does not agree with the singular subject “each letter.”
 - option: D
-  error: dangling-comma
-  note: A completed independent clause cannot end with a comma here.
+  error: future-without-completion
+  note: “Will be checked” gives a future passive but does not express that the checking will be
+    completed by the presentation.
