@@ -2,6 +2,7 @@ import type { Point } from '../fit/fit';
 import { clamp, formatNumber, tidy, tidyFine } from './numbers';
 import type { PlotEntry } from './jobs';
 import type { PointKind } from './points';
+import { insideDrawn, type RelationShape } from './relation';
 import { ticksFor, tickLabel, type Ticks } from './ticks';
 import { xToPx, yToPx, type PlotRect, type Viewport } from './viewport';
 
@@ -14,7 +15,7 @@ import { xToPx, yToPx, type PlotRect, type Viewport } from './viewport';
 /** What of a 2D context the drawing uses, so a test can supply a recorder. */
 export type Context2D = Pick<CanvasRenderingContext2D,
   'save' | 'restore' | 'beginPath' | 'moveTo' | 'lineTo' | 'stroke' | 'fill' | 'arc' | 'rect' | 'clip' | 'fillRect' | 'strokeRect'
-  | 'fillText' | 'strokeText' | 'setLineDash' | 'setTransform' | 'clearRect' | 'measureText'> & {
+  | 'fillText' | 'strokeText' | 'setLineDash' | 'setTransform' | 'clearRect' | 'measureText' | 'closePath'> & {
   fillStyle: CanvasRenderingContext2D['fillStyle'];
   strokeStyle: CanvasRenderingContext2D['strokeStyle'];
   lineWidth: number;
@@ -53,6 +54,62 @@ export const curveStyle = (index: number): CurveStyle => CURVE_STYLES[index % CU
 
 export const PAINT = { page: '#ffffff', ink: '#1c1c1c', grid: '#dcdcdc', axis: '#1c1c1c', text: '#2e2e2e', frame: '#767676', halo: '#ffffff' } as const;
 
+/** The colours one drawing uses: `PAINT`, or in forced colours the system's two (`contrastPaint`). */
+type Paint = { readonly [K in keyof typeof PAINT]: string };
+
+/**
+ * How the graph is drawn for contrast (#376). `more` (the reader asked for more contrast): shading is hatching alone, darker and
+ * thicker, with no tint. `forced` (the system forces its own colours): everything is drawn in the system's text colour on its
+ * background, read from the canvas element's computed style; curves and regions are told apart by dash, hatch direction and
+ * name, never by colour.
+ */
+export type Contrast =
+  | { readonly kind: 'normal' }
+  | { readonly kind: 'more' }
+  | { readonly kind: 'forced'; readonly ink: string; readonly page: string };
+
+const contrastPaint = (contrast: Contrast | undefined): Paint =>
+  contrast?.kind === 'forced'
+    ? { page: contrast.page, ink: contrast.ink, grid: contrast.ink, axis: contrast.ink, text: contrast.ink, frame: contrast.ink, halo: contrast.page }
+    : PAINT;
+
+/**
+ * The shading of a relation's region (#376). Each row's region is hatched in its own direction (by its style, like its colour),
+ * so two regions are told apart without colour and, where they overlap, their hatching crosses: the overlap of a system shows as
+ * a cross-hatch. A light tint of the row's colour lies under the hatching, except in more or forced contrast.
+ */
+export const HATCH = {
+  /** Directions in degrees, anticlockwise from the x axis, by style index. */
+  angles: [45, 135, 0, 90, 22.5, 112.5, 67.5, 157.5] as readonly number[],
+  /** Distance between hatch lines, in CSS pixels. */
+  spacing: 9,
+  width: 1.25,
+  /** Opacity of the hatch lines and of the tint, in normal contrast. */
+  lineAlpha: 0.6,
+  tintAlpha: 0.1
+} as const;
+
+/** The dash of a strict inequality's boundary, whose points are not in the relation; an inclusive boundary is solid (#376). */
+export const STRICT_DASH: readonly number[] = [7, 5];
+
+export const hatchAngle = (index: number): number => HATCH.angles[index % HATCH.angles.length]!;
+
+/**
+ * How a curve is stroked: a function or an equation by its style; the boundary of an inequality dashed when it is strict and
+ * solid when it is inclusive, whatever the style's own dash (#376).
+ */
+export function strokeOf(style: CurveStyle, shape: RelationShape | null): { readonly dash: readonly number[]; readonly width: number } {
+  if (!shape?.region) return { dash: style.dash, width: style.width };
+  return { dash: shape.region.strict ? STRICT_DASH : [], width: 2.5 };
+}
+
+/** `#rrggbb` at `alpha` as an rgba() colour. */
+function withAlpha(colour: string, alpha: number): string {
+  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(colour);
+  if (!match) return colour;
+  return `rgba(${parseInt(match[1]!, 16)}, ${parseInt(match[2]!, 16)}, ${parseInt(match[3]!, 16)}, ${alpha})`;
+}
+
 /** Largest pixel offset handed to the canvas; a larger y is drawn at this distance, far outside any view. */
 const DRAW_CLAMP = 50_000;
 
@@ -87,16 +144,21 @@ export interface DrawInput {
   /** The paired data (#375), drawn as dots; none by default. */
   readonly scatter?: readonly Point[];
   readonly fontFamily: string;
+  /** Normal contrast by default. */
+  readonly contrast?: Contrast;
 }
 
 /** Paints the whole graph. The context's transform must already map CSS pixels to device pixels. */
 export function drawGraph(ctx: Context2D, input: DrawInput): void {
   const { size, view } = input;
   const rect = plotRectOf(size);
+  const paint = contrastPaint(input.contrast);
+  const forced = input.contrast?.kind === 'forced';
+  const colourOf = (style: CurveStyle): string => (forced ? paint.ink : style.colour);
   ctx.clearRect(0, 0, size.width, size.height);
-  ctx.fillStyle = PAINT.page;
+  ctx.fillStyle = paint.page;
   ctx.fillRect(0, 0, size.width, size.height);
-  drawAxes(ctx, view, rect, input.fontFamily);
+  drawAxes(ctx, view, rect, input.fontFamily, paint, forced);
 
   ctx.save();
   ctx.beginPath();
@@ -104,27 +166,39 @@ export function drawGraph(ctx: Context2D, input: DrawInput): void {
   ctx.clip();
   ctx.lineJoin = 'round';
   ctx.lineCap = 'butt';
-  const labels: EndLabel[] = [];
+  const styleOf = (position: number): CurveStyle => curveStyle(input.styleIndex[position] ?? position);
+  // Regions first, under every curve, each hatched in its own direction (#376).
   for (const [position, entry] of input.entries.entries()) {
-    if (!entry.curve) continue;
-    const style = curveStyle(input.styleIndex[position] ?? position);
-    drawCurve(ctx, view, rect, entry, style);
-    const end = lastVisible(entry.curve.segments, view);
-    if (end) labels.push({ text: entry.label, colour: style.colour, x: MARGINS.left + clamp(xToPx(view, rect, end.x), -DRAW_CLAMP, DRAW_CLAMP), y: MARGINS.top + clamp(yToPx(view, rect, end.y), -DRAW_CLAMP, DRAW_CLAMP) });
+    const shape = entry.relation;
+    if (shape?.region && shape.fills.length) drawRegion(ctx, view, rect, shape, colourOf(styleOf(position)), hatchAngle(input.styleIndex[position] ?? position), input.contrast);
   }
-  ctx.fillStyle = PAINT.axis;
+  const labels: EndLabel[] = [];
+  const toCanvas = (point: { x: number; y: number }): { x: number; y: number } =>
+    ({ x: MARGINS.left + clamp(xToPx(view, rect, point.x), -DRAW_CLAMP, DRAW_CLAMP), y: MARGINS.top + clamp(yToPx(view, rect, point.y), -DRAW_CLAMP, DRAW_CLAMP) });
+  for (const [position, entry] of input.entries.entries()) {
+    const shape = entry.relation;
+    const pieces = entry.curve?.segments ?? shape?.boundary;
+    if (!pieces) continue;
+    const style = styleOf(position);
+    drawPieces(ctx, view, rect, pieces, colourOf(style), strokeOf(style, shape));
+    // A curve is named at its right-hand end; a relation at the rightmost point of its boundary, or inside its region when no
+    // boundary is in view.
+    const end = shape && !entry.curve ? rightmost(pieces, view) ?? (shape.region ? interior(shape, view) : null) : lastVisible(pieces, view);
+    if (end) labels.push({ text: entry.label, colour: colourOf(style), ...toCanvas(end) });
+  }
+  ctx.fillStyle = paint.axis;
   for (const { x, y } of input.scatter ?? []) {
     if (x < view.xMin || x > view.xMax || y < view.yMin || y > view.yMax) continue;
     ctx.beginPath();
     ctx.arc(MARGINS.left + xToPx(view, rect, x), MARGINS.top + yToPx(view, rect, y), 4, 0, 2 * Math.PI);
     ctx.fill();
   }
-  drawEndLabels(ctx, rect, labels, input.fontFamily);
-  if (input.points?.length) drawPoints(ctx, view, rect, input.points);
-  if (input.trace) drawTrace(ctx, view, rect, input.trace, input.fontFamily);
+  drawEndLabels(ctx, rect, labels, input.fontFamily, paint);
+  if (input.points?.length) drawPoints(ctx, view, rect, input.points, paint, forced);
+  if (input.trace) drawTrace(ctx, view, rect, input.trace, input.fontFamily, paint, forced);
   ctx.restore();
 
-  ctx.strokeStyle = PAINT.frame;
+  ctx.strokeStyle = paint.frame;
   ctx.lineWidth = 1;
   ctx.setLineDash([]);
   ctx.strokeRect(MARGINS.left - 0.5, MARGINS.top - 0.5, rect.width + 1, rect.height + 1);
@@ -144,16 +218,17 @@ function fitTicks(ctx: Context2D, low: number, high: number, target: number, ext
   }
 }
 
-function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: string): void {
+function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: string, paint: Paint, forced: boolean): void {
   const left = MARGINS.left;
   const top = MARGINS.top;
   ctx.font = `12px ${fontFamily}`;
   const xTicks = fitTicks(ctx, view.xMin, view.xMax, Math.max(2, Math.floor(rect.width / 70)), rect.width);
   const yTicks = ticksFor(view.yMin, view.yMax, Math.max(2, Math.floor(rect.height / 45)));
-  ctx.fillStyle = PAINT.text;
-  ctx.strokeStyle = PAINT.grid;
+  ctx.fillStyle = paint.text;
+  ctx.strokeStyle = paint.grid;
   ctx.lineWidth = 1;
-  ctx.setLineDash([]);
+  // In forced colours the grid is the text colour too, so it is dotted to stay apart from the axes and the curves.
+  ctx.setLineDash(forced ? [1, 4] : []);
   ctx.textBaseline = 'top';
   ctx.textAlign = 'center';
   for (const value of xTicks.values) {
@@ -201,7 +276,8 @@ function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: st
     ctx.fillText(yLabels[index]!, left - 6, at);
   }
   // The axes themselves, where they cross the view.
-  ctx.strokeStyle = PAINT.axis;
+  ctx.setLineDash([]);
+  ctx.strokeStyle = paint.axis;
   ctx.lineWidth = 1.5;
   if (view.xMin <= 0 && view.xMax >= 0) {
     const at = left + Math.round(xToPx(view, rect, 0)) + 0.5;
@@ -218,7 +294,7 @@ function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: st
     ctx.stroke();
   }
   // Axis names: x at the lower right, y at the upper left, both in the margins.
-  ctx.fillStyle = PAINT.ink;
+  ctx.fillStyle = paint.ink;
   ctx.font = `italic 600 14px ${fontFamily}`;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'bottom';
@@ -229,7 +305,7 @@ function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: st
   if (offset !== null) {
     // Below the x labels, at the lower left: the upper left is where the top y label stands.
     ctx.font = `12px ${fontFamily}`;
-    ctx.fillStyle = PAINT.text;
+    ctx.fillStyle = paint.text;
     ctx.textBaseline = 'bottom';
     ctx.fillText(`y labels are ${offset < 0 ? '-' : '+'} ${formatNumber(Math.abs(offset), 15)}`, left, top + rect.height + MARGINS.bottom + 2);
   }
@@ -248,21 +324,89 @@ function yOffsetOf(view: Viewport): number {
   return tidy(Math.round((view.yMin + view.yMax) / 2 / unit) * unit);
 }
 
-function drawCurve(ctx: Context2D, view: Viewport, rect: PlotRect, entry: PlotEntry, style: CurveStyle): void {
-  const curve = entry.curve!;
+/** Draws pieces `[x0, y0, x1, y1, ...]` of a curve or a boundary in math coordinates. */
+function drawPieces(
+  ctx: Context2D, view: Viewport, rect: PlotRect, pieces: readonly (readonly number[])[], colour: string, stroke: { readonly dash: readonly number[]; readonly width: number }
+): void {
   const px = (x: number): number => MARGINS.left + clamp(xToPx(view, rect, x), -DRAW_CLAMP, DRAW_CLAMP);
   const py = (y: number): number => MARGINS.top + clamp(yToPx(view, rect, y), -DRAW_CLAMP, DRAW_CLAMP);
-  ctx.strokeStyle = style.colour;
-  ctx.lineWidth = style.width;
-  ctx.setLineDash([...style.dash]);
+  ctx.strokeStyle = colour;
+  ctx.lineWidth = stroke.width;
+  ctx.setLineDash([...stroke.dash]);
   ctx.beginPath();
   // One subpath per segment: a break is a new moveTo, so no line is ever drawn across an undefined point.
-  for (const segment of curve.segments) {
+  for (const segment of pieces) {
     ctx.moveTo(px(segment[0]!), py(segment[1]!));
     for (let at = 2; at < segment.length; at += 2) ctx.lineTo(px(segment[at]!), py(segment[at + 1]!));
   }
   ctx.stroke();
   ctx.setLineDash([]);
+}
+
+/**
+ * The shaded region of a relation (#376): its polygons as one clip, a light tint, and parallel lines at the row's own angle
+ * across the plot area, which the clip keeps to the region.
+ */
+function drawRegion(ctx: Context2D, view: Viewport, rect: PlotRect, shape: RelationShape, colour: string, angle: number, contrast: Contrast | undefined): void {
+  const px = (x: number): number => MARGINS.left + clamp(xToPx(view, rect, x), -DRAW_CLAMP, DRAW_CLAMP);
+  const py = (y: number): number => MARGINS.top + clamp(yToPx(view, rect, y), -DRAW_CLAMP, DRAW_CLAMP);
+  const plain = !contrast || contrast.kind === 'normal';
+  ctx.save();
+  ctx.beginPath();
+  for (const polygon of shape.fills) {
+    ctx.moveTo(px(polygon[0]!), py(polygon[1]!));
+    for (let at = 2; at < polygon.length; at += 2) ctx.lineTo(px(polygon[at]!), py(polygon[at + 1]!));
+    ctx.closePath();
+  }
+  ctx.clip();
+  if (plain) {
+    ctx.fillStyle = withAlpha(colour, HATCH.tintAlpha);
+    ctx.fillRect(MARGINS.left, MARGINS.top, rect.width, rect.height);
+  }
+  // Lines along (cos, -sin) in canvas pixels (y grows down), one every `spacing` across the plot's diagonal.
+  const radians = angle * Math.PI / 180;
+  const along = { x: Math.cos(radians), y: -Math.sin(radians) };
+  const across = { x: -along.y, y: along.x };
+  const centre = { x: MARGINS.left + rect.width / 2, y: MARGINS.top + rect.height / 2 };
+  const reach = Math.hypot(rect.width, rect.height) / 2 + HATCH.spacing;
+  ctx.strokeStyle = plain ? withAlpha(colour, HATCH.lineAlpha) : colour;
+  ctx.lineWidth = plain ? HATCH.width : HATCH.width + 0.5;
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  for (let offset = -Math.ceil(reach / HATCH.spacing) * HATCH.spacing; offset <= reach; offset += HATCH.spacing) {
+    const x = centre.x + across.x * offset, y = centre.y + across.y * offset;
+    ctx.moveTo(x - along.x * reach, y - along.y * reach);
+    ctx.lineTo(x + along.x * reach, y + along.y * reach);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** The rightmost point of the pieces inside the view, where a relation's name goes. */
+function rightmost(pieces: readonly (readonly number[])[], view: Viewport): { x: number; y: number } | null {
+  let best: { x: number; y: number } | null = null;
+  for (const piece of pieces) {
+    for (let at = 0; at < piece.length; at += 2) {
+      const x = piece[at]!, y = piece[at + 1]!;
+      if (x >= view.xMin && x <= view.xMax && y >= view.yMin && y <= view.yMax && (!best || x > best.x)) best = { x, y };
+    }
+  }
+  return best;
+}
+
+/** A point well inside a region with no boundary in view, nearest the middle of the view: where its name goes. */
+function interior(shape: RelationShape, view: Viewport): { x: number; y: number } | null {
+  const steps = 24;
+  let best: { x: number; y: number } | null = null;
+  let distance = Infinity;
+  for (let i = 1; i < steps; i += 1) {
+    for (let j = 1; j < steps; j += 1) {
+      const x = view.xMin + (view.xMax - view.xMin) * i / steps, y = view.yMin + (view.yMax - view.yMin) * j / steps;
+      const away = Math.hypot(i - steps * 0.75, j - steps / 2);
+      if (away < distance && insideDrawn(shape, x, y)) { best = { x, y }; distance = away; }
+    }
+  }
+  return best;
 }
 
 /** A curve's name and where its right-hand visible end is, in canvas pixels. */
@@ -276,7 +420,7 @@ const LABEL_HEIGHT = 14;
  * overlap (two curves ending together, or a long name beside a short one) are stacked downwards, never printed over
  * one another, and the stack is moved back up if it would leave the plot.
  */
-function drawEndLabels(ctx: Context2D, rect: PlotRect, labels: readonly EndLabel[], fontFamily: string): void {
+function drawEndLabels(ctx: Context2D, rect: PlotRect, labels: readonly EndLabel[], fontFamily: string, paint: Paint): void {
   ctx.font = `600 12px ${fontFamily}`;
   ctx.textBaseline = 'bottom';
   const right = MARGINS.left + rect.width;
@@ -314,7 +458,7 @@ function drawEndLabels(ctx: Context2D, rect: PlotRect, labels: readonly EndLabel
   }
   for (const label of placed) {
     ctx.textAlign = label.align;
-    ctx.strokeStyle = PAINT.halo;
+    ctx.strokeStyle = paint.halo;
     ctx.lineWidth = 4;
     ctx.strokeText(label.text, label.anchor, label.y);
     ctx.fillStyle = label.colour;
@@ -339,7 +483,7 @@ function lastVisible(segments: readonly (readonly number[])[], view: Viewport): 
  * intersection, a triangle pointing up for a maximum and down for a minimum, a square for an endpoint. The chosen point has
  * a dark ring around it as well (the trace marker and its readout are drawn over it).
  */
-function drawPoints(ctx: Context2D, view: Viewport, rect: PlotRect, points: readonly PointMarker[]): void {
+function drawPoints(ctx: Context2D, view: Viewport, rect: PlotRect, points: readonly PointMarker[], paint: Paint, forced: boolean): void {
   ctx.setLineDash([]);
   for (const point of [...points].sort((a, b) => Number(a.selected) - Number(b.selected))) {
     if (point.x < view.xMin || point.x > view.xMax || point.y < view.yMin || point.y > view.yMax) continue;
@@ -347,15 +491,15 @@ function drawPoints(ctx: Context2D, view: Viewport, rect: PlotRect, points: read
     const y = MARGINS.top + yToPx(view, rect, point.y);
     ctx.beginPath();
     pointPath(ctx, point.kind, x, y, point.selected ? 6 : 4.5);
-    ctx.fillStyle = PAINT.page;
+    ctx.fillStyle = paint.page;
     ctx.fill();
-    ctx.strokeStyle = point.style.colour;
+    ctx.strokeStyle = forced ? paint.ink : point.style.colour;
     ctx.lineWidth = 2;
     ctx.stroke();
     if (point.selected) {
       ctx.beginPath();
       ctx.arc(x, y, 11, 0, Math.PI * 2);
-      ctx.strokeStyle = PAINT.ink;
+      ctx.strokeStyle = paint.ink;
       ctx.lineWidth = 2;
       ctx.stroke();
     }
@@ -389,10 +533,11 @@ function pointPath(ctx: Context2D, kind: PointKind, x: number, y: number, size: 
   }
 }
 
-function drawTrace(ctx: Context2D, view: Viewport, rect: PlotRect, trace: TraceMarker, fontFamily: string): void {
+function drawTrace(ctx: Context2D, view: Viewport, rect: PlotRect, trace: TraceMarker, fontFamily: string, paint: Paint, forced: boolean): void {
   if (trace.x < view.xMin || trace.x > view.xMax) return;
   const x = MARGINS.left + xToPx(view, rect, trace.x);
-  ctx.strokeStyle = trace.style.colour;
+  const colour = forced ? paint.ink : trace.style.colour;
+  ctx.strokeStyle = colour;
   ctx.lineWidth = 1;
   ctx.setLineDash([4, 4]);
   ctx.beginPath();
@@ -404,14 +549,14 @@ function drawTrace(ctx: Context2D, view: Viewport, rect: PlotRect, trace: TraceM
   const y = MARGINS.top + yToPx(view, rect, trace.y);
   ctx.beginPath();
   ctx.arc(x, y, 6, 0, Math.PI * 2);
-  ctx.fillStyle = PAINT.page;
+  ctx.fillStyle = paint.page;
   ctx.fill();
-  ctx.strokeStyle = PAINT.ink;
+  ctx.strokeStyle = paint.ink;
   ctx.lineWidth = 2.5;
   ctx.stroke();
   ctx.beginPath();
   ctx.arc(x, y, 2, 0, Math.PI * 2);
-  ctx.fillStyle = trace.style.colour;
+  ctx.fillStyle = colour;
   ctx.fill();
   const text = trace.text;
   ctx.font = `600 12px ${fontFamily}`;
@@ -419,12 +564,12 @@ function drawTrace(ctx: Context2D, view: Viewport, rect: PlotRect, trace: TraceM
   const flip = x + 12 + width > MARGINS.left + rect.width;
   const boxX = flip ? x - 12 - width : x + 12;
   const boxY = clamp(y - 30, MARGINS.top + 4, MARGINS.top + rect.height - 26);
-  ctx.fillStyle = PAINT.page;
+  ctx.fillStyle = paint.page;
   ctx.fillRect(boxX, boxY, width, 22);
-  ctx.strokeStyle = PAINT.ink;
+  ctx.strokeStyle = paint.ink;
   ctx.lineWidth = 1;
   ctx.strokeRect(boxX + 0.5, boxY + 0.5, width - 1, 21);
-  ctx.fillStyle = PAINT.ink;
+  ctx.fillStyle = paint.ink;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, boxX + 6, boxY + 11);

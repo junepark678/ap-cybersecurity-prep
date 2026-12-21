@@ -9,8 +9,10 @@ const root = resolve(import.meta.dirname, '..');
 function list(env: Record<string, string> = {}, config?: string): { projects: string[]; tests: Map<string, string[]> } {
   const result = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', '--list', '--reporter=json', ...(config ? ['--config', config] : [])], {
     cwd: root, encoding: 'utf8', env: { ...process.env, ...env, APCY_E2E_OUT: resolve(root, 'node_modules', '.cache', 'e2e-list') },
+    // The JSON list is over 1 MiB, spawnSync's default: past it the child is killed with SIGTERM and says nothing.
+    maxBuffer: 64 * 1024 * 1024,
   });
-  if (result.status !== 0) throw new Error(`playwright --list failed: ${result.stderr}${result.stdout}`);
+  if (result.status !== 0) throw new Error(`playwright --list failed (status ${result.status}, signal ${result.signal}): ${result.stderr}${result.stdout}`);
   const report = JSON.parse(result.stdout) as { config: { projects: { name: string }[] }; suites: Suite[] };
   const tests = new Map<string, string[]>();
   const walk = (suite: Suite) => {

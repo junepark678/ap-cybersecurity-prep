@@ -45,8 +45,11 @@ export const isDefined = (result: RowResult): result is DefinedResult => 'define
 /** Trigonometric angle unit. The default everywhere is radians. */
 export type Angle = 'degrees' | 'radians';
 
-/** What a row text turned out to be. `invalid` rows failed to parse or exceeded a limit. */
-export type RowKind = 'blank' | 'expression' | 'variable' | 'function' | 'invalid';
+/**
+ * What a row text turned out to be. `invalid` rows failed to parse or exceeded a limit. A `relation` compares two sides
+ * (`y < 2x + 1`, #376): it has no single value, and the graph draws it.
+ */
+export type RowKind = 'blank' | 'expression' | 'variable' | 'function' | 'relation' | 'invalid';
 
 /** One editable row as the caller supplies it. `id` must be unique within a request. */
 export interface RowInput { readonly id: string; readonly text: string }

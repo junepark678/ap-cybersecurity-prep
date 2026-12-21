@@ -65,16 +65,18 @@ export function pointSentence(point: GraphPoint, labelOf: (id: string) => string
 
 /**
  * One note in words. The ends of a stretch and the place of a gap are printed as found (with the digits their search
- * supports); other places with the digits the view can tell apart (`columns` pixel columns across `view`).
+ * supports); other places with the digits the view can tell apart (`columns` pixel columns across `view`, or `rows` pixel
+ * rows up it for a place that is a value of y: a note `along` y, #376).
  */
-export function pointNoteText(note: PointNote, labelOf: (id: string) => string, view: Viewport, columns: number): string {
-  const resolution = (view.xMax - view.xMin) / Math.max(1, columns);
+export function pointNoteText(note: PointNote, labelOf: (id: string) => string, view: Viewport, columns: number, rows = columns): string {
+  const alongY = 'along' in note && note.along === 'y';
+  const resolution = alongY ? (view.yMax - view.yMin) / Math.max(1, rows) : (view.xMax - view.xMin) / Math.max(1, columns);
   const at = (x: number): string => formatAt(x, resolution);
   if (note.kind === 'pairsLimited') return graphLine('notePairsLimited', { count: note.count });
   const pair = note.ids.length > 1;
   const names: Record<string, string> = pair ? { first: labelOf(note.ids[0]!), second: labelOf(note.ids[1]!) } : { name: labelOf(note.ids[0]!) };
   const line = (single: GraphTextId, double: GraphTextId, values: Record<string, string> = {}): string =>
-    graphLine(pair ? double : single, { ...names, ...values });
+    graphLine(pair ? double : single, { ...names, axis: alongY ? 'y' : 'x', ...values });
   switch (note.kind) {
     case 'notDrawn':
       return note.failure ? graphLine('noteNotDrawn', { ...names, reason: note.failure.code === 'budgetExceeded' ? graphText.budget : note.failure.message })
@@ -87,5 +89,6 @@ export function pointNoteText(note: PointNote, labelOf: (id: string) => string, 
     case 'more': return pair ? line('noteMorePair', 'noteMorePair') : graphLine(note.what === 'extrema' ? 'noteMoreExtrema' : 'noteMoreRoots', names);
     case 'rejected': return line('noteRejected', 'noteRejectedPair', { x: at(note.at) });
     case 'unfinished': return line('noteUnfinished', 'noteUnfinishedPair');
+    case 'notSearched': return graphLine('noteNotSearched', names);
   }
 }
