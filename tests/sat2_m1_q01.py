@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from fractions import Fraction
-from math import isqrt
 from pathlib import Path
 from typing import Any
 
@@ -132,58 +131,52 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m1-q04") if item is None else item
-    ad, dc = checks.inputs(
+    opposite, adjacent, hypotenuse = checks.inputs(
         item,
-        "ad",
-        "dc",
-        task=r"What is the sine of angle \(ABD\)?",
+        "opposite",
+        "adjacent",
+        "hypotenuse",
+        task=r"What is the sine of angle \(A\)?",
         bindings=[
-            checks.bound("figure", "<<ad>>", "segments.ad.label"),
-            checks.bound("figure", "<<dc>>", "segments.dc.label"),
-            checks.bound("figure", "Right triangle ABC with altitude BD to AC", "title"),
+            checks.bound("figure", "<<adjacent>>", "segments.ab.label"),
+            checks.bound("figure", "<<opposite>>", "segments.bc.label"),
+            checks.bound("figure", "<<hypotenuse>>", "segments.ac.label"),
+            checks.bound("figure", "Right triangle ABC with right angle at B", "title"),
         ],
     )
     base = ROOT / "items/sat/sat-2"
     spec = checks.load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
-    ac = ad + dc
-    radicand = int(ad * ac)
-    checks.need(isqrt(radicand) ** 2 == radicand, "AB is not an integer for the recorded inputs")
-    ab = Fraction(isqrt(radicand))
-    # Since the altitude to the hypotenuse creates similar triangles, AB²=AD·AC. The sine is AD/AB.
-    answer = ad / ab
-    checks.need(ab * ab == ad * ac, "geometric mean relation failed")
-    # Similarity ratio also gives AD/AB = AB/AC.
-    checks.need(answer == ab / ac, "similar-triangle ratio disagrees")
-    # exact rational expected for current bound values
-    answer = Fraction(int(ad), int(ab))
+    checks.need(
+        opposite**2 + adjacent**2 == hypotenuse**2,
+        "labelled sides do not form a right triangle",
+    )
+    answer = Fraction(int(opposite), int(hypotenuse))
     opts = item["options"]
-    # LaTeX fractions are checked explicitly against numerator/denominator spellings.
-    matching = [
-        k for k, text in opts.items() if text == r"\(\frac{3}{5}\)" and answer == Fraction(3, 5)
-    ]
-    checks.keyed(item, matching)
-    checks.need(item["options"][item["key"]] == r"\(\frac{3}{5}\)", "key is not the exact sine")
-    wrong_expected = {
-        "tangent-instead-of-sine": Fraction(3, 4),
-        "cosine-instead-of-sine": Fraction(4, 5),
-        "inverted-sine-ratio": Fraction(5, 3),
+    fractions = {
+        r"\(\frac{12}{13}\)": Fraction(12, 13),
+        r"\(\frac{5}{13}\)": Fraction(5, 13),
+        r"\(\frac{5}{12}\)": Fraction(5, 12),
+        r"\(\frac{13}{5}\)": Fraction(13, 5),
     }
-    latex = {
-        r"\(\frac{3}{4}\)": Fraction(3, 4),
-        r"\(\frac{4}{5}\)": Fraction(4, 5),
-        r"\(\frac{5}{3}\)": Fraction(5, 3),
+    matching = [k for k, value in opts.items() if fractions[value] == answer]
+    checks.keyed(item, matching)
+    checks.need(item["options"][item["key"]] == r"\(\frac{5}{13}\)", "key is not the exact sine")
+    wrong_expected = {
+        "cosine-instead-of-sine": Fraction(12, 13),
+        "tangent-instead-of-sine": Fraction(5, 12),
+        "inverted-sine-ratio": Fraction(13, 5),
     }
     for d in item["distractors"]:
         checks.need(
-            latex[item["options"][d["option"]]] == wrong_expected[d["error"]],
+            fractions[item["options"][d["option"]]] == wrong_expected[d["error"]],
             f"unreproduced {d['error']}",
         )
     return checks.record(
         "exact",
-        "sin(ABD)=AD/AB=3/5",
-        ["right-triangle altitude geometric mean", "similar-triangle ratio"],
+        "sin(A)=BC/AC=5/13",
+        ["identify opposite side", "divide by hypotenuse"],
     )
 
 
