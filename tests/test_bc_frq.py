@@ -18,7 +18,7 @@ from apcy import bc_blueprint as bp
 from apcy import bc_conform, bc_frq, bc_items
 from apcy.blueprint import schema_violations
 from apcy.blueprint_cli import blueprint_main
-from apcy.versioned import compile_plan
+from apcy.versioned import compile_plan, package_from_plan
 from apcy.yamlio import load_yaml
 
 BC = Path("blueprints/calculus-bc")
@@ -981,6 +981,31 @@ def test_the_plan_source_is_a_v2_paper_item_with_parts_and_a_scoring_record(
     assert (source / f"figures/{Q01}.svg").is_file()
     digest = compile_plan(source, tmp_path / "package")
     assert len(digest) == 64 and (tmp_path / "package").is_dir()
+
+
+def test_feedback_from_all_six_real_rubrics_stays_in_the_answer_assets(
+    form: bp.Form, items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    source = bc_items.plan_source(form, items, BASE, tmp_path / "plan")
+    manifest, assets = package_from_plan(source)
+    student = json.dumps((manifest, assets["questions"], assets["route-keys"]))
+    for private in ("feedback", "skill_groups", "not_earning", "rationale", "criteria"):
+        assert json.dumps(private) not in student
+    for name in ALL_QUESTIONS:
+        original = items[name]
+        module = original["slot"]["module"]
+        answer = assets["answers"][module]["items"][name]
+        assert answer["rationale"] == bc_frq.rationale_text(original)
+        feedback = answer["scoring"]["feedback"]
+        assert feedback["version"] == 1
+        for expected, actual in zip(original["parts"], feedback["parts"], strict=True):
+            assert actual["part"] == expected["part"]
+            assert actual["unit"] == expected["tags"]["unit"]
+            assert actual["skill_groups"] == expected["tags"]["skill_groups"]
+            for criterion, point in zip(expected["rubric"], actual["criteria"], strict=True):
+                assert point == {
+                    field: criterion[field] for field in ("id", "skill_group", "examples")
+                }
 
 
 def test_the_plan_has_the_skippable_break_after_mcq_b(

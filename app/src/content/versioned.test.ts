@@ -118,6 +118,51 @@ describe('compiled classic-script versioned packages', () => {
     return { entry, environment, loader: createVersionedDataLoader(scriptSource(environment)) };
   }
 
+  it('loads versioned rubric feedback from answers beside an older rubric and a worked rationale', async () => {
+    const { loader, entry } = fixture('fx-bc-frq');
+    const form = await loader.open(entry);
+    const { items } = await form.answers('frq-a');
+    const scored = items['fx-bc-frq-frq-a-q01'];
+    expect(scored.scoring?.feedback).toMatchObject({ version: 1, parts: [
+      { part: 'a', unit: 6, skill_groups: ['1.E-1.F'] }, { part: 'b', unit: 6 }, { part: 'c', unit: 8 }, { part: 'd', unit: 5 },
+    ] });
+    expect(scored.scoring?.feedback?.parts[0].criteria[0].examples.earning.response).toContain('\\frac');
+    expect(scored.rationale).toMatch(/^Worked answer for synthetic prompt 1/);
+    expect(items['fx-bc-frq-frq-a-q02'].scoring?.feedback).toBeUndefined();
+    const prompts = await form.questions('frq-a');
+    expect(JSON.stringify([form.manifest.plan, prompts])).not.toMatch(/"feedback"|"skill_groups"|both endpoint rates/);
+  });
+
+  it.each([
+    ['version', scoring => { scoring.feedback.version = 2; }, 'schema.invalid'],
+    ['unit', scoring => { scoring.feedback.parts[0].unit = 0; }, 'schema.invalid'],
+    ['part', scoring => { scoring.feedback.parts[0].part = 'b'; }, 'rubric.feedback-parts'],
+    ['skill groups', scoring => { scoring.feedback.parts[0].skill_groups = ['4.A-4.E']; }, 'rubric.feedback-skills'],
+    ['criterion', scoring => { scoring.feedback.parts[0].criteria[0].id = 'b1'; }, 'rubric.feedback-criteria'],
+    ['points', scoring => { scoring.points++; }, 'rubric.feedback-points'],
+    ['missing example', scoring => { delete scoring.feedback.parts[0].criteria[0].examples.not_earning; }, 'schema.invalid'],
+    ['blank example', scoring => { scoring.feedback.parts[0].criteria[0].examples.earning.response = ' \ufeff'; }, 'rubric.feedback-examples'],
+    ['identical responses', scoring => {
+      const { earning, not_earning: nonEarning } = scoring.feedback.parts[0].criteria[0].examples;
+      nonEarning.response = ` ${earning.response} `;
+    }, 'rubric.feedback-examples'],
+    ['verdict', scoring => { scoring.feedback.parts[0].criteria[0].examples.earning.verdict = 'Not earned: wrong label.'; }, 'rubric.feedback-verdict'],
+    ['response math', scoring => { scoring.feedback.parts[0].criteria[0].examples.earning.response = '\\(x'; }, 'math.delimiter'],
+    ['verdict math', scoring => { scoring.feedback.parts[0].criteria[0].examples.earning.verdict = 'Earned: \\(\\frac{2}\\)'; }, 'math.syntax'],
+  ] as [string, (scoring: Envelope['payload']) => void, string][])('rejects invalid feedback %s before checking the asset hash', async (_, edit, code) => {
+    const { loader, entry } = fixture('fx-bc-frq', (file, envelope) => {
+      if (file === 'answers/frq-a.js') edit(envelope.payload.items['fx-bc-frq-frq-a-q01'].scoring);
+    });
+    await expect((await loader.open(entry)).answers('frq-a')).rejects.toMatchObject({ code });
+  });
+
+  it('rejects feedback on an item without written parts using the manifest alone', async () => {
+    const { loader, entry } = fixture('fx-bc-frq', undefined, manifest => { delete manifest.plan.modules[0].items[0].parts; });
+    await expect((await loader.open(entry)).answers('frq-a')).rejects.toMatchObject({
+      code: 'rubric.feedback-parts', path: 'keys.frq-a.fx-bc-frq-frq-a-q01.scoring.feedback.parts',
+    });
+  });
+
   it('rejects numeric keys that are not exact values, white space of every kind included (#372)', async () => {
     const cases: { character: string }[] =
       JSON.parse(readFileSync(join(repoRoot, 'tests/fixtures/plans/route-key-whitespace.json'), 'utf8'));

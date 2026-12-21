@@ -39,7 +39,7 @@ function permits(from, to, typeOnly) {
   if (source === 'calculator') {
     if (target === 'calculator') return calculatorUi(from) || otherScreen !== 'ui';
     return ((calculatorUi(from) || calculatorPanelTest(from)) && CALCULATOR_UI.includes(target))
-      || (screen === 'plot' && ['calculator/plot/points-text', 'calculator/plot/relation-text',
+      || (screen === 'plot' && ['calculator/plot/points-text', 'calculator/plot/relation-text', 'calculator/plot/curve-text',
         'calculator/plot/fit-curve', 'calculator/plot/sweep.test'].includes(from) && target === 'text');
   }
   if (source === 'screens' && target === 'screens') return screen === otherScreen;

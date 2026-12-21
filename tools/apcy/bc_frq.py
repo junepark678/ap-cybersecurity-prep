@@ -870,8 +870,7 @@ def projection_row(item: dict[str, Any]) -> dict[str, Any]:
 
 def criterion_text(crit: dict[str, Any]) -> str:
     """The text of a rubric criterion in the answers record: what earns the point, what does not,
-    and the setup, units, rounding and dependency the point carries. The examples stay in the
-    source record until the package has a field for them (#362)."""
+    and the setup, units, rounding and dependency the point carries."""
     text = [crit["earns"].rstrip()]
     text.append("Not earned: " + crit["not_earned"].rstrip())
     if "setup" in crit:
@@ -934,7 +933,29 @@ def plan_key(item: dict[str, Any]) -> dict[str, Any]:
     ]
     return {
         "rationale": rationale_text(item),
-        "scoring": {"points": sum(c["points"] for c in criteria), "criteria": criteria},
+        "scoring": {
+            "points": sum(c["points"] for c in criteria),
+            "criteria": criteria,
+            "feedback": {
+                "version": 1,
+                "parts": [
+                    {
+                        "part": part["part"],
+                        "unit": part["tags"]["unit"],
+                        "skill_groups": part["tags"]["skill_groups"],
+                        "criteria": [
+                            {
+                                "id": c["id"],
+                                "skill_group": c["skill_group"],
+                                "examples": c["examples"],
+                            }
+                            for c in part["rubric"]
+                        ],
+                    }
+                    for part in item["parts"]
+                ],
+            },
+        },
     }
 
 

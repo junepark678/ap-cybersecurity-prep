@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
 import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
 
-export async function buildApp({ release, loadExams, extraFixturePlans = [], output = process.env.APCY_BUILD_OUT ?? 'dist' }) {
+export async function buildApp({ release, loadExams, extraFixturePlans = [], compiledPlanDirectories = [], includeFixturePlans = true, output = process.env.APCY_BUILD_OUT ?? 'dist' }) {
   // APCY_BUILD_OUT builds elsewhere (the build tests write a release build to a temporary directory).
   const dist = resolve(output);
   // ADR 0002 section 6: a release build fails before it writes anything unless every type role resolves to a vendored
@@ -120,8 +120,12 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], out
   const compiled = [];
   if (!release) {
     const display = await readPlanDisplay(resolve(FIXTURE_DISPLAY));
-    for (const form of [...FIXTURE_PLANS, ...extraFixturePlans]) {
+    for (const form of (includeFixturePlans ? [...FIXTURE_PLANS, ...extraFixturePlans] : extraFixturePlans)) {
       await cp(resolve('e2e/fixtures/plans', form), resolve(dist, 'exams', form), { recursive: true });
+      compiled.push(await readCompiledPlan(resolve(dist, 'exams', form), `exams/${form}`, display));
+    }
+    for (const { form, directory } of compiledPlanDirectories) {
+      await cp(directory, resolve(dist, 'exams', form), { recursive: true });
       compiled.push(await readCompiledPlan(resolve(dist, 'exams', form), `exams/${form}`, display));
     }
   }

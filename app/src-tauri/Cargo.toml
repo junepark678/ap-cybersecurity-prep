@@ -13,10 +13,8 @@ tauri-build = { version = "=2.8.1", features = [] }
 tauri = { version = "=2.13.1", features = [] }
 tauri-plugin-single-instance = "=2.5.5"
 
-# Already in the tree through tauri; named here only to refuse blob documents
-# below on_navigation and to preset printing (src/platform.rs), and gtk only to
-# say where a printed summary or an export that could not be saved was kept.
-# Same versions as tauri resolves.
+# The same GTK and WebKitGTK versions tauri already resolves. The shell uses
+# them for response policy, printing, export notices and the marking status.
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "=0.19.0"
 webkit2gtk = "=3.1.0"

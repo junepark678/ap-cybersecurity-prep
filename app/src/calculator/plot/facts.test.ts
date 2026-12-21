@@ -75,6 +75,14 @@ describe('what the legend claims about a curve', () => {
     expect(facts('floor(x)/100', VIEW, 601).text).not.toContain('Roots at');
   });
 
+  it('mentions checked root intervals without claiming there are no roots', () => {
+    const { curve } = facts('x^2+1');
+    const text = factsOf(curve, VIEW, 800, { roots: [], zeroSpans: [], complete: false, hasRootBands: true });
+    expect(text).toContain('Root intervals are listed below.');
+    expect(text).not.toContain('No roots found');
+    expect(text).not.toContain('No sign change or touch of zero found');
+  });
+
   it('never gives a complete list of roots, or "no roots", beside a place it could not resolve', () => {
     for (const columns of [160, 308, 800, 850]) {
       const { text, curve } = facts('sin(1/x)', VIEW, columns);

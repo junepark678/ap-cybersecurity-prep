@@ -2,12 +2,12 @@
 import { evaluateExpression, evaluateRows } from '../../src/calculator';
 import type { Angle, RowInput } from '../../src/calculator';
 import { fitRows } from '../../src/calculator/fit/fit';
-import { compileAll } from '../../src/calculator/plot/compile';
+import { compileAll, compileFunction } from '../../src/calculator/plot/compile';
 import { overlapJob, plotJob } from '../../src/calculator/plot/jobs';
 import { pointsJob } from '../../src/calculator/plot/points';
 import { insideDrawn } from '../../src/calculator/plot/relation';
-import type { SampleSpec } from '../../src/calculator/plot/sampler';
-import { drive } from '../../src/calculator/scheduler';
+import { sampleFunction, type SampleSpec } from '../../src/calculator/plot/sampler';
+import { drive, finish } from '../../src/calculator/scheduler';
 
 export type ScalarCase = {
   id: string;
@@ -83,5 +83,17 @@ function calculus(input: { angle?: Angle; expression?: string; rows?: RowInput[]
     : evaluateExpression(input.expression!, input.angle);
 }
 
-export const qualificationEngine = { scalar, graph, calculus };
+function rootRecords(text: string, specs: SampleSpec[]) {
+  const fn = compileFunction({ id: 'f', text }, 0, 'radians');
+  if (!fn.ok) throw new Error(`Cannot compile ${text}`);
+  return specs.map(spec => {
+    const curve = finish(sampleFunction(fn, spec));
+    const { points, notes } = finish(pointsJob([fn], [{
+      id: fn.id, label: fn.label, text, curve, relation: null, failure: null, reason: 'plotted',
+    }], spec));
+    return { roots: points.filter(point => point.kinds.includes('root')), notes, breaks: curve.breaks };
+  });
+}
+
+export const qualificationEngine = { scalar, graph, calculus, rootRecords };
 Object.assign(window, { qualificationEngine });

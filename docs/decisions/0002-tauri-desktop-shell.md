@@ -1,6 +1,6 @@
 # 0002: Tauri 2 desktop shell
 
-- Status: accepted (2026-12-17), issue #112. Amended 2026-12-20 in #132.
+- Status: accepted (2026-12-17), issue #112. Amended 2026-12-20 in #132 and 2026-12-21 for #362 R10.
 - Amends: [0001](0001-exam-app-architecture.md) (every change is listed in section 10)
 - Applies to: every issue in series B, and the release issues A7.2 to A7.4
 - Room: clean. Written from the repository, issues #112 and #71, the Tauri 2.13.1 configuration schema and the published `tauri`, `tauri-runtime-wry` and `wry` sources, and the Linux spikes in section 11. No reference material was read.
@@ -9,7 +9,7 @@
 
 ## Summary
 
-0001 survives almost intact. The page is still one esbuild IIFE with script-registered data and `localStorage`, and it calls no Tauri API. The shell is a Rust window of about fifty lines around it: a navigation guard, a download hook for attempt export, a single-instance guard, and one granted permission (page zoom). The same `dist/` still opens from a local static server and, in Chromium, from `file://`, for development and tests only. The x86-64 Linux AppImage is the only desktop release artifact.
+0001 survives almost intact. The page is still one esbuild IIFE with script-registered data and `localStorage`, and it calls no Tauri API. Section 3 lists the shell's hooks and its one granted permission for page zoom. The same `dist/` still opens from a local static server and, in Chromium, from `file://`, for development and tests only. The x86-64 Linux AppImage is the only desktop release artifact.
 
 Findings that change a rule in 0001:
 
@@ -83,6 +83,7 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 | Navigation guard | `on_navigation`, rule below | CSP does not govern navigation; a stray link or drop must not replace the exam |
 | Download hook | `on_download`, rule below | registers a handler for the marked export |
 | WebKitGTK response policy | Refuse blob document responses in the main frame | preserves the exam and lets the download hook handle exports |
+| WebKitGTK marking status (#362 R10) | Observe the Results marking status in an isolated WebKit content world and render it in a GTK notification label | Orca 42 spoke the AppImage's marking controls on WebKitGTK 2.54.2. Its automatic saving, decided count and completion text were silent before the hook |
 | WebKitGTK print preset (#307) | On `window.print()`, the `print` signal presets GTK's dialog: Print to File, PDF, into a private `.practice-print-<nonce>/` stage in the export Downloads folder. The chooser opens in the stage with `practice-summary-<UTC time>.pdf`. After the operation's `finished` signal, if the stage holds exactly one regular file, the shell hard-links it to the first free `<its name>[-N]<its extension>` in Downloads, as exports are published, so a name the user typed is kept. The stage records the device and inode of Downloads and of itself: if either has changed, nothing is published or removed. A finished file that cannot be published, or a stage holding anything but one file, is kept where it is, and a modal GTK message names the folder. `failed`, cancel or a printer or file the user chose outside the stage leaves no stage behind. The modal dialog still opens and any listed printer or file can be chosen | GTK otherwise writes `output.pdf` into the process's working directory, and a public preset name would be replaced or written through if it appeared while the dialog was open |
 | New windows | `on_new_window` denies; `window.open` returns `null` (spike) | one window only |
 | Single instance | `tauri-plugin-single-instance` 2.5.5, Rust only | two processes on one webview data folder do not share a live view of storage (section 4) |
@@ -92,11 +93,16 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 
 **Download rule.** `on_download` accepts only URLs allowed by (b). It saves into the user's Downloads folder under a name the shell builds (a fixed stem, a timestamp, and a counter if the name exists), never overwrites, and never takes a path or name from content. A finished export that cannot be published stays in its private stage, and the print preset's modal GTK message, worded for an export, names that folder. The page claims no completion result: its text says where to look and nothing more. The Linux development smoke covers the file input and verifies export followed by reimport.
 
+**Marking status rule.** The Linux shell installs a WebKit user script in a named isolated world, in the top frame of the exact `tauri://localhost/` entry document. Its handler uses WebKit's reply-capable script-message signal in that same world, separate from the signal Wry uses for Tauri IPC. WebKit supplies the default `undefined` reply. The script follows the mount and removal of `section.PlanResults > p[role="status"][data-figure="saving"]` inside `#app` and observes text and the save-error attribute on that element alone. A failed write puts the existing retry and export guidance in `data-save-error` for the native label. The browser retains its existing alert and Retry action. It hides that paragraph in the desktop webview so GTK owns the visible and accessible status. The browser continues to render the polite DOM live region.
+
+The handler checks the current WebView URI and accepts up to 160 bytes of non-control plain text after a marker for the mounted status. It supplies only the text already rendered by `PlanResults`, whose accepted-save gate controls progress and completion. An empty mounted status clears the label. Leaving Results, a document load or WebKit process termination clears and hides the GTK row. The row is below the webview in the window's GTK box. Each message is a single non-focusable `GtkLabel` with ATK's notification role, carrying the text on the event source. Prior labels return to the ordinary label role before removal. GTK accessibility delivers the event under the user's screen reader settings. The hook has no Tauri command, page-world channel, extra dependency, CSP directive, permission or direct speech call.
+
 **Tests of the rule, required for the Linux AppImage.**
 
 - A marked own-origin `blob:` URL (valid UUID path, `#attempt-export`) opened as a document, by link click, by script navigation and by drop, must not replace the UI: the exam page, its state and its timers stay in place. The same test runs for an unmarked blob, a blob of another origin, and a blob with a non-UUID path.
 - A real export still succeeds through the download hook on the same build.
 - Exercise the WebKitGTK response policy with the same blob cases. The Linux verification record covers the response, navigation and download layers.
+- `app/desktop-smoke/marking-status.test.mjs` exercises the observer's mount, scoped updates, repeated text, clearing, focus and browser behavior. The native R10 trial uses the development AppImage and real marking controls on `fx-bc-score`. Check a saved decision and a save held and released with the attempt store's Web Lock. Check that rapid edits announce the saving state and the settled outcome without announcing intermediate counts, a failed write announces the recovery guidance without claiming completion, leaving Results clears the GTK row, and the marking radio retains focus during settlement. In the isolated Orca session use PCM capture with a speaking focus control, then repeat with Orca speech disabled. The GTK notification role has no polite priority setting. An ordinary save can settle before Orca reads the superseded saving label.
 
 **Settings that need no native code.**
 

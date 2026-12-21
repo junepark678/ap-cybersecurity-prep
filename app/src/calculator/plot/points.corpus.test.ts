@@ -109,8 +109,19 @@ describe('point discovery against the hand-derived corpus (points-corpus.json)',
       const result = findPoints(record.rows, view, record.columns ?? defaults.columns, record.height ?? defaults.height);
       dump[record.name] = { points: result.points.map(point => ({ kinds: point.kinds, ids: point.ids, x: point.xText, y: point.yText, touch: point.touch })), notes: result.notes };
 
+      const bands = result.notes.filter(note => note.kind === 'rootBand');
       const expected = record.points.map(point => ({ ...point, xValue: closedForm(point.x), yValue: closedForm(point.y) }))
-        .sort(order(point => point.xValue));
+        .filter(point => {
+          if (!point.kinds.includes('root')) return true;
+          const index = bands.findIndex(band => band.ids.join() === point.ids.join() &&
+            band.from <= point.xValue && band.to >= point.xValue);
+          if (index < 0) return true;
+          const band = bands.splice(index, 1)[0]!;
+          expect(band.to - band.from, record.name).toBeLessThanOrEqual(
+            2 * (point.maxXError ?? (point.touch ? 1e-6 : 1e-12) * Math.max(1, Math.abs(point.xValue))));
+          return false;
+        }).sort(order(point => point.xValue));
+      expect(bands, `${record.name}: unmatched root bands`).toEqual([]);
       const found = [...result.points].sort(order((point: GraphPoint) => point.x));
       // Exactly the listed points: by kind and rows, in order along x.
       expect(found.map(label), record.name).toEqual(expected.map(label));
@@ -139,7 +150,8 @@ describe('point discovery against the hand-derived corpus (points-corpus.json)',
       });
 
       // Every note by kind and rows, and the ends of a stretch and the place of a gap as printed.
-      const notes = result.notes.map(note => ({
+      const notesWithoutBands = result.notes.filter(note => note.kind !== 'rootBand');
+      const notes = notesWithoutBands.map(note => ({
         kind: note.kind, ids: 'ids' in note ? note.ids : [],
         ...(note.kind === 'notDrawn' && note.failure ? { code: note.failure.code } : {}),
         ...(note.kind === 'zero' || note.kind === 'level' ? { fromText: note.fromText, toText: note.toText } : {}),
@@ -147,7 +159,7 @@ describe('point discovery against the hand-derived corpus (points-corpus.json)',
       }));
       expect(notes, `${record.name}: notes`).toEqual(record.notes.map(({ from: _from, to: _to, y: _y, at: _at, ...printed }) => printed));
       // The ends and places found are the closed forms, to the twelfth digit at most.
-      result.notes.forEach((note, index) => {
+      notesWithoutBands.forEach((note, index) => {
         const want = record.notes[index]!;
         const near = (got: number, form: string, what: string): void => {
           expect(Math.abs(got - closedForm(form)), `${record.name}: ${note.kind} ${what}`).toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(closedForm(form))));

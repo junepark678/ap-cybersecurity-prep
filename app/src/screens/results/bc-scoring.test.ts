@@ -582,7 +582,7 @@ describe('the totals while a judgment is still being saved', () => {
       expect(session.getState().decisions[F]['point-b']).toBeUndefined();
     });
 
-    it('announces nothing when the judgment is kept in memory but could not be saved', async () => {
+    it('exposes the retry warning to the shell without a live success when saving fails', async () => {
       const open = exam();
       const store = createPlanAttempts(snapshotValidation, local());
       const real = store.start(open, header(open, 'first'));
@@ -605,6 +605,7 @@ describe('the totals while a judgment is still being saved', () => {
       await paint();
       expect(session.getState().saveFailed).toBe(true);
       expect(live()).toBe('');
+      expect(host!.querySelector('[data-figure="saving"]')!.getAttribute('data-save-error')).toBe(text.planSaveError);
     });
 
     it('announces nothing when one of several judgments is refused, though another was accepted', async () => {

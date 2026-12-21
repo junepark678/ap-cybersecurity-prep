@@ -43,6 +43,11 @@ BLOCK_FIELDS = ("stem", "passage")
 # hold paragraphs, split by a line feed. A math delimiter is refused in all of them.
 FIGURE_TEXTS = ("alt", "long_description", "caption")
 MATH_DELIMITER = re.compile(r"\\[()\[\]]")
+# Example responses and verdicts use the same whitespace as String.trim() in the loader.
+EXAMPLE_WHITESPACE = (
+    "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+    "\u2028\u2029\u202f\u205f\u3000\ufeff"
+)
 
 Diagnostic = tuple[str, str, str]
 
@@ -829,6 +834,78 @@ def _integer_values(value: Any) -> Any:
     return value
 
 
+def _feedback_errors(scoring: dict, item: dict | None, path: str) -> list[Diagnostic]:
+    feedback = _object(scoring.get("feedback"))
+    if feedback.get("version") != 1:
+        return []  # the schema checks the version
+    errors: list[Diagnostic] = []
+    parts = [_object(part) for part in _array(feedback.get("parts"))]
+    if item is not None:
+        letters = [_object(part).get("part") for part in _array(item.get("parts"))]
+        if (
+            item.get("kind") != "paper" or item.get("pretest") is True
+            or not letters or letters != [part.get("part") for part in parts]
+        ):
+            errors.append(("rubric.feedback-parts", f"{path}/parts", "must match the paper parts"))
+
+    criteria = [_object(criterion) for criterion in _array(scoring.get("criteria"))]
+    points = [criterion.get("points") for criterion in criteria]
+    feedback_ids = []
+    for index, part in enumerate(parts):
+        part_path = f"{path}/parts/{index}"
+        groups: list[str] = []
+        for number, raw_criterion in enumerate(_array(part.get("criteria"))):
+            criterion = _object(raw_criterion)
+            feedback_ids.append(criterion.get("id"))
+            group = criterion.get("skill_group")
+            if isinstance(group, str) and group not in groups:
+                groups.append(group)
+
+            examples = _object(criterion.get("examples"))
+            example_path = f"{part_path}/criteria/{number}/examples"
+            responses = []
+            for kind, prefix in (("earning", "Earned:"), ("not_earning", "Not earned:")):
+                example = _object(examples.get(kind))
+                response, verdict = example.get("response"), example.get("verdict")
+                if isinstance(response, str):
+                    responses.append(response.strip(EXAMPLE_WHITESPACE))
+                if isinstance(verdict, str) and (
+                    not verdict.startswith(prefix)
+                    or not verdict[len(prefix):].strip(EXAMPLE_WHITESPACE)
+                ):
+                    errors.append((
+                        "rubric.feedback-verdict", f"{example_path}/{kind}/verdict",
+                        f"must start with {prefix!r} and give the reason",
+                    ))
+                for field, value in (("response", response), ("verdict", verdict)):
+                    problem = check_math_text(value) if isinstance(value, str) else None
+                    if problem is not None:
+                        errors.append((
+                            problem.code, f"{example_path}/{kind}/{field}", _math_message(problem)
+                        ))
+            if len(responses) == 2 and (not all(responses) or responses[0] == responses[1]):
+                errors.append((
+                    "rubric.feedback-examples", example_path, "must give two distinct responses"
+                ))
+        if part.get("skill_groups") != groups:
+            errors.append((
+                "rubric.feedback-skills", f"{part_path}/skill_groups",
+                "must match the distinct criterion skill groups in order",
+            ))
+    if not criteria or feedback_ids != [criterion.get("id") for criterion in criteria]:
+        errors.append((
+            "rubric.feedback-criteria", f"{path}/parts", "must cover each rubric criterion in order"
+        ))
+    if (
+        criteria and all(isinstance(point, (int, float)) for point in points)
+        and sum(points) != scoring.get("points")
+    ):
+        errors.append((
+            "rubric.feedback-points", path, "criterion points must add up to the rubric points"
+        ))
+    return errors
+
+
 def _answer_errors(
     answers: Any, module: dict | None, profile: dict | None, root: str
 ) -> list[Diagnostic]:
@@ -846,7 +923,9 @@ def _answer_errors(
         path = root + _pointer([iid])[1:]
         if isinstance(items, list) and iid not in expected:
             errors.append(("keys.mismatch", path, "answer names an unknown item"))
-        criteria = _object(_object(raw_answer).get("scoring")).get("criteria")
+        answer = _object(raw_answer)
+        scoring = _object(answer.get("scoring"))
+        criteria = scoring.get("criteria")
         seen = set()
         for index, raw_criterion in enumerate(_array(criteria)):
             cid = _object(raw_criterion).get("id")
@@ -860,7 +939,7 @@ def _answer_errors(
                         )
                     )
                 seen.add(cid)
-        answer = _object(raw_answer)
+        errors.extend(_feedback_errors(scoring, expected.get(iid), f"{path}/scoring/feedback"))
         texts = [(f"{path}/rationale", answer.get("rationale"))] + [
             (f"{path}/scoring/criteria/{index}/text", _object(criterion).get("text"))
             for index, criterion in enumerate(_array(criteria))
