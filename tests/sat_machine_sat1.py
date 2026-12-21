@@ -3855,16 +3855,17 @@ def check_u16() -> dict[str, Any]:
 # -- q17: infinitely many solutions ---------------------------------------------------------------
 
 U17_TASK = r"what is the value of \(b - a\)?"
-U17_BINDINGS = [bound("stem", r"\(a(<<p>>x - <<q>>) + <<r>> = <<s>>x + b\)")]
+U17_BINDINGS = [bound("stem", r"\(a(<<p>>x - <<q>>) + <<r>> = (b + <<t>>)x + b\)")]
 
 
 def check_u17() -> dict[str, Any]:
     item = lu(17)
-    p, q, r, s = inputs(item, "p", "q", "r", "s", task=U17_TASK, bindings=U17_BINDINGS)
+    p, q, r, t = inputs(item, "p", "q", "r", "t", task=U17_TASK, bindings=U17_BINDINGS)
     stem_says(item, "If the equation has infinitely many solutions")
     # Method 1: equal coefficients of x and equal constants.
-    a_value = s / p
+    a_value = (r + t) / (p + q)
     b_value = -q * a_value + r
+    need(p * a_value == b_value + t, "coefficient constraint")
     by_coefficients = b_value - a_value
     # Method 2: scan whole constants and keep the pairs for which the two sides agree at three
     # different values of x (a line that agrees at two points is the same line).
@@ -3872,7 +3873,7 @@ def check_u17() -> dict[str, Any]:
         (Fraction(a), Fraction(b))
         for a in range(-60, 61)
         for b in range(-200, 201)
-        if all(a * (p * x - q) + r == s * x + b for x in (0, 1, 2))
+        if all(a * (p * x - q) + r == (b + t) * x + b for x in (0, 1, 2))
     ]
     need(pairs == [(a_value, b_value)], f"the scan finds {pairs}")
     options = numeric_options(item)
@@ -3887,7 +3888,7 @@ def check_u17() -> dict[str, Any]:
     need(options[wrong["subtracts-in-the-wrong-order"]] == a_value - b_value, "wrong-order")
     return record(
         "exact",
-        f"a = {a_value}, b = {b_value}, b - a = {by_coefficients}",
+        f"3a = b + {t}, -{q}a + {r} = b: a = {a_value}, b = {b_value}, b - a = {by_coefficients}",
         ["coefficient and constant matching", "scan of pairs of constants, three points tested"],
     )
 
@@ -3898,7 +3899,7 @@ U18_TASK = "What is the value of \\(k\\)?"
 U18_BINDINGS = [
     bound(
         "stem",
-        r"\(\frac{\sqrt[<<index>>]{x^k}\,\sqrt[<<inner>>]{x^<<inner_power>>}}{\sqrt{x}}\)",
+        r"\(\frac{\sqrt[<<index>>]{x^k}\,\sqrt[<<inner>>]{x^{<<inner_power>>k-<<inner_offset>>}}}{\sqrt{x}}\)",
     ),
     bound("stem", r"\(\sqrt[<<root>>]{x^<<root_power>>}\)"),
 ]
@@ -3906,11 +3907,12 @@ U18_BINDINGS = [
 
 def check_u18() -> dict[str, Any]:
     item = lu(18)
-    index, inner, inner_power, root, root_power = inputs(
+    index, inner, inner_power, inner_offset, root, root_power = inputs(
         item,
         "index",
         "inner",
         "inner_power",
+        "inner_offset",
         "root",
         "root_power",
         task=U18_TASK,
@@ -3922,14 +3924,16 @@ def check_u18() -> dict[str, Any]:
         rf") is equivalent to \(\sqrt[{int(root)}]{{x^{int(root_power)}}}\). What is the value",
     )
     # Method 1: every radical as a rational power; equal exponents give a linear equation in k.
-    by_exponents = index * (root_power / root - inner_power / inner + Fraction(1, 2))
+    by_exponents = (root_power / root + inner_offset / inner + Fraction(1, 2)) / (
+        Fraction(1, index) + inner_power / inner
+    )
 
     # Method 2: the radicals themselves, in floating point at two different positive values of x;
     # the k that makes both sides agree is found by bisection (the left side grows with k).
     def left(x: float, k: float) -> float:
         return (
             (x**k) ** (1 / float(index))
-            * (x ** float(inner_power)) ** (1 / float(inner))
+            * (x ** (float(inner_power) * k - float(inner_offset))) ** (1 / float(inner))
             / (x**0.5)
         )
 
@@ -3954,7 +3958,8 @@ def check_u18() -> dict[str, Any]:
     half = Fraction(1, 2)
     need(
         lib.parse(wrong["multiplies-by-the-denominator"])
-        == index * (root_power / root - inner_power / inner - half),
+        == (root_power / root + inner_offset / inner - half)
+        / (Fraction(1, index) + inner_power / inner),
         "multiplies-by-the-denominator",
     )
     need(
@@ -3963,12 +3968,14 @@ def check_u18() -> dict[str, Any]:
     )
     need(
         lib.parse(wrong["inverts-the-right-exponent"])
-        == index * (root / root_power - inner_power / inner + half),
+        == (root / root_power + inner_offset / inner + half)
+        / (Fraction(1, index) + inner_power / inner),
         "inverts-the-right-exponent",
     )
     return record(
         "exact",
-        f"k/{int(index)} + {inner_power}/{inner} - 1/2 = {root_power}/{root}: k = {by_exponents}",
+        f"k/{int(index)} + ({inner_power}k - {inner_offset})/{inner} - 1/2 "
+        f"= {root_power}/{root}: k = {by_exponents}",
         ["rational exponents equated", "the radicals evaluated at two values of x"],
         key,
     )
