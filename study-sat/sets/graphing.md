@@ -23,8 +23,8 @@ from 0 through 100 dollars per month.
 ### G1. Enter and graph both plans
 
 1. Open **Calculator** and choose **Graphing** in the title bar.
-2. In the **Functions** rows, enter `18+4x` in one row and `6+6x` in a
-   second row.
+2. Type `y=18+4*x` in **Expression 1**. Choose **Add expression**
+   and type `y=6+6*x` in **Expression 2**.
 3. Open **Bounds**. Set **x min** to `0`, **x max** to `12`, **y min** to
    `0`, and **y max** to `100`; choose **Apply bounds**.
 4. From the displayed lines, record each plan's y-intercept and slope in

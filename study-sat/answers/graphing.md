@@ -8,7 +8,7 @@ The monthly cost rules are \(C_C(x)=18+4x\) for Cedar and
 
 ## G1. Enter and graph both plans
 
-The **Functions** rows contain `18+4x` and `6+6x`. Applying **Bounds** with
+The two expression rows contain `y=18+4*x` and `y=6+6*x`. Applying **Bounds** with
 **x min** 0, **x max** 12, **y min** 0, and **y max** 100 puts the relevant
 graph in view. Cedar's line has y-intercept \((0,18)\): the monthly cost is
 18 dollars with no bikes. Its slope is 4 dollars per bike. Harbor's line
@@ -17,7 +17,7 @@ has y-intercept \((0,6)\), a 6-dollar monthly cost with no bikes, and slope
 adds 6 dollars per month, compared with 4 dollars for Cedar.
 
 If a row is typed incorrectly or is not visible, check the text in
-**Functions** and the four values in **Bounds**. A view that omits the
+the expression rows and the four values in **Bounds**. A view that omits the
 meeting point cannot support the intersection reading in G2.
 
 Skill: **M-A-02 Linear functions**.

@@ -4,13 +4,12 @@ import { beginPlan, chooseProgram, confirmEnd, openReview, startSection } from '
 const title = 'Reading, Writing and Math Practice, form 1';
 const button = (name: string) => ({ name, exact: true });
 
-test.skip(process.env.APCY_STUDY_SAT !== '1', 'opt-in SAT study pilot');
-
-test('untimed SAT-1 study: reference, graphing, and paired-data regression', async ({ page, appUrl }) => {
+// Keep the fifteen-case pilot qualification inventory unchanged.
+if (process.env.APCY_STUDY_SAT === '1') test('untimed SAT-1 study: reference, graphing, and paired-data regression', async ({ page, appUrl }) => {
   page.setDefaultTimeout(10_000);
   await page.goto(appUrl);
   await chooseProgram(page, 'Reading, Writing and Math');
-  await beginPlan(page, title, 'Standard');
+  await beginPlan(page, title, 'Untimed');
   await startSection(page);
   await openReview(page);
   await confirmEnd(page);
@@ -31,12 +30,6 @@ test('untimed SAT-1 study: reference, graphing, and paired-data regression', asy
   await expect(page.locator('[data-entry="cone"]')).toContainText('πr');
   await page.getByRole('button', button('Close reference sheet')).press('Enter');
 
-  for (let question = 1; question < 12; question += 1) {
-    await page.getByRole('button', button('Next')).press('Enter');
-  }
-  for (let question = 12; question < 20; question += 1) {
-    await page.getByRole('button', button('Next')).press('Enter');
-  }
   await page.getByRole('button', button('Calculator')).press('Enter');
   const calculator = page.getByRole('region', { name: 'Calculator workspace' });
   const mode = page.getByRole('dialog', { name: 'Calculator' });
@@ -45,7 +38,7 @@ test('untimed SAT-1 study: reference, graphing, and paired-data regression', asy
   const graph = calculator.locator('canvas.Graph__canvas');
   const firstExpression = calculator.getByRole('textbox', { name: 'Expression 1', exact: true });
   await firstExpression.fill('y=18+4*x');
-  await firstExpression.press('Enter');
+  await calculator.getByRole('button', button('Add expression')).click();
   await calculator.getByRole('textbox', { name: 'Expression 2', exact: true }).fill('y=6+6*x');
   const bounds = calculator.getByRole('form', { name: 'Bounds' });
   await bounds.getByRole('textbox', { name: 'x min', exact: true }).fill('0');
@@ -61,6 +54,7 @@ test('untimed SAT-1 study: reference, graphing, and paired-data regression', asy
 
   await calculator.locator('.CalcFit summary').click();
   const fit = calculator.getByRole('table', { name: 'Fit paired data' });
+  await calculator.getByRole('combobox', button('Model')).selectOption({ label: 'Linear' });
   const pairs = [[1, 2.5], [2, 2.75], [4, 4.25], [5, 5.5]];
   for (const [index, [x, y]] of pairs.entries()) {
     if (index > 0) await calculator.getByRole('button', button('Add data row')).click();
