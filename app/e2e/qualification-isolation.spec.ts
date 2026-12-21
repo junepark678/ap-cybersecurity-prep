@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { FIXTURE_PLANS } from '../scripts/plan-catalogue.mjs';
 import { text } from '../src/text/catalogue';
-import { beginPlan, chooseProgram, leavePlan, planCard, planEntry, resumeButton, startSection } from './support/plan-flow';
+import { beginPlan, chooseProgram, leavePlan, planCard, planEntry, startSection } from './support/plan-flow';
 import { EPOCH, resumeFromHome } from './support/sitting';
 
 test('same-numbered legacy and plan prompts keep independent work on reload @qualification-file', async ({ page, appUrl }) => {
@@ -56,7 +56,7 @@ test('same-numbered legacy and plan prompts keep independent work on reload @qua
 
   for (const [title, answer] of [[paper, null], [branch, 'D']] as const) {
     await page.reload();
-    await resumeButton(page, title, 1).click();
+    await planCard(page, title).getByRole('button', { name: /^Resume / }).click();
     if (answer) await expect(option(answer)).toHaveAttribute('aria-checked', 'true');
     else await expect(done).toBeChecked();
     await expect(mark).toHaveAttribute('aria-pressed', 'true');
