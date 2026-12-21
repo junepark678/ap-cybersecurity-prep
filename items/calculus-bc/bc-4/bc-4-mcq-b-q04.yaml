@@ -24,8 +24,8 @@ stem:
 - type: paragraph
   text: 'A particle moves along a line with velocity equal to cosine of t to the power 2 from time 0 to time 1.5. What is its displacement over this interval, to the nearest thousandth?'
 options:
-  A: '\(0.664\)'
-  B: '\(0.812\)'
+  A: '\(0.977\)'
+  B: '\(0.821\)'
   C: '\(0.899\)'
   D: '\(1.056\)'
 key: C

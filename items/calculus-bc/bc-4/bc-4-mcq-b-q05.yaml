@@ -24,10 +24,10 @@ stem:
 - type: paragraph
   text: 'For f(x)=e^x on the interval from 0 to 1, the trapezoidal rule with 4 equal subintervals approximates the integral of e^x from 0 to 1. What is the absolute error of this approximation, to the nearest thousandth?'
 options:
-  A: '\(-0.004\)'
+  A: '\(-0.009\)'
   B: '\(0.009\)'
-  C: '\(0.021\)'
-  D: '\(0.047\)'
+  C: '\(0.018\)'
+  D: '\(0.141\)'
 key: B
 solution:
 - type: paragraph
@@ -38,9 +38,9 @@ methods:
 - name: calculator-comparison
   summary: Use a calculator for the trapezoidal sum and for the definite integral, then subtract the two results in absolute value.
 distractors:
-- {option: A, error: use-three-subintervals, note: 'Subtracts the trapezoidal estimate from the exact integral in the wrong order, producing a negative signed difference.'}
-- {option: C, error: double-error, note: Doubles the absolute difference after computing the trapezoidal estimate.}
-- {option: D, error: confuse-estimate-and-error, note: Reports a larger rounded discrepancy from a coarse endpoint-only estimate rather than the four-panel error.}
+- {option: A, error: reverse-subtraction-order, note: 'Subtracts the trapezoidal estimate from the exact integral in the wrong order, producing the negative signed error.'}
+- {option: C, error: double-the-error, note: Doubles the absolute difference after computing the trapezoidal estimate.}
+- {option: D, error: coarse-one-panel-trapezoid, note: Uses the one-panel trapezoidal estimate instead of four panels.}
 calculator_path:
 - {op: integral, expr: exp(x), from: '0', to: '1', reads: 'The exact integral is approximately 1.718282.'}
 - {op: evaluate, expr: (1/4)*((1+exp(1))/2+exp(1/4)+exp(1/2)+exp(3/4)), reads: 'The four-panel trapezoidal estimate is approximately 1.727222.'}
