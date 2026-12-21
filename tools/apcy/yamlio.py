@@ -11,13 +11,18 @@ Differences from plain ``yaml.safe_load``:
 
 from __future__ import annotations
 
+import errno
 import json
+import os
 import re
+import stat
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
 import yaml
 from yaml.constructor import ConstructorError
+from yaml.events import AliasEvent
 
 _BOOL = re.compile(r"^(?:true|false)$")
 _INT = re.compile(r"^-?(?:0|[1-9][0-9]*)$")
@@ -28,11 +33,27 @@ _DROPPED_TAGS = {
     "tag:yaml.org,2002:timestamp",
 }
 
+# The largest committed YAML file is under 300 KiB. These limits leave ample room
+# for authored records while bounding work caused by repeated aliases.
+MAX_EXPANDED_NODES = 1_000_000
+MAX_ALIAS_DEPTH = 100
+
+
+class LoadErrorKind(StrEnum):
+    OS = "os"
+    DECODE = "decode"
+    YAML = "yaml"
+    JSON = "json"
+    LIMIT = "limit"
+
 
 class LoadError(Exception):
-    """A file could not be parsed into data."""
+    """A source could not be read, decoded, or parsed."""
 
-    def __init__(self, path: Path | str, message: str, line: int | None = None) -> None:
+    def __init__(
+        self, path: Path | str, message: str, line: int | None = None, *, kind: LoadErrorKind
+    ) -> None:
+        self.kind = kind
         self.path = str(path)
         self.line = line
         self.message = message
@@ -40,8 +61,105 @@ class LoadError(Exception):
         super().__init__(f"{where}: {message}")
 
 
-class StrictLoader(yaml.SafeLoader):
-    """SafeLoader with duplicate-key detection and conservative scalar typing."""
+class DiagnosticLoader(yaml.SafeLoader):
+    """SafeLoader with bounded aliases and source-aware constructor diagnostics."""
+
+    def __init__(self, stream: Any) -> None:
+        super().__init__(stream)
+        self.alias_edges: set[tuple[int, int]] = set()
+        self.outermost_mark: yaml.Mark | None = None
+        self.deepest_mark: yaml.Mark | None = None
+
+    def compose_node(self, parent: yaml.Node | None, index: Any) -> yaml.Node:
+        alias = self.check_event(AliasEvent)
+        mark = self.peek_event().start_mark
+        if self.outermost_mark is None:
+            self.outermost_mark = mark
+        self.deepest_mark = mark
+        try:
+            node = super().compose_node(parent, index)
+        except RecursionError as error:
+            raise _ConstructorFailure(
+                self.deepest_mark or self.outermost_mark or mark, error
+            ) from error
+        if alias and parent is not None:
+            self.alias_edges.add((id(parent), id(node)))
+        return node
+
+    def construct_object(self, node: yaml.Node, deep: bool = False) -> Any:
+        try:
+            return super().construct_object(node, deep=deep)
+        except RecursionError as error:
+            raise _ConstructorFailure(node.start_mark, error) from error
+        except yaml.YAMLError:
+            raise
+        except _ConstructorFailure:
+            raise
+        except Exception as error:
+            frame = error.__traceback__
+            while frame is not None and frame.tb_next is not None:
+                frame = frame.tb_next
+            if frame is not None and frame.tb_frame.f_code.co_filename == __file__:
+                raise
+            raise _ConstructorFailure(node.start_mark, error) from error
+
+    def get_single_data(self) -> Any:
+        node = self.get_single_node()
+        if node is None:
+            return None
+        _check_expansion_limits(node, self.alias_edges)
+        return self.construct_document(node)
+
+
+class StrictLoader(DiagnosticLoader):
+    """Strict loader with duplicate-key detection and conservative scalar typing."""
+
+
+class _ConstructorFailure(Exception):
+    def __init__(self, mark: yaml.Mark, error: Exception) -> None:
+        self.mark = mark
+        self.error = error
+        super().__init__(str(error))
+
+
+def _check_expansion_limits(
+    root: yaml.Node, alias_edges: set[tuple[int, int]]
+) -> None:
+    """Bound the fully expanded node walk before constructors allocate objects."""
+    active: set[int] = set()
+    stack: list[tuple[yaml.Node, int, bool, int | None]] = [(root, 0, False, None)]
+    expanded = 0
+    while stack:
+        node, alias_depth, leaving, parent_id = stack.pop()
+        identity = id(node)
+        if leaving:
+            active.remove(identity)
+            continue
+        if identity in active:
+            _expansion_error(node, f"alias depth exceeds {MAX_ALIAS_DEPTH}")
+        alias_depth += int(parent_id is not None and (parent_id, identity) in alias_edges)
+        if alias_depth > MAX_ALIAS_DEPTH:
+            _expansion_error(node, f"alias depth exceeds {MAX_ALIAS_DEPTH}")
+        expanded += 1
+        if expanded > MAX_EXPANDED_NODES:
+            _expansion_error(node, f"expanded node count exceeds {MAX_EXPANDED_NODES}")
+        active.add(identity)
+        stack.append((node, alias_depth, True, None))
+        children = node.value if isinstance(node, yaml.SequenceNode) else (
+            [child for pair in node.value for child in pair]
+            if isinstance(node, yaml.MappingNode) else []
+        )
+        stack.extend((child, alias_depth, False, identity) for child in reversed(children))
+
+
+class _ExpansionLimit(ConstructorError):
+    pass
+
+
+def _expansion_error(node: yaml.Node, message: str) -> None:
+    raise _ExpansionLimit(
+        "while checking YAML alias expansion", node.start_mark, message, node.start_mark
+    )
 
 
 def _install_resolvers() -> None:
@@ -59,7 +177,12 @@ _install_resolvers()
 
 
 def _construct_int(loader: StrictLoader, node: yaml.Node) -> int:
-    return int(loader.construct_scalar(node))  # type: ignore[arg-type]
+    try:
+        return int(loader.construct_scalar(node))  # type: ignore[arg-type]
+    except (ValueError, TypeError, OverflowError) as error:
+        raise ConstructorError(
+            "while constructing an integer", node.start_mark, str(error), node.start_mark
+        ) from error
 
 
 def _construct_bool(loader: StrictLoader, node: yaml.Node) -> bool:
@@ -96,17 +219,81 @@ StrictLoader.add_constructor("tag:yaml.org,2002:bool", _construct_bool)
 StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_mapping)
 
 
-def load_yaml_text(text: str, path: Path | str = "<string>") -> Any:
+def _load_yaml_text(
+    text: str, path: Path | str, loader: type[DiagnosticLoader], line_offset: int
+) -> Any:
+    active_loader: DiagnosticLoader | None = None
     try:
-        return yaml.load(text, Loader=StrictLoader)  # noqa: S506 - StrictLoader is a SafeLoader
+        active_loader = loader(text)
+        try:
+            return active_loader.get_single_data()
+        finally:
+            active_loader.dispose()
+    except _ConstructorFailure as error:
+        line = line_offset + error.mark.line + 1
+        kind = (
+            LoadErrorKind.LIMIT if isinstance(error.error, RecursionError) else LoadErrorKind.YAML
+        )
+        raise LoadError(
+            path, f"YAML error: cannot construct a value ({error.error})", line, kind=kind
+        ) from error.error
     except yaml.YAMLError as error:
         mark = getattr(error, "problem_mark", None)
-        line = mark.line + 1 if mark is not None else None
+        position = getattr(error, "position", None)
+        line = (
+            line_offset + mark.line + 1
+            if mark is not None
+            else line_offset + text[:position].count("\n") + 1
+            if isinstance(position, int)
+            else None
+        )
         problem = getattr(error, "problem", None) or str(error)
-        raise LoadError(path, f"YAML error: {problem}", line) from error
-    except (ValueError, TypeError, OverflowError, RecursionError) as error:
-        # a constructor that rejects its scalar (`!!int abc`) raises a plain Python error
-        raise LoadError(path, f"YAML error: cannot construct a value ({error})") from error
+        kind = LoadErrorKind.LIMIT if isinstance(error, _ExpansionLimit) else LoadErrorKind.YAML
+        raise LoadError(path, f"YAML error: {problem}", line, kind=kind) from error
+    except RecursionError as error:
+        mark = (
+            active_loader.deepest_mark or active_loader.outermost_mark
+            if active_loader is not None
+            else None
+        )
+        line = line_offset + mark.line + 1 if mark is not None else line_offset + 1
+        raise LoadError(
+            path,
+            "YAML error: nesting exceeds the loader recursion limit",
+            line,
+            kind=LoadErrorKind.LIMIT,
+        ) from error
+    except Exception as error:
+        # PyYAML constructors have raised several unrelated built-in exceptions.
+        # Keep errors from this module's own code visible as programming defects.
+        frame = error.__traceback__
+        while frame is not None and frame.tb_next is not None:
+            frame = frame.tb_next
+        if frame is not None and frame.tb_frame.f_code.co_filename == __file__:
+            raise
+        raise LoadError(
+            path,
+            f"YAML error: cannot construct a value ({error})",
+            line_offset + 1,
+            kind=LoadErrorKind.YAML,
+        ) from error
+
+
+def load_yaml_text(
+    text: str, path: Path | str = "<string>", *, line_offset: int = 0
+) -> Any:
+    return _load_yaml_text(text, path, StrictLoader, line_offset)
+
+
+def load_safe_yaml_text(
+    text: str, path: Path | str = "<string>", *, line_offset: int = 0
+) -> Any:
+    """Load legacy SafeLoader data through the shared diagnostics and expansion limits."""
+    return _load_yaml_text(text, path, DiagnosticLoader, line_offset)
+
+
+def load_safe_yaml(path: Path) -> Any:
+    return load_safe_yaml_text(_read(path), path)
 
 
 def load_yaml(path: Path) -> Any:
@@ -118,7 +305,7 @@ def _json_pairs(path: Path | str):
         result: dict[str, Any] = {}
         for key, value in pairs:
             if key in result:
-                raise LoadError(path, f"JSON error: repeated key {key!r}")
+                raise LoadError(path, f"JSON error: repeated key {key!r}", kind=LoadErrorKind.JSON)
             result[key] = value
         return result
 
@@ -127,7 +314,7 @@ def _json_pairs(path: Path | str):
 
 def _reject_constant(path: Path | str):
     def hook(name: str) -> Any:
-        raise LoadError(path, f"JSON error: {name} is not allowed")
+        raise LoadError(path, f"JSON error: {name} is not allowed", kind=LoadErrorKind.JSON)
 
     return hook
 
@@ -138,7 +325,9 @@ def load_json_text(text: str, path: Path | str = "<string>") -> Any:
             text, object_pairs_hook=_json_pairs(path), parse_constant=_reject_constant(path)
         )
     except json.JSONDecodeError as error:
-        raise LoadError(path, f"JSON error: {error.msg}", error.lineno) from error
+        raise LoadError(
+            path, f"JSON error: {error.msg}", error.lineno, kind=LoadErrorKind.JSON
+        ) from error
 
 
 def load_json(path: Path) -> Any:
@@ -151,8 +340,61 @@ def load_any(path: Path) -> Any:
     return load_yaml(path)
 
 
-def _read(path: Path) -> str:
+def _check_guide_mode(path: Path, mode: int, allow_directory: bool) -> None:
+    if stat.S_ISDIR(mode):
+        if allow_directory:
+            return
+        raise IsADirectoryError(errno.EISDIR, os.strerror(errno.EISDIR), path)
+    if not stat.S_ISREG(mode):
+        raise OSError(errno.EINVAL, "not a regular file", path)
+
+
+def guide_stat(path: Path, *, allow_directory: bool = False) -> os.stat_result:
+    """Follow symlinks and classify a guide path before reading or resolving it."""
     try:
-        return path.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as error:
-        raise LoadError(path, f"cannot read file: {error}") from error
+        result = os.stat(path)
+        _check_guide_mode(path, result.st_mode, allow_directory)
+    except (OSError, RuntimeError, ValueError) as error:
+        raise LoadError(path, f"cannot read file: {error}", kind=LoadErrorKind.OS) from error
+    return result
+
+
+def read_guide_text(path: Path) -> str:
+    guide_stat(path)
+    try:
+        # If the path changes after stat, opening a replacement FIFO must still not block.
+        with open(
+            path, "rb", opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK)
+        ) as file:
+            _check_guide_mode(path, os.fstat(file.fileno()).st_mode, allow_directory=False)
+            raw = file.read()
+    except OSError as error:
+        raise LoadError(path, f"cannot read file: {error}", kind=LoadErrorKind.OS) from error
+    return decode_utf8_bytes(raw, path)
+
+
+def read_utf8_text(path: Path) -> str:
+    """Read UTF-8 source and locate decode failures by line and byte offset."""
+    try:
+        raw = path.read_bytes()
+    except OSError as error:
+        raise LoadError(path, f"cannot read file: {error}", kind=LoadErrorKind.OS) from error
+    return decode_utf8_bytes(raw, path)
+
+
+def decode_utf8_bytes(raw: bytes, path: Path | str) -> str:
+    """Decode UTF-8 bytes with a source-aware diagnostic."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError as error:
+        line = raw[: error.start].count(b"\n") + 1
+        raise LoadError(
+            path,
+            f"cannot decode UTF-8 at byte offset {error.start}",
+            line,
+            kind=LoadErrorKind.DECODE,
+        ) from error
+
+
+def _read(path: Path) -> str:
+    return read_utf8_text(path)

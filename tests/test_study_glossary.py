@@ -48,6 +48,17 @@ def make_repo(tmp_path: Path, guides: dict[int, str], terms: dict[int, list[str]
     return tmp_path
 
 
+def test_framework_terms_constructor_failure_has_exact_line(tmp_path: Path) -> None:
+    from apcy.yamlio import LoadError
+
+    framework = tmp_path / "specs/framework"
+    framework.mkdir(parents=True)
+    path = framework / "unit-1.yaml"
+    path.write_text('unit: 1\ntopics: []\nterms: [!!float ""]\n', encoding="utf-8")
+    with pytest.raises(LoadError, match=rf"{path}:3: YAML error:"):
+        framework_terms(tmp_path)
+
+
 def guide(unit: int, key_terms: str, heading: str = "Where it starts") -> str:
     return (
         f"---\nunit: {unit}\ntitle: T\ntopics: []\n---\n\n"
