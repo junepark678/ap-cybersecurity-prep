@@ -23,49 +23,51 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition-selection
-  concept: synthesize-two-thermal-measures
-  evidence_kind: reported-effects
-  direction: conclude-from-evidence
+  task_shape: evidence-synthesis
+  concept: two-temperature-observations-joint-inference
+  evidence_kind: two-recorded-temperature-findings
+  direction: infer-shared-implication
 passage:
   kind: text
   paragraphs:
   - A materials lab wrapped identical metal cups in either a new thin film or the standard sleeve,
-    then poured equal amounts of warm water into them. After twenty minutes, water in the film-wrapped
-    cups had cooled less, and those cups remained warmer to the touch. ______
+    then added equal amounts of warm water. Technicians recorded water temperatures at the start
+    and twenty minutes later. The film-wrapped cups showed a smaller temperature drop, and their
+    recorded final water temperatures were higher. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For example, the measurements indicate that the new coating slowed heat loss.
-  B: Taken together, the measurements indicate that the new coating slowed heat loss.
-  C: Instead, the measurements indicate that the new coating slowed heat loss.
-  D: Meanwhile, the measurements indicate that the new coating slowed heat loss.
+  A: For example, the two temperature readings indicate that the new coating slowed heat loss.
+  B: Taken together, the two temperature readings indicate that the new coating slowed heat loss.
+  C: Instead, the two temperature readings indicate that the new coating slowed heat loss.
+  D: Meanwhile, the two temperature readings indicate that the new coating slowed heat loss.
 key: B
 support:
   quotes:
-  - water in the film-wrapped cups had cooled less
-  - those cups remained warmer to the touch
+  - The film-wrapped cups showed a smaller temperature drop
+  - their recorded final water temperatures were higher
 rationale:
 - type: paragraph
-  text: Choice B is correct. The two reported measurements show that the coated vessel cooled more
-    slowly and stayed warmer at the end of the trial; the sentence draws that combined conclusion.
+  text: Choice B is correct. The smaller drop and higher final water temperature are two recorded
+    observations that jointly support slower heat loss.
 - type: paragraph
-  text: Choice A is incorrect. The sentence gives an overall conclusion, not a specific example.
+  text: Choice A is incorrect. The sentence draws a conclusion from the pair of readings rather
+    than giving an example of a previous claim.
 - type: paragraph
-  text: Choice C is incorrect. No alternative coating or measurement replaces an earlier one in
-    the passage.
+  text: Choice C is incorrect. No earlier result is replaced; both recorded observations point in
+    the same direction.
 - type: paragraph
-  text: Choice D is incorrect. The final sentence summarizes the trial results rather than reporting
-    another event occurring at the same time.
+  text: Choice D is incorrect. The second sentence does not introduce a separate event happening
+    alongside the observations.
 distractors:
 - option: A
-  error: example-without-instance
-  note: The sentence gives an overall conclusion, not a specific example.
+  error: example-marker
+  note: The sentence draws a conclusion from the pair of readings rather than giving an example
+    of a previous claim.
 - option: C
-  error: unsupported-substitution
-  note: No alternative coating or measurement replaces an earlier one in the passage.
+  error: replacement-marker
+  note: No earlier result is replaced; both recorded observations point in the same direction.
 - option: D
-  error: false-simultaneity
-  note: The final sentence summarizes the trial results rather than reporting another event occurring
-    at the same time.
+  error: simultaneous-event-marker
+  note: The second sentence does not introduce a separate event happening alongside the observations.

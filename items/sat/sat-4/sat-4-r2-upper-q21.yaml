@@ -23,52 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: punctuation-within-clause
-  concept: future-perfect-passive-completion
-  evidence_kind: inserted-adverb
-  direction: limit-causal-claim
+  task_shape: tense-and-aspect
+  concept: future-perfect-passive-before-deadline
+  evidence_kind: future-deadline-and-completed-action
+  direction: mark-prior-completion
 passage:
   kind: text
   paragraphs:
-  - A small theater is preparing its costume archive for a visiting curator. Staff first photograph
-    each garment and note repairs in a shared register. The curator’s appointment is set for June
-    12; by that morning, every costume ______ and assigned a storage location.
+  - A theater archive is preparing a set of costumes for a loan exhibition opening on October 3.
+    Staff are photographing each garment and entering its repairs in the catalog. By the time the
+    crates leave on October 1, every costume ______ and assigned a padded case.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: was cataloged
+  A: is being cataloged
   B: will have been cataloged
-  C: will be cataloged
-  D: has been cataloged
+  C: will have cataloged
+  D: will have been cataloging
 key: B
 support:
   quotes:
-  - The curator’s appointment is set for June 12
-  - by that morning, every costume
+  - By the time the crates leave on October 1
   convention: tense-sequence
 rationale:
 - type: paragraph
-  text: Choice B is correct. The blank describes work completed before a scheduled future review;
-    the future perfect passive expresses that completion by the stated point.
+  text: Choice B is correct. The future-perfect passive shows that cataloging will be complete before
+    the later deadline, and it parallels “assigned a padded case.”
 - type: paragraph
-  text: Choice A is incorrect. This places the cataloging in the past, before the scheduled review
-    is established as a future event.
+  text: Choice A is incorrect. This states a future cataloging event but does not mark it as completed
+    before the crates leave.
 - type: paragraph
-  text: Choice C is incorrect. This says the work will occur, but does not mark that it is already
-    complete when the review begins.
+  text: Choice C is incorrect. This is active and leaves “every costume” as the cataloging agent.
 - type: paragraph
-  text: Choice D is incorrect. This locates completion before the present rather than before the
-    future review.
+  text: Choice D is incorrect. This describes ongoing cataloging at the deadline instead of the
+    completed preparation the sentence pairs with “assigned.”
 distractors:
 - option: A
-  error: past-completion
-  note: This places the cataloging in the past, before the scheduled review is established as a
-    future event.
+  error: future-simple
+  note: This states a future cataloging event but does not mark it as completed before the crates
+    leave.
 - option: C
-  error: future-passive
-  note: This says the work will occur, but does not mark that it is already complete when the review
-    begins.
+  error: active-without-agent
+  note: This is active and leaves “every costume” as the cataloging agent.
 - option: D
-  error: present-perfect
-  note: This locates completion before the present rather than before the future review.
+  error: progressive-incomplete
+  note: This describes ongoing cataloging at the deadline instead of the completed preparation the
+    sentence pairs with “assigned.”

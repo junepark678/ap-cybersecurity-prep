@@ -23,53 +23,54 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition-selection
-  concept: infer-efficiency-from-trial
-  evidence_kind: trial-observation
-  direction: draw-implication
+  task_shape: evidence-synthesis
+  concept: paired-museum-findings-cautious-inference
+  evidence_kind: two-observations-from-display-trial
+  direction: infer-cautious-implication
 passage:
   kind: text
   paragraphs:
-  - A public library tested a new check-in desk that lets visitors scan several borrowed items at
-    once. Staff worried that the scanner might create bottlenecks. During a two-week trial, the
-    line moved faster at busy hours, while the number of staff on duty stayed the same. ______
+  - 'A city museum compared two ways of displaying fragile maps: flat in shallow drawers and upright
+    in fitted frames. Over six months, staff recorded fewer new edge bends among maps in the frames.
+    The framed maps also needed fewer handling adjustments during scheduled inspections. ______'
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For instance, the trial suggests that the revised check-in process can reduce delays without
-    adding staff.
-  B: Before the trial, the revised process had already reduced delays without adding staff.
-  C: However, the trial suggests that the revised check-in process can reduce delays without adding
-    staff.
-  D: Therefore, the trial suggests that the revised check-in process can reduce delays without adding
-    staff.
+  A: For example, these results suggest that fitted frames may reduce handling stress on fragile
+    maps.
+  B: Nevertheless, these results suggest that fitted frames may reduce handling stress on fragile
+    maps.
+  C: Earlier, these results suggested that fitted frames could reduce handling stress on fragile
+    maps.
+  D: Together, these results suggest that fitted frames may reduce handling stress on fragile maps.
 key: D
 support:
   quotes:
-  - the line moved faster at busy hours
-  - the number of staff on duty stayed the same
+  - fewer new edge bends among maps in the frames
+  - needed fewer handling adjustments during scheduled inspections
 rationale:
 - type: paragraph
-  text: Choice D is correct. The trial records shorter lines at the same staffing level after the
-    revised check-in process began, supporting the limited conclusion in D.
+  text: Choice D is correct. Both fewer new edge bends and fewer inspection adjustments support
+    a cautious inference that fitted frames may reduce handling stress.
 - type: paragraph
-  text: Choice A is incorrect. The sentence states a general inference from the trial rather than
-    giving a particular instance.
+  text: Choice A is incorrect. The sentence summarizes what the two results suggest; it does not
+    offer an example of a separate claim.
 - type: paragraph
-  text: Choice B is incorrect. The passage reports the result during the trial and does not establish
-    an earlier effect.
+  text: Choice B is incorrect. The passage presents no countervailing finding for the results to
+    concede.
 - type: paragraph
-  text: Choice C is incorrect. The shorter lines and unchanged staffing align; the passage gives
-    no opposing result for a contrast marker.
+  text: Choice C is incorrect. The comparison reports findings from the six-month trial without
+    establishing that this conclusion was reached earlier.
 distractors:
 - option: A
-  error: example-without-instance
-  note: The sentence states a general inference from the trial rather than giving a particular instance.
+  error: example-not-inference
+  note: The sentence summarizes what the two results suggest; it does not offer an example of a
+    separate claim.
 - option: B
-  error: unsupported-time-claim
-  note: The passage reports the result during the trial and does not establish an earlier effect.
+  error: unsupported-concession
+  note: The passage presents no countervailing finding for the results to concede.
 - option: C
-  error: unsupported-contrast
-  note: The shorter lines and unchanged staffing align; the passage gives no opposing result for
-    a contrast marker.
+  error: unsupported-time-shift
+  note: The comparison reports findings from the six-month trial without establishing that this
+    conclusion was reached earlier.
