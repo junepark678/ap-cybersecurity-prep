@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q25
+slot:
+  number: 25
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: practical-implication
+  evidence_kind: interaction-of-variables
+  direction: apply-qualified-finding
+passage:
+  kind: text
+  paragraphs:
+  - A study of hand-built wind instruments measured how long notes remained audible after the player stopped
+    blowing. Wider bells tended to sustain lower notes, but the effect varied with the material and thickness
+    of each instrument. The researchers caution that bell width alone cannot predict sustain, since the
+    measured features interact. ______ a maker who wants a longer low note may need to adjust several
+    aspects of an instrument rather than widening its bell alone.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example
+  B: Consequently
+  C: Nevertheless
+  D: Previously
+key: B
+support:
+  quotes:
+  - a maker who wants a longer low note
+rationale:
+- type: paragraph
+  text: Choice B is correct. The practical recommendation follows from the finding that bell width interacts
+    with other instrument features.
+- type: paragraph
+  text: Choice A is incorrect. The sentence gives an implication for instrument makers, not an example
+    of the measurements.
+- type: paragraph
+  text: Choice C is incorrect. The recommendation follows from the researchers' caution rather than opposing
+    it.
+- type: paragraph
+  text: Choice D is incorrect. No earlier action by a maker is described; the sentence states a consequence
+    of the study.
+distractors:
+- option: A
+  error: recommendation-for-example
+  note: The sentence gives an implication for instrument makers, not an example of the measurements.
+- option: C
+  error: concession-for-consequence
+  note: The recommendation follows from the researchers' caution rather than opposing it.
+- option: D
+  error: unsupported-time-sequence
+  note: No earlier action by a maker is described; the sentence states a consequence of the study.
