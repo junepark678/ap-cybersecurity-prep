@@ -3478,8 +3478,12 @@ U11_BINDINGS = [
     bound(
         "stem",
         "mixes a fertilizer that is <<low>>% nitrogen by mass with a fertilizer that is <<high>>% "
-        "nitrogen by mass to make <<total>> kilograms of a fertilizer that is <<target>>% nitrogen "
-        "by mass",
+        "nitrogen by mass to make a fertilizer that is <<target>>% nitrogen by mass",
+    ),
+    bound(
+        "stem",
+        "uses <<difference>> kilograms more of the <<high>>% fertilizer than of the "
+        "<<low>>% fertilizer",
     ),
     bound("stem", "How many kilograms of the <<high>>% fertilizer does the employee use?"),
 ]
@@ -3487,31 +3491,35 @@ U11_BINDINGS = [
 
 def check_u11() -> dict[str, Any]:
     item = lu(11)
-    low, high, total, target = inputs(
-        item, "low", "high", "total", "target", task=U11_TASK, bindings=U11_BINDINGS
+    low, high, target, difference = inputs(
+        item, "low", "high", "target", "difference", task=U11_TASK, bindings=U11_BINDINGS
     )
-    # Method 1: the two equations solved by substitution.
-    by_algebra = (target - low) * total / (high - low)
-    # Method 2: scan the mass of the stronger fertilizer in tenths of a kilogram and test the mass
-    # of nitrogen, in percent-kilograms, exactly.
+    # Method 1: the mixture equation gives the ratio, then use the stated difference.
+    ratio = (target - low) / (high - target)
+    by_algebra = difference * ratio / (ratio - 1)
+    weaker = by_algebra - difference
+    # Method 2: scan tenths of a kilogram and test both the stated difference and mixture balance.
     scan = [
         Fraction(n, 10)
-        for n in range(0, int(total) * 10 + 1)
-        if high * Fraction(n, 10) + low * (total - Fraction(n, 10)) == target * total
+        for n in range(1, 1001)
+        if Fraction(n, 10) - difference >= 0
+        and high * Fraction(n, 10) + low * (Fraction(n, 10) - difference)
+        == target * (2 * Fraction(n, 10) - difference)
     ]
     need(scan == [by_algebra], f"the scan finds {scan}, the algebra {by_algebra}")
     key = entry_checks(item, [by_algebra])
     wrong = named_wrong(item)
-    need(lib.parse(wrong["mass-of-the-other-fertilizer"]) == total - by_algebra, "other mass")
+    need(lib.parse(wrong["mass-of-the-other-fertilizer"]) == weaker, "other mass")
+    need(lib.parse(wrong["reports-mass-difference"]) == difference, "reports mass difference")
     need(
-        lib.parse(wrong["all-nitrogen-from-the-stronger"]) == target * total / high, "all-nitrogen"
+        lib.parse(wrong["treats-difference-as-weaker-mass"]) == ratio * difference,
+        "treats difference as weaker mass",
     )
-    need(lib.parse(wrong["equal-masses"]) == total / 2, "equal-masses")
-    need((low + high) / 2 != target, "equal masses must not give the target strength")
     return record(
         "exact",
-        f"{int(total)} kg at {int(target)}% from {int(low)}% and {int(high)}%: {by_algebra} kg",
-        ["substitution in the mass and nitrogen equations", "scan of tenths of a kilogram"],
+        f"difference {difference} kg, {int(target)}% from {int(low)}% and "
+        f"{int(high)}%: {by_algebra} kg",
+        ["mixture ratio and stated mass difference", "scan of tenths against mixture balance"],
         key,
     )
 
