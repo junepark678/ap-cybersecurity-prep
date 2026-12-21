@@ -12,7 +12,10 @@ import {
 import { factsOf, type CheckedRoots } from './facts';
 import { fitCurve } from './fit-curve';
 import { parseNumber } from './input';
-import { browserScheduler, LatestJob, overlapJob, plotJob, tableJob, traceJob, type PlotEntry, type TraceResult } from './jobs';
+import { browserScheduler, LatestJob, overlapJob, pathTraceJob, plotJob, sequenceTraceJob, tableJob, traceJob, type PathTraceResult, type PlotEntry, type TraceResult } from './jobs';
+import { marksFacts, pathFacts, sequenceFacts } from './curve-text';
+import { PATHS } from './paths';
+import { defaultSpec, numberText, parameterProblem, parameterRows, readParameters, rowText, withParameters, type ParameterProblem, type ParameterRow, type ParameterSpec } from './parameters';
 import { clamp, digitsFor, formatAt, formatColumn, formatNumber, niceStep, snapToStep, tidy, tidyFine } from './numbers';
 import { pointsJob, type GraphPoint, type PointNote, type PointsResult } from './points';
 import { relationFacts, regionFacts } from './relation-text';
@@ -55,10 +58,19 @@ export interface GraphPanelProps {
   /** Injected for tests; the browser's message-channel scheduler and `performance.now` by default. */
   readonly schedule?: Scheduler;
   readonly now?: Clock;
+  /**
+   * Called to change the text of a row, for the sliders of a graph's parameters (#363): `a = 2` becomes `a = 2.5`. The value of a
+   * parameter is the text of its row, so the owner saves, undoes and restores it with the rows. Without it no slider is offered.
+   */
+  readonly onRowText?: (id: string, text: string) => void;
 }
 
 const ZOOM_STEP = 1.5;
 const PAN_STEP = 0.1;
+/** Positions of the slider that walks a path's range: Left and Right move a hundredth of it. */
+const CURVE_POSITIONS = 100;
+/** Parameters offered a slider at most (the saved ranges are kept for up to 32). */
+const PARAMETERS_SHOWN = 8;
 const SMALL_SIZE: CanvasSize = { width: 640, height: 400 };
 const FIELDS = ['xMin', 'xMax', 'yMin', 'yMax'] as const;
 type Field = (typeof FIELDS)[number];
@@ -88,7 +100,7 @@ interface OverlapRead { readonly key: string; readonly result: Overlap | null }
 interface TableResult { readonly signature: string; readonly spec: TableSpec; readonly rows: readonly TableRow[] }
 
 export function GraphPanel(props: GraphPanelProps) {
-  const { functions, angle = 'radians', state, onStateChange, active = true } = props;
+  const { functions, angle = 'radians', state, onStateChange, active = true, onRowText } = props;
   const ids = useId();
   const id = (name: string): string => `${ids}-${name}`;
   const view = state.viewport;
@@ -100,7 +112,7 @@ export function GraphPanel(props: GraphPanelProps) {
   const now = props.now ?? defaults.current.now;
   const jobs = useMemo(() => ({
     plot: new LatestJob({ schedule, now }), table: new LatestJob({ schedule, now }), trace: new LatestJob({ schedule, now }),
-    points: new LatestJob({ schedule, now }), overlap: new LatestJob({ schedule, now })
+    points: new LatestJob({ schedule, now }), overlap: new LatestJob({ schedule, now }), curve: new LatestJob({ schedule, now })
   }), [schedule, now]);
 
   // Functions are compiled once per distinct input; the compiled form holds no state, so jobs may share it.
@@ -115,6 +127,8 @@ export function GraphPanel(props: GraphPanelProps) {
   const compiled = useMemo<CompiledFunction[]>(() => regression.status === 'fit'
     ? [...rows, fitCurve(fitId, regression.fit)] : rows, [rows, regression, fitId]);
   const plottable = useMemo(() => compiled.flatMap(fn => (fn.ok ? [fn] : [])), [compiled]);
+  /** Paths and sequences (#363): drawn, and traced by their parameter, but not by x, not tabulated, and not searched for points. */
+  const curves = useMemo(() => compiled.flatMap(fn => (!fn.ok && (fn.path || fn.sequence) ? [{ id: fn.id, label: fn.label, path: fn.path ?? null, sequence: fn.sequence ?? null }] : [])), [compiled]);
   /** Relations that are not functions of x (#376): drawn, and searched for points, but not traced or tabulated. */
   const relations = useMemo(() => compiled.flatMap(fn => (!fn.ok && fn.relation ? [fn.relation] : [])), [compiled]);
   /** Position of a function among the rows given: its curve style, which does not change when other rows are hidden. */
@@ -190,7 +204,10 @@ export function GraphPanel(props: GraphPanelProps) {
   }, [jobs, plottable, table.start, table.step, active]);
 
   const entries = plot && plot.signature === signature ? plot.entries : [];
-  const plotted = entries.filter(entry => entry.curve || entry.relation);
+  // A row that is too fine to follow draws nothing; it is not named as drawn (#363, from the #348 judges), and the canvas says so.
+  const isCoarse = (entry: PlotEntry): boolean => Boolean(entry.curve?.coarse || entry.relation?.coarse || entry.path?.coarse);
+  const plotted = entries.filter(entry => (entry.curve || entry.relation || entry.path || entry.sequence) && !isCoarse(entry));
+  const notDrawn = entries.filter(isCoarse);
 
   // Points (#349): found once the drawing for the same view and size is in, in a job of their own, so the curves never wait.
   const [pointsRead, setPointsRead] = useState<PointsRead | null>(null);
@@ -325,6 +342,75 @@ export function GraphPanel(props: GraphPanelProps) {
     return line;
   })();
 
+  // Tracing a path or a sequence by its parameter (#363): t or theta along the range, or the index n. Its own controls, apart from
+  // the trace by x, which is a function of x. Not saved: what persists is the view, the table, the rows and the parameters' ranges.
+  const [curveId, setCurveId] = useState<string | null>(null);
+  const [curveAt, setCurveAt] = useState<number | null>(null);
+  const [curveDraft, setCurveDraft] = useState<string | null>(null);
+  const [curveNote, setCurveNote] = useState('');
+  const curveTarget = curves.find(curve => curve.id === curveId) ?? curves[0] ?? null;
+  const curveEntry = curveTarget ? entries.find(entry => entry.id === curveTarget.id) : undefined;
+  const curveRange = curveEntry?.path ? { from: curveEntry.path.range.from, to: curveEntry.path.range.to }
+    : curveEntry?.sequence ? { from: curveEntry.sequence.from, to: curveEntry.sequence.to } : null;
+  const curveParameter = curveTarget?.sequence ? 'n' : curveTarget?.path?.kind === 'polar' ? 'theta' : 't';
+  // What is traced is exactly what was typed or chosen: a value outside the range, or not a whole index, is refused by the job
+  // (`invalidDomain`), never rounded or clamped. Only the slider's position is rounded and clamped. With nothing chosen yet the trace
+  // starts at the first parameter the range includes, or the middle of a range that excludes its start.
+  const startOpen = curveEntry?.path ? !curveEntry.path.range.fromClosed : false;
+  const curveValue = curveRange ? curveAt ?? (startOpen ? (curveRange.from + curveRange.to) / 2 : curveRange.from) : 0;
+  const slideTo = (value: number): number => clamp(curveRange ? Math.round(value) : 0, curveRange?.from ?? 0, curveRange?.to ?? 0);
+  const [curveRead, setCurveRead] = useState<{ readonly key: string; readonly result: PathTraceResult | number } | null>(null);
+  const curveKey = curveTarget && curveRange ? `${signature}|${curveTarget.id}|${curveValue}` : '';
+  useLayoutEffect(() => {
+    if (!active || !curveTarget || !curveRange) {
+      jobs.curve.cancel();
+      return;
+    }
+    const job: Generator<void, PathTraceResult | number> = curveTarget.path
+      ? pathTraceJob(curveTarget.path, curveValue) : sequenceTraceJob(curveTarget.sequence!, curveValue);
+    jobs.curve.start(job, result => setCurveRead({ key: curveKey, result }));
+    return () => jobs.curve.cancel();
+  }, [jobs, curveTarget, curveRange?.from, curveRange?.to, curveValue, active, signature]);
+  const curveResult = curveRead && curveRead.key === curveKey ? curveRead.result : null;
+  const moveCurve = (value: number): void => {
+    setCurveAt(value);
+    setCurveDraft(null);
+    setCurveNote('');
+  };
+  const curveXText = (value: number): string => formatNumber(value, digitsFor(value, (view.xMax - view.xMin) / 1000));
+  const curveYText = (value: number): string => formatNumber(value, digitsFor(value, (view.yMax - view.yMin) / 1000));
+  const curveText = (() => {
+    if (curveNote) return curveNote;
+    if (!curveTarget) return graphText.curveTraceNone;
+    if (!curveRange) return graphLine('curveTraceNoRange', { name: curveTarget.label });
+    const value = formatNumber(curveValue, 8);
+    if (curveResult === null) return graphLine('curveTraceBusy', { name: curveTarget.label, parameter: curveParameter, value });
+    if (typeof curveResult === 'object' && 'code' in curveResult) {
+      return graphLine('curveTraceUndefined', { name: curveTarget.label, parameter: curveParameter, value, reason: curveResult.message });
+    }
+    if (typeof curveResult === 'number') return graphLine('curveTraceTerm', { name: curveTarget.label, value, y: curveYText(curveResult) });
+    if (curveTarget.path?.kind === 'polar') {
+      return graphLine('curveTracePolar', {
+        name: curveTarget.label, value, unit: angle === 'degrees' ? graphText.unitDegrees : graphText.unitRadians,
+        r: formatNumber(curveResult.r ?? 0, 8), x: curveXText(curveResult.x), y: curveYText(curveResult.y)
+      });
+    }
+    return graphLine('curveTracePath', { name: curveTarget.label, parameter: curveParameter, value, x: curveXText(curveResult.x), y: curveYText(curveResult.y) });
+  })();
+  const curveStyleIndex = curveTarget ? styleIndexOf(curveTarget.id) : 0;
+  const curvePoint = curveResult === null || !curveTarget ? null
+    : typeof curveResult === 'number' ? { x: curveValue, y: curveResult }
+      : 'code' in curveResult ? null : { x: curveResult.x, y: curveResult.y };
+
+  // Parameters (#363): the rows that define a number other rows use, moved by sliders whose range and step are saved with the graph.
+  const parameterList = useMemo(() => parameterRows(functions), [rowsKey]);
+  const savedRanges = readParameters(state.tables);
+  const specOf = (row: ParameterRow): ParameterSpec => savedRanges.find(spec => spec.name === row.name) ?? defaultSpec(row.name, row.value);
+  const setRange = (next: ParameterSpec): void => {
+    const others = savedRanges.filter(spec => spec.name !== next.name);
+    onStateChange({ ...state, tables: withParameters(state.tables, [...others, next]) as PlotState['tables'] });
+  };
+
   // Drawing. Curves of the same functions drawn for older bounds are kept on screen (placed by the new bounds) until
   // the new sampling finishes; curves of other functions never are.
   useEffect(() => {
@@ -354,9 +440,16 @@ export function GraphPanel(props: GraphPanelProps) {
     drawGraph(context, {
       size, view, entries, styleIndex: entries.map(entry => styleIndexOf(entry.id)),
       trace: marker, points: markersOf(shownPoints, chosen, styleIndexOf), scatter: regression.points,
+      notes: entries.filter(isCoarse).map(entry => ({ text: graphLine('canvasNoteCoarse', { name: entry.label }), style: curveStyle(styleIndexOf(entry.id)) })),
+      pathTrace: curveTarget && curvePoint
+        ? {
+          x: curvePoint.x, y: curvePoint.y, style: curveStyle(curveStyleIndex), label: curveTarget.label,
+          text: `${curveTarget.label}: (${curveXText(curvePoint.x)}, ${curveYText(curvePoint.y)})`
+        }
+        : null,
       fontFamily: computed.fontFamily, contrast: paint
     });
-  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep, found, pointFilter, chosen, onChosen, regression, contrast]);
+  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep, found, pointFilter, chosen, onChosen, regression, contrast, curveTarget, curveResult, curveValue]);
 
   // Pointer: drag pans, a click without movement traces, Control with the wheel zooms about the pointer.
   const drag = useRef<{ x: number; y: number; startX: number; startY: number; moved: boolean } | null>(null);
@@ -495,10 +588,11 @@ export function GraphPanel(props: GraphPanelProps) {
 
   const drawnNames = plotted.map(entry => entry.label);
   if (regression.points.length) drawnNames.push(fitPointCount(regression.points.length));
+  const notDrawnNames = notDrawn.map(entry => graphLine('notDrawnCoarse', { name: entry.label }));
   const ariaLabel = graphLine(drawnNames.length ? 'canvasLabel' : 'canvasLabelEmpty', {
     functions: drawnNames.join(', '),
     xMin: boundText(view, 'xMin'), xMax: boundText(view, 'xMax'), yMin: boundText(view, 'yMin'), yMax: boundText(view, 'yMax')
-  });
+  }) + (notDrawnNames.length ? graphLine('canvasLabelNotDrawn', { list: notDrawnNames.join(', ') }) : '');
   const tableCurrent = tableResult && tableResult.signature === signature && tableResult.spec.start === table.start && tableResult.spec.step === table.step
     ? tableResult.rows : null;
   // Digits follow the step (x) and the neighbours (each column), so rows that differ never read alike.
@@ -509,6 +603,15 @@ export function GraphPanel(props: GraphPanelProps) {
   return <section class="Graph" aria-labelledby={id('title')}>
     <h2 class="Graph__title" id={id('title')}>{graphText.title}</h2>
 
+    <details class="Graph__syntax">
+      <summary>{graphText.syntaxHelp}</summary>
+      <ul class="Graph__forms">
+        {syntaxForms(angle).map(([label, example]) => <li key={label}><span>{label}</span><code>{example}</code></li>)}
+      </ul>
+      <p class="Graph__hint">{graphText.syntaxValues}</p>
+      <p class="Graph__hint">{graphText.syntaxAngles}</p>
+    </details>
+
     <ul class="Graph__legend" aria-label={graphText.legend}>
       {compiled.flatMap(fn => (fn.ok || fn.reason !== 'blank' ? [fn] : [])).map(fn => {
         const entry = entries.find(candidate => candidate.id === fn.id);
@@ -516,18 +619,21 @@ export function GraphPanel(props: GraphPanelProps) {
         const shape = entry?.relation ?? null;
         const styleIndex = styleIndexOf(fn.id);
         const style = curveStyle(styleIndex);
-        const drawn = fn.ok || fn.relation !== undefined;
+        const drawn = fn.ok || fn.relation !== undefined || fn.path !== undefined || fn.sequence !== undefined;
         const region = fn.ok ? fn.region ?? null : fn.relation?.region ?? null;
         let facts: string;
         if (curve) {
           facts = factsOf(curve, view, columns, checkedOf(fn.id));
           if (shape) facts = [facts, regionFacts(shape, styleIndex)].filter(Boolean).join(' ');
+          if (entry?.marks) facts = [facts, marksFacts(entry.marks, view)].filter(Boolean).join(' ');
         } else if (shape) facts = relationFacts(shape, styleIndex, view, rect.height);
+        else if (entry?.path && !fn.ok && fn.path) facts = pathFacts(entry.path, fn.path.kind, fn.path.parameter, angle, view);
+        else if (entry?.sequence) facts = sequenceFacts(entry.sequence, view);
         else if (entry?.failure) facts = entry.reason === 'unsupported' ? graphLine('unsupported', { reason: entry.failure.message }) : failureText(entry.failure);
-        else facts = fn.ok ? '' : unplottableText(fn);
+        else facts = fn.ok ? '' : unplottableText(fn, angle);
         return <li class="Graph__function" key={fn.id}>
           <span class="Graph__swatch" aria-hidden="true">
-            <Swatch style={drawn ? style : null} region={region} angle={hatchAngle(styleIndex)} />
+            <Swatch style={drawn ? style : null} region={region} angle={hatchAngle(styleIndex)} dots={!fn.ok && fn.sequence !== undefined} />
           </span>
           <span class="Graph__name">{fn.label}</span>
           <code class="Graph__expression">{fn.text}</code>
@@ -540,6 +646,9 @@ export function GraphPanel(props: GraphPanelProps) {
       </li>}
       {regression.points.length === 0 && plottable.length === 0 && compiled.every(fn => !fn.ok && fn.reason === 'blank') && <li class="Graph__empty">{graphText.noFunctions}</li>}
     </ul>
+    {(entries.some(entry => entry.marks?.marks.length || entry.path?.ends.length) || entries.some(entry => entry.path || entry.sequence)) && <p class="Graph__hint">
+      {[entries.some(entry => entry.marks?.marks.length || entry.path?.ends.length) ? graphText.piecesKey : '', entries.some(entry => entry.path || entry.sequence) ? graphText.pathNoPoints : ''].filter(Boolean).join(' ')}
+    </p>}
     {shadedNow.length > 1 && <p class="Graph__overlap" role="status">{overlapText(overlap, labelOf)}</p>}
 
     <div class="Graph__tools" role="group" aria-label={graphText.viewControls}>
@@ -568,7 +677,21 @@ export function GraphPanel(props: GraphPanelProps) {
     </p>
     <p class="Graph__notice" role="status">{notice}</p>
 
-    <fieldset class="Graph__group Graph__trace">
+    {onRowText && parameterList.length > 0 && <fieldset class="Graph__group Graph__parameters">
+      <legend class="Graph__legendTitle">{graphText.parametersTitle}</legend>
+      <p class="Graph__hint">{graphText.parametersHint}</p>
+      {parameterList.slice(0, PARAMETERS_SHOWN).map(row => <ParameterControl
+        key={row.id} row={row} spec={specOf(row)} onRange={setRange}
+        onValue={text => {
+          // The first move saves the range in use, so that it stays where it is while the value moves.
+          if (!savedRanges.some(spec => spec.name === row.name)) setRange(specOf(row));
+          onRowText(row.id, text);
+        }}
+      />)}
+      {parameterList.length > PARAMETERS_SHOWN && <p class="Graph__hint">{graphLine('parametersMore', { count: parameterList.length - PARAMETERS_SHOWN })}</p>}
+    </fieldset>}
+
+    {(traceFn || curves.length === 0) && <fieldset class="Graph__group Graph__trace">
       <legend class="Graph__legendTitle">{graphText.traceTitle}</legend>
       {plottable.length > 1 && <div class="Graph__field">
         <label class="Graph__fieldLabel" for={id('trace-function')}>{graphText.traceFunction}</label>
@@ -604,7 +727,49 @@ export function GraphPanel(props: GraphPanelProps) {
         <button type="button" class="Graph__button" disabled={!traceFn} onClick={() => stepRoot(1)}>{graphText.traceNext}</button>
       </div>
       <p class="Graph__readout" role="status">{traceText}</p>
-    </fieldset>
+    </fieldset>}
+
+    {curves.length > 0 && <fieldset class="Graph__group Graph__trace Graph__curveTrace">
+      <legend class="Graph__legendTitle">{graphText.curveTraceTitle}</legend>
+      {curves.length > 1 && <div class="Graph__field">
+        <label class="Graph__fieldLabel" for={id('curve-select')}>{graphText.curveTraceCurve}</label>
+        <select class="Graph__input" id={id('curve-select')} value={curveTarget?.id} onChange={event => { setCurveId(event.currentTarget.value); setCurveAt(null); setCurveDraft(null); setCurveNote(''); }}>
+          {curves.map(curve => <option key={curve.id} value={curve.id}>{curve.label}</option>)}
+        </select>
+      </div>}
+      <label class="Graph__field Graph__field--wide">
+        <span class="Graph__fieldLabel">{graphText.curveTraceSlider}</span>
+        {curveTarget?.sequence
+          ? <input
+            class="Graph__range" type="range" disabled={!curveRange} min={curveRange?.from ?? 0} max={curveRange?.to ?? 0} step={1}
+            value={slideTo(curveValue)} aria-valuetext={curveText} onInput={event => moveCurve(Number(event.currentTarget.value))}
+          />
+          : <input
+            class="Graph__range" type="range" disabled={!curveRange} min={0} max={CURVE_POSITIONS} step={1}
+            value={curveRange ? clamp(Math.round((curveValue - curveRange.from) / (curveRange.to - curveRange.from) * CURVE_POSITIONS), 0, CURVE_POSITIONS) : 0}
+            aria-valuetext={curveText}
+            onInput={event => {
+              if (!curveRange) return;
+              const position = Number(event.currentTarget.value);
+              moveCurve(position >= CURVE_POSITIONS ? curveRange.to : tidyFine(curveRange.from + (curveRange.to - curveRange.from) * position / CURVE_POSITIONS));
+            }}
+          />}
+      </label>
+      <label class="Graph__field">
+        <span class="Graph__fieldLabel">{graphLine('curveTraceValue', { parameter: curveParameter })}</span>
+        <input
+          class="Graph__input" type="text" disabled={!curveRange} {...NUMERIC_FIELD}
+          value={curveDraft ?? formatNumber(curveValue, 8)}
+          onInput={event => setCurveDraft(event.currentTarget.value)}
+          onChange={event => {
+            const parsed = parseNumber(event.currentTarget.value);
+            if (parsed.ok) moveCurve(parsed.value);
+            else { setCurveNote(graphLine('curveTraceBadValue', { parameter: curveParameter, reason: parsed.reason }).trim()); setCurveDraft(null); }
+          }}
+        />
+      </label>
+      <p class="Graph__readout" role="status">{curveText}</p>
+    </fieldset>}
 
     <section class="Graph__group Graph__points" aria-labelledby={id('points')} aria-describedby={id('points-hint')}>
       <h3 class="Graph__legendTitle" id={id('points')}>{graphText.pointsTitle}</h3>
@@ -716,8 +881,24 @@ function failureText(failure: Failure): string {
   return failure.code === 'budgetExceeded' ? graphText.budget : failure.message;
 }
 
-function unplottableText(fn: Extract<CompiledFunction, { ok: false }>): string {
-  if (fn.reason === 'notFunction') return graphLine('notFunction', { name: fn.label });
+/** One whole turn as written in the calculator's angle unit. */
+const turnOf = (angle: Angle): string => (angle === 'degrees' ? '360' : '2pi');
+
+/** The forms the panel's help shows, each a label and an example, with the turn in the calculator's angle unit. */
+function syntaxForms(angle: Angle): readonly (readonly [string, string])[] {
+  const turn = turnOf(angle);
+  return [
+    [graphText.syntaxPiecewise, '{x < 0: -x, 0 <= x < 3: x^2, 5}'],
+    [graphText.syntaxPath, `(cos(t), sin(t)) : 0 <= t <= ${turn}`],
+    [graphText.syntaxPolar, `r = 1 + cos(theta) : 0 <= theta <= ${turn}`],
+    [graphText.syntaxCircle, `r = 3 : 0 <= theta <= ${turn}`],
+    [graphText.syntaxSum, 'sum(1/k, k, 1, 8)'],
+    [graphText.syntaxSequence, 'seq(2n + 1, n, 1, 8)']
+  ];
+}
+
+function unplottableText(fn: Extract<CompiledFunction, { ok: false }>, angle: Angle): string {
+  if (fn.reason === 'notFunction') return fn.label === 'r' ? graphLine('notFunctionRadius', { name: fn.label, turn: turnOf(angle) }) : graphLine('notFunction', { name: fn.label });
   if (fn.reason === 'unsupported' && fn.failure) return graphLine('unsupported', { reason: fn.failure.message });
   if (fn.reason === 'relation') return '';
   return fn.failure ? fn.failure.message : graphText.blankRow;
@@ -766,9 +947,15 @@ const SWATCH = { width: 44, height: 16 } as const;
  * A row's mark in the legend: its line, in its colour and dash, or for an inequality (#376) a patch hatched in the row's own
  * direction under its boundary, dashed when strict and solid when inclusive, as on the canvas. Grey for a row not drawn.
  */
-function Swatch({ style, region, angle }: { readonly style: CurveStyle | null; readonly region: RelationShape['region']; readonly angle: number }) {
+function Swatch({ style, region, angle, dots = false }: { readonly style: CurveStyle | null; readonly region: RelationShape['region']; readonly angle: number; readonly dots?: boolean }) {
   const colour = style ? style.colour : PLAIN;
   const { width, height } = SWATCH;
+  if (dots && style) {
+    // A sequence is dots, not a line (#363).
+    return <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} focusable="false">
+      {[8, 22, 36].map(at => <circle key={at} cx={at} cy={height / 2} r="3.5" fill={colour} />)}
+    </svg>;
+  }
   if (!style || !region) {
     return <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} focusable="false">
       <line x1="0" y1={height / 2} x2={width} y2={height / 2} stroke={colour} stroke-width={style?.width ?? 2.5} stroke-dasharray={style ? style.dash.join(' ') : undefined} />
@@ -892,3 +1079,106 @@ function PointList({ id, label, points, chosen, busy, nameOf, whereOf, styleOf, 
 
 // Re-exported so the harness and the workspace can size things from the same constants.
 export { CURVE_STYLES, DEFAULT_VIEWPORT, TABLE_LIMIT, TABLE_MIN_STEP, TABLE_ROWS };
+
+const PROBLEM_TEXT: Record<ParameterProblem, 'parameterBound' | 'parameterOrder' | 'parameterBadStep' | 'parameterPositions'> = {
+  bound: 'parameterBound', order: 'parameterOrder', step: 'parameterBadStep', positions: 'parameterPositions'
+};
+
+interface RangeDraft { readonly key: string; readonly values: { readonly min: string; readonly max: string; readonly step: string }; readonly errors: readonly string[] }
+
+/**
+ * One parameter (#363): a slider over its range, a field for an exact value, and the range and step as fields. All of it is
+ * native controls, so the keyboard works as it does everywhere: Left and Right (or Down and Up) move one step, Page Up and Page
+ * Down ten, Home and End go to the ends. Moving the slider writes the number into the parameter's row; changing the range or step
+ * is saved with the graph. A value the row holds outside the range is kept, said so, and shown at the nearest end.
+ */
+function ParameterControl({ row, spec, onValue, onRange }: {
+  readonly row: ParameterRow;
+  readonly spec: ParameterSpec;
+  readonly onValue: (text: string) => void;
+  readonly onRange: (spec: ParameterSpec) => void;
+}) {
+  const uid = useId();
+  const name = row.name;
+  const outside = row.value < spec.min || row.value > spec.max;
+  const key = `${spec.min}|${spec.max}|${spec.step}`;
+  const texts = { min: String(spec.min), max: String(spec.max), step: String(spec.step) };
+  const [draftState, setDraftState] = useState<RangeDraft | null>(null);
+  const drafts = draftState && draftState.key === key ? draftState.values : texts;
+  const errors = draftState && draftState.key === key ? draftState.errors : NO_TABLE_ERRORS;
+  const [valueDraft, setValueDraft] = useState<string | null>(null);
+  const [valueError, setValueError] = useState('');
+  const [applied, setApplied] = useState('');
+  const apply = (event: Event): void => {
+    event.preventDefault();
+    const messages: string[] = [];
+    const next = { name, min: spec.min, max: spec.max, step: spec.step };
+    for (const field of ['min', 'max', 'step'] as const) {
+      if (drafts[field] === texts[field]) continue;
+      const parsed = parseNumber(drafts[field]);
+      if (parsed.ok) next[field] = tidyFine(parsed.value);
+      else messages.push(graphLine('parameterBadNumber', { field: graphText[FIELD_WORD[field]], name, reason: parsed.reason }).trim());
+    }
+    const problem = messages.length ? null : parameterProblem(next);
+    if (problem) messages.push(graphLine(PROBLEM_TEXT[problem], { name }));
+    if (messages.length) {
+      setDraftState({ key, values: drafts, errors: messages });
+      setApplied('');
+      return;
+    }
+    onRange(next);
+    setDraftState(null);
+    setApplied(graphLine('parameterApplied', { name, min: formatNumber(next.min), max: formatNumber(next.max), step: formatNumber(next.step) }));
+  };
+  const field = (which: 'min' | 'max' | 'step', label: string) => <label class="Graph__field">
+    <span class="Graph__fieldLabel">{label}</span>
+    <input
+      class="Graph__input" type="text" {...NUMERIC_FIELD} value={drafts[which]}
+      aria-invalid={errors.length > 0 ? 'true' : undefined}
+      onInput={event => setDraftState({ key, values: { ...drafts, [which]: event.currentTarget.value }, errors })}
+    />
+  </label>;
+  return <div class="Graph__parameter" role="group" aria-label={graphLine('parameterRange', { name })}>
+    <label class="Graph__field Graph__field--wide">
+      <span class="Graph__fieldLabel">{graphLine('parameterSlider', { name })}: <span class="Graph__parameterValue">{numberText(row.value)}</span></span>
+      <input
+        class="Graph__range" type="range" min={spec.min} max={spec.max} step={spec.step}
+        value={clamp(row.value, spec.min, spec.max)}
+        aria-valuetext={graphLine('parameterValue', { name, value: numberText(row.value) })}
+        onInput={event => onValue(rowText(name, Number(event.currentTarget.value), spec))}
+        onKeyDown={event => {
+          // Page Up and Down move ten steps in every browser (the native amount differs between them).
+          if (event.key !== 'PageUp' && event.key !== 'PageDown') return;
+          event.preventDefault();
+          const moved = row.value + (event.key === 'PageUp' ? 10 : -10) * spec.step;
+          onValue(rowText(name, clamp(moved, spec.min, spec.max), spec));
+        }}
+      />
+    </label>
+    {outside && <p class="Graph__hint" role="status">{graphLine('parameterOutside', { name, value: numberText(row.value) })}</p>}
+    <label class="Graph__field">
+      <span class="Graph__fieldLabel">{graphLine('parameterField', { name })}</span>
+      <input
+        class="Graph__input" type="text" {...NUMERIC_FIELD} value={valueDraft ?? numberText(row.value)}
+        onInput={event => setValueDraft(event.currentTarget.value)}
+        onChange={event => {
+          const parsed = parseNumber(event.currentTarget.value);
+          if (parsed.ok) { onValue(`${name} = ${parsed.value}`); setValueError(''); }
+          else setValueError(graphLine('parameterBadValue', { name, reason: parsed.reason }).trim());
+          setValueDraft(null);
+        }}
+      />
+    </label>
+    <p class="Graph__errors" role="alert">{valueError}</p>
+    <form class="Graph__parameterRange" onSubmit={apply} noValidate>
+      {field('min', graphText.parameterMin)}
+      {field('max', graphText.parameterMax)}
+      {field('step', graphText.parameterStep)}
+      <button type="submit" class="Graph__button">{graphText.parameterApply}</button>
+    </form>
+    <ul class="Graph__errors" role="alert">{errors.map(message => <li key={message}>{message}</li>)}</ul>
+    <p class="Graph__notice" role="status">{applied}</p>
+  </div>;
+}
+
+const FIELD_WORD = { min: 'parameterMin', max: 'parameterMax', step: 'parameterStep' } as const;

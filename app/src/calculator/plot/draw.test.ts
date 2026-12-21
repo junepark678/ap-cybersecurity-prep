@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { finish } from '../scheduler';
-import { compileFunction } from './compile';
+import { compileAll, compileFunction } from './compile';
 import { curveStyle, CURVE_STYLES, drawGraph, MARGINS, plotRectOf, type Context2D } from './draw';
 import { plotJob } from './jobs';
-import { xToPx } from './viewport';
+import { xToPx, yToPx } from './viewport';
 
 /** A drawing context that records the calls the graph makes, in order. */
 function recorder() {
@@ -227,5 +227,56 @@ describe('names at the right-hand ends of curves that end together at the top an
     expect(placed[4]!.y).toBe(bottom);
     expect(placed[3]!.y).toBe(bottom - 14);
     expect(placed[2]!.y).toBe(bottom - 28);
+  });
+});
+
+/** A path row drawn on a panel of the real size, 399 by 247 pixels, as the calculator draws it, and the calls the graph made. */
+function paintPath(text: string, shown = view) {
+  const panel = { width: 399, height: 247 };
+  const area = plotRectOf(panel);
+  const compiled = compileAll([{ id: 'p', text }], 'radians');
+  const entries = finish(plotJob(compiled, { view: shown, columns: Math.floor(area.width), height: area.height }));
+  const { ctx, calls } = recorder();
+  drawGraph(ctx, { size: panel, view: shown, entries, styleIndex: [0], trace: null, fontFamily: 'sans-serif' });
+  return { calls, entry: entries[0]!, area, shown };
+}
+
+/** The pieces of the stroke as the canvas gets them: one list of y values (in pixels) for every moveTo. */
+function strokedPieces(calls: { name: string; args: unknown[] }[]): number[][] {
+  const pieces: number[][] = [];
+  for (const call of curvePath(calls)) {
+    if (call.name === 'moveTo') pieces.push([call.args[1] as number]);
+    else if (call.name === 'lineTo') pieces[pieces.length - 1]!.push(call.args[1] as number);
+  }
+  return pieces;
+}
+
+describe('a path that steps is drawn as separate level strokes, on the real panel (#363)', () => {
+  const zoomedOut = { xMin: -20, xMax: 20, yMin: -20, yMax: 20 };
+  // A step under PATHS.jumpPx (a quarter unit on a view 40 tall is 1.25 pixels) is a one-pixel stair, drawn joined, and not a jump.
+  for (const [name, text, shown] of [
+    ['a half-unit step at the default zoom', '(t, 0.5floor(t)) : -2 <= t <= 2', view],
+    ['a half-unit step after one zoom out', '(t, 0.5floor(t)) : -2 <= t <= 2', zoomedOut],
+    ['a quarter-unit step at the default zoom', '(t, 0.25floor(t)) : -2 <= t <= 2', view]
+  ] as const) {
+    it(`has no stroke across ${name}`, () => {
+      const { calls } = paintPath(text, shown);
+      const pieces = strokedPieces(calls);
+      // t from -2 to 2 passes four whole numbers' worth of levels: [-2,-1), [-1,0), [0,1), [1,2) and the end t = 2.
+      expect(pieces.filter(piece => piece.length > 1)).toHaveLength(4);
+      for (const piece of pieces) expect(Math.max(...piece) - Math.min(...piece), 'a level piece').toBeLessThan(0.01);
+    });
+  }
+
+  it('puts the open ring of an excluded end where the last piece approaches it, not at the value of the excluded parameter', () => {
+    const { calls, entry, area, shown } = paintPath('(t, floor(t)) : 0 <= t < 3');
+    const end = entry.path!.ends.find(item => item.at === 'end')!;
+    expect(end.closed).toBe(false);
+    expect(end.x).toBeCloseTo(3, 4);
+    expect(end.y).toBeCloseTo(2, 4);
+    const rings = calls.filter(call => call.name === 'arc' && call.args[2] === 4.5);
+    const at = (x: number, y: number) => rings.some(call => Math.abs((call.args[0] as number) - (MARGINS.left + xToPx(shown, area, x))) < 0.5 && Math.abs((call.args[1] as number) - (MARGINS.top + yToPx(shown, area, y))) < 0.5);
+    expect(at(3, 2), 'a ring at (3, 2)').toBe(true);
+    expect(at(3, 3), 'no ring at (3, 3)').toBe(false);
   });
 });

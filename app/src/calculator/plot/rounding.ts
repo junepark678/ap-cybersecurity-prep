@@ -79,8 +79,10 @@ export function roundingOf(
       }
       case 'binary':
         return binary(node.op, visit(node.left, scope), visit(node.right, scope), node.op === '^' ? node.right : null);
+      // A piecewise function picks a piece by comparing, and a sum adds terms it evaluates itself: no bound is given for either (#363).
+      case 'piecewise': throw new Stop(false);
       case 'call': {
-        if (node.name === 'derivative' || node.name === 'integral') throw new Stop(false);
+        if (node.name === 'derivative' || node.name === 'integral' || node.name === 'sum') throw new Stop(false);
         const args = node.args.map(arg => visit(arg, scope));
         if (BUILTINS.has(node.name)) return builtin(node.name, args, angle);
         const binding = names.binding(node.name);

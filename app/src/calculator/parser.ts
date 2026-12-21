@@ -1,6 +1,6 @@
-import type { Comparison, ComparisonOp, Node, ParsedRow } from './ast';
+import { INDEXED_CALLS, mentionsName, PATH_PARAMETER, type CallNode, type Comparison, type ComparisonOp, type Node, type ParsedRow, type Piece } from './ast';
 import { CalcFailure } from './errors';
-import { BUILTINS, isReservedName } from './functions';
+import { BUILTINS, CONSTANTS, isReservedName } from './functions';
 import { LIMITS } from './limits';
 import { tokenize, type Token, type TokenKind } from './tokenizer';
 import type { Failure, Span } from './types';
@@ -56,6 +56,16 @@ export function parseRow(text: string): ParseOutcome {
   }
 }
 
+/** The name of a polar row's radius: `r = 1 + cos(theta)` (#363). */
+const POLAR_RADIUS = 'r';
+
+/** The row `seq(term, n, from, to)` draws: its parts, from a call `checkIndexedCall` has already checked. */
+function sequenceRow(call: CallNode): ParsedRow {
+  const index = call.args[1]!;
+  if (index.type !== 'name') throw new Error('The index of a sequence is a name.');
+  return { kind: 'sequence', term: call.args[0]!, index: index.name, indexSpan: index.span, from: call.args[2]!, to: call.args[3]!, span: call.span };
+}
+
 type DefinitionHead =
   | { readonly kind: 'variable'; readonly name: string; readonly nameSpan: Span }
   | { readonly kind: 'function'; readonly name: string; readonly nameSpan: Span; readonly parameter: string; readonly parameterSpan: Span };
@@ -63,14 +73,39 @@ type DefinitionHead =
 class RowParser {
   private position = 0;
   private nodeCount = 0;
+  private readonly sequenceCalls: CallNode[] = [];
 
   constructor(private readonly tokens: readonly Token[]) {}
 
   parse(): ParsedRow {
+    const row = this.parseRow();
+    // `seq(...)` draws a sequence, so it is a whole row and never an operand: the one place it is allowed is here.
+    const sequence = this.sequenceCalls[0];
+    if (!sequence) return row;
+    if (this.sequenceCalls.length === 1 && row.kind === 'expression' && row.expression === sequence) return sequenceRow(sequence);
+    const stray = row.kind === 'expression' && row.expression === sequence ? this.sequenceCalls[1]! : sequence;
+    throw new CalcFailure('syntax', stray.nameSpan, 'seq(...) draws a sequence, so it must be a whole row on its own, as in seq(2n + 1, n, 1, 10).');
+  }
+
+  private parseRow(): ParsedRow {
     if (this.peek().kind === 'end') return { kind: 'blank' };
+    const parametric = this.parseParametric();
+    if (parametric) return parametric;
     const head = this.readDefinitionHead();
     if (head) {
       const expression = this.parseExpression(0, 0);
+      // `r = f(theta)` is a polar curve when it uses theta (#363): such a row defines no `r`, and `theta` is its parameter.
+      // So is `r = 3 : 0 <= theta <= 2pi`: a radius that does not change, with the range that says it is a curve and not a value.
+      if (head.kind === 'variable' && head.name === POLAR_RADIUS) {
+        const uses = mentionsName(expression, PATH_PARAMETER.polar);
+        const colon = this.peek();
+        if (uses || colon.kind === ':') {
+          const range = this.parseRange();
+          const names = range?.operands.length === 3 && range.operands[1]!.type === 'name' && range.operands[1]!.name === PATH_PARAMETER.polar;
+          if (!uses && !names) throw this.unexpected(colon);
+          return { kind: 'polar', radius: expression, range, span: { start: head.nameSpan.start, end: (range ?? expression).span.end } };
+        }
+      }
       const leftover = this.peek();
       if (leftover.kind !== 'end') throw this.unexpected(leftover);
       return { ...head, expression };
@@ -79,6 +114,54 @@ class RowParser {
     const leftover = this.peek();
     if (leftover.kind !== 'end') throw this.unexpected(leftover);
     return comparison.ops.length ? { kind: 'relation', comparison } : { kind: 'expression', expression: comparison.operands[0]! };
+  }
+
+  /**
+   * `(x(t), y(t))`, with an optional `: lo <= t <= hi` (#363). It is a pair only when the first parenthesis closes on a comma
+   * at its own level and nothing but the end of the row or a `:` follows it, so `(1 + 2) * 3` and `(2)(3)` are untouched and
+   * `(1, 2) + 3` keeps failing at its comma.
+   */
+  private parseParametric(): ParsedRow | null {
+    if (this.peek().kind !== '(') return null;
+    let depth = 0;
+    let commas = 0;
+    let close = -1;
+    for (let index = 0; index < this.tokens.length && close < 0; index += 1) {
+      const kind = this.tokens[index]!.kind;
+      if (kind === '(' || kind === '{') depth += 1;
+      else if (kind === ')' || kind === '}') {
+        depth -= 1;
+        if (depth === 0) close = index;
+      } else if (kind === ',' && depth === 1) commas += 1;
+    }
+    const after = close < 0 ? undefined : this.tokens[close + 1]?.kind;
+    if (commas === 0 || (after !== 'end' && after !== ':')) return null;
+    const open = this.take();
+    const inner = this.enter(0, open);
+    const x = this.parseExpression(0, inner);
+    this.expect(',');
+    const y = this.parseExpression(0, inner);
+    if (this.peek().kind === ',') {
+      throw new CalcFailure('syntax', this.peek().span, 'A parametric curve is a pair (x(t), y(t)): two expressions in t, and no more.');
+    }
+    const end = this.expect(')');
+    const range = this.parseRange();
+    return { kind: 'parametric', x, y, range, span: { start: open.span.start, end: (range ?? { span: end.span }).span.end } };
+  }
+
+  /** An optional `: <comparison>` after a path's expressions: the range of its parameter, read by the one grammar of comparisons. */
+  private parseRange(): Comparison | null {
+    if (this.peek().kind !== ':') {
+      const leftover = this.peek();
+      if (leftover.kind !== 'end') throw this.unexpected(leftover);
+      return null;
+    }
+    this.position += 1;
+    const range = this.parseComparison(0);
+    const leftover = this.peek();
+    if (leftover.kind !== 'end') throw this.unexpected(leftover);
+    if (!range.ops.length) throw new CalcFailure('syntax', range.span, 'After ":" write the range of the parameter, such as 0 <= t <= 10.');
+    return range;
   }
 
   /**
@@ -181,6 +264,8 @@ class RowParser {
         // The group has no node of its own; the inner node's span widens to include the parentheses.
         return { ...inner, span: { start: token.span.start, end: close.span.end } };
       }
+      case '{':
+        return this.parsePiecewise(token, depth);
       case '+':
       case '-': {
         // Never looser than the surrounding operator, so `2^-3*4` is `(2^-3)*4`.
@@ -204,7 +289,59 @@ class RowParser {
       }
     }
     const close = this.expect(')');
-    return this.make({ type: 'call', name: name.text, nameSpan: name.span, args, span: { start: name.span.start, end: close.span.end } });
+    const call = this.make<CallNode>({ type: 'call', name: name.text, nameSpan: name.span, args, span: { start: name.span.start, end: close.span.end } });
+    if (INDEXED_CALLS.includes(call.name)) this.checkIndexedCall(call);
+    return call;
+  }
+
+  /** `sum(term, k, from, to)` and `seq(term, n, from, to)`: four arguments, the second a plain name of the index (#363). */
+  private checkIndexedCall(call: CallNode): void {
+    if (call.args.length !== 4) {
+      throw new CalcFailure('arity', call.span, `${call.name} takes 4 arguments, as in ${call.name}(term, k, from, to), not ${call.args.length}.`);
+    }
+    const index = call.args[1]!;
+    if (index.type !== 'name') {
+      throw new CalcFailure('syntax', index.span, `The second argument of ${call.name} names the index, as in ${call.name}(k^2, k, 1, 10).`);
+    }
+    if (CONSTANTS.has(index.name) || BUILTINS.has(index.name)) {
+      throw new CalcFailure('syntax', index.span, `'${index.name}' is a built-in name and cannot be the index of ${call.name}.`);
+    }
+    if (call.name === 'seq') this.sequenceCalls.push(call);
+  }
+
+  /**
+   * `{ condition : value, ..., value }` (#363). Every condition is read by `parseComparison`, the one grammar of comparisons,
+   * so a piece's `0 <= x < 2` is the chain a relation row would read. The piece without a condition applies wherever no
+   * earlier piece does and can only be last.
+   */
+  private parsePiecewise(open: Token, depth: number): Node {
+    const inner = this.enter(depth, open);
+    const pieces: Piece[] = [];
+    for (;;) {
+      if (pieces.length >= LIMITS.maxPieces) {
+        throw new CalcFailure('limitExceeded', this.peek().span, `A piecewise function can have at most ${LIMITS.maxPieces} pieces.`);
+      }
+      const start = this.peek().span.start;
+      const first = this.parseComparison(inner);
+      let piece: Piece;
+      if (this.peek().kind === ':') {
+        this.position += 1;
+        const value = this.parseExpression(0, inner);
+        piece = { condition: first, value, span: { start, end: value.span.end } };
+      } else if (first.ops.length === 0) {
+        piece = { condition: null, value: first.operands[0]!, span: first.span };
+      } else {
+        throw new CalcFailure('syntax', first.opSpans[0]!, "A condition needs a value after a colon, as in {x < 0 : -x, x}.");
+      }
+      pieces.push(piece);
+      if (this.peek().kind !== ',') break;
+      if (piece.condition === null) {
+        throw new CalcFailure('syntax', this.peek().span, 'The piece without a condition applies to everything else, so it must be the last one.');
+      }
+      this.position += 1;
+    }
+    const close = this.expect('}');
+    return this.make({ type: 'piecewise', pieces, span: { start: open.span.start, end: close.span.end } });
   }
 
   private make<T extends Node>(node: T): T {

@@ -1,10 +1,14 @@
-import { relationOf, type CallNode, type Comparison, type ComparisonOp, type Node, type ParsedRow } from '../ast';
-import { evaluateRow, evaluateWith, type Binding, type Budget } from '../evaluator';
+import { mentionsName, PATH_PARAMETER, relationOf, type CallNode, type Comparison, type ComparisonOp, type Node, type ParsedRow } from '../ast';
+import { MathFailure } from '../errors';
+import { evaluateRow, evaluateWith, type Binding, type Budget, type EvalContext } from '../evaluator';
+import { BUILTINS } from '../functions';
 import { LIMITS } from '../limits';
 import { parseRow, type ParseOutcome } from '../parser';
 import { assertUniqueIds, planRowModel, type AnalyzedRow, type RowModel } from '../row-model';
 import { finish } from '../scheduler';
 import { isFailure, isValue, type Angle, type Failure, type Span } from '../types';
+import { PATHS, type PathPoint, type PathRange, type PathSource, type SequenceSource } from './paths';
+import { analyzePiecewise, pieceMarks, wholePiecewise, type Evaluate, type PieceMarks, type PieceSpec } from './piecewise';
 import { roundingOf } from './rounding';
 
 /**
@@ -46,6 +50,35 @@ export interface PlottableFunction {
    * `side` of it is shaded. Absent for a function, and for an equation `y = f(x)`, which is a function like any other.
    */
   readonly region?: Region;
+  /**
+   * Set when the row is a piecewise function written as the whole of its right-hand side (#363): where each piece begins and ends,
+   * as open and closed markers, found by evaluating the function's own choice of piece. Absent for any other function.
+   */
+  readonly marks?: (budget: Budget) => Generator<void, PieceMarks>;
+}
+
+/**
+ * A parametric `(x(t), y(t))` or polar `r = f(theta)` row (#363): a path in the plane, sampled in its parameter, never in x. It is
+ * not a function of x, so it is not traced by x, tabulated or searched for roots; it is drawn, and traced by its parameter.
+ */
+export interface PlottablePath extends PathSource {
+  readonly id: string;
+  readonly text: string;
+  readonly label: string;
+  readonly kind: 'parametric' | 'polar';
+  /** `t` or `theta`. A polar row's value is in the unit of `angle`. */
+  readonly parameter: 't' | 'theta';
+  readonly angle: Angle;
+  readonly definition: () => Generator<void, Failure | null>;
+}
+
+/** A `seq(term, n, from, to)` row (#363): the points (n, term) for the whole numbers of its range, drawn as dots and traced by n. */
+export interface PlottableSequence extends SequenceSource {
+  readonly id: string;
+  readonly text: string;
+  readonly label: string;
+  readonly index: string;
+  readonly definition: () => Generator<void, Failure | null>;
 }
 
 /** The side of its boundary an inequality shades, and whether the boundary itself is excluded (`<`, `>`). */
@@ -87,9 +120,13 @@ export interface UnplottableFunction {
   readonly id: string;
   readonly text: string;
   readonly label: string;
-  readonly reason: 'blank' | 'notFunction' | 'failure' | 'relation' | 'unsupported';
+  readonly reason: 'blank' | 'notFunction' | 'failure' | 'relation' | 'unsupported' | 'path' | 'sequence';
   readonly failure: Failure | null;
   readonly relation?: CompiledRelation;
+  /** A parametric or polar row, drawn all the same (#363). */
+  readonly path?: PlottablePath;
+  /** A sequence row, drawn all the same (#363). */
+  readonly sequence?: PlottableSequence;
 }
 
 export type CompiledFunction = PlottableFunction | UnplottableFunction;
@@ -195,9 +232,14 @@ export function compileAll(inputs: readonly PlotFunction[], angle: Angle): Compi
       continue;
     }
     if (parsed?.kind === 'relation') { result.push(relationRow(input, row, parsed.comparison, position, definitions, angle)); continue; }
+    if (parsed?.kind === 'parametric' || parsed?.kind === 'polar') { result.push(pathRow(input, row, parsed, position, definitions, angle)); continue; }
+    if (parsed?.kind === 'sequence') { result.push(sequenceRow(input, row, parsed, position, definitions, angle)); continue; }
     const label = parsed?.kind === 'function' && !isHidden(row) ? `${parsed.name}(${parsed.parameter})` : fallback;
     if (row.staticFailure || !parsed || !row.defines) { result.push(unplottable('failure', row.staticFailure, label)); continue; }
-    result.push(plottable(input, row, label, definitions, model, angle));
+    const marked = parsed.kind === 'function' ? markedPiecewise(parsed.expression, parsed.parameter, definitions, angle) : null;
+    if (marked && !marked.ok) { result.push(unplottable('unsupported', marked.failure, label)); continue; }
+    const drawn = plottable(input, row, label, definitions, model, angle);
+    result.push(marked ? { ...drawn, marks: marked.marks } : drawn);
   }
   return result;
 }
@@ -261,19 +303,7 @@ const isName = (node: Node, name: string): boolean => node.type === 'name' && no
  * True when `node` uses the coordinate `name` itself. Inside the expression of a derivative or an integral, `x` is that
  * operator's own variable, not the coordinate; a user function's body has its own scope and is not looked into.
  */
-export function mentions(node: Node, name: string): boolean {
-  switch (node.type) {
-    case 'number': return false;
-    case 'name': return node.name === name;
-    case 'unary':
-    case 'factorial': return mentions(node.operand, name);
-    case 'binary': return mentions(node.left, name) || mentions(node.right, name);
-    case 'call': {
-      const calculus = node.name === 'derivative' || node.name === 'integral';
-      return node.args.some((arg, index) => !(calculus && index === 0 && name === 'x') && mentions(arg, name));
-    }
-  }
-}
+export const mentions = mentionsName;
 
 /** What a comparison is to the graph: which form it is drawn in, or why it is not drawn. */
 type Classified =
@@ -320,13 +350,19 @@ function relationRow(
     ({ ok: false, id: input.id, text: input.text, label, reason, failure, ...(relation ? { relation } : {}) });
   if (classified.kind === 'y' && classified.op === '=') {
     if (row.staticFailure) return unplottable('failure', row.staticFailure, `y${position + 1}`);
-    return sideFunction(input, row, classified.side, 'x', `y${position + 1}`, definitions, angle);
+    const marked = markedPiecewise(classified.side, 'x', definitions, angle);
+    if (marked && !marked.ok) return unplottable('unsupported', marked.failure, `y${position + 1}`);
+    const drawn = sideFunction(input, row, classified.side, 'x', `y${position + 1}`, definitions, angle);
+    return marked ? { ...drawn, marks: marked.marks } : drawn;
   }
   if (row.staticFailure) return unplottable('failure', row.staticFailure);
   if (classified.kind === 'unsupported') return unplottable('unsupported', { code: 'syntax', span: classified.span, message: classified.message });
   const strict = strictOp(classified.op);
   if (classified.kind === 'y') {
-    return { ...sideFunction(input, row, classified.side, 'x', relationLabel, definitions, angle), region: { side: below(classified.op) ? 'below' : 'above', strict } };
+    const marked = markedPiecewise(classified.side, 'x', definitions, angle);
+    if (marked && !marked.ok) return unplottable('unsupported', marked.failure);
+    const boundary = sideFunction(input, row, classified.side, 'x', relationLabel, definitions, angle);
+    return { ...boundary, ...(marked ? { marks: marked.marks } : {}), region: { side: below(classified.op) ? 'below' : 'above', strict } };
   }
   const definition = (): Generator<void, Failure | null> => namedFailure(row, definitions);
   if (classified.kind === 'x') {
@@ -390,4 +426,149 @@ function sideFunction(
   }
   const valueAt = (t: number): number | Failure => finish(evaluate(t, { remaining: LIMITS.maxSteps }));
   return { ok: true, id: input.id, text: input.text, label, evaluate, valueAt, rounding, definition: () => namedFailure(row, definitions) };
+}
+
+type Marked = { readonly ok: true; readonly marks: NonNullable<PlottableFunction['marks']> } | { readonly ok: false; readonly failure: Failure };
+
+/**
+ * For a function whose body is a piecewise function (#363): its marker search, or the failure that says which condition the graph
+ * cannot mark. Null for any other body: a piecewise function nested in an expression, or reached through a named function, is
+ * drawn by the sampler like any other function (jumps and undefined places are never joined) but its ends are not marked.
+ */
+function markedPiecewise(body: Node, parameter: string, definitions: Definitions, angle: Angle): Marked | null {
+  const node = wholePiecewise(body);
+  if (!node) return null;
+  const analysis = analyzePiecewise(node, parameter);
+  if (!analysis.ok) return analysis;
+  const pieces: readonly PieceSpec[] = analysis.pieces;
+  return {
+    ok: true,
+    marks: function* (budget) {
+      const bindings = yield* definitions.ready();
+      const ctx: EvalContext = { angle, budget, nesting: { depth: 0 }, bindingFor: key => bindings.get(key) };
+      const evaluate: Evaluate = (expression, variable) => evaluateWith(expression, variable === null ? [] : [{ name: parameter, value: variable }], ctx);
+      return yield* pieceMarks(node, pieces, evaluate);
+    }
+  };
+}
+
+/** The bounds a chain `lo <= t < hi` puts on its parameter, or why it is not one the graph reads. */
+function classifyRange(comparison: Comparison, name: string): { low: Node; high: Node; lowClosed: boolean; highClosed: boolean } | Failure {
+  const refuse = (): Failure => ({
+    code: 'syntax', span: comparison.span,
+    message: `The range of ${name} is written with the parameter between two bounds, such as 0 <= ${name} <= 10. The bounds are numbers or expressions without ${name}.`
+  });
+  const [a, m, b] = comparison.operands;
+  if (comparison.ops.length !== 2 || !a || !m || !b || m.type !== 'name' || m.name !== name || mentionsName(a, name) || mentionsName(b, name)) return refuse();
+  const [first, second] = comparison.ops as [ComparisonOp, ComparisonOp];
+  if ((first === '<' || first === '<=') && (second === '<' || second === '<=')) {
+    return { low: a, high: b, lowClosed: first === '<=', highClosed: second === '<=' };
+  }
+  if ((first === '>' || first === '>=') && (second === '>' || second === '>=')) {
+    return { low: b, high: a, lowClosed: second === '>=', highClosed: first === '>=' };
+  }
+  return refuse();
+}
+
+/** What a path's own evaluator shares with the other compiled rows: the named rows, once. */
+function evaluationContext(definitions: Definitions, angle: Angle, budget: Budget): Generator<void, EvalContext> {
+  return (function* () {
+    const bindings = yield* definitions.ready();
+    return { angle, budget, nesting: { depth: 0 }, bindingFor: (key: string) => bindings.get(key) };
+  })();
+}
+
+/**
+ * A parametric or polar row as a path (#363). Its parameter is `t` (parametric) or `theta` (polar) and shadows a row of that name,
+ * as a function's parameter does. A polar row's parameter is an angle in the unit of the calculator's angle setting, so its
+ * trigonometry and its range agree: the point is (r cos theta, r sin theta) with cos and sin the calculator's own, which are exact at
+ * the quarter turns in degrees. The range is the written chain or, when the row has none, a whole turn (0 to 2 pi, or 0 to 360 degrees),
+ * which also draws a complete unit circle for `(cos(t), sin(t))` in either unit.
+ */
+function pathRow(
+  input: PlotFunction, row: AnalyzedRow, parsed: Extract<ParsedRow, { kind: 'parametric' | 'polar' }>, position: number,
+  definitions: Definitions, angle: Angle
+): UnplottableFunction {
+  const kind = parsed.kind;
+  const label = `${kind === 'polar' ? 'polar' : 'path'}${position + 1}`;
+  const parameter = PATH_PARAMETER[kind];
+  const unplottable = (reason: UnplottableFunction['reason'], failure: Failure | null, path?: PlottablePath): UnplottableFunction =>
+    ({ ok: false, id: input.id, text: input.text, label, reason, failure, ...(path ? { path } : {}) });
+  if (row.staticFailure) return unplottable('failure', row.staticFailure);
+  const classified = parsed.range ? classifyRange(parsed.range, parameter) : null;
+  if (classified && 'code' in classified) return unplottable('unsupported', classified);
+  const written = classified;
+  function* range(): Generator<void, PathRange | Failure> {
+    if (!written) return { from: 0, to: angle === 'degrees' ? 360 : 2 * Math.PI, fromClosed: true, toClosed: true, written: false };
+    const ctx = yield* evaluationContext(definitions, angle, { remaining: LIMITS.maxSteps });
+    const low = yield* evaluateWith(written.low, [], ctx);
+    if (typeof low !== 'number') return low;
+    const high = yield* evaluateWith(written.high, [], ctx);
+    if (typeof high !== 'number') return high;
+    const span = parsed.range!.span;
+    if (Math.abs(low) > PATHS.maxRange || Math.abs(high) > PATHS.maxRange) {
+      return { code: 'limitExceeded', span, message: `The range of ${parameter} must lie between -${PATHS.maxRange} and ${PATHS.maxRange}.` };
+    }
+    if (!(low < high)) return { code: 'invalidDomain', span, message: `The range of ${parameter} must run upward: its lower bound ${low} is not below its upper bound ${high}.` };
+    return { from: low, to: high, fromClosed: written.lowClosed, toClosed: written.highClosed, written: true };
+  }
+  function* evaluate(value: number, budget: Budget): Generator<void, PathPoint | Failure> {
+    const ctx = yield* evaluationContext(definitions, angle, budget);
+    const at = [{ name: parameter, value }];
+    if (parsed.kind === 'parametric') {
+      const x = yield* evaluateWith(parsed.x, at, ctx);
+      if (typeof x !== 'number') return x;
+      const y = yield* evaluateWith(parsed.y, at, ctx);
+      return typeof y === 'number' ? { x, y } : y;
+    }
+    const r = yield* evaluateWith(parsed.radius, at, ctx);
+    if (typeof r !== 'number') return r;
+    try {
+      const x = r * BUILTINS.get('cos')!.apply([value], angle);
+      const y = r * BUILTINS.get('sin')!.apply([value], angle);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return { code: 'overflow', span: parsed.span, message: 'The result is too large to represent.' };
+      return { x: x + 0, y: y + 0, r };
+    } catch (error) {
+      if (error instanceof MathFailure) return { code: error.code, span: parsed.span, message: error.message };
+      throw error;
+    }
+  }
+  const path: PlottablePath = {
+    id: input.id, text: input.text, label, kind, parameter, angle, range, evaluate, definition: () => namedFailure(row, definitions)
+  };
+  return unplottable('path', null, path);
+}
+
+/** A `seq(term, n, from, to)` row as a sequence (#363): whole-number bounds, at most `LIMITS.maxSequenceTerms` terms. */
+function sequenceRow(
+  input: PlotFunction, row: AnalyzedRow, parsed: Extract<ParsedRow, { kind: 'sequence' }>, position: number, definitions: Definitions, angle: Angle
+): UnplottableFunction {
+  const label = `seq${position + 1}`;
+  const unplottable = (reason: UnplottableFunction['reason'], failure: Failure | null, sequence?: PlottableSequence): UnplottableFunction =>
+    ({ ok: false, id: input.id, text: input.text, label, reason, failure, ...(sequence ? { sequence } : {}) });
+  if (row.staticFailure) return unplottable('failure', row.staticFailure);
+  function* range(): Generator<void, { readonly from: number; readonly to: number } | Failure> {
+    const ctx = yield* evaluationContext(definitions, angle, { remaining: LIMITS.maxSteps });
+    const bounds: number[] = [];
+    for (const [node, name] of [[parsed.from, 'from'], [parsed.to, 'to']] as const) {
+      const value = yield* evaluateWith(node, [], ctx);
+      if (typeof value !== 'number') return value;
+      if (!Number.isInteger(value)) return { code: 'invalidDomain', span: node.span, message: `The index bound '${name}' must be a whole number, not ${value}.` };
+      if (Math.abs(value) > LIMITS.maxIndex) return { code: 'limitExceeded', span: node.span, message: `An index bound must be between -${LIMITS.maxIndex} and ${LIMITS.maxIndex}.` };
+      bounds.push(value);
+    }
+    const [from, to] = bounds as [number, number];
+    if (to < from) return { code: 'invalidDomain', span: parsed.span, message: `The index range must run upward: ${from} is above ${to}.` };
+    if (to - from + 1 > LIMITS.maxSequenceTerms) {
+      return { code: 'limitExceeded', span: parsed.span, message: `A sequence can have at most ${LIMITS.maxSequenceTerms} terms; this one has ${to - from + 1}.` };
+    }
+    return { from, to };
+  }
+  return unplottable('sequence', null, {
+    id: input.id, text: input.text, label, index: parsed.index, range, definition: () => namedFailure(row, definitions),
+    *evaluate(n: number, budget: Budget): Generator<void, number | Failure> {
+      const ctx = yield* evaluationContext(definitions, angle, budget);
+      return yield* evaluateWith(parsed.term, [{ name: parsed.index, value: n }], ctx);
+    }
+  });
 }
