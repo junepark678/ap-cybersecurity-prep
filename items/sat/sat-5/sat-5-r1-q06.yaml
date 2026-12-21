@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q06
+slot:
+  number: 6
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: function-of-closing-step
+  concept: observation-before-explanation
+  evidence_kind: instructional-sequence
+  direction: demonstration-to-sketch
+passage:
+  kind: text
+  paragraphs:
+  - In a workshop demonstration, a teacher first places iron filings near a bar magnet. The filings gather
+    most densely at its ends, where the magnetic field is strongest. She then turns the magnet and repeats
+    the demonstration with a sheet of paper between it and the filings; the pattern remains, though fewer
+    filings move. She asks students to sketch what they observe before naming the forces involved.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the final sentence in the text?
+options:
+  A: It reports a result that disproves the first demonstration.
+  B: It introduces a new material that replaces the magnet in the activity.
+  C: It explains why the filings gather at the magnet's ends.
+  D: It describes the next instructional step after the observations.
+key: B
+support:
+  quotes:
+  - She asks students to sketch what they observe before naming the forces involved
+rationale:
+- type: paragraph
+  text: Choice B is correct. After describing two demonstrations, the passage says students should sketch
+    their observations before the teacher names the forces, so the final sentence gives the next step
+    in the lesson.
+- type: paragraph
+  text: Choice A is incorrect. The paper reduces the number of moving filings but the pattern remains,
+    so it does not disprove the first demonstration.
+- type: paragraph
+  text: Choice C is incorrect. The sentence concerns what students do next; it does not introduce a replacement
+    material.
+- type: paragraph
+  text: Choice D is incorrect. The reason filings gather at the ends is stated earlier, not in the final
+    sentence.
+distractors:
+- option: A
+  error: contradiction
+  note: The paper reduces the number of moving filings but the pattern remains, so it does not disprove
+    the first demonstration.
+- option: C
+  error: sequence-error
+  note: The sentence concerns what students do next; it does not introduce a replacement material.
+- option: D
+  error: misplaced-function
+  note: The reason filings gather at the ends is stated earlier, not in the final sentence.

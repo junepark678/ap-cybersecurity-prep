@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q04
+slot:
+  number: 4
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-fit
+  concept: flow-divergence
+  evidence_kind: spatial-comparison
+  direction: single-course-to-split
+passage:
+  kind: text
+  paragraphs:
+  - A field team studied how a ridge of volcanic rock altered a nearby stream. Water on the upstream side
+    spread into several shallow channels, while water beyond the ridge continued in one deeper course.
+    Because the ridge split the flow rather than merely slowing all of it, the researchers called its
+    effect ______. Their map showed the channels rejoining downstream, so the effect was local rather
+    than permanent.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: cumulative
+  B: uniform
+  C: divisive
+  D: temporary
+key: C
+support:
+  quotes:
+  - spread into several shallow channels
+rationale:
+- type: paragraph
+  text: Choice C is correct. The key evidence is that the ridge divided one flow into several channels,
+    so divisive names the effect on the water's route.
+- type: paragraph
+  text: Choice A is incorrect. Cumulative describes something building over time, while the passage explains
+    a spatial split.
+- type: paragraph
+  text: Choice B is incorrect. Uniform suggests an even pattern, opposite to the contrasting upstream
+    and downstream courses.
+- type: paragraph
+  text: Choice D is incorrect. The final sentence says the effect is local and channels rejoin; temporary
+    addresses duration, not how the ridge altered flow.
+distractors:
+- option: A
+  error: quantity-error
+  note: Cumulative describes something building over time, while the passage explains a spatial split.
+- option: B
+  error: opposite-effect
+  note: Uniform suggests an even pattern, opposite to the contrasting upstream and downstream courses.
+- option: D
+  error: duration-distraction
+  note: The final sentence says the effect is local and channels rejoin; temporary addresses duration,
+    not how the ridge altered flow.
