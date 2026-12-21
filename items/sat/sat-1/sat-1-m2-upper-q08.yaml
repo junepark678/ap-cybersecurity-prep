@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: "The two intercepts and the four equations are composed for this form from general knowledge of lines in the plane; no published, practice or public-domain question was consulted, quoted or adapted. The editor gpt-6-luna linked the givens and revised the explanation. Copy edit credit: gpt-6-luna (openai)."
+  statement: "The two intercepts and the four equations are composed for this form from general knowledge of lines in the plane; no published, practice or public-domain question was consulted, quoted or adapted. Copy edit credit: gpt-6-luna (openai)."
 fingerprint:
   task_shape: write-line-from-two-intercepts
   concept: intercepts-to-standard-form
@@ -39,7 +39,7 @@ rationale:
 - type: paragraph
   text: Choice A is correct. Adding the two equations gives \(2a=18\), so \(a=9\); then \(b=4-a=-5\). The intercepts give points \((9,0)\) and \((0,-5)\). Their slope is \(\frac{0-(-5)}{9-0}=\frac59\), so \(y=\frac59x-5\), or \(5x-9y=45\).
 - type: paragraph
-  text: Choice B interchanges the intercept magnitudes, giving \((5,-9)\) instead of \((9,-5)\). Choice C changes the ordinate to 5. Choice D changes the abscissa to \(-9\). The linked equations first determine the signed intercepts as 9 and \(-5\).
+  text: Choice B gives an x-intercept of 5 and a y-intercept of \(-9\), interchanging the magnitudes. Choice C gives a positive y-intercept of 5. Choice D gives a negative x-intercept of \(-9\).
 distractors:
 - option: B
   error: intercept-magnitudes-interchanged
