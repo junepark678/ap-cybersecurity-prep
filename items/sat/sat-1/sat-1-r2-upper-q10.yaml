@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The district, the rail halt, the historian, the logbook and every quotation are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
+    The district, the rail halt, the historian, the logbook and every quotation are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Editorial revision: gpt-6-luna (openai) revised the item following independent editorial review.
   registered:
     settings:
     - Lowmere
@@ -35,31 +35,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that the rail halt opened there in 1894 was used mainly to ship dairy products. To make his case, he quotes from the logbook of the halt's first stationmaster.
+  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that most freight loaded at the rail halt opened there in 1894 during its first season was dairy, measured by weight. To make his case, he quotes from the logbook of the halt's first stationmaster.
 stem:
 - type: paragraph
-  text: Which quotation from the logbook would most directly support Perrin's argument?
+  text: Which quotation from the logbook would most directly support Perrin's claim?
 options:
-  A: “Grain sacks accounted for about half the freight loaded here this month; cream cans and timber made up most of the rest.”
-  B: “This month, cream cans made up three quarters of freight loaded here; grain and timber made up the rest.”
-  C: “The 7:10 train was twelve minutes late on Tuesday and nearly half an hour late on Friday because of fog.”
-  D: “Several families came to watch the first train arrive and stayed on the platform talking until dark.”
+  A: “During the first season, seven of every ten incoming freight consignments included dairy goods.”
+  B: “Across the first season, cream made up 34 percent and butter 22 percent of all freight loaded here, by weight.”
+  C: “During the first week of June, dairy made up three quarters of all freight loaded here, by weight.”
+  D: “Across the first season, dairy made up three quarters of the perishable freight loaded here, by weight.”
 key: B
 support:
   quotes:
-  - was used mainly to ship dairy products
+  - most freight loaded at the rail halt opened there in 1894 during its first season was dairy, measured by weight
 rationale:
 - type: paragraph
-  text: Choice B is correct. Perrin argues that the halt was used mainly to ship dairy products, and the stationmaster reports that cream cans made up three quarters of freight, more than grain and timber together.
+  text: Choice B is correct. Cream is 34 percent and butter 22 percent, each less than half; together they account for 56 percent of all freight loaded by weight during the first season, so dairy exceeded half of the total. The denominator and time span match Perrin's claim.
 - type: paragraph
-  text: Choice A gives a competing freight breakdown, but it does not show dairy products as the main cargo. Choice C reports train delays, which says nothing about cargo. Choice D describes a gathering of families, not any shipping of dairy products.
+  text: Choice A counts incoming consignments containing dairy, not the weight of freight loaded at Lowmere; a large share of shipments does not establish a majority of total freight by weight. Choice C covers only one week, not the first season. Choice D measures only perishable freight, not all freight loaded, so it cannot establish that dairy was most of the total.
 distractors:
 - option: A
-  error: competing-freight-breakdown
-  note: Gives a competing account of freight, but dairy products are not identified as the main cargo.
+  error: shipment-count-denominator
+  note: Counts incoming consignments containing dairy, not the weight of all freight loaded at Lowmere during the first season.
 - option: C
-  error: delay-not-cargo
-  note: Reports delays to a train, which does not show what the halt was used to ship.
+  error: one-week-scope
+  note: The dairy share is for one week only, so it does not establish the share across the first season.
 - option: D
-  error: event-not-cargo
-  note: Describes a gathering at the opening, which does not show that dairy products were shipped.
+  error: subset-denominator
+  note: The share is of perishable freight only, not all freight loaded; it does not establish a majority of the total by weight.

@@ -41,7 +41,7 @@ passage:
     come later.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses data from the graph to support the hydrologist's hypothesis?
+  text: Which choice most effectively uses data from the graph to determine whether the downstream peak was at least one-fifth lower than the upstream peak and occurred at least 2 hours later?
 figure:
   spec: figures/sat-1-r2-upper-q11.fig.yaml
   svg: figures/sat-1-r2-upper-q11.svg
@@ -52,10 +52,10 @@ figure:
     4; 12: 3. Downstream gauge by hours after the storm began: 0: 3; 2: 4; 4: 8; 6: 10; 8: 7; 10: 5; 12:
     4.'
 options:
-  A: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 6 hours, a peak 2 feet lower that came 2 hours later.
-  B: The upstream peak was 12 feet at 4 hours; downstream it was 11 feet at 6 hours, a peak 1 foot lower that came 2 hours later.
-  C: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 8 hours, a peak 2 feet lower that came 4 hours later.
-  D: The upstream peak was 12 feet at 4 hours; downstream it was 11 feet at 8 hours, a peak 1 foot lower that came 4 hours later.
+  A: The upstream peak was 12 feet at 4 hours and the downstream peak was 10 feet at 6 hours. The reduction is 2/12, or one-sixth, below one-fifth; the 2-hour delay meets its minimum, so only the delay minimum is met.
+  B: The upstream peak was 12 feet at 4 hours and the downstream peak was 10 feet at 6 hours. The reduction is 2/12, or one-fifth; the 2-hour delay also meets its minimum, so both minimums are met.
+  C: The upstream peak was 12 feet at 4 hours and the downstream peak was 8 feet at 6 hours. The reduction is 4/12, or one-third, and the delay is 2 hours, so both minimums are met.
+  D: The upstream peak was 12 feet at 4 hours and the downstream peak was 10 feet at 8 hours. The reduction is 2/12, or one-sixth, and the delay is 4 hours, so both minimums are met.
 key: A
 support:
   quotes:
@@ -63,27 +63,23 @@ support:
     later
 rationale:
 - type: paragraph
-  text: Choice A is correct. The upstream readings peak at 12 feet at 4 hours. Downstream they peak at 10 feet at 6 hours. The downstream peak is therefore 2 feet lower and occurs 2 hours later, supporting both parts of the hypothesis.
+  text: Choice A is correct. The upstream peak is 12 feet at 4 hours; the downstream peak is 10 feet at 6 hours. The drop is 2 feet out of 12, or 1/6, which is less than the required 1/5. The peak occurs 2 hours later, meeting the delay minimum, so only that condition is met.
 - type: paragraph
   text: >-
-    Choice B has the right 2-hour delay but gives 11 feet downstream, 1 foot below the upstream peak; the
-    graph's downstream maximum is 10 feet, a 2-foot reduction. Choice C gives the right 2-foot reduction
-    but places the downstream peak at 8 hours, 4 hours after the upstream peak; the graph shows it at 6
-    hours, 2 hours later. Choice D gives neither amount correctly: 11 feet is only 1 foot below 12, and
-    8 hours is 4 hours after 4.
+    Choice B uses the correct peak readings but miscalculates 2/12 as 1/5; it is 1/6, below the stated
+    proportional minimum. Choice C takes 8 feet, the downstream reading at 4 hours, as the peak, though
+    the downstream maximum is 10 feet at 6 hours. Choice D puts that 10-foot downstream maximum at 8
+    hours, but the graph places it at 6; the actual delay is 2 hours, not 4.
 distractors:
 - option: B
-  error: understates-height-reduction
+  error: proportional-comparison
   note: >-
-    The 2-hour delay matches the graph, but 11 feet is only 1 foot below the 12-foot upstream peak; the
-    downstream maximum is 10 feet, a 2-foot reduction.
+    The reduction is (12 - 10) / 12 = 2/12 = 1/6, which is below the one-fifth minimum; the 2-hour delay meets its minimum.
 - option: C
-  error: overstates-delay
+  error: downstream-height-not-peak
   note: >-
-    The 2-foot reduction matches the graph, but 8 hours is 4 hours after the upstream peak at 4; the
-    downstream peak is at 6, 2 hours later.
+    Eight feet is the downstream reading at 4 hours, not the downstream maximum; the actual downstream peak is 10 feet at 6 hours.
 - option: D
-  error: understates-reduction-overstates-delay
+  error: downstream-time-not-peak
   note: >-
-    Both comparisons are off: 11 feet is 1 foot below the 12-foot upstream peak, and 8 hours is 4 hours
-    after 4. The graph shows a 2-foot reduction and a 2-hour delay.
+    The downstream maximum is 10 feet at 6 hours, not 10 feet at 8 hours. The actual peak pair yields a 2-hour delay.
