@@ -1,68 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="422" height="316" viewBox="0 0 422 316" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="508" viewBox="0 0 422 508" role="img" font-family="sans-serif" font-size="12">
 <title>Seedling height under two light schedules</title>
-<rect width="422" height="316" fill="#ffffff"/>
-<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="8" data-left="62" data-top="62" data-scale="24" data-count="6" data-catw="56">
+<rect width="422" height="508" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="8" data-left="62" data-top="62" data-scale="48" data-count="6" data-catw="56">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Seedling height under two light schedules</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="446" x2="398" y2="446"/>
+<line x1="62" y1="398" x2="398" y2="398"/>
+<line x1="62" y1="350" x2="398" y2="350"/>
+<line x1="62" y1="302" x2="398" y2="302"/>
 <line x1="62" y1="254" x2="398" y2="254"/>
-<line x1="62" y1="230" x2="398" y2="230"/>
 <line x1="62" y1="206" x2="398" y2="206"/>
-<line x1="62" y1="182" x2="398" y2="182"/>
 <line x1="62" y1="158" x2="398" y2="158"/>
-<line x1="62" y1="134" x2="398" y2="134"/>
 <line x1="62" y1="110" x2="398" y2="110"/>
-<line x1="62" y1="86" x2="398" y2="86"/>
 <line x1="62" y1="62" x2="398" y2="62"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="254" x2="398" y2="254"/>
-<line x1="62" y1="62" x2="62" y2="254"/>
+<line x1="62" y1="446" x2="398" y2="446"/>
+<line x1="62" y1="62" x2="62" y2="446"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="258">0</text>
-<text x="54" y="234">1</text>
-<text x="54" y="210">2</text>
-<text x="54" y="186">3</text>
-<text x="54" y="162">4</text>
-<text x="54" y="138">5</text>
-<text x="54" y="114">6</text>
-<text x="54" y="90">7</text>
+<text x="54" y="450">0</text>
+<text x="54" y="402">1</text>
+<text x="54" y="354">2</text>
+<text x="54" y="306">3</text>
+<text x="54" y="258">4</text>
+<text x="54" y="210">5</text>
+<text x="54" y="162">6</text>
+<text x="54" y="114">7</text>
 <text x="54" y="66">8</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="272">2</text>
-<text x="146" y="272">4</text>
-<text x="202" y="272">6</text>
-<text x="258" y="272">8</text>
-<text x="314" y="272">10</text>
-<text x="370" y="272">12</text>
+<text x="90" y="464">2</text>
+<text x="146" y="464">4</text>
+<text x="202" y="464">6</text>
+<text x="258" y="464">8</text>
+<text x="314" y="464">10</text>
+<text x="370" y="464">12</text>
 </g>
-<polyline class="series" data-series="long" fill="none" stroke="#111111" stroke-width="2.2" points="90,206 146,172.4 202,158 258,129.2 314,107.6 370,86"/>
-<circle class="mark" data-series="long" data-category="2" data-value="2" cx="90" cy="206" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="90" y="197" text-anchor="middle" fill="#111111">2</text>
-<circle class="mark" data-series="long" data-category="4" data-value="3.4" cx="146" cy="172.4" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="163.4" text-anchor="middle" fill="#111111">3.4</text>
-<circle class="mark" data-series="long" data-category="6" data-value="4" cx="202" cy="158" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="149" text-anchor="middle" fill="#111111">4</text>
-<circle class="mark" data-series="long" data-category="8" data-value="5.2" cx="258" cy="129.2" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="120.2" text-anchor="middle" fill="#111111">5.2</text>
-<circle class="mark" data-series="long" data-category="10" data-value="6.1" cx="314" cy="107.6" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="314" y="98.6" text-anchor="middle" fill="#111111">6.1</text>
-<circle class="mark" data-series="long" data-category="12" data-value="7" cx="370" cy="86" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="370" y="77" text-anchor="middle" fill="#111111">7</text>
-<polyline class="series" data-series="short" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,206 146,191.6 202,170 258,155.6 314,138.8 370,124.4"/>
-<circle class="mark" data-series="short" data-category="2" data-value="2" cx="90" cy="206" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
-<circle class="mark" data-series="short" data-category="4" data-value="2.6" cx="146" cy="191.6" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="182.6" text-anchor="middle" fill="#111111">2.6</text>
-<circle class="mark" data-series="short" data-category="6" data-value="3.5" cx="202" cy="170" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="161" text-anchor="middle" fill="#111111">3.5</text>
-<circle class="mark" data-series="short" data-category="8" data-value="4.1" cx="258" cy="155.6" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="146.6" text-anchor="middle" fill="#111111">4.1</text>
-<circle class="mark" data-series="short" data-category="10" data-value="4.8" cx="314" cy="138.8" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="314" y="129.8" text-anchor="middle" fill="#111111">4.8</text>
-<circle class="mark" data-series="short" data-category="12" data-value="5.4" cx="370" cy="124.4" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="370" y="115.4" text-anchor="middle" fill="#111111">5.4</text>
-<text class="x-title" x="230" y="298" text-anchor="middle" fill="#111111">Day after planting</text>
+<polyline class="series" data-series="long" fill="none" stroke="#111111" stroke-width="2.2" points="90,350 146,282.8 202,254 258,196.4 314,153.2 370,110"/>
+<circle class="mark" data-series="long" data-category="2" data-value="2" cx="90" cy="350" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="341" text-anchor="middle" fill="#111111">2</text>
+<circle class="mark" data-series="long" data-category="4" data-value="3.4" cx="146" cy="282.8" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="273.8" text-anchor="middle" fill="#111111">3.4</text>
+<circle class="mark" data-series="long" data-category="6" data-value="4" cx="202" cy="254" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="245" text-anchor="middle" fill="#111111">4</text>
+<circle class="mark" data-series="long" data-category="8" data-value="5.2" cx="258" cy="196.4" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="187.4" text-anchor="middle" fill="#111111">5.2</text>
+<circle class="mark" data-series="long" data-category="10" data-value="6.1" cx="314" cy="153.2" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="144.2" text-anchor="middle" fill="#111111">6.1</text>
+<circle class="mark" data-series="long" data-category="12" data-value="7" cx="370" cy="110" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="370" y="101" text-anchor="middle" fill="#111111">7</text>
+<polyline class="series" data-series="short" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,350 146,321.2 202,278 258,249.2 314,215.6 370,186.8"/>
+<circle class="mark" data-series="short" data-category="2" data-value="2" cx="90" cy="350" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" data-series="short" data-category="4" data-value="2.6" cx="146" cy="321.2" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="312.2" text-anchor="middle" fill="#111111">2.6</text>
+<circle class="mark" data-series="short" data-category="6" data-value="3.5" cx="202" cy="278" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="269" text-anchor="middle" fill="#111111">3.5</text>
+<circle class="mark" data-series="short" data-category="8" data-value="4.1" cx="258" cy="249.2" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="240.2" text-anchor="middle" fill="#111111">4.1</text>
+<circle class="mark" data-series="short" data-category="10" data-value="4.8" cx="314" cy="215.6" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="206.6" text-anchor="middle" fill="#111111">4.8</text>
+<circle class="mark" data-series="short" data-category="12" data-value="5.4" cx="370" cy="186.8" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="370" y="177.8" text-anchor="middle" fill="#111111">5.4</text>
+<text class="x-title" x="230" y="490" text-anchor="middle" fill="#111111">Day after planting</text>
 <text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Mean height (cm)</text>
 <line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>
 <circle class="swatch-marker" cx="70" cy="36" r="3.5" fill="#111111" stroke="#111111" stroke-width="1.25"/>
