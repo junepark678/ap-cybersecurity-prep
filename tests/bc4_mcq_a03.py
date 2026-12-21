@@ -82,7 +82,7 @@ def check_q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(
         errors
         == {
-            "A": "omit-inner-derivative",
+            "A": "incorrect-inner-derivative",
             "B": "retain-inner-function",
             "D": "power-rule-exponent-error",
         },

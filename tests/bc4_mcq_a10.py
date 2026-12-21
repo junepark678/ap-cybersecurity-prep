@@ -21,13 +21,14 @@ Q10_BINDINGS = [
     bound("stem", "What is the average value of f on [0,4]?", "2"),
 ]
 Q11_TASK = (
-    r"For x>0, \(\cos x\leq\frac{\sin x}{x}\leq 1\). "
+    r"For sufficiently small positive values of x, \(\cos x\leq\frac{\sin x}{x}\leq 1\). "
     r"What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?"
 )
 Q11_BINDINGS = [
     bound(
         "stem",
-        r"For x>0, \(\cos x\leq\frac{\sin x}{x}\leq <<upper>>\). "
+        r"For sufficiently small positive values of x, "
+        r"\(\cos x\leq\frac{\sin x}{x}\leq <<upper>>\). "
         r"What is \(\lim_{x\to <<approach>>^+}\frac{\sin x}{x}\)?",
         "0",
     )
@@ -62,8 +63,8 @@ def q10() -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "subtract-intercept",
-            "B": "average-endpoint-heights",
+            "A": "left-endpoint-coordinate",
+            "B": "slope-instead-of-average",
             "D": "use-right-endpoint-height",
         },
         "distractors",
