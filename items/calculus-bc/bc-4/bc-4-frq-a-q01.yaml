@@ -103,11 +103,11 @@ parts:
         methods: [washer-method, calculator-washers]
         examples:
           earning: {response: '\(\pi\int_0^2((2x)^2-(x^2)^2)\,dx\)', verdict: 'Earned: the washer radii and bounds are correct.'}
-          not_earning: {response: '\(\pi\int_0^2(x^2)^2\,dx\)', verdict: 'Not earned: the outer disk area is not subtracted.'}
+          not_earning: {response: '\(\pi\int_0^2(x^2)^2\,dx\)', verdict: 'Not earned: this integrates only the inner disk area and omits the outer disk.'}
       - id: b2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Evaluates the correct volume integral as 13.404 to three decimal places.'
+        earns: 'Evaluates the correct volume integral as 13.404 to three decimal places, accepting consistent additional decimal places.'
         not_earned: 'Gives an incorrect volume or reports a value unsupported by the correct integral.'
         depends: {rule: requires, point: b1}
         rounding: {accepted: ['13.404'], premature: null}
@@ -140,7 +140,7 @@ parts:
     answer: {text: 'The volume is \(1.067\) cubic units.', value: '1.067'}
     solution:
       - {type: math-display, tex: 'V = \int_0^2(2x-x^2)^2\,dx = \int_0^2(4x^2-4x^3+x^4)\,dx = \frac{16}{15} \approx 1.067'}
-      - {type: paragraph, text: 'The side length of each square is the vertical distance (2x-x^2); the volume is \(1.067\) cubic units.'}
+      - {type: paragraph, text: 'The side length of each square is the vertical distance (2x-x^2), so its area is (2x-x^2)^2 square units. Integrating that area from x=0 to x=2 gives the volume, \(1.067\) cubic units.'}
     methods:
       - {name: square-cross-sections, summary: Integrate the square of the vertical side length of each cross section.}
       - {name: calculator-cross-sections, summary: Evaluate the definite integral of the squared vertical distance.}
@@ -159,13 +159,13 @@ parts:
       - id: c2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Evaluates the correct cross-section volume integral as 1.067 to three decimal places.'
+        earns: 'Evaluates the correct cross-section volume integral as 1.067 to three decimal places, accepting consistent additional decimal places.'
         not_earned: 'Gives an incorrect volume or reports a value unsupported by the correct integral.'
         depends: {rule: requires, point: c1}
-        rounding: {accepted: ['1.067'], premature: null}
+        rounding: {accepted: ['1.067', '1.066'], premature: null}
         methods: [square-cross-sections, calculator-cross-sections]
         examples:
-          earning: {response: '\(\int_0^2(2x-x^2)^2\,dx=\frac{16}{15}\approx1.067\)', verdict: 'Earned: the cross-section integral is evaluated and rounded correctly.'}
+          earning: {response: '\(\int_0^2(2x-x^2)^2\,dx=\frac{16}{15}\approx1.067\)', verdict: 'Earned: 1.067 is rounded and 1.066 is truncated consistently to three decimal places.'}
           not_earning: {response: '\(\frac{16}{15}\approx1.060\)', verdict: 'Not earned: the exact value is not correctly rounded.'}
       - id: c3
         skill_group: '3.E-3.G'
@@ -175,5 +175,5 @@ parts:
         depends: {rule: follows, point: c1}
         methods: [square-cross-sections, calculator-cross-sections]
         examples:
-          earning: {response: 'At each \(x\), the square side is \(2x-x^2\), so its area is \( (2x-x^2)^2 \).', verdict: 'Earned: connects the given cross-section shape to its area integrand.'}
+          earning: {response: 'At each \(x\), the square side is \(2x-x^2\) units, so its area is \( (2x-x^2)^2 \) square units; integrating this area over 0 to 2 gives volume in cubic units.', verdict: 'Earned: connects the side to square area and integrates that area to obtain volume with appropriate units.'}
           not_earning: {response: 'The cross sections are circles with radius \(2x-x^2\).', verdict: 'Not earned: the prompt specifies square cross sections.'}
