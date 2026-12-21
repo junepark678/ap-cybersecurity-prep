@@ -2,12 +2,14 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Disclosure, IconButton, Segmented, TextButton } from '../../components';
 import { calculatorText, ct } from '../../text/calculator';
+import { readFitTable } from '../fit/state';
 import { LIMITS } from '../limits';
 import { isDefined, isFailure, isValue, type Angle, type Failure } from '../types';
 import { applyKey, field, type Field } from './editing';
 import { useEvaluation, type Outputs } from './evaluation';
 import { ExpressionRow, type RowHandlers, type RowPart } from './ExpressionRow';
 import { describeOutput } from './format';
+import { FitTable } from './FitTable';
 import { History } from './History';
 import { Keypad } from './Keypad';
 import type { KeyAction } from './keys';
@@ -396,6 +398,7 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
       </div>
     </div>
 
+    {state.mode === 'graphing' && <FitTable table={readFitTable(state.tables)} onChange={table => store.setFitTable(table)} />}
     {state.mode === 'graphing' && graphPanel ? <section class="Calc__graph" aria-label={calculatorText.graph}>{graphPanel}</section> : null}
 
     <ol class="Calc__rows" aria-label={calculatorText.expressions}>

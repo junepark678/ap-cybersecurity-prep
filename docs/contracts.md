@@ -828,6 +828,26 @@ budgets for the remaining plan's item records, locks, route decisions, and phase
 and clock metadata.
 The legacy snapshots, storage keys and exports stay at v1.
 
+### Calculator paired data
+
+With graphing enabled, `tools.calculator.tables` can include a tagged
+`{kind: "paired-data", rows: [[x, y], …], model, prediction}` entry after its
+first slot, which holds the function-value table or null. Each `x`, `y` and
+`prediction` is raw text. The model is `linear`, `quadratic` or `exponential`.
+Persist source data and recompute the scatterplot, fit and prediction when
+restoring. Fitting never changes answer data.
+
+Linear and quadratic coefficients minimise squared residuals in `y`. Linear
+reports Pearson `r` and `r²`, and quadratic reports original-scale `R²`.
+Exponential minimises squared residuals in `ln(y)` by a log-linear fit, requires
+positive y, and reports that fit's `r²`. Predictions evaluate the model at the
+entered x. An empty pair is ignored. Partial or malformed rows produce diagnostics
+with row and column, and nonpositive exponential responses identify their rows.
+Repeated x values count as observations. Too few distinct x values or a singular
+fit produce a diagnostic and no fit result. Display and numerical conventions
+are specified in [ADR 0004](decisions/0004-offline-calculator.md#8-paired-data-fitting-375).
+
+
 ## Review ledger
 
 `reviews/<exam>/ledger.yaml` records the council's review rounds. `reviews/batch/ledger.yaml` records batch diversity rounds. Both use strict YAML with unique keys. The schemas are `review-ledger.schema.json` and `review-batch-ledger.schema.json`. The [review brief](drafting/review-brief.md) gives the rubric, report format and example entries. Only the exam records feed content hashes. Editing reviews leaves all hashes unchanged.

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../styles/index.css';
 import './calculator-lab.css';
 import {
-  CalculatorStores, CalculatorWorkspace, policyModes, useCalculatorTool,
+  CalculatorStores, CalculatorWorkspace, policyModes, useCalculatorTool, type CalculatorStore,
   type CalculatorPersistence, type CalculatorPolicy, type CalculatorState
 } from '../calculator/ui';
 import { Segmented, TextButton } from '../components';
@@ -12,6 +12,7 @@ import { bindAction, useShortcuts } from '../shell/keys';
 import { cycleRegion, hasRegions } from '../shell/regions';
 import { actsFromFields } from '../shell/sitting-keys';
 import { calculatorLabText as labText } from '../text/calculator-lab';
+import { CalculatorLabGraph } from './calculator-lab-graph';
 
 /**
  * The calculator lab (development builds only, dist/gallery-calculator.html): the shipped calculator workspace of
@@ -57,7 +58,8 @@ function useStored(attempt: Attempt): string | null {
   try { return localStorage.getItem(storageKey(attempt)); } catch { return null; }
 }
 
-function GraphSlot() {
+function GraphSlot({ store }: { store: CalculatorStore | null }) {
+  if (params.has('fit') && store) return <CalculatorLabGraph store={store} />;
   return <div class="CalcLab__graphSlot">{labText.graphSlot}</div>;
 }
 
@@ -74,7 +76,9 @@ function useRegionKeys() {
 }
 
 function FrameView({ stores, policy, attempt }: { stores: CalculatorStores; policy: CalculatorPolicy; attempt: Attempt }) {
-  const tool = useCalculatorTool({ policy, attempt, stores, graphPanel: <GraphSlot /> });
+  const modes = policyModes(policy);
+  const store = modes.length ? stores.get(attempt, modes) : null;
+  const tool = useCalculatorTool({ policy, attempt, stores, graphPanel: <GraphSlot store={store} /> });
   useRegionKeys();
   const model: FrameModel = {
     section: 'I', title: labText.frameTitle, studentName: labText.frameStudent, review: false, back: false, next: true,
@@ -99,7 +103,7 @@ function WorkspaceView({ stores, policy, attempt }: { stores: CalculatorStores; 
     <div class="CalcLab__bench">
       <TextButton variant="link" onClick={() => setOpen(value => !value)}>{open ? labText.leave : labText.reopen}</TextButton>
       {!store ? <p class="CalcLab__note" id="lab-off">{labText.off}</p>
-        : open ? <div class="CalcLab__card"><CalculatorWorkspace key={attempt} store={store} id={`lab-${attempt}`} graphPanel={<GraphSlot />} /></div>
+        : open ? <div class="CalcLab__card"><CalculatorWorkspace key={attempt} store={store} id={`lab-${attempt}`} graphPanel={<GraphSlot store={store} />} /></div>
           : <p class="CalcLab__note" id="lab-left">{labText.left}</p>}
     </div>
     <section class="CalcLab__stored" aria-labelledby="lab-stored-title">

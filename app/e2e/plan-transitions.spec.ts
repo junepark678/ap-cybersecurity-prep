@@ -45,18 +45,18 @@ async function open(page: Page, appUrl: string) {
   return requests;
 }
 
-async function openBcToolPolicy(page: Page, appUrl: string, persistent = false) {
+async function openBcToolPolicy(page: Page, appUrl: string, mode = '') {
   const { outputFiles: [script] } = await build({
     entryPoints: [join(appRoot, 'e2e', 'support', 'bc-tool-policy.tsx')],
     bundle: true, write: false, loader: { '.css': 'empty' }
   });
   await routePlans(page);
   await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: script.text }));
-  await page.goto(persistent ? new URL('?persistent', appUrl).href : appUrl);
+  await page.goto(mode ? new URL(`?${mode}`, appUrl).href : appUrl);
 }
 
 test('a persistent first part publishes only the empty calculator reset', async ({ page, appUrl }) => {
-  await openBcToolPolicy(page, appUrl, true);
+  await openBcToolPolicy(page, appUrl, 'persistent');
   await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
   expect(await page.evaluate(() => window.bcBoundary!.updates.map(update => update.rows))).toEqual([[]]);
   expect(await savedPlans(page)).toHaveLength(1);
@@ -67,7 +67,7 @@ for (const persistence of ['delayed transaction', 'held Web Lock', 'quota failur
     if (persistence === 'delayed transaction') {
       await page.addInitScript(() => Object.defineProperty(navigator, 'locks', { value: undefined }));
     }
-    await openBcToolPolicy(page, appUrl, true);
+    await openBcToolPolicy(page, appUrl, 'persistent');
     const calculatorPolicy = page.getByLabel('Calculator policy');
     await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
     await page.evaluate(async () => {
@@ -139,7 +139,7 @@ for (const persistence of ['delayed transaction', 'held Web Lock', 'quota failur
 }
 
 test('a failed early finish leaves graphing available after Retry and Back', async ({ page, appUrl }) => {
-  await openBcToolPolicy(page, appUrl, true);
+  await openBcToolPolicy(page, appUrl, 'persistent');
   const calculatorPolicy = page.getByLabel('Calculator policy');
   await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
   await page.evaluate(async () => {
@@ -718,3 +718,37 @@ for (const trigger of ['Export', 'an oversized paste']) {
     await expect(response).toHaveValue('First sentence. Second sentence.');
   });
 }
+
+test('paired data and predictions survive leaving and resuming a timed graphing part', async ({ page, appUrl }) => {
+  await openBcToolPolicy(page, appUrl, 'fit');
+  await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
+  await page.evaluate(async () => {
+    const { session } = window.bcBoundary!;
+    await session.dispatch({ type: 'begin' });
+    await session.dispatch({ type: 'review' });
+    await session.dispatch({ type: 'finish', confirmed: true });
+    await session.dispatch({ type: 'begin' });
+  });
+  const timer = page.getByRole('timer', { name: 'Time remaining' });
+  await expect(timer).toContainText('38:00');
+  const disclosure = page.locator('summary').filter({ hasText: 'Fit paired data' });
+  await disclosure.press('Enter');
+  for (const [label, value] of [['Row 1, x', '0'], ['Row 1, y', '2'], ['Row 2, x', '1'], ['Row 2, y', '4'], ['Predict at x', '3']]) {
+    await page.getByRole('textbox', { name: label }).pressSequentially(value);
+  }
+  await expect(page.getByText('Predicted y = 8', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+  const resume = page.getByRole('button', { name: 'Resume Synthetic Four Part Timing Plan' });
+  await expect(resume).toBeVisible();
+  await page.reload();
+  await resume.press('Enter');
+  await expect(timer).toContainText('38:00');
+  await disclosure.press('Enter');
+  await expect(page.getByRole('textbox', { name: 'Row 1, x' })).toHaveValue('0');
+  await expect(page.getByRole('textbox', { name: 'Row 1, y' })).toHaveValue('2');
+  await expect(page.getByRole('textbox', { name: 'Row 2, x' })).toHaveValue('1');
+  await expect(page.getByRole('textbox', { name: 'Row 2, y' })).toHaveValue('4');
+  await expect(page.getByRole('textbox', { name: 'Predict at x' })).toHaveValue('3');
+  await expect(page.getByText('Predicted y = 8', { exact: true })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Fitted curve.*2 data points/ })).toBeVisible();
+});
