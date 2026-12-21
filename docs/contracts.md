@@ -943,8 +943,15 @@ zero. The `judge` command saves a judgment as `state.decisions[<item id>][<crite
 snapshot, so it travels with restore, export and import and belongs to that attempt alone. A snapshot validates
 decisions only for a finished sitting, only on written non-pretest items and only as 0 or 1; the criterion ids are
 checked against the answers when results open, and results that contradict their answers are refused rather than read
-around. A snapshot saved before judgments existed has no `decisions` and reads as nothing judged. The `calculus-bc/1`
-profile adds the practice composite: `50 × keyed correct / keyed total + 50 × rubric points earned / rubric points
+around. A snapshot saved before judgments existed has no `decisions` and reads as nothing judged.
+
+The `calculus-ab/1` profile requires `calculus_strand_scope` set to `ab`. Each item must name a `strand` with
+that scope in the [shared strand index](../blueprints/calculus-bc/strands.yaml). Written feedback may refer
+to several units, all in AB scope. The compiler and the app reject out-of-scope feedback. The AB and BC
+program identifiers must match their respective profiles and remain distinct when importing saved work.
+The [AB profile guide](drafting/calculus-ab-profile.md) covers the synthetic fixture and its release boundary.
+
+The `calculus-bc/1` and `calculus-ab/1` profiles use the same practice composite of `50 × keyed correct / keyed total + 50 × rubric points earned / rubric points
 possible`, as a percentage. Print tallies show the pooled keyed and rubric totals separately, with each denominator
 derived from the included scored items; they do not combine unlike raw counts into one total. It is worked out from exact
 integer counts, rounded only for display to the nearest tenth (ties up), withheld until every criterion of every written
