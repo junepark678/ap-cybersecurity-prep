@@ -14,7 +14,7 @@ import { DirectionsLead, DirectionsPanel, DirectionsScrim, introModel, SectionIn
 import { BreakScreen, breakCommand, breakModel, EarlyEndDialog, earlyEndModel } from '../screens/frame';
 import { HelpDialog, UnscheduledBreak, beneathBreak, useMoreTools } from '../screens/more';
 import { Completion, type CompletionProps } from '../screens/completion';
-import { activeTools, ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
+import { ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { CalculatorStores, useCalculatorTool } from '../calculator/ui';
 import { HomeScreen, homeModel, resolveSelection, type HomeFocus, type HomeNotice, type HomeSelection, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
@@ -147,15 +147,16 @@ export function SittingScreen({ questions, session, flush, saveStatus, recovery,
     if (openPart(engine, questions) === letter) view.requestFocus(letter);
   }, [menu.open, engine, questions, view]);
   const more = useMoreTools({ onOpen: () => { directions.close(); menu.close(); annotate.close(); } });
-  // #347: the Calculator tool, where the active module's policy allows one (never in a legacy two-section sitting, so
-  // a Cybersecurity sitting draws no Calculator control or panel). Each attempt has its own calculator state; losing
-  // access (time up, a break, a read-only window) unmounts the panel and cancels its work. The stores are the window's
-  // (one per attempt), so leaving through Exit and resuming from Home in the same window keeps the expressions and the
-  // graph's view (#349, G5); keeping them with the stored attempt, across windows, is #350's.
+  // #347, #350: the Calculator tool, where the open part's tools allow one: the frame's own rule (`model.tools`), and
+  // never in a legacy two-section sitting (DEC-15), so a Cybersecurity sitting draws no Calculator control or panel.
+  // Each attempt has its own calculator state; losing access (time up, a break, a read-only window) unmounts the panel
+  // and cancels its work. A legacy attempt has no calculator in its stored shape, so the stores are the window's (one
+  // per attempt): leaving through Exit and resuming from Home in the same window keeps them (#349, G5). A plan sitting
+  // keeps its calculator with the attempt itself (plan-sitting.tsx).
   const attemptId = useEngineState(state => state.attempt?.id ?? null);
   const calculatorStores = useMemo(() => windowStores ?? new CalculatorStores(), [windowStores]);
   const calculator = useCalculatorTool({
-    policy: activeTools(questions).calculator.mode, attempt: attemptId, stores: calculatorStores,
+    policy: model?.tools.find(tool => tool.id === 'calculator')?.mode ?? 'off', attempt: attemptId, stores: calculatorStores,
     blocked: readOnly || !!ended || onBreak || !model
   });
   // A review cell disappears on activation. Focus the newly mounted position
@@ -238,12 +239,12 @@ export function SittingScreen({ questions, session, flush, saveStatus, recovery,
       navigatorPopover={menu.open ? <Navigator questions={questions} onClose={menu.close}
         onJump={cell => { partJump.current = cell.letter ?? null; }} /> : null}
       sheetOpen={annotate.open}
-      calculator={calculator.available ? { open: calculator.open, buttonRef: calculator.buttonRef,
-        onToggle: () => { more.close(); calculator.toggle(); } } : undefined}
-      dockPanel={calculator.panel}
+      calculatorPanel={calculator.panel} calculatorDocked={calculator.docked}
       controls={{ questionButton, navigatorOpen: menu.open, onNavigator: () => { more.close(); menu.toggle(); }, directionsOpen: directions.open, onDirections: directions.toggle,
         moreOpen: more.open, onMore: more.toggle, moreRef: more.moreRef,
-        onEndSection: ending.show, annotateMuted: annotate.open, onAnnotate }}
+        onEndSection: ending.show, annotateMuted: annotate.open, onAnnotate,
+        calculatorOpen: calculator.open, calculatorRef: calculator.buttonRef,
+        onTool: tool => { if (tool !== 'calculator') return; more.close(); calculator.toggle(); } }}
       directionsPanel={directions.open ? <DirectionsPanel section={visible.section} title={visible.title}
         exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
       modalOpen={!!more.view || (ending.open && !directions.open)} overlay={<>{overlay}{annotate.overlay}</>}>

@@ -155,10 +155,9 @@ export const text = {
   calculatorScientific: 'scientific',
   calculatorGraphing: 'graphing',
   calculatorSwitchable: 'scientific or graphing',
-  calculatorAllowed: '{section} allows a {mode} calculator. The calculator itself is not part of this build yet.',
   referenceAllowed: '{section} allows the reference sheet. The sheet itself is not part of this build yet.',
   toolsNoCalculator: 'No calculator is available in this section.',
-  toolsCalculator: 'This section permits a {mode} calculator. The calculator itself is not part of this build yet.',
+  toolsCalculator: 'This section permits a {mode} calculator. Select Calculator at the top of the screen to open it.',
   toolsReference: 'This section permits the reference sheet. The sheet itself is not part of this build yet.',
   toolsIncludes: 'Earlier prompts from {parts} appear in this section to read. They cannot be changed here.',
   // The timer (#82): Hide and Show (DEC-23), the five-minute notice (DEC-24) and the time-up hand-off (UI-TIMER-20).

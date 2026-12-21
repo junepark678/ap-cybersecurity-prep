@@ -7,6 +7,9 @@ import type { CalculatorExpression } from './state';
 /** One answer of the session: every row's output, by row id. */
 export type Outputs = ReadonlyMap<string, RowOutput>;
 
+/** Why a commit never settles: its computation failed, or more commits waited than are kept. */
+export type Missed = 'failed' | 'dropped';
+
 /** What the workspace shows of the evaluation, and how it commits a row. */
 export interface Evaluation {
   /**
@@ -24,6 +27,11 @@ export interface Evaluation {
    */
   readonly failed: boolean;
   /**
+   * True when `failed` and commits of exactly these inputs were waiting when they failed: each of those says the failure
+   * itself, by its row, in its turn (`missed`), at once or once the older commits have settled (#350).
+   */
+  readonly failedCommitted: boolean;
+  /**
    * Commits these inputs (Enter in `row`): their own answer is handed to `settle` once it is computed, even when the
    * inputs change before then. The inputs shown always come first: a commit whose inputs are no longer shown is
    * computed, oldest first, once the inputs shown are answered, so typing never waits for one. Commits settle in the
@@ -32,9 +40,11 @@ export interface Evaluation {
    * its job throws) is dropped in its turn, unsettled, so it never holds back the ones after it. A repeat of the
    * newest commit still waiting (the same row, the same inputs) is that commit, unless that one failed: the repeat is
    * then a retry, with its own answer. At most `MAX_WAITING_COMMITS` wait at once (see `CommitQueue`). Unmounting
-   * drops them.
+   * drops them. `missed`, when given, hears of a commit that will never settle, in its turn: its computation `failed`,
+   * or it was `dropped` past the cap; unmounting tells it nothing.
    */
-  readonly commit: (expressions: readonly CalculatorExpression[], angle: Angle, row: string, settle: (outputs: Outputs) => void) => void;
+  readonly commit: (expressions: readonly CalculatorExpression[], angle: Angle, row: string, settle: (outputs: Outputs) => void,
+    missed?: (reason: Missed) => void) => void;
 }
 
 /**
@@ -76,7 +86,7 @@ export interface Inputs {
 /**
  * The most commits that wait to settle at once. A commit waits only while an older one is computing, and every job
  * ends within the step budget, so in use one or two wait; this bounds what held Enters can pile up. A commit past it
- * drops the oldest one still waiting, unsettled, as a failed one is: its row keeps its result, but that Enter is not
+ * drops the oldest one still waiting, unsettled, as a failed one is (and says so to its `missed`, #350): its row keeps its result, but that Enter is not
  * said or recorded. The newest Enter is the one the person is waiting to hear.
  */
 export const MAX_WAITING_COMMITS = 16;
@@ -95,6 +105,7 @@ interface Ticket {
   readonly computation: Computation;
   readonly row: string;
   readonly settle: (outputs: Outputs) => void;
+  readonly missed?: (reason: Missed) => void;
 }
 
 /**
@@ -125,7 +136,7 @@ export class CommitQueue {
    * retry, never merged into it. That is the only way a new commit can meet one with an outcome: a settled commit has
    * left the queue, and `unknown` holds only computations still to answer.
    */
-  add(inputs: Inputs, row: string, known: Outputs | null, settle: (outputs: Outputs) => void): void {
+  add(inputs: Inputs, row: string, known: Outputs | null, settle: (outputs: Outputs) => void, missed?: (reason: Missed) => void): void {
     const newest = this.tickets[this.tickets.length - 1];
     if (newest && newest.row === row && newest.computation.inputs.key === inputs.key && newest.computation.outcome !== 'failed') return;
     if (known && !this.tickets.length) { settleSafely(settle, known); return; }
@@ -135,19 +146,29 @@ export class CommitQueue {
       this.unknown.set(inputs.key, computation);
     }
     computation.commits += 1;
-    this.tickets.push({ computation, row, settle });
-    while (this.tickets.length > MAX_WAITING_COMMITS) this.drop(this.tickets.shift()!);
+    this.tickets.push({ computation, row, settle, missed });
+    while (this.tickets.length > MAX_WAITING_COMMITS) {
+      const oldest = this.tickets.shift()!;
+      this.drop(oldest);
+      missSafely(oldest, 'dropped');
+    }
     this.settleReady();
   }
 
-  /** Gives the commits of these inputs their outcome, then settles commits in Enter order, from the oldest, while they have one. */
-  resolve(key: string, outcome: Outputs | 'failed'): void {
+  /**
+   * Gives the commits of these inputs their outcome, then settles commits in Enter order, from the oldest, while they
+   * have one. True when any commit was waiting for these inputs: each hears its outcome in its turn, now or later.
+   */
+  resolve(key: string, outcome: Outputs | 'failed'): boolean {
     const computation = this.unknown.get(key);
+    // Counted before they settle: settling takes them off the queue.
+    const waiting = !!computation && computation.commits > 0;
     if (computation) {
       this.unknown.delete(key);
       computation.outcome = outcome;
     }
     this.settleReady();
+    return waiting;
   }
 
   /** Drops every commit, unsettled. */
@@ -161,7 +182,8 @@ export class CommitQueue {
       const ticket = this.tickets.shift()!;
       this.drop(ticket);
       const { outcome } = ticket.computation;
-      if (outcome !== 'failed') settleSafely(ticket.settle, outcome!);
+      if (outcome === 'failed') missSafely(ticket, 'failed');
+      else settleSafely(ticket.settle, outcome!);
     }
   }
 
@@ -176,6 +198,11 @@ export class CommitQueue {
 /** One settle that throws must not keep the commits after it waiting. */
 function settleSafely(settle: (outputs: Outputs) => void, outputs: Outputs): void {
   try { settle(outputs); } catch (error) { reportError(error); }
+}
+
+/** Nor one that hears of a commit that will never settle. */
+function missSafely(ticket: Ticket, reason: Missed): void {
+  try { ticket.missed?.(reason); } catch (error) { reportError(error); }
 }
 
 interface Live {
@@ -205,14 +232,15 @@ interface Live {
 export function useEvaluation(expressions: readonly CalculatorExpression[], angle: Angle): Evaluation {
   const key = inputsKey(expressions, angle);
   const [published, setPublished] = useState<Answer | null>(null);
-  const [failedKey, setFailedKey] = useState<string | null>(null);
+  // The inputs shown, when their computation failed, and whether commits of them were waiting then (`failedCommitted`).
+  const [failure, setFailure] = useState<{ readonly key: string; readonly committed: boolean } | null>(null);
   const live = useRef<Live | null>(null);
   const shown = useRef<Inputs>({ key, expressions, angle });
   shown.current = { key, expressions, angle };
 
-  function markFailed(state: Live, failed: string | null) {
+  function markFailed(state: Live, failed: string | null, committed = false) {
     state.failedKey = failed;
-    setFailedKey(failed);
+    setFailure(failed === null ? null : { key: failed, committed });
   }
 
   /**
@@ -248,10 +276,13 @@ export function useEvaluation(expressions: readonly CalculatorExpression[], angl
     }
   }
 
-  /** Inputs whose computation failed: their commits are dropped in their turn, and the rows do not ask for them again. */
+  /**
+   * Inputs whose computation failed: their commits are dropped in their turn, each saying so to its `missed`, and the
+   * rows do not ask for them again.
+   */
   function fail(state: Live, failed: string) {
-    if (failed === shown.current.key) markFailed(state, failed);
-    state.commits.resolve(failed, 'failed');
+    const committed = state.commits.resolve(failed, 'failed');
+    if (failed === shown.current.key) markFailed(state, failed, committed);
   }
 
   useLayoutEffect(() => {
@@ -311,13 +342,14 @@ export function useEvaluation(expressions: readonly CalculatorExpression[], angl
   return {
     outputs: current ? published.outputs : EMPTY,
     current,
-    failed: !current && failedKey === key,
-    commit(rows, unit, row, settle) {
+    failed: !current && failure?.key === key,
+    failedCommitted: !current && failure?.key === key && failure.committed,
+    commit(rows, unit, row, settle, missed) {
       const state = live.current;
       if (!state) return;
       const inputs: Inputs = { key: inputsKey(rows, unit), expressions: rows, angle: unit };
       const known = [state.shown, state.last].find(answer => answer?.key === inputs.key)?.outputs ?? null;
-      state.commits.add(inputs, row, known, settle);
+      state.commits.add(inputs, row, known, settle, missed);
       // Computed now if the inputs shown are answered; otherwise in its turn. A commit dropped past the cap may leave
       // the computation in flight with nothing to answer: `request` abandons it.
       request(state);

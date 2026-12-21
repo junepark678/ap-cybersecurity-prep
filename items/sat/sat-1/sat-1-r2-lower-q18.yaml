@@ -30,34 +30,34 @@ fingerprint:
   task_shape: choose-boundary-punctuation
   concept: semicolons-in-complex-series
   evidence_kind: series-with-internal-commas
-  direction: separate-items
+  direction: group-words-in-items
 passage:
   kind: text
   paragraphs:
-  - 'At the end of summer, the harbor district holds a music festival along its waterfront. The festival''s three stages are named for the oldest trades of the district: the Cooper Stage, where barrel makers once worked beside the ______ Tanner Stage, behind the old market hall; and the Chandler Stage, under the arches of the covered bridge.'
+  - 'At the end of summer, the harbor district holds a music festival along its waterfront. The festival''s three stages are named for the oldest trades of the district: the Cooper Stage, where barrel makers once worked beside the ______ and the Chandler Stage, under the arches of the covered bridge.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: river; the
-  B: river, the
-  C: 'river: the'
-  D: river the
+  A: river; the Tanner Stage, behind the old market hall;
+  B: river, the Tanner Stage, behind the old market hall,
+  C: river; the Tanner Stage; behind the old market hall,
+  D: river, the Tanner Stage; behind the old market hall;
 key: A
 support:
   convention: semicolons-in-complex-series
 rationale:
 - type: paragraph
-  text: Choice A is correct. The three stages form a series, and each item already contains commas, so semicolons are needed to show where one item ends and the next begins. The sentence uses a semicolon after hall as well, so a semicolon after river matches it.
+  text: Choice A is correct. Each stage in the series is followed by a descriptive phrase set off with a comma, so semicolons must separate the items. A semicolon after river ends the first item, the comma inside the second item keeps its description attached to the Tanner Stage, and a semicolon after hall ends the second item.
 - type: paragraph
-  text: Choice B uses a comma, which would blur the boundary between items that already contain commas. Choice C uses a colon, but the second stage is another item of the series and does not explain the first. Choice D uses no mark at all, so the two items run together.
+  text: Choice B uses commas at both item boundaries although the items already contain commas, so the boundaries are unclear. Choice C splits the second item with a semicolon and ends it with a comma, so its description is cut off and its boundary is unmarked. Choice D starts with a comma at the first boundary and also splits the second item, so the grouping of the words is wrong in two places.
 distractors:
 - option: B
-  error: comma-in-series-with-internal-commas
-  note: A comma here cannot tell the reader where one stage ends and the next begins, since each item already contains commas.
+  error: commas-between-items-with-commas
+  note: Separates the items with commas although each item already contains a comma, so the reader cannot tell where one stage ends and the next begins.
 - option: C
-  error: colon-between-series-items
-  note: A colon introduces something that explains what came before, but the next stage is a parallel item of the series.
+  error: semicolon-inside-an-item
+  note: Puts a semicolon between the stage's name and its description, splitting the second item, and ends it with a comma that does not mark the boundary.
 - option: D
-  error: no-mark-between-series-items
-  note: With no mark, the first stage and the second run together and the series cannot be followed.
+  error: comma-first-boundary-and-split-item
+  note: Opens with a comma at the first boundary and splits the second item with a semicolon, so neither the first boundary nor the description is grouped correctly.

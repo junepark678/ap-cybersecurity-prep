@@ -29,7 +29,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - When sea otters were hunted nearly to extinction along one northern coast, the kelp forests there began to vanish. Sea urchins, which otters eat, multiplied without check and grazed the kelp down to bare rock. After the otters were protected and their numbers recovered, the urchins grew scarce and the kelp returned. In some stretches of coast, the new kelp canopy is thicker than any recorded before the hunting began.
+  - When sea otters were hunted nearly to extinction along one northern coast, the kelp forests there began to vanish. Sea urchins, which otters eat, multiplied without check and grazed the kelp down to bare rock. After the otters were protected and their numbers recovered, the urchins grew scarce and the kelp returned.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
@@ -37,7 +37,7 @@ options:
   A: Kelp forests grow best in places where sea urchins are especially plentiful.
   B: Hunting has been the main cause of decline among marine animals around the world.
   C: Changes in the number of one predator can transform the condition of an entire kelp forest.
-  D: Sea urchins have damaged kelp forests in many parts of the world.
+  D: Sea urchins eat kelp and are, in turn, eaten by the sea otters along the coast.
 key: C
 support:
   quotes:
@@ -46,7 +46,7 @@ rationale:
 - type: paragraph
   text: Choice C is correct. The text follows the otters' decline, the urchins' increase and the loss of kelp, then the otters' recovery and the kelp's return, so a change in one predator's numbers transformed the whole forest.
 - type: paragraph
-  text: Choice A reverses the text, which links many urchins to the loss of kelp. Choice B generalizes to marine animals around the world, but the text describes one coast. Choice D extends the urchins' harm to many parts of the world, though only one coast is described.
+  text: Choice A reverses the text, which links many urchins to the loss of kelp. Choice B generalizes to marine animals around the world, but the text describes one coast. Choice D is true, since otters eat urchins and urchins eat kelp, but it gives two links of the chain and omits the main idea that changes in the predator's numbers changed the whole forest.
 distractors:
 - option: A
   error: reverses-relationship
@@ -55,5 +55,5 @@ distractors:
   error: beyond-the-text
   note: Generalizes from one coast and one animal to marine animals worldwide, which the text does not discuss.
 - option: D
-  error: overgeneralized-from-one-case
-  note: Extends the damage on one coast to many parts of the world, though the text describes only that case.
+  error: true-detail-not-main-idea
+  note: Accurate, but it lists two links of the chain and leaves out the main point, that the predator's numbers decided the forest's fate.

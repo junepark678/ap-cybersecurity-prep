@@ -267,8 +267,7 @@ export const TOKENS: Token[] = [
   { name: '--colour-gutter', value: '#5f5f5f', ids: ['DEC-41'], note: 'Row numbers', own: true },
 
   // ------------------------------------------------------------------------------------------ calculator (#347)
-  { name: '--tool-calculator-axis', value: px(176), ids: ['UI-HEAD-13', 'UI-HEAD-07'], note: 'Calculator label centre from the right edge, left of Annotate with room for the longer label, where a module allows it', own: true },
-  { name: '--tool-panel-width', value: px(400), ids: ['UI-HEAD-13'], note: 'Docked calculator panel at the right of the content band', own: true },
+  { name: '--tool-panel-width', value: px(400), ids: ['UI-HEAD-13'], note: 'Docked calculator panel at the right of the content band, and its default floating width', own: true },
 
   // ------------------------------------------------------------------------------------------------- focus
   { name: '--focus-width', value: px(3), ids: ['UI-FOCUS-01', 'UI-DIR-05', 'DEC-10'], note: 'Focus ring thickness' },

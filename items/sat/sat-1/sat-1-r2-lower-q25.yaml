@@ -46,7 +46,7 @@ stem:
 options:
   A: A male Teller's wren needs about five days to finish a nest, and the female then lines it with feathers before she lays her eggs there.
   B: A pair of Teller's wrens raises about two broods in a year, and the female lines each new nest with feathers before laying.
-  C: The Teller's wren, a small brown bird of the Ochre Plateau's scrublands, builds a ball-shaped nest of grass and twigs in a thorny shrub.
+  C: The Teller's wren, a small brown bird of the Ochre Plateau's scrublands, builds a ball-shaped nest of grass and twigs, usually in a thorny shrub.
   D: The Teller's wren, a small brown bird of the Ochre Plateau's scrublands, raises about two broods in a year with its mate.
 key: C
 support:
@@ -55,16 +55,16 @@ support:
   - 2
 rationale:
 - type: paragraph
-  text: Choice C is correct. It combines note 1, which says what the bird is and where it lives, with note 2, which describes its nest, so it introduces both the bird and its nest to readers who know nothing about it.
+  text: Choice C is correct. It combines note 1, which gives the bird's size, color and habitat, with note 2, which gives the nest's shape, materials and usual site, so it describes both the bird and its nest for readers who know nothing about it. Naming the bird, as other choices do, is not the same as introducing it.
 - type: paragraph
-  text: Choice A draws on notes 3 and 4, which give details of building and lining the nest but never say what the bird is. Choice B draws on notes 4 and 5, which concern lining and broods, so the bird and the shape of the nest go unmentioned. Choice D draws on notes 1 and 5 and introduces the bird, but it leaves out the nest.
+  text: Choice A draws on notes 3 and 4 and names the bird, but it gives only how long the nest takes to build and that it is lined with feathers, so an audience still would not know the nest's shape, usual site or main materials, or what the bird looks like and where it lives. Choice B draws on notes 4 and 5 and also names the bird, but it gives only the number of broods and the feather lining, which leaves out the same details about the nest and the bird. Choice D draws on notes 1 and 5 and describes the bird and its habitat, but it leaves out the nest.
 distractors:
 - option: A
   error: wrong-notes-nest-work
-  note: Draws on the notes about who builds and lines the nest, which are true but never introduce the bird or say where it lives.
+  note: Names the bird and gives the building time and the feather lining, but it never gives the nest's shape, usual site or main materials, or what the bird looks like and where it lives.
 - option: B
   error: wrong-notes-broods
-  note: Uses the notes about broods and lining, which leave the bird unidentified and say nothing about its nest's shape or site.
+  note: Names the bird and gives the number of broods and the feather lining, but it never gives the nest's shape, usual site or main materials, or what the bird looks like and where it lives.
 - option: D
   error: bird-without-nest
-  note: Introduces the bird but not its nest, so half of the goal is missing.
+  note: Describes the bird and where it lives but says nothing about its nest, so half of the goal is missing.

@@ -20,7 +20,10 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the observations in it are invented for this form and written from the author's own ideas; no study, recording or published text was consulted, quoted or adapted.
+  statement: The passage, the research station and every observation in it are invented for this form and written from the author's own ideas; no study, recording or published text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Tessin Flats
 fingerprint:
   task_shape: complete-text-with-word
   concept: alarm-calls-and-variation
@@ -29,31 +32,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - For decades, biologists regarded the alarm call of the prairie dog as ______, a single shriek that meant only that something dangerous was near. Then a team that analyzed hundreds of recorded calls found that the pitch and the length of the sound changed depending on whether the intruder was a hawk, a coyote or a person walking across the colony.
+  - Observers at the Tessin Flats research station at first treated the alarm call of the resident prairie dogs as ______, a view that the station's later recordings did not support. Across three hundred recorded calls, the pitch and the length of each sound changed with whether the intruder was a hawk, a coyote or a person on foot.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: indiscriminate
-  B: calculated
-  C: sporadic
-  D: ornate
+  B: context-dependent
+  C: infrequent
+  D: unreliable
 key: A
 support:
   quotes:
-  - a single shriek that meant only that something dangerous was near
+  - a view that the station's later recordings did not support
 rationale:
 - type: paragraph
-  text: Choice A is correct. The earlier view was that the call was a single shriek that meant only that something dangerous was near, so it made no distinction between kinds of danger. Indiscriminate means making no distinctions, and the word Then marks the later finding of variation as a contrast.
+  text: Choice A is correct. The recordings showed calls that changed with the kind of intruder, and the passage says they did not support the early view. The early view must therefore have been that the call made no distinction between kinds of threat, and indiscriminate means making no distinctions.
 - type: paragraph
-  text: Choice B describes what the later recordings suggest, calls adjusted to the intruder, not what biologists believed before them. Choice C concerns how often a call occurs, not whether it varies. Choice D has the opposite meaning, because a single shriek is plain and not elaborate.
+  text: Choice B describes what the recordings showed, calls that vary with the situation, which is the opposite of the view they did not support. Choice C concerns how often a call occurs, not whether it varies. Choice D claims that the early view was about error, but the recordings address variation and the passage never mentions mistakes.
 distractors:
 - option: B
   error: describes-the-later-finding
-  note: Fits the recordings that showed the calls varying with the intruder, not the earlier view of a single shriek for any danger.
+  note: Fits the recordings, in which the calls varied with the intruder, but that is the view the passage says replaced the early one.
 - option: C
   error: wrong-sense
-  note: Sporadic describes how often a sound occurs, not whether it differs from one danger to another.
+  note: Infrequent describes how often a sound occurs, not whether it differs from one threat to another.
 - option: D
-  error: opposite-meaning
-  note: A single shriek is plain, the reverse of ornate, so the word contradicts the earlier view.
+  error: unsupported-claim
+  note: Nothing in the passage says the early view was that the calls were wrong or untrustworthy; the recordings show variation, not error.
