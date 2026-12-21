@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: conjunctive-adverb
+  evidence_kind: independent-clauses
+  direction: separate-then-continue
+passage:
+  kind: text
+  paragraphs:
+  - A thin film of oil can make a road look wet even when no water is present. In a controlled test, researchers
+    varied the film's thickness while keeping the road material and lighting constant. At greater thickness,
+    the reflected glare spread farther from each lamp; the measured surface temperature changed little.
+    The team concluded that the film altered how light left the road, not how much heat the surface retained.______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The change in glare, however, was consistent across repeated trials.
+  B: The change in glare, however, was consistent across repeated trials,
+  C: The change in glare; however, was consistent across repeated trials.
+  D: The change in glare however was consistent across repeated trials.
+key: A
+support:
+  quotes:
+  - A thin film of oil can make a road look wet even when no water is present
+  convention: independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice A is correct. A full stop correctly separates the preceding complete thought from this
+    independent sentence.
+- type: paragraph
+  text: Choice B is incorrect. The passage ends with a complete sentence, so a comma alone cannot join
+    it to another independent clause.
+- type: paragraph
+  text: Choice C is incorrect. The semicolon interrupts the sentence between the subject and its verb;
+    however is parenthetical here.
+- type: paragraph
+  text: Choice D is incorrect. The conjunctive adverb however needs commas when inserted within the clause.
+distractors:
+- option: B
+  error: comma-splice
+  note: The passage ends with a complete sentence, so a comma alone cannot join it to another independent
+    clause.
+- option: C
+  error: misplaced-semicolon
+  note: The semicolon interrupts the sentence between the subject and its verb; however is parenthetical
+    here.
+- option: D
+  error: unpunctuated-interrupter
+  note: The conjunctive adverb however needs commas when inserted within the clause.

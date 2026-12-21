@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: standard-english
+  evidence_kind: local-sentence-structure
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tested two coatings on wooden panels exposed to repeated dampness. Panels with the
+    wax-based coating absorbed less water during the first week, while those with the mineral coating
+    dried faster after each spray. The technicians repeated the cycle six times to see whether either
+    advantage lasted. By the final trial, the wax coating still limited absorption, but its panels took
+    longer to dry. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The mineral-coated panels dried sooner after spraying, the wax-coated panels absorbed less water.
+  B: The mineral-coated panels dried sooner after spraying; the wax-coated panels absorbed less water.
+  C: 'The mineral-coated panels dried sooner after spraying: the wax-coated panels absorbed less water.'
+  D: The mineral-coated panels dried sooner after spraying, because the wax-coated panels absorbed less
+    water.
+key: B
+support:
+  quotes:
+  - A materials lab tested two coatings on wooden panels exposed to repeated dampness.
+  convention: independent-clause-semicolon
+rationale:
+- type: paragraph
+  text: Choice B is correct. The semicolon correctly joins two closely related independent clauses without
+    adding an unsupported causal link.
+- type: paragraph
+  text: Choice A is incorrect. The comma alone cannot join these two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. A colon after the first clause would incorrectly make the second clause
+    an explanation of that clause.
+- type: paragraph
+  text: Choice D is incorrect. A comma between independent clauses requires a coordinating conjunction.
+distractors:
+- option: A
+  error: comma-splice
+  note: The comma alone cannot join these two independent clauses.
+- option: C
+  error: fragment
+  note: A colon after the first clause would incorrectly make the second clause an explanation of that
+    clause.
+- option: D
+  error: conjunction-required
+  note: A comma between independent clauses requires a coordinating conjunction.

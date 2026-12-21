@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: possessive-apostrophe
+  concept: singular-institution-possession
+  evidence_kind: apostrophe-placement
+  direction: attribute-ownership
+passage:
+  kind: text
+  paragraphs:
+  - At a regional archive, conservators compared two batches of paper exposed to the same light. The first
+    batch yellowed rapidly, while the second remained nearly unchanged. Notes on the cabinet showed that
+    the second batch had been treated with a starch coating developed by the ______ predecessor. The conservators
+    plan to test whether the coating, rather than a difference in paper pulp, accounts for the contrast.
+    Their next experiment will use samples from the same sheet.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: archives predecessor
+  B: archives' predecessor
+  C: archive's predecessor
+  D: archive predecessor's
+key: C
+support:
+  quotes:
+  - the second batch had been treated with a starch coating developed by the archive's predecessor
+  convention: singular-possessive-noun
+rationale:
+- type: paragraph
+  text: Choice C is correct. The singular noun ‘archive’ takes the possessive apostrophe before the singular
+    noun ‘predecessor.’
+- type: paragraph
+  text: Choice A is incorrect. The phrase needs a possessive marker to show that the predecessor belonged
+    to the archive.
+- type: paragraph
+  text: Choice B is incorrect. ‘Archives’ would be plural, but the text refers to one archive.
+- type: paragraph
+  text: Choice D is incorrect. This marks ‘predecessor’ as possessive, although it is the archive that
+    had a predecessor.
+distractors:
+- option: A
+  error: missing-possessive-marker
+  note: The phrase needs a possessive marker to show that the predecessor belonged to the archive.
+- option: B
+  error: plural-possessive
+  note: ‘Archives’ would be plural, but the text refers to one archive.
+- option: D
+  error: possessive-on-wrong-noun
+  note: This marks ‘predecessor’ as possessive, although it is the archive that had a predecessor.

@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: parallel-series
+  concept: coordinate-verb-phrases
+  evidence_kind: list-structure
+  direction: maintain-parallel-actions
+passage:
+  kind: text
+  paragraphs:
+  - A materials laboratory is comparing three methods for strengthening woven flax. The team summarized
+    the three procedures as ______. The team will measure tensile strength and flexibility after repeated
+    wetting, since a fabric that resists tearing but becomes brittle may be unsuitable for outdoor use.
+    Results from a pilot run suggest that the steam-treated samples retain more flexibility than expected.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: adds a thin resin film, twisting neighboring fibers together, and the fabric is briefly steamed before
+    drying
+  B: adding a thin resin film, twists neighboring fibers together, and briefly steaming the fabric before
+    drying
+  C: adding a thin resin film, neighboring fibers are twisted together, and briefly steaming the fabric
+    before drying
+  D: adding a thin resin film, twisting neighboring fibers together, and briefly steaming the fabric before
+    drying
+key: D
+support:
+  quotes:
+  - summarized the three procedures as
+  convention: parallel-series
+rationale:
+- type: paragraph
+  text: Choice D is correct. The three coordinated verb phrases share the same grammatical form and parallel
+    the subject ‘one method,’ ‘another,’ and ‘the third.’
+- type: paragraph
+  text: Choice A is incorrect. The list shifts from a finite verb to a participle and then a full clause,
+    breaking its parallel structure.
+- type: paragraph
+  text: Choice B is incorrect. The first and third items are participles, while the middle item is a finite
+    verb; the series is not parallel.
+- type: paragraph
+  text: Choice C is incorrect. The middle item is a passive clause rather than a verb phrase parallel
+    to the other two.
+distractors:
+- option: A
+  error: mixed-verb-forms
+  note: The list shifts from a finite verb to a participle and then a full clause, breaking its parallel
+    structure.
+- option: B
+  error: finite-verb-in-gerund-series
+  note: The first and third items are participles, while the middle item is a finite verb; the series
+    is not parallel.
+- option: C
+  error: passive-clause-in-series
+  note: The middle item is a passive clause rather than a verb phrase parallel to the other two.
