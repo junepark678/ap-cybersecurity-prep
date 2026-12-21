@@ -38,34 +38,37 @@ passage:
   notes:
   - The Daleford Women's Savings Bank opened in 1887 and took deposits only from women.
   - Between 1890 and 1910 the bank made 412 loans, all to women.
-  - Of those 412 loans, 180 paid for equipment or stock for a shop or dairy, and 88 paid for equipment or stock for a sewing business; the uses do not overlap.
+  - Of those 412 loans, 166 paid for equipment or stock for a shop or dairy, and 84 paid for equipment or stock for a sewing business.
+  - Of the loans funding either business use, 52 funded both; no other loans funded either use.
   - In 31 cases the borrower fell behind on payments, though every loan was eventually settled.
   - A local newspaper in 1905 called the bank “a worthy charity.”
 stem:
 - type: paragraph
-  text: The student wants to infer whether a majority of the bank's loans supported the two listed business uses, while observing the period for which the counts apply and avoiding claims about the number of individual borrowers. Which choice best meets the goal?
+  text: The student wants to report whether a majority of the bank's loans supported either use, and whether a majority of that group supported exactly one. The student must give the period and refer to loans, not borrowers. Which choice best meets the goal?
 options:
-  A: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 198 of the bank's 412 loans, so they were not a majority of loans.
-  B: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 borrowers, a majority of borrowers.
-  C: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 198 of the bank's 412 borrowers, not a majority of borrowers.
-  D: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, a majority of loans.
+  A: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use, so a minority of the loans supported either use; 146 of those 198 loans supported exactly one use, not a majority of that group.
+  B: Between 1890 and 1910, 250 of the bank's 412 loans supported at least one listed business use, a majority of the loans; 198 of those 250 supported exactly one use, also a majority of that group.
+  C: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use, so a minority of the loans supported either use; 52 of those 198 supported exactly one use, not a majority of that group.
+  D: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use, so a minority of the loans supported either use; 146 of those 198 supported exactly one use, a majority of that group.
 key: D
 support:
   notes:
   - 2
   - 3
+  - 4
 rationale:
 - type: paragraph
-  text: Choice D is correct. Adding the nonoverlapping counts gives 180 + 88 = 268 loans. Since 268 exceeds half of 412 loans (206), those uses account for a majority of loans from 1890 to 1910.
+  text: Choice D is correct. Inclusion-exclusion gives 166 + 84 - 52 = 198 loans supporting at least one use. Since 198 is less than half of 412 (206), those uses account for a minority of all loans. Exactly one use applies to (166 - 52) + (84 - 52) = 146 loans, and 146 is more than half of 198 (99). Both results describe loans made between 1890 and 1910.
 - type: paragraph
-  text: Choice A gives 198 instead of the sum 268; 198 is less than half of 412, so its conclusion reverses the majority result. Choice B applies the loan total of 412 to borrowers, although the notes give no count of distinct borrowers. Choice C combines that incorrect total with the unsupported borrower denominator. The notes support a conclusion about loans only.
+  text: >-
+    Choice A gets the union and its conclusion right, but 146 exceeds half of 198, so exactly one use applied to a majority of loans in the union. Choice B adds 166 and 84 without subtracting the 52 loans counted twice, and also treats that uncorrected 250 as both the union and the group denominator. Choice C treats the 52 loans serving both purposes as if they served exactly one; the exactly-one count is 198 - 52 = 146. Only D gets both the union and the exactly-one majority right.
 distractors:
 - option: A
-  error: addition-error
-  note: The two nonoverlapping counts sum to 268, not 198; 198 is below half of 412 loans, so the stated conclusion is wrong.
+  error: majority-threshold-error
+  note: The union count and its minority conclusion are correct, but 146 is greater than half of 198, so exactly one use applied to a majority of the union.
 - option: B
-  error: loans-to-borrowers-inference
-  note: The notes establish 412 loans, not 412 distinct borrowers; repeated loans could go to the same woman.
+  error: double-counted-overlap
+  note: The 52 loans that funded both uses appear in both category counts; the union is 198, not 250. Exactly one is 146, not 198.
 - option: C
-  error: addition-error-and-denominator-error
-  note: The counts sum to 268, not 198, and the notes provide no total number of distinct borrowers.
+  error: intersection-as-exactly-one
+  note: The 52 loans funded both uses, so they are not loans supporting exactly one; exactly one is 198 - 52 = 146.
