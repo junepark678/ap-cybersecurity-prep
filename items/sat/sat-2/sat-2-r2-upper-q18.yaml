@@ -31,45 +31,46 @@ passage:
   kind: text
   paragraphs:
   - To estimate how quickly a dissolved mineral crystallizes, the researchers used a fixed protocol
-    ______ cooling each solution to the same temperature, recording the first visible crystals,
-    and repeating the trial three times. Keeping the procedure constant let the team compare samples
-    with different mineral concentrations.
+    ______ each solution to the same temperature, recording the first visible crystals, and repeating
+    the trial three times. Keeping the procedure constant let the team compare samples with different
+    mineral concentrations.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', which'
-  B: ;
-  C: .
-  D: ':'
+  A: ', which cooling'
+  B: ; cooling
+  C: . Cooling
+  D: ': cooling'
 key: D
 support:
   quotes:
   - the researchers used a fixed protocol
-  - cooling each solution to the same temperature, recording the first visible crystals, and repeating
-    the trial three times
+  - each solution to the same temperature, recording the first visible crystals, and repeating the
+    trial three times
   convention: colon-introduces-list
 rationale:
 - type: paragraph
-  text: Choice D is correct. The independent clause announces the laboratory protocol, and the colon
-    introduces the specific sequence of steps that follows.
+  text: Choice D is correct. The complete clause announces a protocol, and the colon introduces
+    its three specific steps.
 - type: paragraph
-  text: Choice A is incorrect. “Which” would need a grammatical relative clause, but “they cooled
-    each solution” is an independent clause.
+  text: Choice A is incorrect. After “which,” the text needs a finite predicate, but “cooling” is
+    a participial form and leaves the relative clause incomplete.
 - type: paragraph
-  text: Choice B is incorrect. The words after the blank are three gerund phrases, not an independent
-    clause.
+  text: Choice B is incorrect. A semicolon must separate independent clauses, but the three -ing
+    phrases after it do not form one.
 - type: paragraph
-  text: Choice C is incorrect. A period would separate the complete announcement from a list that
-    has no independent clause.
+  text: Choice C is incorrect. The capitalized “Cooling” begins a list fragment, not a sentence
+    with an independent clause.
 distractors:
 - option: A
-  error: comma-splice-before-explanation
-  note: “Which” would need a grammatical relative clause, but “they cooled each solution” is an
-    independent clause.
+  error: missing-finite-relative-predicate
+  note: After “which,” the text needs a finite predicate, but “cooling” is a participial form and
+    leaves the relative clause incomplete.
 - option: B
-  error: semicolon-before-dependent-series
-  note: The words after the blank are three gerund phrases, not an independent clause.
+  error: semicolon-before-fragment
+  note: A semicolon must separate independent clauses, but the three -ing phrases after it do not
+    form one.
 - option: C
   error: period-before-fragment
-  note: A period would separate the complete announcement from a list that has no independent clause.
+  note: The capitalized “Cooling” begins a list fragment, not a sentence with an independent clause.

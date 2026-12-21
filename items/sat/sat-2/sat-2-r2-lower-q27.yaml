@@ -41,9 +41,9 @@ passage:
     where older neighbors might need cooling support.
 stem:
 - type: paragraph
-  text: The student wants to explain what the volunteers do and what participating residents say
-    the project helps them identify. Which choice most effectively uses relevant information from
-    the notes to accomplish this goal?
+  text: The student wants to summarize the reading schedule and report survey respondents’ stated
+    motivation. Which choice most effectively uses relevant information from the notes to accomplish
+    this goal?
 options:
   A: Teams collect readings monthly in summer, while a neighborhood association coordinates dates
     with local clinics and helps organize volunteers.
@@ -51,7 +51,7 @@ options:
     might need cooling support.
   C: Eighteen teams now monitor streets in three districts, taking readings on one Saturday each
     month during summer.
-  D: Teams take monthly summer readings; 81 percent of surveyed residents said they joined to identify
+  D: Teams take monthly summer readings; 81 percent of surveyed participants joined to identify
     blocks where older neighbors might need cooling support.
 key: D
 support:
@@ -60,8 +60,9 @@ support:
   - 5
 rationale:
 - type: paragraph
-  text: Choice D is correct. This combines the volunteers’ schedule with survey respondents’ stated
-    purpose, covering both parts of the goal without claiming a measured outcome.
+  text: Choice D is correct. This combines the volunteers’ schedule with surveyed participants’
+    stated reason for joining, covering both parts of the goal and identifying the group represented
+    by the percentage.
 - type: paragraph
   text: Choice A is incorrect. This describes the schedule and coordination but omits what residents
     say the project helps them identify.
@@ -76,7 +77,7 @@ distractors:
   note: This describes the schedule and coordination but omits what residents say the project helps
     them identify.
 - option: B
-  error: growth-only
+  error: purpose-only
   note: This gives the residents’ stated purpose but does not explain what the volunteers do.
 - option: C
   error: invented-outcome
