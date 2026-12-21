@@ -39,14 +39,14 @@ methods:
     summary: Find the antiderivative after partial fraction decomposition and evaluate its change from y=1 to y=3.
 distractors:
   - option: A
-    error: reverse-reciprocal-antiderivative-sign
-    note: Uses the wrong sign when integrating y⁻².
+    error: confuse-equilibrium-with-initial-value-solution
+    note: Sets the numerator of the differential equation equal to zero and reports the equilibrium y=0 without checking y(0)=1.
   - option: B
-    error: omit-initial-state-contribution
-    note: Evaluates only the target endpoint and fails to subtract the value at y=1.
+    error: copy-decomposition-coefficient-as-answer
+    note: Reads the coefficient 2 of 1/y² in the partial-fraction decomposition as the requested solution value, without integrating or applying the initial condition.
   - option: D
-    error: double-logarithmic-coefficient
-    note: Incorrectly assigns coefficient 2 to the 1/y term in the partial-fraction decomposition.
+    error: add-target-numerator-to-denominator
+    note: Misreads the target-time term 4/3 as 4+3, then reports that sum, 7, as the value of y.
 skeleton: Separate a rational differential equation, use partial fractions, and evaluate the elapsed independent-variable change between two solution values.
 params:
   initial_x: 0

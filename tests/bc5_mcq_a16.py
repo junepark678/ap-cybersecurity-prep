@@ -88,11 +88,16 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "reverse-reciprocal-antiderivative-sign",
-            "B": "omit-initial-state-contribution",
-            "D": "double-logarithmic-coefficient",
+            "A": "confuse-equilibrium-with-initial-value-solution",
+            "B": "copy-decomposition-coefficient-as-answer",
+            "D": "add-target-numerator-to-denominator",
         },
         "all distractor diagnoses",
+    )
+    mistaken_values = {"A": 0, "B": 2, "D": numerator + target}
+    need(
+        mistaken_values == {"A": 0, "B": 2, "D": 7},
+        "each distractor follows its stated calculation",
     )
     solution = item["solution"][0]["text"]
     need(
