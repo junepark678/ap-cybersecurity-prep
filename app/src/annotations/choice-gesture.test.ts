@@ -119,6 +119,55 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
     expect(log).toEqual(['choose B', 'choose D', 'choose A']);
   });
 
+  describe('a drag over exactly the range already selected (#452)', () => {
+    const at = (x: number, y = 10) => ({ clientX: x, clientY: y });
+    /** Select the first word of B, then press there and release on the same spot, after `during`. */
+    function again(during: () => void) {
+      select(textOf('B'), 0, textOf('B'), 6);
+      press(choices.B, at(10));
+      during();
+      release(choices.B);
+      return click(choices.B, 1);
+    }
+
+    it('chooses nothing when the pointer moved while held, by any distance', () => {
+      const event = again(() => pointer('pointermove', choices.B, at(11)));
+      expect(answer).toBe('C');
+      expect(event.defaultPrevented).toBe(true);
+      expect(log).toEqual([]);
+    });
+
+    it('chooses nothing when the selection changed while held, even back to the same range', () => {
+      again(() => document.dispatchEvent(new Event('selectionchange')));
+      expect(answer).toBe('C');
+      expect(log).toEqual([]);
+    });
+
+    it('still chooses on a stationary click that leaves that selection as it was', () => {
+      again(() => pointer('pointermove', choices.B, at(10)));
+      expect(answer).toBe('B');
+      // A selection change or movement after the release is not the press's.
+      select(textOf('A'), 0, textOf('A'), 6);
+      press(choices.A, at(10));
+      release(choices.A);
+      pointer('pointermove', choices.A, at(30));
+      document.dispatchEvent(new Event('selectionchange'));
+      click(choices.A, 1);
+      expect(answer).toBe('A');
+      expect(log).toEqual(['choose B', 'choose A']);
+    });
+
+    it('still chooses on a moved click that leaves no text selected', () => {
+      press(choices.D, at(10));
+      pointer('pointermove', choices.D, at(12));
+      document.dispatchEvent(new Event('selectionchange'));
+      select(textOf('D'), 4);
+      release(choices.D);
+      click(choices.D, 1);
+      expect(answer).toBe('D');
+    });
+  });
+
   it('puts back the state from before a double click that selects a word, once, and a triple click chooses nothing more', () => {
     tap('B', 1);
     expect(answer).toBe('B');

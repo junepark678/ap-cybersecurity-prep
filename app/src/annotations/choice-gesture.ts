@@ -46,8 +46,16 @@ export interface ChoiceGestures {
 /** The two ends of the document selection, as a press finds them. */
 interface Ends { anchor: Node | null; anchorOffset: number; focus: Node | null; focusOffset: number }
 
-/** One press on a choice: the choice and its question, the question's state then, the selection then, and whether it has selected text. */
-interface Press { choice: Element; question: string; before: ChoiceContext; ends: Ends | null; selected: boolean }
+/**
+ * One press on a choice: the choice and its question, the question's state then, the selection then, and whether it
+ * has selected text. Until its release it also notes whether the pointer moved from where it pressed, by any distance,
+ * and whether the document's selection changed (#452): a drag that selects exactly what was already selected leaves
+ * the same ends, and still selected text.
+ */
+interface Press {
+  choice: Element; question: string; before: ChoiceContext; ends: Ends | null; selected: boolean;
+  at: { x: number; y: number }; moved: boolean; changed: boolean; released: boolean;
+}
 
 /**
  * A gesture, one click or several counted together on one choice: the choice and its question, the state before its
@@ -104,8 +112,10 @@ function forwardOf(choice: Element, event: MouseEvent): Element | null {
  *
  * - `pointerdown` on a choice records the press: the choice, its question's state read from the store (the context,
  *   the answer and the strikes), and the selection. A press anywhere else ends any gesture and keeps nothing.
- * - `pointerup` judges the press: it selected text if the selection now differs from the press's, holds text and
- *   reaches into the press's choice. Pixel distance plays no part.
+ * - `pointerup` judges the press: it selected text if the selection now holds text that reaches into the press's
+ *   choice, and either differs from the press's selection, or the pointer moved (by any distance) or the selection
+ *   changed while it was held. A drag that selects exactly the range already selected is a selection, not a choice
+ *   (#452); a stationary click that leaves a selection as it was still chooses.
  * - `click` judges the press again, with the selection as the release left it, and ends it. Its `detail` counts the
  *   clicks of a double or triple click: the first starts a gesture, later ones on the same choice continue it. Each
  *   click first reads the state through the choice's latest binding and compares it with what the gesture expects:
@@ -142,7 +152,10 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
   const judge = (current: Press, document: Document) => {
     if (current.selected) return;
     const selection = document.getSelection();
-    current.selected = reaches(selection, current.choice) && !sameEnds(endsOf(selection), current.ends);
+    // Selected text that reaches into the choice is the press's own if the selection changed since the press, or the
+    // press moved or changed the selection on the way: a drag over exactly the range already selected (#452).
+    current.selected = reaches(selection, current.choice) &&
+      (!sameEnds(endsOf(selection), current.ends) || current.moved || current.changed);
   };
   const reset = () => { press = null; gesture = null; forward = null; dropped = false; };
   /** Keep a click from choosing: through `choose`, and for a native label or radio inside the choice, by cancelling it. */
@@ -167,9 +180,21 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
         return;
       }
       const binding = bindings.get(choice)!;
-      press = { choice, question: binding.question, before: binding.state(), ends: endsOf(document.getSelection()), selected: false };
+      press = {
+        choice, question: binding.question, before: binding.state(), ends: endsOf(document.getSelection()), selected: false,
+        at: { x: event.clientX, y: event.clientY }, moved: false, changed: false, released: false,
+      };
     };
-    const up = (event: PointerEvent) => { if (press && primary(event)) judge(press, document); };
+    // Any movement of the held pointer, however small, and any change of the selection while it is held.
+    const move = (event: PointerEvent) => {
+      if (press && !press.released && event.isPrimary !== false && (event.clientX !== press.at.x || event.clientY !== press.at.y)) press.moved = true;
+    };
+    const selectionChange = () => { if (press && !press.released) press.changed = true; };
+    const up = (event: PointerEvent) => {
+      if (!press || !primary(event)) return;
+      judge(press, document);
+      press.released = true;
+    };
     const click = (event: MouseEvent) => {
       if (forward && event.target === forward) {
         forward = null;
@@ -211,6 +236,8 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
     // The window losing focus, not an element in it: a blur that bubbled or was captured from a node is focus moving.
     const blur = (event: Event) => { if (!(event.target as Node | null)?.nodeType) reset(); };
     document.addEventListener('pointerdown', down, true);
+    document.addEventListener('pointermove', move, true);
+    document.addEventListener('selectionchange', selectionChange);
     document.addEventListener('pointerup', up, true);
     document.addEventListener('click', click, true);
     document.addEventListener('pointercancel', reset, true);
@@ -219,6 +246,8 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
     attached.add(document);
     return () => {
       document.removeEventListener('pointerdown', down, true);
+      document.removeEventListener('pointermove', move, true);
+      document.removeEventListener('selectionchange', selectionChange);
       document.removeEventListener('pointerup', up, true);
       document.removeEventListener('click', click, true);
       document.removeEventListener('pointercancel', reset, true);

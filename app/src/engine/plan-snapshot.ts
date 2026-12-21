@@ -1,4 +1,5 @@
 import { LEGACY_NUMERIC_GRADER, modulePolicy, NUMERIC_GRADER, partAt, validRouteDecision, type OpenVersionedExam, type RouteDecision } from './plan';
+import { planSurfaces, validAttemptAnnotations, withoutAnnotations } from './plan-annotations';
 import { validCalculator, validPlanChoice, validPlanResponse, type PlanOptions, type PlanState } from './plan-session';
 import { criterionName, isWritten } from './rubric';
 import { minute } from './time';
@@ -205,10 +206,37 @@ function hasPlanClockHeadroom(exam: OpenVersionedExam, snapshot: PlanSnapshot) {
   return validClock(now + longest);
 }
 
+/**
+ * Whether every item's highlights and notes in a snapshot are valid v1 within the attempt's limits (ADR 0006). An item's
+ * surfaces come from its record in the plan: the manifest names its kind (a choice has the profile's option letters)
+ * and, where #373's optional field is present, its passage.
+ */
+export function validSnapshotAnnotations(exam: OpenVersionedExam, items: PlanState['items']): boolean {
+  const { plan, profile } = exam.manifest;
+  const planned = new Map(plan.modules.flatMap(module => module.items.map(item => [item.id, item] as const)));
+  return validAttemptAnnotations(items, id => {
+    const item = planned.get(id);
+    return item ? planSurfaces(item as { kind: string; passage?: unknown }, profile.option_count) : null;
+  });
+}
+
+/**
+ * Check a stored or imported snapshot and read it as this build can sit it. Unsupported calculator settings are reset
+ * (`calculatorReset`). So are highlights and notes (ADR 0006): if any item's payload is not valid v1, or the attempt
+ * breaks its limits, every item's `annotations` is removed and `annotationsReset` is set; answers, marks and strikes
+ * are kept. Either reset is saved the next time the attempt is opened.
+ */
 export function inspectPlanSnapshot(exam: OpenVersionedExam, value: unknown, { importing = false } = {}) {
   if (!validPlanSnapshot(value, exam) || (importing && !hasPlanClockHeadroom(exam, value))) throw new Error('Invalid attempt file');
   const calculatorReset = !!value.state.tools.calculator && !validCalculator(value.state.tools.calculator);
-  const reset = calculatorReset ? { ...value, state: { ...value.state, tools: {} } } : value;
+  const annotationsReset = !validSnapshotAnnotations(exam, value.state.items);
+  const reset = calculatorReset || annotationsReset ? {
+    ...value, state: {
+      ...value.state,
+      ...(calculatorReset ? { tools: {} } : {}),
+      ...(annotationsReset ? { items: withoutAnnotations(value.state.items) } : {}),
+    },
+  } : value;
   const snapshot = reset.state.decisions ? reset : { ...reset, state: { ...reset.state, decisions: {} } };
-  return { snapshot, calculatorReset };
+  return { snapshot, calculatorReset, annotationsReset };
 }

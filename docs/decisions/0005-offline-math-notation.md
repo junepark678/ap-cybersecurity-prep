@@ -192,16 +192,15 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
 - **Selection.** A selection that starts or ends inside a formula moves outward to the formula's edge. The DOM has no
   point inside a formula.
 - **Highlights.** A highlight paints the whole formula as one mark. A quotation reads the formula's spoken text.
-  The legacy sitting highlights through these rules now. Highlights in a versioned plan sitting are deferred to #452,
-  which decides their anchor and storage format; until then the plan sitting draws no Annotate control, menu row or
-  shortcut (#435).
+  The legacy sitting highlights through these rules. A versioned plan sitting does too, with the anchor, storage
+  format and surfaces of ADR 0006 (#452).
 - **Stale anchors.** A stored anchor whose end falls inside a formula is stale and paints nothing.
 - **Choices.** Highlighting never selects a choice, and answers load only with the results. No pointer gesture that
   selects text inside a choice changes the answer or the choice's strike. A plain click and the keyboard still choose
   at once, with no wait for a second click. #447 settled the rule below.
   - **The whole gesture decides.** `choiceGestures` in `app/src/annotations/choice-gesture.ts` listens on the document,
-    in the capture phase, for `pointerdown`, `pointerup` and `click`. It sees every press, release and click before
-    any choice does, wherever the release lands.
+    in the capture phase, for `pointerdown`, `pointermove`, `pointerup` and `click`, and for `selectionchange`. It sees
+    every press, release and click before any choice does, wherever the release lands.
     - A press on a choice records the choice, its question's state read from the store, and the document selection.
       A press anywhere else ends any gesture and keeps nothing.
     - **A gesture is bound to (attempt, item, ownership, answer, struck).** The state a choice reports is all five: the
@@ -210,9 +209,13 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
       a press and a later click of the gesture supersedes the gesture, as below. This holds whatever the components do
       with their elements: a choice drawn again for another attempt or item reports the new one, and a window that
       loses or regains the attempt reports that (R33, R34, R35).
-    - The press has selected text if the selection holds text, differs from the selection at the press, and reaches
-      into the press's choice. This is judged at the release and again at the click that follows it. Pixel distance
-      plays no part, so a 1 px drag across a character boundary and a Shift-click that extends a selection both count.
+    - The press has selected text if the selection holds text that reaches into the press's choice, and either differs
+      from the selection at the press, or the pointer moved, or the document's selection changed, while the press was
+      held. This is judged at the release and again at the click that follows it. Pixel distance plays no part, so a
+      1 px drag across a character boundary and a Shift-click that extends a selection both count. A drag that selects
+      exactly the range already selected is a selection too, since the pointer moved (#452, ADR 0006 section 10). A
+      click that does not move, and leaves a selection as it was, still chooses. Movement or a selection change after
+      the release is not the press's. If WebKit's `selectionchange` timing proves unreliable, the movement decides.
     - The clicks of a double or triple click are one gesture while they stay on one choice. The click's `detail`
       counts them. The rule is the same when the click lands on the choice and when it lands on a common ancestor
       because the release was elsewhere.
