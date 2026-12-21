@@ -25,7 +25,7 @@
     },
     "label_every": { "type": "integer", "minimum": 1, "maximum": 10 },
     "scale": { "$ref": "#/$defs/num" },
-    "describe": { "const": "vertices" },
+    "describe": { "enum": ["vertices", "shape"] },
     "curves": { "type": "array", "items": { "$ref": "#/$defs/curve" } },
     "points": { "type": "array", "items": { "$ref": "#/$defs/point" } },
     "field": {

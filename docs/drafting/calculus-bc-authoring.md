@@ -566,8 +566,11 @@ generated and must equal the record, as for an item. A part that asks the studen
 (where it crosses the axis, which segment falls) must not be answered by the generated text, so the
 figure spec may say `describe: vertices`: the long description then lists the points the curve is drawn
 through and the shape of each segment (level, rising or falling) and nothing about the x-axis, a sign or
-an extreme. The default is unchanged (every multiple-choice figure keeps its text and its hash), the
-option is allowed only on a graph whose curves are all `data`, and `frq figure disclosure` fails a
+an extreme. The option is allowed only on a graph whose curves are all `data`. For graphs whose
+curves are all `expr`, `describe: shape` gives the direction of each run, turning points and
+marked points, omitting the axis-crossing and touching statements. Graphs without `describe` use
+the default description. The `item figure disclosure` check flags statements of the keyed option
+in a multiple-choice figure's alt text or long description. The `frq figure disclosure` check fails a
 question whose alt text or long description states a part's key (an equation in the reference answer, such
 as `x = 3`, or the answer interval). `bc items plan` writes the shared stem's figure marker as the v2 `figure` block of ADR 0008, the same
 block a multiple-choice figure gets, so its `long_description` is the vertex-only text and the compiled
@@ -691,12 +694,6 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
   source record and are not in the compiled package: #362 owns the package and runtime fields, and the
   answers record carries the criteria text and the per-part solutions only. The examples are therefore
   not shown to a scorer in the app yet.
-* **The long description of a multiple-choice figure can state its key.** The default generated text
-  of a derivative graph names where the curve crosses the axis. For `bc-1-frq-b-q01` that disclosed the
-  answer to part (b), so its spec says `describe: vertices` (F6). `bc-1-mcq-a-q05` has the same default
-  text and its key is that crossing (x = 3); its figure is an `expr` curve, which the vertex option does
-  not cover, and its hash may not move here. The owner of #448 and of the multiple-choice items should
-  rule on what a generated description may say.
 * **Free response: `structural` and `editorial` parts.** The four other questions of `bc-1` have
   `expression` (structural) and `statement` (editorial) parts; the two pilot questions have neither.
   The rubric, the ledger and the rules are the same, a structural part needs the substitution helper
