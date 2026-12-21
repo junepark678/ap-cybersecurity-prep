@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { activePaths, expected, limitTable, scalarInput, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
+import { activePaths, expected, graphSearches, limitTable, scalarInput, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
 import { expect, test } from './fixtures.ts';
 
 const row = (calculator: Locator, n: number) => calculator.getByRole('textbox', { name: `Expression ${n}`, exact: true });
@@ -23,10 +23,10 @@ function rounded(value: number, digits: number) {
   return Number(value.toPrecision(digits));
 }
 
-test.describe('BC-2 and BC-3 active calculator paths @file', () => {
+test.describe('BC-2, BC-3 and BC-4 active calculator paths @file', () => {
   test.skip(process.env.APCY_BC_PATHS !== '1', 'Set APCY_BC_PATHS=1 to run this offline qualification suite.');
 
-  for (const form of ['bc-2', 'bc-3']) test(`replays ${form} through the standalone graphing calculator`, async ({ page, appUrl }) => {
+  for (const form of ['bc-2', 'bc-3', 'bc-4']) test(`replays ${form} through the standalone graphing calculator`, async ({ page, appUrl }) => {
     await page.goto(new URL('gallery-calculator.html', appUrl).href);
     await page.getByRole('group', { name: 'Module calculator policy' }).getByRole('radio', { name: 'Graphing', exact: true }).check();
     const calculator = page.getByRole('region', { name: 'Calculator workspace' });
@@ -50,38 +50,43 @@ test.describe('BC-2 and BC-3 active calculator paths @file', () => {
           await expect(row.locator('td').first()).toHaveText(String(rounded(target, 6)));
         }
       } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
-        // BC-2 B10 specifies a crossing without an interval. Zoom in around it.
-        const [left, right] = step.op === 'plot' ? ['-1', '2'] : step.interval;
-        const value = (s: string) => s === 'pi' ? Math.PI : Number(s);
-        expect(target, id).toBeGreaterThanOrEqual(value(left));
-        expect(target, id).toBeLessThanOrEqual(value(right));
-        await calculator.getByLabel('x min', { exact: true }).fill(left);
-        await calculator.getByLabel('x max', { exact: true }).fill(right);
-        const [yMin, yMax] = verticalWindow(id, step);
-        const bottom = String(yMin);
-        const top = String(yMax);
-        await calculator.getByLabel('y min', { exact: true }).fill(bottom);
-        await calculator.getByLabel('y max', { exact: true }).fill(top);
-        await calculator.getByRole('button', { name: 'Apply bounds', exact: true }).click();
-        await expect(calculator.locator('.Graph__view')).toContainText(
-          `Showing x from ${rounded(value(left), 6)} to ${rounded(value(right), 6)} and y from ${bottom} to ${top}`
-        );
+        for (const { range: [left, right], kind, features } of graphSearches(id, step)) {
+          const value = (s: string) => s === 'pi' ? Math.PI : Number(s);
+          for (const { x } of features) {
+            expect(x, id).toBeGreaterThanOrEqual(value(left));
+            expect(x, id).toBeLessThanOrEqual(value(right));
+          }
+          await calculator.getByLabel('x min', { exact: true }).fill(left);
+          await calculator.getByLabel('x max', { exact: true }).fill(right);
+          const [yMin, yMax] = verticalWindow(id, step);
+          const bottom = String(yMin);
+          const top = String(yMax);
+          await calculator.getByLabel('y min', { exact: true }).fill(bottom);
+          await calculator.getByLabel('y max', { exact: true }).fill(top);
+          await calculator.getByRole('button', { name: 'Apply bounds', exact: true }).click();
+          await expect(calculator.locator('.Graph__view')).toContainText(
+            `Showing x from ${rounded(value(left), 6)} to ${rounded(value(right), 6)} and y from ${bottom} to ${top}`
+          );
 
-        const expressions = step.op === 'intersect' ? step.exprs : [step.expr];
-        for (const [i, expr] of expressions.entries()) {
-          const field = await enter(calculator, expr, i + 1);
-          if (step.op === 'plot') await expect(field).toHaveAccessibleDescription(/^Graphed as y/);
+          const expressions = step.op === 'intersect' ? step.exprs : [step.expr];
+          for (const [i, expr] of expressions.entries()) {
+            const field = await enter(calculator, expr, i + 1);
+            if (step.op === 'plot') await expect(field).toHaveAccessibleDescription(/^Graphed as y/);
+          }
+          await expect(calculator.getByRole('img', { name: /Graph of/ })).toHaveAttribute('data-render', 'done');
+          const label = kind === 'intersection' ? 'Intersections' : kind === 'root' ? 'Roots' : 'Maxima and minima';
+          await calculator.getByLabel('Show', { exact: true }).selectOption({ label });
+          const options = calculator.getByRole('listbox', { name: 'Points found' }).getByRole('option');
+          for (const { x, y } of features) {
+            await expect.poll(async () => (await options.allTextContents()).some(text => {
+              if ((kind === 'minimum' || kind === 'maximum') && !text.toLowerCase().includes(kind)) return false;
+              const pair = text.replace(/−/g, '-').match(/\(([-\d.]+),\s*([-\d.]+)\)/);
+              return rounded(Number(pair?.[1]), 6) === rounded(x, 6)
+                && (y === undefined || rounded(Number(pair?.[2]), 6) === rounded(y, 6));
+            }), { message: id }).toBe(true);
+          }
         }
-        await expect(calculator.getByRole('img', { name: /Graph of/ })).toHaveAttribute('data-render', 'done');
-        await calculator.getByLabel('Show', { exact: true }).selectOption({ label: step.op === 'intersect' ? 'Intersections' : step.op === 'extremum' ? 'Maxima and minima' : 'Roots' });
-        const options = calculator.getByRole('listbox', { name: 'Points found' }).getByRole('option');
-        await expect.poll(async () => (await options.allTextContents()).some(text => {
-          if (step.op === 'extremum' && !/maximum/i.test(text)) return false;
-          const x = Number(text.replace('−', '-').match(/\(([-\d.]+),/)?.[1]);
-          return rounded(x, 6) === rounded(target, 6);
-        }), { message: id }).toBe(true);
-
-        if (step.op === 'plot') {
+        if (step.op === 'plot' && id === 'bc-2-mcq-b-q10.1') {
           const probe = (x: number) => step.expr.replace(/\bx\b/g, `(${x})`);
           const before = await enter(calculator, probe(target - 0.1));
           await expect.poll(() => readout(before), { message: `${id} below axis before crossing` }).toBeLessThan(0);

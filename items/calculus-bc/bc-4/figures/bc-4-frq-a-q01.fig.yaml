@@ -1,14 +1,11 @@
 schema_version: 1
 id: bc-4-frq-a-q01
 kind: region
-title: Region between a line and parabola
-window: {x: ['-0.5', '2.8'], y: [-1, 5]}
-grid: {step: 1}
-scale: 70
+title: Region bounded by y-axis and two curves
+window: {x: ['-0.3', '2.35'], y: ['-0.35', '3.45']}
+grid: {step: 0.25}
+scale: 100
 curves:
-  - {id: line, expr: '2*x', domain: ['-0.5', '2.1'], label: {text: 'y = 2x', x: '0.6', y: '2.7'}}
-  - {id: parabola, expr: 'x^2', domain: ['-0.5', '2.1'], label: {text: 'y = x^2', x: '1.4', y: '1.55'}}
-region: {upper: line, lower: parabola, from: 0, to: 2}
-points:
-  - {curve: line, x: 0, y: 0, label: {text: '(0, 0)', dx: 11, dy: 23}}
-  - {curve: line, x: 2, y: 4, label: {text: '(2, 4)', dx: 15, dy: -8}}
+  - {id: line, expr: 'x+1.5', domain: ['0', '1.25'], label: {text: 'y = x + 1.5', x: '0.08', y: '2.35'}}
+  - {id: quintic, expr: 'x^5+0.35*sin(x)', domain: ['0', '1.25'], label: {text: 'y = x^5 + 0.35 sin(x)', x: '1.13', y: '0.45'}}
+region: {upper: line, lower: quintic, from: 0, to: intersection}

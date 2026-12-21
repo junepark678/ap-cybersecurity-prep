@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activePaths, expected, limitTable, scalarInput, tolerance, verticalWindow } from './bc-paths';
+import { activePaths, expected, graphSearches, limitTable, scalarInput, tolerance, verticalWindow } from './bc-paths';
 import { evaluateExpression, isFailure, isValue } from '../calculator/index';
 import { compileAll, type PlottableFunction } from '../calculator/plot/compile';
 import { plotJob, tableJob } from '../calculator/plot/jobs';
@@ -25,10 +25,10 @@ const graphPoints = (expressions: string[], interval: string[], [yMin, yMax]: [n
   return found.value.points;
 };
 
-describe.each(['bc-2', 'bc-3'])('%s authored calculator steps', form => {
+describe.each(['bc-2', 'bc-3', 'bc-4'])('%s authored calculator steps', form => {
   const paths = activePaths(form);
   it('covers every step exactly once', () => {
-    expect(paths).toHaveLength(form === 'bc-2' ? 17 : 19);
+    expect(paths).toHaveLength(form === 'bc-2' ? 17 : form === 'bc-3' ? 19 : 23);
     expect(paths.map(({ id }) => id).sort()).toEqual(Object.keys(expected).filter(id => id.startsWith(`${form}-`)).sort());
   });
 
@@ -45,13 +45,17 @@ describe.each(['bc-2', 'bc-3'])('%s authored calculator steps', form => {
       for (const row of rows) expect(Math.abs(Number(row.cells[0]) - target)).toBeLessThanOrEqual(error);
     } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
       const exprs = step.op === 'intersect' ? step.exprs : [step.expr];
-      const range = step.op === 'plot' ? ['-1', '2'] : step.interval;
-      const kind = step.op === 'intersect' ? 'intersection' : step.op === 'extremum' ? 'maximum' : 'root';
-      expect(target).toBeGreaterThanOrEqual(val(range[0]!));
-      expect(target).toBeLessThanOrEqual(val(range[1]!));
-      const points = graphPoints(exprs, range, verticalWindow(id, step));
-      expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - target) <= error), JSON.stringify(points)).toBe(true);
-      if (step.op === 'plot') {
+      for (const { range, kind, features } of graphSearches(id, step)) {
+        const points = graphPoints(exprs, range, verticalWindow(id, step));
+        for (const { x, y } of features) {
+          expect(x).toBeGreaterThanOrEqual(val(range[0]));
+          expect(x).toBeLessThanOrEqual(val(range[1]));
+          const margin = kind === 'minimum' || kind === 'maximum' ? tolerance('extremum', x) : error;
+          expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - x) <= margin
+            && (y === undefined || Math.abs(p.y - y) <= margin)), JSON.stringify(points)).toBe(true);
+        }
+      }
+      if (step.op === 'plot' && id === 'bc-2-mcq-b-q10.1') {
         // The graph choices on B10 distinguish upward and downward crossings.
         const probe = (x: number) => val(step.expr.replace(/\bx\b/g, `(${x})`));
         expect(probe(target - 1e-5)).toBeLessThan(0);
