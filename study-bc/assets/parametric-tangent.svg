@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="190" viewBox="0 0 320 190" role="img">
+  <title>Parametric curve with a tangent at t = 1</title>
+  <desc>The curve moves from (-1, 1) through (1, 2) to (3, 5). At the middle point the tangent rises one unit per unit right.</desc>
+  <g stroke="#555" stroke-width="1.5">
+    <path d="M53 166H262 M112 174V21" fill="none"/>
+    <path d="M257 163L262 166L257 169 M109 26L112 21L115 26" fill="none"/>
+  </g>
+  <path d="M87 166L190 63" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M87 141Q137 141 187 41" fill="none" stroke="#111" stroke-width="3"/>
+  <path d="M154 89L164 83L164 94Z" fill="#111"/>
+  <g fill="#111">
+    <circle cx="87" cy="141" r="3.5"/>
+    <circle cx="137" cy="116" r="3.5"/>
+    <circle cx="187" cy="41" r="3.5"/>
+  </g>
+  <g fill="#222" font-family="sans-serif" font-size="14">
+    <text x="269" y="171">x</text>
+    <text x="119" y="25">y</text>
+    <text x="16" y="136">t = 0</text>
+    <text x="16" y="152">(-1, 1)</text>
+    <text x="146" y="126">t = 1</text>
+    <text x="146" y="142">(1, 2)</text>
+    <text x="196" y="33">t = 2</text>
+    <text x="196" y="49">(3, 5)</text>
+    <text x="195" y="72">tangent</text>
+  </g>
+</svg>
