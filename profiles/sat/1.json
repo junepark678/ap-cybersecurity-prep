@@ -7,6 +7,86 @@
     "math"
   ],
   "scoring": "raw-tallies",
+  "domains": [
+    {
+      "id": "RW-I",
+      "label": "Information and Ideas",
+      "skills": [
+        { "id": "RW-I-01", "label": "Central Ideas and Details" },
+        { "id": "RW-I-02", "label": "Inferences" },
+        { "id": "RW-I-03", "label": "Command of Evidence" }
+      ]
+    },
+    {
+      "id": "RW-C",
+      "label": "Craft and Structure",
+      "skills": [
+        { "id": "RW-C-01", "label": "Words in Context" },
+        { "id": "RW-C-02", "label": "Text Structure and Purpose" },
+        { "id": "RW-C-03", "label": "Cross-Text Connections" }
+      ]
+    },
+    {
+      "id": "RW-E",
+      "label": "Expression of Ideas",
+      "skills": [
+        { "id": "RW-E-01", "label": "Rhetorical Synthesis" },
+        { "id": "RW-E-02", "label": "Transitions" }
+      ]
+    },
+    {
+      "id": "RW-S",
+      "label": "Standard English Conventions",
+      "skills": [
+        { "id": "RW-S-01", "label": "Boundaries" },
+        { "id": "RW-S-02", "label": "Form, Structure, and Sense" }
+      ]
+    },
+    {
+      "id": "M-A",
+      "label": "Algebra",
+      "skills": [
+        { "id": "M-A-01", "label": "Linear equations in one variable" },
+        { "id": "M-A-02", "label": "Linear functions" },
+        { "id": "M-A-03", "label": "Linear equations in two variables" },
+        { "id": "M-A-04", "label": "Systems of two linear equations in two variables" },
+        { "id": "M-A-05", "label": "Linear inequalities in one or two variables" }
+      ]
+    },
+    {
+      "id": "M-AM",
+      "label": "Advanced Math",
+      "skills": [
+        { "id": "M-AM-01", "label": "Nonlinear functions" },
+        { "id": "M-AM-02", "label": "Nonlinear equations in one variable" },
+        { "id": "M-AM-03", "label": "Systems of equations in two variables" },
+        { "id": "M-AM-04", "label": "Equivalent expressions" }
+      ]
+    },
+    {
+      "id": "M-PDA",
+      "label": "Problem-Solving and Data Analysis",
+      "skills": [
+        { "id": "M-PDA-01", "label": "Ratios, rates, proportional relationships, and units" },
+        { "id": "M-PDA-02", "label": "Percentages" },
+        { "id": "M-PDA-03", "label": "One-variable data (distributions and measures of center and spread)" },
+        { "id": "M-PDA-04", "label": "Two-variable data (models and scatterplots)" },
+        { "id": "M-PDA-05", "label": "Probability and conditional probability" },
+        { "id": "M-PDA-06", "label": "Inference from sample statistics and margin of error" },
+        { "id": "M-PDA-07", "label": "Evaluating statistical claims (observational studies and experiments)" }
+      ]
+    },
+    {
+      "id": "M-GT",
+      "label": "Geometry and Trigonometry",
+      "skills": [
+        { "id": "M-GT-01", "label": "Area and volume" },
+        { "id": "M-GT-02", "label": "Lines, angles, and triangles" },
+        { "id": "M-GT-03", "label": "Right triangles and trigonometry" },
+        { "id": "M-GT-04", "label": "Circles" }
+      ]
+    }
+  ],
   "policies": {
     "review": [
       "module"

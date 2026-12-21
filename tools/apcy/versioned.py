@@ -32,7 +32,9 @@ SCRIPT_SUFFIX = ");})(self.APCY_DATA=self.APCY_DATA||{});\n"
 # the five-character entry limit.
 NUMERIC_KEY = re.compile(r"-?(?:[0-9]+/[0-9]+|[0-9]*\.[0-9]+|[0-9]+)")
 NUMERIC_KEY_BOUND = 100_000
-SUMMARY_FIELDS = ("id", "kind", "pretest", "subject")
+SUMMARY_FIELDS = ("id", "kind", "pretest", "subject", "domain", "skill")
+# Block lists an item shows: the stem, and an optional passage beside it (#373).
+BLOCK_FIELDS = ("stem", "passage")
 
 Diagnostic = tuple[str, str, str]
 
@@ -175,6 +177,8 @@ def _profile(plan: dict, errors: list[Diagnostic]) -> dict | None:
     checks = _shape("versioned-profile", profile)
     if isinstance(profile, dict) and "id" in profile and profile["id"] != name:
         checks.append(("profile.invalid", "$/id", f"profile ID disagrees with {name}"))
+    if isinstance(profile, dict):
+        checks.extend(_category_errors(profile.get("domains")))
     diagnostics = _collect(profile, checks)
     errors.extend(
         (code, "profile" + location[1:], message) for code, location, message in diagnostics
@@ -184,12 +188,65 @@ def _profile(plan: dict, errors: list[Diagnostic]) -> dict | None:
     return _integer_values(profile) if isinstance(profile, dict) else None
 
 
-def _stems(item: dict, item_path: str) -> list[tuple[str, list]]:
-    """The item's own stem, then each written part's stem (#360), with their JSON pointer paths."""
-    stems = [(f"{item_path}/stem", _array(item.get("stem")))]
+def _category_errors(domains: Any) -> list[Diagnostic]:
+    """Domain IDs, and skill IDs across every domain, name one category each (#373)."""
+    errors: list[Diagnostic] = []
+    seen: set[str] = set()
+    skills: set[str] = set()
+    for index, raw_domain in enumerate(_array(domains)):
+        domain = _object(raw_domain)
+        did = domain.get("id")
+        if _text(did):
+            if did in seen:
+                errors.append(
+                    ("profile.invalid", f"$/domains/{index}/id", "domain IDs must be unique")
+                )
+            seen.add(did)
+        for number, raw_skill in enumerate(_array(domain.get("skills"))):
+            sid = _object(raw_skill).get("id")
+            if _text(sid):
+                if sid in skills:
+                    errors.append(
+                        (
+                            "profile.invalid",
+                            f"$/domains/{index}/skills/{number}/id",
+                            "skill IDs must be unique",
+                        )
+                    )
+                skills.add(sid)
+    return errors
+
+
+def _categories(profile: dict) -> dict[str, set[str]] | None:
+    """Each profile domain ID with its skill IDs, or None when the profile cannot say (#373).
+
+    A readable profile without `domains` defines none, so any item domain is unknown to it.
+    """
+    if not profile:
+        return None
+    domains = profile.get("domains", [])
+    if not isinstance(domains, list):
+        return None
+    return {
+        domain["id"]: {
+            skill["id"]
+            for skill in _array(domain.get("skills"))
+            if isinstance(skill, dict) and _text(skill.get("id"))
+        }
+        for domain in domains
+        if isinstance(domain, dict) and _text(domain.get("id"))
+    }
+
+
+def _item_blocks(item: dict, item_path: str) -> Iterator[tuple[str, dict]]:
+    """Each block an item shows, with its JSON pointer path: the stem, the passage beside it
+    (#373), then each written part's stem (#360)."""
+    lists = [(f"{item_path}/{field}", item.get(field)) for field in BLOCK_FIELDS]
     for index, part in enumerate(_array(item.get("parts"))):
-        stems.append((f"{item_path}/parts/{index}/stem", _array(_object(part).get("stem"))))
-    return stems
+        lists.append((f"{item_path}/parts/{index}/stem", _object(part).get("stem")))
+    for list_path, blocks in lists:
+        for index, raw_block in enumerate(_array(blocks)):
+            yield f"{list_path}/{index}", _object(raw_block)
 
 
 def _math_fields(item: dict, item_path: str) -> list[tuple[str, MathProblem | None]]:
@@ -200,13 +257,7 @@ def _math_fields(item: dict, item_path: str) -> list[tuple[str, MathProblem | No
         if isinstance(value, str):
             found.append((path, check_math_text(value)))
 
-    blocks = [
-        (f"{stem_path}/{index}", raw_block)
-        for stem_path, stem in _stems(item, item_path)
-        for index, raw_block in enumerate(stem)
-    ]
-    for path, raw_block in blocks:
-        block = _object(raw_block)
+    for path, block in _item_blocks(item, item_path):
         kind = block.get("type")
         if kind == "paragraph":
             text(f"{path}/text", block.get("text"))
@@ -286,6 +337,7 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
     subjects = profile.get("subjects")
     profile_policies = _object(profile.get("policies"))
     route_scorable = profile.get("route_scorable")
+    categories = _categories(profile)
 
     module_rows = _array(plan.get("modules"))
     modules = {}
@@ -425,6 +477,7 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                     f"{item_path}/subject",
                     "subject is not defined by the profile",
                 )
+            _check_category(item, item_path, categories, report)
             _check_parts(item, item_path, report)
             for field, problem in _math_fields(item, item_path):
                 if problem is not None:
@@ -548,6 +601,23 @@ def _route_profile_errors(plan: dict, rules: dict) -> list[Diagnostic]:
     return errors
 
 
+def _check_category(
+    item: dict, item_path: str, categories: dict[str, set[str]] | None, report
+) -> None:
+    """An item's domain is one the profile defines, and its skill belongs to that domain (#373)."""
+    if categories is None:
+        return
+    domain, skill = item.get("domain"), item.get("skill")
+    if _text(domain) and domain not in categories:
+        report("profile.domain", f"{item_path}/domain", "domain is not defined by the profile")
+    if not _text(skill):
+        return
+    if "domain" not in item:
+        report("profile.skill", f"{item_path}/skill", "skill needs the item's domain")
+    elif _text(domain) and domain in categories and skill not in categories[domain]:
+        report("profile.skill", f"{item_path}/skill", "skill is not defined for the domain")
+
+
 def _check_parts(item: dict, item_path: str, report) -> None:
     """Written parts (#360): only on paper items, lettered a, b, c and on in order, so a part's
     letter is its identity."""
@@ -566,13 +636,7 @@ def _check_parts(item: dict, item_path: str, report) -> None:
 
 
 def _check_diagrams(item: dict, item_path: str, report) -> None:
-    blocks = [
-        (f"{stem_path}/{index}", raw_block)
-        for stem_path, stem in _stems(item, item_path)
-        for index, raw_block in enumerate(stem)
-    ]
-    for block_path, raw_block in blocks:
-        block = _object(raw_block)
+    for block_path, block in _item_blocks(item, item_path):
         if block.get("type") != "diagram":
             continue
         path = f"{block_path}/data"
@@ -747,6 +811,9 @@ def package_from_plan(source: Path) -> tuple[dict, dict]:
                 # The manifest names an item's written parts by letter (#360), so a saved attempt's
                 # per-part completion can be checked before its questions load.
                 **({"parts": [part["part"] for part in item["parts"]]} if "parts" in item else {}),
+                # It marks an item with a passage (#373), so a saved attempt's passage highlights
+                # (ADR 0007) can be checked before its questions load.
+                **({"passage": True} if "passage" in item else {}),
             }
             for item in module["items"]
         ]
