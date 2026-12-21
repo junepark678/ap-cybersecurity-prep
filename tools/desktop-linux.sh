@@ -308,7 +308,7 @@ step_smoke() {
   run --network=none -v "$CACHE/out:/in:ro" -v "$CACHE/out/kit:/kit:ro" -v "$ROOT/app/desktop-smoke:/smoke:ro" \
     -v "$HERE/matrix:/matrix:ro" -v "$ROOT/app/desktop-smoke:/desktop-smoke:ro" \
     -v "$ROOT/app/scripts/desktop-ci/check-smoke.mjs:/scripts/desktop-ci/check-smoke.mjs:ro" \
-    -v "$INPUTS/tools/node:/node/bin/node:ro" -v "$out:/out" -e SMOKE=1 \
+    -v "$INPUTS/tools/node:/node/bin/node:ro" -v "$out:/out" -e SMOKE=1 -e APCY_ME17_NATIVE="${APCY_ME17_NATIVE:-0}" \
     -e APPIMAGE_FILE=/in/Practice_Exam-dev-x86_64.AppImage "$(image_id fedora45)" bash /matrix/host.sh | tee "$out/smoke.log"
 }
 

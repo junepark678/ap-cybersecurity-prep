@@ -25,9 +25,11 @@ const allowed = {
 // ADR 0004 section 1: the calculator core (src/calculator/) is pure TypeScript and imports nothing of ours outside
 // itself; its workspace (src/calculator/ui/) draws with the shared primitives and the text catalogue. The core
 // never imports the workspace. The graph panel (src/calculator/plot/, #348) draws with Preact and the text catalogue
-// too, so it sits on the workspace side of that line: `plot` gets the allowances `ui` has.
+// too. Restrict the workspace allowances to the panel and its legend formatter.
 const CALCULATOR_UI = ['components', 'text', 'styles', 'assets'];
-const drawsWithPreact = screen => screen === 'ui' || screen === 'plot';
+const calculatorUi = path => path.startsWith('calculator/ui/')
+  || ['calculator/plot/GraphPanel', 'calculator/plot/facts'].includes(path);
+const calculatorPanelTest = path => /^calculator\/plot\/GraphPanel(?:\.points|\.relations)?\.test$/.test(path);
 
 function permits(from, to, typeOnly) {
   const [source, screen] = from.split('/');
@@ -35,8 +37,10 @@ function permits(from, to, typeOnly) {
   // Tests use Node helpers outside src and can consume shared testing fixtures.
   if (target === '..' || target === 'testing') return from.endsWith('.test') || (source === 'testing' && target === 'testing');
   if (source === 'calculator') {
-    if (target === 'calculator') return drawsWithPreact(screen) || otherScreen !== 'ui';
-    return drawsWithPreact(screen) && CALCULATOR_UI.includes(target);
+    if (target === 'calculator') return calculatorUi(from) || otherScreen !== 'ui';
+    return ((calculatorUi(from) || calculatorPanelTest(from)) && CALCULATOR_UI.includes(target))
+      || (screen === 'plot' && ['calculator/plot/points-text', 'calculator/plot/relation-text',
+        'calculator/plot/fit-curve', 'calculator/plot/sweep.test'].includes(from) && target === 'text');
   }
   if (source === 'screens' && target === 'screens') return screen === otherScreen;
   if (source === target) return true;
@@ -74,7 +78,7 @@ export default {
       } else if (/^prosemirror-/.test(specifier)) {
         forbidden = source !== 'editor';
       } else if (/^preact(?:\/|$)/.test(specifier)) {
-        forbidden = ['engine', 'annotations'].includes(source) || (source === 'calculator' && !drawsWithPreact(from.split('/')[1]));
+        forbidden = ['engine', 'annotations'].includes(source) || (source === 'calculator' && !calculatorUi(from) && !calculatorPanelTest(from));
       }
       if (forbidden) context.report({ node, messageId: 'boundary', data: { from, specifier } });
     }

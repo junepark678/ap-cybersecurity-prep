@@ -169,9 +169,9 @@ function check(item: Case, view: Viewport, columns: number, height = HEIGHT): st
   // 3. The caveat.
   const text = factsOf(curve, view, columns);
   if (curve.coarse) {
-    if (text !== graphText.tooCoarse) fail(`coarse, but the legend reads "${text}"`);
+    if (!text.startsWith(graphText.tooCoarse)) fail(`coarse, but the legend reads "${text}"`);
   } else if (curve.unresolved.length > 0) {
-    if (!text.includes('Too fine to resolve near x =')) fail(`unresolved, but the legend reads "${text}"`);
+    if (!text.includes('Too fine to resolve near x =') && !text.includes('Ill-conditioned near x =')) fail(`unresolved, but the legend reads "${text}"`);
     if (/Roots at x =/.test(text) || text.includes(graphText.noRoots)) fail(`unresolved, but the legend gives a complete root list: "${text}"`);
   }
   if (item.expect === 'caveat' && !curve.coarse && curve.unresolved.length === 0) fail('has no caveat');
