@@ -220,19 +220,19 @@ parts:
       - id: d1
         skill_group: '3.E-3.G'
         kind: interpretation
-        earns: Connects the negative vertical rate to decreasing height and states that the top is descending at the instant shown.
-        not_earned: States the wrong direction or fails to connect it to the sign of the vertical rate.
+        earns: 'Interprets the sign of the vertical rate from part (a) consistently: a negative rate means decreasing height and descending, while a positive carried rate means increasing height and rising.'
+        not_earned: 'Gives a direction inconsistent with the sign of the vertical rate used from part (a), or fails to connect direction to that sign.'
         methods: [interpret-signed-rate]
         examples:
-          earning: {response: 'The vertical rate is negative, so the ladder top is descending.', verdict: 'Earned: the sign is interpreted as downward motion.'}
-          not_earning: {response: 'The vertical rate is negative, so the ladder top is rising.', verdict: 'Not earned: the direction is reversed.'}
+          earning: {response: 'My rate from part (a) is positive, so the ladder top is rising.', verdict: 'Earned: the positive carried rate is interpreted as upward motion.'}
+          not_earning: {response: 'My rate from part (a) is positive, so the ladder top is descending.', verdict: 'Not earned: the direction conflicts with the positive carried rate.'}
       - id: d2
         skill_group: '4.A-4.E'
         kind: units
-        earns: Gives a speed of 1.5 feet per second or an equivalent positive magnitude with appropriate length-per-time units.
-        not_earned: Gives the wrong speed, omits units, or uses a unit other than length per time.
+        earns: 'Gives the magnitude of the vertical rate used from part (a) as the speed, with appropriate length-per-time units (for example, a carried rate of \(+2\) or \(-2\) feet per second gives a speed of 2 feet per second).'
+        not_earned: 'Gives a speed inconsistent with the magnitude of the vertical rate used from part (a), omits units, or uses a unit other than length per time.'
         units: feet per second
         methods: [interpret-signed-rate]
         examples:
-          earning: {response: The ladder top's speed is 1.5 feet per second., verdict: 'Earned: the speed is a magnitude with correct rate units.'}
+          earning: {response: 'Using my rate of \(-2\) feet per second from part (a), the ladder top speed is 2 feet per second.', verdict: 'Earned: the speed follows the magnitude of the carried rate and has correct rate units.'}
           not_earning: {response: The ladder top's speed is 1.5 feet., verdict: 'Not earned: feet alone measure length.'}

@@ -287,17 +287,18 @@ def _check_math(
         ),
         {
             "d1": (
-                "The vertical rate is negative, so the ladder top is descending.",
-                "The vertical rate is negative, so the ladder top is rising.",
+                "My rate from part (a) is positive, so the ladder top is rising.",
+                "My rate from part (a) is positive, so the ladder top is descending.",
             ),
             "d2": (
-                f"The ladder top's speed is {num(-rate)} feet per second.",
+                "Using my rate of \\(-2\\) feet per second from part (a), "
+                "the ladder top speed is 2 feet per second.",
                 f"The ladder top's speed is {num(-rate)} feet.",
             ),
         },
         {
-            "d1": "Connects the negative vertical rate to decreasing height",
-            "d2": f"a speed of {num(-rate)} feet per second",
+            "d1": "Interprets the sign of the vertical rate from part (a) consistently",
+            "d2": "Gives the magnitude of the vertical rate used from part (a) as the speed",
         },
     )
     return {

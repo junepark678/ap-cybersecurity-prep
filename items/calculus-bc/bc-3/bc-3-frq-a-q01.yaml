@@ -147,21 +147,21 @@ parts:
       - id: c1
         skill_group: '2.C-2.E'
         kind: procedure
-        earns: 'Identifies positive motion on \((0,1.1252)\) and \((3,4)\) and negative motion on \((1.1252,3)\), or gives an equivalent sign chart.'
-        not_earned: 'Reverses a direction, uses an incorrect boundary, or omits an interval.'
+        earns: 'Identifies positive motion on \((0,1.1252)\) and \((3,4)\) and negative motion on \((1.1252,3)\), or gives an equivalent sign chart. Accepts the first zero as 1.125 when interval boundaries are reported to the nearest thousandth.'
+        not_earned: 'Reverses a direction, uses a boundary inconsistent with the zero to the reported precision, or omits an interval.'
         methods: [analyze-velocity-sign, test-interval-values]
         examples:
-          earning: {response: 'Positive on \((0,1.1252)\) and \((3,4)\), negative on \((1.1252,3)\).', verdict: 'Earned: all three intervals are labeled correctly.'}
+          earning: {response: 'Positive on \((0,1.125)\) and \((3,4)\), negative on \((1.125,3)\).', verdict: 'Earned: all three intervals are labeled correctly using the first zero rounded to the nearest thousandth.'}
           not_earning: {response: 'Positive on \((0,1.1252)\), negative on \((1.1252,4)\).', verdict: 'Not earned: the response misses the final positive interval.'}
       - id: c2
         skill_group: '3.E-3.G'
         kind: justification
-        earns: 'With the correct directions in c1, concludes that the cart reverses at \(t=1.1252\) and \(t=3\) because the velocity changes sign at each time.'
+        earns: 'Using the directions identified in c1 (including boundaries rounded to the nearest thousandth), concludes that the cart reverses at \(t=1.1252\) and \(t=3\) because the velocity changes sign at each time; accepts \(t=1.125\) for the first reversal.'
         not_earned: 'Omits a reversal or cites only zero velocity as the reason for reversing.'
         depends: {rule: requires, point: c1}
         methods: [analyze-velocity-sign, test-interval-values]
         examples:
-          earning: {response: 'On \((0,1.1252)\), \((1.1252,3)\), and \((3,4)\), the signs of velocity are \(+,-,+\). It reverses at \(t=1.1252\) and \(t=3\) because velocity changes sign at both times.', verdict: 'Earned: both reversals follow from the correct sign chart.'}
+          earning: {response: 'On \((0,1.125)\), \((1.125,3)\), and \((3,4)\), the signs of velocity are \(+,-,+\). It reverses at \(t=1.125\) and \(t=3\) because velocity changes sign at both times.', verdict: 'Earned: both reversals follow from the correct sign chart, with the first zero rounded to the nearest thousandth.'}
           not_earning: {response: 'The cart changes direction at \(t=1.1252\) and \(t=3\) because \(v(1.1252)=v(3)=0\).', verdict: 'Not earned: a zero alone does not show a sign change.'}
       - id: c3
         skill_group: '3.B-3.D'
