@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
   concept: singular-noun
@@ -30,43 +30,45 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A field team studying tide pools records water temperature at dawn and again at midday. ______ often
-    warmer, but cloud cover and wind can affect how quickly a shallow pool heats. To compare sites fairly,
-    researchers use the same thermometer model and wait for its display to stabilize. They also note the
-    pool's depth, since deeper water may change temperature more slowly. After several weeks, the team
-    will look for patterns across locations rather than treating one unusual day as typical. A brief entry
-    in the log explains any missing reading, such as a sensor that was rinsed after a wave splashed over
-    it. Consistent procedures make the observations more useful.
+  - A field team studying tide pools records temperatures at dawn and midday. Because a shallow
+    pool absorbs sunlight quickly, the later measurement ______ often warmer; cloud cover and wind
+    can affect the difference. Researchers use the same thermometer model at each site and wait
+    for its display to stabilize. They also record pool depth, since deeper water may heat more
+    slowly. After several weeks, the team compares patterns across locations instead of treating
+    one unusual day as typical. A brief log entry explains any missing reading. Consistent procedures
+    make the observations more useful.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: the second reading are
-  B: the second reading were
-  C: these second reading is
-  D: The second reading is
+  A: are
+  B: were
+  C: these measurement is
+  D: is
 key: D
 support:
   quotes:
-  - ______ often warmer, but cloud cover and wind can affect how quickly a shallow pool heats.
+  - the later measurement ______ often warmer
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice D is correct.  ‘the second reading’ is singular, so it takes ‘is.’
+  text: Choice D is correct. The singular subject ‘the later measurement’ takes ‘is’ in this present-tense
+    statement.
 - type: paragraph
-  text: Choice A is incorrect. The singular noun ‘reading’ requires the singular verb ‘is.’
+  text: Choice A is incorrect. ‘Measurement’ is singular, so it cannot take plural ‘are.’
 - type: paragraph
-  text: Choice B is incorrect. The passage describes the team's current procedure, not a hypothetical
-    or past condition.
+  text: Choice B is incorrect. The sentence states a general pattern in the present; ‘were’ shifts
+    it to a hypothetical or past frame.
 - type: paragraph
-  text: Choice C is incorrect. ‘These’ must modify a plural noun; ‘reading’ is singular here.
+  text: Choice C is incorrect. ‘These’ requires the plural noun ‘measurements.’
 distractors:
 - option: A
-  error: subject-verb-number
-  note: The singular noun ‘reading’ requires the singular verb ‘is.’
+  error: agreement-number
+  note: ‘Measurement’ is singular, so it cannot take plural ‘are.’
 - option: B
-  error: tense-mood-mismatch
-  note: The passage describes the team's current procedure, not a hypothetical or past condition.
+  error: tense-mood
+  note: The sentence states a general pattern in the present; ‘were’ shifts it to a hypothetical
+    or past frame.
 - option: C
   error: determiner-number
-  note: ‘These’ must modify a plural noun; ‘reading’ is singular here.
+  note: ‘These’ requires the plural noun ‘measurements.’

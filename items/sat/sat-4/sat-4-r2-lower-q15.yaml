@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
   concept: singular-subject
@@ -30,45 +30,44 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At the neighborhood pottery studio, beginners first learn to center clay on a wheel. ______ easier
-    to shape because its mass rotates evenly. The instructor asks students to keep the wheel at a steady
-    speed, press gently with both hands, and watch the rim for wobbling. The class also keeps a log of
-    each piece's height and width so changes can be compared after firing. Before cleanup, each student
-    labels a shelf with the date and the maker's initials. The studio's safety guide reminds everyone
-    that wet clay can make the floor slippery, so spills should be wiped up immediately. The final step
-    is to cover unused clay tightly to prevent it from drying out.
+  - At a neighborhood pottery studio, beginners learn to center clay on a wheel. Instructors explain
+    that clay rotates evenly on a centered wheel. A centered lump ______ easier to shape because
+    its mass rotates evenly. The instructor asks students to keep the wheel at a steady speed and
+    watch the rim for wobbling. A log tracks each piece's dimensions after firing. Wet clay can
+    make the floor slippery, so spills are wiped up at once. Unused clay is covered tightly to keep
+    it workable.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: A centered lump is
-  B: a centered lump are
-  C: a centered lump were
-  D: a centered lump have
+  A: is
+  B: are
+  C: were
+  D: have
 key: A
 support:
   quotes:
-  - ______ easier to shape because its mass rotates evenly.
+  - A centered lump ______ easier to shape because its mass rotates evenly.
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct.  because the singular subject ‘A centered lump’ takes the singular verb ‘is.’
-    The surrounding explanation describes one lump.
+  text: Choice A is correct. The singular subject ‘A centered lump’ takes the present-tense verb
+    ‘is.’
 - type: paragraph
-  text: Choice B is incorrect. The singular subject ‘A centered lump’ requires ‘is,’ not the plural ‘are.’
+  text: Choice B is incorrect. ‘A centered lump’ is singular and cannot take the plural verb ‘are.’
 - type: paragraph
-  text: Choice C is incorrect. The sentence makes a present factual claim, so ‘were’ does not fit its
-    tense or mood.
+  text: Choice C is incorrect. The sentence states a general fact in the present, so past ‘were’
+    does not fit.
 - type: paragraph
-  text: Choice D is incorrect. The singular subject requires ‘has’ or ‘is’; ‘have’ does not agree and
-    does not complete the predicate.
+  text: Choice D is incorrect. ‘Have’ neither agrees with the singular subject nor forms the predicate
+    ‘easier to shape.’
 distractors:
 - option: B
-  error: subject-verb-number
-  note: The singular subject ‘A centered lump’ requires ‘is,’ not the plural ‘are.’
+  error: agreement-number
+  note: ‘A centered lump’ is singular and cannot take the plural verb ‘are.’
 - option: C
-  error: unmotivated-past-subjunctive
-  note: The sentence makes a present factual claim, so ‘were’ does not fit its tense or mood.
+  error: tense-mood
+  note: The sentence states a general fact in the present, so past ‘were’ does not fit.
 - option: D
-  error: subject-verb-agreement
-  note: The singular subject requires ‘has’ or ‘is’; ‘have’ does not agree and does not complete the predicate.
+  error: agreement-and-predicate
+  note: ‘Have’ neither agrees with the singular subject nor forms the predicate ‘easier to shape.’
