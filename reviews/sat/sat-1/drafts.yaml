@@ -5238,8 +5238,7 @@ rows:
     methods:
     - the two cases of the absolute value
     - rational scan of the equation itself
-    reference: '|2x - 11| = x + 2: intersections x = 13 and 3, midpoint x = 8, vertex x = 11/2, horizontal
-      distance 5/2'
+    reference: '|2x - 11| = x + 2: x = 13 and 3, midpoint x = 8, vertex x = 11/2, gap 5/2'
     accepted_forms:
     - '2.5'
     distractors: reproduced

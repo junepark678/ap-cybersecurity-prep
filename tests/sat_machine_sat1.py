@@ -3271,8 +3271,8 @@ def check_u07() -> dict[str, Any]:
     window_shows(item, 1, [(vertex, 0.0), *shown])
     return record(
         "exact",
-        f"|{int(a)}x - {int(b)}| = x + {int(c)}: intersections x = {xs[0]} and {xs[1]}, "
-        f"midpoint x = {midpoint_x}, vertex x = {vertex_x}, horizontal distance {by_cases}",
+        f"|{int(a)}x - {int(b)}| = x + {int(c)}: x = {xs[0]} and {xs[1]}, "
+        f"midpoint x = {midpoint_x}, vertex x = {vertex_x}, gap {by_cases}",
         ["the two cases of the absolute value", "rational scan of the equation itself"],
         key,
     )
