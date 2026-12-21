@@ -466,11 +466,13 @@ export function* sampleFunction(
    * final bracket with the smaller |f|, so it always lies inside the bracket.
    */
   /** Find a simple exact zero in a crossing whose last bits are dominated by rounding. */
-  function* roundedZero(x: number, left: number, right: number): Generator<void, number | null> {
+  function* roundedZero(x: number, left: number, right: number): Generator<void, { kind: 'root' | 'break'; x: number } | null> {
     for (const step of [100 * unit, 10 * unit, unit]) {
       const candidate = tidy(Math.round(x / step) * step);
-      if (left < candidate && candidate < right && candidate !== x &&
-        (yield* evaluate(candidate)) === 0) return candidate;
+      if (!(left < candidate && candidate < right) || candidate === x) continue;
+      const value = yield* evaluate(candidate);
+      if (value === 0) return { kind: 'root', x: candidate };
+      if (value === undefined && !numericalFailures.has(candidate)) return { kind: 'break', x: candidate };
     }
     return null;
   }
@@ -514,8 +516,10 @@ export function* sampleFunction(
       if (tiny() && fn.rounding) {
         const rounding = yield* fn.rounding(at, budget);
         if (typeof rounding === 'number' && Math.max(Math.abs(low.y), Math.abs(high.y)) <= 2 * rounding) {
-          const x = yield* roundedZero(at, a.x, b.x);
-          return x === null ? { kind: 'unresolved', low, high, at } : { kind: 'root', x };
+          const candidate = yield* roundedZero(at, a.x, b.x);
+          if (candidate?.kind === 'root') return { kind: 'root', x: candidate.x };
+          if (candidate?.kind === 'break') return { kind: 'break', low, high, at: candidate.x };
+          return { kind: 'unresolved', low, high, at };
         }
       }
       return { kind: 'break', low, high, at };
@@ -607,7 +611,8 @@ export function* sampleFunction(
     if (!fn.rounding) return 'break';
     const rounding = yield* fn.rounding(x, budget);
     if (typeof rounding === 'number' && Math.max(Math.abs(left), Math.abs(right)) <= 2 * rounding) {
-      return (yield* roundedZero(x, before.x, after.x)) ?? 'unresolved';
+      const candidate = yield* roundedZero(x, before.x, after.x);
+      return candidate?.kind === 'root' ? candidate.x : candidate?.kind ?? 'unresolved';
     }
     return (yield* twoLevels({ x: x - e, y: left }, { x: x + e, y: right }, [1, 2, 4, 16]))
       ? 'break' : 'unresolved';
