@@ -20,56 +20,45 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the
-    author for this form; no published, practice or public-domain material was consulted,
-    quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: agreement
-  concept: singular-subject
-  evidence_kind: pronoun-reference
-  direction: subject-identification
+  task_shape: sentence-boundary
+  concept: independent-clauses
+  evidence_kind: archival-records
+  direction: clause-joining
 passage:
   kind: text
   paragraphs:
-  - During the survey, the crew measured the salinity of several water samples. For
-    each sample, a technician ______ its salinity twice before entering the average
-    in the log.
+  - A town clerk compared two nineteenth-century council ledgers. One recorded votes by name ______ the other listed only the total for each meeting. The difference has helped local historians trace when public minutes became more detailed.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of
-    Standard English?
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: records
-  B: record
-  C: recorded
-  D: recording
-key: A
+  A: ; and
+  B: ', and'
+  C: ;
+  D: ', because'
+key: C
 support:
   quotes:
-  - For each sample, a technician ______ its salinity twice before entering the average
-    in the log.
-  convention: subject-verb-agreement
+  - One recorded votes by name ______ the other listed only the total for each meeting.
+  convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice A is correct. The singular subject technician takes the singular present-tense
-    verb records; the sentence describes the repeated procedure.
+  text: Choice C is correct. A semicolon joins the two independent clauses without adding a relationship the passage does not state.
 - type: paragraph
-  text: Choice B is incorrect. Record is plural and does not agree with the singular
-    subject technician.
+  text: Choice A is incorrect. The semicolon already joins the clauses, so and redundantly adds a coordinator.
 - type: paragraph
-  text: Choice C is incorrect. Recorded shifts to past tense even though the sentence
-    describes the repeated procedure.
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice D is incorrect. Recording is a participle and cannot serve as the sentence’s
-    finite verb.
+  text: Choice D is incorrect. A comma before because creates a dependent clause that does not complete the intended comparison.
 distractors:
+- option: A
+  error: redundant-coordinator
+  note: The semicolon already joins the clauses; and adds an unnecessary second connector.
 - option: B
-  error: plural-for-singular
-  note: Record is plural and does not agree with the singular subject technician.
-- option: C
-  error: past-for-routine
-  note: Recorded shifts to past tense even though the sentence describes the repeated
-    procedure.
+  error: comma-splice
+  note: A comma alone cannot join two independent clauses.
 - option: D
-  error: participle-as-finite-verb
-  note: Recording is a participle and cannot serve as the sentence’s finite verb.
+  error: unsupported-subordination
+  note: Because changes the comparison into an unsupported causal relationship.
