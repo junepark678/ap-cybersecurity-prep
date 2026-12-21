@@ -133,7 +133,7 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     x = (s + d) / 2
     y = (s - d) / 2
     # Solve the pair independently by substitution y=s-x into x-y=d.
-    by_substitution = (s + d) / 2
+    by_substitution = d + y
     need(x == by_substitution and x + y == s and x - y == d, "the two equation methods disagree")
     options = numeric_options(item)
     keyed(item, [letter for letter, value in options.items() if value == x])
@@ -155,15 +155,65 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
 
 
+def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = load("sat-2-m1-q08") if item is None else item
+    outer, inner, offset, tail = inputs(
+        item,
+        "outer",
+        "inner",
+        "offset",
+        "tail",
+        task="Which expression is equivalent to",
+        bindings=[
+            bound(
+                "stem",
+                "Which expression is equivalent to "
+                "(<<outer>>(<<inner>>x - <<offset>>) - x - <<tail>>)?",
+            )
+        ],
+    )
+    a = outer * inner - 1
+    c = -outer * offset - tail
+    # Distribute and collect coefficients.
+    expanded = (outer * inner - 1, -outer * offset - tail)
+    # Evaluate both forms at two inputs, then recover slope and intercept.
+    f0 = outer * (inner * 0 - offset) - 0 - tail
+    f1 = outer * (inner * 1 - offset) - 1 - tail
+    by_values = (f1 - f0, f0)
+    need(expanded == by_values == (a, c), "expansion and value-difference methods disagree")
+    options = item["options"]
+    numeric = {letter: text.replace(" ", "") for letter, text in options.items()}
+    expected = f"({int(a)}x{int(c):+d})"
+    keyed(item, [letter for letter, expression in numeric.items() if expression == expected])
+    need((a, c) == (5, -6), f"the frozen expression should be 5x-6, got {a}x+({c})")
+    wrong = {distractor["error"]: distractor["option"] for distractor in item["distractors"]}
+    need(
+        numeric[wrong["drops-constants"]] == "(5x)", "drops-constants distractor is not reproduced"
+    )
+    need(
+        numeric[wrong["does-not-distribute-negative-x"]] == "(7x-6)",
+        "sign distractor is not reproduced",
+    )
+    need(
+        numeric[wrong["omits-subtracted-variable"]] == "(6x-6)",
+        "omitted-variable distractor is not reproduced",
+    )
+    return record(
+        "exact",
+        f"coefficient and constant are {a} and {c}",
+        ["distribute and collect terms", "recover slope and intercept from f(0), f(1)"],
+    )
+
+
 def records() -> dict[str, dict[str, Any]]:
     return {
         f"sat-2-m1-q{n:02d}": check()
-        for n, check in [(5, check_q05), (6, check_q06), (7, check_q07)]
+        for n, check in [(5, check_q05), (6, check_q06), (7, check_q07), (8, check_q08)]
     }
 
 
 def test_real_items() -> None:
-    assert len(records()) == 3
+    assert len(records()) == 4
 
 
 def test_changed_key_fails() -> None:
