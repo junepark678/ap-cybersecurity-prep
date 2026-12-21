@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q11
+slot:
+  number: 11
+  module: mcq-a
+  unit: 1
+  strand: u1-squeeze
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: inequality
+    concept: squeeze-from-inequality-bounds
+stem:
+- type: paragraph
+  text: For x>0, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?
+options:
+  A: \(0\)
+  B: \(\frac{1}{2}\)
+  C: \(\frac{\pi}{2}\)
+  D: \(1\)
+key: D
+solution:
+- type: paragraph
+  text: 'As x approaches 0 from the right, both bounding expressions approach 1: \(\lim_{x\to0^+}\cos x=1\) and \(\lim_{x\to0^+}1=1\).
+    The squeeze theorem therefore gives \(\lim_{x\to0^+}\frac{\sin x}{x}=1\).'
+methods:
+- name: squeeze-theorem
+  summary: Take the limits of the lower and upper bounds and apply the squeeze theorem.
+- name: standard-trigonometric-limit
+  summary: Use the standard limit sin x/x=1, which also holds from the right.
+distractors:
+- option: A
+  error: substitute-zero-into-numerator
+  note: Substitutes the limiting x-value into sin x and reports the numerator value, ignoring the quotient’s limiting behavior.
+- option: B
+  error: confuse-cosine-value-at-pi-over-three
+  note: Evaluates the lower bound at a familiar angle π/3 rather than taking its limit as x approaches zero.
+- option: C
+  error: swap-limit-and-integral-angle
+  note: Uses the angle π/2 as the limit value, confusing the domain endpoint of a trigonometric function with the limit of
+    the quotient.
+skeleton: Squeeze a quotient between two expressions with a shared limit.
+params:
+  approach: 0
+  upper: 1
+bindings:
+- in: stem
+  at: '0'
+  text: 'For x>0, \(\cos x\leq\frac{\sin x}{x}\leq <<upper>>\). What is \(\lim_{x\to <<approach>>^+}\frac{\sin x}{x}\)?'
+task: For x>0, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?
