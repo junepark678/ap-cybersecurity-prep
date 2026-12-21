@@ -21,5 +21,5 @@ series:
   - 25
   - 21
   - 32
-scale: 18
+scale: 9
 value_labels: true

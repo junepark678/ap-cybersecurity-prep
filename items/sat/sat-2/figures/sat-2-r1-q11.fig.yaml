@@ -25,5 +25,5 @@ y:
   min: 0
   max: 60
   step: 10
-scale: 18
+scale: 5
 value_labels: true

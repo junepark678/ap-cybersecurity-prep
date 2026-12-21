@@ -1,51 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="310" height="1724" viewBox="0 0 310 1724" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="424" viewBox="0 0 310 424" role="img" font-family="sans-serif" font-size="12">
 <title>Petitions using new street names</title>
-<rect width="310" height="1724" fill="#ffffff"/>
-<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="100" data-left="62" data-top="62" data-scale="16" data-count="4" data-catw="56">
+<rect width="310" height="424" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="100" data-left="62" data-top="62" data-scale="3" data-count="4" data-catw="56">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Petitions using new street names</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="1662" x2="286" y2="1662"/>
-<line x1="62" y1="1342" x2="286" y2="1342"/>
-<line x1="62" y1="1022" x2="286" y2="1022"/>
-<line x1="62" y1="702" x2="286" y2="702"/>
-<line x1="62" y1="382" x2="286" y2="382"/>
+<line x1="62" y1="362" x2="286" y2="362"/>
+<line x1="62" y1="302" x2="286" y2="302"/>
+<line x1="62" y1="242" x2="286" y2="242"/>
+<line x1="62" y1="182" x2="286" y2="182"/>
+<line x1="62" y1="122" x2="286" y2="122"/>
 <line x1="62" y1="62" x2="286" y2="62"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="1662" x2="286" y2="1662"/>
-<line x1="62" y1="62" x2="62" y2="1662"/>
+<line x1="62" y1="362" x2="286" y2="362"/>
+<line x1="62" y1="62" x2="62" y2="362"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="1666">0</text>
-<text x="54" y="1346">20</text>
-<text x="54" y="1026">40</text>
-<text x="54" y="706">60</text>
-<text x="54" y="386">80</text>
+<text x="54" y="366">0</text>
+<text x="54" y="306">20</text>
+<text x="54" y="246">40</text>
+<text x="54" y="186">60</text>
+<text x="54" y="126">80</text>
 <text x="54" y="66">100</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="1680">A-before</text>
-<text x="146" y="1680">A-after</text>
-<text x="202" y="1680">B-before</text>
-<text x="258" y="1680">B-after</text>
+<text x="90" y="380">A-before</text>
+<text x="146" y="380">A-after</text>
+<text x="202" y="380">B-before</text>
+<text x="258" y="380">B-after</text>
 </g>
-<rect class="bar" data-series="new" data-category="A-before" data-value="32" x="72.64" y="1150" width="17.36" height="512" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="81.32" y="1145" text-anchor="middle" fill="#111111">32</text>
-<rect class="bar" data-series="new" data-category="A-after" data-value="68" x="128.64" y="574" width="17.36" height="1088" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="137.32" y="569" text-anchor="middle" fill="#111111">68</text>
-<rect class="bar" data-series="new" data-category="B-before" data-value="35" x="184.64" y="1102" width="17.36" height="560" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="193.32" y="1097" text-anchor="middle" fill="#111111">35</text>
-<rect class="bar" data-series="new" data-category="B-after" data-value="71" x="240.64" y="526" width="17.36" height="1136" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="249.32" y="521" text-anchor="middle" fill="#111111">71</text>
-<rect class="bar" data-series="old" data-category="A-before" data-value="68" x="90" y="574" width="17.36" height="1088" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="98.68" y="569" text-anchor="middle" fill="#111111">68</text>
-<rect class="bar" data-series="old" data-category="A-after" data-value="32" x="146" y="1150" width="17.36" height="512" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="154.68" y="1145" text-anchor="middle" fill="#111111">32</text>
-<rect class="bar" data-series="old" data-category="B-before" data-value="65" x="202" y="622" width="17.36" height="1040" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="210.68" y="617" text-anchor="middle" fill="#111111">65</text>
-<rect class="bar" data-series="old" data-category="B-after" data-value="29" x="258" y="1198" width="17.36" height="464" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="266.68" y="1193" text-anchor="middle" fill="#111111">29</text>
-<text class="x-title" x="174" y="1706" text-anchor="middle" fill="#111111">District and period</text>
+<rect class="bar" data-series="new" data-category="A-before" data-value="32" x="72.64" y="266" width="17.36" height="96" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="81.32" y="261" text-anchor="middle" fill="#111111">32</text>
+<rect class="bar" data-series="new" data-category="A-after" data-value="68" x="128.64" y="158" width="17.36" height="204" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="137.32" y="153" text-anchor="middle" fill="#111111">68</text>
+<rect class="bar" data-series="new" data-category="B-before" data-value="35" x="184.64" y="257" width="17.36" height="105" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="193.32" y="252" text-anchor="middle" fill="#111111">35</text>
+<rect class="bar" data-series="new" data-category="B-after" data-value="71" x="240.64" y="149" width="17.36" height="213" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="249.32" y="144" text-anchor="middle" fill="#111111">71</text>
+<rect class="bar" data-series="old" data-category="A-before" data-value="68" x="90" y="158" width="17.36" height="204" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="98.68" y="153" text-anchor="middle" fill="#111111">68</text>
+<rect class="bar" data-series="old" data-category="A-after" data-value="32" x="146" y="266" width="17.36" height="96" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="154.68" y="261" text-anchor="middle" fill="#111111">32</text>
+<rect class="bar" data-series="old" data-category="B-before" data-value="65" x="202" y="167" width="17.36" height="195" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="210.68" y="162" text-anchor="middle" fill="#111111">65</text>
+<rect class="bar" data-series="old" data-category="B-after" data-value="29" x="258" y="275" width="17.36" height="87" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="266.68" y="270" text-anchor="middle" fill="#111111">29</text>
+<text class="x-title" x="174" y="406" text-anchor="middle" fill="#111111">District and period</text>
 <text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Share of petitions (%)</text>
 <rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
 <text class="legend" x="80" y="40" fill="#111111">New name</text>

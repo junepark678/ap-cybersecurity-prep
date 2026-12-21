@@ -1,45 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="366" height="582" viewBox="0 0 366 582" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="366" height="402" viewBox="0 0 366 402" role="img" font-family="sans-serif" font-size="12">
 <title>Turbidity in shallow lake after rain</title>
-<rect width="366" height="582" fill="#ffffff"/>
-<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="20" data-left="62" data-top="40" data-scale="24" data-count="5" data-catw="56">
+<rect width="366" height="402" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="20" data-left="62" data-top="40" data-scale="15" data-count="5" data-catw="56">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Turbidity in shallow lake after rain</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="520" x2="342" y2="520"/>
-<line x1="62" y1="400" x2="342" y2="400"/>
-<line x1="62" y1="280" x2="342" y2="280"/>
-<line x1="62" y1="160" x2="342" y2="160"/>
+<line x1="62" y1="340" x2="342" y2="340"/>
+<line x1="62" y1="265" x2="342" y2="265"/>
+<line x1="62" y1="190" x2="342" y2="190"/>
+<line x1="62" y1="115" x2="342" y2="115"/>
 <line x1="62" y1="40" x2="342" y2="40"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="520" x2="342" y2="520"/>
-<line x1="62" y1="40" x2="62" y2="520"/>
+<line x1="62" y1="340" x2="342" y2="340"/>
+<line x1="62" y1="40" x2="62" y2="340"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="524">0</text>
-<text x="54" y="404">5</text>
-<text x="54" y="284">10</text>
-<text x="54" y="164">15</text>
+<text x="54" y="344">0</text>
+<text x="54" y="269">5</text>
+<text x="54" y="194">10</text>
+<text x="54" y="119">15</text>
 <text x="54" y="44">20</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="538">Mon</text>
-<text x="146" y="538">Tue</text>
-<text x="202" y="538">Wed</text>
-<text x="258" y="538">Thu</text>
-<text x="314" y="538">Fri</text>
+<text x="90" y="358">Mon</text>
+<text x="146" y="358">Tue</text>
+<text x="202" y="358">Wed</text>
+<text x="258" y="358">Thu</text>
+<text x="314" y="358">Fri</text>
 </g>
-<polyline class="series" data-series="turbidity" fill="none" stroke="#111111" stroke-width="2.2" points="90,88 146,136 202,256 258,280 314,352"/>
-<circle class="mark" data-series="turbidity" data-category="Mon" data-value="18" cx="90" cy="88" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="90" y="79" text-anchor="middle" fill="#111111">18</text>
-<circle class="mark" data-series="turbidity" data-category="Tue" data-value="16" cx="146" cy="136" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="127" text-anchor="middle" fill="#111111">16</text>
-<circle class="mark" data-series="turbidity" data-category="Wed" data-value="11" cx="202" cy="256" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="247" text-anchor="middle" fill="#111111">11</text>
-<circle class="mark" data-series="turbidity" data-category="Thu" data-value="10" cx="258" cy="280" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="271" text-anchor="middle" fill="#111111">10</text>
-<circle class="mark" data-series="turbidity" data-category="Fri" data-value="7" cx="314" cy="352" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="314" y="343" text-anchor="middle" fill="#111111">7</text>
-<text class="x-title" x="202" y="564" text-anchor="middle" fill="#111111">Day</text>
+<polyline class="series" data-series="turbidity" fill="none" stroke="#111111" stroke-width="2.2" points="90,70 146,100 202,175 258,190 314,235"/>
+<circle class="mark" data-series="turbidity" data-category="Mon" data-value="18" cx="90" cy="70" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="61" text-anchor="middle" fill="#111111">18</text>
+<circle class="mark" data-series="turbidity" data-category="Tue" data-value="16" cx="146" cy="100" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="91" text-anchor="middle" fill="#111111">16</text>
+<circle class="mark" data-series="turbidity" data-category="Wed" data-value="11" cx="202" cy="175" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="166" text-anchor="middle" fill="#111111">11</text>
+<circle class="mark" data-series="turbidity" data-category="Thu" data-value="10" cx="258" cy="190" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="181" text-anchor="middle" fill="#111111">10</text>
+<circle class="mark" data-series="turbidity" data-category="Fri" data-value="7" cx="314" cy="235" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="226" text-anchor="middle" fill="#111111">7</text>
+<text class="x-title" x="202" y="384" text-anchor="middle" fill="#111111">Day</text>
 <text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Turbidity (NTU)</text>
 </g>
 </svg>

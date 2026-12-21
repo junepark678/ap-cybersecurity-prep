@@ -1,47 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="310" height="732" viewBox="0 0 310 732" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="417" viewBox="0 0 310 417" role="img" font-family="sans-serif" font-size="12">
 <title>Seedling trays sold by week</title>
-<rect width="310" height="732" fill="#ffffff"/>
-<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="35" data-left="62" data-top="40" data-scale="18" data-count="4" data-catw="56">
+<rect width="310" height="417" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="35" data-left="62" data-top="40" data-scale="9" data-count="4" data-catw="56">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Seedling trays sold by week</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="670" x2="286" y2="670"/>
-<line x1="62" y1="580" x2="286" y2="580"/>
-<line x1="62" y1="490" x2="286" y2="490"/>
-<line x1="62" y1="400" x2="286" y2="400"/>
+<line x1="62" y1="355" x2="286" y2="355"/>
 <line x1="62" y1="310" x2="286" y2="310"/>
+<line x1="62" y1="265" x2="286" y2="265"/>
 <line x1="62" y1="220" x2="286" y2="220"/>
+<line x1="62" y1="175" x2="286" y2="175"/>
 <line x1="62" y1="130" x2="286" y2="130"/>
+<line x1="62" y1="85" x2="286" y2="85"/>
 <line x1="62" y1="40" x2="286" y2="40"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="670" x2="286" y2="670"/>
-<line x1="62" y1="40" x2="62" y2="670"/>
+<line x1="62" y1="355" x2="286" y2="355"/>
+<line x1="62" y1="40" x2="62" y2="355"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="674">0</text>
-<text x="54" y="584">5</text>
-<text x="54" y="494">10</text>
-<text x="54" y="404">15</text>
-<text x="54" y="314">20</text>
-<text x="54" y="224">25</text>
-<text x="54" y="134">30</text>
+<text x="54" y="359">0</text>
+<text x="54" y="314">5</text>
+<text x="54" y="269">10</text>
+<text x="54" y="224">15</text>
+<text x="54" y="179">20</text>
+<text x="54" y="134">25</text>
+<text x="54" y="89">30</text>
 <text x="54" y="44">35</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="688">1</text>
-<text x="146" y="688">2</text>
-<text x="202" y="688">3</text>
-<text x="258" y="688">4</text>
+<text x="90" y="373">1</text>
+<text x="146" y="373">2</text>
+<text x="202" y="373">3</text>
+<text x="258" y="373">4</text>
 </g>
-<rect class="bar" data-series="trays" data-category="1" data-value="18" x="72.64" y="346" width="34.72" height="324" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="90" y="341" text-anchor="middle" fill="#111111">18</text>
-<rect class="bar" data-series="trays" data-category="2" data-value="25" x="128.64" y="220" width="34.72" height="450" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="146" y="215" text-anchor="middle" fill="#111111">25</text>
-<rect class="bar" data-series="trays" data-category="3" data-value="21" x="184.64" y="292" width="34.72" height="378" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="202" y="287" text-anchor="middle" fill="#111111">21</text>
-<rect class="bar" data-series="trays" data-category="4" data-value="32" x="240.64" y="94" width="34.72" height="576" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="258" y="89" text-anchor="middle" fill="#111111">32</text>
-<text class="x-title" x="174" y="714" text-anchor="middle" fill="#111111">Week</text>
+<rect class="bar" data-series="trays" data-category="1" data-value="18" x="72.64" y="193" width="34.72" height="162" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="90" y="188" text-anchor="middle" fill="#111111">18</text>
+<rect class="bar" data-series="trays" data-category="2" data-value="25" x="128.64" y="130" width="34.72" height="225" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="146" y="125" text-anchor="middle" fill="#111111">25</text>
+<rect class="bar" data-series="trays" data-category="3" data-value="21" x="184.64" y="166" width="34.72" height="189" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="202" y="161" text-anchor="middle" fill="#111111">21</text>
+<rect class="bar" data-series="trays" data-category="4" data-value="32" x="240.64" y="67" width="34.72" height="288" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="258" y="62" text-anchor="middle" fill="#111111">32</text>
+<text class="x-title" x="174" y="399" text-anchor="middle" fill="#111111">Week</text>
 <text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Trays sold</text>
 </g>
 </svg>

@@ -1,57 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="514" height="924" viewBox="0 0 514 924" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="514" height="424" viewBox="0 0 514 424" role="img" font-family="sans-serif" font-size="12">
 <title>Readable newspaper text by digitization method across trials</title>
-<rect width="514" height="924" fill="#ffffff"/>
-<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="50" data-left="62" data-top="62" data-scale="16" data-count="5" data-catw="56">
+<rect width="514" height="424" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="50" data-left="62" data-top="62" data-scale="6" data-count="5" data-catw="56">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Readable newspaper text by digitization method across trials</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="862" x2="342" y2="862"/>
-<line x1="62" y1="702" x2="342" y2="702"/>
-<line x1="62" y1="542" x2="342" y2="542"/>
-<line x1="62" y1="382" x2="342" y2="382"/>
-<line x1="62" y1="222" x2="342" y2="222"/>
+<line x1="62" y1="362" x2="342" y2="362"/>
+<line x1="62" y1="302" x2="342" y2="302"/>
+<line x1="62" y1="242" x2="342" y2="242"/>
+<line x1="62" y1="182" x2="342" y2="182"/>
+<line x1="62" y1="122" x2="342" y2="122"/>
 <line x1="62" y1="62" x2="342" y2="62"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="862" x2="342" y2="862"/>
-<line x1="62" y1="62" x2="62" y2="862"/>
+<line x1="62" y1="362" x2="342" y2="362"/>
+<line x1="62" y1="62" x2="62" y2="362"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="866">0</text>
-<text x="54" y="706">10</text>
-<text x="54" y="546">20</text>
-<text x="54" y="386">30</text>
-<text x="54" y="226">40</text>
+<text x="54" y="366">0</text>
+<text x="54" y="306">10</text>
+<text x="54" y="246">20</text>
+<text x="54" y="186">30</text>
+<text x="54" y="126">40</text>
 <text x="54" y="66">50</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="880">0</text>
-<text x="146" y="880">1</text>
-<text x="202" y="880">2</text>
-<text x="258" y="880">3</text>
-<text x="314" y="880">4</text>
+<text x="90" y="380">0</text>
+<text x="146" y="380">1</text>
+<text x="202" y="380">2</text>
+<text x="258" y="380">3</text>
+<text x="314" y="380">4</text>
 </g>
-<polyline class="series" data-series="screened" fill="none" stroke="#111111" stroke-width="2.2" points="90,862 146,734 202,606 258,494 314,398"/>
-<circle class="mark" data-series="screened" data-category="0" data-value="0" cx="90" cy="862" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="90" y="853" text-anchor="middle" fill="#111111">0</text>
-<circle class="mark" data-series="screened" data-category="1" data-value="8" cx="146" cy="734" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="725" text-anchor="middle" fill="#111111">8</text>
-<circle class="mark" data-series="screened" data-category="2" data-value="16" cx="202" cy="606" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="597" text-anchor="middle" fill="#111111">16</text>
-<circle class="mark" data-series="screened" data-category="3" data-value="23" cx="258" cy="494" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="485" text-anchor="middle" fill="#111111">23</text>
-<circle class="mark" data-series="screened" data-category="4" data-value="29" cx="314" cy="398" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="314" y="389" text-anchor="middle" fill="#111111">29</text>
-<polyline class="series" data-series="open" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,862 146,670 202,462 258,254 314,62"/>
-<circle class="mark" data-series="open" data-category="0" data-value="0" cx="90" cy="862" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
-<circle class="mark" data-series="open" data-category="1" data-value="12" cx="146" cy="670" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="661" text-anchor="middle" fill="#111111">12</text>
-<circle class="mark" data-series="open" data-category="2" data-value="25" cx="202" cy="462" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="453" text-anchor="middle" fill="#111111">25</text>
-<circle class="mark" data-series="open" data-category="3" data-value="38" cx="258" cy="254" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="245" text-anchor="middle" fill="#111111">38</text>
+<polyline class="series" data-series="screened" fill="none" stroke="#111111" stroke-width="2.2" points="90,362 146,314 202,266 258,224 314,188"/>
+<circle class="mark" data-series="screened" data-category="0" data-value="0" cx="90" cy="362" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="353" text-anchor="middle" fill="#111111">0</text>
+<circle class="mark" data-series="screened" data-category="1" data-value="8" cx="146" cy="314" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="305" text-anchor="middle" fill="#111111">8</text>
+<circle class="mark" data-series="screened" data-category="2" data-value="16" cx="202" cy="266" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="257" text-anchor="middle" fill="#111111">16</text>
+<circle class="mark" data-series="screened" data-category="3" data-value="23" cx="258" cy="224" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="215" text-anchor="middle" fill="#111111">23</text>
+<circle class="mark" data-series="screened" data-category="4" data-value="29" cx="314" cy="188" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="179" text-anchor="middle" fill="#111111">29</text>
+<polyline class="series" data-series="open" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,362 146,290 202,212 258,134 314,62"/>
+<circle class="mark" data-series="open" data-category="0" data-value="0" cx="90" cy="362" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" data-series="open" data-category="1" data-value="12" cx="146" cy="290" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="281" text-anchor="middle" fill="#111111">12</text>
+<circle class="mark" data-series="open" data-category="2" data-value="25" cx="202" cy="212" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="203" text-anchor="middle" fill="#111111">25</text>
+<circle class="mark" data-series="open" data-category="3" data-value="38" cx="258" cy="134" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="125" text-anchor="middle" fill="#111111">38</text>
 <circle class="mark" data-series="open" data-category="4" data-value="50" cx="314" cy="62" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="314" y="53" text-anchor="middle" fill="#111111">50</text>
-<text class="x-title" x="202" y="906" text-anchor="middle" fill="#111111">Trial</text>
+<text class="x-title" x="202" y="406" text-anchor="middle" fill="#111111">Trial</text>
 <text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Readable lines per page</text>
 <line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>
 <circle class="swatch-marker" cx="70" cy="36" r="3.5" fill="#111111" stroke="#111111" stroke-width="1.25"/>
