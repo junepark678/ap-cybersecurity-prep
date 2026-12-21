@@ -24,64 +24,59 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes
-  concept: market-access-schedule-change
-  evidence_kind: individual-testimony-and-total
-  direction: illustrates-redistribution
+  concept: marker-repair-and-record-limit
+  evidence_kind: repair-outcomes-and-archive-gap
+  direction: summarizes-actions-with-documentary-limit
 passage:
   kind: notes
-  lead: 'A regional history society wants to illustrate how a new ferry schedule changed access
-    to a weekly market, using a brief account of one resident''s experience:'
+  lead: 'A county museum is preparing a concise caption about a repaired stone marker beside an
+    old mountain pass:'
   notes:
-  - The ferry formerly made two crossings on market day, both before noon.
-  - A revised schedule added an afternoon crossing but removed one morning crossing.
-  - A resident who worked mornings said the new afternoon trip let her visit the market after her
-    shift.
-  - The society's records show that total weekly ferry crossings stayed the same.
+  - A survey found that the marker had tilted toward a drainage channel.
+  - Workers reset the marker on a gravel bed and cleared the channel.
+  - The marker now stands upright, and water flows through the cleared channel after storms.
+  - The museum has a dated photograph from before the repair but no records identifying the original
+    builders.
 stem:
 - type: paragraph
-  text: Which choice best uses the notes to illustrate the schedule's effect without overstating
-    it?
+  text: Which choice best uses the notes to meet the museum’s goal?
 options:
-  A: Morning-shift workers could visit the weekly market after work, and total weekly ferry service
-    increased.
-  B: The resident used the added afternoon crossing after her shift and stopped taking the removed
-    morning trip.
-  C: For one morning-shift worker, the added afternoon trip made a post-work market visit possible;
-    weekly crossings stayed level.
-  D: The schedule kept the same weekly crossing total, which made the market busier during the afternoon.
+  A: The original builders set the marker beside the channel to keep it upright during storms.
+  B: The gravel bed redirected stormwater, while the channel was closed to protect the marker.
+  C: Workers straightened the marker and cleared its channel, but the records do not identify its
+    builders.
+  D: The dated photograph proves that the marker tilted before the county built the drainage channel.
 key: C
 support:
   notes:
+  - 1
   - 2
   - 3
   - 4
   quotes:
-  - A resident who worked mornings said the new afternoon trip let her visit the market after her
-    shift.
-  - The society's records show that total weekly ferry crossings stayed the same.
+  - Workers reset the marker on a gravel bed and cleared the channel.
+  - The marker now stands upright, and water flows through the cleared channel after storms.
+  - no records identifying the original builders.
 rationale:
 - type: paragraph
-  text: Choice C is correct. This gives the individual example supported by the resident’s account
-    and includes the unchanged weekly total without generalizing.
+  text: Choice C is correct. This combines the two documented repair outcomes and accurately states
+    the limit of the museum’s records.
 - type: paragraph
-  text: Choice A is incorrect. The notes describe one resident, not workers generally, and say the
-    number of weekly crossings stayed the same.
+  text: Choice A is incorrect. The notes do not identify the builders or explain why the marker
+    was placed there.
 - type: paragraph
-  text: Choice B is incorrect. The notes say the trip let her visit after work; they do not report
-    which crossings she actually took.
+  text: Choice B is incorrect. Workers cleared the channel, and the notes say water now flows through
+    it after storms.
 - type: paragraph
-  text: Choice D is incorrect. The total stayed the same, but the notes provide no information about
-    how busy the market became.
+  text: Choice D is incorrect. The photograph predates the repair, but the notes do not date construction
+    of the channel.
 distractors:
 - option: A
-  error: generalizes-one-case
-  note: The notes describe one resident, not workers generally, and say the number of weekly crossings
-    stayed the same.
+  error: invented-builder-intent
+  note: The notes do not identify the builders or explain why the marker was placed there.
 - option: B
-  error: wrong-direction
-  note: The notes say the trip let her visit after work; they do not report which crossings she
-    actually took.
+  error: reverses-repair-actions
+  note: Workers cleared the channel, and the notes say water now flows through it after storms.
 - option: D
-  error: contradicts-total
-  note: The total stayed the same, but the notes provide no information about how busy the market
-    became.
+  error: unsupported-chronology
+  note: The photograph predates the repair, but the notes do not date construction of the channel.

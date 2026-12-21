@@ -23,57 +23,59 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-from-controlled-comparison
-  concept: wavelength-trait-response
-  evidence_kind: contrasting-observed-traits
-  direction: infers-differential-response
+  task_shape: transition
+  concept: field-survey-causal-limit
+  evidence_kind: contrasting-observations-with-confound
+  direction: states-qualified-result
 passage:
   kind: text
   paragraphs:
-  - In a greenhouse trial, researchers changed the wavelength of supplemental light while keeping
-    its daily duration and intensity constant. Basil seedlings under amber light produced broad
-    leaves but little stem extension. Under blue light, stems lengthened, though the leaves stayed
-    smaller. The team had expected a single wavelength to improve both traits. ______
+  - A field team mapped a patch of wildflowers on a dry hillside in early spring and returned after
+    several weeks of rain. The second map showed more flowering stems, but the team had also marked
+    plants that were still buds during the first visit. A nearby shaded plot, surveyed on the same
+    dates, showed little change in flowering. Because the hillside and shaded plot differed in exposure
+    as well as soil moisture, the researchers cannot attribute the contrast to rain alone. Their
+    report will compare the two surveys while separating observed change from its possible causes.
+    ______ the later hillside count was higher, but the observations do not isolate which condition
+    produced the increase.
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: Amber light improved both leaf width and stem extension, while blue light improved neither
-    trait.
-  B: Because duration and intensity were constant, the trial shows those factors had no effect on
-    either trait.
-  C: The differing leaf and stem responses indicate that wavelength did not affect the two traits
-    in the same way.
-  D: Blue light increased stem extension, proving that it would also produce broader leaves with
-    longer exposure.
+  A: Nevertheless,
+  B: For example,
+  C: Accordingly,
+  D: Similarly,
 key: C
 support:
+  convention: transition-logic
   quotes:
-  - Basil seedlings under amber light produced broad leaves but little stem extension.
-  - Under blue light, stems lengthened, though the leaves stayed smaller.
+  - The second map showed more flowering stems
+  - A nearby shaded plot, surveyed on the same dates, showed little change in flowering.
+  - the researchers cannot attribute the contrast to rain alone.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The observed combination of broader leaves under amber and longer stems
-    under blue supports different responses by trait.
+  text: Choice C is correct. The sentence reports the limited conclusion the team can draw from
+    its comparison and then states the causal limit.
 - type: paragraph
-  text: Choice A is incorrect. Amber seedlings had little stem extension, and blue seedlings had
-    longer stems, so neither part of this comparison fits.
+  text: Choice A is incorrect. No unexpected result opposes the preceding sentence; the clause follows
+    from the stated limits.
 - type: paragraph
-  text: Choice B is incorrect. Holding duration and intensity constant isolates the wavelength comparison;
-    it does not test whether those factors affect growth.
+  text: Choice B is incorrect. The clause states the comparison’s conclusion rather than providing
+    an instance of a general claim.
 - type: paragraph
-  text: Choice D is incorrect. The trial reports smaller leaves under blue, and it gives no evidence
-    about what longer exposure would do.
+  text: Choice D is incorrect. The later hillside count differs from the shaded plot’s little change;
+    the clauses are not parallel.
 distractors:
 - option: A
-  error: overgeneralizes-amber
-  note: Amber seedlings had little stem extension, and blue seedlings had longer stems, so neither
-    part of this comparison fits.
+  error: concession-mismatch
+  note: No unexpected result opposes the preceding sentence; the clause follows from the stated
+    limits.
 - option: B
-  error: changes-variable
-  note: Holding duration and intensity constant isolates the wavelength comparison; it does not
-    test whether those factors affect growth.
+  error: example-mismatch
+  note: The clause states the comparison’s conclusion rather than providing an instance of a general
+    claim.
 - option: D
-  error: claims-stoppage
-  note: The trial reports smaller leaves under blue, and it gives no evidence about what longer
-    exposure would do.
+  error: parallel-mismatch
+  note: The later hillside count differs from the shaded plot’s little change; the clauses are not
+    parallel.

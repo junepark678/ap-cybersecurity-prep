@@ -24,31 +24,26 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes
-  concept: reduce-waste-preserve-useful-trials
-  evidence_kind: multiple-notes
-  direction: introduces-balanced-benefit
+  concept: wetland-survey-pattern-and-limits
+  evidence_kind: spatial-counts-and-unmeasured-cause
+  direction: reports-pattern-without-causal-overclaim
 passage:
   kind: notes
-  lead: 'A local museum wants to introduce a short exhibit panel about how a printmaking workshop
-    reduced wasted paper while preserving useful trial impressions:'
+  lead: 'A city nature center wants a short sign explaining how its volunteer survey documented
+    a change in a wetland plant population:'
   notes:
-  - The workshop tested a reusable registration sheet to align each print.
-  - Artists had previously discarded many misaligned trial impressions.
-  - The registration sheet reduced alignment errors, but some trial impressions still helped artists
-    adjust ink density.
-  - The museum plans to collect selected trial impressions in a labeled study folder.
+  - Volunteers counted flowering plants at the same marked plots each May for six years.
+  - The count declined in four plots near a new footpath and stayed about level in two distant plots.
+  - The survey recorded plant counts but did not measure soil compaction or water levels.
+  - The center plans to add the plots to a public map and repeat the counts next spring.
 stem:
 - type: paragraph
-  text: Which choice best uses the notes to meet the museum's goal?
+  text: Which choice best uses the notes to meet the nature center’s goal?
 options:
-  A: The sheet cut alignment errors and waste; selected trials useful for adjusting ink density
-    are planned for the museum folder.
-  B: The sheet eliminated misalignment, and artists stopped using trial impressions to adjust the
-    density of each new print.
-  C: Before the sheet was tested, artists discarded every misaligned trial, including those useful
-    for checking ink density.
-  D: The study folder aligned each print, while the reusable registration sheet will store selected
-    impressions for later study.
+  A: Counts fell near the path but stayed level farther away; the survey did not establish a cause.
+  B: The new path compacted the soil, causing plant counts to fall at every marked plot.
+  C: The public map will show that water levels fell as flowering plants declined near the path.
+  D: Because distant plots stayed level, volunteers will stop counting them next spring.
 key: A
 support:
   notes:
@@ -57,32 +52,28 @@ support:
   - 3
   - 4
   quotes:
-  - The registration sheet reduced alignment errors, but some trial impressions still helped artists
-    adjust ink density.
-  - The museum plans to collect selected trial impressions in a labeled study folder.
+  - The count declined in four plots near a new footpath and stayed about level in two distant plots.
+  - The survey recorded plant counts but did not measure soil compaction or water levels.
 rationale:
 - type: paragraph
-  text: Choice A is correct. This links fewer alignment errors to less waste, preserves the useful
-    role of some trials, and states that their collection is planned.
+  text: Choice A is correct. This reports the spatial pattern and preserves the stated limit on
+    what the survey measured.
 - type: paragraph
-  text: Choice B is incorrect. The notes say errors were reduced, not eliminated, and some impressions
-    still helped with ink density.
+  text: Choice B is incorrect. The survey did not measure compaction, and counts stayed about level
+    at two distant plots.
 - type: paragraph
-  text: Choice C is incorrect. Some trial impressions remained useful for adjusting ink density,
-    so the notes do not say all were discarded.
+  text: Choice C is incorrect. The notes say water levels were not measured; they do not report
+    a decline in them.
 - type: paragraph
-  text: Choice D is incorrect. The registration sheet aligns prints; the folder is where the museum
-    plans to collect selected impressions.
+  text: Choice D is incorrect. The center plans to repeat counts next spring and gives no plan to
+    drop the distant plots.
 distractors:
 - option: B
-  error: overstates-elimination
-  note: The notes say errors were reduced, not eliminated, and some impressions still helped with
-    ink density.
+  error: claims-cause-and-scope
+  note: The survey did not measure compaction, and counts stayed about level at two distant plots.
 - option: C
-  error: reverses-use
-  note: Some trial impressions remained useful for adjusting ink density, so the notes do not say
-    all were discarded.
+  error: invented-measurement
+  note: The notes say water levels were not measured; they do not report a decline in them.
 - option: D
-  error: confuses-artifact-role
-  note: The registration sheet aligns prints; the folder is where the museum plans to collect selected
-    impressions.
+  error: unsupported-plan
+  note: The center plans to repeat counts next spring and gives no plan to drop the distant plots.

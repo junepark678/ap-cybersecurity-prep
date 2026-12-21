@@ -23,55 +23,57 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: integrate-evidence
-  concept: artifact-origin-authorship
-  evidence_kind: material-match-and-nonexclusive-vocabulary
-  direction: limits-authorship-inference
+  task_shape: transition
+  concept: historical-record-summary
+  evidence_kind: useful-evidence-with-dating-limit
+  direction: summarizes-balanced-value
 passage:
   kind: text
   paragraphs:
-  - A city archive's catalog lists a set of letters as correspondence from a shipbuilder to a harbor
-    inspector. The catalog relied on a donor's label, written decades after the letters were found.
-    Recently, archivists compared the paper's watermark and ink with dated records from the same
-    office. Both features match materials used there, but neither identifies the writer. The letters
-    also contain technical terms common among several harbor workers. ______
+  - A municipal archive holds handwritten route cards from a bus network that operated before street
+    names were standardized. A researcher matched several card numbers to stops on later city maps,
+    but some neighborhoods had been rebuilt, and the cards lack dates. The cards therefore cannot
+    show exactly when each route changed. Still, they preserve a sequence of numbered stops and
+    handwritten transfer marks that appears on multiple cards. The archive plans to publish a scan
+    set with a guide explaining how readers can compare those marks without treating the cards as
+    a complete chronology. ______ the cards may help trace connections among stops, even though
+    they cannot fix the routes to particular years.
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: The watermark and ink establish that the shipbuilder wrote the letters to the harbor inspector.
-  B: The common technical terms show that the letters were written after the donor found them.
-  C: The materials are consistent with an office source, but the shared vocabulary leaves the writer
-    unresolved.
-  D: The donor’s label is more reliable than the dated office records because it identifies both
-    correspondents.
+  A: For this reason,
+  B: At the same time,
+  C: In other words,
+  D: By comparison,
 key: C
 support:
+  convention: transition-logic
   quotes:
-  - Both features match materials used there, but neither identifies the writer.
-  - The letters also contain technical terms common among several harbor workers.
+  - they preserve a sequence of numbered stops and handwritten transfer marks
+  - without treating the cards as a complete chronology.
 rationale:
 - type: paragraph
-  text: Choice C is correct. This combines the limited evidence about materials with the passage’s
-    reason authorship remains uncertain.
+  text: Choice C is correct. The final clause restates the cards’ useful but limited evidentiary
+    value described in the preceding sentences.
 - type: paragraph
-  text: Choice A is incorrect. The office materials match, but neither feature identifies a writer;
-    this choice treats them as proof of authorship.
+  text: Choice A is incorrect. The sentence summarizes the archive’s intended interpretive limit
+    rather than giving a consequence of a new action.
 - type: paragraph
-  text: Choice B is incorrect. The terms were common among several workers and do not establish
-    when the letters were written.
+  text: Choice B is incorrect. The sentence recaps the records’ value and limitation instead of
+    adding a parallel event.
 - type: paragraph
-  text: Choice D is incorrect. The label names correspondents, but it was written decades later
-    and is not corroborated as to authorship.
+  text: Choice D is incorrect. No second set of records is introduced for comparison; the clause
+    paraphrases the preceding account.
 distractors:
 - option: A
-  error: overstates-authorship
-  note: The office materials match, but neither feature identifies a writer; this choice treats
-    them as proof of authorship.
+  error: cause-mismatch
+  note: The sentence summarizes the archive’s intended interpretive limit rather than giving a consequence
+    of a new action.
 - option: B
-  error: unsupported-dating
-  note: The terms were common among several workers and do not establish when the letters were written.
+  error: simultaneity-mismatch
+  note: The sentence recaps the records’ value and limitation instead of adding a parallel event.
 - option: D
-  error: reverses-evidence
-  note: The label names correspondents, but it was written decades later and is not corroborated
-    as to authorship.
+  error: comparison-mismatch
+  note: No second set of records is introduced for comparison; the clause paraphrases the preceding
+    account.

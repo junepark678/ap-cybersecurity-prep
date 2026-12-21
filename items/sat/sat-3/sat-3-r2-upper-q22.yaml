@@ -23,55 +23,57 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-procedure
-  concept: sequenced-cleaning-methods
-  evidence_kind: complementary-methods-and-material-risk
-  direction: combines-methods-with-limited-exposure
+  task_shape: transition
+  concept: qualified-archival-inference
+  evidence_kind: partial-record-match
+  direction: draws-qualified-conclusion
 passage:
   kind: text
   paragraphs:
-  - A conservator compared two methods for removing soot from a painted wooden panel. A dry sponge
-    lifted loose particles without disturbing pigment, but it left oily residue untouched. A mild
-    solvent removed that residue, yet tests showed that prolonged contact softened the paint binder.
-    Because the panel's darkened areas contained both soot and oil, neither method alone could clean
-    them safely. ______
+  - A coastal museum's conservators are preparing a display about a brass tide gauge recovered from
+    a decommissioned pier. Its scale is worn, so staff cannot read every mark. They compared the
+    gauge's corrosion with dated maintenance logs and found that it likely remained outdoors for
+    decades. A maker's stamp matches a workshop that supplied several ports, while a ledger lists
+    a purchase by the pier authority but does not name the device. The museum wants the label to
+    distinguish what the records establish from what remains uncertain. ______ the object can be
+    linked to the pier's maintenance history, though the surviving evidence does not identify who
+    installed it.
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: Because the panel was wooden, the conservator could test both methods on a stable surface.
-  B: The conservator therefore used the sponge first and applied solvent briefly only where oily
-    residue remained.
-  C: The sponge removed oily residue, whereas the solvent lifted loose soot without disturbing pigment.
-  D: The conservator avoided the sponge because it softened the paint binder during prolonged contact.
+  A: For instance,
+  B: Thus,
+  C: By contrast,
+  D: Meanwhile,
 key: B
 support:
+  convention: transition-logic
   quotes:
-  - A dry sponge lifted loose particles without disturbing pigment, but it left oily residue untouched.
-  - A mild solvent removed that residue, yet tests showed that prolonged contact softened the paint
-    binder.
+  - while a ledger lists a purchase by the pier authority but does not name the device.
+  - the surviving evidence does not identify who installed it.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The sponge can lift loose soot, and limited solvent contact can address
-    oil while reducing the stated binder risk.
+  text: Choice B is correct. The comparison supports a link to the pier records, and the sentence
+    immediately qualifies what that link cannot establish.
 - type: paragraph
-  text: Choice A is incorrect. Wood is mentioned, but the passage gives no reason that the panel
-    material made the cleaning methods safe.
+  text: Choice A is incorrect. The following clause draws a limited conclusion; it does not give
+    an example of a broader claim.
 - type: paragraph
-  text: 'Choice C is incorrect. This reverses the materials each method removed: the sponge left
-    oil, and the solvent removed it.'
+  text: Choice C is incorrect. The second clause develops a qualified inference from the records
+    rather than contrasting two positions.
 - type: paragraph
-  text: Choice D is incorrect. The passage attributes binder softening to prolonged solvent contact,
-    not to the sponge.
+  text: Choice D is incorrect. The sentence describes an inference from evidence, not an event occurring
+    at the same time.
 distractors:
 - option: A
-  error: panel-material
-  note: Wood is mentioned, but the passage gives no reason that the panel material made the cleaning
-    methods safe.
+  error: example-mismatch
+  note: The following clause draws a limited conclusion; it does not give an example of a broader
+    claim.
 - option: C
-  error: reversed-efficacy
-  note: 'This reverses the materials each method removed: the sponge left oil, and the solvent removed
-    it.'
+  error: contrast-mismatch
+  note: The second clause develops a qualified inference from the records rather than contrasting
+    two positions.
 - option: D
-  error: reversed-risk
-  note: The passage attributes binder softening to prolonged solvent contact, not to the sponge.
+  error: time-mismatch
+  note: The sentence describes an inference from evidence, not an event occurring at the same time.
