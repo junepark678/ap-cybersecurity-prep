@@ -1,0 +1,67 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q12
+slot:
+  number: 12
+  module: mcq-a
+  unit: 7
+  strand: u7-exponential-model
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: de
+    concept: exponential-solution-from-rate-law
+stem:
+- type: paragraph
+  text: A quantity y satisfies the differential equation \(\frac{dy}{dx}=3y\) and the initial condition \(y(0)=2\). What is
+    y as a function of x?
+options:
+  A: \(2+3x\)
+  B: \(2e^{3x}\)
+  C: \(2e^{-3x}\)
+  D: \(3e^{2x}\)
+key: B
+solution:
+- type: paragraph
+  text: 'Separate variables: \(\frac{1}{y}\,dy=3\,dx\). Integrating gives \(\ln|y|=3x+C\), so y=Ce^{3x}. Using y(0)=2 gives
+    C=2, hence y=2e^{3x}.'
+methods:
+- name: separation-of-variables
+  summary: Separate dy/y and 3 dx, integrate, and use the initial condition.
+- name: exponential-growth-model
+  summary: Recognize y′=ky has solution y=y(0)e^{kx}, then substitute the given rate and initial value.
+distractors:
+- option: A
+  error: replace-exponential-model-with-linear
+  note: Treats the constant proportional rate as a constant additive rate and integrates as though dy/dx=3.
+- option: C
+  error: reverse-rate-sign
+  note: Uses a negative exponent, as if the differential equation were dy/dx=−3y.
+- option: D
+  error: swap-growth-rate-and-initial-value
+  note: Places the initial value 2 in the exponent coefficient and the rate 3 as the leading factor.
+skeleton: Solve a proportional-rate differential equation and apply an initial value.
+params:
+  rate: 3
+  initial: 2
+  initial_x: 0
+bindings:
+- in: stem
+  at: '0'
+  text: 'A quantity y satisfies the differential equation \(\frac{dy}{dx}=<<rate>>y\) and the initial condition \(y(<<initial_x>>)=<<initial>>\). What is y as a function of x?'
+task: A quantity y satisfies the differential equation \(\frac{dy}{dx}=3y\) and the initial condition \(y(0)=2\). What is
+  y as a function of x?

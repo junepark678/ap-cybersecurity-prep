@@ -1,0 +1,29 @@
+schema_version: 1
+id: bc-4-mcq-b-q11
+kind: function-graph
+title: Reference curve and four labeled curves
+window: {x: [-1.5, 1.5], y: [-1.5, 2.5]}
+grid: {step: 0.5}
+scale: 82
+curves:
+  - id: f
+    expr: cos(x)
+    domain: [-1.5, 1.5]
+    style: dashed
+    label: {text: y = f(x), x: '-0.91', y: '0.72', anchor: end}
+  - id: a
+    expr: '1'
+    domain: [-1.5, 1.5]
+    label: {text: A, x: '1.35', y: '1.12'}
+  - id: b
+    expr: '1-x^2'
+    domain: [-1.5, 1.5]
+    label: {text: B, x: '1.15', y: '-0.73'}
+  - id: c
+    expr: '1+x^2/2'
+    domain: [-1.5, 1.5]
+    label: {text: C, x: '1.24', y: '1.96'}
+  - id: d
+    expr: '1-x^2/2'
+    domain: [-1.5, 1.5]
+    label: {text: D, x: '0.91', y: '0.28'}

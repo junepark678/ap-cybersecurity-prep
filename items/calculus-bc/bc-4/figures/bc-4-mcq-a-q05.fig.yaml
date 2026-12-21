@@ -1,0 +1,15 @@
+schema_version: 1
+id: bc-4-mcq-a-q05
+kind: function-graph
+title: Graph of f
+window:
+  x: [-0.5, 2.5]
+  y: [-1.5, 1.5]
+grid:
+  step: 0.5
+scale: 58
+curves:
+- id: f
+  expr: sin(2*pi*x)
+  domain: [0, 2]
+  label: {text: y = f(x), x: '1.72', y: '1.22'}
