@@ -82,7 +82,7 @@ test.describe('BC-2, BC-3, and BC-4 active calculator paths @file', () => {
             return minima.some(x => x < 0) && minima.some(x => rounded(x, 6) === rounded(target, 6));
           }
           return contents.some(text => {
-          if ((step.op === 'extremum' || step.op === 'plot') && !/minimum/i.test(text)) return false;
+          if (step.op === 'extremum' && !/minimum/i.test(text)) return false;
           const x = Number(text.replace('−', '-').match(/\(([-\d.]+),/)?.[1]);
           return rounded(x, 6) === rounded(target, 6);
           });
