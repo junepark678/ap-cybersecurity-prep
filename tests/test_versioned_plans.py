@@ -80,6 +80,56 @@ def test_fx_branch_hash_and_compilation_are_pinned(tmp_path: Path) -> None:
     assert hashlib.sha256(raw.encode()).hexdigest() == PLAN_HASH
 
 
+def test_compile_plan_cli_accepts_option_before_or_after_source(tmp_path: Path) -> None:
+    source = str(BRANCH)
+    outputs = [tmp_path / "before", tmp_path / "after"]
+    commands = [
+        [sys.executable, "-m", "apcy.cli", "compile-plan", "-o", str(outputs[0]), source],
+        [sys.executable, "-m", "apcy.cli", "compile-plan", source, "-o", str(outputs[1])],
+    ]
+    results = [
+        subprocess.run(command, capture_output=True, text=True, check=False) for command in commands
+    ]
+    assert all(result.returncode == 0 for result in results), [r.stderr for r in results]
+    assert all((output / "plan.js").is_file() for output in outputs)
+
+
+def test_compile_plan_cli_preserves_dot_slash_output_path(tmp_path: Path) -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "apcy.cli", "compile-plan", str(BRANCH), "-o", "./-output"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / "-output/plan.js").is_file()
+
+
+def test_compile_plan_cli_unknown_option_is_usage_error(tmp_path: Path) -> None:
+    output = tmp_path / "unused-output"
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "apcy.cli",
+            "compile-plan",
+            str(BRANCH),
+            "-o",
+            str(output),
+            "--mystery",
+            "value",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 2
+    assert "usage: apcy " in result.stderr
+    assert "unrecognized arguments: --mystery value" in result.stderr
+    assert "Traceback" not in result.stderr
+
+
 def test_fx_paper4_round_trips_block_shapes_and_scoring(tmp_path: Path) -> None:
     output = tmp_path / "package"
     assert validate_plan(json.loads((PAPER / "plan.json").read_text())) == []

@@ -23,7 +23,8 @@ from apcy.mathtex import MathProblem, scan_math_span
 from apcy.pdf.blocks import Document, Record, svg_graphic, text
 from apcy.pdf.heading_math import heading_linear
 from apcy.pdf.plan import formula
-from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_files
+from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_candidates, guide_files
+from apcy.yamlio import LoadError, read_guide_text
 
 _INLINE_WRAPPERS = {
     "em": "Emph", "strong": "Strong", "s": "Strikeout", "strikeout": "Strikeout",
@@ -158,7 +159,9 @@ MARKDOWN.core.ruler.after("inline", "restore_math_sources", _restore_math_source
 MARKDOWN.inline.ruler.before("escape", "print_math", _math_inline)
 
 
-def inventory(root: Path) -> dict[str, tuple[Path, ...]]:
+def inventory(
+    root: Path, *, errors: list[LoadError | OSError] | None = None
+) -> dict[str, tuple[Path, ...]]:
     """Map each output stem to its source pages in print order, including skipped seeds."""
     books = {name: (Path(name + ".md"),) for name in ("plan", "checklist", "glossary")}
     for unit, count in enumerate(TOPICS_PER_UNIT, 1):
@@ -167,7 +170,15 @@ def inventory(root: Path) -> dict[str, tuple[Path, ...]]:
             topic = f"topic-{unit}.{number}"
             folder = Path(f"drills/unit-{unit}") / topic
             books[topic] = tuple(folder / sheet for sheet in SHEETS)
-    for source in guide_files(root / "reference"):
+    try:
+        references = guide_candidates(root / "reference", missing_ok=True)
+    except (LoadError, OSError) as error:
+        if errors is None:
+            raise
+        errors.append(error)
+        references = []
+    # Preserve names of unreadable entries so their previous proofs are invalidated.
+    for source in references:
         # Only allow safe, distinct names into the output cleanup list. The inventory
         # comparison after cleanup rejects any source we cannot map to a booklet.
         if re.fullmatch(r"[a-z0-9-]+", source.stem) and source.stem not in books:
@@ -437,15 +448,15 @@ class StudyDocument(Document):
 
 def documents(root: Path, books: dict[str, tuple[Path, ...]]) -> dict[str, StudyDocument]:
     names = {source: name for name, paths in books.items() for source in paths}
-    files = {path.relative_to(root) for path in guide_files(root)}
-    if files != names.keys():
-        raise ValueError(f"missing or unpaired study pages: {sorted(files ^ names.keys())}")
     result = {}
     for name, paths in books.items():
         doc = StudyDocument(name, paths, names)
         for path in paths:
-            doc.append(path, (root / path).read_text(encoding="utf-8"))
+            doc.append(path, read_guide_text(root / path))
         result[name] = doc
+    files = {path.relative_to(root) for path in guide_files(root)}
+    if files != names.keys():
+        raise ValueError(f"missing or unpaired study pages: {sorted(files ^ names.keys())}")
     for name, doc in result.items():
         for target, anchor in doc.links:
             if anchor not in result[target].anchors:
