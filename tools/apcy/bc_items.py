@@ -264,6 +264,7 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += _minus_rules(item)
     found += param_problems(item, base)
     found += _figure_rules(item, slot, base)
+    found += _figure_disclosure(item)
     found += _table_rules(item)
     found += _calculator_rules(item, slot)
     found += _scenario_rules(item, slot)
@@ -899,6 +900,49 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
                 )
             )
     return found
+
+
+def _figure_expression(text: str) -> str:
+    """Put common TeX and plain-text figure notation into the same form."""
+    text = _plain(text).replace("−", "-")
+    text = re.sub(r"\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}", r"\1/\2", text)
+    text = re.sub(r"\\(?:cdot|left|right)\b", "", text)
+    return "".join(text.split())
+
+
+def _figure_disclosure(item: dict[str, Any]) -> list[Violation]:
+    """Check answer statements in figure text, leaving coordinates for the student to read."""
+    figure = item.get("figure")
+    if figure is None:
+        return []
+    answer = _plain(item["options"][item["key"]]).replace("−", "-")
+    texts = {field: figure[field] for field in ("alt", "long_description")}
+    if re.fullmatch(r"-?\d+(?:\.\d+)?", answer):
+        # Ignore coordinates and numbers used as terms. After whitespace, a single
+        # letter can be a variable, while prose such as "3 and touches" still counts.
+        pattern = (
+            rf"(?:\b(?:at|is|are|equals|of)\s+|[=≈]\s*){re.escape(answer)}"
+            r"(?!\w|\.\d|\s*(?:[+\-*/^·]|[^\W\d_]\b))"
+        )
+        matches = [
+            field
+            for field, text in texts.items()
+            if re.search(pattern, _plain(text).replace("−", "-"), re.IGNORECASE)
+        ]
+    else:
+        normalized = _figure_expression(answer)
+        if len(normalized) < 2 or re.fullmatch(r"\\[A-Za-z]+", normalized):
+            return []
+        matches = [field for field, text in texts.items() if normalized in _figure_expression(text)]
+    return [
+        Violation(
+            "item figure disclosure",
+            f"{item['id']} {field}",
+            f"the key `{answer}` is stated",
+            "a description that leaves the answer for the student to infer",
+        )
+        for field in matches
+    ]
 
 
 def table_alt(block: dict[str, Any]) -> str:
