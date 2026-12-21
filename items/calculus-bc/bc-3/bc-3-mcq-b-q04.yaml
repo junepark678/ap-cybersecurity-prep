@@ -1,0 +1,63 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q04
+slot:
+  number: 33
+  module: mcq-b
+  unit: 6
+  strand: u6-ftc-evaluate
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: easy
+  seconds: 110
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: formula, concept: definite-integral-nonelementary}
+stem:
+  - type: paragraph
+    text: 'Using a calculator, what is the value of \(\int_0^{2.1}\frac{\ln(1+x)}{1+x^2}\,dx\) to the nearest thousandth?'
+options:
+  A: '\(0.250\)'
+  B: '\(0.289\)'
+  C: '\(0.439\)'
+  D: '\(0.576\)'
+key: D
+solution:
+  - type: paragraph
+    text: 'Use the definite-integral function. Enter the natural logarithm of \(1+x\) as the numerator and enclose the entire denominator \(1+x^2\) in parentheses. Use \(0\) as the lower limit and \(2.1\) as the upper limit.'
+  - type: math-display
+    tex: '\int_0^{2.1}\frac{\ln(1+x)}{1+x^2}\,dx\approx 0.576333'
+  - type: paragraph
+    text: 'Rounded to the nearest thousandth, the integral is \(0.576\).'
+methods:
+  - name: numerical-definite-integral
+    summary: Enter the quotient with its natural logarithm and evaluate the definite integral on the stated interval.
+distractors:
+  - option: A
+    error: use-common-logarithm
+    note: 'Enter a base-ten logarithm in the numerator. This divides the integral by \(\ln(10)\), giving about \(0.250\).'
+  - option: B
+    error: stop-at-midpoint
+    note: 'Use the midpoint \(1.05\) as the upper limit. The integral over \([0,1.05]\) is about \(0.289\).'
+  - option: C
+    error: use-one-right-endpoint-rectangle
+    note: 'Use the endpoint height for the whole interval. The rectangle has area \(2.1\ln(3.1)/(1+2.1^2)\approx 0.439\).'
+calculator_path:
+  - op: integral
+    expr: ln(1+x)/(1+x^2)
+    from: '0'
+    to: '2.1'
+    reads: 'The definite integral is approximately 0.576333.'
+skeleton: Numerically integrate a natural logarithm divided by a quadratic.
+params: {lower: 0, upper: '2.1', log_shift: 1, denominator_shift: 1, power: 2}
+bindings:
+  - {in: stem, at: '0', text: 'Using a calculator, what is the value of \(\int_<<lower>>^{<<upper>>}\frac{\ln(<<log_shift>>+x)}{<<denominator_shift>>+x^<<power>>}\,dx\) to the nearest thousandth?'}
+  - {in: path, text: 'ln(<<log_shift>>+x)/(<<denominator_shift>>+x^<<power>>)'}
+task: 'Using a calculator, what is the value of \(\int_0^{2.1}\frac{\ln(1+x)}{1+x^2}\,dx\) to the nearest thousandth?'

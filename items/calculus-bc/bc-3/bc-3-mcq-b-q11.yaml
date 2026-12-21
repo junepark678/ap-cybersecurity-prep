@@ -1,0 +1,58 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q11
+slot:
+  number: 40
+  module: mcq-b
+  unit: 7
+  strand: u7-euler
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [evaluate]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: estimate, given: de, concept: euler-three-steps-with-calculator}
+stem:
+  - type: paragraph
+    text: >-
+      Use Euler's method with step size \(0.2\), starting from \(y(0)=1\), to approximate
+      \(y(0.6)\) for the differential equation \(\frac{dy}{dt}=y-2t\). What is the approximation?
+options:
+  A: '\(1.200\)'
+  B: '\(1.472\)'
+  C: '\(1.600\)'
+  D: '\(1.728\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      Euler's update is \(y_{n+1}=y_n+0.2(y_n-2t_n)\). Starting with \((t_0,y_0)=(0,1)\),
+      the successive values are \(y_1=1.2\), \(y_2=1.36\), and \(y_3=1.472\), at
+      \(t=0.2,0.4,0.6\), respectively.
+  - type: math-display
+    tex: 'y_3=1+0.2(1-2(0))+0.2(1.2-2(0.2))+0.2(1.36-2(0.4))=1.472'
+methods:
+  - {name: euler-table, summary: Make a table of Euler updates.}
+  - {name: recursive-euler-update, summary: Apply the Euler recurrence at each step.}
+distractors:
+  - {option: A, error: stop-after-one-step, note: Performs only the first Euler update and reports 1.200.}
+  - {option: C, error: freeze-the-slope, note: Repeats the initial slope for all updates.}
+  - {option: D, error: ignore-time-term, note: Omits the time term in each slope.}
+calculator_path:
+  - op: evaluate
+    expr: "1+0.2*(1-2*0)+0.2*(1.2-2*0.2)+0.2*(1.36-2*0.4)"
+    reads: Three Euler updates, giving 1.472.
+skeleton: Apply the Euler recurrence at three successive time values, using each updated estimate in the next slope.
+params: {initial_time: 0, initial_value: 1, step: '0.2', endpoint: '0.6', coefficient: 2}
+bindings:
+  - {in: stem, text: 'Use Euler''s method with step size \(<<step>>\), starting from \(y(<<initial_time>>)=<<initial_value>>\), to approximate \(y(<<endpoint>>)\) for the differential equation \(\frac{dy}{dt}=y-<<coefficient>>t\). What is the approximation?'}
+  - {in: path, text: '1+0.2*(1-2*0)+0.2*(1.2-2*0.2)+0.2*(1.36-2*0.4)'}
+task: What is the approximation?

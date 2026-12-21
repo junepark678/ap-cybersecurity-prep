@@ -1,0 +1,73 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q08
+slot:
+  number: 8
+  module: mcq-a
+  unit: 1
+  strand: u1-limit-algebraic
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: piecewise-formula
+    concept: two-sided-limit-of-piecewise-trig
+stem:
+- type: paragraph
+  text: >-
+    For \(x<2\), \(f(x)=\frac{\sin(9(x-2))}{3(x-2)}\). For \(x>2\),
+    \(f(x)=7-4\cos(x-2)\). Also, \(f(2)=1\). What is the value of \(\lim_{x\to 2} f(x)\)?
+options:
+  A: \(1\)
+  B: \(3\)
+  C: \(7\)
+  D: \(9\)
+key: B
+solution:
+- type: paragraph
+  text: >-
+    On the left, letting \(u=9(x-2)\) rewrites the quotient as \(3\frac{\sin u}{u}\),
+    which approaches \(3\). On the right, continuity of cosine gives \(7-4\cos(0)=3\).
+    Since the one-sided limits agree, the two-sided limit is \(3\).
+methods:
+- name: standard-sine-limit-and-continuity
+  summary: Rescale the left quotient to the standard sine limit and use continuity on the right.
+- name: lhopital-and-continuity
+  summary: Apply L'Hôpital's rule to the left quotient and substitute the approach point into the right formula.
+distractors:
+- option: A
+  error: report-point-value
+  note: Uses \(f(2)\) as the limit.
+- option: C
+  error: substitute-zero-for-cosine-of-zero
+  note: Uses zero instead of one for the cosine in the right-hand limit.
+- option: D
+  error: drop-left-denominator-coefficient
+  note: Uses \(x-2\) instead of \(3(x-2)\) in the left-hand limit.
+skeleton: Evaluate the two branch limits separately using a rescaled sine quotient and cosine continuity, then compare them.
+params:
+  at: 2
+  sine_scale: 9
+  divisor: 3
+  offset: 7
+  cosine_scale: 4
+  value: 1
+bindings:
+- {in: stem, at: '0', text: 'For \(x<<<at>>\), \(f(x)=\frac{\sin(<<sine_scale>>(x-<<at>>))}{<<divisor>>(x-<<at>>)}\).'}
+- {in: stem, at: '0', text: 'For \(x><<at>>\), \(f(x)=<<offset>>-<<cosine_scale>>\cos(x-<<at>>)\).'}
+- {in: stem, at: '0', text: 'Also, \(f(<<at>>)=<<value>>\).'}
+- {in: stem, at: '0', text: 'What is the value of \(\lim_{x\to <<at>>} f(x)\)?'}
+task: What is the value of \(\lim_{x\to 2} f(x)\)?

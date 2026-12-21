@@ -480,7 +480,8 @@ def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
     """The strings of a figure spec that carry its mathematics, by label: curve, field and polar
     expressions (`curves.<id>.expr`, `field.expr`, `polar.expr`), data vertices
     (`curves.<id>.data.<vertex>.<coordinate>`), the polar interval
-    (`polar.theta.0`, `polar.theta.1`), the axis of revolution (`axis.x`, `axis.y`), the bounds
+    (`polar.theta.0`, `polar.theta.1`), the parametric coordinate expressions and domain,
+    the axis of revolution (`axis.x`, `axis.y`), the bounds
     of a shaded region (`region.from`, `region.to`), option graph expressions (`graphs.<letter>`),
     diagram connections (`segments.<id>.from`, `segments.<id>.to`) and written labels. Drawing
     extents and label positions are layout inputs."""
@@ -501,6 +502,12 @@ def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
             out[f"polar.theta.{index}"] = str(value)
         if "label" in spec["polar"]:
             out["polar.label"] = str(spec["polar"]["label"]["text"])
+    if "parametric" in spec:
+        path = spec["parametric"]
+        for axis in ("x", "y"):
+            out[f"parametric.{axis}"] = path[axis]
+        for index, value in enumerate(path["domain"]):
+            out[f"parametric.domain.{index}"] = str(value)
     for name in ("x", "y"):
         if name in (spec.get("axis") or {}):
             out[f"axis.{name}"] = str(spec["axis"][name])
@@ -979,6 +986,13 @@ def table_alt(block: dict[str, Any]) -> str:
 
     head = [cell(c) for c in block["columns"]]
     rows = [[cell(c) for c in row] for row in block["rows"]]
+    number = re.compile(r"[+-]?(?:\d+(?:/\d+)?|(?:\d*\.\d+))")
+    if rows and all(number.fullmatch(row[0].replace("−", "-")) for row in rows):
+        named = [
+            ", ".join(f"{header} = {value}" for header, value in zip(head, row, strict=True))
+            for row in rows
+        ]
+        return "Table of values. " + "; ".join(named) + "."
     lines = [f"{line[0]} = {', '.join(line[1:])}" for line in [head, *rows]]
     return "Table of values. " + "; ".join(lines) + "."
 
