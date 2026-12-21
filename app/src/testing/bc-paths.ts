@@ -41,7 +41,7 @@ export function verticalWindow(id: string, step: Graph): [number, number] {
   if (id === 'bc-3-mcq-b-q09.1' || id === 'bc-3-mcq-b-q10.1' || step.reads.includes('vertical window')) {
     throw new Error(`Missing or invalid vertical window for ${id}`);
   }
-  if (id === 'bc-4-frq-a-q01.a.1') return [-0.2, 1.2];
+  if (id === 'bc-4-frq-a-q01.a.1') return [0, 4];
   if (id.startsWith('bc-4-mcq-b-q02.')) return [-0.15, 0.15];
   return [-10, 10];
 }
@@ -90,8 +90,8 @@ export const expected: Record<string, number> = {
   'bc-3-mcq-b-q09.1': 27.57276138258758, 'bc-3-mcq-b-q10.1': 0.8647532499,
   'bc-3-mcq-b-q10.2': -0.420708118193714, 'bc-3-mcq-b-q11.1': 1.4592,
   'bc-3-mcq-b-q12.1': 0.5, 'bc-3-mcq-b-q12.2': 1 / Math.LN2 - 1,
-  'bc-4-frq-a-q01.a.1': 1, 'bc-4-frq-a-q01.a.2': 1 / 3,
-  'bc-4-frq-a-q01.b.1': 8 * Math.PI / 33, 'bc-4-frq-a-q01.c.1': 8 / 231,
+  'bc-4-frq-a-q01.a.1': 1.2026640546945782, 'bc-4-frq-a-q01.a.2': 1.894841268474686,
+  'bc-4-frq-a-q01.b.1': 14.372013901612638, 'bc-4-frq-a-q01.c.1': 0.7998002057992584,
   'bc-4-frq-a-q02.b.1': 10.497143944165908, 'bc-4-frq-a-q02.c.1': 0.7107946877744653, 'bc-4-frq-a-q02.d.1': 0.9094367536391651 * 2.5,
   'bc-4-mcq-b-q02.1': 0.4784643545215925, 'bc-4-mcq-b-q02.2': 0.4784643545215925,
   'bc-4-mcq-b-q03.1': 5.3072345268521195, 'bc-4-mcq-b-q04.1': Math.sqrt(Math.PI / 2), 'bc-4-mcq-b-q04.2': 0.8991848528874594,
@@ -132,7 +132,7 @@ export function graphSearches(id: string, step: Graph): Search[] {
     ];
   }
   if (id === 'bc-4-frq-a-q01.a.1') {
-    return [{ range, kind: 'intersection', features: [{ x: 0, y: 0 }, { ...target, y: 1 }] }];
+    return [{ range, kind: 'intersection', features: [{ ...target, y: 2.702664054694578 }] }];
   }
   const kind = step.op === 'intersect' ? 'intersection' : step.op === 'root' ? 'root'
     : id === 'bc-3-mcq-b-q09.1' ? 'maximum' : 'minimum';
