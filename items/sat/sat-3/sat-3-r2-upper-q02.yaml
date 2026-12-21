@@ -23,48 +23,51 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-function
-  concept: backstage-ledger-anticipates-failure
-  evidence_kind: later-use-of-earlier-detail
-  direction: early-detail-prepares-for-later-event
+  task_shape: contextual-word-choice
+  concept: unspoken-characterization-through-gesture
+  evidence_kind: repeated-action-and-narrator-contrast
+  direction: infer-quality-from-indirect-character-evidence
 passage:
   kind: text
   paragraphs:
-  - 'In a novel about a theater company preparing for its first tour, the stage manager keeps a
-    pocket ledger of small adjustments: a tightened hinge, a marked cable, a lamp moved two inches.
-    The actors tease her for tracking details that seem unrelated to rehearsal. On opening night,
-    a loose hinge threatens to jam a scenery wagon during a quick change; the crew follows the ledger’s
-    mark and fixes it before the next scene. In retrospect, those early entries seem ______.'
+  - 'In a novel about a lighthouse keeper who has inherited a box of letters, the narrator first
+    presents the keeper as impatient with the island’s old customs. Yet whenever a storm interrupts
+    the supply boat, she quietly leaves a lantern burning in the window for families returning from
+    the mainland. She never explains the gesture, and she dismisses it as a habit when asked. This
+    recurring, unexplained act makes her characterization ______: readers must infer a care she
+    does not openly acknowledge.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: to decorate the account of an otherwise uneventful rehearsal
-  B: to contradict the manager’s claim that she tracks equipment
-  C: to foreshadow the backstage trouble that later arises
-  D: to distract the crew from the urgent backstage problem
+  A: explicit
+  B: erratic
+  C: subtle
+  D: detached
 key: C
 support:
   quotes:
-  - fixes it before the next scene
+  - She never explains the gesture
+  - leaves a lantern burning in the window for families returning
 rationale:
 - type: paragraph
-  text: Choice C is correct. The entries seem minor at first, but one later proves useful when the
-    crew resolves a specific backstage problem before it disrupts the performance.
+  text: Choice C is correct. The repeated gesture communicates concern indirectly, while the keeper’s
+    words conceal rather than announce that concern.
 - type: paragraph
-  text: Choice A is incorrect. The later hinge problem gives the ledger a practical role in the
-    plot.
+  text: Choice A is incorrect. The keeper never openly states the concern; readers infer it from
+    her repeated action.
 - type: paragraph
-  text: Choice B is incorrect. The crew uses the earlier recorded mark to locate the needed repair.
+  text: Choice B is incorrect. The gesture recurs in the same circumstance, so it is not unpredictable.
 - type: paragraph
-  text: Choice D is incorrect. The ledger helps the crew fix the hinge before the quick change.
+  text: Choice D is incorrect. Leaving a light for returning families indicates attention to their
+    welfare, not indifference.
 distractors:
 - option: A
-  error: surface-detail
-  note: The later hinge problem gives the ledger a practical role in the plot.
+  error: overstatement
+  note: The keeper never openly states the concern; readers infer it from her repeated action.
 - option: B
-  error: contradiction
-  note: The crew uses the earlier recorded mark to locate the needed repair.
+  error: wrong-pattern
+  note: The gesture recurs in the same circumstance, so it is not unpredictable.
 - option: D
-  error: reversal
-  note: The ledger helps the crew fix the hinge before the quick change.
+  error: reversed-meaning
+  note: Leaving a light for returning families indicates attention to their welfare, not indifference.

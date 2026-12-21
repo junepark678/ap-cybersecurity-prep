@@ -24,53 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: flood-impact-records-relevance
-  evidence_kind: records-as-indirect-measure
-  direction: judge-evidentiary-use
+  concept: limits-of-surviving-public-health-records
+  evidence_kind: uneven-source-coverage
+  direction: characterize-account-scope
 passage:
   kind: text
   paragraphs:
-  - A regional historian wants to compare the severity of spring floods in two towns before gauges
-    were installed. In one town, council minutes list which bridges closed; in the other, merchants’
-    letters describe how long carts waited at crossings. Neither record gives water height, and
-    the towns had different road networks. The historian therefore treats each account as one clue
-    among several, checking whether a pattern in the reported disruptions appears across other surviving
-    records. Any conclusion about relative severity remains ______.
+  - A historian examining a city’s public-health campaign finds that its annual reports count clinic
+    visits, while neighborhood newsletters describe residents’ reasons for seeking care. The reports
+    use the same categories each year, but the newsletters were produced by different groups and
+    survive unevenly. Read together, the sources show how officials measured participation and how
+    some residents understood the clinics; neither source alone captures the campaign’s full reach.
+    The resulting account is necessarily ______, reflecting the evidence that has survived rather
+    than every experience in the city.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: precise
-  B: provisional
-  C: defensible
-  D: chronological
+  A: comprehensive
+  B: uniform
+  C: partial
+  D: speculative
 key: C
 support:
   quotes:
-  - council minutes list which bridges closed
-  - merchants’ letters describe how long carts waited at crossings
-  - checking whether a pattern in the reported disruptions appears across other surviving records
+  - neither source alone captures the campaign’s full reach
+  - reflecting the evidence that has survived rather than every experience in the city
 rationale:
 - type: paragraph
-  text: Choice C is correct. Each account records disruptions plausibly linked to flooding, so using
-    them as clues is justified even though they do not permit a direct measurement.
+  text: Choice C is correct. The surviving official counts and unevenly preserved newsletters illuminate
+    aspects of the campaign but cannot represent every resident’s experience.
 - type: paragraph
-  text: Choice A is incorrect. The accounts record bridge closures and cart delays rather than measured
-    water heights.
+  text: Choice A is incorrect. The passage explicitly says the sources cannot capture the campaign’s
+    full reach or every experience.
 - type: paragraph
-  text: Choice B is incorrect. The text describes how the historian checks the accounts but does
-    not qualify the eventual conclusion as tentative.
+  text: Choice B is incorrect. Only the reports use consistent categories; newsletters vary in authorship
+    and survival.
 - type: paragraph
-  text: Choice D is incorrect. The historian is comparing flood severity, not arranging events by
-    date.
+  text: Choice D is incorrect. Both source types provide concrete evidence, even though that evidence
+    is incomplete.
 distractors:
 - option: A
-  error: measurement-overclaim
-  note: The accounts record bridge closures and cart delays rather than measured water heights.
+  error: scope-inflation
+  note: The passage explicitly says the sources cannot capture the campaign’s full reach or every
+    experience.
 - option: B
-  error: unsupported-qualification
-  note: The text describes how the historian checks the accounts but does not qualify the eventual
-    conclusion as tentative.
+  error: misapplied-consistency
+  note: Only the reports use consistent categories; newsletters vary in authorship and survival.
 - option: D
-  error: wrong-dimension
-  note: The historian is comparing flood severity, not arranging events by date.
+  error: evidence-dismissal
+  note: Both source types provide concrete evidence, even though that evidence is incomplete.
