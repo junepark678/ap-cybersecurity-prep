@@ -17,8 +17,8 @@ slot:
   subject_area: literature
 provenance:
   author:
-    model: gpt-6-luna
-    family: openai
+    model: claude-sonnet-5-5
+    family: claude
   original: true
   statement: 'The passage and its weaver are invented for this form and written from the author''s own
     ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna
@@ -39,10 +39,10 @@ stem:
 - type: paragraph
   text: Which concern about the new loom is best supported by the sample, given the order and the comparison cloth?
 options:
-  A: Its faster shuttle may produce too little cloth for the order, although it makes more cloth per day.
-  B: Its frame may require yearly adjustment, although the offered frame would avoid that work.
-  C: Its blurred border may obscure the specified pattern, though dye pooling can also soften an edge.
-  D: Its treadle may not match the weaver's foot, although the groove is evidence about his mother's loom.
+  A: Because the comparison sample has a soft edge too, the order's border may already be difficult to distinguish in the pattern.
+  B: Since the new loom's sample shows a blur, the comparison sample must have been woven under easier conditions.
+  C: The new loom's sample raises a concern that the specified border may be harder to distinguish, though the soft edge alone does not establish why.
+  D: Because both samples have softened edges, the new loom's sample shows that its border is as legible as the comparison cloth's.
 key: C
 support:
   quotes:
@@ -50,22 +50,27 @@ support:
   - The border marked the commissioned pattern, although a sample from his mother's loom also showed a faint edge where dye had pooled
 rationale:
 - type: paragraph
-  text: Choice C is correct. The order requires the pattern marked by the border, and the new loom's sample blurs that border. The comparison cloth cautions that a soft edge can result from dye pooling too, but the passage specifically links this sample's blurred border to the new loom. That makes pattern legibility a supported concern, while the faster shuttle and maintenance-free frame offer production advantages.
+  text: >-
+    Choice C is correct. The order requires the pattern marked by the border, and
+    the new loom's trial sample blurs that border. The comparison cloth shows a
+    faint softened edge from dye pooling, so the blur does not establish that the
+    new loom caused it. Still, the sample raises a concern about how readily the
+    specified border can be distinguished. The faster shuttle and maintenance-free
+    frame offer production advantages.
 - type: paragraph
   text: >-
-    Choice A raises a capacity concern, but the passage says the new shuttle can
-    make more cloth per day, so the sample offers no evidence of too little output.
-    Choice B raises a maintenance concern, but it reverses the detail that the
-    offered frame would not need yearly adjustment. Choice D treats the mother's
-    treadle groove as a risk from the new loom; the passage says the groove is on
-    her loom and does not connect it to fulfilling the order.
+    Choice A overreads the comparison sample: its faint edge is attributed to dye
+    pooling, and the passage does not say the ordered border itself is difficult
+    to distinguish. Choice B invents a difference in weaving conditions; none is
+    given. Choice D treats two softened edges as proof of equal legibility, though
+    the samples do not establish that the borders are equally clear.
 distractors:
 - option: A
-  error: unsupported-capacity-concern
-  note: The passage says the faster shuttle can make more cloth per day; the sample does not suggest insufficient output.
+  error: overreads-comparison-sample
+  note: The faint edge on the comparison cloth is attributed to dye pooling; the passage does not say the specified border is hard to distinguish there.
 - option: B
-  error: reverses-maintenance-detail
-  note: The order names the border-marked pattern, the sample blurs that border, and the comparison cloth complicates how confidently the blur can be attributed to the loom.
+  error: invents-condition-difference
+  note: The passage gives no difference in conditions between the two samples, so the new loom's blur does not show that the comparison cloth was woven more easily.
 - option: D
-  error: misattributes-detail
-  note: The groove belongs to the mother's loom; the passage provides no evidence that the new loom's treadle poses a risk.
+  error: overstates-comparison
+  note: Both samples have a softened edge, but the passage does not show that their borders are equally legible.

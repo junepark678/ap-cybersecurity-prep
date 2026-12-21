@@ -31,19 +31,20 @@ passage:
   kind: text
   paragraphs:
   - >-
-    Her childhood-street account seemed ______: she recorded twelve steps on one
-    porch and green shutters on a corner house. Reviewers praised the close
-    attention those details suggested. Later, she explains that she copied the
-    count from a childhood notebook but reconstructed the shutter color from a
-    vague image; she had not seen the street in thirty years.
+    Her childhood-street account seemed ______ in its attention to small details:
+    she recorded twelve steps on one porch and green shutters on a corner house.
+    Reviewers praised that attention, not the account's completeness, vividness,
+    or accuracy. Later, she explains that she copied the count from a childhood
+    notebook but reconstructed the shutter color from a vague image; she had not
+    seen the street in thirty years.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: exacting
-  B: melancholy
-  C: sparing
-  D: ornamental
+  B: comprehensive
+  C: reliable
+  D: vivid
 key: A
 support:
   quotes:
@@ -52,8 +53,8 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The count and color suggest close attention, which
-    explains why reviewers saw the account as exacting. But the narrator later
+    Choice A is correct. The count and color suggest close attention to small
+    details, which explains why reviewers saw the account as exacting. But the narrator later
     says the count came from a notebook and the color from a vague reconstruction.
     Precision in presentation does not ensure reliable recollection.
 - type: paragraph
