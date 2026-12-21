@@ -1,0 +1,46 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q05
+slot:
+  number: 34
+  module: mcq-b
+  unit: 4
+  strand: u4-linearization
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [evaluate]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: bound-error, given: formula, concept: linearization-error-size}
+stem:
+  - type: paragraph
+    text: 'Use the linearization of (f(x)=e^x) at (x=0) to approximate (e^{0.2}). What is the absolute error of this approximation, rounded to three decimal places?'
+options:
+  A: '\(0.021\)'
+  B: '\(0.001\)'
+  C: '\(0.200\)'
+  D: '\(1.221\)'
+key: A
+solution:
+  - type: paragraph
+    text: 'Since (f(0)=1) and (f′(0)=1), the linearization is (L(x)=1+x), so (L(0.2)=1.2). A calculator gives (e^{0.2}\approx1.221402758); the absolute error is about (0.021402758), which rounds to (0.021).'
+methods:
+  - {name: linearize-and-subtract, summary: 'Find the tangent-line approximation at zero and subtract it from the calculator value.'}
+  - {name: calculator-evaluate, summary: 'Evaluate the exponential and the linearization at the stated input.'}
+distractors:
+  - {option: B, error: premature-rounded-subtraction, note: 'Subtracts the rounded exponential value 1.201, confusing a misplaced decimal with the actual evaluation.'}
+  - {option: C, error: report-linearization-increment, note: 'Reports the change (L(0.2)-L(0)=0.2) rather than the approximation error.'}
+  - {option: D, error: report-function-value, note: 'Reports the exponential function value rather than the absolute difference.'}
+skeleton: Compare a tangent-line approximation with a calculator evaluation and report their absolute difference.
+params: {center: 0, input: 0.2, linear_value: 1.2, exact_value: 1.221402758, error: 0.021402758, rounded_error: 0.021}
+bindings:
+  - {in: stem, text: 'Use the linearization of (f(x)=e^x) at (x=0) to approximate (e^{0.2}). What is the absolute error of this approximation, rounded to three decimal places?'}
+task: 'What is the absolute error of this approximation, rounded to three decimal places?'
