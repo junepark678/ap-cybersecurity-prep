@@ -33,13 +33,13 @@ options:
   A: \(6\)
   B: \(14\)
   C: \(42\)
-  D: \(46\)
+  D: \(50\)
 key: C
 rationale:
 - type: paragraph
   text: 'Choice C is correct. The inequalities give \(x\le14-2y\) and \(x\ge y+2\), so \(3y+2\le14\) and \(y\le4\). Therefore \(x+9y\le14+7y\le42\). The point \((6,4)\) satisfies all three constraints and gives \(6+9(4)=42\), so the bound is attained and is greatest.'
 - type: paragraph
-  text: Choice A is incorrect because 6 is the value at the feasible point \((6,0)\), below the maximum. Choice B is incorrect because 14 is the value at \((14,0)\), which ignores the gain from increasing y. Choice D is incorrect because 46 comes from pairing x=14 with y=4 and using an invalid point outside the region.
+  text: Choice A is incorrect because 6 is the value at the feasible point \((6,0)\), below the maximum. Choice B is incorrect because 14 is the value at \((14,0)\), which ignores the gain from increasing y. Choice D is incorrect because pairing the largest possible x-coordinate, 14, with the largest possible y-coordinate, 4, gives the infeasible point \((14,4)\); evaluating the stated expression there gives \(14+9(4)=50\).
 distractors:
 - option: A
   error: lower-feasible-value
@@ -49,7 +49,7 @@ distractors:
   note: Evaluates x + 9y at the feasible corner (14, 0), 14 + 9(0) = 14, ignoring the larger contribution available from y.
 - option: D
   error: combines-largest-x-and-largest-y
-  note: Pairs x=14 with y=4 and incorrectly computes 14 + 8(4) = 46, even though that point violates x + 2y <= 14.
+  note: Pairs the largest possible x-coordinate, 14, with the largest possible y-coordinate, 4, to get the infeasible point (14, 4), then evaluates the stated expression as 14 + 9(4) = 50.
 skeleton: Combine the inequalities to bound y, use the first inequality to bound the objective, then check that the intersection point attains the bound.
 params:
   a: 2

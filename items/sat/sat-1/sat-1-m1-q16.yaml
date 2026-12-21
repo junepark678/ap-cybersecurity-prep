@@ -41,7 +41,7 @@ distractors:
     error: sign-slip-solving-inner
     note: Solves 3x - 5 = 4 as 3x = -1, so x = -1/3, and substitutes that into 6x + 1.
   - option: B
-    error: evaluates-f-not-g
+    error: omits-first-addend
     note: Finds g(4) correctly but reports only g(10), leaving out g(4).
   - option: D
     error: plugs-into-composite
