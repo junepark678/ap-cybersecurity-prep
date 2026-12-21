@@ -126,7 +126,7 @@ Find the length of \(y=\frac23x^{3/2}\) for \(0\le x\le3\). Its derivative is \(
 
 ### Why it works
 
-A small horizontal change \(dx\) and vertical change (dy=f'\(x\)dx) form a segment of length \(\sqrt{dx^2+dy^2}=\sqrt{1+(f')^2}\,dx\). Integration accumulates those lengths.
+A small horizontal change \(dx\) and vertical change \(dy=f'(x)\,dx\) form a segment of length \(\sqrt{dx^2+dy^2}=\sqrt{1+(f')^2}\,dx\). Integration accumulates those lengths.
 
 ### Error check
 
