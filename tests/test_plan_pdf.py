@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from apcy.pdf import prepare, typeset
 from apcy.pdf.checks import inspect
-from apcy.pdf.plan import PlanDocument, _key, _points, formula
+from apcy.pdf.plan import PlanDocument, _booklet, _key, _points, formula
 from apcy.pdf.report import Report
 from apcy.pdf.study import StudyDocument
 from study_math_matrix import cases as study_matrix_cases
@@ -39,6 +39,22 @@ def test_sat_booklet_prints_each_passage_above_its_question():
     paired = source[source.index("fx-sat-routing-r1-q06") : source.index("fx-sat-routing-r1-q07")]
     assert paired.index("Text 1") < paired.index("Text 2") < paired.index(r"\capline{QUESTION}")
     assert r"\capline{PASSAGE}" not in _source(booklets["booklet-m1"])
+
+
+def test_sat_booklet_humanizes_only_the_switchable_calculator_header():
+    module = {
+        "minutes": 35,
+        "tools": {"calculator": {"mode": "switchable"}},
+        "directions": [],
+        "includes": [],
+    }
+    doc = PlanDocument("SAT", "Math", "Module 1")
+    _booklet(doc, module, {}, [])
+    assert "Calculator: scientific or graphing" in _source(doc)
+    module["tools"]["calculator"]["mode"] = "scientific"
+    doc = PlanDocument("SAT", "Math", "Module 1")
+    _booklet(doc, module, {}, [])
+    assert "Calculator: scientific" in _source(doc)
 
 
 def test_print_math_checks_the_subset_and_escapes_literal_text():

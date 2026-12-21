@@ -212,7 +212,7 @@ def _part_headings(item: Record) -> list[str]:
 
 def _booklet(doc: PlanDocument, module: Record, questions: dict, items: list[Record]) -> None:
     calc = module["tools"]["calculator"]["mode"]
-    doc.paragraph(f"{module['minutes']} minutes · Calculator: {calc}")
+    doc.paragraph(f"{module['minutes']} minutes · Calculator: {CALCULATOR_WORDS.get(calc, calc)}")
     for direction in module["directions"]:
         doc.paragraph(direction)
     for item in items:

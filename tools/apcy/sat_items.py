@@ -54,17 +54,19 @@ DIRECTIONS = {
     "rw": [
         "Reading and Writing has two modules. Each module has 27 questions and 32 minutes of its "
         "own.",
-        "Most questions show a short text on the left and the question on the right. Read the "
-        "text, then choose the best answer. Each question stands on its own.",
+        "Read the passage and the question, then choose the best answer. Each question stands on "
+        "its own.",
         "You can move between the questions of this module, mark any for review and change your "
         "answers until its time ends. Once a module ends you cannot return to it.",
     ],
     "math": [
         "Math has two modules. Each module has 22 questions and 35 minutes of its own.",
-        "The calculator and the reference sheet are available from the toolbar in this section.",
+        "A reference sheet and a scientific or graphing calculator are permitted in Math.",
         "For a multiple-choice question, choose the one best answer. For a question with an answer "
-        "box, type your answer: a whole number, a decimal or a fraction such as 1/2. Any equal "
-        "value earns credit.",
+        "box, enter an integer, decimal or fraction (not a mixed number, comma or percent sign) "
+        "within five characters, or six if it begins with a minus sign. Count the minus sign, "
+        "decimal point and fraction slash. For a long decimal, enter as many digits as fit, "
+        "truncated or rounded. Equivalent values earn credit.",
         "You can move between the questions of this module, mark any for review and change your "
         "answers until its time ends. Once a module ends you cannot return to it.",
     ],
