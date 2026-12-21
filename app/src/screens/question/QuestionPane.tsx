@@ -3,7 +3,7 @@ import type { OptionId } from '../../engine';
 import { IconButton, Separator, TextButton } from '../../components';
 import { Blocks } from '../../render';
 import { t, text } from '../../text/catalogue';
-import { Choices } from './Choices';
+import { Choices, type ChoiceState } from './Choices';
 import { blocksOf, scopeId, stimulusKey, type Question, type StimulusView } from './model';
 import './QuestionPane.css';
 
@@ -26,6 +26,8 @@ export interface QuestionPaneProps {
   onEliminator?: (on: boolean) => void;
   /** A row's eliminate or Undo control (UI-ELM-02, UI-ELM-03). Without it the mode shows no outer controls. */
   onEliminate?: (option: OptionId, eliminated: boolean) => void;
+  /** The answer and strikes as the store holds them now, for the choices' gesture rule (ADR 0005 section 5). */
+  read: () => ChoiceState;
 }
 
 /**
@@ -36,7 +38,7 @@ export interface QuestionPaneProps {
  * use it alike. While elimination mode is on, each choice's control sits outside the pane's right edge (UI-ELM-02);
  * the container keeps room for it (`.QuestionColumn`, DEC-32).
  */
-export function QuestionPane({ question, annotations = {}, editing, exam, selected, marked, eliminatorMode, eliminated = [], stimulus, onChoose, onMark, onEliminator, onEliminate }: QuestionPaneProps) {
+export function QuestionPane({ question, annotations = {}, editing, exam, selected, marked, eliminatorMode, eliminated = [], stimulus, onChoose, onMark, onEliminator, onEliminate, read }: QuestionPaneProps) {
   return <section class="QuestionPane" aria-label={t('questionLabel', { number: question.number })} data-question={question.number}>
     <div class="QuestionBar">
       <span class="QuestionBar__number" aria-hidden="true">{question.number}</span>
@@ -54,6 +56,6 @@ export function QuestionPane({ question, annotations = {}, editing, exam, select
     <Blocks blocks={blocksOf(question.stem)} scope={scopeId(question.number, 'stem')} exam={exam} class="QuestionPane__stem"
       annotations={annotationsFor(annotations, annotationScope.stem(question.number), editing)} />
     <Choices question={question} annotations={annotations} editing={editing} exam={exam} selected={selected} onChoose={onChoose}
-      eliminated={eliminated} eliminatorMode={eliminatorMode} onEliminate={onEliminate} />
+      eliminated={eliminated} eliminatorMode={eliminatorMode} onEliminate={onEliminate} read={read} />
   </section>;
 }
