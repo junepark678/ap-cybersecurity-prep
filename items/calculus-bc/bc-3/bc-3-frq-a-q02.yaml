@@ -1,0 +1,79 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-frq-a-q02
+slot: {number: 2, module: frq-a, scope: bc, theme: vector, archetype: vector-motion, setting: none, representations: [analytic, graphical], figure: parametric-path, practice_points: [5, 0, 3, 1]}
+stem:
+  - {type: paragraph, text: 'A particle moves in the plane with position \((x(t),y(t))=(t, t^2)\), for \(0\leq t\leq 2\). The path is shown.'}
+  - {type: figure}
+figure:
+  spec: figures/bc-3-frq-a-q02.fig.yaml
+  svg: figures/bc-3-frq-a-q02.svg
+  alt: 'The particle follows a parabolic path from the origin to the point (2, 4), with direction of increasing t.'
+  long_description: 'The path begins at (0, 0), rises to the right, and ends at (2, 4). An arrow indicates motion in the direction of increasing t.'
+params: {t_start: 0, t_end: 2}
+bindings:
+  - {in: stem, text: 'A particle moves in the plane with position \((x(t),y(t))=(t, t^2)\), for \(<<t_start>>\leq t\leq<<t_end>>\). The path is shown.'}
+parts:
+  - part: a
+    slot: {strand: u9-vector-calculus, calculator: {class: active, ops: [evaluate]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ['1.E-1.F']}
+    stem: [{type: paragraph, text: 'Find the speed at time \(t=1\). Give your answer to three decimal places.'}]
+    task: 'Find the speed at time \(t=1\)'
+    skeleton: Differentiate both position components and evaluate the magnitude of velocity at a specified time.
+    params: {a_time: 1}
+    bindings: [{in: stem, text: '\(t=<<a_time>>\)'}, {in: path, text: 'sqrt(1+(2*x)^2)'}]
+    calculator_path: [{op: evaluate, expr: 'sqrt(1+(2*x)^2)', at: '1', reads: 'speed at t=1, 4.1231056 to 7 decimal places'}]
+    answer: {text: 'The speed is 2.236.', value: '2.236'}
+    solution: [{type: math-display, tex: 'x''=1,\quad y''=2t,\quad v(1)=\sqrt{1^2+2^2}=\sqrt{5}\approx2.236'}]
+    methods: [{name: velocity-magnitude, summary: Differentiate each coordinate and take the Euclidean magnitude of the velocity.}]
+    space: {pages: 1, fits: 'The two component derivatives and one magnitude evaluation fit in one line.'}
+    rubric:
+      - {id: a1, skill_group: '1.E-1.F', kind: procedure, earns: 'Finds velocity components x′=1 and y′=2t, or equivalent derivatives.', not_earned: 'Uses position coordinates as velocity or differentiates a component incorrectly.', methods: [velocity-magnitude], examples: {earning: {response: 'x′=1, y′=2t', verdict: 'Earned: both velocity components are correct.'}, not_earning: {response: 'x′=t, y′=2t', verdict: 'Not earned: the x component was not differentiated correctly.'}}}
+      - {id: a2, skill_group: '1.E-1.F', kind: answer, earns: 'Evaluates the speed at t=1 as √5, approximately 2.236.', not_earned: 'Gives a component or an incorrect magnitude.', methods: [velocity-magnitude], depends: {rule: requires, point: a1}, rounding: {accepted: ['2.236'], premature: null}, examples: {earning: {response: '√(1²+2²)=2.236', verdict: 'Earned: correct velocity magnitude.'}, not_earning: {response: '1+2=3', verdict: 'Not earned: component rates are added instead of squared and combined.'}}}
+  - part: b
+    slot: {strand: u9-planar-motion, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 9, skill_groups: ['1.C-1.D', '1.E-1.F']}
+    stem: [{type: paragraph, text: 'Find the distance traveled from \(t=0\) to \(t=2\). Give your answer to three decimal places.'}]
+    task: 'Find the distance traveled from \(t=0\) to \(t=2\)'
+    skeleton: Integrate the magnitude of the velocity over the stated time interval to find path length.
+    params: {}
+    bindings: [{in: stem, text: '\(t=<<t_start>>\)'}, {in: stem, text: '\(t=<<t_end>>\)'}, {in: path, text: 'sqrt(1+(2*x)^2)'}]
+    calculator_path: [{op: integral, expr: 'sqrt(1+(2*x)^2)', from: '0', to: '2', reads: 'distance traveled, 4.6467838 to 7 decimal places'}]
+    answer: {text: 'The distance is 4.647.', value: '4.647'}
+    solution: [{type: math-display, tex: 'L=\int_0^2\sqrt{1+4t^2}\,dt=\frac{\sqrt{17}}{2}+\frac{\ln(4+\sqrt{17})}{4}\approx4.647'}]
+    methods: [{name: integrate-speed, summary: Integrate the speed over the time interval.}]
+    space: {pages: 1, fits: 'The speed integral and evaluated distance fit in one line.'}
+    rubric:
+      - {id: b1, skill_group: '1.C-1.D', kind: setup, earns: 'Sets up the integral of √(1+4t²) from 0 to 2.', not_earned: 'Integrates a component or uses the wrong limits.', methods: [integrate-speed], setup: 'The integral of the velocity magnitude from 0 to 2.', examples: {earning: {response: '∫₀²√(1+4t²) dt', verdict: 'Earned: correct speed integral and interval.'}, not_earning: {response: '∫₀²(1+2t) dt', verdict: 'Not earned: rates are added instead of forming speed.'}}}
+      - {id: b2, skill_group: '1.E-1.F', kind: procedure, earns: 'Evaluates the speed integral, exactly or numerically.', not_earned: 'Uses an incorrect integrand or evaluation.', methods: [integrate-speed], examples: {earning: {response: 'The integral evaluates to 4.64678…', verdict: 'Earned: correct evaluation.'}, not_earning: {response: 'The integral evaluates to 4', verdict: 'Not earned: evaluation is incorrect.'}}}
+      - {id: b3, skill_group: '1.E-1.F', kind: answer, earns: 'Reports 4.647 units of distance.', not_earned: 'Reports a different distance or omits the requested precision.', methods: [integrate-speed], depends: {rule: requires, point: b1}, units: 'units', rounding: {accepted: ['4.647'], premature: null}, examples: {earning: {response: '4.647', verdict: 'Earned: correct distance to three decimal places.'}, not_earning: {response: '4.000', verdict: 'Not earned: this is not the path length.'}}}
+  - part: c
+    slot: {strand: u9-vector-calculus, calculator: {class: neutral, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem: [{type: paragraph, text: 'Is the particle moving to the right throughout the interval? Justify your answer.'}]
+    task: 'Is the particle moving to the right throughout the interval?'
+    skeleton: Determine the sign of the horizontal velocity and interpret its direction of motion.
+    answer: {text: 'Yes. Since x′(t)=1>0, the horizontal position increases throughout the interval.'}
+    solution: [{type: paragraph, text: 'Because x(t)=t, x′(t)=1>0 for all t in the interval. Thus the particle moves to the right throughout.'}]
+    methods: [{name: horizontal-velocity-sign, summary: Use the sign of the derivative of the horizontal coordinate to determine horizontal direction.}]
+    space: {pages: 1, fits: 'One derivative and a direction statement fit in two short lines.'}
+    rubric:
+      - {id: c1, skill_group: '3.B-3.D', kind: justification, earns: 'Identifies x′(t)=1>0 throughout the interval.', not_earned: 'Uses y′ or the sign of x itself as horizontal direction evidence.', methods: [horizontal-velocity-sign], examples: {earning: {response: 'x′=1>0', verdict: 'Earned: horizontal velocity is positive.'}, not_earning: {response: 'x=t≥0, so it moves right', verdict: 'Not earned: position sign alone does not establish direction.'}}}
+      - {id: c2, skill_group: '3.E-3.G', kind: justification, earns: 'Concludes that the particle moves right throughout because horizontal velocity is positive.', not_earned: 'Gives the wrong direction or no connection to velocity.', methods: [horizontal-velocity-sign], depends: {rule: requires, point: c1}, examples: {earning: {response: 'It moves right since x′ is positive.', verdict: 'Earned: direction follows from positive horizontal velocity.'}, not_earning: {response: 'It moves left because y′ is positive.', verdict: 'Not earned: vertical motion does not determine horizontal direction.'}}}
+  - part: d
+    slot: {strand: u9-planar-motion, calculator: {class: active, ops: [derivative]}, answer_form: statement, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ['3.E-3.G', '4.A-4.E']}
+    stem: [{type: paragraph, text: 'At time \(t=1\), is the particle speeding up or slowing down? Explain.'}]
+    task: 'At time \(t=1\), is the particle speeding up or slowing down?'
+    skeleton: Determine the sign of the derivative of speed and interpret it as speeding up or slowing down.
+    params: {d_time: 1}
+    bindings: [{in: stem, text: '\(t=<<d_time>>\)'}, {in: path, text: 'sqrt(1+(2*x)^2)'}]
+    calculator_path: [{op: derivative, expr: 'sqrt(1+(2*x)^2)', at: '1', reads: 'rate of change of speed at t=1, 1.7888544 to 7 decimal places'}]
+    answer: {text: 'The particle is speeding up; the speed derivative is positive.'}
+    solution: [{type: math-display, tex: 'v(t)=\sqrt{1+4t^2},\quad v''(t)=\frac{4t}{\sqrt{1+4t^2}},\quad v''(1)=\frac{4}{\sqrt5}>0'}, {type: paragraph, text: 'The positive derivative of speed means the particle is speeding up.'}]
+    methods: [{name: differentiate-speed, summary: Differentiate the speed and determine the sign at the stated time.}]
+    space: {pages: 1, fits: 'The speed derivative and its sign interpretation fit in two lines.'}
+    rubric:
+      - {id: d1, skill_group: '3.E-3.G', kind: interpretation, earns: 'Finds a positive derivative of speed at t=1.', not_earned: 'Uses the sign of a velocity component alone or gives a negative derivative.', methods: [differentiate-speed], examples: {earning: {response: 'v′(1)=4/√5>0', verdict: 'Earned: speed is increasing at the specified time.'}, not_earning: {response: 'y′(1)=2, so speed derivative is 2', verdict: 'Not earned: a component rate is not the derivative of speed.'}}}
+      - {id: d2, skill_group: '4.A-4.E', kind: units, earns: 'States the particle is speeding up because the rate of change of speed is positive.', not_earned: 'States slowing down or gives no interpretation.', methods: [differentiate-speed], depends: {rule: requires, point: d1}, examples: {earning: {response: 'Speeding up because v′(1)>0.', verdict: 'Earned: positive speed derivative means speed increases.'}, not_earning: {response: 'Slowing down because v′(1)>0.', verdict: 'Not earned: the interpretation contradicts the sign.'}}}
