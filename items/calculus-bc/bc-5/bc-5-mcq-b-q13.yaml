@@ -23,38 +23,40 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      For \(f(x)=\ln(1+x)\), use general term \((-1)^{k+1}x^k/k\) to approximate
-      \(5f(0.51)-2\) with the first \(5\) terms. What is the smallest listed
-      guaranteed absolute error bound rounded to the nearest thousandth?
+      Approximate \(\ln(1+0.51)-\ln(1+0.55)\)
+      with 5 and 3 nonzero Maclaurin terms, respectively. From the
+      signed separate alternating remainder bounds, find the sharpest listed
+      absolute error bound to the nearest thousandth.
 options:
-  A: '\(0.015\)'
+  A: '\(0.023\)'
   B: '\(0.035\)'
-  C: '\(0.088\)'
-  D: '\(0.113\)'
+  C: '\(0.055\)'
+  D: '\(0.092\)'
 key: A
 solution:
   - type: paragraph
     text: >-
-      In \(\ln(1+x)=\sum_{k=1}^\infty(-1)^{k+1}x^k/k\), the first five
-      terms end at \(k=5\), so the next term has index \(k=6\). At
-      \(x=0.51\), term magnitudes decrease to zero, and the alternating-series
-      remainder is bounded by the first omitted term. Scaling by \(5\) gives
-      \(5(0.51)^6/6\approx0.015\). The constant \(-2\) adds no
-      approximation error. The smallest listed guaranteed bound is therefore
-      \(0.015\) to the nearest thousandth.
+      Both partial sums have an odd number of terms, so each partial sum
+      overestimates its logarithm and each signed remainder (true value minus
+      partial sum) is negative. The error in their difference is the first
+      negative remainder minus the second negative remainder. Given only the
+      separate bounds, its absolute value is at most the larger magnitude:
+      \(0.55^4/4=0.0228765625\), which rounds to
+      \(0.023\). Adding the bounds gives \(0.026\), while using the last
+      included term or omitting the denominator gives larger non-sharp bounds.
 methods:
-  - {name: logarithmic-maclaurin-bound, summary: 'Determine the first omitted logarithmic-series term, scale its magnitude, and round the resulting guaranteed bound to the nearest thousandth.'}
+  - {name: signed-remainder-difference, summary: 'Use the negative sign of both odd-partial-sum remainders and the separate alternating remainder bounds to bound their difference by the larger magnitude.'}
 distractors:
-  - {option: B, error: use-last-included-term-index, note: 'Treats k=5 as omitted and computes 5(0.51)^5/5=0.034503, or 0.035.'}
-  - {option: C, error: omit-denominator, note: 'Uses the correct omitted numerator 5(0.51)^6 but omits division by 6, giving 0.087981, or 0.088.'}
-  - {option: D, error: wrong-power-and-index, note: 'Uses power 4 and divides by 3: 5(0.51)^4/3=0.112753, or 0.113.'}
+  - {option: B, error: omit-denominator-last-included-term, note: 'Uses the last included first-series power 0.51^5 but omits its denominator, which rounds to 0.035.'}
+  - {option: C, error: use-last-included-second-term-index, note: 'Uses the last included term of the second series, 0.55^3/3, which rounds to 0.055.'}
+  - {option: D, error: omit-denominator, note: 'Uses 0.55^4 without dividing by its index 4, which rounds to 0.092.'}
 calculator_path:
   - op: evaluate
-    expr: 5*0.51^(5+1)/(5+1)
-    reads: The scaled first omitted term has magnitude approximately 0.014663573, so the bound rounds to 0.015.
-skeleton: Find the smallest listed guaranteed absolute error bound for a scaled logarithmic Maclaurin approximation.
-params: {argument: 0.51, term_count: 5, scale: 5, constant: 2, base: 1}
+    expr: 0.55^4/4
+    reads: The two remainder bounds are approximately 0.002933 and 0.022877; their maximum rounds to 0.023.
+skeleton: Bound the error in the difference of two logarithmic Maclaurin partial sums using signed separate remainder bounds.
+params: {base: 1, first_argument: 0.51, first_terms: 5, second_argument: 0.55, second_terms: 3}
 bindings:
-  - {in: stem, at: '0', text: 'For \(f(x)=\ln(<<base>>+x)\), use general term \((-1)^{k+1}x^k/k\) to approximate \(<<scale>>f(<<argument>>)-<<constant>>\) with the first \(<<term_count>>\) terms. What is the smallest listed guaranteed absolute error bound rounded to the nearest thousandth?'}
-  - {in: path, text: '<<scale>>*<<argument>>^(<<term_count>>+1)/(<<term_count>>+1)'}
-task: What is the smallest listed guaranteed absolute error bound rounded to the nearest thousandth?
+  - {in: stem, at: '0', text: 'Approximate \(\ln(<<base>>+<<first_argument>>)-\ln(<<base>>+<<second_argument>>)\) with <<first_terms>> and <<second_terms>> nonzero Maclaurin terms, respectively. From the signed separate alternating remainder bounds, find the sharpest listed absolute error bound to the nearest thousandth.'}
+  - {in: path, text: '0.55^4/4'}
+task: From the signed separate alternating remainder bounds, find the sharpest listed absolute error bound to the nearest thousandth.

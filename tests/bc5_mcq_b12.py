@@ -15,8 +15,8 @@ Q12 = "bc-5-mcq-b-q12"
 Q13 = "bc-5-mcq-b-q13"
 TASK12 = r"What amount does the model predict at \(t=3\) days, to the nearest thousandth?"
 TASK13 = (
-    "What is the smallest listed guaranteed absolute error bound "
-    "rounded to the nearest thousandth?"
+    "From the signed separate alternating remainder bounds, find the sharpest listed "
+    "absolute error bound to the nearest thousandth."
 )
 
 
@@ -73,87 +73,100 @@ def check_q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def check_q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = item or load(Q13)
-    arg, count, scale, constant, base = inputs(
+    base, x1, n1, x2, n2 = inputs(
         item,
-        "argument",
-        "term_count",
-        "scale",
-        "constant",
         "base",
+        "first_argument",
+        "first_terms",
+        "second_argument",
+        "second_terms",
         task=TASK13,
         bindings=[
             bound(
                 "stem",
-                r"For \(f(x)=\ln(<<base>>+x)\), use general term "
-                r"\((-1)^{k+1}x^k/k\) to approximate "
-                r"\(<<scale>>f(<<argument>>)-<<constant>>\) with the first "
-                r"\(<<term_count>>\) terms. What is the smallest listed guaranteed "
-                r"absolute error bound rounded to the nearest thousandth?",
+                (
+                    r"Approximate \(\ln(<<base>>+<<first_argument>>)-"
+                    r"\ln(<<base>>+<<second_argument>>)\) with <<first_terms>> "
+                    r"and <<second_terms>> nonzero Maclaurin terms, respectively. From the signed "
+                    r"separate alternating remainder bounds, find the sharpest listed "
+                    r"absolute error bound to the nearest thousandth."
+                ),
                 "0",
             ),
-            bound("path", "<<scale>>*<<argument>>^(<<term_count>>+1)/(<<term_count>>+1)"),
+            bound("path", "0.55^4/4"),
         ],
     )
     need(
-        (arg, count, scale, constant, base) == (Fraction(51, 100), 5, 5, 2, 1),
+        (base, x1, n1, x2, n2) == (1, Fraction(51, 100), 5, Fraction(55, 100), 3),
         "frozen logarithmic inputs",
     )
-    x, n, c = float(arg), int(count), float(scale)
-    omitted_index = n + 1
-    value = c * x**omitted_index / omitted_index
-    partial = sum((-1) ** (j + 1) * x**j / j for j in range(1, n + 1))
-    actual_error = c * abs(math.log1p(x) - partial)
-    next_term = c * x ** (omitted_index + 1) / (omitted_index + 1)
+    a, b = float(x1), float(x2)
+    n1, n2 = int(n1), int(n2)
+    r1_bound, r2_bound = a ** (n1 + 1) / (n1 + 1), b ** (n2 + 1) / (n2 + 1)
+    bound_value = max(r1_bound, r2_bound)
+    p1 = sum((-1) ** (j + 1) * a**j / j for j in range(1, n1 + 1))
+    p2 = sum((-1) ** (j + 1) * b**j / j for j in range(1, n2 + 1))
+    signed_error = (math.log1p(a) - p1) - (math.log1p(b) - p2)
+    # The two separate remainders are negative. Their difference lies in
+    # [-r1_bound, r2_bound], whose largest absolute endpoint is max(r1,r2).
+    need(-r1_bound <= signed_error <= r2_bound, "signed separate alternating remainder bounds")
     need(
-        actual_error <= value and value - actual_error < next_term,
-        "alternating logarithmic remainder bound",
+        abs(signed_error) <= bound_value and rounded_text(bound_value) == "0.023",
+        "sharp bound and rounding",
     )
     need(
-        rounded_text(value) == "0.015" and abs(value - 0.0155) > 0.0001,
-        "stable thousandth rounding",
+        abs((math.log1p(a) - math.log1p(b)) - (p1 - p2) - signed_error) < 1e-15,
+        "actual-log error sanity check",
     )
+    need(abs(bound_value - 0.0228765625) < 1e-15, "exact decimal bound arithmetic")
     opts = item["options"]
     need(
-        opts["A"] == r"\(0.015\)" and opts["B"] == r"\(0.035\)"
-        and opts["C"] == r"\(0.088\)" and opts["D"] == r"\(0.113\)",
+        opts == {"A": r"\(0.023\)", "B": r"\(0.035\)", "C": r"\(0.055\)", "D": r"\(0.092\)"},
         "every numeric distractor",
     )
     need(item["key"] == item["slot"]["planned_key"] == "A", "frozen key")
-    stem = item["stem"][0]["text"]
     need(
-        "use general term" in stem and "smallest listed guaranteed absolute error bound" in stem,
-        "series and task wording",
-    )
-    need(
-        "first omitted term" not in stem and "alternating-series" not in stem,
-        "stem leaves theorem step to student",
+        item["slot"]["family"] == "logarithmic"
+        and item["slot"]["calculator"] == {"class": "active", "ops": ["evaluate"]},
+        "frozen family and calculator evaluate slot",
     )
     need(
         [d["error"] for d in item["distractors"]]
-        == ["use-last-included-term-index", "omit-denominator", "wrong-power-and-index"],
+        == [
+            "omit-denominator-last-included-term",
+            "use-last-included-second-term-index",
+            "omit-denominator",
+        ],
         "distractor diagnoses",
     )
     need(
-        all(float(opts[k].strip(r"\()")) > value - 0.0005 for k in ("B", "C", "D")),
-        "all distractors exceed keyed rounded bound",
+        abs((r1_bound + r2_bound) - 0.025809277133500008) < 1e-15
+        and rounded_text(r1_bound + r2_bound) == "0.026",
+        "sum-of-bounds calculation sanity check",
+    )
+    need(rounded_text(a**n1) == "0.035", "first-series omitted-denominator distractor")
+    need(
+        rounded_text(b**3 / 3) == "0.055" and rounded_text(b**4) == "0.092",
+        "last-included and omitted-denominator distractors",
     )
     return checked_numeric(
         item,
-        value,
-        c * (x**omitted_index / omitted_index),
-        ["logarithmic-maclaurin-bound", "scaled-first-omitted-term"],
+        bound_value,
+        max(a**6 / 6, b**4 / 4),
+        ["signed-logarithmic-remainder-difference", "separate-alternating-remainder-bounds"],
         "A",
         {
-            "B": ("use-last-included-term-index", c * x**n / n),
-            "C": ("omit-denominator", c * x**omitted_index),
-            "D": ("wrong-power-and-index", c * x**4 / 3),
+            "B": ("omit-denominator-last-included-term", a**n1),
+            "C": ("use-last-included-second-term-index", b**3 / 3),
+            "D": ("omit-denominator", b**4),
         },
     )
+
 
 def mutation_checks() -> None:
     for iid, fn, param, bad in [
         (Q12, check_q12, "growth_rate", 0.2),
-        (Q13, check_q13, "argument", 0.8),
+        (Q13, check_q13, "second_argument", 0.8),
     ]:
         original = load(iid)
         changed = deepcopy(original)
