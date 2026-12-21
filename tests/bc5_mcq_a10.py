@@ -86,6 +86,17 @@ def _check_q10(item: dict[str, Any]) -> dict[str, Any]:
     )
     solution = item["solution"][0]["text"]
     need("positive throughout" in solution and "(-1,2)" in solution, "rationale derives the key")
+    second_derivative_text = [
+        solution,
+        *(d["note"] for d in item["distractors"] if d["option"] in {"A", "B"}),
+    ]
+    need(
+        all(
+            "f''(x)" in text and "f'(x)" not in text.replace("f''(x)", "")
+            for text in second_derivative_text
+        ),
+        "parsed solution and distractor notes consistently use the second derivative",
+    )
     need(item["slot"]["check"] == "editorial", "frozen editorial check type")
     return record("none")
 

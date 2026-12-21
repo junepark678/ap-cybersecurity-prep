@@ -49,9 +49,8 @@ def check_q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
             bound("stem", Q04_STEM, "3"),
             bound(
                 "stem",
-                "At x = −<<left>> the curve is decreasing, at x = <<center>> it is "
-                "increasing, and at x = <<right>> it is decreasing. Thus the tangent "
-                "slopes are negative, positive, and negative, respectively.",
+                "The only horizontal tangents in the shown interval are at the two "
+                "visible turning points.",
                 "2",
             ),
             bound("figure", "sin(<<coefficient>>*x)", "curves.f.expr"),
@@ -66,8 +65,16 @@ def check_q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(spec["curves"][0]["expr"] == expr, "figure plots the bound function")
     need(spec["curves"][0]["domain"] == [-3, 3], "figure covers all requested inputs")
     need(
-        "At x = −2 the curve is decreasing" in item["stem"][2]["text"],
-        "visible stem states each queried local direction",
+        item["stem"][2]["text"]
+        == (
+            "The only horizontal tangents in the shown interval are at the two visible "
+            "turning points."
+        ),
+        "stem identifies turning points without disclosing queried slope signs",
+    )
+    need(
+        all(sign not in item["stem"][2]["text"].lower() for sign in ("negative", "positive")),
+        "stem does not disclose the answer signs",
     )
 
     # Exact method: f'(x)=cos(x), evaluated at the three bound inputs.

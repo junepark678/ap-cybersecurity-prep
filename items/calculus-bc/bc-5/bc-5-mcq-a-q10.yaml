@@ -36,7 +36,7 @@ options:
 key: D
 solution:
   - type: paragraph
-    text: 'A function is concave up on an interval where its second derivative is positive throughout that interval. The table states that \(f''(x)>0\) throughout \((-1,2)\), so the graph is concave up there.'
+    text: 'A function is concave up on an interval where its second derivative is positive throughout that interval. The table states that \(f''''(x)>0\) throughout \((-1,2)\), so the graph is concave up there.'
 methods:
   - name: second-derivative-sign
     summary: Identify the interval on which the table states that the second derivative is positive throughout.
@@ -45,10 +45,10 @@ methods:
 distractors:
   - option: A
     error: select-negative-second-derivative-first
-    note: 'Selects the first interval despite the table stating \(f''(x)<0\) throughout it; that sign indicates concave down.'
+    note: 'Selects the first interval despite the table stating \(f''''(x)<0\) throughout it; that sign indicates concave down.'
   - option: B
     error: select-negative-second-derivative-last
-    note: 'Selects the last interval despite the table stating \(f''(x)<0\) throughout it; that sign indicates concave down.'
+    note: 'Selects the last interval despite the table stating \(f''''(x)<0\) throughout it; that sign indicates concave down.'
   - option: C
     error: treat-negative-second-derivative-as-concave-up
     note: 'Combines both intervals with negative second derivative, reversing the concavity test on each.'
