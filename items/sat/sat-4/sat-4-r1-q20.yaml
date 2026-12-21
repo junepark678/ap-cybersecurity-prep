@@ -20,53 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-verb-form
-  concept: collective-noun-future
+  concept: future-scheduled-outdoor-evaluation
   evidence_kind: time-cue-and-subject
   direction: match-number-and-time
 passage:
   kind: text
   paragraphs:
-  - In a materials laboratory, engineer Nia Patel tested a coating designed to reduce heat absorbed by
-    rooftop panels. Samples treated with the coating stayed cooler under a lamp than untreated samples.
-    The research team ______ the coating's performance outdoors next, where wind, shade, and changing
-    cloud cover could affect the results.
+  - Materials engineer Nia Patel tested a coating on rooftop panels under a heat lamp. Coated samples
+    absorbed less heat than untreated ones. For the next phase, the team has reserved an outdoor
+    test site and scheduled measurements for early spring; the researchers ______ the coating under
+    changing wind and cloud conditions then.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: are evaluating
   B: will evaluate
-  C: evaluates
+  C: evaluated
   D: have evaluated
 key: B
 support:
-  convention: collective-noun-agreement
+  convention: verb-tense
+  quotes:
+  - the researchers ______ the coating under changing wind and cloud conditions then.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The present-tense reporting verb tested and the word next establish that
-    the evaluation is a future action; will evaluate agrees with the singular team as a collective noun.
+  text: Choice B is correct. The scheduled outdoor phase is in the future, so “will evaluate” expresses
+    the planned action at that time.
 - type: paragraph
-  text: Choice A is incorrect. Team is a singular collective noun in this sentence and takes the singular
-    verb is, not are.
+  text: Choice A is incorrect. The present progressive says the evaluation is underway, but the
+    passage places it in the future.
 - type: paragraph
-  text: Choice C is incorrect. Evaluates makes the action present or habitual, conflicting with the stated
-    next step after the completed lab tests.
+  text: Choice C is incorrect. The simple past places the evaluation before the scheduled early-spring
+    phase.
 - type: paragraph
-  text: Choice D is incorrect. Have evaluated places the outdoor assessment in the past or present-perfect
-    period, but the passage presents it as the next step.
+  text: Choice D is incorrect. The present perfect describes a completed evaluation, contrary to
+    the stated plan.
 distractors:
 - option: A
-  error: collective-noun-agreement
-  note: Team is a singular collective noun in this sentence and takes the singular verb is, not are.
+  error: present-progressive-time-mismatch
+  note: The present progressive says the evaluation is underway, but the passage places it in the
+    future.
 - option: C
-  error: present-for-planned-action
-  note: Evaluates makes the action present or habitual, conflicting with the stated next step after the
-    completed lab tests.
+  error: simple-past-time-mismatch
+  note: The simple past places the evaluation before the scheduled early-spring phase.
 - option: D
-  error: completed-action-misstated
-  note: Have evaluated places the outdoor assessment in the past or present-perfect period, but the passage
-    presents it as the next step.
+  error: present-perfect-time-mismatch
+  note: The present perfect describes a completed evaluation, contrary to the stated plan.
