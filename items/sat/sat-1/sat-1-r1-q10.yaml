@@ -48,7 +48,7 @@ rationale:
 - type: paragraph
   text: 'Choice A is correct. The first observation, that birds raised in silence still produced a rough version of the adult song, points to something inborn. The second, that birds near neighbors added local phrases while isolated birds never did, shows that hearing other singers matters too. A accounts for both observations: the rough song persists without exposure, while local phrases appear among birds raised near distinctive singers.'
 - type: paragraph
-  text: 'Choice B accounts for the second observation but contradicts the first: birds raised in silence heard no singers, yet they still produced a rough version of the song. Choice C is the earlier assumption, which the later recordings contradict, since local phrases appeared only in birds that heard neighbors. Choice D captures both the basic song and local phrases but wrongly says neighbors do not change the inherited pattern; the text says birds near distinctive singers added phrases to their songs.'
+  text: 'Choice B accounts for the second observation but contradicts the first: birds raised in silence heard no singers, yet they still produced a rough version of the song. Choice C is the earlier assumption, which the later recordings contradict, since local phrases appeared only in birds that heard neighbors. Choice D includes both the rough song in birds raised in silence and the local phrases heard near neighbors. However, its claim that neighbors add phrases without changing the inherited pattern goes beyond the passage: the passage does not say whether adding phrases changes that underlying pattern.'
 distractors:
 - option: B
   error: ignores-silent-birds
@@ -57,5 +57,5 @@ distractors:
   error: ignores-neighbor-phrases
   note: Restates the earlier assumption, which the later recordings contradict by showing that local phrases appear only in birds that heard neighbors.
 - option: D
-  error: unsupported-comparison
-  note: Compares how accurately isolated and neighboring birds sing, which the text never measures, and draws a conclusion the passage does not state.
+  error: unsupported-claim
+  note: Claims that local phrases are added without changing the inherited pattern, a detail the passage does not establish.
