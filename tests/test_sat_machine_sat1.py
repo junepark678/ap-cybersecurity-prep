@@ -311,6 +311,30 @@ def test_the_forms_of_carry_cases_and_exact_keys(key: str, forms: list[str]) -> 
     assert {lib.parse(f) for f in forms} == {lib.parse(f) for f in shortest}
 
 
+@pytest.mark.parametrize("key", ["27/5", "9.99996", "-5/7", "0.0004", "1/3"])
+def test_indexed_spellings_match_the_original_scan(key: str) -> None:
+    value = lib.parse(key)
+    assert value is not None
+    for derive in (lib.values_by_digit_cut, lib.values_by_places):
+        approximations = derive(value)
+        expected = [entry for entry in lib.spellings() if lib.accepts(entry, value, approximations)]
+        assert lib.accepted_spellings(value, derive) == expected
+
+
+def test_indexed_spellings_call_the_supplied_derivation_for_each_query() -> None:
+    value = Fraction(1, 3)
+    calls = 0
+
+    def derive(key: Fraction) -> lib.Approximations:
+        nonlocal calls
+        calls += 1
+        return lib.values_by_digit_cut(key)
+
+    first = lib.accepted_spellings(value, derive)
+    second = lib.accepted_spellings(value, derive)
+    assert first == second and calls == 2
+
+
 def test_the_rejection_examples_of_the_specification() -> None:
     four = lib.parse("4.37682")
     assert lib.accepts("4.376", four, lib.values_by_digit_cut(four)) and lib.accepts(
