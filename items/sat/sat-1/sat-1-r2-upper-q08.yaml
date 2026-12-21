@@ -30,7 +30,7 @@ fingerprint:
   task_shape: detail-reason
   concept: loom-and-pattern
   evidence_kind: narrative-detail
-  direction: tradition-over-speed
+  direction: border-legibility-under-uncertainty
 passage:
   kind: text
   paragraphs:
@@ -67,7 +67,7 @@ rationale:
     the samples do not establish that the borders are equally clear.
 distractors:
 - option: A
-  error: overreads-comparison-sample
+  error: wrong-sample
   note: Addresses only the comparison sample's faint edge, which may reflect dye pooling; the passage does not establish whether its commissioned border is distinct.
 - option: B
   error: invents-condition-difference
