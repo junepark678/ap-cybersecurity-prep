@@ -1,0 +1,55 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q13
+slot:
+  number: 13
+  module: mcq-a
+  unit: 1
+  strand: u1-ivt
+  skill_group: 3.B-3.D
+  representation: verbal
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: interval
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: A
+  fingerprint: {task_shape: justify, given: words, concept: ivt-interval-from-stated-values}
+stem:
+- type: paragraph
+  text: A continuous function \(g\) on \([0,8]\) satisfies \(g(0)=-5\) and \(g(8)=7\). Which interval is guaranteed by the Intermediate Value Theorem to contain a value of \(x\) for which \(g(x)=2\)?
+options:
+  A: \((0,8)\)
+  B: \((0,5)\)
+  C: \((2,8)\)
+  D: \((5,8)\)
+key: A
+solution:
+- type: paragraph
+  text: Since \(g\) is continuous and \(-5<2<7\), the Intermediate Value Theorem guarantees some \(x\in(0,8)\) with \(g(x)=2\). The endpoint values do not establish a narrower interval containing that point.
+methods:
+- name: ivt-between-endpoint-values
+  summary: Locate the target between the endpoint outputs and apply continuity on the whole interval.
+- name: level-crossing
+  summary: Use the intermediate value property to ensure the graph takes the target height somewhere between the endpoints.
+distractors:
+- option: B
+  error: assume-linear-interpolation
+  note: Interpolate between endpoint values as though the function were a straight line.
+- option: C
+  error: confuse-target-and-input
+  note: Use the target output 2 as the left endpoint for x.
+- option: D
+  error: choose-half-interval
+  note: Select only the final portion of the domain without evidence that the crossing occurs there.
+skeleton: Apply continuity and compare the target output with the endpoint values to identify the guaranteed domain interval.
+params: {left: 0, right: 8, low: -5, high: 7, target: 2}
+bindings:
+- {in: stem, at: '0', text: 'A continuous function \(g\) on \[<<left>>,<<right>>\] satisfies \(g(<<left>>)=<<low>>\) and \(g(<<right>>)=<<high>>\).'}
+- {in: stem, at: '0', text: 'Which interval is guaranteed by the Intermediate Value Theorem to contain a value of \(x\) for which \(g(x)=<<target>>\)?'}
+task: Which interval is guaranteed by the Intermediate Value Theorem to contain a value of \(x\) for which \(g(x)=2\)?

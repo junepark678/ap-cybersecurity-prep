@@ -1,0 +1,71 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q16
+slot:
+  number: 16
+  module: mcq-a
+  unit: 4
+  strand: u4-rate-meaning
+  skill_group: 1.E-1.F
+  representation: tabular
+  figure: none
+  family: general
+  context: applied
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: estimate, given: table, concept: rate-estimate-from-context-table}
+stem:
+- type: paragraph
+  text: 'A river gauge records the water depth at a footbridge. Based on the measurements, what is the average rate of change in depth from day 2 to day 6?'
+- type: table
+  columns: [Day, 2, 4, 6]
+  rows:
+  - [Depth (cm), 31, 39, 43]
+  alt: 'Table of values. Day = 2, 4, 6; Depth (cm) = 31, 39, 43.'
+options:
+  A: \(3\) centimeters per day
+  B: \(8\) centimeters per day
+  C: \(12\) centimeters per day
+  D: \(43\) centimeters per day
+key: A
+solution:
+- type: paragraph
+  text: 'The average rate is the change in depth divided by elapsed time: \((43-31)/(6-2)=12/4=3\) centimeters per day.'
+methods:
+- name: average-rate-quotient
+  summary: Subtract the initial depth from the final depth and divide by the elapsed days.
+- name: endpoint-slope
+  summary: Find the slope between the two endpoint measurements in the table.
+distractors:
+- option: B
+  error: use-depth-change
+  note: Report only the total increase in depth and omit division by elapsed time.
+- option: C
+  error: divide-by-day-gap-minus-one
+  note: Divide the depth increase by three instead of the four days elapsed.
+- option: D
+  error: report-final-depth
+  note: Give the final measured depth rather than a rate of change.
+skeleton: Divide the change in the measured quantity by the elapsed time between the selected table entries.
+params: {day_start: 2, day_mid: 4, day_end: 6, depth_start: 31, depth_mid: 39, depth_end: 43}
+bindings:
+- {in: stem, at: '0', text: 'A river gauge records the water depth at a footbridge. Based on the measurements, what is the average rate of change in depth from day <<day_start>> to day <<day_end>>?'}
+- {in: stem, at: 1.columns.0, text: Day}
+- {in: stem, at: 1.columns.1, text: '<<day_start>>'}
+- {in: stem, at: 1.columns.2, text: '<<day_mid>>'}
+- {in: stem, at: 1.columns.3, text: '<<day_end>>'}
+- {in: stem, at: 1.rows.0.0, text: Depth (cm)}
+- {in: stem, at: 1.rows.0.1, text: '<<depth_start>>'}
+- {in: stem, at: 1.rows.0.2, text: '<<depth_mid>>'}
+- {in: stem, at: 1.rows.0.3, text: '<<depth_end>>'}
+task: what is the average rate of change in depth from day 2 to day 6?
+scenario:
+  setting: river gauge at footbridge
+  objects: [water depth measurements]
+  people: []
