@@ -76,8 +76,26 @@ namespaces:
     objects: [camera dolly, spotlight, vertical mast, steel cable, horizontal track, pulp screen, rinse nozzle, fungal colony, culture plate, monitoring buoy, algae population, spillway gate, hillside reservoir, cleaning robot, glass tower face, guard rail, grain silo, loading conveyor, shipping truck]
     people: []
   bc-2:
-    settings: [medication vial decay observation]
-    objects: [medication vial, medication amount, elapsed time]
+    settings:
+    - rice hopper filling station
+    - pottery glazing bench
+    - riverside field station
+    - medication vial decay observation
+    - cord-feed test bench
+    objects:
+    - rice hopper
+    - feed belt
+    - rice
+    - dry glaze powder
+    - glaze mixing bowl
+    - native-plant plot
+    - medication vial
+    - medication amount
+    - elapsed time
+    - braided test cord
+    - sliding eye
+    - fixed cord guides
+    - horizontal guide slot
     people: []
   bc-3:
     settings: []
