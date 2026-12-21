@@ -1,0 +1,76 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q10
+slot:
+  number: 10
+  module: mcq-a
+  unit: 8
+  strand: u8-average-value
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: graph-f
+    concept: average-value-from-graph
+stem:
+- type: paragraph
+  text: The graph of f is shown for 0≤x≤4. The graph is a straight line segment.
+- type: figure
+- type: paragraph
+  text: What is the average value of f on [0,4]?
+options:
+  A: \(0\)
+  B: \(2\)
+  C: \(5\)
+  D: \(9\)
+key: C
+solution:
+- type: paragraph
+  text: The graph is the line f(x)=2x+1 from x=0 to x=4. Its integral is the trapezoid area, with endpoint heights 1 and 9
+    and width 4, which is 20. The average value is the area divided by the interval width, \(\frac{1}{4-0}\int_0^4 f(x)\,dx=\frac{20}{4}=5\).
+methods:
+- name: integral-average-value
+  summary: Integrate the function on the interval and divide by the interval length.
+- name: geometric-area
+  summary: Find the area under the graph and divide by the horizontal width.
+distractors:
+- option: A
+  error: left-endpoint-coordinate
+  note: Reports the left endpoint x-coordinate, 0, instead of the average height of the function.
+- option: B
+  error: slope-instead-of-average
+  note: Reports the slope, 2, instead of the average value of the function.
+- option: D
+  error: use-right-endpoint-height
+  note: Uses the height at the right endpoint as the average over the interval.
+skeleton: Find the signed area under a graph and divide by interval width.
+params:
+  left: 0
+  right: 4
+  intercept: 1
+  slope: 2
+bindings:
+- {in: stem, at: '0', text: 'The graph of f is shown for 0≤x≤4. The graph is a straight line segment.'}
+- {in: stem, at: '0', text: 'The graph of f is shown for <<left>>≤x≤<<right>>. The graph is a straight line segment.'}
+- {in: figure, at: curves.f.expr, text: '<<slope>>*x+<<intercept>>'}
+- {in: figure, at: curves.f.label, text: 'y = f(x)'}
+- {in: stem, at: '2', text: 'What is the average value of f on [0,4]?'}
+task: What is the average value of f on [0,4]?
+figure:
+  spec: figures/bc-4-mcq-a-q10.fig.yaml
+  svg: figures/bc-4-mcq-a-q10.svg
+  alt: Graph of the curve y = f(x) on the interval from x = 0 to 4, with 2 marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (0, 1), rises to (4, 9). The curve y = f(x) has the marked points (0, 1) and (4, 9).
