@@ -495,14 +495,15 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
       });
     },
   }), [session]);
-  const calculator = useCalculatorTool({
-    policy: policy?.tools.calculator.mode ?? 'off', stores: calculatorStores,
-    attempt: working && state.active ? `${session.id}/${state.active}` : null,
-  });
   // #377: the reference sheet the part's policy allows. Like the calculator's panel it stays open from prompt to prompt
-  // and closes with the part, and the same ends of access close it: it is this window's view, never the attempt's.
+  // and closes with the part, and the same ends of access close it: it is this window's view, never the attempt's. In
+  // a window too narrow for both to dock beside the question, the open sheet floats the calculator.
   const reference = useReferenceTool({
     allowed: !!policy?.tools.reference, scope: working && state.active ? `${session.id}/${state.active}` : null,
+  });
+  const calculator = useCalculatorTool({
+    policy: policy?.tools.calculator.mode ?? 'off', stores: calculatorStores,
+    attempt: working && state.active ? `${session.id}/${state.active}` : null, crowded: reference.crowds,
   });
   useEffect(() => {
     if (panel !== 'more') return undefined;

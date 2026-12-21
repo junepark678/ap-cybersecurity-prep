@@ -55,6 +55,51 @@ const kept = async (page: Page, id?: string) => { const { state } = await attemp
 type Box = { x: number; y: number; width: number; height: number };
 const box = async (locator: Locator): Promise<Box> => (await locator.boundingBox())!;
 
+/** Presses on `handle`, moves the pointer to (x, y) in the window in steps, as a hand would, and lets go. */
+async function dragTo(page: Page, handle: Locator, x: number, y: number) {
+  const start = await box(handle);
+  const [fromX, fromY] = [start.x + start.width / 2, start.y + start.height / 2];
+  await page.mouse.move(fromX, fromY);
+  await page.mouse.down();
+  await page.mouse.move((fromX + x) / 2, (fromY + y) / 2, { steps: 4 });
+  await page.mouse.move(x, y, { steps: 4 });
+  await page.mouse.up();
+}
+
+/** The calculator lies wholly right of the open sheet: nothing of it covers the sheet. */
+async function expectClearOfSheet(page: Page) {
+  const [sheet, calculator] = [await box(sheetOf(page)), await box(calculatorOf(page))];
+  expect(calculator.x).toBeGreaterThanOrEqual(sheet.x + sheet.width - 0.5);
+}
+
+/** What a pointer would hit at the middle of `locator` is `locator` itself or inside it: nothing covers it. */
+async function expectOnTop(locator: Locator) {
+  expect(await locator.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!hit && (hit === element || element.contains(hit));
+  })).toBe(true);
+}
+
+/** The system's own ink and page, as the engine resolves `CanvasText` and `Canvas` in `scope`. */
+const systemColours = (scope: Locator) => scope.evaluate(element => {
+  const probe = element.appendChild(document.createElement('span'));
+  probe.style.color = 'CanvasText';
+  probe.style.backgroundColor = 'Canvas';
+  const style = getComputedStyle(probe);
+  const colours = { ink: style.color, canvas: style.backgroundColor };
+  probe.remove();
+  return colours;
+});
+
+/** A timed sitting (standard timing, ending a section early allowed) on the page's installed clock. */
+async function beginTimed(page: Page) {
+  await page.getByRole('button', { name: `Choose ${TITLE}` }).press('Enter');
+  await page.getByRole('radio', { name: 'Standard', exact: true }).check();
+  await page.getByRole('switch', { name: 'Allow ending a section early' }).check();
+  await button(page, 'Begin').press('Enter');
+}
+
 /**
  * The frame's F6 regions in document order, the order F6 visits them where the sitting binds it (shell/regions.ts).
  * A plan sitting does not bind F6 yet; the legacy sitting below does, and is cycled for real.
@@ -158,10 +203,7 @@ test('Reading and Writing, the break and an unscheduled break offer no way to th
 test('in Math the sheet sits beside the work and the calculator: answers kept, the clock running, the switch kept, and a new module cleared', async ({ page, appUrl, shot }) => {
   await page.clock.install();
   await open(page, appUrl);
-  await page.getByRole('button', { name: `Choose ${TITLE}` }).press('Enter');
-  await page.getByRole('radio', { name: 'Standard', exact: true }).check();
-  await page.getByRole('switch', { name: 'Allow ending a section early' }).check();
-  await button(page, 'Begin').press('Enter');
+  await beginTimed(page);
   await throughToMath(page);
   await expect(timer(page)).toContainText('35:00');
   await answerBox(page).fill('1/2');
@@ -244,7 +286,11 @@ test('in Math the sheet sits beside the work and the calculator: answers kept, t
   await button(sheet, referenceText.close).click();
   await expect(opener(page)).toBeFocused();
   await opener(page).press('Enter');
-  expect(await remaining(page)).toBeLessThan(opened - 60);
+  // Reopened, the clock still runs: what it shows now goes down as time moves on.
+  await expect(sheetBody(page)).toBeFocused();
+  const reopened = await remaining(page);
+  await page.clock.fastForward(5_000);
+  await expect.poll(() => remaining(page)).toBeLessThan(reopened);
 
   // The next module clears the calculator on entry (`onEnter: clear`) and opens with the sheet closed.
   const m1Tools = (await attempt(page)).state.tools.calculator;
@@ -261,6 +307,137 @@ test('in Math the sheet sits beside the work and the calculator: answers kept, t
   await expect(mode(fresh, words.modeScientific)).toBeChecked();
   await expect(texts(fresh)).resolves.toEqual(['']);
   await openSheet(page);
+});
+
+test('a floating calculator never lies over the open sheet, whichever opens first, and one clear of it keeps its place', async ({ page, appUrl, shot }) => {
+  await open(page, appUrl);
+  await beginPlan(page, TITLE);
+  await throughToMath(page);
+  const band = await box(page.locator('.ExamFrame__content'));
+
+  // The calculator first, floated to the band's left edge; then the sheet, which pushes it just right of itself.
+  const calculator = await openCalculator(page);
+  await dragTo(page, calculator.locator('.CalcPanel__title'), 0, 400);
+  await expect(calculator).toHaveAttribute('data-placement', 'floating');
+  expect((await box(calculator)).x).toBeCloseTo(band.x, 0);
+  const sheet = await openSheet(page);
+  await expectClearOfSheet(page);
+  await expectOnTop(sheetBody(page));
+  // Focus is on the sheet, which nothing covers, and Shift+Tab reaches its Close, which nothing covers either.
+  await page.keyboard.press('Shift+Tab');
+  const close = button(sheet, referenceText.close);
+  await expect(close).toBeFocused();
+  await expectOnTop(close);
+  await shot('floating-calculator-beside-sheet', 'viewport');
+  // Closed, the sheet gives the calculator the place it was kept at.
+  await page.keyboard.press('Enter');
+  await expect(opener(page)).toBeFocused();
+  await expect.poll(async () => (await box(calculator)).x).toBeCloseTo(band.x, 0);
+
+  // The sheet first, then the calculator, still kept at the band's left edge: it opens just right of the sheet.
+  await button(calculator, words.closeCalculator).click();
+  await openSheet(page);
+  const again = await openCalculator(page);
+  await expect(again).toHaveAttribute('data-placement', 'floating');
+  await expectClearOfSheet(page);
+  await expectOnTop(button(sheetOf(page), referenceText.close));
+  await expectOnTop(sheetBody(page));
+  // Neither a drag nor the arrow keys take it over the sheet.
+  await dragTo(page, again.locator('.CalcPanel__title'), 0, 400);
+  await expectClearOfSheet(page);
+  await button(again, words.movePanel).focus();
+  for (let step = 0; step < 4; step += 1) await page.keyboard.press('Shift+ArrowLeft');
+  await expectClearOfSheet(page);
+  await expectOnTop(sheetBody(page));
+
+  // A box clear of the sheet stays where it is as the sheet opens and closes.
+  await button(sheetOf(page), referenceText.close).click();
+  await dragTo(page, again.locator('.CalcPanel__title'), 900, 400);
+  const clear = await box(again);
+  expect(clear.x).toBeGreaterThan(band.x + 320);
+  await openSheet(page);
+  expect((await box(again)).x).toBeCloseTo(clear.x, 0);
+});
+
+for (const [name, viewport] of [
+  ['960', { width: 960, height: 540 }],
+  ['1024', { width: 1024, height: 768 }],
+  ['1280', { width: 1280, height: 800 }],
+] as const) {
+  test.describe(`a ${name} px window`, () => {
+    test.use({ viewport });
+
+    test('with both panels open every header, footer and panel control stays in the window; the calculator floats where both cannot dock', async ({ page, appUrl, shot }) => {
+      await open(page, appUrl);
+      await beginPlan(page, TITLE);
+      await throughToMath(page);
+      // Both dock beside the question only where it keeps the band the calculator alone leaves it at the 960 px floor.
+      const roomy = viewport.width >= 1280;
+      const content = page.locator('.ExamFrame__content');
+      for (const first of ['calculator', 'reference'] as const) {
+        if (first === 'calculator') {
+          await openCalculator(page);
+          await openSheet(page);
+        } else {
+          await openSheet(page);
+          await openCalculator(page);
+        }
+        const calculator = calculatorOf(page);
+        await expect(calculator).toHaveAttribute('data-placement', roomy ? 'docked' : 'floating');
+        await expect(button(calculator, words.dockPanel)).toHaveCount(0);
+        await expectClearOfSheet(page);
+        await expectOnTop(button(sheetOf(page), referenceText.close));
+        // The frame keeps its floor: nothing scrolls sideways, and every control of the header, the footer and both
+        // panels' title bars is wholly in the window.
+        expect(await page.locator('.ExamFrame').evaluate(frame => frame.scrollWidth <= frame.clientWidth)).toBe(true);
+        const controls = page.locator('.ExamFrame__header button:visible, .ExamFrame__footer button:visible, '
+          + '.RefPanel__bar button, .CalcPanel__bar button, .CalcPanel__bar .Segmented__option');
+        expect(await controls.count()).toBeGreaterThan(8);
+        for (const control of await controls.all()) await expect(control).toBeInViewport({ ratio: 1 });
+        for (const control of [button(page, text.next), button(page, text.more), opener(page), calculatorButton(page)]) await expectOnTop(control);
+        const calculatorBox = await box(calculator);
+        expect(calculatorBox.x + calculatorBox.width).toBeLessThanOrEqual(viewport.width + 0.5);
+        if (roomy) expect((await box(content)).width).toBeGreaterThanOrEqual(559.5);
+        await shot(`both-${name}-${first}-first`, 'viewport');
+        await button(calculator, words.closeCalculator).click();
+        await button(sheetOf(page), referenceText.close).click();
+        await expect(page.locator('.CalcPanel, .RefPanel')).toHaveCount(0);
+      }
+      // Alone, the calculator docks again: the floating was the sheet's doing, never kept.
+      const alone = await openCalculator(page);
+      await expect(alone).toHaveAttribute('data-placement', 'docked');
+    });
+  });
+}
+
+test('at expiry with a failed save, the sheet and the calculator are withdrawn while Retry waits, and Retry moves on', async ({ page, appUrl, shot }) => {
+  await page.clock.install();
+  await open(page, appUrl);
+  await beginTimed(page);
+  await throughToMath(page);
+  await openSheet(page);
+  await openCalculator(page);
+  // Storage refuses the attempt's record (quota full), as plan-transitions.spec.ts simulates it.
+  await page.evaluate(() => {
+    const quota = Object.assign(window, { quotaFull: true }) as Window & { quotaFull: boolean };
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (quota.quotaFull && key.startsWith('apcy:v2:attempt:')) throw new DOMException('full', 'QuotaExceededError');
+      setItem.call(this, key, value);
+    };
+  });
+  await page.clock.fastForward(35 * 60_000);
+  await expect(page.getByRole('alert')).toContainText('Could not save this attempt');
+  await expect(button(page, 'Retry')).toBeVisible();
+  // The part is over: neither tool, panel, layer nor region is left, however long Retry waits.
+  await expect(page.locator(TOOL_PARTS)).toHaveCount(0);
+  await shot('expiry-save-failed', 'viewport');
+  await page.clock.fastForward(5_000);
+  await expect(page.locator(TOOL_PARTS)).toHaveCount(0);
+  await expect(opener(page)).toHaveCount(0);
+  await page.evaluate(() => { (window as Window & { quotaFull?: boolean }).quotaFull = false; });
+  await button(page, 'Retry').press('Enter');
+  await expect(heading(page, 'Section 4')).toBeFocused();
 });
 
 test('leaving and resuming keeps the attempt as it was, with both closed; a second attempt starts with neither changed', async ({ page, appUrl }) => {
@@ -394,16 +571,7 @@ test('the figures are drawn in the system\'s colours when colours are forced, an
   await page.emulateMedia({ forcedColors: 'active' });
   const forced = await page.evaluate(() => matchMedia('(forced-colors: active)').matches);
   if (forced) {
-    // The system's own ink and page, as the engine resolves them.
-    const { ink, canvas } = await sheet.evaluate(element => {
-      const probe = element.appendChild(document.createElement('span'));
-      probe.style.color = 'CanvasText';
-      probe.style.backgroundColor = 'Canvas';
-      const style = getComputedStyle(probe);
-      const colours = { ink: style.color, canvas: style.backgroundColor };
-      probe.remove();
-      return colours;
-    });
+    const { ink, canvas } = await systemColours(sheet);
     expect(ink).not.toBe(canvas);
     await expect.poll(() => paint('line[stroke-dasharray]', 'stroke')).toBe(ink);
     expect(await paint('path[fill="#eeeeee"]', 'fill')).toBe(canvas);
@@ -416,6 +584,20 @@ test('the figures are drawn in the system\'s colours when colours are forced, an
   await expect.poll(() => paint('line[stroke-dasharray]', 'stroke')).toBe('rgb(0, 0, 0)');
   expect(await paint('text', 'fill')).toBe('rgb(0, 0, 0)');
   await shot('more-contrast', sheet);
+  // Dark forced colours with more contrast as well: the system's ink still wins over the more-contrast black, so the
+  // figures stay light on the dark page instead of vanishing into it.
+  await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark', contrast: 'more' });
+  if (forced) {
+    const { ink, canvas } = await systemColours(sheet);
+    expect(ink).not.toBe(canvas);
+    await expect.poll(() => paint('line[stroke-dasharray]', 'stroke')).toBe(ink);
+    expect(await paint('path[stroke="#222222"]', 'stroke')).toBe(ink);
+    expect(await paint('text', 'fill')).toBe(ink);
+    expect(await paint('path[fill="#eeeeee"]', 'fill')).toBe(canvas);
+    // Chromium draws the dark theme for real: light ink, where the more-contrast black would have vanished.
+    if (browserName === 'chromium') expect(ink).not.toBe('rgb(0, 0, 0)');
+    await shot('forced-colours-dark-more-contrast', sheet);
+  }
   test.info().annotations.push({ type: 'contrast', description: `${browserName}: forced colours ${forced ? 'emulated' : 'not emulated; more contrast shown'}` });
 });
 

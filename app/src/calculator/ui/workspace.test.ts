@@ -757,6 +757,36 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
     expect($('.CalcPanel__mode')!.textContent).toBe(calculatorText.modeScientific);
   });
 
+  it('a crowded frame panel floats at the band\'s right without Dock, and docks again once there is room (#377)', () => {
+    const stores = new CalculatorStores();
+    let docked: boolean | null = null;
+    function Host({ crowded }: { crowded: boolean }) {
+      const tool = useCalculatorTool({ policy: 'switchable', attempt: 'A', stores, crowded });
+      docked = tool.docked;
+      return h('div', null, h('button', { type: 'button', id: 'open', onClick: tool.toggle }, 'Calculator'), tool.panel);
+    }
+    act(() => { render(h(Host, { crowded: false }), host); });
+    act(() => { $('#open')!.click(); });
+    channels.deliver();
+    const panel = () => $('.CalcPanel')!;
+    expect([panel().dataset.placement, docked]).toEqual(['docked', true]);
+    act(() => { render(h(Host, { crowded: true }), host); });
+    expect([panel().dataset.placement, docked]).toEqual(['floating', false]);
+    expect(panel().style.getPropertyValue('--calc-panel-x')).toBe('100%');
+    expect(panel().style.getPropertyValue('--calc-panel-width')).toBe('var(--tool-panel-width)');
+    expect(button(calculatorText.dockPanel)).toBeUndefined();
+    expect(button(calculatorText.movePanel)).toBeDefined();
+    // Nothing was kept: with room again it docks where it was.
+    act(() => { render(h(Host, { crowded: false }), host); });
+    expect([panel().dataset.placement, docked]).toEqual(['docked', true]);
+    // Moved while crowded, it keeps the box it was moved to, and offers Dock once there is room.
+    act(() => { render(h(Host, { crowded: true }), host); });
+    keydown(button(calculatorText.movePanel), 'ArrowLeft');
+    act(() => { render(h(Host, { crowded: false }), host); });
+    expect([panel().dataset.placement, docked]).toEqual(['floating', false]);
+    expect(button(calculatorText.dockPanel)).toBeDefined();
+  });
+
   it('a workspace on its own keeps its toolbar mode switch (#347)', () => {
     const store = new CalculatorStore({ modes: ['scientific', 'graphing'] });
     act(() => { render(h(CalculatorWorkspace, { store, id: 'w' }), host); });

@@ -160,10 +160,10 @@ function Sitting({ form }: { form: LabForm }) {
   const { index, onReview } = access;
   const current = access.items[index];
   const tools = partTools(part);
-  // The shipped calculator panel (#350) under the part's policy, as a sitting mounts it.
-  const calculator = useCalculatorTool({ policy: part.calculator, attempt: `${form.id}/${part.id}`, stores: calculatorStores });
   // The reference sheet (#377) under the part's policy, as a sitting mounts it: open from prompt to prompt, closed by a new part.
   const reference = useReferenceTool({ allowed: part.reference, scope: `${form.id}/${part.id}` });
+  // The shipped calculator panel (#350) under the part's policy, as a sitting mounts it; floated by an open sheet that crowds it.
+  const calculator = useCalculatorTool({ policy: part.calculator, attempt: `${form.id}/${part.id}`, stores: calculatorStores, crowded: reference.crowds });
   const itemWork = {
     answered: (item: { id: string; kind: LabItem['kind'] }) => answered(work, item.id, item.kind),
     marked: (item: { id: string }) => work.marks[item.id] === true,

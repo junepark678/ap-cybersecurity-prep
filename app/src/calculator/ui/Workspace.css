@@ -132,11 +132,14 @@
   .CalcPanel { position: absolute; display: flex; flex-direction: column; min-height: 0; background: var(--colour-page);
     box-shadow: var(--shadow-popup); }
   .CalcPanel--docked { top: 0; right: 0; bottom: 0; width: min(var(--tool-panel-width), 100%); border-left: 1px solid var(--colour-divider); }
+  /* A floating box is kept in the band's px. While the reference sheet is open the tool layer starts at the sheet's
+     right edge (#377, ExamFrame.css) and says how far in `--calc-panel-inset`: a box that would lie over the sheet is
+     drawn just right of it, and one clear of it stays where it is. */
   .CalcPanel--floating {
     --calc-panel-w: min(var(--calc-panel-width), 100%);
     --calc-panel-h: min(var(--calc-panel-height), 100%);
     width: var(--calc-panel-w); height: var(--calc-panel-h);
-    left: max(0px, min(var(--calc-panel-x), 100% - var(--calc-panel-w)));
+    left: max(0px, min(var(--calc-panel-x) - var(--calc-panel-inset, 0px), 100% - var(--calc-panel-w)));
     top: max(0px, min(var(--calc-panel-y), 100% - var(--calc-panel-h)));
     border: 1px solid var(--colour-divider); border-radius: var(--radius-popup);
   }

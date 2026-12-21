@@ -44,10 +44,14 @@
     .RefFigure :is([fill="#eeeeee"], [fill="#dddddd"], [fill="#cccccc"]) { fill: Canvas; }
     .RefFigure :is([fill="#222222"], [fill="#111111"]) { fill: CanvasText; }
   }
-  /* More contrast: the hidden edges and heights darken to the figure's ink, and the lines thicken a little. */
+  /* More contrast: the lines thicken a little, and where colours are not forced the hidden edges, heights and letters
+     darken to black on the sheet's white. Under forced colours they keep the system's ink above, which a dark theme
+     makes light: black there would vanish into the dark page. */
   @media (prefers-contrast: more) {
-    .RefFigure [stroke]:not([stroke="none"]) { stroke: #000000; }
     .RefFigure [stroke-width="1"] { stroke-width: 1.4; }
+  }
+  @media (prefers-contrast: more) and (forced-colors: none) {
+    .RefFigure [stroke]:not([stroke="none"]) { stroke: #000000; }
     .RefFigure text, .RefFigure tspan { fill: #000000; }
   }
 }

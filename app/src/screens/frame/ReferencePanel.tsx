@@ -5,6 +5,7 @@ import { IconButton } from '../../components';
 import { parseTex, splitMath } from '../../content/math';
 import { linear, mathElement, mathLayout, speak } from '../../render/math';
 import '../../render/Math.css';
+import { TOKENS } from '../../styles/tokens';
 import { referenceText, type ReferenceTextKey } from '../../text/reference';
 import './ReferencePanel.css';
 
@@ -144,6 +145,11 @@ export interface ReferenceTool {
   /** The active part's policy allows the sheet, and nothing blocks it. */
   readonly available: boolean;
   readonly open: boolean;
+  /**
+   * The sheet is open in a window too narrow for the calculator to dock beside it as well (`BOTH_DOCK`): the host
+   * floats the calculator instead (`CalculatorToolOptions.crowded`), so the frame keeps its floor and every control.
+   */
+  readonly crowds: boolean;
   readonly toggle: () => void;
   readonly close: () => void;
   readonly buttonRef: Ref<HTMLButtonElement>;
@@ -156,6 +162,29 @@ export interface ReferenceToolOptions {
   readonly allowed: boolean;
   /** Where the sheet's open state belongs: the open part of an attempt (`<attempt>/<part>`); null when none is open. */
   readonly scope: string | null;
+}
+
+const tokenPx = (name: string) => parseFloat(TOKENS.find(token => token.name === name)!.value);
+
+/**
+ * Where both panels dock beside the question: a window at least the frame's 960 px floor plus the sheet's width wide
+ * (1280 px), so the question keeps at least the band the calculator alone leaves it at the floor.
+ */
+export const BOTH_DOCK = `(min-width: ${tokenPx('--viewport-min-width') + tokenPx('--reference-panel-width')}px)`;
+
+/** Whether `query` matches, kept current as the window changes. False where there is no `matchMedia` (jsdom). */
+function useMedia(query: string): boolean {
+  const read = () => typeof matchMedia === 'function' && matchMedia(query).matches;
+  const [matches, setMatches] = useState(read);
+  useLayoutEffect(() => {
+    if (typeof matchMedia !== 'function') return undefined;
+    const list = matchMedia(query);
+    const change = () => setMatches(list.matches);
+    change();
+    list.addEventListener('change', change);
+    return () => list.removeEventListener('change', change);
+  }, [query]);
+  return matches;
 }
 
 /**
@@ -172,12 +201,13 @@ export function useReferenceTool({ allowed, scope }: ReferenceToolOptions): Refe
   // Leaving the part, or losing the sheet, forgets it was open: coming back finds it closed.
   useLayoutEffect(() => { setOpenIn(current => available && current === scope ? current : null); }, [available, scope]);
   const open = available && openIn === scope;
+  const roomy = useMedia(BOTH_DOCK);
   const close = () => {
     setOpenIn(null);
     buttonRef.current?.focus();
   };
   return {
-    available, open, close, buttonRef,
+    available, open, close, buttonRef, crowds: open && !roomy,
     toggle: () => { if (available) setOpenIn(current => current === scope ? null : scope); },
     panel: open ? <ReferencePanel key={scope} onClose={close} /> : null,
   };

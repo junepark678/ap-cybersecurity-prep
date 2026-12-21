@@ -1,17 +1,18 @@
 // @vitest-environment jsdom
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { referenceFigures } from '../../assets/generated/reference-figures';
 import { checkMathText, splitMath } from '../../content/math';
 import { referenceText, type ReferenceTextKey } from '../../text/reference';
-import { REFERENCE_SHEET, ReferencePanel, useReferenceTool, type ReferenceTool } from './ReferencePanel';
+import { BOTH_DOCK, REFERENCE_SHEET, ReferencePanel, useReferenceTool, type ReferenceTool } from './ReferencePanel';
 
 let host: HTMLElement;
 beforeEach(() => { host = document.body.appendChild(document.createElement('div')); });
 afterEach(() => {
   act(() => render(null, host));
   host.remove();
+  vi.unstubAllGlobals();
 });
 
 const entries = REFERENCE_SHEET.flatMap(group => group.entries);
@@ -106,5 +107,29 @@ describe('the Reference tool (#377)', () => {
       draw(true, 'A/m1');
       expect(tool.open).toBe(false);
     }
+  });
+
+  it('crowds the calculator only while open in a window narrower than the frame floor and the sheet together', () => {
+    expect(BOTH_DOCK).toBe('(min-width: 1280px)');
+    let wide = false;
+    const listeners = new Set<() => void>();
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      get matches() { return query === BOTH_DOCK && wide; },
+      addEventListener: (_: string, listener: () => void) => { listeners.add(listener); },
+      removeEventListener: (_: string, listener: () => void) => { listeners.delete(listener); },
+    }));
+    draw(true, 'A/m1');
+    expect(tool.crowds).toBe(false);
+    act(() => { tool.toggle(); });
+    expect(tool.crowds).toBe(true);
+    // The window widens past 1280 px: room for both.
+    wide = true;
+    act(() => { listeners.forEach(listener => listener()); });
+    expect([tool.open, tool.crowds]).toEqual([true, false]);
+    wide = false;
+    act(() => { listeners.forEach(listener => listener()); });
+    expect(tool.crowds).toBe(true);
+    act(() => { tool.close(); });
+    expect(tool.crowds).toBe(false);
   });
 });

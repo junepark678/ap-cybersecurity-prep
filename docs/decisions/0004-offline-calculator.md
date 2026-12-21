@@ -201,6 +201,10 @@ On expiry or loss of calculator access, hide the calculator and cancel active wo
   the workspace below draws none of its own (`modeSwitch`), and keeps its toolbar switch only on its own, as in the
   calculator lab. The workspace says a change of mode once, whichever switch made it. The mode is part of the stored
   state, so it is kept with the attempt, and `onEnter: clear` returns it to scientific with the rows.
+- **Beside the sheet (#377).** While the reference sheet is open the tool layer starts at the sheet's edge, and a floating
+  place is kept in band coordinates, so a box over the sheet moves beside it and comes back when the sheet closes. In a
+  window narrower than 1280 px the open sheet makes a docked panel float at the band's right (`crowded`): it has no
+  Dock, the band keeps its full width, and the docked place is kept for when the sheet closes.
 
 ## 6. Pinned fixtures and ownership
 
