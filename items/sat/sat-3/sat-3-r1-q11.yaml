@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q11
+slot:
+  number: 11
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-evidence
+  concept: acoustic-detection-weather
+  evidence_kind: explicit-comparison
+  direction: calm-versus-wind
+passage:
+  kind: text
+  paragraphs:
+  - A coastal observatory tested whether a low-cost acoustic sensor could identify the return of a small
+    marsh bird whose calls are often masked by wind. During recorded playback trials, technicians placed
+    the sensor at the edge of a reed bed and counted how often it detected the bird’s call. Detection
+    was high on calm mornings but fell sharply when wind moved the reeds. Because the bird’s population
+    was not being measured, the team described the device as a possible aid for locating quiet survey
+    windows, not as a way to estimate how many birds lived in the marsh.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses evidence from the text to support the claim that the sensor’s
+    usefulness depends on weather?
+options:
+  A: Technicians placed the sensor at the edge of a reed bed during playback trials.
+  B: The team suggested using the device to locate quiet survey windows.
+  C: Call detection was high in calm weather and fell in wind.
+  D: The device was not designed to estimate the marsh’s bird population.
+key: C
+support:
+  quotes:
+  - Detection was high on calm mornings but fell sharply when wind moved the reeds
+rationale:
+- type: paragraph
+  text: Choice C is correct. The passage directly compares detection in calm and windy conditions, reporting
+    more missed calls in wind.
+- type: paragraph
+  text: Choice A is incorrect. Placement describes the trial setup and does not show that usefulness varies
+    with weather.
+- type: paragraph
+  text: Choice B is incorrect. That suggestion reflects the team’s interpretation but does not itself
+    provide the weather comparison.
+- type: paragraph
+  text: Choice D is incorrect. This limits the device’s purpose but says nothing about how weather affects
+    its performance.
+distractors:
+- option: A
+  error: procedure-not-weather-effect
+  note: Placement describes the trial setup and does not show that usefulness varies with weather.
+- option: B
+  error: recommendation-not-evidence
+  note: That suggestion reflects the team’s interpretation but does not itself provide the weather comparison.
+- option: D
+  error: scope-not-weather-effect
+  note: This limits the device’s purpose but says nothing about how weather affects its performance.

@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-method-purpose
+  concept: plateau-soil-sorting
+  evidence_kind: sampling-across-slopes
+  direction: assess-pattern-consistency
+passage:
+  kind: text
+  paragraphs:
+  - On a high plateau, a field team found that tiny dark stones were concentrated on the soil surface,
+    while lighter fragments of the same rock occurred more often just below it. The team proposed that
+    wind had gradually lifted and carried away finer, lighter particles, leaving the heavier pieces exposed.
+    They did not observe the process directly; instead, they compared soil samples from several slopes
+    and checked whether the pattern held where vegetation was sparse.
+stem:
+- type: paragraph
+  text: Which inference about the team’s method is best supported?
+options:
+  A: The team tested whether the pattern appeared on several slopes.
+  B: The team directly watched wind remove the lighter particles.
+  C: The team concluded sparse vegetation caused the stones to become dark.
+  D: The team investigated how the rock fragments originally formed.
+key: A
+support:
+  quotes:
+  - The team proposed that wind had gradually lifted and carried away finer, lighter particles, leaving
+    the heavier pieces exposed
+rationale:
+- type: paragraph
+  text: Choice A is correct. Sampling several slopes tests whether the pattern is broader than one location.
+- type: paragraph
+  text: Choice B is incorrect. The passage explicitly says the team did not directly observe the wind
+    process.
+- type: paragraph
+  text: Choice C is incorrect. Sparse vegetation was a condition they checked, not identified as the cause
+    of the stones’ distribution.
+- type: paragraph
+  text: Choice D is incorrect. The team compares where fragments occur, not how the rock originally formed.
+distractors:
+- option: B
+  error: direct-observation
+  note: The passage explicitly says the team did not directly observe the wind process.
+- option: C
+  error: vegetation-cause
+  note: Sparse vegetation was a condition they checked, not identified as the cause of the stones’ distribution.
+- option: D
+  error: rock-formation
+  note: The team compares where fragments occur, not how the rock originally formed.

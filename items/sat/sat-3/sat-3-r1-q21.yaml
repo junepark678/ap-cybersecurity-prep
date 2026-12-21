@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: purpose-response
+  evidence_kind: experimental-control
+  direction: methodological-response
+passage:
+  kind: text
+  paragraphs:
+  - A food lab compared two methods for cooling a pan of rice. The shallow-tray method brought the center
+    temperature down faster than leaving the rice in the pan. However, the lab's first trial used a tray
+    with twice the surface area of the second trial's tray. ______ the researchers repeated the comparison
+    with trays of equal size before drawing a conclusion about the cooling methods.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Additionally,
+  B: For instance,
+  C: By contrast,
+  D: To address this,
+key: D
+support:
+  convention: transition-logic
+  quotes:
+  - The lab's first trial used a tray with twice the surface area of the second trial's tray.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The transition identifies the relationship between the preceding evidence
+    and the next sentence.
+- type: paragraph
+  text: Choice A is incorrect. This adds a parallel detail but does not explain why the researchers repeated
+    the test.
+- type: paragraph
+  text: Choice B is incorrect. The sentence reports the next methodological step, not an example of the
+    tray difference.
+- type: paragraph
+  text: Choice C is incorrect. The repeated comparison responds to a confounding difference rather than
+    opposing the prior claim.
+distractors:
+- option: A
+  error: punctuation
+  note: This adds a parallel detail but does not explain why the researchers repeated the test.
+- option: B
+  error: grammar
+  note: The sentence reports the next methodological step, not an example of the tray difference.
+- option: C
+  error: meaning
+  note: The repeated comparison responds to a confounding difference rather than opposing the prior claim.

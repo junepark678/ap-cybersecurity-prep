@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: conditional-comparison
+  evidence_kind: trade-off
+  direction: logical-effect
+passage:
+  kind: text
+  paragraphs:
+  - In a coastal study, researchers found that a marsh grass grew slowly in salty water but survived brief
+    flooding. A related inland species grew faster in fresh water yet wilted after even short salt exposure.
+    The team cautioned that neither pattern alone establishes which grass is more successful; each result
+    depends on the conditions in which the plants are measured. The findings ______ a simple ranking of
+    the two species.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: complicate
+  B: confirm
+  C: replace
+  D: conceal
+key: A
+support:
+  quotes:
+  - neither pattern alone establishes which grass is more successful
+rationale:
+- type: paragraph
+  text: Choice A is correct. The contrasting trade-offs make a straightforward ranking harder, so “complicate”
+    accurately describes the findings' effect.
+- type: paragraph
+  text: Choice B is incorrect. The passage explicitly says neither pattern establishes a simple ranking.
+- type: paragraph
+  text: Choice C is incorrect. The findings affect a ranking but do not substitute for one.
+- type: paragraph
+  text: Choice D is incorrect. The results are reported openly; they do not hide a ranking.
+distractors:
+- option: B
+  error: reversal
+  note: The passage explicitly says neither pattern establishes a simple ranking.
+- option: C
+  error: wrong-relation
+  note: The findings affect a ranking but do not substitute for one.
+- option: D
+  error: misdirection
+  note: The results are reported openly; they do not hide a ranking.
