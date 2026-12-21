@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: footbridge-restoration-review
+  evidence_kind: sentence-structure
+  direction: semicolon-independent-clauses
+passage:
+  kind: text
+  paragraphs:
+  - A regional council is reviewing a proposal to restore a stone footbridge that once linked two market
+    streets. Engineers inspected the foundations, and residents shared photographs showing the crossing's
+    role in daily life. The council will publish the inspection summary and comments before voting, allowing
+    readers to weigh practical concerns alongside local history. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The inspection found two cracked supports, the council therefore requested a repair estimate.
+  B: The inspection found two cracked supports; because the council therefore requested a repair estimate.
+  C: 'The inspection found two cracked supports, therefore; the council requested a repair estimate.'
+  D: The inspection found two cracked supports; the council therefore requested a repair estimate.
+key: D
+support:
+  quotes:
+  - A regional council is reviewing a proposal to restore a ston
+  convention: semicolon-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice D is correct. The correct answer applies semicolon independent clauses.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. Because makes the second clause dependent, so it cannot follow a semicolon
+    here.
+- type: paragraph
+  text: Choice C is incorrect. A conjunctive adverb does not make the second clause an explanation or
+    list introduced by a colon.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join these two independent clauses.
+- option: B
+  error: fragment-after-semicolon
+  note: Because makes the second clause dependent, so it cannot follow a semicolon here.
+- option: C
+  error: misused-colon
+  note: The comma before therefore cannot join the clauses, and a semicolon cannot separate therefore from its clause.

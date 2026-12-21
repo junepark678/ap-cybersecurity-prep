@@ -1,0 +1,32 @@
+schema_version: 1
+id: sat-2-r2-upper-q12
+kind: bar-graph
+title: Petitions using new street names
+x_label: District and period
+y_label: Share of petitions (%)
+categories:
+- A0
+- A1
+- B0
+- B1
+series:
+- id: new
+  label: New name
+  values:
+  - 32
+  - 68
+  - 35
+  - 71
+- id: old
+  label: Old name
+  values:
+  - 68
+  - 32
+  - 65
+  - 29
+y:
+  min: 0
+  max: 100
+  step: 20
+scale: 18
+value_labels: true
