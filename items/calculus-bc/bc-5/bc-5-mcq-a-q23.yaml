@@ -22,17 +22,17 @@ slot:
   fingerprint: {task_shape: bound-error, given: formula, concept: lagrange-bound-maclaurin-trig}
 stem:
   - type: paragraph
-    text: 'For P_3(x)=x-x^3/3! approximating sin x, what Lagrange error bound applies on 0≤x≤1/2?'
+    text: 'Given degree 3 and \(P_3(x)=x-x^3/3!\), use \(|R_3(x)|\le M|x|^4/4!\) with \(M=1\) on \(0\le x\le 1/2\). Calculate the bound.'
 
 options:
-  A: '\(0.0005\)'
-  B: '\(0.0011\)'
-  C: '\(0.002\)'
-  D: '\(0.0026041667\)'
+  A: '\(1/6144\)'
+  B: '\(1/1920\)'
+  C: '\(1/640\)'
+  D: '\(1/384\)'
 key: D
 solution:
   - type: paragraph
-    text: 'For the third-degree Maclaurin polynomial, the Lagrange bound uses the fourth derivative. Since the fourth derivative of sine is sine and its absolute value is at most 1 on the interval, M=1. Therefore |R₃(x)|≤M|x|⁴/4!≤(1/2)⁴/24=1/384.'
+    text: 'The stated degree and formula give \(|R_3(x)|\le 1\cdot(1/2)^4/4!=1/384\). This is the requested bound using the specified \(M=1\).'
 methods:
   - name: lagrange-remainder-bound
     summary: Use the fourth derivative maximum on the interval in the Lagrange remainder formula.
@@ -40,20 +40,22 @@ methods:
     summary: Identify the fourth derivative of sine and bound its absolute value by one.
 distractors:
   - option: A
-    error: wrong-derivative-order
-    note: Uses an unnecessarily large derivative order in the remainder estimate.
+    error: use-wrong-endpoint
+    note: 'Uses \(x=1/4\) in place of the interval endpoint \(1/2\): \((1/4)^4/4!=1/6144\).'
   - option: B
-    error: incorrect-factorial
-    note: Uses an incorrect factorial divisor in the remainder estimate.
+    error: use-wrong-factorial
+    note: 'Uses \(5!\) instead of \(4!\): \((1/2)^4/5!=1/1920\).'
   - option: C
-    error: underestimated-derivative-maximum
-    note: Uses a derivative maximum smaller than a valid interval bound.
+    error: use-wrong-maximum
+    note: 'Uses \(M=3/5\) instead of the stated \(M=1\): \((3/5)(1/2)^4/4!=1/640\).'
 skeleton: Apply the Lagrange remainder bound to a Maclaurin polynomial and state the derivative maximum used.
 params:
   degree: 3
+  remainder_order: 4
+  maximum: 1
   lower_endpoint: 0
   upper_numerator: 1
   upper_denominator: 2
 bindings:
-  - {in: stem, at: '0', text: 'For P_<<degree>>(x)=x−x^<<degree>>/3! approximating sin x, what Lagrange error bound applies on <<lower_endpoint>>≤x≤<<upper_numerator>>/<<upper_denominator>>?'}
-task: what Lagrange error bound applies on 0≤x≤1/2?
+  - {in: stem, at: '0', text: 'Given degree <<degree>> and \(P_<<degree>>(x)=x-x^<<degree>>/<<degree>>!\), use \(|R_<<degree>>(x)|\le M|x|^<<remainder_order>>/<<remainder_order>>!\) with \(M=<<maximum>>\) on \(<<lower_endpoint>>\le x\le <<upper_numerator>>/<<upper_denominator>>\). Calculate the bound.'}
+task: Calculate the bound.
