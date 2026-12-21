@@ -8,7 +8,7 @@ stem:
   text: >-
     A Taylor polynomial approximates \(e^x\) on \([0,1]\).
     What is the value of \(\int_0^1 e^x\,dx\), to the nearest thousandth?
-options: {A: '\(1.690\)', B: '\(1.704\)', C: '\(1.718\)', D: '\(1.750\)'}
+options: {A: '\(1.000\)', B: '\(1.700\)', C: '\(1.718\)', D: '\(3.718\)'}
 key: C
 solution:
 - type: paragraph
@@ -19,9 +19,9 @@ methods:
 - {name: definite-integral-calculator, summary: Enter the stated integrand and bounds in the definite-integral command.}
 - {name: antiderivative-check, summary: Use the antiderivative \(e^x\) and evaluate it at both bounds.}
 distractors:
-- {option: A, error: integrate-taylor-polynomial, note: Integrates the displayed cubic Taylor polynomial instead of the stated exponential function.}
-- {option: B, error: round-intermediate-exponential, note: Rounds the exponential value prematurely before subtracting its value at the lower bound.}
-- {option: D, error: add-endpoint-values, note: Adds endpoint function values instead of evaluating the net change in an antiderivative.}
+- {option: A, error: use-left-endpoint-rectangle, note: Uses the left endpoint value (e^0=1) as a rectangle estimate across the unit interval.}
+- {option: B, error: truncate-intermediate-exponential, note: 'Truncates e to 2.70 before subtracting 1, producing 1.700.'}
+- {option: D, error: add-endpoint-values, note: Adds the endpoint values (e^0+e^1=1+e) instead of evaluating their net change.}
 calculator_path:
 - {op: integral, expr: 'exp(x)', from: '0', to: '1', reads: 'The definite integral is approximately 1.718282.'}
 - {op: evaluate, expr: '1+1/2+1/6+1/24', reads: 'The integral of the cubic Taylor polynomial is approximately 1.708333.'}
