@@ -27,8 +27,8 @@ slot:
     concept: de-from-proportionality-statement
 stem:
 - type: paragraph
-  text: At a pottery glazing bench, dry glaze powder is added to a mixing bowl until the mass of powder
-    in the bowl reaches 18 grams. Before the target is reached, the rate at which the mass increases is
+  text: At a pottery glazing bench, dry glaze powder is added to a mixing bowl toward a target mass of
+    18 grams. Before the target is reached, the rate at which the mass increases is
     proportional to the mass of powder still needed to reach the target.
 - type: paragraph
   text: Let \(m\) be the mass of powder in the bowl, in grams, at time \(t\), and let \(k\) be the positive
@@ -70,8 +70,8 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: At a pottery glazing bench, dry glaze powder is added to a mixing bowl until the mass of powder
-    in the bowl reaches <<target>> grams.
+  text: At a pottery glazing bench, dry glaze powder is added to a mixing bowl toward a target mass of
+    <<target>> grams.
 - in: stem
   at: '0'
   text: Before the target is reached, the rate at which the mass increases is proportional to the mass

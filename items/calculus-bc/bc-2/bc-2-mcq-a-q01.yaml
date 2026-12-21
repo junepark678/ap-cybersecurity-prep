@@ -27,8 +27,9 @@ slot:
     concept: increasing-intervals-from-sign-table
 stem:
 - type: paragraph
-  text: The table gives the sign of \(f'\) on open subintervals of the domain of a differentiable function
-    \(f\). What is the largest open interval on which \(f\) is increasing?
+  text: The table gives the sign of \(f'\) on open subintervals of the domain of a function \(f\)
+    that is differentiable throughout the interval covered by the table. What is the largest open
+    interval on which \(f\) is increasing?
 - type: table
   columns:
   - Interval
@@ -53,7 +54,8 @@ key: B
 solution:
 - type: paragraph
   text: The derivative is positive on both \((3,6)\) and \((6,8)\), so \(f\) increases on each of those
-    intervals. Since \(f\) is continuous at \(x=6\), it increases throughout \((3,8)\).
+    intervals. Since \(f\) is differentiable throughout the interval covered by the table, it is
+    continuous at \(x=6\) and increases throughout \((3,8)\).
 - type: paragraph
   text: The derivative is negative on \((1,3)\) and \((8,11)\), so extending the interval in either direction
     would include a stretch where \(f\) decreases.
@@ -82,8 +84,8 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: The table gives the sign of \(f'\) on open subintervals of the domain of a differentiable function
-    \(f\).
+  text: The table gives the sign of \(f'\) on open subintervals of the domain of a function \(f\)
+    that is differentiable throughout the interval covered by the table.
 - in: stem
   at: 1.columns.0
   text: Interval
