@@ -20,7 +20,8 @@ import { sampleFunction, SAMPLING, type Curve, type SampleSpec } from './sampler
  *   either is a break of h and never an intersection. Both f and g must have a value at the point, as printed and as found,
  *   and y must be known to within a pixel: where f and g both run off to infinity, h can still cross zero. Where f and g are
  *   one curve computed two ways (a fitted line and the row it fits), h is only rounding: where each sample of it is within
- *   the rounding at that sample, they are said to be equal there, not to cross at every unit in the last place (`flatsOf`).
+ *   the rounding bound of f and g at that sample (`PlottableFunction.rounding`), they are said to be equal there, not to
+ *   cross at every unit in the last place (`flatsOf`).
  * - Extrema are bracketed by a sign change of the forward differences of the drawn samples of one piece (never across a
  *   break), refined by golden-section search, and kept only when the value at the result stands clear of the rounding noise
  *   on both sides, and of the bracket's two ends. A neighbour that passes the result moves it there (the search can end a
@@ -56,7 +57,12 @@ export const POINTS = {
   goldenProbes: 96,
   /** Times an extremum moves to a neighbour that passes it before it is given up. */
   climbMoves: 16,
-  /** Samples along a run near zero asked whether they wander by their own size before a run is looked at closely (`flatsOf`). */
+  /**
+   * A value within this many times the rounding bound of its rows there (`PlottableFunction.rounding`, first order, one unit a
+   * operation) is rounding (`flatsOf`): room for second-order terms and for library functions within an ulp.
+   */
+  roundingFactor: 2,
+  /** Samples along a run near zero, where no row gives a bound, asked whether they wander by their own size (`flatsOf`). */
   flatProbes: 9,
   /** Most significant digits printed for any coordinate: the last few of a double are where a noise estimate is least sure. */
   maxDigits: 12
@@ -279,6 +285,22 @@ function* valueOf(fn: PlottableFunction, x: number, budget: Budget): Generator<v
   if (typeof result === 'number') return Number.isFinite(result) ? result : undefined;
   if (result.code === 'budgetExceeded') throw new Exhausted();
   return undefined;
+}
+
+/** The bound on the rounding in the value of each of `rows` at `x`, summed (`PlottableFunction.rounding`); null if one gives none. */
+function* roundingBound(rows: readonly PlottableFunction[], x: number, budget: Budget): Generator<void, number | null> {
+  let sum = 0;
+  for (const row of rows) {
+    if (!row.rounding) return null;
+    const bound = yield* row.rounding(x, budget);
+    if (bound === null) return null;
+    if (typeof bound !== 'number') {
+      if (bound.code === 'budgetExceeded') throw new Exhausted();
+      return null;
+    }
+    sum += bound;
+  }
+  return sum;
 }
 
 /**
@@ -777,64 +799,71 @@ function joinedPieces(curve: Curve): number[][] {
  *
  * Every sample is judged on its own, against the rounding where it is, never against noise measured elsewhere. Only a run of
  * three or more samples of one piece (`joinedPieces`), across more than a column, all within the root bar of zero and not all
- * exactly zero, is looked at (a run of exact zeros is the sampler's `zeroSpans`, whose ends are exact). A sample there is rounding when:
- * - it is exactly zero;
- * - for f - g (`sources` are f and g), |f - g| is within twice `POINTS.noiseEpsilons` rounding errors of |f| + |g| there,
- *   from the values at that x only, so a jump of f and g elsewhere does not count (for a fitted curve, the size of the terms
- *   it sums there, `sizeAt`, in place of its value: its coefficients' rounding is smooth, and no wander shows it);
- * - or `fn` itself wanders there by as much (`roundingAt`), which a sample at the end of a piece cut by a break is not asked.
- * A run in which no sample is rounding by size, and none of up to `POINTS.flatProbes` samples along it wanders, is left alone.
+ * exactly zero, is looked at (a run of exact zeros is the sampler's `zeroSpans`, whose ends are exact). A sample there is rounding
+ * when it is exactly zero, or when its value is within `POINTS.roundingFactor` times the rounding bound of `rows` there (`fn`
+ * itself, or f and g for f - g), summed: how far each row's evaluation at that x can be from its exact value, through the
+ * rounding of its output and of every argument inside it (`PlottableFunction.rounding`). Where f and g are one curve, f - g is
+ * within that bound everywhere; a real difference, however small, is not, once it is above what the rows' own rounding can make.
+ *
+ * A row with a derivative or an integral in it gives no bound. There a sample is rounding when `fn` wanders there by as much as
+ * its value (`roundingAt`), which a sample at the end of a piece cut by a break is not asked (next to a jump, values wander by
+ * the jump), and only in a run where one of up to `POINTS.flatProbes` such samples does.
  *
  * Three or more rounding samples in a row, across more than a column, are a band. Where the samples either side of it are not
  * rounding and are of opposite signs, the curves cross in it, once as far as rounding lets anyone tell: that is a crossing,
  * anywhere between those samples (`sin(x)` and `x - x^3/6 + x^5/120` near 0, zoomed in). Otherwise the band is a stretch where
  * the two are equal, said in words, ending between its last rounding sample and the next (or exactly at the edge of the view).
  */
-function* flatsOf(fn: PlottableFunction, sources: readonly PlottableFunction[], curve: Curve, context: Context, budget: Budget): Generator<void, Flats> {
+function* flatsOf(fn: PlottableFunction, rows: readonly PlottableFunction[], curve: Curve, context: Context, budget: Budget): Generator<void, Flats> {
   const { view } = context.spec;
-  const flats: Flat[] = [];
+  const found: { flat: Flat; piece: number; fromBreak: boolean; toBreak: boolean }[] = [];
   const crossings: CheckedZero[] = [];
   const covered: Span[] = [];
-  for (const piece of joinedPieces(curve)) {
+  for (const [index, piece] of joinedPieces(curve).entries()) {
     const n = piece.length / 2;
     const px = (k: number): number => piece[2 * k]!;
     const py = (k: number): number => piece[2 * k + 1]!;
     // The end samples of a piece that a break cuts: next to a discontinuity, where values nearby wander by the jump.
     const atBreak = (k: number): boolean => (k === 0 && px(0) > view.xMin) || (k === n - 1 && px(n - 1) < view.xMax);
+    const bounds = new Map<number, number | null>();
+    const boundAt = function* (k: number): Generator<void, number | null> {
+      if (!bounds.has(k)) bounds.set(k, yield* roundingBound(rows, px(k), budget));
+      return bounds.get(k)!;
+    };
+    // A sample above the root bar beside one within it is in the run too when the rows' rounding there covers its value: next
+    // to a hole of a rational row ((x^2 - 0.01)/(x - 0.1) within an ulp of 0.1) the value can be off by far more than the bar.
+    const near = Array.from({ length: n }, (_, k) => Math.abs(py(k)) <= context.rootBar);
+    const inRun = near.slice();
+    for (let k = 0; k < n; k += 1) {
+      if (near[k] || !(near[k - 1] || near[k + 1]) || !Number.isFinite(py(k))) continue;
+      const bound = yield* boundAt(k);
+      inRun[k] = bound !== null && Math.abs(py(k)) <= POINTS.roundingFactor * bound;
+    }
     for (let start = 0; start < n;) {
-      if (!(Math.abs(py(start)) <= context.rootBar)) { start += 1; continue; }
+      if (!inRun[start]) { start += 1; continue; }
       let end = start;
-      while (end + 1 < n && Math.abs(py(end + 1)) <= context.rootBar) end += 1;
+      while (end + 1 < n && inRun[end + 1]) end += 1;
       const s = start, e = end;
       start = end + 1;
       if (e - s < 2 || px(e) - px(s) <= context.dx) continue;
       const indexes = Array.from({ length: e - s + 1 }, (_, i) => s + i);
       if (indexes.every(k => py(k) === 0)) continue;
 
-      const bySize = new Map<number, boolean>();
-      for (const k of indexes) {
-        if (!sources.length || py(k) === 0) continue;
-        let size = 0;
-        for (const source of sources) {
-          const value = Math.abs((yield* valueOf(source, px(k), budget)) ?? 0);
-          size += source.sizeAt ? Math.max(value, source.sizeAt(px(k))) : value;
-        }
-        bySize.set(k, Math.abs(py(k)) <= 2 * POINTS.noiseEpsilons * EPS * size);
+      for (const k of indexes) if (py(k) !== 0) yield* boundAt(k);
+      // Where no row gives a bound, the wander is asked, and only in a run where a few samples spread along it show some.
+      const unbounded = indexes.filter(k => bounds.get(k) === null && !atBreak(k));
+      let wanders = false;
+      const probes = Math.min(POINTS.flatProbes, unbounded.length);
+      for (let j = 0; j < probes && !wanders; j += 1) {
+        const k = unbounded[probes === 1 ? 0 : Math.round(j * (unbounded.length - 1) / (probes - 1))]!;
+        wanders = yield* roundingAt(fn, px(k), py(k), context, budget);
       }
-      let rounding = [...bySize.values()].some(Boolean);
-      if (!rounding) {
-        const asked = indexes.filter(k => py(k) !== 0 && !atBreak(k));
-        const probes = Math.min(POINTS.flatProbes, asked.length);
-        for (let j = 0; j < probes && !rounding; j += 1) {
-          const k = asked[probes === 1 ? 0 : Math.round(j * (asked.length - 1) / (probes - 1))]!;
-          rounding = yield* roundingAt(fn, px(k), py(k), context, budget);
-        }
-      }
-      if (!rounding) continue;
 
       const within = new Set<number>();
       for (const k of indexes) {
-        if (py(k) === 0 || bySize.get(k) || (!atBreak(k) && (yield* roundingAt(fn, px(k), py(k), context, budget)))) within.add(k);
+        const bound = bounds.get(k);
+        if (py(k) === 0 || (typeof bound === 'number' && Math.abs(py(k)) <= POINTS.roundingFactor * bound) ||
+          (bound === null && wanders && !atBreak(k) && (yield* roundingAt(fn, px(k), py(k), context, budget)))) within.add(k);
       }
       for (let a = s; a <= e;) {
         if (!within.has(a)) { a += 1; continue; }
@@ -860,10 +889,28 @@ function* flatsOf(fn: PlottableFunction, sources: readonly PlottableFunction[], 
           : px(0) <= view.xMin ? { x: view.xMin, error: 0 } : { x: px(0), error: context.dx };
         const to = last < n - 1 ? { x: px(last) + (px(last + 1) - px(last)) / 2, error: (px(last + 1) - px(last)) / 2 }
           : px(n - 1) >= view.xMax ? { x: view.xMax, error: 0 } : { x: px(n - 1), error: context.dx };
-        flats.push({ from: from.x, to: to.x, fromText: honestText(from.x, from.error), toText: honestText(to.x, to.error) });
+        found.push({
+          flat: { from: from.x, to: to.x, fromText: honestText(from.x, from.error), toText: honestText(to.x, to.error) },
+          piece: index, fromBreak: first === 0 && px(0) > view.xMin, toBreak: last === n - 1 && px(n - 1) < view.xMax
+        });
         covered.push({ from: from.x, to: to.x });
       }
     }
+  }
+  // Equal right up to a break from both sides, where the break is a single x (a hole or a pole of both, closer than a column on
+  // either side: (x^2 - 1)/(x - 1) and x + 1 at 1, tan(x) and sin(x)/cos(x) at 90 degrees): one stretch, as when no sample
+  // falls on that x. A stretch of x where neither has a value is wider, and keeps the two stretches apart.
+  const flats: Flat[] = [];
+  let previous: (typeof found)[number] | undefined;
+  for (const item of found) {
+    const last = flats[flats.length - 1];
+    if (last && previous && previous.toBreak && item.fromBreak && item.piece === previous.piece + 1 && item.flat.from - last.to <= context.dx) {
+      covered.push({ from: last.to, to: item.flat.from });
+      flats[flats.length - 1] = { from: last.from, fromText: last.fromText, to: item.flat.to, toText: item.flat.toText };
+    } else {
+      flats.push(item.flat);
+    }
+    previous = item;
   }
   return { flats, crossings, covered };
 }
@@ -880,19 +927,30 @@ function* offGraph(fn: PlottableFunction, x: number, xText: string, budget: Budg
 
 /**
  * The stretches where `fn` is zero, each said once (`zero`): the exact ones the sampler found, and those zero to within
- * rounding (`flatsOf`), which take in any exact one inside them. Returns what `flatsOf` found.
+ * rounding (`flatsOf`), which take in any exact one inside them. Returns what `flatsOf` found, with every stretch said covered.
  */
 function* zeroStretches(
-  fn: PlottableFunction, sources: readonly PlottableFunction[], curve: Curve, ids: readonly string[], context: Context, budget: Budget, found: Found
+  fn: PlottableFunction, rows: readonly PlottableFunction[], curve: Curve, ids: readonly string[], context: Context, budget: Budget, found: Found
 ): Generator<void, Flats> {
-  const flats = yield* flatsOf(fn, sources, curve, context, budget);
+  const flats = yield* flatsOf(fn, rows, curve, context, budget);
   const stretches: Flat[] = [...flats.flats];
   for (const [first, last] of curve.zeroSpans) {
     if (inFlat(flats.covered, first, context) && inFlat(flats.covered, last, context)) continue;
     stretches.push(yield* stretchOf(fn, first, last, y => y === 0, context, budget));
   }
-  for (const stretch of stretches.sort((a, b) => a.from - b.from)) found.notes.push({ kind: 'zero', ids, ...stretch });
-  return flats;
+  // A stretch is said once: the sampler can find one stretch of exact zeros on each side of a hole, and each runs across it.
+  const said: Flat[] = [];
+  for (const stretch of stretches.sort((a, b) => a.from - b.from)) {
+    const last = said[said.length - 1];
+    if (last && stretch.from <= last.to + context.dx / 2048) {
+      if (stretch.to > last.to) said[said.length - 1] = { ...last, to: stretch.to, toText: stretch.toText };
+    } else {
+      said.push(stretch);
+    }
+  }
+  for (const stretch of said) found.notes.push({ kind: 'zero', ids, ...stretch });
+  // Every x of a stretch said in words is covered, exact ones too: an end of a domain there is no point of its own.
+  return { ...flats, covered: [...flats.covered, ...said.map(({ from, to }) => ({ from, to }))] };
 }
 
 /**
@@ -924,7 +982,7 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
   const ids = [fn.id];
   if (curve.unresolved.length) found.notes.push({ kind: 'unresolved', ids, at: curve.unresolved });
   // Stretches zero to within rounding, with every root, turn and level of the rounding inside them left out.
-  const flats = yield* zeroStretches(fn, [], curve, ids, context, budget, found);
+  const flats = yield* zeroStretches(fn, [fn], curve, ids, context, budget, found);
   if (moreThanListed(curve, flats, context)) found.notes.push({ kind: 'more', ids, what: 'roots' });
 
   // Roots: the sampler's, each checked again, and the ones it joined with a neighbour found again.

@@ -5,6 +5,7 @@ import { parseRow, type ParseOutcome } from '../parser';
 import { assertUniqueIds, planRowModel, type AnalyzedRow, type RowModel } from '../row-model';
 import { finish } from '../scheduler';
 import { isFailure, isValue, type Angle, type Failure, type Span } from '../types';
+import { roundingOf } from './rounding';
 
 /**
  * One row of the calculator as the graph is given it: `f(x)=x^2-3` names a function, a bare expression such as `x^2-3`
@@ -29,10 +30,12 @@ export interface PlottableFunction {
   /** Evaluates at one point at once, with a fresh budget. For readouts, where one point costs microseconds. */
   readonly valueAt: (x: number) => number | Failure;
   /**
-   * The size of the values an evaluation at x works with, which its rounding is relative to, where that can be far larger
-   * than the value: a fitted curve sums terms whose coefficients carry the fit's own rounding. Absent: the value's own size.
+   * A bound on how far `evaluate(x)` can be from the function's exact value at x through rounding alone, output and arguments
+   * both (`roundingOf` for a row; for a fitted curve, from the size of the terms it sums). Spends from `budget` like an
+   * evaluation and returns its `budgetExceeded` failure when that runs out. Null where there is no bound to give (a row with a
+   * derivative or an integral in it). Absent: none is known.
    */
-  readonly sizeAt?: (x: number) => number;
+  readonly rounding?: (x: number, budget: Budget) => Generator<void, number | Failure | null>;
   /**
    * Why the function cannot be evaluated at any x (a row it names failed), or null. Evaluates the rows it names, once,
    * the first time any function of the set is evaluated.
@@ -77,23 +80,37 @@ function bareAsDefinition(): (text: string) => ParseOutcome {
 
 const isHidden = (row: AnalyzedRow): boolean => row.defines?.startsWith(HIDDEN) === true;
 
+/** What the rows a graph job computes stand for: the bindings, and for each value, the bound on its own rounding (null: none). */
+interface Named { readonly bindings: ReadonlyMap<string, Binding>; readonly errors: ReadonlyMap<string, number | null> }
+
 /** The rows a graph job computes, once: the values and functions the plotted rows may name. */
 class Definitions {
-  private bindings: ReadonlyMap<string, Binding> | null = null;
+  private named: Named | null = null;
 
   constructor(private readonly model: RowModel, private readonly angle: Angle) {}
 
   *ready(): Generator<void, ReadonlyMap<string, Binding>> {
-    if (this.bindings) return this.bindings;
+    return (yield* this.withErrors()).bindings;
+  }
+
+  *withErrors(): Generator<void, Named> {
+    if (this.named) return this.named;
     const bindings = new Map<string, Binding>();
+    const errors = new Map<string, number | null>();
     const budget: Budget = { remaining: LIMITS.maxSteps };
     for (const index of this.model.order) {
       const row = this.model.rows[index]!;
       const { binding } = yield* evaluateRow(row, { angle: this.angle, budget, nesting: { depth: 0 }, bindingFor: name => bindings.get(name) });
-      if (binding && row.defines && this.model.definers.get(row.defines)?.length === 1) bindings.set(row.defines, binding);
+      if (!binding || !row.defines || this.model.definers.get(row.defines)?.length !== 1) continue;
+      bindings.set(row.defines, binding);
+      if (binding.kind === 'value' && row.parsed?.kind === 'variable') {
+        const names = { binding: (name: string) => bindings.get(name), error: (name: string) => errors.get(name) };
+        const error = roundingOf(row.parsed.expression, null, 0, names, this.angle, budget);
+        errors.set(row.defines, typeof error === 'number' ? error : null);
+      }
     }
-    this.bindings ??= bindings;
-    return this.bindings;
+    this.named ??= { bindings, errors };
+    return this.named;
   }
 }
 
@@ -168,6 +185,13 @@ function plottable(
     if (isFailure(result)) return direct ? result : stripCall(result, name);
     return { code: 'syntax', span: { start: 0, end: input.text.length }, message: 'This row has no value.' };
   }
+  function* rounding(x: number, budget: Budget): Generator<void, number | Failure | null> {
+    const { bindings, errors } = yield* definitions.withErrors();
+    const names = { binding: (name: string) => bindings.get(name), error: (name: string) => errors.get(name) };
+    const bound = roundingOf(expression, parameter, x, names, angle, budget);
+    yield;
+    return bound === 'budget' ? { code: 'budgetExceeded', span: NOWHERE, message: 'The calculation is too long to finish.' } : bound;
+  }
   const valueAt = (x: number): number | Failure => finish(evaluate(x, { remaining: LIMITS.maxSteps }));
-  return { ok: true, id: input.id, text: input.text, label, evaluate, valueAt, definition };
+  return { ok: true, id: input.id, text: input.text, label, evaluate, valueAt, definition, rounding };
 }

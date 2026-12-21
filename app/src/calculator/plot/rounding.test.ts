@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import type { Failure } from '../types';
+import { compileAll, type PlottableFunction } from './compile';
+
+const rowsOf = (texts: readonly string[]): PlottableFunction[] =>
+  compileAll(texts.map((text, index) => ({ id: `r${index + 1}`, text })), 'radians').filter((fn): fn is PlottableFunction => fn.ok);
+
+function boundOf(fn: PlottableFunction, x: number): number | Failure | null {
+  const job = fn.rounding!(x, { remaining: 10_000 });
+  let step = job.next();
+  while (!step.done) step = job.next();
+  return step.value;
+}
+
+const value = (fn: PlottableFunction, x: number): number => fn.valueAt(x) as number;
+const xs = Array.from({ length: 2001 }, (_, index) => -10 + index / 100);
+
+describe('the rounding bound of a row (review round 5 of #460)', () => {
+  it.each([
+    ['cos(x)', 'sin(pi/2-x)'], ['sin(x)', 'sin(x-2pi)'], ['sin(2x)', '2sin(x)cos(x)'], ['x', '(x+0.1)-0.1'],
+    ['sin(x)^2+cos(x)^2', '1'], ['e^(x)*e^(-x)', '1'], ['(x+1)^2', 'x^2+2x+1'], ['ln(e^x)', 'x'], ['(x-1)^3', 'x^3-3x^2+3x-1']
+  ])('covers every difference of %s and %s, which are one curve, at 2001 x across the view', (f, g) => {
+    const [first, second] = rowsOf([f, g]);
+    for (const x of xs) {
+      const bound = (boundOf(first!, x) as number) + (boundOf(second!, x) as number);
+      expect(Math.abs(value(first!, x) - value(second!, x)), `x = ${x}`).toBeLessThanOrEqual(bound);
+      expect(bound, `x = ${x}`).toBeLessThan(1e-12 * Math.max(1, Math.abs(value(first!, x))));
+    }
+  });
+
+  it('covers the rounding of an internal argument that is far larger than the value: sin(pi/2 - x) near a zero of cos', () => {
+    const [row] = rowsOf(['sin(pi/2-x)']);
+    const x = -7.8193146417445485; // 0.035 from -5pi/2, where the review found a difference of 8.33e-16 against a bound of 4.93e-16
+    expect(boundOf(row!, x) as number).toBeGreaterThan(1e-15);
+  });
+
+  it('stays relative to the value where the arguments are exact: e^(-2x^2) far out, and sin(x) next to its roots', () => {
+    const [bell, sine] = rowsOf(['e^(-2x^2)', 'sin(x)']);
+    expect(boundOf(bell!, 5) as number).toBeLessThan(1e-34 * 1e3);
+    expect(boundOf(bell!, 5) as number).toBeLessThan(value(bell!, 5) * 1e-12);
+    for (const x of [Math.PI, 3 * Math.PI, 1e-3]) expect(boundOf(sine!, x) as number).toBeLessThanOrEqual(2 * Number.EPSILON * Math.abs(value(sine!, x)) + 1e-300);
+  });
+
+  it('carries the rounding of a value another row defines, and of a function another row defines', () => {
+    const [scaled, divided, called, written] = rowsOf(['a=0.1', 'a*x', 'x/10', 'f(t)=t^2-1', 'f(x)', '(x-1)(x+1)']);
+    for (const x of xs) {
+      expect(Math.abs(value(scaled!, x) - value(divided!, x))).toBeLessThanOrEqual((boundOf(scaled!, x) as number) + (boundOf(divided!, x) as number));
+      expect(Math.abs(value(called!, x) - value(written!, x))).toBeLessThanOrEqual((boundOf(called!, x) as number) + (boundOf(written!, x) as number));
+    }
+  });
+
+  it('gives no bound for a row with a derivative or an integral in it, or where the row has no value', () => {
+    const [slope, area, root] = rowsOf(['derivative(x^2,x)', 'integral(x^2,0,1)+x', 'sqrt(x)']);
+    expect(boundOf(slope!, 1)).toBeNull();
+    expect(boundOf(area!, 1)).toBeNull();
+    expect(boundOf(root!, -1)).toBeNull();
+    expect(boundOf(root!, 4)).toBeGreaterThan(0);
+  });
+
+  it('spends one step a node from the budget it is given, and says when that runs out', () => {
+    const [row] = rowsOf(['sin(pi/2-x)']);
+    const budget = { remaining: 3 };
+    const job = row!.rounding!(1, budget);
+    let step = job.next();
+    while (!step.done) step = job.next();
+    expect(step.value).toMatchObject({ code: 'budgetExceeded' });
+  });
+});

@@ -104,12 +104,13 @@ FLOAT = {
 
 
 def python_text(source):
-    """A row or closed form in calculator syntax: ^ for powers, and 2x or (x-1)(x-2) multiply."""
+    """A row or closed form in calculator syntax: ^ is a power; 2x, 2sin(x), (x-1)(x-2) multiply."""
     text = source.replace("^", "**")
     text = re.sub(r"(\d)\s*\(", r"\1*(", text)
-    text = re.sub(r"(\d)(x|pi)\b", r"\1*\2", text)
+    # A digit before a name multiplies it (2x, 2pi, 2sin), except the e of a number such as 1e-6.
+    text = re.sub(r"(\d)(?=[a-z])(?!e[+-]?\d)", r"\1*", text)
     text = re.sub(r"\)\s*\(", ")*(", text)
-    return re.sub(r"\)\s*x\b", ")*x", text)
+    return re.sub(r"\)\s*(?=[a-z])", ")*", text)
 
 
 def parse(source):

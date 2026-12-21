@@ -417,3 +417,96 @@ describe('a small difference that is far above its own rounding is real (review 
     expect(zeroNotes(result)).toEqual(['r1 0..1']);
   });
 });
+
+describe('the battery that defines done for rows equal to within rounding (review round 5 of #460)', () => {
+  const SIZES = [[321, 199], [800, 400]] as const;
+  const crossingsOf = (result: PointsResult, ids: string[]) =>
+    result.points.filter(point => point.kinds.includes('intersection') && point.ids.join() === ids.join());
+  const notesOf = (result: PointsResult, ids: string[]) =>
+    result.notes.filter(note => 'ids' in note && note.ids.join() === ids.join())
+      .map(note => note.kind === 'zero' ? `zero ${note.fromText}..${note.toText}` : note.kind);
+  const unfinished = (result: PointsResult) => result.notes.some(note => note.kind === 'unfinished');
+  const EQUAL = [
+    ['cos(x)', 'sin(pi/2-x)'], ['sin(x)', 'sin(x-2pi)'], ['sin(2x)', '2sin(x)cos(x)'], ['x', '(x+0.1)-0.1'], ['sin(x)^2+cos(x)^2', '1'],
+    ['e^(x)*e^(-x)', '1'], ['(x+1)^2', 'x^2+2x+1'], ['ln(e^x)', 'x']
+  ];
+  const FITS: [string, DataRow[], Model][] = [
+    ['x', [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']], 'linear'],
+    ['x^2', [['-1', '1'], ['0', '0'], ['1', '1'], ['2', '4']], 'quadratic'],
+    ['2^x', [['0', '1'], ['1', '2'], ['2', '4'], ['3', '8']], 'exponential']
+  ];
+
+  it.each(SIZES)('says each of eight pairs of rows that are one curve is equal across the view, with no intersection, at %i by %i', (columns, height) => {
+    for (const rows of EQUAL) {
+      const result = runSized(rows, columns, height);
+      expect(crossingsOf(result, ['r1', 'r2']), rows.join(' and ')).toEqual([]);
+      expect(notesOf(result, ['r1', 'r2']), rows.join(' and ')).toEqual(['zero -10..10']);
+      expect(unfinished(result), rows.join(' and ')).toBe(false);
+    }
+  });
+
+  it.each(SIZES)('says the exact linear, quadratic and exponential fits and the rows they fit are equal across the view, at %i by %i', (columns, height) => {
+    for (const [row, data, model] of FITS) {
+      const result = runFitted([row], [{ rows: data, model }], columns, height);
+      expect(crossingsOf(result, ['r1', 'fit1']), model).toEqual([]);
+      expect(notesOf(result, ['r1', 'fit1']), model).toEqual(['zero -10..10']);
+    }
+  });
+
+  it.each(SIZES)('keeps the true points: e^(-2x^2) has no zero stretch, and e^(-2x^2)sin(x) has 15 points, at %i by %i', (columns, height) => {
+    const bell = runSized(['e^(-2x^2)'], columns, height);
+    expect(kinds(bell)).toEqual(['maximum:r1@0']);
+    expect(bell.notes).toEqual([]);
+    const damped = runSized(['e^(-2x^2)*sin(x)'], columns, height);
+    expect(damped.points).toHaveLength(15);
+    expect(damped.notes).toEqual([]);
+  });
+
+  it.each(SIZES)('keeps one crossing where there is one: sin and its Taylor polynomial at 0, two steps at 1/2, x^3 and 0 at 0, at %i by %i', (columns, height) => {
+    for (const [rows, at, text] of [[['sin(x)', 'x-x^3/6+x^5/120'], 0, '0'], [['floor(x)', 'floor(x)+0.00001(x-0.5)'], 0.5, '0.5'], [['x^3', '0'], 0, '0']] as const) {
+      const result = runSized(rows, columns, height);
+      const [crossing, ...others] = crossingsOf(result, ['r1', 'r2']);
+      expect(others, rows.join(' and ')).toEqual([]);
+      expect(Math.abs(crossing!.x - at), rows.join(' and ')).toBeLessThanOrEqual(crossing!.xError + 1e-12);
+      expect([crossing!.xText, crossing!.touch], rows.join(' and ')).toEqual([text, false]);
+      expect(notesOf(result, ['r1', 'r2']), rows.join(' and ')).toEqual([]);
+    }
+    const tangent = runSized(['x^2', '0'], columns, height);
+    expect(crossingsOf(tangent, ['r1', 'r2']).map(point => [point.xText, point.touch])).toEqual([['0', true]]);
+    expect(notesOf(tangent, ['r1', 'r2'])).toEqual([]);
+  });
+
+  it.each(SIZES)('says x and x + 1e-6, and sin(x) and sin(x) + 1e-4, neither meet nor are equal anywhere, at %i by %i', (columns, height) => {
+    for (const rows of [['x', 'x+1e-6'], ['sin(x)', 'sin(x)+1e-4']]) {
+      const result = runSized(rows, columns, height);
+      expect(crossingsOf(result, ['r1', 'r2']), rows.join(' and ')).toEqual([]);
+      expect(notesOf(result, ['r1', 'r2']), rows.join(' and ')).toEqual([]);
+    }
+  });
+
+  it.each(SIZES)('still lists the one crossing of the fitted line a hair off y = x, at 5/3, at %i by %i', (columns, height) => {
+    const result = runFitted(['x'], [{ rows: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4.0001']], model: 'linear' }], columns, height);
+    const [crossing, ...others] = crossingsOf(result, ['r1', 'fit1']);
+    expect(others).toEqual([]);
+    expect(Math.abs(crossing!.x - 5 / 3)).toBeLessThanOrEqual(crossing!.xError + 1e-9);
+    expect(result.notes).toEqual([]);
+  });
+
+  it.each(SIZES)('says rows equal on both sides of a hole or a pole they share are equal across it, and of a gap, on each side, at %i by %i', (columns, height) => {
+    // At 800 by 400 a sample falls on x = 1 and within an ulp of 0.1; at 321 by 199 none does. The answer is the same.
+    for (const rows of [['(x^2-1)/(x-1)', 'x+1'], ['(x^2-0.01)/(x-0.1)', 'x+0.1'], ['x/x', '1'], ['tan(x)', 'sin(x)/cos(x)']]) {
+      const result = runSized(rows, columns, height);
+      expect(notesOf(result, ['r1', 'r2']), rows.join(' and ')).toEqual(['zero -10..10']);
+      expect(crossingsOf(result, ['r1', 'r2']), rows.join(' and ')).toEqual([]);
+    }
+    const apart = runSized(['sqrt(x^2-1)', 'sqrt(x^2-1)'], columns, height);
+    expect(notesOf(apart, ['r1', 'r2'])).toEqual(['zero -10..-1', 'zero 1..10']);
+    expect(crossingsOf(apart, ['r1', 'r2'])).toEqual([]);
+  });
+
+  it.each(SIZES)('says a single row that is zero only to within rounding, (x + 0.1) - 0.1 - x, is zero across the view, at %i by %i', (columns, height) => {
+    const result = runSized(['(x+0.1)-0.1-x'], columns, height);
+    expect(result.points).toEqual([]);
+    expect(notesOf(result, ['r1'])).toEqual(['zero -10..10']);
+  });
+});
