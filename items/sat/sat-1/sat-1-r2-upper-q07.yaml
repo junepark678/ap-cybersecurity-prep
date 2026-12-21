@@ -17,13 +17,13 @@ slot:
   subject_area: humanities
 provenance:
   author:
-    model: claude-sonnet-5-5
-    family: claude
+    model: gpt-6-luna
+    family: openai
   original: true
   statement: 'Both texts, the planning memo, the muralist and the two people are invented for this form
     and written from the author''s own ideas; no published, practice or public-domain text was consulted,
     quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial
-    review.'
+    review. Editorial revision: gpt-6-luna (openai).'
   registered:
     people:
     - Odalys Brandt
@@ -43,48 +43,43 @@ passage:
       stake in the wall that no consultation can match.
   - label: Text 2
     paragraphs:
-    - The muralist Tove Ekwueme has found that neighborhood ballots on murals favor the familiar, such
-      as a view of the old canal. She prefers a rotating panel of residents who meet each artist and advise,
-      while the artist keeps the final decision. A mural should still, she says, feel as if it belongs
-      to those who pass it daily.
+    - The muralist Tove Ekwueme has found that neighborhood ballots tend to favor familiar subjects, such
+      as a view of the old canal. On one project, a resident panel advised her to include the canal; after
+      seeing that the wall faced the route to a new market, she chose a view that included both places.
+      She says a mural should reward the people who pass it daily without turning their advice into a
+      binding vote.
 stem:
 - type: paragraph
   text: Based on the texts, how would Tove Ekwueme most likely respond to Odalys Brandt's claim that a
     vote gives residents a stake in a mural?
 options:
-  A: She would share Brandt’s aim but favor a resident panel that gives advice while the artist retains
-    the final decision.
-  B: She would share Brandt’s aim and favor a resident panel whose vote binds the artist to the selected
-    image.
-  C: She would share Brandt’s aim but favor consultation only after the artist has made an unchangeable
+  A: She would value residents’ advice and weigh it alongside the wall’s position when making the final
     choice.
-  D: She would share Brandt’s aim but favor giving the artist the choice without residents’ advice or
-    participation.
+  B: She would value residents’ advice and treat their preferred familiar subject as decisive wherever
+    the wall is located.
+  C: She would ignore residents’ advice whenever the wall faces a route to a newer destination.
+  D: She would ask residents to vote only after she had selected a design that fit the wall’s position.
 key: A
 support:
   quotes:
-  - a vote gives them a stake in the wall that no consultation can match
-  - feel as if it belongs to those who pass it daily
+  - a resident panel advised her to include the canal
+  - the wall faced the route to a new market
 rationale:
 - type: paragraph
-  text: Choice A is correct. Brandt values a resident stake and sees voting as the strongest way to create
-    it. Ekwueme also wants murals to feel as if they belong to residents, but she prefers a panel that
-    advises the artist and leaves the final decision with the artist.
+  text: Choice A is correct. The panel’s canal suggestion mattered, while the wall’s position led Ekwueme
+    to include the market route too. Both resident input and site context informed her final design, consistent
+    with her rejection of a binding vote.
 - type: paragraph
-  text: Choice B retains the panel and shared goal but makes its vote binding, contrary to Ekwueme’s allocation
-    of the final decision. Choice C places consultation after an irreversible choice, unlike the panel
-    that meets each artist and advises. Choice D removes residents from the process, though Ekwueme’s
-    panel includes them.
+  text: Choice B treats advice as decisive and ignores the site context. Choice C treats site context
+    as a reason to disregard residents, though Ekwueme retained the canal suggestion. Choice D places
+    consultation after the decision, contrary to the panel’s role.
 distractors:
 - option: B
-  error: changes-advice-to-authority
-  note: Keeps the residents’ panel and shared aim but gives its vote final authority, which Ekwueme reserves
-    for the artist.
+  error: treats-advice-as-binding
+  note: Makes the panel’s familiar preference decisive, although Ekwueme also responds to the wall’s location.
 - option: C
-  error: moves-consultation-too-late
-  note: Keeps consultation but places it after an unchangeable choice, unlike the panel that meets each
-    artist and advises.
+  error: discards-one-constraint
+  note: Rejects resident advice, though her final design retained the canal suggestion.
 - option: D
-  error: removes-resident-participation
-  note: Keeps the artist’s final choice but removes residents’ advice, though Ekwueme proposes that residents
-    meet each artist.
+  error: consultation-after-decision
+  note: Moves advice after the choice, whereas the panel advised Ekwueme during the project.

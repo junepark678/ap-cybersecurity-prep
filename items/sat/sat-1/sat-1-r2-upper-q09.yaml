@@ -17,13 +17,13 @@ slot:
   subject_area: science
 provenance:
   author:
-    model: claude-sonnet-5-5
-    family: claude
+    model: gpt-6-luna
+    family: openai
   original: true
   statement: 'The experiment, the Maddox Memory Laboratory and every figure in the passage are invented
     for this form and written from the author''s own ideas; no published study, data set or text was consulted,
     quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial
-    review.'
+    review. Editorial revision: gpt-6-luna (openai).'
   registered:
     objects:
     - Maddox Memory Laboratory
@@ -35,49 +35,44 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At the invented Maddox Memory Laboratory, psychologists had volunteers learn forty pairs of unrelated
-    words. Right after learning, each volunteer marked the pairs they could already recall with confidence.
-    Half then slept for eight hours; half stayed awake. The next day, the sleepers recalled a larger share
-    of pairs overall. Among pairs marked as confidently recalled, the two groups' shares were nearly equal;
-    among the rest, the sleepers recalled about three quarters and the others about half.
+  - At the Maddox Memory Laboratory, volunteers learned forty word pairs and marked which they could already
+    recall confidently. Half then slept eight hours and half stayed awake. The next day, recall rates
+    for the marked pairs were similar in the two groups; for unmarked pairs, the sleep group recalled
+    about three quarters and the awake group about half. The experiment did not assign volunteers to subgroups
+    based on any trait other than this initial confidence marking.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the text?
+  text: Which choice describes a conclusion about subgroup differences that is supported by the results
+    without assuming a cause?
 options:
-  A: The overall advantage shows that sleep improved recall equally for pairs volunteers had and had not
-    marked confidently.
-  B: The sleepers’ advantage was concentrated among pairs volunteers had marked confidently; the groups
-    were nearly even on the others.
-  C: The awake group recalled about half of the initially unconfident pairs, while sleepers recalled about
-    three quarters of those pairs.
-  D: The sleepers’ advantage was concentrated among pairs volunteers had not marked confidently; the groups
-    were nearly even on the others.
+  A: If the near-equal rates for confident pairs recur, recall in that subgroup appears similar across
+    groups.
+  B: If the gap for unconfident pairs recurs, a sleep-related difference in that subgroup is established.
+  C: If confident volunteers later forget pairs, their confidence explains the later forgetting.
+  D: If the split recurs, higher recall is linked to initially unconfident pairs, without proving sleep
+    effects.
 key: D
 support:
   quotes:
-  - the two groups' shares were nearly equal
-  - among the rest, the sleepers recalled about three quarters and the others about half
+  - recall rates for the marked pairs were similar
+  - for unmarked pairs, the sleep group recalled about three quarters and the awake group about half
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The overall result favors sleepers, but the subgroup comparison locates
-    that advantage: the groups recalled nearly equal shares of pairs volunteers had marked confidently,
-    while sleepers recalled about three quarters of the remaining pairs compared with about half for those
-    who stayed awake.'
+  text: Choice D is correct. A alone follows the near-equal rates for confident pairs, and B alone tracks
+    the gap for unconfident pairs, but each leaves out the other subgroup and B overstates causation.
+    Only D combines both results to locate the observed difference while preserving the study’s limits.
 - type: paragraph
-  text: Choice A infers equal improvement from an overall difference, though one subgroup was nearly equal
-    and the other showed the gap. Choice B assigns the gap to the confident pairs, where the shares were
-    nearly equal. Choice C accurately reports the uncertain-pair figures but leaves out the contrast with
-    the nearly equal confident-pair results that explains the overall pattern.
+  text: Choice A reports only the near-equal confident subgroup, so it cannot locate the overall difference.
+    Choice B reports the other subgroup but improperly says the group contrast is caused by sleep. Choice
+    C invents a causal role for confidence, which was only used to mark pairs.
 distractors:
 - option: A
-  error: generalizes-overall-effect
-  note: Extends the overall advantage to both subgroups, although the confident-pair shares were nearly
-    equal.
+  error: reports-one-subgroup
+  note: The near-equal rates are accurate but alone do not explain the contrast with initially unconfident
+    pairs.
 - option: B
-  error: assigns-gap-to-confident-pairs
-  note: Places the advantage among the confident pairs, although those shares were nearly equal and the
-    larger gap was among the rest.
+  error: causal-overstatement
+  note: The unconfident-pair gap is reported, but it does not establish that sleep caused the difference.
 - option: C
-  error: reports-one-subgroup-only
-  note: Accurately reports the uncertain-pair shares but omits the nearly equal confident-pair comparison
-    needed to summarize the pattern.
+  error: invented-causal-role
+  note: Confidence was a way of marking pairs, not a manipulated cause of later forgetting.
