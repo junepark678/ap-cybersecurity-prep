@@ -23,8 +23,7 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      A differentiable function (f) satisfies (f(0)=2) and (f'(x)=\cos(2x)+x). What is
-      (f(\pi/2)), to the nearest thousandth?
+      A differentiable function \(f\) satisfies \(f(<<lower>>)=<<initial_value>>\) and \(f'(x)=\cos(<<frequency>>x)+x\). What is \(f(\pi/<<half_pi_denominator>>)\), to the nearest thousandth?
 options:
   A: '\(2.000\)'
   B: '\(2.500\)'
@@ -61,9 +60,9 @@ calculator_path:
 skeleton: >-
   Recover a function value from an initial value by integrating a trigonometric-polynomial derivative
   over the interval.
-params: {initial_value: 2, lower: 0, frequency: 2}
+params: {initial_value: 2, lower: 0, frequency: 2, half_pi_denominator: 2}
 bindings:
-  - {in: stem, text: 'A differentiable function \(f\) satisfies \(f(<<lower>>)=<<initial_value>>\) and \(f\x27(x)=\\cos(<<frequency>>x)+x\).'}
-  - {in: path, text: 'cos(2*x)+x'}
-  - {in: path, text: '0'}
-task: 'What is \(f(\pi/2)\), to the nearest thousandth?'
+  - {in: stem, text: 'A differentiable function'}
+  - {in: stem, text: 'What is \(f(\pi/<<half_pi_denominator>>)\), to the nearest thousandth?'}
+  - {in: path, text: 'cos(<<frequency>>*x)+x'}
+task: 'What is \(f(\pi/<<half_pi_denominator>>)\), to the nearest thousandth?'

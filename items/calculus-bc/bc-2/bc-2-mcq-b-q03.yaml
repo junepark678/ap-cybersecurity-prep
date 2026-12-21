@@ -23,10 +23,9 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      Let (f(x)=\sin x). On the interval from 0 to \(\pi/2\), at what value of (x) is the
-      tangent line to the graph parallel to the secant line through the interval's endpoints?
+      Let \(f(x)=\sin(<<frequency>>x)\). On the interval from \(<<lower>>\) to \(\pi/<<half_pi_denominator>>\), at what value of \(x\) is the tangent line to the graph parallel to the secant line through the interval's endpoints?
 options:
-  A: '\(0.500\)'
+  A: '\(0.300\)'
   B: '\(0.700\)'
   C: '\(0.881\)'
   D: '\(1.200\)'
@@ -55,20 +54,20 @@ distractors:
 calculator_path:
   - op: derivative
     expr: "sin(x)"
-    at: "x"
+    at: "0"
     reads: the derivative function cos(x)
   - op: root
     expr: "cos(x)-2/pi"
-    from: "0"
-    to: "pi/2"
+    interval: ["0", "pi/2"]
     reads: the x-value where the tangent slope equals the secant slope, approximately 0.880689
 skeleton: >-
   Compute the secant slope of a trigonometric function, then solve for a point where its derivative
   equals that slope.
-params: {lower: 0, frequency: 1}
+params: {lower: 0, frequency: 1, half_pi_denominator: 2}
 bindings:
-  - {in: stem, text: 'Let \(f(x)=\\sin(<<frequency>>x)\).'}
+  - {in: stem, text: 'Let \(f(x)=\sin(<<frequency>>x)\).'}
+  - {in: stem, text: 'On the interval from \(<<lower>>\) to \(\pi/<<half_pi_denominator>>\),'}
   - {in: path, text: 'sin(x)'}
   - {in: path, text: 'cos(x)-2/pi'}
-  - {in: path, text: '0'}
-task: 'at what value of \(x\) is the tangent line to the graph parallel to the secant line through the interval\x27s endpoints?'
+task: >-
+  at what value of \(x\) is the tangent line to the graph parallel to the secant line through the interval's endpoints?

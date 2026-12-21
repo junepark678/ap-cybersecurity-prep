@@ -23,8 +23,8 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      The graph of (y = x^2/2) is considered for (0 \le x \le 2). What is the length of
-      this portion of the graph, to the nearest thousandth?
+      The graph of \(y = x^{<<power>>}/<<denominator>>\) is considered for \(<<lower>> \le x \le <<upper>>\).
+      What is the length of this portion of the graph, to the nearest thousandth?
 options:
   A: '\(2.000\)'
   B: '\(2.500\)'
@@ -35,7 +35,7 @@ solution:
   - type: paragraph
     text: >-
       Arc length is the integral of the square root of one plus the square of the derivative.
-      Here (y' = x), so the length is evaluated with the calculator's definite integral.
+      Here \(y' = x\), so the length is evaluated with the calculator's definite integral.
   - type: math-display
     tex: '\int_0^2 \sqrt{1+x^2}\,dx = \frac{1}{2}\left(2\sqrt{5}+\ln(2+\sqrt{5})\right) \approx 2.957886'
 methods:
@@ -46,7 +46,7 @@ methods:
 distractors:
   - option: A
     error: integrated-the-derivative
-    note: Integrated (y'=x) over the interval, obtaining the vertical change instead of arc length.
+    note: Integrated \(y'=x\) over the interval, obtaining the vertical change instead of arc length.
   - option: B
     error: used-linear-endpoint-distance
     note: Used a rough straight-line distance based on the horizontal and vertical changes rather than the curved length.
@@ -62,14 +62,9 @@ calculator_path:
 skeleton: >-
   Differentiate a quadratic curve, form the square-root arc-length integrand, and numerically
   evaluate the definite integral over the stated interval.
-params:
-  two: 2
-  lower: 0
-  upper: 2
+params: {power: 2, denominator: 2, lower: 0, upper: 2}
 bindings:
-  - {in: stem, text: 'The graph of \(y = x^2/<<two>>\)'}
-  - {in: stem, text: 'for \(<<lower>> \le x \le <<upper>>\).'}
+  - {in: stem, text: '\(y = x^{<<power>>}/<<denominator>>\)'}
+  - {in: stem, text: '\(<<lower>> \le x \le <<upper>>\)'}
   - {in: path, text: 'sqrt(1+x^2)'}
-  - {in: path, text: '0'}
-  - {in: path, text: '2'}
 task: 'What is the length of this portion of the graph, to the nearest thousandth?'

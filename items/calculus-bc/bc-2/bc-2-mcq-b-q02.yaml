@@ -23,8 +23,7 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      The definite integral of (f) from 1 to 4 is 7, and the definite integral of (g) from 1 to 4 is
-      −3. What is the definite integral of (2f(x)-3g(x)) from 1 to 4?
+      The definite integral of \(f\) from \(<<lower>>\) to \(<<upper>>\) is \(<<integral_f>>\), and the definite integral of \(g\) from \(<<lower>>\) to \(<<upper>>\) is \(<<integral_g>>\). What is the definite integral of \(<<coefficient_f>>f(x)<<coefficient_g>>g(x)\) from \(<<lower>>\) to \(<<upper>>\)?
 options:
   A: '\(-5\)'
   B: '\(8\)'
@@ -35,7 +34,7 @@ solution:
   - type: paragraph
     text: >-
       By linearity, the integral is twice the integral of (f) minus three times the integral of (g).
-      Substituting the given values gives (2(7)-3(-3)=23).
+      Substituting the given values gives (2(7)-3(−3)=23).
 methods:
   - name: linearity-of-definite-integrals
     summary: Apply the constant-multiple and sum properties to the two given definite integrals.
@@ -44,7 +43,7 @@ methods:
 distractors:
   - option: A
     error: subtracted-the-absolute-value
-    note: Treated the integral of (g) as positive 3 and computed (2(7)-3(3)=-5).
+    note: Treated the integral of (g) as positive 3 and computed (2(7)-3(3)=−5).
   - option: B
     error: added-the-coefficients
     note: Added the coefficients as though the integral values were both 7, yielding (7+1) from a faulty coefficient combination.
@@ -54,9 +53,9 @@ distractors:
 skeleton: >-
   Apply linearity of a definite integral to a linear combination when the integrals of its component
   functions over the same interval are given.
-params: {integral_f: 7, integral_g: -3, coefficient_f: 2, coefficient_g: -3}
+params: {lower: 1, upper: 4, integral_f: 7, integral_g: -3, coefficient_f: 2, coefficient_g: -3}
 bindings:
-  - {in: stem, text: 'The definite integral of \(f\) from <<lower>> to <<upper>> is <<integral_f>>,'}
-  - {in: stem, text: 'and the definite integral of \(g\) from <<lower>> to <<upper>> is <<integral_g>>.'}
-  - {in: stem, text: 'the definite integral of <<coefficient_f>>f(x)<<coefficient_g>>g(x) from <<lower>> to <<upper>>?'}
-task: 'What is the definite integral of \(2f(x)-3g(x)\) from 1 to 4?'
+  - {in: stem, text: '\(f\)'}
+  - {in: stem, text: '\(g\)'}
+  - {in: stem, text: '\(<<coefficient_f>>f(x)<<coefficient_g>>g(x)\)'}
+task: 'What is the definite integral of \(2f(x)-3g(x)\) from \(<<lower>>\) to \(<<upper>>\)?'
