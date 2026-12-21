@@ -24,54 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-completion
-  concept: incomplete-historical-label-evidence
-  evidence_kind: partial-surviving-evidence
-  direction: some-use-with-bounded-scope
+  concept: independent-record-corroboration
+  evidence_kind: matching-details-across-records
+  direction: agreement-supports-account
 passage:
   kind: text
   paragraphs:
-  - 'In a novel about a coastal town, Inez studies a faded mural that residents have long called
-    a map of the harbor. Its painted lines do not match the present shoreline, and much of the lettering
-    has peeled away; a retired boatbuilder can still make out the names of three coves. Inez labels
-    the mural a ______ source for the town’s older place-names: a few names survive, but many are
-    missing, and the image cannot reconstruct the coast.'
+  - In a novel about a coastal town, Inez compares a faded harbor mural with a shipping ledger kept
+    by the town’s former chandlery. The mural preserves three cove names, and the ledger lists those
+    same names among places where boats collected supplies. Because the agreement between the two
+    records makes the mural’s labels more credible, Inez calls the mural a ______ source for the
+    ledger’s account of harbor trade.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: comprehensive
-  B: decorative
-  C: current
-  D: partial
+  A: supplementary
+  B: contradictory
+  C: contemporary
+  D: corroborative
 key: D
 support:
   quotes:
-  - names of three coves
-  - much of the lettering has peeled away
-  - many are missing
+  - The mural preserves three cove names
+  - the ledger lists those same names
+  - agreement between the two records
 rationale:
 - type: paragraph
-  text: Choice D is correct. Only three cove names survive, so the mural offers some evidence about
-    older place-names but not a comprehensive record; its shoreline mismatch also rules out using
-    it as a complete map.
+  text: Choice D is correct. The three matching cove names let the mural independently support the
+    ledger’s account of harbor trade.
 - type: paragraph
-  text: Choice A is incorrect. The passage identifies only three surviving cove names, so it does
-    not support a comprehensive record.
+  text: Choice A is incorrect. The mural supplies names, but the passage says those names corroborate
+    the ledger rather than merely illustrate it.
 - type: paragraph
-  text: Choice B is incorrect. The boatbuilder recognizes place-names in the mural, giving it an
-    evidentiary function beyond decoration.
+  text: Choice B is incorrect. The mural and ledger agree on the three cove names instead of conflicting.
 - type: paragraph
-  text: Choice C is incorrect. The mural concerns older place-names, and its shoreline does not
-    match the present coast.
+  text: Choice C is incorrect. The passage describes the ledger as former and the mural as faded,
+    not as records made at the same time.
 distractors:
 - option: A
-  error: overstates-coverage
-  note: The passage identifies only three surviving cove names, so it does not support a comprehensive
-    record.
+  error: adds-detail
+  note: The mural supplies names, but the passage says those names corroborate the ledger rather
+    than merely illustrate it.
 - option: B
-  error: misstates-function
-  note: The boatbuilder recognizes place-names in the mural, giving it an evidentiary function beyond
-    decoration.
+  error: reverses-agreement
+  note: The mural and ledger agree on the three cove names instead of conflicting.
 - option: C
-  error: misstates-time
-  note: The mural concerns older place-names, and its shoreline does not match the present coast.
+  error: misstates-period
+  note: The passage describes the ledger as former and the mural as faded, not as records made at
+    the same time.
