@@ -41,7 +41,7 @@ passage:
     that marked it.
 stem:
 - type: paragraph
-  text: According to the text, why might Teodor be reluctant to accept the cooperative's offer?
+  text: What specific risk does the sample from the new loom pose to Teodor's ability to fulfill the village's current orders?
 options:
   A: He is attached to the treadle his mother wore down, even apart from questions of output.
   B: The sample blurs the pattern’s border, regardless of whether the village still wants that pattern.
@@ -54,21 +54,21 @@ support:
   - the village's orders specified his mother's pattern
 rationale:
 - type: paragraph
-  text: Choice C is correct. The sample blurs the border that identifies the pattern, and the village’s
-    orders specify that pattern. Either detail matters, but together they explain why the faster loom’s
-    greater output does not meet the village’s stated demand.
+  text: Choice C is correct. The village's current orders specify his mother's pattern, and the sample from
+    the new loom blurs the border that identifies it. That defect could keep Teodor from delivering the
+    pattern the village ordered.
 - type: paragraph
-  text: 'Choice A uses the worn treadle as a plausible attachment but does not account for the production
-    and order details. Choice B notes the sample but ignores whether the village still wants that pattern.
+  text: 'Choice A focuses on attachment to the worn treadle, which does not identify a risk to fulfilling
+    the orders. Choice B mentions the blurred border but ignores that current orders specify the pattern.
     Choice D reverses the offer: the new frame would not need yearly adjustment.'
 distractors:
 - option: A
-  error: single-sentimental-detail
-  note: The treadle suggests attachment to his mother’s loom, but alone does not explain the village’s
-    pattern orders.
+  error: irrelevant-attachment
+  note: The worn treadle may suggest attachment, but it does not describe a risk to fulfilling the village's
+    current orders.
 - option: B
-  error: single-production-detail
-  note: The sample blurs the border, but this matters to the decision in light of the village’s orders.
+  error: ignores-current-orders
+  note: Mentions the blurred border but leaves out that the village's current orders specify the pattern it identifies.
 - option: D
   error: reverses-frame-offer
   note: The offered frame would not need yearly adjustment.

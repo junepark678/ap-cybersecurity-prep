@@ -52,8 +52,8 @@ options:
     tax was removed.
   C: had no possible effect on price, since the guild controlled imports and a new harbor later lowered
     charges.
-  D: enabled the guild to keep prices high, even though the guild’s listed price had to cover storage
-    and harbor charges.
+  D: enabled the guild to keep its posted price high after the tax was repealed, even though the guild’s
+    listed price had to cover storage and harbor charges.
 key: A
 support:
   quotes:
@@ -67,8 +67,8 @@ rationale:
     the tax’s effect.
 - type: paragraph
   text: Choice B assigns the later drop to the tax despite two intervening changes. Choice C turns a limited
-    period of price control into a claim of no possible tax effect. Choice D says the tax enabled high
-    prices, a causal link the passage does not provide.
+    period of price control into a claim of no possible tax effect. Choice D says repeal of the tax enabled the guild to maintain its posted price, a causal link the passage
+    does not provide.
 distractors:
 - option: B
   error: confounds-later-changes
@@ -78,4 +78,4 @@ distractors:
   note: The observed constraint does not establish that tax changes could never affect price.
 - option: D
   error: unsupported-tax-effect
-  note: The guild’s pricing rule is stated, but no evidence says the tax enabled it to charge more.
+  note: The guild’s pricing rule is stated, but no evidence says repeal of the tax enabled it to maintain the posted price.

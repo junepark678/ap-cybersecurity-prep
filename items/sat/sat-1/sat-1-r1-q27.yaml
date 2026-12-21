@@ -58,16 +58,16 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice C is correct. It joins note 2, which says the ferry carried at most six wagons, with note 3, which says the county opened a stone bridge in 1894, and note 4, which says that by 1900 Hesketh farmers were sending about four times as many wagonloads to the market each week as in 1893. The former limit, the bridge and the later increase, in that order, present the bridge as a likely reason for the increase.
+  text: Choice C is correct. It joins note 2, which says the ferry carried at most six wagons, with note 3, which says the county opened a stone bridge in 1894, and note 4, which says that by 1900 Hesketh farmers were sending about four times as many wagonloads to the market each week as in 1893. Together, these details support the bridge as a likely reason for the higher shipment level by 1900, though the two shipment counts do not show when the increase began.
 - type: paragraph
-  text: Choice A draws on notes 3 and 5 and identifies the bridge and its funding, but gives no evidence that more farm goods reached the market. The funding detail is relevant to the bridge’s history, not to the requested effect. Choice B draws on notes 3 and 4 but reverses the relationship, saying that the bridge was built because of the growth, which the notes do not state; in the notes the growth is the later event. Choice D draws on note 2 and describes the limited ferry service before the bridge, but gives no later shipment increase. It establishes a possible constraint without connecting the bridge to the outcome.
+  text: Choice A draws on notes 3 and 5 and identifies the bridge and its funding, but gives no evidence that more farm goods reached the market. The funding detail is relevant to the bridge’s history, not to the requested effect. Choice B invents a motive by saying the county opened the bridge to keep up with the growth. The notes give no such motive, and the 1893 and 1900 shipment counts do not establish when the increase began. Choice D draws on note 2 and describes the limited ferry service before the bridge, but gives no later shipment increase. It establishes a possible constraint without connecting the bridge to the outcome.
 distractors:
 - option: A
   error: bridge-without-effect
   note: Reports the bridge and its funding but not the increase in farm goods, so it gives no evidence of an effect.
 - option: B
   error: reversed-relationship
-  note: Mentions both the bridge and the growth but says the bridge was built to keep up with the growth, which reverses the order the notes give.
+  note: Invents a motive for opening the bridge. The notes do not say it was built to keep up with shipment growth, and the shipment counts do not establish when that growth began.
 - option: D
   error: before-state-only
   note: Describes only the ferry's former frequency and capacity. Although it mentions the period before the bridge, it omits the later increase in shipments that would connect the bridge with the outcome.
