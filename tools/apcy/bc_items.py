@@ -481,9 +481,9 @@ def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
     expressions (`curves.<id>.expr`, `field.expr`, `polar.expr`), data vertices
     (`curves.<id>.data.<vertex>.<coordinate>`), the polar interval
     (`polar.theta.0`, `polar.theta.1`), the axis of revolution (`axis.x`, `axis.y`), the bounds
-    of a shaded region (`region.from`, `region.to`) and the text of each label a student reads
-    (`curves.<id>.label`, `polar.label`, `axis.label`). Drawing extents (a curve's domain, the
-    window) are not here: they say how much is drawn, not what the problem is."""
+    of a shaded region (`region.from`, `region.to`), option graph expressions (`graphs.<letter>`),
+    diagram connections (`segments.<id>.from`, `segments.<id>.to`) and written labels. Drawing
+    extents and label positions are layout inputs."""
     out: dict[str, str] = {}
     for curve in spec.get("curves", []):
         if "expr" in curve:
@@ -509,6 +509,13 @@ def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
     if "region" in spec:
         out["region.from"] = str(spec["region"]["from"])
         out["region.to"] = str(spec["region"]["to"])
+    for letter, expression in spec.get("graphs", {}).items():
+        out[f"graphs.{letter.lower()}"] = expression
+    for name, segment in spec.get("segments", {}).items():
+        for end in ("from", "to"):
+            out[f"segments.{name}.{end}"] = segment[end]
+        if "label" in segment:
+            out[f"segments.{name}.label"] = segment["label"]["text"]
     return out
 
 
@@ -887,6 +894,15 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
         ]
     if spec["kind"] != slot["figure"]:
         found.append(Violation("item figure", where, f"a {spec['kind']}", f"a {slot['figure']}"))
+    if spec["kind"] == "option-graphs":
+        for letter in bc_figures.GRAPH_LETTERS:
+            if item["options"][letter] != f"Graph {letter}":
+                found.append(
+                    Violation(
+                        "item figure", f"{where} option {letter}", item["options"][letter],
+                        f"Graph {letter}",
+                    )
+                )
     if spec["id"] != item["id"]:
         found.append(
             Violation("item figure", where, f"spec id {spec['id']}", f"spec id {item['id']}")

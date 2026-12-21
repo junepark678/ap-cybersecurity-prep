@@ -1,0 +1,80 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q08
+slot:
+  number: 37
+  module: mcq-b
+  unit: 7
+  strand: u7-exponential-model
+  skill_group: 1.E-1.F
+  representation: verbal
+  figure: none
+  family: exponential
+  context: applied
+  calculator:
+    class: active
+    ops:
+    - evaluate
+  answer_form: decimal-3
+  check: numeric
+  difficulty: easy
+  seconds: 110
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: words
+    concept: exponential-decay-time-to-threshold
+stem:
+- type: paragraph
+  text: 'A vial initially contains 240 milligrams of medication. The amount remaining after \(t\) hours is modeled by \(A(t)=240(0.82)^t\). According to this model, how many hours after the initial measurement will the amount first fall to 102 milligrams? Give your answer to the nearest thousandth.'
+options:
+  A: \(0.232\)
+  B: \(0.499\)
+  C: \(3.194\)
+  D: \(4.312\)
+key: D
+solution:
+- type: paragraph
+  text: 'The model is strictly decreasing because \(0<0.82<1\). Setting \(240(0.82)^t=102\) and taking logarithms gives \(t=\frac{\ln(102/240)}{\ln(0.82)}\approx4.311726\). The amount reaches 102 milligrams after \(4.312\) hours to the nearest thousandth.'
+methods:
+- name: solve-exponential-threshold
+  summary: Set the exponential model equal to the threshold and evaluate the logarithmic solution.
+- name: graph-intersection
+  summary: Graph the exponential model and the horizontal threshold, then read their intersection time.
+distractors:
+- option: A
+  error: reversed-logarithm-ratio
+  note: Reversed the numerator and denominator in the logarithm ratio, giving \(\frac{\ln(0.82)}{\ln(102/240)}\approx0.232\).
+- option: B
+  error: used-loss-fraction-as-base
+  note: Used the hourly loss fraction \(1-0.82=0.18\) as the fraction retained, giving \(\frac{\ln(102/240)}{\ln(0.18)}\approx0.499\).
+- option: C
+  error: used-linear-decrease
+  note: Assumed a constant loss of \(0.18\cdot 240\) milligrams every hour, giving \(\frac{240-102}{0.18\cdot 240}\approx3.194\) hours.
+calculator_path:
+- op: evaluate
+  expr: ln(102/240)/ln(0.82)
+  reads: the elapsed time in hours, approximately 4.311726 to 6 decimal places
+scenario:
+  setting: medication vial decay observation
+  objects:
+  - medication vial
+  - medication amount
+  - elapsed time
+skeleton: Solve an exponential decay model for the time at which it reaches a stated threshold.
+params:
+  initial_amount: 240
+  retention: 0.82
+  threshold: 102
+bindings:
+- in: stem
+  text: A vial initially contains <<initial_amount>> milligrams of medication.
+- in: stem
+  text: The amount remaining after \(t\) hours is modeled by \(A(t)=<<initial_amount>>(<<retention>>)^t\).
+- in: stem
+  text: According to this model, how many hours after the initial measurement will the amount first fall to <<threshold>> milligrams? Give your answer to the nearest thousandth.
+- in: path
+  text: ln(<<threshold>>/<<initial_amount>>)/ln(<<retention>>)
+task: how many hours after the initial measurement will the amount first fall to 102 milligrams?

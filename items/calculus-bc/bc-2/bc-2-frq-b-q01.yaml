@@ -1,0 +1,142 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-frq-b-q01
+slot: {number: 3, module: frq-b, scope: ab-common, theme: area-volume, archetype: area-volume-analytic, setting: none, representations: [graphical], figure: region, practice_points: [5, 1, 3, 0]}
+stem:
+  - {type: paragraph, text: 'Let \(R\) be the region enclosed by the line \(y = 4\) and the parabola \(y=x^2\), as shown.'}
+  - {type: figure}
+figure:
+  spec: figures/bc-2-frq-b-q01.fig.yaml
+  svg: figures/bc-2-frq-b-q01.svg
+  alt: Graph of y = 4 and y = x² with the region between them shaded from x = −2 to x = 2, and 3 marked points.
+  long_description: Reading from left to right, the curve y = 4 starts at (−2, 4), stays level to (2, 4). Reading from left to right, the curve y = x² starts at (−2, 4), falls to a low point at (0, 0) and rises to (2, 4). The curve y = x² touches the x-axis without crossing it at x = 0. The shaded region is bounded above by the curve y = 4 and below by the curve y = x²; the two curves meet at (−2, 4) on the left and (2, 4) on the right, and the region lies between them. The curve y = 4 has the marked points (−2, 4) and (2, 4). The curve y = x² has the marked points (0, 0).
+params: {line: 4, left: -2, right: 2}
+bindings:
+  - {in: stem, text: 'Let \(R\) be the region enclosed by the line \(y = <<line>>\) and the parabola \(y=x^2\), as shown.'}
+  - {in: figure, at: curves.upper.expr, text: '<<line>>'}
+  - {in: figure, at: curves.lower.expr, text: 'x^2'}
+  - {in: figure, at: region.from, text: '<<left>>'}
+  - {in: figure, at: region.to, text: '<<right>>'}
+  - {in: figure, at: curves.upper.label, text: 'y = <<line>>'}
+  - {in: figure, at: curves.lower.label, text: 'y = x²'}
+parts:
+  - part: a
+    slot: {strand: u8-area, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 8, skill_groups: ['2.A-2.B', '1.C-1.D', '1.E-1.F']}
+    stem: [{type: paragraph, text: 'Find the exact area of \(R\). Show your work.'}]
+    task: Find the exact area of \(R\)
+    skeleton: Integrate the length of a slice over the full extent of the enclosed region to find its area.
+    params: {}
+    bindings: []
+    answer: {text: 'The area is \(32/3\).', value: '32/3'}
+    solution:
+      - {type: math-display, tex: '\int_{-2}^{2}(4-x^2)\,dx=[4x-x^3/3]_{-2}^{2}=32/3'}
+      - {type: paragraph, text: 'With horizontal slices, the width at height \(y\) is \(\sqrt y-(-\sqrt y)=2\sqrt y\). The area is \(\int_0^4 2\sqrt y\,dy=[\tfrac43 y^{3/2}]_0^4=32/3\).'}
+    methods:
+      - {name: vertical-slices, summary: Integrate top minus bottom between intersection points.}
+      - {name: horizontal-slices, summary: Integrate right minus left from the vertex to the upper boundary.}
+    space: {pages: 1, fits: The integral and evaluation fit in two lines.}
+    rubric:
+      - id: a1
+        skill_group: '2.A-2.B'
+        kind: procedure
+        earns: 'Shows a correct antiderivative evaluated at the bounds of the student''s area integral, or equivalent computation. Final arithmetic is assessed in a3.'
+        not_earned: 'Leaves the integral unevaluated, gives only a numerical result, or makes an error in antidifferentiation or endpoint substitution.'
+        methods: [vertical-slices, horizontal-slices]
+        examples:
+          earning: {response: '\([\tfrac43 y^{3/2}]_0^4=\tfrac43(4^{3/2}-0^{3/2})\)', verdict: 'Earned: gives the antiderivative of the slice width and substitutes both endpoints.'}
+          not_earning: {response: '\(\int_0^4 2\sqrt y\,dy\)', verdict: 'Not earned: the area integral is set up with no evaluation shown.'}
+      - id: a2
+        skill_group: '1.C-1.D'
+        kind: setup
+        setup: 'An integral of slice length over the full region, with a variable and bounds consistent with the slicing direction.'
+        earns: 'Represents the area by integrating the vertical height or horizontal width over the full region, including equivalent setups that use symmetry.'
+        not_earned: 'Uses a sum of boundary coordinates for the slice length or integrates over only half the region without accounting for symmetry.'
+        methods: [vertical-slices, horizontal-slices]
+        examples:
+          earning: {response: '\(\int_0^4(\sqrt y-(-\sqrt y))\,dy\)', verdict: 'Earned: integrates the right boundary minus the left boundary over the full height.'}
+          not_earning: {response: '\(\int_0^4\sqrt y\,dy\)', verdict: 'Not earned: includes only the half of the region to the right of the vertical axis.'}
+      - id: a3
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Gives the exact area \(32/3\) or an equivalent exact value.'
+        not_earned: 'Gives a different value or only a decimal approximation.'
+        methods: [vertical-slices, horizontal-slices]
+        examples:
+          earning: {response: '\(32/3\)', verdict: 'Earned: gives the exact area.'}
+          not_earning: {response: '\(16/3\)', verdict: 'Not earned: gives half of the area.'}
+  - part: b
+    slot: {strand: u8-volume-revolution, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 8, skill_groups: ['1.C-1.D', '1.E-1.F']}
+    stem: [{type: paragraph, text: 'Revolve \(R\) about the \(x\)-axis. Find the volume as an exact rational multiple of \(\pi\). Show your work.'}]
+    task: Find the volume as an exact rational multiple of \(\pi\)
+    skeleton: Integrate the volume contributions of slices rotated around the horizontal axis.
+    params: {}
+    bindings: []
+    answer: {text: 'Volume is \(256\pi/5\); the coefficient is \(256/5\).', value: '256/5'}
+    solution:
+      - {type: math-display, tex: 'V=\pi\int_{-2}^{2}(4^2-(x^2)^2)\,dx=\pi[16x-x^5/5]_{-2}^{2}=256\pi/5'}
+      - {type: paragraph, text: 'With cylindrical shells, the radius is \(y\) and the shell height is \(2\sqrt y\), so \(V=2\pi\int_0^4 y(2\sqrt y)\,dy=4\pi[\tfrac25 y^{5/2}]_0^4=256\pi/5\).'}
+    methods:
+      - {name: washers, summary: Integrate pi times outer radius squared minus inner radius squared.}
+      - {name: cylindrical-shells, summary: Integrate shell circumference times horizontal slice width over the height of the region.}
+    space: {pages: 1, fits: Either volume integral and its evaluation fit in three lines.}
+    rubric:
+      - id: b1
+        skill_group: '1.C-1.D'
+        kind: setup
+        setup: 'A washer integral using both radii or a shell integral using circumference and shell height, with bounds covering the region.'
+        earns: 'Sets up a correct volume integral about the horizontal axis, including equivalent integrals using symmetry.'
+        not_earned: 'Omits a washer radius or the inner hole, omits a factor from shell circumference or shell height, or uses inconsistent bounds.'
+        methods: [washers, cylindrical-shells]
+        examples:
+          earning: {response: '\(2\pi\int_0^4 y(2\sqrt y)\,dy\)', verdict: 'Earned: uses the shell circumference and height over the full interval.'}
+          not_earning: {response: '\(\pi\int_{-2}^{2}16\,dx\)', verdict: 'Not earned: omits the inner hole from the washer setup.'}
+      - id: b2
+        skill_group: '1.E-1.F'
+        kind: procedure
+        earns: 'Shows a correct antiderivative evaluated at the bounds of the student''s volume integral, or equivalent computation. The final volume is assessed in b3.'
+        not_earned: 'Leaves the integral unevaluated, gives only a numerical result, or makes an error in antidifferentiation or endpoint substitution.'
+        methods: [washers, cylindrical-shells]
+        depends: {rule: follows, point: b1}
+        examples:
+          earning: {response: '\(\pi[16x-x^5/5]_{-2}^2=\pi((32-32/5)-(-32+32/5))\)', verdict: 'Earned: substitutes the bounds into a correct antiderivative.'}
+          not_earning: {response: '\(256\pi/5\)', verdict: 'Not earned: gives the volume without showing the computation.'}
+      - id: b3
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Gives the full exact volume \(256\pi/5\) or an equivalent exact rational multiple of \(\pi\).'
+        not_earned: 'Gives only the rational coefficient, leaves the answer as an integral, or gives an incorrect volume.'
+        methods: [washers, cylindrical-shells]
+        examples:
+          earning: {response: '\(256\pi/5\)', verdict: 'Earned: gives the exact volume including the factor of pi.'}
+          not_earning: {response: '\(256/5\)', verdict: 'Not earned: gives the coefficient alone.'}
+  - part: c
+    slot: {strand: u1-ivt, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
+    tags: {unit: 1, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem: [{type: paragraph, text: 'Let \(h(x)\) be the vertical height of \(R\) at \(x\). Explain why there is a number \(c\) in \((-2,0)\) such that \(h(c)=2\). Justify your answer using continuity and endpoint values.'}]
+    task: 'Explain why there is a number \(c\) in \((-2,0)\) such that \(h(c)=2\)'
+    skeleton: Apply IVT when a continuous polynomial has endpoint values strictly straddling a target value.
+    params: {zero: 0, two: 2}
+    bindings:
+      - {in: stem, text: 'Let \(h(x)\) be the vertical height of \(R\) at \(x\).'}
+      - {in: stem, text: 'Explain why there is a number \(c\) in \((<<left>>,<<zero>>)\) such that \(h(c)=<<two>>\).'}
+    answer: {text: 'The IVT guarantees a c in (−2, 0) with h(c) = 2.'}
+    solution:
+      - {type: paragraph, text: 'The height is \(h(x)=4-x^2\), which is continuous on \([-2,0]\) because it is a polynomial. Since \(h(-2)=0<2<4=h(0)\), the Intermediate Value Theorem guarantees a \(c\) in \((-2,0)\) with \(h(c)=2\).'}
+    methods: [{name: intermediate-value-theorem, summary: Establish continuity on the closed interval and strict endpoint inequalities before applying IVT.}]
+    space: {pages: 1, fits: 'Three short statements establish continuity, inequalities, and conclusion.'}
+    rubric:
+      - {id: c1, skill_group: '3.B-3.D', kind: justification, earns: 'States h is continuous on \([-2,0]\) because it is a polynomial.', not_earned: 'Does not establish continuity on the interval.', methods: [intermediate-value-theorem], examples: {earning: {response: 'h is a polynomial, so continuous on \([-2,0]\).', verdict: 'Earned: continuity is established.'}, not_earning: {response: 'h is continuous at 0.', verdict: 'Not earned: this does not establish continuity on the interval.'}}}
+      - {id: c2, skill_group: '3.B-3.D', kind: justification, earns: 'Clearly brackets 2 strictly between the computed endpoint values, verbally or symbolically, including correct endpoint values with a clear IVT application.', not_earned: 'Gives only one endpoint value, or does not establish that 2 lies strictly between the endpoint values.', methods: [intermediate-value-theorem], examples: {earning: {response: '\(h(-2)=0\) and \(h(0)=4\), so \(0<2<4\); IVT applies.', verdict: 'Earned: clearly places 2 between the computed endpoint values.'}, not_earning: {response: '\(h(-2)=0\)', verdict: 'Not earned: gives only one endpoint value.'}}}
+      - id: c3
+        skill_group: '3.E-3.G'
+        kind: justification
+        earns: 'Uses continuity on \([-2,0]\) and shows that 2 is strictly between the endpoint values, then applies the Intermediate Value Theorem to conclude that \(h(c)=2\) for some \(c\) in \((-2,0)\).'
+        not_earned: 'Claims existence without establishing both hypotheses or concludes existence on the closed interval only.'
+        methods: [intermediate-value-theorem]
+        depends: {rule: requires, point: c1}
+        examples:
+          earning: {response: 'The height is polynomial and continuous on \([-2,0]\). Since \(h(-2)=0<2<4=h(0)\), IVT gives \(h(c)=2\) for some \(c\) in \((-2,0)\).', verdict: 'Earned: verifies both hypotheses and concludes existence in the open interval.'}
+          not_earning: {response: 'The height is polynomial and continuous on \([-2,0]\), so IVT gives \(h(c)=2\) for some \(c\) in \((-2,0)\).', verdict: 'Not earned: continuity alone does not place 2 between the endpoint values.'}
