@@ -1,0 +1,11 @@
+schema_version: 1
+id: bc-5-frq-a-q02
+kind: polar-curve
+title: Polar curve r equals two plus cosine of twice the angle
+window: {x: [-4, 4], y: [-4, 4]}
+grid: {step: 1}
+scale: 42
+polar:
+  expr: '2+cos(2*x)'
+  theta: ['0', '1']
+  label: {text: 'r = 2 + cos(2θ)', x: '0.25', y: '2.85'}
