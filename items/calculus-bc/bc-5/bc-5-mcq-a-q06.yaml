@@ -1,0 +1,44 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q06
+slot:
+  number: 6
+  module: mcq-a
+  unit: 2
+  strand: u2-product-quotient
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: formula, concept: quotient-rule-at-point-exponential}
+stem:
+- {type: paragraph, text: 'If \(g(x)=\frac{e^x}{x+1}\), what is the derivative of \(g\) at \(x=0\)?'}
+options:
+  A: \(0\)
+  B: \(3\)
+  C: \(7\)
+  D: \(12\)
+key: A
+solution:
+- {type: paragraph, text: 'The quotient rule gives the first derivative as \(\frac{xe^x}{(x+1)^2}\), which has value zero at x = 0.'}
+methods:
+- {name: quotient-rule, summary: 'Differentiate the numerator and denominator using the quotient rule, then substitute x = 0.'}
+- {name: logarithmic-rewrite, summary: 'Rewrite the function locally as eˣ(x + 1)⁻¹ and use the product and chain rules.'}
+distractors:
+- {option: B, error: differentiate-denominator-at-limit, note: 'Misapplies the quotient rule and evaluates a denominator contribution that should cancel.'}
+- {option: C, error: multiply-instead-of-divide, note: 'Uses a product-rule-style combination instead of dividing by the squared denominator.'}
+- {option: D, error: multiply-derivative-contributions, note: 'Multiplies derivative contributions instead of subtracting the quotient-rule terms.'}
+skeleton: Apply the quotient rule to an exponential quotient at a specified point.
+params: {point: 0, offset: 1}
+bindings:
+- {in: stem, at: '0', text: 'If \(g(x)=\frac{e^x}{x+<<offset>>}\), what is the derivative of \(g\) at \(x=<<point>>\)?'}
+task: 'what is the derivative of \(g\) at \(x=0\)?'

@@ -1,0 +1,46 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q27
+slot:
+  number: 27
+  module: mcq-a
+  unit: 9
+  strand: u9-parametric-arc-length
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: parametric, concept: parametric-arc-length-perfect-square}
+stem:
+  - type: paragraph
+    text: 'A curve is given by \(x(t)=3t\) and \(y(t)=4t\) for \(0\leq t\leq 1\). What is the length of the curve on this interval?'
+options:
+  A: '\(5\)'
+  B: '\(7\)'
+  C: '\(8\)'
+  D: '\(17\)'
+key: A
+solution:
+  - type: paragraph
+    text: 'The speed is \(\sqrt{3^2+4^2}=5\) throughout the interval. Thus the length is \(\int_0^1 5\,dt=5\).'
+methods:
+  - {name: integrate-parametric-speed, summary: 'Differentiate both coordinates, form the speed, and integrate over the parameter interval.'}
+  - {name: recognize-perfect-square-speed, summary: Simplify the speed using the perfect-square expression under the radical before integrating.}
+distractors:
+  - {option: B, error: add-component-rates, note: Adds the horizontal and vertical component speeds to get 7 for one unit of time.}
+  - {option: C, error: use-squared-speed, note: Adds the squared component speeds and then divides by the interval length to report 8.}
+  - {option: D, error: square-vertical-component, note: 'Squares the vertical component speed and integrates over one unit, adds the unit interval endpoint to 4², giving 17.'}
+skeleton: Integrate the parametric speed after simplifying its perfect-square radicand.
+params: {start: 0, upper: 1, x_coefficient: 3, y_coefficient: 4}
+bindings:
+  - {in: stem, at: '0', text: 'A curve is given by \(x(t)=<<x_coefficient>>t\) and \(y(t)=<<y_coefficient>>t\) for \(<<start>>\leq t\leq <<upper>>\). What is the length of the curve on this interval?'}
+task: What is the length of the curve on this interval?

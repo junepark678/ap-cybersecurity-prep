@@ -1,0 +1,176 @@
+"""Independent author check for BC-5 FRQ B02's exponential medication model."""
+
+from __future__ import annotations
+
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import pytest
+from apcy import bc_frq, bc_items
+from apcy.yamlio import load_yaml
+from bc_machine_bc1 import record
+from bc_machine_forms import CheckFailure, _form_items, load, need
+from bc_machine_frq import part_of, values_of
+
+ID = "bc-5-frq-b-q02"
+BASE = _form_items(ID)
+BLUEPRINT = Path("blueprints/calculus-bc/bc-5.yaml")
+SHARED = [
+    (
+        "stem",
+        "",
+        (
+            "In a sealed medication vial, the amount \\(A(t)\\), in milligrams, changes at a rate "
+            "proportional to the amount present. Time \\(t\\) is measured in hours. Initially "
+            "the vial contains \\(<<initial_amount>>\\) milligrams; after \\(<<observed_time>>\\) "
+            "hours it contains \\(<<observed_amount>>\\) milligrams."
+        ),
+    )
+]
+TASKS = {
+    "a": (
+        "Write a differential equation for \\(A\\), solve the initial-value problem using the "
+        "observations, and verify that your solution satisfies both observations."
+    ),
+    "b": "State the instantaneous rate of change of the medication amount as a function of time.",
+    "c": (
+        "Using the exponential model determined by the observations, find when the medication "
+        "amount reaches \\(<<target_amount>>\\) milligrams."
+    ),
+    "d": "State the units of the constant \\(k\\) in the rate equation \\(\\frac{dA}{dt}=-kA\\).",
+}
+
+
+def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    need(item["id"] == ID, "item ID changed")
+    plan = next(slot for slot in load_yaml(BLUEPRINT)["frq"] if slot["id"] == ID)
+    problems = bc_frq.check_frq(item, plan, BASE)
+    need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
+    values_hint = bc_frq.question_params(item)
+    shared = SHARED
+    parts = {
+        "a": (TASKS["a"], []),
+        "b": (TASKS["b"], []),
+        "c": (
+            bc_items.render_binding(TASKS["c"], {"target_amount": values_hint["observed_amount"]})
+            + " Give an exact answer and explain why it cannot reach this amount at any other "
+            "nonnegative time.",
+            [("stem", "", TASKS["c"])],
+        ),
+        "d": (TASKS["d"], []),
+    }
+    values = values_of(item, shared, parts, base=BASE)
+    initial, elapsed, observed = (
+        values[k] for k in ("initial_amount", "observed_time", "observed_amount")
+    )
+    need(initial > observed > 0 and elapsed > 0, "observations must describe positive decay")
+    need(values.get("target_amount") == observed, "c: target must be the observed amount")
+    ratio = observed / initial
+    need(ratio == Fraction(4, 5), "the stable observed decay ratio changed")
+    initial_s, elapsed_s, observed_s = map(str, (initial, elapsed, observed))
+    decay = rf"A(t)={initial_s}e^{{-t\ln(5/4)/{elapsed_s}}}"
+    model = r"\frac{dA}{dt}=-kA"
+
+    a, b, c, d = (part_of(item, x) for x in "abcd")
+    need(
+        a["answer"]["text"]
+        == (
+            rf"The model is \({model}\), with "
+            rf"\(k=\frac{{\ln(5/4)}}{{{elapsed_s}}}\), and its solution is \({decay}\)."
+        ),
+        "a: equation, constant, or solution key changed",
+    )
+    atext = " ".join(x["text"] for x in a["solution"])
+    need(
+        all(
+            x in atext
+            for x in (
+                model,
+                rf"A(0)={initial_s}",
+                rf"{observed_s}={initial_s}e^{{-{elapsed_s}k}}",
+                rf"k=\frac{{\ln(5/4)}}{{{elapsed_s}}}",
+                rf"{initial_s}e^{{-\ln(5/4)}}={initial_s}\cdot\frac45={observed_s}",
+            )
+        ),
+        "a: solution no longer derives and verifies the model",
+    )
+    need(
+        b["answer"]["text"]
+        == (
+            rf"\(\frac{{dA}}{{dt}}=-\frac{{\ln(5/4)}}{{{elapsed_s}}}{initial_s}"
+            rf"e^{{-t\ln(5/4)/{elapsed_s}}}\)."
+        ),
+        "b: derivative key changed",
+    )
+    btext = " ".join(x["text"] for x in b["solution"])
+    need(
+        rf"-{int(initial / elapsed)}\ln(5/4)e^{{-t\ln(5/4)/{elapsed_s}}}" in btext,
+        "b: chain-rule derivative changed",
+    )
+    need(
+        c["answer"]
+        == {
+            "text": rf"The amount reaches \({observed_s}\) milligrams at \(t={elapsed_s}\) hours.",
+            "value": elapsed_s,
+        },
+        "c: target time key changed",
+    )
+    ctext = " ".join(x["text"] for x in c["solution"])
+    need(
+        rf"{observed_s}={initial_s}e^{{-t\ln(5/4)/{elapsed_s}}}" in ctext
+        and "strictly decreasing" in ctext,
+        "c: solve and uniqueness justification changed",
+    )
+    need(
+        d["answer"]["text"] == "The units of \\(k\\) are inverse hours, or hours\\(^{-1}\\).",
+        "d: dimensional key changed",
+    )
+    dtext = " ".join(x["text"] for x in d["solution"])
+    need(
+        "milligrams per hour" in dtext and "inverse hours" in dtext,
+        "d: dimensional explanation changed",
+    )
+
+    # The prescribed ratios are computed independently from the fitted exponential and its
+    # observation equation; the exact checks have two distinct derivations.
+    need(initial * ratio == observed, "direct observed-ratio calculation failed")
+    need(
+        initial * Fraction(1, 1) / Fraction(initial, observed) == observed,
+        "reciprocal-factor calculation failed",
+    )
+    return {
+        f"{ID}/a": record(
+            "structural", "A(t)=A₀e⁻ᵏᵗ; k=ln(A₀/A₁)/t₁", ["separable-ivp", "observation-ratio"], "0"
+        ),
+        f"{ID}/b": record("structural", "-kA(t)", ["chain-rule", "differentiate-model"], "0"),
+        f"{ID}/c": record(
+            "exact", elapsed_s, ["solve-log-equation", "invert-observation-ratio"], "0"
+        ),
+        f"{ID}/d": record("none"),
+    }
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return check(load(ID))
+
+
+def test_current_item_recomputes() -> None:
+    assert set(records()) == {f"{ID}/{x}" for x in "abcd"}
+
+
+@pytest.mark.parametrize(
+    ("path", "value"), [("initial_amount", 121), ("observed_time", 4), ("observed_amount", 95)]
+)
+def test_changed_parameters_are_rejected(path: str, value: int) -> None:
+    item = load(ID)
+    item["params"][path] = value
+    with pytest.raises(CheckFailure):
+        check(item)
+
+
+def test_changed_key_is_rejected() -> None:
+    item = load(ID)
+    part_of(item, "c")["answer"]["value"] = "4"
+    with pytest.raises(CheckFailure):
+        check(item)

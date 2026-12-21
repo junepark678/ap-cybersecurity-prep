@@ -1,0 +1,176 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-b-q03
+slot:
+  number: 5
+  module: frq-b
+  scope: bc
+  theme: parametric
+  archetype: parametric-nocalc-parts
+  setting: none
+  representations: [analytic]
+  figure: none
+  practice_points: [5, 1, 2, 1]
+stem:
+- type: paragraph
+  text: 'A curve is given parametrically by \(x=t^2+1\) and \(y=t^3-2t\), where \(0\leq t\leq 1\). Give exact answers and show your work.'
+params: {x_power: 2, x_offset: 1, y_power: 3, y_linear: 2, t_lower: 0, t_upper: 1, }
+bindings:
+- {in: stem, text: 'A curve is given parametrically by \(x=t^<<x_power>>+<<x_offset>>\) and \(y=t^<<y_power>>-<<y_linear>>t\), where \(<<t_lower>>\leq t\leq <<t_upper>>\). Give exact answers and show your work.'}
+- {in: stem, text: 'Give exact answers and show your work.'}
+parts:
+- part: a
+  slot: {strand: u9-parametric-derivative, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+  tags: {unit: 9, skill_groups: [1.E-1.F]}
+  stem:
+  - type: paragraph
+    text: 'Find \(dy/dx\) at the point corresponding to \(t=1\).'
+  task: 'Find \(dy/dx\) at the point corresponding to \(t=1\).'
+  skeleton: 'Use (dy/dt)/(dx/dt) and evaluate at the stated parameter.'
+  params: {a_t: 1}
+  bindings:
+  - {in: stem, text: 'Find \(dy/dx\) at the point corresponding to \(t=<<a_t>>\).'}
+  answer: {text: '\(1/2\).', value: '1/2'}
+  solution:
+  - {type: paragraph, text: '\(dx/dt=2t\) and \(dy/dt=3t^2-2\), so \(dy/dx=(3t^2-2)/(2t)\). At \(t=1\), this is \(1/2\).'}
+  methods: [{name: parametric-first-derivative, summary: 'Divide the derivative of y by the derivative of x and evaluate at the parameter.'}]
+  space: {pages: 1, fits: The two derivatives and substitution fit in a few lines.}
+  rubric:
+  - id: a1
+    skill_group: 1.E-1.F
+    kind: procedure
+    earns: 'Forms \(dy/dt\)/\(dx/dt\) or an equivalent quotient with the derivatives correctly identified.'
+    not_earned: Uses the wrong quotient, omits a derivative, or gives only a value without a valid derivative setup.
+    methods: [parametric-first-derivative]
+    examples:
+      earning: {response: '\((3t^2-2)/(2t)\).', verdict: 'Earned: the quotient is \(dy/dt\) divided by \(dx/dt\).'}
+      not_earning: {response: '\((2t)/(3t^2-2)\).', verdict: 'Not earned: the quotient is \(dx/dt\) divided by \(dy/dt\).'}
+  - id: a2
+    skill_group: 1.E-1.F
+    kind: answer
+    earns: 'Evaluates the derivative at \(t=1\) as \(1/2\).'
+    not_earned: Gives an incorrect value or leaves the derivative unevaluated at the requested parameter.
+    depends: {rule: follows, point: a1}
+    methods: [parametric-first-derivative]
+    examples:
+      earning: {response: '\((3-2)/2=1/2\).', verdict: 'Earned: substitution gives the exact requested slope.'}
+      not_earning: {response: '\((3-2)/2=2\).', verdict: 'Not earned: the quotient is evaluated incorrectly.'}
+- part: b
+  slot: {strand: u9-parametric-second, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+  tags: {unit: 9, skill_groups: [1.E-1.F, 2.C-2.E]}
+  stem:
+  - type: paragraph
+    text: 'Find \(d^2y/dx^2\) at the point corresponding to \(t=1\).'
+  task: 'Find \(d^2y/dx^2\) at the point corresponding to \(t=1\).'
+  skeleton: 'Differentiate dy/dx with respect to t and divide by dx/dt.'
+  params: {b_t: 1}
+  bindings:
+  - {in: stem, text: 'Find \(d^2y/dx^2\) at the point corresponding to \(t=<<b_t>>\).'}
+  answer: {text: '\(5/4\).', value: '5/4'}
+  solution:
+  - {type: paragraph, text: '\(dy/dx=(3t^2-2)/(2t)=3t/2-1/t\). Thus \(d^2y/dx^2=(3/2+1/t^2)/(2t)\), which at \(t=1\) is \(5/4\).'}
+  methods: [{name: parametric-second-derivative, summary: 'Differentiate dy/dx with respect to t, then divide by dx/dt.'}]
+  space: {pages: 1, fits: The first derivative and one further derivative fit in a few lines.}
+  rubric:
+  - id: b1
+    skill_group: 1.E-1.F
+    kind: procedure
+    earns: 'Uses \(d/dx=(1/(dx/dt))d/dt\) on \(dy/dx\), or an equivalent correct parametric second derivative formula.'
+    not_earned: Differentiates with respect to x without the parameter chain rule or uses an incorrect formula.
+    methods: [parametric-second-derivative]
+    examples:
+      earning: {response: '\(d^2y/dx^2=(d/dt[(3t^2-2)/(2t)])/(2t)\).', verdict: 'Earned: the second derivative uses the parameter chain rule.'}
+      not_earning: {response: '\(d^2y/dx^2=d^2y/dt^2=6t\).', verdict: 'Not earned: the derivative is taken with respect to t only.'}
+  - id: b2
+    skill_group: 2.C-2.E
+    kind: procedure
+    earns: 'Correctly differentiates and evaluates the second derivative at \(t=1\) as \(5/4\).'
+    not_earned: Makes an algebra or substitution error, or leaves the result unevaluated.
+    depends: {rule: follows, point: b1}
+    methods: [parametric-second-derivative]
+    examples:
+      earning: {response: '\((3/2+1)/2=5/4\).', verdict: 'Earned: differentiation and evaluation are correct.'}
+      not_earning: {response: '\((3/2+1)/2=3/4\).', verdict: 'Not earned: the arithmetic is incorrect.'}
+- part: c
+  slot: {strand: u6-parts, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
+  tags: {unit: 6, skill_groups: [1.C-1.D, 1.E-1.F, 4.A-4.E]}
+  stem:
+  - type: paragraph
+    text: 'Use integration by parts to evaluate the signed integral \(\int y\,dx\) along the curve as t runs from 0 to 1. Show the integral in terms of t and give its exact value.'
+  task: 'Use integration by parts to evaluate the signed integral \(\int y\,dx\) along the curve as t runs from 0 to 1. Show the integral in terms of t and give its exact value.'
+  skeleton: 'Substitute dx=(dx/dt)dt, then integrate by parts or evaluate the resulting polynomial integral.'
+  params: {c_lower: 0, c_upper: 1}
+  bindings:
+  - {in: stem, text: 'Use integration by parts to evaluate the signed integral \(\int y\,dx\) along the curve as t runs from <<c_lower>> to <<c_upper>>. Show the integral in terms of t and give its exact value.'}
+  answer: {text: '\(\int_0^1 (t^3-2t)(2t)\,dt=-14/15\).', value: '-14/15'}
+  solution:
+  - {type: paragraph, text: 'Since \(dx=2t\,dt\), the integral is \(\int_0^1(2t^4-4t^2)\,dt\). Integration by parts with \(u=y\), \(dv=dx\) gives the equivalent boundary expression \(xy|_0^1-\int_0^1 x(3t^2-2)\,dt\); evaluation gives \(2/5-4/3=-14/15\).'}
+  methods: [{name: parametric-integral-by-parts, summary: 'Rewrite the line integral using the parameter and apply integration by parts.'}]
+  space: {pages: 1, fits: The substitution and one integration by parts evaluation fit on one page.}
+  rubric:
+  - id: c1
+    skill_group: 1.C-1.D
+    kind: setup
+    earns: 'Shows the setup by converting \(\int y\,dx\) to an integral in t using \(dx=(dx/dt)dt\), with correct bounds and integrand.'
+    not_earned: Omits \(dx/dt\), reverses or omits bounds, or uses y as the differential factor incorrectly.
+    methods: [parametric-integral-by-parts]
+    setup: 'Convert the line integral to parameter form using \(dx=(dx/dt)dt\).'
+    examples:
+      earning: {response: '\(\int_0^1(t^3-2t)(2t)\,dt\).', verdict: 'Earned: the parametrization and differential are substituted correctly.'}
+      not_earning: {response: '\(\int_0^1(t^3-2t)\,dt\).', verdict: 'Not earned: the factor \(dx/dt\) is missing.'}
+  - id: c2
+    skill_group: 1.E-1.F
+    kind: procedure
+    earns: 'Evaluates the integral exactly as \(-14/15\).'
+    not_earned: Gives an incorrect antiderivative or endpoint evaluation, or leaves the integral unevaluated.
+    depends: {rule: follows, point: c1}
+    methods: [parametric-integral-by-parts]
+    examples:
+      earning: {response: '\([2t^5/5-4t^3/3]_0^1=-14/15\).', verdict: 'Earned: the exact evaluation is correct.'}
+      not_earning: {response: '\([2t^5/5-2t^3]_0^1=-8/5\).', verdict: 'Not earned: the antiderivative of \(-4t^2\) is incorrect.'}
+  - id: c3
+    skill_group: 4.A-4.E
+    kind: notation
+    earns: 'Uses a clear equivalent integration-by-parts identity with the correct boundary term and integral term.'
+    not_earned: Does not show integration by parts, or writes a boundary or integral term with an incorrect sign or differential.
+    methods: [parametric-integral-by-parts]
+    examples:
+      earning: {response: '\(\int y\,dx=xy|_0^1-\int x\,dy\).', verdict: 'Earned: this is the integration-by-parts identity.'}
+      not_earning: {response: '\(\int y\,dx=xy|_0^1+\int x\,dy\).', verdict: 'Not earned: the integral term has the wrong sign.'}
+- part: d
+  slot: {strand: u9-parametric-arc-length, calculator: {class: none, ops: []}, answer_form: setup, check: structural, method_named: false, seconds: 180}
+  tags: {unit: 9, skill_groups: [3.B-3.D, 3.E-3.G]}
+  stem:
+  - type: paragraph
+    text: 'Write, but do not evaluate, an integral for the length of the curve from t=0 to t=1. Explain why the integrand is the speed.'
+  task: 'Write, but do not evaluate, an integral for the length of the curve from t=0 to t=1. Explain why the integrand is the speed.'
+  skeleton: 'Use the arc length formula for a parametric curve and identify the magnitude of its velocity vector.'
+  params: {d_lower: 0, d_upper: 1}
+  bindings:
+  - {in: stem, text: 'Write, but do not evaluate, an integral for the length of the curve from t=<<d_lower>> to t=<<d_upper>>. Explain why the integrand is the speed.'}
+  answer: {text: '\(L=\int_0^1\sqrt{(2t)^2+(3t^2-2)^2}\,dt\). The integrand is the magnitude of the velocity vector \((dx/dt,dy/dt)\).'}
+  solution:
+  - {type: paragraph, text: 'For a parametric curve, speed is \(\sqrt{(dx/dt)^2+(dy/dt)^2}\). Here the derivatives are \(2t\) and \(3t^2-2\), so integrating speed over the parameter interval gives the stated arc length.'}
+  methods: [{name: parametric-arc-length, summary: 'Integrate the magnitude of the velocity vector over the parameter interval.'}]
+  space: {pages: 1, fits: The arc length setup and speed explanation fit in a few lines.}
+  rubric:
+  - id: d1
+    skill_group: 3.B-3.D
+    kind: justification
+    earns: 'Sets up the arc length as the integral of \(sqrt((dx/dt)^2+(dy/dt)^2)\) over 0 to 1, with the correct derivatives.'
+    not_earned: Uses an incorrect interval, omits a derivative, or gives an incorrect speed expression.
+    methods: [parametric-arc-length]
+    examples:
+      earning: {response: '\(\int_0^1\sqrt{(2t)^2+(3t^2-2)^2}\,dt\).', verdict: 'Earned: the correct speed is integrated over the stated interval.'}
+      not_earning: {response: '\(\int_0^1(2t+3t^2-2)\,dt\).', verdict: 'Not earned: speed is the magnitude of the velocity vector, not the sum of components.'}
+  - id: d2
+    skill_group: 3.E-3.G
+    kind: justification
+    earns: 'Explains that the integrand is speed, the magnitude of the velocity vector \((dx/dt,dy/dt)\), so its integral over the parameter interval gives distance traveled.'
+    not_earned: Calls the integrand speed without connecting it to the velocity magnitude, or describes signed displacement instead of length.
+    depends: {rule: follows, point: d1}
+    methods: [parametric-arc-length]
+    examples:
+      earning: {response: 'The velocity is \((2t,3t^2-2)\), and its magnitude is the integrand, so integrating it gives curve length.', verdict: 'Earned: the speed interpretation is explicit.'}
+      not_earning: {response: 'The integrand is speed because it is under a square root.', verdict: 'Not earned: the velocity magnitude is not identified.'}
