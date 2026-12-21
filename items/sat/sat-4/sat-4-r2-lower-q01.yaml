@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q01
+slot:
+  number: 1
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-sentence-word-choice
+  concept: institutional-change
+  evidence_kind: replacement-timeline
+  direction: older-method-displaced
+passage:
+  kind: text
+  paragraphs:
+  - 'In the provincial archive, clerks once copied each tax record by hand. When the council began
+    using a printed ledger, the change did not immediately ______ the older method: for several
+    years, clerks checked the printed totals against handwritten copies before filing them. Only
+    after the new columns proved reliable did the archive stop making duplicates.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: preserve
+  B: accelerate
+  C: describe
+  D: supplant
+key: D
+support:
+  quotes:
+  - for several years, clerks checked the printed totals against handwritten copies
+  - Only after the new columns proved reliable did the archive stop making duplicates.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The handwritten copies remained in use for several years as clerks
+    checked the printed totals, and only later did the archive stop making duplicates. The new ledger
+    therefore did not immediately replace the older method.
+- type: paragraph
+  text: Choice A is incorrect. The archive eventually stopped making handwritten duplicates, so
+    the printed ledger did not keep the older method in place permanently.
+- type: paragraph
+  text: Choice B is incorrect. The passage describes checking the two records side by side, not
+    making the copying process faster.
+- type: paragraph
+  text: Choice C is incorrect. A ledger records tax information; the blank concerns whether it took
+    the place of the handwritten method.
+distractors:
+- option: A
+  error: opposite-change
+  note: The archive eventually stopped making handwritten duplicates, so the printed ledger did
+    not keep the older method in place permanently.
+- option: B
+  error: wrong-effect
+  note: The passage describes checking the two records side by side, not making the copying process
+    faster.
+- option: C
+  error: wrong-function
+  note: A ledger records tax information; the blank concerns whether it took the place of the handwritten
+    method.

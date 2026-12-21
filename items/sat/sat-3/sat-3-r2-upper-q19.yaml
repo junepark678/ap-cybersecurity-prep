@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: printmaking-prevent-gerund
+  evidence_kind: sentence-structure
+  direction: gerund-complement-after-prevent
+passage:
+  kind: text
+  paragraphs:
+  - In a printmaking workshop, an instructor demonstrates how a carved block transfers ink to paper.
+    Students inspect the shallow grooves, roll ink across the raised surface, and press a sheet
+    onto the block. Even a trace of an earlier color can muddy a later impression, so each tool
+    must be cleaned before the next ink is applied. The class uses separate cloths for the block
+    and roller and checks the grooves under a bright lamp. These steps keep the edges of each printed
+    shape crisp. ______  The instructor explains that dried pigment can lodge in the deepest cuts,
+    where the next sheet may pick it up unexpectedly. Students rinse the tools, dry them thoroughly,
+    and inspect their surfaces before returning them to the shared table. They keep a sample print
+    from each color sequence to check whether the cleaning routine is working.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Careful cleaning keeps the next color distinct and prevents residue to collect in the grooves.
+  B: Careful cleaning keeps the next color distinct and prevents residue from collecting in the
+    grooves.
+  C: Careful cleaning keeps the next color distinct and prevents residue from collect in the grooves.
+  D: Careful cleaning keeps the next color distinct and prevents residue from being collect in the
+    grooves.
+key: B
+support:
+  quotes:
+  - each tool must be cleaned before the next ink is applied
+  convention: gerund-complement-after-prevent
+rationale:
+- type: paragraph
+  text: Choice B is correct. After the object residue, prevents takes the construction from plus
+    the gerund collecting.
+- type: paragraph
+  text: Choice A is incorrect. Prevents residue is followed by from collecting, not an infinitive
+    with to.
+- type: paragraph
+  text: Choice C is incorrect. The preposition from requires the gerund collecting here.
+- type: paragraph
+  text: Choice D is incorrect. The passive phrase requires collected after being, not collect.
+distractors:
+- option: A
+  error: infinitive-complement
+  note: Prevents residue is followed by from collecting, not an infinitive with to.
+- option: C
+  error: base-form-after-preposition
+  note: The preposition from requires the gerund collecting here.
+- option: D
+  error: participle-after-being
+  note: The passive phrase requires collected after being, not collect.

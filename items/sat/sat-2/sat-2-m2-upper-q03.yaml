@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q03
+slot:
+  number: 3
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: split-triangle-angle-sum
+  concept: isosceles-base-angles
+  evidence_kind: diagram
+  direction: find-angle-measure
+stem:
+- type: paragraph
+  text: A triangular support has the shape shown. Its two sloping sides have equal length, and the angle
+    at the top is 44 degrees. What is the measure, in degrees, of either base angle?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice D is correct. The angles in a triangle sum to 180°. After the 44° vertex angle, 136° remains.
+    The equal base angles each measure 136°/2=68°.
+- type: paragraph
+  text: Choice A is incorrect. Copies the marked vertex angle as a base angle.
+- type: paragraph
+  text: Choice B is incorrect. Subtracts the given vertex angle from 90° and reports the difference.
+- type: paragraph
+  text: Choice C is incorrect. Assumes the base angles are 60° without using the marked vertex angle.
+distractors:
+- option: A
+  error: reports-complement
+  note: Copies the marked vertex angle as a base angle.
+- option: B
+  error: subtracts-vertex-only
+  note: Subtracts the given vertex angle from 90° and reports the difference.
+- option: C
+  error: omits-equal-split
+  note: Assumes the base angles are 60° without using the marked vertex angle.
+skeleton: Use the triangle angle sum and equality of the two base angles to find each base angle.
+params:
+  v: 44
+task: What is the measure, in degrees, of either base angle?
+bindings:
+- in: stem
+  text: A triangular support has the shape shown. Its two sloping sides have equal length, and the angle
+    at the top is <<v>> degrees. What is the measure, in degrees, of either base angle?
+- in: figure
+  at: title
+  text: Isosceles triangular support with vertex angle marked
+- in: figure
+  at: angles.acb.label
+  text: <<v>>°
+options:
+  A: '44'
+  B: '46'
+  C: '60'
+  D: '68'
+key: D
+figure:
+  spec: figures/sat-2-m2-upper-q03.fig.yaml
+  svg: figures/sat-2-m2-upper-q03.svg
+  alt: 'Diagram: Isosceles triangular support with vertex angle marked. It shows 3 labelled points, 3
+    segments and 1 marked angle. It is not drawn to scale.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
+    AB has no label. Segment BC has no label. Segment CA has no label. Angle ACB is labelled 44°. The
+    figure is not drawn to scale.

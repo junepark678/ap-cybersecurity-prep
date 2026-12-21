@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: modifier
+  concept: modifier-subject-and-event-sequence
+  evidence_kind: research-sequence
+  direction: agent-match
+passage:
+  kind: text
+  paragraphs:
+  - At an estuary lab, technicians sealed water samples before placing them in a temperature-controlled
+    cabinet. ______, the team compared dissolved-oxygen readings from each sample with measurements
+    taken at the collection site.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Having equilibrated overnight
+  B: After the samples had equilibrated overnight
+  C: The samples, having equilibrated overnight
+  D: After comparing the dissolved-oxygen readings
+key: B
+support:
+  quotes:
+  - At an estuary lab, technicians sealed water samples before placing them in a temperature-controlled
+    cabinet.
+  - the team compared dissolved-oxygen readings from each sample with measurements taken at the
+    collection site.
+  convention: introductory-modifier
+rationale:
+- type: paragraph
+  text: Choice B is correct. This introductory time clause has the samples as its subject, so the
+    later comparison follows the stated overnight equilibration.
+- type: paragraph
+  text: Choice A is incorrect. This modifier attaches to the team, incorrectly making the researchers
+    the things that equilibrated overnight.
+- type: paragraph
+  text: Choice C is incorrect. This noun phrase is left without a main clause predicate before the
+    comma; the following clause begins with the team as its subject.
+- type: paragraph
+  text: Choice D is incorrect. This places the comparison before the sentence’s later statement
+    that the readings were compared.
+distractors:
+- option: A
+  error: misattached-participial-agent
+  note: This modifier attaches to the team, incorrectly making the researchers the things that equilibrated
+    overnight.
+- option: C
+  error: dangling-noun-phrase
+  note: This noun phrase is left without a main clause predicate before the comma; the following
+    clause begins with the team as its subject.
+- option: D
+  error: sequence-reversal
+  note: This places the comparison before the sentence’s later statement that the readings were
+    compared.
