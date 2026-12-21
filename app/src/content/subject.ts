@@ -33,7 +33,13 @@ export interface SubjectItem {
   letter?: string;
   pretest: boolean;
   subject: string | null;
+  /** The profile domain and skill the item practises (#373), or null where it names none. */
+  domain: string | null;
+  skill: string | null;
 }
+
+/** A profile's domains with their skills, in the profile's order (#373). */
+export type SubjectDomain = NonNullable<Profile['domains']>[number];
 
 export interface SubjectPart {
   /** `I` or `II` under the legacy lens; the module id of a plan. */
@@ -68,6 +74,8 @@ export interface SubjectView {
   letters: string[];
   /** The profile's subject taxonomy. */
   subjects: readonly string[];
+  /** The profile's domains and skills (#373); none for a profile that defines none. */
+  domains: readonly SubjectDomain[];
   /** The path in order. A route step lists both alternatives, which share minutes, item count and tools. */
   steps: SubjectStep[];
   /** Every part by id, alternatives included. */
@@ -93,7 +101,10 @@ const distinct = <T>(values: readonly T[]) => [...new Set(values)];
 function view(profile: Profile, steps: SubjectStep[]): SubjectView {
   const parts = new Map<string, SubjectPart>();
   for (const step of steps) if (step.kind === 'part') for (const part of step.parts) parts.set(part.id, part);
-  return { profile: profile.id, scoring: profile.scoring, letters: optionLetters(profile.option_count), subjects: profile.subjects, steps, parts };
+  return {
+    profile: profile.id, scoring: profile.scoring, letters: optionLetters(profile.option_count), subjects: profile.subjects,
+    domains: profile.domains ?? [], steps, parts
+  };
 }
 
 const legacyViews = new WeakMap<ExamQuestions, SubjectView>();
@@ -108,10 +119,10 @@ export function legacySubject(pack: ExamQuestions): SubjectView {
   const profile = LEGACY;
   const policy = { review: 'module' as const, calculator: 'off' as const, reference: false, includes: [], directions: null };
   const questions: SubjectItem[] = pack.section1.questions.map(question =>
-    ({ id: question.id, kind: 'choice', number: question.number, pretest: false, subject: null }));
+    ({ id: question.id, kind: 'choice', number: question.number, pretest: false, subject: null, domain: null, skill: null }));
   const letters = distinct(pack.section2.parts.map(part => part.part));
   const responses: SubjectItem[] = letters.map((letter, index) =>
-    ({ id: letter, kind: 'typed', number: index + 1, letter, pretest: false, subject: null }));
+    ({ id: letter, kind: 'typed', number: index + 1, letter, pretest: false, subject: null, domain: null, skill: null }));
   const one: SubjectPart = { id: 'I', label: 'I', minutes: pack.section1.minutes, items: questions, kinds: ['choice'], cells: 'number', marks: true, ...policy };
   const two: SubjectPart = { id: 'II', label: 'II', minutes: pack.section2.minutes, items: responses, kinds: ['typed'], cells: 'letter', marks: false, ...policy };
   const result = view(profile, [
@@ -130,7 +141,10 @@ function planPart(module: Module, label: string, numbers: ReadonlyMap<string, nu
   const items: SubjectItem[] = module.items.map(item => {
     const number = numbers.get(item.id);
     if (number === undefined) throw new RangeError(`No question asset gives a number for item ${item.id}`);
-    return { id: item.id, kind: item.kind, number, pretest: item.pretest === true, subject: item.subject ?? null };
+    return {
+      id: item.id, kind: item.kind, number, pretest: item.pretest === true, subject: item.subject ?? null,
+      domain: item.domain ?? null, skill: item.skill ?? null
+    };
   });
   return {
     id: module.id, label, minutes: module.minutes, items, kinds: distinct(items.map(item => item.kind)),

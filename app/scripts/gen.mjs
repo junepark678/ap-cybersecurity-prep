@@ -180,6 +180,11 @@ async function generateProfiles() {
         const profile = JSON.parse(await readFile(resolve(directory, entry.name), 'utf8'));
         if (!validate(profile)) throw new Error(`Invalid profile ${relative}: ${ajv.errorsText(validate.errors)}`);
         if (profile.id !== relative.slice(0, -5)) throw new Error(`Profile ID disagrees with ${relative}`);
+        // Domain IDs, and skill IDs across every domain, each name one category, as the compiler checks (#373).
+        const domains = (profile.domains ?? []).map(domain => domain.id);
+        const skills = (profile.domains ?? []).flatMap(domain => domain.skills.map(skill => skill.id));
+        if (new Set(domains).size !== domains.length || new Set(skills).size !== skills.length)
+          throw new Error(`Profile ${relative} repeats a domain or skill ID`);
         profiles[profile.id] = profile;
       }
     }

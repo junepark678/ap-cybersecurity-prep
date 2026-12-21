@@ -59,6 +59,6 @@ describe.each(['lower', 'upper'] as const)('results of the %s route of a form wi
   it('has no written questions to mark, and tells the student pretest items are not scored', async () => {
     const { model, breakdown } = await sat(route);
     expect(model.frqs).toEqual([]);
-    expect(breakdown.notes).toContain(text.summaryPretest);
+    expect(breakdown.notes).toContain(text.summaryPretestUnscored);
   });
 });

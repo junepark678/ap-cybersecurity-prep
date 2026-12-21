@@ -670,3 +670,75 @@ def test_sat_compiler_collects_diagnostics_with_malformed_profile_subject(
         f"unicode.invalid profile/subjects/{subject_index}",
     ]
     assert not output.exists()
+
+
+def test_sat_items_carry_domain_skill_and_passage_into_the_package(tmp_path: Path) -> None:
+    source = ROOT / "exams/fixtures/fx-sat-routing"
+    output = tmp_path / "compiled"
+    compile_plan(source, output)
+    manifest = read_script(output / "plan.js")["payload"]
+    summaries = {module["id"]: module["items"] for module in manifest["plan"]["modules"]}
+    assert summaries["r1"][0] == {
+        "id": "fx-sat-routing-r1-q01",
+        "kind": "choice",
+        "subject": "reading-writing",
+        "domain": "RW-C",
+        "skill": "RW-C-01",
+    }
+    # One Math item names only its domain and another names neither: both stay valid.
+    assert summaries["m2-lower"][19]["domain"] == "M-GT"
+    assert "skill" not in summaries["m2-lower"][19]
+    assert {"domain", "skill"}.isdisjoint(summaries["m2-upper"][19])
+    item = read_script(output / "questions/r1.js")["payload"]["items"][0]
+    assert item["passage"][0] == {"type": "paragraph", "text": "Synthetic passage r1, item 1."}
+    assert "passage" not in read_script(output / "questions/m1.js")["payload"]["items"][0]
+    profile = manifest["profile"]
+    domains = ["RW-I", "RW-C", "RW-E", "RW-S", "M-A", "M-AM", "M-PDA", "M-GT"]
+    assert [domain["id"] for domain in profile["domains"]] == domains
+    assert sum(len(domain["skills"]) for domain in profile["domains"]) == 30
+
+
+def test_sat_compiler_rejects_unknown_domains_and_skills_outside_their_domain(
+    tmp_path: Path,
+) -> None:
+    source = tmp_path / "sat"
+    shutil.copytree(ROOT / "exams/fixtures/fx-sat-routing", source)
+    plan_file = source / "plan.json"
+    plan = json.loads(plan_file.read_text())
+    items = plan["modules"][0]["items"]
+    items[0]["domain"] = "RW-X"
+    items[1]["skill"] = "M-A-01"
+    del items[2]["domain"]
+    write_json(plan_file, plan)
+    assert [(code, path) for code, path, _ in validate_plan(plan)] == [
+        ("profile.domain", "$/modules/0/items/0/domain"),
+        ("profile.skill", "$/modules/0/items/1/skill"),
+        ("profile.skill", "$/modules/0/items/2/skill"),
+    ]
+    output = tmp_path / "compiled"
+    with pytest.raises(ValueError, match="profile.skill"):
+        compile_plan(source, output)
+    assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    "edit,path",
+    [
+        (lambda domains: domains[1].update(id="RW-I"), "profile/domains/1/id"),
+        (
+            lambda domains: domains[4]["skills"].append(dict(domains[0]["skills"][0])),
+            "profile/domains/4/skills/5/id",
+        ),
+    ],
+    ids=["domain", "skill"],
+)
+def test_sat_profile_category_ids_are_unique(
+    tmp_path: Path, sat_profile_file: Path, edit, path: str
+) -> None:
+    profile = json.loads(sat_profile_file.read_text())
+    edit(profile["domains"])
+    write_json(sat_profile_file, profile)
+    plan = json.loads((ROOT / "exams/fixtures/fx-sat-routing/plan.json").read_text())
+    assert ("profile.invalid", path) in {(code, where) for code, where, _ in validate_plan(plan)}
+    with pytest.raises(ValueError, match="profile.invalid"):
+        compile_plan(ROOT / "exams/fixtures/fx-sat-routing", tmp_path / "compiled")

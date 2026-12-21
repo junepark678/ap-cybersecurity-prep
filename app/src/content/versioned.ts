@@ -75,6 +75,10 @@ function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
       if (seenItems.has(item.id)) report('item.duplicate', itemPath);
       if (item.subject !== undefined && !profile.subjects.includes(item.subject))
         report('profile.subject', itemPath);
+      const domain = item.domain === undefined ? undefined : profile.domains?.find(entry => entry.id === item.domain);
+      if (item.domain !== undefined && !domain) report('profile.domain', `${itemPath}.domain`);
+      if (item.skill !== undefined && (item.domain === undefined || (domain && !domain.skills.some(skill => skill.id === item.skill))))
+        report('profile.skill', `${itemPath}.skill`);
       seenItems.add(item.id);
     }
   }
@@ -108,11 +112,17 @@ function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
   return problems;
 }
 
-function checkDiagrams(item: VersionedQuestions['items'][number], itemPath: string): VersionedProblem[] {
+/** Each stem and passage block of an item with its path, in the compiler's order (#373). */
+function itemBlocks(item: QuestionItem, itemPath: string): [string, VersionedBlock][] {
+  return (['stem', 'passage'] as const).flatMap(field =>
+    (item[field] ?? []).map((block, index): [string, VersionedBlock] => [`${itemPath}.${field}[${index}]`, block]));
+}
+
+function checkDiagrams(item: QuestionItem, itemPath: string): VersionedProblem[] {
   const problems: VersionedProblem[] = [];
-  for (const [index, block] of item.stem.entries()) {
+  for (const [blockPath, block] of itemBlocks(item, itemPath)) {
     if (block.type !== 'diagram') continue;
-    const path = `${itemPath}.stem[${index}].data`;
+    const path = `${blockPath}.data`;
     const { nodes, edges } = block.data;
     const nodeIds = new Set(nodes.map(node => node.id));
     if (nodeIds.size !== nodes.length)
@@ -130,8 +140,7 @@ function checkDiagrams(item: VersionedQuestions['items'][number], itemPath: stri
 /** Every formula-bearing field of an item, in the compiler's order (ADR 0005 section 3). */
 function checkItemMath(item: QuestionItem, itemPath: string): VersionedProblem[] {
   const fields: [string, MathProblem | null][] = [];
-  for (const [index, block] of item.stem.entries()) {
-    const path = `${itemPath}.stem[${index}]`;
+  for (const [path, block] of itemBlocks(item, itemPath)) {
     if (block.type === 'paragraph') fields.push([`${path}.text`, checkMathText(block.text)]);
     else if (block.type === 'math-inline' || block.type === 'math-display') fields.push([`${path}.tex`, checkTex(block.tex)]);
     else if (block.type === 'table') {
@@ -291,8 +300,9 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
           const module = moduleFor(mid);
           const value = await read(entry, 'questions', mid);
           if (!validateVersionedQuestionsShape(value)) throw new VersionedDataError('schema.invalid', `questions/${mid}`);
-          const summaries = value.items.map(({ id, kind, pretest, subject }) => ({
-            id, kind, ...(pretest === undefined ? {} : { pretest }), ...(subject === undefined ? {} : { subject })
+          const summaries = value.items.map(({ id, kind, pretest, subject, domain, skill }) => ({
+            id, kind, ...(pretest === undefined ? {} : { pretest }), ...(subject === undefined ? {} : { subject }),
+            ...(domain === undefined ? {} : { domain }), ...(skill === undefined ? {} : { skill })
           }));
           if (canonical(summaries) !== canonical(module.items) ||
               value.items.some(item => item.kind === 'choice' && item.options?.length !== profile.option_count))

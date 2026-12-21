@@ -1,0 +1,117 @@
+import { useState } from 'preact/hooks';
+import { Disclosure, Tabs, tabPanel } from '../../components';
+import type { SubjectDomain } from '../../content/subject';
+import type { VersionedQuestions } from '../../content/types';
+import { PlanBlocks } from '../../render';
+import { paragraphs } from '../../render/versioned-plan';
+import { t, text } from '../../text/catalogue';
+import type { ReviewItem, ReviewPart } from './plan-results';
+
+/**
+ * The question review of a finished raw-tallies sitting (#373): each question of each module on the path, how it went
+ * (correct, incorrect, omitted, or unscored for a pretest question), its domain and skill, the answer given beside the
+ * key, and on request the passage, the question with its choices and the worked explanation. Only the modules the
+ * sitting took are listed. Nothing here can change the attempt.
+ */
+
+const PARTS = 'plan-review';
+const COMPACT = 'compact';
+const data = (name: string, value: string) => ({ [`data-${name}`]: value });
+const domId = (...parts: string[]) => parts.join('-');
+type Question = VersionedQuestions['items'][number];
+
+function outcomeText(entry: ReviewItem) {
+  switch (entry.outcome) {
+    case 'correct': return text.planReviewCorrect;
+    case 'incorrect': return text.planReviewIncorrect;
+    case 'blank': return text.planReviewOmitted;
+    default: return text.planReviewUnscored;
+  }
+}
+
+/** The item's domain and skill by their profile names, or that it names none. */
+function categoryText(entry: ReviewItem, domains: readonly SubjectDomain[]) {
+  const domain = domains.find(candidate => candidate.id === entry.item.domain);
+  if (!domain) return text.summaryNoDomain;
+  const skill = domain.skills.find(candidate => candidate.id === entry.item.skill);
+  return skill ? t('planReviewCategory', { domain: domain.label, skill: skill.label }) : t('planReviewDomainOnly', { domain: domain.label });
+}
+
+const responseText = (response: ReviewItem['response']) =>
+  typeof response === 'string' && response.trim() ? response : text.planReviewNoAnswer;
+
+function keyText(entry: ReviewItem) {
+  const { key } = entry;
+  if (key === null) return text.planReviewNoKey;
+  if (entry.item.kind === 'numeric') return t('planReviewNumericKey', { value: typeof key === 'string' ? key : key[0] });
+  return typeof key === 'string' ? key : key[0];
+}
+
+function Entry({ entry, question, letters, domains, exam }: {
+  entry: ReviewItem; question: Question | undefined; letters: readonly string[]; domains: readonly SubjectDomain[]; exam: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const { id, number } = entry.item;
+  const detail = domId('review-detail', id);
+  const titleId = domId('review-title', id);
+  return <li class="PlanReview__item" {...data('review', id)} {...data('outcome', entry.outcome ?? 'unscored')} aria-labelledby={titleId}>
+    <div class="PlanReview__head">
+      <h4 class="PlanReview__title" id={titleId}>{t('planReviewQuestion', { number })}</h4>
+      <span class="PlanReview__outcome" {...data('figure', 'review-outcome')}>{outcomeText(entry)}</span>
+    </div>
+    <p class="PlanReview__category" {...data('figure', 'review-category')}>{categoryText(entry, domains)}</p>
+    <dl class="PlanReview__answers">
+      <div><dt>{text.planReviewYourAnswer}</dt><dd {...data('figure', 'review-response')}>{responseText(entry.response)}</dd></div>
+      <div><dt>{text.planReviewKey}</dt><dd {...data('figure', 'review-key')}>{keyText(entry)}</dd></div>
+    </dl>
+    <Disclosure open={open} onToggle={() => setOpen(!open)} controls={detail} label={t(open ? 'planReviewHideName' : 'planReviewShowName', { number })}>
+      {open ? text.planReviewHide : text.planReviewShow}
+    </Disclosure>
+    <div id={detail} class="PlanReview__detail" hidden={!open} role="region" aria-label={t('planReviewDetail', { number })}>
+      {open && question ? <>
+        {question.passage ? <section class="PlanReview__block" aria-labelledby={domId('review-passage', id)}>
+          <h5 id={domId('review-passage', id)}>{text.planReviewPassage}</h5>
+          <PlanBlocks blocks={question.passage} scope={domId('review-passage-blocks', id)} exam={exam} />
+        </section> : null}
+        <section class="PlanReview__block" aria-labelledby={domId('review-question', id)}>
+          <h5 id={domId('review-question', id)}>{text.planReviewQuestionHeading}</h5>
+          <PlanBlocks blocks={question.stem} scope={domId('review-stem', id)} exam={exam} />
+          {question.options ? <ol class="PlanReview__options">{question.options.map((option, index) => {
+            const letter = letters[index];
+            const chosen = entry.response === letter;
+            const keyed = entry.key === letter;
+            return <li key={letter} class="PlanReview__option" {...data('option', letter)} {...data('chosen', String(chosen))} {...data('keyed', String(keyed))}>
+              <span class="PlanReview__letter">{letter}</span>
+              <PlanBlocks blocks={paragraphs([option])} scope={domId('review-option', id, letter)} exam={exam} />
+              {keyed ? <span class="PlanReview__mark">{text.planReviewKeyMark}</span> : null}
+              {chosen ? <span class="PlanReview__mark">{text.planReviewChosenMark}</span> : null}
+            </li>;
+          })}</ol> : null}
+        </section>
+        <section class="PlanReview__block" aria-labelledby={domId('review-worked', id)}>
+          <h5 id={domId('review-worked', id)}>{text.planReviewWorked}</h5>
+          {entry.worked === null ? <p>{text.planReviewNoWorked}</p>
+            : <PlanBlocks blocks={paragraphs([entry.worked])} scope={domId('review-worked-blocks', id)} exam={exam} class="PlanMark__answer" />}
+        </section>
+      </> : null}
+    </div>
+  </li>;
+}
+
+export function QuestionReview({ parts, questions, letters, domains, exam }: {
+  parts: readonly ReviewPart[]; questions: ReadonlyMap<string, VersionedQuestions>; letters: readonly string[];
+  domains: readonly SubjectDomain[]; exam: string;
+}) {
+  // Which module is open stays with the results, so going to the summary and back returns to it.
+  const [selected, setSelected] = useState(parts[0]?.module ?? '');
+  return <div class="PlanReview">
+    <p class="PlanReview__intro">{text.planReviewIntro}</p>
+    <Tabs label={text.planReviewModules} prefix={PARTS} size={COMPACT} selected={selected} onSelect={setSelected}
+      tabs={parts.map(part => ({ id: part.module, label: t('sectionTitle', { label: part.label }) }))} />
+    {parts.map(part => <div key={part.module} {...tabPanel(PARTS, part.module, selected)} {...data('section', part.label)}>
+      {part.module === selected ? <ol class="PlanReview__list">{part.items.map(entry =>
+        <Entry key={entry.item.id} entry={entry} letters={letters} domains={domains} exam={exam}
+          question={questions.get(part.module)?.items.find(item => item.id === entry.item.id)} />)}</ol> : null}
+    </div>)}
+  </div>;
+}

@@ -103,6 +103,14 @@
                     "subject": {
                       "type": "string",
                       "minLength": 1
+                    },
+                    "domain": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "skill": {
+                      "type": "string",
+                      "minLength": 1
                     }
                   },
                   "additionalProperties": false

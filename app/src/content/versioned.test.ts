@@ -38,6 +38,22 @@ describe('shared authoring plan validation cases', () => {
     plan.modules[1].tools = { reference, calculator: { onEnter, mode } };
     expect(checkVersionedPlan(plan)).toEqual([]);
   });
+
+  it('checks SAT item domains and skills against the profile, and leaves unclassified items valid (#373)', () => {
+    const plan = readRepoJson('exams/fixtures/fx-sat-routing/plan.json');
+    expect(checkVersionedPlan(plan)).toEqual([]);
+    const [first, second, third, fourth] = plan.modules[0].items;
+    first.domain = 'RW-X';
+    second.skill = 'M-A-01';
+    delete third.domain;
+    delete fourth.domain;
+    delete fourth.skill;
+    expect(checkVersionedPlan(plan).map(({ code, path }) => [code, path])).toEqual([
+      ['profile.domain', 'modules.r1.items.fx-sat-routing-r1-q01.domain'],
+      ['profile.skill', 'modules.r1.items.fx-sat-routing-r1-q02.skill'],
+      ['profile.skill', 'modules.r1.items.fx-sat-routing-r1-q03.skill']
+    ]);
+  });
 });
 
 type Envelope = {
@@ -139,6 +155,21 @@ describe('compiled classic-script versioned packages', () => {
         .map(path => join(entry.directory, path))
     );
     expect(environment.registry).toEqual({});
+  });
+
+  it('summarises SAT domains and skills, carries passages, and rejects a question file whose category differs (#373)', async () => {
+    const { loader, entry } = fixture('fx-sat-routing');
+    const loaded = await loader.open(entry);
+    expect(loaded.manifest.plan.modules[0].items[0]).toEqual({
+      id: 'fx-sat-routing-r1-q01', kind: 'choice', subject: 'reading-writing', domain: 'RW-C', skill: 'RW-C-01'
+    });
+    expect((await loaded.questions('r1')).items[0].passage?.[0])
+      .toEqual({ type: 'paragraph', text: 'Synthetic passage r1, item 1.' });
+    const changed = fixture('fx-sat-routing', (file, envelope) => {
+      if (file === 'questions/r1.js') envelope.payload.items[0].skill = 'RW-C-02';
+    });
+    await expect((await changed.loader.open(changed.entry)).questions('r1'))
+      .rejects.toMatchObject({ code: 'questions.mismatch' });
   });
 
   it('round-trips paper rubric, structured response, and numeric key', async () => {

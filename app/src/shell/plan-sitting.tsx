@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { Checkbox, Dialog, Menu, Pill, Separator, TextButton, type MenuItem } from '../components';
+import { Checkbox, Dialog, IconButton, Menu, Pill, Separator, SPLIT_RATIO, SplitPanes, TextButton, type MenuItem } from '../components';
 import { optionLetters } from '../content/subject';
 import type { Command, OptionId } from '../engine';
 import type { PlanCommand, PlanItemState, PlanSession, PlanState } from '../engine/plan-session';
@@ -140,8 +140,10 @@ const choiceWork = (value: PlanItemState | undefined): ChoiceWork => ({
  * whether this window may change it now, so a press held while any of these changes chooses nothing and puts nothing
  * back. Once every edit has settled the session's own state shows.
  */
-function PlanChoices({ session, item, question, value, writable, send }: {
+function PlanChoices({ session, item, question, value, writable, send, eliminatorMode }: {
   session: PlanSession; item: { id: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send;
+  /** The Option Eliminator's mode (#373): while on, each choice shows its strike control outside the pane. */
+  eliminatorMode: boolean;
 }) {
   const letters = optionLetters(question.options?.length ?? 0) as OptionId[];
   // The latest answer and strikes not yet settled, and how many edits are outstanding.
@@ -180,7 +182,7 @@ function PlanChoices({ session, item, question, value, writable, send }: {
   };
   const shape = { number: question.number, options: {} } as unknown as Question;
   return <Choices question={shape} exam={item.id} selected={shown.selected} letters={letters} readOnly={!writable}
-    eliminated={shown.eliminated} onEliminate={eliminate} onChoose={choose} read={read}
+    eliminated={shown.eliminated} eliminatorMode={eliminatorMode && writable} onEliminate={eliminate} onChoose={choose} read={read}
     optionContent={(option, scope) => versionedWithSeparateStops({ blocks: paragraphs([question.options![letters.indexOf(option)]]), scope })} />;
 }
 
@@ -189,8 +191,9 @@ function PlanChoices({ session, item, question, value, writable, send }: {
  * drops in), the paper done mark, and the typed response box. A field shows what was typed until its edit settles; an
  * edit the session refuses puts back the saved response and says so.
  */
-function PlanResponse({ session, item, question, value, writable, send, refuse }: {
+function PlanResponse({ session, item, question, value, writable, send, refuse, eliminatorMode }: {
   session: PlanSession; item: { id: string; kind: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send; refuse: () => void;
+  eliminatorMode: boolean;
 }) {
   const [draft, setDraft] = useState<{ text: string }>();
   const respond = (response: PlanItemState['response']) => send({ type: 'respond', id: item.id, value: response });
@@ -201,7 +204,8 @@ function PlanResponse({ session, item, question, value, writable, send, refuse }
     void respond(response).then(() => setDraft(current => current === mine ? undefined : current));
   };
   const { response } = value;
-  if (item.kind === 'choice') return <PlanChoices session={session} item={item} question={question} value={value} writable={writable} send={send} />;
+  if (item.kind === 'choice') return <PlanChoices session={session} item={item} question={question} value={value} writable={writable} send={send}
+    eliminatorMode={eliminatorMode} />;
   if (item.kind === 'numeric') return <div class="PlanResponse" onPasteCapture={(event: ClipboardEvent) => {
     if (event.target instanceof HTMLInputElement) guardPaste(event, event.target, maxPlanStringLength, refuse);
   }}>
@@ -214,13 +218,24 @@ function PlanResponse({ session, item, question, value, writable, send, refuse }
     onInput={typed => edit(typed, typedDoc(typed))} />;
 }
 
+/** The sitting's view of the open prompt that is not part of the attempt (#373): the eliminator's mode and the split's divider. */
+interface PaneView {
+  eliminatorMode: boolean;
+  onEliminator: (on: boolean) => void;
+  /** The left share of a prompt with a passage, kept for the part (DEC-39). */
+  ratio: number;
+  onRatio: (ratio: number) => void;
+}
+
 /**
- * The open prompt in the content band: the question bar (its number, and Mark for Review on the part's own prompts),
- * the stem drawn by the v2 renderer and the response. An included prompt of an earlier part (ADR 0003 section 5) is
- * named with its part and shown to read, with its answer fixed.
+ * The open prompt in the content band: the question bar (its number, Mark for Review and, for a choice prompt, the
+ * Option Eliminator on the part's own prompts), the stem drawn by the v2 renderer and the response. A prompt with a
+ * passage (#373) is drawn in the split layout (DEC-38 to DEC-41): the passage in the left pane and the question pane
+ * on the right, each scrolling on its own, with the divider between them. An included prompt of an earlier part
+ * (ADR 0003 section 5) is named with its part and shown to read, with its answer fixed.
  */
-function PlanItemPane({ session, state, policy, send, refuse }: {
-  session: PlanSession; state: PlanState; policy: PlanPolicy; send: Send; refuse: () => void;
+function PlanItemPane({ session, state, policy, send, refuse, view }: {
+  session: PlanSession; state: PlanState; policy: PlanPolicy; send: Send; refuse: () => void; view: PaneView;
 }) {
   const entry = policy.current!;
   const question = session.question(entry.id);
@@ -231,21 +246,33 @@ function PlanItemPane({ session, state, policy, send, refuse }: {
   const { writable } = entry;
   const name = writable ? t('questionLabel', { number: question.number }) : includedName(owner, question.number);
   const marked = value?.marked === true;
-  return <div class="QuestionColumn PlanColumn">
-    <section class="QuestionPane" aria-label={name} data-question={question.number} data-item={entry.id} data-kind={entry.kind}
-      data-readonly={writable ? undefined : ''}>
-      <div class="QuestionBar">
-        <span class="QuestionBar__number" aria-hidden="true">{question.number}</span>
-        {!writable ? <span class="QuestionBar__readOnly">{t('includedFrom', { section: partTitle(owner) })}</span> : owner.marks ? <span class="QuestionBar__mark">
-          <TextButton icon="bookmark" iconFilled={marked} pressed={marked}
-            onClick={() => { void send({ type: 'mark', id: entry.id, marked: !marked }); }}>{text.markForReview}</TextButton>
-        </span> : null}
-      </div>
-      <Separator placement="bar" />
-      <div class="QuestionPane__stem"><PlanBlocks blocks={question.stem} scope={['stem', entry.id].join('-')} /></div>
-      {value ? <PlanResponse key={entry.id} session={session} item={entry} question={question} value={value} writable={writable} send={send} refuse={refuse} /> : null}
-    </section>
-  </div>;
+  const eliminating = writable && entry.kind === 'choice';
+  const pane = <section class="QuestionPane" aria-label={name} data-question={question.number} data-item={entry.id} data-kind={entry.kind}
+    data-readonly={writable ? undefined : ''}>
+    <div class="QuestionBar">
+      <span class="QuestionBar__number" aria-hidden="true">{question.number}</span>
+      {!writable ? <span class="QuestionBar__readOnly">{t('includedFrom', { section: partTitle(owner) })}</span> : owner.marks ? <span class="QuestionBar__mark">
+        <TextButton icon="bookmark" iconFilled={marked} pressed={marked}
+          onClick={() => { void send({ type: 'mark', id: entry.id, marked: !marked }); }}>{text.markForReview}</TextButton>
+      </span> : null}
+      {eliminating ? <span class="QuestionBar__eliminator">
+        <IconButton icon="eliminator" variant="toggle" size="eliminator" pressed={view.eliminatorMode} label={text.optionEliminator}
+          onClick={() => view.onEliminator(!view.eliminatorMode)} />
+      </span> : null}
+    </div>
+    <Separator placement="bar" />
+    <div class="QuestionPane__stem"><PlanBlocks blocks={question.stem} scope={['stem', entry.id].join('-')} /></div>
+    {value ? <PlanResponse key={entry.id} session={session} item={entry} question={question} value={value} writable={writable} send={send}
+      refuse={refuse} eliminatorMode={view.eliminatorMode} /> : null}
+  </section>;
+  if (!question.passage) return <div class="QuestionColumn PlanColumn">{pane}</div>;
+  // Each prompt has its own passage, so each opens both panes at the top; the divider keeps its place for the part.
+  return <SplitPanes ratio={view.ratio} onRatio={view.onRatio} leftKey={['passage', entry.id].join('-')} rightKey={entry.id} id="plan-split"
+    leftLabel={text.passagePane} rightLabel={text.questionArea}
+    left={<div class="StimulusColumn PlanPassage" data-passage={entry.id}>
+      <PlanBlocks blocks={question.passage} scope={['passage', entry.id].join('-')} class="StimulusColumn__blocks" />
+    </div>}
+    right={<div class="QuestionColumn QuestionColumn--split PlanColumn">{pane}</div>} />;
 }
 
 /** The part's directions as v2 content, so a formula in them is drawn as MathML (ADR 0005). */
@@ -302,6 +329,10 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
   // A new screen starts with every panel and dialog closed.
   const [panel, setPanel] = useScreenState<Panel>(screen, null);
   const [dialog, setDialog] = useScreenState<Dialogs>(screen, null);
+  // This window's view of the prompts (#373), not part of the attempt: the split's divider is kept for the part and a
+  // new part opens at equal halves; the Option Eliminator's mode is kept for the sitting, as the legacy preference is.
+  const [ratio, setRatio] = useScreenState<number>(part?.id ?? '', SPLIT_RATIO.initial);
+  const [eliminatorMode, setEliminatorMode] = useState(false);
   // Each prompt and the review page open at the top of the content band, as a legacy question does; a redraw of the
   // same screen, such as each tick of the timer, leaves the place the student scrolled to.
   const content = useRef<HTMLElement | null>(null);
@@ -502,9 +533,11 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
     calculator: policy.tools.calculator.mode === 'off' ? undefined : policy.tools.calculator,
     reference: policy.tools.reference ? true : undefined,
   };
+  // A prompt with a passage scrolls in its own panes (DEC-40), so the content band neither scrolls nor takes a Tab stop.
+  const split = !onReview && !!policy.current && !!session.question(policy.current.id)?.passage;
   return <>
     {/* No Annotate until plan highlights have their anchor and storage format (#452): no control, menu row or shortcut. */}
-    <ExamFrame model={model} onCommand={onCommand} annotate={false} contentRef={content}
+    <ExamFrame model={model} onCommand={onCommand} annotate={false} contentRef={content} panes={split}
       controls={{
         directionsOpen: panel === 'directions', onDirections: () => toggle('directions'),
         toolOpen: open ? open.id : null, onTool: id => toggle(id),
@@ -528,7 +561,8 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
       {tools && (toolPolicy.calculator || toolPolicy.reference) ? <div class="PlanTools">{tools(toolPolicy)}</div> : null}
       {onReview && reviewGrid
         ? <ReviewCard model={reviewGrid} onChoose={(_, cell) => { returning.current = true; go(cell.id!); }} />
-        : <PlanItemPane key={policy.current?.id} session={session} state={state} policy={policy} send={send} refuse={() => setEditRejected(true)} />}
+        : <PlanItemPane key={policy.current?.id} session={session} state={state} policy={policy} send={send} refuse={() => setEditRejected(true)}
+          view={{ eliminatorMode, onEliminator: setEliminatorMode, ratio, onRatio: setRatio }} />}
     </ExamFrame>
     {alerts}
   </>;

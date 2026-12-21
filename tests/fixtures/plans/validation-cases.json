@@ -50,5 +50,12 @@
   {"name": "math-option", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.syntax", "path": ["modules", 0, "items", 0, "options", 1], "value": "\\(\\frac{1}\\)"},
   {"name": "math-table-cell", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 0, "items", 7, "stem", 1, "rows", 0, 1], "value": "\\(\\href{x}{y}\\)"},
   {"name": "math-table-column", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.delimiter", "path": ["modules", 0, "items", 7, "stem", 1, "columns", 0], "value": "\\[x"},
-  {"name": "math-diagram-label", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 1, "items", 0, "stem", 1, "data", "nodes", 0, "label"], "value": "\\(\\def\\x{1}\\)"}
+  {"name": "math-diagram-label", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 1, "items", 0, "stem", 1, "data", "nodes", 0, "label"], "value": "\\(\\def\\x{1}\\)"},
+  {"name": "passage-is-allowed", "fixture": "exams/fixtures/fx-branch/plan.json", "code": null, "path": ["modules", 0, "items", 0, "passage"], "value": [{"type": "paragraph", "text": "Text 1"}, {"type": "paragraph", "text": "A short invented passage."}]},
+  {"name": "empty-passage", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "passage"], "value": []},
+  {"name": "math-passage", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.delimiter", "path": ["modules", 0, "items", 0, "passage"], "value": [{"type": "paragraph", "text": "Simplify \\(\\frac{3}{4}"}]},
+  {"name": "duplicate-passage-diagram-node", "fixture": "exams/fixtures/fx-paper4/plan.json", "code": "diagram.duplicate-node", "path": ["modules", 0, "items", 0, "passage"], "value": [{"type": "diagram", "kind": "flow", "alt": "A request moves from client to client", "data": {"nodes": [{"id": "client", "label": "Client"}, {"id": "client", "label": "Server"}], "edges": [{"from": "client", "to": "client"}]}}]},
+  {"name": "domain-without-profile-domains", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "profile.domain", "path": ["modules", 0, "items", 0, "domain"], "value": "D-1"},
+  {"name": "skill-without-domain", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "profile.skill", "path": ["modules", 0, "items", 0, "skill"], "value": "D-1-01"},
+  {"name": "empty-domain", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "domain"], "value": ""}
 ]

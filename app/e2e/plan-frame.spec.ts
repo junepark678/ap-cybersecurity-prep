@@ -116,14 +116,15 @@ test('focus order in the frame: header tools, the content band, the prompt, the 
   await expect(promptPane(page)).toHaveAccessibleName('Question 1');
   const order: string[] = [];
   await page.getByRole('button', { name: 'Directions', exact: true }).focus();
-  for (let step = 0; step < 7; step++) {
+  for (let step = 0; step < 8; step++) {
     order.push(await page.evaluate(() => {
       const element = document.activeElement as HTMLElement;
       return element.getAttribute('aria-label') ?? element.getAttribute('role') ?? element.textContent!.trim();
     }));
     await page.keyboard.press('Tab');
   }
-  expect(order).toEqual(['Directions', 'More', 'Exam content', 'Mark for Review', 'radio', 'Question 1 of 9', 'Next']);
+  // A choice prompt's bar ends with the Option Eliminator (#373), as the legacy question bar does.
+  expect(order).toEqual(['Directions', 'More', 'Exam content', 'Mark for Review', 'Option Eliminator', 'radio', 'Question 1 of 9', 'Next']);
 });
 
 test('a plan sitting has no Annotate until #452: no header control, no More row, and its shortcut does nothing', async ({ page, appUrl }) => {

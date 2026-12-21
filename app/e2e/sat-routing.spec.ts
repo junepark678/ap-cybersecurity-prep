@@ -6,7 +6,7 @@ import { beginPlan, endSection, exportFromMore, leavePlan, openReview, planEntry
 import type { PlanSnapshot } from '../src/engine/plan-snapshot';
 
 const form = 'fx-sat-routing';
-const title = 'Synthetic SAT Routing';
+const title = 'Synthetic Adaptive Routing';
 const directory = `exams/${form}`;
 const fixture = join(planFixtures, form);
 

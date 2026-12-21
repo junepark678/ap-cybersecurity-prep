@@ -25,4 +25,28 @@
   .PlanMark__subtotal { margin: .5rem 0 0; font-weight: 600; }
   .PlanMark__count { margin-inline-start: .5rem; }
   .PlanMark__worked [hidden] { display: none; }
+  /* The question review of a raw-tallies sitting (#373): one card per question, its detail opened on request. */
+  .PlanReview__intro { margin: 0 0 .75rem; }
+  .PlanReview__list { display: grid; gap: .75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .PlanReview__item { display: grid; gap: .375rem; min-inline-size: 0; padding: .75rem; border: 1px solid currentColor; border-radius: .25rem; }
+  .PlanReview__item:is([data-outcome="incorrect"], [data-outcome="blank"]) { border-inline-start-width: .35rem; }
+  .PlanReview__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+  .PlanReview__title { margin: 0; font-size: 1rem; }
+  .PlanReview__outcome { font-weight: 700; }
+  .PlanReview__category { margin: 0; }
+  .PlanReview__answers { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin: 0; }
+  .PlanReview__answers div { display: flex; gap: .5rem; min-inline-size: 0; }
+  .PlanReview__answers dt { font-weight: 600; }
+  .PlanReview__answers dd { margin: 0; overflow-wrap: anywhere; }
+  .PlanReview__detail { display: grid; gap: .75rem; min-inline-size: 0; }
+  .PlanReview__detail[hidden] { display: none; }
+  .PlanReview__block { min-inline-size: 0; }
+  .PlanReview__block h5 { margin: 0 0 .25rem; font-size: 1rem; }
+  .PlanReview__options { display: grid; gap: .375rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+  .PlanReview__option { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; padding: .375rem .5rem;
+    border: 1px solid transparent; border-radius: .25rem; }
+  .PlanReview__option:is([data-keyed="true"], [data-chosen="true"]) { border-color: currentColor; }
+  .PlanReview__option .PlanBlocks { flex: 1 1 12rem; min-inline-size: 0; }
+  .PlanReview__letter { font-weight: 700; }
+  .PlanReview__mark { font-size: .875rem; font-weight: 600; }
 }

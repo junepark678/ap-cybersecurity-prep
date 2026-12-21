@@ -100,6 +100,11 @@ export function createPlanAttempts({ inspect, fits }: {
       const next = value.snapshot.state;
       // The grader an attempt was created under is part of its routes and results (ADR 0003, #372).
       if (previous.numericGrader !== next.numericGrader) throw new Error('Attempt grader cannot change');
+      // A module's recorded time is final once it locks (#373); an attempt that records none never starts to.
+      if ((previous.times === undefined) !== (next.times === undefined) ||
+          Object.entries(previous.times ?? {}).some(([module, time]) =>
+            next.times?.[module]?.used !== time.used || next.times[module].endedBy !== time.endedBy))
+        throw new Error('Recorded time cannot change');
       for (const [module, decision] of Object.entries(previous.routes)) {
         const candidate = next.routes[module];
         if (!candidate || candidate.branch !== decision.branch || candidate.rule.kind !== decision.rule.kind ||
