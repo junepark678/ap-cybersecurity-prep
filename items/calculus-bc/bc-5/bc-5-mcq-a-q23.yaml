@@ -22,34 +22,38 @@ slot:
   fingerprint: {task_shape: bound-error, given: formula, concept: lagrange-bound-maclaurin-trig}
 stem:
   - type: paragraph
-    text: 'Let \(P_1(x)=x\) be the first-degree Maclaurin polynomial for \(\sin x\). What is the greatest possible value of \(|\sin x-P_1(x)|\) for \(0\le x\le\frac{1}{2}\) by the Lagrange error bound?'
+    text: 'For P_3(x)=x-x^3/3! approximating sin x, what Lagrange error bound applies on 0≤x≤1/2?'
+
 options:
-  A: '\(\frac{1}{64}\)'
-  B: '\(\frac{3}{64}\)'
-  C: '\(\frac{7}{128}\)'
-  D: '\(\frac{1}{16}\)'
+  A: '\(0.0005\)'
+  B: '\(0.0011\)'
+  C: '\(0.002\)'
+  D: '\(0.0026041667\)'
 key: D
 solution:
   - type: paragraph
-    text: 'For the degree-one Maclaurin polynomial, the Lagrange bound uses the second derivative. Since the second derivative of sine is sine and its absolute value is at most (1) on the interval, (M=1). Therefore \(|R_3(x)|\le\frac{M|x|^4}{4!}\le\frac{(1/2)^4}{24}=\frac{1}{384}\).'
+    text: 'For the third-degree Maclaurin polynomial, the Lagrange bound uses the fourth derivative. Since the fourth derivative of sine is sine and its absolute value is at most 1 on the interval, M=1. Therefore |R₃(x)|≤M|x|⁴/4!≤(1/2)⁴/24=1/384.'
 methods:
   - name: lagrange-remainder-bound
-    summary: Use the second derivative maximum on the interval in the Lagrange remainder formula.
+    summary: Use the fourth derivative maximum on the interval in the Lagrange remainder formula.
   - name: derivative-cycle
-    summary: Identify the second derivative of sine and bound its absolute value by one.
+    summary: Identify the fourth derivative of sine and bound its absolute value by one.
 distractors:
   - option: A
-    error: use-fifth-derivative
-    note: Uses the fifth derivative order in the remainder, introducing an extra factor of the input bound.
+    error: wrong-derivative-order
+    note: Uses an unnecessarily large derivative order in the remainder estimate.
   - option: B
-    error: use-third-derivative
-    note: Uses a third derivative bound instead of the derivative of order four required for a degree-one polynomial.
+    error: incorrect-factorial
+    note: Uses an incorrect factorial divisor in the remainder estimate.
   - option: C
-    error: omit-factorial
-    note: Divides by the input power but omits the factorial in the Lagrange bound.
+    error: underestimated-derivative-maximum
+    note: Uses a derivative maximum smaller than a valid interval bound.
 skeleton: Apply the Lagrange remainder bound to a Maclaurin polynomial and state the derivative maximum used.
 params:
-  degree: 1
+  degree: 3
+  lower_endpoint: 0
+  upper_numerator: 1
+  upper_denominator: 2
 bindings:
-  - {in: stem, at: '0', text: 'Let \(P_<<degree>>(x)=x\) be the first-degree Maclaurin polynomial for \(\sin x\). What is the greatest possible value of \(|\sin x-P_<<degree>>(x)|\) for \(0\le x\le\frac{1}{2}\) by the Lagrange error bound?'}
-task: What is the greatest possible value of |sin x − P₁(x)| for 0 ≤ x ≤ 1/2 by the Lagrange error bound?
+  - {in: stem, at: '0', text: 'For P_<<degree>>(x)=x−x^<<degree>>/3! approximating sin x, what Lagrange error bound applies on <<lower_endpoint>>≤x≤<<upper_numerator>>/<<upper_denominator>>?'}
+task: what Lagrange error bound applies on 0≤x≤1/2?

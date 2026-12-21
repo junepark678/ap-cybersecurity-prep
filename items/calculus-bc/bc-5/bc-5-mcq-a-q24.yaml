@@ -22,24 +22,24 @@ slot:
   fingerprint: {task_shape: compute, given: table, concept: accumulation-derivative-from-table}
 stem:
   - type: paragraph
-    text: 'The table gives selected values of a continuous function (f). Define (G(x)=\int_{1}^{x}f(t)\,dt). What is (G′ (4))?'
+    text: 'The table gives selected values of a continuous function f. Define G(x)=∫₁ˣ f(t) dt. What is G′(4)?'
   - type: table
-    columns: ['\(x\)', '\(f(x)\)']
+    columns: ['x', 'f(x)']
     rows:
-      - ['\(1\)', '\(-2\)']
-      - ['\(2\)', '\(3\)']
-      - ['\(4\)', '\(5\)']
-      - ['\(6\)', '\(-1\)']
-    alt: 'Table of values. x = 1, f(x) = −2; x = 2, f(x) = 3; x = 4, f(x) = 5; x = 6, f(x) = −1.'
+      - ['1', '−2']
+      - ['2', '3']
+      - ['4', '5']
+      - ['6', '9']
+    alt: 'Table of values. x = 1, f(x) = −2; x = 2, f(x) = 3; x = 4, f(x) = 5; x = 6, f(x) = 9.'
 options:
   A: '\(3\)'
   B: '\(5\)'
   C: '\(7\)'
-  D: '\(-1\)'
+  D: '\(9\)'
 key: B
 solution:
   - type: paragraph
-    text: 'By the Fundamental Theorem of Calculus, the derivative of the accumulation function is (G′(x)=f(x)). The table gives (f(4)=5), so (G′(4)=5).'
+    text: 'By the Fundamental Theorem of Calculus, G′(x)=f(x). The table gives f(4)=5, so G′(4)=5.'
 methods:
   - name: fundamental-theorem-accumulation
     summary: Differentiate the accumulation function using the Fundamental Theorem of Calculus.
@@ -60,16 +60,21 @@ params:
   lower_bound: 1
   evaluation_point: 4
   integrand_value: 5
+  row2_x: 2
+  row2_value: 3
+  row4_x: 6
+  row4_value: 9
+  first_value: -2
 bindings:
-  - {in: stem, at: '0', text: 'The table gives selected values of a continuous function \\(f\\). Define \\(G(x)=\\int_{<<lower_bound>>}^{x}f(t)\\,dt\\). What is \\(G\\\' (<<evaluation_point>>)\\)?'}
-  - {in: stem, at: '1.columns.0', text: '\(x\)'}
-  - {in: stem, at: '1.columns.1', text: '\(f(x)\)'}
-  - {in: stem, at: '1.rows.0.0', text: '\(1\)'}
-  - {in: stem, at: '1.rows.0.1', text: '\(-2\)'}
-  - {in: stem, at: '1.rows.1.0', text: '\(2\)'}
-  - {in: stem, at: '1.rows.1.1', text: '\(3\)'}
-  - {in: stem, at: '1.rows.2.0', text: '\(<<evaluation_point>>\)'}
-  - {in: stem, at: '1.rows.2.1', text: '\(<<integrand_value>>\)'}
-  - {in: stem, at: '1.rows.3.0', text: '\(6\)'}
-  - {in: stem, at: '1.rows.3.1', text: '\(-1\)'}
+  - {in: stem, at: '0', text: 'The table gives selected values of a continuous function f. Define G(x)=∫₁ˣ f(t) dt. What is G′(<<evaluation_point>>)?'}
+  - {in: stem, at: '1.columns.0', text: 'x'}
+  - {in: stem, at: '1.columns.1', text: 'f(x)'}
+  - {in: stem, at: '1.rows.0.0', text: '<<lower_bound>>'}
+  - {in: stem, at: '1.rows.0.1', text: '<<first_value>>'}
+  - {in: stem, at: '1.rows.1.0', text: '<<row2_x>>'}
+  - {in: stem, at: '1.rows.1.1', text: '<<row2_value>>'}
+  - {in: stem, at: '1.rows.2.0', text: '<<evaluation_point>>'}
+  - {in: stem, at: '1.rows.2.1', text: '<<integrand_value>>'}
+  - {in: stem, at: '1.rows.3.0', text: '<<row4_x>>'}
+  - {in: stem, at: '1.rows.3.1', text: '<<row4_value>>'}
 task: What is G′(4)?
