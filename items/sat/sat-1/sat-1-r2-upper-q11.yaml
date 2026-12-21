@@ -52,10 +52,10 @@ figure:
     4; 12: 3. Downstream gauge by hours after the storm began: 0: 3; 2: 4; 4: 8; 6: 10; 8: 7; 10: 5; 12:
     4.'
 options:
-  A: The upstream peak was 12 feet at 4 hours and the downstream peak was 10 feet at 6 hours. The reduction is 2/12, or one-sixth, below one-fifth; the 2-hour delay meets its minimum, so only the delay minimum is met.
-  B: The upstream peak was 12 feet at 4 hours and the downstream peak was 10 feet at 6 hours. The reduction is 2/12, or one-fifth; the 2-hour delay also meets its minimum, so both minimums are met.
-  C: The upstream peak was 12 feet at 4 hours and the downstream peak was 8 feet at 6 hours. The reduction is 4/12, or one-third, and the delay is 2 hours, so both minimums are met.
-  D: The upstream peak was 12 feet at 4 hours and the downstream peak was 10 feet at 8 hours. The reduction is 2/12, or one-sixth, and the delay is 4 hours, so both minimums are met.
+  A: The drop was one-sixth and the delay was 2 hours, so only the delay met its target.
+  B: The drop was one-fifth and the delay was 2 hours, so both targets were met.
+  C: The drop was one-sixth and the delay was zero hours, so neither target was met.
+  D: The drop was one-fifth and the delay was zero hours, so only the drop target was met.
 key: A
 support:
   quotes:
@@ -63,23 +63,16 @@ support:
     later
 rationale:
 - type: paragraph
-  text: Choice A is correct. The upstream peak is 12 feet at 4 hours; the downstream peak is 10 feet at 6 hours. The drop is 2 feet out of 12, or 1/6, which is less than the required 1/5. The peak occurs 2 hours later, meeting the delay minimum, so only that condition is met.
+  text: Choice A is correct. The upstream peak is 12 feet at 4 hours and the downstream peak is 10 feet at 6 hours. The drop is 12−10=2 feet, or 2/12=one-sixth of the upstream peak, below the one-fifth minimum. The delay is 6−4=2 hours, meeting the minimum, so only the delay target is met.
 - type: paragraph
-  text: >-
-    Choice B uses the correct peak readings but miscalculates 2/12 as 1/5; it is 1/6, below the stated
-    proportional minimum. Choice C takes 8 feet, the downstream reading at 4 hours, as the peak, though
-    the downstream maximum is 10 feet at 6 hours. Choice D puts that 10-foot downstream maximum at 8
-    hours, but the graph places it at 6; the actual delay is 2 hours, not 4.
+  text: Choice B uses 10, the downstream peak, as the denominator instead of the upstream peak of 12, making the drop appear to be one-fifth. Choice C treats both peaks as occurring at the same time, giving zero delay, though the graph shows the downstream peak 2 hours later. Choice D combines both errors by using 10 as the denominator and reporting zero delay.
 distractors:
 - option: B
-  error: proportional-comparison
-  note: >-
-    The reduction is (12 - 10) / 12 = 2/12 = 1/6, which is below the one-fifth minimum; the 2-hour delay meets its minimum.
+  error: wrong-drop-denominator
+  note: Uses the downstream peak as the denominator; the drop must be compared with the upstream peak.
 - option: C
-  error: downstream-height-not-peak
-  note: >-
-    Eight feet is the downstream reading at 4 hours, not the downstream maximum; the actual downstream peak is 10 feet at 6 hours.
+  error: same-time-peaks
+  note: Treats the peaks as simultaneous, though the downstream peak comes 2 hours later.
 - option: D
-  error: downstream-time-not-peak
-  note: >-
-    The downstream maximum is 10 feet at 6 hours, not 10 feet at 8 hours. The actual peak pair yields a 2-hour delay.
+  error: combines-denominator-and-delay-errors
+  note: Uses the downstream peak as the denominator and treats the peaks as simultaneous.
