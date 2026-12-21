@@ -1,0 +1,68 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q03
+slot:
+  number: 3
+  module: mcq-a
+  unit: 2
+  strand: u2-basic-rules
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: derivative-sum-power-log
+stem:
+- type: paragraph
+  text: Let \(f(x)=2x^{3}-15\ln x\) for positive \(x\). What is the value of \(f'(3)\)?
+options:
+  A: \(49\)
+  B: \(54\)
+  C: \(59\)
+  D: \(157\)
+key: A
+solution:
+- type: paragraph
+  text: The power rule gives \(6x^2\) for the derivative of \(2x^3\), and the derivative of \(-15\ln x\)
+    is \(-\frac{15}{x}\). Thus \(f'(3)=6(3)^2-\frac{15}{3}=54-5=49\).
+methods:
+- name: differentiate-term-by-term
+  summary: Use the power and logarithm rules on the two terms, then evaluate their sum at the given input.
+distractors:
+- option: B
+  error: drop-logarithmic-term
+  note: Differentiate only the polynomial term and evaluate it at the given input.
+- option: C
+  error: lose-logarithm-sign
+  note: Add the derivative of the logarithmic term instead of subtracting it.
+- option: D
+  error: retain-power-exponent
+  note: Multiply by the original exponent when differentiating the power but leave the exponent unchanged.
+skeleton: Differentiate a sum of a power and a logarithm term by term and evaluate the derivative at the
+  given input.
+params:
+  coefficient: 2
+  power: 3
+  log_scale: 15
+  at: 3
+bindings:
+- in: stem
+  at: '0'
+  text: Let \(f(x)=<<coefficient>>x^{<<power>>}-<<log_scale>>\ln x\) for positive \(x\).
+- in: stem
+  at: '0'
+  text: What is the value of \(f'(<<at>>)\)?
+task: What is the value of \(f'(3)\)?

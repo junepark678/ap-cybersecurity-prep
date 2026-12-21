@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q29
+slot:
+  number: 29
+  module: mcq-a
+  unit: 5
+  strand: u5-implicit-behavior
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: analyze
+    given: implicit
+    concept: vertical-tangent-implicit-curve
+stem:
+  - type: paragraph
+    text: >-
+      Consider the curve \(25x^2-24xy+16y^2=6400\).
+      What is the positive \(x\)-coordinate at which the curve has a vertical tangent line?
+options:
+  A: '\(12\)'
+  B: '\(15\)'
+  C: '\(16\)'
+  D: '\(20\)'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      Implicit differentiation gives \(\frac{dy}{dx}=\frac{24y-50x}{32y-24x}\).
+      For a vertical tangent the denominator is zero and the numerator is nonzero.
+      Setting \(32y-24x=0\) gives \(y=\frac{3}{4}x\).
+      Substitution in the curve equation gives \(16x^2=6400\), so the positive value
+      is \(x=20\). At the corresponding point \((20,15)\), the numerator is nonzero.
+methods:
+  - name: implicit-derivative
+    summary: Solve for the derivative, set its denominator to zero, substitute into the curve and check the numerator.
+  - name: complete-the-square
+    summary: Complete the square in the vertical variable to find the rightmost point and verify the vertical tangent by differentiating the horizontal variable with respect to the vertical variable there.
+distractors:
+  - option: A
+    error: find-the-horizontal-tangent
+    note: Set the numerator to zero, which gives the positive horizontal coordinate of a point with a horizontal tangent.
+  - option: B
+    error: report-the-vertical-coordinate
+    note: Found the vertical tangent point but read its vertical coordinate.
+  - option: C
+    error: assume-the-tangent-is-at-the-intercept
+    note: Set the vertical coordinate to zero and found the positive horizontal intercept.
+skeleton: Use the two partial derivatives of the implicit quadratic to locate a vertical tangent and substitute the resulting relation into the curve.
+params: {x_square: 25, xy_scale: 24, y_square: 16, level: 6400, power: 2}
+bindings:
+  - {in: stem, at: '0', text: 'Consider the curve \(<<x_square>>x^<<power>>-<<xy_scale>>xy+<<y_square>>y^<<power>>=<<level>>\).'}
+  - {in: stem, at: '0', text: 'What is the positive \(x\)-coordinate at which the curve has a vertical tangent line?'}
+task: What is the positive \(x\)-coordinate at which the curve has a vertical tangent line?

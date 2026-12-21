@@ -1,0 +1,33 @@
+schema_version: 1
+id: bc-2-mcq-b-q13
+kind: diagram
+title: Cord-feed test bench diagram
+window: {x: [-4, 16], y: [-3, 25]}
+scale: 13
+vertices:
+  A: {x: 0, y: 12}
+  B: {x: 12, y: 24}
+  L: {x: 0, y: 0, label_side: below}
+  P: {x: 5, y: 0, label_side: below}
+  R: {x: 12, y: 0, label_side: below}
+segments:
+  cord-left: {from: A, to: P}
+  cord-right: {from: P, to: B}
+  height-left:
+    from: L
+    to: A
+    style: dashed
+    label: {text: "12 cm", x: "-0.6", y: 6, anchor: end}
+  height-right:
+    from: R
+    to: B
+    style: dashed
+    label: {text: "24 cm", x: "12.6", y: 12, anchor: start}
+  slot-left:
+    from: L
+    to: P
+    label: {text: "5 cm", x: "2.5", y: "-2.5"}
+  slot-right:
+    from: P
+    to: R
+    label: {text: "7 cm", x: "8.5", y: "-2.5"}

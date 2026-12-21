@@ -1,0 +1,56 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q21
+slot:
+  number: 21
+  module: mcq-a
+  unit: 6
+  strand: u6-partial-fractions
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: compute, given: formula, concept: partial-fractions-distinct-linear}
+stem:
+  - type: paragraph
+    text: Which expression is equivalent to \(\frac{1}{(x+1)(x+3)}\)?
+options:
+  A: '\(\frac{1}{x+1}+\frac{1}{x+3}\)'
+  B: '\(\frac{1}{2(x+1)}+\frac{1}{2(x+3)}\)'
+  C: '\(\frac{1}{x+1}-\frac{1}{x+3}\)'
+  D: '\(\frac{1}{2(x+1)}-\frac{1}{2(x+3)}\)'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      Write the rational function as \(\frac{A}{x+1}+\frac{B}{x+3}\). Combining the terms gives
+      numerator \((A+B)x+(3A+B)\). Matching this with the constant numerator 1 gives
+      \(A+B=0\) and \(3A+B=1\), so \(A=\frac12\) and \(B=-\frac12\). Thus D is the equivalent expression.
+  - type: paragraph
+    text: >-
+      A uses unit coefficients. B uses equal positive coefficients, which would leave a nonzero coefficient
+      of x. C has the correct signs but omits the factor one half.
+methods:
+  - name: coefficient-matching
+    summary: Set up one constant numerator over each distinct linear factor and match coefficients after combining.
+  - name: cover-up-at-roots
+    summary: Substitute x = -1 and x = -3 into the identity after clearing denominators to find each numerator.
+distractors:
+  - {option: A, error: omit-coefficient-scale, note: Uses coefficients 1 and 1 instead of the coefficients needed to produce the constant numerator.}
+  - {option: B, error: fail-to-alternate-signs, note: "Gives both partial-fraction terms positive, so the x terms do not cancel."}
+  - {option: C, error: omit-half-factor, note: Gets opposite signs but uses coefficients with magnitude 1 instead of one half.}
+skeleton: Decompose a rational function with two distinct linear factors by matching the numerator coefficients.
+params: {factor_a: 1, factor_b: 3, numerator: 1}
+bindings:
+  - in: stem
+    text: 'Which expression is equivalent to \(\frac{<<numerator>>}{(x+<<factor_a>>)(x+<<factor_b>>)}\)?'
+task: Which expression is equivalent to \(\frac{1}{(x+1)(x+3)}\)?
