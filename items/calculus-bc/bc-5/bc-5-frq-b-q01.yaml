@@ -14,18 +14,18 @@ slot:
   practice_points: [3, 1, 5, 0]
 stem:
 - type: paragraph
-  text: 'This question has <<total_points>> points. For each part, use only the function and interval stated in that part. Give exact answers and show enough work to justify them.'
-params: {total_points: 9}
+  text: 'This question has 9 points. For each part, use only the function and interval stated in that part. Give exact answers and show enough work to justify them.'
+params: {points: 9}
 bindings:
-- {in: stem, text: 'This question has <<total_points>> points. For each part, use only the function and interval stated in that part. Give exact answers and show enough work to justify them.'}
+- {in: stem, text: 'This question has <<points>> points.'}
 parts:
 - part: a
   slot: {strand: u1-continuity, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
   tags: {unit: 1, skill_groups: [1.E-1.F, 3.B-3.D]}
   stem:
   - type: paragraph
-    text: 'Let \(f(x)=\begin{cases}x^2+1,&x<2,\\ kx-1,&x\geq 2.\end{cases}\) Find the value of \(k\) that makes \(f\) continuous at \(x=2\), and state the common value \(f(2)\).'
-  task: 'Let \\(f(x)=\\begin{cases}x^2+1,&x<2,\\\\ kx-1,&x\\geq 2.\\end{cases}\\) Find the value of \\(k\\) that makes \\(f\\) continuous at \\(x=2\\), and state the common value \\(f(2)\\).'
+    text: 'Let f(x)=x^2+1 when x<2, and let f(x)=kx-1 when x>=2. Find the value of k that makes f continuous at x=2, and state the common value f(2).'
+  task: 'Let f(x)=x^2+1 when x<2, and let f(x)=kx-1 when x>=2. Find the value of k that makes f continuous at x=2, and state the common value f(2).'
   skeleton: Match the one-sided limit from the polynomial branch to the value of the linear branch at the joining point.
   params: {}
   bindings: []
@@ -58,8 +58,8 @@ parts:
   tags: {unit: 2, skill_groups: [3.B-3.D, 3.E-3.G]}
   stem:
   - type: paragraph
-    text: 'Let \(g(x)=\begin{cases}x^2,&x\leq 1,\\ 2x-1,&x>1.\end{cases}\) Determine whether \(g\) is differentiable at \(x=1\). Justify your conclusion using continuity and the one-sided derivatives.'
-  task: 'Let \\(g(x)=\\begin{cases}x^2,&x\\leq 1,\\\\ 2x-1,&x>1.\\end{cases}\\) Determine whether \\(g\\) is differentiable at \\(x=1\\). Justify your conclusion using continuity and the one-sided derivatives.'
+    text: 'Let g(x)=x^2 when x<=1, and let g(x)=2x-1 when x>1. Determine whether g is differentiable at x=1. Justify your conclusion using continuity and the one-sided derivatives.'
+  task: 'Let g(x)=x^2 when x<=1, and let g(x)=2x-1 when x>1. Determine whether g is differentiable at x=1. Justify your conclusion using continuity and the one-sided derivatives.'
   skeleton: Check the shared value, then compare the slopes of the two branches at the join.
   params: {}
   bindings: []
@@ -100,8 +100,8 @@ parts:
   slot: {strand: u8-average-value, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
   tags: {unit: 8, skill_groups: [2.C-2.E, 1.E-1.F]}
   stem:
-  - {type: paragraph, text: 'For \(h(x)=3x^2-2x\) on \([0,2]\), find the average value of \(h\).'}
-  task: 'For \\(h(x)=3x^2-2x\\) on \\(\\[0,2\\]\\), find the average value of \\(h\\).'
+  - {type: paragraph, text: 'For h(x)=3x^2-2x on [0,2], find the average value of h.'}
+  task: 'For h(x)=3x^2-2x on [0,2], find the average value of h.'
   skeleton: Divide the definite integral of the function by the interval length and evaluate exactly.
   params: {}
   bindings: []
