@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-2-m2-upper-q03
 kind: geometry
-title: Isosceles triangular support with vertex angle marked
+title: Isosceles triangle
 scale: 18
 to_scale: false
 points:

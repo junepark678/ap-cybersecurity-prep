@@ -110,7 +110,7 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "of either base angle?",
             ),
             checks.bound(
-                "figure", "Isosceles triangular support with vertex angle marked", "title"
+                "figure", "Isosceles triangle", "title"
             ),
             checks.bound("figure", "<<v>>°", "angles.acb.label"),
         ],
@@ -220,11 +220,11 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "offset",
         "slope",
         "intercept",
-        task="What is the x-coordinate of the second intersection, counting from left to right?",
+        task="What is the mean of the response scores at the two intersections?",
         bindings=[
             checks.bound(
                 "stem",
-                r"\[y=(x-<<shift>>)^2+<<offset>>\qquad\text{and}\qquad "
+                r"\[y=(x-<<shift>>)^{2}<<offset>>\qquad\text{and}\qquad "
                 r"y=<<slope>>x-<<intercept>>.\]",
             )
         ],
@@ -232,39 +232,39 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         item["slot"]["calculator_use"] == "graph", "graphing calculator requirement changed"
     )
-    # Equating models gives a quadratic; the graph's two roots give the intersections.
+    # Equate the models and use both roots; then evaluate the shared line at each root.
     c = shift**2 + offset + intercept
     linear = -2 * shift - slope
     disc = linear**2 - 4 * c
-    checks.need(disc >= 0, "models do not intersect")
+    checks.need(disc >= 0 and isqrt(int(disc)) ** 2 == disc, "expected exact real intersections")
     roots = (Fraction(-linear) - isqrt(int(disc))) / 2, (Fraction(-linear) + isqrt(int(disc))) / 2
+    checks.need(roots == (1, 7), "intersection x-coordinates differ")
+    ys = tuple(slope * x - intercept for x in roots)
+    checks.need(ys == (1, 13), "intersection response scores differ")
+    checks.need(tuple((x - shift) ** 2 + offset for x in roots) == ys, "quadratic values disagree")
+    answer = Fraction(sum(ys), 2)
+    # Directly average the plotted y-values and use the line's affine midpoint property.
     checks.need(
-        (roots[0] - shift) ** 2 + offset == slope * roots[0] - intercept, "first intersection fails"
+        answer == 7 and slope * Fraction(sum(roots), 2) - intercept == answer,
+        "mean checks disagree",
     )
-    checks.need(
-        (roots[1] - shift) ** 2 + offset == slope * roots[1] - intercept,
-        "second intersection fails",
-    )
-    checks.need(roots[0] == 2 and roots[1] == 5, "intersection ordering differs")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == roots[1]])
+    checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "selects-first-intersection": roots[0],
-        "reports-y-coordinate": slope * roots[1] - intercept,
-        "squares-requested-coordinate": roots[1] ** 2,
+        "averages-x-values": Fraction(sum(roots), 2),
+        "subtracts-y-values": ys[1] - ys[0],
+        "reports-right-y": ys[1],
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        [p["expr"] for p in item["calculator_path"]] == ["(x-2)^2+4", "3*x-2"],
+        [p["expr"] for p in item["calculator_path"]] == ["(x-3)^2-3", "2*x-1"],
         "calculator graph inputs differ",
     )
     return checks.record(
-        "exact",
-        f"intersections {roots}; second x={roots[1]}",
-        ["solve equality", "verify both graph intersections"],
+        "exact", f"intersection responses {ys}; mean {answer}",
+        ["solve and evaluate intersections", "use affine midpoint property"],
     )
-
 
 def records() -> dict[str, dict[str, Any]]:
     return {f"sat-2-m2-upper-q0{i}": fn() for i, fn in enumerate((q01, q02, q03, q04, q05), 1)}

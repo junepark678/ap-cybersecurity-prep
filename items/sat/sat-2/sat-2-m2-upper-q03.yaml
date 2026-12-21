@@ -63,7 +63,7 @@ bindings:
     at the top is <<v>> degrees. What is the measure, in degrees, of either base angle?
 - in: figure
   at: title
-  text: Isosceles triangular support with vertex angle marked
+  text: Isosceles triangle
 - in: figure
   at: angles.acb.label
   text: <<v>>°
@@ -76,8 +76,7 @@ key: D
 figure:
   spec: figures/sat-2-m2-upper-q03.fig.yaml
   svg: figures/sat-2-m2-upper-q03.svg
-  alt: 'Diagram: Isosceles triangular support with vertex angle marked. It shows 3 labelled points, 3
-    segments and 1 marked angle. It is not drawn to scale.'
+  alt: 'Diagram: Isosceles triangle. It shows 3 labelled points, 3 segments and 1 marked angle. It is not drawn to scale.'
   long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
     AB has no label. Segment BC has no label. Segment CA has no label. Angle ACB is labelled 44°. The
     figure is not drawn to scale.
