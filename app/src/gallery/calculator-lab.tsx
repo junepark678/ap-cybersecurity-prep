@@ -7,7 +7,7 @@ import {
   type CalculatorPersistence, type CalculatorPolicy, type CalculatorState
 } from '../calculator/ui';
 import { Segmented, TextButton } from '../components';
-import { ExamFrame, type FrameModel } from '../screens/frame';
+import { ExamFrame, partTools, type FrameModel } from '../screens/frame';
 import { bindAction, useShortcuts } from '../shell/keys';
 import { cycleRegion, hasRegions } from '../shell/regions';
 import { actsFromFields } from '../shell/sitting-keys';
@@ -15,10 +15,10 @@ import { calculatorLabText as labText } from '../text/calculator-lab';
 
 /**
  * The calculator lab (development builds only, dist/gallery-calculator.html): the shipped calculator workspace of
- * #347, with its graph (#348, #349) in graphing mode, on its own, and mounted in the real exam frame through the same tool hook the sitting uses, under a policy the
- * lab chooses (no exam package runs a calculator module yet; #339 and #341 bring versioned plans to the sitting).
- * Each lab attempt's state is the ADR 0004 shape, kept in local storage under its own key, which stands in for the
- * attempt's `tools.calculator` until #350 stores it with the attempt.
+ * #347, with its graph (#348, #349) in graphing mode, on its own, and mounted in the real exam frame through the same
+ * tool hook and panel a sitting uses (#350), under a policy the lab chooses. Each lab attempt's state is the ADR 0004
+ * shape, kept in local storage under its own key, which stands in for the attempt's `tools.calculator` (a plan sitting
+ * keeps it with the attempt itself).
  *
  * `?view=workspace|frame`, `?policy=off|scientific|graphing|switchable` and `?attempt=A|B` choose what is shown.
  */
@@ -74,14 +74,14 @@ function FrameView({ stores, policy, attempt }: { stores: CalculatorStores; poli
   useRegionKeys();
   const model: FrameModel = {
     section: 'I', title: labText.frameTitle, studentName: labText.frameStudent, review: false, back: false, next: true,
-    // A legacy section's frame: no policy tools (#341); its Calculator is the docked one, under the lab's own policy.
-    partsMenu: false, tools: [],
+    // The part's tools (#341) under the lab's own policy: the frame draws the Calculator from them, as in a sitting.
+    partsMenu: false, tools: partTools({ calculator: policy, reference: false }),
     timer: { remainingSeconds: 30 * 60, hidden: false, warning: false, noticeOpen: false },
     position: { number: 1, total: 3, label: labText.frameQuestion.replace('{number}', '1').replace('{total}', '3') }
   };
   return <ExamFrame model={model} onCommand={() => {}}
-    calculator={tool.available ? { open: tool.open, onToggle: tool.toggle, buttonRef: tool.buttonRef } : undefined}
-    dockPanel={tool.panel}>
+    controls={{ calculatorOpen: tool.open, calculatorRef: tool.buttonRef, onTool: id => { if (id === 'calculator') tool.toggle(); } }}
+    calculatorPanel={tool.panel} calculatorDocked={tool.docked}>
     <div class="CalcLab__frameContent"><p>{labText.frameContent}</p></div>
   </ExamFrame>;
 }

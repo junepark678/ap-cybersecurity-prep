@@ -30,7 +30,7 @@ describe('BC calculator boundaries', () => {
     await session.dispatch({ type: 'begin' });
   }
 
-  it('clears published calculator rows on entry to each following BC part', async () => {
+  it('clears published calculator rows on entry to each following BC part that offers one, and keeps them through the part that is off', async () => {
     const { calculator, start, request } = calculatorAttempt();
     const session = start();
     await enterMcqB(session);
@@ -45,16 +45,19 @@ describe('BC calculator boundaries', () => {
     request();
     await Promise.resolve();
     expect(calculator.rows[0]?.result).toEqual({ value: 42 });
+    // frq-b offers no calculator, so its `clear` does not apply (#350): the rows wait, untouched, as the saved state does.
     await finish(session);
-    expect(calculator.rows).toEqual([]);
+    expect(session.getState().phase).toEqual({ kind: 'intro', module: 'frq-b' });
+    expect(calculator.rows[0]?.result).toEqual({ value: 42 });
   });
 
-  it('clears a queued calculator job when opening the first part', async () => {
+  it('abandons a queued calculator job when opening the first part, which offers none', async () => {
     const { calculator, start, request, onResult } = calculatorAttempt();
     const session = start();
-    request();
+    const generation = request();
     await session.ready;
-    expect(onResult.mock.calls).toEqual([[{ generation: calculator.generation, rows: [] }]]);
+    expect(calculator.generation).toBeGreaterThan(generation);
+    expect(onResult).not.toHaveBeenCalled();
     expect(calculator.rows).toEqual([]);
   });
 

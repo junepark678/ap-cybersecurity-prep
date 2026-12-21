@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { recoverPlanRoute, validPaperResponse, validPlanResponse } from './plan-session';
+import { recoverPlanRoute, validPaperResponse, validPlanResponse, type CalculatorState } from './plan-session';
 import { planIdentity, validPlanSnapshot } from './plan-snapshot';
 import { partAt } from './plan';
 import { minute } from './time';
@@ -247,6 +247,78 @@ describe('plan clocks and locks', () => {
       }
     }
     expect(session.getState().phase).toEqual({ kind: 'finished' });
+  });
+});
+
+describe('the calculator kept between parts (#350)', () => {
+  const graphing: CalculatorState = {
+    v: 1, angle: 'radians', mode: 'graphing', expressions: [{ id: 'row', text: 'x^2', visible: true }],
+    viewport: { x: [-1, 1], y: [-2, 2] }, tables: []
+  };
+
+  it('leaves the saved calculator untouched in a part that is off, even one that clears, for a later part that keeps it', async () => {
+    const hooks = { cancel: vi.fn(), reset: vi.fn() };
+    const { start, exam } = fixture('fx-paper4', {}, undefined, hooks);
+    const tools = (module: string) => exam.manifest.plan.modules.find(item => item.id === module)!.tools;
+    tools('m3').calculator = { mode: 'off', onEnter: 'clear' };
+    tools('m4').calculator = { mode: 'graphing', onEnter: 'keep' };
+    const session = start();
+    await session.ready;
+    await session.dispatch({ type: 'begin' });
+    await finish(session);
+    await session.dispatch({ type: 'begin' });
+    expect(await session.dispatch({ type: 'calculator', value: graphing })).toBe(true);
+    await finish(session);
+    await session.dispatch({ type: 'skipBreak' });
+
+    // m3 offers none and says `clear`: the state waits as it was, and no edit reaches it.
+    expect(session.getState().phase).toEqual({ kind: 'intro', module: 'm3' });
+    expect(session.getState().tools.calculator).toEqual(graphing);
+    expect(hooks.reset).not.toHaveBeenCalled();
+    expect(hooks.cancel).toHaveBeenCalled();
+    await session.dispatch({ type: 'begin' });
+    expect(session.policy()?.tools.calculator.mode).toBe('off');
+    expect(await session.dispatch({ type: 'calculator', value: { ...graphing, expressions: [] } })).toBe(false);
+    await finish(session);
+
+    // m4 keeps it: the state saved in m2 is the one it opens with.
+    expect(session.getState().phase).toEqual({ kind: 'intro', module: 'm4' });
+    expect(session.getState().tools.calculator).toEqual(graphing);
+    await session.dispatch({ type: 'begin' });
+    expect(session.policy()?.tools.calculator.mode).toBe('graphing');
+    expect(session.getState().tools.calculator).toEqual(graphing);
+    expect(hooks.reset).not.toHaveBeenCalled();
+  });
+
+  it('still empties it on entering a part that offers a calculator and clears, after an off one', async () => {
+    const hooks = { cancel: vi.fn(), reset: vi.fn() };
+    const { start, exam } = fixture('fx-paper4', {}, undefined, hooks);
+    const tools = (module: string) => exam.manifest.plan.modules.find(item => item.id === module)!.tools;
+    tools('m3').calculator = { mode: 'off', onEnter: 'clear' };
+    tools('m4').calculator = { mode: 'graphing', onEnter: 'clear' };
+    const session = start();
+    await session.ready;
+    for (const part of ['m1', 'm2', 'm3']) {
+      await session.dispatch({ type: 'begin' });
+      if (part === 'm2') expect(await session.dispatch({ type: 'calculator', value: graphing })).toBe(true);
+      await finish(session);
+      if (part === 'm2') await session.dispatch({ type: 'skipBreak' });
+    }
+    expect(session.getState().phase).toEqual({ kind: 'intro', module: 'm4' });
+    expect(session.getState().tools).toEqual({});
+    expect(hooks.reset).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the BC free-response calculator through the part that is off (fx-bc-frq)', async () => {
+    const { start } = fixture('fx-bc-frq');
+    const session = start();
+    await session.ready;
+    await session.dispatch({ type: 'begin' });
+    expect(await session.dispatch({ type: 'calculator', value: graphing })).toBe(true);
+    await finish(session);
+    expect(session.getState().phase).toEqual({ kind: 'intro', module: 'frq-b' });
+    expect(session.policy()?.tools.calculator).toEqual({ mode: 'off', onEnter: 'clear' });
+    expect(session.getState().tools.calculator).toEqual(graphing);
   });
 });
 

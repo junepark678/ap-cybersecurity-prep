@@ -114,7 +114,7 @@ Measured on the development machine (Node, warm, 800 columns; times are for the 
   - The store's `setPlotState` saves the view and the graph's table of values, `tables[0]`. Changing them is not an undo step, and undo and redo keep the view. The entries after the first, the paired data of #375, change only through `setFitTable`, which is an undo step.
   - The paired-data table of #375 is drawn above this graph in graphing mode. The graph draws its data points and its fitted curve. The fitted curve is a function like any row: it is in the legend, the trace can follow it, and its roots, extrema and intersections with the rows are found and checked as points.
   - A row drawn as a function reads "Graphed as y1". It is not counted as an error and is not added to history.
-  - The stores belong to the window, so Exit and Resume in the same window keep the plot. Keeping them with the stored attempt is #350's.
+  - In a plan sitting the stores read and write the attempt's own `tools.calculator` (#350), so the plot is kept through leaving, resuming, export and import. The calculator lab keeps its own stores in local storage.
   - The tool's `graphPanel` option is kept as an override for tests and gallery labs. The calculator lab and the plan sitting's test harness draw the production graph.
 
 `app/src/calculator/plot/points-corpus.json` pins 69 views with closed forms and derivations written by hand, including one malformed row. 32 of them are at the calculator's own size, 321 by 199. The 29 added in #460 review round 5 are the battery of rows equal to within rounding, and of rows that are not, each at both sizes. Their notes pin the ends of each stretch and the place of each gap. `points.corpus.test.ts` checks that every point claims no more than it knows. `tests/test_graph_points_corpus.py` checks the same records independently: it uses 60-digit `decimal` arithmetic, verifies the defining property of each point, and scans 200,000 samples per view for any point that was missed.
@@ -189,6 +189,14 @@ The function sets of this section and of the #349 table take the same number of 
 **Reason.** The font is already vendored with its OFL notice, and ASCII input keeps the calculator usable when fonts do not load. Versioned source-only state is portable and deterministic.
 
 On expiry or loss of calculator access, hide the calculator and cancel active work immediately. Apply the exam profile's reset policy on entry. Calculator state and execution remain outside SAT answer grammar and answer validation. Enforce import separation in both directions between `app/src/calculator/` and the SAT answer grammar (#372). Provide no copy-to-answer control.
+
+**In a sitting (#350).** The frame draws the Calculator from the part's tools (`partTools`) and nothing else, so a part whose mode is `off`, and every legacy Cybersecurity sitting (DEC-15), has no Calculator button, panel or focus stop.
+- **State.** Each change is a `calculator` edit of the plan session, saved, exported and imported with the responses. A refused change shows the sitting's refused-edit warning.
+- **Stores.** The stores are keyed by attempt and part. Each part reads the state after the session has applied `onEnter`: a `clear` part starts empty, and a `keep` part continues from the part before. A part whose mode is `off` keeps the state untouched, even when its `onEnter` is `clear`: the rule applies only on entering a part that offers a calculator.
+- **Panel.** The panel opens docked at the right of the content band, which narrows by its width. Dragging its title bar or edges, or the arrow keys on its Move and Resize handles, make it float over the band. Dock puts it back.
+- **Placement.** The panel is clamped inside the band in script while it moves and in CSS whenever the band changes size: a smaller window, or the five-minute notice. Its place and whether it is open are the window's view, never saved, so the reset rule and the panel's visibility stay separate.
+- **Access.** Expiry and a confirmed finish turn the policy off. A pause, leaving and the end of a part take the sitting out of its working screens. Either way the panel unmounts and its work is cancelled at once.
+- **Seam for #377.** The tool exposes `modes`, `mode` and `setMode` for #377's mode switch.
 
 ## 6. Pinned fixtures and ownership
 
