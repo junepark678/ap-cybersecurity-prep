@@ -54,6 +54,16 @@
   .Graph__errors:empty { display: none; }
   .Graph__bounds .Graph__button { align-self: start; }
 
+  /* Parameters (#363): one block each, the slider across the width, then the exact value and the range fields. */
+  .Graph__parameters { display: flex; flex-direction: column; gap: 14px; }
+  .Graph__parameters > .Graph__hint { margin: 0; }
+  .Graph__parameter { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--colour-divider); }
+  .Graph__parameter:first-of-type { padding-top: 0; border-top: 0; }
+  .Graph__parameterValue { font-family: var(--font-code); }
+  .Graph__parameterRange { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 8px 12px; align-items: end; }
+  .Graph__parameterRange .Graph__button { justify-self: start; }
+  .Graph__parameter .Graph__errors { margin: 0; }
+
   /* Points (#349): a single-select list box of found points, one 40 px row each, scrolling inside the group. */
   .Graph__points { display: flex; flex-direction: column; gap: 8px; }
   .Graph__points > .Graph__legendTitle { margin: 0; }

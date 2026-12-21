@@ -1,7 +1,9 @@
 import { LIMITS } from '../limits';
 import { drive, type Clock, type Scheduler } from '../scheduler';
 import type { Failure } from '../types';
-import type { CompiledFunction, PlottableFunction } from './compile';
+import type { CompiledFunction, PlottableFunction, PlottablePath, PlottableSequence } from './compile';
+import { samplePath, sampleSequence, type PathPoint, type PathShape, type SequenceShape } from './paths';
+import type { PieceMarks } from './piecewise';
 import { fromCurveY, holdsF, holdsY, overlapOf, sampleImplicit, sampleRelationX, type Overlap, type RelationShape, type Shaded } from './relation';
 import { sampleFunction, type Curve, type SampleSpec } from './sampler';
 import { tableRows, type TableRow, type TableSpec } from './table';
@@ -19,6 +21,12 @@ export interface PlotEntry {
   readonly failure: Failure | null;
   /** `unsupported`: a comparison the graph does not draw, and `failure` says why (#376). */
   readonly reason: 'plotted' | 'blank' | 'notFunction' | 'failure' | 'unsupported';
+  /** A parametric or polar row's path (#363); null for every other row. */
+  readonly path?: PathShape | null;
+  /** A sequence row's terms (#363); null for every other row. */
+  readonly sequence?: SequenceShape | null;
+  /** The open and closed ends of a piecewise function's pieces (#363); null for any other function. */
+  readonly marks?: PieceMarks | null;
 }
 
 /**
@@ -32,24 +40,39 @@ export interface PlotEntry {
 export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpec): Generator<void, PlotEntry[]> {
   const entries: PlotEntry[] = [];
   let left = LIMITS.plotJobSteps;
-  let toDraw = functions.filter(fn => fn.ok || fn.relation).length;
+  let toDraw = functions.filter(fn => fn.ok || fn.relation || fn.path || fn.sequence).length;
   const failed = (fn: CompiledFunction, failure: Failure): void => {
     entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, failure, reason: 'failure' });
   };
   const tooLong = (fn: CompiledFunction): Failure => ({ code: 'budgetExceeded', span: { start: 0, end: fn.text.length }, message: 'The calculation is too long to finish.' });
   for (const fn of functions) {
     const relation = fn.ok ? null : fn.relation;
-    if (!fn.ok && !relation) {
-      const reason = fn.reason === 'relation' ? 'failure' : fn.reason;
+    const path = fn.ok ? null : fn.path;
+    const sequence = fn.ok ? null : fn.sequence;
+    if (!fn.ok && !relation && !path && !sequence) {
+      const reason = fn.reason === 'relation' || fn.reason === 'path' || fn.reason === 'sequence' ? 'failure' : fn.reason;
       entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, failure: fn.failure, reason });
       continue;
     }
     const share = Math.min(LIMITS.plotFunctionSteps, Math.floor(left / toDraw));
     toDraw -= 1;
-    const broken = yield* (fn.ok ? fn.definition() : relation!.definition());
+    const broken = yield* (fn.ok ? fn.definition() : (relation ?? path ?? sequence)!.definition());
     if (broken) { failed(fn, broken); continue; }
     const allowance = { remaining: share };
     if (share <= 0) { failed(fn, tooLong(fn)); continue; }
+    if (path) {
+      // A parametric or polar path (#363): sampled in its parameter, from the same shared steps as a function.
+      const shape = yield* samplePath(path, spec, allowance);
+      left -= share - allowance.remaining;
+      entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, path: shape.failure ? null : shape, failure: shape.failure, reason: shape.failure ? 'failure' : 'plotted' });
+      continue;
+    }
+    if (sequence) {
+      const shape = yield* sampleSequence(sequence, allowance);
+      left -= share - allowance.remaining;
+      entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, sequence: shape.failure ? null : shape, failure: shape.failure, reason: shape.failure ? 'failure' : 'plotted' });
+      continue;
+    }
     if (relation) {
       // A relation that is not a function of x (#376): along y (form x), or on a grid (implicit).
       const shape = relation.form === 'x' ? yield* sampleRelationX(relation, spec, spec.height, allowance) : yield* sampleImplicit(relation, spec, allowance);
@@ -61,7 +84,9 @@ export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpe
     const curve = yield* sampleFunction(fn, spec, allowance);
     left -= share - allowance.remaining;
     const shape = fn.region && !curve.failure ? fromCurveY(curve, fn.region, spec.view) : null;
-    entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: curve.failure ? null : curve, relation: shape, failure: curve.failure, reason: curve.failure ? 'failure' : 'plotted' });
+    // The ends of a piecewise function's pieces are found after the curve, from the steps the curve left (#363).
+    const marks = fn.marks && !curve.failure ? yield* fn.marks({ remaining: Math.max(allowance.remaining, 2_000) }) : null;
+    entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: curve.failure ? null : curve, relation: shape, marks, failure: curve.failure, reason: curve.failure ? 'failure' : 'plotted' });
   }
   return entries;
 }
@@ -100,6 +125,23 @@ export function* traceJob(fn: PlottableFunction, x: number, step: number): Gener
   if (typeof value !== 'number') return { value, next: undefined };
   const after = yield* fn.evaluate(x + step, { remaining: LIMITS.maxSteps });
   return { value, next: typeof after === 'number' ? after : undefined };
+}
+
+/** What a path's trace reads at one value of the parameter: the point, or why there is none. */
+export type PathTraceResult = PathPoint | Failure;
+
+/** Evaluates a path at the traced value of its parameter, in a job like the other traces (#363). */
+export function* pathTraceJob(path: PlottablePath, parameter: number): Generator<void, PathTraceResult> {
+  const broken = yield* path.definition();
+  if (broken) return broken;
+  return yield* path.evaluate(parameter, { remaining: LIMITS.maxSteps });
+}
+
+/** The term of a sequence at the traced index. */
+export function* sequenceTraceJob(sequence: PlottableSequence, n: number): Generator<void, number | Failure> {
+  const broken = yield* sequence.definition();
+  if (broken) return broken;
+  return yield* sequence.evaluate(n, { remaining: LIMITS.maxSteps });
 }
 
 export function* tableJob(functions: readonly CompiledFunction[], spec: TableSpec): Generator<void, TableRow[]> {

@@ -47,9 +47,9 @@ export type Angle = 'degrees' | 'radians';
 
 /**
  * What a row text turned out to be. `invalid` rows failed to parse or exceeded a limit. A `relation` compares two sides
- * (`y < 2x + 1`, #376): it has no single value, and the graph draws it.
+ * (`y < 2x + 1`, #376): it has no single value, and the graph draws it. So does a `parametric`, `polar` or `sequence` row (#363).
  */
-export type RowKind = 'blank' | 'expression' | 'variable' | 'function' | 'relation' | 'invalid';
+export type RowKind = 'blank' | 'expression' | 'variable' | 'function' | 'relation' | 'parametric' | 'polar' | 'sequence' | 'invalid';
 
 /** One editable row as the caller supplies it. `id` must be unique within a request. */
 export interface RowInput { readonly id: string; readonly text: string }

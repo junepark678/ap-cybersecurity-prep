@@ -151,7 +151,7 @@ function Lab() {
         </fieldset>
         <GraphPanel
           key={attempt}
-          functions={functions} angle={stored.angle} state={plotState} schedule={PROBE?.schedule} now={PROBE?.now}
+          functions={functions} angle={stored.angle} state={plotState} schedule={PROBE?.schedule} now={PROBE?.now} onRowText={setRow}
           onStateChange={next => update({ ...stored, viewport: next.viewport, tables: next.tables })}
         />
       </div>

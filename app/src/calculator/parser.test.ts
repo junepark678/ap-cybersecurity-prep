@@ -14,8 +14,12 @@ function show(node: Node): string {
     case 'factorial': return `(! ${show(node.operand)})`;
     case 'binary': return `(${node.implicit ? 'imp' : ''}${node.op} ${show(node.left)} ${show(node.right)})`;
     case 'call': return `(${node.name}${node.args.map(arg => ` ${show(arg)}`).join('')})`;
+    case 'piecewise': return `(piecewise${node.pieces.map(piece => ` [${piece.condition ? `${showChain(piece.condition)} : ` : ''}${show(piece.value)}]`).join('')})`;
   }
 }
+
+const showChain = ({ operands, ops }: { operands: readonly Node[]; ops: readonly string[] }): string =>
+  operands.map((operand, index) => (index ? ` ${ops[index - 1]} ` : '') + show(operand)).join('');
 
 function tree(text: string): string {
   const outcome = parseRow(text);
@@ -25,6 +29,7 @@ function tree(text: string): string {
     const { operands, ops } = outcome.row.comparison;
     return operands.map((operand, index) => (index ? ` ${ops[index - 1]} ` : '') + show(operand)).join('');
   }
+  if (!('expression' in outcome.row)) throw new Error(`${text}: a ${outcome.row.kind} row`);
   return show(outcome.row.expression);
 }
 

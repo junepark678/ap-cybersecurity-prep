@@ -37,6 +37,17 @@ export const LIMITS = {
    * exhaust the call stack. Exceeding it is `limitExceeded`.
    */
   maxCalculusDepth: 4,
+  /**
+   * Terms of one `sum(term, k, from, to)` (ADR 0004, #363 amendment). The bounds must be whole numbers, and `to - from + 1`
+   * above this is `limitExceeded` before any term is computed: the evaluator never truncates a sum.
+   */
+  maxSumTerms: 1000,
+  /** Indexes of one `seq(term, n, from, to)` row (#363): more is `limitExceeded`, never a shorter plot. */
+  maxSequenceTerms: 500,
+  /** Pieces in one `{ ... }` (#363). */
+  maxPieces: 8,
+  /** Largest whole number a sum or sequence bound may be: every index below it is exact in binary64. */
+  maxIndex: 1_000_000_000,
   /** Longest stretch of computation between two yields to the scheduler, in milliseconds. */
   sliceMs: 8,
   /** Longest delay before a cancelled or superseded job stops computing, in milliseconds. */

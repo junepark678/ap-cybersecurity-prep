@@ -23,6 +23,10 @@ const unary = (apply: (x: number, angle: Angle) => number, usesAngle = false): B
 export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, BuiltinFunction>([
   ['derivative', { minArgs: 2, maxArgs: 2, usesAngle: true, apply: () => { throw new Error('derivative is evaluated cooperatively'); } }],
   ['integral', { minArgs: 3, maxArgs: 3, usesAngle: true, apply: () => { throw new Error('integral is evaluated cooperatively'); } }],
+  // `sum(term, k, from, to)` is evaluated cooperatively like the calculus calls (#363). `seq(...)` is a whole row the graph draws; the
+  // parser rejects it anywhere else, so it is listed only to reserve the name and fix its argument count.
+  ['sum', { minArgs: 4, maxArgs: 4, usesAngle: true, apply: () => { throw new Error('sum is evaluated cooperatively'); } }],
+  ['seq', { minArgs: 4, maxArgs: 4, usesAngle: true, apply: () => { throw new Error('seq is a whole row'); } }],
   ['sqrt', unary(x => {
     if (x < 0) throw new MathFailure('invalidDomain', 'The real square root of a negative number is undefined.');
     return Math.sqrt(x);
