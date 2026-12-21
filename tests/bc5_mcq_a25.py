@@ -132,21 +132,21 @@ def check_q26(item: dict[str, Any]) -> dict[str, Any]:
             )
         ],
     )
-    need((px, py, power) == (0, Fraction(17, 4), 2), "frozen point and parabola")
-    # Minimize D²(u)=u²+(u²−17/4)²; derivative vanishes at u=0 or u²=15/4.
+    need((px, py, power) == (0, Fraction(13, 2), 2), "frozen point and parabola")
+    # Minimize D²(u)=u²+(u²−13/2)²; derivative vanishes at u=0 or u²=6.
     u2 = (2 * py - 1) / 2
     squared_distance = u2 + (u2 - py) ** 2
     # Orthogonality to tangent (1,2u) gives -1+2(py-u²)=0.
     perpendicular_u2 = py - Fraction(1, 2)
     need(
-        u2 == perpendicular_u2 == Fraction(15, 4) and squared_distance == 4,
-        "distance minimization and perpendicularity agree on distance two",
+        u2 == perpendicular_u2 == Fraction(6) and squared_distance == Fraction(25, 4),
+        "distance minimization and perpendicularity agree on distance two and a half",
     )
     need(
         py**2 > squared_distance,
         "the vertex candidate is farther than the nonzero stationary points",
     )
-    expected = {"A": r"\(2\)", "B": r"\(3.75\)", "C": r"\(4\)", "D": r"\(4.25\)"}
+    expected = {"A": r"\(2.5\)", "B": r"\(6\)", "C": r"\(6.25\)", "D": r"\(6.5\)"}
     need(item["options"] == expected, "all distance choices")
     keyed(item, ["A"])
     need(item["key"] == item["slot"]["planned_key"] == "A", "key matches frozen plan")
@@ -163,23 +163,23 @@ def check_q26(item: dict[str, Any]) -> dict[str, Any]:
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
             "B": (
-                "Reports the minimizing value x²=3.75 as the distance instead of taking "
-                "the square root of D²=4."
+                "Reports the minimizing value x²=6 as the distance instead of taking "
+                "the square root of D²=6.25."
             ),
             "C": (
-                "Finds the minimum squared distance D²=4 but forgets to take its square root."
+                "Finds the minimum squared distance D²=6.25 but forgets to take its square root."
             ),
-            "D": "Evaluates the distance at x = 0, giving the vertical distance 4.25.",
+            "D": "Evaluates the distance at x = 0, giving the vertical distance 6.5.",
         },
         "all q26 distractors reproduce",
     )
     need(
-        "x^2=3.75" in item["solution"][0]["text"]
-        and "minimum distance is 2" in item["solution"][0]["text"],
+        "x^2=6" in item["solution"][0]["text"]
+        and "minimum distance is 2.5" in item["solution"][0]["text"],
         "rationale states the minimizing coordinate and answer",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
-    return record("exact", "2", ["minimize-squared-distance", "perpendicular-radius"])
+    return record("exact", "2.5", ["minimize-squared-distance", "perpendicular-radius"])
 
 
 def check_q27(item: dict[str, Any]) -> dict[str, Any]:
