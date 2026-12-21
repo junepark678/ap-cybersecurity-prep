@@ -480,11 +480,11 @@ def documents(
         )
     sheet = PlanDocument(plan["title"], plan["form"], "Local practice tally")
     output["local-tally"] = sheet
-    complete_bc = (
-        plan.get("profile") == "calculus-bc/1"
+    complete_calculus = (
+        plan.get("profile") in {"calculus-bc/1", "calculus-ab/1"}
         and module_counts == {mid: spec["count"] for mid, spec in bc.MODULES.items()}
     )
-    if complete_bc:
+    if complete_calculus:
         _worksheet(
             sheet, plan["slots"], denominators,
             keyed_total=sum(denominators[mid] for mid in bc.MCQ_MODULES) or None,

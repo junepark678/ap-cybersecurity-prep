@@ -23,7 +23,7 @@ from apcy import svg_safe
 from apcy.mathtex import MathProblem, check_math_text, check_tex
 from apcy.package import sha256_hex
 from apcy.schemas import validator
-from apcy.yamlio import LoadError, load_json, load_json_text
+from apcy.yamlio import LoadError, load_json, load_json_text, load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSET_KINDS = ("questions", "answers", "route-keys")
@@ -238,6 +238,10 @@ def _profile(plan: dict, errors: list[Diagnostic]) -> dict | None:
         checks.append(("profile.invalid", "$/id", f"profile ID disagrees with {name}"))
     if isinstance(profile, dict):
         checks.extend(_category_errors(profile.get("domains")))
+        if name == "calculus-ab/1" and profile.get("calculus_strand_scope") != "ab":
+            checks.append(
+                ("profile.invalid", "$/calculus_strand_scope", "Calculus AB requires AB scope")
+            )
     diagnostics = _collect(profile, checks)
     errors.extend(
         (code, "profile" + location[1:], message) for code, location, message in diagnostics
@@ -384,6 +388,11 @@ def _route_sections_differ(first: dict, second: dict) -> bool:
     )
 
 
+def _ab_strands() -> dict[str, int]:
+    registry = load_yaml(ROOT / "blueprints/calculus-bc/strands.yaml")
+    return {row["id"]: row["unit"] for row in registry["strands"] if row["scope"] == "ab"}
+
+
 def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
     errors: list[Diagnostic] = []
 
@@ -391,12 +400,23 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
         errors.append((code, path, message))
 
     profile = _object(profile)
+    profile_id = profile.get("id")
+    program = plan.get("program")
+    for course in ("calculus-ab", "calculus-bc"):
+        if (program == course) != (profile_id == f"{course}/1"):
+            report(
+                "profile.program",
+                "$/program",
+                f"{course}/1 must be paired with program {course}",
+            )
+            break
     max_items = profile.get("max_form_items")
     option_count = profile.get("option_count")
     subjects = profile.get("subjects")
     profile_policies = _object(profile.get("policies"))
     route_scorable = profile.get("route_scorable")
     categories = _categories(profile)
+    allowed_strands = _ab_strands() if profile.get("calculus_strand_scope") == "ab" else None
 
     module_rows = _array(plan.get("modules"))
     modules = {}
@@ -536,6 +556,14 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                     f"{item_path}/subject",
                     "subject is not defined by the profile",
                 )
+            if allowed_strands is not None:
+                strand = item.get("strand")
+                if not isinstance(strand, str) or strand not in allowed_strands:
+                    report(
+                        "profile.strand",
+                        f"{item_path}/strand",
+                        "strand is outside the profile's certified scope",
+                    )
             _check_category(item, item_path, categories, report)
             _check_parts(item, item_path, report)
             for field, problem in _math_fields(item, item_path):
@@ -834,7 +862,9 @@ def _integer_values(value: Any) -> Any:
     return value
 
 
-def _feedback_errors(scoring: dict, item: dict | None, path: str) -> list[Diagnostic]:
+def _feedback_errors(
+    scoring: dict, item: dict | None, path: str, *, ab_only: bool,
+) -> list[Diagnostic]:
     feedback = _object(scoring.get("feedback"))
     if feedback.get("version") != 1:
         return []  # the schema checks the version
@@ -851,8 +881,14 @@ def _feedback_errors(scoring: dict, item: dict | None, path: str) -> list[Diagno
     criteria = [_object(criterion) for criterion in _array(scoring.get("criteria"))]
     points = [criterion.get("points") for criterion in criteria]
     feedback_ids = []
+    allowed_units = set(_ab_strands().values()) if ab_only else None
     for index, part in enumerate(parts):
         part_path = f"{path}/parts/{index}"
+        unit = part.get("unit")
+        if allowed_units is not None and (type(unit) is not int or unit not in allowed_units):
+            errors.append((
+                "profile.unit", f"{part_path}/unit", "feedback unit outside the AB scope"
+            ))
         groups: list[str] = []
         for number, raw_criterion in enumerate(_array(part.get("criteria"))):
             criterion = _object(raw_criterion)
@@ -939,7 +975,10 @@ def _answer_errors(
                         )
                     )
                 seen.add(cid)
-        errors.extend(_feedback_errors(scoring, expected.get(iid), f"{path}/scoring/feedback"))
+        errors.extend(_feedback_errors(
+            scoring, expected.get(iid), f"{path}/scoring/feedback",
+            ab_only=_object(profile).get("calculus_strand_scope") == "ab",
+        ))
         texts = [(f"{path}/rationale", answer.get("rationale"))] + [
             (f"{path}/scoring/criteria/{index}/text", _object(criterion).get("text"))
             for index, criterion in enumerate(_array(criteria))
