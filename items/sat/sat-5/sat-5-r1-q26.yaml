@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q26
+slot:
+  number: 26
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-explanation
+  concept: photography-distance-and-contrast
+  evidence_kind: repeated-site-imaging
+  direction: explain
+passage:
+  kind: notes
+  lead: 'A science center is writing a short panel for visitors about photographing reef fish during research
+    dives:'
+  notes:
+  - Water can reduce contrast in underwater photographs.
+  - A camera's distance from a fish affects how much water lies between them.
+  - Researchers compare images taken at marked reef plots over repeated dives.
+  - The photographs help researchers notice changes in local fish populations.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to explain a photography
+    practice and its research value?
+options:
+  A: Water can reduce contrast in underwater photographs, and distance affects the amount of water between
+    camera and fish.
+  B: Photographers can move closer to reduce water between camera and fish, producing clearer images for
+    repeated comparisons at marked reef plots.
+  C: Researchers can compare repeated photographs from marked reef plots to look for changes in local
+    fish populations over time.
+  D: Moving closer always reveals the exact number of fish in a population, regardless of visibility or
+    plot boundaries.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice B is correct. The choice uses the distance and contrast notes to explain a practice, then
+    connects clearer photographs to repeated comparisons at marked plots.
+- type: paragraph
+  text: Choice A is incorrect. This repeats two related observations but does not recommend a photography
+    practice or explain its research value.
+- type: paragraph
+  text: Choice C is incorrect. The notes say images help researchers notice changes; they do not assert
+    that populations necessarily change at each plot.
+- type: paragraph
+  text: Choice D is incorrect. The notes support clearer images and comparisons, not exact population
+    counts or an unconditional guarantee.
+distractors:
+- option: A
+  error: lists-facts-without-practice
+  note: This repeats two related observations but does not recommend a photography practice or explain
+    its research value.
+- option: C
+  error: unsupported-change-claim
+  note: The notes say images help researchers notice changes; they do not assert that populations necessarily
+    change at each plot.
+- option: D
+  error: unsupported-certainty
+  note: The notes support clearer images and comparisons, not exact population counts or an unconditional
+    guarantee.

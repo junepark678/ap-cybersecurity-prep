@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q18
+slot:
+  number: 18
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-linear-equation
+  concept: substitution-and-isolation
+  evidence_kind: numeric-coordinate-relation
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: A pair of values \((x,y)\) satisfies \(4x+3y=31\). If \(x=4\), what is the value of \(y\)?
+rationale:
+- type: paragraph
+  text: 'Substitute x=4: 4(4)+3y=31, so 3y=15 and y=5. Alternatively, y=(31−4x)/3, which gives y=(31−16)/3=5.'
+distractors:
+- value: '9'
+  error: does-not-scale-x-coefficient
+  note: Subtracts 4 once instead of subtracting 4 times x=4, then divides 27 by 3.
+- value: '15'
+  error: omits-final-division
+  note: Correctly gets 3y=15 but reports the right side as y without dividing by 3.
+- value: '31'
+  error: reports-right-side
+  note: Reports the equation’s right side instead of isolating y.
+skeleton: Determine one variable in a linear equation in two variables when the other variable is specified.
+params:
+  a: 4
+  b: 3
+  c: 31
+  x: 4
+task: A pair of values
+bindings:
+- in: stem
+  text: A pair of values \((x,y)\) satisfies \(<<a>>x+<<b>>y=<<c>>\). If \(x=<<x>>\), what is the value
+    of \(y\)?
+key:
+- '5'

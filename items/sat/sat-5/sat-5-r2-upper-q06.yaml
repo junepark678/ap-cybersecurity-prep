@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q06
+slot:
+  number: 6
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-positions
+  concept: transit-evaluation-criteria
+  evidence_kind: shared-concern-different-evidence-standard
+  direction: qualified-agreement
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - A transit planner argues that a new cross-town bus route should be judged by how many riders reach
+      jobs and clinics without transferring. A short pilot recorded few boardings at first, but several
+      riders said the route replaced two slow trips with one direct trip. The planner concludes that evaluating
+      only total boardings can miss a route's value to people whose travel became simpler.
+  - label: Text 2
+    paragraphs:
+    - A budget analyst agrees that direct trips can matter but argues that the pilot is too small to establish
+      broad benefits. Some riders may have shifted from existing buses rather than gained access, and
+      the pilot did not compare travel times across neighborhoods. The analyst recommends a longer trial
+      that measures transfers avoided and access gained, alongside total boardings.
+stem:
+- type: paragraph
+  text: Which choice best describes how the analyst's position relates to the planner's?
+options:
+  A: The analyst shares the concern about transfers but says the pilot cannot yet show whether access
+    improved overall.
+  B: The analyst rejects transfer counts as irrelevant and argues that total boardings alone settle the
+    route’s value.
+  C: The analyst claims the pilot already proves that the route expanded access in every neighborhood.
+  D: The analyst argues that the route should be assessed only by travel time, regardless of riders’ access
+    to destinations.
+key: A
+support:
+  quotes:
+  - A transit planner argues that a new cross-town bus route should be judged by how many riders reach
+    jobs and clinics without transferring.
+rationale:
+- type: paragraph
+  text: Choice A is correct. The analyst shares the planner’s interest in transfers, while questioning
+    whether the pilot can distinguish genuinely improved access from riders shifting between services.
+- type: paragraph
+  text: Choice B is incorrect. The analyst explicitly includes transfers avoided among measures for a
+    longer trial.
+- type: paragraph
+  text: Choice C is incorrect. The analyst says the pilot is too small and notes that neighborhood travel
+    times were not compared.
+- type: paragraph
+  text: Choice D is incorrect. The recommendation includes access gained as well as transfers avoided
+    and total boardings.
+distractors:
+- option: B
+  error: reverses-agreement
+  note: The analyst explicitly includes transfers avoided among measures for a longer trial.
+- option: C
+  error: overstates-evidence
+  note: The analyst says the pilot is too small and notes that neighborhood travel times were not compared.
+- option: D
+  error: narrows-evaluation
+  note: The recommendation includes access gained as well as transfers avoided and total boardings.

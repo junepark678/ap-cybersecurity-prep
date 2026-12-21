@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q03
+slot:
+  number: 3
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-complete-logic
+  concept: omission-and-consequence
+  evidence_kind: causal-link
+  direction: distorted-public-account
+passage:
+  kind: text
+  paragraphs:
+  - The city’s first public reading room was funded by small donations from dockworkers, shopkeepers,
+    and teachers. A later committee report credited the room’s success to a single wealthy donor, whose
+    gift arrived after the opening. The report listed the gift accurately, but omitted the earlier subscriptions
+    that had paid for shelves and books. ______, the public account made the room’s origins appear narrower
+    than they were.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: As a result,
+  B: For example,
+  C: Likewise,
+  D: Nevertheless,
+key: A
+support:
+  quotes:
+  - omitted the earlier subscriptions
+rationale:
+- type: paragraph
+  text: Choice A is correct. Because the report left out the many early contributions, the public account
+    presented a distorted, narrower origin story. ‘As a result’ connects that omission to its consequence.
+- type: paragraph
+  text: Choice B is incorrect. The final sentence states the consequence of the omission rather than giving
+    another instance of it.
+- type: paragraph
+  text: Choice C is incorrect. No second similar event is being compared with the report’s omission.
+- type: paragraph
+  text: Choice D is incorrect. The final idea follows from the omission; it does not oppose it.
+distractors:
+- option: B
+  error: example-not-result
+  note: The final sentence states the consequence of the omission rather than giving another instance
+    of it.
+- option: C
+  error: false-parallel
+  note: No second similar event is being compared with the report’s omission.
+- option: D
+  error: contrast-not-consequence
+  note: The final idea follows from the omission; it does not oppose it.

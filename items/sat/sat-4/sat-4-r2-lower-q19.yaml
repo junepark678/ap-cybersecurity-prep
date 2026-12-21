@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q19
+slot:
+  number: 19
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: collective-noun
+  evidence_kind: present-tense
+  direction: number
+passage:
+  kind: text
+  paragraphs:
+  - At a community observatory, visitors can borrow a small telescope for evening skywatching. ______
+    a printed chart showing the positions of bright planets and seasonal constellations. Before going
+    outside, each visitor learns how to focus the instrument and avoid pointing it near the Sun. A volunteer
+    then helps groups choose an open viewing area away from streetlights. Cloud cover sometimes interrupts
+    a session, so the observatory also offers an indoor demonstration with a model of the solar system.
+    Families may return the telescope the next day, along with a note about what they observed. These
+    simple steps let newcomers explore the night sky safely and share their questions with other visitors.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The staff provide
+  B: The staff provided
+  C: The staffs provides
+  D: The staff provides
+key: D
+support:
+  quotes:
+  - ______ a printed chart showing the positions of bright planets and seasonal constellations.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct.  the collective noun ‘staff’ is treated as a singular unit in this sentence,
+    so it takes ‘provides.’
+- type: paragraph
+  text: Choice A is incorrect. Here ‘staff’ acts as one organization providing a chart, so the singular
+    ‘provides’ is required.
+- type: paragraph
+  text: Choice B is incorrect. The passage describes the observatory's present routine, so past tense
+    is inconsistent.
+- type: paragraph
+  text: Choice C is incorrect. ‘Staff’ is the collective noun; ‘staffs’ would refer to multiple groups
+    and still would not agree with ‘provides.’
+distractors:
+- option: A
+  error: collective-noun-agreement
+  note: Here ‘staff’ acts as one organization providing a chart, so the singular ‘provides’ is required.
+- option: B
+  error: unmotivated-tense-shift
+  note: The passage describes the observatory's present routine, so past tense is inconsistent.
+- option: C
+  error: noun-number-error
+  note: ‘Staff’ is the collective noun; ‘staffs’ would refer to multiple groups and still would not agree
+    with ‘provides.’

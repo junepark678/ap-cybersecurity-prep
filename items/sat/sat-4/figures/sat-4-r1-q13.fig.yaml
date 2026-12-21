@@ -1,0 +1,29 @@
+schema_version: 1
+id: sat-4-r1-q13
+kind: bar-graph
+title: Average weekday boardings
+x_label: Transit stop
+y_label: Riders
+categories:
+- A
+- B
+- C
+series:
+- id: before
+  label: Before lane
+  values:
+  - 40
+  - 30
+  - 35
+- id: after
+  label: After lane
+  values:
+  - 70
+  - 60
+  - 40
+y:
+  min: 0
+  max: 80
+  step: 10
+scale: 16
+value_labels: true
