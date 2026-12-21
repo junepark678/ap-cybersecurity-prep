@@ -1,0 +1,94 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q10
+slot:
+  number: 10
+  module: mcq-a
+  unit: 4
+  strand: u4-linearization
+  skill_group: 1.E-1.F
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: estimate
+    given: table
+    concept: tangent-line-estimate-from-table
+stem:
+- type: paragraph
+  text: The table gives the value and derivative of a differentiable function \(f\) at \(x=2\).
+    Use the tangent line at \(x=2\) to estimate \(f(2.3)\).
+- type: table
+  columns: ['\(x\)', '\(f(x)\)', '\(f''(x)\)']
+  rows:
+  - ['\(2\)', '\(6\)', '\(4\)']
+  alt: "Table of values. x = f(x), f'(x); 2 = 6, 4."
+options:
+  A: \(4.8\)
+  B: \(6.3\)
+  C: \(7.2\)
+  D: \(10.0\)
+key: C
+solution:
+- type: paragraph
+  text: The tangent line has value \(6\) at \(x=2\) and slope \(4\).
+    Moving \(0.3\) units to the right increases its value by \(4(0.3)=1.2\),
+    so the estimate is \(6+1.2=7.2\).
+methods:
+- name: tangent-increment
+  summary: Multiply the input change by the tabulated derivative and add the result to the tabulated function value.
+- name: tangent-intercept
+  summary: Find the intercept of the line with the given slope through the tabulated point and evaluate that line.
+distractors:
+- option: A
+  error: reverse-input-change
+  note: Subtract the target input from the base input when computing the tangent increment.
+- option: B
+  error: use-x-increment-only
+  note: Add the input change without multiplying by the derivative.
+- option: D
+  error: use-full-unit-increment
+  note: Add the derivative as the entire change in the function value.
+skeleton: Read the anchor and slope from the table and evaluate the tangent line at the nearby input.
+params:
+  base: 2
+  target: "2.3"
+  value: 6
+  slope: 4
+bindings:
+- in: stem
+  at: '0'
+  text: The table gives the value and derivative of a differentiable function \(f\) at \(x=<<base>>\).
+- in: stem
+  at: '0'
+  text: Use the tangent line at \(x=<<base>>\) to estimate \(f(<<target>>)\).
+- in: stem
+  text: \(x\)
+  at: 1.columns.0
+- in: stem
+  text: \(f(x)\)
+  at: 1.columns.1
+- in: stem
+  text: \(f'(x)\)
+  at: 1.columns.2
+- in: stem
+  text: \(<<base>>\)
+  at: 1.rows.0.0
+- in: stem
+  text: \(<<value>>\)
+  at: 1.rows.0.1
+- in: stem
+  text: \(<<slope>>\)
+  at: 1.rows.0.2
+task: Use the tangent line at \(x=2\) to estimate \(f(2.3)\).
