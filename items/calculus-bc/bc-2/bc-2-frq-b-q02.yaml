@@ -182,15 +182,15 @@ parts:
     solution:
       - {type: paragraph, text: 'From \(T(t)=20+60e^{-t/10}\) and \(T(0)=80\), \(D(t)=T(0)-T(t)=80-(20+60e^{-t/10})=60(1-e^{-t/10})\). Therefore \(\lim_{t\to\infty}D(t)=60(1-0)=60\) degrees Celsius. The tank loses a total of 60 degrees Celsius from its initial temperature as it cools.'}
     methods:
-      - {name: exponential-limit, summary: 'Express the cumulative temperature drop using the solution from part (c), then evaluate its limit.'}
+      - {name: exponential-limit, summary: 'Subtract the solution of the given initial value problem from the initial temperature and take the limit.'}
     space: {pages: 1, fits: 'One limit statement and its interpretation as a temperature drop.'}
     rubric:
       - id: d1
         skill_group: "3.E-3.G"
         kind: interpretation
-        earns: 'Uses the solution to form \(D(t)=T(0)-T(t)\), evaluates a limit to obtain a horizontal asymptote of 60 degrees Celsius, and interprets this as the total temperature drop from shutdown.'
-        not_earned: 'Gives no limit from the solution, confuses the limiting drop with the 20-degree room temperature, or omits the interpretation of 60 degrees Celsius as a temperature drop.'
+        earns: 'Score this part independently. Uses the solution of the given initial value problem to form \(D(t)=T(0)-T(t)\), evaluates a limit to obtain a horizontal asymptote of 60 degrees Celsius, and interprets this as the total temperature drop from shutdown.'
+        not_earned: 'A correct limit for an incorrect model earns no credit. Also withhold credit for a missing limit or interpretation, or for giving the 20-degree room temperature as the drop.'
         methods: [exponential-limit]
         examples:
           earning: {response: '\(D(t)=80-T(t)=60(1-e^{-t/10})\), so \(\lim_{t\to\infty}D(t)=60\) degrees Celsius. The tank drops 60 degrees Celsius from shutdown.', verdict: 'Earned: evaluates the solution’s limit and interprets the asymptote as the total temperature drop.'}
-          not_earning: {response: 'The horizontal asymptote is 20 degrees Celsius because that is the room temperature.', verdict: 'Not earned: identifies the equilibrium temperature instead of finding and interpreting the cumulative temperature drop.'}
+          not_earning: {response: 'With \(T(t)=10+70e^{-t/10}\), the limit of \(80-T(t)\) is 70, so the tank cools by 70 degrees Celsius.', verdict: 'Not earned: the limit is consistent with this model, but its equilibrium temperature is 10 instead of 20 degrees Celsius.'}

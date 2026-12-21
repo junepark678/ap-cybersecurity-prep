@@ -145,6 +145,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "solution" in d["rubric"][0]["earns"]
         and "60 degrees Celsius" in d["rubric"][0]["earns"]
         and "total temperature drop" in d["rubric"][0]["earns"]
+        and "independently" in d["rubric"][0]["earns"]
+        and "incorrect model earns no credit" in d["rubric"][0]["not_earned"]
         and "20-degree room temperature" in d["rubric"][0]["not_earned"]
         and "total temperature drop" in d["rubric"][0]["examples"]["earning"]["verdict"]
         and "equilibrium temperature" in d["rubric"][0]["examples"]["not_earning"]["verdict"],
