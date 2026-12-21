@@ -49,6 +49,14 @@ def _check_q10(item: dict[str, Any]) -> dict[str, Any]:
         ],
         "complete frozen prompt and sign table",
     )
+    # YAML single-quoted scalars collapse doubled apostrophes; assert the loaded math.
+    prompt = item["stem"][0]["text"]
+    binding = next(b["text"] for b in item["bindings"] if b["in"] == "stem" and b["at"] == "0")
+    need(
+        "f\'\'(x)" in prompt and "f\'\'(x)" in binding,
+        "parsed prompt and bound template state the second derivative",
+    )
+    need("f\'(x)" not in prompt.replace("f\'\'(x)", ""), "prompt has no first-derivative notation")
     # Independent routes: read the positive-sign interval, then apply the definition f'' > 0.
     positive_interval = item["stem"][1]["columns"][2]
     sign_intervals = list(zip(item["stem"][1]["columns"][1:], item["stem"][1]["rows"][0][1:]))

@@ -14,7 +14,8 @@ Q07 = "bc-5-mcq-a-q07"
 Q08 = "bc-5-mcq-a-q08"
 Q09 = "bc-5-mcq-a-q09"
 Q07_TASK = (
-    r"Which power series is obtained by substituting \(x=\sin t\) into this series and "
+    r"For values of \(t\) such that \(|\sin t|<1\), which series in powers of "
+    r"\(\sin t\) is obtained by substituting \(x=\sin t\) into this series and "
     r"multiplying by \(\sin t\)?"
 )
 Q08_TASK = "What is the value of the derivative of the composite function f(g(x)) at x=1?"
@@ -34,7 +35,8 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 (
                     r"For \( |x|< <<radius>> \), the geometric series "
                     r"\(\sum_{n=<<start>>}^{\infty}x^n\) represents \(1/(1-x)\). "
-                    r"Which power series is obtained by substituting \(x=\sin t\) "
+                    r"For values of \(t\) such that \(|\sin t|<1\), which series in "
+                    r"powers of \(\sin t\) is obtained by substituting \(x=\sin t\) "
                     r"into this series and multiplying by \(\sin t\)?"
                 ),
                 "0",
@@ -60,14 +62,28 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     keyed(item, ["C"])
     need(item["key"] == item["slot"]["planned_key"] == "C", "key must match frozen plan")
+    # Reproduce each displayed alternative from its specific transformation.
+    truncated = [Fraction(1, 4) ** n for n in range(6)]
+    omitted_factor = sum(truncated)
+    odd_only = sum(Fraction(1, 4) ** (2 * n + 1) for n in range(3))
+    derivative_series = sum(n * Fraction(1, 4) ** n for n in range(1, 7))
+    need(
+        omitted_factor > termwise,
+        "A omits the external factor; its first term is 1 rather than 1/4",
+    )
+    need(odd_only < termwise, "B skips all even powers after the first factor")
+    need(
+        derivative_series != termwise,
+        "D weights terms by n as in the differentiated geometric series",
+    )
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "multiply-only-first-term",
+            "A": "omit-multiplication-factor",
             "B": "omit-closed-form-identification",
             "D": "confuse-geometric-with-derivative-series",
         },
-        "all distractors describe the corresponding wrong series method",
+        "each distractor has a reproducible series transformation",
     )
     need(item["slot"]["check"] == "structural", "q07 remains structural")
     return record(
@@ -83,8 +99,10 @@ def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bound(
             "stem",
             (
-                "The graphs of f and g are shown. What is the value of the derivative "
-                "of the composite function f(g(x)) at x=<<ix>>?"
+                "The graphs of f and g are shown. Both graphs are straight line segments "
+                "between the plotted endpoints: f runs from (0, −1) to (4, 19), and g "
+                "runs from (0, 0) to (2, 4). What is the value of the derivative of the "
+                "composite function f(g(x)) at x=<<ix>>?"
             ),
             "0",
         ),
@@ -118,6 +136,13 @@ def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         curves["f"]["label"]["text"] == "y = f(x)" and curves["g"]["label"]["text"] == "y = g(x)",
         "both graph labels",
     )
+    stem_text = item["stem"][0]["text"]
+    need(
+        "straight line segments" in stem_text
+        and "(4, 19)" in stem_text
+        and "(2, 4)" in stem_text,
+        "visible stem supplies graph linearity and endpoint facts",
+    )
     # Read slopes and g(1) from the plotted secants, then apply the chain rule.
     g_value = gp[1][1]
     g_slope = (gp[1][1] - gp[0][1]) / (gp[1][0] - gp[0][0])
@@ -134,6 +159,13 @@ def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     direct_rate = composed_difference / (2 * h)
     need(g_value == 2 and answer == 10, "chain-rule graph reads")
+    wrong_a = Fraction(2) * g_slope  # use the inner slope twice: 2(2)=4
+    wrong_b = f_slope + g_slope  # add the two rates: 5+2=7
+    wrong_c = fp[1][1]  # report the height f(g(1))=f(2)=9
+    need(
+        (wrong_a, wrong_b, wrong_c) == (4, 7, 9),
+        "each graph distractor follows from its stated error",
+    )
     need(direct_rate == answer, "direct composite difference quotient agrees")
     options = {
         letter: Fraction(text.strip().removeprefix(r"\(").removesuffix(r"\)"))
