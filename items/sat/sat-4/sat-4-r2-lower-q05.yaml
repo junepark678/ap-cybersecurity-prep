@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q05
+slot:
+  number: 5
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: purpose-of-short-narrative
+  concept: obstacle-to-respite
+  evidence_kind: change-in-situation
+  direction: relief-after-disruption
+passage:
+  kind: text
+  paragraphs:
+  - 'At first, the narrator describes the rain as an obstacle to the travelers: it blurs the road signs
+    and soaks the map they are trying to read. Then the group reaches a covered market, where vendors
+    offer dry benches and warm tea. The narrator ends by noting that, for the first time that day, no
+    one is in a hurry to leave.'
+stem:
+- type: paragraph
+  text: Which choice best states the main purpose of the text?
+options:
+  A: To argue that travelers should avoid unfamiliar roads during rainy weather.
+  B: To explain how market vendors prepare for sudden storms.
+  C: To show how an unpleasant journey gives way to an unexpected pause for comfort.
+  D: To show that the travelers prefer markets to the places they had planned to visit.
+key: C
+support:
+  quotes:
+  - for the first time that day, no one is in a hurry to leave
+rationale:
+- type: paragraph
+  text: Choice C is correct. The text moves from rain obstructing the travelers to shelter, tea, and a
+    moment when they stop rushing. Its purpose is to trace that shift from difficulty to an unplanned
+    comfortable pause.
+- type: paragraph
+  text: Choice A is incorrect. The narrator describes one journey but offers no general advice about route
+    choice.
+- type: paragraph
+  text: Choice B is incorrect. The vendors’ preparations are not explained; they simply provide shelter
+    and tea.
+- type: paragraph
+  text: Choice D is incorrect. The passage does not identify their destination or compare it with the
+    market.
+distractors:
+- option: A
+  error: unsupported-generalization
+  note: The narrator describes one journey but offers no general advice about route choice.
+- option: B
+  error: wrong-focus
+  note: The vendors’ preparations are not explained; they simply provide shelter and tea.
+- option: D
+  error: unsupported-preference
+  note: The passage does not identify their destination or compare it with the market.

@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-tense
+  concept: infer-event-order-across-records
+  evidence_kind: dated-program-and-later-intake-log
+  direction: earlier-completion
+passage:
+  kind: text
+  paragraphs:
+  - A local-history researcher compared a hall’s programs with a clinic intake log filed in 1941,
+    the year the building began serving patients. The last surviving program, dated 1940, calls
+    that season the organizers’ fifth and final one. In a later account of the conversion, the researcher
+    writes that the organizers ______ five seasons of talks at the hall.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: had completed
+  B: completed
+  C: were completing
+  D: would complete
+key: A
+support:
+  quotes:
+  - a clinic intake log filed in 1941
+  - The last surviving program, dated 1940, calls that season the organizers’ fifth and final one
+  - five seasons of talks at the hall
+  convention: past-perfect-for-earlier-completion
+rationale:
+- type: paragraph
+  text: Choice A is correct. The programs identify 1940 as the fifth and final season, while the
+    1941 intake log places the clinic’s use afterward. Past perfect marks the completed series as
+    earlier than that later past event.
+- type: paragraph
+  text: Choice B is incorrect. Simple past reports the completion but does not mark its earlier
+    relationship to the clinic use established across the records.
+- type: paragraph
+  text: Choice C is incorrect. The 1940 program calls the season the final one, so the organizers
+    were not still completing the series during the later clinic use.
+- type: paragraph
+  text: Choice D is incorrect. “Would complete” presents completion as future from a past viewpoint,
+    contrary to the final season already documented in the 1940 program.
+distractors:
+- option: B
+  error: present-for-past-sequence
+  note: Simple past reports the completion but does not mark its earlier relationship to the clinic
+    use established across the records.
+- option: C
+  error: present-perfect-for-past-reference
+  note: The 1940 program calls the season the final one, so the organizers were not still completing
+    the series during the later clinic use.
+- option: D
+  error: progressive-for-prior-completion
+  note: “Would complete” presents completion as future from a past viewpoint, contrary to the final
+    season already documented in the 1940 program.

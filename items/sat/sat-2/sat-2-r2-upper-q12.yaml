@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-parallel-trends-with-concurrent-change
+  concept: equal-petition-shifts-with-form-confound
+  evidence_kind: two-district-bar-graph
+  direction: shared-increase-with-attribution-limit
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian examined whether a street-renaming program affected the names residents
+    used in council petitions. The bar graph reports each district’s share of petitions using new
+    names, with the old-name share making up the remainder. It compares each district before and
+    after the program. A redesigned petition form introduced at the same time printed official street
+    names; the historian therefore cautions that the graph tracks petition wording, not residents’
+    speech beyond the council process.
+stem:
+- type: paragraph
+  text: Which inference best accounts for both the graph’s pattern and the historian’s caution?
+options:
+  A: New-name shares rose 34 points in A and 36 in B; the form change clouds attribution.
+  B: New-name shares rose 36 points in A and 34 in B; the form change clouds attribution.
+  C: New-name shares rose 36 points in both districts; the form change clouds attribution.
+  D: Old-name shares fell 34 points in A and 36 in B; the form change clouds attribution.
+key: C
+support:
+  quotes:
+  - share of petitions using new names
+  - A redesigned petition form introduced at the same time printed official street names
+  - the graph tracks petition wording
+rationale:
+- type: paragraph
+  text: Choice C is correct. The graph gives 68 − 32 = 36 points for A and 71 − 35 = 36 for B. Because
+    the redesigned form also printed official names, the graph cannot isolate the renaming program’s
+    effect.
+- type: paragraph
+  text: Choice A is incorrect. District A’s new-name share rose 36 points (68 − 32), not 34; B rose
+    36 points. The simultaneous form change still limits attribution.
+- type: paragraph
+  text: Choice B is incorrect. District B’s new-name share rose 36 points (71 − 35), not 34; A also
+    rose 36 points. The simultaneous form change still limits attribution.
+- type: paragraph
+  text: 'Choice D is incorrect. Old-name shares are the complements: they fell 36 points in A (68
+    − 32) and 36 in B (65 − 29), not 34 and 36. The simultaneous form change still limits attribution.'
+distractors:
+- option: A
+  error: miscalculates-district-a-change
+  note: District A’s new-name share rose 36 points (68 − 32), not 34; B rose 36 points. The simultaneous
+    form change still limits attribution.
+- option: B
+  error: miscalculates-district-b-change
+  note: District B’s new-name share rose 36 points (71 − 35), not 34; A also rose 36 points. The
+    simultaneous form change still limits attribution.
+- option: D
+  error: miscalculates-complement-changes
+  note: 'Old-name shares are the complements: they fell 36 points in A (68 − 32) and 36 in B (65
+    − 29), not 34 and 36. The simultaneous form change still limits attribution.'
+figure:
+  spec: figures/sat-2-r2-upper-q12.fig.yaml
+  svg: figures/sat-2-r2-upper-q12.svg
+  alt: 'Bar graph: Petitions using new street names. The horizontal axis shows District and period,
+    with the categories A-before, A-after, B-before and B-after; the vertical axis shows Share of
+    petitions (%) from 0 to 100. It shows New name and Old name.'
+  long_description: 'New name by district and period: A-before: 32; A-after: 68; B-before: 35; B-after:
+    71. Old name by district and period: A-before: 68; A-after: 32; B-before: 65; B-after: 29.'

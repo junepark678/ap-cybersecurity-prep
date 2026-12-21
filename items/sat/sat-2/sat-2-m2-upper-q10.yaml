@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q10
+slot:
+  number: 10
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-nonlinear-minimum
+  concept: vertex-form
+  evidence_kind: coordinate-graph
+  direction: identify-extreme-value
+stem:
+- type: paragraph
+  text: The graph shows the function \(g(x)=(x-2)^{2}-5\).
+- type: figure
+- type: paragraph
+  text: What is the minimum value of the function?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The parabola opens upward and its vertex is marked at (2, −5), so the least
+    y-value is −5. Algebraically, a square is never negative, so (x − 2)² − 5 is at least −5, with equality
+    when x = 2.
+- type: paragraph
+  text: Choice A is incorrect. Reads the vertex three grid units below its plotted y-coordinate.
+- type: paragraph
+  text: Choice C is incorrect. Treats the squared term as having minimum 0 but leaves out the downward
+    shift.
+- type: paragraph
+  text: Choice D is incorrect. Reports the x-coordinate of the vertex instead of its y-coordinate.
+distractors:
+- option: A
+  error: misreads-vertex-grid
+  note: Reads the vertex three grid units below its plotted y-coordinate.
+- option: C
+  error: ignores-vertical-shift
+  note: Treats the squared term as having minimum 0 but leaves out the downward shift.
+- option: D
+  error: reports-vertex-x
+  note: Reports the x-coordinate of the vertex instead of its y-coordinate.
+skeleton: Read the minimum output of a graphed nonlinear function.
+params:
+  h: 2
+  power: 2
+  depth: 5
+task: What is the minimum value of the function?
+bindings:
+- in: stem
+  text: The graph shows the function \(g(x)=(x-<<h>>)^{<<power>>}-<<depth>>\).
+- in: figure
+  at: curves.g.expr
+  text: (x-2)^2-5
+- in: figure
+  at: curves.g.label
+  text: g
+options:
+  A: −8
+  B: −5
+  C: '0'
+  D: '2'
+key: B
+figure:
+  spec: figures/sat-2-m2-upper-q10.fig.yaml
+  svg: figures/sat-2-m2-upper-q10.svg
+  alt: Graph of the curve g on the interval from x = −1 to 5, with 1 marked point.
+  long_description: Reading from left to right, the curve g starts at (−1, 4), falls to a low point at
+    (2, −5) and rises to (5, 4). The curve g crosses the x-axis from above to below at x = about −0.24
+    and crosses the x-axis from below to above at x = about 4.24. The curve g has the marked points (2,
+    −5) (labelled).

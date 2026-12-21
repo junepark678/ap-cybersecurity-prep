@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-dual-purpose-from-display-design
+  concept: shared-date-comparison-with-route-identification
+  evidence_kind: proposal-survey-and-display-details
+  direction: characterize-dual-purpose
+passage:
+  kind: text
+  paragraphs:
+  - A conservator deciding how to display a set of field notebooks compared two proposals. In the
+    first, each notebook would be opened to a page chosen by its expedition leader; in the second,
+    all would be opened to the same calendar date. The museum’s correspondence says the leaders
+    chose pages showing different stages of their work, while a visitor survey found that people
+    often struggled to compare notebooks when their pages covered different periods. The curator
+    selected a common-date display, but added small labels naming each expedition leader. The labels
+    were requested by the education team, which wanted visitors to trace each team’s route after
+    making comparisons.
+stem:
+- type: paragraph
+  text: Which conclusion about the curator’s display choice is best supported by the text?
+options:
+  A: It gives the education team control over which pages each expedition displays.
+  B: It suggests that visitors preferred reading notebooks in chronological order.
+  C: It supports comparison across expeditions while retaining a way to follow each team’s work.
+  D: It replaces the expedition leaders’ choices because their pages were considered unreliable.
+key: C
+support:
+  quotes:
+  - people often struggled to compare notebooks when their pages covered different periods
+  - added small labels naming each expedition leader
+  - trace each team’s route after making comparisons
+rationale:
+- type: paragraph
+  text: Choice C is correct. The shared calendar date makes the notebooks easier to compare, and
+    the leader labels let visitors trace individual routes.
+- type: paragraph
+  text: Choice A is incorrect. The common date determines the pages, while the labels identify leaders.
+- type: paragraph
+  text: Choice B is incorrect. The survey reports difficulty comparing different periods, not a
+    preference for chronological reading.
+- type: paragraph
+  text: Choice D is incorrect. The leaders’ selections show different work stages; the text gives
+    no concern about reliability.
+distractors:
+- option: A
+  error: wrong-page-selection
+  note: The common date determines the pages, while the labels identify leaders.
+- option: B
+  error: unsupported-survey-preference
+  note: The survey reports difficulty comparing different periods, not a preference for chronological
+    reading.
+- option: D
+  error: invented-distrust
+  note: The leaders’ selections show different work stages; the text gives no concern about reliability.

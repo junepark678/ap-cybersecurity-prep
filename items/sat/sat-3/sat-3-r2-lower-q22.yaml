@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q22
+slot:
+  number: 22
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: indexing-produces-search-result
+  evidence_kind: tradeoff-and-policy-response
+  direction: explain-policy
+passage:
+  kind: text
+  paragraphs:
+  - A small museum began scanning its paper accession cards so staff could search records without
+    handling fragile originals. The scans also revealed that several cards for one collection had
+    been filed under different spellings of a donor’s surname. Staff added a shared index linking
+    those variants to the same collection record. ______, a search using any one spelling now brings
+    up the full set of cards.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example
+  B: Meanwhile
+  C: As a result
+  D: Even so
+key: C
+support:
+  quotes:
+  - Staff added a shared index linking those variants to the same collection record.
+  - a search using any one spelling now brings up the full set of cards.
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. This marks the stated consequence: linking spelling variants lets
+    searches retrieve all related cards.'
+- type: paragraph
+  text: Choice A is incorrect. This introduces an example of the indexing process, but the last
+    sentence gives its outcome.
+- type: paragraph
+  text: Choice B is incorrect. This signals simultaneous events, while the index is presented as
+    producing the improved search.
+- type: paragraph
+  text: Choice D is incorrect. This signals a concession, although the final sentence describes
+    an effect of the index.
+distractors:
+- option: A
+  error: wrong-example
+  note: This introduces an example of the indexing process, but the last sentence gives its outcome.
+- option: B
+  error: concession-mismatch
+  note: This signals simultaneous events, while the index is presented as producing the improved
+    search.
+- option: D
+  error: false-simultaneity
+  note: This signals a concession, although the final sentence describes an effect of the index.

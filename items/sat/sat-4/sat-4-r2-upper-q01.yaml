@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q01
+slot:
+  number: 1
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-contextual-verb
+  concept: conditional-public-investment
+  evidence_kind: proposal-and-trial
+  direction: delay-before-evidence
+passage:
+  kind: text
+  paragraphs:
+  - 'At a coastal town''s annual budget hearing, residents debated whether to fund a second ferry. The
+    existing boat met most weekday demand, but during summer weekends its queue sometimes stretched past
+    the ticket shed. A transport planner urged the council to ______ the proposal: the crowding was real,
+    she said, yet a second boat would sit nearly empty through much of the year. She recommended first
+    testing two extra weekend crossings and counting how many riders were turned away.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: approve
+  B: defer
+  C: dismiss
+  D: expand
+key: B
+support:
+  quotes:
+  - recommended first testing two extra weekend crossings
+  - the crowding was real
+rationale:
+- type: paragraph
+  text: Choice B is correct. The planner acknowledges the queue but recommends gathering evidence through
+    a limited schedule before committing to a second ferry. To defer the proposal is to postpone deciding
+    or acting on it.
+- type: paragraph
+  text: Choice A is incorrect. She recommends a trial before committing to a second boat, so she does
+    not endorse the proposal now.
+- type: paragraph
+  text: Choice C is incorrect. She treats crowding as real and proposes a trial, rather than declaring
+    the idea unworthy.
+- type: paragraph
+  text: Choice D is incorrect. Extra crossings are the trial she suggests; the blank describes what to
+    do with the larger proposal.
+distractors:
+- option: A
+  error: reversal
+  note: She recommends a trial before committing to a second boat, so she does not endorse the proposal
+    now.
+- option: C
+  error: overstates-rejection
+  note: She treats crowding as real and proposes a trial, rather than declaring the idea unworthy.
+- option: D
+  error: wrong-action
+  note: Extra crossings are the trial she suggests; the blank describes what to do with the larger proposal.

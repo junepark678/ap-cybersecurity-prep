@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: dependent-introductory-clause
+  concept: introductory-dependent-clause-comma
+  evidence_kind: clause-boundary
+  direction: separate-introduction-from-main-clause
+passage:
+  kind: text
+  paragraphs:
+  - A city archivist compared three editions of a neighborhood theater program. The earliest places
+    the stage near the river, while a later edition locates a permanent hall on the same street.
+    Although the editions identify different venues ______ the archive catalogued both locations
+    under the theater’s current address, so researchers could overlook the earlier site.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: '; '
+  B: ':'
+  C: ','
+  D: .
+key: C
+support:
+  quotes:
+  - Although the editions identify different venues
+  - the archive catalogued both locations
+  convention: comma-after-introductory-clause
+rationale:
+- type: paragraph
+  text: Choice C is correct. The opening dependent clause ends after “venues,” so a comma separates
+    it from the main clause.
+- type: paragraph
+  text: Choice A is incorrect. A dependent introductory clause cannot be separated from its main
+    clause with a semicolon.
+- type: paragraph
+  text: Choice B is incorrect. The introductory dependent clause does not stand alone to introduce
+    the main clause with a colon.
+- type: paragraph
+  text: Choice D is incorrect. A period would leave “Although the editions identify different venues”
+    as a sentence fragment.
+distractors:
+- option: A
+  error: semicolon-after-dependent-clause
+  note: A dependent introductory clause cannot be separated from its main clause with a semicolon.
+- option: B
+  error: colon-after-dependent-clause
+  note: The introductory dependent clause does not stand alone to introduce the main clause with
+    a colon.
+- option: D
+  error: period-after-dependent-clause
+  note: A period would leave “Although the editions identify different venues” as a sentence fragment.

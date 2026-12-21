@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q02
+slot:
+  number: 2
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: repeated-image-function
+  concept: symbolic-development
+  evidence_kind: sequence-of-scenes
+  direction: track-change
+passage:
+  kind: text
+  paragraphs:
+  - In her novel, the station clock appears whenever the narrator is tempted to leave her hometown. It
+    first marks a missed train, then a visit she postpones, and finally the hour she chooses to stay and
+    repair the old footbridge. The clock does not simply count time; its repeated appearances ______ the
+    narrator's changing view of departure.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: interrupt
+  B: conceal
+  C: measure
+  D: trace
+key: D
+support:
+  quotes:
+  - its repeated appearances
+rationale:
+- type: paragraph
+  text: Choice D is correct. The clock recurs at moments when the narrator considers leaving, while the
+    scenes shift from missed opportunities to a deliberate choice to stay. Its appearances therefore trace
+    her changing view of departure.
+- type: paragraph
+  text: Choice A is incorrect. The repeated clock scenes connect to the narrator's decisions rather than
+    breaking into unrelated action.
+- type: paragraph
+  text: Choice B is incorrect. The clock's appearances reveal the changing view through successive episodes.
+- type: paragraph
+  text: Choice C is incorrect. Although clocks measure time, here the passage emphasizes the clock's narrative
+    role across changing decisions.
+distractors:
+- option: A
+  error: wrong-function
+  note: The repeated clock scenes connect to the narrator's decisions rather than breaking into unrelated
+    action.
+- option: B
+  error: opposite-function
+  note: The clock's appearances reveal the changing view through successive episodes.
+- option: C
+  error: literal-only
+  note: Although clocks measure time, here the passage emphasizes the clock's narrative role across changing
+    decisions.

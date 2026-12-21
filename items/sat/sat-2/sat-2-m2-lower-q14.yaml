@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q14
+slot:
+  number: 14
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: find-circle-radius-from-diameter
+  concept: circle-diameter-and-radius
+  evidence_kind: geometric-figure
+  direction: compute-radius
+stem:
+- type: paragraph
+  text: The figure shows a circle with center \(O\) and diameter \(AB\).
+- type: figure
+- type: paragraph
+  text: What is the radius of the circle, in units?
+rationale:
+- type: paragraph
+  text: The diameter AB is 6 units. A radius is half the diameter, so the radius is 6 ÷ 2 = 3 units. This
+    numeric entry is one character, within the 10ch numeric entry field.
+distractors:
+- value: '6'
+  error: reports-diameter
+  note: Reports the diameter instead of half the diameter.
+- value: '12'
+  error: doubles-diameter
+  note: Doubles the diameter instead of dividing it by 2.
+- value: '2'
+  error: subtracts-four
+  note: Subtracts 4 from the diameter rather than finding half of it.
+skeleton: Use the definition of a circle’s diameter to find its radius.
+params:
+  diam: 6
+task: What is the radius of the circle, in units?
+bindings:
+- in: figure
+  at: title
+  text: Circle with a diameter
+- in: figure
+  at: segments.ab.label
+  text: <<diam>>
+key:
+- '3'
+figure:
+  spec: figures/sat-2-m2-lower-q14.fig.yaml
+  svg: figures/sat-2-m2-lower-q14.svg
+  alt: 'Diagram: Circle with a diameter. It shows 2 labelled points, 1 segment and 1 circle.'
+  long_description: The labelled points are A and B. Segment AB is labelled 6. A circle has its center
+    at o.

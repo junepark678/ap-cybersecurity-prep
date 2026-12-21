@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q10
+slot:
+  number: 10
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: main-idea
+  concept: translation-process
+  evidence_kind: revision-and-commentary
+  direction: process-to-purpose
+passage:
+  kind: text
+  paragraphs:
+  - In a memoir, a translator describes how she rendered a set of poems for a bilingual theater
+    program. She first drafted versions that kept the original line breaks, then read them aloud
+    with actors and revised phrases that repeatedly stalled the performance. In the printed program,
+    she placed the source text beside her translation and added brief notes explaining several choices
+    where rhythm and literal meaning pulled in different directions.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: The translator discarded the poems’ original line breaks so actors could perform the translated
+    lines more easily.
+  B: The actors chose the final wording from alternatives prepared by the translator.
+  C: The translator used rehearsal feedback to revise lines and explained choices shaped by competing
+    poetic aims.
+  D: The program’s notes show that the poems cannot be translated literally into another language.
+key: C
+support:
+  quotes:
+  - read them aloud with actors and revised phrases that repeatedly stalled the performance
+rationale:
+- type: paragraph
+  text: Choice C is correct. She revised phrases that stalled during read-throughs and added notes
+    about choices involving rhythm and literal meaning.
+- type: paragraph
+  text: Choice A is incorrect. Her first drafts retained the original line breaks, and the passage
+    does not say she discarded them.
+- type: paragraph
+  text: Choice B is incorrect. The passage says the translator revised phrases after reading with
+    the actors; it does not say the actors chose wording.
+- type: paragraph
+  text: Choice D is incorrect. The notes explain several choices, not an impossibility.
+distractors:
+- option: A
+  error: overstates-revision
+  note: Her first drafts retained the original line breaks, and the passage does not say she discarded
+    them.
+- option: B
+  error: assigns-agency
+  note: The passage says the translator revised phrases after reading with the actors; it does not
+    say the actors chose wording.
+- option: D
+  error: overgeneralizes-notes
+  note: The notes explain several choices, not an impossibility.

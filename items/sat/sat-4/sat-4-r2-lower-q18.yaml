@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: plural-subject
+  evidence_kind: present-tense
+  direction: verb-form
+passage:
+  kind: text
+  paragraphs:
+  - A conservator examining a painted theater backdrop begins by photographing every tear and crease.
+    ______ the team track changes after the cloth is gently unrolled. Dust is removed with a soft
+    brush, and loose threads are secured before any cleaning begins. The backdrop's painted surface
+    is tested in a small, inconspicuous area because some pigments can dissolve in water. Only after
+    the test does the conservator select a cleaning method. A written record describes each step,
+    including the materials used and the location of repairs. The record lets future staff understand
+    why a section looks different from the rest. Careful documentation is as important as the physical
+    treatment itself.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The images helps
+  B: The image help
+  C: The images help
+  D: The images is helping
+key: C
+support:
+  quotes:
+  - ______ the team track changes after the cloth is gently unrolled.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice C is correct. The plural subject ‘images’ takes the plural verb ‘help,’ matching
+    the present-tense sentence.
+- type: paragraph
+  text: Choice A is incorrect. The plural subject ‘images’ requires ‘help,’ not singular ‘helps.’
+- type: paragraph
+  text: Choice B is incorrect. The singular subject ‘image’ requires ‘helps’; it cannot take the
+    bare verb ‘help.’
+- type: paragraph
+  text: Choice D is incorrect. The plural subject ‘images’ does not agree with singular ‘is’; the
+    progressive form would also need ‘helping.’
+distractors:
+- option: A
+  error: subject-verb-number
+  note: The plural subject ‘images’ requires ‘help,’ not singular ‘helps.’
+- option: B
+  error: subject-number-shift
+  note: The singular subject ‘image’ requires ‘helps’; it cannot take the bare verb ‘help.’
+- option: D
+  error: subject-verb-agreement
+  note: The plural subject ‘images’ does not agree with singular ‘is’; the progressive form would
+    also need ‘helping.’

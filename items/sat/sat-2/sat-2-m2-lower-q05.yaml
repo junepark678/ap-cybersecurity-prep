@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q05
+slot:
+  number: 5
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-cost-intersection
+  concept: systems-of-linear-equations
+  evidence_kind: contextual-rates
+  direction: find-input
+stem:
+- type: paragraph
+  text: A print shop offers two plans for making posters. Plan A costs 8 dollars plus 5 dollars per poster.
+    Plan B costs 32 dollars plus 2 dollars per poster. At how many posters do the plans cost the same?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Let n be the number of posters. The costs are 8 + 5n and 32 + 2n dollars.
+    Equating them gives 8 + 5n = 32 + 2n, so 3n = 24 and n = 8. At 8 posters, both plans cost 48 dollars.
+    Equivalently, the difference (8 + 5n) − (32 + 2n) is 3n − 24; its graph crosses zero at n = 8.
+- type: paragraph
+  text: Choice A is incorrect. Divides the 24-dollar difference in fixed fees by the sum of the per-poster
+    rates, 5 + 2, and rounds 24/7 to 3.4.
+- type: paragraph
+  text: Choice B is incorrect. Divides the 24-dollar difference in fixed fees by Plan A's rate of 5 to get
+    4.8, then rounds to 5 posters instead of using the difference in rates.
+- type: paragraph
+  text: Choice C is incorrect. Reads the graph one poster before the zero of the cost difference.
+distractors:
+- option: A
+  error: divides-fee-gap-by-rate-sum
+  note: Divides the 24-dollar difference in fixed fees by the sum of the per-poster rates, 5 + 2, and rounds
+    24/7 to 3.4.
+- option: B
+  error: divides-fee-gap-by-rate-a
+  note: Divides the 24-dollar difference in fixed fees by Plan A's rate of 5 to get 4.8, then rounds to 5
+    posters instead of using the difference in rates.
+- option: C
+  error: reads-neighboring-input
+  note: Reads the graph one poster before the zero of the cost difference.
+skeleton: Model two total costs with linear expressions and find their intersection.
+params:
+  fee_a: 8
+  rate_a: 5
+  fee_b: 32
+  rate_b: 2
+task: At how many posters do the plans cost the same?
+bindings:
+- in: stem
+  text: A print shop offers two plans for making posters. Plan A costs <<fee_a>> dollars plus <<rate_a>>
+    dollars per poster. Plan B costs <<fee_b>> dollars plus <<rate_b>> dollars per poster. At how many
+    posters do the plans cost the same?
+options:
+  A: '3.4'
+  B: '5.0'
+  C: '7.0'
+  D: '8.0'
+key: D
+calculator_path:
+- op: plot
+  expr: 3*x-24
+  reads: the difference is zero at x = 8

@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q17
+slot:
+  number: 17
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: simplify-linear-expression
+  concept: distributive-property
+  evidence_kind: symbolic-identity
+  direction: find-constant-term
+stem:
+- type: paragraph
+  text: For all values of \(x\), \(3(2x+5)-4(x-1)=2x+k\). What is the value of \(k\)?
+rationale:
+- type: paragraph
+  text: Distributing gives 6x + 15 − 4x + 4 = 2x + 19, so k = 19. As a second check, setting x=0 in the
+    given identity gives k = 3(5) − 4(−1) = 19.
+distractors:
+- value: '11'
+  error: subtracts-second-constant
+  note: Distributes the second factor as −4x−4, giving a constant of 15−4=11.
+- value: '15'
+  error: drops-negative-product
+  note: Keeps the constant 15 from the first product and omits the contribution from −4(x−1).
+- value: '21'
+  error: adds-coefficients-to-constant
+  note: Correctly obtains a constant contribution of 19, then incorrectly adds the x-coefficient 2 to
+    it.
+skeleton: Expand and combine terms in an expression, then identify its constant term in an equivalent
+  form.
+params:
+  a: 3
+  b: 2
+  c: 5
+  d: 4
+  e: 1
+task: For all values of
+bindings:
+- in: stem
+  text: For all values of \(x\), \(<<a>>(<<b>>x+<<c>>)-<<d>>(x-<<e>>)=<<b>>x+k\). What is the value of
+    \(k\)?
+key:
+- '19'

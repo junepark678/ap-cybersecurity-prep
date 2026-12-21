@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q08
+slot:
+  number: 8
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: main-idea
+  concept: adaptive-public-space
+  evidence_kind: design-and-use
+  direction: synthesize-setting
+passage:
+  kind: text
+  paragraphs:
+  - 'In a coastal town, the public library''s reading room occupies a former ferry office. Its broad windows
+    face the harbor, and the old ticket counter now holds local maps and tide charts. Visitors often arrive
+    to check a sailing time, then stay to read. A recent renovation added small lamps between the tables,
+    but left the tall windows unobstructed. The room''s usefulness thus depends on more than its collection:
+    the harbor remains part of the experience of being there.'
+stem:
+- type: paragraph
+  text: Which statement best describes the passage's main idea?
+options:
+  A: The library plans to replace its collection with maps and tide charts.
+  B: Its harbor setting adds to the room’s usefulness as a reading space.
+  C: The renovation made the room brighter by covering its large windows.
+  D: Most visitors come only to learn when ferries depart.
+key: B
+support:
+  quotes:
+  - Visitors often arrive to check a sailing time, then stay to read.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The passage links the former ferry office, harbor-facing windows, and visitor
+    behavior to show that the room's appeal extends beyond its books.
+- type: paragraph
+  text: Choice A is incorrect. Maps and charts are mentioned as additions, not replacements for books.
+- type: paragraph
+  text: Choice C is incorrect. The lamps were added, but the windows were left unobstructed.
+- type: paragraph
+  text: Choice D is incorrect. The text says some visitors arrive for sailing times and then stay to read;
+    it does not say most come only for that purpose.
+distractors:
+- option: A
+  error: detail-overreach
+  note: Maps and charts are mentioned as additions, not replacements for books.
+- option: C
+  error: contradicted-detail
+  note: The lamps were added, but the windows were left unobstructed.
+- option: D
+  error: scope-shift
+  note: The text says some visitors arrive for sailing times and then stay to read; it does not say most
+    come only for that purpose.
