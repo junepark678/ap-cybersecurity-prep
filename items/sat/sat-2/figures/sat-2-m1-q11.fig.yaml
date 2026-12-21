@@ -11,15 +11,11 @@ window:
   - 11
 grid:
   step: 1
-scale: 48
+scale: 36
 curves:
 - id: line
   expr: 2*x+1
   domain:
   - -1
   - 5
-  label:
-    text: y = 2x + 1
-    x: '2.0'
-    y: '5.0'
 points: []

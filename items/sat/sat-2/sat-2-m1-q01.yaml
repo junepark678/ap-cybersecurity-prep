@@ -55,7 +55,7 @@ distractors:
 skeleton: Read the vertical-axis crossing of a graphed linear function.
 params:
   intercept: 3
-  slope: 5
+  slope: 2
 task: Which value is the y-intercept of the line shown in the graph?
 bindings:
 - in: figure
@@ -66,12 +66,12 @@ bindings:
   text: y = <<slope>>x + <<intercept>>
 options:
   A: '3'
-  B: '8'
-  C: '13'
-  D: '23'
+  B: '5'
+  C: '7'
+  D: '11'
 key: A
 figure:
   spec: figures/sat-2-m1-q01.fig.yaml
   svg: figures/sat-2-m1-q01.svg
-  alt: Graph of the curve y = 5x + 3 on the interval from x = −2 to 4, with no marked points.
-  long_description: Reading from left to right, the curve y = 5x + 3 starts at (−2, −7), rises to (4, 23). The curve y = 5x + 3 crosses the x-axis from below to above at x = −0.6.
+  alt: Graph of the curve y = 2x + 3 on the interval from x = −2 to 4, with no marked points.
+  long_description: Reading from left to right, the curve y = 2x + 3 starts at (−2, −1), rises to (4, 11). The curve y = 2x + 3 crosses the x-axis from below to above at x = −1.5.
