@@ -112,39 +112,39 @@ parts:
   slot: {strand: u8-average-value, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
   tags: {unit: 8, skill_groups: [2.C-2.E, 1.E-1.F]}
   stem:
-  - {type: paragraph, text: 'For \(h(x)=3x^2-2x\) on \([0,2]\), find the average value of \(h\).'}
-  task: 'For \(h(x)=3x^2-2x\) on \([0,2]\), find the average value of \(h\).'
+  - {type: paragraph, text: 'For \(h(x)=3x^2-2x\) on \([2,5]\), show the setup for finding the average value of \(h\), and state the exact average value.'}
+  task: 'For \(h(x)=3x^2-2x\) on \([2,5]\), show the setup for finding the average value of \(h\), and state the exact average value.'
   skeleton: Divide the definite integral of the function by the interval length and evaluate exactly.
-  params: {c_quad: 3, c_power: 2, c_linear: 2, c_lower: 0, c_upper: 2}
+  params: {c_quad: 3, c_power: 2, c_linear: 2, c_lower: 2, c_upper: 5}
   bindings:
-  - {in: stem, text: 'For \(h(x)=<<c_quad>>x^<<c_power>>-<<c_linear>>x\) on \([<<c_lower>>,<<c_upper>>]\), find the average value of \(h\).'}
-  answer: {text: 'The average value of \(h\) is \(2\).', value: '2'}
+  - {in: stem, text: 'For \(h(x)=<<c_quad>>x^<<c_power>>-<<c_linear>>x\) on \([<<c_lower>>,<<c_upper>>]\), show the setup for finding the average value of \(h\), and state the exact average value.'}
+  answer: {text: 'The exact average value of \(h\) is \(32\).', value: '32'}
   solution:
-  - {type: paragraph, text: 'The polynomial is continuous on \([0,2]\), so its average value is \(\frac{1}{2}\int_0^2(3x^2-2x)\,dx\).'}
-  - {type: paragraph, text: 'An antiderivative is \(x^3-x^2\). Thus the average value is \(\frac{1}{2}[(8-4)-0]=2\).'}
+  - {type: paragraph, text: 'The polynomial is continuous on \([2,5]\), so its average value is \(\frac{1}{3}\int_2^5(3x^2-2x)\,dx\).'}
+  - {type: paragraph, text: 'An antiderivative is \(x^3-x^2\). Thus the average value is \(\frac{1}{3}[(125-25)-(8-4)]=\frac{100-4}{3}=32\).'}
   methods: [{name: average-value-integral, summary: Evaluate the integral over the interval and divide by its length.}]
   space: {pages: 1, fits: The setup and evaluation fit in a few lines.}
   rubric:
   - id: c1
     skill_group: 2.C-2.E
     kind: procedure
-    earns: 'Sets up \(\frac{1}{2}\int_0^2(3x^2-2x)\,dx\) or an equivalent expression with the correct normalization.'
+    earns: 'Shows the setup \(\frac{1}{3}\int_2^5(3x^2-2x)\,dx\) or an equivalent expression with the signed integral over the stated interval divided by its length.'
     not_earned: Omits the normalization or uses incorrect bounds, integrand or normalization.
     methods: [average-value-integral]
-    setup: 'Use the signed integral of \(h\) over \([0,2]\) divided by the interval length.'
+    setup: 'Use the signed integral of \(h\) over \([2,5]\) divided by the interval length.'
     examples:
-      earning: {response: '\(\frac{1}{2}\int_0^2(3x^2-2x)\,dx\).', verdict: 'Earned: the correct integral is divided by the interval length.'}
-      not_earning: {response: '\(\int_0^2(3x^2-2x)\,dx\).', verdict: 'Not earned: the response omits division by the interval length.'}
+      earning: {response: '\(\frac{1}{3}\int_2^5(3x^2-2x)\,dx\).', verdict: 'Earned: the signed integral over the stated interval is divided by its length.'}
+      not_earning: {response: '\(\int_2^5(3x^2-2x)\,dx\).', verdict: 'Not earned: the response omits division by the interval length.'}
   - id: c2
     skill_group: 1.E-1.F
     kind: answer
-    earns: 'Evaluates the normalized integral to \(2\). If the setup shows the correct definite integral with an incorrect nonzero normalization, follow through when the student evaluates that integral and applies the stated normalization correctly.'
-    not_earned: Leaves the result unevaluated, makes a calculation error, or evaluates only an unnormalized integral.
+    earns: 'Evaluates the normalized integral exactly to \(32\). If c1 is not earned because the correct integral has an incorrect nonzero divisor, award c2 when the student evaluates the integral correctly and consistently applies that stated divisor.'
+    not_earned: Leaves the result unevaluated, makes a calculation error, gives an incorrect exact average, or evaluates only an unnormalized integral.
     depends: {rule: follows, point: c1}
     methods: [average-value-integral]
     examples:
-      earning: {response: '\(\frac{1}{4}\int_0^2(3x^2-2x)\,dx=\frac{1}{4}[(8-4)-0]=1\).', verdict: 'Earned: the student evaluates the correct integral and consistently applies the earlier normalization error.'}
-      not_earning: {response: '\(\frac{1}{2}[(8-4)-0]=4\).', verdict: 'Not earned: the stated normalization is applied incorrectly.'}
+      earning: {response: '\(\frac{1}{9}\int_2^5(3x^2-2x)\,dx=\frac{1}{9}[(125-25)-(8-4)]=\frac{32}{3}\).', verdict: 'Earned: although c1 is not earned for using 9 instead of the interval length 3, the student evaluates both endpoints and consistently applies the stated divisor.'}
+      not_earning: {response: '\(\frac{1}{3}[(125-25)-8]=\frac{92}{3}\).', verdict: 'Not earned: the lower endpoint value is evaluated as 8 instead of 4, so the exact average is incorrect.'}
 - part: d
   slot: {strand: u6-ftc-evaluate, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
   tags: {unit: 6, skill_groups: [1.E-1.F, 3.E-3.G]}
