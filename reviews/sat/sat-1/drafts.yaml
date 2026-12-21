@@ -902,7 +902,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q24
   response_format: choice-4
-  item_hash: b49f9d35c999af28834716270fe812e9fe80b6a0eecd521944db6f259d77db6d
+  item_hash: 10f26b04caa16da0ef58261635b7a0a88b71374e1edcf3be03742b7634626a5b
   slot_hash: 8e66bad1199d25e1f97a61271bece07152abcd714aeb16904a00807269fdcbe1
   author:
     model: claude-sonnet-5-5
@@ -941,7 +941,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q25
   response_format: choice-4
-  item_hash: bd8e5d50f456900e93bb741919c21cce36ba42304808093587626fad0b894e1e
+  item_hash: 1357d6e236707c63c503bd83fbb5562b693f333eba5537ac8a29b0196b60fae7
   slot_hash: a899d2e692c6a6a06f3db25766d20cb3edbf4c2203c9343d9e935dee17a4473e
   author:
     model: claude-sonnet-5-5
@@ -1448,7 +1448,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q11
   response_format: choice-4
-  item_hash: 2193cb96c4bebe71c3ceea1415f3c8e93b592cf0a8d35d45a376b40a77f50bb3
+  item_hash: b1ca4b1bca0bdae41054f500ad5208ff81264daa5d9899c17c63e26cc4ad07fa
   slot_hash: 877ae645cdf88eb93a753a1b9adf23f41b559082501f00fa08d7290d4d5260c6
   author:
     model: claude-sonnet-5-5
@@ -1565,7 +1565,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q14
   response_format: choice-4
-  item_hash: 9f4703a19e08a5d4fcb8a24684a3dd100523f797b4628bcf393f89ec1efaf63c
+  item_hash: 00515fa6145a13a15e39b9374bc142b54ba9188b6811db008aa24158d3ce178b
   slot_hash: 8c3dd09aa511522bb3ab7b89e1df33b1d978c43891f2cade8db730abed0c284c
   author:
     model: claude-sonnet-5-5
@@ -2462,7 +2462,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q10
   response_format: choice-4
-  item_hash: 9fd6f3b3d944ec649050407f9c834508f2d4f39bf1ae40b5db5f35a771684746
+  item_hash: 90c04d91945e01d7408b9fff6e4e7d36e241df0afe760c4e1e80b6d654fa11e1
   slot_hash: 9c8903aabd1c6bb626820d697c4853ff5d685478e324ccd860dc3b8720cb3269
   author:
     model: claude-sonnet-5-5
@@ -2501,7 +2501,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q11
   response_format: choice-4
-  item_hash: bae39f7ac7e6bf6618b162d47e2fc85ca6492c4e6a486a151c40aa0f2fa32727
+  item_hash: 5d9a3e927df28e2a0335012e8b84e4a0e26e56037ad5bfc13085b13c398bb62c
   slot_hash: b36a8e12ab0b7ac67cc2a647fdeb47e7cb6aa0f950377c2116066e21b6f2ddd1
   author:
     model: claude-sonnet-5-5
@@ -2774,7 +2774,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q18
   response_format: choice-4
-  item_hash: 99744a37208573364443b28c9e94b9efec60cb40a05e04b356ba4429a6ee13b5
+  item_hash: d3d3620d83cacb146fff1a690be010ae0eaced84b411679c943888b779ada96e
   slot_hash: 585e4ebcc0b14aad6a4e78312b05edceb693aa03a5ad311d1c4a0f1b9e3f4e9a
   author:
     model: claude-sonnet-5-5
@@ -2930,7 +2930,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q22
   response_format: choice-4
-  item_hash: d78c7de71625bfabc435c12f387ee896f8fb3c704e3ea64f0c07192803165883
+  item_hash: a062b7c91e253a24836269cb76c4f27770a95c576c40bff45ee0d8376e435384
   slot_hash: 23325aaf2ed1fb301d11b396c7f67963f7a92a7ecd932c4d52181546e8a2daf6
   author:
     model: claude-sonnet-5-5
@@ -3783,7 +3783,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q16
   response_format: choice-4
-  item_hash: c4e84639def34d26cd839dbb868eca64e5d856bbbe4fbaab67785884a48e5427
+  item_hash: 879d4039973e8ccb618fc355311ed475047c1ce71e67609f689960056d24d406
   slot_hash: 2b621ce51a0f0948d65173700809a3fe5cc98f4b9001172195a2d7b5fbb27e3d
   author:
     model: claude-sonnet-5-5
@@ -3794,7 +3794,7 @@ rows:
     methods:
     - invert f then evaluate the composite
     - write g(u) = au + b and evaluate
-    reference: f(x) = 4 at x = 3, g(4) = 19
+    reference: f(x) = 4 at x = 3; f(x) = 10 at x = 5; requested sum = 50
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -3949,7 +3949,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q20
   response_format: choice-4
-  item_hash: 52cd25dfc5e59ef7212fa9cb8187a3183ca4b5638987977f66e591d69d67b3ec
+  item_hash: b0a3088461ec4e349c9d1deac9a8a4df69280f06155e1822fe7f9331ad9b5fff
   slot_hash: 0bec3364ccf3b6eb0803db38aca0b95a61ad917f3693e911b5ec9e2f62f45225
   author:
     model: claude-sonnet-5-5
@@ -4072,7 +4072,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q01
   response_format: choice-4
-  item_hash: d84d9ee642f7a56ddb1f3542b47d375bf442b771efc3998a1ed850152c209867
+  item_hash: cf3165e48efd60734935acbdb3c8766d97e71dc0d5981b5c693ed988712db10c
   slot_hash: d6af140bc02c40dbdf2e43814140e811e2cf349cd6d06c55f7315ee004937bc3
   author:
     model: claude-sonnet-5-5
@@ -4278,7 +4278,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q06
   response_format: spr
-  item_hash: dce915af488901b9865a9df541a2dc04774225103b1734c5bf0757b683c707cc
+  item_hash: 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
   slot_hash: f23a174edd3dfce143d4d29ea1c493bf64d32bab9831d5f810f173e57acc2f8d
   author:
     model: claude-sonnet-5-5
@@ -4527,7 +4527,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q12
   response_format: choice-4
-  item_hash: 1ec4f215144a10cfd335947012d7445900e5e65fdc917125e9b115763fae4c50
+  item_hash: 6d65ab3b1fedccde59a033628f448fb709ff3e8b42de6687f7a583f19a17be1f
   slot_hash: cd312eec2fbe2f347dac0a6d1b9b0678f7a3566ac09751f8e1521d24b085cc81
   author:
     model: claude-sonnet-5-5
@@ -5185,7 +5185,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q06
   response_format: spr
-  item_hash: dea8262b360dc6493b290536998545201d6beed73544061e991c6982506b4555
+  item_hash: c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
   slot_hash: 930b2c8f5494a29f03d1bd0200b671cfa7627377e5949e7cf95f481dde5b419c
   author:
     model: claude-sonnet-5-5
@@ -5436,7 +5436,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q12
   response_format: choice-4
-  item_hash: 87a85c822d7f2c03ec6950ff2f9b4203a737f2f81ec8954ad3ac056fdc6d1661
+  item_hash: 85c2224e2d54fd9b72a5ba966fe8aaa28002f32d1435c6ec07504b0bc97d0e8e
   slot_hash: 78d410c1659ae1905a0376484d18091473d5038925c50f16cea6b226400968b4
   author:
     model: claude-sonnet-5-5
@@ -5518,7 +5518,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q14
   response_format: choice-4
-  item_hash: 8c2f4be593b212ac18b4710dc01d453c69b926534014ce93c3f63555ca0784ec
+  item_hash: 1e022c8e47a301117b7aa4b649080e2b299b77599e044f97676b9ef0b1703939
   slot_hash: baad52d221e71bc202ea2f65621e74c43c0240b9ea1281a9e4bb58561419ea1d
   author:
     model: claude-sonnet-5-5
@@ -5726,7 +5726,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q19
   response_format: choice-4
-  item_hash: d6bfc12f81bf6b00db63f101f6173fcca5f3081e42ec1edcf582d50162f7ca4f
+  item_hash: ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31
   slot_hash: 4acfe324322e0b270ff6f658e0e393cb7b0889ee5d4ada5585cf2f700fbf31ae
   author:
     model: claude-sonnet-5-5
@@ -5808,7 +5808,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q21
   response_format: choice-4
-  item_hash: baff88ec56211d808cf117f628467dc07535b218eaf89a89191d8ea9ba10b6da
+  item_hash: e6b4386e72b0bf4bc6df1274a86aaa22da5854a7bd8e9bd214e29a74d41b4d5d
   slot_hash: c94fe1d48ee9a0e5014fc7433bbb550986da25cf78484f6f2e8deac42ac170cf
   author:
     model: claude-sonnet-5-5
@@ -6087,124 +6087,131 @@ findings:
   item: sat-1-r1-q24
   kind: ambiguity
   status: open
-  summary: ‘Accordingly’ can reasonably connect the price listings in sentence two to the combined record in sentence
-    three. Replace A with a transition that cannot express this result, or revise the bridge and rationale to establish
-    a single relationship.
+  summary: "\u2018Accordingly\u2019 can reasonably connect the price listings in sentence two to the combined\
+    \ record in sentence three. Replace A with a transition that cannot express this result, or revise\
+    \ the bridge and rationale to establish a single relationship."
 - id: sat-1-F002
   item: sat-1-r1-q25
   kind: rationale
   status: open
-  summary: D says the reading room now shares the building with the archive, but the notes only say the building
-    now holds an archive. Keep D faithful to the notes if its intended flaw is relevance, or explain its unsupported
-    coexistence claim.
+  summary: D says the reading room now shares the building with the archive, but the notes only say the
+    building now holds an archive. Keep D faithful to the notes if its intended flaw is relevance, or
+    explain its unsupported coexistence claim.
 - id: sat-1-F003
   item: sat-1-r2-lower-q11
   kind: figure
   status: open
-  summary: Replace the gray square legend swatches with the actual solid/filled and dashed/open line symbols. Where
-    equal-value markers coincide, preserve visibility of both series with an overlay treatment and a single shared
-    value label.
+  summary: Replace the gray square legend swatches with the actual solid/filled and dashed/open line symbols.
+    Where equal-value markers coincide, preserve visibility of both series with an overlay treatment and
+    a single shared value label.
 - id: sat-1-F004
   item: sat-1-r2-lower-q14
   kind: scope
   status: open
-  summary: Replace ‘families that had moved in’ with a formulation about households headed by people who moved in
-    from outside the county. Align the rationale with the residence measure in the census returns.
+  summary: "Replace \u2018families that had moved in\u2019 with a formulation about households headed\
+    \ by people who moved in from outside the county. Align the rationale with the residence measure in\
+    \ the census returns."
 - id: sat-1-F005
   item: sat-1-r2-upper-q02
   kind: rationale
   status: open
-  summary: Revise the explanation for B. Fanciful detail can be abundant and specific. Explain that the blank describes
-    the apparent precision responsible for the reviewers’ praise, while the reconstruction is disclosed afterward.
+  summary: "Revise the explanation for B. Fanciful detail can be abundant and specific. Explain that the\
+    \ blank describes the apparent precision responsible for the reviewers\u2019 praise, while the reconstruction\
+    \ is disclosed afterward."
 - id: sat-1-F006
   item: sat-1-r2-upper-q10
   kind: scope
   status: open
-  summary: Give the stationmaster a comparison showing dairy dominated shipments or narrow the claim to frequent
-    dairy shipping. As written, the lone cargo option can be chosen by topic and cannot substantiate the stated
-    predominance.
+  summary: Give the stationmaster a comparison showing dairy dominated shipments or narrow the claim to
+    frequent dairy shipping. As written, the lone cargo option can be chosen by topic and cannot substantiate
+    the stated predominance.
 - id: sat-1-F007
   item: sat-1-r2-upper-q11
   kind: figure
   status: open
-  summary: Replace the gray square legend keys with the actual solid/filled and dashed/open line samples. The current
-    legend encodes series by a grayscale difference the plotted lines do not use.
+  summary: Replace the gray square legend keys with the actual solid/filled and dashed/open line samples.
+    The current legend encodes series by a grayscale difference the plotted lines do not use.
 - id: sat-1-F008
   item: sat-1-r2-upper-q11
   kind: rationale
   status: open
-  summary: B’s initial readings are accurate, but the graph does not establish that the storm surge had yet to arrive.
-    Remove that timing claim from B or acknowledge its lack of support in the explanation.
+  summary: "B\u2019s initial readings are accurate, but the graph does not establish that the storm surge\
+    \ had yet to arrive. Remove that timing claim from B or acknowledge its lack of support in the explanation."
 - id: sat-1-F009
   item: sat-1-r2-upper-q22
   kind: ambiguity
   status: open
-  summary: Both ‘For instance’ and ‘Nevertheless’ have clear antecedents. Replace B with a distractor that cannot
-    express contrast, or rewrite the opening so the example does not also rebut an earlier assertion.
+  summary: "Both \u2018For instance\u2019 and \u2018Nevertheless\u2019 have clear antecedents. Replace\
+    \ B with a distractor that cannot express contrast, or rewrite the opening so the example does not\
+    \ also rebut an earlier assertion."
 - id: sat-1-F010
   item: sat-1-m1-q03
   kind: provenance
   status: open
-  summary: Correct the provenance statement from “orchard project” to “vineyard watering project” so it matches
-    the student stem and registered setting.
+  summary: "Correct the provenance statement from \u201Corchard project\u201D to \u201Cvineyard watering\
+    \ project\u201D so it matches the student stem and registered setting."
 - id: sat-1-F011
   item: sat-1-m1-q16
   kind: time
   status: open
-  summary: The shortest route is one two-step linear equation and one substitution. Recalibrate the hard 105-second
-    estimate or add reasoning demand within linear-function composition.
+  summary: The shortest route is one two-step linear equation and one substitution. Recalibrate the hard
+    105-second estimate or add reasoning demand within linear-function composition.
 - id: sat-1-F012
   item: sat-1-m1-q20
   kind: rationale
   status: open
-  summary: The slot specifies a fit, but its calculator path records two arithmetic checks. Add a regression result
-    with slope 3 and intercept 12, and retain the centroid test as a second way to select the correct option.
+  summary: The slot specifies a fit, but its calculator path records two arithmetic checks. Add a regression
+    result with slope 3 and intercept 12, and retain the centroid test as a second way to select the correct
+    option.
 - id: sat-1-F013
   item: sat-1-m2-lower-q01
   kind: clue
   status: open
-  summary: Delete “exponential” from the stem to make the linear and quadratic alternatives competitive, or use
-    four exponential alternatives and make at least two share the initial value.
+  summary: "Delete \u201Cexponential\u201D from the stem to make the linear and quadratic alternatives\
+    \ competitive, or use four exponential alternatives and make at least two share the initial value."
 - id: sat-1-F014
   item: sat-1-m2-lower-q06
   kind: figure
   status: open
-  summary: Both stated marked heights, 15 and 7, fall between horizontal grid lines. Label the marked coordinates
-    or use one-kilometer grid subdivisions so the visual route supports exact extrapolation.
+  summary: Both stated marked heights, 15 and 7, fall between horizontal grid lines. Label the marked
+    coordinates or use one-kilometer grid subdivisions so the visual route supports exact extrapolation.
 - id: sat-1-F015
   item: sat-1-m2-lower-q12
   kind: ambiguity
   status: open
-  summary: Specify the population mean of riders’ reported typical trip times in the stem, options and rationale.
-    This survey gives each rider equal weight through one self-reported value per rider.
+  summary: "Specify the population mean of riders\u2019 reported typical trip times in the stem, options\
+    \ and rationale. This survey gives each rider equal weight through one self-reported value per rider."
 - id: sat-1-F016
   item: sat-1-m2-upper-q06
   kind: figure
   status: open
-  summary: Label (3, 15) and (5, 21) or adjust the grid to show them at intersections. Both points fall between
-    labelled tick values and minor grid lines on both dimensions, weakening the visual route to an exact fee.
+  summary: Label (3, 15) and (5, 21) or adjust the grid to show them at intersections. Both points fall
+    between labelled tick values and minor grid lines on both dimensions, weakening the visual route to
+    an exact fee.
 - id: sat-1-F017
   item: sat-1-m2-upper-q12
   kind: rationale
   status: open
-  summary: Use “plausibly within” or “within the reported confidence interval” in the choices and rationale. Explain
-    that 95% refers to repeated-sampling coverage, and remove the unsupported comparison of individual variability
-    in the distractor explanation.
+  summary: "Use \u201Cplausibly within\u201D or \u201Cwithin the reported confidence interval\u201D in\
+    \ the choices and rationale. Explain that 95% refers to repeated-sampling coverage, and remove the\
+    \ unsupported comparison of individual variability in the distractor explanation."
 - id: sat-1-F018
   item: sat-1-m2-upper-q14
   kind: scope
   status: open
-  summary: Derive the area step from the reference-sheet formula and right-triangle sine. Drop a perpendicular from
-    D to AC, equate 90 to half of AC times that height, then divide the height by AD.
+  summary: Derive the area step from the reference-sheet formula and right-triangle sine. Drop a perpendicular
+    from D to AC, equate 90 to half of AC times that height, then divide the height by AD.
 - id: sat-1-F019
   item: sat-1-m2-upper-q19
   kind: ambiguity
   status: open
-  summary: Replace “larger than would be expected from random selection alone” with wording about sampling variability
-    in the estimated difference. Retain the distinction between district-level association and causal inference.
+  summary: "Replace \u201Clarger than would be expected from random selection alone\u201D with wording\
+    \ about sampling variability in the estimated difference. Retain the distinction between district-level\
+    \ association and causal inference."
 - id: sat-1-F020
   item: sat-1-m2-upper-q21
   kind: rationale
   status: open
-  summary: Give the direct bound 3x + y = 3(x + 2y) − 5y ≤ 42 and show (14, 0) satisfies all three constraints.
-    The existing vertex argument invokes an optimization rule without explaining it.
+  summary: "Give the direct bound 3x + y = 3(x + 2y) \u2212 5y \u2264 42 and show (14, 0) satisfies all\
+    \ three constraints. The existing vertex argument invokes an optimization rule without explaining\
+    \ it."
