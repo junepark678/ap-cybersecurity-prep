@@ -40,7 +40,7 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: Odile, who lived abroad
-  B: ' Odile, who lived abroad,,'
+  B: 'Odile, who lived abroad;'
   C: Odile, who lived abroad,
   D: ', Odile, who lived abroad'
 key: C
@@ -48,17 +48,17 @@ support:
   convention: restrictive-appositive-no-commas
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because Ilse had three sisters, Odile is needed to identify which sister is meant and takes no comma before it. The separate clause who lived abroad adds nonessential information, so commas set it off on both sides before the main verb kept.
+  text: Choice C is correct. Because Ilse had three sisters, Odile is needed to identify which sister is meant and takes no comma before it. The separate clause who lived abroad adds nonessential information, so commas set it off on both sides before the main verb kept; a semicolon cannot close a nonessential relative clause because it separates independent clauses, and this relative clause is not one.
 - type: paragraph
   text: >-
-    Choice A leaves out the comma that should close the nonessential clause, so it runs into the main verb kept. Choice B wrongly places two commas after the nonessential clause; only one closing comma belongs before the main verb kept. Choice D combines both errors: a comma before the needed name and no closing comma for the explanatory clause.
+    Choice A leaves out the comma that should close the nonessential clause, so it runs into the main verb kept. Choice B uses a semicolon where the closing comma belongs; a semicolon cannot close a nonessential relative clause before the main verb because it separates independent clauses, and this clause is not independent. Choice D combines both errors: a comma before the needed name and no closing comma for the explanatory clause.
 distractors:
 - option: A
   error: missing-closing-comma
   note: Fails to close the nonessential clause who lived abroad before the main verb kept.
 - option: B
-  error: doubled-closing-comma
-  note: Puts two commas after the nonessential clause, though only one closing comma belongs before kept.
+  error: semicolon-cannot-close-relative-clause
+  note: Uses a semicolon to close the nonessential relative clause before kept; a semicolon separates independent clauses, and this clause is not independent.
 - option: D
   error: comma-before-name-and-missing-closing-comma
   note: Puts a comma before the identifying name and fails to close the nonessential clause.

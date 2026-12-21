@@ -31,33 +31,33 @@ passage:
   kind: text
   paragraphs:
   - >-
-    Researchers raised young warblers under two controlled conditions. Birds reared without hearing adult songs produced the same rough backbone found in the songs of birds reared near adult singers, but did not produce the distinctive phrases associated with any valley. Birds reared near singers in each valley added that valley’s distinctive phrases to the backbone. An exception complicated the pattern: some pupils heard singers from a different valley during rearing, yet their songs retained the same rough backbone and included phrases associated with both valleys.
+    Researchers raised young warblers under two controlled conditions. Birds reared without hearing adult songs produced the same rough backbone found in the songs of birds reared near adult singers, but did not produce the distinctive phrases associated with any valley. Birds reared near singers in each valley added that valley’s distinctive phrases to the backbone. An exception complicated the pattern: some pupils heard singers from their own valley and from a different valley during rearing, yet their songs retained the same rough backbone and included phrases associated with both valleys.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
-  A: A rough backbone develops without adult songs, while heard singers shape local phrases.
+  A: A rough backbone develops without adult songs, while hearing singers shapes local phrases.
   B: A rough backbone and local phrases both develop only after young warblers hear adult songs.
   C: A rough backbone and all local phrases develop without young warblers hearing adult songs.
-  D: Local phrases develop only when young warblers hear singers from their own valley.
+  D: Even birds exposed to singers from two valleys produce phrases from only one valley.
 key: A
 support:
   quotes:
   - Birds reared without hearing adult songs produced the same rough backbone found in the songs of birds reared near adult singers, but did not produce the distinctive phrases associated with any valley.
-  - Birds reared near singers in each valley added that valley’s distinctive phrases to the backbone.
+  - some pupils heard singers from their own valley and from a different valley during rearing
 rationale:
 - type: paragraph
-  text: Choice A is correct. Birds in both controlled rearing conditions produced the same rough song backbone, but birds without adult-song exposure did not produce valley-specific phrases. Birds that heard singers added phrases associated with the singers' valleys, including pupils exposed to singers from another valley. The observations show that hearing adult songs is unnecessary for development of the rough backbone and can shape phrase development; they do not establish how the backbone is inherited.
+  text: Choice A is correct. Birds in both controlled rearing conditions produced the same rough song backbone, but birds without adult-song exposure did not produce valley-specific phrases. Birds that heard singers added phrases associated with the singers' valleys, including pupils exposed to singers from both their own and another valley. The observations show that hearing adult songs is unnecessary for development of the rough backbone and can shape phrase development; they do not establish how the backbone is inherited.
 - type: paragraph
   text: >-
-    Choice B is contradicted by birds without adult-song exposure, which still produced the rough backbone. Choice C is contradicted by those birds' lack of valley-specific phrases and by the association between heard singers and acquired phrases. Choice D is contradicted by pupils who heard singers from another valley and acquired phrases associated with both valleys. The observations concern hearing and song development; they do not establish inheritance.
+    Choice B is contradicted by birds without adult-song exposure, which still produced the rough backbone. Choice C is contradicted by those birds' lack of valley-specific phrases and by the association between hearing singers and acquired phrases. Choice D is contradicted by pupils exposed to singers from two valleys whose songs included phrases associated with both valleys. The observations concern hearing and song development; they do not establish inheritance.
 distractors:
 - option: B
   error: overstates-learning
-  note: Birds without adult-song exposure still developed the rough backbone.
+  note: Birds without hearing adult songs still developed the rough backbone.
 - option: C
   error: ignores-learned-variants
-  note: Birds without adult-song exposure did not produce valley-specific phrases, and heard singers were associated with acquired phrases.
+  note: Birds without hearing adult songs did not produce valley-specific phrases, and hearing singers was associated with acquiring them.
 - option: D
   error: overstates-matched-exposure
-  note: Some pupils heard singers from another valley and acquired phrases associated with both valleys.
+  note: Pupils exposed to singers from two valleys included phrases associated with both, not only one valley.

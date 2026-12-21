@@ -56,11 +56,11 @@ rationale:
     Choice A misstates the open-water increase from medium to large reefs; it is 1, not 0. Choice B understates the protected increase in the second interval; it is 8, not 7. Choice C misstates both open-water increases: they are 2 and 1, not 1 and 2. Only D gives the increases within each series accurately and shows the larger protection-associated gain in the larger-reef interval.
 distractors:
 - option: B
-  error: wrong-gap-change-order
+  error: understates-second-protected-rise
   note: Gives a protected-series increase of 7 from medium to large reefs; the graph shows an increase of 8.
 - option: C
-  error: understated-second-gap-change
+  error: reverses-open-water-size-increases
   note: Gives open-water increases of 1 and 2; the graph shows increases of 2 and 1.
 - option: A
-  error: overstated-second-gap-change
+  error: eliminates-open-water-increase
   note: Gives no open-water increase from medium to large reefs; the graph shows an increase of 1.
