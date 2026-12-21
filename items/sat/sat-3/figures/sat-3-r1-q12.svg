@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="514" height="424" viewBox="0 0 514 424" role="img" font-family="sans-serif" font-size="12">
-<title>Readable newspaper text by digitization method across trials</title>
-<rect width="514" height="424" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="424" viewBox="0 0 470 424" role="img" font-family="sans-serif" font-size="12">
+<title>Water uptake by timber coating across treatment cycles</title>
+<rect width="470" height="424" fill="#ffffff"/>
 <g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="50" data-left="62" data-top="62" data-scale="6" data-count="5" data-catw="56">
-<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Readable newspaper text by digitization method across trials</text>
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Water uptake by timber coating across treatment cycles</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
 <line x1="62" y1="362" x2="342" y2="362"/>
 <line x1="62" y1="302" x2="342" y2="302"/>
@@ -30,34 +30,34 @@
 <text x="258" y="380">3</text>
 <text x="314" y="380">4</text>
 </g>
-<polyline class="series" data-series="screened" fill="none" stroke="#111111" stroke-width="2.2" points="90,362 146,314 202,266 258,224 314,188"/>
-<circle class="mark" data-series="screened" data-category="0" data-value="0" cx="90" cy="362" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="90" y="353" text-anchor="middle" fill="#111111">0</text>
-<circle class="mark" data-series="screened" data-category="1" data-value="8" cx="146" cy="314" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="305" text-anchor="middle" fill="#111111">8</text>
-<circle class="mark" data-series="screened" data-category="2" data-value="16" cx="202" cy="266" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="257" text-anchor="middle" fill="#111111">16</text>
-<circle class="mark" data-series="screened" data-category="3" data-value="23" cx="258" cy="224" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="215" text-anchor="middle" fill="#111111">23</text>
-<circle class="mark" data-series="screened" data-category="4" data-value="29" cx="314" cy="188" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="314" y="179" text-anchor="middle" fill="#111111">29</text>
-<polyline class="series" data-series="open" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,362 146,290 202,212 258,134 314,62"/>
-<circle class="mark" data-series="open" data-category="0" data-value="0" cx="90" cy="362" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
-<circle class="mark" data-series="open" data-category="1" data-value="12" cx="146" cy="290" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="281" text-anchor="middle" fill="#111111">12</text>
-<circle class="mark" data-series="open" data-category="2" data-value="25" cx="202" cy="212" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="203" text-anchor="middle" fill="#111111">25</text>
-<circle class="mark" data-series="open" data-category="3" data-value="38" cx="258" cy="134" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="125" text-anchor="middle" fill="#111111">38</text>
-<circle class="mark" data-series="open" data-category="4" data-value="50" cx="314" cy="62" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="314" y="53" text-anchor="middle" fill="#111111">50</text>
+<polyline class="series" data-series="screened" fill="none" stroke="#111111" stroke-width="2.2" points="90,122 146,170 202,218 258,248 314,266"/>
+<circle class="mark" data-series="screened" data-category="0" data-value="40" cx="90" cy="122" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="113" text-anchor="middle" fill="#111111">40</text>
+<circle class="mark" data-series="screened" data-category="1" data-value="32" cx="146" cy="170" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="161" text-anchor="middle" fill="#111111">32</text>
+<circle class="mark" data-series="screened" data-category="2" data-value="24" cx="202" cy="218" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="209" text-anchor="middle" fill="#111111">24</text>
+<circle class="mark" data-series="screened" data-category="3" data-value="19" cx="258" cy="248" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="239" text-anchor="middle" fill="#111111">19</text>
+<circle class="mark" data-series="screened" data-category="4" data-value="16" cx="314" cy="266" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="257" text-anchor="middle" fill="#111111">16</text>
+<polyline class="series" data-series="open" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,122 146,182 202,254 258,290 314,308"/>
+<circle class="mark" data-series="open" data-category="0" data-value="40" cx="90" cy="122" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" data-series="open" data-category="1" data-value="30" cx="146" cy="182" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="173" text-anchor="middle" fill="#111111">30</text>
+<circle class="mark" data-series="open" data-category="2" data-value="18" cx="202" cy="254" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="245" text-anchor="middle" fill="#111111">18</text>
+<circle class="mark" data-series="open" data-category="3" data-value="12" cx="258" cy="290" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="281" text-anchor="middle" fill="#111111">12</text>
+<circle class="mark" data-series="open" data-category="4" data-value="9" cx="314" cy="308" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="299" text-anchor="middle" fill="#111111">9</text>
 <text class="x-title" x="202" y="406" text-anchor="middle" fill="#111111">Trial</text>
-<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Readable lines per page</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Water uptake (mL)</text>
 <line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>
 <circle class="swatch-marker" cx="70" cy="36" r="3.5" fill="#111111" stroke="#111111" stroke-width="1.25"/>
-<text class="legend" x="84" y="40" fill="#111111">Flatbed scanner</text>
-<line class="swatch" x1="205" y1="36" x2="221" y2="36" stroke="#111111" stroke-width="2" stroke-dasharray="5 3"/>
-<circle class="swatch-marker" cx="213" cy="36" r="3.5" fill="none" stroke="#111111" stroke-width="1.25"/>
-<text class="legend" x="227" y="40" fill="#111111">Camera stand</text>
+<text class="legend" x="84" y="40" fill="#111111">Wax coating</text>
+<line class="swatch" x1="177" y1="36" x2="193" y2="36" stroke="#111111" stroke-width="2" stroke-dasharray="5 3"/>
+<circle class="swatch-marker" cx="185" cy="36" r="3.5" fill="none" stroke="#111111" stroke-width="1.25"/>
+<text class="legend" x="199" y="40" fill="#111111">Ceramic coating</text>
 </g>
 </svg>

@@ -24,55 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: geographically-uneven-account-of-participation
-  evidence_kind: uneven-source-coverage
-  direction: characterize-account-scope
+  concept: partial-coverage-across-records
+  evidence_kind: contrasting-record-reach
+  direction: characterize-evidence-completeness
 passage:
   kind: text
   paragraphs:
-  - 'A public-health historian compares two records of a city vaccination campaign. Annual clinic
-    ledgers list attendance by district, but only three neighborhood associations kept accounts
-    of residents’ reasons for attending. The ledgers show that clinics operated across the city;
-    the association accounts describe why some residents came. Together, the records support an
-    account that is ______: attendance can be compared by district, but explanations of attendance
-    come from only a few neighborhoods.'
+  - A municipal historian studies a century-old flood-relief effort. Supply ledgers list deliveries
+    for every ward, while surviving interviews with residents come from just three riverside blocks;
+    no interviews were collected elsewhere. The ledgers track where aid went, and the interviews
+    preserve how some recipients described the process. Any account built from both sources would
+    remain ______, even though the delivery totals span the full city.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: contradictory
-  B: redundant
-  C: geographically uneven
-  D: equally detailed
+  A: comprehensive
+  B: systematic
+  C: piecemeal
+  D: redundant
 key: C
 support:
   quotes:
-  - Annual clinic ledgers list attendance by district
-  - only three neighborhood associations kept accounts of residents’ reasons for attending
+  - Supply ledgers list deliveries for every ward
+  - surviving interviews with residents come from just three riverside blocks
 rationale:
 - type: paragraph
-  text: Choice C is correct. The clinic ledgers cover districts citywide, while explanations come
-    from only three neighborhoods, so the account can describe motives in some places but not across
-    the whole city.
+  text: Choice C is correct. The delivery records are citywide, but firsthand accounts survive from
+    just three blocks, leaving the account assembled from evidence that is incomplete in coverage.
 - type: paragraph
-  text: Choice A is incorrect. The two record types cover different aspects of participation; no
-    conflicting attendance totals or explanations are reported.
+  text: Choice A is incorrect. The interviews do not extend beyond three blocks, so firsthand perspectives
+    are not comprehensive.
 - type: paragraph
-  text: Choice B is incorrect. The ledgers document attendance, whereas neighborhood accounts describe
-    reasons; their different information is not duplication.
+  text: Choice B is incorrect. The records may be organized, but the passage stresses the limited
+    reach of the surviving interviews.
 - type: paragraph
-  text: Choice D is incorrect. Attendance is listed by district, but resident explanations survive
-    only from three neighborhood associations.
+  text: Choice D is incorrect. The ledgers report delivery locations and the interviews preserve
+    recipients’ descriptions, so they contribute different evidence.
 distractors:
 - option: A
-  error: invented-conflict
-  note: The two record types cover different aspects of participation; no conflicting attendance
-    totals or explanations are reported.
+  error: mistakes-breadth
+  note: The interviews do not extend beyond three blocks, so firsthand perspectives are not comprehensive.
 - option: B
-  error: mistakes-complementary-records
-  note: The ledgers document attendance, whereas neighborhood accounts describe reasons; their different
-    information is not duplication.
+  error: confuses-organization
+  note: The records may be organized, but the passage stresses the limited reach of the surviving
+    interviews.
 - option: D
-  error: coverage-overgeneralization
-  note: Attendance is listed by district, but resident explanations survive only from three neighborhood
-    associations.
+  error: mistakes-overlap
+  note: The ledgers report delivery locations and the interviews preserve recipients’ descriptions,
+    so they contribute different evidence.
