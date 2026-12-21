@@ -60,3 +60,17 @@ Eight distinct findings still require revision in Reading and Writing. The new t
 distractor can be eliminated by punctuation alone, leaving the two other eliminations
 in the same positions as the weaving item. The moss passage still supports a contrasting
 transition as well as an example. The ledger keeps both clue directions where applicable.
+
+## Revised pilot at 4240afd3
+
+Inventory `d20f044769fe70bb6dc9f17831c1c3d1f45998642b3b13f346598895ce0d32ad`
+covers all 147 items and 10,731 pairs. There were 480 detector hits, of which 146 retained
+the same ordered item hashes and a closed finding. Independent GPT-6.2 Sol editors
+read all 221 other stem matches, 113 other detector matches and eight earlier objections.
+The ledger combines repeat observations about the same rule and ordered pair.
+
+Four findings still need work. Both directions of the weaving and theater rationale
+comparison and their shared stem show that the same three punctuation errors remain.
+The coach and pulsar also use a clock cue to signal regularity. The moss and bat
+transition questions now distinguish the intended relations. A separate defect in
+the comet sentence is recorded under the Reading and Writing editorial pass.
