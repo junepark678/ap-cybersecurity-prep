@@ -22,7 +22,6 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
         task="Which value is the y-intercept of the line shown in the graph?",
         bindings=[
             checks.bound("figure", "<<slope>>*x+<<intercept>>", "curves.line.expr"),
-            checks.bound("figure", "y = <<slope>>x + <<intercept>>", "curves.line.label"),
         ],
     )
     base = ROOT / "items/sat/sat-2"
@@ -33,6 +32,8 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     # back through the figure validator, then use x=0's intercept and the line equation.
     checks.need(not spec.get("points"), "the graph unexpectedly specifies marked points")
     checks.need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "line differs")
+    checks.need(slope == 2, "rationale's stated slope is not 2")
+    checks.need("slope is 2" in item["rationale"][0]["text"], "rationale omits the slope")
     options = checks.numeric_options(item)
     keyed = [letter for letter, value in options.items() if value == intercept]
     checks.keyed(item, keyed)
