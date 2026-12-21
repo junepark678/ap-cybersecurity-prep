@@ -10,7 +10,7 @@ No raw result predicts a scaled score or a routing cutoff.
 ## Inputs and authors
 
 The [source list](sources.sha256) pins the collection, SAT profile and
-local timing and response rules at `4b3ba4801b3f9ec05ee0a02733bc2be505c3cf1e`.
+local timing and response rules at `8416f4b602f3b1006d11c3beaf30d62a430e5293`.
 The comparison bank was the 147 SAT-1 items at that revision. All scenarios,
 texts, examples and the diagram were written for this project. Reviews used
 the local materials only. These checks assess internal consistency and overlap.
@@ -45,7 +45,10 @@ These are model checks. They supply no human readability or timing data.
   corrected distractor explanations and varied practice contexts.
 - Sol re-solved M-GT-03, RW-S-01 and M-PDA-02 at `35e4a18b` before opening
   their keys. The remaining 27 prompt and key pairs matched the second
-  pass. No worksheet or key changed after this recheck.
+  pass. A later correction to the M-GT-02 explanation states that the
+  measures of the angles at different vertices sum to 180°. The RW-I-02
+  example distinguishes what the library did from future plans. These
+  changes leave the student worksheets and all answers intact.
 - **Geometry.** The new ramp uses rise 4 and run 7. It replaces an example
   that disclosed a bank ratio. The current worksheet replaces the earlier
   6–8–10 triangle. Its hypotenuse is 29 because 20² + 21² = 29². At P,
@@ -73,14 +76,16 @@ hashes in each output match the corresponding Git blobs. Luna inspected the
 preceding proof set, found a collision on the prism, then checked the
 revised geometry and data pages in both sizes. Those two guides were the
 only PDFs that changed per size. The prism labels now clear the edges.
-All 16 practice PDFs were checked separately for answer sections. The
+A final wording pass changed just the inference guide and geometry key
+per size. All 16 practice PDFs were checked separately for answer sections.
+The validator also rejects a worked-answer subheading in a worksheet. The
 eight guides link to their own practice sheets. No physical print or
 assistive technology trial was performed.
 
 Use the locked repository PDF environment. From the repository root,
-verify the [inputs](sources.sha256) and rerun these commands. Compare the
-[output inventory](print.sha256) from the output directory. It includes
-logs and machine reports as well as the PDFs.
+verify the [inputs](sources.sha256) and rerun these commands. The [archived inventory](print.sha256) includes TeX logs for the original
+run. The logs vary with the font cache. Compare the reproducible PDFs
+and JSON reports on a clean rebuild.
 
 ```sh
 sha256sum -c reviews/sat/study/sources.sha256
@@ -92,5 +97,5 @@ for paper in a4 letter; do
   uv run --offline apcy study-sat render --paper "$paper" -o "$out/proof-$paper" --check
 done
 inventory="$PWD/reviews/sat/study/print.sha256"
-(cd "$out" && sha256sum -c "$inventory")
+(cd "$out" && grep -E '[.](pdf|json)$' "$inventory" | sha256sum -c -)
 ```
