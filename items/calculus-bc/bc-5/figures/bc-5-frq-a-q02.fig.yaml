@@ -7,5 +7,5 @@ grid: {step: 1}
 scale: 42
 polar:
   expr: '2+cos(2*x)'
-  theta: ['0', '1']
+  theta: ['0', '0.785']
   label: {text: 'r = 2 + cos(2θ)', x: '0.25', y: '2.85'}

@@ -5,7 +5,7 @@ id: bc-5-frq-a-q02
 slot: {number: 2, module: frq-a, scope: bc, theme: polar, archetype: polar-motion, setting: none, representations: [graphical], figure: polar-curve, practice_points: [5, 1, 2, 1]}
 stem:
   - {type: paragraph, text: 'A particle moves along the polar curve shown, with position (r=2+\cos(2t)) and angle \(\theta=t\), for \(0\le t\le \pi/4\). Here \(r\) is measured in meters and \(t\) in seconds. Use radians.'}
-params: {r_base: 2, r_amp: 1, r_freq: 2, t_start: 0, t_end: 1}
+params: {r_base: 2, r_amp: 1, r_freq: 2, t_start: 0, t_end: 0.785}
 bindings:
   - {in: stem, text: 'A particle moves along the polar curve shown, with position \(r=<<r_base>>+\\cos(<<r_freq>>t)\) and angle \\(\\theta=t\\), for \\(<<t_start>>\\le t\\le <<t_end>>\\). Here \\(r\\) is measured in meters and \\(t\\) in seconds. Use radians.'}
 parts:
@@ -15,15 +15,15 @@ parts:
     stem: [{type: paragraph, text: 'Find the slope of the tangent line to the polar curve at \(t=\pi/6\). Give your answer to three decimal places.'}]
     task: 'Find the slope of the tangent line to the polar curve at \(t=\pi/6\). Give your answer to three decimal places.'
     skeleton: 'Use the quotient of the derivatives of y=r sin(t) and x=r cos(t), then evaluate at the specified angle in radians.'
-    params: {a_time: 1, a_base: 2, a_amp: 1, a_freq: 2}
+    params: {a_time: 0.524, a_base: 2, a_amp: 1, a_freq: 2}
     bindings: [{in: stem, text: 'Find the slope of the tangent line to the polar curve at \\(t=<<a_time>>\\). Give your answer to three decimal places.'}]
     answer: {text: 'The slope is approximately \(0.291\).', value: '0.291'}
-    solution: [{type: paragraph, text: 'Since \(r=2+\\cos(2t)\), its derivative is \(-2\\sin(2t)\). At \(t=1\), \(r=3/2\) and the derivative is \(-\\sqrt3\). The polar slope formula gives \(dy/dx=\\frac{(-\\sqrt3)(1/2)+(3/2)(\\sqrt3/2)}{(-\\sqrt3)(\\sqrt3/2)-(3/2)(1/2)}=-\\frac{\\sqrt3}{9}\\approx0.291\).'}]
+    solution: [{type: paragraph, text: 'Since \(r=2+\\cos(2t)\), its derivative is \(-2\\sin(2t)\). At \(t=0.524\), \(r=3/2\) and the derivative is \(-\\sqrt3\). The polar slope formula gives \(dy/dx=\\frac{(-\\sqrt3)(1/2)+(3/2)(\\sqrt3/2)}{(-\\sqrt3)(\\sqrt3/2)-(3/2)(1/2)}=-\\frac{\\sqrt3}{9}\\approx0.291\).'}]
     methods: [{name: polar-slope, summary: 'Differentiate x=r cos(t) and y=r sin(t), then divide dy/dt by dx/dt.'}]
     space: {pages: 1, fits: 'The derivative formula and one calculator evaluation fit in a few lines.'}
     rubric:
       - {id: a1, skill_group: 1.E-1.F, kind: procedure, earns: 'Uses the polar tangent-slope formula or equivalent derivatives of both coordinates.', not_earned: 'Uses an incorrect slope formula or gives no derivative setup.', methods: [polar-slope], examples: {earning: {response: '\\(dy/dx=(r\\prime\\sin t+r\\cos t)/(r\\prime\\cos t-r\\sin t)\\).', verdict: 'Earned: this is the correct quotient of coordinate derivatives.'}, not_earning: {response: '\\(dy/dx=r\\prime\\sin t\\).', verdict: 'Not earned: the quotient of coordinate derivatives is missing.'}}}
-      - {id: a2, skill_group: 1.E-1.F, kind: procedure, earns: 'Differentiates the radius as \(r\\prime=-2\\sin(2t)\) and substitutes \(t=1\) consistently in the formula.', not_earned: 'Uses an incorrect radius derivative or substitutes a different angle.', methods: [polar-slope], depends: {rule: follows, point: a1}, examples: {earning: {response: 'At \(t=1\), \(r=3/2\) and \(r\\prime=-\\sqrt3\).', verdict: 'Earned: both radius values at the requested angle are correct.'}, not_earning: {response: 'At \(t=1\), \(r=3/2\) and \(r\\prime=-2\).', verdict: 'Not earned: \(-2\\sin(\\pi/3)=-\\sqrt3\).'}}}
+      - {id: a2, skill_group: 1.E-1.F, kind: procedure, earns: 'Differentiates the radius as \(r\\prime=-2\\sin(2t)\) and substitutes \(t=0.524\) consistently in the formula.', not_earned: 'Uses an incorrect radius derivative or substitutes a different angle.', methods: [polar-slope], depends: {rule: follows, point: a1}, examples: {earning: {response: 'At \(t=0.524\), \(r=3/2\) and \(r\\prime=-\\sqrt3\).', verdict: 'Earned: both radius values at the requested angle are correct.'}, not_earning: {response: 'At \(t=0.524\), \(r=3/2\) and \(r\\prime=-2\).', verdict: 'Not earned: \(-2\\sin(\\pi/3)=-\\sqrt3\).'}}}
       - {id: a3, skill_group: 1.E-1.F, kind: answer, earns: 'Evaluates the resulting slope as approximately 0.291 to three decimal places.', not_earned: 'Gives an unevaluated expression or a value inconsistent with the correct setup.', methods: [polar-slope], depends: {rule: follows, point: a2}, examples: {earning: {response: '\\(dy/dx\\approx 0.291\\).', verdict: 'Earned: the evaluated slope is correct to three decimal places.'}, not_earning: {response: '\\(dy/dx\\approx 0.434\\).', verdict: 'Not earned: the sign of the quotient is negative.'}}}
   - part: b
     slot: {strand: u9-polar-area, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
@@ -33,28 +33,28 @@ parts:
     skeleton: 'Set up one half the integral of the squared radius over the stated interval and evaluate it in radians.'
     params: {b_start: 0, b_end: 1, b_base: 2, b_amp: 1, b_freq: 2}
     bindings: [{in: stem, text: 'Find the area swept out by the radius from \\(t=<<b_start>>\\) to \\(t=<<b_end>>\\). Give your answer to three decimal places.'}]
-    answer: {text: 'The swept area is approximately 3.254 square meters.', value: '3.254'}
-    solution: [{type: paragraph, text: 'The area is \(\\frac12\\int_0^{1}(2+\\cos(2t))^2dt=\\frac{9\\pi}{16}+\\frac12\\approx2.267\).'}]
+    answer: {text: 'The swept area is approximately 1.981 square meters.', value: '1.981'}
+    solution: [{type: paragraph, text: 'The area is \(\\frac12\\int_0^{0.785}(2+\\cos(2t))^2dt=\\frac{9\\pi}{16}+\\frac12\\approx2.267\).'}]
     methods: [{name: polar-area, summary: 'Integrate one half the squared radius over the angle interval.'}]
     space: {pages: 1, fits: 'The polar-area integral and calculator value fit on one line.'}
     rubric:
-      - {id: b1, skill_group: 1.C-1.D, kind: setup, earns: 'Sets up \(\\frac12\\int_0^{1}(2+\\cos(2t))^2dt\).', not_earned: 'Omits the factor one half, squares incorrectly, or uses wrong bounds.', methods: [polar-area], examples: {earning: {response: '\\(\\frac12\\int_0^{1}(2+\\cos(2t))^2dt\\).', verdict: 'Earned: the radius is squared and the polar factor and bounds are correct.'}, not_earning: {response: '\\(\\int_0^{1}(2+\\cos(2t))dt\\).', verdict: 'Not earned: the radius must be squared and halved.'}}}
-      - {id: b2, skill_group: 1.E-1.F, kind: answer, earns: 'Evaluates the correct area integral as approximately 3.254 square meters.', not_earned: 'Leaves the integral unevaluated or reports an inconsistent value.', methods: [polar-area], depends: {rule: follows, point: b1}, examples: {earning: {response: 'The integral is about 3.254 square meters.', verdict: 'Earned: the evaluated swept area is correct.'}, not_earning: {response: 'The integral is about 5.784 square meters.', verdict: 'Not earned: the factor one half was omitted.'}}}
+      - {id: b1, skill_group: 1.C-1.D, kind: setup, earns: 'Sets up \(\\frac12\\int_0^{0.785}(2+\\cos(2t))^2dt\).', not_earned: 'Omits the factor one half, squares incorrectly, or uses wrong bounds.', methods: [polar-area], examples: {earning: {response: '\\(\\frac12\\int_0^{0.785}(2+\\cos(2t))^2dt\\).', verdict: 'Earned: the radius is squared and the polar factor and bounds are correct.'}, not_earning: {response: '\\(\\int_0^{0.785}(2+\\cos(2t))dt\\).', verdict: 'Not earned: the radius must be squared and halved.'}}}
+      - {id: b2, skill_group: 1.E-1.F, kind: answer, earns: 'Evaluates the correct area integral as approximately 1.981 square meters.', not_earned: 'Leaves the integral unevaluated or reports an inconsistent value.', methods: [polar-area], depends: {rule: follows, point: b1}, examples: {earning: {response: 'The integral is about 1.981 square meters.', verdict: 'Earned: the evaluated swept area is correct.'}, not_earning: {response: 'The integral is about 5.784 square meters.', verdict: 'Not earned: the factor one half was omitted.'}}}
   - part: c
     slot: {strand: u9-planar-motion, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 9, skill_groups: [2.A-2.B, 4.A-4.E]}
     stem: [{type: paragraph, text: 'Find the particle’s speed at \(t=\pi/6\). Include units and give the speed to three decimal places.'}]
     task: 'Find the particle’s speed at \(t=\pi/6\). Include units and give the speed to three decimal places.'
     skeleton: 'Differentiate x=r cos(t) and y=r sin(t), then compute the magnitude of velocity.'
-    params: {c_time: 1}
+    params: {c_time: 0.524}
     bindings: [{in: stem, text: 'Find the particle’s speed at \\(t=<<c_time>>\\). Include units and give the speed to three decimal places.'}]
-    answer: {text: 'The speed is approximately 2.412 meters per second.', value: '2.412'}
-    solution: [{type: paragraph, text: 'At \(t=1\), \(r=3/2\), \(r\\prime=-\\sqrt3\), so speed \(=\\sqrt{(r\\prime\\cos t-r\\sin t)^2+(r\\prime\\sin t+r\\cos t)^2}=\\sqrt{r^2+(r\\prime)^2}=\\sqrt{21}/2\\approx2.291\) meters per second.'}]
+    answer: {text: 'The speed is approximately 3.041 meters per second.', value: '3.041'}
+    solution: [{type: paragraph, text: 'At \(t=0.524\), \(r=3/2\), \(r\\prime=-\\sqrt3\), so speed \(=\\sqrt{(r\\prime\\cos t-r\\sin t)^2+(r\\prime\\sin t+r\\cos t)^2}=\\sqrt{r^2+(r\\prime)^2}=\\sqrt{21}/2\\approx2.291\) meters per second.'}]
     methods: [{name: polar-speed, summary: 'Differentiate both coordinate functions and take the magnitude of the velocity vector.'}]
     space: {pages: 1, fits: 'The two coordinate derivatives and velocity magnitude fit in a few lines.'}
     rubric:
       - {id: c1, skill_group: 2.A-2.B, kind: procedure, earns: 'Computes velocity components from x=r cos(t) and y=r sin(t), or uses speed squared equal to r squared plus (r prime) squared.', not_earned: 'Uses an incorrect derivative or omits a velocity component.', methods: [polar-speed], examples: {earning: {response: '\\(v_x=r\\prime\\cos t-r\\sin t,\quad v_y=r\\prime\\sin t+r\\cos t\\).', verdict: 'Earned: both coordinate derivatives are correct.'}, not_earning: {response: '\\(v_x=r\\prime\\cos t,\quad v_y=r\\prime\\sin t\\).', verdict: 'Not earned: derivatives of sine and cosine are omitted.'}}}
-      - {id: c2, skill_group: 4.A-4.E, kind: units, earns: 'Reports speed as approximately 2.412 meters per second.', not_earned: 'Gives incorrect units or no units.', methods: [polar-speed], depends: {rule: follows, point: c1}, examples: {earning: {response: 'The speed is 2.291 m/s.', verdict: 'Earned: speed has units of meters per second.'}, not_earning: {response: 'The speed is 2.291 square meters per second.', verdict: 'Not earned: speed is a length per unit time.'}}}
+      - {id: c2, skill_group: 4.A-4.E, kind: units, earns: 'Reports speed as approximately 3.041 meters per second.', not_earned: 'Gives incorrect units or no units.', methods: [polar-speed], depends: {rule: follows, point: c1}, examples: {earning: {response: 'The speed is 2.291 m/s.', verdict: 'Earned: speed has units of meters per second.'}, not_earning: {response: 'The speed is 2.291 square meters per second.', verdict: 'Not earned: speed is a length per unit time.'}}}
   - part: d
     slot: {strand: u9-polar-derivative, calculator: {class: neutral, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
     tags: {unit: 9, skill_groups: [3.B-3.D, 3.E-3.G]}
