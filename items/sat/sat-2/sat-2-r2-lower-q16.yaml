@@ -30,8 +30,8 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The conservator’s report separates observations from interpretations ______ its pages are numbered
-    in blue ink.
+  - For a public exhibit, a conservator summarized the pigment analysis in a short report. The conservator’s
+    report separates observations from interpretations ______ its pages are numbered in blue ink.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -43,6 +43,7 @@ options:
 key: C
 support:
   quotes:
+  - For a public exhibit, a conservator summarized the pigment analysis in a short report.
   - The conservator’s report separates observations from interpretations ______ its pages are numbered
     in blue ink.
   convention: independent-clause-boundary
