@@ -22,33 +22,34 @@ slot:
   fingerprint: {task_shape: justify, given: graph-fprime, concept: first-derivative-test-justification}
 stem:
   - type: paragraph
-    text: 'The graph of (f′) is shown. At which value of (x) does (f) have a relative maximum?'
+    text: 'The graph shows \(y=f''(x)\) on \([-2.5,4.5]\). Which statement correctly identifies and justifies a relative maximum of \(f\) in the interior of the interval shown?'
   - type: figure
 figure:
   spec: figures/bc-5-mcq-b-q06.fig.yaml
   svg: figures/bc-5-mcq-b-q06.svg
-  alt: 'Graph of the curve y = f′(x) on the interval from x = −2.5 to 4.5, with 3 marked points.'
-  long_description: 'Reading from left to right, the curve y = f′(x) starts at (−2.5, about −0.38), rises to a high point at (about −0.73, about 0.35), falls to a low point at (about 2.73, about −0.35) and rises to (4.5, about 0.38). The curve y = f′(x) has the marked points (−2, 0), (1, 0) and (4, 0).'
+  alt: 'Graph of the curve y = f′(x) on the interval from x = −2.5 to 4.5, with 5 marked points.'
+  long_description: 'Reading from left to right, the curve y = f′(x) starts at (−2.5, about −2.27), rises to a high point at (about −0.73, about 2.08), falls to a low point at (about 2.73, about −2.08) and rises to (4.5, about 2.27). The curve y = f′(x) has the marked points (−2.5, about −2.27), (−2, 0), (1, 0), (4, 0) and (4.5, about 2.27).'
 options:
-  A: 'At (x=−2), because (f′) changes from negative to positive.'
-  B: 'At (x=4), because (f′) changes from negative to positive.'
-  C: 'At (x=1), because (f′) changes from positive to negative.'
-  D: 'At the local maximum of (f′), because that is where (f) is greatest.'
+  A: 'At \(x=-2\), because \(f''\) changes from positive to negative.'
+  B: 'At \(x=4\), because \(f''\) is negative immediately to its left.'
+  C: 'At \(x=1\), because \(f''\) changes from positive to negative.'
+  D: 'At the relative maximum of \(f''\), because \(f''\) changes from increasing to decreasing.'
 key: C
 solution:
   - type: paragraph
-    text: 'A relative maximum of (f) occurs where (f′) changes from positive to negative. The graph makes that change at (x=1), so the correct choice is C.'
+    text: 'From left to right the sign of \(f''\) is negative, positive, negative and positive on the four intervals separated by \(-2\), \(1\) and \(4\). Thus \(f\) increases just before \(x=1\) and decreases just after it, giving a relative maximum there.'
 methods:
-  - {name: first-derivative-test-from-graph, summary: 'Find where the derivative graph crosses from above the x-axis to below it.'}
-  - {name: classify-critical-values-by-sign, summary: 'Compare the derivative sign on both sides of each zero.'}
+  - {name: first-derivative-test-from-graph, summary: Find the crossing where the derivative graph moves from above the horizontal axis to below it as x increases.}
+  - {name: classify-critical-values-by-sign, summary: Make a sign chart and find where the original function changes from increasing to decreasing.}
 distractors:
-  - {option: A, error: select-minimum-at-sign-change, note: 'A negative-to-positive derivative change identifies a relative minimum.'}
-  - {option: B, error: select-minimum-at-sign-change, note: 'A negative-to-positive derivative change at x = 4 identifies a relative minimum.'}
-  - {option: D, error: confuse-function-maximum-with-derivative-maximum, note: 'A peak of f′ describes a high rate of increase, not a maximum value of f.'}
+  - {option: A, error: reverse-left-crossing, note: 'At \(x=-2\) the graph crosses from below the axis to above it, so \(f\) has a relative minimum.'}
+  - {option: B, error: use-only-left-derivative-sign, note: 'At \(x=4\) the derivative is negative just to the left and positive just to the right. The change from decreasing to increasing gives a relative minimum.'}
+  - {option: D, error: confuse-function-maximum-with-derivative-maximum, note: 'At the peak of \(f''\), the derivative is positive on both sides, so \(f\) is increasing through that point.'}
 skeleton: Locate the positive-to-negative sign change in the graph of the derivative.
-params: {left_zero: -2, left_zero_abs: 2, maximum_x: 1, right_zero: 4, scale: 30}
+params: {left_zero: -2, middle_zero: 1, right_zero: 4, divisor: 5, lower: "-2.5", upper: "4.5"}
 bindings:
-  - {in: stem, text: 'At which value of (x) does (f) have a relative maximum?'}
+  - {in: stem, text: 'The graph shows \(y=f''(x)\) on \([<<lower>>,<<upper>>]\).'}
+  - {in: stem, text: 'Which statement correctly identifies and justifies a relative maximum of \(f\) in the interior of the interval shown?'}
   - {in: figure, at: curves.fprime.label, text: 'y = f′(x)'}
-  - {in: figure, at: curves.fprime.expr, text: '(x+<<left_zero_abs>>)*(x-<<maximum_x>>)*(x-<<right_zero>>)/<<scale>>'}
-task: 'At which value of (x) does (f) have a relative maximum?'
+  - {in: figure, at: curves.fprime.expr, text: '(x-(<<left_zero>>))*(x-(<<middle_zero>>))*(x-(<<right_zero>>))/<<divisor>>'}
+task: 'Which statement correctly identifies and justifies a relative maximum of \(f\) in the interior of the interval shown?'

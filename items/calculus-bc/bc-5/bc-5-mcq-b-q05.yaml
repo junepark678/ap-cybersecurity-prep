@@ -25,24 +25,25 @@ stem:
     text: 'Use the linearization of \(f(x)=e^x\) at \(x=0\) to approximate \(e^{0.2}\). What is the absolute error of this approximation, rounded to three decimal places?'
 options:
   A: '\(0.021\)'
-  B: '\(0.031\)'
-  C: '\(0.200\)'
+  B: '\(0.179\)'
+  C: '\(0.221\)'
   D: '\(1.221\)'
 key: A
 solution:
   - type: paragraph
-    text: 'Since \(f(0)=1\) and \(f′(0)=1\), the linearization is \(L(x)=1+x\), so \(L(0.2)=1.2\). A calculator gives \(e^{0.2}\approx1.221402758\); the absolute error is about \(0.021402758\), which rounds to \(0.021\).'
+    text: 'Since \(f(0)=1\) and \(f''(0)=1\), the linearization is \(L(x)=1+x\), so \(L(0.2)=1.2\). A calculator gives \(e^{0.2}\approx1.221402758\). Subtract the exact tangent-line value \(1.2\) before rounding. The absolute error is about \(0.021402758\), which rounds to \(0.021\).'
 methods:
   - {name: linearize-and-subtract, summary: 'Find the tangent-line approximation at zero and subtract it from the calculator value.'}
-  - {name: calculator-evaluate, summary: 'Evaluate the exponential and the linearization at the stated input.'}
+  - {name: calculator-evaluate, summary: 'After finding the tangent line, evaluate the whole absolute difference with the calculator.'}
 distractors:
-  - {option: B, error: inaccurate-calculator-evaluation, note: 'Uses an inaccurate exponential value of 1.231, yielding an apparent difference of 1.231-1.200=0.031.'}
-  - {option: C, error: report-linearization-increment, note: 'Reports the change (L(0.2)-L(0)=0.2) rather than the approximation error.'}
-  - {option: D, error: report-function-value, note: 'Reports the exponential function value rather than the absolute difference.'}
+  - {option: B, error: double-count-tangent-increment, note: 'Adds the linear increment twice, using \(1+2(0.2)=1.4\) and reporting \(\lvert e^{0.2}-1.4\rvert\approx0.179\).'}
+  - {option: C, error: use-constant-approximation, note: 'Uses the constant \(f(0)=1\) in place of the tangent-line value, giving \(\lvert e^{0.2}-1\rvert\approx0.221\).'}
+  - {option: D, error: report-function-value, note: 'Reports \(e^{0.2}\approx1.221\) without taking the difference.'}
 skeleton: Compare a tangent-line approximation with a calculator evaluation and report their absolute difference.
-params: {center: 0, input: 0.2}
+params: {center: 0, input: "0.2"}
 bindings:
   - {in: stem, text: 'Use the linearization of \(f(x)=e^x\) at \(x=<<center>>\) to approximate \(e^{<<input>>}\). What is the absolute error of this approximation, rounded to three decimal places?'}
+  - {in: path, text: 'exp(<<input>>)'}
 calculator_path:
   - {op: evaluate, expr: 'exp(0.2)', reads: 'The exponential value is approximately 1.221403.'}
 task: 'What is the absolute error of this approximation, rounded to three decimal places?'
