@@ -1,0 +1,59 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q23
+slot:
+  number: 23
+  module: mcq-a
+  unit: 10
+  strand: u10-lagrange
+  skill_group: '3.B-3.D'
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: bound-error, given: formula, concept: lagrange-bound-maclaurin-trig}
+stem:
+  - type: paragraph
+    text: 'For P_3(x)=x-x^3/3! approximating sin x, what Lagrange error bound applies on 0≤x≤1/2?'
+
+options:
+  A: '\(0.0005\)'
+  B: '\(0.0011\)'
+  C: '\(0.002\)'
+  D: '\(0.0026041667\)'
+key: D
+solution:
+  - type: paragraph
+    text: 'For the third-degree Maclaurin polynomial, the Lagrange bound uses the fourth derivative. Since the fourth derivative of sine is sine and its absolute value is at most 1 on the interval, M=1. Therefore |R₃(x)|≤M|x|⁴/4!≤(1/2)⁴/24=1/384.'
+methods:
+  - name: lagrange-remainder-bound
+    summary: Use the fourth derivative maximum on the interval in the Lagrange remainder formula.
+  - name: derivative-cycle
+    summary: Identify the fourth derivative of sine and bound its absolute value by one.
+distractors:
+  - option: A
+    error: wrong-derivative-order
+    note: Uses an unnecessarily large derivative order in the remainder estimate.
+  - option: B
+    error: incorrect-factorial
+    note: Uses an incorrect factorial divisor in the remainder estimate.
+  - option: C
+    error: underestimated-derivative-maximum
+    note: Uses a derivative maximum smaller than a valid interval bound.
+skeleton: Apply the Lagrange remainder bound to a Maclaurin polynomial and state the derivative maximum used.
+params:
+  degree: 3
+  lower_endpoint: 0
+  upper_numerator: 1
+  upper_denominator: 2
+bindings:
+  - {in: stem, at: '0', text: 'For P_<<degree>>(x)=x−x^<<degree>>/3! approximating sin x, what Lagrange error bound applies on <<lower_endpoint>>≤x≤<<upper_numerator>>/<<upper_denominator>>?'}
+task: what Lagrange error bound applies on 0≤x≤1/2?

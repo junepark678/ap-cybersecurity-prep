@@ -1,0 +1,55 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q21
+slot:
+  number: 21
+  module: mcq-a
+  unit: 8
+  strand: u8-area
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: formula, concept: area-between-curves-exact}
+stem:
+  - type: paragraph
+    text: 'What is the area of the region enclosed by the curves \(y=6x\) and \(y=x\cdot x\)?'
+options:
+  A: '\(24\)'
+  B: '\(30\)'
+  C: '\(32\)'
+  D: '\(36\)'
+key: D
+solution:
+  - type: paragraph
+    text: 'The curves intersect where 6x=x^2, so x=0 and x=6. On this interval 6x is above x^2, and the area is \(\int_0^6(6x-x^2)\,dx=\left[3x^2-\frac{x^3}{3}\right]_0^6=36\).'
+methods:
+  - name: integrate-upper-minus-lower
+    summary: Find the intersection points, identify the upper curve, and integrate its difference from the lower curve.
+  - name: geometric-parabola-segment
+    summary: Use the known area between a secant line and the parabola on the interval between their intersections.
+distractors:
+  - option: A
+    error: omit-intersection-width
+    note: Uses an incorrect interval width of 2 while evaluating a similar upper-minus-lower integral.
+  - option: B
+    error: reverse-curves-partially
+    note: Subtracts the lower curve from the upper at one endpoint but uses an inconsistent antiderivative evaluation.
+  - option: C
+    error: use-midpoint-rectangle
+    note: Approximates the curved region with a rectangle based on midpoint height instead of integrating the vertical difference.
+skeleton: Find the intersections of a line and a parabola, then integrate upper minus lower for the exact enclosed area.
+params:
+  line_slope: 6
+bindings:
+  - {in: stem, at: '0', text: 'What is the area of the region enclosed by the curves \(y=<<line_slope>>x\) and \(y=x\cdot x\)?'}
+task: What is the area of the region enclosed by the curves \(y=6x\) and \(y=x\cdot x\)?
