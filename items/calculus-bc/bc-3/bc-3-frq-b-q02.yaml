@@ -229,10 +229,10 @@ parts:
       - id: d2
         skill_group: '4.A-4.E'
         kind: units
-        earns: 'Gives the magnitude of the vertical rate used from part (a) as the speed, with appropriate length-per-time units (for example, a carried rate of \(+2\) or \(-2\) feet per second gives a speed of 2 feet per second).'
-        not_earned: 'Gives a speed inconsistent with the magnitude of the vertical rate used from part (a), omits units, or uses a unit other than length per time.'
+        earns: 'Gives the magnitude of the vertical rate used from part (a) as the speed in feet per second, or gives the correctly converted equivalent speed in other length-per-time units (for example, a carried rate of \(+2\) or \(-2\) feet per second gives a speed of 2 feet per second, or approximately 0.610 meters per second).'
+        not_earned: 'Gives a speed inconsistent with the magnitude of the vertical rate used from part (a), including changing the units without converting the numerical value; omits units; or uses a unit other than length per time.'
         units: feet per second
         methods: [interpret-signed-rate]
         examples:
           earning: {response: 'Using my rate of \(-2\) feet per second from part (a), the ladder top speed is 2 feet per second.', verdict: 'Earned: the speed follows the magnitude of the carried rate and has correct rate units.'}
-          not_earning: {response: The ladder top's speed is 1.5 feet., verdict: 'Not earned: feet alone measure length.'}
+          not_earning: {response: 'Using my rate of \(-2\) feet per second from part (a), the ladder top speed is 2 meters per second.', verdict: 'Not earned: the units changed but the numerical value was not converted.'}
