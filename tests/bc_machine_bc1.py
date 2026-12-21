@@ -34,7 +34,8 @@ from typing import Any
 
 import yaml
 from apcy import bc_calc_expr, bc_items
-from bc_machine_forms import CheckFailure, bound, inputs as form_inputs, need
+from bc_machine_forms import CheckFailure, bound, need
+from bc_machine_forms import inputs as form_inputs
 from bc_machine_lib import (
     agreement_text,
     bisect,

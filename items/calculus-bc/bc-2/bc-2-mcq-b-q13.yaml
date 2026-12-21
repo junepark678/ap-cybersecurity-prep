@@ -1,0 +1,111 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q13
+slot:
+  number: 42
+  module: mcq-b
+  unit: 4
+  strand: u4-related-rates
+  skill_group: 1.C-1.D
+  representation: graphical
+  figure: diagram
+  family: algebraic
+  context: applied
+  calculator: {class: neutral, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: diagram, concept: related-rates-from-labeled-diagram}
+stem:
+  - type: paragraph
+    text: >-
+      On a test bench, a taut cord runs from a fixed guide at \(A\), through a sliding eye at
+      \(P\), to a fixed guide at \(B\). The eye moves along a straight horizontal slot from
+      \(L\) toward \(R\) at 325 centimeters per minute. As it moves, cord can feed through the
+      guides. The diagram gives the distances at a particular instant.
+  - type: figure
+  - type: paragraph
+    text: >-
+      What is the rate of change, in centimeters per minute, of the total length of cord
+      between the guides at that instant?
+figure:
+  spec: figures/bc-2-mcq-b-q13.fig.yaml
+  svg: figures/bc-2-mcq-b-q13.svg
+  alt: >-
+    Cord-feed test bench diagram.
+  long_description: >-
+    A solid segment runs down and right from A to P. A solid segment runs up and right from P to
+    B. A dashed segment runs up from L to A, labeled 12 cm. A dashed segment runs up from R to B,
+    labeled 24 cm. A solid segment runs right from L to P, labeled 5 cm. A solid segment runs
+    right from P to R, labeled 7 cm.
+options:
+  A: '\(34\)'
+  B: '\(125\)'
+  C: '\(209\)'
+  D: '\(216\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      Let \(x\) and \(y\) be the distances \(LP\) and \(PR\), respectively. Because
+      \(L\) and \(R\) are fixed, \(x\) increases at 325 centimeters per minute and
+      \(y\) decreases at the same rate. The cord lengths \(AP\) and \(PB\) are
+      \(\sqrt{x^2+12^2}\) and \(\sqrt{y^2+24^2}\).
+  - type: math-display
+    tex: '\frac{d}{dt}(AP+PB)=\frac{x}{\sqrt{x^2+12^2}}\frac{dx}{dt}+\frac{y}{\sqrt{y^2+24^2}}\frac{dy}{dt}'
+  - type: paragraph
+    text: >-
+      At the instant shown, \(x=5\) and \(y=7\), so the two cord lengths are 13 and
+      25 centimeters. Substituting gives \(\frac{5}{13}(325)+\frac{7}{25}(-325)=34\).
+      The total length is increasing at 34 centimeters per minute.
+methods:
+  - name: differentiate-the-two-cord-lengths
+    summary: >-
+      Use the right triangles to express the two cord lengths in terms of the eye's horizontal
+      distances, then add their derivatives with opposite signs for the distance rates.
+distractors:
+  - option: B
+    error: ignore-the-shortening-span
+    note: Uses the rate of AP alone and omits the change in PB.
+  - option: C
+    error: use-the-left-vertical-leg
+    note: Uses the height 12 in place of the changing distance 5 in the numerator of the derivative of AP.
+  - option: D
+    error: add-both-rate-magnitudes
+    note: Treats the distance PR as increasing and adds the magnitudes of the two span rates.
+scenario:
+  setting: cord-feed test bench
+  objects: [braided test cord, sliding eye, fixed cord guides, horizontal guide slot]
+skeleton: >-
+  Express both lengths as hypotenuses and differentiate their sum using equal and opposite
+  horizontal distance rates.
+params:
+  speed: 325
+  left_run: 5
+  right_run: 7
+  left_rise: 12
+  right_rise: 24
+bindings:
+  - {in: stem, at: '0', text: 'On a test bench, a taut cord runs from a fixed guide at \(A\), through a sliding eye at \(P\), to a fixed guide at \(B\).'}
+  - {in: stem, at: '0', text: 'The eye moves along a straight horizontal slot from \(L\) toward \(R\) at <<speed>> centimeters per minute.'}
+  - {in: figure, at: segments.cord-left.from, text: A}
+  - {in: figure, at: segments.cord-left.to, text: P}
+  - {in: figure, at: segments.cord-right.from, text: P}
+  - {in: figure, at: segments.cord-right.to, text: B}
+  - {in: figure, at: segments.height-left.from, text: L}
+  - {in: figure, at: segments.height-left.to, text: A}
+  - {in: figure, at: segments.height-left.label, text: '<<left_rise>> cm'}
+  - {in: figure, at: segments.height-right.from, text: R}
+  - {in: figure, at: segments.height-right.to, text: B}
+  - {in: figure, at: segments.height-right.label, text: '<<right_rise>> cm'}
+  - {in: figure, at: segments.slot-left.from, text: L}
+  - {in: figure, at: segments.slot-left.to, text: P}
+  - {in: figure, at: segments.slot-left.label, text: '<<left_run>> cm'}
+  - {in: figure, at: segments.slot-right.from, text: P}
+  - {in: figure, at: segments.slot-right.to, text: R}
+  - {in: figure, at: segments.slot-right.label, text: '<<right_run>> cm'}
+task: What is the rate of change, in centimeters per minute, of the total length of cord between the guides at that instant?
