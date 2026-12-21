@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q20
+slot:
+  number: 20
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 105
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: equal-grouping-with-increment
+  concept: division-and-addition
+  evidence_kind: contextual-quantity
+  direction: compute-per-unit-total
+stem:
+- type: paragraph
+  text: A workshop packs 8 identical boxes with a total of 176 bolts, distributing them equally. Each
+    box is then given 4 additional bolts. How many bolts are in each box afterward?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The equal share is 176 ÷ 8 = 22 bolts per box. Adding 4 gives 26.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts the 4 additional bolts from the per-box amount.
+- type: paragraph
+  text: Choice B is incorrect. Stops at the original equal share and ignores the extra bolts.
+- type: paragraph
+  text: Choice D is incorrect. Adds the 4 additional bolts twice after finding the equal share.
+distractors:
+- option: A
+  error: subtract-increment
+  note: Subtracts the 4 additional bolts from the per-box amount.
+- option: B
+  error: omits-increment
+  note: Stops at the original equal share and ignores the extra bolts.
+- option: D
+  error: adds-increment-twice
+  note: Adds the 4 additional bolts twice after finding the equal share.
+skeleton: Divide the total evenly, then add the per-box increase.
+params:
+  boxes: 8
+  bolts: 176
+  extra: 4
+task: How many bolts are in each box afterward?
+bindings:
+- in: stem
+  text: A workshop packs <<boxes>> identical boxes with a total of <<bolts>> bolts, distributing them
+    equally. Each box is then given <<extra>> additional bolts. How many bolts are in each box afterward?
+- in: path
+  text: <<bolts>>/<<boxes>>
+- in: path
+  text: <<bolts>>/<<boxes>>+<<extra>>
+options:
+  A: '18'
+  B: '22'
+  C: '26'
+  D: '30'
+key: C
+calculator_path:
+- op: evaluate
+  expr: 176/8
+  reads: '22'
+- op: evaluate
+  expr: 176/8+4
+  reads: '26'

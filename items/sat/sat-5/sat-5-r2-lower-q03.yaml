@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q03
+slot:
+  number: 3
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: word-in-context
+  concept: moss-pigment-study
+  evidence_kind: explicit-qualification
+  direction: withheld-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - Researchers studying a high-altitude moss found that its leaves darkened after several weeks of intense
+    sunlight. A pigment in the leaves absorbed much of the incoming radiation, and shaded samples produced
+    less of that pigment. The team cautioned that darkening alone did not show whether the pigment improved
+    survival; they planned to compare growth and tissue damage in plants exposed to different light levels.
+    Until those trials are complete, the pigment's role remains ______.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: protective
+  B: abundant
+  C: harmful
+  D: uncertain
+key: D
+support:
+  quotes:
+  - did not show whether the pigment improved survival
+rationale:
+- type: paragraph
+  text: Choice D is correct. The team has not yet tested whether the pigment improves survival, so its
+    role remains uncertain.
+- type: paragraph
+  text: Choice A is incorrect. Absorption is established, but whether it improves survival remains untested.
+- type: paragraph
+  text: Choice B is incorrect. No amount of pigment is compared or reported; the evidence concerns light
+    absorption.
+- type: paragraph
+  text: Choice C is incorrect. The planned damage measurements have not yet established that the pigment
+    harms the moss.
+distractors:
+- option: A
+  error: benefit-before-test
+  note: Absorption is established, but whether it improves survival remains untested.
+- option: B
+  error: quantity-unsupported
+  note: No amount of pigment is compared or reported; the evidence concerns light absorption.
+- option: C
+  error: opposite-unsupported
+  note: The planned damage measurements have not yet established that the pigment harms the moss.

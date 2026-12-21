@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word
+  concept: art-interpretation
+  evidence_kind: deliberate-sequence
+  direction: cohesive
+passage:
+  kind: text
+  paragraphs:
+  - A museum labels a set of woven panels as a single work, although each panel uses a different pattern.
+    The curator's catalogue explains that the panels were made separately over many years, then arranged
+    together by the artist to create a path visitors can follow. Read individually, the panels seem like
+    unrelated experiments; seen in sequence, they form a ______ work whose meaning depends on their placement.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: separate
+  B: decorative
+  C: cohesive
+  D: temporary
+key: C
+support:
+  quotes:
+  - arranged together by the artist to create a path visitors can follow
+rationale:
+- type: paragraph
+  text: Choice C is correct. Although the panels use different patterns and were made separately, the artist
+    deliberately arranged them into a sequence with a shared effect, so the work is cohesive.
+- type: paragraph
+  text: Choice A is incorrect. The panels were made separately, but the artist arranged them into one
+    path, so their role in the completed work is not separate.
+- type: paragraph
+  text: Choice B is incorrect. The sentence concerns how the panels function together, not their visual
+    appeal as decoration.
+- type: paragraph
+  text: Choice D is incorrect. The passage describes the work's arrangement and meaning, not a brief
+    duration; the panels form a lasting sequence.
+distractors:
+- option: A
+  error: target-error-1
+  note: The panels were made separately, but the artist arranged them into one path, so their role in the completed work is not separate.
+- option: B
+  error: target-error-2
+  note: The sentence concerns how the panels function together, not their visual appeal as decoration.
+- option: D
+  error: target-error-3
+  note: The passage describes the work's arrangement and meaning, not a brief duration.

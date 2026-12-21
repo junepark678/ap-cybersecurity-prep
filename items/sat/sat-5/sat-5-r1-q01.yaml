@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q01
+slot:
+  number: 1
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: institutional-transparency
+  evidence_kind: explicit-contrast
+  direction: precision
+passage:
+  kind: text
+  paragraphs:
+  - In a 1912 campaign pamphlet, a city reformer praised a proposed public market. Unlike private stalls,
+    the market would publish its fees and reserve space for small farmers. The plan was intended to make
+    food prices easier to compare, not to guarantee that every vendor charged the same amount. The reformer
+    called the market ______ because its rules and costs would be visible to shoppers.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: uniform
+  B: temporary
+  C: profitable
+  D: transparent
+key: D
+support:
+  quotes:
+  - The plan was intended to make food prices easier to compare
+rationale:
+- type: paragraph
+  text: Choice D is correct. Because the rules and costs are visible, “transparent” precisely describes
+    the institution. “Uniform” would mean vendors charge alike, which the passage explicitly disclaims.
+- type: paragraph
+  text: Choice A is incorrect. Uniform suggests identical prices, which the passage says the plan does
+    not guarantee.
+- type: paragraph
+  text: Choice B is incorrect. Nothing indicates that the market would operate only briefly.
+- type: paragraph
+  text: Choice C is incorrect. The passage gives no evidence about whether the market would earn a profit.
+distractors:
+- option: A
+  error: scope
+  note: Uniform suggests identical prices, which the passage says the plan does not guarantee.
+- option: B
+  error: unsupported
+  note: Nothing indicates that the market would operate only briefly.
+- option: C
+  error: irrelevant
+  note: The passage gives no evidence about whether the market would earn a profit.

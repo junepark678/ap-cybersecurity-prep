@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: singular-subject
+  evidence_kind: present-tense
+  direction: predicate
+passage:
+  kind: text
+  paragraphs:
+  - At the neighborhood pottery studio, beginners first learn to center clay on a wheel. ______ easier
+    to shape because its mass rotates evenly. The instructor asks students to keep the wheel at a steady
+    speed, press gently with both hands, and watch the rim for wobbling. The class also keeps a log of
+    each piece's height and width so changes can be compared after firing. Before cleanup, each student
+    labels a shelf with the date and the maker's initials. The studio's safety guide reminds everyone
+    that wet clay can make the floor slippery, so spills should be wiped up immediately. The final step
+    is to cover unused clay tightly to prevent it from drying out.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: A centered lump is
+  B: a centered lump are
+  C: a centered lump were
+  D: a centered lump have
+key: A
+support:
+  quotes:
+  - ______ easier to shape because its mass rotates evenly.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct.  because the singular subject ‘A centered lump’ takes the singular verb ‘is.’
+    The surrounding explanation describes one lump.
+- type: paragraph
+  text: Choice B is incorrect. The singular subject ‘A centered lump’ requires ‘is,’ not the plural ‘are.’
+- type: paragraph
+  text: Choice C is incorrect. The sentence makes a present factual claim, so ‘were’ does not fit its
+    tense or mood.
+- type: paragraph
+  text: Choice D is incorrect. The singular subject requires ‘has’ or ‘is’; ‘have’ does not agree and
+    does not complete the predicate.
+distractors:
+- option: B
+  error: subject-verb-number
+  note: The singular subject ‘A centered lump’ requires ‘is,’ not the plural ‘are.’
+- option: C
+  error: unmotivated-past-subjunctive
+  note: The sentence makes a present factual claim, so ‘were’ does not fit its tense or mood.
+- option: D
+  error: subject-verb-agreement
+  note: The singular subject requires ‘has’ or ‘is’; ‘have’ does not agree and does not complete the predicate.

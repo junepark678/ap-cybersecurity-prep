@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: municipal-archive-trade-ledger
+  evidence_kind: sentence-structure
+  direction: subject-verb-agreement
+passage:
+  kind: text
+  paragraphs:
+  - In a town-history exhibit, curators paired a map of an old canal with a ledger listing tolls at each
+    lock. The map shows where boats stopped; the ledger records what merchants paid. Although the documents
+    were created decades apart, together they help visitors trace how trade moved through the region.
+    ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The ledger's yearly totals reveal which goods traveled most often.
+  B: The ledger's yearly totals reveals which goods traveled most often.
+  C: The ledger's yearly totals, reveal which goods traveled most often.
+  D: The ledger's yearly totals reveal which goods travels most often.
+key: A
+support:
+  quotes:
+  - In a town-history exhibit, curators paired a map of an old c
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. The correct answer applies subject verb agreement.
+- type: paragraph
+  text: Choice B is incorrect. The plural subject totals requires the plural verb reveal.
+- type: paragraph
+  text: Choice C is incorrect. No comma separates the subject totals from its verb reveal.
+- type: paragraph
+  text: Choice D is incorrect. The plural noun goods requires travel, not the singular verb travels.
+distractors:
+- option: B
+  error: subject-verb-agreement
+  note: The plural subject totals requires the plural verb reveal.
+- option: C
+  error: misplaced-comma
+  note: No comma separates the subject totals from its verb reveal.
+- option: D
+  error: inconsistent-tense
+  note: The plural noun goods requires travel, not the singular verb travels.
