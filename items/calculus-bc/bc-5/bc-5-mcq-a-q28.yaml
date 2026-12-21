@@ -36,7 +36,7 @@ methods:
 distractors:
 - {option: A, error: reverse-residual-boundary-sign, note: 'Uses integration by parts but adds the residual boundary term with the wrong sign: it computes \(e^{-3a}(a/3-1/9)\) instead of \(e^{-3a}(a/3+1/9)\).'}
 - {option: B, error: omit-residual-integral, note: 'After one integration by parts, keeps only the boundary contribution \(ae^{-3a}/3\) and drops the remaining tail \(e^{-3a}/9\).'}
-- {option: D, error: arithmetic-residual-coefficient, note: 'Uses the correct integration-by-parts form but adds the residual coefficient as \(1/3\) instead of \(1/9\), obtaining \(e^{-3a}(a/3+2/9)\).'}
+- {option: D, error: arithmetic-residual-coefficient, note: 'Doubles the correct residual contribution \(e^{-3a}/9\), obtaining \(e^{-3a}(a/3+2/9)\), which matches \frac{(3a+2)e^{-3a}}{9}.'}
 skeleton: Evaluate an improper exponential tail with a linear factor by integration by parts and justify the endpoint limit.
 params: {rate: 3}
 bindings:

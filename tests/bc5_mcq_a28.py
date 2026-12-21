@@ -54,7 +54,7 @@ def check_q28(item: dict[str, Any]) -> dict[str, Any]:
     )
     need(
         expressions["D"] == (by_parts[0], Fraction(2, 9)),
-        "D follows from using 1/3 for the residual coefficient",
+        "D follows from doubling the correct residual contribution",
     )
     expected = {
         "A": r"\(\frac{(3a-1)e^{-3a}}{9}\)",
@@ -83,7 +83,7 @@ def check_q28(item: dict[str, Any]) -> dict[str, Any]:
         == {
             "A": r"Uses integration by parts but adds the residual boundary term with the wrong sign: it computes \(e^{-3a}(a/3-1/9)\) instead of \(e^{-3a}(a/3+1/9)\).",  # noqa: E501
             "B": r"After one integration by parts, keeps only the boundary contribution \(ae^{-3a}/3\) and drops the remaining tail \(e^{-3a}/9\).",  # noqa: E501
-            "D": r"Uses the correct integration-by-parts form but adds the residual coefficient as \(1/3\) instead of \(1/9\), obtaining \(e^{-3a}(a/3+2/9)\).",  # noqa: E501
+            "D": r"Doubles the correct residual contribution \(e^{-3a}/9\), obtaining \(e^{-3a}(a/3+2/9)\), which matches \frac{(3a+2)e^{-3a}}{9}.",  # noqa: E501
         },
         "each q28 distractor explains its error",
     )
