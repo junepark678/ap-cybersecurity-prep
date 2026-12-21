@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-experiment
+  concept: thermal-coating
+  evidence_kind: comparative-result
+  direction: warming-versus-cooling
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tests a thin coating meant to reduce heat entering small greenhouses. Researchers
+    apply the same amount of coating to identical panels, then place each panel under a lamp for twenty
+    minutes. The coated panels warm more slowly than untreated panels. Yet when the lamp is switched off,
+    both kinds cool at similar rates. The team therefore cautions that the coating may help limit daytime
+    heating but has not shown that it can keep a greenhouse warm after sunset.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the experiment?
+options:
+  A: The coating prevents all daily temperature changes in a greenhouse.
+  B: Coated panels warmed more slowly; both panel types cooled at similar rates.
+  C: Untreated panels cooled more slowly after the lamp was switched off.
+  D: The coating keeps greenhouse crops warm during every night.
+key: B
+support:
+  quotes:
+  - both kinds cool at similar rates
+rationale:
+- type: paragraph
+  text: Choice B is correct. Coated panels warmed more slowly under the lamp, while both kinds cooled
+    at similar rates afterward.
+- type: paragraph
+  text: Choice A is incorrect. The panels still warmed, so the coating did not prevent all temperature
+    changes.
+- type: paragraph
+  text: Choice C is incorrect. The passage says both panel types cooled at similar rates.
+- type: paragraph
+  text: Choice D is incorrect. The experiment did not show that the coating keeps crops warm after sunset.
+distractors:
+- option: A
+  error: overstates-effect
+  note: The panels still warmed, so the coating did not prevent all temperature changes.
+- option: C
+  error: reverses-comparison
+  note: The passage says both panel types cooled at similar rates.
+- option: D
+  error: unsupported-generalization
+  note: The experiment did not show that the coating keeps crops warm after sunset.

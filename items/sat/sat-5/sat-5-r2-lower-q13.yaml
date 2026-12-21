@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-procedure-priority
+  concept: archive-preservation
+  evidence_kind: trial-and-treatment-sequence
+  direction: cautious-preparation-before-digitization
+passage:
+  kind: text
+  paragraphs:
+  - When the city archive began digitizing its map collection, archivists first scanned sheets that were
+    already flat and clean. Several fragile maps, curled along their edges, stayed in storage while staff
+    tested a low-humidity cabinet and a new support board. The first trial map lay flat after two days,
+    but the team kept it in the cabinet for another week before scanning. The project report lists that
+    map as completed, while the other fragile sheets remain untreated.
+stem:
+- type: paragraph
+  text: Which conclusion about the archivists’ approach is best supported?
+options:
+  A: The team scanned the trial map before it lay flat in the cabinet.
+  B: They used a cautious trial to prepare a fragile map before scanning it.
+  C: Every fragile map will respond to the cabinet and support board in the same way.
+  D: The archivists rejected the trial map and left it untreated.
+key: B
+support:
+  quotes:
+  - The first trial map lay flat after two days, but the team kept it in the cabinet for another week
+    before scanning
+  - lists that map as completed
+rationale:
+- type: paragraph
+  text: Choice B is correct. Keeping the initially flattened map in the cabinet for another week suggests
+    the team prioritized safe preparation over immediate scanning.
+- type: paragraph
+  text: Choice A is incorrect. The map was kept in the cabinet after it lay flat and before it was scanned.
+- type: paragraph
+  text: Choice C is incorrect. Only one trial map is described; the passage does not say every fragile
+    sheet will respond the same way.
+- type: paragraph
+  text: Choice D is incorrect. The report lists the map as completed, so the team did eventually scan
+    it.
+distractors:
+- option: A
+  error: reverses-sequence
+  note: The map was kept in the cabinet after it lay flat and before it was scanned.
+- option: C
+  error: generalizes-one-trial
+  note: Only one trial map is described; the passage does not say every fragile sheet will respond the
+    same way.
+- option: D
+  error: unsupported-rejection
+  note: The report lists the map as completed, so the team did eventually scan it.

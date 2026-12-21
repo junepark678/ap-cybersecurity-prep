@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q19
+slot:
+  number: 19
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-connection
+  concept: causal-clause
+  evidence_kind: independent-clause-plus-reason
+  direction: connect-explanation
+passage:
+  kind: text
+  paragraphs:
+  - A city archive recently acquired the field journals of surveyor Lena Voss. The journals are useful
+    to historians ______ they include daily sketches of streets that were later widened or rerouted.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', they'
+  B: ; because
+  C: ': because'
+  D: because
+key: D
+support:
+  quotes:
+  - A city archive recently acquired the field journals of surveyor Lena Voss. The journals are useful
+    to historians ______ they include daily sketches of streets that were later widened or rerouted.
+  convention: subordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice D is correct. The clause explains why the journals are useful, so ‘because’ connects the
+    clauses correctly.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join these independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. The words after the semicolon form a dependent clause, not an independent
+    one.
+- type: paragraph
+  text: Choice C is incorrect. A colon cannot make the dependent ‘because’ clause into a standalone explanation
+    here.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join these independent clauses.
+- option: B
+  error: dependent-clause-fragment
+  note: The words after the semicolon form a dependent clause, not an independent one.
+- option: C
+  error: invalid-colon-structure
+  note: A colon cannot make the dependent ‘because’ clause into a standalone explanation here.
