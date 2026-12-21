@@ -60,6 +60,44 @@ For roots, report `noRoot` when a valid root cannot be established; do not treat
 
 Measured on the development machine (Node, warm, 800 columns; times are for the whole job, two runs): three typical functions (one of them `tan(x)`) about 34,000 scheduler steps and 51 to 56 ms; 8 typical functions about 54,000 steps and 55 to 69 ms; 8 functions of `1/sin(x)` over x from -1000 to 1000 about 105,000 steps and 53 to 65 ms; 4 and 8 functions of `sin(5000x)` about 30,000 and 56,000 steps and 14 to 30 ms, because a curve that is too fine to read is recognised by its audit trial and stops early (nothing is drawn, and the legend says so). An earlier version allowed 1,500,000 steps per function and took 1.5 s on a cold start for four `sin(5000x)`. Slices stay within 8 ms and cancellation within 50 ms by the simulated-clock tests in `jobs.test.ts` and by the counted-clock tests in `e2e/graph.spec.ts`; the AppImage measurement remains #351's.
 
+**Amendment (#349): points in the view, and the graph in the calculator tool.** The graph lists the roots, intersections, local maxima and minima and domain endpoints that lie in the view. Every point is found numerically and checked before it is listed (`app/src/calculator/plot/points.ts`). There is no symbolic algebra, and the sampler's tolerances are unchanged (they are #351's).
+
+- Roots are the sampler's own: its bisected sign changes and its touches. They are not derived again. Each one is checked again: f must have a value there and |f| must be under the sampler's root bar. The root is then polished until |f| is within the rounding noise of zero. A break is never a root, because the sampler has already rejected it.
+- Intersections of f and g are the roots of h = f - g, sampled by the same sampler over the same view and size, so a pole or a jump of either function is a break of h and never an intersection. Intersections are found between every pair of the first 8 drawn functions (28 pairs). When more functions are drawn, the panel says so.
+- An extremum is bracketed by a sign change in the forward differences of the drawn samples of one piece, never across a break, and refined by golden-section search on f (at most 96 probes). It is kept only when its value stands clear of the rounding noise on both sides, against at least one of the 4 nearest samples on each side and against the ends of the bracket. A point at the edge of the view or at a break is not an extremum. A turn that is level for 3 or more equal samples spanning more than a column is described in words (a level maximum or minimum from x to x) instead of being listed. At most 32 extrema are listed per function.
+- An endpoint is either a break where f has a value on one side only, or an edge of the view where the domain ends exactly there. Such an edge is bisected to adjacent doubles and is kept only when f approaches a finite value. So `sqrt(x)` has an endpoint at 0, but `ln(x)` does not.
+- Rounding noise is measured, not assumed. A quadratic is fitted through seven values at each of several spacings, from 4 units in the last place up to 2^-20 of a column. The noise is 4 times the largest residual, and never less than 16 rounding errors of the values themselves.
+- Each coordinate carries the half-width that its residual and bracket justify. It is printed with the legend's `formatNumber`, with the last digit in the place of the smallest power of ten at or above that half-width, and never more than 12 significant digits (`honestText`).
+- Points are listed by x as printed, then by kind (root, intersection, maximum, minimum, endpoint), then by row. Anything that cannot be listed as a point is reported in words, never as a partial result:
+  - a row that is not drawn, with its failure;
+  - a curve too fine to read;
+  - an unresolved place;
+  - a stretch of exact zeros;
+  - a level turn;
+  - more points than are listed;
+  - a sign change rejected by the check;
+  - a task the budget did not finish;
+  - the pair limit.
+- `LIMITS.pointsJobSteps` = 600,000 steps for one points job. The job starts only after the plot job has finished for the same view and size, and is cancelled with it. The steps are shared out like the plot job's: each function and each pair is granted the smaller of `LIMITS.plotFunctionSteps` and an equal share of what is left. A task that runs out keeps the points it has already verified, and the panel says it is unfinished.
+- The points are a list box: one tab stop after the trace controls, with `aria-activedescendant`, arrow keys, Home and End, and selection that follows focus. A filter selects one kind of point. A marker can also be chosen with the pointer, within 10 px. Choosing a point moves the trace there, and the readout says what the point is.
+- The production calculator draws the graph (G5 of the PR #455 review). In graphing mode the workspace draws `GraphPanel` from the store's rows, angle and saved `{viewport, tables}`.
+  - The store's `setPlot` saves the view and tables. Changing them is not an undo step, and undo and redo keep the view.
+  - A row drawn as a function reads "Graphed as y1". It is not counted as an error and is not added to history.
+  - The stores belong to the window, so Exit and Resume in the same window keep the plot. Keeping them with the stored attempt is #350's.
+  - The tool's `graphPanel` option is kept as an override for gallery labs, and for the table layer of #375.
+
+`app/src/calculator/plot/points-corpus.json` pins 20 views with closed forms and derivations written by hand, including one malformed row. `points.corpus.test.ts` checks that every point claims no more than it knows. `tests/test_graph_points_corpus.py` checks the same records independently: it uses 60-digit `decimal` arithmetic, verifies the defining property of each point, and scans 200,000 samples per view for any point that was missed.
+
+Measured on the development machine (Node, warm, 800 columns, unsliced; three runs each):
+
+| Functions | Steps | Time |
+| --- | --- | --- |
+| `x^2 - 2` and `x` | about 9,600 | 8 to 14 ms |
+| `x^2 - 2`, `sin(x)` and `tan(x)` | about 59,000 | 43 to 51 ms |
+| 8 typical functions (36 tasks, 97 points) | about 304,000 | 194 to 244 ms |
+
+In every case the plot is drawn first, and the list follows.
+
 ## 5. Font, state and access
 
 **Ruling.** Reuse `app/src/assets/fonts/noto-sans-math/noto-sans-math-latin-400-normal.woff2` and its adjacent `OFL.txt`; add no font or other dependency notice. If the math font or an individual glyph fails, retain usable ASCII syntax and labels (`sqrt`, `pi`, `<=`). Store `{v:1, angle, mode, expressions:[{id,text,visible}], viewport, tables}` in the attempt's `tools.calculator`; persist source text and recompute derived values. An unknown state version resets with a notice.

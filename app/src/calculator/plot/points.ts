@@ -36,7 +36,7 @@ export const POINTS = {
   pairFunctions: 8,
   /** Noise is never taken as less than this many rounding errors (2^-52) of the values near the point. */
   noiseEpsilons: SAMPLING.touchEpsilons,
-  /** What a quadratic fit through nine nearby values leaves over, times this, is the rounding noise. */
+  /** What a quadratic fit through seven nearby values leaves over, times this, is the rounding noise. */
   noiseFactor: 4,
   /** Samples on each side of a turn it must stand clear of the rounding against, at least one of them. */
   clearSamples: 4,
