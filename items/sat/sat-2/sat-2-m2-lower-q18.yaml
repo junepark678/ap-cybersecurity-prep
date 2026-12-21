@@ -38,7 +38,7 @@ rationale:
 distractors:
 - value: '9'
   error: fails-to-compensate
-  note: Adds 16 to the original constant 7 and reports 9, without compensating for the completed square.
+  note: Reverses the subtraction when isolating k and calculates 16-7=9 instead of 7-16.
 - value: '-16'
   error: reports-square-adjustment
   note: Finds the negative square adjustment but omits the original constant 7.

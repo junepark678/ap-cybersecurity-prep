@@ -30,7 +30,7 @@ fingerprint:
   direction: find-smallest-integer-parameter
 stem:
 - type: paragraph
-  text: Which value is the smallest integer \(k\) for which the system \(4x-2<y4x+3k-20\) has at least
+  text: Which value is the smallest integer \(k\) for which the system \(4x-2 < y < 4x+3k-20\) has at least
     one solution \((x,y)\)?
 rationale:
 - type: paragraph
@@ -64,10 +64,10 @@ params:
   a: 2
   n: 3
   c: 20
-task: Which value is the smallest integer \(k\) for which the system
+task: Which value is the smallest integer \(k\) for which the system \(4x-2 < y < 4x+3k-20\) has at least one solution \((x,y)\)?
 bindings:
 - in: stem
-  text: Which value is the smallest integer \(k\) for which the system \(<<m>>x-<<a>><y<<m>>x+<<n>>k-<<c>>\)
+  text: Which value is the smallest integer \(k\) for which the system \(<<m>>x-<<a>> < y < <<m>>x+<<n>>k-<<c>>\)
     has at least one solution \((x,y)\)?
 options:
   A: '4'
