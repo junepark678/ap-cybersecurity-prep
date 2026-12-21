@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: experimental-results
+  evidence_kind: controlled-comparison
+  direction: rejects-single-winner
+passage:
+  kind: text
+  paragraphs:
+  - In a greenhouse trial, researchers changed the wavelength of supplemental light while keeping its
+    daily duration and intensity constant. Basil seedlings under amber light produced broad leaves but
+    little stem extension. Under blue light, stems lengthened, though the leaves stayed smaller. The team
+    had expected a single wavelength to improve both traits. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: The results confirm that amber light improved both traits more than blue light did.
+  B: The results show that daily light duration mattered more than wavelength.
+  C: The results instead suggest that the two growth traits responded differently to wavelength.
+  D: The results establish that blue light caused the seedlings' leaves to stop growing.
+key: C
+support:
+  quotes:
+  - keeping its daily duration and intensity constant
+  - Under blue light, stems lengthened, though the leaves stayed smaller
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. The observations separate leaf breadth from stem extension: amber favored
+    one and blue the other. Since duration was held constant, the results do not compare durations; they
+    also neither confirm a single winner nor show stopped leaf growth.'
+- type: paragraph
+  text: Choice A is incorrect. Amber produced broad leaves but little stem extension, so it did not improve
+    both traits.
+- type: paragraph
+  text: Choice B is incorrect. Daily duration stayed constant; the trial offers no comparison of different
+    durations.
+- type: paragraph
+  text: Choice D is incorrect. Blue-light leaves were smaller, not described as having stopped growing.
+distractors:
+- option: A
+  error: overgeneralizes-amber
+  note: Amber produced broad leaves but little stem extension, so it did not improve both traits.
+- option: B
+  error: changes-variable
+  note: Daily duration stayed constant; the trial offers no comparison of different durations.
+- option: D
+  error: claims-stoppage
+  note: Blue-light leaves were smaller, not described as having stopped growing.
