@@ -24,56 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: historical-record-summary
+  concept: rail-timetable-order-not-date
   evidence_kind: useful-evidence-with-dating-limit
   direction: summarizes-balanced-value
 passage:
   kind: text
   paragraphs:
-  - A municipal archive holds handwritten route cards from a bus network that operated before street
-    names were standardized. A researcher matched several card numbers to stops on later city maps,
-    but some neighborhoods had been rebuilt, and the cards lack dates. The cards therefore cannot
-    show exactly when each route changed. Still, they preserve a sequence of numbered stops and
-    handwritten transfer marks that appears on multiple cards. The archive plans to publish a scan
-    set with a guide explaining how readers can compare those marks without treating the cards as
-    a complete chronology. ______ the cards may help trace connections among stops, even though
-    they cannot fix the routes to particular years.
+  - A regional rail museum has timetable cards from a line that closed before the current station
+    names were adopted. Volunteers matched several abbreviations to locations using a later directory,
+    but the cards carry no dates. A catalog entry describes the cards as evidence of stop sequence,
+    not of when service changes occurred. ______ they show which stops followed others, but not
+    the year a route changed.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For this reason,
-  B: At the same time,
+  A: By contrast,
+  B: Meanwhile,
   C: In other words,
-  D: By comparison,
+  D: Conversely,
 key: C
 support:
   convention: transition-logic
   quotes:
-  - they preserve a sequence of numbered stops and handwritten transfer marks
-  - without treating the cards as a complete chronology.
+  - evidence of stop sequence, not of when service changes occurred.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The final clause restates the cards’ useful but limited evidentiary
-    value described in the preceding sentences.
+  text: Choice C is correct. The clause restates the catalog entry’s distinction between stop order
+    and dating.
 - type: paragraph
-  text: Choice A is incorrect. The sentence summarizes the archive’s intended interpretive limit
-    rather than giving a consequence of a new action.
+  text: Choice A is incorrect. The last clause restates the catalog entry instead of contrasting
+    two accounts.
 - type: paragraph
-  text: Choice B is incorrect. The sentence recaps the records’ value and limitation instead of
-    adding a parallel event.
+  text: Choice B is incorrect. The final clause paraphrases the catalog entry rather than adding
+    a concurrent event.
 - type: paragraph
-  text: Choice D is incorrect. No second set of records is introduced for comparison; the clause
-    paraphrases the preceding account.
+  text: Choice D is incorrect. The final clause explains the catalog entry; it does not reverse
+    the preceding claim.
 distractors:
 - option: A
   error: cause-mismatch
-  note: The sentence summarizes the archive’s intended interpretive limit rather than giving a consequence
-    of a new action.
+  note: The last clause restates the catalog entry instead of contrasting two accounts.
 - option: B
-  error: simultaneity-mismatch
-  note: The sentence recaps the records’ value and limitation instead of adding a parallel event.
+  error: parallel-mismatch
+  note: The final clause paraphrases the catalog entry rather than adding a concurrent event.
 - option: D
   error: comparison-mismatch
-  note: No second set of records is introduced for comparison; the clause paraphrases the preceding
-    account.
+  note: The final clause explains the catalog entry; it does not reverse the preceding claim.

@@ -24,26 +24,31 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes
-  concept: wetland-survey-pattern-and-limits
+  concept: storefront-survey-fixed-block-method
   evidence_kind: spatial-counts-and-unmeasured-cause
   direction: reports-pattern-without-causal-overclaim
 passage:
   kind: notes
-  lead: 'A city nature center wants a short sign explaining how its volunteer survey documented
-    a change in a wetland plant population:'
+  lead: 'A historical society wants a short sign explaining how its volunteer survey documented
+    changes in storefront occupancy:'
   notes:
-  - Volunteers counted flowering plants at the same marked plots each May for six years.
-  - The count declined in four plots near a new footpath and stayed about level in two distant plots.
-  - The survey recorded plant counts but did not measure soil compaction or water levels.
-  - The center plans to add the plots to a public map and repeat the counts next spring.
+  - Volunteers counted occupied storefronts along the same marked blocks each May for six years.
+  - Storefront counts fell on four blocks near a new transit plaza and stayed about level on two
+    distant blocks.
+  - The survey recorded storefront counts but did not measure rents or lease terms.
+  - The historical society plans to add the blocks to a public map and repeat the count next spring.
 stem:
 - type: paragraph
-  text: Which choice best uses the notes to meet the nature center’s goal?
+  text: Which choice best uses the notes to meet the historical society’s goal?
 options:
-  A: Counts fell near the path but stayed level farther away; the survey did not establish a cause.
-  B: The new path compacted the soil, causing plant counts to fall at every marked plot.
-  C: The public map will show that water levels fell as flowering plants declined near the path.
-  D: Because distant plots stayed level, volunteers will stop counting them next spring.
+  A: For six years, volunteers counted storefronts each May on the same blocks; counts fell near
+    the plaza but stayed about level farther away.
+  B: The notes suggest the new plaza may have raised rents, contributing to fewer storefronts on
+    some nearby blocks.
+  C: The public map will show that lease terms shortened as storefronts disappeared on blocks near
+    the new transit plaza.
+  D: Because storefront counts stayed level on two distant blocks, volunteers will stop including
+    those blocks next spring.
 key: A
 support:
   notes:
@@ -52,28 +57,30 @@ support:
   - 3
   - 4
   quotes:
-  - The count declined in four plots near a new footpath and stayed about level in two distant plots.
-  - The survey recorded plant counts but did not measure soil compaction or water levels.
+  - Volunteers counted occupied storefronts along the same marked blocks each May for six years.
+  - Storefront counts fell on four blocks near a new transit plaza and stayed about level on two
+    distant blocks.
+  - The survey recorded storefront counts but did not measure rents or lease terms.
 rationale:
 - type: paragraph
-  text: Choice A is correct. This reports the spatial pattern and preserves the stated limit on
-    what the survey measured.
+  text: Choice A is correct. This gives the repeated fixed-block method and the observed pattern
+    without claiming an unmeasured cause.
 - type: paragraph
-  text: Choice B is incorrect. The survey did not measure compaction, and counts stayed about level
-    at two distant plots.
+  text: Choice B is incorrect. The notes report no rent measurements and do not establish that the
+    plaza caused the change.
 - type: paragraph
-  text: Choice C is incorrect. The notes say water levels were not measured; they do not report
-    a decline in them.
+  text: Choice C is incorrect. The survey did not measure lease terms, so the notes cannot support
+    that claim.
 - type: paragraph
-  text: Choice D is incorrect. The center plans to repeat counts next spring and gives no plan to
-    drop the distant plots.
+  text: Choice D is incorrect. The historical society plans to repeat the count; it does not plan
+    to drop any blocks.
 distractors:
 - option: B
   error: claims-cause-and-scope
-  note: The survey did not measure compaction, and counts stayed about level at two distant plots.
+  note: The notes report no rent measurements and do not establish that the plaza caused the change.
 - option: C
   error: invented-measurement
-  note: The notes say water levels were not measured; they do not report a decline in them.
+  note: The survey did not measure lease terms, so the notes cannot support that claim.
 - option: D
   error: unsupported-plan
-  note: The center plans to repeat counts next spring and gives no plan to drop the distant plots.
+  note: The historical society plans to repeat the count; it does not plan to drop any blocks.

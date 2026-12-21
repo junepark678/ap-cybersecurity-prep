@@ -24,56 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: qualified-archival-inference
+  concept: pier-maintenance-record-inference
   evidence_kind: partial-record-match
   direction: draws-qualified-conclusion
 passage:
   kind: text
   paragraphs:
-  - A coastal museum's conservators are preparing a display about a brass tide gauge recovered from
-    a decommissioned pier. Its scale is worn, so staff cannot read every mark. They compared the
-    gauge's corrosion with dated maintenance logs and found that it likely remained outdoors for
-    decades. A maker's stamp matches a workshop that supplied several ports, while a ledger lists
-    a purchase by the pier authority but does not name the device. The museum wants the label to
-    distinguish what the records establish from what remains uncertain. ______ the object can be
-    linked to the pier's maintenance history, though the surviving evidence does not identify who
-    installed it.
+  - A coastal museum is cataloging a brass tide gauge found during pier repairs. The gauge’s scale
+    is worn, but layers of corrosion match periods listed in the pier’s dated maintenance logs.
+    The logs also record when the gauge housing was repainted, though they do not name the workers
+    who handled it. The museum can connect the object to the pier’s documented upkeep while leaving
+    its installation history open. ______ the label will say that the gauge was maintained at the
+    pier, without claiming to know who first installed it.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For instance,
+  A: By contrast,
   B: Thus,
-  C: By contrast,
+  C: Conversely,
   D: Meanwhile,
 key: B
 support:
   convention: transition-logic
   quotes:
-  - while a ledger lists a purchase by the pier authority but does not name the device.
-  - the surviving evidence does not identify who installed it.
+  - layers of corrosion match periods listed in the pier’s dated maintenance logs.
+  - they do not name the workers who handled it.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The comparison supports a link to the pier records, and the sentence
-    immediately qualifies what that link cannot establish.
+  text: Choice B is correct. The maintenance records support the label’s limited conclusion, and
+    the next clause states that conclusion.
 - type: paragraph
-  text: Choice A is incorrect. The following clause draws a limited conclusion; it does not give
-    an example of a broader claim.
+  text: Choice A is incorrect. The label states a conclusion supported by the maintenance logs;
+    it does not oppose an earlier claim.
 - type: paragraph
-  text: Choice C is incorrect. The second clause develops a qualified inference from the records
-    rather than contrasting two positions.
+  text: Choice C is incorrect. The label follows from the records rather than reversing or opposing
+    them.
 - type: paragraph
-  text: Choice D is incorrect. The sentence describes an inference from evidence, not an event occurring
-    at the same time.
+  text: Choice D is incorrect. The sentence draws an evidence-based conclusion; it does not introduce
+    an event happening at the same time.
 distractors:
 - option: A
   error: example-mismatch
-  note: The following clause draws a limited conclusion; it does not give an example of a broader
+  note: The label states a conclusion supported by the maintenance logs; it does not oppose an earlier
     claim.
 - option: C
   error: contrast-mismatch
-  note: The second clause develops a qualified inference from the records rather than contrasting
-    two positions.
+  note: The label follows from the records rather than reversing or opposing them.
 - option: D
   error: time-mismatch
-  note: The sentence describes an inference from evidence, not an event occurring at the same time.
+  note: The sentence draws an evidence-based conclusion; it does not introduce an event happening
+    at the same time.
