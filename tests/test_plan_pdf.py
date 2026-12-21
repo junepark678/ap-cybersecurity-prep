@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from apcy.pdf import prepare, typeset
 from apcy.pdf.checks import inspect
-from apcy.pdf.plan import PlanDocument, _key, _points, _worksheet, formula
+from apcy.pdf.plan import PlanDocument, _booklet, _key, _points, _worksheet, formula
 from apcy.pdf.report import Report
 from apcy.pdf.study import StudyDocument
 from study_math_matrix import cases as study_matrix_cases
@@ -39,6 +39,22 @@ def test_sat_booklet_prints_each_passage_above_its_question():
     paired = source[source.index("fx-sat-routing-r1-q06") : source.index("fx-sat-routing-r1-q07")]
     assert paired.index("Text 1") < paired.index("Text 2") < paired.index(r"\capline{QUESTION}")
     assert r"\capline{PASSAGE}" not in _source(booklets["booklet-m1"])
+
+
+def test_sat_booklet_humanizes_only_the_switchable_calculator_header():
+    module = {
+        "minutes": 35,
+        "tools": {"calculator": {"mode": "switchable"}},
+        "directions": [],
+        "includes": [],
+    }
+    doc = PlanDocument("SAT", "Math", "Module 1")
+    _booklet(doc, module, {}, [])
+    assert "Calculator: scientific or graphing" in _source(doc)
+    module["tools"]["calculator"]["mode"] = "scientific"
+    doc = PlanDocument("SAT", "Math", "Module 1")
+    _booklet(doc, module, {}, [])
+    assert "Calculator: scientific" in _source(doc)
 
 
 def test_print_math_checks_the_subset_and_escapes_literal_text():
@@ -893,6 +909,48 @@ def test_committed_plans_print_no_withheld_text():
                  "fx-sat-routing"):
         for doc in documents(*package_from_plan(ROOT / f"exams/fixtures/{form}")).values():
             doc.check_withheld_source()
+
+
+def test_sat_math_reference_requires_sat1_math_permission_and_is_in_inventory():
+    from apcy.pdf import _plan_inventory, plan
+    from apcy.sat_reference import SECTIONS, markdown
+
+    manifest = {
+        "profile": {"id": "sat/1"},
+        "plan": {"program": "sat", "form": "sat-1", "title": "SAT 1", "modules": [
+            {
+                "id": "m1", "minutes": 35, "directions": [], "includes": [],
+                "tools": {"calculator": {"mode": "off"}, "reference": True},
+            },
+        ], "slots": []},
+    }
+    assets = {"questions": {"m1": {"items": []}}, "answers": {"m1": {"items": {}}},
+              "route-keys": {}}
+    books = plan.documents(manifest, assets)
+    assert sum(len(rows) for _, rows in SECTIONS) == 14
+    assert "math-reference" in books
+    assert "math-reference.pdf" in _plan_inventory(books)
+    doc = books["math-reference"]
+    for heading, rows in SECTIONS:
+        assert heading in doc.sources
+        for row in rows:
+            for value in row:
+                assert value in markdown() and value in doc.sources
+    for form in ("sat-2", "sat-3", "sat-4", "sat-5"):
+        other = {**manifest, "plan": {**manifest["plan"], "form": form}}
+        assert "math-reference" in plan.documents(other, assets)
+
+    for changed in (
+        {**manifest, "profile": {"id": "sat/2"}},
+        {**manifest, "plan": {**manifest["plan"], "form": "fx-sat-routing"}},
+        {**manifest, "plan": {**manifest["plan"], "modules": [
+            {
+                "id": "m1", "minutes": 35, "directions": [], "includes": [],
+                "tools": {"calculator": {"mode": "off"}, "reference": False},
+            },
+        ]}},
+    ):
+        assert "math-reference" not in plan.documents(changed, assets)
 
 
 def test_render_and_check_report_rubric_text_with_math(tmp_path, capsys):

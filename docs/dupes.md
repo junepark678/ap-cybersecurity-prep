@@ -89,3 +89,50 @@ Within one exam, for each item: its key text (at least two content words after d
 `tests/test_dupes.py::test_a_synthetic_bank_of_400_items_completes_in_under_60_seconds` builds 400 items (with sets and a planted twin), runs the whole command and asserts under 60 seconds; locally it takes about a second. The workflow prints the measured time (`pytest -s --durations`).
 
 Explicit drill paths must exist. Thresholds must satisfy `0 <= --report-at <= --fail-at <= 1`. Below 0.5 the detector compares every pair to preserve recall.
+
+## SAT draft pair evidence
+
+Call `apcy.dupes.sat_screen.screen` with the SAT item directory and scenario registry. The helper
+reads every authored item, including pretests and both route alternatives, and checks every
+unordered pair across the supplied forms and subjects.
+
+```python
+from pathlib import Path
+
+from apcy.dupes.sat_screen import screen
+
+report = screen(Path("items/sat"), Path("registry/scenarios.yaml"))
+```
+
+The result has a sorted `inventory` of ids and SAT evidence digests, its `inventory_hash`, the
+`pair_count`, and `rows` sorted by rule and ids. The digests use the SAT item content hash, which
+includes figure SVG bytes and excludes slot and fingerprint annotations. The registry and those
+annotations affect the scan and are inputs alongside the inventory. Directional rows name the
+clue source first, with hashes in the same order. The helper emits candidates for editorial review.
+
+- The comparison uses literal and masked streams of the stimulus, prompt, and prompt plus sorted
+  options. The streams read paired-text labels, notes, table cells, SVG text labels, and authored
+  alt text and descriptions. Punctuation, decimal points, operators, and exponents stay significant.
+  Masking replaces registered names, numeric literals, and variables in delimited math. If masking
+  collapses the four options to one normalized value, the full comparison and the option
+  multiset comparison use the literal stream for the pair.
+- Only corresponding, nonempty views are compared. A short view contributes one whole-text
+  shingle. Each similarity row carries the winning stream and view, exact 5-token shingle counts,
+  and Jaccard floored to `score_ppm`. Stimulus scores are reported separately from the best prompt
+  or full score. The report threshold is 0.50 and `blocking_threshold_met` marks scores of at least
+  0.70 for review. Structural rows cover equal option multisets, identical literal stems, identical
+  masked sequences of delimited formulas in the prompt, and three or four shared fingerprint
+  fields on the same slot skill. Generic templates remain in the report.
+- Indexed clue matches use literal key and rationale text. Six-word windows require at least four
+  content words. Shorter exact matches require two content words at the ends of a two- to
+  five-token span. Six-word rationale matches also cover other rationales.
+  Worked equations and values with recognized units are searched as literal clues, including
+  adjacent equations in a TeX equality chain. A row retains the longest example per match type
+  and pair of source and target fields. A bare shared value is insufficient evidence.
+
+The screen checks text and explicit figure labels. Visual relationships encoded only in paths or
+shapes require review. The short-phrase test is lexical and broad, and the equation and unit
+patterns cover delimited TeX, simple unmarked equalities and a fixed unit vocabulary. Paraphrase,
+algebraic equivalence, unit conversions, semantic clue assessment, internal clues and item
+independence remain editorial work under the SAT screening contract.
+[SAT blueprint rules](drafting/sat-blueprint-rules.md#evidence-and-screening-reviewssat)

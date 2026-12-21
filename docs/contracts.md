@@ -521,8 +521,24 @@ annotation`, `conform kind`, `conform scoring`, `conform timing` and `conform po
 are a notice; with `--complete` they are an error (`conform count`), and `--subject` limits the
 requirement to 81 Reading and Writing or 66 Math items. An id is authored once per invocation (the
 same record given twice is a `conform id` violation), and an empty or `null` file is a schema
-violation. Conformance stops at the planning view: it does not need a v2 plan, a profile or a
-threshold.
+violation. This mode reads planning annotations and can be run throughout drafting.
+
+### `apcy blueprint sat conform --package DIR [--root DIR] [--reviews DIR] [--items-root DIR]`
+
+Reads the output directory of `apcy compile-plan` for one complete SAT form. The form id comes
+from `plan.js`. The command checks the envelope, inventory and hashes of the manifest, question,
+answer and route-key assets, and any figures. It checks the blueprint under `--root` (default
+`blueprints/sat`), the latest freeze under `--reviews` (default `reviews/sat`) and all authored
+`sat-item` YAML records under `--items-root/<form>` (default `items/sat/<form>`). It compares the
+package to the complete v2 projection of those records and the repository's `sat/1` profile,
+including the break, module policy and minutes, ordered slots, question format, keys, rationales,
+both route thresholds and the exclusion of pretest keys. It refuses placeholders.
+
+Success prints the four frozen paths with their own module order, time, visible item count and
+scored count, followed by the unused modules for each path. This mode requires no authored
+projection arguments and already requires the entire form. Exit codes are 0 for conformance, 1
+for a violation and 2 for bad usage. The command leaves the package, sources and review evidence
+on disk as it found them.
 
 ### SAT review evidence
 
@@ -1137,6 +1153,14 @@ as `apcy compile-plan`. Use a fresh, external proof directory per form and paper
 size. `print-plan.json` records the compiler manifest and asset hashes, its `figures` inventory included.
 `apcy render PLAN_DIR -o OUTPUT --check` checks existing proofs against the
 current canonical inputs.
+
+For all five `sat/1` forms, the renderer includes `math-reference.pdf` when
+at least one Math module permits the reference sheet. It is a standalone
+one-page student document included in `print-plan.json` inventory and checked
+with the other student documents. Distribute it with the Math materials only.
+Reading and Writing has no reference sheet. Its fourteen facts are also listed
+in `app/src/text/reference.ts` and in `tools/apcy/sat_reference.py` for the
+separate solve packet.
 
 Per decision log #336, each module has a student question booklet, an answer
 sheet, and a separate worked key and scoring guide. Each of these identifies the
