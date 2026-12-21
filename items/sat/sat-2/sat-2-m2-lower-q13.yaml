@@ -24,52 +24,51 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: find-a-quadratic-zero
-  concept: factoring-and-graph-intercepts
+  task_shape: find-quadratic-vertex-axis
+  concept: quadratic-vertex-and-symmetry
   evidence_kind: symbolic
-  direction: select-solution
+  direction: identify-vertex-coordinate
 stem:
 - type: paragraph
-  text: What is the smaller solution to the equation \(x^2 - 7x + 10 = 0\)?
+  text: What is the x-coordinate of the vertex of the graph of \(y=x^2 - 7x + 10\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The expression factors as (x - 2)(x - 5), so its zeros are 2 and 5. The graph
-    of y = x^2 - 7x + 10 crosses the x-axis at both values; the smaller zero is 2.
+  text: Choice A is correct. For (y=x^2-7x+10), the vertex x-coordinate is (-b/(2a)=7/2=3.5).
+    The graph is symmetric about x=3.5, halfway between its zeros 2 and 5.
 - type: paragraph
-  text: Choice B is incorrect. Uses the x-coordinate of the vertex, halfway between the two zeros, instead of a zero.
+  text: Choice B is incorrect. Uses the larger zero, 5, instead of the vertex x-coordinate.
 - type: paragraph
-  text: Choice C is incorrect. Identifies the larger x-intercept instead of the smaller one.
+  text: Choice C is incorrect. Adds the linear coefficient magnitude and constant term, reporting 7 + 10 = 17.
 - type: paragraph
-  text: Choice D is incorrect. Squares the larger zero 5 and reports 25 instead of a zero.
+  text: Choice D is incorrect. Squares the larger zero 5 and reports 25 instead of the vertex x-coordinate.
 distractors:
 - option: B
-  error: vertex-x-coordinate
-  note: Uses the x-coordinate of the vertex, halfway between the two zeros, instead of a zero.
-- option: C
   error: larger-zero
-  note: Identifies the larger x-intercept instead of the smaller one.
+  note: Uses the larger zero, 5, instead of the vertex x-coordinate.
+- option: C
+  error: adds-coefficients
+  note: Adds the linear coefficient magnitude and constant term, reporting 7 + 10 = 17 as the coordinate.
 - option: D
   error: square-of-larger-zero
-  note: Squares the larger zero 5 and reports 25 instead of a zero.
-skeleton: Find the zeros of a quadratic and identify the smaller zero from the graph or its factors.
+  note: Squares the larger zero 5 and reports 25 instead of the vertex x-coordinate.
+skeleton: Find the axis of symmetry of a quadratic from its equation or its roots.
 params:
   a: 7
   b: 10
-  zero: 0
   power: 2
-task: the smaller solution
+task: What is the x-coordinate of the vertex of the graph
 bindings:
 - in: stem
-  text: What is the smaller solution to the equation \(x^<<power>> - <<a>>x + <<b>> = <<zero>>\)?
+  text: What is the x-coordinate of the vertex of the graph of \(y=x^<<power>> - <<a>>x + <<b>>\)?
 - in: path
   text: x^<<power>>-<<a>>*x+<<b>>
 options:
-  A: '2.0'
-  B: '3.5'
-  C: '5.0'
+  A: '3.5'
+  B: '5.0'
+  C: '17.0'
   D: '25.0'
 key: A
 calculator_path:
 - op: plot
   expr: x^2-7*x+10
-  reads: The graph crosses the x-axis at x = 2 and x = 5.
+  reads: The graph crosses the x-axis at x = 2 and x = 5 and has its vertex directly above x = 3.5.
