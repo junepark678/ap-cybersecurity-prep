@@ -50,9 +50,9 @@ methods:
   - name: complete-square
     summary: Rewrite the quadratic area as a constant minus a positive multiple of a square to identify its maximum.
 distractors:
-  - {option: A, error: report-full-perimeter, note: Computes the full perimeter of the optimal 9-by-18 rectangle, \(2(9+18)=54\), instead of its area.}
-  - {option: B, error: force-fenced-sides-equal, note: Sets each of the three fenced sides to 12 meters, producing a 12-by-12 rectangle with area 144.}
-  - {option: D, error: subtract-one-width, note: Uses width 9 but computes the length as \(36-9=27\) rather than \(36-2(9)=18\), giving area 243.}
+  - {option: A, error: report-full-perimeter, note: 'Computes the full perimeter of the optimal 9-by-18 rectangle, \(2(9+18)=54\), instead of its area.'}
+  - {option: B, error: force-fenced-sides-equal, note: 'Sets each of the three fenced sides to 12 meters, producing a 12-by-12 rectangle with area 144.'}
+  - {option: D, error: subtract-one-width, note: 'Uses width 9 but computes the length as \(36-9=27\) rather than \(36-2(9)=18\), giving area 243.'}
 skeleton: Maximize a rectangle's area after expressing its bank-parallel side through a three-side fencing constraint.
 params: {fence: 36}
 bindings:
