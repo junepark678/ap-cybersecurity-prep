@@ -1,0 +1,101 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q06
+slot:
+  number: 6
+  module: mcq-a
+  unit: 1
+  strand: u1-squeeze
+  skill_group: 3.B-3.D
+  representation: graphical
+  figure: function-graph
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: justify
+    given: graph-bounds
+    concept: squeeze-between-graphed-bounds
+stem:
+- type: paragraph
+  text: The graphs of \(g\) and \(h\) are shown. A function \(f\) satisfies \(g(x)\le 2f(x)-1\le h(x)\) for
+    every \(x\) in \((-4,4)\) other than \(0\). What is the value of \(\lim_{x\to 0} f(x)\)?
+- type: figure
+figure:
+  spec: figures/bc-2-mcq-a-q06.fig.yaml
+  svg: figures/bc-2-mcq-a-q06.svg
+  alt: Graph of the curves y = g(x) and y = h(x) on the interval from x = −4 to 4, with no marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−4, 2), rises to a high
+    point at (0, 5) and falls to (4, 2). Reading from left to right, the curve y = h(x) starts at (−4,
+    14), falls to a low point at (0, 5) and rises to (4, 14).
+options:
+  A: \(0\)
+  B: \(3\)
+  C: \(5\)
+  D: \(9\)
+key: B
+solution:
+- type: paragraph
+  text: As \(x\) approaches \(0\) from either side, both graphed bounds approach \(5\). For \(x\) near
+    \(0\) with \(x\ne0\), the values of \(2f(x)-1\) lie between the values of \(g(x)\) and \(h(x)\),
+    so the Squeeze Theorem gives \(\lim_{x\to0}(2f(x)-1)=5\). Solving \(2L-1=5\) gives
+    \(\lim_{x\to0}f(x)=L=3\).
+methods:
+- name: squeeze-theorem-from-graph
+  summary: Squeeze the transformed expression between the graphed bounds, then solve for the limit of f.
+distractors:
+- option: A
+  error: report-approach-input
+  note: Report the input value x = 0 instead of the squeezed output value.
+- option: C
+  error: omit-inversion
+  note: Report the squeezed limit of 2f(x) − 1 without solving for the limit of f(x).
+- option: D
+  error: apply-transformation-forward
+  note: Apply 2x − 1 to the squeezed height 5, giving 9, instead of undoing the transformation.
+skeleton: Squeeze the transformed expression between two bounds with a common limit, then invert the
+  transformation to find the limit of f.
+params:
+  left: -4
+  right: 4
+  at: 0
+  center: 5
+  lower_scale: 3
+  upper_scale: 9
+  period_divisor: 8
+  power: 2
+  transform_scale: 2
+  transform_offset: 1
+bindings:
+- in: stem
+  at: '0'
+  text: The graphs of \(g\) and \(h\) are shown.
+- in: stem
+  at: '0'
+  text: A function \(f\) satisfies \(g(x)\le <<transform_scale>>f(x)-<<transform_offset>>\le h(x)\) for every \(x\) in \((<<left>>,<<right>>)\)
+    other than \(<<at>>\).
+- in: stem
+  at: '0'
+  text: What is the value of \(\lim_{x\to <<at>>} f(x)\)?
+- in: figure
+  at: curves.g.expr
+  text: <<center>>-<<lower_scale>>*sin(pi*x/<<period_divisor>>)^<<power>>
+- in: figure
+  at: curves.g.label
+  text: y = g(x)
+- in: figure
+  at: curves.h.expr
+  text: <<center>>+<<upper_scale>>*sin(pi*x/<<period_divisor>>)^<<power>>
+- in: figure
+  at: curves.h.label
+  text: y = h(x)
+task: What is the value of \(\lim_{x\to 0} f(x)\)?

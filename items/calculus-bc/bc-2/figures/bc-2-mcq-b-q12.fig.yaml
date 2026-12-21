@@ -1,0 +1,22 @@
+schema_version: 1
+id: bc-2-mcq-b-q12
+kind: polar-curve
+title: Cardioid and centered circle
+window:
+  x: [-5, 5]
+  y: [-4, 4]
+grid:
+  step: 1
+scale: 42
+polar:
+  expr: "2+2*cos(x)"
+  theta: ["0", "2*pi"]
+  label:
+    text: r = 2 + 2 cos θ
+    x: "3.4"
+    y: "3.1"
+points:
+  - {theta: "0", r: 4, mark: filled}
+  - {theta: "pi/2", r: 2, mark: filled}
+  - {theta: "pi", r: 0, mark: filled}
+  - {theta: "3*pi/2", r: 2, mark: filled}

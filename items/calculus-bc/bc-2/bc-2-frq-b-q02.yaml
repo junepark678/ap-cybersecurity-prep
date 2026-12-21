@@ -1,0 +1,196 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-frq-b-q02
+slot:
+  number: 4
+  module: frq-b
+  scope: ab-common
+  theme: differential-equation
+  archetype: slope-field-separable
+  setting: applied
+  representations: [graphical, analytic]
+  figure: slope-field
+  practice_points: [4, 2, 2, 1]
+scenario:
+  setting: Kestrel Glasshouse nutrient tank
+  objects: [recirculating tank, temperature probe]
+stem:
+  - type: paragraph
+    text: >-
+      A propagation tank in a glasshouse cools in a room held at a constant temperature of 20 degrees Celsius.
+      Let T(t) be the tank temperature, in degrees Celsius, t hours after its heater is switched off.
+      The temperature satisfies the differential equation dT/dt = −(T − 20)/10, and at t = 0 the
+      probe reads T = 80. The slope field for this differential equation is shown.
+  - type: figure
+figure:
+  spec: figures/bc-2-frq-b-q02.fig.yaml
+  svg: figures/bc-2-frq-b-q02.svg
+  alt: A slope field on a grid from x = 0 to 10 and y = 18 to 22, with a short segment of equal length at each integer point from x = 0 to 10 and y = 18 to 22.
+  long_description: >-
+    A segment of equal length is drawn at each integer point from x = 0 to 10 and y = 18 to 22. In each row below the segments are listed from x = 0 to x = 10; up means rising to the right and down means falling to the right. y = 22: down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently. y = 21: down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently. y = 20: flat, flat, flat, flat, flat, flat, flat, flat, flat, flat, flat. y = 19: up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently. y = 18: up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently.
+params: {ambient: 20, cooling_time: 10, initial_temp: 80, start_time: 0}
+bindings:
+  - {in: stem, text: 'room held at a constant temperature of <<ambient>> degrees Celsius.'}
+  - {in: stem, text: 'The temperature satisfies the differential equation dT/dt = −(T − <<ambient>>)/<<cooling_time>>,'}
+  - {in: stem, text: 'and at t = <<start_time>> the probe reads T = <<initial_temp>>.'}
+  - {in: figure, at: field.expr, text: '-(y-<<ambient>>)/<<cooling_time>>'}
+parts:
+  - part: a
+    slot: {strand: u7-slope-field, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 7, skill_groups: ["2.A-2.B", "2.C-2.E"]}
+    stem:
+      - type: paragraph
+        text: >-
+          Is the tank temperature increasing, decreasing, or constant when it is above room
+          temperature? Use the differential equation to justify your answer even for temperatures
+          above the displayed range. Identify the equilibrium shown in the slope field. Use the
+          slopes on both sides to explain how a nearby solution's distance from the equilibrium
+          changes as time increases. Is the equilibrium stable?
+    task: 'Is the tank temperature increasing, decreasing, or constant when it is above room temperature'
+    skeleton: Determine a temperature trend from the sign of its derivative, then use nearby slope-field directions to classify the equilibrium.
+    bindings: []
+    answer: {text: 'Above room temperature the temperature decreases; the equilibrium at room temperature is stable.'}
+    solution:
+      - {type: paragraph, text: 'For all \(T>20\), the equation gives \(dT/dt=-(T-20)/10<0\), so the temperature decreases. This includes \(T>22\), above the displayed range.'}
+      - {type: paragraph, text: 'At \(T=20\) the slope is zero for every \(t\), so \(T=20\) is an equilibrium. Just above 20, negative slopes lower the temperature toward 20. Just below 20, positive slopes raise it toward 20. The distance from 20 decreases on both sides, so the equilibrium is stable.'}
+    methods:
+      - {name: equation-and-field-signs, summary: Determine the sign from the differential equation over the full range asked for and use the field to explain local motion relative to equilibrium.}
+    space: {pages: 1, fits: 'A derivative inequality and a short explanation of the nearby solution directions.'}
+    rubric:
+      - id: a1
+        skill_group: "2.A-2.B"
+        kind: procedure
+        earns: 'Uses the equation to show \(dT/dt<0\) for all \(T>20\), including temperatures above the displayed range, and concludes that the tank temperature decreases there.'
+        not_earned: 'Uses only the downward slopes shown in the field, gives a conclusion without equation-based support for all temperatures above room temperature, or gives the wrong direction.'
+        methods: [equation-and-field-signs]
+        examples:
+          earning: {response: 'For any \(T>20\), including \(T>22\), \(-(T-20)/10<0\). Thus \(dT/dt<0\) and the tank cools.', verdict: 'Earned: justifies the decrease across the full temperature range asked for.'}
+          not_earning: {response: 'The segments above 20 slope down, so the tank temperature always decreases above 20.', verdict: 'Not earned: the displayed slopes alone give no evidence for temperatures above the plotted range.'}
+      - id: a2
+        skill_group: "2.C-2.E"
+        kind: procedure
+        earns: 'Identifies \(T=20\) as an equilibrium from the zero slopes and uses the nearby field slopes to explain that temperatures above 20 decrease toward it and temperatures below 20 increase toward it, making it stable.'
+        not_earned: 'Names another equilibrium, gives no stability conclusion, or lists slope directions without explaining the motion toward the equilibrium from both sides.'
+        methods: [equation-and-field-signs]
+        examples:
+          earning: {response: 'The flat row at \(T=20\) gives a constant solution. Just above that row a solution falls toward 20, and just below it a solution rises toward 20. Both get closer, so the equilibrium is stable.', verdict: 'Earned: explains how local slopes bring solutions closer to the equilibrium from either side.'}
+          not_earning: {response: 'The slopes are negative above \(T=20\), zero at \(T=20\), and positive below \(T=20\).', verdict: 'Not earned: lists the signs without explaining their effect on solutions or classifying stability.'}
+  - part: b
+    slot: {strand: u2-tangent-line, calculator: {class: none, ops: []}, answer_form: equation, check: structural, method_named: false, seconds: 180}
+    tags: {unit: 2, skill_groups: ["1.E-1.F"]}
+    stem:
+      - {type: paragraph, text: 'Write the equation of the tangent line to the temperature solution at the initial time. Show how you found the slope and state its units.'}
+    task: 'Write the equation of the tangent line to the temperature solution at the initial time. Show how you found the slope and state its units.'
+    skeleton: Form a tangent line from an initial value and the derivative supplied by a differential equation.
+    bindings: []
+    answer: {text: 'T = 80 − 6t'}
+    solution:
+      - {type: paragraph, text: 'At t = 0, dT/dt = −(80 − 20)/10 = \(-6\) degrees Celsius per hour. The point is (0, 80), so the tangent line is T − 80 = −6(t − 0), or T = 80 − 6t.'}
+    methods:
+      - name: point-slope-tangent
+        summary: Substitute the initial temperature into the differential equation to get the slope, then use point-slope form.
+      - name: linearization
+        summary: Use the initial value and instantaneous rate as the linearization at the initial time.
+    space: {pages: 1, fits: 'One substitution and the point-slope equation.'}
+    rubric:
+      - id: b1
+        skill_group: "1.E-1.F"
+        kind: procedure
+        earns: 'Substitutes the initial temperature into the differential equation and obtains a tangent slope of \(-6\) degrees Celsius per hour.'
+        not_earned: 'Uses the wrong sign, fails to substitute the initial temperature, or gives incorrect or missing slope units.'
+        methods: [point-slope-tangent, linearization]
+        examples:
+          earning: {response: '\(dT/dt\) at \(t = 0\) is \(-(80 - 20)/10 = -6\) degrees Celsius per hour.', verdict: 'Earned: correctly evaluates the instantaneous rate.'}
+          not_earning: {response: '\(dT/dt\) at \(t = 0\) is \(-(80 - 20)/10 = -6\).', verdict: 'Not earned: the calculation is correct but the slope units are missing.'}
+      - id: b2
+        skill_group: "1.E-1.F"
+        kind: answer
+        earns: 'Gives the tangent line through \((0, 80)\) with slope \(-6\), equivalently \(T = 80 - 6t\).'
+        not_earned: 'Gives a line with an incorrect slope or initial value.'
+        methods: [point-slope-tangent, linearization]
+        examples:
+          earning: {response: '\(T - 80 = -6(t - 0)\), so \(T = 80 - 6t\).', verdict: 'Earned: the line has the required point and slope.'}
+          not_earning: {response: '\(T = 80 + 6t\).', verdict: 'Not earned: the line rises although the initial rate is negative.'}
+  - part: c
+    slot: {strand: u7-separable, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 360}
+    tags: {unit: 7, skill_groups: ["1.C-1.D", "1.E-1.F", "4.A-4.E", "3.E-3.G"]}
+    stem:
+      - {type: paragraph, text: 'Solve the differential equation for T as a function of t, using the initial condition. Verify your solution by checking it in the differential equation and checking the initial condition.'}
+    task: 'Solve the differential equation for T as a function of t, using the initial condition'
+    skeleton: Separate a linear autonomous differential equation, integrate, apply an initial condition, and state the solution with its model meaning.
+    bindings: []
+    answer: {text: '\(T(t) = 20 + 60e^{-t/10}\)'}
+    solution:
+      - {type: paragraph, text: 'Separate variables: \(dT/(T - 20) = -dt/10\). Integrating gives \(\ln|T - 20| = -t/10 + C\).'}
+      - {type: paragraph, text: 'Since T(0) = 80, the temperature is above 20 initially, so \(T - 20 = 60e^{-t/10}\). Therefore \(T(t) = 20 + 60e^{-t/10}\). Its derivative is \(dT/dt=-6e^{-t/10}\), while \(-(T(t)-20)/10=-6e^{-t/10}\), so it satisfies the differential equation. Also, \(T(0)=20+60=80\), as required.'}
+    methods:
+      - name: separate-and-integrate
+        summary: Separate dT and dt, integrate both sides, then use the initial condition to determine the constant.
+      - name: shifted-exponential-recognition
+        summary: Recognize that U = T − 20 satisfies U′ = −U/10, so U is an exponential decay and use U(0) = 60.
+    space: {pages: 1, fits: 'Separation, integration, and one substitution of the initial condition.'}
+    rubric:
+      - id: c1
+        skill_group: "1.C-1.D"
+        kind: setup
+        earns: 'Sets up a valid solution method, such as separating to \(dT/(T - 20) = -dt/10\) or shifting to \(U=T-20\), so \(dU/dt=-U/10\).'
+        not_earned: 'Does not establish a valid solution method or uses an incorrect sign.'
+        setup: 'A correct separation or shifted-variable equation that leads to the exponential solution.'
+        methods: [separate-and-integrate, shifted-exponential-recognition]
+        examples:
+          earning: {response: '\(U=T-20\), so \(dU/dt=-U/10\).', verdict: 'Earned: the shifted variable gives a valid exponential-decay equation.'}
+          not_earning: {response: '\(dT/(T - 20) = dt/10\)', verdict: 'Not earned: the sign is inconsistent with the given equation.'}
+      - id: c2
+        skill_group: "1.E-1.F"
+        kind: procedure
+        earns: 'Obtains the exponential family \(T-20=Ae^{-t/10}\), by integration or by solving the shifted equation.'
+        not_earned: 'Uses an incorrect exponential rate or does not obtain a general solution family.'
+        methods: [separate-and-integrate, shifted-exponential-recognition]
+        depends: {rule: requires, point: c1}
+        examples:
+          earning: {response: '\(U=Ae^{-t/10}\), hence \(T-20=Ae^{-t/10}\).', verdict: 'Earned: correctly obtains the general solution family.'}
+          not_earning: {response: '\(T - 20 = -t/10 + C\)', verdict: 'Not earned: the reciprocal temperature factor integrates to a logarithm.'}
+      - id: c3
+        skill_group: "4.A-4.E"
+        kind: notation
+        earns: 'Uses \(T(0) = 80\) in the student’s own earlier solution family to determine its constant, with the correct family giving coefficient 60 in \(T - 20 = 60e^{-t/10}\). Award follow-through when the earlier shift was mistaken but the initial condition is correctly applied to that family.'
+        not_earned: 'Does not apply the initial condition to the student’s earlier family, or makes an error applying it.'
+        methods: [separate-and-integrate, shifted-exponential-recognition]
+        depends: {rule: follows, point: c2}
+        examples:
+          earning: {response: 'From my earlier family \(T=Ae^{-t/10}\), using \(T(0)=80\) gives \(A=80\).', verdict: 'Earned: correctly applies the initial condition to the student’s own earlier family, even though the earlier shift was missing.'}
+          not_earning: {response: '\(T - 20 = 80e^{-t/10}\).', verdict: 'Not earned: the initial temperature is not the initial temperature difference.'}
+      - id: c4
+        skill_group: "3.E-3.G"
+        kind: justification
+        earns: 'Checks the proposed function against the original equation and initial value. For \(T(t) = 20 + 60e^{-t/10}\), show the derivative, substitute into the equation and evaluate at zero. Credit a correct check of the student’s own function even when it detects a mismatch.'
+        not_earned: 'Does not check the derivative against the original differential equation and check the initial value, or makes an incorrect check.'
+        methods: [separate-and-integrate, shifted-exponential-recognition]
+        examples:
+          earning: {response: '\(T(t)=20+60e^{-t/10}\). Then \(dT/dt=-6e^{-t/10}=-(T(t)-20)/10\), and \(T(0)=20+60=80\).', verdict: 'Earned: independently checks the derivative, differential equation, and initial value.'}
+          not_earning: {response: '\(T(t)=20+60e^{-t/10}\); it works.', verdict: 'Not earned: states a conclusion without showing the derivative, substitution, or initial value.'}
+  - part: d
+    slot: {strand: u1-asymptotes, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 90}
+    tags: {unit: 1, skill_groups: ["3.E-3.G"]}
+    stem:
+      - {type: paragraph, text: 'Let D(t) be the cumulative temperature drop in degrees Celsius since shutdown, equal to the temperature at shutdown minus the temperature at time t. Find the horizontal asymptote of the cumulative temperature drop D(t) as t increases without bound. Use a limit of the solution and interpret the value in context.'}
+    task: 'Find the horizontal asymptote of the cumulative temperature drop D(t) as t increases without bound'
+    skeleton: Use the solution for T to form the temperature drop since shutdown, evaluate its limit, and interpret the limiting drop.
+    bindings: []
+    answer: {text: '\(D(t)=60(1-e^{-t/10}),\quad \lim_{t\to\infty}D(t)=60(1-0)=60\) degrees Celsius. The cumulative temperature drop approaches 60 degrees Celsius.'}
+    solution:
+      - {type: paragraph, text: 'From \(T(t)=20+60e^{-t/10}\) and \(T(0)=80\), \(D(t)=T(0)-T(t)=80-(20+60e^{-t/10})=60(1-e^{-t/10})\). Therefore \(\lim_{t\to\infty}D(t)=60(1-0)=60\) degrees Celsius. The tank loses a total of 60 degrees Celsius from its initial temperature as it cools.'}
+    methods:
+      - {name: exponential-limit, summary: 'Subtract the solution of the given initial value problem from the initial temperature and take the limit.'}
+    space: {pages: 1, fits: 'One limit statement and its interpretation as a temperature drop.'}
+    rubric:
+      - id: d1
+        skill_group: "3.E-3.G"
+        kind: interpretation
+        earns: 'Score this part independently. Uses the solution of the given initial value problem to form \(D(t)=T(0)-T(t)\), evaluates a limit to obtain a horizontal asymptote of 60 degrees Celsius, and interprets this as the total temperature drop from shutdown.'
+        not_earned: 'A correct limit for an incorrect model earns no credit. Also withhold credit for a missing limit or interpretation, or for giving the 20-degree room temperature as the drop.'
+        methods: [exponential-limit]
+        examples:
+          earning: {response: '\(D(t)=80-T(t)=60(1-e^{-t/10})\), so \(\lim_{t\to\infty}D(t)=60\) degrees Celsius. The tank drops 60 degrees Celsius from shutdown.', verdict: 'Earned: evaluates the solution’s limit and interprets the asymptote as the total temperature drop.'}
+          not_earning: {response: 'With \(T(t)=10+70e^{-t/10}\), the limit of \(80-T(t)\) is 70, so the tank cools by 70 degrees Celsius.', verdict: 'Not earned: the limit is consistent with this model, but its equilibrium temperature is 10 instead of 20 degrees Celsius.'}

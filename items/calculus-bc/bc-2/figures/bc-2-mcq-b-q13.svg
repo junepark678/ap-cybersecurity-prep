@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="434" viewBox="0 0 326 434" role="img" font-family="sans-serif" font-size="12">
+<title>Cord-feed test bench diagram</title>
+<desc>A solid segment runs down and right from A to P. A solid segment runs up and right from P to B. A dashed segment runs up from L to A, labeled 12 cm. A dashed segment runs up from R to B, labeled 24 cm. A solid segment runs right from L to P, labeled 5 cm. A solid segment runs right from P to R, labeled 7 cm.</desc>
+<rect width="326" height="434" fill="#ffffff"/>
+<line id="segment-cord-left" x1="98" y1="199" x2="163" y2="355" stroke="#111111" stroke-width="2.2"/>
+<line id="segment-cord-right" x1="163" y1="355" x2="254" y2="43" stroke="#111111" stroke-width="2.2"/>
+<line id="segment-height-left" x1="98" y1="355" x2="98" y2="199" stroke="#111111" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line id="segment-height-right" x1="254" y1="355" x2="254" y2="43" stroke="#111111" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line id="segment-slot-left" x1="98" y1="355" x2="163" y2="355" stroke="#111111" stroke-width="2.2"/>
+<line id="segment-slot-right" x1="163" y1="355" x2="254" y2="355" stroke="#111111" stroke-width="2.2"/>
+<circle id="vertex-A" cx="98" cy="199" r="3" fill="#111111"/>
+<text x="98" y="190" text-anchor="middle">A</text>
+<circle id="vertex-B" cx="254" cy="43" r="3" fill="#111111"/>
+<text x="254" y="34" text-anchor="middle">B</text>
+<circle id="vertex-L" cx="98" cy="355" r="3" fill="#111111"/>
+<text x="98" y="372" text-anchor="middle">L</text>
+<circle id="vertex-P" cx="163" cy="355" r="3" fill="#111111"/>
+<text x="163" y="372" text-anchor="middle">P</text>
+<circle id="vertex-R" cx="254" cy="355" r="3" fill="#111111"/>
+<text x="254" y="372" text-anchor="middle">R</text>
+<text id="label-height-left" x="90.2" y="277" text-anchor="end">12 cm</text>
+<text id="label-height-right" x="261.8" y="199" text-anchor="start">24 cm</text>
+<text id="label-slot-left" x="130.5" y="387.5" text-anchor="middle">5 cm</text>
+<text id="label-slot-right" x="208.5" y="387.5" text-anchor="middle">7 cm</text>
+</svg>
