@@ -23,56 +23,47 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: structure-problem-revision
-  concept: textile-display-conservation
-  evidence_kind: problem-and-response
-  direction: balanced-revision
+  task_shape: text-structure
+  concept: museum-specimen-access
+  evidence_kind: problem-and-revision
+  direction: incomplete-then-broader-fix
 passage:
   kind: text
   paragraphs:
-  - A museum’s textile room had displayed a damaged woven panel flat beneath bright lamps so visitors
-    could see its full pattern. Conservators later found that prolonged light was fading the remaining
-    dye, while keeping the cloth flat strained a weakened edge. The museum first tried dimmer lamps, which
-    slowed fading but did not relieve the strain. It then mounted the panel at a slight angle on a supportive
-    backing, reducing tension while preserving a clear view. The revised display reflects a compromise
-    between access and care.
+  - A natural history museum stored bird specimens in tightly packed cabinets, making it difficult to
+    compare wing patterns across related species. Staff first reorganized labels, which made specimens
+    easier to find but left the comparison problem unresolved. They then arranged selected specimens on
+    sliding trays by family and added a catalog linking each tray to its records. The new system preserves
+    documentation while making side-by-side study possible.
 stem:
 - type: paragraph
-  text: Which choice best describes the overall structure of the text?
+  text: Which choice best describes the structure of the text?
 options:
-  A: It presents a display practice, identifies two harms it caused, and describes a revision addressing
-    both.
-  B: It compares two textiles and argues that one deserves greater public attention.
-  C: It explains how fading improved the panel’s visibility before recommending brighter lamps.
-  D: It lists conservation methods and concludes that none can protect a fragile object.
+  A: It compares collections and ranks their value.
+  B: It gives a problem, a weak fix, then a broader revision.
+  C: It traces bird traits and explains their evolution.
+  D: It describes a revision that was later reversed.
 key: B
 support:
   quotes:
-  - prolonged light was fading the remaining dye
-  - mounted the panel at a slight angle on a supportive backing
+  - left the comparison problem unresolved
+  - arranged selected specimens on sliding trays
 rationale:
 - type: paragraph
-  text: Choice B is correct. The passage begins with the flat, brightly lit display, reports fading and
-    strain, then explains how dimmer lighting and angled supportive mounting addressed those problems
-    while keeping the panel visible.
+  text: Choice B is correct. The text gives a problem, an inadequate fix, then a broader revision.
 - type: paragraph
-  text: Choice A is incorrect. Only one panel is discussed; the passage does not compare textiles or their
-    importance.
+  text: Choice A is incorrect. Only one collection is discussed.
 - type: paragraph
-  text: Choice C is incorrect. Bright lamps caused fading, and the museum dimmed them; the passage does
-    not say fading improved visibility.
+  text: Choice C is incorrect. The text concerns access, not evolution.
 - type: paragraph
-  text: Choice D is incorrect. The revised mount reduces tension and preserves a view, so the text does
-    not conclude that all methods fail.
+  text: Choice D is incorrect. The new arrangement is not reversed.
 distractors:
 - option: A
   error: changes-subject
-  note: Only one panel is discussed; the passage does not compare textiles or their importance.
+  note: Only one collection is discussed.
 - option: C
-  error: reverses-effect
-  note: Bright lamps caused fading, and the museum dimmed them; the passage does not say fading improved
-    visibility.
+  error: unsupported-topic
+  note: The text concerns access, not evolution.
 - option: D
-  error: overgeneralizes
-  note: The revised mount reduces tension and preserves a view, so the text does not conclude that all
-    methods fail.
+  error: reverses-outcome
+  note: The new arrangement is not reversed.

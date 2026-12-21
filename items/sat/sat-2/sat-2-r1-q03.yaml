@@ -24,51 +24,47 @@ provenance:
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: weaving-border-interpretation
+  concept: woven-border-evidence
   evidence_kind: material-evidence
-  direction: qualify-generalization
+  direction: limit-generalization
 passage:
   kind: text
   paragraphs:
   - 'Some textile historians once treated a woven border as a decorative flourish added after a garment’s
-    main panels were complete. Recent examination of surviving cloth has complicated that view: in several
-    pieces, the border’s threads turn into the panel’s structure, and the weave changes direction at the
-    edge. The evidence does not establish that every border was structural, but it suggests that at least
-    some weavers planned the edge as part of the fabric from the beginning.'
+    main panels were complete. Recent examination has complicated that view: in several pieces, the border’s
+    threads turn into the panel’s structure, and the weave changes direction at the edge. The evidence
+    does not establish that every border was structural, but suggests that some weavers planned the edge
+    as part of the fabric from the beginning. This evidence ______ the earlier account.'
 stem:
 - type: paragraph
-  text: The new examination most directly ______ the earlier account of woven borders.
+  text: Which choice best completes the text?
 options:
   A: confirms
-  B: qualifies
-  C: duplicates
+  B: duplicates
+  C: qualifies
   D: conceals
 key: C
 support:
   quotes:
-  - the border’s threads turn into the panel’s structure
+  - threads turn into the panel’s structure
   - does not establish that every border was structural
 rationale:
 - type: paragraph
-  text: Choice C is correct. The physical thread paths show that some borders connect with the panel’s
-    structure, so they were not necessarily added afterward as decoration. The evidence qualifies the
-    broad earlier account without establishing a rule for all borders.
+  text: Choice C is correct. Thread paths show some borders integrated into the fabric, narrowing the
+    earlier account.
 - type: paragraph
-  text: Choice A is incorrect. The passage says only that several pieces complicate the earlier view,
-    not that they confirm it.
+  text: Choice A is incorrect. The new evidence complicates the claim of purely decorative borders.
 - type: paragraph
-  text: Choice B is incorrect. The examination presents new evidence that limits the earlier account;
-    it does more than repeat it.
+  text: Choice B is incorrect. The examination adds physical evidence rather than repeating the view.
 - type: paragraph
-  text: Choice D is incorrect. The evidence is visible and directly discussed, rather than concealed.
+  text: Choice D is incorrect. The evidence is discussed openly, not hidden.
 distractors:
 - option: A
-  error: too-strong
-  note: The passage says only that several pieces complicate the earlier view, not that they confirm it.
+  error: contradicts-evidence
+  note: The new evidence complicates the claim of purely decorative borders.
 - option: B
-  error: too-weak
-  note: The examination presents new evidence that limits the earlier account; it does more than repeat
-    it.
+  error: misses-relationship
+  note: The examination adds physical evidence rather than repeating the view.
 - option: D
-  error: wrong-relation
-  note: The evidence is visible and directly discussed, rather than concealed.
+  error: wrong-action
+  note: The evidence is discussed openly, not hidden.

@@ -23,51 +23,48 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: purpose-of-record
-  concept: rehearsal-cue-review
-  evidence_kind: sequence-of-actions
-  direction: deferred-feedback
+  task_shape: contextual-word-choice
+  concept: greenhouse-light-adaptation
+  evidence_kind: purpose-specific-evidence
+  direction: separate-growth-from-tolerance
 passage:
   kind: text
   paragraphs:
-  - In a backstage rehearsal room, the stage manager kept a notebook of every cue that had failed during
-    the previous run. Rather than interrupting actors after each mistake, she marked the cue and let the
-    scene continue. At the end, she gathered the lighting and sound crews, reconstructed the timing around
-    each failure, and asked them to test revised signals. The actors then rehearsed the full scene again,
-    this time without stopping.
+  - 'In a greenhouse, botanists compared seedlings grown under a steady lamp with seedlings receiving
+    brief pulses of light. The pulsed group grew more slowly at first, but its leaves later developed
+    thicker surfaces that reduced water loss. Because the researchers tracked drought tolerance rather
+    than total growth, they described this adaptation as ______: it helped the seedlings conserve moisture,
+    even though it did not make them grow faster.'
 stem:
 - type: paragraph
-  text: The notebook primarily helped the stage manager ______.
+  text: Which choice best completes the text?
 options:
-  A: preserve a record of problems for a focused review
-  B: give actors immediate feedback after every missed cue
-  C: replace the lighting crew’s signals with her own
-  D: shorten the scene by removing difficult transitions
+  A: beneficial
+  B: irrelevant
+  C: temporary
+  D: harmful
 key: A
 support:
   quotes:
-  - marked the cue and let the scene continue
-  - gathered the lighting and sound crews
+  - reduced water loss
+  - tracked drought tolerance rather than total growth
 rationale:
 - type: paragraph
-  text: Choice A is correct. She records each failed cue without stopping the scene, then uses the notes
-    to review timing with the crews and test revised signals.
+  text: Choice A is correct. Thicker leaves reduce water loss, serving the study’s focus on drought tolerance
+    despite slower initial growth.
 - type: paragraph
-  text: Choice B is incorrect. The manager deliberately does not interrupt actors after each mistake;
-    review happens at the end.
+  text: Choice B is incorrect. The leaf change affects the drought-tolerance measure.
 - type: paragraph
-  text: Choice C is incorrect. She works with the lighting and sound crews to revise signals rather than
-    replacing their work herself.
+  text: Choice C is incorrect. No evidence says the thicker surfaces later disappeared.
 - type: paragraph
-  text: Choice D is incorrect. Nothing says that a transition or any part of the scene is removed.
+  text: Choice D is incorrect. The thicker surfaces reduce water loss, not increase it.
 distractors:
 - option: B
-  error: reverses-sequence
-  note: The manager deliberately does not interrupt actors after each mistake; review happens at the end.
+  error: wrong-scope
+  note: The leaf change affects the drought-tolerance measure.
 - option: C
-  error: invented-action
-  note: She works with the lighting and sound crews to revise signals rather than replacing their work
-    herself.
+  error: unsupported-duration
+  note: No evidence says the thicker surfaces later disappeared.
 - option: D
-  error: unsupported-change
-  note: Nothing says that a transition or any part of the scene is removed.
+  error: opposite-effect
+  note: The thicker surfaces reduce water loss, not increase it.

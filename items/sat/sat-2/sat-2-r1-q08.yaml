@@ -23,66 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: paired-claim-qualification
-  concept: dune-restoration-evidence
-  evidence_kind: cross-text-limitation
-  direction: accept-benefit-limit-scope
+  task_shape: paired-text-synthesis
+  concept: polar-snow-sensor
+  evidence_kind: cross-study-qualification
+  direction: shared-cause-with-method-difference
 passage:
   kind: paired-text
   texts:
   - label: Text 1
     paragraphs:
-    - Coastal planners often use planted dunes to reduce erosion, but the effect depends on where sand
-      moves during storms. In a pilot on a sheltered beach, researchers placed low brush fences across
-      two gaps in the dune ridge. The fences trapped windblown sand and helped the ridge rebuild between
-      storms. Because the beach had little wave exposure, the team cautioned that the result might not
-      apply to open coasts, where waves can cut through a dune’s seaward face.
+    - 'A research team monitoring a polar station found that its rooftop sensor recorded less snow than
+      a nearby ground gauge. Text 1 attributes the difference to wind: the roof sits above a drift-prone
+      ledge, and gusts may sweep snow away before measurement. The team recommends relocating the instrument
+      before using its readings to estimate snowfall.'
   - label: Text 2
     paragraphs:
-    - A second group studied an exposed shoreline after a sequence of storms. There, a broad dune with
-      dense grass lost less land than a nearby narrow dune, yet both suffered severe scarping where waves
-      struck directly. The researchers argued that dune width and vegetation can reduce ordinary retreat,
-      but neither guarantees protection under intense wave attack. They recommended measuring storm exposure
-      before choosing a restoration design.
+    - Text 2 reports that a similar rooftop sensor at an inland station closely matched ground measurements
+      during calm periods. Its authors note that the match weakened on exposed days, when gusts redirected
+      snow around the roof. They conclude rooftop sensors can be useful if local wind conditions are measured
+      alongside snowfall.
 stem:
 - type: paragraph
-  text: How would the researchers in Text 2 most likely qualify the conclusion suggested by Text 1 about
-    brush fences?
+  text: How would the researchers in Text 2 most likely respond to the recommendation in Text 1?
 options:
-  A: They would reject the idea that fences can trap sand, since wind cannot move material on a coast.
-  B: They would accept that fences may help rebuild a sheltered ridge but caution that this does not ensure
-    protection from strong waves.
-  C: They would argue that fences work only when planted dunes are already broad and densely grassed.
-  D: They would conclude that the sheltered-beach pilot proves brush fences prevent erosion on exposed
-    shores.
+  A: They would measure wind before deciding to move the sensor.
+  B: They would trust the sensor because it matched elsewhere.
+  C: They would rule out wind as a source of error.
+  D: They would use the sensor only during storms.
 key: A
 support:
   quotes:
-  - The fences trapped windblown sand and helped the ridge rebuild between storms
-  - neither guarantees protection under intense wave attack
+  - attributes the difference to wind
+  - match weakened on exposed days
+  - useful if local wind conditions are measured
 rationale:
 - type: paragraph
-  text: Choice A is correct. Text 1 reports that fences trapped windblown sand and helped a sheltered
-    ridge rebuild, while noting its limited wave exposure. Text 2 says width and grass reduce ordinary
-    retreat but cannot guarantee protection under intense wave attack. Its researchers would allow the
-    pilot’s limited benefit while qualifying it for exposed coasts.
+  text: Choice A is correct. They would measure local wind before deciding whether relocation is needed.
 - type: paragraph
-  text: Choice B is incorrect. Text 2 never disputes that wind can move sand, and Text 1 observed sand
-    trapped by the fences.
+  text: Choice B is incorrect. One calm-period match does not establish general accuracy.
 - type: paragraph
-  text: Choice C is incorrect. Text 2 discusses width and vegetation in its own study but never says fences
-    require them.
+  text: Choice C is incorrect. Text 2 links exposed-day wind with poorer agreement.
 - type: paragraph
-  text: Choice D is incorrect. Text 1 explicitly limits the pilot to a sheltered beach; Text 2 warns that
-    strong waves can still cause severe damage.
+  text: Choice D is incorrect. The text supports measuring wind, not storm-only use.
 distractors:
 - option: B
-  error: denies-supported-finding
-  note: Text 2 never disputes that wind can move sand, and Text 1 observed sand trapped by the fences.
+  error: overgeneralizes-comparison
+  note: One calm-period match does not establish general accuracy.
 - option: C
-  error: adds-condition
-  note: Text 2 discusses width and vegetation in its own study but never says fences require them.
+  error: denies-mechanism
+  note: Text 2 links exposed-day wind with poorer agreement.
 - option: D
-  error: overgeneralizes-pilot
-  note: Text 1 explicitly limits the pilot to a sheltered beach; Text 2 warns that strong waves can still
-    cause severe damage.
+  error: unsupported-condition
+  note: The text supports measuring wind, not storm-only use.

@@ -24,53 +24,46 @@ provenance:
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: market-stall-trial
-  evidence_kind: observations-and-limitations
-  direction: cautious-inference
+  concept: river-map-digitization
+  evidence_kind: archival-access
+  direction: searchability-with-caveat
 passage:
   kind: text
   paragraphs:
-  - At a public market, a vendor cooperative tested two ways to assign the covered stalls during a month
-    of construction. A simple rotation gave each vendor the same number of days beneath the roof, but
-    several sellers handling delicate produce reported losses on rainy days. A second plan reserved a
-    few sheltered days for goods most vulnerable to moisture and rotated the remaining days among everyone.
-    The cooperative kept daily sales records, yet those totals varied with weather and weekend foot traffic;
-    the trial was too short to show whether either plan raised overall income.
+  - A regional archive began digitizing hand-drawn river maps. The first scans preserved the lines clearly
+    but rendered pale annotations nearly invisible. Archivists adjusted contrast and added a note field
+    where staff could transcribe uncertain labels without altering the image. The revision made records
+    easier to search, although a transcription could not replace the original when a label’s exact shape
+    mattered. The note field made the records more ______.
 stem:
 - type: paragraph
-  text: Taken together, the records and trial limits ______.
+  text: Which choice best completes the text?
 options:
-  A: show that equal rotation raised vendor incomes
-  B: explain the revision without proving a sales benefit
-  C: establish delicate produce caused the largest losses
-  D: show weather did not affect market sales
+  A: conclusive
+  B: useful
+  C: decorative
+  D: permanent
 key: B
 support:
   quotes:
-  - reported losses on rainy days
-  - trial was too short to show whether either plan raised overall income
+  - easier to search
+  - transcribe uncertain labels without altering the image
 rationale:
 - type: paragraph
-  text: Choice B is correct. Reports of rain damage explain the move toward reserving some sheltered days
-    for vulnerable goods. But the short trial and fluctuating sales do not establish that either arrangement
-    raised income.
+  text: Choice B is correct. The field helps users search while preserving uncertainty about faint labels.
 - type: paragraph
-  text: Choice A is incorrect. Sales varied, and the passage explicitly says the trial cannot show that
-    either plan raised income.
+  text: Choice A is incorrect. Uncertain readings remain marked as such.
 - type: paragraph
-  text: Choice C is incorrect. The passage identifies losses for several sellers but gives no comparison
-    establishing which goods had the largest losses.
+  text: Choice C is incorrect. The field supports searching, not appearance.
 - type: paragraph
-  text: Choice D is incorrect. Sales totals varied with weather, so the passage does not show that weather
-    had no effect.
+  text: Choice D is incorrect. No claim is made about record longevity.
 distractors:
 - option: A
-  error: overclaims-outcome
-  note: Sales varied, and the passage explicitly says the trial cannot show that either plan raised income.
+  error: overstates-certainty
+  note: Uncertain readings remain marked as such.
 - option: C
-  error: unsupported-ranking
-  note: The passage identifies losses for several sellers but gives no comparison establishing which goods
-    had the largest losses.
+  error: wrong-purpose
+  note: The field supports searching, not appearance.
 - option: D
-  error: contradicts-evidence
-  note: Sales totals varied with weather, so the passage does not show that weather had no effect.
+  error: unsupported-duration
+  note: No claim is made about record longevity.

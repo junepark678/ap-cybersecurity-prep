@@ -24,53 +24,46 @@ provenance:
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-function
-  concept: rehearsal-order-of-work
-  evidence_kind: sequence-and-outcome
-  direction: state-lesson
+  concept: transit-boarding-layout
+  evidence_kind: problem-response
+  direction: adjust-and-evaluate
 passage:
   kind: text
   paragraphs:
-  - During the first week of a community theater’s rehearsal, the director asked the cast to read a new
-    scene without props or movement. The plain reading exposed several lines whose meaning was unclear
-    even when spoken slowly. In the next rehearsal, actors added gestures and furniture, and the scene
-    became livelier, but two confusing exchanges remained. The director therefore returned to the script,
-    revised those exchanges, and only then resumed staging. The sequence shows that performance choices
-    could not substitute for clear dialogue.
+  - A city transit agency piloted a boarding zone that let riders with mobility devices enter before other
+    passengers. At two busy stops, the marked space reduced crowding near bus doors, but some riders queued
+    outside the painted boundary and blocked the curb ramp. Staff moved the queue markers and added a
+    sign directing passengers to leave the ramp clear. The agency then compared boarding times and observed
+    whether the adjusted layout remained accessible.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the final sentence in the text as a whole?
+  text: Which choice best describes the function of the final two sentences?
 options:
-  A: It states a lesson supported by the sequence of rehearsal steps.
-  B: It introduces a new problem that the director has not yet addressed.
-  C: It explains why the cast preferred rehearsing without furniture.
-  D: It challenges the claim that the scene became livelier when staged.
+  A: They adjust the layout, then assess the change.
+  B: They claim the pilot ended delays at every stop.
+  C: They show the agency dropping priority boarding.
+  D: They propose rebuilding the bus doors.
 key: A
 support:
   quotes:
-  - two confusing exchanges remained
-  - performance choices could not substitute for clear dialogue
+  - moved the queue markers
+  - compared boarding times
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The cast first tested the words plainly, then staging improved liveliness
-    but did not fix confusing exchanges, which the director revised. The last sentence generalizes from
-    that sequence: clear dialogue remained necessary despite performance choices.'
+  text: Choice A is correct. The agency adjusts its layout, then assesses the change.
 - type: paragraph
-  text: Choice B is incorrect. The final sentence draws a lesson from steps already described; the director
-    has already revised the exchanges.
+  text: Choice B is incorrect. The pilot is not said to end delays at every stop.
 - type: paragraph
-  text: Choice C is incorrect. The passage gives no preference from the cast and says furniture was used
-    in the later rehearsal.
+  text: Choice C is incorrect. The agency adjusts the policy; it does not drop it.
 - type: paragraph
-  text: Choice D is incorrect. The text explicitly says the scene became livelier when actors added gestures
-    and furniture.
+  text: Choice D is incorrect. No door reconstruction is proposed.
 distractors:
 - option: B
-  error: misreads-resolution
-  note: The final sentence draws a lesson from steps already described; the director has already revised
-    the exchanges.
+  error: overstates-result
+  note: The pilot is not said to end delays at every stop.
 - option: C
-  error: invented-preference
-  note: The passage gives no preference from the cast and says furniture was used in the later rehearsal.
+  error: invented-decision
+  note: The agency adjusts the policy; it does not drop it.
 - option: D
-  error: contradicts-text
-  note: The text explicitly says the scene became livelier when actors added gestures and furniture.
+  error: unsupported-project
+  note: No door reconstruction is proposed.
