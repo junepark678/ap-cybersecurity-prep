@@ -24,36 +24,39 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: solve-linear-constraint-system
-  concept: substitution-and-isolation
-  evidence_kind: two-linear-relations
-  direction: find-coordinate-from-relation
+  task_shape: infer-linear-equation-coefficient-from-point
+  concept: linear-intercepts
+  evidence_kind: point-on-line
+  direction: compare-axis-intercepts
 stem:
 - type: paragraph
-  text: A pair of values \((x,y)\) satisfies \(5x+3y=39\) and \(y=x-3\). What is the value of \(y\)?
+  text: A line with equation \(3x+by=18\) passes through the point \((2,3)\). What is the x-intercept minus the y-intercept of the line?
 rationale:
 - type: paragraph
-  text: Substitute y=x−3 into 5x+3y=39 to get 5x+3(x−3)=39, so 8x=48 and x=6. Then y=6−3=3. Alternatively, substitute x=y+3 to get 5(y+3)+3y=39, so 8y=24 and y=3.
+  text: 'Substitute the given point into 3x+by=18: 3(2)+3b=18, so b=4. For the x-intercept set
+    y=0, giving 3x=18 and x=6. For the y-intercept set x=0, giving 4y=18 and y=9/2. Therefore
+    the x-intercept minus the y-intercept is 6−9/2=3/2. Equivalently, the intercepts are 18/3 and
+    18/4, whose difference is 3/2.'
 distractors:
-- value: '6'
-  error: reports-x-coordinate
-  note: Solves for x=6 correctly but reports that coordinate instead of y=x−3.
-- value: '39'
-  error: reports-right-side
-  note: Reports the right side of the first equation instead of solving the two constraints.
-- value: '4.875'
-  error: drops-relation-offset
-  note: Omits the −3 in y=x−3, gets 5x+3x=39, and reports x=39/8=4.875 as y.
-skeleton: Substitute a linear relation between two variables into another equation, then recover the requested coordinate.
+  - value: '6'
+    error: reports-x-intercept
+    note: Finds the x-intercept correctly but reports 6 instead of subtracting the y-intercept.
+  - value: '4.5'
+    error: reports-y-intercept
+    note: Finds the y-intercept 9/2 correctly but reports it without taking the requested difference.
+  - value: '10.5'
+    error: adds-intercepts
+    note: Adds the intercepts, 6+9/2=21/2, instead of subtracting the y-intercept from the x-intercept.
+skeleton: Infer a coefficient from a point on a line, then calculate and compare its intercepts.
 params:
-  a: 5
-  b: 3
-  c: 39
-  x: 3
-task: A pair of values
+  a: 3
+  c: 18
+  x0: 2
+  y0: 3
+task: What is the x-intercept minus the y-intercept of the line?
 bindings:
 - in: stem
-  text: A pair of values \((x,y)\) satisfies \(<<a>>x+<<b>>y=<<c>>\) and \(y=x-<<x>>\). What is the
-    value of \(y\)?
+  text: A line with equation \(<<a>>x+by=<<c>>\) passes through the point \((<<x0>>,<<y0>>)\). What is the
+    x-intercept minus the y-intercept of the line?
 key:
-- '3'
+- '1.5'
