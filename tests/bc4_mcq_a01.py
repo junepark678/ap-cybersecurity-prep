@@ -18,6 +18,12 @@ Q02_TASK = "What is the limit of the sequence of partial sums shown in the table
 Q01_BINDINGS = [
     bound(
         "stem",
+        r"The slope field for the differential equation "
+        r"\(\frac{dy}{dx}=<<equilibrium>>-y\) is shown.",
+        "0",
+    ),
+    bound(
+        "stem",
         "A solution has initial value y(<<initial_x>>)=<<initial>>. " + Q01_TASK,
         "2",
     ),
@@ -59,6 +65,10 @@ def check_q01() -> dict[str, Any]:
         expected = [float(equilibrium - y)] * (int(xs[1]) - int(xs[0]) + 1)
         need(observed == expected, f"all slopes in row y={y} must equal equilibrium-y")
     need(initial_x == 0 and initial < equilibrium, "the solution starts below the equilibrium")
+    need(
+        r"\(\frac{dy}{dx}=2-y\)" in item["stem"][0]["text"],
+        "the stem states the governing differential equation",
+    )
     answer = f"The solution increases and approaches {equilibrium}."
     expected = {
         "A": "The solution decreases and approaches 0.",

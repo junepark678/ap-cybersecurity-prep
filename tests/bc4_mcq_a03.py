@@ -5,7 +5,6 @@ from __future__ import annotations
 import math
 import re
 from copy import deepcopy
-from fractions import Fraction
 from typing import Any
 
 import yaml
@@ -20,14 +19,14 @@ Q03_BINDINGS = [
     bound("stem", r"If \(f(x)=\sin(<<coefficient>>x^<<exponent>>)\), what is \(f′(x)\)?", "0")
 ]
 Q04_TASK = (
-    r"Which limit expression is equal to \(\int_0^2 x^2\,dx\) when the interval is divided into "
+    r"Which limit expression is equal to \(\int_0^2 \sin x\,dx\) when the interval is divided into "
     r"\(n\) equal subintervals and right endpoints are used?"
 )
 Q04_BINDINGS = [
     bound(
         "stem",
         r"Which limit expression is equal to \(\int_<<lower>>^<<upper>> "
-        r"x^<<exponent>>\,dx\) when the interval is divided into \(n\) equal "
+        r"\sin x\,dx\) when the interval is divided into \(n\) equal "
         r"subintervals and right endpoints are used?",
         "0",
     )
@@ -97,39 +96,29 @@ def check_q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def check_q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = item or load(Q04)
-    lower, upper, exponent = inputs(
-        item, "lower", "upper", "exponent", task=Q04_TASK, bindings=Q04_BINDINGS
-    )
-    need(
-        lower == 0 and upper > lower and exponent.denominator == 1 and exponent >= 0,
-        "integral bounds and integer power",
-    )
-    b, p, step = (bc_items.number_text(v) for v in (upper, exponent, upper - lower))
-    sum_right = rf"\lim_{{n\to\infty}}\sum_{{i=1}}^{{n}}\left(\frac{{{b}i}}{{n}}\right)^{p}"
-    right = sum_right + rf"\frac{{{step}}}{{n}}"
+    lower, upper = inputs(item, "lower", "upper", task=Q04_TASK, bindings=Q04_BINDINGS)
+    need(lower == 0 and upper > lower, "integral bounds")
+    b, step = (bc_items.number_text(v) for v in (upper, upper - lower))
+    sum_right = rf"\lim_{{n\to\infty}}\sum_{{i=1}}^{{n}}\sin\left(\frac{{{b}i}}{{n}}\right)"
     candidates = {
         "A": sum_right,
         "B": sum_right + r"\frac{1}{n}",
         "C": sum_right + rf"\left(\frac{{{step}}}{{n}}\right)^2",
-        "D": right,
+        "D": sum_right + rf"\frac{{{step}}}{{n}}",
     }
     need(
         {k: norm(v) for k, v in item["options"].items()}
         == {k: norm(v) for k, v in candidates.items()},
-        "all q04 options match their bound-value constructions",
+        "all q04 options match right endpoint sine sum constructions",
     )
-    width = upper - lower
-    integral = width * upper ** int(exponent) / (exponent + 1)
-    # Power-sum scaling determines each limit: missing width diverges; wrong unit width halves;
-    # squared width vanishes; the correct width converges to the integral.
-    limit_behavior = {"A": "diverges", "B": "half", "C": "zero", "D": "integral"}
+    integral = 1 - math.cos(float(upper))
     need(
-        integral == Fraction(8, 3) and limit_behavior["D"] == "integral",
-        "right-endpoint sum has the integral limit",
+        upper - lower == 2 and math.isclose(integral, 1 - math.cos(2)),
+        "the sine integral and interval match the bound inputs",
     )
-    need(upper - lower == 2 and upper != 1, "the width is two, so 1/n is incorrect")
+    need(integral > 0, "the integral is positive")
     keyed(item, ["D"])
-    need(item["key"] == item["slot"]["planned_key"], "key must match planned slot")
+    need(item["key"] == item["slot"]["planned_key"] == "D", "key must match planned key")
     errors = {d["option"]: d["error"] for d in item["distractors"]}
     need(
         errors
@@ -143,7 +132,7 @@ def check_q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(item["slot"]["check"] == "structural", "q04 requires structural review")
     return record(
         "structural",
-        methods=["partition-construction", "power-sum-limit"],
+        methods=["partition-construction", "riemann-sum-limit"],
         reference="right-endpoint-riemann-sum",
     )
 

@@ -27,7 +27,7 @@ slot:
     concept: solution-behavior-from-slope-field
 stem:
 - type: paragraph
-  text: The slope field for the differential equation is shown.
+  text: The slope field for the differential equation \(\frac{dy}{dx}=2-y\) is shown.
 - type: figure
 - type: paragraph
   text: A solution has initial value y(0)=1. Which statement describes the solution for x>0?
@@ -66,6 +66,9 @@ params:
   initial: 1
   initial_x: 0
 bindings:
+- in: stem
+  at: '0'
+  text: 'The slope field for the differential equation \(\frac{dy}{dx}=<<equilibrium>>-y\) is shown.'
 - in: stem
   at: '2'
   text: A solution has initial value y(<<initial_x>>)=<<initial>>. Which statement describes the solution for x>0?

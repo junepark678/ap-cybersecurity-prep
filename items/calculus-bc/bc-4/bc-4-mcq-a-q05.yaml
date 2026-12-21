@@ -27,7 +27,7 @@ slot:
     concept: mvt-points-count-from-graph
 stem:
 - type: paragraph
-  text: The graph of the differentiable function \(f\) is shown on the interval \([-2,2]\). How many values of \(c\) in \((-2,2)\) satisfy the conclusion of the Mean Value Theorem on \([-2,2]\)?
+  text: The graph of \(f(x)=x^3-3x\) is shown on the interval \([-2,2]\). How many values of \(c\) in \((-2,2)\) satisfy the conclusion of the Mean Value Theorem on \([-2,2]\)?
 - type: figure
 figure:
   spec: figures/bc-4-mcq-a-q05.fig.yaml
@@ -36,9 +36,9 @@ figure:
   long_description: Reading from left to right, the curve y = f(x) starts at (−2, −2), rises to a high point at (−1, 2), falls to a low point at (1, −2) and rises to (2, 2). The curve y = f(x) crosses the x-axis from below to above at x = about −1.73, crosses the x-axis from above to below at x = 0 and crosses the x-axis from below to above at x = about 1.73.
 options:
   A: \(2\)
-  B: \(5\)
-  C: \(11\)
-  D: \(23\)
+  B: \(7\)
+  C: \(13\)
+  D: \(19\)
 key: A
 solution:
 - type: paragraph
@@ -50,14 +50,14 @@ methods:
   summary: Draw or imagine the secant through the endpoints and count interior tangents parallel to it.
 distractors:
 - option: B
-  error: count-endpoints-as-mvt-values
-  note: Adds two endpoint locations even though c must be strictly interior.
+  error: count-intercepts-critical-points-and-endpoints
+  note: Counts the three x-intercepts, two critical points, and two endpoints to get seven locations.
 - option: C
-  error: count-critical-points-instead
-  note: Counts the two horizontal tangents rather than tangents parallel to the secant.
+  error: add-unrelated-feature-counts
+  note: Adds seven graph locations to the six upward or downward row changes in the written graph description, obtaining thirteen.
 - option: D
-  error: count-all-curve-turning-behavior
-  note: Counts additional visual changes in direction as secant-parallel tangents.
+  error: multiply-feature-counts
+  note: Multiplies the seven distinct intercept, turning, and endpoint locations by the number of monotonic branches plus one, obtaining nineteen.
 skeleton: Find the endpoint secant slope of a smooth cubic graph and count interior points with matching tangent slope.
 params:
   left: -2
@@ -66,7 +66,7 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: The graph of the differentiable function \(f\) is shown on the interval \([<<left>>,<<right>>]\). How many values of \(c\) in \((<<left>>,<<right>>)\) satisfy the conclusion of the Mean Value Theorem on \([<<left>>,<<right>>]\)?
+  text: 'The graph of \(f(x)=x^3-<<coefficient>>x\) is shown on the interval \([<<left>>,<<right>>]\). How many values of \(c\) in \((<<left>>,<<right>>)\) satisfy the conclusion of the Mean Value Theorem on \([<<left>>,<<right>>]\)?'
 - in: figure
   at: curves.f.expr
   text: x^3-<<coefficient>>*x
