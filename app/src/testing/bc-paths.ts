@@ -2,12 +2,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
-type Scalar = { op: 'evaluate' | 'derivative' | 'integral' | 'table'; expr: string; at?: string; from?: string; to?: string };
+type Scalar = { op: 'evaluate' | 'derivative' | 'integral'; expr: string; at?: string; from?: string; to?: string };
 type Graph = { op: 'plot'; expr: string }
   | { op: 'root'; expr: string; interval: [string, string] }
   | { op: 'extremum'; expr: string; interval: [string, string] }
   | { op: 'intersect'; exprs: [string, string]; interval: [string, string] };
-type Step = Scalar | Graph;
+type Step = Scalar | Graph | { op: 'table'; expr: string; reads: string };
 type Task = { slot: { calculator?: { class: string } }; calculator_path?: Step[] };
 type Item = Task & { id: string; parts?: (Task & { part: string })[] };
 
@@ -27,9 +27,15 @@ export function activePaths(form: string) {
   return cases;
 }
 
+// BC-3 B01 specifies the table settings in its written calculator instructions.
+export function limitTable(reads: string) {
+  const settings = /Start x to (-?[0-9.]+) and Step to ([0-9.]+)\./.exec(reads);
+  if (!settings) throw new Error(`Missing table settings: ${reads}`);
+  return { start: Number(settings[1]), step: Number(settings[2]) };
+}
+
 export function scalarInput(step: Scalar) {
   switch (step.op) {
-    case 'table': return step.expr.replace(/\bx\b/g, '(0.001)');
     case 'integral': return `integral(${step.expr},${step.from},${step.to})`;
     case 'derivative': return `derivative(${step.expr},${step.at})`;
     case 'evaluate': return step.at ? step.expr.replace(/\bx\b/g, `(${step.at})`) : step.expr;
@@ -38,10 +44,11 @@ export function scalarInput(step: Scalar) {
 
 export function tolerance(op: Step['op'], target: number) {
   switch (op) {
+    case 'table':
     case 'evaluate': return Math.abs(target) * 1e-12;
     case 'integral': return 1e-9;
+    case 'extremum': return 1e-6;
     case 'derivative': return Math.abs(target) * 1e-8;
-    case 'table': return 1e-5;
     default: return 1e-8;
   }
 }
@@ -58,7 +65,7 @@ export const expected: Record<string, number> = {
   'bc-3-frq-a-q01.a.1': 1.1252, 'bc-3-frq-a-q01.b.1': 1.834133333333333,
   'bc-3-frq-a-q01.d.1': -0.1252, 'bc-3-frq-a-q02.a.1': Math.sqrt(5),
   'bc-3-frq-a-q02.b.1': Math.sqrt(17) + Math.asinh(4) / 4,
-  'bc-3-frq-a-q02.d.1': 4 / Math.sqrt(5), 'bc-3-mcq-b-q01.1': 5 / 7,
+  'bc-3-frq-a-q02.d.1': 4 / Math.sqrt(5), 'bc-3-mcq-b-q01.1': Math.sin(0.005) / 0.007,
   'bc-3-mcq-b-q02.1': 45 * (1 - Math.exp(-0.8)) - 10,
   'bc-3-mcq-b-q04.1': 0.576332574414833,
   'bc-3-mcq-b-q05.1': Math.E - 1, 'bc-3-mcq-b-q07.1': Math.PI / 4,

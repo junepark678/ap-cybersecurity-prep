@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { activePaths, expected, scalarInput, tolerance } from './bc-paths';
+import { activePaths, expected, limitTable, scalarInput, tolerance } from './bc-paths';
 import { evaluateExpression, isFailure, isValue } from '../calculator/index';
 import { compileAll, type PlottableFunction } from '../calculator/plot/compile';
-import { plotJob } from '../calculator/plot/jobs';
+import { plotJob, tableJob } from '../calculator/plot/jobs';
 import { pointsJob } from '../calculator/plot/points';
 import type { Viewport } from '../calculator/plot/viewport';
 
@@ -35,14 +35,22 @@ describe.each(['bc-2', 'bc-3'])('%s authored calculator steps', form => {
   it.each(paths)('$id reproduces the reference at calculator precision', ({ id, step }) => {
     const target = expected[id]!;
     const error = tolerance(step.op, target);
-    if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
+    if (step.op === 'table') {
+      const columns = compileAll([{ id: 'f1', text: step.expr }], 'radians');
+      const job = tableJob(columns, limitTable(step.reads));
+      let result = job.next();
+      while (!result.done) result = job.next();
+      const rows = result.value.slice(1, 3);
+      expect(rows.map(row => row.x)).toEqual([-0.001, 0.001]);
+      for (const row of rows) expect(Math.abs(Number(row.cells[0]) - target)).toBeLessThanOrEqual(error);
+    } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
       const exprs = step.op === 'intersect' ? step.exprs : [step.expr];
       const range = step.op === 'plot' ? ['-1', '2'] : step.interval;
       const kind = step.op === 'intersect' ? 'intersection' : step.op === 'extremum' ? 'maximum' : 'root';
       expect(target).toBeGreaterThanOrEqual(val(range[0]!));
       expect(target).toBeLessThanOrEqual(val(range[1]!));
       const points = graphPoints(exprs, range, step.op === 'extremum');
-      expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - target) <= error + p.xError), JSON.stringify(points)).toBe(true);
+      expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - target) <= error), JSON.stringify(points)).toBe(true);
       if (step.op === 'plot') {
         // The graph choices on B10 distinguish upward and downward crossings.
         const probe = (x: number) => val(step.expr.replace(/\bx\b/g, `(${x})`));
