@@ -37,22 +37,22 @@ rationale:
   text: 'Choice A is correct. For infinitely many solutions, the second equation must be half the first:
     \(k=3\) and \(c=5\). Their product is \(kc=3\cdot5=15\).'
 - type: paragraph
-  text: Choice B is incorrect. If the constant is mistakenly found as (10-4=6), the product is (3cdot6=18).
+  text: Choice B is incorrect. If the constant is mistakenly found by subtracting the y-coefficient from the right side, then \(c=10-4=6\), and the product is \(3\cdot6=18\).
 - type: paragraph
   text: Choice C is incorrect. Multiplies the first equation’s coefficients, (6cdot4=24), instead of finding
     k and c.
 - type: paragraph
-  text: 'Choice D is incorrect. Uses the unscaled first x-coefficient and right side, then adds 1: (6cdot6+5=41).'
+  text: 'Choice D is incorrect. Uses the unscaled x-coefficient, 6, and the correctly scaled constant, 5, so \(6\cdot5=30\).'
 distractors:
 - option: B
-  error: adds-constants
-  note: Uses (10-4=6) for c instead of scaling the right side, then computes (3cdot6=18).
+  error: subtracts-y-coefficient-from-constant
+  note: Incorrectly uses \(10-4=6\) for \(c\), then computes \(3\cdot6=18\).
 - option: C
-  error: reports-original-constant
-  note: Multiplies the first equation’s coefficients, (6cdot4=24), instead of finding k and c.
+  error: multiplies-original-coefficients
+  note: Multiplies the first equation’s coefficients, \(6\cdot4=24\), instead of finding \(k\) and \(c\).
 - option: D
-  error: does-not-scale-constant
-  note: 'Uses the unscaled x-coefficient and adds the scaled right side: (6\cdot6+5=41).'
+  error: uses-unscaled-x-coefficient
+  note: 'Uses the unscaled x-coefficient and the scaled constant: \(6\cdot5=30\).'
 skeleton: Match coefficients in dependent equations to find both constants, then apply the requested operation.
 params:
   a: 6
@@ -68,5 +68,5 @@ options:
   A: '15'
   B: '18'
   C: '24'
-  D: '41'
+  D: '30'
 key: A

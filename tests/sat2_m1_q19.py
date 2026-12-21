@@ -115,38 +115,40 @@ def q20(item=None):
 
 def q21():
     item = load("sat-2-m1-q21")
-    base, given, power, coefficient = inputs(
-        item,
-        "base",
-        "given",
-        "power",
-        "coefficient",
-        task="what is the value of",
-        bindings=[
-            bound(
-                "stem",
-                r"If \(<<base>>^x=<<given>>\), what is the value of "
-                r"\(\frac{<<base>>^{<<power>>x}+<<coefficient>>\cdot<<base>>^x}{<<base>>^x}\)?",
-            )
-        ],
+    input0, output0, input1, output1, target = inputs(
+        item, "input0", "output0", "input1", "output1", "target",
+        task="what is",
+        bindings=[bound(
+            "stem",
+            r"An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) "
+            r"are positive constants. If \(f(<<input0>>)=<<output0>>\) and "
+            r"\(f(<<input1>>)=<<output1>>\), what is \(f(<<target>>)\)?",
+        )],
     )
-    by_exponent_law = given ** (power - 1) + coefficient
-    by_termwise_cancellation = (given**power + coefficient * given) / given
-    need(by_exponent_law == by_termwise_cancellation, "q21 methods disagree")
-    value = by_exponent_law
-    need(base == 3 and power == 2, "q21 exponential parameters changed")
+    need(input0 == 0 and input1 == 2 and target == 4, "q21 input values changed")
+    scale = output0
+    squared_growth = output1 / output0
+    growth = squared_growth**0.5
+    value = scale * growth**target
+    by_interval_growth = output1 * squared_growth ** ((target - input1) / (input1 - input0))
+    need(
+        squared_growth == 9 and value == by_interval_growth == 405,
+        "q21 exponential methods disagree",
+    )
     options = numeric_options(item)
     keyed(item, [k for k, v in options.items() if v == value])
     need(
-        options["A"] == coefficient
-        and options["C"] == power * base + coefficient
-        and options["D"] == given**power + coefficient * given,
+        options["A"] == output1
+        and options["C"] == output1 * growth**3
+        and options["D"] == output1 * growth**4,
         "q21 distractors do not reproduce",
     )
     return record(
-        "exact",
-        f"{given}^{power - 1}+{coefficient} = {value}",
-        ["apply quotient exponent law then substitute", "substitute into both terms and divide"],
+        "exact", f"a={scale}; r^2={squared_growth}, r={growth}; f({target})={value}",
+        [
+            "derive a and r from the two outputs, then evaluate",
+            "extend the output multiplier over equal input intervals",
+        ],
         None,
     )
 
@@ -177,7 +179,7 @@ def q22(item=None):
     keyed(item, [k for k, v in options.items() if v == val])
     wrong_c = rhs - b
     need(
-        options["B"] == k * wrong_c and options["C"] == a * b and options["D"] == a * a + c,
+        options["B"] == k * wrong_c and options["C"] == a * b and options["D"] == a * c,
         "q22 distractors do not reproduce",
     )
     return record(
