@@ -1,0 +1,21 @@
+schema_version: 1
+id: sat-2-m1-q11
+kind: function-graph
+title: A line on the coordinate plane
+window:
+  x:
+  - -1
+  - 5
+  y:
+  - -1
+  - 11
+grid:
+  step: 1
+scale: 36
+curves:
+- id: line
+  expr: 2*x+1
+  domain:
+  - -1
+  - 5
+points: []

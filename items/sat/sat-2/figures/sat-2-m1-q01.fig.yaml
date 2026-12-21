@@ -1,0 +1,12 @@
+schema_version: 1
+id: sat-2-m1-q01
+kind: function-graph
+title: A linear function
+window: {x: [-2, 4], y: [-1, 11]}
+grid: {step: 1}
+scale: 34
+curves:
+  - id: line
+    expr: 2*x+3
+    domain: [-2, 4]
+    label: {text: y = 2x + 3, x: '0.2', y: '9.5'}

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-purpose
+  concept: library-layout-tradeoff
+  evidence_kind: design-details-and-effect
+  direction: joint-function
+passage:
+  kind: text
+  paragraphs:
+  - When architect Inez Vale redesigned the reading room, she kept the original oak shelves but moved
+    them away from the windows. The old arrangement looked orderly in the renovation drawings; in practice,
+    it blocked daylight and left the center tables dim. Vale placed low bookcases along the interior wall
+    and added narrow desks beside the windows. Visitors could still reach the full collection, while readers
+    gained brighter work surfaces. Her plan treated furniture placement as part of the room’s use, not
+    merely its appearance.
+stem:
+- type: paragraph
+  text: Which choice best describes the main purpose of the text?
+options:
+  A: To argue that historic shelves should be removed from renovated libraries
+  B: To compare the cost of two ways to renovate a reading room
+  C: To explain how Vale improved daylight while keeping books accessible
+  D: To show that visitors preferred the appearance of the original room
+key: C
+support:
+  quotes:
+  - Visitors could still reach the full collection
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. The passage traces specific layout choices and their joint effect: the Visitors
+    could still reach the full collection while reading areas received more daylight.'
+- type: paragraph
+  text: Choice A is incorrect. Vale keeps the oak shelves, and the passage offers no general argument
+    for removing historic furnishings.
+- type: paragraph
+  text: Choice B is incorrect. No costs are given; the comparison concerns how layouts affected light
+    and use.
+- type: paragraph
+  text: Choice D is incorrect. The drawings looked orderly, but no visitor preference is reported and
+    the old room was dim.
+distractors:
+- option: A
+  error: opposite-action
+  note: Vale keeps the oak shelves, and the passage offers no general argument for removing historic furnishings.
+- option: B
+  error: missing-cost-comparison
+  note: No costs are given; the comparison concerns how layouts affected light and use.
+- option: D
+  error: unsupported-preference
+  note: The drawings looked orderly, but no visitor preference is reported and the old room was dim.
