@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { full, harness } from '../testing/session-support';
 import { KEY_ACTIONS, type KeyActionId } from './hooks/keymap.generated';
 import type { Shortcut } from './keys';
-import { actsFromFields, sittingShortcuts, type SittingKeys } from './sitting-keys';
+import { actsFromFields, regionShortcuts, sittingShortcuts, type SittingKeys } from './sitting-keys';
 
 /**
  * The sitting's shortcuts against the real engine (#87): each shell action of the keymap changes what its control on
@@ -140,5 +140,34 @@ describe('the sitting shortcuts (#87)', () => {
     expect(list.filter(item => item.inEditable).map(item => item.id).sort())
       .toEqual(['back', 'next', 'questionMenu', 'regionNext', 'regionPrevious', 'timer']);
     expect(actsFromFields('timer')).toBe(true);
+  });
+
+  it('cycles regions with the one pair of region shortcuts a plan sitting binds too (#481)', () => {
+    let framed = true;
+    const pair = regionShortcuts(() => framed);
+    expect(pair.map(item => [item.id, item.inEditable])).toEqual([['regionNext', true], ['regionPrevious', true]]);
+    const { list } = sitting();
+    const fromSitting = list.filter(item => item.id === 'regionNext' || item.id === 'regionPrevious');
+    const chords = (items: Shortcut[]) => items.map(({ id, standard, mac, fallback, inEditable }) => ({ id, standard, mac, fallback, inEditable }));
+    expect(chords(fromSitting)).toEqual(chords(pair));
+    expect(pair.map(item => [item.requirement, item.fallback])).toEqual([['UI-KEY-02', 'BracketRight'], ['UI-KEY-02', 'BracketLeft']]);
+    // Nothing drawn: nowhere to go, so the key is left to the page.
+    expect(pair.map(item => item.available())).toEqual([false, false]);
+    const band = Object.assign(document.createElement('main'), { id: 'band', tabIndex: 0 });
+    const pill = Object.assign(document.createElement('button'), { id: 'pill' });
+    const foot = document.createElement('footer');
+    foot.append(pill);
+    band.dataset.region = 'content';
+    foot.dataset.region = 'footer';
+    document.body.replaceChildren(band, foot);
+    for (const element of [band, foot, pill]) element.getClientRects = () => [{ width: 10, height: 10 }] as unknown as DOMRectList;
+    expect(pair.map(item => item.available())).toEqual([true, true]);
+    pair[0]!.run();
+    expect(document.activeElement?.id).toBe('band');
+    pair[1]!.run();
+    expect(document.activeElement?.id).toBe('pill');
+    framed = false;
+    expect(pair.map(item => item.available())).toEqual([false, false]);
+    document.body.replaceChildren();
   });
 });

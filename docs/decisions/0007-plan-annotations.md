@@ -141,8 +141,10 @@ on it reopens the highlight.
 
 ## Consequences
 
-- A plan sitting has no keyboard shortcuts, since those belong to the legacy engine, so Annotate has none there
-  either. The control is in the frame's header and in the tab order.
+- A plan sitting has no command shortcuts, since those belong to the legacy engine, so Annotate has none there
+  either. The control is in the frame's header and in the tab order. The region keys are the one exception: F6 and
+  Shift+F6 (and their Control + comma fallbacks) cycle a running plan sitting's regions as they do a legacy one's
+  (#481).
 - The passage surface is read from the item's `passage` field when the session checks a command, and from the
   manifest's item record at restore and import. #373's manifest summary marks such an item `passage: true` (its blocks
   stay in the question asset), which is all `planSurfaces` reads, so `validSnapshotAnnotations` is unchanged.

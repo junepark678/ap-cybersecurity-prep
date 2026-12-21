@@ -1,0 +1,119 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it } from 'vitest';
+import { cycleRegion, hasRegions } from './regions';
+
+/** Left, top, width and height, in CSS px. */
+type Box = readonly [number, number, number, number];
+
+/**
+ * A frame laid out by hand: jsdom draws nothing, so every region and control is given the box a browser would draw it
+ * at (the 1280 × 800 frame of a Math prompt, its calculator panel over or beside the band), and anything without one
+ * is not drawn.
+ */
+function frame(build: () => Node[], boxes: Record<string, Box>) {
+  document.body.replaceChildren(...build());
+  for (const [id, [left, top, width, height]] of Object.entries(boxes)) {
+    const element = document.getElementById(id);
+    if (!element) continue;
+    const rect = { left, top, width, height, x: left, y: top, right: left + width, bottom: top + height, toJSON: () => ({}) } as DOMRect;
+    element.getBoundingClientRect = () => rect;
+    element.getClientRects = () => [rect] as unknown as DOMRectList;
+  }
+}
+
+/** An element with its attributes and children: the frames below are built node by node, never from markup. */
+function el(tag: string, attributes: Record<string, string>, ...children: (Node | string)[]): HTMLElement {
+  const element = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  element.append(...children);
+  return element;
+}
+
+const BANDS: Record<string, Box> = {
+  header: [0, 0, 1280, 84], directions: [26, 48, 92, 24],
+  band: [0, 86, 1280, 639], answer: [500, 300, 200, 40],
+  layer: [0, 86, 1280, 639], move: [505, 95, 32, 32], expression: [510, 150, 300, 30],
+  footer: [0, 725, 1280, 75], pill: [563, 745, 154, 37],
+};
+
+/** The single-column frame: the band takes focus itself (DEC-10), and the calculator's layer lies over it. */
+const header = () => el('header', { 'data-region': 'header', id: 'header' }, el('button', { id: 'directions' }, 'Directions'));
+const footer = () => el('footer', { 'data-region': 'footer', id: 'footer' }, el('button', { id: 'pill' }, 'Question 1 of 22'));
+const SINGLE = () => [
+  header(),
+  el('main', { 'data-region': 'content', tabindex: '0', id: 'band' }, el('input', { id: 'answer' })),
+  el('div', { 'data-region': 'calculator', id: 'layer' }, el('div', { id: 'panel' }, el('button', { id: 'move' }, 'Move'), el('input', { id: 'expression' }))),
+  footer(),
+];
+
+const focused = () => document.activeElement?.id;
+/** Where each press lands, from `start`. */
+function presses(start: string, directions: readonly (1 | -1)[]) {
+  document.getElementById(start)!.focus();
+  return directions.map(direction => { cycleRegion(direction); return focused(); });
+}
+
+afterEach(() => { document.body.replaceChildren(); });
+
+describe('region cycling under a floating calculator (#481)', () => {
+  it('lands on the band a panel lies partly over: the rest of the band and its ring show', () => {
+    frame(SINGLE, { ...BANDS, panel: [496, 86, 400, 639] });
+    expect(presses('directions', [1, 1, 1, 1])).toEqual(['band', 'move', 'pill', 'directions']);
+    expect(presses('directions', [-1, -1, -1, -1])).toEqual(['pill', 'move', 'band', 'directions']);
+  });
+
+  it('passes over a band a panel lies over whole, both ways, as over a covered region', () => {
+    frame(SINGLE, { ...BANDS, panel: [0, 86, 1280, 639] });
+    expect(presses('directions', [1, 1, 1])).toEqual(['move', 'pill', 'directions']);
+    expect(presses('directions', [-1, -1, -1])).toEqual(['pill', 'move', 'directions']);
+    expect(hasRegions()).toBe(true);
+  });
+
+  it('goes on from a buried band to the regions either side of it, for focus a click or Tab put there', () => {
+    frame(SINGLE, { ...BANDS, panel: [0, 86, 1280, 639] });
+    expect(presses('answer', [1])).toEqual(['move']);
+    expect(presses('answer', [-1])).toEqual(['directions']);
+  });
+
+  it('never counts the panel as burying its own controls, and a panel beside the band covers nothing', () => {
+    frame(SINGLE, { ...BANDS, band: [0, 86, 880, 639], panel: [880, 86, 400, 639] });
+    expect(presses('expression', [1, 1, 1, 1])).toEqual(['pill', 'directions', 'band', 'move']);
+  });
+
+  it('enters a split prompt at its first control left uncovered, skipping what lies in a buried pane', () => {
+    const split = () => [
+      header(),
+      el('main', { 'data-region': 'content', id: 'band' },
+        el('div', { tabindex: '0', id: 'passage' }, el('button', { id: 'stop' }, 'Highlight')),
+        el('div', { tabindex: '0', role: 'separator', id: 'divider' }),
+        el('div', { tabindex: '0', id: 'question' }, el('input', { id: 'answer' }))),
+      el('div', { 'data-region': 'calculator', id: 'layer' }, el('div', { id: 'panel' }, el('button', { id: 'move' }, 'Move'))),
+      footer(),
+    ];
+    // A highlight stop scrolled out of the passage pane, below it, lies in the pane all the same.
+    const panes: Record<string, Box> = { ...BANDS, passage: [0, 86, 380, 639], divider: [380, 86, 8, 639], question: [388, 86, 892, 639], stop: [40, 900, 120, 24] };
+    frame(split, { ...panes, panel: [0, 86, 400, 639] });
+    expect(presses('directions', [1, 1])).toEqual(['question', 'move']);
+    frame(split, { ...panes, panel: [600, 86, 400, 639] });
+    expect(presses('directions', [1])).toEqual(['passage']);
+  });
+
+  it('still passes over an inert region, and starts at the first or the last region from outside them all', () => {
+    frame(SINGLE, { ...BANDS, panel: [496, 86, 400, 639] });
+    document.getElementById('footer')!.setAttribute('inert', '');
+    expect(presses('directions', [1, 1, 1])).toEqual(['band', 'move', 'directions']);
+    document.getElementById('footer')!.removeAttribute('inert');
+    (document.activeElement as HTMLElement).blur();
+    cycleRegion(1);
+    expect(focused()).toBe('directions');
+    (document.activeElement as HTMLElement).blur();
+    cycleRegion(-1);
+    expect(focused()).toBe('pill');
+  });
+
+  it('has nowhere to go with no region drawn', () => {
+    document.body.replaceChildren(...SINGLE());
+    expect(hasRegions()).toBe(false);
+    expect(cycleRegion(1)).toBeNull();
+  });
+});
