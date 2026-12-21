@@ -38,10 +38,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "Even so, the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made, weakening the speech's credited role in the law's adoption."
-  B: "Similarly, the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made, weakening the speech's credited role in the law's adoption."
-  C: "Even so, the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made, strengthening the speech's credited role in the law's adoption."
-  D: "Similarly, the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made, strengthening the speech's credited role in the law's adoption."
+  A: "Even so, the council's minutes show that a committee had approved a draft in 1889, with no substantive changes recorded after the mayor's 1891 speech."
+  B: "Similarly, the council's minutes show that a committee had approved a draft in 1889, with no substantive changes recorded after the mayor's 1891 speech."
+  C: "Even so, the council's minutes show that a committee had approved a draft in 1892, with no substantive changes recorded after the mayor's 1891 speech."
+  D: "Similarly, the council's minutes show that a committee had approved a draft in 1892, with no substantive changes recorded after the mayor's 1891 speech."
 key: A
 support:
   quotes:
@@ -49,17 +49,17 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The admired speech and the law's passage three months later may seem to support the mayor's credited role. The minutes then establish that drafting and the decision preceded the speech, so the evidence weakens that credit. Even so marks the turn from the persuasive chronology to its counterevidence. Choice B gives the right inference but frames the minutes as parallel support; C uses the right turn but reverses the inference; D makes both errors.
+    Choice A is correct. The law's passage three months after an admired speech may suggest a connection. But a draft approved two years before the speech, with no substantive changes recorded afterward, makes that chronology poor evidence that the speech produced the law. Even so marks the turn to evidence that complicates the apparent connection. Choice B gives the same evidence but treats it as parallel support. Choices C and D place the draft after the speech, which would not undermine the apparent connection; D also signals parallel support.
 - type: paragraph
   text: >-
-    Choice B's inference matches the minutes, but Similarly signals parallel information rather than counterevidence. Choice C uses a suitable countering transition but wrongly says the minutes strengthen the speech's role. Choice D uses the parallel transition and makes the same wrong inference.
+    Choice B's dates and record match the passage, but Similarly signals parallel information rather than evidence that complicates the apparent connection. Choice C uses a suitable countering transition but puts committee approval after the speech, so the dates do not challenge the apparent connection. Choice D makes that same timing error and also signals parallel information.
 distractors:
 - option: B
   error: parallel-for-counter
-  note: The inference is sound, but the parallel-support relation misses the turn from chronology to counterevidence.
+  note: The dates support the intended inference, but the parallel-support relation misses the turn from chronology to counterevidence.
 - option: C
   error: reverses-counterevidence
-  note: Even so signals a counterturn, but the minutes weaken rather than strengthen the speech's credited role.
+  note: Even so signals a counterturn, but approval after the speech does not undermine the apparent connection.
 - option: D
   error: addition-for-counter
-  note: Similarly misses the counterturn, and the minutes weaken rather than strengthen the speech's credited role.
+  note: Similarly misses the counterturn, and approval after the speech does not undermine the apparent connection.
