@@ -27,7 +27,7 @@ options:
   A: \(1.5\)
   B: \(2\)
   C: \(2.5\)
-  D: \(4.5\)
+  D: \(3.7\)
 key: C
 solution:
 - type: paragraph
@@ -54,3 +54,4 @@ task: 'Evaluate the integral: \\(\\int_{-1}^{2} |x-1|\\,dx\\).'
 params: {lower: -1, breakpoint: 1, upper: 2}
 bindings:
 - {in: stem, at: '0', text: 'Evaluate the integral: \\(\\int_{<<lower>>}^{<<upper>>} |x-<<breakpoint>>|\\,dx\\).'}
+- {in: stem, at: '0', text: 'Evaluate the integral: \\(\\int_{-1}^{2} |x-1|\\,dx\\).'}
