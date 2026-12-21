@@ -24,49 +24,49 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: interpolate-linear-function
+  task_shape: infer-linear-function-from-output-difference
   concept: linear-functions
   evidence_kind: symbolic
   direction: evaluate-function
 stem:
 - type: paragraph
-  text: A linear function \(f\) has the values \(f(-2)=-11\) and \(f(4)=1\). What is the value of \(f(1)\)?
+  text: A linear function \(f\) has the values \(f(-3)=-8\) and \(f(2)=17\). What is the value of \(f(5)\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The slope is \((1-(-11))/(4-(-2))=12/6=2\). Using \(f(x)=2x+b\) and \(f(4)=1\)
-    gives \(b=-7\), so \(f(1)=2-7=-5\). Checking with the other pair, \(2(-2)-7=-11\).
+  text: Choice A is correct. The slope is \((1-(-11))/(4-(-2))=12/6=2\). Using \(f(x)=2x+b\) and \(f(2)=17\)
+    gives \(b=-7\), so \(f(5)=2-7=-5\). Checking with the other pair, \(2(-2)-7=-11\).
 - type: paragraph
-  text: Choice B is incorrect. Uses a run of 4 instead of the actual run of 3 from the first point to the requested input, calculating −11+2(4)=−3.
+  text: Choice B is incorrect. Uses input 2 as the run from the first known point, calculating \(-8+5(2)=2\).
 - type: paragraph
-  text: Choice C is incorrect. Copies the given output value at input 4 instead of evaluating at input 1.
+  text: Choice C is incorrect. Copies the given output at input 2 instead of evaluating at input 5.
 - type: paragraph
-  text: Choice D is incorrect. Multiplies the correct slope by the second input, 2(4)=8, but omits the intercept.
+  text: Choice D is incorrect. Multiplies the slope by the target input, \(5(5)=25\), without adjusting from the known point.
 distractors:
 - option: B
   error: uses-input-difference
-  note: Uses a run of 4 instead of the actual run of 3 from the first point to the requested input, calculating −11+2(4)=−3.
+  note: Uses input 2 as the run from the first known point, calculating \(-8+5(2)=2\).
 - option: C
   error: uses-one-pair-as-slope
-  note: Copies the given output value at input 4 instead of evaluating at input 1.
+  note: Copies the given output at input 2 instead of evaluating at input 5.
 - option: D
   error: slope-intercept-confusion
-  note: Multiplies the correct slope by the second input, 2(4)=8, but omits the intercept.
-skeleton: Determine the slope and intercept of a linear function from two input-output pairs, then evaluate
-  it at a third input.
+  note: Multiplies the slope by the target input, \(5(5)=25\), without adjusting from the known point.
+skeleton: Infer the constant rate of change from two input-output pairs, then extend the linear function to a
+  separate input.
 params:
-  xone: -2
-  yone: -11
-  xtwo: 4
-  ytwo: 1
-  xquery: 1
-task: What is the value of \(f(1)\)?
+  xone: -3
+  yone: -8
+  xtwo: 2
+  ytwo: 17
+  xquery: 5
+task: What is the value of \(f(5)\)?
 bindings:
 - in: stem
   text: A linear function \(f\) has the values \(f(<<xone>>)=<<yone>>\) and \(f(<<xtwo>>)=<<ytwo>>\).
     What is the value of \(f(<<xquery>>)\)?
 options:
-  A: −5
-  B: −3
-  C: '1'
-  D: '8'
-key: A
+  A: '2'
+  B: '17'
+  C: '25'
+  D: '32'
+key: D
