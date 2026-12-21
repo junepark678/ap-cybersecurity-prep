@@ -24,50 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: modifier
-  concept: participial-agent-and-sequence
+  concept: modifier-subject-and-event-sequence
   evidence_kind: research-sequence
   direction: agent-match
 passage:
   kind: text
   paragraphs:
-  - At a mountain observatory, researchers placed light sensors along a pass used by migrating moths.
-    ______ they compared the hourly sensor logs with counts recorded by observers at nearby stations.
-    The combined records showed that peak movement shifted with temperature.
+  - At an estuary lab, technicians sealed water samples before placing them in a temperature-controlled
+    cabinet. ______, the team compared dissolved-oxygen readings from each sample with measurements
+    taken at the collection site.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Having been recorded at hourly intervals,
-  B: After logging each sensor’s hourly readings,
-  C: The hourly sensor logs collected along the pass,
-  D: Having checked the observers’ counts,
+  A: Having equilibrated overnight
+  B: After the samples had equilibrated overnight
+  C: The samples, having equilibrated overnight
+  D: After comparing the dissolved-oxygen readings
 key: B
 support:
   quotes:
-  - ______ they compared the hourly sensor logs with counts recorded by observers at nearby stations.
+  - At an estuary lab, technicians sealed water samples before placing them in a temperature-controlled
+    cabinet.
+  - the team compared dissolved-oxygen readings from each sample with measurements taken at the
+    collection site.
   convention: introductory-modifier
 rationale:
 - type: paragraph
-  text: Choice B is correct. The introductory participial phrase identifies the researchers as the
-    agents who logged the readings before comparing them with observers’ counts.
+  text: Choice B is correct. This introductory time clause has the samples as its subject, so the
+    later comparison follows the stated overnight equilibration.
 - type: paragraph
-  text: Choice A is incorrect. This passive participial phrase would describe the researchers as
-    having been recorded, rather than describe their logging of the data.
+  text: Choice A is incorrect. This modifier attaches to the team, incorrectly making the researchers
+    the things that equilibrated overnight.
 - type: paragraph
-  text: Choice C is incorrect. This noun phrase leaves the sentence without a main verb before the
-    next clause.
+  text: Choice C is incorrect. This noun phrase is left without a main clause predicate before the
+    comma; the following clause begins with the team as its subject.
 - type: paragraph
-  text: Choice D is incorrect. This says the researchers checked the counts before the sentence
-    introduces their comparison of the logs with those counts.
+  text: Choice D is incorrect. This places the comparison before the sentence’s later statement
+    that the readings were compared.
 distractors:
 - option: A
-  error: misattached-passive-modifier
-  note: This passive participial phrase would describe the researchers as having been recorded,
-    rather than describe their logging of the data.
+  error: misattached-participial-agent
+  note: This modifier attaches to the team, incorrectly making the researchers the things that equilibrated
+    overnight.
 - option: C
-  error: fragment-subject
-  note: This noun phrase leaves the sentence without a main verb before the next clause.
+  error: dangling-noun-phrase
+  note: This noun phrase is left without a main clause predicate before the comma; the following
+    clause begins with the team as its subject.
 - option: D
-  error: misordered-participial-action
-  note: This says the researchers checked the counts before the sentence introduces their comparison
-    of the logs with those counts.
+  error: sequence-reversal
+  note: This places the comparison before the sentence’s later statement that the readings were
+    compared.

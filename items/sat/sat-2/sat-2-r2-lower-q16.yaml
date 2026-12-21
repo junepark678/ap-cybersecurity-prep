@@ -24,49 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: independent-ledger-clause-boundary
+  concept: independent-clauses-and-unsupported-causal-link
   evidence_kind: archival-records
   direction: clause-joining
 passage:
   kind: text
   paragraphs:
-  - A town clerk compared two nineteenth-century council ledgers. One recorded each speaker’s name
-    ______ the other preserved only the motion and its final vote. Historians use both volumes to
-    reconstruct how meetings were conducted.
+  - The conservator’s report separates observations from interpretations ______ its pages are numbered
+    in blue ink.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', and'
-  B: ','
-  C: '; '
+  A: ','
+  B: ':'
+  C: ;
   D: ', because'
 key: C
 support:
   quotes:
-  - One recorded each speaker’s name ______ the other preserved only the motion and its final vote.
+  - The conservator’s report separates observations from interpretations ______ its pages are numbered
+    in blue ink.
   convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice C is correct. Each side is an independent clause, and a semicolon joins them directly
-    to present the records’ contrasting contents.
+  text: Choice C is correct. Both sides are independent clauses, and the semicolon joins the report’s
+    two related statements without adding a conjunction.
 - type: paragraph
-  text: Choice A is incorrect. The choice lacks the comma required before a coordinating conjunction
-    joining these independent clauses.
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice B is incorrect. The second clause does not explain or enumerate the first; it adds
+    a separate statement, so the colon misstates the relationship.
 - type: paragraph
-  text: Choice D is incorrect. Because asserts that one ledger’s format caused the other format,
-    a relationship the passage does not establish.
+  text: Choice D is incorrect. Because makes the blue-ink page numbering a cause of the report’s
+    separation of observations from interpretations, a relationship the sentence does not establish.
 distractors:
 - option: A
-  error: comma-before-coordinator
-  note: The choice lacks the comma required before a coordinating conjunction joining these independent
-    clauses.
-- option: B
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: A comma alone cannot join these two independent clauses.
+- option: B
+  error: unsupported-explanation-colon
+  note: The second clause does not explain or enumerate the first; it adds a separate statement,
+    so the colon misstates the relationship.
 - option: D
-  error: unsupported-cause
-  note: Because asserts that one ledger’s format caused the other format, a relationship the passage
-    does not establish.
+  error: causal-subordinator
+  note: Because makes the blue-ink page numbering a cause of the report’s separation of observations
+    from interpretations, a relationship the sentence does not establish.
