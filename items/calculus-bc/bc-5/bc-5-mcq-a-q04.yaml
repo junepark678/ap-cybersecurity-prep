@@ -1,0 +1,56 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q04
+slot:
+  number: 4
+  module: mcq-a
+  unit: 5
+  strand: u5-graph-connections
+  skill_group: 2.C-2.E
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: analyze, given: graph-f, concept: sign-ordering-of-derivatives-from-graph}
+stem:
+- {type: paragraph, text: 'The graph of the smooth function \(f\) is shown.'}
+- {type: figure}
+- {type: paragraph, text: 'What are the signs of the tangent slopes on the left side, at the center, and on the right side, in that order?'}
+figure:
+  spec: figures/bc-5-mcq-a-q04.fig.yaml
+  svg: figures/bc-5-mcq-a-q04.svg
+  alt: 'Graph of the curve y = f(x) on the interval from x = −3 to 3, with no marked points.'
+  long_description: 'Reading from left to right, the curve y = f(x) starts at (−3, about −0.14), falls to a low point at (about −1.57, −1), rises to a high point at (about 1.57, 1) and falls to (3, about 0.14). The curve y = f(x) crosses the x-axis from below to above at x = 0.'
+options:
+  A: 'positive, positive, negative'
+  B: 'negative, negative, positive'
+  C: 'negative, positive, negative'
+  D: 'positive, negative, positive'
+key: C
+solution:
+- {type: paragraph, text: 'On the left and right sides the curve is decreasing, so the tangent slopes are negative. At the center the curve is increasing, so the tangent slope is positive.'}
+methods:
+- {name: read-local-direction, summary: 'Read whether the graph rises or falls as x increases at each requested input.'}
+- {name: compare-nearby-heights, summary: 'Compare the curve heights immediately to the left and right of each input to determine the derivative sign.'}
+distractors:
+- {option: A, error: reverse-directions-at-negative-and-zero, note: 'Reads the left side as increasing and the center as decreasing, while correctly reading the right side as decreasing.'}
+- {option: B, error: reverse-directions-at-zero-and-positive, note: 'Reads the left side and center as decreasing, and the right side as increasing.'}
+- {option: D, error: reverse-all-local-directions, note: 'Reverses each local rise/fall direction, reporting the opposite sign at all three inputs.'}
+skeleton: Read local increasing and decreasing behavior from a smooth function graph to order derivative signs.
+params: {coefficient: 1}
+bindings:
+- {in: stem, at: '0', text: 'The graph of the smooth function \(f\) is shown.'}
+- {in: stem, at: '2', text: 'What are the signs of the tangent slopes on the left side, at the center, and on the right side, in that order?'}
+- {in: figure, at: curves.f.expr, text: sin(<<coefficient>>*x)}
+- {in: figure, at: curves.f.label, text: y = f(x)}
+- {in: figure, at: curves.f.expr, text: sin(<<coefficient>>*x)}
+- {in: figure, at: curves.f.label, text: y = f(x)}
+task: 'What are the signs of the tangent slopes on the left side, at the center, and on the right side, in that order?'
