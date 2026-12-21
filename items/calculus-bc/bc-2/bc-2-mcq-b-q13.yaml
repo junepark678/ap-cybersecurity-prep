@@ -94,6 +94,7 @@ params:
 bindings:
   - {in: stem, at: '0', text: 'On a test bench, a taut cord runs from a fixed guide at \(A\), through a sliding eye at \(P\), to a fixed guide at \(B\).'}
   - {in: stem, at: '0', text: 'The eye moves along a straight horizontal slot from \(L\) toward \(R\) at <<speed>> centimeters per minute.'}
+  - {in: stem, at: '0', text: 'Guide \(A\) is directly above \(L\), and guide \(B\) is directly above \(R\), so \(AL\) and \(BR\) are perpendicular to the horizontal slot.'}
   - {in: figure, at: segments.cord-left.from, text: A}
   - {in: figure, at: segments.cord-left.to, text: P}
   - {in: figure, at: segments.cord-right.from, text: P}
