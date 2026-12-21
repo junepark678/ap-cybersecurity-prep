@@ -20,54 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: nonrestrictive-relative-clause
+  concept: transition-consequence
   evidence_kind: punctuation
   direction: set-off
 passage:
   kind: text
   paragraphs:
-  - A municipal archive keeps plans from a 1912 granite bridge beside later repair records. The original
-    drawings show blocks fitted in alternating courses, but they do not specify the lifting equipment
-    used during construction. A maintenance report from 1968 describes replacing several stones after
-    water entered open joints. The archive labels the plans as evidence of the bridge's design, while
-    the report documents one stage in its subsequent upkeep. ______
+  - A municipal archive preserves plans for a 1912 granite bridge and a maintenance report from
+    1968. The plans show blocks fitted in alternating courses; the report describes replacing stones
+    after water entered open joints. The two records document different stages in the bridge's history.
+    ______ the archive files them together as complementary evidence.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The plans, which show alternating courses of granite blocks do not identify the equipment used to
-    lift them.
-  B: The plans which show alternating courses of granite blocks, do not identify the equipment used to
-    lift them.
-  C: The plans, which show alternating courses of granite blocks; do not identify the equipment used to
-    lift them.
-  D: The plans, which show alternating courses of granite blocks, do not identify the equipment used to
-    lift them.
+  A: For example,
+  B: Nevertheless,
+  C: Meanwhile,
+  D: Accordingly,
 key: D
 support:
   convention: relative-clause-punctuation
+  quotes:
+  - The two records document different stages in the bridge's history.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sentence is complete and its punctuation follows standard written English.
+  text: Choice D is correct. This suggests simultaneous events, while the sentence explains the
+    archive’s filing choice.
 - type: paragraph
-  text: Choice A is incorrect. The comma after the introductory relative clause's subject is required
-    to set off the nonrestrictive clause.
+  text: Choice A is incorrect. The sentence gives a general filing decision; it does not introduce
+    an example.
 - type: paragraph
-  text: Choice B is incorrect. A comma cannot separate a subject from its verb.
+  text: Choice B is incorrect. This signals an unexpected contrast that the preceding distinction
+    does not establish.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot divide a subject from its predicate.
+  text: Choice C is incorrect. The archive files related records together as a consequence of their
+    complementary value.
 distractors:
 - option: A
-  error: punctuation
-  note: The comma after the introductory relative clause's subject is required to set off the nonrestrictive
-    clause.
+  error: contrast-mismatch
+  note: The sentence gives a general filing decision; it does not introduce an example.
 - option: B
-  error: grammar
-  note: A comma cannot separate a subject from its verb.
+  error: unsupported-consequence
+  note: This signals an unexpected contrast that the preceding distinction does not establish.
 - option: C
   error: meaning
-  note: A semicolon cannot divide a subject from its predicate.
+  note: The archive files related records together as a consequence of their complementary value.

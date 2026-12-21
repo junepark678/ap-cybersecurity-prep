@@ -20,25 +20,27 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: evidence-based-decision
+  concept: evidence-based-decision-despite-flat-total
   evidence_kind: library-hours
   direction: response
 passage:
   kind: text
   paragraphs:
-  - A town's library began opening one hour earlier on weekdays. During the first month, morning visits
-    increased, but afternoon visits fell slightly; the total number of daily visits changed little. Staff
-    members also observed that many early visitors used the reading room before going to nearby jobs.
-    ______ the library kept the earlier opening time and moved one afternoon program to the morning.
+  - A town library piloted an earlier weekday opening for a month. Morning visits rose, but afternoon
+    visits declined by nearly the same amount, leaving daily totals almost unchanged. Staff also
+    observed that many early visitors used the reading room before nearby work shifts. The library
+    then kept the earlier opening and moved one afternoon program to the morning. ______ the decision
+    reflected the value of serving those visitors at a time they could use the library, despite
+    little change in total visits.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Given that pattern,
+  A: For that reason,
   B: Even so,
   C: By comparison,
   D: For example,
@@ -46,27 +48,30 @@ key: A
 support:
   convention: transition-logic
   quotes:
-  - During the first month, morning visits increased, but afternoon visits fell slightly; the total number
-    of daily visits changed little.
+  - many early visitors used the reading room before nearby work shifts
+  - moved one afternoon program to the morning
 rationale:
 - type: paragraph
-  text: Choice A is correct. The transition identifies the relationship between the preceding evidence
-    and the next sentence.
+  text: Choice A is correct. This states that the decision followed from early visitors’ use of
+    the reading room before work.
 - type: paragraph
-  text: Choice B is incorrect. This signals a concession, while the decision follows from the observed
-    morning use.
+  text: Choice B is incorrect. This signals a concession to a contrary fact, but the following clause
+    explains the rationale behind the decision.
 - type: paragraph
-  text: Choice C is incorrect. No comparison is introduced; the library's decision responds to the visitation
-    pattern.
+  text: Choice C is incorrect. This introduces a comparison, while the sentence interprets the reason
+    for the schedule change.
 - type: paragraph
-  text: Choice D is incorrect. The action is a response to the evidence, not an example of it.
+  text: Choice D is incorrect. This introduces an example, but the sentence gives an interpretation
+    of the decision.
 distractors:
 - option: B
-  error: punctuation
-  note: This signals a concession, while the decision follows from the observed morning use.
+  error: concession-mismatch
+  note: This signals a concession to a contrary fact, but the following clause explains the rationale
+    behind the decision.
 - option: C
-  error: grammar
-  note: No comparison is introduced; the library's decision responds to the visitation pattern.
+  error: comparison-mismatch
+  note: This introduces a comparison, while the sentence interprets the reason for the schedule
+    change.
 - option: D
-  error: meaning
-  note: The action is a response to the evidence, not an example of it.
+  error: example-mismatch
+  note: This introduces an example, but the sentence gives an interpretation of the decision.

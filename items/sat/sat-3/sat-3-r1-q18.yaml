@@ -20,53 +20,60 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-punctuation
-  concept: nonessential-clause
+  concept: paired-commas-entire-referent
   evidence_kind: punctuation
   direction: paired-commas
 passage:
   kind: text
   paragraphs:
-  - Researchers studying a small glacier placed stakes across its lower edge and measured their positions
-    each spring. Several stakes shifted downhill, though the amount varied across the valley. Because
-    snowfall can bury a stake and make its movement difficult to track, the team also compared photographs
-    taken from the same ridge. The combined records indicated that the glacier's lower edge had advanced
-    during one unusually snowy year. ______
+  - Researchers studying a small glacier placed stakes across its lower edge and measured their
+    positions each spring. Several stakes shifted downhill, though the amount varied across the
+    valley. Because snowfall can bury a stake and make its movement difficult to track, the team
+    compared photographs of the entire glacier taken from the same ridge each spring. The combined
+    records indicated that the lower edge advanced during one unusually snowy year. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The photographs, which were taken from the same ridge, helped researchers compare the glacier's edge
-    over time.
-  B: The photographs which were taken from the same ridge helped researchers compare the glacier's edge
-    over time.
-  C: The photographs, which were taken from the same ridge helped researchers compare the glacier's edge
-    over time.
-  D: The photographs; which were taken from the same ridge; helped researchers compare the glacier's edge
-    over time.
+  A: The photographs, which were taken from the same ridge each spring, helped researchers compare
+    the glacier's edge over time.
+  B: The photographs that were taken from the same ridge each spring helped researchers compare
+    the glacier's edge over time.
+  C: The photographs, which were taken from the same ridge each spring helped researchers compare
+    the glacier's edge over time.
+  D: The photographs—which were taken from the same ridge each spring; helped researchers compare
+    the glacier's edge over time.
 key: A
 support:
   convention: paired-commas
+  quotes:
+  - the team compared photographs of the entire glacier taken from the same ridge each spring
 rationale:
 - type: paragraph
-  text: Choice A is correct. The sentence is complete and its punctuation follows standard written English.
+  text: Choice A is correct. The sentence refers to the complete, already identified set of photographs;
+    the relative clause adds information and is correctly enclosed by commas.
 - type: paragraph
-  text: Choice B is incorrect. The clause adds nonessential information about the photographs and needs
-    commas on both sides.
+  text: Choice B is incorrect. Without commas, the clause restricts which photographs are meant,
+    although the passage has already identified the full set.
 - type: paragraph
-  text: Choice C is incorrect. The nonessential clause needs a closing comma before the main verb.
+  text: Choice C is incorrect. The supplementary clause lacks its closing comma before the main
+    verb helped.
 - type: paragraph
-  text: Choice D is incorrect. Semicolons cannot enclose a dependent relative clause.
+  text: Choice D is incorrect. The opening dash can mark an interruption, but a semicolon cannot
+    close the clause before its predicate.
 distractors:
 - option: B
-  error: punctuation
-  note: The clause adds nonessential information about the photographs and needs commas on both sides.
+  error: restrictive-reading
+  note: Without commas, the clause restricts which photographs are meant, although the passage has
+    already identified the full set.
 - option: C
-  error: grammar
-  note: The nonessential clause needs a closing comma before the main verb.
+  error: missing-comma
+  note: The supplementary clause lacks its closing comma before the main verb helped.
 - option: D
-  error: meaning
-  note: Semicolons cannot enclose a dependent relative clause.
+  error: mismatched-punctuation
+  note: The opening dash can mark an interruption, but a semicolon cannot close the clause before
+    its predicate.

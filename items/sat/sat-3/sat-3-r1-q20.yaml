@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
   concept: cause-effect
@@ -31,9 +31,9 @@ passage:
   kind: text
   paragraphs:
   - A textile group cataloged quilts made from fabric scraps saved by several households. Some pieces
-    retain faded printed labels, while others show only the stitching patterns used to join their panels.
-    The catalog gives each quilt a number and records its dimensions, materials, and visible repairs.
-    ______ volunteers can compare examples without relying on uncertain family recollections.
+    retain faded labels; others show only stitching patterns. The catalog records each quilt's dimensions,
+    materials, and visible repairs. With those details in a consistent format, ______ the volunteers
+    can compare examples without relying on uncertain family recollections.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -45,28 +45,30 @@ options:
 key: B
 support:
   convention: transition-logic
+  quotes:
+  - The catalog records each quilt's dimensions, materials, and visible repairs.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The transition identifies the relationship between the preceding evidence
-    and the next sentence.
+  text: 'Choice B is correct. This introduces a consequence: the consistent records allow volunteers
+    to compare quilts.'
 - type: paragraph
-  text: Choice A is incorrect. This marks an opposing relationship, but the catalog enables comparison
-    rather than contradicting the earlier details.
+  text: Choice A is incorrect. This signals a contrast, but the sentence describes how the catalog’s
+    consistent details aid comparison.
 - type: paragraph
-  text: Choice C is incorrect. No specific example follows; the sentence states a consequence of the cataloging
-    system.
+  text: Choice C is incorrect. This would introduce a specific example, but no example follows;
+    the sentence describes the catalog’s general benefit.
 - type: paragraph
-  text: Choice D is incorrect. This signals simultaneous events, but the second sentence explains the
-    benefit of the preceding catalog details.
+  text: Choice D is incorrect. This signals simultaneous events, but the second clause gives a result
+    of consistent cataloging.
 distractors:
 - option: A
-  error: punctuation
-  note: This marks an opposing relationship, but the catalog enables comparison rather than contradicting
-    the earlier details.
+  error: contrast-mismatch
+  note: This signals a contrast, but the sentence describes how the catalog’s consistent details
+    aid comparison.
 - option: C
-  error: grammar
-  note: No specific example follows; the sentence states a consequence of the cataloging system.
+  error: example-mismatch
+  note: This would introduce a specific example, but no example follows; the sentence describes
+    the catalog’s general benefit.
 - option: D
-  error: meaning
-  note: This signals simultaneous events, but the second sentence explains the benefit of the preceding
-    catalog details.
+  error: sequence-mismatch
+  note: This signals simultaneous events, but the second clause gives a result of consistent cataloging.
