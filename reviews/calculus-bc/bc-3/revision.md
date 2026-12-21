@@ -78,7 +78,9 @@ file runs and all 38 engine and inventory cases passed. The limit table
 checks both sides of zero through the table controls. The optimization
 check requires a maximum in the authored interval. The initial test used
 an incorrect menu label. Correcting the selector and checking the point
-type resolved the failure. The numerical comparison now uses the stated
+type resolved the failure. Sol spotted that B10 used the default vertical
+bounds. Both suites now read the stated vertical window on B09 and B10
+and passed with those bounds. The numerical comparison uses the stated
 tolerance directly. The review found no calculator erratum.
 
 The package rebuilt from `794b005204a9827ac765e41cc3b5a2b684b3c89c`
@@ -87,8 +89,9 @@ All 66 [proof hashes](proof.sha256) matched the earlier visual review set,
 including the source, compiled questions and answers and both print sets.
 Luna checked the inventory, eight figure sources, IDs, scores and page counts.
 Each size has four booklets, four sheets, two response booklets, four
-reviews and a tally. The 68 A4 and 70 Letter pages passed 121 checks per
-size. The written questions each contribute nine points to the 54-point
+reviews and a tally. Initial rendering passed 121 checks per size.
+The separate `--check` run on the existing 68 A4 and 70 Letter pages
+passed 108 checks per size. The written questions each contribute nine points to the 54-point
 tally. The generated PDFs were unchanged, so the prior page inspection
 applies. Physical printing and assistive technology trials remain untested.
 Catalogue and release decisions are separate.

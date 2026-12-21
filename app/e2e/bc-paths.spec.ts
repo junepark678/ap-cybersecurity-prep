@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { activePaths, expected, limitTable, scalarInput, tolerance } from '../src/testing/bc-paths.ts';
+import { activePaths, expected, limitTable, scalarInput, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
 import { expect, test } from './fixtures.ts';
 
 const row = (calculator: Locator, n: number) => calculator.getByRole('textbox', { name: `Expression ${n}`, exact: true });
@@ -50,15 +50,16 @@ test.describe('BC-2 and BC-3 active calculator paths @file', () => {
           await expect(row.locator('td').first()).toHaveText(String(rounded(target, 6)));
         }
       } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
-        // B10 specifies a crossing without an interval. Zoom in around it.
+        // BC-2 B10 specifies a crossing without an interval. Zoom in around it.
         const [left, right] = step.op === 'plot' ? ['-1', '2'] : step.interval;
         const value = (s: string) => s === 'pi' ? Math.PI : Number(s);
         expect(target, id).toBeGreaterThanOrEqual(value(left));
         expect(target, id).toBeLessThanOrEqual(value(right));
         await calculator.getByLabel('x min', { exact: true }).fill(left);
         await calculator.getByLabel('x max', { exact: true }).fill(right);
-        // The BC-3 revenue graph needs the authored vertical scale to show the maximum.
-        const [bottom, top] = step.op === 'extremum' ? ['0', '12000'] : ['-10', '10'];
+        const [yMin, yMax] = verticalWindow(id, step);
+        const bottom = String(yMin);
+        const top = String(yMax);
         await calculator.getByLabel('y min', { exact: true }).fill(bottom);
         await calculator.getByLabel('y max', { exact: true }).fill(top);
         await calculator.getByRole('button', { name: 'Apply bounds', exact: true }).click();

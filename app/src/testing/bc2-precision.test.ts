@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activePaths, expected, limitTable, scalarInput, tolerance } from './bc-paths';
+import { activePaths, expected, limitTable, scalarInput, tolerance, verticalWindow } from './bc-paths';
 import { evaluateExpression, isFailure, isValue } from '../calculator/index';
 import { compileAll, type PlottableFunction } from '../calculator/plot/compile';
 import { plotJob, tableJob } from '../calculator/plot/jobs';
@@ -11,9 +11,9 @@ const val = (expression: string): number => {
   if (!isValue(result) || isFailure(result)) throw new Error(`Calculator failed for ${expression}: ${JSON.stringify(result)}`);
   return result.value;
 };
-const graphPoints = (expressions: string[], interval: string[], extremum = false) => {
+const graphPoints = (expressions: string[], interval: string[], [yMin, yMax]: [number, number]) => {
   const xmin = val(interval[0]!); const xmax = val(interval[1]!);
-  const view: Viewport = { xMin: xmin, xMax: xmax, yMin: extremum ? 0 : -10, yMax: extremum ? 12000 : 10 };
+  const view: Viewport = { xMin: xmin, xMax: xmax, yMin, yMax };
   const compiled = compileAll(expressions.map((text, i) => ({ id: `f${i + 1}`, text })), 'radians');
   const spec = { view, columns: 900, height: 600 };
   const plot = plotJob(compiled, spec);
@@ -49,7 +49,7 @@ describe.each(['bc-2', 'bc-3'])('%s authored calculator steps', form => {
       const kind = step.op === 'intersect' ? 'intersection' : step.op === 'extremum' ? 'maximum' : 'root';
       expect(target).toBeGreaterThanOrEqual(val(range[0]!));
       expect(target).toBeLessThanOrEqual(val(range[1]!));
-      const points = graphPoints(exprs, range, step.op === 'extremum');
+      const points = graphPoints(exprs, range, verticalWindow(id, step));
       expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - target) <= error), JSON.stringify(points)).toBe(true);
       if (step.op === 'plot') {
         // The graph choices on B10 distinguish upward and downward crossings.

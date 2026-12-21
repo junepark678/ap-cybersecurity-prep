@@ -3,10 +3,10 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 
 type Scalar = { op: 'evaluate' | 'derivative' | 'integral'; expr: string; at?: string; from?: string; to?: string };
-type Graph = { op: 'plot'; expr: string }
+type Graph = ({ op: 'plot'; expr: string }
   | { op: 'root'; expr: string; interval: [string, string] }
   | { op: 'extremum'; expr: string; interval: [string, string] }
-  | { op: 'intersect'; exprs: [string, string]; interval: [string, string] };
+  | { op: 'intersect'; exprs: [string, string]; interval: [string, string] }) & { reads: string };
 type Step = Scalar | Graph | { op: 'table'; expr: string; reads: string };
 type Task = { slot: { calculator?: { class: string } }; calculator_path?: Step[] };
 type Item = Task & { id: string; parts?: (Task & { part: string })[] };
@@ -32,6 +32,16 @@ export function limitTable(reads: string) {
   const settings = /Start x to (-?[0-9.]+) and Step to ([0-9.]+)\./.exec(reads);
   if (!settings) throw new Error(`Missing table settings: ${reads}`);
   return { start: Number(settings[1]), step: Number(settings[2]) };
+}
+
+// The vertical bounds for these two graphs are in the written instructions.
+export function verticalWindow(id: string, step: Graph): [number, number] {
+  const bounds = /vertical window from \\\((-?\d+)\\\) to \\\((-?\d+)\\\)/.exec(step.reads);
+  if (bounds) return [Number(bounds[1]), Number(bounds[2])];
+  if (id === 'bc-3-mcq-b-q09.1' || id === 'bc-3-mcq-b-q10.1' || step.reads.includes('vertical window')) {
+    throw new Error(`Missing or invalid vertical window for ${id}`);
+  }
+  return [-10, 10];
 }
 
 export function scalarInput(step: Scalar) {

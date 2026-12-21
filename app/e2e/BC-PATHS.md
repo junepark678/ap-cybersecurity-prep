@@ -30,7 +30,8 @@ BC-3 B01 sets the table start to −0.003 and the step to 0.002. Both checks
 inspect the rows at −0.001 and 0.001. The numerical reference for these rows
 is `sin(0.005)/0.007`, so the test distinguishes the finite samples from the
 limiting value. BC-3 B09 must locate a maximum within the revenue search
-interval. Across both forms, the inventory includes 36 steps, 17 on Form 2
+interval. Both suites read the vertical bounds from the instructions for BC-3
+B09 (0 to 12,000) and B10 (−8 to 65). Across both forms, the inventory includes 36 steps, 17 on Form 2
 and 19 on Form 3.
 
 Two negative controls exercise the distinctions. In a scratch copy, changing
