@@ -245,7 +245,7 @@ export function GraphPanel(props: GraphPanelProps) {
     return {
       roots: roots.map(point => point.x),
       zeroSpans: found.notes.flatMap(note => (note.kind === 'zero' && own(note) ? [[note.fromText, note.toText] as const] : [])),
-      complete: !found.notes.some(note => note.kind === 'unfinished' && own(note))
+      complete: !found.notes.some(note => (note.kind === 'unfinished' || note.kind === 'unresolved') && own(note))
     };
   };
   const anyGraph = plottable.length > 0 || relations.length > 0;

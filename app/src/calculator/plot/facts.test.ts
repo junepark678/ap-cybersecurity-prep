@@ -89,3 +89,12 @@ describe('what the legend claims about a curve', () => {
     expect(factsOf(flat, VIEW, 800)).toContain('No roots found in the parts that could be read.');
   });
 });
+
+it('locates the ill-conditioned tangent run beside its trustworthy boundary', () => {
+  // Argument reduction accepts through 2^20 times pi/2.
+  const limit = -(2 ** 19) * Math.PI;
+  const { text, curve } = facts('tan(x)', { xMin: -1e9, xMax: 0, yMin: -10, yMax: 10 });
+  expect(curve.illConditioned).toHaveLength(1);
+  expect(Math.abs(curve.illConditioned![0]! - limit)).toBeLessThan(30);
+  expect(text).toContain('Ill-conditioned near x =');
+});

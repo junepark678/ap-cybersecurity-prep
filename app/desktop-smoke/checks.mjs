@@ -932,6 +932,40 @@ add('app.plan-sitting', 'the v2 branching fixture opens question 1 and saves its
   }
 });
 
+if (process.env.APCY_ME17_NATIVE === '1') {
+  add('app.calculator-sitting', 'the timed calculator evaluates and saves a scientific expression', async (ctx, a) => {
+    const form = 'cyber/1/fx-calc';
+    const prefix = 'apcy:v2:attempt:';
+    const click = async selector => {
+      await waitForApp(ctx, selector);
+      await ctx.drive.clickSelector(selector);
+    };
+    await ctx.session.relaunch();
+    const before = await ctx.page.storageKeys(prefix);
+    try {
+      await click(`[data-exam="${form}"] .ExamCard__head button`);
+      await click('.Setup--plan .Pill--primary');
+      await click('.SectionIntro__actions .Pill--primary');
+      await click('.ExamFrame__tool--calculator button');
+      const field = '.CalcPanel[data-mode="scientific"] .CalcRow__input';
+      await waitForApp(ctx, field);
+      await ctx.drive.sendKeysTo(field, '2^10');
+      const view = await waitForApp(ctx, '.CalcRow__result:not(:empty)');
+      a.equal(view.calculatorResult, '= 1024', 'the scientific calculator evaluates keyboard input');
+      const added = (await ctx.page.storageKeys(prefix)).filter(key => !before.includes(key));
+      a.equal(added.length, 1, 'one new v2 attempt record');
+      const values = await ctx.page.storageGet(added);
+      const record = JSON.parse(values[added[0]]);
+      a.equal(record.snapshot.examId, form, 'the v2 attempt belongs to the calculator fixture');
+      a.equal(record.snapshot.state.tools.calculator.expressions[0].text, '2^10', 'the attempt saves the expression');
+      a.equal(record.snapshot.state.phase.kind, 'item', 'the attempt remains in its timed part');
+      a.equal(Number.isFinite(record.snapshot.state.deadline), true, 'the part has a running deadline');
+    } finally {
+      await ctx.session.relaunch();
+    }
+  });
+}
+
 add('violations.quiet', 'no policy violation other than the expected zoom one', async (ctx, a) => {
   await checkpoint(ctx, 'end');
   a.deepEqual(
