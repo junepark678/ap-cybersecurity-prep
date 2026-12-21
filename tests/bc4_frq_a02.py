@@ -245,9 +245,19 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
             and f"accepted longer answers begin {prefix}" in point["earns"].lower(),
             f"{point_id}: exact longer precision rule and permitted prefix",
         )
+        earns = point["earns"].lower()
+        need(
+            "equivalent exact evaluated value" in earns
+            and "without the requested decimal" in earns
+            and ("unevaluated" in earns or "setup alone does not earn" in earns)
+            and ("setup" in earns or "equation" in earns or "integral" in earns),
+            f"{point_id}: equivalent exact evaluation retains its setup or equation requirement",
+        )
     d2 = d["rubric"][1]
     need(
         d2["units"] == "inverse meters"
+        and "same correct setup" in d2["earns"].lower()
+        and "inverse-meter units" in d2["earns"].lower()
         and "inverse meters" in d2["examples"]["earning"]["response"]
         and f"{premature:.3f}" in d2["examples"]["not_earning"]["response"],
         "d2: units and premature rounding examples",

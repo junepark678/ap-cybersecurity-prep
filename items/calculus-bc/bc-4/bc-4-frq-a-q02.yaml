@@ -88,7 +88,7 @@ parts:
       - id: b2
         skill_group: 1.E-1.F
         kind: answer
-        earns: 'Evaluates the length integral and gives \(10.497\) to three decimal places. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 10.497.'
+        earns: 'Evaluates the length integral and gives \(10.497\) to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if the correct length integral is set up; setup alone does not earn this point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 10.497.'
         not_earned: 'Gives an incorrect value, rounds to fewer than three decimal places, or omits the correct length integral.'
         methods: [parametric-speed-integral]
         depends: {rule: requires, point: b1}
@@ -151,7 +151,7 @@ parts:
       - id: c3
         skill_group: 3.E-3.G
         kind: justification
-        earns: 'Reports \(t=0.711\) or \(t=0.710\) from the correct equation and verifies that \(dx/dt\ne 0\) at the zero. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 0.710.'
+        earns: 'Reports \(t=0.711\), \(t=0.710\), or an equivalent exact evaluated value without the requested decimal, from the correct equation, and verifies \(dx/dt\ne 0\) at the zero. An unevaluated equation alone does not earn this point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 0.710.'
         not_earned: 'Gives an incorrect parameter value or fails to establish a nonzero horizontal rate.'
         methods: [solve-parametric-tangent-condition]
         depends: {rule: requires, point: c1}
@@ -195,7 +195,7 @@ parts:
       - id: d2
         skill_group: 4.A-4.E
         kind: units
-        earns: 'Evaluates the correct setup and reports \(0.909\) inverse meters or an equivalent unit. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 0.909.'
+        earns: 'Evaluates the correct setup and reports \(0.909\) inverse meters or an equivalent unit; an equivalent exact evaluated value earns this point without the requested decimal with the same correct setup and inverse-meter units; setup alone does not earn this point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 0.909.'
         not_earned: 'Reports an incorrect value, omits the units, or uses incorrect units.'
         methods: [parametric-second-derivative]
         depends: {rule: requires, point: d1}
