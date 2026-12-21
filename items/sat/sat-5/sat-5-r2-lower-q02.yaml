@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q02
+slot:
+  number: 2
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: word-in-context
+  concept: oral-history-participation
+  evidence_kind: contrast-and-result
+  direction: broader-inclusion
+passage:
+  kind: text
+  paragraphs:
+  - 'A neighborhood archive began lending oral-history kits: a recorder, a microphone, and a guide for
+    interviewing relatives. In its first year, most kits went to longtime residents, whose recordings
+    documented familiar street names and vanished businesses. The next year, the archive translated the
+    guide and partnered with a youth center. Teen borrowers then recorded family migration stories in
+    several languages, adding voices absent from the earlier collection. The project’s value, archivist
+    Mina Cho observed, lay in ______ participation.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: broadening
+  B: documenting
+  C: maintaining
+  D: restricting
+key: A
+support:
+  quotes:
+  - lay in ______ participation
+rationale:
+- type: paragraph
+  text: Choice A is correct. The passage shows the archive adding languages, younger interviewers, and
+    previously absent perspectives; broadening captures that broader participation.
+- type: paragraph
+  text: Choice B is incorrect. The archive is not organizing existing accounts; it is adding contributors
+    and stories.
+- type: paragraph
+  text: Choice C is incorrect. Preservation matters to an archive, but the final sentence emphasizes widening
+    participation rather than simply keeping records.
+- type: paragraph
+  text: Choice D is incorrect. The newer stories add perspectives but do not establish that the older
+    accounts were inaccurate.
+distractors:
+- option: B
+  error: process-confusion
+  note: The archive is not organizing existing accounts; it is adding contributors and stories.
+- option: C
+  error: partial-purpose
+  note: Preservation matters to an archive, but the final sentence emphasizes widening participation rather
+    than simply keeping records.
+- option: D
+  error: unsupported-judgment
+  note: The newer stories add perspectives but do not establish that the older accounts were inaccurate.

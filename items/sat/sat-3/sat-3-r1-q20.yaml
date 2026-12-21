@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: finite-verb-completion
+  evidence_kind: syntax
+  direction: completion
+passage:
+  kind: text
+  paragraphs:
+  - A botany class tracked how quickly cut stems lost moisture under different conditions. Students
+    labeled each jar and recorded its starting mass before placing it near a window. Their notes
+    show that direct sun warmed some samples unevenly, complicating the comparison. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The team sealing the samples at noon.
+  B: The team sealed the samples at noon.
+  C: The team, sealed the samples at noon.
+  D: The team have sealed the samples at noon.
+key: B
+support:
+  convention: subject-verb-agreement
+  quotes:
+  - Their notes show that direct sun warmed some samples unevenly
+rationale:
+- type: paragraph
+  text: Choice B is correct. The singular collective subject team takes the finite past-tense verb
+    sealed.
+- type: paragraph
+  text: Choice A is incorrect. Sealing is a participle and leaves the sentence without a finite
+    verb.
+- type: paragraph
+  text: Choice C is incorrect. A comma wrongly separates the subject from its verb.
+- type: paragraph
+  text: Choice D is incorrect. Have does not agree with the singular collective team.
+distractors:
+- option: A
+  error: fragment
+  note: Sealing is a participle and leaves the sentence without a finite verb.
+- option: C
+  error: comma-boundary
+  note: A comma wrongly separates the subject from its verb.
+- option: D
+  error: subject-verb-agreement
+  note: Have does not agree with the singular collective team.

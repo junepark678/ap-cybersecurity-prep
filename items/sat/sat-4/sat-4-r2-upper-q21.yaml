@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuation-within-clause
+  concept: future-perfect-passive-sequence
+  evidence_kind: inserted-adverb
+  direction: limit-causal-claim
+passage:
+  kind: text
+  paragraphs:
+  - A history class is transcribing a set of letters written during a regional rail strike. The
+    letters describe delayed deliveries, canceled meetings, and improvised routes between towns.
+    The students compare those accounts with dated station notices before writing a summary. By
+    the time the class presents its findings, each letter ______ checked against at least one notice
+    from the same week.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: was
+  B: will have been
+  C: are
+  D: will be
+key: B
+support:
+  quotes:
+  - By the time the class presents its findings, each letter
+  convention: tense-sequence
+rationale:
+- type: paragraph
+  text: Choice B is correct. “By the time the class presents” sets a future reference point; the
+    future perfect passive shows that each singular letter will already have undergone checking
+    by then.
+- type: paragraph
+  text: Choice A is incorrect. The past form places the checking before the future presentation
+    context.
+- type: paragraph
+  text: Choice C is incorrect. “Are” is plural and does not agree with the singular subject “each
+    letter.”
+- type: paragraph
+  text: Choice D is incorrect. “Will be checked” gives a future passive but does not express that
+    the checking will be completed by the presentation.
+distractors:
+- option: A
+  error: past-tense
+  note: The past form places the checking before the future presentation context.
+- option: C
+  error: plural-agreement
+  note: “Are” is plural and does not agree with the singular subject “each letter.”
+- option: D
+  error: future-without-completion
+  note: “Will be checked” gives a future passive but does not express that the checking will be
+    completed by the presentation.
