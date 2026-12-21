@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-dual-purpose-from-display-design
-  concept: shared-date-comparison-with-route-identification
+  concept: shared-date-comparison-with-route-index-link
   evidence_kind: proposal-survey-and-display-details
   direction: characterize-dual-purpose
 passage:
@@ -35,43 +35,48 @@ passage:
     all would be opened to the same calendar date. The museum’s correspondence says the leaders
     chose pages showing different stages of their work, while a visitor survey found that people
     often struggled to compare notebooks when their pages covered different periods. The curator
-    selected a common-date display, but added small labels naming each expedition leader. The labels
-    were requested by the education team, which wanted visitors to trace each team’s route after
-    making comparisons.
+    selected a common-date display and added small labels naming each expedition leader. In the
+    museum’s index, each expedition route is filed under its leader’s name.
 stem:
 - type: paragraph
   text: Which conclusion about the curator’s display choice is best supported by the text?
 options:
-  A: It gives the education team control over which pages each expedition displays.
-  B: It suggests that visitors preferred reading notebooks in chronological order.
-  C: It supports comparison across expeditions while retaining a way to follow each team’s work.
-  D: It replaces the expedition leaders’ choices because their pages were considered unreliable.
+  A: It lets visitors compare the teams while identifying which leader chose each notebook’s displayed
+    page.
+  B: It helps visitors follow each expedition while presenting its stages in a shared chronological
+    sequence.
+  C: It makes the teams’ work easier to compare while preserving a way to connect each notebook
+    with its expedition.
+  D: It lets visitors compare the teams while indicating which expedition covered the greatest distance.
 key: C
 support:
   quotes:
   - people often struggled to compare notebooks when their pages covered different periods
   - added small labels naming each expedition leader
-  - trace each team’s route after making comparisons
+  - each expedition route is filed under its leader’s name
 rationale:
 - type: paragraph
-  text: Choice C is correct. The shared calendar date makes the notebooks easier to compare, and
-    the leader labels let visitors trace individual routes.
+  text: Choice C is correct. A common date addresses the reported difficulty comparing pages from
+    different periods; leader labels connect the notebooks to the index entries for expedition routes.
 - type: paragraph
-  text: Choice A is incorrect. The common date determines the pages, while the labels identify leaders.
+  text: Choice A is incorrect. The pages are selected by common date, not by leader; the labels
+    link notebooks to leaders and their indexed routes.
 - type: paragraph
-  text: Choice B is incorrect. The survey reports difficulty comparing different periods, not a
-    preference for chronological reading.
+  text: Choice B is incorrect. A common date aligns the notebooks at one point in time; it does
+    not present each expedition’s stages in sequence.
 - type: paragraph
-  text: Choice D is incorrect. The leaders’ selections show different work stages; the text gives
-    no concern about reliability.
+  text: Choice D is incorrect. The index links routes with leaders, but the passage gives no route
+    lengths or distance comparison.
 distractors:
 - option: A
-  error: wrong-page-selection
-  note: The common date determines the pages, while the labels identify leaders.
+  error: misreads-label-purpose
+  note: The pages are selected by common date, not by leader; the labels link notebooks to leaders
+    and their indexed routes.
 - option: B
-  error: unsupported-survey-preference
-  note: The survey reports difficulty comparing different periods, not a preference for chronological
-    reading.
+  error: misreads-common-date
+  note: A common date aligns the notebooks at one point in time; it does not present each expedition’s
+    stages in sequence.
 - option: D
-  error: invented-distrust
-  note: The leaders’ selections show different work stages; the text gives no concern about reliability.
+  error: unsupported-route-comparison
+  note: The index links routes with leaders, but the passage gives no route lengths or distance
+    comparison.
