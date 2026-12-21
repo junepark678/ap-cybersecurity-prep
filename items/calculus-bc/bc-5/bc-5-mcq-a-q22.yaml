@@ -26,8 +26,8 @@ stem:
 options:
   A: '\(0\)'
   B: '\(6\)'
-  C: '\(7\)'
-  D: '\(18\)'
+  C: '\(18\)'
+  D: '\(54\)'
 key: B
 solution:
   - type: paragraph
@@ -39,14 +39,14 @@ methods:
     summary: Integrate the sine term with its chain factor and evaluate both endpoints.
 distractors:
   - option: A
-    error: sign-error
-    note: 'Reverses the endpoint subtraction, using \(3(\cos\pi-\cos0)=-6\), then reports zero instead of the positive area.'
+    error: wrong-antiderivative
+    note: 'Treats \(\sin(3\theta)/3\) as an antiderivative of \(\sin(3\theta)\), so the endpoint difference is \([\sin(3\theta)/3]_0^{\pi/3}=0\) and reports area 0.'
   - option: C
-    error: arithmetic-error
-    note: 'Sets up the correct evaluation \([-3\cos(3\theta)]_0^{\pi/3}=6\), then makes an arithmetic error and reports 7.'
+    error: omit-chain-divisor
+    note: 'Integrates \(9\sin(3\theta)\) as \(-9\cos(3\theta)\), omitting division by the chain factor 3: \([-9\cos(3\theta)]_0^{\pi/3}=18\).'
   - option: D
-    error: omit-chain-factor
-    note: 'Uses \(9\int\sin(3\theta)d\theta=9[-\cos(3\theta)]\), omitting the factor \(1/3\), and evaluates both endpoints to obtain 18.'
+    error: multiply-by-frequency
+    note: 'Multiplies by the frequency instead of dividing: \(9\cdot 3[-\cos(3\theta)]_0^{\pi/3}=54\).'
 skeleton: Find the exact area between polar curves by integrating half the difference of squared radii over the stated angular interval.
 params:
   inner_radius: 4
