@@ -15,6 +15,7 @@ from typing import Any
 import yaml
 
 from apcy import bc_blueprint_constants as K
+from apcy import bc_frq
 from apcy.bc_blueprint import (
     BC_DIR,
     FORM_NAMES,
@@ -352,6 +353,10 @@ def items_command(argv: list[str]) -> int:
         ]
         registry = Path(arguments.registry)
         problems += bc_items.check_form(form, items, base, registry, others)
+        for item in items.values():
+            if bc_frq.is_frq(item):
+                for note in bc_frq.advisories(item):
+                    print(f"warning: {note}", file=sys.stderr)
         return _report(
             "apcy blueprint bc items check", [str(v) for v in problems], f" ({len(items)} item(s))"
         )

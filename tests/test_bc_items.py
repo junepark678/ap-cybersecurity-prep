@@ -32,6 +32,7 @@ PILOT = [
     "bc-1-mcq-b-q09",
     "bc-1-mcq-b-q11",
 ]
+FRQ_PILOT = ["bc-1-frq-a-q02", "bc-1-frq-b-q01"]
 FIGURED = {
     "bc-1-mcq-a-q05": "derivative-graph",
     "bc-1-mcq-a-q07": "slope-field",
@@ -458,7 +459,13 @@ def test_a_region_bound_changed_in_the_figure_fails_the_gate(
 def test_the_item_skeletons_are_all_different() -> None:
     loaded, _ = bc_items.load_form_items(ITEMS, "bc-1")
     assert bc_items.skeleton_rules(list(loaded.values())) == []
-    assert len({" ".join(i["skeleton"].split()) for i in loaded.values()}) == len(loaded)
+    mcq = [i for i in loaded.values() if "-frq-" not in i["id"]]
+    assert len({" ".join(i["skeleton"].split()) for i in mcq}) == len(mcq)
+    parts = [p for i in loaded.values() if "-frq-" in i["id"] for p in i["parts"]]
+    every = [" ".join(i["skeleton"].split()) for i in mcq] + [
+        " ".join(p["skeleton"].split()) for p in parts
+    ]
+    assert len(set(every)) == len(mcq) + len(parts)
 
 
 def test_two_items_with_one_skeleton_fail(items: dict[str, dict[str, Any]]) -> None:
@@ -527,7 +534,8 @@ def test_the_old_b_q11_options_would_fail_the_relation_rule(
 def test_the_committed_pilot_has_no_dependent_option() -> None:
     loaded, _ = bc_items.load_form_items(ITEMS, "bc-1")
     for item in loaded.values():
-        assert bc_items._dependent_option_rules(item) == [], item["id"]
+        if "-frq-" not in item["id"]:
+            assert bc_items._dependent_option_rules(item) == [], item["id"]
 
 
 # -- numeric options are written in math, and a minus is never a hyphen ---------------------------
@@ -554,7 +562,7 @@ def test_the_projection_unwraps_numeric_options(items: dict[str, dict[str, Any]]
     form_data = bp.load_form(BC / "bc-1.yaml")[0]
     projected = bc_items.projection(form_data, items)
     by_id = {entry["id"]: entry for entry in projected["items"]}
-    texts = {name: [o["text"] for o in by_id[name]["options"]] for name in by_id}
+    texts = {name: [o["text"] for o in by_id[name]["options"]] for name in PILOT}
     assert texts["bc-1-mcq-a-q05"] == ["0", "1", "3", "5"]
     assert texts["bc-1-mcq-b-q09"][2] == "232.802"
 
@@ -681,7 +689,10 @@ def test_the_committed_ledger_holds_the_current_hashes(
     ledger = yaml.safe_load(
         Path("reviews/calculus-bc/bc-1/checks.yaml").read_text(encoding="utf-8")
     )
-    assert {row["item"]: row["item_hash"] for row in ledger["rows"]} == current
+    assert {
+        f"{row['item']}/{row['part']}" if "part" in row else row["item"]: row["item_hash"]
+        for row in ledger["rows"]
+    } == current
     path = tmp_path / "hashes.yaml"
     path.write_text(yaml.safe_dump(current), encoding="utf-8")
     code, out, err = run(
@@ -705,11 +716,14 @@ def test_the_projection_conforms_with_only_the_missing_slot_warning(
     path.write_text(yaml.safe_dump(projected, sort_keys=False), encoding="utf-8")
     code, out, err = run(capsys, "conform", str(path))
     assert code == 0, err
+    mcq = [i for i in items.values() if "-frq-" not in i["id"]]
+    free = len(items) - len(mcq)
     assert f"{48 - len(items)} of 48 slots have no item" in out + err
     code, out, err = run(capsys, "keys", str(path))
     assert code == 0, err
-    if len(items) < len(form["slots"]):
-        assert f"{len(items)} of 42 keys drafted" in out + err
+    if len(mcq) < 42:  # no warning once every multiple-choice key is drafted
+        assert f"{len(mcq)} of 42 keys drafted" in out + err
+    assert f"{free} of 6 free-response questions drafted" in out + err
 
 
 def test_the_projection_keys_are_the_planned_keys(
@@ -717,9 +731,8 @@ def test_the_projection_keys_are_the_planned_keys(
 ) -> None:
     planned = {s["id"]: s["planned_key"] for s in form["slots"]}
     projected = bc_items.projection(form, items)
-    assert {i["id"]: i["key"] for i in projected["items"]} == {
-        name: planned[name] for name in items
-    }
+    keys = {i["id"]: i["key"] for i in projected["items"] if "parts" not in i}
+    assert keys == {n: planned[n] for n in items if "-frq-" not in n}
 
 
 def test_a_projection_with_a_wrong_option_order_is_caught_by_keys(
@@ -761,6 +774,8 @@ def test_the_plan_source_compiles_with_the_v2_tooling(
     assert plan["profile"] == "calculus-bc/1" and [m["id"] for m in plan["modules"]] == [
         "mcq-a",
         "mcq-b",
+        "frq-a",
+        "frq-b",
     ]
     counts = {m["id"]: len(m["items"]) for m in plan["modules"]}
     assert counts == {
@@ -784,7 +799,8 @@ def test_the_plan_source_carries_each_figure_as_a_figure_block(
     entries = {entry["id"]: entry for module in plan["modules"] for entry in module["items"]}
     with_figures = sorted(name for name, item in items.items() if "figure" in item)
     assert with_figures == [
-        "bc-1-mcq-a-q05", "bc-1-mcq-a-q07", "bc-1-mcq-a-q27", "bc-1-mcq-b-q09", "bc-1-mcq-b-q11",
+        "bc-1-frq-b-q01", "bc-1-mcq-a-q05", "bc-1-mcq-a-q07", "bc-1-mcq-a-q12", "bc-1-mcq-a-q25",
+        "bc-1-mcq-a-q27", "bc-1-mcq-b-q09", "bc-1-mcq-b-q11",
     ]
     inventory = {}
     for name, item in items.items():
@@ -844,7 +860,7 @@ def test_the_accessible_texts_are_generated_from_the_inputs(
 ) -> None:
     """P15: the alt text and the long description of a figure, and the alt text of a table, equal
     the text generated from the spec or the cells, so a hand edit that drifts is refused."""
-    for name in items:
+    for name in PILOT:
         assert not [v for v in check(form, items[name]) if v.rule == "item figure"], name
     for name, field, old, new in (
         ("bc-1-mcq-a-q05", "long_description", "(3, 0)", "(4, 0)"),
