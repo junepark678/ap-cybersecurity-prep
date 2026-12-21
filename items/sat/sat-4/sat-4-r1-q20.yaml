@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-verb-form
+  concept: future-scheduled-outdoor-evaluation
+  evidence_kind: time-cue-and-subject
+  direction: match-number-and-time
+passage:
+  kind: text
+  paragraphs:
+  - Materials engineer Nia Patel tested a coating on rooftop panels under a heat lamp. Coated samples
+    absorbed less heat than untreated ones. For the next phase, the team has reserved an outdoor
+    test site and scheduled measurements for early spring; the researchers ______ the coating under
+    changing wind and cloud conditions then.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: are evaluating
+  B: will evaluate
+  C: evaluated
+  D: have evaluated
+key: B
+support:
+  convention: verb-tense
+  quotes:
+  - the researchers ______ the coating under changing wind and cloud conditions then.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The scheduled outdoor phase is in the future, so “will evaluate” expresses
+    the planned action at that time.
+- type: paragraph
+  text: Choice A is incorrect. The present progressive says the evaluation is underway, but the
+    passage places it in the future.
+- type: paragraph
+  text: Choice C is incorrect. The simple past places the evaluation before the scheduled early-spring
+    phase.
+- type: paragraph
+  text: Choice D is incorrect. The present perfect describes a completed evaluation, contrary to
+    the stated plan.
+distractors:
+- option: A
+  error: present-progressive-time-mismatch
+  note: The present progressive says the evaluation is underway, but the passage places it in the
+    future.
+- option: C
+  error: simple-past-time-mismatch
+  note: The simple past places the evaluation before the scheduled early-spring phase.
+- option: D
+  error: present-perfect-time-mismatch
+  note: The present perfect describes a completed evaluation, contrary to the stated plan.

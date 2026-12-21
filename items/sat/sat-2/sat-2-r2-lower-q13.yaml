@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: inference-from-replication
+  concept: personal-reworking-of-family-melody
+  evidence_kind: cross-batch-pattern
+  direction: identify-likely-cause
+passage:
+  kind: text
+  paragraphs:
+  - In a novella draft, a young violinist refuses to perform the melody her family expects at a
+    neighborhood gathering. In the next chapter, she listens to the same tune played slowly by her
+    younger brother and notices that he has changed its ending. She asks him to teach her the new
+    version, then practices it alone before the following gathering. The narrator never says whether
+    the family approves, but describes the violinist carrying the altered melody with her on the
+    walk home.
+stem:
+- type: paragraph
+  text: What is most reasonably inferred about the violinist’s response to the changed family melody?
+options:
+  A: She intends to abandon all music associated with her family.
+  B: She thinks her brother changed the melody to humiliate her.
+  C: She is choosing how to carry a family tradition forward.
+  D: Her family has already made the altered melody its accepted custom.
+key: C
+support:
+  quotes:
+  - She asks him to teach her the new version, then practices it alone
+  - The narrator never says whether the family approves
+rationale:
+- type: paragraph
+  text: Choice C is correct. She first refuses the expected melody, then chooses to learn and practice
+    her brother’s altered version, suggesting a personal way to continue the tradition.
+- type: paragraph
+  text: Choice A is incorrect. She responds by learning a changed family melody, so the passage
+    does not support rejecting all music connected to her family.
+- type: paragraph
+  text: Choice B is incorrect. Nothing suggests an intent to humiliate her; she asks her brother
+    to teach her the altered version he played.
+- type: paragraph
+  text: Choice D is incorrect. The narrator leaves the family’s response unstated, so its approval
+    cannot be inferred.
+distractors:
+- option: A
+  error: overgeneralized-rejection
+  note: She responds by learning a changed family melody, so the passage does not support rejecting
+    all music connected to her family.
+- option: B
+  error: invented-motive
+  note: Nothing suggests an intent to humiliate her; she asks her brother to teach her the altered
+    version he played.
+- option: D
+  error: unresolved-outcome-as-fact
+  note: The narrator leaves the family’s response unstated, so its approval cannot be inferred.
