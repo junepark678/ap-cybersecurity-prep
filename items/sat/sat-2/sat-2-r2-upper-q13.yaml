@@ -23,57 +23,51 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-calibrated-uncertainty
-  concept: glassblower-notebook
-  evidence_kind: entry-context-and-reproduction
-  direction: question-mark-not-replacement
+  task_shape: infer-calibrated-editorial-judgment
+  concept: catalogued-musical-revision
+  evidence_kind: variant-document-and-copyist-note
+  direction: probable-revision-uncertain-scope
 passage:
   kind: text
   paragraphs:
-  - 'The glassblower’s notebook lists terse adjustments beside sketches of several batches: ‘blue
-    batch—cooler’; ‘rim cloudy—hold longer.’ Years later, an apprentice tried to reproduce a blue
-    bowl from one sketch. Her first bowl emerged clear. The word ‘cooler’ sat beneath a page describing
-    a different glass mixture, and the entry did not identify which sketch it accompanied. The retired
-    glassblower recalled that blue batches needed a brief pause before shaping, a step absent from
-    the notes. The apprentice placed a question mark beside ‘cooler’ but left the instruction in
-    place.'
+  - A conservator cataloging a composer’s papers found two versions of a short prelude. In the first,
+    the final measure is marked the word hold; in a later copy, that word is crossed out and replaced
+    by ‘release.’ The copyist’s note says the composer wanted the ending to sound less suspended,
+    but does not say whether the change applied to every performance or only to this version. The
+    conservator labels the later instruction ‘possibly final’ in the catalog and keeps both copies
+    in the archive.
 stem:
 - type: paragraph
   text: What is the most reasonable inference about the apprentice’s decision to add a question
     mark?
 options:
-  A: She decided the sketch must depict a clear bowl rather than a blue one.
-  B: She confirmed that the written temperature was correct and only the sketch was wrong.
-  C: She rejected all of the notebook’s instructions as unusable.
-  D: She was unsure whether the terse entry applied to the blue batch.
+  A: The composer required “release” at every future performance.
+  B: The conservator judged “hold” the final instruction.
+  C: The conservator discarded the earlier copy as unusable.
+  D: The conservator sees a likely revision but is unsure of its scope.
 key: D
 support:
   quotes:
-  - did not identify which sketch it accompanied
-  - Her first bowl emerged clear
-  - left the instruction in place
+  - the word hold
+  - that word is crossed out and replaced by ‘release.’
+  - does not say whether the change applied to every performance or only to this version
 rationale:
 - type: paragraph
-  text: Choice D is correct. Because the note’s placement does not identify its sketch and the first
-    attempt yielded clear glass, she cannot tell whether “cooler” was meant for the blue batch.
+  text: Choice D is correct. The replacement and copyist’s note support a revision, but not how
+    widely it applied.
 - type: paragraph
-  text: Choice A is incorrect. She still uses the blue-bowl sketch as her model; the unclear note,
-    not the sketch, is marked.
+  text: Choice A is incorrect. The note does not say the change applied to every performance.
 - type: paragraph
-  text: Choice B is incorrect. The first result and the retired glassblower’s recollection leave
-    the note’s intended application uncertain.
+  text: Choice B is incorrect. The later copy crosses out “hold” and substitutes “release.”
 - type: paragraph
-  text: Choice C is incorrect. She leaves the entry in place and questions only its application,
-    rather than discarding every instruction.
+  text: Choice C is incorrect. Both copies remain in the archive.
 distractors:
 - option: A
-  error: misidentifies-doubt
-  note: She still uses the blue-bowl sketch as her model; the unclear note, not the sketch, is marked.
+  error: overstates-scope
+  note: The note does not say the change applied to every performance.
 - option: B
-  error: claims-certainty
-  note: The first result and the retired glassblower’s recollection leave the note’s intended application
-    uncertain.
+  error: reverses-revision
+  note: The later copy crosses out “hold” and substitutes “release.”
 - option: C
-  error: overgeneralizes-question
-  note: She leaves the entry in place and questions only its application, rather than discarding
-    every instruction.
+  error: misreads-retention
+  note: Both copies remain in the archive.
