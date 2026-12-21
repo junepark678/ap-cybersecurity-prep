@@ -264,6 +264,7 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += _minus_rules(item)
     found += param_problems(item, base)
     found += _figure_rules(item, slot, base)
+    found += _figure_disclosure(item)
     found += _table_rules(item)
     found += _calculator_rules(item, slot)
     found += _scenario_rules(item, slot)
@@ -899,6 +900,32 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
                 )
             )
     return found
+
+
+def _figure_disclosure(item: dict[str, Any]) -> list[Violation]:
+    """Check answer statements in figure text, leaving coordinates for the student to read."""
+    figure = item.get("figure")
+    if figure is None:
+        return []
+    answer = _plain(item["options"][item["key"]]).replace("−", "-")
+    if not answer:
+        return []
+    # A bare numeric choice is stated as an equality. Keep its token whole so that the
+    # coordinate (3, 0), clauses such as x = 13, and decimals such as x = 3.75 differ.
+    if re.fullmatch(r"-?\d+(?:\.\d+)?", answer):
+        pattern = rf"=\s*{re.escape(answer)}(?![\w/]|\.\d)"
+    else:
+        pattern = r"(?<!\w)" + r"\s*".join(map(re.escape, answer.split())) + r"(?!\w)"
+    return [
+        Violation(
+            "item figure disclosure",
+            f"{item['id']} {field}",
+            f"the key `{answer}` is stated",
+            "a description that leaves the answer for the student to infer",
+        )
+        for field in ("alt", "long_description")
+        if re.search(pattern, _plain(figure[field]).replace("−", "-"))
+    ]
 
 
 def table_alt(block: dict[str, Any]) -> str:

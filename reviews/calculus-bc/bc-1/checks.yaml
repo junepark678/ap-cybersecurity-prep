@@ -357,7 +357,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q05
   response_format: choice-4
-  item_hash: 99b6e77526b167b379a8f3312d677aa950b765c716fe113a63b2cfad790fd521
+  item_hash: 8bfa4d9a98cc62686b709f6c0f1b12294bcff354d3d6b02a8ac1a71c2888ec3d
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -389,7 +389,8 @@ rows:
     figure:
       result: clear
       detail: 'The SVG is generated from its spec and read back by the figure checker: every marked point
-        lies within half a minor grid unit of the function, and the alt text does not state the key.'
+        lies within half a minor grid unit of the function. The alt text and shape description pass
+        the item figure disclosure check.'
     scope:
       result: n/a
       detail: multiple-choice item
