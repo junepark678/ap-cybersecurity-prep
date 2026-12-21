@@ -182,43 +182,62 @@ def check_q11(item: dict) -> None:
 
 
 def check_q12(item: dict) -> None:
-    radius, pi_num, pi_den = inputs(
+    width, ring_area_coefficient, pi_num, pi_den = inputs(
         item,
-        "radius",
+        "width",
+        "ring_area_coefficient",
         "pi_num",
         "pi_den",
-        task="Using π = 22/7, what is its circumference, in meters?",
+        task="Using π = 22/7, what is the fountain's circumference, in meters?",
         bindings=[
             bound(
                 "stem",
-                "A circular fountain has radius <<radius>> meters. Using π = 22/7, "
-                "what is its circumference, in meters?",
+                "A circular path of width <<width>> meters surrounds a circular fountain. "
+                "The path's area is <<ring_area_coefficient>>π square meters. "
+                "Using π = 22/7, what is the fountain's circumference, in meters?",
             ),
             bound("stem", "Using π = <<pi_num>>/<<pi_den>>"),
         ],
     )
+    # Difference of the outer and inner disk areas gives the inner radius.
+    radius_squared_difference = ring_area_coefficient / width - width
+    need(radius_squared_difference == 14, "expanded annulus equation changed")
+    radius = Fraction(int(radius_squared_difference), 2)
     circumference = Fraction(2 * pi_num, pi_den) * radius
     need(
         item["stem"][0]["text"]
-        == "A circular fountain has radius 7 meters. Using π = 22/7, "
-        "what is its circumference, in meters?",
-        "literal radius or value of pi in the stem changed",
+        == "A circular path of width 2 meters surrounds a circular fountain. "
+        "The path's area is 32π square meters. Using π = 22/7, "
+        "what is the fountain's circumference, in meters?",
+        "literal ring dimensions or value of pi in the stem changed",
     )
     need(
-        radius == 7 and pi_num == 22 and pi_den == 7 and circumference == 44,
-        "circle circumference is not 44",
+        width == 2 and ring_area_coefficient == 32 and pi_num == 22 and pi_den == 7
+        and radius == 7 and circumference == 44,
+        "ring inference or circle circumference is not 44",
     )
+    # Factoring the difference of squares gives the same radius without expansion.
     need(
-        2 * radius == 14 and Fraction(pi_num, pi_den) * (2 * radius) == circumference,
-        "diameter method failed",
+        Fraction(ring_area_coefficient, 1) == width * (2 * radius + width)
+        and 2 * radius == 14
+        and Fraction(pi_num, pi_den) * (2 * radius) == circumference,
+        "factored annulus and diameter method failed",
     )
     need(
         Fraction(pi_num, pi_den) * radius == 22
-        and 2 * circumference == 88
+        and Fraction(2 * pi_num, pi_den) * (radius + width) == Fraction(396, 7)
         and Fraction(pi_num, pi_den) * radius**2 == 154,
         "distractors do not reproduce",
     )
     need(item["key"] == ["44"], "SPR key changed")
+    distractors = {row["value"]: row for row in item["distractors"]}
+    need(
+        set(distractors) == {"22", "396/7", "154"}
+        and distractors["22"]["error"] == "uses-radius-as-diameter"
+        and distractors["396/7"]["error"] == "uses-outer-radius-for-fountain"
+        and distractors["154"]["error"] == "uses-area-formula-for-circumference",
+        "wrong entries do not match their stated errors",
+    )
 
 
 def records() -> dict[str, dict]:
@@ -249,8 +268,8 @@ def records() -> dict[str, dict]:
         ),
         "sat-2-m1-q12": (
             "exact",
-            "circumference from radius",
-            ["radius formula", "diameter formula"],
+            "infer inner radius from annulus area and width, then find circumference",
+            ["expanded area difference", "factored annulus area and diameter"],
             [Fraction(44)],
         ),
     }
@@ -287,8 +306,8 @@ def test_changed_q11_figure_binding_is_rejected() -> None:
         check_q11(item)
 
 
-def test_changed_q12_literal_number_is_rejected() -> None:
+def test_changed_q12_ring_width_is_rejected() -> None:
     item = deepcopy(load("sat-2-m1-q12"))
-    item["stem"][0]["text"] = item["stem"][0]["text"].replace("22/7", "3.14")
+    item["params"]["width"] = 3
     with pytest.raises(CheckFailure):
         check_q12(item)
