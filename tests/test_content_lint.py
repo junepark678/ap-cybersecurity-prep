@@ -15,7 +15,7 @@ from typing import Any
 import pytest
 import yaml
 from apcy.cli import main as cli_main
-from apcy.content_lint import CATEGORIES, Denylist, read_words
+from apcy.content_lint import BC_CATEGORIES, CATEGORIES, Denylist, read_words
 from apcy.yamlio import load_yaml
 
 REPO = Path(__file__).resolve().parents[1]
@@ -784,9 +784,52 @@ def test_registry_covers_every_namespace_and_category() -> None:
     data = load_yaml(REPO / "registry/scenarios.yaml")
     assert list(data["namespaces"]) == [
         "exam-1", "exam-2", "exam-3", "exam-4", "exam-5", "study", "fixtures",
+        "bc-1", "bc-2", "bc-3", "bc-4", "bc-5",
     ]  # fmt: skip
-    for entries in data["namespaces"].values():
-        assert list(entries) == list(CATEGORIES)
+    for namespace, entries in data["namespaces"].items():
+        wanted = BC_CATEGORIES if namespace.startswith("bc-") else CATEGORIES
+        assert list(entries) == list(wanted)
+
+
+# -- Calculus BC namespaces (decision log #336, D2, 2026-12-21) ---------------------------------
+
+
+def test_the_bc_pilot_settings_are_registered_under_bc_1() -> None:
+    bc = load_yaml(REPO / "registry/scenarios.yaml")["namespaces"]["bc-1"]
+    assert bc["settings"] == ["film set lighting rig"]
+    assert {"camera dolly", "spotlight", "vertical mast", "steel cable"} <= set(bc["objects"])
+
+
+def test_a_bc_namespace_lists_settings_objects_and_people_only(repo: Repo) -> None:
+    repo.registry(bc_2={"hostnames": ["bc-host"]})
+    failing(repo.registry_check(), "hostnames")
+
+
+def test_a_bc_namespace_may_not_be_missing(repo: Repo) -> None:
+    path = repo.root / "registry/scenarios.yaml"
+    data = load_yaml(path)
+    del data["namespaces"]["bc-3"]
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    failing(repo.registry_check(), "bc-3")
+
+
+@pytest.mark.parametrize("category", ["settings", "objects", "people"])
+def test_two_forms_may_not_share_a_setting_object_or_person(repo: Repo, category: str) -> None:
+    shared = {"settings": "boat yard", "objects": "pulley block", "people": "Rhea Dunmore"}[
+        category
+    ]
+    repo.registry(bc_2={category: [shared]}, bc_4={category: [shared]})
+    failing(repo.registry_check(), shared, "appears in namespaces bc-2 and bc-4")
+
+
+def test_a_bc_setting_may_not_reuse_a_cybersecurity_setting(repo: Repo) -> None:
+    repo.registry(bc_2={"settings": ["platform ticket hall"]})
+    failing(repo.registry_check(), "platform ticket hall", "exam-1", "bc-2")
+
+
+def test_a_bc_entry_is_not_denied_by_the_check_when_it_is_a_new_object(repo: Repo) -> None:
+    repo.registry(bc_2={"objects": ["wooden crate"]})
+    passing(repo.registry_check())
 
 
 def test_registered_fixture_identifiers_live_under_the_fixtures_namespace() -> None:

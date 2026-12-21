@@ -1,0 +1,112 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q09
+slot:
+  number: 38
+  module: mcq-b
+  unit: 8
+  strand: u8-volume-revolution
+  skill_group: 1.E-1.F
+  representation: graphical
+  figure: region
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [intersect, integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: region
+    concept: washer-volume-offset-axis
+stem:
+  - type: paragraph
+    text: >-
+      Let \(R\) be the region in the first quadrant bounded by the \(y\)-axis and the graphs of
+      \(y = e^{x/2}\) and \(y = 6 - x\), as shown. Region \(R\) is revolved about the line \(y =
+      -2\). What is the volume, in cubic units, of the solid generated?
+  - type: figure
+figure:
+  spec: figures/bc-1-mcq-b-q09.fig.yaml
+  svg: figures/bc-1-mcq-b-q09.svg
+  alt: >-
+    Graph of y = 6 − x and y = e^(x/2) with the region between them shaded from x = 0 to the point
+    where the curves meet, with a dashed line y = −2, and 6 marked points.
+  long_description: >-
+    Reading from left to right, the curve y = 6 − x starts at (−1, 7), falls to (4, 2). Reading from
+    left to right, the curve y = e^(x/2) starts at (−1, 0.61), rises to (3.6, 6.05). The shaded
+    region is bounded above by the curve y = 6 − x, below by the curve y = e^(x/2), on the left by
+    the vertical line x = 0 and on the right by x = 2.5 where the two curves meet. A dashed
+    horizontal line is drawn, labelled line y = −2. The curve y = 6 − x has the marked points (−1,
+    7), (0, 6) and (4, 2). The curve y = e^(x/2) has the marked points (−1, 0.61), (0, 1) and (3.6,
+    6.05).
+options:
+  A: '\(75.723\)'
+  B: '\(146.166\)'
+  C: '\(232.802\)'
+  D: '\(358.289\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      The curves meet where \(e^{x/2} = 6 - x\), at \(x \approx 2.5035\). Revolving about \(y =
+      -2\) gives washers. The outer radius is the distance from the line \(y = -2\) up to \(y = 6
+      - x\), which is \(8 - x\), and the inner radius is the distance up to \(y = e^{x/2}\), which
+      is \(e^{x/2} + 2\).
+  - type: math-display
+    tex: 'V = \pi \int_0^{2.5035} \left[(8 - x)^2 - \left(e^{x/2} + 2\right)^2\right] dx \approx 232.802'
+methods:
+  - name: washers-about-the-line-y-equals-minus-2
+    summary: >-
+      Use the calculator to find the intersection, then integrate pi times the difference of the
+      squares of the outer and inner radii, each measured from y = -2.
+distractors:
+  - option: A
+    error: squared-the-difference-of-the-radii
+    note: >-
+      Squared the difference of the radii, (outer - inner)^2, instead of the difference of the
+      squares.
+  - option: B
+    error: ignored-the-offset-axis
+    note: >-
+      Revolved about the x-axis, using the radii 6 - x and e^(x/2), as if the axis were y = 0.
+  - option: D
+    error: subtracted-the-offset-from-the-inner-radius
+    note: >-
+      Measured the inner radius as e^(x/2) - 2 instead of e^(x/2) + 2, which makes the hole too
+      small.
+calculator_path:
+  - op: intersect
+    exprs: ["exp(x/2)", "6-x"]
+    interval: ["0", "4"]
+    reads: the x-coordinate of the intersection, 2.5035159 to 7 decimal places
+  - op: integral
+    expr: "pi*((8-x)^2-(exp(x/2)+2)^2)"
+    from: "0"
+    to: "2.5035159"
+skeleton: >-
+  Set up washers for a region revolved about a horizontal line below it, measuring both radii
+  from the line, and integrate to the intersection of the two curves.
+params:
+  exp_divisor: 2
+  line_intercept: 6
+  axis_offset: -2
+  region_from: 0
+bindings:
+  - {in: stem, text: 'Let \(R\) be the region in the first quadrant bounded by the \(y\)-axis and the graphs of \(y = e^{x/<<exp_divisor>>}\) and \(y = <<line_intercept>> - x\), as shown.'}
+  - {in: stem, text: 'Region \(R\) is revolved about the line \(y = <<axis_offset>>\).'}
+  - {in: figure, at: curves.upper.expr, text: '<<line_intercept>>-x'}
+  - {in: figure, at: curves.lower.expr, text: 'exp(x/<<exp_divisor>>)'}
+  - {in: figure, at: curves.upper.label, text: 'y = <<line_intercept>> - x'}
+  - {in: figure, at: curves.lower.label, text: 'y = e^(x/<<exp_divisor>>)'}
+  - {in: figure, at: axis.y, text: '<<axis_offset>>'}
+  - {in: figure, at: axis.label, text: 'line y = <<axis_offset>>'}
+  - {in: figure, at: region.from, text: '<<region_from>>'}
+  - {in: figure, at: region.to, text: 'intersection'}
+  - {in: path, text: 'exp(x/<<exp_divisor>>)'}
+  - {in: path, text: '<<line_intercept>>-x'}
+task: 'What is the volume, in cubic units, of the solid generated?'

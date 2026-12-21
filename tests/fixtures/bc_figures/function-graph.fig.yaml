@@ -1,0 +1,22 @@
+schema_version: 1
+id: fixture-function-graph
+kind: function-graph
+title: Graph of y = f(x)
+window:
+  x: [-4, 4]
+  y: [-3, 3]
+grid:
+  step: 1
+scale: 42
+curves:
+  - id: f
+    expr: "x^3/6-x"
+    domain: [-3, 3]
+    label:
+      text: y = f(x)
+      x: "-3.8"
+      y: "2.4"
+points:
+  - {curve: f, x: -3, y: "-1.5", mark: filled}
+  - {curve: f, x: 0, y: 0, mark: hollow}
+  - {curve: f, x: 3, y: "1.5", mark: filled}
