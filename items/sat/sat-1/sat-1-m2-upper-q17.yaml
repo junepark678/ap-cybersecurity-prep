@@ -37,7 +37,7 @@ options:
 key: A
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The left side is \(3ax - 4a + 5\). Infinitely many solutions require both matching coefficients and matching constants: \(3a = b + 23\) and \(-4a + 5 = b\). Substituting gives \(3a = -4a + 28\), so \(a = 4\) and \(b = −11\). Then \(b - a = −11 - 4 = −15\).'
+  text: 'Choice A is correct. The left side is \(3ax - 4a + 5\). Infinitely many solutions require both matching coefficients and matching constants: \(3a = b + 23\) and \(-4a + 5 = b\). Substituting gives \(3a = -4a + 28\), so \(a = 4\) and \(b = -11\). Then \(b - a = -11 - 4 = -15\).'
 - type: paragraph
   text: Choice B is incorrect because \(-11\) is the value of \(b\), not of \(b - a\). Choice C is incorrect because \(-7 = -11 + 4\) is \(b + a\). Choice D is incorrect because 15 is \(a - b\), the opposite of \(b - a\).
 distractors:
