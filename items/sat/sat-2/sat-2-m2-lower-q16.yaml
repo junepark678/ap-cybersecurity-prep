@@ -41,14 +41,14 @@ rationale:
   text: Choice D is incorrect. It combines the coefficients as 10−6−4=0 instead of 10−6+4=8, while keeping the constant −25, producing −25.
 distractors:
 - option: A
-  error: omit-first-product-variable-term
-  note: Omitting −6x produces 4x − 25.
+  error: omit-final-variable-term
+  note: Omitting the final +4x produces 4x − 25.
 - option: C
-  error: reverse-variable-term-sign
-  note: Changing −6x to +6x produces 8x − 1.
+  error: flip-negative-constant-sign
+  note: Changing the distributed −12 to +12 produces 8x − 1.
 - option: D
-  error: reverse-both-distributed-signs
-  note: Changing −2(3x+1) to +6x+2 produces −25.
+  error: drop-variable-contribution
+  note: Dropping the combined variable contribution 10x − 6x + 4x leaves −25.
 skeleton: Distribute factors across grouped linear expressions, then combine like terms.
 params:
   a: 2
