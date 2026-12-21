@@ -1,0 +1,130 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q20
+slot:
+  number: 20
+  module: mcq-a
+  unit: 4
+  strand: u4-lhospital
+  skill_group: 3.B-3.D
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: table
+    concept: lhospital-with-tabulated-values
+stem:
+- type: paragraph
+  text: Values of differentiable functions g and h near x = 2 are shown. Given that g(2) = h(2) = 0 and h′(2) ≠
+    0, what is the limit below?
+- type: table
+  columns:
+  - x
+  - g′(x)
+  - h′(x)
+  rows:
+  - - '2.00'
+    - '6'
+    - '2'
+  - - '2.01'
+    - '5.9'
+    - '2.1'
+  - - '1.99'
+    - '6.1'
+    - '1.9'
+  alt: Table of values. x = g′(x), h′(x); 2.00 = 6, 2; 2.01 = 5.9, 2.1; 1.99 = 6.1, 1.9.
+- type: math-display
+  tex: \lim_{x\to 2}\frac{g(x)}{h(x)}
+options:
+  A: \(1\)
+  B: \(3\)
+  C: \(7\)
+  D: \(11\)
+key: C
+solution:
+- type: paragraph
+  text: Because g(2)=h(2)=0 and h′(2) is nonzero, L’Hôpital’s Rule applies. The limit equals g′(2)/h′(2)=6/2=3.
+methods:
+- name: lhopital-derivative-ratio
+  summary: Apply L’Hôpital’s Rule at the 0/0 form and divide the tabulated derivative values at x = 2.
+- name: read-central-row
+  summary: Use the row at x = 2 to form the derivative ratio g′(2)/h′(2).
+distractors:
+- option: A
+  error: report-denominator-derivative
+  note: Report h′(2)=2 instead of forming the ratio.
+- option: B
+  error: invert-derivative-ratio
+  note: Divide h′(2) by g′(2), obtaining 2/6.
+- option: D
+  error: report-numerator-derivative
+  note: Report g′(2)=6 without dividing by h′(2).
+skeleton: Use the derivative values at the common zero to evaluate the resulting ratio under L’Hôpital’s Rule.
+params:
+  point: 2
+  zero: 0
+  b: 6
+  c: 2
+  d: '2.01'
+  e: '5.9'
+  f: '2.1'
+  g: '1.99'
+  h: '6.1'
+  i: '1.9'
+bindings:
+- in: stem
+  at: '0'
+  text: Values of differentiable functions g and h near x = <<point>> are shown. Given that g(<<point>>) = h(<<point>>)
+    = <<zero>> and h′(<<point>>) ≠ <<zero>>, what is the limit below?
+- in: stem
+  at: 1.columns.0
+  text: x
+- in: stem
+  at: 1.columns.1
+  text: g′(x)
+- in: stem
+  at: 1.columns.2
+  text: h′(x)
+- in: stem
+  at: 1.rows.0.1
+  text: <<b>>
+- in: stem
+  at: 1.rows.0.2
+  text: <<c>>
+- in: stem
+  at: 1.rows.1.0
+  text: <<d>>
+- in: stem
+  at: 1.rows.1.1
+  text: <<e>>
+- in: stem
+  at: 1.rows.1.2
+  text: <<f>>
+- in: stem
+  at: 1.rows.2.0
+  text: <<g>>
+- in: stem
+  at: 1.rows.2.1
+  text: <<h>>
+- in: stem
+  at: 1.rows.2.2
+  text: <<i>>
+- in: stem
+  at: 1.rows.0.0
+  text: '2.00'
+- in: stem
+  at: '2'
+  text: \[\lim_{x\to <<point>>}\frac{g(x)}{h(x)}\]
+task: what is the limit below?

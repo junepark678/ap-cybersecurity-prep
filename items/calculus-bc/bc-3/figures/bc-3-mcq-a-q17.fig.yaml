@@ -1,0 +1,36 @@
+schema_version: 1
+id: bc-3-mcq-a-q17
+kind: derivative-graph
+title: Graph of y = f′(x)
+describe: vertices
+window:
+  x:
+  - -4
+  - 4
+  y:
+  - -4
+  - 5
+grid:
+  step: 1
+scale: 36
+curves:
+- id: derivative
+  data:
+  - - -3
+    - 3
+  - - -2
+    - 0
+  - - -1
+    - -2
+  - - 0
+    - 0
+  - - 1
+    - 2
+  - - 2
+    - 0
+  - - 3
+    - 2
+  label:
+    text: f′(x)
+    x: '2.25'
+    y: '-1.2'

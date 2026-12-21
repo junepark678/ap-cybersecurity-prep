@@ -1,0 +1,70 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q18
+slot:
+  number: 18
+  module: mcq-a
+  unit: 10
+  strand: u10-interval
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: solve-parameter
+    given: series-term
+    concept: center-and-radius-from-interval-data
+stem:
+- type: paragraph
+  text: A power series centered at c has interval of convergence (−7, 11]. What is its radius of convergence?
+- type: math-display
+  tex: \sum_{n=0}^{\infty} a_n(x-c)^n
+options:
+  A: \(2\)
+  B: \(5\)
+  C: \(9\)
+  D: \(16\)
+key: C
+solution:
+- type: paragraph
+  text: The radius is half the distance between the endpoints. The interval (−7, 11] has midpoint 2 and half-length
+    9, so its radius of convergence is 9.
+methods:
+- name: half-interval-length
+  summary: Find the interval midpoint and take half the distance between the endpoints.
+- name: endpoint-distance
+  summary: Use the center of convergence interval and measure the distance to either endpoint.
+distractors:
+- option: A
+  error: halve-left-endpoint-distance
+  note: Use half the distance from −7 to 0 rather than half the full interval width.
+- option: B
+  error: halve-right-endpoint-distance
+  note: Use half the distance from 0 to 11 rather than half the full interval width.
+- option: D
+  error: use-full-width
+  note: Report a value unrelated to the interval width rather than taking half the endpoint distance.
+skeleton: Find the radius by taking half the distance between the endpoints of a power series convergence interval.
+params:
+  left: -7
+  right: 11
+  start: 0
+bindings:
+- in: stem
+  at: '0'
+  text: A power series centered at c has interval of convergence (<<left>>, <<right>>]. What is its radius of convergence?
+- in: stem
+  at: '1'
+  text: \[\sum_{n=<<start>>}^{\infty} a_n(x-c)^n\]
+task: What is its radius of convergence?
