@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the speaker and the garden are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The passage, the speaker and the garden are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
   registered:
     people:
     - Nadia
@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Nadia had rehearsed her speech every evening for a week, imagining the committee's questions and her calm replies. But when she stood before the long table, her notes slipped from her hand and scattered across the floor. She stared at the pages for a moment. Then she laughed, left them where they lay, and told the committee in her own plain words why the community garden mattered to her street.
+  - Nadia had rehearsed her speech every evening for a week, imagining the committee's questions and her calm replies. But when she stood before the long table, her notes slipped from her hand and scattered across the floor. Two pages slid under the chairs of the committee members nearest the door. She stared at the pages for a moment. Then she laughed, left them where they lay, and told the committee in her own plain words why the community garden mattered to her street.
 stem:
 - type: paragraph
   text: Which choice best states the main purpose of the text?
@@ -49,14 +49,14 @@ rationale:
 - type: paragraph
   text: Choice C is correct. The text shows Nadia rehearsing, dropping her notes, and then laughing and speaking in her own words, so it describes how a mishap leads her to abandon her prepared speech and speak plainly.
 - type: paragraph
-  text: Choice A generalizes from one speaker to all committees, which the text never does. Choice B contradicts the text, which says she rehearsed every evening for a week. Choice D credits the committee with behavior that the text never describes.
+  text: Choice A generalizes from one speaker to all committees, which the text never does. Choice B infers that her preparation was inadequate, though the text only says she rehearsed every evening for a week; it does not judge whether that was enough. The dropped notes prompt her to set aside her prepared words and speak plainly. Choice D credits the committee with behavior that the text never describes.
 distractors:
 - option: A
   error: overgeneralized-lesson
   note: Turns one speaker's experience into a general rule about committees, which the text never states.
 - option: B
-  error: contradicts-text
-  note: The text says she rehearsed every evening for a week, so preparation was not lacking.
+  error: unsupported-inference
+  note: The text says she rehearsed every evening for a week but does not judge whether that was enough; the dropped notes prompt her change in delivery.
 - option: D
   error: unsupported-detail
   note: The committee's behavior is never described, so this claim has no basis in the text.

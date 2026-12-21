@@ -91,6 +91,19 @@ def test_the_committed_pilot_passes_every_rule(
     assert I.check_form(record, items, BASE) == []
 
 
+def test_math_table_alt_names_each_row_and_column_value() -> None:
+    table = {
+        "columns": ["Commuter type", "Bus", "Bicycle", "Car"],
+        "rows": [["Student", "18", "27", "13"], ["Employee", "22", "21", "37"]],
+    }
+    assert I.math_table_alt(table) == (
+        "Commuter type Student, Bus 18, Bicycle 27, Car 13. "
+        "Commuter type Employee, Bus 22, Bicycle 21, Car 37."
+    )
+    table["rows"][0][2] = "28"
+    assert I.math_table_alt(table).startswith("Commuter type Student, Bus 18, Bicycle 28, Car 13.")
+
+
 @pytest.mark.parametrize("name", DRAFTED)
 def test_every_record_matches_its_blueprint_slot(
     name: str, record: dict[str, Any], items: dict[str, dict[str, Any]]

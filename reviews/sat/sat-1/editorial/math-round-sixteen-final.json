@@ -1,0 +1,27 @@
+[
+  {
+    "id": "C07",
+    "item": "sat-1-m2-upper-q07",
+    "item_hash": "81bdeaa3d5443d2c9326c29f5b09afc9d35bf698081031c8efa76ea7d91e45e5",
+    "slot_hash": "1246652287b899e3eb53f1d6b0103bcecc307e32731f1c09ab86590be6511052",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key is 20. B07 already asks students to graph two equations, read two intersections, and sum one coordinate from each.",
+    "findings": [
+      {
+        "kind": "duplicate",
+        "summary": "C07 and B07 share the full graphing solution and the same two-intersection sum prompt. The algebraic solutions differ. The permitted graphing route uses the same steps for either nonlinear graph and either coordinate."
+      }
+    ]
+  },
+  {
+    "id": "C11",
+    "item": "sat-1-m2-upper-q11",
+    "item_hash": "135fc7d9b35b9157e3836e5337e6036207e912e63c3a567bdb3c27b3ed384eb6",
+    "slot_hash": "ffa31262a6d4bb8cc4683b359a3bc4fae021cb300fa9671c046003a7fdcb0167",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Nitrogen balance and the 2.4 kg difference uniquely give 7.2 kg (36/5). The concentration balance is distinct from the ticket and bakery systems.",
+    "findings": []
+  }
+]

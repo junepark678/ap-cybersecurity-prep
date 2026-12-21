@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the historian it names are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and the historian it names are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
   registered:
     people:
     - Anneke Vos
@@ -32,7 +33,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Anneke Vos works alongside the few historians who, like her mentor, ______ studied the surviving election pamphlets of the 1840s in full. Her catalogue of them is the one that other scholars cite most often, since most researchers read only the dozen pamphlets reprinted in later collections.
+  - Anneke Vos works alongside the few historians who, despite relying on the same catalogue that her mentor assembled from the surviving election pamphlets of the 1840s, ______ studied those pamphlets in full. Her catalogue is the one other scholars cite most often, since most researchers read only the dozen pamphlets reprinted in later collections.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,7 +47,7 @@ support:
   convention: relative-pronoun-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The verb belongs to the relative pronoun who, whose antecedent is the plural noun historians, so the plural have agrees with it. The phrase like her mentor only interrupts the clause.
+  text: Choice A is correct. Who refers to the plural historians, so its finite verb must be plural have. The long phrase between who and the blank describes their reliance on a catalogue; neither the singular mentor nor catalogue is the antecedent of who.
 - type: paragraph
   text: Choice B agrees with the singular mentor, but the subject of the clause is who, which stands for historians. Choice C shifts to the past perfect, though the sentence states a present fact. Choice D is not a finite verb, so the who clause would have no verb.
 distractors:

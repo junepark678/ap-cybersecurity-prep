@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The commuter survey and every count in the table are invented for this form; no survey, data set or published question was consulted, quoted or adapted.
+  statement: The commuter survey and every count in the table are invented for this form; no survey, data set or published question was consulted, quoted or adapted. Edited by gpt-6-luna (openai) after independent review.
   registered:
     settings:
     - commuter survey
@@ -51,7 +51,7 @@ stem:
     - '19'
     - '12'
     - '31'
-  alt: Table of values. Commuter type = Bus, Bicycle, Car; Student = 18, 27, 13; Employee = 22, 21, 37; Retiree = 19, 12, 31.
+  alt: Commuter type Student, Bus 18, Bicycle 27, Car 13. Commuter type Employee, Bus 22, Bicycle 21, Car 37. Commuter type Retiree, Bus 19, Bicycle 12, Car 31.
 - type: paragraph
   text: One of the residents who commute by bicycle is selected at random. What is the probability that the selected resident is a student?
 key:

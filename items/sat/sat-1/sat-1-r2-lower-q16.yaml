@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the island in it are invented for this form and written from the author's own ideas; no survey, study or published text was consulted, quoted or adapted.
+  statement: The passage and the island in it are invented for this form and written from the author's own ideas; no survey, study or published text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
   registered:
     settings:
     - Skerrow Island
@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - From the deck of a passing ship, the volcanic island looks bare and lifeless. Although Skerrow Island seems empty from a ______ who landed there last spring counted more than two hundred kinds of insects living among its ferns and mosses.
+  - From the deck of a passing ship, the volcanic island looks bare and lifeless. Clear weather reveals the island's dark slopes offshore, while mist often hides the lower shoreline. Although Skerrow Island seems empty from a ______ who landed there last spring counted more than two hundred kinds of insects living among its ferns and mosses.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?

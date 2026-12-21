@@ -20,43 +20,45 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the passage and options.
   registered:
     people:
     - Ilse Torrance
     - Odile
 fingerprint:
   task_shape: choose-boundary-punctuation
-  concept: restrictive-appositive-no-commas
+  concept: paired-commas-referential-necessity
   evidence_kind: one-of-several
   direction: name-needed-to-identify
 passage:
   kind: text
   paragraphs:
-  - The explorer Ilse Torrance had three sisters, and all of them kept travel journals. Her sister ______ kept hers for fifty years, and historians quote it more often than the other two journals combined.
+  - The explorer Ilse Torrance had three sisters, and all three sisters kept travel journals for exactly fifty years. Historians distinguish text printed in the journal of Ilse’s sister ______ from text printed in the other two journals.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Which choice completes the text so that it conforms to the conventions of Standard English and identifies which of Ilse’s three sisters is meant?
 options:
-  A: ', Odile,'
-  B: Odile,
+  A: ', Odile'
+  B: 'Odile,'
   C: Odile
-  D: ', Odile'
+  D: ', Odile,'
 key: C
 support:
-  convention: restrictive-appositive-no-commas
+  convention: paired-commas-for-supplementary-elements
 rationale:
 - type: paragraph
-  text: Choice C is correct. The explorer had three sisters, so the words her sister do not say which one is meant, and the name Odile is needed to identify her. A name that is needed for identification takes no commas, and no comma separates the subject from its verb kept.
+  text: Choice C is correct. The passage distinguishes text from one sister’s journal from text in the other two journals, so the name in the blank needs to identify which of Ilse’s three sisters is meant. In “the journal of Ilse’s sister Odile,” Odile identifies that sister within the object of the preposition “of”; it is not set off with commas.
 - type: paragraph
-  text: Choice A sets the name off with two commas as if it were extra information, but with three sisters the name is needed. Choice B puts a comma between the subject and its verb. Choice D puts a single comma before the name, which splits the noun from the name that identifies it.
+  text: >-
+    Choice A incorrectly puts a comma before Odile, separating the name from “Ilse’s sister.” Choice B incorrectly puts a comma after Odile, separating “Ilse’s sister Odile” from the phrase “from text printed in the other two journals.” Choice D places paired commas around Odile, treating the name as supplementary; without the name, “the journal of Ilse’s sister” does not identify which of the three sisters is meant.
 distractors:
 - option: A
-  error: commas-around-needed-name
-  note: Sets the name off as extra information, but with three sisters the name is needed to say which sister is meant.
+  error: comma-before-restrictive-name
+  note: Incorrectly separates Odile from “Ilse’s sister”; the name is needed to identify which sister’s journal is meant.
 - option: B
-  error: comma-before-verb
-  note: Puts a comma between the subject, her sister Odile, and its verb kept.
+  error: comma-before-from-complement
+  note: Incorrectly separates “Ilse’s sister Odile” from the phrase that contrasts its journal text with the other two journals.
 - option: D
-  error: single-comma-before-name
-  note: Puts a comma before the name only, which splits the noun sister from the name that identifies her.
+  error: paired-commas-on-restrictive-name
+  note: Paired commas treat Odile as supplementary, but “the journal of Ilse’s sister” alone does not identify which of the three sisters is meant.

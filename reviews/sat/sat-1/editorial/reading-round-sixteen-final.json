@@ -1,0 +1,32 @@
+[
+  {
+    "id": "B02",
+    "item": "sat-1-r2-lower-q02",
+    "item_hash": "2c996f4a8d25358334fc1939f40c172f0a86010a16769354be8e07ae13d1a9cf",
+    "slot_hash": "44ac89697673ed9699c3982ef09a1bffacf23322cfbf54eeca3792b78d05448d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Her repeated returns and study after twelve losses support determination.",
+    "findings": []
+  },
+  {
+    "id": "B05",
+    "item": "sat-1-r2-lower-q05",
+    "item_hash": "463b251ac31931addb832d7b5f0be8a2aeadb66bc09fb3d74ed9a9e69a26dfa2",
+    "slot_hash": "550246020e18b2279e275a374429250c7ab2e79084abe1d8416729a36f30338a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Nadia's dropped notes prompt her to set aside her prepared remarks and speak in her own words.",
+    "findings": []
+  },
+  {
+    "id": "B09",
+    "item": "sat-1-r2-lower-q09",
+    "item_hash": "df488a199989fa56a39c050a27917842d1a3a7a2ce39eef1524ff252c43b87a3",
+    "slot_hash": "ab7711c5f747fb9c5b360945c1bc162c0ff21b90a504fd877d285b45081de09a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The otters' decline and recovery explain the kelp forest's loss and return. The food-chain option covers only a supporting detail.",
+    "findings": []
+  }
+]

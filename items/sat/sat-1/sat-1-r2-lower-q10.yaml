@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the historian and the letter are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The passage, the historian and the letter are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
   registered:
     people:
     - Petra Lindqvist
@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The historian Petra Lindqvist argues that, in the eighteenth century, a village market was as much a place for meeting people as a place for buying and selling. To make her case, she quotes from a letter that a miller's daughter wrote to her sister after a market day.
+  - The historian Petra Lindqvist argues that, in the eighteenth century, a village market was as much a place for meeting people as a place for buying and selling. At dawn, carts lined the square under canvas awnings; straw covered the ground. To make her case, she quotes from a letter that a miller's daughter wrote to her sister after a market day.
 stem:
 - type: paragraph
   text: Which quotation from the letter would most directly support Lindqvist's argument?

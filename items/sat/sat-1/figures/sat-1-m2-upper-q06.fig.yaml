@@ -18,5 +18,5 @@ curves:
       x: "0.5"
       y: "24"
 points:
-  - {curve: f, x: 3, y: 15, mark: filled}
-  - {curve: f, x: 5, y: 21, mark: filled}
+  - {curve: f, x: 3, y: 15, mark: filled, label: {text: "(3, 15)"}}
+  - {curve: f, x: 5, y: 21, mark: filled, label: {text: "(5, 21)"}}

@@ -1,0 +1,141 @@
+[
+  {
+    "id": "C02",
+    "item": "sat-1-r2-upper-q02",
+    "item_hash": "11a86b7e4c432a2e34154d58828997608b7e4d2b11023092bb90f8c1746ad4ad",
+    "slot_hash": "94656cf3d5182af0a8f6b1f9a37c67038799b05a42bb01a1982f1dcabdf105e3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Specific details support exacting attention, even when the source of one detail is uncertain.",
+    "findings": []
+  },
+  {
+    "id": "C03",
+    "item": "sat-1-r2-upper-q03",
+    "item_hash": "05edf12425203c6ad4bcbf24662da8d4d09353e94f128f0f6d1143f73a68c745",
+    "slot_hash": "914a2e2037361c54569315be07cc9faa1173f88729a4535186496bc62eeeb0d4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Judicious captures the essay’s assessment of technique, purpose, and reception.",
+    "findings": []
+  },
+  {
+    "id": "C06",
+    "item": "sat-1-r2-upper-q06",
+    "item_hash": "becc9b04c7de6169d4e6e16b06348131469dd23af6a34b2aad92b75ded36df75",
+    "slot_hash": "661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The passage gives away the full sequence that the hard structure item asks readers to identify.",
+    "findings": [
+      {
+        "kind": "clue",
+        "summary": "The last two sentences explicitly label what each piece of evidence does and state the later-defense qualification in the same order as A. B and C reverse those explicit statements, and D contradicts both explicit caveats. Remove the interpretive recap so the hard item requires readers to infer the role of the evidence."
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "item": "sat-1-r2-upper-q07",
+    "item_hash": "59c665b36f173f19f138d9299e84a5924b4a77251c069aaea7b6fc4ef99ff2eb",
+    "slot_hash": "dacd87d67ede93bd9d1876d16ccd9e35ee7c88f51b61e738642d2e96e2e6323a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A fits the design choice. The explanation confuses the new market with the route to it.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The wall faces the route to the new market, but the chosen view includes the old canal and the new market itself. The keyed rationale says Ekwueme included the market route. Name the market as the feature she added and the route as the reason the wall’s position mattered."
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "0990d475c76b07c968c2c7201f060b0b8e271721660b95159dd59eb46826a3aa",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C isolates a plausible concern. The metadata misstates the task and why A falls short.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The fingerprint describes a choice of tradition over speed, but the current stem asks about the border’s legibility and the passage leaves Teodor’s decision open. Describe the distinction between the observed blur and what can be inferred from the comparison sample."
+      },
+      {
+        "kind": "rationale",
+        "summary": "A stays within what the passage supports about the comparison cloth. The error tag calls this an overreading, but the keyed rationale correctly excludes it because it addresses the comparison cloth alone. Tag A as answering about the wrong sample."
+      }
+    ]
+  },
+  {
+    "id": "C12",
+    "item": "sat-1-r2-upper-q12",
+    "item_hash": "2c59869aa91cdbfc61d03fb3e978f2ef5a3a1a8cec4b5254e9ba0a6b9ee2f0ff",
+    "slot_hash": "39e00ce0eafb1be7f560a1b0a0dceff203c912d898ee21104af19c0b88b40de7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A has the correct calculation. The error label for D reverses what D gets wrong.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "D claims one-quarter of the reduction was lost when three-quarters was lost. Its distractor note gives this comparison correctly, but the overstates-reversal tag gives the opposite diagnosis and omits the incorrect initial reduction."
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "item": "sat-1-r2-upper-q13",
+    "item_hash": "69840e850ecf43d7636a627eeedae0527dc134f2934fe088f1af32be9bbdf962",
+    "slot_hash": "6b35f8b1fb647c7a0d561914952ffbddf9b2448b0d4e74888e6bc85dd7f0eadc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The later warning changes the plan, which supports a more consequential role for the gardener.",
+    "findings": []
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-r2-upper-q17",
+    "item_hash": "956e61099c803e0c74a12623d729ff1bb40d36e00b278ce59c73bf9bb03cfffe",
+    "slot_hash": "9767c53c8bf3641d8867514e18722bfbfd6acf720ba4ac22df39b0b3a6ea053b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The name identifies one of three sisters, so the sentence integrates it without commas.",
+    "findings": []
+  },
+  {
+    "id": "C22",
+    "item": "sat-1-r2-upper-q22",
+    "item_hash": "026c1b22d26df6d6742393eecd6358cd42b6b7c12ffc378094c8813cff8a97ef",
+    "slot_hash": "23325aaf2ed1fb301d11b396c7f67963f7a92a7ecd932c4d52181546e8a2daf6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The five-day difference exemplifies the preceding point about survival-only summaries.",
+    "findings": []
+  },
+  {
+    "id": "C23",
+    "item": "sat-1-r2-upper-q23",
+    "item_hash": "3caa2cf97b2611915a812bd435f2638b426743ca07930eb793e785a8ce73b1fe",
+    "slot_hash": "0497c3ae724917acab304a10165a6b3675f9674b3d53004aaa55ffc3de3c54c4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Nevertheless limits what the apparent evidence can establish about the law’s wording.",
+    "findings": []
+  },
+  {
+    "id": "C27",
+    "item": "sat-1-r2-upper-q27",
+    "item_hash": "fab95dd6a486cf1f4da4467162faefe86515e19d4460649d8a9320debb01c5fc",
+    "slot_hash": "28209e01afac64b3574b0f628c01c324ec5a508705f7bde000228536da03e84b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C contains the intended facts. Its causal clause blurs the distinction between the team’s reason and the report that records it.",
+    "findings": [
+      {
+        "kind": "ambiguity",
+        "summary": "In A and C, the wording ‘because its report says members believed’ places the report’s statement inside the causal clause, creating a reading where that statement explains the decision. The stem specifically asks why the team acted. Place ‘according to its report’ parenthetically inside the clause so the team’s belief is clearly the reason."
+      }
+    ]
+  }
+]

@@ -14,7 +14,7 @@ curves:
     domain: [-2, 4]
     label:
       text: y = f(x)
-      x: "3.2"
+      x: "0"
       y: "3"
 points:
   - {curve: f, x: -1, y: 0, mark: filled}

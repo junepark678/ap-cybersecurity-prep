@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the novel it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and the childhood-street account it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
 fingerprint:
   task_shape: complete-with-word
   concept: precision-versus-reconstruction
@@ -29,32 +30,43 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The narrator of the novel describes her childhood street in such ______ detail, from the number of steps on each porch to the color of every shutter, that early reviewers praised the author's memory. Only in the final chapter does the narrator admit that she has not seen the street in thirty years and has rebuilt it from half-remembered scraps.
+  - >-
+    Her childhood-street account seemed ______ in its attention to small details:
+    she recorded twelve steps on one porch and green shutters on a corner house.
+    The account dwells on just those two particulars, in a plain style. Later,
+    she explains that she copied the count from a childhood
+    notebook but reconstructed the shutter color from a vague image; she had not
+    seen the street in thirty years.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: exacting
-  B: fanciful
-  C: sparing
-  D: ornamental
+  B: comprehensive
+  C: reliable
+  D: vivid
 key: A
 support:
   quotes:
-  - from the number of steps on each porch to the color of every shutter
-  - early reviewers praised the author's memory
+  - she recorded twelve steps on one porch and green shutters on a corner house
+  - copied the count from a childhood notebook but reconstructed the shutter color from a vague image
 rationale:
 - type: paragraph
-  text: Choice A is correct. The narrator lists specifics as small as the number of steps on each porch and the color of every shutter, and reviewers praised the author's memory for them. Such a list makes the description seem painstaking, and exacting means precise and demanding in this way. The final chapter shows that the street was rebuilt from memory, but the reviewers' praise concerns the impression the detail makes.
+  text: >-
+    Choice A is correct. The count and color suggest close attention to small
+    details, which makes the account seem exacting. But the narrator later
+    says the count came from a notebook and the color from a vague reconstruction.
+    Precision in presentation does not ensure reliable recollection.
 - type: paragraph
-  text: Choice B draws on the closing admission that the street was rebuilt from half-remembered scraps, but it conflicts with the reviewers' praise for the abundance of specific detail. Choice C means scant, the reverse of describing every step and shutter. Choice D suggests decoration, but a list of counted steps and shutter colors reads as painstaking, and ornament alone would not explain the praise for memory.
+  text: >-
+    Choice B, comprehensive, would suggest that the account covers the street broadly; two particulars do not show that. Choice C, reliable, is tempting because the description is precise, but the notebook and vague image show that its apparent precision does not ensure accurate recollection. Choice D, vivid, could describe memorable imagery, but the passage focuses on specificity and then questions its evidential basis.
 distractors:
 - option: B
-  error: fits-the-admission-not-the-praise
-  note: Draws on the narrator's closing admission but conflicts with the reviewers' praise, which treats the abundance of specific detail as a sign of a remarkable memory.
+  error: scope-overreach
+  note: Two specific particulars do not show that the account covers the street comprehensively.
 - option: C
-  error: opposite-meaning
-  note: Means economical or scant, the reverse of describing every porch step and every shutter.
+  error: confuses-precision-with-reliability
+  note: The count comes from a notebook and the color from a vague reconstruction, so precision in the account does not establish reliable recollection.
 - option: D
-  error: decorative-for-painstaking
-  note: Suggests decoration, but counted steps and listed shutter colors read as painstaking, and ornament alone would not earn praise for memory.
+  error: imagery-for-exacting-attention
+  note: The passage emphasizes precise particulars, then questions how securely they reflect memory.

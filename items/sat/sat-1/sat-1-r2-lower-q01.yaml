@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the hill town and the mail coach in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The passage, the hill town and the mail coach in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
   registered:
     settings:
     - Corrin Heights
@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In the 1840s, the mail coach that served the hill town of Corrin Heights was so ______ that shopkeepers set their clocks by it. For thirty years it had rolled into the square at exactly noon every Thursday, in sun, rain and snow, and townspeople liked to say that they could hear its wheels before they heard the church bell.
+  - In the 1840s, the mail coach that served the hill town of Corrin Heights was so ______ that shopkeepers set their clocks by it. For thirty years it had rolled into the square at exactly noon every Thursday, in sun, rain and snow, and townspeople liked to say that they could hear its wheels before they heard the church bell. On market days, people paused as it rolled in.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?

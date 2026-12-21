@@ -1,0 +1,50 @@
+[
+  {
+    "id": "C07",
+    "item": "sat-1-r2-upper-q07",
+    "item_hash": "71b448b4c392e91311e199a43711a5c6e7ad066191f9f3b0104f529b77b7842b",
+    "slot_hash": "dacd87d67ede93bd9d1876d16ccd9e35ee7c88f51b61e738642d2e96e2e6323a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A accurately contrasts the two positions. Update the task fingerprint and remove the reference to a planning memo from the provenance statement.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The fingerprint labels the task as predicting a response across texts. The stem asks students to contrast two explicitly stated positions."
+      },
+      {
+        "kind": "provenance",
+        "summary": "The provenance statement names a planning memo that does not appear in either current text."
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "item": "sat-1-r2-upper-q18",
+    "item_hash": "e978b7656e254aa374a90c2cff7080fc6d28680b2c4ff96292761b818f8d45d8",
+    "slot_hash": "585e4ebcc0b14aad6a4e78312b05edceb693aa03a5ad311d1c4a0f1b9e3f4e9a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D introduces the list after a complete clause and gives its two causes as parallel noun phrases.",
+    "findings": []
+  },
+  {
+    "id": "C26",
+    "item": "sat-1-r2-upper-q26",
+    "item_hash": "98ca949002deedb139cc05b1d6bb31f4b5a2ba64a66454bf0c596bb1c03bffe3",
+    "slot_hash": "7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "D correctly counts 198 distinct loans for the two listed uses. Specify those uses in the stem and rationale, and update the task fingerprint.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The stem and keyed rationale refer to at least one business use without limiting the claim to the two listed uses. The notes establish 198 loans for those uses and leave any additional business uses unaccounted for."
+      },
+      {
+        "kind": "scope",
+        "summary": "The fingerprint calls for identifying a minority and a majority within a subgroup. The task instead asks for a count that removes overlap and a sourced description without assigning a motive."
+      }
+    ]
+  }
+]

@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The teaching case, the town of Tarrow, its mayor and its water law are invented for this form; no historical account or published text was consulted, quoted or adapted.
+  statement: >-
+    The teaching case, the town of Tarrow, its mayor and its water law are invented for this form; no historical account or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the transition choices, explanation and distractor notes to clarify the argument structure.
   registered:
     settings:
     - Tarrow
@@ -32,31 +33,35 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a teaching case about the invented town of Tarrow, many accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council passed the law three months later. ______ the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made.
+  - In a teaching case about the invented town of Tarrow, popular accounts credit the wording of the town's clean-water law specifically to the mayor's 1891 speech. Council minutes show that a committee approved a draft in 1889 and that no substantive textual changes were recorded after the speech. Still, the speech was widely admired, and the council passed the law three months later, apparent evidence for that popular account. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: Still,
-  B: Moreover,
-  C: Consequently,
-  D: Likewise,
+  A: "Nevertheless, those facts establish only that the speech was admired and preceded the vote; they do not show that it shaped the law's wording."
+  B: "Therefore, those facts establish only that the speech was admired and preceded the vote; they do not show that it shaped the law's wording."
+  C: "Even so, the absence of recorded substantive changes proves that the speech made no changes to the draft."
+  D: "Nevertheless, the speech persuaded the council to pass the law, though it did not shape the wording."
 key: A
 support:
   quotes:
-  - many accounts credit the mayor's speech of 1891 for the town's clean-water law
+  - a committee approved a draft in 1889
+  - the speech was widely admired
+  - the council passed the law three months later
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The first two sentences give reasons to credit the speech: it was admired and the law followed it. The last sentence says that, according to the minutes, a committee had drafted the law two years earlier and the speech announced a decision already made, which undercuts that credit, and Still marks a point that holds despite the concession just made.'
+  text: >-
+    Choice A is correct. The passage presents favorable reception and a later vote as apparent support for the popular account. Nevertheless concedes that evidence while qualifying its reach: neither fact establishes that the speech shaped the wording. The earlier draft and lack of recorded substantive changes raise doubt about the wording claim but do not establish that no changes occurred.
 - type: paragraph
-  text: Choice B would add a point in the same direction, but the minutes weaken the claim for the speech. Choice C would make the minutes a result of the speech and the law, though they report a decision already made before the speech. Choice D would suggest the minutes agree with the earlier sentences, but they point away from the speech as the cause.
+  text: >-
+    Choice B's qualification is supported, but Therefore presents it as a consequence instead of conceding the apparent support in the preceding sentence. Choice C overstates the record: no recorded changes do not prove no changes occurred. Choice D asserts that the speech persuaded the council, a cause the passage does not establish, and also asserts it did not shape wording.
 distractors:
 - option: B
-  error: addition-for-counter
-  note: Adds a further point in the same direction, but the minutes undercut the credit given to the speech.
+  error: consequence-for-concession
+  note: The sentence qualifies apparent evidence for the popular account, so Therefore does not express the needed concession.
 - option: C
-  error: result-for-counter
-  note: Signals that the minutes follow from the speech and the law, but the minutes report a decision already made before the speech.
+  error: absence-of-record-overclaim
+  note: No recorded substantive changes do not prove that no changes occurred.
 - option: D
-  error: likeness-for-counter
-  note: Signals that the minutes match what came before, but the minutes point away from the speech as the cause.
+  error: unsupported-cause
+  note: The passage does not establish that the speech persuaded the council to pass the law.
