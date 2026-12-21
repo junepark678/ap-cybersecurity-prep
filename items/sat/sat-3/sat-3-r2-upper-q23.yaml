@@ -20,53 +20,60 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: choose-transition
-  concept: experimental-results
-  evidence_kind: controlled-comparison
-  direction: rejects-single-winner
+  task_shape: infer-from-controlled-comparison
+  concept: wavelength-trait-response
+  evidence_kind: contrasting-observed-traits
+  direction: infers-differential-response
 passage:
   kind: text
   paragraphs:
-  - In a greenhouse trial, researchers changed the wavelength of supplemental light while keeping its
-    daily duration and intensity constant. Basil seedlings under amber light produced broad leaves but
-    little stem extension. Under blue light, stems lengthened, though the leaves stayed smaller. The team
-    had expected a single wavelength to improve both traits. ______
+  - In a greenhouse trial, researchers changed the wavelength of supplemental light while keeping
+    its daily duration and intensity constant. Basil seedlings under amber light produced broad
+    leaves but little stem extension. Under blue light, stems lengthened, though the leaves stayed
+    smaller. The team had expected a single wavelength to improve both traits. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The results confirm that amber light improved both traits more than blue light did.
-  B: The results show that daily light duration mattered more than wavelength.
-  C: The results instead suggest that the two growth traits responded differently to wavelength.
-  D: The results establish that blue light caused the seedlings' leaves to stop growing.
+  A: Amber light improved both leaf width and stem extension, while blue light improved neither
+    trait.
+  B: Because duration and intensity were constant, the trial shows those factors had no effect on
+    either trait.
+  C: The differing leaf and stem responses indicate that wavelength did not affect the two traits
+    in the same way.
+  D: Blue light increased stem extension, proving that it would also produce broader leaves with
+    longer exposure.
 key: C
 support:
   quotes:
-  - keeping its daily duration and intensity constant
-  - Under blue light, stems lengthened, though the leaves stayed smaller
+  - Basil seedlings under amber light produced broad leaves but little stem extension.
+  - Under blue light, stems lengthened, though the leaves stayed smaller.
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. The observations separate leaf breadth from stem extension: amber favored
-    one and blue the other. Since duration was held constant, the results do not compare durations; they
-    also neither confirm a single winner nor show stopped leaf growth.'
+  text: Choice C is correct. The observed combination of broader leaves under amber and longer stems
+    under blue supports different responses by trait.
 - type: paragraph
-  text: Choice A is incorrect. Amber produced broad leaves but little stem extension, so it did not improve
-    both traits.
+  text: Choice A is incorrect. Amber seedlings had little stem extension, and blue seedlings had
+    longer stems, so neither part of this comparison fits.
 - type: paragraph
-  text: Choice B is incorrect. Daily duration stayed constant; the trial offers no comparison of different
-    durations.
+  text: Choice B is incorrect. Holding duration and intensity constant isolates the wavelength comparison;
+    it does not test whether those factors affect growth.
 - type: paragraph
-  text: Choice D is incorrect. Blue-light leaves were smaller, not described as having stopped growing.
+  text: Choice D is incorrect. The trial reports smaller leaves under blue, and it gives no evidence
+    about what longer exposure would do.
 distractors:
 - option: A
   error: overgeneralizes-amber
-  note: Amber produced broad leaves but little stem extension, so it did not improve both traits.
+  note: Amber seedlings had little stem extension, and blue seedlings had longer stems, so neither
+    part of this comparison fits.
 - option: B
   error: changes-variable
-  note: Daily duration stayed constant; the trial offers no comparison of different durations.
+  note: Holding duration and intensity constant isolates the wavelength comparison; it does not
+    test whether those factors affect growth.
 - option: D
   error: claims-stoppage
-  note: Blue-light leaves were smaller, not described as having stopped growing.
+  note: The trial reports smaller leaves under blue, and it gives no evidence about what longer
+    exposure would do.
