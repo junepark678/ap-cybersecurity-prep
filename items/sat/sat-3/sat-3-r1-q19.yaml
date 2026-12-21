@@ -23,54 +23,46 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: possessive
-  concept: singular-possessive-and-agreement
-  evidence_kind: punctuation
-  direction: ownership
+  task_shape: subject-verb-agreement
+  concept: head-noun-agreement
+  evidence_kind: syntax
+  direction: agreement
 passage:
   kind: text
   paragraphs:
-  - A regional survey examined one mill's shift schedules and interviewed workers who coordinated
-    care for children or relatives. The report found that supervisors who posted schedule changes
-    several days ahead gave employees more time to arrange care. It did not claim that every worker
-    preferred schedules that changed weekly. ______
+  - A harbor study logged ferry departures during six weeks of changing weather. On several windy
+    days, crews waited for a lull before loading freight, while on calmer days they followed the
+    posted timetable. Researchers compared the logs with interviews conducted after each shift.
+    ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The mill findings suggest that advance notice can make changing work hours easier to manage.
-  B: The mills' findings suggest that advance notice can make changing work hours easier to manage.
-  C: The mill's findings suggest that advance notice can make changing work hours easier to manage.
-  D: The mill's findings suggests that advance notice can make changing work hours easier to manage.
+  A: A series of interviews show how crews adjust loading.
+  B: A series of interviews have shown how crews adjust loading.
+  C: A series of interviews showing how crews adjust loading.
+  D: A series of interviews shows how crews adjust loading.
 key: D
 support:
-  convention: singular-possessive-apostrophe
+  convention: subject-verb-agreement
   quotes:
-  - one mill's shift schedules
-  - The report found that supervisors
+  - Researchers compared the logs with interviews conducted after each shift
 rationale:
 - type: paragraph
-  text: Choice D is correct. The possessive noun is correct, but the singular subject mill’s findings
-    requires the verb suggest, not suggests.
+  text: Choice D is correct. Series is the singular subject head, so it takes shows.
 - type: paragraph
-  text: Choice A is incorrect. Without an apostrophe, mill findings is a noun modifier and does
-    not mark the mill as the source or possessor of the findings.
+  text: Choice A is incorrect. Show incorrectly agrees with interviews instead of singular series.
 - type: paragraph
-  text: Choice B is incorrect. The plural possessive mills’ identifies findings belonging to multiple
-    mills, but the survey examined one mill.
+  text: Choice B is incorrect. Have incorrectly agrees with interviews instead of singular series.
 - type: paragraph
-  text: Choice C is incorrect. The singular possessive mill’s correctly identifies the single mill
-    as the source of the findings.
+  text: Choice C is incorrect. Showing does not provide a finite verb.
 distractors:
 - option: A
-  error: missing-possessive
-  note: Without an apostrophe, mill findings is a noun modifier and does not mark the mill as the
-    source or possessor of the findings.
+  error: agreement-with-nearest-noun
+  note: Show incorrectly agrees with interviews instead of singular series.
 - option: B
-  error: wrong-number
-  note: The plural possessive mills’ identifies findings belonging to multiple mills, but the survey
-    examined one mill.
+  error: auxiliary-agreement
+  note: Have incorrectly agrees with interviews instead of singular series.
 - option: C
-  error: meaning
-  note: The singular possessive mill’s correctly identifies the single mill as the source of the
-    findings.
+  error: participle-fragment
+  note: Showing does not provide a finite verb.

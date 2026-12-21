@@ -24,56 +24,46 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-punctuation
-  concept: paired-commas-entire-referent
-  evidence_kind: punctuation
-  direction: paired-commas
+  concept: intervening-phrase-agreement
+  evidence_kind: syntax
+  direction: agreement
 passage:
   kind: text
   paragraphs:
-  - Researchers studying a small glacier placed stakes across its lower edge and measured their
-    positions each spring. Several stakes shifted downhill, though the amount varied across the
-    valley. Because snowfall can bury a stake and make its movement difficult to track, the team
-    compared photographs of the entire glacier taken from the same ridge each spring. The combined
-    records indicated that the lower edge advanced during one unusually snowy year. ______
+  - At a neighborhood greenhouse, staff tested whether a lightweight awning could reduce water loss
+    from young plants during a dry spell. They placed similar saplings in paired beds and covered
+    one bed at midday. The covered soil stayed cooler in repeated checks, even when afternoon sunlight
+    reached the uncovered bed. In the second week, ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The photographs, which were taken from the same ridge each spring, helped researchers compare
-    the glacier's edge over time.
-  B: The photographs that were taken from the same ridge each spring helped researchers compare
-    the glacier's edge over time.
-  C: The photographs, which were taken from the same ridge each spring helped researchers compare
-    the glacier's edge over time.
-  D: The photographs—which were taken from the same ridge each spring; helped researchers compare
-    the glacier's edge over time.
+  A: the sapling, shaded by the awning, lost less water.
+  B: the sapling, shaded by the awning, lose less water.
+  C: the sapling shaded by the awning, lost less water.
+  D: the sapling—shaded by the awning; lost less water.
 key: A
 support:
-  convention: paired-commas
+  convention: subject-verb-agreement
   quotes:
-  - the team compared photographs of the entire glacier taken from the same ridge each spring
+  - The covered soil stayed cooler in repeated checks
 rationale:
 - type: paragraph
-  text: Choice A is correct. The sentence refers to the complete, already identified set of photographs;
-    the relative clause adds information and is correctly enclosed by commas.
+  text: Choice A is correct. The singular subject sapling agrees with lost, and commas enclose the
+    nonessential phrase.
 - type: paragraph
-  text: Choice B is incorrect. Without commas, the clause restricts which photographs are meant,
-    although the passage has already identified the full set.
+  text: Choice B is incorrect. The plural verb lose disagrees with singular sapling.
 - type: paragraph
-  text: Choice C is incorrect. The supplementary clause lacks its closing comma before the main
-    verb helped.
+  text: Choice C is incorrect. The nonessential phrase needs an opening comma.
 - type: paragraph
-  text: Choice D is incorrect. The opening dash can mark an interruption, but a semicolon cannot
-    close the clause before its predicate.
+  text: Choice D is incorrect. A semicolon cannot close an inserted phrase inside the clause.
 distractors:
 - option: B
-  error: restrictive-reading
-  note: Without commas, the clause restricts which photographs are meant, although the passage has
-    already identified the full set.
+  error: subject-verb-agreement
+  note: The plural verb lose disagrees with singular sapling.
 - option: C
-  error: missing-comma
-  note: The supplementary clause lacks its closing comma before the main verb helped.
+  error: comma-boundary
+  note: The nonessential phrase needs an opening comma.
 - option: D
-  error: mismatched-punctuation
-  note: The opening dash can mark an interruption, but a semicolon cannot close the clause before
-    its predicate.
+  error: semicolon-boundary
+  note: A semicolon cannot close an inserted phrase inside the clause.

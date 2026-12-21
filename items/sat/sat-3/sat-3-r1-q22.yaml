@@ -23,55 +23,46 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: evidence-based-decision-despite-flat-total
-  evidence_kind: library-hours
-  direction: response
+  task_shape: subject-verb-agreement
+  concept: head-noun-agreement
+  evidence_kind: syntax
+  direction: agreement
 passage:
   kind: text
   paragraphs:
-  - A town library piloted an earlier weekday opening for a month. Morning visits rose, but afternoon
-    visits declined by nearly the same amount, leaving daily totals almost unchanged. Staff also
-    observed that many early visitors used the reading room before nearby work shifts. The library
-    then kept the earlier opening and moved one afternoon program to the morning. ______ the decision
-    reflected the value of serving those visitors at a time they could use the library, despite
-    little change in total visits.
+  - A local museum assembled recordings from vendors who worked at the town’s riverside market over
+    several decades. Some speakers recalled routes that vanished after a new road opened; others
+    described stalls that moved when the river flooded. Curators compared the recordings with dated
+    market permits. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: For that reason,
-  B: Even so,
-  C: By comparison,
-  D: For example,
+  A: The collection offers a record of the changing routes.
+  B: The collection of histories offer a record of changing routes.
+  C: The collection, of histories, offers a record of changing routes.
+  D: The collection of histories offering a record of changing routes.
 key: A
 support:
-  convention: transition-logic
+  convention: subject-verb-agreement
   quotes:
-  - many early visitors used the reading room before nearby work shifts
-  - moved one afternoon program to the morning
+  - Curators compared the recordings with dated market permits
 rationale:
 - type: paragraph
-  text: Choice A is correct. This states that the decision followed from early visitors’ use of
-    the reading room before work.
+  text: Choice A is correct. Collection is the singular subject head, so it takes offers.
 - type: paragraph
-  text: Choice B is incorrect. This signals a concession to a contrary fact, but the following clause
-    explains the rationale behind the decision.
+  text: Choice B is incorrect. Offer incorrectly agrees with histories instead of singular collection.
 - type: paragraph
-  text: Choice C is incorrect. This introduces a comparison, while the sentence interprets the reason
-    for the schedule change.
+  text: Choice C is incorrect. The commas wrongly interrupt the subject and its modifier.
 - type: paragraph
-  text: Choice D is incorrect. This introduces an example, but the sentence gives an interpretation
-    of the decision.
+  text: Choice D is incorrect. Offering does not supply a finite verb.
 distractors:
 - option: B
-  error: concession-mismatch
-  note: This signals a concession to a contrary fact, but the following clause explains the rationale
-    behind the decision.
+  error: agreement-with-nearest-noun
+  note: Offer incorrectly agrees with histories instead of singular collection.
 - option: C
-  error: comparison-mismatch
-  note: This introduces a comparison, while the sentence interprets the reason for the schedule
-    change.
+  error: misplaced-comma
+  note: The commas wrongly interrupt the subject and its modifier.
 - option: D
-  error: example-mismatch
-  note: This introduces an example, but the sentence gives an interpretation of the decision.
+  error: fragment
+  note: Offering does not supply a finite verb.
