@@ -48,7 +48,14 @@ def test_the_ledger_is_the_recomputed_ledger() -> None:
     assert load_yaml(LEDGER) == yaml.safe_load(yaml.safe_dump(machine.ledger(), sort_keys=False))
 
 
-STRUCTURAL = {"sat-1-m1-q02", "sat-1-m2-lower-q01", "sat-1-m2-lower-q19"}
+STRUCTURAL = {
+    "sat-1-m1-q02",
+    "sat-1-m2-lower-q01",
+    "sat-1-m2-lower-q19",
+    "sat-1-m2-upper-q01",
+    "sat-1-m2-upper-q06",
+    "sat-1-m2-upper-q19",
+}
 
 
 def test_the_records_name_two_methods_and_reproduce_the_distractors(
@@ -63,7 +70,6 @@ def test_the_records_name_two_methods_and_reproduce_the_distractors(
         assert found["kind"] == ("structural" if name in STRUCTURAL else "exact"), name
 
 
-STRUCTURAL = {"sat-1-m1-q02", "sat-1-m2-upper-q01", "sat-1-m2-upper-q06", "sat-1-m2-upper-q19"}
 
 SPR = {
     "sat-1-m1-q05": ["26"],
