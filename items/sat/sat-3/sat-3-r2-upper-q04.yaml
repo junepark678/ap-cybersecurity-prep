@@ -20,53 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: added-access-bridge
+  concept: second-navigation-view
   evidence_kind: before-after-visitor-use
   direction: support-existing-system
 passage:
   kind: text
   paragraphs:
-  - When a museum began labeling its mineral drawers by chemical composition, some visitors struggled
-    to find familiar specimens. Staff had expected the new system to make relationships among minerals
-    easier to see, but the labels omitted the common names used in the older display. The museum added
-    a small index linking each common name to its drawer. Visitors then found specimens more quickly,
-    and staff kept the composition-based arrangement. The index did not replace the new system; it ______
-    it by connecting technical categories with names visitors already knew.
+  - A conservatory’s new online calendar grouped performances by composer, which helped visitors
+    trace a composer’s work but made it harder to find events by date. The staff added a weekly
+    view that displayed the same performances in chronological order and linked each listing to
+    its composer page. Visitors could now browse either way, and the composer-based archive remained
+    intact. The weekly view ______ the archive by giving visitors another way to navigate it.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: obscured
+  A: replaced
   B: supplemented
-  C: undermined
-  D: standardized
+  C: complicated
+  D: translated
 key: B
 support:
   quotes:
-  - connecting technical categories with names visitors already knew
+  - Visitors could now browse either way
 rationale:
 - type: paragraph
-  text: Choice B is correct. The index added a bridge between familiar names and the new categories while
-    leaving the arrangement in place, so it supplemented the system.
+  text: Choice B is correct. The weekly display added a second navigation method without removing
+    the composer-based archive.
 - type: paragraph
-  text: Choice A is incorrect. The index made drawers easier to locate rather than hiding the arrangement.
+  text: Choice A is incorrect. Visitors retained the composer-based archive and gained another view.
 - type: paragraph
-  text: Choice C is incorrect. Staff retained the composition-based system, so the index did not weaken
-    or challenge it.
+  text: Choice C is incorrect. The added view made browsing possible by date while preserving the
+    original arrangement.
 - type: paragraph
-  text: Choice D is incorrect. The passage does not say the index imposed a uniform rule; it linked two
-    naming systems.
+  text: Choice D is incorrect. The calendar did not convert the archive into another language or
+    represent its content in different terms.
 distractors:
 - option: A
   error: opposite
-  note: The index made drawers easier to locate rather than hiding the arrangement.
+  note: Visitors retained the composer-based archive and gained another view.
 - option: C
   error: contradiction
-  note: Staff retained the composition-based system, so the index did not weaken or challenge it.
+  note: The added view made browsing possible by date while preserving the original arrangement.
 - option: D
   error: wrong-effect
-  note: The passage does not say the index imposed a uniform rule; it linked two naming systems.
+  note: The calendar did not convert the archive into another language or represent its content
+    in different terms.

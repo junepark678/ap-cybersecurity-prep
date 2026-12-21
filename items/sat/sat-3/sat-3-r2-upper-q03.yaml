@@ -20,56 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: broad-intensity-grouping
+  concept: provisional-cross-town-comparison
   evidence_kind: method-and-limitation
   direction: assign-category
 passage:
   kind: text
   paragraphs:
-  - A coastal archive stores ship logs that record the dates and places of storms, but many logs omit
-    wind speed. To estimate storm intensity, historian Mara Venn compared descriptions of damaged sails
-    with measurements from a harbor gauge installed decades later. Her method cannot produce a precise
-    wind speed for every voyage, but it can ______ the storms by intensity. Still, it lets her sort storms
-    into broad intensity groups and test whether severe damage clustered in particular seasons. She presents
-    those groups as a way to guide further research, not as direct instrument readings.
+  - A regional historian wants to compare the severity of spring floods in two towns before gauges
+    were installed. In one town, council minutes list which bridges closed; in the other, merchants’
+    letters describe how long carts waited at crossings. Neither record gives water height, and
+    the towns had different road networks. The historian therefore treats each account as one clue
+    among several, checking whether a pattern in the reported disruptions appears across other surviving
+    records. Any conclusion about relative severity remains ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: replicate
-  B: contradict
-  C: classify
-  D: date
+  A: precise
+  B: provisional
+  C: irrelevant
+  D: chronological
 key: C
 support:
   quotes:
-  - sort storms into broad intensity groups
+  - checking whether a pattern in the reported disruptions appears across other surviving records
 rationale:
 - type: paragraph
-  text: Choice C is correct. The descriptions and later gauge measurements support assigning storms to
-    broad intensity groups, which is to classify them.
+  text: Choice C is correct. The bridge closures and delays bear directly on flood effects, so the
+    records are relevant.
 - type: paragraph
-  text: Choice A is incorrect. The method does not reproduce exact wind-speed readings; the text says
-    it cannot provide precise speeds.
+  text: Choice A is incorrect. The sources do not report measured water heights, so a precise comparison
+    is not possible.
 - type: paragraph
-  text: Choice B is incorrect. Venn uses the evidence to organize storms by intensity, not to refute the
-    records.
+  text: Choice B is incorrect. The historian uses incomplete, differing records and checks them
+    against other evidence, so the comparison remains provisional.
 - type: paragraph
-  text: Choice D is incorrect. The ship logs already record storm dates; the method estimates intensity
-    rather than when storms occurred.
+  text: Choice D is incorrect. The task is to compare severity, not establish when the floods occurred.
 distractors:
 - option: A
   error: wrong-task
-  note: The method does not reproduce exact wind-speed readings; the text says it cannot provide precise
-    speeds.
+  note: The sources do not report measured water heights, so a precise comparison is not possible.
 - option: B
   error: reversal
-  note: Venn uses the evidence to organize storms by intensity, not to refute the records.
+  note: The historian uses incomplete, differing records and checks them against other evidence,
+    so the comparison remains provisional.
 - option: D
   error: wrong-dimension
-  note: The ship logs already record storm dates; the method estimates intensity rather than when storms
-    occurred.
+  note: The task is to compare severity, not establish when the floods occurred.

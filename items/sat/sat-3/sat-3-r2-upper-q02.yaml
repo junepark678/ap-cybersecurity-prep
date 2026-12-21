@@ -20,57 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-function
-  concept: qualified-method
+  concept: quiet-setup-later-payoff
   evidence_kind: final-sentence
   direction: limitation-and-use
 passage:
   kind: text
   paragraphs:
-  - A field team studying sound in a busy train station first placed microphones beside the platforms.
-    Those recordings captured announcements clearly, but passing trains overwhelmed quieter sounds. The
-    researchers then moved the microphones to a tiled corridor behind the ticket hall, where they could
-    distinguish footsteps, a rolling suitcase, and a door closing. Because that corridor remained connected
-    to the station, the team could compare its recordings with platform recordings. The quieter location
-    did not make the corridor a complete picture of the building; it made some details easier to hear.
-    The team described its recordings as ______ for studying sounds masked on the platforms.
+  - 'In her novel, Elian Roe gives the lighthouse keeper a chapter of spare, practical observations:
+    a cracked lens, a missing rung, a gull nesting in the lantern room. The keeper never explains
+    why she has begun recording these small defects. Much later, a storm disables the lamp. The
+    keeper consults the old notebook, repairs the mechanism, and restores the light before the supply
+    boat arrives. Read in retrospect, the early entries seem ______.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: irrelevant
-  B: comprehensive
-  C: useful
-  D: conclusive
+  A: ornamental
+  B: misleading
+  C: foreshadowing
+  D: incidental
 key: C
 support:
   quotes:
-  - made some details easier to hear
+  - repairs the mechanism
 rationale:
 - type: paragraph
-  text: Choice C is correct. The corridor recordings reveal details masked by platform noise, so they
-    are useful for this focused purpose, though not a complete picture of the building.
+  text: Choice C is correct. The early record of defects prepares for the later repair that becomes
+    crucial during the storm.
 - type: paragraph
-  text: Choice A is incorrect. The recordings help the team hear sounds that platform noise masks, so
-    they are relevant to the study.
+  text: Choice A is incorrect. The details later guide a repair, so they do more than decorate the
+    narrative.
 - type: paragraph
-  text: Choice B is incorrect. The text explicitly says the corridor is not a complete picture of the
-    building.
+  text: Choice B is incorrect. The notebook’s observations prove accurate, and the story does not
+    show that they misdirect the reader.
 - type: paragraph
-  text: Choice D is incorrect. The recordings clarify some sounds but do not settle every question about
-    the station’s sound environment.
+  text: Choice D is incorrect. The observations become practically important when the lamp fails.
 distractors:
 - option: A
   error: opposite
-  note: The recordings help the team hear sounds that platform noise masks, so they are relevant to the
-    study.
+  note: The details later guide a repair, so they do more than decorate the narrative.
 - option: B
   error: completeness-claim
-  note: The text explicitly says the corridor is not a complete picture of the building.
+  note: The notebook’s observations prove accurate, and the story does not show that they misdirect
+    the reader.
 - option: D
   error: certainty-claim
-  note: The recordings clarify some sounds but do not settle every question about the station’s sound
-    environment.
+  note: The observations become practically important when the lamp fails.
