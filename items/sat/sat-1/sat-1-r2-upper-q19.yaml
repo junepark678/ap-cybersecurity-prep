@@ -38,25 +38,25 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: 'if the temperature, despite the fluctuating readings from several sensors, have remained below 600 degrees throughout, the vases would have stayed'
-  B: 'if the temperature, despite the fluctuating readings from several sensors, had remained below 600 degrees throughout, the vases would have stayed'
-  C: 'if the temperature, despite the fluctuating readings from several sensors, had remained below 600 degrees throughout, the vases would has stayed'
-  D: 'if the temperature, despite the fluctuating readings from several sensors, have remained below 600 degrees throughout, the vases would has stayed'
+  A: 'if the readings, which the sensor at the center of the kiln records, have shown a temperature below 600 degrees throughout, the vases would have stayed'
+  B: 'if the readings, which the sensor at the center of the kiln records, had shown a temperature below 600 degrees throughout, the vases would have stayed'
+  C: 'if the readings, which the sensor at the center of the kiln record, had shown a temperature below 600 degrees throughout, the vases would have stayed'
+  D: 'if the readings, which the sensor at the center of the kiln record, have shown a temperature below 600 degrees throughout, the vases would have stayed'
 key: B
 support:
   convention: past-unreal-conditional
 rationale:
 - type: paragraph
-  text: Choice B is correct. The record establishes that the temperature exceeded the threshold during the completed firing, so the condition is counterfactual and takes had. The subject vases is plural, but the result construction is the fixed modal phrase would have stayed; the plural readings between the subject and blank do not change the singular subject temperature.
+  text: Choice B is correct. The record establishes that the temperature exceeded the threshold during the completed firing, so the readings could not have shown a temperature below 600 degrees throughout; the condition is counterfactual and takes had shown. In the relative clause, sensor is singular, so it takes records. In the result clause, would have stayed describes the completed past counterfactual.
 - type: paragraph
-  text: 'Choice A uses have with the singular subject temperature, distracted by the intervening plural readings. Choice C incorrectly uses has after would, where the modal requires have. Choice D makes both errors: it uses have with the singular subject and has after would.'
+  text: 'Choice A incorrectly uses have with the plural subject readings in the counterfactual condition; the plural readings are correct, but the completed past condition requires had shown. Choice C uses record with the singular relative-clause subject sensor; it should be records. Choice D makes both errors: record should be records, and have shown should be had shown.'
 distractors:
 - option: A
-  error: agreement-with-intervening-plural
-  note: Lets the intervening plural readings distract from the singular subject temperature; the counterfactual condition requires had.
+  error: past-unreal-conditional
+  note: Uses have shown instead of had shown for the condition contrary to the completed kiln firing.
 - option: C
-  error: modal-agreement
-  note: Uses has after would; the modal phrase requires have, regardless of the plural subject vases.
+  error: agreement-with-intervening-singular
+  note: Uses record with the singular subject sensor in the relative clause; it requires records.
 - option: D
-  error: dual-agreement-errors
-  note: Uses have with singular temperature despite plural readings, and has after would instead of have.
+  error: dual-errors
+  note: Uses record with singular sensor and have shown instead of had shown in the completed past counterfactual.
