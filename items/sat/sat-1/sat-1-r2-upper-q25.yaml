@@ -55,7 +55,7 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The garden section produced 3,600 of the whole roof's 12,000 liters of runoff, so 3,600 ÷ 12,000 = 30 percent. It identifies the garden as occupying about 400 square meters, gives its 2019 planting date, and ties the measured share to the single 2022 storm.
 - type: paragraph
-  text: Choice A gives the area share (40 percent) as the runoff share, although it names the measured 2022 storm. Choice B gives the plausible 40 percent area share as the runoff share and assigns the measurement to 2019. Choice C gives the correct runoff share but assigns the measured storm to 2019. Each distractor changes either the percentage or the year while keeping the claim to one large storm.
+  text: Choice A gives the area share (40 percent) as the runoff share, although it names the measured 2022 storm. Choice B gives the plausible 40 percent area share as the runoff share and assigns the measurement to 2019, changing both the percentage and the year. Choice C gives the correct runoff share but assigns the measured storm to 2019. Each distractor changes the percentage, the year, or both while keeping the claim to one large storm.
 distractors:
   - option: A
     error: area-runoff-confusion
