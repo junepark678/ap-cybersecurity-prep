@@ -13,7 +13,8 @@ import { FIXTURE_PLANS, readCompiledPlan } from './plan-catalogue.mjs';
 const mode = process.argv[2] ?? '';
 const calculator = mode === '--calculator';
 const bcPilot = mode === '--bc-pilot';
-assert.equal(process.argv.length, mode ? 3 : 2, 'usage: node scripts/build-qualification.mjs [--calculator|--bc-pilot]');
+assert(process.argv.length === 2 || (process.argv.length === 3 && (calculator || bcPilot)),
+  'usage: node scripts/build-qualification.mjs [--calculator|--bc-pilot]');
 const extraFixturePlans = calculator ? ['fx-calc'] : [];
 const app = await realpath(new URL('..', import.meta.url));
 const repo = await realpath(join(app, '..'));
