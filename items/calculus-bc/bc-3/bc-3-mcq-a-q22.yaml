@@ -23,42 +23,38 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      Consider the series \(\sum_{n=<<start>>}^{\infty}(-1)^{n+<<sign_shift>>}\frac{n}{n+<<denom_shift>>}\).
-      Which statement explains why the alternating series test does not establish
-      convergence?
+      Consider the series \(\sum_{n=2}^{\infty}(-1)^{n+1}\frac{\ln(n)+1}{\ln(n)}\).
+      Which statement explains why the alternating series test does not establish convergence?
 options:
-  A: The positive terms \(\frac{n}{n+1}\) are not decreasing.
-  B: The terms of the series do not approach zero.
-  C: The signs of the terms do not alternate.
-  D: The positive terms \(\frac{n}{n+1}\) are unbounded.
+  A: The magnitudes of the terms eventually increase.
+  B: The magnitudes of the terms approach a nonzero limit.
+  C: The terms eventually all have the same sign.
+  D: The denominator of the first term is zero.
 key: B
 solution:
   - type: paragraph
     text: >-
-      The positive magnitudes \(a_n=\frac{n}{n+1}\) increase toward 1, so they do not
-      approach zero. In particular, the terms of the series fail the necessary condition
-      \(\lim_{n\to\infty}(-1)^{n+1}a_n=0\). The alternating series test therefore
-      cannot establish convergence.
+      For \(n\ge 2\), the magnitude of each term is \(1+1/\ln(n)\). The signs alternate,
+      and the magnitudes decrease as \(\ln(n)\) increases. However, the magnitudes approach
+      \(1\), so the zero-limit condition of the alternating series test fails.
 methods:
-  - name: check-term-limit
-    summary: Check whether the terms approach zero, a necessary condition for convergence.
-  - name: inspect-alternating-test-conditions
-    summary: Verify the zero-limit and decreasing-magnitude conditions for the alternating series test.
+  - name: inspect-alternating-series-conditions
+    summary: Rewrite the magnitude as a constant plus a reciprocal and check monotonicity and the limiting magnitude.
+  - name: bound-signed-terms-from-zero
+    summary: Compare numerator and denominator to bound the magnitude below by one, then use the corresponding bound on each parity.
 distractors:
   - option: A
-    error: confuse-nondecreasing-with-not-decreasing
-    note: The magnitudes are increasing, but the decisive failure is that their limit is not zero.
+    error: transfer-logarithm-growth-to-reciprocal
+    note: Treats the reciprocal of the increasing positive logarithm as increasing too.
   - option: C
-    error: misread-alternating-signs
-    note: The factor (-1) to consecutive integer powers makes the signs alternate.
+    error: drop-alternating-factor
+    note: Tracks the sign of the positive logarithmic quotient and overlooks the alternating factor.
   - option: D
-    error: confuse-unbounded-with-nonzero-limit
-    note: The magnitudes are bounded above by 1, although they do not tend to zero.
-skeleton: Check the limiting behavior of the term and the monotonicity of its positive magnitude before applying the alternating series test.
-
-params: {start: 1, sign_shift: 1, denom_shift: 1}
+    error: use-index-before-series-start
+    note: Evaluates the denominator at n=1, where it vanishes, although the series starts at n=2.
+skeleton: Use logarithm growth to check the magnitude condition that fails for an alternating series.
+params: {start: 2, sign_shift: 1, numerator_shift: 1}
 bindings:
-  - {in: stem, at: '0', text: 'Consider the series \\(\\sum_{n=<<start>>}^{\\infty}(-1)^{n+<<sign_shift>>}\\frac{n}{n+<<denom_shift>>}\\).'}
+  - {in: stem, at: '0', text: 'Consider the series \(\sum_{n=<<start>>}^{\infty}(-1)^{n+<<sign_shift>>}\frac{\ln(n)+<<numerator_shift>>}{\ln(n)}\).'}
   - {in: stem, at: '0', text: 'Which statement explains why the alternating series test does not establish convergence?'}
 task: 'Which statement explains why the alternating series test does not establish convergence?'
-

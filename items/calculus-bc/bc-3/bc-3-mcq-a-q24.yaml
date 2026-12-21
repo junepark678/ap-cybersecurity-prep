@@ -21,38 +21,40 @@ slot:
   planned_key: D
   fingerprint: {task_shape: analyze, given: parametric, concept: parametric-horizontal-tangent-points}
 stem:
-- type: paragraph
-  text: >-
-    A curve is given parametrically by \(x=t^2-1\) and \(y=t^3-3t\). How many points on the curve have a horizontal tangent?
+  - type: paragraph
+    text: >-
+      A curve is given parametrically by \(x=t^3+2t+6\) and \(y=t^4-2t^2\).
+      At what x-coordinate does the curve have a horizontal tangent with \(t>0\)?
 options:
-  A: \(0.3\)
-  B: \(0.7\)
-  C: \(1.4\)
-  D: \(2\)
+  A: \(-1\)
+  B: \(1\)
+  C: \(7\)
+  D: \(9\)
 key: D
 solution:
-- type: paragraph
-  text: >-
-    For a horizontal tangent, \(dy/dt=3t^2-3=0\), so \(t=\pm1\). At both values, \(dx/dt=2t\ne0\), so each gives a horizontal tangent. They produce the distinct points \((0,2)\) and \((0,-2)\), for a total of 2.
+  - type: paragraph
+    text: >-
+      The slope is zero when \(dy/dt=4t(t^2-1)=0\) and \(dx/dt=3t^2+2\ne0\).
+      Of the roots \(-1,0,1\), only \(t=1\) is positive. At that parameter the
+      x-coordinate is \(1^3+2(1)+6=9\).
 methods:
-- name: parametric-slope-condition
-  summary: Set dy/dt equal to zero and confirm dx/dt is nonzero at each candidate parameter.
-- name: coordinate-check
-  summary: Evaluate the parametric coordinates at each valid horizontal-tangent parameter and count distinct points.
+  - name: parametric-slope-condition
+    summary: Set the vertical derivative equal to zero, then check the parameter condition and the horizontal derivative before evaluating x.
+  - name: parametric-secant-limit
+    summary: Factor both coordinate differences in a secant slope and take the limit as the two parameter values approach each other.
 distractors:
-- option: A
-  error: confuse-horizontal-with-vertical
-  note: Looks for zeros of dx/dt instead of zeros of dy/dt.
-- option: B
-  error: discard-negative-parameter
-  note: Keeps only the positive solution t=1 when solving dy/dt=0.
-- option: C
-  error: count-derivative-roots-with-singular-parameter
-  note: Counts t=0 as well as t=±1, overlooking that t=0 has dx/dt=0 and dy/dt≠0.
-skeleton: For a parametric curve, solve dy/dt=0 and check dx/dt is nonzero before counting points.
-task: 'How many points on the curve x=t^2-1, y=t^3-3t have a horizontal tangent?'
-
-params: {a: 1, b: 3}
+  - option: A
+    error: report-vertical-coordinate
+    note: Evaluates y instead of x at the positive parameter where the tangent is horizontal.
+  - option: B
+    error: report-parameter
+    note: Reports the positive parameter itself instead of the x-coordinate.
+  - option: C
+    error: omit-linear-coordinate-term
+    note: Evaluates the cubic and constant terms of x at the correct parameter but omits the linear term.
+skeleton: Find the parameter of the horizontal tangent in the requested range and evaluate its horizontal coordinate.
+params: {x_cubic: 3, x_coefficient: 2, x_shift: 6, y_quartic: 4, y_coefficient: 2, y_quadratic: 2, cutoff: 0}
 bindings:
-- {in: stem, at: '0', text: 'A curve is given parametrically by \\(x=t^2-<<a>>\\) and \\(y=t^3-<<b>>t\\). How many points on the curve have a horizontal tangent?'}
-- {in: stem, at: '0', text: 'A curve is given parametrically by \\(x=t^2-1\\) and \\(y=t^3-3t\\). How many points on the curve have a horizontal tangent?'}
+  - {in: stem, at: '0', text: 'A curve is given parametrically by \(x=t^<<x_cubic>>+<<x_coefficient>>t+<<x_shift>>\) and \(y=t^<<y_quartic>>-<<y_coefficient>>t^<<y_quadratic>>\).'}
+  - {in: stem, at: '0', text: 'At what x-coordinate does the curve have a horizontal tangent with \(t><<cutoff>>\)?'}
+task: 'At what x-coordinate does the curve have a horizontal tangent with \(t>0\)?'
