@@ -24,35 +24,35 @@ stem:
   - type: paragraph
     text: >-
       Use Euler's method with step size \(0.2\), starting from \(y(0)=1\), to approximate
-      \(y(0.6)\) for the differential equation \(\frac{dy}{dt}=y-2t\). What is the approximation?
+      \(y(0.6)\) for the differential equation \(\frac{dy}{dt}=y-2.1t\). What is the approximation?
 options:
   A: '\(1.200\)'
-  B: '\(1.472\)'
+  B: '\(1.459\)'
   C: '\(1.600\)'
   D: '\(1.728\)'
 key: B
 solution:
   - type: paragraph
     text: >-
-      Euler's update is \(y_{n+1}=y_n+0.2(y_n-2t_n)\). Starting with \((t_0,y_0)=(0,1)\),
-      the successive values are \(y_1=1.2\), \(y_2=1.36\), and \(y_3=1.472\), at
+      Euler's update is \(y_{n+1}=y_n+0.2(y_n-2.1t_n)\). Starting with \((t_0,y_0)=(0,1)\),
+      the successive values are \(y_1=1.2\), \(y_2=1.356\), and \(y_3=1.4592\), at
       \(t=0.2,0.4,0.6\), respectively.
   - type: math-display
-    tex: 'y_3=1+0.2(1-2(0))+0.2(1.2-2(0.2))+0.2(1.36-2(0.4))=1.472'
+    tex: 'y_3=1+0.2(1-2.1(0))+0.2(1.2-2.1(0.2))+0.2(1.356-2.1(0.4))=1.4592'
 methods:
-  - {name: euler-table, summary: Make a table of Euler updates.}
-  - {name: recursive-euler-update, summary: Apply the Euler recurrence at each step.}
+  - {name: euler-table, summary: 'Tabulate the three time values, slopes, and updated estimates.'}
+  - {name: weighted-slope-expansion, summary: 'Expand the recurrence into weighted slope contributions.'}
 distractors:
   - {option: A, error: stop-after-one-step, note: Performs only the first Euler update and reports 1.200.}
   - {option: C, error: freeze-the-slope, note: Repeats the initial slope for all updates.}
   - {option: D, error: ignore-time-term, note: Omits the time term in each slope.}
 calculator_path:
   - op: evaluate
-    expr: "1+0.2*(1-2*0)+0.2*(1.2-2*0.2)+0.2*(1.36-2*0.4)"
-    reads: Three Euler updates, giving 1.472.
+    expr: "1+0.2*(1-2.1*0)+0.2*(1.2-2.1*0.2)+0.2*(1.356-2.1*0.4)"
+    reads: Three Euler updates, giving 1.459.
 skeleton: Apply the Euler recurrence at three successive time values, using each updated estimate in the next slope.
-params: {initial_time: 0, initial_value: 1, step: '0.2', endpoint: '0.6', coefficient: 2}
+params: {initial_time: 0, initial_value: 1, step: '0.2', endpoint: '0.6', coefficient: '2.1'}
 bindings:
   - {in: stem, text: 'Use Euler''s method with step size \(<<step>>\), starting from \(y(<<initial_time>>)=<<initial_value>>\), to approximate \(y(<<endpoint>>)\) for the differential equation \(\frac{dy}{dt}=y-<<coefficient>>t\). What is the approximation?'}
-  - {in: path, text: '1+0.2*(1-2*0)+0.2*(1.2-2*0.2)+0.2*(1.36-2*0.4)'}
+  - {in: path, text: '1+0.2*(1-<<coefficient>>*0)+0.2*(1.2-<<coefficient>>*0.2)+0.2*(1.356-<<coefficient>>*0.4)'}
 task: What is the approximation?

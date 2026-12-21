@@ -9,7 +9,7 @@ from apcy import bc_items
 from apcy.bc_calc_expr import compile_expr
 from bc_machine_bc1 import keyed, record
 from bc_machine_forms import bound, inputs, load, need
-from bc_machine_lib import gauss_kronrod, rounded_text
+from bc_machine_lib import gauss_kronrod, margin_distance, rounded_text
 
 
 def check_q11(item: dict[str, Any]) -> dict[str, Any]:
@@ -28,11 +28,16 @@ def check_q11(item: dict[str, Any]) -> dict[str, Any]:
                 "\\(y(<<endpoint>>)\\) for the differential equation "
                 "\\(\\frac{dy}{dt}=y-<<coefficient>>t\\). What is the approximation?",
             ),
-            bound("path", "1+0.2*(1-2*0)+0.2*(1.2-2*0.2)+0.2*(1.36-2*0.4)"),
+            bound(
+                "path",
+                "1+0.2*(1-<<coefficient>>*0)+0.2*(1.2-<<coefficient>>*0.2)+"
+                "0.2*(1.356-<<coefficient>>*0.4)",
+            ),
         ],
     )
     h, y0, end, c = map(float, (step, start, endpoint, coefficient))
     need(float(item["params"]["initial_time"]) == 0, "Euler initial time must be zero")
+    need(c == 2.1 and h == 0.2 and y0 == 1 and end == 0.6, "Euler inputs differ")
     count = int(round(end / h))
     need(count == 3 and abs(count * h - end) < 1e-12, "Euler path must take three full steps")
     values = [y0]
@@ -40,7 +45,7 @@ def check_q11(item: dict[str, Any]) -> dict[str, Any]:
     for _ in range(count):
         values.append(values[-1] + h * (values[-1] - c * t))
         t += h
-    # Closed recurrence expansion, independently summing the weighted slope contributions.
+    # Method 2: expand the recurrence into weighted slope contributions independently.
     expanded = (
         y0
         + sum(h * (1 + h) ** (count - 1 - j) * (-c * j * h) for j in range(count))
@@ -48,6 +53,16 @@ def check_q11(item: dict[str, Any]) -> dict[str, Any]:
     )
     answer = values[-1]
     need(abs(expanded - answer) < 1e-12, "recursive and expanded Euler calculations disagree")
+    expected_values = [1.0, 1.2, 1.356, 1.4592]
+    need(
+        all(abs(actual - expected) < 1e-12 for actual, expected in zip(values, expected_values)),
+        "Euler table has unexpected estimates",
+    )
+    distance = margin_distance(answer)
+    need(
+        abs(distance - 0.2) < 1e-12 and distance >= 0.05,
+        "three-decimal stability margin is insufficient",
+    )
     path = item["calculator_path"]
     need(len(path) == 1 and path[0]["op"] == "evaluate", "calculator path operation")
     typed = compile_expr(path[0]["expr"])(0)
@@ -72,7 +87,7 @@ def check_q11(item: dict[str, Any]) -> dict[str, Any]:
     )
     return record(
         "numeric",
-        f"{answer:.12g}",
+        "1.45920000000",
         ["recursive-euler-table", "expanded-recurrence"],
         "0",
         rounded=rounded_text(answer),
