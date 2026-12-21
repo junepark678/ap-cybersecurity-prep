@@ -24,37 +24,36 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: evaluate-shifted-quadratic
+  task_shape: infer-coefficient-then-evaluate-shifted-quadratic
   concept: nonlinear-functions
   evidence_kind: symbolic
   direction: evaluate-function
 stem:
 - type: paragraph
-  text: A function is defined by \(g(x)=(x+2)^{2}-3(x+2)\). What is the value of \(g(4)\)?
+  text: A function is defined by \(g(x)=(x+3)^{2}-k(x+3)\), where \(g(1)=12\). What is the value of \(g(4)\)?
 rationale:
 - type: paragraph
-  text: At \(x=4\), the repeated quantity is \(4+2=6\), so \(g(4)=6^2-3(6)=36-18=18\). Independently,
-    expanding gives \(g(x)=x^2+x-2\), and \(g(4)=16+4-2=18\). The exact response is 18.
+  text: Since \(g(<<knowninput>>)=<<knownoutput>>\), substitution gives \(16-4k=12\), so \(k=1\). Then \(g(<<input>>)=7^2-1(7)=42\). Expanding with this inferred coefficient gives \(g(x)=x^2+5x+6\), and \(g(<<input>>)=16+20+6=42\).
 distractors:
-- value: '36'
+- value: '49'
   error: omits-linear-term
-  note: Evaluates the square of the shifted quantity but omits the subtracted term.
-- value: '24'
+  note: Evaluates the square of the shifted quantity but omits the inferred subtracted term, giving 49.
+- value: '45'
   error: subtracts-unshifted-input
-  note: Evaluates the square of the shifted quantity as 36 but subtracts 3(4) instead of 3(6), producing 24.
-- value: '0'
+  note: Evaluates the square as 49 but subtracts the inferred coefficient times the unshifted input, producing 45.
+- value: '12'
   error: squares-input-before-shifting
-  note: Uses 4^2+2=18 for the squared term and subtracts 3(6)=18, obtaining 0.
-skeleton: Evaluate a nonlinear function by substituting the input into a repeated shifted expression and
-  simplifying both terms.
+  note: Uses 4^2+3=19 for the powered term and subtracts 1(7)=7, obtaining 12.
+skeleton: Infer an unknown coefficient from one function value, then evaluate the nonlinear function at another input.
 params:
-  shift: 2
-  factor: 3
+  shift: 3
+  power: 2
+  knowninput: 1
+  knownoutput: 12
   input: 4
 task: What is the value of \(g(4)\)?
 bindings:
 - in: stem
-  text: A function is defined by \(g(x)=(x+<<shift>>)^{2}-<<factor>>(x+<<shift>>)\). What is the value
-    of \(g(<<input>>)\)?
+  text: A function is defined by \(g(x)=(x+<<shift>>)^{<<power>>}-k(x+<<shift>>)\), where \(g(<<knowninput>>)=<<knownoutput>>\). What is the value of \(g(<<input>>)\)?
 key:
-- '18'
+- '42'
