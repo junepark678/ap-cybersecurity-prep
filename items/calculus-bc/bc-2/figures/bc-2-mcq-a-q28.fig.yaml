@@ -1,0 +1,17 @@
+schema_version: 1
+id: bc-2-mcq-a-q28
+kind: polar-curve
+title: Graph of a polar curve with four petals
+window:
+  x: [-7, 7]
+  y: [-3, 3]
+grid:
+  step: 1
+scale: 36
+polar:
+  expr: 2+4*cos(2*x)
+  theta: ["0", "2*pi"]
+  label:
+    text: r = 2 + 4 cos(2θ)
+    x: "4.2"
+    y: "2.5"
