@@ -108,7 +108,7 @@ parts:
       - id: b2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Evaluates a correct equivalent volume setup as 13.404 to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if a correct washer or shell setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 13.404.'
+        earns: 'Evaluates a correct equivalent volume setup as 13.404 to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if a correct equivalent integral setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 13.404.'
         not_earned: 'Does not give a correct volume evaluation or reports a value unsupported by a correct setup.'
         depends: {rule: requires, point: b1}
         rounding: {accepted: ['13.404'], premature: null}

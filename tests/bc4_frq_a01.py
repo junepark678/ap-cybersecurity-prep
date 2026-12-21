@@ -136,6 +136,10 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
             and "setup alone does not earn" in earns,
             f"{part_id}2 must award exact values only with setup and evaluation",
         )
+    need(
+        "a correct equivalent integral setup is shown" in part_of(item, "b")["rubric"][1]["earns"],
+        "b2 must allow every equivalent integral setup",
+    )
     c2 = part_of(item, "c")["rubric"][1]
     need(
         {"1.066", "1.067"}.issubset(set(c2["rounding"]["accepted"]))
