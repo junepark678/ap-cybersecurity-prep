@@ -1,0 +1,252 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-b-q04
+slot:
+  number: 6
+  module: frq-b
+  scope: bc
+  theme: series
+  archetype: series-integral-approximation
+  setting: none
+  representations: [analytic]
+  figure: none
+  practice_points: [1, 1, 6, 1]
+stem:
+  - type: paragraph
+    text: 'Let \(F(x)=\int_{0}^{x}\arctan(t)\,dt\) for \(0\le x\le 1\).'
+params: {lower: 0, endpoint: 1}
+bindings:
+  - {in: stem, text: 'Let \(F(x)=\int_{<<lower>>}^{x}\arctan(t)\,dt\) for \(<<lower>>\le x\le <<endpoint>>\).'}
+parts:
+  - part: a
+    slot: {strand: u10-series-operations, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
+    tags: {unit: 10, skill_groups: ['2.C-2.E', '1.E-1.F', '4.A-4.E']}
+    stem:
+      - type: paragraph
+        text: >-
+          For \(0\le x< 1\), write the Maclaurin series for \(F(x)\).
+          Give the general term and the first \(4\) nonzero terms. Justify your expansion.
+    task: 'write the Maclaurin series for \(F(x)\).'
+    skeleton: Expand the inverse tangent about zero and integrate each term within its radius.
+    params: {radius: 1, displayed_terms: 4}
+    bindings:
+      - {in: stem, text: 'For \(<<lower>>\le x< <<radius>>\), write the Maclaurin series for \(F(x)\).'}
+      - {in: stem, text: 'Give the general term and the first \(<<displayed_terms>>\) nonzero terms. Justify your expansion.'}
+    answer: {text: '\(F(x)=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}=\frac{x^2}{2}-\frac{x^4}{12}+\frac{x^6}{30}-\frac{x^8}{56}+\cdots\).'}
+    solution:
+      - type: paragraph
+        text: >-
+          For \(|t|<1\), the Maclaurin series is
+          \(\arctan(t)=\sum_{n=0}^{\infty}\frac{(-1)^n t^{2n+1}}{2n+1}\).
+          For each \(0\le x<1\), the whole interval \([0,x]\) is inside the radius of convergence,
+          so the power series can be integrated term by term there. Each term gains a factor
+          of \(1/(2n+2)\) and the lower limit contributes zero.
+      - type: math-display
+        tex: 'F(x)=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}=\frac{x^2}{2}-\frac{x^4}{12}+\frac{x^6}{30}-\frac{x^8}{56}+\cdots'
+    methods:
+      - {name: integrate-inverse-tangent, summary: Integrate the inverse tangent series within its radius and use the zero lower limit.}
+      - {name: match-differential-equation, summary: Match coefficients in the analytic identity for the second derivative with both initial values zero.}
+    space: {pages: 1, fits: The starting series and its domain take two lines and the integrated series takes one display.}
+    rubric:
+      - id: a1
+        skill_group: 2.C-2.E
+        kind: procedure
+        earns: >-
+          States or correctly uses the Maclaurin series for \(\arctan(t)\), or correctly
+          uses \(F''(x)=1/(1+x^2)\) with \(F(0)=F'(0)=0\) to obtain coefficients.
+        not_earned: Uses incorrect signs, powers or coefficients in the starting expansion or identity.
+        methods: [integrate-inverse-tangent, match-differential-equation]
+        examples:
+          earning:
+            response: '\(\arctan(t)=t-t^3/3+t^5/5-\cdots\) for \(|t|<1\).'
+            verdict: 'Earned: the inverse tangent expansion is correct.'
+          not_earning:
+            response: '\(\arctan(t)=t+t^3/3+t^5/5+\cdots\) for \(|t|<1\).'
+            verdict: 'Not earned: the inverse tangent coefficients alternate in sign.'
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Integrates the student's series from zero to \(x\) with the correct change in each power
+          and its coefficient, and justifies the operation inside the radius. Equivalent coefficient
+          work with justification of the resulting expansion also earns the point.
+        not_earned: Retains the old power or denominator, or gives no justification of the expansion on the stated interval.
+        methods: [integrate-inverse-tangent, match-differential-equation]
+        depends: {rule: follows, point: a1}
+        examples:
+          earning:
+            response: >-
+              Since \([0,x]\) lies inside the convergence interval for \(0\le x<1\), I can
+              integrate term by term. The monomial gives \(\int_0^x t^{2n+1}\,dt=x^{2n+2}/(2n+2)\).
+            verdict: 'Earned: the operation is valid on the interval and the power and denominator are updated.'
+          not_earning:
+            response: >-
+              Since \([0,x]\) lies inside the convergence interval, I can integrate term by term.
+              I get \(\int_0^x t^{2n+1}\,dt=x^{2n+2}/(2n+1)\).
+            verdict: 'Not earned: the denominator must be the new exponent.'
+      - id: a3
+        skill_group: 4.A-4.E
+        kind: notation
+        earns: Gives a general term and four nonzero terms consistent with the student's termwise work.
+        not_earned: Omits the general term or any of the four terms, or lists terms inconsistent with the formula.
+        methods: [integrate-inverse-tangent, match-differential-equation]
+        depends: {rule: follows, point: a2}
+        examples:
+          earning:
+            response: '\(F(x)=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}=\frac{x^2}{2}-\frac{x^4}{12}+\frac{x^6}{30}-\frac{x^8}{56}+\cdots\).'
+            verdict: 'Earned: the general term and the four listed terms agree.'
+          not_earning:
+            response: '\(F(x)=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}=\frac{x^2}{2}-\frac{x^4}{12}+\frac{x^6}{30}+\cdots\).'
+            verdict: 'Not earned: a fourth nonzero term is missing.'
+  - part: b
+    slot: {strand: u10-alt-error, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem:
+      - type: paragraph
+        text: >-
+          Find the exact sum of the first \(3\) nonzero terms of the Maclaurin series for \(F\) at \(x=1\).
+          Does this sum overestimate or underestimate \(F(1)\)? Justify the direction of the error
+          and show that its absolute value is less than \(\frac{1}{50}\).
+    task: 'Find the exact sum of the first \(3\) nonzero terms of the Maclaurin series for \(F\) at \(x=1\).'
+    skeleton: Evaluate the three-term integral polynomial and show that its signed error lies within the specified tolerance.
+    params: {retained_terms: 3, tolerance_numerator: 1, tolerance_denominator: 50}
+    bindings:
+      - {in: stem, text: 'Find the exact sum of the first \(<<retained_terms>>\) nonzero terms of the Maclaurin series for \(F\) at \(x=<<endpoint>>\).'}
+      - {in: stem, text: 'Does this sum overestimate or underestimate \(F(<<endpoint>>)\)? Justify the direction of the error and show that its absolute value is less than \(\frac{<<tolerance_numerator>>}{<<tolerance_denominator>>}\).'}
+    answer:
+      text: 'The sum is \(\frac{9}{20}\). It overestimates \(F(1)\), with \(0<\frac{9}{20}-F(1)\le\frac{1}{56}<\frac{1}{50}\).'
+      value: '9/20'
+    solution:
+      - type: math-display
+        tex: 'S_3=\frac{1}{2}-\frac{1}{12}+\frac{1}{30}=\frac{27}{60}=\frac{9}{20}'
+      - type: paragraph
+        text: >-
+          Put \(P(t)=t-t^3/3+t^5/5\), so \(S_3=\int_0^1 P(t)\,dt\).
+          The difference \(P(t)-\arctan(t)\) is zero at \(t=0\), and its derivative is
+          \(1-t^2+t^4-1/(1+t^2)=t^6/(1+t^2)\). For \(0<t<1\), this derivative
+          is positive and at most \(t^6\). Integrating from zero to \(t\) gives
+          \(0<P(t)-\arctan(t)\le t^7/7\).
+      - type: paragraph
+        text: >-
+          Integrate this inequality. The integrands are continuous up to the endpoints and
+          the difference is positive throughout the interior, so
+          \(0<S_3-F(1)\le\int_0^1 t^7/7\,dt=\frac{1}{56}<\frac{1}{50}\).
+    methods:
+      - {name: integrate-pointwise-error, summary: Integrate the pointwise alternating remainder inequality for the inverse tangent.}
+      - {name: bound-derivative-error, summary: Bound the derivative of the polynomial-minus-arctangent error by the first omitted power and integrate twice.}
+      - {name: bound-endpoint-tail, summary: Justify the endpoint identity and use the sign and bound of the integrated series tail.}
+    space: {pages: 1, fits: The short exact sum and two error inequalities fit comfortably on the response page.}
+    rubric:
+      - id: b1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Establishes the alternating and decreasing-to-zero hypotheses for the pointwise error
+          or for a justified endpoint series, or establishes a valid alternative error relation.
+        not_earned: Invokes an alternating bound solely from the signs or uses an unsupported error relation.
+        methods: [integrate-pointwise-error, bound-derivative-error, bound-endpoint-tail]
+        examples:
+          earning:
+            response: 'For \(0<t<1\), the signs alternate and the magnitudes \(t^{2n+1}/(2n+1)\) strictly decrease to zero.'
+            verdict: 'Earned: the pointwise remainder bound can be applied.'
+          not_earning:
+            response: 'The terms alternate in sign, so the remainder bound applies.'
+            verdict: 'Not earned: the response omits the condition on the magnitudes.'
+      - id: b2
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: Shows that the sum overestimates and obtains a justified error bound strictly below the stated tolerance.
+        not_earned: Reverses the direction, leaves the error bound unsupported or obtains a bound that fails the requested tolerance.
+        methods: [integrate-pointwise-error, bound-derivative-error, bound-endpoint-tail]
+        depends: {rule: requires, point: b1}
+        examples:
+          earning:
+            response: >-
+              The alternating magnitudes \(t^{2n+1}/(2n+1)\) strictly decrease to zero on \(0<t<1\).
+              The next term \(-t^7/7\) gives \(0<P(t)-\arctan(t)\le t^7/7\), where
+              \(P(t)=t-t^3/3+t^5/5\). Integrating shows
+              \(0<S_3-F(1)\le\frac{1}{56}<\frac{1}{50}\), so the sum overestimates.
+            verdict: 'Earned: the integrated pointwise bound proves the direction and the strict tolerance.'
+          not_earning:
+            response: 'The tail begins with a negative term, so the partial sum underestimates. The absolute error is at most \(\frac{1}{56}\).'
+            verdict: 'Not earned: a negative tail puts the true value below the partial sum.'
+      - id: b3
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: Evaluates the three endpoint terms exactly, showing how they give \(\frac{9}{20}\) or an equivalent number.
+        not_earned: Combines the terms incorrectly or states an exact sum without supporting work.
+        methods: [integrate-pointwise-error, bound-derivative-error, bound-endpoint-tail]
+        examples:
+          earning:
+            response: '\(\frac{1}{2}-\frac{1}{12}+\frac{1}{30}=\frac{30-5+2}{60}=\frac{9}{20}\).'
+            verdict: 'Earned: the work combines the three correct fractions.'
+          not_earning:
+            response: '\(\frac{1}{2}-\frac{1}{12}+\frac{1}{30}=\frac{13}{30}\).'
+            verdict: 'Not earned: the terms are correct but their sum is incorrect.'
+  - part: c
+    slot: {strand: u10-absolute-conditional, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
+    tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem:
+      - type: paragraph
+        text: 'Classify the Maclaurin series for \(F\) at \(x=1\) as absolutely convergent, conditionally convergent, or divergent. Justify your classification.'
+    task: 'Classify the Maclaurin series for \(F\) at \(x=1\) as absolutely convergent, conditionally convergent, or divergent.'
+    skeleton: Use the decay of the integrated coefficients to test the endpoint series for absolute convergence.
+    bindings:
+      - {in: stem, text: 'Classify the Maclaurin series for \(F\) at \(x=<<endpoint>>\) as absolutely convergent, conditionally convergent, or divergent. Justify your classification.'}
+    answer: {text: 'The series converges absolutely at \(x=1\).'}
+    solution:
+      - type: paragraph
+        text: >-
+          At \(x=1\), the magnitude of the term with index \(n\) is \(1/((2n+1)(2n+2))\).
+          For \(n\ge 0\), both denominator factors are at least \(n+1\), so
+          \(0<1/((2n+1)(2n+2))\le 1/(n+1)^2\). The comparison series converges because
+          it is a \(p\)-series with \(p=2\). The Maclaurin series therefore converges absolutely at \(x=1\).
+    methods:
+      - {name: compare-absolute-terms, summary: Compare the endpoint magnitudes with a convergent inverse-square series.}
+      - {name: bound-by-telescoping-series, summary: Bound the magnitudes by a telescoping series of consecutive reciprocal differences.}
+    space: {pages: 1, fits: The term magnitude and its comparison take three or four lines.}
+    rubric:
+      - id: c1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Substitutes \(x=1\) and identifies the endpoint terms or their magnitudes.'
+        not_earned: Gives terms of a different series or gives only a convergence claim.
+        methods: [compare-absolute-terms, bound-by-telescoping-series]
+        examples:
+          earning:
+            response: 'At \(x=1\) the terms are \((-1)^n/((2n+1)(2n+2))\) for \(n\ge 0\).'
+            verdict: 'Earned: the terms are obtained by evaluating the integrated series at the endpoint.'
+          not_earning:
+            response: 'At \(x=1\) the terms are \((-1)^n/(2n+1)\) for \(n\ge 0\).'
+            verdict: 'Not earned: the coefficient is missing the factor from integration.'
+      - id: c2
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: Gives a valid comparison for the absolute terms or an equivalent convergence argument for their sum.
+        not_earned: Uses a lower bound by a convergent series or relies only on the signed terms alternating.
+        methods: [compare-absolute-terms, bound-by-telescoping-series]
+        examples:
+          earning:
+            response: 'For \(n\ge 0\), \(0<1/((2n+1)(2n+2))\le 1/(n+1)^2\).'
+            verdict: 'Earned: the absolute terms are bounded above by the terms of a convergent series.'
+          not_earning:
+            response: 'For \(n\ge 0\), \(1/((2n+1)(2n+2))\ge 1/(n+1)^2\), so the comparison proves convergence.'
+            verdict: 'Not earned: the inequality is reversed and a lower bound would not prove convergence.'
+      - id: c3
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: Uses the convergence argument to conclude that the absolute-value series converges and classifies the endpoint accordingly.
+        not_earned: Gives a classification unsupported by a convergence argument or gives the wrong classification.
+        methods: [compare-absolute-terms, bound-by-telescoping-series]
+        depends: {rule: requires, point: c2}
+        examples:
+          earning:
+            response: >-
+              Since \(0<1/((2n+1)(2n+2))\le 1/(n+1)^2\) and the comparison series is
+              a convergent \(p\)-series with \(p=2\), the series of absolute values converges.
+              The endpoint series converges absolutely.
+            verdict: 'Earned: the comparison proves convergence of the absolute values and supports the classification.'
+          not_earning:
+            response: 'The series converges conditionally because the terms alternate and their magnitudes decrease to zero.'
+            verdict: 'Not earned: that argument leaves open whether the series of absolute values converges.'

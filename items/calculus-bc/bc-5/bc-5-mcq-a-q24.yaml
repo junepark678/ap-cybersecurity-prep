@@ -1,0 +1,80 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q24
+slot:
+  number: 24
+  module: mcq-a
+  unit: 6
+  strand: u6-accumulation-function
+  skill_group: '2.A-2.B'
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: compute, given: table, concept: accumulation-derivative-from-table}
+stem:
+  - type: paragraph
+    text: 'The table gives selected values of a continuous function f. Define G(x)=∫₁ˣ f(t) dt. What is G′(4)?'
+  - type: table
+    columns: ['x', 'f(x)']
+    rows:
+      - ['1', '−2']
+      - ['2', '3']
+      - ['4', '5']
+      - ['6', '9']
+    alt: 'Table of values. x = 1, f(x) = −2; x = 2, f(x) = 3; x = 4, f(x) = 5; x = 6, f(x) = 9.'
+options:
+  A: '\(3\)'
+  B: '\(5\)'
+  C: '\(7\)'
+  D: '\(9\)'
+key: B
+solution:
+  - type: paragraph
+    text: 'By the Fundamental Theorem of Calculus, G′(x)=f(x). The table gives f(4)=5, so G′(4)=5.'
+methods:
+  - name: fundamental-theorem-accumulation
+    summary: Differentiate the accumulation function using the Fundamental Theorem of Calculus.
+  - name: read-integrand-value
+    summary: Read the integrand value at the input from the table.
+distractors:
+  - option: A
+    error: use-neighboring-row
+    note: Reads the value at x = 2 instead of x = 4.
+  - option: C
+    error: confuse-accumulation-and-derivative
+    note: 'Subtracts the first listed value from the value at the requested input: \(f(4)-f(1)=5-(-2)=7\), confusing a change in f-values with \(G′(4)\).'
+  - option: D
+    error: use-last-row
+    note: Reads the value at x = 6 rather than the requested input x = 4.
+skeleton: Differentiate an accumulation function and read the integrand value from a table at the requested input.
+params:
+  lower_bound: 1
+  evaluation_point: 4
+  integrand_value: 5
+  row2_x: 2
+  row2_value: 3
+  row4_x: 6
+  row4_value: 9
+  first_value: -2
+bindings:
+  - {in: stem, at: '0', text: 'The table gives selected values of a continuous function f. Define G(x)=∫₁ˣ f(t) dt. What is G′(<<evaluation_point>>)?'}
+  - {in: stem, at: '1.columns.0', text: 'x'}
+  - {in: stem, at: '1.columns.1', text: 'f(x)'}
+  - {in: stem, at: '1.rows.0.0', text: '<<lower_bound>>'}
+  - {in: stem, at: '1.rows.0.1', text: '<<first_value>>'}
+  - {in: stem, at: '1.rows.1.0', text: '<<row2_x>>'}
+  - {in: stem, at: '1.rows.1.1', text: '<<row2_value>>'}
+  - {in: stem, at: '1.rows.2.0', text: '<<evaluation_point>>'}
+  - {in: stem, at: '1.rows.2.1', text: '<<integrand_value>>'}
+  - {in: stem, at: '1.rows.3.0', text: '<<row4_x>>'}
+  - {in: stem, at: '1.rows.3.1', text: '<<row4_value>>'}
+task: What is G′(4)?

@@ -1,0 +1,229 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-b-q02
+slot:
+  number: 4
+  module: frq-b
+  scope: ab-common
+  theme: differential-equation
+  archetype: exponential-change-context
+  setting: applied
+  representations: [verbal]
+  figure: none
+  practice_points: [4, 1, 3, 1]
+stem:
+- type: paragraph
+  text: >-
+    Under constant illumination, fading pigment mass \(A(t)\) in dyed fabric changes at a rate
+    proportional to the pigment mass present. Time \(t\) is in hours. Initially \(120\) milligrams
+    remain; after \(3\) hours, \(96\) milligrams remain.
+params: {initial_amount: 120, observed_time: 3, observed_amount: 96}
+bindings:
+- in: stem
+  text: >-
+    Under constant illumination, fading pigment mass \(A(t)\) in dyed fabric changes at a rate
+    proportional to the pigment mass present. Time \(t\) is in hours. Initially \(<<initial_amount>>\)
+    milligrams remain; after \(<<observed_time>>\) hours, \(<<observed_amount>>\) milligrams remain.
+scenario:
+  setting: fading pigment under constant illumination
+  objects: [dyed fabric, fading pigment, pigment mass, exposure time, constant illumination]
+parts:
+- part: a
+  slot: {strand: u7-model-verify, calculator: {class: none, ops: []}, answer_form: equation, check: structural, method_named: false, seconds: 270}
+  tags: {unit: 7, skill_groups: [2.C-2.E, 1.E-1.F, 3.E-3.G]}
+  stem:
+  - type: paragraph
+    text: >-
+      Write a differential equation for \(A\), solve the initial-value problem using the
+      observations, and verify that your solution satisfies both observations.
+  task: >-
+    Write a differential equation for \(A\), solve the initial-value problem using the observations,
+    and verify that your solution satisfies both observations.
+  skeleton: Use proportional change to form the differential equation, determine its constant from the two observations, then verify the initial and later values.
+  params: {}
+  bindings: []
+  answer:
+    text: >-
+      The model is \(\frac{dA}{dt}=-kA\), with \(k=\frac{\ln(5/4)}{3}\), and its solution is
+      \(A(t)=120e^{-t\ln(5/4)/3}\).
+  solution:
+  - type: paragraph
+    text: >-
+      Since the pigment mass decreases at a rate proportional to itself, write
+      \(\frac{dA}{dt}=-kA\) for a positive constant \(k\). Separating variables and using
+      \(A(0)=120\) gives \(A(t)=120e^{-kt}\).
+  - type: paragraph
+    text: >-
+      The later observation gives \(96=120e^{-3k}\), so \(e^{-3k}=\frac45\) and
+      \(k=\frac{\ln(5/4)}{3}\). Thus \(A(t)=120e^{-t\ln(5/4)/3}\).
+      At \(t=0\), this is \(120\), and at \(t=3\), it is
+      \(120e^{-\ln(5/4)}=120\cdot\frac45=96\), as required.
+  methods:
+  - {name: exponential-decay-ivp, summary: Solve the proportional-rate differential equation and use the initial and later observations to determine its constant.}
+  space: {pages: 1, fits: 'The differential equation, parameter calculation and two substitutions fit in a short sequence of equations.'}
+  rubric:
+  - id: a1
+    skill_group: 2.C-2.E
+    kind: procedure
+    earns: Writes \(\frac{dA}{dt}=-kA\) for some positive constant \(k\), or an equivalent proportional-rate equation with a negative constant.
+    not_earned: Uses a rate independent of \(A\), gives a positive growth rate, or does not state a differential equation.
+    methods: [exponential-decay-ivp]
+    examples:
+      earning: {response: 'Because the pigment mass decreases proportionally, \(\frac{dA}{dt}=-kA\) with \(k>0\).', verdict: 'Earned: this is the proportional decay differential equation.'}
+      not_earning: {response: '\(\frac{dA}{dt}=-k\), so the pigment mass decreases by a constant amount per hour.', verdict: 'Not earned: this rate is not proportional to the pigment mass present.'}
+  - id: a2
+    skill_group: 1.E-1.F
+    kind: procedure
+    earns: Uses the observations to obtain \(k=\frac{\ln(5/4)}{3}\), or an equivalent exact value.
+    not_earned: Gives an incorrect constant or does not use both the initial and later observations to determine it.
+    methods: [exponential-decay-ivp]
+    examples:
+      earning: {response: '\(96=120e^{-3k}\), so \(k=\frac{\ln(5/4)}{3}\).', verdict: 'Earned: the observed ratio gives the correct decay constant.'}
+      not_earning: {response: '\(96=120e^{3k}\), so \(k=\frac{\ln(5/4)}{3}\).', verdict: 'Not earned: the written equation has growth rather than decay.'}
+  - id: a3
+    skill_group: 3.E-3.G
+    kind: justification
+    earns: Gives the exponential solution using the value of \(k\) from a2 (or the correct value) and substitutes it consistently into both observations. Award follow-through when an incorrect value from a2 is used consistently and both substitutions are shown, even though the second observation then fails; do not require the student to conceal or repair that carried error.
+    not_earned: Gives a formula without substituting into both observations, or does not use the value of \(k\) from a2 consistently.
+    depends: {rule: follows, point: a2}
+    methods: [exponential-decay-ivp]
+    examples:
+      earning:
+        response: >-
+          From \(96=120e^{-3k}\), \(k=\frac{\ln(5/4)}{3}\), so
+          \(A(t)=120e^{-t\ln(5/4)/3}\). It gives \(A(0)=120\) and
+          \(A(3)=120\cdot\frac45=96\).
+        verdict: 'Earned: the solution is obtained and both observations are verified.'
+      not_earning: {response: '\(A(t)=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: neither observation is substituted into the formula.'}
+- part: b
+  slot: {strand: u7-exponential-model, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 180}
+  tags: {unit: 7, skill_groups: [1.C-1.D, 1.E-1.F]}
+  stem:
+  - type: paragraph
+    text: State the instantaneous rate of change of the pigment mass as a function of time.
+  task: State the instantaneous rate of change of the pigment mass as a function of time.
+  skeleton: Differentiate the exponential pigment-mass function with respect to time.
+  params: {}
+  bindings: []
+  answer: {text: '\(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\).'}
+  solution:
+  - type: paragraph
+    text: >-
+      Differentiating \(A(t)=120e^{-t\ln(5/4)/3}\) gives
+      \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) milligrams per hour.
+  methods:
+  - {name: differentiate-exponential-model, summary: Apply the chain rule to the exponential pigment-mass function.}
+  - {name: substitute-into-rate-law, summary: Substitute the exponential model into the proportional-rate equation from part a.}
+  space: {pages: 1, fits: One chain-rule derivative fits in a line.}
+  rubric:
+  - id: b1
+    skill_group: 1.C-1.D
+    kind: setup
+    earns: Shows the chain-rule derivative of the exponential model or directly substitutes the model into the proportional-rate law from part a, including the factor \(-\frac{\ln(5/4)}{3}\).
+    not_earned: Omits the derivative of the exponent or the corresponding proportional-rate factor, or gives no derivative setup.
+    methods: [differentiate-exponential-model, substitute-into-rate-law]
+    setup: Differentiate the stated exponential pigment-mass function by the chain rule, or directly substitute the model into the proportional-rate law from part a.
+    examples:
+      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\left(-\frac{\ln(5/4)}{3}\right)\).', verdict: 'Earned: the chain-rule factor is included.'}
+      not_earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the derivative of the exponent is missing.'}
+  - id: b2
+    skill_group: 1.E-1.F
+    kind: answer
+    earns: Gives \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) or an equivalent correct expression, including the correct unsimplified product from b1 or direct substitution into the proportional-rate law from part a.
+    not_earned: Gives an incorrect derivative or omits a required factor from the derivative setup or proportional-rate substitution.
+    methods: [differentiate-exponential-model, substitute-into-rate-law]
+    examples:
+      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}(-\frac{\ln(5/4)}{3})\).', verdict: 'Earned: this correct unsimplified product is equivalent to the simplified derivative.'}
+      not_earning: {response: '\(\frac{dA}{dt}=-120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the factor \(\ln(5/4)/3\) is missing.'}
+- part: c
+  slot: {strand: u7-separable, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+  tags: {unit: 7, skill_groups: [1.E-1.F, 3.E-3.G, 3.B-3.D]}
+  stem:
+  - type: paragraph
+    text: >-
+      Using the exponential model determined by the observations, find when the pigment mass
+      reaches \(61.44\) milligrams. Give an exact answer and explain why it cannot reach
+      this pigment mass at any other nonnegative time.
+  task: >-
+    Using the exponential model determined by the observations, find when the pigment mass
+    reaches \(61.44\) milligrams. Give an exact answer and explain why it cannot reach this pigment mass
+    at any other nonnegative time.
+  skeleton: Solve the exponential equation for time, then use strict decrease of pigment mass for nonnegative time to establish uniqueness.
+  params: {target_amount: 61.44}
+  bindings:
+  - in: stem
+    text: 'Using the exponential model determined by the observations, find when the pigment mass reaches \(<<target_amount>>\) milligrams.'
+  answer: {text: 'The pigment mass reaches \(61.44\) milligrams at \(t=9\) hours.', value: '9'}
+  solution:
+  - type: paragraph
+    text: >-
+      Set \(61.44=120e^{-t\ln(5/4)/3}\). Since \(61.44/120=(4/5)^3\),
+      \(e^{-t\ln(5/4)/3}=e^{-3\ln(5/4)}\), so \(t=9\) hours. Because
+      \(\frac{dA}{dt}<0\) for \(t\geq0\), the pigment mass is strictly decreasing and can equal
+      \(61.44\) milligrams only once.
+  - type: paragraph
+    text: >-
+      Since \(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}A(t)<0\) for \(t\geq0\), the pigment mass is strictly
+      decreasing. It therefore can equal \(61.44\) milligrams at most once, and the displayed
+      time shows that it does reach this value.
+  methods: [{name: solve-target-and-monotonicity, summary: "Solve the target equation directly or compare successive decay ratios, then use monotonicity to establish uniqueness."}]
+  space: {pages: 1, fits: The logarithmic equation and one monotonicity statement fit comfortably on one page.}
+  rubric:
+  - id: c1
+    skill_group: 1.E-1.F
+    kind: procedure
+    earns: Sets \(61.44=120e^{-t\ln(5/4)/3}\), or uses an equivalent target equation or successive decay ratios to relate the target to the model.
+    not_earned: Uses an incorrect target or model relationship, or gives no setup.
+    methods: [solve-target-and-monotonicity]
+    examples:
+      earning: {response: '\(61.44/120=(4/5)^3\), so the target is three observation intervals after time zero.', verdict: 'Earned: the target is correctly related to the decay ratio.'}
+      not_earning: {response: '\(120=96e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the target and initial pigment mass are interchanged.'}
+  - id: c2
+    skill_group: 3.E-3.G
+    kind: interpretation
+    earns: Solves the correct target equation to give \(t=9\) hours or an equivalent exact value. If c1 uses an incorrect equation, award follow-through for solving that equation correctly and consistently; this point assesses algebra, while c3 separately assesses uniqueness.
+    not_earned: Gives an incorrect time for the equation used or leaves the equation unsolved.
+    depends: {rule: follows, point: c1}
+    methods: [solve-target-and-monotonicity]
+    examples:
+      earning: {response: 'From \(61.44=120e^{-t\ln(5/4)/3}\), \((4/5)^3=e^{-t\ln(5/4)/3}\), so \(t=9\) hours.', verdict: 'Earned: the target equation is solved exactly.'}
+      not_earning: {response: '\(t=\frac{1}{3}\) hours.', verdict: 'Not earned: this time does not solve the target equation.'}
+  - id: c3
+    skill_group: 3.B-3.D
+    kind: justification
+    earns: Establishes uniqueness by noting \(\frac{dA}{dt}<0\) for \(t\geq0\), or otherwise showing the model is strictly decreasing on that domain. Accept the same justification when applied consistently to carried work.
+    not_earned: Claims uniqueness without showing monotonicity or gives a monotonicity claim with the wrong direction.
+    methods: [solve-target-and-monotonicity]
+    examples:
+      earning: {response: '\(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}A(t)<0\), so \(A\) is strictly decreasing and reaches the target at most once.', verdict: 'Earned: strict decrease establishes uniqueness.'}
+      not_earning: {response: 'The exponential model reaches every pigment mass only once.', verdict: 'Not earned: the response does not justify uniqueness on the stated domain.'}
+- part: d
+  slot: {strand: u4-rate-meaning, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 90}
+  tags: {unit: 4, skill_groups: [4.A-4.E]}
+  stem:
+  - type: paragraph
+    text: State the units of the proportionality constant in this exponential decay model.
+  task: State the units of the proportionality constant in this exponential decay model.
+  skeleton: Match the units of the derivative to those of the product kA.
+  params: {}
+  bindings: []
+  answer: {text: 'The units of \(k\) are inverse hours, or hours\(^{-1}\).'}
+  solution:
+  - type: paragraph
+    text: >-
+      The derivative has units of milligrams per hour, while \(A\) has units of milligrams.
+      Therefore \(k\) must have units of inverse hours, \(\text{hours}^{-1}\).
+  methods: [{name: rate-constant-units, summary: Compare the units of the rate and pigment mass in the proportional-rate model.}]
+  space: {pages: 1, fits: A units statement with one sentence of dimensional reasoning fits in two lines.}
+  rubric:
+  - id: d1
+    skill_group: 4.A-4.E
+    kind: units
+    earns: Gives units of inverse hours, such as per hour or \(\text{hours}^{-1}\).
+    not_earned: Gives hours, milligrams, or another unit that is not inverse time.
+    methods: [rate-constant-units]
+    units: inverse hours
+    examples:
+      earning: {response: '\(k\) is measured in \(\text{hours}^{-1}\), or per hour.', verdict: 'Earned: the constant has inverse-time units.'}
+      not_earning: {response: '\(k\) is measured in hours.', verdict: 'Not earned: the units must be inverse time.'}

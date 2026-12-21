@@ -1,0 +1,69 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q20
+slot:
+  number: 20
+  module: mcq-a
+  unit: 7
+  strand: u7-model-verify
+  skill_group: 3.E-3.G
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: justify
+    given: formula
+    concept: verify-solution-of-differential-equation
+stem:
+- type: paragraph
+  text: Which function satisfies the differential equation \(\frac{dy}{dx}-y=e^x\) and the initial condition
+    \(y(0)=1\)?
+options:
+  A: \(y=e^x(x+1)\)
+  B: \(y=e^x\)
+  C: \(y=e^x(x+2)\)
+  D: \(y=xe^x\)
+key: A
+solution:
+- type: paragraph
+  text: For \(y=e^x(x+1)\), the product rule gives \(\frac{dy}{dx}=e^x(x+1)+e^x\). Thus \(\frac{dy}{dx}-y=e^x\),
+    and \(y(0)=1\).
+methods:
+- name: product-rule-substitution
+  summary: Differentiate the product, substitute into the differential equation, and check the initial
+    value.
+- name: integrating-factor
+  summary: Multiply by e^{-x}; then the derivative of e^{-x}y is 1. Integrate and use y(0)=1.
+distractors:
+- option: B
+  error: omit-forcing-term
+  note: For \(y=e^x\), \(\frac{dy}{dx}-y=0\), not \(e^x\).
+- option: C
+  error: initial-value-offset
+  note: This function satisfies \(\frac{dy}{dx}-y=e^x\), but gives \(y(0)=2\), not 1.
+- option: D
+  error: omit-homogeneous-term
+  note: For \(y=xe^x\), the product rule gives \(\frac{dy}{dx}-y=e^x\), but \(y(0)=0\), not 1.
+skeleton: Verify an exponential particular solution of a nonhomogeneous first-order differential equation
+  using the product rule and an initial value.
+params:
+  initial: 1
+  initial_x: 0
+bindings:
+- in: stem
+  at: '0'
+  text: Which function satisfies the differential equation \(\frac{dy}{dx}-y=e^x\) and the initial condition
+    \(y(<<initial_x>>)=<<initial>>\)?
+task: Which function satisfies the differential equation \(\frac{dy}{dx}-y=e^x\) and the initial condition
+  \(y(0)=1\)?

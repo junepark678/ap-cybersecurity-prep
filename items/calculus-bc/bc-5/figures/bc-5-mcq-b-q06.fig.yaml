@@ -1,0 +1,19 @@
+schema_version: 1
+id: bc-5-mcq-b-q06
+kind: derivative-graph
+title: 'Graph of y = f′(x)'
+window: {x: [-3, 5], y: [-3, 3]}
+grid: {step: 1}
+scale: 48
+describe: shape
+curves:
+  - id: fprime
+    expr: '(x-(-2))*(x-(1))*(x-(4))/5'
+    domain: ["-2.5", "4.5"]
+    label: {text: 'y = f′(x)', x: '2.5', y: '2.4'}
+points:
+  - {curve: fprime, x: "-2.5", y: "-2.275", mark: filled}
+  - {curve: fprime, x: -2, y: 0, mark: filled}
+  - {curve: fprime, x: 1, y: 0, mark: filled}
+  - {curve: fprime, x: 4, y: 0, mark: filled}
+  - {curve: fprime, x: "4.5", y: "2.275", mark: filled}

@@ -1,0 +1,80 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q19
+slot:
+  number: 19
+  module: mcq-a
+  unit: 6
+  strand: u6-ftc-evaluate
+  skill_group: '1.E-1.F'
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: table, concept: integral-from-antiderivative-table}
+stem:
+  - type: paragraph
+    text: 'The table gives values of an antiderivative F of f. What is the value of the definite integral \(\int_{0}^{4} f(x)\,dx\)?'
+  - type: table
+    columns: ['x', 'F(x)']
+    rows:
+      - ['0', '\(-2\)']
+      - ['1', '\(1\)']
+      - ['2', '\(3\)']
+      - ['4', '\(6\)']
+    alt: 'Table of values. x = 0, F(x) = −2; x = 1, F(x) = 1; x = 2, F(x) = 3; x = 4, F(x) = 6.'
+options:
+  A: '\(5\)'
+  B: '\(6\)'
+  C: '\(8\)'
+  D: '\(9\)'
+key: C
+solution:
+  - type: paragraph
+    text: 'By the Fundamental Theorem of Calculus, the integral is F(4)−F(0)=6−(−2)=8.'
+methods:
+  - name: ftc-antiderivative-table
+    summary: Subtract the antiderivative value at the lower limit from its value at the upper limit.
+  - name: endpoint-change
+    summary: Read the net change in F between the two integration limits from the table.
+distractors:
+  - option: A
+    error: subtract-interior-value
+    note: 'Subtracts the interior table value at x=1 instead of the lower endpoint: F(4)-F(1)=6-1=5.'
+  - option: B
+    error: upper-value-only
+    note: 'Uses only the upper endpoint value, \(F(4)=6\), and omits the lower endpoint.'
+  - option: D
+    error: add-upper-and-interior-values
+    note: 'Adds the upper endpoint and the interior value at \(x=2\): \(F(4)+F(2)=6+3=9\).'
+skeleton: Use the Fundamental Theorem of Calculus with endpoint values from a table of an antiderivative.
+params:
+  lower: 0
+  upper: 4
+  lower_value: -2
+  upper_value: 6
+  middle_x1: 1
+  middle_y1: 1
+  middle_x2: 2
+  middle_y2: 3
+bindings:
+  - {in: stem, at: '0', text: 'The table gives values of an antiderivative F of f. What is the value of the definite integral \(\int_{<<lower>>}^{<<upper>>} f(x)\,dx\)?'}
+  - {in: stem, at: 1.columns.0, text: x}
+  - {in: stem, at: 1.columns.1, text: F(x)}
+  - {in: stem, at: 1.rows.0.0, text: '<<lower>>'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<lower_value>>\)'}
+  - {in: stem, at: 1.rows.1.0, text: '<<middle_x1>>'}
+  - {in: stem, at: 1.rows.1.1, text: '\(<<middle_y1>>\)'}
+  - {in: stem, at: 1.rows.2.0, text: '<<middle_x2>>'}
+  - {in: stem, at: 1.rows.2.1, text: '\(<<middle_y2>>\)'}
+  - {in: stem, at: 1.rows.3.0, text: '<<upper>>'}
+  - {in: stem, at: 1.rows.3.1, text: '\(<<upper_value>>\)'}
+task: What is the value of the definite integral \(\int_{0}^{4} f(x)\,dx\)?
