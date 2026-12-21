@@ -49,23 +49,25 @@ support:
   convention: subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice B is correct. Whereas introduces the contrasting independent clause, and the comma
-    marks its boundary after the preceding clause.
+  text: Choice B is correct. Whereas introduces a dependent clause that contrasts with the preceding
+    independent clause; the comma marks the clause boundary.
 - type: paragraph
-  text: Choice A is incorrect. Because would claim that the inland trays caused the greater damage
-    in the first clause.
+  text: Choice A is incorrect. Because would frame the inland observation as a cause, although the
+    passage presents two contrasting observations.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot precede the subordinating conjunction whereas
-    in this construction.
+  text: Choice C is incorrect. A semicolon cannot directly precede the subordinating conjunction
+    whereas; the second clause is dependent.
 - type: paragraph
-  text: Choice D is incorrect. Unless makes the second observation a condition rather than a contrast.
+  text: Choice D is incorrect. Unless makes the inland observation a condition rather than a comparison.
 distractors:
 - option: A
   error: unsupported-cause
-  note: Because would claim that the inland trays caused the greater damage in the first clause.
+  note: Because would frame the inland observation as a cause, although the passage presents two
+    contrasting observations.
 - option: C
   error: misused-semicolon
-  note: A semicolon cannot precede the subordinating conjunction whereas in this construction.
+  note: A semicolon cannot directly precede the subordinating conjunction whereas; the second clause
+    is dependent.
 - option: D
   error: illogical-condition
-  note: Unless makes the second observation a condition rather than a contrast.
+  note: Unless makes the inland observation a condition rather than a comparison.

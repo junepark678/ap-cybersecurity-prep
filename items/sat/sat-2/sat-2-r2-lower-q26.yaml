@@ -24,8 +24,8 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: lighthouse-signal-range-and-ship-service
-  evidence_kind: setting-and-mechanism
+  concept: lighthouse-signal-mechanism-and-visibility
+  evidence_kind: location-mechanism-range
   direction: audience-orientation
 passage:
   kind: notes
@@ -43,40 +43,41 @@ stem:
     ships. Which choice most effectively uses relevant information from the notes to accomplish
     this goal?
 options:
-  A: Completed in 1884 on a low island, the Bell Shoal Lighthouse was automated in 1972 and remains
-    active today, but these details do not explain its signal to ships.
-  B: At the mouth of a busy bay, the Bell Shoal Lighthouse used a rotating lens to send a beam visible
-    to approaching ships from as far as 27 kilometers on a clear night.
-  C: The Bell Shoal Lighthouse stands on a low island at the mouth of a busy bay, and its masonry
-    tower rises 31 meters above the island.
-  D: The lighthouse sent a beam visible from 27 kilometers, allowing ships to enter the bay safely
-    in all weather conditions.
+  A: Completed in 1884, the Bell Shoal Lighthouse still operates automatically on a low island at
+    the mouth of a busy bay.
+  B: At a busy bay’s entrance, the Bell Shoal Lighthouse’s lens sent ships a beam visible up to
+    27 kilometers away on clear nights.
+  C: The Bell Shoal Lighthouse rises 31 meters above its low island, beside the visitor center that
+    opened there in 1998.
+  D: Its rotating lens guided ships safely into the bay at night, including during storms and poor
+    visibility.
 key: B
 support:
   notes:
   - 1
-  - 2
   - 3
 rationale:
 - type: paragraph
-  text: Choice B is correct. It names the lighthouse and explains its service to ships with the
-    notes’ visibility fact.
+  text: Choice B is correct. This names the lighthouse and combines its location, lens, and documented
+    visibility to explain its signal to approaching ships.
 - type: paragraph
-  text: Choice A is incorrect. Its dates and continued operation do not explain how the light served
-    approaching ships.
+  text: Choice A is incorrect. This introduces the lighthouse and gives its history, but does not
+    explain how its light served approaching ships.
 - type: paragraph
-  text: Choice C is incorrect. This gives setting and height but omits the lens and its signal to
-    ships.
+  text: Choice C is incorrect. This identifies the lighthouse and combines two setting details,
+    but omits how its light signaled ships.
 - type: paragraph
-  text: Choice D is incorrect. The notes limit visibility to clear nights and do not establish safe
-    entry in all weather.
+  text: Choice D is incorrect. The notes report visibility on clear nights, not safe navigation
+    during storms or poor visibility.
 distractors:
 - option: A
   error: irrelevant-milestones
-  note: Its dates and continued operation do not explain how the light served approaching ships.
+  note: This introduces the lighthouse and gives its history, but does not explain how its light
+    served approaching ships.
 - option: C
   error: setting-without-function
-  note: This gives setting and height but omits the lens and its signal to ships.
+  note: This identifies the lighthouse and combines two setting details, but omits how its light
+    signaled ships.
 - option: D
   error: overstated-conditions
-  note: The notes limit visibility to clear nights and do not establish safe entry in all weather.
+  note: The notes report visibility on clear nights, not safe navigation during storms or poor visibility.

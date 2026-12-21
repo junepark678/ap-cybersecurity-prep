@@ -24,49 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: access-drawback-and-equipment-workaround
-  evidence_kind: site-selection
-  direction: tradeoff
+  concept: archival-limitation-and-permitted-inference
+  evidence_kind: incomplete-municipal-records
+  direction: concession
 passage:
   kind: text
   paragraphs:
-  - A river restoration group chose a trial-planting site with steady water levels, even though
-    it required a longer walk from the road. Sudden flooding can damage young plants, and the chosen
-    site’s water level stayed relatively stable after storms. ______ volunteers could carry equipment
-    in smaller loads. The group planned to mark a narrow footpath so that repeated trips would not
-    disturb nearby seedlings.
+  - 'A municipal archive has two registers from the same decade: one lists the dates when a ferry
+    crossed the inlet, while the other records tolls collected at the landing. Neither register
+    names passengers, and several pages are missing. Researchers therefore cannot reconstruct individual
+    journeys from the ledgers alone. ______, they can compare the surviving dates and receipts to
+    identify when the service was busiest.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Despite the longer walk from the road,
-  B: Because the site had stable water levels,
-  C: As one example of the site’s stable conditions,
-  D: Before the restoration group chose this site,
+  A: Despite those gaps,
+  B: For that reason,
+  C: In date order,
+  D: By naming passengers,
 key: A
 support:
   quotes:
-  - A river restoration group chose a trial-planting site with steady water levels, even though
-    it required a longer walk from the road.
-  - volunteers could carry equipment in smaller loads.
+  - Neither register names passengers, and several pages are missing.
+  - they can compare the surviving dates and receipts to identify when the service was busiest.
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The following clause gives a practical way to manage the access drawback
-    named here.
+  text: Choice A is correct. The transition acknowledges the registers’ limits while introducing
+    a useful inference the surviving records still permit.
 - type: paragraph
-  text: Choice B is incorrect. A steady water level does not cause volunteers to carry smaller loads.
+  text: Choice B is incorrect. The missing pages and absent passenger names limit reconstruction;
+    they do not cause the researchers’ ability to compare surviving records.
 - type: paragraph
-  text: Choice C is incorrect. Load size is a response to access, not an example of steady water.
+  text: Choice C is incorrect. The final clause states an inference, not an ordered sequence of
+    dates or steps.
 - type: paragraph
-  text: Choice D is incorrect. The passage describes equipment logistics after the site was selected.
+  text: Choice D is incorrect. The registers do not name passengers, and naming them would not itself
+    produce the comparison described.
 distractors:
 - option: B
   error: wrong-cause
-  note: A steady water level does not cause volunteers to carry smaller loads.
+  note: The missing pages and absent passenger names limit reconstruction; they do not cause the
+    researchers’ ability to compare surviving records.
 - option: C
   error: wrong-example
-  note: Load size is a response to access, not an example of steady water.
+  note: The final clause states an inference, not an ordered sequence of dates or steps.
 - option: D
   error: wrong-sequence
-  note: The passage describes equipment logistics after the site was selected.
+  note: The registers do not name passengers, and naming them would not itself produce the comparison
+    described.
