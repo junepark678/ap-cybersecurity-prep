@@ -63,8 +63,8 @@ rationale:
     construction began before the first recorded raid during a dispute over gate tolls. It offers the
     interpretation that the walls first asserted gate control and later acquired a defensive use.
 - type: paragraph
-  text: Choice B preserves the sequence of claims but reverses the two purposes. Choice C turns “later
-    gave them a defensive purpose” into no defensive purpose at all. Choice D treats the toll dispute
+  text: Choice B preserves the sequence of claims but reverses the two purposes. Choice C says gate control continued after the raids began, but the passage does not establish that continued
+    purpose; it also omits the later defensive purpose the passage explicitly describes. Choice D treats the toll dispute
     as confirmation of the familiar account, although the passage uses it to motivate a different account.
 distractors:
 - option: B
@@ -72,9 +72,9 @@ distractors:
   note: Keeps the passage’s sequence of claim, evidence, and revision but assigns the two purposes to
     the opposite stages.
 - option: C
-  error: turns-later-use-into-no-use
-  note: Converts the later defensive purpose into no defensive purpose, despite the passage explicitly
-    retaining that later use.
+  error: unsupported-continuation
+  note: Extends the gate-control purpose beyond the construction period without evidence and omits the later
+    defensive purpose the passage does support.
 - option: D
   error: misstates-evidence-role
   note: Treats the toll dispute as support for the familiar account, although it is the evidence behind
