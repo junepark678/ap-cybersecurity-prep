@@ -1,0 +1,78 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q08
+slot:
+  number: 37
+  module: mcq-b
+  unit: 7
+  strand: u7-exponential-model
+  skill_group: 1.E-1.F
+  representation: verbal
+  figure: none
+  family: exponential
+  context: applied
+  calculator:
+    class: active
+    ops:
+    - evaluate
+  answer_form: decimal-3
+  check: numeric
+  difficulty: easy
+  seconds: 110
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: words
+    concept: exponential-decay-time-to-threshold
+stem:
+- type: paragraph
+  text: A vial contains 240 milligrams of medication. The amount remaining after t hours is modeled by A(t)=240(0.82)^t. According to this model, how many hours after the measurement will the amount first fall to 100 milligrams? Give your answer to the nearest thousandth.
+options:
+  A: \(3.000\)
+  B: \(3.500\)
+  C: \(4.000\)
+  D: \(4.412\)
+key: D
+solution:
+- type: paragraph
+  text: "Set the model equal to the threshold: \\(240(0.82)^t=100\\). Taking logarithms gives \\(t=\frac{\\ln(100/240)}{\\ln(0.82)}\approx4.411512\\), so the amount reaches 100 milligrams after 4.412 hours."
+methods:
+- name: solve-exponential-threshold
+  summary: Set the exponential model equal to the threshold and evaluate the logarithmic solution.
+- name: graph-intersection
+  summary: Graph the exponential model and the horizontal threshold, then read their intersection time.
+distractors:
+- option: A
+  error: used-linear-decrease
+  note: Estimated a constant loss of 18 percent of the initial amount per hour instead of repeated proportional decay.
+- option: B
+  error: rounded-logarithmic-time-down
+  note: Rounded the computed time to the nearest whole hour before matching a decimal option.
+- option: C
+  error: reversed-logarithm-ratio
+  note: Used the ratio of logarithms in the wrong order, leading to an overestimate near five hours.
+calculator_path:
+- op: evaluate
+  expr: ln(100/240)/ln(0.82)
+  reads: the elapsed time in hours, approximately 4.411512 to 6 decimal places
+scenario:
+  setting: medication vial decay observation
+  objects:
+  - medication vial
+  - medication amount
+  - elapsed time
+skeleton: Solve an exponential decay model for the time at which it reaches a stated threshold.
+params:
+  initial_amount: 240
+  retention: 0.82
+  threshold: 100
+bindings:
+- in: stem
+  text: A vial contains <<initial_amount>> milligrams of medication.
+- in: stem
+  text: The amount remaining after t hours is modeled by A(t)=<<initial_amount>>(<<retention>>)^t.
+- in: stem
+  text: According to this model, how many hours after the measurement will the amount first fall to <<threshold>> milligrams? Give your answer to the nearest thousandth.
+task: how many hours after the measurement will the amount first fall to 100 milligrams?

@@ -1,0 +1,64 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q09
+slot:
+  number: 38
+  module: mcq-b
+  unit: 10
+  strand: u10-alt-error
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: neutral
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: bound-error
+    given: series-term
+    concept: alternating-error-terms-needed
+stem:
+- type: paragraph
+  text: For the alternating series \(\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{(2n-1)^2}\), how many terms are sufficient to guarantee that the absolute error in the partial sum is less than \(0.00075\)?
+options:
+  A: \(2\)
+  B: \(6\)
+  C: \(11\)
+  D: \(18\)
+key: D
+solution:
+- type: paragraph
+  text: The alternating-series error is at most the magnitude of the first omitted term. After N terms that magnitude is \(1/(2(N+1)-1)^2=1/(2N+1)^2\). Require \(1/(2N+1)^2<0.00075\). For N=17 the bound is 1/1225, which is greater than 0.00075; for N=18 it is 1/1369, which is less than 0.00075. Thus 18 is the least sufficient number of terms.
+methods:
+- name: first-omitted-term-bound
+  summary: Use the alternating-series remainder bound and solve the strict inequality for the first omitted term.
+- name: compare-successive-term-size
+  summary: Find the first index at which the next term has magnitude strictly less than the target error.
+distractors:
+- option: A
+  error: counted-index-from-zero
+  note: Confused the term index with the number of terms and stopped too early.
+- option: B
+  error: used-denominator-index-as-term-count
+  note: Compared the denominator threshold to n directly rather than to 2n−1.
+- option: C
+  error: allowed-equality-at-boundary
+  note: Treated the equality case at the boundary as enough, although the required error is strictly less than 0.01 and the first omitted term must be smaller.
+skeleton: Apply the alternating-series remainder bound and solve a strict inequality for the number of terms.
+params:
+  first_index: 1
+  denominator_scale: 2
+  denominator_shift: 1
+  error_bound: 0.00075
+bindings:
+- in: stem
+  text: For the alternating series \(\sum_{n=<<first_index>>}^{\infty}\frac{(-1)^{n+1}}{(<<denominator_scale>>n-<<denominator_shift>>)^2}\), how many terms are sufficient to guarantee that the absolute error in the partial sum is less than \(<<error_bound>>\)?
+task: how many terms are sufficient to guarantee that the absolute error in the partial sum is less than \(0.00075\)?
