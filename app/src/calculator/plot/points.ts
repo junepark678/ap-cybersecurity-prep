@@ -18,7 +18,9 @@ import { sampleFunction, SAMPLING, type Curve, type SampleSpec } from './sampler
  *   found by bisection and checked the same way, or said in words when it cannot be.
  * - Intersections of f and g are the roots of h = f - g, sampled by the same sampler over the same view, so a pole or a jump of
  *   either is a break of h and never an intersection. Both f and g must have a value at the point, as printed and as found,
- *   and y must be known to within a pixel: where f and g both run off to infinity, h can still cross zero.
+ *   and y must be known to within a pixel: where f and g both run off to infinity, h can still cross zero. Where f and g are
+ *   one curve computed two ways (a fitted line and the row it fits), h is only rounding: where it stays within the measured
+ *   noise of f and g, they are said to be equal there, not to cross at every unit in the last place (`flatsOf`).
  * - Extrema are bracketed by a sign change of the forward differences of the drawn samples of one piece (never across a
  *   break), refined by golden-section search, and kept only when the value at the result stands clear of the rounding noise
  *   on both sides, and of the bracket's two ends. A neighbour that passes the result moves it there (the search can end a
@@ -54,6 +56,8 @@ export const POINTS = {
   goldenProbes: 96,
   /** Times an extremum moves to a neighbour that passes it before it is given up. */
   climbMoves: 16,
+  /** Values along a stretch near zero at which the rounding noise is measured, to tell a function zero within rounding (`flatsOf`). */
+  flatProbes: 9,
   /** Most significant digits printed for any coordinate: the last few of a double are where a noise estimate is least sure. */
   maxDigits: 12
 } as const;
@@ -715,6 +719,84 @@ function* stretchOf(
   return { from: from.x, to: to.x, fromText: honestText(from.x, from.error), toText: honestText(to.x, to.error) };
 }
 
+/** A stretch where a function, or f - g, is zero to within the rounding of what it is made of (`flatsOf`). */
+interface Flat { readonly from: number; readonly to: number; readonly fromText: string; readonly toText: string }
+
+/** Whether `x` lies in one of `flats` (or within a 2048th of a column of one). */
+const inFlat = (flats: readonly Flat[], x: number, context: Context): boolean =>
+  flats.some(flat => x >= flat.from - context.dx / 2048 && x <= flat.to + context.dx / 2048);
+
+/**
+ * The stretches where `fn` is zero only to within rounding: the same curve twice, computed two ways (`x` and `(x + 0.1) - 0.1`,
+ * `sin(x)^2 + cos(x)^2` and `1`, a fitted line and the row it fits exactly), where f - g is a scatter of zeros and units in
+ * the last place, or one function that is zero that way. Each sign change and each turn of that scatter is rounding, not a
+ * crossing or an extremum, so the stretch is said in words as a whole, as an exact stretch of zeros is.
+ *
+ * `sources` are what the rounding of `fn` comes from: f and g for f - g, or `fn` itself. Only a run of three or more samples
+ * of one piece, across more than a column, all within the root bar of zero is looked at, and only one with a sample that is not
+ * exactly zero (a run of exact zeros is the sampler's `zeroSpans`, whose ends are exact). At up to `POINTS.flatProbes` samples
+ * along the run, the rounding noise of every source is measured and summed (`noiseAt`: scaled to the values there, and to
+ * what the evaluation wanders by). A sample is within rounding when |fn| is within twice the larger sum either side of it.
+ * Three or more such samples in a row, across more than a column, are a stretch; its ends are found by bisection with the
+ * largest bound of the run. A crossing of two distinct curves leaves the noise within a few units in the last place of x,
+ * so it never makes one.
+ */
+function* flatsOf(fn: PlottableFunction, sources: readonly PlottableFunction[], curve: Curve, context: Context, budget: Budget): Generator<void, Flat[]> {
+  const flats: Flat[] = [];
+  for (const piece of curve.segments) {
+    const n = piece.length / 2;
+    const px = (k: number): number => piece[2 * k]!;
+    const py = (k: number): number => piece[2 * k + 1]!;
+    for (let start = 0; start < n;) {
+      if (!(Math.abs(py(start)) <= context.rootBar)) { start += 1; continue; }
+      let end = start;
+      while (end + 1 < n && Math.abs(py(end + 1)) <= context.rootBar) end += 1;
+      const run = { start, end };
+      start = end + 1;
+      if (run.end - run.start < 2 || px(run.end) - px(run.start) <= context.dx) continue;
+      let exact = true;
+      for (let k = run.start; k <= run.end; k += 1) if (py(k) !== 0) exact = false;
+      if (exact) continue;
+      const count = run.end - run.start + 1;
+      const probes = Math.min(POINTS.flatProbes, count);
+      const at: number[] = [];
+      for (let j = 0; j < probes; j += 1) at.push(run.start + Math.round(j * (count - 1) / (probes - 1)));
+      const noise: number[] = [];
+      for (const k of at) {
+        let sum = 0;
+        for (const source of sources) sum += yield* noiseAt(source, px(k), context, budget);
+        noise.push(sum);
+      }
+      const bound = Math.min(context.rootBar, 2 * Math.max(...noise));
+      let j = 0;
+      let first = -1;
+      const close = function* (last: number): Generator<void> {
+        if (first >= 0 && last - first >= 2 && px(last) - px(first) > context.dx) {
+          flats.push(yield* stretchOf(fn, px(first), px(last), y => Math.abs(y) <= bound, context, budget));
+        }
+        first = -1;
+      };
+      for (let k = run.start; k <= run.end; k += 1) {
+        while (j + 1 < at.length && at[j + 1]! <= k) j += 1;
+        const here = 2 * Math.max(noise[j]!, noise[Math.min(j + 1, noise.length - 1)]!);
+        if (Math.abs(py(k)) <= here) { if (first < 0) first = k; }
+        else yield* close(k - 1);
+      }
+      yield* close(run.end);
+    }
+  }
+  // Ends found by bisection can reach past a sample that broke a run: stretches that meet are one.
+  flats.sort((a, b) => a.from - b.from);
+  const joined: Flat[] = [];
+  for (const flat of flats) {
+    const last = joined[joined.length - 1];
+    if (last && flat.from <= last.to) {
+      if (flat.to > last.to) joined[joined.length - 1] = { ...last, to: flat.to, toText: flat.toText };
+    } else joined.push(flat);
+  }
+  return joined;
+}
+
 /**
  * Where `fn` has no value, of the x a point was found at and the x it is printed with (the printed one first: a hole is
  * usually at a round number), or null when it has one at both.
@@ -725,16 +807,51 @@ function* offGraph(fn: PlottableFunction, x: number, xText: string, budget: Budg
   return (yield* valueOf(fn, x, budget)) === undefined ? x : null;
 }
 
+/**
+ * The stretches where `fn` is zero, each said once (`zero`): the exact ones the sampler found, and those zero to within
+ * rounding (`flatsOf`), which take in any exact one inside them. Returns the stretches to within rounding.
+ */
+function* zeroStretches(
+  fn: PlottableFunction, sources: readonly PlottableFunction[], curve: Curve, ids: readonly string[], context: Context, budget: Budget, found: Found
+): Generator<void, Flat[]> {
+  const flats = yield* flatsOf(fn, sources, curve, context, budget);
+  const stretches: Flat[] = [...flats];
+  for (const [first, last] of curve.zeroSpans) {
+    if (inFlat(flats, first, context) && inFlat(flats, last, context)) continue;
+    stretches.push(yield* stretchOf(fn, first, last, y => y === 0, context, budget));
+  }
+  for (const stretch of stretches.sort((a, b) => a.from - b.from)) found.notes.push({ kind: 'zero', ids, ...stretch });
+  return flats;
+}
+
+/**
+ * Whether the sampler listed fewer roots than there are: it lists them in order along x and stops at its limit, so the ones
+ * it left out lie past its last. Rounding inside a stretch zero to within rounding is no root: when one stretch runs from
+ * before the last listed root to the right edge of the view, nothing was left out.
+ */
+function moreThanListed(curve: Curve, flats: readonly Flat[], context: Context): boolean {
+  if (!curve.rootsLimited) return false;
+  const last = curve.roots[curve.roots.length - 1];
+  return last === undefined || !flats.some(flat => flat.from <= last && flat.to >= context.spec.view.xMax);
+}
+
+/** Turns and levels with no part in a stretch zero to within rounding: there they are rounding, not the shape of the curve. */
+function outsideFlats(shape: { turns: Turn[]; levels: Level[] }, flats: readonly Flat[]): { turns: Turn[]; levels: Level[] } {
+  const clear = (from: number, to: number): boolean => !flats.some(flat => from <= flat.to && to >= flat.from);
+  return { turns: shape.turns.filter(turn => clear(turn.a.x, turn.b.x)), levels: shape.levels.filter(level => clear(level.first, level.last)) };
+}
+
 function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, budget: Budget, found: Found): Generator<void> {
   const ids = [fn.id];
   if (curve.unresolved.length) found.notes.push({ kind: 'unresolved', ids, at: curve.unresolved });
-  if (curve.rootsLimited) found.notes.push({ kind: 'more', ids, what: 'roots' });
-  for (const [first, last] of curve.zeroSpans) found.notes.push({ kind: 'zero', ids, ...yield* stretchOf(fn, first, last, y => y === 0, context, budget) });
+  // Stretches zero to within rounding, with every root, turn and level of the rounding inside them left out.
+  const flats = yield* zeroStretches(fn, [fn], curve, ids, context, budget, found);
+  if (moreThanListed(curve, flats, context)) found.notes.push({ kind: 'more', ids, what: 'roots' });
 
   // Roots: the sampler's, each checked again, and the ones it joined with a neighbour found again.
-  const zeros = yield* checkedZeros(fn, curve.roots, ids, context, budget, found);
+  const zeros = yield* checkedZeros(fn, curve.roots.filter(root => !inFlat(flats, root, context)), ids, context, budget, found);
   // Extrema: a turn of the forward differences of the samples of one piece; and beside each turn, any root still missing.
-  const { turns, levels } = turnsOf(curve, context);
+  const { turns, levels } = outsideFlats(turnsOf(curve, context), flats);
   for (const level of levels) {
     found.notes.push({ kind: 'level', ids, extreme: level.extreme, y: level.y, ...yield* stretchOf(fn, level.first, level.last, y => y === level.y, context, budget) });
   }
@@ -744,6 +861,7 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
 
   // Endpoints; one where f is zero is a root too.
   for (const end of yield* domainEnds(fn, curve, context, budget)) {
+    if (end.zero && inFlat(flats, end.x, context)) continue;
     if (end.open) { found.notes.push({ kind: 'gap', ids, at: Number(end.xText), atText: end.xText }); continue; }
     const root = end.zero && !knownIn(zeros, end.x, end.xError, context);
     found.points.push(root
@@ -862,15 +980,16 @@ function* intersections(f: PlottableFunction, g: PlottableFunction, context: Con
   if (curve.failure) { found.notes.push({ kind: 'unfinished', ids }); return; }
   if (curve.coarse) { found.notes.push({ kind: 'coarse', ids }); return; }
   if (curve.unresolved.length) found.notes.push({ kind: 'unresolved', ids, at: curve.unresolved });
-  for (const [first, last] of curve.zeroSpans) found.notes.push({ kind: 'zero', ids, ...yield* stretchOf(h, first, last, y => y === 0, context, budget) });
-  if (curve.rootsLimited) found.notes.push({ kind: 'more', ids, what: 'intersections' });
-  const zeros = yield* checkedZeros(h, curve.roots, ids, context, budget, found);
-  const tops = yield* topsOf(h, turnsOf(curve, context).turns, false, context, budget, found);
+  // Where f and g are the same curve to within their rounding, they are equal there, not crossing at every unit in the last place.
+  const flats = yield* zeroStretches(h, [f, g], curve, ids, context, budget, found);
+  if (moreThanListed(curve, flats, context)) found.notes.push({ kind: 'more', ids, what: 'intersections' });
+  const zeros = yield* checkedZeros(h, curve.roots.filter(root => !inFlat(flats, root, context)), ids, context, budget, found);
+  const tops = yield* topsOf(h, outsideFlats(turnsOf(curve, context), flats).turns, false, context, budget, found);
   yield* rootsBesideTurns(h, tops, zeros, ids, context, budget, found);
   for (const zero of zeros) yield* intersectionAt(f, g, zero.x, zero.xError, honestText(zero.x, zero.xError), zero.touch, context, budget, found);
   // Where the domain of f - g ends inside the view with f - g zero there: f and g meet at the end (sqrt(x - 1) and x - 1 at 1).
   for (const end of yield* domainEnds(h, curve, context, budget)) {
-    if (!end.zero || knownIn(zeros, end.x, end.xError, context)) continue;
+    if (!end.zero || knownIn(zeros, end.x, end.xError, context) || inFlat(flats, end.x, context)) continue;
     if (end.open) { found.notes.push({ kind: 'gap', ids, at: Number(end.xText), atText: end.xText }); continue; }
     yield* intersectionAt(f, g, end.x, end.xError, end.xText, false, context, budget, found);
   }

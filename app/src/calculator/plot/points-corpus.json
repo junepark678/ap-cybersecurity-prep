@@ -419,6 +419,31 @@
       "notes": [{ "kind": "level", "ids": ["r1"], "y": "1", "from": "-1", "to": "1", "fromText": "-1", "toText": "1" }]
     },
     {
+      "name": "one parabola typed two ways is one curve, not a row of crossings (calculator size)",
+      "rows": ["(x-1)(x+1)", "x^2-1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x - 1)(x + 1) = x^2 - 1 for every x: the two rows are one curve, equal across the view, so no single intersection is listed; their values differ only by rounding. Each has roots at x = -1 and 1 and its minimum at (0, -1).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-1", "y": "0", "text": "(-1, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-1", "y": "0", "text": "(-1, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "0", "y": "-1", "text": "(0, -1)" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "0", "y": "-1", "text": "(0, -1)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "1", "y": "0", "text": "(1, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "1", "y": "0", "text": "(1, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "an identity: sin(x)^2 + cos(x)^2 and 1 are equal, not crossing (calculator size)",
+      "rows": ["sin(x)^2+cos(x)^2", "1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "sin(x)^2 + cos(x)^2 = 1 for every x: the rows are equal across the view, and their values differ only by rounding. Neither has a root, a maximum or a minimum.",
+      "points": [],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
       "name": "a malformed row is reported, and only the other row's points are listed",
       "rows": ["2x+", "x^2"],
       "malformed": ["r1"],

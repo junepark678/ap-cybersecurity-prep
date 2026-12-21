@@ -4,11 +4,13 @@ Checks app/src/calculator/plot/points-corpus.json without the app. Every closed 
 with Decimal at 60 digits, and every property the fixture claims is checked against the rows: a
 root is a zero, an intersection is where the rows agree, a maximum or minimum beats its neighbours
 on both sides, an endpoint is where the domain ends, and touching means no sign change. A stretch
-note (zero, level) holds on its stretch and stops at both ends; a gap note names an x where a row
-has no value. Each view is then scanned for points the fixture would have missed: sign changes of
-each row and of each pair's difference, turns of each row, and ends of each domain (of a pair's
-difference too, where it is zero), each refined in Decimal and matched to a listed point, or to a
-gap note where the place it closes in on has no value (a hole, or an open end of a domain).
+note (zero, level) holds on its stretch, to within this oracle's precision, and stops at both ends;
+a zero note of a pair says the rows are equal there, so every crossing of their rounding inside it
+is covered. A gap note names an x where a row has no value. Each view is then scanned for points
+the fixture would have missed: sign changes of each row and of each pair's difference, turns of
+each row, and ends of each domain (of a pair's difference too, where it is zero), each refined in
+Decimal and matched to a listed point, or to a gap note where the place it closes in on has no
+value (a hole, or an open end of a domain).
 Malformed rows must not parse here either.
 """
 
@@ -254,14 +256,15 @@ def check_note(rows, note, view):
                 return None if a is None or b is None else a - b
         else:
             value = functions[0].at
+        # Equal to within this oracle's own precision: sin(x)^2 + cos(x)^2 - 1 is 1e-60, not 0.
         for i in range(1, 10):
             t = start + (stop - start) * i / 10
-            assert value(t) == level, f"{kind}: not {level} at {t}"
+            assert abs(value(t) - level) <= TINY, f"{kind}: not {level} at {t}"
         for end, outside in ((start, D(view["xMin"])), (stop, D(view["xMax"]))):
             if end == outside:
                 continue
             step = D("1e-9") if end < outside else D("-1e-9")
-            assert value(end + step) != level, f"{kind}: goes on past {end}"
+            assert abs(value(end + step) - level) > TINY, f"{kind}: goes on past {end}"
     elif kind == "gap":
         x = closed(note["at"])
         assert any(f.at(x) is None for f in functions), "a gap where every row has a value"
@@ -355,8 +358,20 @@ def scan(record):
     xs = [view["xMin"] + (view["xMax"] - view["xMin"]) * (i + shift) / count for i in range(count)]
     missed = []
 
+    stretches = [
+        (note["ids"], closed(note["from"]), closed(note["to"]))
+        for note in record["notes"]
+        if note["kind"] == "zero"
+    ]
+
+    def covered(x, ids):
+        # Inside a stretch where the curve is zero, or the rows are equal: every x there is one.
+        return any(on == ids and start <= x <= stop for on, start, stop in stretches)
+
     def listed(found, kind, ids):
         # A point, or where the place it closes in on has no value, a gap note there.
+        if kind in ("root", "intersection") and covered(found, ids):
+            return True
         place = hole([rows[i] for i in ids], found)
         if place is not None:
             return gap_listed(record, place, ids)
@@ -366,6 +381,9 @@ def scan(record):
         for i in range(count - 1):
             a, b = values[i], values[i + 1]
             if a is None or b is None or a == 0 or (a > 0) == (b > 0):
+                continue
+            # A sign change of rounding inside a stretch the fixture says is zero: nothing to refine
+            if covered(D(repr(xs[i])), ids) and covered(D(repr(xs[i + 1])), ids):
                 continue
             found = refine_zero(exact, xs[i], xs[i + 1])
             if found is not None and not listed(found, name, ids):
@@ -389,6 +407,8 @@ def scan(record):
                 continue
             start = last[0]
             last = (i, rising)
+            if covered(D(repr(xs[start])), ids) and covered(D(repr(xs[i + 1])), ids):
+                continue
             sign = -1 if rising else 1
             found = refine_turn(exact, xs[start], xs[i + 1], sign)
             if found is None or not strict_turn(exact, found, sign):

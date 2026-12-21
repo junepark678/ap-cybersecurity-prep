@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
+import { fitRows } from '../fit/fit';
+import type { DataRow, Model } from '../fit/state';
 import type { Angle } from '../types';
 import { compileAll, type PlotFunction, type PlottableFunction } from './compile';
+import { fitCurve } from './fit-curve';
 import { plotJob } from './jobs';
 import { honestText, pointsJob, POINTS, ulp, type PointsResult } from './points';
 import type { Viewport } from './viewport';
@@ -52,6 +55,24 @@ function runSized(rows: readonly string[], columns: number, height: number): Poi
   let drawn = plot.next();
   while (!drawn.done) drawn = plot.next();
   const job = pointsJob(compiled.filter((fn): fn is PlottableFunction => fn.ok), drawn.value, spec);
+  let found = job.next();
+  while (!found.done) found = job.next();
+  return found.value;
+}
+
+/** As `runSized`, with a fitted curve (#375) for each of `fits` after the rows, as the graph draws them: `fit1`, `fit2`, ... */
+function runFitted(rows: readonly string[], fits: readonly { rows: readonly DataRow[]; model: Model }[], columns: number, height: number): PointsResult {
+  const compiled = compileAll(rows.map((text, index) => ({ id: `r${index + 1}`, text })), 'radians').filter((fn): fn is PlottableFunction => fn.ok);
+  for (const [index, data] of fits.entries()) {
+    const result = fitRows(data.rows, data.model);
+    if (result.status !== 'fit') throw new Error(`no ${data.model} fit`);
+    compiled.push(fitCurve(`fit${index + 1}`, result.fit));
+  }
+  const spec = { view: VIEW, columns, height };
+  const plot = plotJob(compiled, spec);
+  let drawn = plot.next();
+  while (!drawn.done) drawn = plot.next();
+  const job = pointsJob(compiled, drawn.value, spec);
   let found = job.next();
   while (!found.done) found = job.next();
   return found.value;
@@ -294,5 +315,57 @@ describe('the job', () => {
     } finally {
       budget.steps = null;
     }
+  });
+});
+
+describe('the same curve twice, to within rounding (review round 3 of #460)', () => {
+  const SIZES = [[321, 199], [800, 400]] as const;
+  const LINE: readonly DataRow[] = [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']];
+  /** One stretch across the whole view where the rows `ids` are equal (or the row is zero). */
+  const equalEverywhere = (ids: string[]) => [{ kind: 'zero', ids, from: -10, to: 10, fromText: '-10', toText: '10' }];
+  const intersections = (result: PointsResult) => result.points.filter(point => point.kinds.includes('intersection'));
+
+  it('fits the line through (1, 1) to (4, 4) as exactly y = x, whose centred evaluation still rounds differently from x', () => {
+    const result = fitRows(LINE, 'linear');
+    expect(result.status === 'fit' && result.fit.model === 'linear' && [result.fit.m, result.fit.b]).toEqual([1, 0]);
+    const fit = result.status === 'fit' ? result.fit : null;
+    const xs = Array.from({ length: 2001 }, (_, i) => -10 + i / 100);
+    expect(xs.some(x => fit!.predict(x) !== x)).toBe(true);
+  });
+
+  it.each(SIZES)('says a fitted line and the row it fits exactly are equal across the view, with no intersection, at %i by %i', (columns, height) => {
+    const result = runFitted(['x'], [{ rows: LINE, model: 'linear' }], columns, height);
+    expect(intersections(result)).toEqual([]);
+    expect(result.notes).toEqual(equalEverywhere(['r1', 'fit1']));
+  });
+
+  it.each(SIZES)('says an exact quadratic fit and x^2, and an exact exponential fit and 2^x, are equal across the view, at %i by %i', (columns, height) => {
+    const quadratic = runFitted(['x^2'], [{ rows: [['-1', '1'], ['0', '0'], ['1', '1'], ['2', '4']], model: 'quadratic' }], columns, height);
+    expect(intersections(quadratic)).toEqual([]);
+    expect(quadratic.notes).toEqual(equalEverywhere(['r1', 'fit1']));
+    const exponential = runFitted(['2^x'], [{ rows: [['0', '1'], ['1', '2'], ['2', '4'], ['3', '8']], model: 'exponential' }], columns, height);
+    expect(intersections(exponential)).toEqual([]);
+    expect(exponential.notes).toEqual(equalEverywhere(['r1', 'fit1']));
+  });
+
+  it.each(SIZES)('says rows typed two ways are equal, and a row zero only to within rounding is zero, at %i by %i', (columns, height) => {
+    for (const rows of [['x', '(x+0.1)-0.1'], ['(x-1)(x+1)', 'x^2-1'], ['sin(x)^2+cos(x)^2', '1']]) {
+      const result = runSized(rows, columns, height);
+      expect(intersections(result), rows.join(' and ')).toEqual([]);
+      expect(result.notes, rows.join(' and ')).toEqual(equalEverywhere(['r1', 'r2']));
+    }
+    const identity = runSized(['sin(x)^2+cos(x)^2-1'], columns, height);
+    expect(identity.points).toEqual([]);
+    expect(identity.notes).toEqual(equalEverywhere(['r1']));
+  });
+
+  it.each(SIZES)('still lists the one crossing of a fitted line a hair off y = x, at 5/3, at %i by %i', (columns, height) => {
+    // Through (1, 1), (2, 2), (3, 3) and (4, 4.0001): y = 1.00003x - 0.00005, which meets y = x at x = 5/3.
+    const result = runFitted(['x'], [{ rows: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4.0001']], model: 'linear' }], columns, height);
+    const [crossing, ...others] = intersections(result);
+    expect(others).toEqual([]);
+    expect(crossing!.ids).toEqual(['r1', 'fit1']);
+    expect(Math.abs(crossing!.x - 5 / 3)).toBeLessThanOrEqual(crossing!.xError + 1e-9);
+    expect(result.notes).toEqual([]);
   });
 });
