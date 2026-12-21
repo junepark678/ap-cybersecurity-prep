@@ -52,17 +52,24 @@ def line() -> dict[str, Any]:
     }
 
 
-def two_series(kind: str) -> dict[str, Any]:
+def two_series(kind: str, narrow: bool = False) -> dict[str, Any]:
+    """Two series. The wide fixture has six categories and a long title, each wide enough for the
+    legend; the narrow one has three categories and a short title, so only the legend can widen
+    the frame."""
     spec = bar()
     spec.update(
         kind=kind,
-        title="Average fish species counted per reef in a long survey",
+        title="Fish counts" if narrow else "Average fish species counted per reef in a long survey",
+        categories=["Small", "Medium", "Large"] if narrow else [1, 2, 3, 4, 5, 6],
         series=[
             {"id": "first", "label": "Protected area", "values": [8, 14, 22, 20, 18, 16]},
             {"id": "second", "label": "Open waters", "values": [6, 8, 10, 12, 12, 8]},
         ],
         y={"min": 0, "max": 24, "step": 2},
     )
+    if narrow:
+        for series in spec["series"]:
+            series["values"] = series["values"][:3]
     return spec
 
 
@@ -85,9 +92,12 @@ def boxes(svg: str) -> dict[str, list[tuple[float, float, float, float]]]:
     return out
 
 
+@pytest.mark.parametrize("narrow", [False, True])
 @pytest.mark.parametrize("kind", ["bar-graph", "line-graph"])
-def test_a_two_series_graph_keeps_its_title_legend_and_axis_title_apart(kind: str) -> None:
-    spec = two_series(kind)
+def test_a_two_series_graph_keeps_its_title_legend_and_axis_title_apart(
+    kind: str, narrow: bool
+) -> None:
+    spec = two_series(kind, narrow)
     svg = sat_figures.render(spec)
     assert sat_figures.check_svg(spec, svg) == []
     width = float(re.search(r'viewBox="0 0 ([\d.]+) ', svg).group(1))  # type: ignore[union-attr]

@@ -40,8 +40,8 @@ figure:
   long_description: 'Protected area by reef size: Small: 8; Medium: 14; Large: 22. Open waters by reef size: Small: 7; Medium: 9; Large: 10.'
 options:
   A: In both protected and open waters, medium reefs held more species than small reefs and fewer species than large reefs.
-  B: Protected reefs held more species than open reefs at every size, by 1 species on small reefs, 5 on medium reefs and 8 on large reefs.
-  C: On small and medium reefs, protected reefs held 8 and 14 species and open reefs held 7 and 9, so protection raised the count at both sizes.
+  B: Protected reefs held more species than open reefs at every size, and the difference was largest on medium reefs.
+  C: On small and medium reefs, protected reefs averaged 8 and 14 species and open reefs averaged 7 and 9.
   D: Protected reefs held more species than open reefs at every size, by 1 species on small reefs, 5 on medium reefs and 12 on large reefs.
 key: D
 support:
@@ -49,16 +49,16 @@ support:
   - the gain is larger on bigger reefs
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The hypothesis has two parts: that protection raises the species count and that the gain is larger on bigger reefs. The graph gives gaps of 1 species on small reefs (8 against 7), 5 on medium reefs (14 against 9) and 12 on large reefs (22 against 10), so protected reefs hold more species at every size and the difference widens with size.'
+  text: 'Choice D is correct. The hypothesis has two parts: that protection raises the species count and that the gain is larger on bigger reefs. The graph gives gaps of 1 species on small reefs (8 against 7), 5 on medium reefs (14 against 9) and 12 on large reefs (22 against 10), so protected reefs held more species at every size and the observed difference widens with reef size, as the hypothesis predicts.'
 - type: paragraph
-  text: 'Choice A is accurate, but it compares sizes within each condition, so it supports an effect of reef size and not of protection. Choice B has the right pattern but misreads the large reefs: the gap there is 12 species, not 8. Choice C is accurate but covers only two sizes and states only that protection raised the count, so it does not address whether the gain grows with reef size.'
+  text: Choice A is accurate, but it compares sizes within each condition, so it concerns reef size and never sets protected reefs against open ones. Choice B is accurate about the direction at every size, but the difference was largest on large reefs (12 species), not on medium reefs (5). Choice C reports accurate means for two sizes, but it leaves out the large reefs, where the difference is greatest, and leaves the change in the differences for the reader to work out.
 distractors:
 - option: A
   error: size-effect-only
   note: Compares reef sizes within each condition, so it shows an effect of size but never sets protected reefs against open ones.
 - option: B
-  error: misread-bar
-  note: Reports the right pattern of gaps but gives 8 for the large reefs, whose bars are 22 and 10 and so differ by 12.
+  error: misplaces-largest-difference
+  note: Correct that protected reefs held more species at every size, but places the largest difference on medium reefs when the large reefs differ most, by 12.
 - option: C
-  error: supports-half-the-claim
-  note: Shows that protection raised the count at two sizes but says nothing about the gain growing with reef size.
+  error: omits-largest-size
+  note: Gives accurate means for two sizes but leaves out the large reefs and states no change in the difference, so the growth of the gain is left implicit.
