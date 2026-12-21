@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the reefs and every count in the graph are invented for this form; no survey, data set or published text was consulted, quoted or adapted.
+  statement: >-
+    The passage, the reefs and every count in the graph are invented for this form; no survey, data set or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the question, distractors and explanations while retaining the original data and task.
 fingerprint:
   task_shape: choose-data-to-support-hypothesis
   concept: protection-and-reef-size
@@ -39,26 +40,27 @@ figure:
   alt: 'Bar graph: Average fish species per reef. The horizontal axis shows Reef size, with the categories Small, Medium and Large; the vertical axis shows Species per reef from 0 to 24. It shows Protected area and Open waters.'
   long_description: 'Protected area by reef size: Small: 8; Medium: 14; Large: 22. Open waters by reef size: Small: 7; Medium: 9; Large: 10.'
 options:
-  A: In both protected and open waters, medium reefs held more species than small reefs and fewer species than large reefs.
-  B: Protected reefs held more species than open reefs at every size, and the difference was largest on medium reefs.
-  C: On small and medium reefs, protected reefs averaged 8 and 14 species and open reefs averaged 7 and 9.
-  D: Protected reefs held more species than open reefs at every size, by 1 species on small reefs, 5 on medium reefs and 12 on large reefs.
+  A: The protection gap rose by 4 species from small to medium reefs (1 to 5) and by 8 more from medium to large reefs (5 to 13).
+  B: The protection gap rose by 7 species from small to medium reefs (1 to 8) and by 4 more from medium to large reefs (8 to 12).
+  C: The protection gap rose by 4 species from small to medium reefs (1 to 5) and by 6 more from medium to large reefs (5 to 11).
+  D: The protection gap rose by 4 species from small to medium reefs (1 to 5) and by 7 more from medium to large reefs (5 to 12).
 key: D
 support:
   quotes:
   - the gain is larger on bigger reefs
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The hypothesis has two parts: that protection raises the species count and that the gain is larger on bigger reefs. The graph gives gaps of 1 species on small reefs (8 against 7), 5 on medium reefs (14 against 9) and 12 on large reefs (22 against 10), so protected reefs held more species at every size and the observed difference widens with reef size, as the hypothesis predicts.'
+  text: 'Choice D is correct. The protected-over-open gap is 1 species for small reefs (8−7), 5 for medium reefs (14−9), and 12 for large reefs (22−10). The successive changes are therefore 4 species (5−1), then 7 species (12−5), showing that the protection gap grows more from medium to large reefs than from small to medium reefs.'
 - type: paragraph
-  text: Choice A is accurate, but it compares sizes within each condition, so it concerns reef size and never sets protected reefs against open ones. Choice B is accurate about the direction at every size, but the difference was largest on large reefs (12 species), not on medium reefs (5). Choice C reports accurate means for two sizes, but it leaves out the large reefs, where the difference is greatest, and leaves the change in the differences for the reader to work out.
+  text: >-
+    Choice A gives a second change of 8, but the actual gap rises from 5 to 12, a change of 7. Choice B reverses the actual successive changes: 4 then 7, not 7 then 4. Choice C gives a second change of 6, but the actual gap rises from 5 to 12, a change of 7.
 distractors:
-- option: A
-  error: size-effect-only
-  note: Compares reef sizes within each condition, so it shows an effect of size but never sets protected reefs against open ones.
 - option: B
-  error: misplaces-largest-difference
-  note: Correct that protected reefs held more species at every size, but places the largest difference on medium reefs when the large reefs differ most, by 12.
+  error: wrong-gap-change-order
+  note: 'Reverses the two successive changes: the gap grows by 4, then 7, not 7, then 4.'
 - option: C
-  error: omits-largest-size
-  note: Gives accurate means for two sizes but leaves out the large reefs and states no change in the difference, so the growth of the gain is left implicit.
+  error: understated-second-gap-change
+  note: The gap grows by 7, not 6, from medium to large reefs.
+- option: A
+  error: overstated-second-gap-change
+  note: The gap grows by 7, not 8, from medium to large reefs.

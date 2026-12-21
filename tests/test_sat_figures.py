@@ -92,6 +92,9 @@ def boxes(svg: str) -> dict[str, list[tuple[float, float, float, float]]]:
         if name == "rect" and kind == "swatch":
             x, y = float(node.get("x", 0)), float(node.get("y", 0))
             out.setdefault("swatch", []).append((x, y, x + 12, y + 12))
+        if name == "line" and kind == "swatch":
+            x1, x2 = float(node.get("x1", 0)), float(node.get("x2", 0))
+            out.setdefault("swatch", []).append((x1, 30, x2, 42))
     return out
 
 
@@ -123,6 +126,26 @@ def test_the_committed_figures_are_fresh_and_read_back(path: Path) -> None:
     assert (
         sat_figures.check_files(path, path.with_name(path.name.replace(".fig.yaml", ".svg"))) == []
     )
+
+
+def test_line_graph_ties_render_larger_open_markers_after_filled_markers() -> None:
+    spec = sat_figures.load_spec(FIGURES / "sat-1-r2-lower-q11.fig.yaml")
+    svg = sat_figures.render(spec)
+    root = ET.fromstring(svg)
+    ns = "{http://www.w3.org/2000/svg}"
+    for category in ("Noon", "2pm", "6pm", "8pm"):
+        pair = [
+            node
+            for node in root.iter(ns + "circle")
+            if node.get("class") == "mark" and node.get("data-category") == category
+        ]
+        assert [node.get("data-series") for node in pair] == ["sunny", "shaded"]
+        assert float(pair[0].get("r", "0")) == 4
+        assert float(pair[1].get("r", "0")) > float(pair[0].get("r", "0"))
+        assert pair[1].get("fill") == "none"
+        circles = [node for node in root.iter(ns + "circle") if node.get("class") == "mark"]
+        assert circles.index(pair[1]) > circles.index(pair[0])
+    assert sat_figures.check_svg(spec, svg) == []
 
 
 @pytest.mark.parametrize("make", [bar, scatter, line])

@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The notes, the savings bank and every figure in them are invented for this form and written from the author's own ideas; no historical record, data set or published text was consulted, quoted or adapted.
+  statement: >-
+    The notes, the savings bank and every figure in them are invented for this form and written from the author's own ideas; no historical record, data set or published text was consulted, quoted or adapted. Editorial revision: gpt-6-luna (openai).
   registered:
     settings:
     - Daleford
@@ -36,18 +37,18 @@ passage:
   lead: 'A student is writing about the Daleford Women''s Savings Bank, an invented bank from a classroom case study, and has taken the following notes:'
   notes:
   - The Daleford Women's Savings Bank opened in 1887 and took deposits only from women.
-  - Between 1890 and 1910 the bank made 412 loans to women.
-  - Of those 412 loans, 268 paid for equipment or stock for a shop, dairy or sewing business.
+  - Between 1890 and 1910 the bank made 412 loans, all to women.
+  - Of those 412 loans, 180 paid for equipment or stock for a shop or dairy, and 88 paid for equipment or stock for a sewing business; the uses do not overlap.
   - In 31 cases the borrower fell behind on payments, though every loan was eventually settled.
   - A local newspaper in 1905 called the bank “a worthy charity.”
 stem:
 - type: paragraph
-  text: The student wants to suggest that the bank's loans were used mainly to help women run small businesses. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to infer whether a majority of the bank's loans supported the two listed business uses, while observing the period for which the counts apply and avoiding claims about the number of individual borrowers. Which choice best meets the goal?
 options:
-  A: Between 1890 and 1910, the Daleford Women's Savings Bank made 268 loans that paid for equipment or stock for a shop, dairy or sewing business.
-  B: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans to women, and in 31 cases the borrower fell behind on payments, though every loan was eventually settled.
-  C: Opened in 1887 to accept deposits only from women, the Daleford Women's Savings Bank was called “a worthy charity” by a local newspaper in 1905.
-  D: Of the 412 loans that the Daleford Women's Savings Bank made to women between 1890 and 1910, 268 paid for equipment or stock for a shop, dairy or sewing business.
+  A: Between 1890 and 1905, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, a majority for that period.
+  B: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, so most women borrowers used loans for those purposes.
+  C: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, a majority of the money lent.
+  D: Between 1890 and 1910, 268 of the bank's 412 loans supported the two business uses, a majority of loans; the counts do not show that a majority of women borrowed for them.
 key: D
 support:
   notes:
@@ -55,16 +56,16 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D is correct. It combines note 2, which gives the 412 loans made between 1890 and 1910, with note 3, which says that 268 of them paid for equipment or stock for a business. Giving both numbers lets a reader see that business loans were well over half, which supports the word mainly.
+  text: Choice D is correct. Because the categories do not overlap, 180 + 88 = 268 of the bank's 412 loans. Since 268 exceeds half of 412 (206), the two business uses account for a majority of loans from 1890 to 1910. Loan counts do not reveal how many distinct women borrowed, so D limits its inference to loans and their stated period.
 - type: paragraph
-  text: Choice A gives the 268 business loans without the total, so a reader cannot tell whether they were most of the loans. Choice B draws on notes 2 and 4 and describes repayment, not the use of the loans. Choice C draws on notes 1 and 5 and gives the founding policy and a newspaper's opinion, neither of which shows how loans were used.
+  text: Choice A assigns the counts to 1890–1905, though they cover 1890–1910. Choice B infers a majority of individual borrowers from loan counts; one woman could have received multiple loans. Choice C infers a majority of dollars from counts, but no loan amounts are given. Only D makes the supported majority comparison and keeps its scope precise.
 distractors:
 - option: A
-  error: count-without-total
-  note: Gives the count of business loans but not the total of 412, so a reader cannot tell whether business loans were the main use.
+  error: period-overreach
+  note: The listed counts cover 1890–1910 and do not establish the total or proportion for 1890–1905.
 - option: B
-  error: repayment-not-use
-  note: Gives the number of loans and the repayment record, but says nothing about what the loans were used for.
+  error: loans-to-borrowers-inference
+  note: Loan counts do not establish a majority of individual borrowers; one woman could have received multiple loans.
 - option: C
-  error: reputation-not-use
-  note: Reports the bank's founding policy and a newspaper's opinion, neither of which shows how the loans were used.
+  error: count-to-value-inference
+  note: Counts establish a majority of loans, but the notes give no amounts to establish a majority of money lent.

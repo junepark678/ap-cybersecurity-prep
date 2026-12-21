@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the Fenrow Regional Dictionary and its volunteers are invented for this form and written from the author's own ideas; no published text, reference work or editorial practice was consulted, quoted or adapted.
+  statement: >-
+    The passage, the Fenrow Regional Dictionary and its volunteers are invented for this form and written from the author's own ideas; no published text, reference work or editorial practice was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the transition choices, explanation and distractor notes to clarify the whole-argument link.
   registered:
     objects:
     - Fenrow Regional Dictionary
@@ -32,31 +33,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The editor of the invented Fenrow Regional Dictionary held that no word should be defined without a quotation showing how people actually used it. In 1986, volunteers submitted a thousand new entries, none with a quotation of the word in use. ______ the editor sent every one back to the contributors with a request for a sentence in which the word appeared in ordinary speech.
+  - The Fenrow Regional Dictionary editor required a quotation showing actual use for each current word; for obsolete terms, a dated archival citation was accepted instead. In 1986, all 960 current entries had dated archival citations but no quotations showing actual use, while the 40 obsolete entries had dated archival citations. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: Nevertheless,
-  B: Previously,
-  C: Accordingly,
-  D: In contrast,
+  A: "Accordingly, the editor accepted the current entries and returned the obsolete ones."
+  B: "Even so, the editor accepted the obsolete entries and returned the current ones."
+  C: "Accordingly, the editor accepted the obsolete entries and returned the current ones."
+  D: "Even so, the editor accepted the current entries and returned the obsolete ones."
 key: C
 support:
   quotes:
-  - no word should be defined without a quotation showing how people actually used it
+  - a quotation showing actual use for each current word
 rationale:
 - type: paragraph
-  text: Choice C is correct. The first sentence states the editor's rule that every word needs a quotation of actual use, the second says that none of the new entries had one, and the last describes the editor sending every entry back for such a sentence. The action follows from the rule, and Accordingly introduces a consequence.
+  text: Choice C is correct. Dated archival citations qualify the obsolete entries, while the 960 current entries lack the required quotations showing actual use. Returning the current entries and accepting the obsolete ones follows directly from the rule, so Accordingly marks the consequence. Choice A uses that consequence transition but reverses the actions; B gives the right actions but frames them as surprising; D combines that contrast with the reversed actions.
 - type: paragraph
-  text: Choice A would signal that the editor acted despite the rule or the entries, but the editor acts because of them. Choice B would put the action before the entries were submitted, but the entries had to arrive first. Choice D would set the editor's action against what the volunteers did, though it carries out the editor's belief.
+  text: Choice A presents a consequence but reverses which entries qualify. Choice B gives the right actions, but Even so wrongly frames the direct consequence as a surprising contrast. Choice D has the same mismatched contrast and reversed actions.
 distractors:
 - option: A
-  error: contrast-for-consequence
-  note: Signals that the editor acted despite the entries or the stated rule, when the editor's action follows from the rule.
+  error: reverses-required-action
+  note: 'Accordingly fits the rule''s consequence, but this choice reverses it: obsolete entries qualify for acceptance and current entries lack required quotations.'
 - option: B
-  error: earlier-time-for-consequence
-  note: Signals that the editor's action happened before the entries were submitted, but the entries had to arrive first.
+  error: contrast-misapplied
+  note: The actions fit the rule, but Even so wrongly frames its direct consequence as a surprising contrast.
 - option: D
-  error: opposition-for-consequence
-  note: Signals that the editor's action differs from what the volunteers did, but the sentence carries out the editor's stated belief and does not oppose anything.
+  error: contrast-for-consequence
+  note: Even so signals a contrast, and this choice also reverses the actions required by the rule.

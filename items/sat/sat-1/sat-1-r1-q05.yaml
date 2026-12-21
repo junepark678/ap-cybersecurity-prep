@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
 fingerprint:
   task_shape: complete-text-with-word
   concept: steady-source-intermittent-signal
@@ -29,31 +30,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth still does not receive a steady stream of energy from it. The beam sweeps across our planet only once per turn, so the signal that arrives is ______ even though its source is among the steadiest clocks known.
+  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth receives a signal only for the duration of each sweep of the beam across our planet; between sweeps, no signal is received. Reception is therefore ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: erratic
-  B: tenuous
-  C: uniform
+  A: continuous
+  B: erratic
+  C: faint
   D: intermittent
 key: D
 support:
   quotes:
-  - The beam sweeps across our planet only once per turn
+  - An observer on Earth receives a signal only for the duration of each sweep of the beam across our planet; between sweeps, no signal is received.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The beam reaches Earth only once per turn, so the signal arrives in separate pulses with gaps between them. Intermittent means starting and stopping at intervals, which describes the signal while still allowing that the star spins at a steady rate.
+  text: Choice D is correct. Earth receives the signal only for the duration of each beam sweep, with no signal between sweeps, so reception occurs at intervals. Intermittent means occurring at intervals; the star’s steady rotation makes pulse timing predictable but does not make reception continuous.
 - type: paragraph
-  text: 'Choice A conflicts with the text: erratic means unpredictable, but the text says each pulse''s arrival can be predicted from the star''s steady spin, so the gaps follow a regular pattern. Choice B means thin or weak, a description of strength that the text does not give. Choice C also conflicts with the text, which says the observer does not receive a steady stream.'
+  text: Choice A contradicts the stated gaps by describing uninterrupted reception. Choice B wrongly suggests that arrivals are irregular, even though the text says their timing can be predicted to within a fraction of a millisecond. Choice C asserts that the signal is faint, a claim about its strength that the passage does not support.
 distractors:
 - option: A
-  error: contradicts-predictability
-  note: Erratic means unpredictable, but the text says each pulse can be predicted from the star's steady spin, so the gaps are regular.
+  error: assumes-continuous-reception
+  note: Continuous describes uninterrupted reception, but the passage says Earth receives the signal at intervals as the beam sweeps past.
 - option: B
-  error: unsupported-strength
-  note: Tenuous describes a thin or weak signal, but the text says nothing about how strong the pulses are.
+  error: confuses-regular-and-irregular-timing
+  note: Erratic means irregular, but the passage says pulse arrivals can be predicted to within a fraction of a millisecond.
 - option: C
-  error: opposite-meaning
-  note: Uniform means even and steady, the opposite of a signal that arrives only when the beam sweeps past once per turn.
+  error: unsupported-signal-strength
+  note: Faint describes low signal strength, which the passage never discusses; its evidence concerns gaps in reception.
