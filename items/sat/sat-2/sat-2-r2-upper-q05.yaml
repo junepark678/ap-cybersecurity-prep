@@ -24,55 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: structural-function
-  concept: qualified-recovery
-  evidence_kind: sequence-of-events
-  direction: partial-resolution
+  concept: alternate-route-after-delay
+  evidence_kind: obstacle-and-later-resolution
+  direction: delayed-completion
 passage:
   kind: text
   paragraphs:
-  - In the opening section, a poet describes a lighthouse keeper carefully polishing the glass,
-    winding the mechanism, and recording each passing ship. The next section shifts to a storm that
-    extinguishes the lamp despite the keeper's diligence; the final lines show a distant vessel
-    changing course only after a break in the clouds reveals the coastline. The poem's movement
-    from routine to failure to partial recovery suggests that its central concern is guidance that
-    can remain useful even when its usual signal fails.
+  - In a poem, a courier crosses a mountain pass carrying a letter from a village to a town beyond
+    it. The opening lines dwell on the courier’s measured pace and the familiar milestones. Midway,
+    falling rock blocks the usual trail, and the courier spends the night in a shepherd’s shelter.
+    In the final section, a second route appears on an old boundary stone, and the courier reaches
+    the town after sunrise.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the poem's final section, in which the vessel
-    changes course after the clouds break?
+  text: Which choice best describes the function of the poem’s final section?
 options:
-  A: It confirms that the keeper's routine reliably prevents danger.
-  B: It shows that guidance can still help after the usual signal fails.
-  C: It introduces a separate conflict that has no connection to the storm.
-  D: It shows that the vessel ignored a working lamp throughout the storm.
+  A: It returns to the opening milestones to show that the courier has made no progress.
+  B: It shows the courier resume the journey by taking another route.
+  C: It introduces the boundary stone as the cause of the rockslide.
+  D: It shifts attention to the shepherd’s account of why the pass was built.
 key: B
 support:
   quotes:
-  - extinguishes the lamp despite the keeper's diligence
-  - a break in the clouds reveals the coastline
+  - falling rock blocks the usual trail
+  - a second route appears on an old boundary stone
+  - the courier reaches the town after sunrise
 rationale:
 - type: paragraph
-  text: Choice B is correct. After the lamp fails in the storm, the newly visible coastline still
-    helps the vessel change course; the ending presents a limited recovery.
+  text: Choice B is correct. The final section resolves the immediate problem created when falling
+    rock blocks the usual trail, while the delay until after sunrise makes the completion qualified
+    rather than effortless.
 - type: paragraph
-  text: Choice A is incorrect. The lamp goes out despite the keeper’s careful routine, so that routine
-    does not reliably prevent danger.
+  text: Choice A is incorrect. The courier reaches the town after sunrise, so the journey advances
+    beyond its opening stage.
 - type: paragraph
-  text: Choice C is incorrect. The vessel changes course in response to the coastline revealed after
-    the storm, linking the ending to the earlier events.
+  text: Choice C is incorrect. The stone provides a second route; the text attributes the blockage
+    to falling rock.
 - type: paragraph
-  text: Choice D is incorrect. The lamp is extinguished during the storm; the vessel later changes
-    course when a break in the clouds reveals the coast.
+  text: Choice D is incorrect. No account of the pass’s construction appears; the ending follows
+    the courier’s route.
 distractors:
 - option: A
-  error: contradicts-outcome
-  note: The lamp goes out despite the keeper’s careful routine, so that routine does not reliably
-    prevent danger.
+  error: reverses-event
+  note: The courier reaches the town after sunrise, so the journey advances beyond its opening stage.
 - option: C
-  error: false-disconnection
-  note: The vessel changes course in response to the coastline revealed after the storm, linking
-    the ending to the earlier events.
+  error: invented-causation
+  note: The stone provides a second route; the text attributes the blockage to falling rock.
 - option: D
-  error: unsupported-cause
-  note: The lamp is extinguished during the storm; the vessel later changes course when a break
-    in the clouds reveals the coast.
+  error: invented-subject
+  note: No account of the pass’s construction appears; the ending follows the courier’s route.

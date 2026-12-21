@@ -24,58 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: overall-structure
-  concept: memorial-purpose-dispute
-  evidence_kind: chronological-development
-  direction: unresolved-decision
+  concept: screen-display-trial-before-choice
+  evidence_kind: change-debate-trial
+  direction: choice-deferred-for-evidence
 passage:
   kind: text
   paragraphs:
-  - 'An essay on public memorials first recounts how a riverside monument was designed to commemorate
-    workers who built a flood barrier. It then details an argument over a later plaque: some residents
-    want it to name the workers'' families, while others fear that adding names will make the monument''s
-    message less focused. The essay ends by noting that the city has delayed installation until
-    it can hold another public meeting. Taken together, these details show how the debate has unfolded.'
+  - 'A humanities essay opens with a conservator’s account of moving a carved screen from a crowded
+    entrance to a quieter gallery. It then describes disagreement among staff: some want visitors
+    to encounter the screen immediately, while others argue that the quieter room gives them time
+    to notice its fine cuts. The essay closes with the museum testing both locations during separate
+    weeks and collecting visitor comments before choosing where the screen will remain.'
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It introduces the monument’s original purpose, then shows how the plaque debate led to a scheduled
-    vote.
-  B: It recounts the monument’s history, then weighs two completed plaques before describing their
-    installation.
-  C: It explains the monument’s commemorative aim, presents competing views on a plaque, and ends
-    with the decision deferred.
-  D: It compares the workers’ accounts of the flood barrier, then explains why the city changed
-    the monument’s location.
+  A: It compares two completed visitor surveys, then explains why the screen was permanently moved.
+  B: It describes the screen’s carving, then lists the conservation steps used to repair it.
+  C: It introduces a display change, presents staff disagreement, then describes a trial before
+    a final choice.
+  D: It introduces a disagreement, then reports that the staff immediately settled it by vote.
 key: C
 support:
   quotes:
-  - designed to commemorate workers
-  - fear that adding names will make the monument's message less focused
-  - delayed installation until it can hold another public meeting
+  - moving a carved screen from a crowded entrance to a quieter gallery
+  - disagreement among staff
+  - testing both locations during separate weeks and collecting visitor comments
 rationale:
 - type: paragraph
-  text: Choice C is correct. The text begins with the monument’s purpose, turns to disagreement
-    over adding family names, and ends with installation delayed pending another meeting.
+  text: Choice C is correct. The essay moves from the screen’s relocation to the staff disagreement,
+    then to a two-location trial and comment collection before a final placement is chosen.
 - type: paragraph
-  text: Choice A is incorrect. The text gives the monument’s purpose, but reports no scheduled vote;
-    the next step is another public meeting.
+  text: Choice A is incorrect. The trial and comment collection are still underway, and the museum
+    has not yet chosen a permanent location.
 - type: paragraph
-  text: Choice B is incorrect. The plaque has not been completed or installed; the city has delayed
-    installation while debate continues.
+  text: Choice B is incorrect. The passage concerns display locations and staff views; it gives
+    no account of carving or repair.
 - type: paragraph
-  text: Choice D is incorrect. The dispute concerns what a plaque should say, not competing worker
-    accounts or a change of location.
+  text: Choice D is incorrect. The museum is testing both locations and gathering comments before
+    deciding.
 distractors:
 - option: A
-  error: invented-next-step
-  note: The text gives the monument’s purpose, but reports no scheduled vote; the next step is another
-    public meeting.
+  error: misstates-sequence-and-outcome
+  note: The trial and comment collection are still underway, and the museum has not yet chosen a
+    permanent location.
 - option: B
-  error: misstates-resolution
-  note: The plaque has not been completed or installed; the city has delayed installation while
-    debate continues.
+  error: invented-process
+  note: The passage concerns display locations and staff views; it gives no account of carving or
+    repair.
 - option: D
-  error: invented-topic
-  note: The dispute concerns what a plaque should say, not competing worker accounts or a change
-    of location.
+  error: invented-resolution
+  note: The museum is testing both locations and gathering comments before deciding.

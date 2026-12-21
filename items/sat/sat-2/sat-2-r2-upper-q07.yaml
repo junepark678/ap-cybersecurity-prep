@@ -24,67 +24,61 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: paired-response
-  concept: conditional-pond-fish-policy
-  evidence_kind: shared-and-rival-evidence
-  direction: limited-versus-routine-use
+  concept: monitor-ecological-effects-before-release
+  evidence_kind: qualified-support-and-competing-practice
+  direction: conditional-not-routine-use
 passage:
   kind: paired-text
   texts:
   - label: Text 1
     paragraphs:
-    - Ecologists studying shallow ponds argue that introducing small native fish can reduce mosquito
-      larvae. In several monitored ponds, larval counts fell after fish were added. The fish also
-      eat other aquatic insects, so the ecologists say releases should be limited to ponds where
-      broader effects can be monitored.
+    - Wetland ecologists studying shallow ponds report that small native fish can reduce mosquito
+      larvae. In several monitored ponds, larval counts fell after fish were introduced. Because
+      the fish also eat other aquatic insects, the ecologists say releases should be limited to
+      ponds where those broader effects can be monitored.
   - label: Text 2
     paragraphs:
     - A survey found that many pond managers favor fish introductions because they are easy to explain
-      and require little equipment. Managers nevertheless reported inconsistent mosquito reductions,
-      especially in densely vegetated ponds where larvae sheltered from fish. The survey authors
-      recommend comparing fish releases with habitat changes before making introductions a standard
-      remedy.
+      and require little equipment. Managers reported inconsistent mosquito reductions, especially
+      in densely vegetated ponds where larvae sheltered from fish. The survey authors recommend
+      comparing fish releases with habitat changes before adopting introductions as a standard remedy.
 stem:
 - type: paragraph
-  text: Based on the texts, how would the ecologists in Text 1 most likely respond to the pond managers'
+  text: Based on the texts, how would the ecologists in Text 1 most likely respond to the pond managers’
     support for fish introductions described in Text 2?
 options:
-  A: They would endorse routine releases wherever managers can explain the intervention to residents.
-  B: They would rule out fish releases because the reported reductions were not consistent across
-    ponds.
-  C: They might support selected, monitored trials while asking for comparisons before any routine
-    policy.
-  D: They would favor denser vegetation as a way to help introduced fish reach sheltered larvae.
+  A: They might endorse routine releases because managers find them simple to explain.
+  B: They might reject all releases because managers reported uneven mosquito reductions.
+  C: They might support monitored releases, but oppose routine use everywhere.
+  D: They might favor dense vegetation to help fish reach larvae sheltering among plants.
 key: C
 support:
   quotes:
-  - larval counts fell after fish were added
-  - releases should be limited to ponds where broader effects can be monitored
-  - reported inconsistent mosquito reductions
-  - before making introductions a standard remedy
+  - larval counts fell after fish were introduced
+  - releases should be limited to ponds where those broader effects can be monitored
+  - larvae sheltered from fish
 rationale:
 - type: paragraph
-  text: Choice C is correct. Text 1 allows limited releases with monitoring of effects on other
-    insects, while Text 2 reports uneven results and recommends comparing alternatives before standardizing
-    the practice. Together, these points support cautious trials rather than a blanket policy.
+  text: Choice C is correct. Text 1 reports lower larval counts in some monitored ponds but explicitly
+    limits releases to settings where broader ecological effects can be monitored; that supports
+    conditional use rather than routine adoption.
 - type: paragraph
-  text: Choice A is incorrect. Text 1 limits releases according to ecological monitoring; ease of
-    explaining the intervention, noted in Text 2, does not establish that routine use is appropriate.
+  text: Choice A is incorrect. Text 1 conditions releases on monitoring effects on other insects
+    and does not use ease of explanation as a criterion.
 - type: paragraph
-  text: Choice B is incorrect. Text 1 reports reduced larval counts in several monitored ponds and
-    permits limited releases, so inconsistent results do not justify ruling out every release.
+  text: Choice B is incorrect. Text 1 reports reduced larval counts in several ponds and allows
+    limited releases with monitoring.
 - type: paragraph
-  text: Choice D is incorrect. Text 2 says dense vegetation shelters larvae from fish; neither text
-    recommends increasing vegetation to improve the intervention.
+  text: Choice D is incorrect. Text 2 says vegetation lets larvae shelter from fish, not that it
+    helps fish reach them.
 distractors:
 - option: A
   error: overweights-convenience
-  note: Text 1 limits releases according to ecological monitoring; ease of explaining the intervention,
-    noted in Text 2, does not establish that routine use is appropriate.
+  note: Text 1 conditions releases on monitoring effects on other insects and does not use ease
+    of explanation as a criterion.
 - option: B
   error: overgeneralized-rejection
-  note: Text 1 reports reduced larval counts in several monitored ponds and permits limited releases,
-    so inconsistent results do not justify ruling out every release.
+  note: Text 1 reports reduced larval counts in several ponds and allows limited releases with monitoring.
 - option: D
-  error: reversed-mechanism
-  note: Text 2 says dense vegetation shelters larvae from fish; neither text recommends increasing
-    vegetation to improve the intervention.
+  error: reverses-habitat-effect
+  note: Text 2 says vegetation lets larvae shelter from fish, not that it helps fish reach them.
