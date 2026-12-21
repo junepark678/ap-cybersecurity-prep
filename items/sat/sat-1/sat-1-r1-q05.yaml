@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
 fingerprint:
   task_shape: complete-text-with-word
   concept: steady-source-intermittent-signal
@@ -34,23 +35,23 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: erratic
+  A: sporadic
   B: tenuous
   C: uniform
-  D: intermittent
+  D: periodic
 key: D
 support:
   quotes:
   - The beam sweeps across our planet only once per turn
 rationale:
 - type: paragraph
-  text: Choice D is correct. The beam reaches Earth only once per turn, so the signal arrives in separate pulses with gaps between them. Intermittent means starting and stopping at intervals, which describes the signal while still allowing that the star spins at a steady rate.
+  text: 'Choice D is correct. The beam reaches Earth once per turn, so its pulses recur at regular intervals: the signal is periodic. Choice A is close because the signal does not arrive continuously, but sporadic suggests irregular or occasional occurrence, whereas the steady spin makes the pulse timing predictable.'
 - type: paragraph
-  text: 'Choice A conflicts with the text: erratic means unpredictable, but the text says each pulse''s arrival can be predicted from the star''s steady spin, so the gaps follow a regular pattern. Choice B means thin or weak, a description of strength that the text does not give. Choice C also conflicts with the text, which says the observer does not receive a steady stream.'
+  text: Choice B describes signal strength, which the passage does not report. Choice C describes an even stream and conflicts with the stated gaps. Periodic is more precise than merely sporadic because the passage establishes a regular pulse cycle.
 distractors:
 - option: A
-  error: contradicts-predictability
-  note: Erratic means unpredictable, but the text says each pulse can be predicted from the star's steady spin, so the gaps are regular.
+  error: implies-irregularity
+  note: Sporadic suggests irregular or occasional occurrence, but the steady spin makes the pulses recur predictably once per turn.
 - option: B
   error: unsupported-strength
   note: Tenuous describes a thin or weak signal, but the text says nothing about how strong the pulses are.
