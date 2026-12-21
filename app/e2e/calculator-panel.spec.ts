@@ -48,6 +48,15 @@ async function stored(page: Page, id?: string): Promise<Record<string, unknown> 
   const rows = await savedPlans(page) as { snapshot: { id: string; state: { tools: { calculator?: Record<string, unknown> } } } }[];
   return (id ? rows.find(row => row.snapshot.id === id) : rows[0])?.snapshot.state.tools.calculator;
 }
+/**
+ * The saved calculator once the attempt's saved state has entered part `module`: its intro is drawn a moment before it
+ * is saved, so a read at once could still see the part before.
+ */
+async function storedAtIntro(page: Page, module: string): Promise<Record<string, unknown> | undefined> {
+  type Row = { snapshot: { state: { phase: unknown } } };
+  await expect.poll(async () => ((await savedPlans(page)) as Row[])[0]?.snapshot.state.phase).toEqual({ kind: 'intro', module });
+  return stored(page);
+}
 const storedTexts = async (page: Page, id?: string) =>
   ((await stored(page, id))?.expressions as { text: string }[] | undefined)?.map(expression => expression.text);
 
@@ -155,7 +164,7 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   // Section 3: off, with the profile's `clear` rule. No Calculator, no panel, no region; a part that offers none
   // applies no rule, so the saved state waits, untouched, from its intro to its end.
   await expect(heading(page, 'Section 3')).toBeFocused();
-  expect(await stored(page)).toEqual(kept);
+  expect(await storedAtIntro(page, 'm3')).toEqual(kept);
   await startSection(page);
   await expect(promptPane(page)).toBeVisible();
   await expect(opener(page)).toHaveCount(0);
@@ -167,7 +176,7 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
 
   // Section 4: graphing, keep. It opens on what section 2 saved, before the part that was off.
   await expect(heading(page, 'Section 4')).toBeFocused();
-  expect(await stored(page)).toEqual(kept);
+  expect(await storedAtIntro(page, 'm4')).toEqual(kept);
   await startSection(page);
   panel = await openPanel(page);
   await expect(panel).toHaveAttribute('data-mode', 'graphing');
@@ -179,7 +188,7 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
 
   // Section 5: graphing, clear. The profile's rule empties it on entry, whatever the parts before kept.
   await expect(heading(page, 'Section 5')).toBeFocused();
-  expect(await stored(page)).toBeUndefined();
+  expect(await storedAtIntro(page, 'm5')).toBeUndefined();
   await startSection(page);
   panel = await openPanel(page);
   await expect(panel).toHaveAttribute('data-mode', 'graphing');
