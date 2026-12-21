@@ -12,15 +12,25 @@ import { sampleFunction, SAMPLING, type Curve, type SampleSpec } from './sampler
  *
  * - Roots are the sampler's (sampler.ts): it has already bisected each sign change, told poles and jumps from crossings, and
  *   searched touches of zero. Each one is checked again here: f must have a value at it, |f| there must be under the
- *   sampler's own root bar, and the root is polished to where |f| is within the rounding noise of zero.
+ *   sampler's own root bar, and the root is polished to where |f| is within the rounding noise of zero. Two roots closer
+ *   than a column can look like one, or like none, to the sampler: beside every turn of the curve whose lowest (or highest)
+ *   value is on the other side of zero from a sample next to it, a root is looked for, and one the sampler did not list is
+ *   found by bisection and checked the same way, or said in words when it cannot be.
  * - Intersections of f and g are the roots of h = f - g, sampled by the same sampler over the same view, so a pole or a jump of
- *   either is a break of h and never an intersection.
+ *   either is a break of h and never an intersection. Both f and g must have a value at the point, as printed and as found,
+ *   and y must be known to within a pixel: where f and g both run off to infinity, h can still cross zero.
  * - Extrema are bracketed by a sign change of the forward differences of the drawn samples of one piece (never across a
  *   break), refined by golden-section search, and kept only when the value at the result stands clear of the rounding noise
- *   on both sides, and of the bracket's two ends. A turn that is level for more than a column is said in words instead.
+ *   on both sides, and of the bracket's two ends. A neighbour that passes the result moves it there (the search can end a
+ *   double away from the best one). A turn that is level for more than a column is said in words instead.
  * - Endpoints are the sampler's breaks where f has a value on one side only, and the edges of the view where the domain
  *   ends exactly there: the edge is bisected to adjacent doubles, and is kept only when f approaches a finite value there
- *   (a pole at the edge of the domain, `ln(x)` at 0, is not an endpoint).
+ *   (a pole at the edge of the domain, `ln(x)` at 0, is not an endpoint). An endpoint where f is zero is a root too, and an
+ *   end of the domain of f - g where it is zero is an intersection.
+ * - A point is listed only where every function it names has a value, at the x found and at the x printed. A hole
+ *   (`(x^2 - 1)/(x - 1)` at 1, `sin(x)/x` at 0) or an open end of a domain (`x ln(x)` at 0) is said in words instead.
+ * - The ends of a stretch where f is zero, or level at an extreme, are found by bisection to adjacent doubles, never taken
+ *   from where the samples happened to fall.
  *
  * Every coordinate carries the half-width that the residual and the bracket justify (`xError`, `yError`) and is printed
  * with only the digits that half-width allows (`honestText`). Rounding noise is measured, not assumed: f is evaluated at
@@ -42,6 +52,8 @@ export const POINTS = {
   clearSamples: 4,
   /** Golden-section probes for one extremum: far more than adjacent doubles need. */
   goldenProbes: 96,
+  /** Times an extremum moves to a neighbour that passes it before it is given up. */
+  climbMoves: 16,
   /** Most significant digits printed for any coordinate: the last few of a double are where a noise estimate is least sure. */
   maxDigits: 12
 } as const;
@@ -70,14 +82,19 @@ export interface GraphPoint {
 
 /**
  * What could not be listed, or is not a single point, said in words by the panel (`pointNoteText`). `ids` is one function,
- * or two for something about their intersections.
+ * or two for something about their intersections. The ends of a `zero` or `level` stretch and the place of a `gap` carry
+ * their texts, with the digits their search supports.
  */
 export type PointNote =
   | { readonly kind: 'notDrawn'; readonly ids: readonly string[]; readonly failure: Failure | null }
   | { readonly kind: 'coarse'; readonly ids: readonly string[] }
   | { readonly kind: 'unresolved'; readonly ids: readonly string[]; readonly at: readonly number[] }
-  | { readonly kind: 'zero'; readonly ids: readonly string[]; readonly from: number; readonly to: number }
-  | { readonly kind: 'level'; readonly ids: readonly string[]; readonly extreme: 'maximum' | 'minimum'; readonly y: number; readonly from: number; readonly to: number }
+  | { readonly kind: 'zero'; readonly ids: readonly string[]; readonly from: number; readonly to: number; readonly fromText: string; readonly toText: string }
+  | {
+    readonly kind: 'level'; readonly ids: readonly string[]; readonly extreme: 'maximum' | 'minimum'; readonly y: number;
+    readonly from: number; readonly to: number; readonly fromText: string; readonly toText: string;
+  }
+  | { readonly kind: 'gap'; readonly ids: readonly string[]; readonly at: number; readonly atText: string }
   | { readonly kind: 'more'; readonly ids: readonly string[]; readonly what: 'roots' | 'extrema' | 'intersections' }
   | { readonly kind: 'rejected'; readonly ids: readonly string[]; readonly at: number }
   | { readonly kind: 'unfinished'; readonly ids: readonly string[] }
@@ -106,17 +123,20 @@ export function ulp(x: number): number {
 
 /**
  * `value` printed with the digits a half-width of `error` allows: the last digit printed is in the place of the smallest
- * power of ten at or above `error`, so the true value is within one unit of that digit. Uses the legend's own formatting
- * (`formatNumber`: no trailing zeros, exponent form when plain digits would be unwieldy). A value smaller than that unit
- * is 0. Never more than `POINTS.maxDigits` digits.
+ * power of ten at or above `error`, so the true value is within one unit of that digit, and never more than
+ * `POINTS.maxDigits` digits. Uses the legend's own formatting (`formatNumber`: no trailing zeros, exponent form when plain
+ * digits would be unwieldy). A value smaller than that unit is 0. `toward` rounds up (1) or down (-1) at that place instead
+ * of to the nearest, still within one unit of the last digit: an end of a domain is printed on the side where it is defined.
  */
-export function honestText(value: number, error: number): string {
+export function honestText(value: number, error: number, toward: -1 | 0 | 1 = 0): string {
   if (!Number.isFinite(value)) return formatNumber(value);
   const floor = ulp(value);
   const halfWidth = Number.isFinite(error) && error > floor ? error : floor;
-  const place = Math.ceil(Math.log10(halfWidth));
+  let place = Math.ceil(Math.log10(halfWidth));
+  if (value !== 0) place = Math.max(place, Math.floor(Math.log10(Math.abs(value))) - POINTS.maxDigits + 1);
   const unit = 10 ** place;
-  const rounded = Math.round(value / unit) * unit;
+  const round = toward > 0 ? Math.ceil : toward < 0 ? Math.floor : Math.round;
+  const rounded = round(value / unit) * unit;
   if (rounded === 0) return '0';
   const digits = clamp(Math.floor(Math.log10(Math.abs(rounded))) - place + 1, 1, POINTS.maxDigits);
   return formatNumber(rounded, digits);
@@ -130,6 +150,8 @@ interface Context {
   readonly dx: number;
   /** |f| below which a value is zero at this view: the sampler's root bar, a thousandth of a pixel of height. */
   readonly rootBar: number;
+  /** The height of a pixel, in units of y. */
+  readonly pixel: number;
 }
 
 interface Found {
@@ -169,7 +191,7 @@ export function* pointsJob(functions: readonly PlottableFunction[], entries: rea
   const columns = clamp(Math.floor(spec.columns), 1, SAMPLING.maxColumns);
   const dx = (spec.view.xMax - spec.view.xMin) / columns;
   const scale = spec.height / (spec.view.yMax - spec.view.yMin);
-  const context: Context = { spec, dx, rootBar: SAMPLING.rootResidualPx / scale };
+  const context: Context = { spec, dx, rootBar: SAMPLING.rootResidualPx / scale, pixel: 1 / scale };
   const byId = new Map(functions.map(fn => [fn.id, fn]));
   const notes: PointNote[] = [];
   const points: GraphPoint[] = [];
@@ -201,14 +223,27 @@ export function* pointsJob(functions: readonly PlottableFunction[], entries: rea
     const budget = grant();
     const granted = budget.remaining;
     const found: Found = { points: [], notes: [] };
+    let finished = true;
     try {
       yield* functionPoints(fn, curve, context, budget, found);
     } catch (error) {
       if (!(error instanceof Exhausted)) throw error;
-      found.notes.push({ kind: 'unfinished', ids: [fn.id] });
+      finished = false;
     }
+    // Last, every point must be on the graph where it is printed: a hole is said, never listed. A point the steps did not
+    // reach to check is not listed either.
+    try {
+      for (const point of merge(found.points)) {
+        const gap = yield* offGraph(fn, point.x, point.xText, budget);
+        if (gap === null) points.push(point);
+        else found.notes.push({ kind: 'gap', ids: [fn.id], at: gap, atText: gap === point.x ? honestText(gap, 0) : point.xText });
+      }
+    } catch (error) {
+      if (!(error instanceof Exhausted)) throw error;
+      finished = false;
+    }
+    if (!finished) found.notes.push({ kind: 'unfinished', ids: [fn.id] });
     spend(budget, granted);
-    points.push(...merge(found.points));
     notes.push(...found.notes);
   }
   for (const [f, g] of pairs) {
@@ -304,17 +339,19 @@ interface Band {
   /** The sign of the value there (0 where the function has no value: the edge of its domain). */
   readonly leftSign: number;
   readonly rightSign: number;
+  /** For an extremum: a value nearby that passes it, beyond the noise. */
+  readonly better?: { readonly x: number; readonly y: number };
 }
 
 /**
  * How far either side of `x` the values of `fn` stay within `2 * noise` of `centre`: steps outwards, doubling from the
  * context's smallest step, until each side stands clear or its reach is passed. A side where `fn` has no value is the edge of
  * its domain and stops there. `forbid` (for an extremum) makes a value beyond the noise on the wrong side of `centre` end the
- * search with `null`: something nearby is higher than a maximum, or lower than a minimum.
+ * search with that value as `better`: something nearby is higher than a maximum, or lower than a minimum.
  */
 function* bandAround(
   fn: PlottableFunction, x: number, centre: number, noise: number, reach: readonly [number, number], context: Context, budget: Budget, forbid = 0
-): Generator<void, Band | null> {
+): Generator<void, Band> {
   let left: number | undefined, right: number | undefined;
   let leftSign = 0, rightSign = 0;
   for (let d = smallestStep(x, context); d <= Math.max(reach[0], reach[1]); d *= 2) {
@@ -325,7 +362,7 @@ function* bandAround(
       if (y !== undefined) {
         const offset = y - centre;
         if (Math.abs(offset) <= 2 * noise) continue;
-        if (forbid !== 0 && Math.sign(offset) === forbid) return null;
+        if (forbid !== 0 && Math.sign(offset) === forbid) return { left, right, leftSign, rightSign, better: { x: x + side * d, y } };
         sign = Math.sign(y);
       }
       if (side < 0) { left = d; leftSign = sign; } else { right = d; rightSign = sign; }
@@ -398,7 +435,6 @@ function* checkZero(fn: PlottableFunction, seed: number, context: Context, budge
     }
   }
   const band = yield* bandAround(fn, x, 0, noise, [context.dx / 2, context.dx / 2], context, budget);
-  if (!band) return null;
   const xError = Math.max(band.left ?? context.dx / 2, band.right ?? context.dx / 2, ulp(x));
   const touch = band.leftSign !== 0 && band.rightSign !== 0 && band.leftSign === band.rightSign;
   return { x, xError, touch };
@@ -430,6 +466,10 @@ function* crowded(fn: PlottableFunction, root: number, context: Context, budget:
   return false;
 }
 
+/** Whether a root within its half-width of `x` (or a 2048th of a column) is already in `zeros`. */
+const knownIn = (zeros: readonly CheckedZero[], x: number, error: number, context: Context): boolean =>
+  zeros.some(zero => Math.abs(zero.x - x) <= Math.max(zero.xError, error, context.dx / 2048));
+
 /**
  * The sampler's roots of `fn`, each checked (`checkZero`), and those it did not list because they were within an eighth of a
  * column of one it did (`(x - 1)(x - 1.001)` at the default view): where a root is `crowded`, the sampler itself is run again
@@ -440,45 +480,50 @@ function* checkedZeros(
   fn: PlottableFunction, roots: readonly number[], ids: readonly string[], context: Context, budget: Budget, found: Found
 ): Generator<void, CheckedZero[]> {
   const zeros: CheckedZero[] = [];
-  const known = (x: number, error: number): boolean => zeros.some(zero => Math.abs(zero.x - x) <= Math.max(zero.xError, error, context.dx / 2048));
   const { spec, dx } = context;
   for (const root of roots) {
     const zero = yield* checkZero(fn, root, context, budget);
     if (!zero) { found.notes.push({ kind: 'rejected', ids, at: root }); continue; }
-    if (!known(zero.x, zero.xError)) zeros.push(zero);
+    if (!knownIn(zeros, zero.x, zero.xError, context)) zeros.push(zero);
     if (!(yield* crowded(fn, root, context, budget))) continue;
     const close = yield* sampleFunction(fn, {
       view: { xMin: root - dx / 8, xMax: root + dx / 8, yMin: spec.view.yMin, yMax: spec.view.yMax }, columns: CLOSE_COLUMNS, height: spec.height
     }, budget);
     if (close.failure?.code === 'budgetExceeded') throw new Exhausted();
     for (const other of close.roots) {
-      if (other < spec.view.xMin || other > spec.view.xMax || known(other, 0)) continue;
+      if (other < spec.view.xMin || other > spec.view.xMax || knownIn(zeros, other, 0, context)) continue;
       const checked = yield* checkZero(fn, other, context, budget);
-      if (checked && !known(checked.x, checked.xError)) zeros.push(checked);
+      if (checked && !knownIn(zeros, checked.x, checked.xError, context)) zeros.push(checked);
     }
   }
   return zeros.sort((a, b) => a.x - b.x);
 }
 
-/** The point record, with its texts and key. */
-function pointOf(kinds: readonly PointKind[], ids: readonly string[], x: number, y: number, xError: number, yError: number, touch: boolean): GraphPoint {
-  const xText = honestText(x, xError);
+/** The point record, with its texts and key. `xText` is given where x is printed other than to the nearest. */
+function pointOf(
+  kinds: readonly PointKind[], ids: readonly string[], x: number, y: number, xError: number, yError: number, touch: boolean, xText = honestText(x, xError)
+): GraphPoint {
   const yText = honestText(y, yError);
   return { key: `${ids.join('|')}:${kinds.join('+')}:${xText}`, kinds, ids, x, y, xError, yError, xText, yText, touch };
 }
 
-function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, budget: Budget, found: Found): Generator<void> {
-  if (curve.unresolved.length) found.notes.push({ kind: 'unresolved', ids: [fn.id], at: curve.unresolved });
-  for (const [from, to] of curve.zeroSpans) found.notes.push({ kind: 'zero', ids: [fn.id], from, to });
-  if (curve.rootsLimited) found.notes.push({ kind: 'more', ids: [fn.id], what: 'roots' });
+type Sample = { readonly x: number; readonly y: number };
 
-  // Roots: the sampler's, each checked again, and the ones it joined with a neighbour found again.
-  for (const zero of yield* checkedZeros(fn, curve.roots, [fn.id], context, budget, found)) {
-    found.points.push(pointOf(['root'], [fn.id], zero.x, 0, zero.xError, 0, zero.touch));
-  }
+/** A turn of the samples of one piece: they rose (or fell) to `best`, then fell (or rose); `a` and `b` are the samples around it. */
+interface Turn { readonly extreme: 'maximum' | 'minimum'; readonly a: Sample; readonly b: Sample; readonly best: number }
 
-  // Extrema: a turn of the forward differences of the samples of one piece.
-  let extrema = 0;
+/** A run of three or more equal samples at a turn, across more than a column: `first` and `last` of the run, and the samples outside it. */
+interface Level { readonly extreme: 'maximum' | 'minimum'; readonly y: number; readonly first: number; readonly last: number }
+
+/**
+ * The turns of the forward differences of the samples of each piece, never across a break. A turn that only rounding makes
+ * (a constant evaluated with noise) is left out: the turn must stand clear of the rounding against a sample on each side,
+ * among the next few. Not only the nearest: samples either side of a smooth turn can be a rounding error apart (x^2 sampled
+ * at -0.0493 and 0.0493). Three or more equal samples across more than a column are a level stretch, not a turn.
+ */
+function turnsOf(curve: Curve, context: Context): { turns: Turn[]; levels: Level[] } {
+  const turns: Turn[] = [];
+  const levels: Level[] = [];
   for (const piece of curve.segments) {
     const n = piece.length / 2;
     const px = (k: number): number => piece[2 * k]!;
@@ -492,15 +537,9 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
         if ((before > 0) !== (step > 0)) {
           // The turn: y rose (or fell) to point previous + 1, stayed level to point k, then fell (or rose).
           const extreme: 'maximum' | 'minimum' = before > 0 ? 'maximum' : 'minimum';
-          if (extrema >= POINTS.maxExtrema) {
-            found.notes.push({ kind: 'more', ids: [fn.id], what: 'extrema' });
-            return yield* endpoints(fn, curve, context, budget, found);
-          }
-          const a = { x: px(previous), y: py(previous) }, b = { x: px(k + 1), y: py(k + 1) }, best = py(k);
-          // A turn that only rounding makes (a constant evaluated with noise) is dropped before anything else: the turn must
-          // stand clear of the rounding against a sample on each side, among the next few. Not only the nearest: samples
-          // either side of a smooth turn can be a rounding error apart (x^2 sampled at -0.0493 and 0.0493).
+          const best = py(k);
           const sign = extreme === 'maximum' ? 1 : -1;
+          const a = { x: px(previous), y: py(previous) }, b = { x: px(k + 1), y: py(k + 1) };
           const floor = POINTS.noiseEpsilons * EPS * Math.max(Math.abs(a.y), Math.abs(b.y), Math.abs(best));
           const depth = (from: number, towards: -1 | 1): number => {
             let deepest = 0;
@@ -508,32 +547,21 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
             return deepest;
           };
           if (depth(previous, -1) > floor && depth(k + 1, 1) > floor) {
-            // Level when three or more samples are equal across more than a column; two equal samples are a turn between them.
-            if (k - previous >= 3 && px(k) - px(previous + 1) > context.dx) {
-              found.notes.push({ kind: 'level', ids: [fn.id], extreme, y: best, from: px(previous + 1), to: px(k) });
-            } else {
-              const point = yield* extremum(fn, extreme, a, b, context, budget);
-              if (point) { found.points.push(point); extrema += 1; }
-            }
+            if (k - previous >= 3 && px(k) - px(previous + 1) > context.dx) levels.push({ extreme, y: best, first: px(previous + 1), last: px(k) });
+            else turns.push({ extreme, a, b, best });
           }
         }
       }
       previous = k;
     }
   }
-  yield* endpoints(fn, curve, context, budget, found);
+  return { turns, levels };
 }
 
-/**
- * One maximum or minimum inside the bracket `a`..`b` (two samples of the same piece around a turn), by golden-section search.
- * Kept only when it is a true local extremum: the value there must stand clear of the noise against the bracket's ends and
- * against its nearest neighbours on both sides, and nothing nearby may pass it.
- */
-function* extremum(
-  fn: PlottableFunction, extreme: 'maximum' | 'minimum', a: { x: number; y: number }, b: { x: number; y: number }, context: Context, budget: Budget
-): Generator<void, GraphPoint | null> {
-  const sign = extreme === 'maximum' ? 1 : -1;
-  let lo = a.x, hi = b.x;
+/** The top of a turn by golden-section search on f between its samples: the highest value seen for a maximum, the lowest for a minimum. */
+function* goldenTop(fn: PlottableFunction, turn: Turn, budget: Budget): Generator<void, Sample | null> {
+  const sign = turn.extreme === 'maximum' ? 1 : -1;
+  let lo = turn.a.x, hi = turn.b.x;
   let c = hi - GOLDEN * (hi - lo), d = lo + GOLDEN * (hi - lo);
   let fc = yield* valueOf(fn, c, budget);
   let fd = yield* valueOf(fn, d, budget);
@@ -556,27 +584,195 @@ function* extremum(
       if (sign * y > sign * top.y) top = { x: d, y };
     }
   }
-  const noise = yield* noiseAt(fn, top.x, context, budget);
-  // Against the bracket's ends: a turn of the samples must be a turn of the function.
-  if (sign * (top.y - a.y) <= 2 * noise || sign * (top.y - b.y) <= 2 * noise) return null;
-  // Against its neighbours, nearest first: both sides must fall clear of the noise inside the bracket, and nothing may pass it.
-  const band = yield* bandAround(fn, top.x, top.y, noise, [top.x - a.x, b.x - top.x], context, budget, sign);
-  if (!band || (band.left !== undefined && band.leftSign === 0) || (band.right !== undefined && band.rightSign === 0)) return null;
-  // A side that has not cleared before the bracket's end is cleared by that end (checked above): the half-width is then that far.
-  const xError = Math.max(band.left ?? top.x - a.x, band.right ?? b.x - top.x, ulp(top.x));
-  return pointOf([extreme], [fn.id], top.x, top.y, xError, 2 * noise, false);
+  return top;
+}
+
+/**
+ * The maximum or minimum of a turn, from the top of its search. Kept only when it is a true local extremum: the value there
+ * must stand clear of the noise against the turn's samples and against its nearest neighbours on both sides. A neighbour
+ * beyond the noise that passes it is where the extremum is (the search can stop a double short of it: `(x - 5)^2` at
+ * 4.999999999999999), so the check moves there and starts again, `POINTS.climbMoves` times at most.
+ */
+function* extremumAt(fn: PlottableFunction, turn: Turn, start: Sample, context: Context, budget: Budget): Generator<void, GraphPoint | null> {
+  const { extreme, a, b } = turn;
+  const sign = extreme === 'maximum' ? 1 : -1;
+  let top = start;
+  for (let move = 0; move <= POINTS.climbMoves; move += 1) {
+    const noise = yield* noiseAt(fn, top.x, context, budget);
+    // Against the turn's samples: a turn of the samples must be a turn of the function.
+    if (sign * (top.y - a.y) <= 2 * noise || sign * (top.y - b.y) <= 2 * noise) return null;
+    // Against its neighbours, nearest first: both sides must fall clear of the noise inside the turn, and nothing may pass it.
+    const band = yield* bandAround(fn, top.x, top.y, noise, [top.x - a.x, b.x - top.x], context, budget, sign);
+    if (band.better) { top = band.better; continue; }
+    if ((band.left !== undefined && band.leftSign === 0) || (band.right !== undefined && band.rightSign === 0)) return null;
+    // A side that has not cleared before the turn's sample is cleared by that sample (checked above): the half-width is then that far.
+    const xError = Math.max(band.left ?? top.x - a.x, band.right ?? b.x - top.x, ulp(top.x));
+    return pointOf([extreme], [fn.id], top.x, top.y, xError, 2 * noise, false);
+  }
+  return null;
+}
+
+/**
+ * Whether a turn not searched for its extremum may still cross zero between its samples: a sample beside it is on the other
+ * side of zero, or the turn heads towards zero and is nearer to it than four times what it moved from its samples.
+ */
+function mayCross(turn: Turn): boolean {
+  const sign = turn.extreme === 'maximum' ? 1 : -1;
+  if (Math.sign(turn.best) !== Math.sign(turn.a.y) || Math.sign(turn.best) !== Math.sign(turn.b.y)) return true;
+  const moved = Math.max(Math.abs(turn.a.y - turn.best), Math.abs(turn.b.y - turn.best));
+  return Math.sign(turn.best) === -sign && Math.abs(turn.best) <= 4 * moved;
+}
+
+/**
+ * The roots beside each turn (`tops`: the turn and the top its search found): where the top is clear of zero on one side and
+ * a sample of the turn on the other, f crosses zero between them, and a root must be listed there. One the sampler did not
+ * list (two roots within a column, `x^2 - 0.0001` at the default view) is found by bisection and checked like any other;
+ * where that fails, the place is said to be unresolved. Adds to `zeros`, which stays in order.
+ */
+function* rootsBesideTurns(
+  fn: PlottableFunction, tops: readonly { turn: Turn; top: Sample }[], zeros: CheckedZero[], ids: readonly string[], context: Context, budget: Budget, found: Found
+): Generator<void> {
+  for (const { turn, top } of tops) {
+    const across = [turn.a, turn.b].filter(end => end.y !== 0 && top.y !== 0 && Math.sign(end.y) !== Math.sign(top.y));
+    if (!across.length) continue;
+    const noise = yield* noiseAt(fn, top.x, context, budget);
+    if (Math.abs(top.y) <= 2 * noise) continue; // within the noise of zero: a touch, which the sampler's search and checkZero own
+    for (const end of across) {
+      const left = end.x < top.x ? end : top, right = end.x < top.x ? top : end;
+      if (zeros.some(zero => zero.x >= left.x - zero.xError && zero.x <= right.x + zero.xError)) continue;
+      const root = yield* bisectToNoise(fn, left, right, noise, budget);
+      const checked = root ? yield* checkZero(fn, root.x, context, budget) : null;
+      if (checked && !knownIn(zeros, checked.x, checked.xError, context)) zeros.push(checked);
+      else if (!checked) found.notes.push({ kind: 'unresolved', ids, at: [left.x + (right.x - left.x) / 2] });
+    }
+  }
+  zeros.sort((a, b) => a.x - b.x);
+}
+
+/**
+ * The turns of `fn` searched for their tops: the first `POINTS.maxExtrema` that `list` asks for (the extrema of a function), and
+ * beyond them, or for f - g, only those that `mayCross` zero. Listed extrema go to `found`; every top is returned.
+ */
+function* topsOf(
+  fn: PlottableFunction, turns: readonly Turn[], list: boolean, context: Context, budget: Budget, found: Found
+): Generator<void, { turn: Turn; top: Sample }[]> {
+  const tops: { turn: Turn; top: Sample }[] = [];
+  let listed = 0;
+  for (const turn of turns) {
+    const listing = list && listed < POINTS.maxExtrema;
+    if (!listing && !mayCross(turn)) continue;
+    const top = yield* goldenTop(fn, turn, budget);
+    if (!top) continue;
+    tops.push({ turn, top });
+    if (!listing) continue;
+    const point = yield* extremumAt(fn, turn, top, context, budget);
+    if (!point) continue;
+    found.points.push(point);
+    listed += 1;
+    if (listed === POINTS.maxExtrema && turns.length > turns.indexOf(turn) + 1) found.notes.push({ kind: 'more', ids: [fn.id], what: 'extrema' });
+  }
+  return tops;
+}
+
+/**
+ * One end of a stretch of values that `holds`, from `inside` (a sample in it) towards `direction`: values are looked at
+ * further out, doubling from a 1024th of a column, until one does not hold (or there is none), and the change is bisected to
+ * adjacent doubles. The end is the last x that holds, known to the width of the final bracket; a stretch that reaches the edge
+ * of the view ends there, exactly.
+ */
+function* stretchEnd(
+  fn: PlottableFunction, inside: number, direction: -1 | 1, holds: (y: number) => boolean, context: Context, budget: Budget
+): Generator<void, { x: number; error: number }> {
+  const edge = direction < 0 ? context.spec.view.xMin : context.spec.view.xMax;
+  let held = inside;
+  let failed = edge;
+  for (let d = context.dx / 1024; ; d *= 2) {
+    const x = inside + direction * d;
+    if (direction < 0 ? x <= edge : x >= edge) {
+      const y = yield* valueOf(fn, edge, budget);
+      if (y !== undefined && holds(y)) return { x: edge, error: 0 };
+      break;
+    }
+    const y = yield* valueOf(fn, x, budget);
+    if (y === undefined || !holds(y)) { failed = x; break; }
+    held = x;
+  }
+  for (let probe = 0; probe < 2100; probe += 1) {
+    const middle = held + (failed - held) / 2;
+    if (middle === held || middle === failed) break;
+    const y = yield* valueOf(fn, middle, budget);
+    if (y !== undefined && holds(y)) held = middle; else failed = middle;
+  }
+  return { x: held, error: Math.abs(failed - held) };
+}
+
+/** A stretch from `first` to `last` (samples where `holds`), with both its ends found (`stretchEnd`) and printed with the digits they support. */
+function* stretchOf(
+  fn: PlottableFunction, first: number, last: number, holds: (y: number) => boolean, context: Context, budget: Budget
+): Generator<void, { from: number; to: number; fromText: string; toText: string }> {
+  const from = yield* stretchEnd(fn, first, -1, holds, context, budget);
+  const to = yield* stretchEnd(fn, last, 1, holds, context, budget);
+  return { from: from.x, to: to.x, fromText: honestText(from.x, from.error), toText: honestText(to.x, to.error) };
+}
+
+/**
+ * Where `fn` has no value, of the x a point was found at and the x it is printed with (the printed one first: a hole is
+ * usually at a round number), or null when it has one at both.
+ */
+function* offGraph(fn: PlottableFunction, x: number, xText: string, budget: Budget): Generator<void, number | null> {
+  const printed = Number(xText);
+  if ((yield* valueOf(fn, printed, budget)) === undefined) return printed;
+  return (yield* valueOf(fn, x, budget)) === undefined ? x : null;
+}
+
+function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, budget: Budget, found: Found): Generator<void> {
+  const ids = [fn.id];
+  if (curve.unresolved.length) found.notes.push({ kind: 'unresolved', ids, at: curve.unresolved });
+  if (curve.rootsLimited) found.notes.push({ kind: 'more', ids, what: 'roots' });
+  for (const [first, last] of curve.zeroSpans) found.notes.push({ kind: 'zero', ids, ...yield* stretchOf(fn, first, last, y => y === 0, context, budget) });
+
+  // Roots: the sampler's, each checked again, and the ones it joined with a neighbour found again.
+  const zeros = yield* checkedZeros(fn, curve.roots, ids, context, budget, found);
+  // Extrema: a turn of the forward differences of the samples of one piece; and beside each turn, any root still missing.
+  const { turns, levels } = turnsOf(curve, context);
+  for (const level of levels) {
+    found.notes.push({ kind: 'level', ids, extreme: level.extreme, y: level.y, ...yield* stretchOf(fn, level.first, level.last, y => y === level.y, context, budget) });
+  }
+  const tops = yield* topsOf(fn, turns, true, context, budget, found);
+  yield* rootsBesideTurns(fn, tops, zeros, ids, context, budget, found);
+  for (const zero of zeros) found.points.push(pointOf(['root'], ids, zero.x, 0, zero.xError, 0, zero.touch));
+
+  // Endpoints; one where f is zero is a root too.
+  for (const end of yield* domainEnds(fn, curve, context, budget)) {
+    if (end.open) { found.notes.push({ kind: 'gap', ids, at: Number(end.xText), atText: end.xText }); continue; }
+    const root = end.zero && !knownIn(zeros, end.x, end.xError, context);
+    found.points.push(root
+      ? pointOf(['root', 'endpoint'], ids, end.x, 0, end.xError, Math.max(end.yError, Math.abs(end.y)), false, end.xText)
+      : pointOf(['endpoint'], ids, end.x, end.y, end.xError, end.yError, false, end.xText));
+  }
+}
+
+/** An end of a domain inside the view (`domainEnds`). */
+interface DomainEnd {
+  readonly x: number; readonly y: number; readonly xError: number; readonly yError: number; readonly xText: string;
+  /** The end as printed is not in the domain: the graph runs up to a point it never reaches (`x ln(x)` at 0). */
+  readonly open: boolean;
+  /** f there is zero, to within what it is known to and the root bar. */
+  readonly zero: boolean;
 }
 
 /**
  * The ends of the domain inside the view: each break with a value on one side only, and each edge of the view where the
- * domain ends exactly there. The edge is bisected to adjacent doubles; it is an endpoint only if f approaches a finite value
+ * domain ends exactly there. The edge is bisected to adjacent doubles; it is an end only if f approaches a finite value
  * there, which the values at a column's 2^-8, 2^-16, 2^-24 and 2^-32 from it show by settling (each step at most half the
- * one before). A pole at the edge (`ln(x)` at 0) keeps stepping and is not an endpoint.
+ * one before). A pole at the edge (`ln(x)` at 0) keeps stepping and is not an end. The end is printed on the side where f
+ * has a value; where even that x has none, the end is open.
  */
-function* endpoints(fn: PlottableFunction, curve: Curve, context: Context, budget: Budget, found: Found): Generator<void> {
+function* domainEnds(fn: PlottableFunction, curve: Curve, context: Context, budget: Budget): Generator<void, DomainEnd[]> {
   const { view } = context.spec;
   const { dx } = context;
   const seen: number[] = [];
+  const ends: DomainEnd[] = [];
   const candidates: { defined: number; undefinedAt: number }[] = [];
   for (const at of curve.breaks) {
     const below = yield* valueOf(fn, at - dx / 2, budget);
@@ -599,7 +795,7 @@ function* endpoints(fn: PlottableFunction, curve: Curve, context: Context, budge
     if (!(inside >= view.xMin && inside <= view.xMax) || seen.some(x => Math.abs(x - inside) <= 2 * dx)) continue;
     const y = yield* valueOf(fn, inside, budget);
     if (y === undefined) continue;
-    const direction = Math.sign(defined - undefinedAt);
+    const direction = defined > undefinedAt ? 1 : -1;
     const settling: number[] = [y];
     for (const power of [32, 24, 16, 8]) {
       const value = yield* valueOf(fn, inside + direction * dx * 2 ** -power, budget);
@@ -618,8 +814,44 @@ function* endpoints(fn: PlottableFunction, curve: Curve, context: Context, budge
     const xError = 8 * ulp(inside);
     const nearby = yield* valueOf(fn, inside + direction * xError, budget);
     const yError = (nearby === undefined ? 0 : Math.abs(nearby - y)) + 2 * noise;
-    found.points.push(pointOf(['endpoint'], [fn.id], inside, y, xError, yError, false));
+    // Printed to the nearest, the end can fall just outside the domain (sqrt(3 - x^2) at 1.73205080757): it is printed on the
+    // side the domain is then. When the end itself is outside (x ln(x): every x above 0 and none at 0), it is open.
+    let xText = honestText(inside, xError);
+    let open = (yield* valueOf(fn, Number(xText), budget)) === undefined;
+    if (open && Number(xText) !== outside && Math.sign(Number(xText) - inside) === -direction) {
+      xText = honestText(inside, xError, direction);
+      open = (yield* valueOf(fn, Number(xText), budget)) === undefined;
+    }
+    const zero = Math.abs(y) <= context.rootBar && Math.abs(y) <= Math.max(yError, 2 * noise);
+    ends.push({ x: inside, y, xError, yError, xText, open, zero });
   }
+  return ends;
+}
+
+/**
+ * Lists an intersection of f and g at `x` (a root of f - g, or an end of its domain where it is zero), after its last checks:
+ * f and g must both have a value there, as found and as printed (a hole of either is not a meeting point), and y must be known
+ * to within a pixel. Where f and g both run off to infinity (`1/(x - 1)` and `1/(x - 1) + x - 1`), f - g crosses zero but y
+ * there is unknowable, so the place is said instead.
+ */
+function* intersectionAt(
+  f: PlottableFunction, g: PlottableFunction, x: number, xError: number, xText: string, touch: boolean, context: Context, budget: Budget, found: Found
+): Generator<void> {
+  const ids = [f.id, g.id];
+  const gap = (yield* offGraph(f, x, xText, budget)) ?? (yield* offGraph(g, x, xText, budget));
+  if (gap !== null) {
+    found.notes.push({ kind: 'gap', ids, at: gap, atText: gap === x ? honestText(x, 0) : xText });
+    return;
+  }
+  const y = (yield* valueOf(f, x, budget))!;
+  const other = (yield* valueOf(g, x, budget))!;
+  // y is f there; how far f moves across the half-width of x, and how far f and g are apart, bound what it is known to.
+  const sides = [yield* valueOf(f, x - xError, budget), yield* valueOf(f, x + xError, budget)];
+  const spread = Math.max(0, ...sides.map(value => (value === undefined ? 0 : Math.abs(value - y))));
+  const noise = yield* noiseAt(f, x, context, budget);
+  const yError = spread + Math.abs(y - other) + 2 * noise;
+  if (!(yError <= context.pixel)) { found.notes.push({ kind: 'rejected', ids, at: x }); return; }
+  found.points.push(pointOf(['intersection'], ids, x, y, xError, yError, touch, xText));
 }
 
 /** The intersections of f and g: the roots of f - g, sampled over the same view and checked like any root. */
@@ -630,17 +862,17 @@ function* intersections(f: PlottableFunction, g: PlottableFunction, context: Con
   if (curve.failure) { found.notes.push({ kind: 'unfinished', ids }); return; }
   if (curve.coarse) { found.notes.push({ kind: 'coarse', ids }); return; }
   if (curve.unresolved.length) found.notes.push({ kind: 'unresolved', ids, at: curve.unresolved });
-  for (const [from, to] of curve.zeroSpans) found.notes.push({ kind: 'zero', ids, from, to });
+  for (const [first, last] of curve.zeroSpans) found.notes.push({ kind: 'zero', ids, ...yield* stretchOf(h, first, last, y => y === 0, context, budget) });
   if (curve.rootsLimited) found.notes.push({ kind: 'more', ids, what: 'intersections' });
-  for (const zero of yield* checkedZeros(h, curve.roots, ids, context, budget, found)) {
-    const y = yield* valueOf(f, zero.x, budget);
-    const other = yield* valueOf(g, zero.x, budget);
-    if (y === undefined || other === undefined) { found.notes.push({ kind: 'rejected', ids, at: zero.x }); continue; }
-    // y is f there; how far f moves across the half-width of x, and how far f and g are apart, bound what it is known to.
-    const sides = [yield* valueOf(f, zero.x - zero.xError, budget), yield* valueOf(f, zero.x + zero.xError, budget)];
-    const spread = Math.max(0, ...sides.map(value => (value === undefined ? 0 : Math.abs(value - y))));
-    const noise = yield* noiseAt(f, zero.x, context, budget);
-    found.points.push(pointOf(['intersection'], ids, zero.x, y, zero.xError, spread + Math.abs(y - other) + 2 * noise, zero.touch));
+  const zeros = yield* checkedZeros(h, curve.roots, ids, context, budget, found);
+  const tops = yield* topsOf(h, turnsOf(curve, context).turns, false, context, budget, found);
+  yield* rootsBesideTurns(h, tops, zeros, ids, context, budget, found);
+  for (const zero of zeros) yield* intersectionAt(f, g, zero.x, zero.xError, honestText(zero.x, zero.xError), zero.touch, context, budget, found);
+  // Where the domain of f - g ends inside the view with f - g zero there: f and g meet at the end (sqrt(x - 1) and x - 1 at 1).
+  for (const end of yield* domainEnds(h, curve, context, budget)) {
+    if (!end.zero || knownIn(zeros, end.x, end.xError, context)) continue;
+    if (end.open) { found.notes.push({ kind: 'gap', ids, at: Number(end.xText), atText: end.xText }); continue; }
+    yield* intersectionAt(f, g, end.x, end.xError, end.xText, false, context, budget, found);
   }
 }
 

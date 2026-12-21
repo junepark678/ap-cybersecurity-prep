@@ -3,10 +3,13 @@
 Checks app/src/calculator/plot/points-corpus.json without the app. Every closed form is evaluated
 with Decimal at 60 digits, and every property the fixture claims is checked against the rows: a
 root is a zero, an intersection is where the rows agree, a maximum or minimum beats its neighbours
-on both sides, an endpoint is where the domain ends, and touching means no sign change. Each view
-is then scanned for points the fixture would have missed: sign changes of each row and of each
-pair's difference, turns of each row, and ends of each domain, each refined in Decimal and matched
-to a listed point. Malformed rows must not parse here either.
+on both sides, an endpoint is where the domain ends, and touching means no sign change. A stretch
+note (zero, level) holds on its stretch and stops at both ends; a gap note names an x where a row
+has no value. Each view is then scanned for points the fixture would have missed: sign changes of
+each row and of each pair's difference, turns of each row, and ends of each domain (of a pair's
+difference too, where it is zero), each refined in Decimal and matched to a listed point, or to a
+gap note where the place it closes in on has no value (a hole, or an open end of a domain).
+Malformed rows must not parse here either.
 """
 
 import ast
@@ -106,13 +109,19 @@ def python_text(source):
 
 
 def parse(source):
-    return ast.parse(python_text(source), mode="eval").body
+    text = python_text(source)
+    tree = ast.parse(text, mode="eval").body
+    # Numbers keep their digits: a long decimal in a closed form must not pass through a float.
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant):
+            node.digits = ast.get_source_segment(text, node)
+    return tree
 
 
 def evaluate(tree, x, ops):
     def visit(node):
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
-            return ops["num"](str(node.value))
+            return ops["num"](getattr(node, "digits", None) or str(node.value))
         if isinstance(node, ast.Name):
             if node.id == "x" and x is not None:
                 return x
@@ -215,7 +224,11 @@ def check_point(rows, point, view):
         if point.get("touch"):
             assert len(defined) == 4, "undefined beside a touching point"
             assert all(v * defined[0] > 0 for v in defined), "said to touch, but crosses"
+        elif len(defined) == 2:
+            # At an end of the domain (of a row, or of the pair's difference): one side only.
+            assert (sides[0] is None) == (sides[1] is None) != (sides[2] is None), "not at an end"
         elif "endpoint" not in kinds:
+            assert len(defined) == 4, "undefined beside a crossing"
             assert sides[0] * sides[2] < 0 and sides[1] * sides[3] < 0, "said to cross, but touches"
     for extreme, sign in (("maximum", 1), ("minimum", -1)):
         if extreme in kinds:
@@ -224,6 +237,52 @@ def check_point(rows, point, view):
                     other = f.at(x + s * D(h))
                     assert other is not None, f"undefined beside a {extreme}"
                     assert sign * (f.at(x) - other) > 0, f"not a {extreme}: x {s:+} {h}"
+
+
+def check_note(rows, note, view):
+    """A stretch holds between its ends and stops at both; a gap is where a row has no value."""
+    kind = note["kind"]
+    functions = [rows[i] for i in note["ids"]]
+    if kind in ("zero", "level"):
+        start, stop = closed(note["from"]), closed(note["to"])
+        level = closed(note["y"]) if kind == "level" else D(0)
+        if len(functions) == 2:
+            f, g = functions
+
+            def value(t):
+                a, b = f.at(t), g.at(t)
+                return None if a is None or b is None else a - b
+        else:
+            value = functions[0].at
+        for i in range(1, 10):
+            t = start + (stop - start) * i / 10
+            assert value(t) == level, f"{kind}: not {level} at {t}"
+        for end, outside in ((start, D(view["xMin"])), (stop, D(view["xMax"]))):
+            if end == outside:
+                continue
+            step = D("1e-9") if end < outside else D("-1e-9")
+            assert value(end + step) != level, f"{kind}: goes on past {end}"
+    elif kind == "gap":
+        x = closed(note["at"])
+        assert any(f.at(x) is None for f in functions), "a gap where every row has a value"
+        near = [all(f.at(x + s * D("1e-9")) is not None for f in functions) for s in (-1, 1)]
+        assert any(near), "no value on either side of the gap"
+
+
+def hole(functions, x):
+    """The round x a point found in Decimal closes in on, where a row has no value; else None."""
+    for digits in (12, 9, 6):
+        rounded = x.quantize(D(1).scaleb(-digits))
+        if any(f.at(rounded) is None for f in functions):
+            return rounded
+    return None
+
+
+def gap_listed(record, x, ids):
+    return any(
+        note["kind"] == "gap" and note["ids"] == ids and close_to(closed(note["at"]), x, D("1e-9"))
+        for note in record["notes"]
+    )
 
 
 def refine_zero(fn, a, b):
@@ -296,13 +355,20 @@ def scan(record):
     xs = [view["xMin"] + (view["xMax"] - view["xMin"]) * (i + shift) / count for i in range(count)]
     missed = []
 
+    def listed(found, kind, ids):
+        # A point, or where the place it closes in on has no value, a gap note there.
+        place = hole([rows[i] for i in ids], found)
+        if place is not None:
+            return gap_listed(record, place, ids)
+        return matches(found, expected, kind, ids)
+
     def zeros(name, values, exact, ids):
         for i in range(count - 1):
             a, b = values[i], values[i + 1]
             if a is None or b is None or a == 0 or (a > 0) == (b > 0):
                 continue
             found = refine_zero(exact, xs[i], xs[i + 1])
-            if found is not None and not matches(found, expected, name, ids):
+            if found is not None and not listed(found, name, ids):
                 missed.append(f"{name} of {ids} near {found:.12f}")
 
     def turns(ids, values, exact, kinds):
@@ -331,15 +397,15 @@ def scan(record):
             if kinds == "difference":
                 # A turn of f - g that reaches zero is a touching intersection.
                 touching = abs(exact(found)) <= D("1e-20")
-                if touching and not matches(found, expected, "intersection", ids):
+                if touching and not listed(found, "intersection", ids):
                     missed.append(f"touching intersection of {ids} near {found:.12f}")
-            elif not matches(found, expected, kind, ids):
+            elif not listed(found, kind, ids):
                 missed.append(f"{kind} of {ids} near {found:.12f}")
 
-    for name, row in rows.items():
-        values = [row.fast(x) for x in xs]
-        zeros("root", values, row.at, [name])
-        turns([name], values, row.at, "row")
+    def ends(ids, values, exact):
+        """Ends of a domain where the curve settles: endpoints of a row (roots too where it is 0),
+        or of a pair's difference where it is 0 (intersections). An end the rows have no value at
+        must be a gap note instead."""
         for i in range(1, count - 2):
             # The domain ends: two undefined samples on one side, two defined on the other.
             before, after = values[i - 1 : i + 1], values[i + 1 : i + 3]
@@ -351,15 +417,26 @@ def scan(record):
                 continue
             for _ in range(220):
                 mid = (inside + outside) / 2
-                if row.at(mid) is None:
+                if exact(mid) is None:
                     outside = mid
                 else:
                     inside = mid
             # Listed only where the curve settles on a value as it ends.
-            near, nearer = row.at(inside), row.at(inside + (outside - inside) * D("-1e20"))
-            if near is not None and nearer is not None and abs(near - nearer) < D("1e-6"):
-                if not matches(inside, expected, "endpoint", [name]):
-                    missed.append(f"endpoint of {name} near {inside:.12f}")
+            near, nearer = exact(inside), exact(inside + (outside - inside) * D("-1e20"))
+            if near is None or nearer is None or abs(near - nearer) >= D("1e-6"):
+                continue
+            zero = abs(near) <= D("1e-20")
+            if len(ids) == 2 and not zero:
+                continue
+            kinds = ["intersection"] if len(ids) == 2 else ["endpoint"] + (["root"] if zero else [])
+            if not all(listed(inside, kind, ids) for kind in kinds):
+                missed.append(f"{'+'.join(kinds)} of {ids} near {inside:.12f}")
+
+    for name, row in rows.items():
+        values = [row.fast(x) for x in xs]
+        zeros("root", values, row.at, [name])
+        turns([name], values, row.at, "row")
+        ends([name], values, row.at)
     names = list(rows)
     for i, first in enumerate(names):
         for second in names[i + 1 :]:
@@ -374,6 +451,7 @@ def scan(record):
             values = [None if a is None or b is None else a - b for a, b in zip(fast, other)]
             zeros("intersection", values, exact, [first, second])
             turns([first, second], values, exact, "difference")
+            ends([first, second], values, exact)
     return missed
 
 
@@ -391,6 +469,9 @@ def test_every_listed_point_has_its_properties(record):
     for point in record["points"]:
         assert not malformed & set(point["ids"]), "a malformed row has a point"
         check_point(rows, point, record["view"])
+    for note in record["notes"]:
+        if note["kind"] in ("zero", "level", "gap") and ("from" in note or "at" in note):
+            check_note(rows, note, record["view"])
 
 
 @pytest.mark.parametrize("record", records())

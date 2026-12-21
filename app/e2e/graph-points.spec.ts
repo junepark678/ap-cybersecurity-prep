@@ -185,6 +185,58 @@ test.describe('points in the calculator tool of a sitting (#349)', () => {
     await snap(page, 'poles-and-jumps-graph', canvas(panel));
   });
 
+  test('steps through the roots the list shows, and says a hole and two close roots right, at the calculator\'s own size (review round 1)', async ({ page, appUrl }) => {
+    const panel = await openSitting(page, appUrl);
+    // Two roots a thousandth apart: the list, the legend and the root buttons give both.
+    await field(panel, 1).fill('(x-1)(x-1.001)');
+    await field(panel, 1).press('Enter');
+    await expect(canvas(panel)).toHaveAttribute('data-render', 'done');
+    await expect(pointsStatus(panel)).toHaveText('3 points found.');
+    await expect(points(panel).getByRole('option')).toHaveText(['Root of y1(1, 0)', 'Minimum of y1(1.0005, -2.5e-7)', 'Root of y1(1.001, 0)']);
+    await expect(panel.locator('.Graph__facts')).toContainText('Roots at x = 1, 1.001.');
+    await points(panel).focus();
+    await page.keyboard.press('End');
+    await expect(readout(panel)).toHaveText('Root of y1: x = 1.001, y = 0.');
+    await panel.getByRole('button', { name: graphText.tracePrevious, exact: true }).click();
+    await expect(readout(panel)).toHaveText('Root of y1: x = 1, y = 0.');
+    await expect(chosen(panel)).toHaveText('Root of y1(1, 0)');
+    await panel.getByRole('button', { name: graphText.tracePrevious, exact: true }).click();
+    await expect(readout(panel)).toHaveText(graphText.traceNoRoot);
+    await snap(page, 'close-roots-stepped', panel);
+
+    // A hole is not a root, and two roots a fiftieth apart are both listed.
+    await field(panel, 1).fill('(x^2-1)/(x-1)-2');
+    await field(panel, 2).fill('x^2-0.0001');
+    await field(panel, 2).press('Enter');
+    await expect(canvas(panel)).toHaveAttribute('data-render', 'done');
+    await expect(points(panel).getByRole('option')).toHaveText(['Root of y2(-0.01, 0)', 'Minimum of y2(0, -0.0001)', 'Root of y2(0.01, 0)']);
+    await expect(panel.locator('.Graph__notes li')).toContainText(['y1 is not defined at x = 1, so the point its graph approaches there is not listed.']);
+    await snap(page, 'hole-and-close-roots', panel, panel.locator('.Graph__points'));
+    await snap(page, 'hole-and-close-roots-graph', canvas(panel));
+
+    // Stretches end where they really do, not where samples fell.
+    await field(panel, 1).fill('floor(x)/100');
+    await field(panel, 2).fill('max(1,x^2)');
+    await field(panel, 2).press('Enter');
+    await expect(canvas(panel)).toHaveAttribute('data-render', 'done');
+    await expect(panel.locator('.Graph__notes li')).toHaveText([
+      'y1 is zero from x = 0 to 1: every x there is a root, so no single root is listed.',
+      'y2 is level at its lowest, y = 1, from x = -1 to 1, so no single minimum is listed.'
+    ]);
+    await snap(page, 'stretch-ends', panel, panel.locator('.Graph__notes'));
+
+    // Where a domain starts on the axis, and on the line: a root and endpoint, and an intersection.
+    await field(panel, 1).fill('sqrt(x-1)');
+    await field(panel, 2).fill('x-1');
+    await field(panel, 2).press('Enter');
+    await expect(canvas(panel)).toHaveAttribute('data-render', 'done');
+    await expect(points(panel).getByRole('option')).toHaveText([
+      'Root and endpoint of y1(1, 0)', 'Root of y2(1, 0)', 'Intersection of y1 and y2(1, 0)', 'Intersection of y1 and y2(2, 1)'
+    ]);
+    await snap(page, 'endpoint-roots', panel, panel.locator('.Graph__points'));
+    await snap(page, 'endpoint-roots-graph', canvas(panel));
+  });
+
   test('keeps the plot when the panel is closed, the question changes, a break is taken, and the attempt is left and resumed', async ({ page, appUrl }) => {
     let panel = await openSitting(page, appUrl);
     await typeRows(panel);

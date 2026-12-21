@@ -63,7 +63,10 @@ export function pointSentence(point: GraphPoint, labelOf: (id: string) => string
   return line;
 }
 
-/** One note in words. Numbers are printed with the digits the view can tell apart (`columns` pixel columns across `view`). */
+/**
+ * One note in words. The ends of a stretch and the place of a gap are printed as found (with the digits their search
+ * supports); other places with the digits the view can tell apart (`columns` pixel columns across `view`).
+ */
 export function pointNoteText(note: PointNote, labelOf: (id: string) => string, view: Viewport, columns: number): string {
   const resolution = (view.xMax - view.xMin) / Math.max(1, columns);
   const at = (x: number): string => formatAt(x, resolution);
@@ -78,8 +81,9 @@ export function pointNoteText(note: PointNote, labelOf: (id: string) => string, 
         : graphLine('noteNotDrawnPlain', names);
     case 'coarse': return line('noteCoarse', 'noteCoarsePair');
     case 'unresolved': return line('noteUnresolved', 'noteUnresolvedPair', { list: formatDistinct(note.at.slice(0, 8), resolution).join(', ') + (note.at.length > 8 ? ', ...' : '') });
-    case 'zero': return line('noteZero', 'noteZeroPair', { from: at(note.from), to: at(note.to) });
-    case 'level': return graphLine(note.extreme === 'maximum' ? 'noteLevelMaximum' : 'noteLevelMinimum', { ...names, y: formatAt(note.y, Math.abs(note.y) * 1e-12 || 1e-12), from: at(note.from), to: at(note.to) });
+    case 'zero': return line('noteZero', 'noteZeroPair', { from: note.fromText, to: note.toText });
+    case 'level': return graphLine(note.extreme === 'maximum' ? 'noteLevelMaximum' : 'noteLevelMinimum', { ...names, y: formatAt(note.y, Math.abs(note.y) * 1e-12 || 1e-12), from: note.fromText, to: note.toText });
+    case 'gap': return line('noteGap', 'noteGapPair', { x: note.atText });
     case 'more': return pair ? line('noteMorePair', 'noteMorePair') : graphLine(note.what === 'extrema' ? 'noteMoreExtrema' : 'noteMoreRoots', names);
     case 'rejected': return line('noteRejected', 'noteRejectedPair', { x: at(note.at) });
     case 'unfinished': return line('noteUnfinished', 'noteUnfinishedPair');

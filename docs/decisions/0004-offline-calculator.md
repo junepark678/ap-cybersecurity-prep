@@ -63,9 +63,23 @@ Measured on the development machine (Node, warm, 800 columns; times are for the 
 **Amendment (#349): points in the view, and the graph in the calculator tool.** The graph lists the roots, intersections, local maxima and minima and domain endpoints that lie in the view. Every point is found numerically and checked before it is listed (`app/src/calculator/plot/points.ts`). There is no symbolic algebra, and the sampler's tolerances are unchanged (they are #351's).
 
 - Roots are the sampler's own: its bisected sign changes and its touches. They are not derived again. Each one is checked again: f must have a value there and |f| must be under the sampler's root bar. The root is then polished until |f| is within the rounding noise of zero. A break is never a root, because the sampler has already rejected it.
-- Intersections of f and g are the roots of h = f - g, sampled by the same sampler over the same view and size, so a pole or a jump of either function is a break of h and never an intersection. Intersections are found between every pair of the first 8 drawn functions (28 pairs). When more functions are drawn, the panel says so.
-- An extremum is bracketed by a sign change in the forward differences of the drawn samples of one piece, never across a break, and refined by golden-section search on f (at most 96 probes). It is kept only when its value stands clear of the rounding noise on both sides, against at least one of the 4 nearest samples on each side and against the ends of the bracket. A point at the edge of the view or at a break is not an extremum. A turn that is level for 3 or more equal samples spanning more than a column is described in words (a level maximum or minimum from x to x) instead of being listed. At most 32 extrema are listed per function.
+- Two roots closer than a column can look like one root, or like none, to the sampler (`x^2 - 0.0001` at the calculator's default size, where a column is 0.062 wide). So each turn of the curve is searched for its top. Where the top is clear of zero on one side and a sample beside it is on the other, a root must lie between them. If none is listed there, it is found by bisection and checked like any other root. Where that check fails, the place is reported as unresolved. A root is never dropped silently.
+- Intersections of f and g are the roots of h = f - g, sampled by the same sampler over the same view and size, so a pole or a jump of either function is a break of h and never an intersection. The turns of h are searched for close crossings in the same way. Intersections are found between every pair of the first 8 drawn functions (28 pairs). When more functions are drawn, the panel says so.
+- An intersection is listed only where f and g both have a value, at the x that was found and at the x as printed. Its y must also be known to within a pixel. Where both functions run to infinity together (`1/(x - 1)` and `1/(x - 1) + x - 1`), h can still cross zero, but there is no meeting point, so the place is reported in words instead.
+- An extremum is bracketed by a sign change in the forward differences of the drawn samples of one piece, never across a break, and refined by golden-section search on f (at most 96 probes). It is kept only when its value stands clear of the rounding noise on both sides, against at least one of the 4 nearest samples on each side and against the ends of the bracket.
+  - A neighbour that passes the top beyond the noise is where the extremum really is, so the check moves there, up to 16 times. The search can stop one double short of the best point: `(x - 5)^2` at 4.999999999999999.
+  - A point at the edge of the view or at a break is not an extremum.
+  - A turn that is level for 3 or more equal samples spanning more than a column is described in words (a level maximum or minimum from x to x) instead of being listed.
+  - At most 32 extrema are listed per function.
 - An endpoint is either a break where f has a value on one side only, or an edge of the view where the domain ends exactly there. Such an edge is bisected to adjacent doubles and is kept only when f approaches a finite value. So `sqrt(x)` has an endpoint at 0, but `ln(x)` does not.
+  - An endpoint where f is zero is a root too: `sqrt(4 - x^2)` at ±2.
+  - An end of the domain of f - g where it is zero is an intersection: `sqrt(x - 1)` and `x - 1` at 1.
+  - An end printed to the nearest digit can fall just outside the domain. It is then printed one unit inward: `sqrt(3 - x^2)` ends at 1.73205080756, not 1.73205080757.
+- Every point is listed only where each function it names has a value, both at the x that was found and at the x as printed.
+  - A hole is reported in words, never as a point. Examples are `(x^2 - 1)/(x - 1) - 2` at 1 and `sin(x)/x` at 0.
+  - So is an open end of a domain, such as `x ln(x)` at 0.
+  - This cannot catch a hole at an x that is not printed exactly, such as one at π (`(x^2 - pi^2)/(x - pi)`). There the point is listed with only the few digits the noise allows.
+- The ends of a stretch where f is exactly zero, or level at an extreme, are found by bisection to adjacent doubles. They are printed with the digits that search supports, never taken from where the samples happened to fall. So `floor(x)/100` is zero from 0 to 1, and `max(1, x^2)` is level from -1 to 1.
 - Rounding noise is measured, not assumed. A quadratic is fitted through seven values at each of several spacings, from 4 units in the last place up to 2^-20 of a column. The noise is 4 times the largest residual, and never less than 16 rounding errors of the values themselves.
 - Each coordinate carries the half-width that its residual and bracket justify. It is printed with the legend's `formatNumber`, with the last digit in the place of the smallest power of ten at or above that half-width, and never more than 12 significant digits (`honestText`).
 - Points are listed by x as printed, then by kind (root, intersection, maximum, minimum, endpoint), then by row. Anything that cannot be listed as a point is reported in words, never as a partial result:
@@ -76,9 +90,11 @@ Measured on the development machine (Node, warm, 800 columns; times are for the 
   - a level turn;
   - more points than are listed;
   - a sign change rejected by the check;
+  - a place a function has no value at (a hole, or an open end);
   - a task the budget did not finish;
   - the pair limit.
-- `LIMITS.pointsJobSteps` = 600,000 steps for one points job. The job starts only after the plot job has finished for the same view and size, and is cancelled with it. The steps are shared out like the plot job's: each function and each pair is granted the smaller of `LIMITS.plotFunctionSteps` and an equal share of what is left. A task that runs out keeps the points it has already verified, and the panel says it is unfinished.
+- The legend's roots and the Previous root and Next root buttons use the same checked roots as the points list. Until the points are found, the legend says it is checking the roots and the buttons say to try again. A root reached with the buttons is chosen as a point.
+- `LIMITS.pointsJobSteps` = 600,000 steps for one points job. The job starts only after the plot job has finished for the same view and size. Every graph job (plot, points, table, trace) is started and cancelled in a layout effect, in the same task as the render that changes its view or rows. A passive effect would wait for the next frame, and the old points search would keep running and be counted in the next redraw's time; Astra's review saw that. The steps are shared out like the plot job's: each function and each pair is granted the smaller of `LIMITS.plotFunctionSteps` and an equal share of what is left. A task that runs out keeps the points it has already verified, and the panel says it is unfinished.
 - The points are a list box: one tab stop after the trace controls, with `aria-activedescendant`, arrow keys, Home and End, and selection that follows focus. A filter selects one kind of point. A marker can also be chosen with the pointer, within 10 px. Choosing a point moves the trace there, and the readout says what the point is.
 - The production calculator draws the graph (G5 of the PR #455 review). In graphing mode the workspace draws `GraphPanel` from the store's rows, angle and saved `{viewport, tables}`.
   - The store's `setPlot` saves the view and tables. Changing them is not an undo step, and undo and redo keep the view.
@@ -86,7 +102,7 @@ Measured on the development machine (Node, warm, 800 columns; times are for the 
   - The stores belong to the window, so Exit and Resume in the same window keep the plot. Keeping them with the stored attempt is #350's.
   - The tool's `graphPanel` option is kept as an override for gallery labs, and for the table layer of #375.
 
-`app/src/calculator/plot/points-corpus.json` pins 20 views with closed forms and derivations written by hand, including one malformed row. `points.corpus.test.ts` checks that every point claims no more than it knows. `tests/test_graph_points_corpus.py` checks the same records independently: it uses 60-digit `decimal` arithmetic, verifies the defining property of each point, and scans 200,000 samples per view for any point that was missed.
+`app/src/calculator/plot/points-corpus.json` pins 34 views with closed forms and derivations written by hand, including one malformed row. 14 of them are review cases at the calculator's own size, 321 by 199. Their notes pin the ends of each stretch and the place of each gap. `points.corpus.test.ts` checks that every point claims no more than it knows. `tests/test_graph_points_corpus.py` checks the same records independently: it uses 60-digit `decimal` arithmetic, verifies the defining property of each point, and scans 200,000 samples per view for any point that was missed.
 
 Measured on the development machine (Node, warm, 800 columns, unsliced; three runs each):
 
@@ -94,9 +110,12 @@ Measured on the development machine (Node, warm, 800 columns, unsliced; three ru
 | --- | --- | --- |
 | `x^2 - 2` and `x` | about 9,600 | 8 to 14 ms |
 | `x^2 - 2`, `sin(x)` and `tan(x)` | about 59,000 | 43 to 51 ms |
-| 8 typical functions (36 tasks, 97 points) | about 304,000 | 194 to 244 ms |
+| 8 typical functions (36 tasks, 97 points) | about 351,000 | 203 to 253 ms |
+| `1/x`, `tan(x)` and `1/(x - 2)^2` | about 86,000 | 52 to 58 ms |
 
-In every case the plot is drawn first, and the list follows.
+In every case the plot is drawn first, and the list follows. With the search for close roots added, 8 typical functions went from about 304,000 steps to 351,000.
+
+In the graph lab's counted-clock test, a redraw of `1/x`, `tan(x)` and `1/(x - 2)^2` reads 29,172 to 34,493 times, the same in both browsers. The limit is 50,000, which is 250 ms. Reads past 50,000 came from the previous view's points search, which ran until the next frame.
 
 ## 5. Font, state and access
 

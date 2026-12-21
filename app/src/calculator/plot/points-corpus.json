@@ -5,7 +5,10 @@
     "(numbers, pi, sqrt, ln, + - * / ^, parentheses), and 'touch' where the curve meets zero (or the other curve) without",
     "crossing. 'text' pins what the panel prints; 'maxXError' and 'maxYError' bound the half-widths the check may claim",
     "(defaults: 1e-12 times max(1, |value|) for roots and intersections, 1e-6 for the x of an extremum or a touching",
-    "intersection). 'notes' lists every note by kind and rows. tests/test_graph_points_corpus.py checks every closed form",
+    "intersection). 'notes' lists every note by kind and rows; a stretch (zero, level) also gives its ends as closed forms",
+    "('from', 'to', and 'y' for a level) and as printed ('fromText', 'toText'), and a gap the x where a row has no value ('at',",
+    "'atText'). 'columns' and 'height' give the plot's size where it is not the default; 321 by 199 is the calculator's own",
+    "at its default width. tests/test_graph_points_corpus.py checks every closed form",
     "and every listed property against the rows with stdlib Decimal arithmetic, and scans each view for points the fixture",
     "would have missed; points.corpus.test.ts checks the implementation against this file."
   ],
@@ -223,14 +226,197 @@
       "view": { "xMin": -2.5, "xMax": 2.5, "yMin": -3, "yMax": 3 },
       "derivation": "floor(x) is 0 for every x in [0, 1): no single root to list, and each jump is not a crossing.",
       "points": [],
-      "notes": [{ "kind": "zero", "ids": ["r1"] }]
+      "notes": [{ "kind": "zero", "ids": ["r1"], "from": "0", "to": "1", "fromText": "0", "toText": "1" }]
     },
     {
       "name": "a level minimum: the lowest value is taken on a stretch",
       "rows": ["max(1,x^2)"],
       "derivation": "max(1, x^2) = 1 for every x in [-1, 1]: the lowest value, but not at a single point.",
       "points": [],
-      "notes": [{ "kind": "level", "ids": ["r1"] }]
+      "notes": [{ "kind": "level", "ids": ["r1"], "y": "1", "from": "-1", "to": "1", "fromText": "-1", "toText": "1" }]
+    },
+    {
+      "name": "two poles that cancel are not an intersection (calculator size)",
+      "rows": ["1/(x-1)", "1/(x-1)+x-1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Both rows have a pole at 1, where their difference -(x - 1) is 0, but neither has a value there. g = 1/(x - 1) + x - 1 has g' = 1 - 1/(x - 1)^2 = 0 at x = 0 and 2; g(0) = -2 with g'' = 2/(x - 1)^3 = -2 < 0, a maximum; g(2) = 2 with g'' = 2, a minimum.",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "0", "y": "-2", "text": "(0, -2)" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "2", "y": "2", "text": "(2, 2)" }
+      ],
+      "notes": [{ "kind": "gap", "ids": ["r1", "r2"], "at": "1", "atText": "1" }]
+    },
+    {
+      "name": "a hole is not an intersection (calculator size)",
+      "rows": ["(x^2-1)/(x-1)", "2"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x^2 - 1)/(x - 1) = x + 1 except at x = 1, where it has no value: it approaches 2 there but never meets the line y = 2. Its root is x = -1.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-1", "y": "0", "text": "(-1, 0)" }
+      ],
+      "notes": [{ "kind": "gap", "ids": ["r1", "r2"], "at": "1", "atText": "1" }]
+    },
+    {
+      "name": "a hole at zero height is not a root (calculator size)",
+      "rows": ["(x^2-1)/(x-1)-2"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x^2 - 1)/(x - 1) - 2 = x - 1 except at x = 1, where it has no value: the line it follows reaches 0 only at the hole.",
+      "points": [],
+      "notes": [{ "kind": "gap", "ids": ["r1"], "at": "1", "atText": "1" }]
+    },
+    {
+      "name": "sin(x)/x: the hole at 0 is not a maximum (calculator size)",
+      "rows": ["sin(x)/x"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Zero where sin x = 0, x = k pi with k not 0. (sin x / x)' = (x cos x - sin x)/x^2 = 0 where tan x = x: Newton's method on x cos x - sin x from 4.49 and 7.72 gives 4.4934094579090641753078809272803 and 7.7252518369377071641950689330622, with sin(x)/x = -0.21723362821122165740827932556 and 0.128374553525899136693030778233 there; by symmetry the same at -x. It approaches 1 at x = 0 but has no value there.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-7.7252518369377071641950689330622", "y": "0.128374553525899136693030778233" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-4.4934094579090641753078809272803", "y": "-0.21723362821122165740827932556" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "4.4934094579090641753078809272803", "y": "-0.21723362821122165740827932556" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "7.7252518369377071641950689330622", "y": "0.128374553525899136693030778233" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" }
+      ],
+      "notes": [{ "kind": "gap", "ids": ["r1"], "at": "0", "atText": "0" }]
+    },
+    {
+      "name": "two roots closer than a column (calculator size)",
+      "rows": ["x^2-0.0001"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "x^2 = 0.0001 at x = -0.01, 0.01, a fiftieth apart where a column is 20/321 = 0.0623 wide; the vertex is (0, -0.0001).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-0.01", "y": "0", "text": "(-0.01, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "0", "y": "-0.0001", "text": "(0, -0.0001)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0.01", "y": "0", "text": "(0.01, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a parabola meets a level line twice within a column (calculator size)",
+      "rows": ["x^2", "0.0001"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "x^2 = 0.0001 at x = -0.01 and 0.01, where y = 0.0001; x^2 touches 0 at its vertex (0, 0).",
+      "points": [
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "-0.01", "y": "0.0001", "text": "(-0.01, 0.0001)" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "0", "y": "0", "touch": true, "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0.01", "y": "0.0001", "text": "(0.01, 0.0001)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "two roots a fiftieth apart (calculator size)",
+      "rows": ["(x-1)(x-1.02)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Roots 1 and 1.02; the vertex is midway, x = 2.02/2 = 1.01, y = -(0.02/2)^2 = -0.0001.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "1", "y": "0", "text": "(1, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "1.01", "y": "-0.0001", "text": "(1.01, -0.0001)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "1.02", "y": "0", "text": "(1.02, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "two roots a thousandth apart (calculator size)",
+      "rows": ["(x-1)(x-1.001)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Roots 1 and 1.001; the vertex is midway, x = 1.0005, y = -2.5e-7.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "1", "y": "0", "text": "(1, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "1.0005", "y": "-2.5e-7" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "1.001", "y": "0", "text": "(1.001, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a semicircle: its ends are its roots (calculator size)",
+      "rows": ["sqrt(4-x^2)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Defined for -2 <= x <= 2 and zero at both ends; the top is (0, 2).",
+      "points": [
+        { "kinds": ["root", "endpoint"], "ids": ["r1"], "x": "-2", "y": "0", "maxYError": 1e-6, "text": "(-2, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "2", "text": "(0, 2)" },
+        { "kinds": ["root", "endpoint"], "ids": ["r1"], "x": "2", "y": "0", "maxYError": 1e-6, "text": "(2, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a square root meets a line where its domain starts (calculator size)",
+      "rows": ["sqrt(x-1)", "x-1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "sqrt(x - 1) starts at (1, 0), where x - 1 is 0 too; sqrt(t) = t again at t = 1, x = 2, y = 1.",
+      "points": [
+        { "kinds": ["root", "endpoint"], "ids": ["r1"], "x": "1", "y": "0", "maxYError": 1e-6, "text": "(1, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "1", "y": "0", "text": "(1, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1", "y": "0", "maxYError": 1e-6, "text": "(1, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "2", "y": "1", "text": "(2, 1)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a minimum on a double root (calculator size)",
+      "rows": ["(x-5)^2"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x - 5)^2 is 0 at x = 5 and positive on both sides: a touching root and the minimum.",
+      "points": [
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "5", "y": "0", "touch": true, "text": "(5, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a squared cosine: every touch of zero is a minimum (calculator size)",
+      "rows": ["cos(x)^2"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "cos(x)^2 = 1 at x = k pi (maxima) and 0 at x = pi/2 + k pi, where it touches without crossing (minima). In view: k pi for k = -3..3, and +-pi/2, +-3pi/2, +-5pi/2.",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "-5*pi/2", "y": "0", "touch": true, "text": "(-7.85398163397, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-2*pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "-3*pi/2", "y": "0", "touch": true, "text": "(-4.71238898038, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "-pi/2", "y": "0", "touch": true, "text": "(-1.57079632679, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "1", "text": "(0, 1)" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "pi/2", "y": "0", "touch": true, "text": "(1.57079632679, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "0", "touch": true, "text": "(4.71238898038, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "2*pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "5*pi/2", "y": "0", "touch": true, "text": "(7.85398163397, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "3*pi", "y": "1" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a small step function: its stretch of zeros ends where the steps are (calculator size)",
+      "rows": ["floor(x)/100"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "floor(x)/100 is 0 for every x in [0, 1) and -0.01 just below 0, 0.01 at 1: the stretch is from 0 to 1, not from wherever samples fell.",
+      "points": [],
+      "notes": [{ "kind": "zero", "ids": ["r1"], "from": "0", "to": "1", "fromText": "0", "toText": "1" }]
+    },
+    {
+      "name": "a level minimum ends where the parabola takes over (calculator size)",
+      "rows": ["max(1,x^2)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "max(1, x^2) = 1 exactly for -1 <= x <= 1 and x^2 > 1 outside: the level stretch is from -1 to 1.",
+      "points": [],
+      "notes": [{ "kind": "level", "ids": ["r1"], "y": "1", "from": "-1", "to": "1", "fromText": "-1", "toText": "1" }]
     },
     {
       "name": "a malformed row is reported, and only the other row's points are listed",

@@ -44,6 +44,19 @@ function run(rows: readonly (string | PlotFunction)[], view: Viewport = VIEW, an
   return { ...found.value, yields, spent };
 }
 
+/** As `run`, over the default view, at a plot `columns` wide and `height` tall. */
+function runSized(rows: readonly string[], columns: number, height: number): PointsResult {
+  const compiled = compileAll(rows.map((text, index) => ({ id: `r${index + 1}`, text })), 'radians');
+  const spec = { view: VIEW, columns, height };
+  const plot = plotJob(compiled, spec);
+  let drawn = plot.next();
+  while (!drawn.done) drawn = plot.next();
+  const job = pointsJob(compiled.filter((fn): fn is PlottableFunction => fn.ok), drawn.value, spec);
+  let found = job.next();
+  while (!found.done) found = job.next();
+  return found.value;
+}
+
 const roots = (result: PointsResult, id = 'r1') => result.points.filter(point => point.kinds.includes('root') && point.ids[0] === id).map(point => point.x);
 const kinds = (result: PointsResult) => result.points.map(point => `${point.kinds.join('+')}:${point.ids.join('&')}@${point.xText}`);
 
@@ -131,6 +144,46 @@ describe('every canvas width', () => {
       }
     }
   }, 60_000);
+
+  // Found by review in the calculator at its default size (321 by 199): each was wrong at some width. Every one is right at
+  // every width now, and the corpus pins each at 321 by 199.
+  it('never lists a pole or a hole, never drops one of two close roots, and finds every minimum and end root, at every width', () => {
+    // A gap, where there is one, is a note about x = 1, and nothing else is said. Whether f - g is seen to cross zero beside
+    // a pole depends on where the samples fall (one can land on x = 1 itself); a crossing is never listed either way.
+    const cases: [string[], string[], 'gap' | 'none' | 'gap if any'][] = [
+      [['1/(x-1)', '1/(x-1)+x-1'], ['maximum:r2@0', 'minimum:r2@2'], 'gap if any'],
+      [['(x^2-1)/(x-1)', '2'], ['root:r1@-1'], 'gap if any'],
+      [['(x^2-1)/(x-1)-2'], [], 'gap if any'],
+      [['x^2-0.0001'], ['root:r1@-0.01', 'minimum:r1@0', 'root:r1@0.01'], 'none'],
+      [['x^2', '0.0001'], ['intersection:r1&r2@-0.01', 'root+minimum:r1@0', 'intersection:r1&r2@0.01'], 'none'],
+      [['(x-1)(x-1.02)'], ['root:r1@1', 'minimum:r1@1.01', 'root:r1@1.02'], 'none'],
+      [['sqrt(4-x^2)'], ['root+endpoint:r1@-2', 'maximum:r1@0', 'root+endpoint:r1@2'], 'none'],
+      [['sqrt(x-1)', 'x-1'], ['root+endpoint:r1@1', 'root:r2@1', 'intersection:r1&r2@1', 'intersection:r1&r2@2'], 'none'],
+      [['(x-5)^2'], ['root+minimum:r1@5'], 'none']
+    ];
+    const gaps = new Map<string, number>();
+    for (const [rows, expected, notes] of cases) {
+      for (let columns = 150; columns <= 900; columns += 37) {
+        for (const height of [199, 400]) {
+          const result = runSized(rows, columns, height);
+          const where = `${rows.join(', ')} at ${columns} by ${height}`;
+          expect(kinds(result), where).toEqual(expected);
+          if (notes === 'none') expect(result.notes, where).toEqual([]);
+          else for (const note of result.notes) expect(note, where).toMatchObject({ kind: 'gap', at: 1, atText: '1' });
+          gaps.set(rows.join(', '), (gaps.get(rows.join(', ')) ?? 0) + result.notes.length);
+        }
+      }
+    }
+    // The holes are said at nearly every width.
+    for (const rows of ['(x^2-1)/(x-1), 2', '(x^2-1)/(x-1)-2']) expect(gaps.get(rows), rows).toBeGreaterThan(30);
+    // sin(x)/x approaches 1 at 0, where it has no value: no maximum there.
+    for (let columns = 150; columns <= 900; columns += 37) {
+      const result = runSized(['sin(x)/x'], columns, 199);
+      expect(kinds(result).filter(kind => !kind.startsWith('root')), `sin(x)/x at ${columns}`)
+        .toEqual(['maximum:r1@-7.725252', 'minimum:r1@-4.493409', 'minimum:r1@4.493409', 'maximum:r1@7.725252']);
+      for (const note of result.notes) expect(note, `sin(x)/x at ${columns}`).toMatchObject({ kind: 'gap', at: 0, atText: '0' });
+    }
+  }, 120_000);
 });
 
 describe('what is said in words', () => {
@@ -147,10 +200,13 @@ describe('what is said in words', () => {
   });
 
   it('says a function is zero on a stretch, and level at its extreme, instead of listing a point', () => {
-    expect(run(['floor(x)'], { xMin: -2.5, xMax: 2.5, yMin: -3, yMax: 3 }).notes).toEqual([{ kind: 'zero', ids: ['r1'], from: expect.closeTo(0, 2), to: expect.closeTo(1, 2) }]);
+    // The ends are where the stretch really stops, found to adjacent doubles, never where samples happened to fall.
+    expect(run(['floor(x)'], { xMin: -2.5, xMax: 2.5, yMin: -3, yMax: 3 }).notes).toEqual([
+      { kind: 'zero', ids: ['r1'], from: 0, to: 1 - 2 ** -53, fromText: '0', toText: '1' }
+    ]);
     const level = run(['max(1,x^2)']);
     expect(level.points).toEqual([]);
-    expect(level.notes).toEqual([{ kind: 'level', ids: ['r1'], extreme: 'minimum', y: 1, from: expect.closeTo(-1, 1), to: expect.closeTo(1, 1) }]);
+    expect(level.notes).toEqual([{ kind: 'level', ids: ['r1'], extreme: 'minimum', y: 1, from: -1, to: 1, fromText: '-1', toText: '1' }]);
     const top = run(['min(4,9-x^2)'], { xMin: -4, xMax: 4, yMin: -10, yMax: 10 });
     expect(top.notes.filter(note => note.kind === 'level').map(note => note.kind === 'level' && note.extreme)).toEqual(['maximum']);
     expect(roots(top).map(x => x / 3)).toEqual([-1, 1]);
@@ -179,11 +235,25 @@ describe('endpoints', () => {
     expect(kinds(run(['x+1'], { xMin: 0, xMax: 4, yMin: -1, yMax: 20 }))).toEqual([]);
   });
 
-  it('gives an endpoint where the curve settles, and not where it runs off: x ln(x) and ln(x) at 0', () => {
+  it('prints an end that does not fall on a round number on the side where the curve has a value', () => {
+    // sqrt(3 - x^2) ends at +-sqrt(3) = +-1.7320508075688772...; to the nearest twelve digits that is 1.73205080757, where
+    // it has no value, so it is printed 1.73205080756, one unit of the last digit in.
+    const result = run(['sqrt(3-x^2)'], VIEW, 'radians', 321);
+    expect(kinds(result)).toEqual(['root+endpoint:r1@-1.73205080756', 'maximum:r1@0', 'root+endpoint:r1@1.73205080756']);
+    expect(result.notes).toEqual([]);
+    for (const point of [result.points[0]!, result.points[2]!]) {
+      expect(Math.abs(Math.abs(point.x) - Math.sqrt(3))).toBeLessThanOrEqual(point.xError);
+      expect(Math.sqrt(3 - Number(point.xText) ** 2)).not.toBeNaN();
+    }
+  });
+
+  it('says where a curve runs up to a point it has no value at, and lists no endpoint where it runs off: x ln(x) and ln(x) at 0', () => {
+    // x ln x approaches (0, 0) but has no value at 0: an open end, said in words, not listed as a point of the graph.
     const settles = run(['x*ln(x)'], { xMin: -1, xMax: 2, yMin: -1, yMax: 2 });
-    expect(kinds(settles)).toEqual(['endpoint:r1@0', 'minimum:r1@0.3678794', 'root:r1@1']);
+    expect(kinds(settles)).toEqual(['minimum:r1@0.3678794', 'root:r1@1']);
+    expect(settles.notes).toEqual([{ kind: 'gap', ids: ['r1'], at: 0, atText: '0' }]);
     // The minimum of x ln x is at 1/e, y = -1/e.
-    const minimum = settles.points[1]!;
+    const minimum = settles.points[0]!;
     expect(Math.abs(minimum.x - Math.exp(-1))).toBeLessThanOrEqual(minimum.xError);
     expect(Math.abs(minimum.y + Math.exp(-1))).toBeLessThanOrEqual(minimum.yError);
     expect(kinds(run(['ln(x)'], { xMin: -1, xMax: 2, yMin: -3, yMax: 2 }))).toEqual(['root:r1@1']);

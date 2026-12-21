@@ -4,11 +4,11 @@ import type { Clock, Scheduler } from '../scheduler';
 import type { Angle, Failure } from '../types';
 import { compileAll, type CompiledFunction, type PlotFunction } from './compile';
 import { CURVE_STYLES, curveStyle, drawGraph, MARGINS, plotRectOf, type CanvasSize, type PointMarker } from './draw';
-import { factsOf } from './facts';
+import { factsOf, type CheckedRoots } from './facts';
 import { parseNumber } from './input';
 import { browserScheduler, LatestJob, plotJob, tableJob, traceJob, type PlotEntry, type TraceResult } from './jobs';
 import { clamp, digitsFor, formatAt, formatColumn, formatNumber, niceStep, snapToStep, tidy, tidyFine } from './numbers';
-import { pointsJob, type GraphPoint, type PointsResult } from './points';
+import { pointsJob, type GraphPoint, type PointNote, type PointsResult } from './points';
 import {
   FILTER_LABEL, POINT_FILTERS, pointCoordinates, pointName, pointNoteText, pointSentence, pointWhere, shownBy, type PointFilter
 } from './points-text';
@@ -140,14 +140,16 @@ export function GraphPanel(props: GraphPanelProps) {
   const panBy = (right: number, up: number): void => commitView(panByFraction(viewRef.current, right, up));
   const resetView = (): void => commitView(DEFAULT_VIEWPORT);
 
-  // Sampling. A new viewport, function or size cancels the job still running and starts another.
+  // Sampling. A new viewport, function or size cancels the job still running and starts another. Every job is started and
+  // cancelled in a layout effect, in the same task as the render that changes what it is for: a job for the old view never
+  // runs another turn after it (a passive effect waits for the next frame, and the old job would go on until then).
   const [plot, setPlot] = useState<PlotResult | null>(null);
   const viewKey = viewKeyOf(view);
   // What the picture in `plot` was sampled for. Pending is worked out from it in the same render that changes the view,
   // never set afterwards by an effect: a status line that already shows the new bounds must not still say it is drawn.
   const jobKey = `${signature}|${viewKey}|${columns}|${rect.height}`;
   const pending = active && !(plot !== null && plot.key === jobKey);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!active) {
       jobs.plot.cancel();
       return;
@@ -158,7 +160,7 @@ export function GraphPanel(props: GraphPanelProps) {
 
   const [tableResult, setTableResult] = useState<TableResult | null>(null);
   const table = tableOf(state);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!active) {
       jobs.table.cancel();
       return;
@@ -173,7 +175,7 @@ export function GraphPanel(props: GraphPanelProps) {
   // Points (#349): found once the drawing for the same view and size is in, in a job of their own, so the curves never wait.
   const [pointsRead, setPointsRead] = useState<PointsRead | null>(null);
   const drawnNow = plot !== null && plot.key === jobKey ? plot : null;
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!active || !drawnNow) {
       jobs.points.cancel();
       return;
@@ -183,6 +185,19 @@ export function GraphPanel(props: GraphPanelProps) {
     return () => jobs.points.cancel();
   }, [jobs, drawnNow, active]);
   const found = pointsRead && pointsRead.key === jobKey ? pointsRead.result : null;
+  /** The checked roots of one function, which the legend and the root buttons share with the points list; null while they are found. */
+  const rootsOf = (functionId: string): GraphPoint[] | null =>
+    found && found.points.filter(point => point.ids.length === 1 && point.ids[0] === functionId && point.kinds.includes('root'));
+  const checkedOf = (functionId: string): CheckedRoots | null => {
+    const roots = rootsOf(functionId);
+    if (!found || !roots) return null;
+    const own = (note: PointNote): boolean => 'ids' in note && note.ids.length === 1 && note.ids[0] === functionId;
+    return {
+      roots: roots.map(point => point.x),
+      zeroSpans: found.notes.flatMap(note => (note.kind === 'zero' && own(note) ? [[note.fromText, note.toText] as const] : [])),
+      complete: !found.notes.some(note => note.kind === 'unfinished' && own(note))
+    };
+  };
   const pointsPending = active && found === null && plottable.length > 0;
   const [pointFilter, setPointFilter] = useState<PointFilter>('all');
   const shownPoints = found ? found.points.filter(point => shownBy(pointFilter, point)) : [];
@@ -201,12 +216,11 @@ export function GraphPanel(props: GraphPanelProps) {
   const traceXText = (x: number): string => formatAt(x, traceStep);
   const traceFn = plottable.find(fn => fn.id === traceId) ?? plottable[0] ?? null;
   const traceX = traceAt ?? snapToStep((view.xMin + view.xMax) / 2, traceStep);
-  const traceEntry = traceFn ? entries.find(entry => entry.id === traceFn.id) ?? null : null;
   // The value is read in a job, never during a render: the rows the function names can be many, and the first reading
   // prepares them all. What was read for another x or function is not shown.
   const [traceRead, setTraceRead] = useState<TraceRead | null>(null);
   const traceKey = traceFn ? `${signature}|${traceFn.id}|${traceX}|${traceStep}` : '';
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!active || !traceFn) {
       jobs.trace.cancel();
       return;
@@ -241,19 +255,21 @@ export function GraphPanel(props: GraphPanelProps) {
   };
   // The trace is on the chosen point while it is where choosing put it.
   const onChosen = chosen !== null && traceFn?.id === chosen.ids[0] && traceAt === chosen.x ? chosen : null;
+  /** The next checked root along x, the same roots the points list shows, chosen as a point there. */
   const stepRoot = (direction: 1 | -1): void => {
-    const roots = traceEntry?.curve?.roots ?? [];
-    // A root that is the trace's own x (to rounding) is not the next one; the margin is that rounding, or a millionth of the view.
-    const margin = Math.max(Math.abs(traceX) * 2 ** -45, (view.xMax - view.xMin) * 1e-6);
-    const found = direction === 1 ? roots.find(root => root > traceX + margin) : [...roots].reverse().find(root => root < traceX - margin);
-    if (found === undefined) {
+    const roots = traceFn ? rootsOf(traceFn.id) : [];
+    if (roots === null) {
+      setTraceNote(graphText.traceRootsPending);
+      return;
+    }
+    // A root within its own half-width of the trace's x (or rounding) is where the trace is, not the next one.
+    const away = (point: GraphPoint): boolean => Math.abs(point.x - traceX) > Math.max(point.xError, Math.abs(traceX) * 2 ** -45);
+    const next = direction === 1 ? roots.find(point => point.x > traceX && away(point)) : [...roots].reverse().find(point => point.x < traceX && away(point));
+    if (!next) {
       setTraceNote(graphText.traceNoRoot);
       return;
     }
-    setTraceAt(found);
-    setTraceDraft(null);
-    setTraceNote('');
-    setChosenKey(null);
+    choosePoint(next);
   };
 
   const traceText = (() => {
@@ -462,7 +478,7 @@ export function GraphPanel(props: GraphPanelProps) {
           </span>
           <span class="Graph__name">{fn.label}</span>
           <code class="Graph__expression">{fn.text}</code>
-          <span class="Graph__facts">{curve ? factsOf(curve, view, columns) : entry?.failure ? failureText(entry.failure) : fn.ok ? '' : unplottableText(fn)}</span>
+          <span class="Graph__facts">{curve ? factsOf(curve, view, columns, checkedOf(fn.id)) : entry?.failure ? failureText(entry.failure) : fn.ok ? '' : unplottableText(fn)}</span>
         </li>;
       })}
       {plottable.length === 0 && compiled.every(fn => !fn.ok && fn.reason === 'blank') && <li class="Graph__empty">{graphText.noFunctions}</li>}

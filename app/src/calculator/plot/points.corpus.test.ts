@@ -20,7 +20,13 @@ interface ExpectedPoint {
 }
 interface CorpusRecord {
   readonly name: string; readonly rows: string[]; readonly view?: Viewport; readonly columns?: number; readonly height?: number;
-  readonly points: ExpectedPoint[]; readonly notes: { kind: string; ids: string[]; code?: string }[]; readonly malformed?: string[];
+  readonly points: ExpectedPoint[]; readonly notes: ExpectedNote[]; readonly malformed?: string[];
+}
+/** A note by kind and rows; a stretch with its ends, and a gap with its place, as closed forms and as printed. */
+interface ExpectedNote {
+  readonly kind: string; readonly ids: string[]; readonly code?: string;
+  readonly from?: string; readonly to?: string; readonly y?: string; readonly fromText?: string; readonly toText?: string;
+  readonly at?: string; readonly atText?: string;
 }
 
 /** A closed form's value: numbers, pi, sqrt, ln, + - * / ^ and parentheses. Written here, apart from the calculator. */
@@ -132,8 +138,24 @@ describe('point discovery against the hand-derived corpus (points-corpus.json)',
         if (want.text) expect(`(${got.xText}, ${got.yText})`, what).toBe(want.text);
       });
 
-      const notes = result.notes.map(note => ({ kind: note.kind, ids: 'ids' in note ? note.ids : [], ...(note.kind === 'notDrawn' && note.failure ? { code: note.failure.code } : {}) }));
-      expect(notes, `${record.name}: notes`).toEqual(record.notes);
+      // Every note by kind and rows, and the ends of a stretch and the place of a gap as printed.
+      const notes = result.notes.map(note => ({
+        kind: note.kind, ids: 'ids' in note ? note.ids : [],
+        ...(note.kind === 'notDrawn' && note.failure ? { code: note.failure.code } : {}),
+        ...(note.kind === 'zero' || note.kind === 'level' ? { fromText: note.fromText, toText: note.toText } : {}),
+        ...(note.kind === 'gap' ? { atText: note.atText } : {})
+      }));
+      expect(notes, `${record.name}: notes`).toEqual(record.notes.map(({ from: _from, to: _to, y: _y, at: _at, ...printed }) => printed));
+      // The ends and places found are the closed forms, to the twelfth digit at most.
+      result.notes.forEach((note, index) => {
+        const want = record.notes[index]!;
+        const near = (got: number, form: string, what: string): void => {
+          expect(Math.abs(got - closedForm(form)), `${record.name}: ${note.kind} ${what}`).toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(closedForm(form))));
+        };
+        if ((note.kind === 'zero' || note.kind === 'level') && want.from && want.to) { near(note.from, want.from, 'from'); near(note.to, want.to, 'to'); }
+        if (note.kind === 'level' && want.y) near(note.y, want.y, 'y');
+        if (note.kind === 'gap' && want.at) near(note.at, want.at, 'at');
+      });
       // A malformed row gives a diagnostic and no partial result: no point names it.
       for (const id of record.malformed ?? []) expect(result.points.some(point => point.ids.includes(id)), `${record.name}: ${id} listed`).toBe(false);
     });

@@ -107,6 +107,32 @@ describe('the graph panel lists the points it finds and lets the student choose 
     expect(status()).toBe(graphText.pointsEmptyKind);
   });
 
+  it('steps between the roots the list and the legend show, and between no others: (x-1)(x-1.001) has two a thousandth apart', () => {
+    mount([{ id: 'p', text: '(x-1)(x-1.001)' }]);
+    const button = (name: string): HTMLButtonElement => [...host!.querySelectorAll<HTMLButtonElement>('button')].find(candidate => candidate.textContent === name)!;
+    const press = (name: string): void => { act(() => { button(name).click(); }); };
+    const facts = (): string => host!.querySelector('.Graph__facts')!.textContent ?? '';
+    // Drawn, but its roots not yet checked: the legend and the buttons say so, and use no roots of their own.
+    act(() => { while (queue.length) queue.shift()!(); });
+    expect(host!.querySelector('canvas')!.dataset.render).toBe('done');
+    expect(facts()).toContain(graphText.rootsChecking);
+    press(graphText.traceNext);
+    expect(readout()).toBe(graphText.traceRootsPending);
+    runTurns();
+    expect(options().filter(option => option.startsWith('Root'))).toEqual(['Root of y1(1, 0)', 'Root of y1(1.001, 0)']);
+    expect(facts()).toContain('Roots at x = 1, 1.001.');
+    press(graphText.traceNext);
+    expect(readout()).toBe('Root of y1: x = 1, y = 0.');
+    expect(selected()).toBe('Root of y1(1, 0)');
+    press(graphText.traceNext);
+    expect(readout()).toBe('Root of y1: x = 1.001, y = 0.');
+    // Back from 1.001 is 1, a thousandth away (found by review: the drawing alone had only 1.001, so there was no root behind it).
+    press(graphText.tracePrevious);
+    expect(readout()).toBe('Root of y1: x = 1, y = 0.');
+    press(graphText.tracePrevious);
+    expect(readout()).toBe(graphText.traceNoRoot);
+  });
+
   it('says in words what it could not list: a malformed row, and a function with no points', () => {
     mount([{ id: 'p', text: '2x+' }, { id: 'q', text: '1/x' }]);
     runTurns();
