@@ -7,7 +7,7 @@ stem:
   - {type: paragraph, text: 'At a warehouse loading bay, a ladder leans against a wall. Its foot moves away along level concrete at 2 feet per second. At the instant shown, the foot is 9 feet from the wall, and the ladder is 15 feet long.'}
   - {type: figure}
   - {type: paragraph, text: 'The ladder remains in contact with the wall as it moves.'}
-figure: {spec: figures/bc-3-frq-b-q02.fig.yaml, svg: figures/bc-3-frq-b-q02.svg, alt: Loading-bay ladder geometry., long_description: A solid segment runs right from A to B, labeled 9 ft. A solid segment runs up and left from B to C, labeled 15 ft. A solid segment runs up from A to C, labeled 12 ft.}
+figure: {spec: figures/bc-3-frq-b-q02.fig.yaml, svg: figures/bc-3-frq-b-q02.svg, alt: Loading-bay ladder geometry., long_description: 'A solid segment runs right from A to B, labeled 9 ft. A solid segment runs up and left from B to C, labeled 15 ft. A solid segment runs up from A to C, labeled 12 ft.'}
 scenario: {setting: warehouse loading bay, objects: [extension ladder, vertical wall, level concrete floor]}
 params: {foot_distance: 9, ladder_length: 15, height: 12, foot_speed: 2, later_distance: 9.2}
 bindings:
@@ -25,7 +25,7 @@ parts:
     skeleton: Relate perpendicular ladder distances with a fixed hypotenuse, differentiate with respect to time, and evaluate at the stated instant.
     params: {}
     bindings: [{in: stem, text: 'Find the rate at which the top of the ladder is moving vertically at the instant shown. Show your work.'}]
-    answer: {text: 'The top moves downward at 1.5 feet per second.', value: '−3/2'}
+    answer: {text: 'The top moves downward at 1.5 feet per second.', value: '-3/2'}
     solution:
       - {type: paragraph, text: 'Let x be the foot distance from the wall and y the height of the top. Then (x^2+y^2=15^2). At the instant shown, (y=sqrt{15^2-9^2}=12).'}
       - {type: math-display, tex: '2x\frac{dx}{dt}+2y\frac{dy}{dt}=0'}
@@ -44,7 +44,7 @@ parts:
     skeleton: Linearize the height function defined by a fixed-length right triangle at the given foot position and estimate a nearby change.
     params: {new_distance: 9.2}
     bindings: [{in: stem, text: 'The height depends on the foot distance. Use a linear approximation at the shown instant to estimate the change in height as the foot moves from <<foot_distance>> feet to <<new_distance>> feet from the wall. Give your estimate in feet.'}]
-    answer: {text: 'The estimated change in height is −0.15 feet.', value: '−0.15'}
+    answer: {text: 'The estimated change in height is −0.15 feet.', value: '-0.15'}
     solution:
       - {type: paragraph, text: 'The height function is (y(x)=sqrt{225-x^2}). At (x=9), (y=12) and (y\prime(9)=-9/12=-3/4).'}
       - {type: math-display, tex: '\Delta y\approx y\prime(9)(9.2-9)=(-3/4)(0.2)=−0.15'}
