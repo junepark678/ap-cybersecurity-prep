@@ -22,16 +22,16 @@ slot:
   fingerprint: {task_shape: compute, given: implicit, concept: implicit-derivative-expression-trig}
 stem:
   - type: paragraph
-    text: 'If (x^2+xy+y^2=7), what is \(\frac{dy}{dx}\) at the point \((1,2)\)?'
+    text: 'If \(\sin x-\sin y=0\), what is \(\frac{dy}{dx}\) at the point \((0,0)\)?'
 options:
-  A: '\(-\frac{5}{4}\)'
-  B: '\(\frac{4}{5}\)'
-  C: '\(-\frac{4}{5}\)'
-  D: '\(\frac{5}{4}\)'
+  A: '\(-1\)'
+  B: '\(0\)'
+  C: '\(1\)'
+  D: '\(2\)'
 key: C
 solution:
   - type: paragraph
-    text: 'Differentiate implicitly: (2x+y+x\frac{dy}{dx}+2y\frac{dy}{dx}=0). Thus ((x+2y)\frac{dy}{dx}=-(2x+y)), so at ((1,2)), \(\frac{dy}{dx}=-\frac{2(1)+2}{1+2(2)}=-\frac45\).'
+    text: 'Differentiate implicitly: \(\cos x-\cos y\frac{dy}{dx}=0\). Thus \(\frac{dy}{dx}=\frac{\cos x}{\cos y}\). At \( (x,y)=(0,0)\), this gives \(\frac{dy}{dx}=1\), so choice C is correct.'
 methods:
   - name: implicit-differentiation
     summary: Differentiate each term with respect to x, treating y as a function of x, and substitute the point.
@@ -39,16 +39,16 @@ methods:
     summary: Collect the terms containing dy/dx and solve the resulting linear equation at the specified point.
 distractors:
   - option: A
-    error: interchange-implicit-numerator-and-denominator
-    note: 'Uses the negative reciprocal of the correct slope, (-5/4), by swapping (2x+y) and (x+2y).'
+    error: reverse-implicit-sign
+    note: 'Reverses the sign when isolating dy/dx, even though both cos(0) and cos(0) equal 1.'
   - option: B
-    error: omit-negative-from-implicit-slope
-    note: 'Gets the correct ratio (4/5) but drops the negative sign when solving for dy/dx.'
+    error: omit-trigonometric-derivative-factor
+    note: 'Treats the derivative as zero by overlooking the nonzero derivative contributions from both trigonometric terms.'
   - option: D
-    error: interchange-ratio-and-drop-negative
-    note: 'Swaps the numerator and denominator and also drops the negative sign, giving (5/4).'
-skeleton: Differentiate an implicit algebraic relation involving a product xy and evaluate the slope at a specified point.
-params: {x_value: 1, y_value: 2, constant: 7}
+    error: add-implicit-derivative-terms
+    note: 'Adds the two unit contributions instead of equating them, producing 2.'
+skeleton: Differentiate a trigonometric implicit relation and evaluate the slope at a specified point.
+params: {x_value: 0, y_value: 0}
 bindings:
-  - {in: stem, at: '0', text: 'If \(x^2+xy+y^2=<<constant>>\), what is \(\frac{dy}{dx}\) at the point \((<<x_value>>,<<y_value>>)\)?'}
-task: 'If (x^2+xy+y^2=7), what is \(\frac{dy}{dx}\) at the point \((1,2)\)?'
+  - {in: stem, at: '0', text: 'If \(\sin x-\sin y=0\), what is \(\frac{dy}{dx}\) at the point \((<<x_value>>,<<y_value>>)\)?'}
+task: 'If \(\sin x-\sin y=0\), what is \(\frac{dy}{dx}\) at the point \((0,0)\)?'
