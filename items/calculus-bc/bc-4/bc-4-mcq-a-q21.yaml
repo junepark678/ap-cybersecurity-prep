@@ -1,0 +1,58 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q21
+slot:
+  number: 21
+  module: mcq-a
+  unit: 9
+  strand: u9-polar-area
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: polar, concept: polar-area-exact-circle-sector}
+stem:
+- type: paragraph
+  text: A region is bounded by the polar curve \(r=2\cos\theta\) and the rays \(\theta=-\frac{\pi}{3}\) and \(\theta=\frac{\pi}{3}\). What is its area?
+options:
+  A: \(\frac{\pi}{3}\)
+  B: \(\frac{2\pi}{3}\)
+  C: \(\frac{2\pi}{3}+\frac{\sqrt{3}}{2}\)
+  D: \(\pi+\sqrt{3}\)
+key: C
+solution:
+- type: paragraph
+  text: The polar area is \(\frac12\int_{-\pi/3}^{\pi/3}(2\cos\theta)^2\,d\theta=2\int_{-\pi/3}^{\pi/3}\cos^2\theta\,d\theta\). Using \(2\cos^2\theta=1+\cos(2\theta)\), this is \([\theta+\frac12\sin(2\theta)]_{-\pi/3}^{\pi/3}=\frac{2\pi}{3}+\frac{\sqrt3}{2}\).
+methods:
+- name: polar-area-integral
+  summary: Set up one half the integral of the squared radius over the given angle interval and evaluate exactly.
+- name: circle-sector-geometry
+  summary: Recognize \(r=2\cos\theta\) as a circle and compute the area of the sector cut out by the two rays.
+distractors:
+- option: A
+  error: halve-area-twice
+  note: Applies an extra factor of one half to the correctly evaluated integral.
+- option: B
+  error: subtract-sine-contribution
+  note: Reverses the endpoint contribution of the sine term when evaluating the symmetric interval.
+- option: D
+  error: double-angle-range
+  note: Doubles the angular contribution while keeping the endpoint contribution unchanged.
+skeleton: Integrate half the squared polar radius over a symmetric angular interval and simplify exactly.
+params:
+  radius_coefficient: 2
+  theta_magnitude_den: 3
+bindings:
+- in: stem
+  at: '0'
+  text: 'A region is bounded by the polar curve \(r=<<radius_coefficient>>\cos\theta\) and the rays \(\theta=-\frac{\pi}{<<theta_magnitude_den>>}\) and \(\theta=\frac{\pi}{<<theta_magnitude_den>>}\). What is its area?'
+task: What is its area?
