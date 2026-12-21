@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
   concept: plural-subject
@@ -31,12 +31,13 @@ passage:
   kind: text
   paragraphs:
   - A conservator examining a painted theater backdrop begins by photographing every tear and crease.
-    ______ the team track changes after the cloth is gently unrolled. Dust is removed with a soft brush,
-    and loose threads are secured before any cleaning begins. The backdrop's painted surface is tested
-    in a small, inconspicuous area because some pigments can dissolve in water. Only after the test does
-    the conservator select a cleaning method. A written record describes each step, including the materials
-    used and the location of repairs. The record lets future staff understand why a section looks different
-    from the rest. Careful documentation is as important as the physical treatment itself.
+    ______ the team track changes after the cloth is gently unrolled. Dust is removed with a soft
+    brush, and loose threads are secured before any cleaning begins. The backdrop's painted surface
+    is tested in a small, inconspicuous area because some pigments can dissolve in water. Only after
+    the test does the conservator select a cleaning method. A written record describes each step,
+    including the materials used and the location of repairs. The record lets future staff understand
+    why a section looks different from the rest. Careful documentation is as important as the physical
+    treatment itself.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -52,21 +53,24 @@ support:
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice C is correct.  because the plural subject ‘The images’ takes the present-tense verb ‘help.’
+  text: Choice C is correct. The plural subject ‘images’ takes the plural verb ‘help,’ matching
+    the present-tense sentence.
 - type: paragraph
-  text: Choice A is incorrect. ‘Images’ is plural and takes ‘help,’ without the singular -s ending.
+  text: Choice A is incorrect. The plural subject ‘images’ requires ‘help,’ not singular ‘helps.’
 - type: paragraph
-  text: Choice B is incorrect. The sentence refers to multiple photographs, so singular ‘image’ changes
-    the subject.
+  text: Choice B is incorrect. The singular subject ‘image’ requires ‘helps’; it cannot take the
+    bare verb ‘help.’
 - type: paragraph
-  text: Choice D is incorrect. A plural subject requires ‘are helping’; ‘is’ is singular.
+  text: Choice D is incorrect. The plural subject ‘images’ does not agree with singular ‘is’; the
+    progressive form would also need ‘helping.’
 distractors:
 - option: A
   error: subject-verb-number
-  note: ‘Images’ is plural and takes ‘help,’ without the singular -s ending.
+  note: The plural subject ‘images’ requires ‘help,’ not singular ‘helps.’
 - option: B
   error: subject-number-shift
-  note: The sentence refers to multiple photographs, so singular ‘image’ changes the subject.
+  note: The singular subject ‘image’ requires ‘helps’; it cannot take the bare verb ‘help.’
 - option: D
   error: subject-verb-agreement
-  note: A plural subject requires ‘are helping’; ‘is’ is singular.
+  note: The plural subject ‘images’ does not agree with singular ‘is’; the progressive form would
+    also need ‘helping.’
