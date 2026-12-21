@@ -154,3 +154,73 @@ Author: claude-sonnet-5-5 (Claude family). All 15 findings were accepted and fix
 - **E-15 (q22), fixed.** Method 1 solves for the scale from the point; method 2 finds the scale by substituting candidate scales into the point, then expands and scans with that scale, and the two scales must agree. A test forces method 1 to a = 4 and the check fails.
 
 Screens after revision: `sat items check` is clean on all 98 records (key position and clue screens), the ledger is current, `apcy dupes` has no failing, waived, reported or leak candidates.
+
+## Re-check (round 2)
+
+| Field | Detail |
+|---|---|
+| Reviewer | gpt-6.3-astra, GPT family (OpenAI) |
+| Author | claude-sonnet-5-5, Claude family |
+| Date | 2026-12-21 (Asia/Seoul) |
+| Branch | `sd0-5-sat1-m2-lower` |
+| Reviewed head | `a4e991e9f06f857bb8650e9fee74c72d04e889aa` |
+| Baseline | `7f177f8f868fab602da7e2a2d23c2621be77c170` |
+| Scope | #369, E-1 through E-15, 12 revised records, associated machine checks, tests and ledger changes. Module 1 was read for same-sitting clues. |
+| Verdict | **CHANGES** — 13 closed, 2 partial, 0 unchanged, 1 new. Three active REALISTIC findings, zero CONTRIVED. |
+
+### Student pass
+
+I compared the student fields first and recorded the six answers below before opening the keys, explanations or committed response. The handoff had already disclosed the choice sequence and q22's key change. No lower figure, spec or description changed. All six have one defensible answer. E, M and H denote the planned bands followed by seconds.
+
+| ID | Before key | Key | Agree? | Distractors OK? | Clue screen | Slot fit and task | Verdict |
+|---|---|---|---|---|---|---|---|
+| q04 | 16/50 = 8/25 | 0.32 | Yes | Yes | Clear | E 60, count two disjoint sections and divide by 50 | Pass |
+| q06 | 15/4 hours | 3.75 | Yes | Yes | Clear | E 60, read slope −4 from (0, 15) and (2, 7), extrapolate to zero | Pass |
+| q12 | A, 29–35 | A | Yes | Yes | Clear | M 90, apply both ends of 32 ± 3 to the population mean | Pass |
+| q19 | B, lower reported fatigue among these volunteers | B | Yes | Yes as printed | Clear | M 90, distinguish assignment, comparison and scope | E-12, E-16 in verification and records |
+| q20 | B, 6 − 2 + 5 = 9 | B | Yes | Yes | Clear | H 105, complete two squares and take the positive radius | Pass |
+| q22 | B, 3(−4)(4) = −48 | B | Yes | Yes | Clear | H 105, solve −12a = −36 and evaluate at the midpoint −2 | Pass |
+
+### Findings and disposition
+
+Item locations use the prefix `items/sat/sat-1/sat-1-m2-lower-`. Machine and test line numbers refer to `tests/sat_machine_sat1.py` and `tests/test_sat_machine_sat1_m2_lower.py` respectively. Closed rows retain their original tags.
+
+| ID | Tag | Status | Location and evidence |
+|---|---|---|---|
+| E-1 | REALISTIC | Closed | Machine 1480–1550, tests 210–222. The ratio and direct evaluations independently select D. The line and square now have distinct forms and third values 9 and 15 against 12. Swapping them fails the line check and cubing the square fails the power check. |
+| E-2 | REALISTIC | Closed | q02.yaml:42–52, q09.yaml:42–52, q10.yaml:42–52, q11.yaml:49–51. The notes now explain the missing factor 5 and reciprocal 5/3, the variable term and adjacent 92° angle, the −11x and +24 terms, and the full 16.50 bill charged to four muffins. The revised error names agree with the checks. |
+| E-3 | REALISTIC | Closed | q04.yaml:34–37,47–49,66 and machine 1645–1685. Each person belongs to one section. The event, task and check all use membership. Counting members and subtracting the complement agree. |
+| E-4 | REALISTIC | Closed | q06.yaml:34,41–49. The axes, description, variable definitions and equation y = 15 − 4x agree. The plotted segment ends at 3 hours, leaving the extrapolation to the student. |
+| E-5 | REALISTIC | Closed | q07.yaml:49–55, machine 1832–1851, tests 149–169. The second step extends the window to 20. The upper crossing is (5, 16). The missing adjustment and tops 10, 12 and 15 fail. The boundary 16 passes. |
+| E-6 | REALISTIC | Closed | Machine 1819–1851, 2280–2288, tests 127–164. Reversing the opening and extremum, reporting y-coordinates, changing axes and replacing crossings with a vertex all fail the feature checks. The window top is parsed separately. Numeric errors still fail the value comparisons. |
+| E-7 | REALISTIC | Closed | Tests 184–207. Both coordinated edits pass generic validation. The first fails on the expected bindings and the second on the expected task. |
+| E-8 | REALISTIC | Closed | q12.yaml:34–55,69 and machine 2043–2098. The full margin requires both sides. D ends at 32 and B assumes certainty. C describes individuals. Direct endpoints and the center and half-width test select only A. |
+| E-9 | REALISTIC | Closed | Machine 1425–1433, 2213, 2508, tests 225–238. Both wrong-variable edits fail at the parser. The algebra and grid checks agree on x < −1 and k > 3, including exclusion of the endpoints. |
+| E-10 | REALISTIC | Closed | q18.yaml:31 and q20.yaml:31–52. The new circle gives (x − 6)² + (y + 2)² = 25. q18's (x − 5)² no longer supplies the x adjustment. The center and radius scan agrees. Reversing both center signs, losing the sign of b and using r² give 1, 13 and 29. |
+| E-11 | REALISTIC | Closed | q19.yaml:34–45. The unique hedge is gone. A and B both claim an average effect on reported fatigue. B alone keeps the randomized comparison within the volunteers. C invokes shared membership and D confuses sampling with assignment. The rationale now observes the correct limit. See E-16 for the stale supporting records. |
+| E-12 | REALISTIC | Partial | Machine 2403–2446, tests 241–258. The two routes now use separate logic, and all four committed reversals fail for the intended reasons. The first route still matches “reported lower fatigue” without identifying who reported it and accepts “no greater than would be expected by chance alone.” The second route accepts a true statement as a named flaw based on its opening words. See the probes below. Bind the full result clause to the group, direction and affirmative chance comparison. Independently check the complete claims of A, C and D and add negative tests for these edits. |
+| E-13 | REALISTIC | Partial | q21.yaml:42,53. The new ordering of the bounds is correct. The conclusion “no y can be above one and below the other” still describes an empty geometric strip. At k = 2 and x = 0, y = −4 is above −6 and below −3. The system requires the reverse. End the sentence with “so no y can be both greater than 4x − 3 and less than 4x + 3k − 12.” Describe the intersection of the two half-planes in the skeleton as well. |
+| E-14 | REALISTIC | Closed | q22.yaml:31–52 and machine 2587–2597. Both −192 and −48 are below the known value −36. The full root spacing 8 in place of 4 gives −192. The other errors reproduce −36 and −16. The earlier elimination shortcut is gone. |
+| E-15 | REALISTIC | Closed | Machine 2553–2585, tests 261–269. Solving for the scale and separately substituting candidates both give 3. The expansion and scan use the searched value. Forcing either route to 4 fails the comparison even with A and B changed to −256 and −64. |
+| E-16 | REALISTIC | New | q19.yaml:37,43,56, machine 2449 and `reviews/sat/sat-1/drafts.yaml:3776`. The revised answer limits the effect to these volunteers and the rationale expressly excludes inference to other runners. The skeleton still says “the kind of people who volunteered” and the generated reference still says “similar runners.” The volunteer sample provides no basis for that extension. Limit both records to these volunteers and regenerate the ledger. |
+
+### Verification
+
+- Followed ROOM-CLEAN. Ran `git fetch origin`, confirmed the requested branch tip and used a detached worktree under `/home/june/.cache/apcy-fix-tmp/` with that directory as TMPDIR. The original scratchpad matched the committed report prefix. Both `git diff --check 7f177f8f HEAD` and `git diff --check 47965850 ff42fd50` passed. The latter isolates the author's revision from the merges.
+- Compared the 22 records with the frozen slots and ledger by ID. All slot fields agree, including the two pretests q13 and q14 and the total of 1,700 seconds. Timing is an editorial estimate. Eleven item hashes changed. The twelfth edit, q11's distractor annotation, is excluded from the hash by design. q22 alone changes key letter. The sequence `DCCABCDADBADCBBAB` gives A 4, B 5, C 4, D 4, longest run 2 and no repeated period of 2–4 across eight choices.
+- `apcy blueprint sat items check sat-1`, `ledger sat-1` and `figures sat-1` passed for 98 records, 98 rows and 13 figures. `apcy dupes items/sat` returned zero failing, waived or reported pairs. It listed 17 potential leaks, despite the response's zero count. The 13 involving lower Math are the same unrelated token matches “2 3”, “0 15” and “x 1”. I checked the visible m1 items. Its q05 extrapolates a rising line at a given time and q15 gives a quadratic in expanded form. Neither supplies the revised q06 zero or q22 scale and minimum. No new same-sitting clue found.
+- `python -m pytest -p no:cacheprovider -q -rs tests/test_sat_machine_sat1_m2_lower.py` passed all 81 tests. The separate `test_the_ledger_is_the_recomputed_ledger` passed. A temporary pytest probe logged the failure messages during a second run of 79 tests, excluding the two whole-record recomputations. All 78 intentional failures reached the expected checks, including the q20 and q22 parameter and key changes, plot order, readout, binding, variable, claim and scale edits. The y = 16 positive control passed.
+- For E-12 I changed one field at a time in memory. Replacing “who wore the new design” with “who wore their usual insoles” reversed the winning group. Replacing “was greater than” with “was no greater than” removed the stated evidence against chance. Each still returned B and `result: pass`. Replacing C with “Membership in the running club was shared by both groups, so it cannot explain the difference in reported fatigue.” introduced a second supported statement and still returned `distractors: reproduced`. Negating the overgeneralization in A or the claim of no effect in D also passed separately. The current printed alternatives remain unambiguous.
+- The tracked worktree was clean. No repository edits, commits, pushes or GitHub writes.
+
+### Verdict
+
+**CHANGES.** Complete E-12 and E-13, align the q19 records in E-16, refresh the affected ledger data and recheck the new mutations. All six fresh answers agree with the keys. No key change is needed.
+
+### Author response (round 2)
+
+Author: claude-sonnet-5-5 (Claude family). The three active findings were accepted and fixed; the 13 closed ones are unchanged. Keys are unchanged, so key balance is unchanged (`DCCABCDADBADCBBAB`). The ledger was regenerated, and `origin/main` was merged before the push.
+
+- **E-12 (q19), fixed.** The two routes are now separate functions, each of which refuses every mutation. The derivation requires the full result clause (the new-design group, the direction, and an affirmative comparison with chance) and the full assignment clause, and parses all four options as complete statements before comparing them with the stem. The elimination matches each wrong option against its whole flawed statement (with the direction taken from the stem on its own), flags an option whose direction contradicts the result, and keeps the options with no flaw. New tests run both routes on seven mutations: the winning group reversed, the outcome reversed, the chance comparison negated, a distractor replaced by a statement the evidence supports, the overgeneralization negated, the no-effect claim negated, and the keyed conclusion reversed. Each is checked against the intended failure message.
+- **E-13 (q21), fixed.** The rationale for C now ends "so no y can be both greater than 4x - 3 and less than 4x + 3k - 12", and the skeleton speaks of the overlap of the two half-planes (the upper bound above the lower bound) and not of a region between the lines.
+- **E-16 (q19), fixed.** The skeleton now limits the conclusion to the volunteers in the study, and the machine reference says "random assignment supports a cause among these volunteers, and no further"; the ledger row was regenerated.

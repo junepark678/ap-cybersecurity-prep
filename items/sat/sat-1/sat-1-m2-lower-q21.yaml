@@ -39,7 +39,7 @@ rationale:
 - type: paragraph
   text: 'Choice A is correct. The boundary lines have the same slope, 4, so they are parallel. For some \(y\) to be greater than \(4x - 3\) and less than \(4x + 3k - 12\), the second boundary must lie above the first: \(3k - 12 > -3\), so \(3k > 9\) and \(k > 3\).'
 - type: paragraph
-  text: 'Choice B is incorrect because at \(k = 3\) the two boundaries are the same line and both inequalities are strict, so no point satisfies both. Choice C is incorrect because it reverses the direction: for \(k < 3\) the upper bound \(4x + 3k - 12\) is below the lower bound \(4x - 3\), so no \(y\) can be above one and below the other. Choice D is incorrect because it stops at \(3k > 9\) as \(k > 9\), without dividing by 3.'
+  text: 'Choice B is incorrect because at \(k = 3\) the two boundaries are the same line and both inequalities are strict, so no point satisfies both. Choice C is incorrect because it reverses the direction: for \(k < 3\) the upper bound \(4x + 3k - 12\) is below the lower bound \(4x - 3\), so no \(y\) can be both greater than \(4x - 3\) and less than \(4x + 3k - 12\). Choice D is incorrect because it stops at \(3k > 9\) as \(k > 9\), without dividing by 3.'
 distractors:
 - option: B
   error: includes-the-boundary-value
@@ -50,7 +50,7 @@ distractors:
 - option: D
   error: does-not-divide-by-the-coefficient
   note: Solves 3k > 9 and reports 9 as the bound for k without dividing by 3.
-skeleton: Compare the intercepts of two parallel boundary lines of strict inequalities to find when the region between them is not empty and give the range of the constant, with strictness kept.
+skeleton: Compare the intercepts of two parallel boundary lines to find when the half-planes of two strict inequalities overlap, which is when the upper bound is above the lower bound, and give the range of the constant, with strictness kept.
 params:
   m: 4
   c1: 3

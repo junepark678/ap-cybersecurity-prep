@@ -3773,7 +3773,7 @@ rows:
     methods:
     - conclusion derived from the stem's design and result
     - each wrong option eliminated for its own flaw
-    reference: random assignment supports a cause; one club limits the scope to similar runners
+    reference: random assignment supports a cause among these volunteers, and no further
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -3844,7 +3844,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q21
   response_format: choice-4
-  item_hash: 1942ae568691e18ebf8dcbb3b54cdcba5c90b666051fa30356f3ac12bc374dc4
+  item_hash: 9628e6e76d3ad9529b05bceba9447575e322a9f35a290b9e42f7d0840fa65e70
   slot_hash: 799142056d944586a96fc12dc6c84164c0153d55e6824c17d1738f7cfd750949
   author:
     model: claude-sonnet-5-5

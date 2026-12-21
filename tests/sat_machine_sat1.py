@@ -2390,53 +2390,136 @@ def stem_text(item: dict[str, Any]) -> str:
     return " ".join(b["text"] for b in item["stem"] if b["type"] == "paragraph")
 
 
+L19_RESULT = re.compile(
+    r"Afterward, the volunteers who wore the new design reported (lower|higher) fatigue, on "
+    r"average, and the difference was greater than would be expected by chance alone\."
+)
+L19_DESIGN = re.compile(
+    r"By random assignment, (\d+) of the volunteers wore a new insole design, and the other (\d+) "
+    r"wore their usual insoles during a (\d+)-kilometer race\."
+)
+L19_CLAIMS = [
+    (
+        "all-runners",
+        re.compile(
+            r"The new insole design (lowers|raises) reported fatigue, on average, "
+            r"for all runners everywhere\."
+        ),
+    ),
+    (
+        "club",
+        re.compile(
+            r"Membership in the running club, not the insole design, (lowered|raised) the "
+            r"volunteers' reported fatigue\."
+        ),
+    ),
+    (
+        "selection",
+        re.compile(
+            r"The new insole design has no effect on reported fatigue, because the volunteers "
+            r"were not randomly selected\."
+        ),
+    ),
+    (
+        "volunteers",
+        re.compile(
+            r"Among these volunteers, the new insole design (lowered|raised) reported fatigue, on "
+            r"average, compared with usual insoles\."
+        ),
+    ),
+]
+L19_VERB = {"lower": ("lowers", "lowered"), "higher": ("raises", "raised")}
+
+
+def l19_claim(text: str) -> tuple[str, str | None]:
+    """(kind, verb) of an option, which must be one of the four complete statements."""
+    for kind, form in L19_CLAIMS:
+        match = form.fullmatch(text)
+        if match:
+            return kind, (match.group(1) if match.groups() else None)
+    raise CheckFailure(f"cannot read the claim {text!r} as one of the four complete statements")
+
+
+def l19_derived(item: dict[str, Any]) -> list[str]:
+    """Method 1: what the stem supports, and which options say exactly that. The result clause
+    gives the group, the direction and the affirmative comparison with chance, the assignment is
+    random and covers every volunteer, and the claim must name the insole design as the cause, be
+    limited to these volunteers and carry the direction of the reported result."""
+    stem = stem_text(item)
+    result = L19_RESULT.search(stem)
+    need(
+        result is not None,
+        "the stem's result is not that the new design's group reported a difference beyond chance",
+    )
+    design = L19_DESIGN.search(stem)
+    need(
+        design is not None,
+        "the stem does not say that the new design and usual insoles were randomly assigned",
+    )
+    need(
+        design.group(1) == design.group(2) and "recruited" in stem,
+        "the stem does not describe two equal groups of volunteers",
+    )
+    verb = L19_VERB[result.group(1)][1]
+    supported = [
+        k for k, text in item["options"].items() if l19_claim(text) == ("volunteers", verb)
+    ]
+    return supported
+
+
+def l19_eliminated(item: dict[str, Any]) -> tuple[list[str], dict[str, str]]:
+    """Method 2: eliminate each option for its own flaw, with the direction read from the stem on
+    its own; the options with no flaw are what is left."""
+    stem = stem_text(item)
+    said = re.search(
+        r"the volunteers who wore (the new design|their usual insoles) reported (lower|higher) "
+        r"fatigue",
+        stem,
+    )
+    need(
+        said is not None and said.group(1) == "the new design",
+        "the stem's result is not about the volunteers who wore the new design",
+    )
+    need(
+        re.search(r"(?<!no )greater than would be expected by chance alone", stem) is not None,
+        "the stem does not say that the difference is beyond chance",
+    )
+    need(
+        "By random assignment, " in stem, "the stem does not say the groups were assigned at random"
+    )
+    plural, past = L19_VERB[said.group(2)]
+    opposite = L19_VERB["higher" if said.group(2) == "lower" else "lower"][1]
+    flaws: dict[str, str] = {}
+    for k, text in item["options"].items():
+        if (
+            text == f"The new insole design {plural} reported fatigue, on average, "
+            "for all runners everywhere."
+        ):
+            flaws[k] = "scope beyond the volunteers"
+        elif text == (
+            f"Membership in the running club, not the insole design, {past} the volunteers' "
+            "reported fatigue."
+        ):
+            flaws[k] = "a trait both groups share cannot explain a difference between them"
+        elif text == (
+            "The new insole design has no effect on reported fatigue, because the volunteers were "
+            "not randomly selected."
+        ):
+            flaws[k] = "random selection is not what supports a cause"
+        elif re.search(rf"\b{opposite}\b", text):
+            flaws[k] = "the direction contradicts the reported result"
+    return [k for k in item["options"] if k not in flaws], flaws
+
+
 def check_l19() -> dict[str, Any]:
     item = load("sat-1-m2-lower-q19")
     volunteers, group, distance = inputs(
         item, "volunteers", "group", "distance", task=L19_TASK, bindings=L19_BINDINGS
     )
-    stem = stem_text(item)
-    options = item["options"]
-    # The design facts, read from the stem itself: both groups are drawn from one club, assignment
-    # is random and covers every volunteer, and the comparison is the new design against the
-    # usual insoles on reported fatigue.
     need(2 * group == volunteers and distance > 0, "two equal groups cover every volunteer")
-    need(
-        "By random assignment, " in stem
-        and "wore a new insole design" in stem
-        and "wore their usual insoles" in stem,
-        "the stem does not say that the new design and the usual insoles were randomly assigned",
-    )
-    lower = "reported lower fatigue" in stem
-    higher = "reported higher fatigue" in stem
-    need(lower != higher, "the stem does not say which group reported the lower fatigue")
-    need(
-        "greater than would be expected by chance alone" in stem,
-        "the difference is not beyond chance",
-    )
-    # Method 1: derive the supported conclusion from the stem: random assignment allows a cause
-    # for the insole, the direction is the reported one, the comparison is with the usual insoles
-    # and the scope is these volunteers; the option must say exactly that.
-    verb = "lowered" if lower else "raised"
-    supported = (
-        f"Among these volunteers, the new insole design {verb} reported fatigue, on "
-        "average, compared with usual insoles."
-    )
-    keyed(item, [k for k, text in options.items() if text == supported])
-    # Method 2: eliminate each raw alternative for its own flaw; exactly one has none. A flaw is
-    # found from the words of the option against the facts of the stem and does not read the
-    # supported sentence above.
-    flaws: dict[str, str] = {}
-    for k, text in options.items():
-        if "all runners everywhere" in text:
-            flaws[k] = "scope beyond the volunteers"
-        elif text.startswith("Membership in the running club"):
-            # every volunteer is a club member, so membership cannot differ between the groups
-            need("volunteers from the Ridgeway Running Club" in stem, "the club is not shared")
-            flaws[k] = "a trait both groups share cannot explain a difference between them"
-        elif "no effect" in text and "not randomly selected" in text:
-            flaws[k] = "random selection is not what supports a cause"
-    keyed(item, [k for k in options if k not in flaws])
+    keyed(item, l19_derived(item))
+    unflawed, flaws = l19_eliminated(item)
+    keyed(item, unflawed)
     wrong = named_wrong(item)
     need(flaws[wrong["generalizes-beyond-the-volunteers"]].startswith("scope"), "generalizes")
     need(flaws[wrong["credits-the-shared-trait"]].startswith("a trait"), "credits-the-shared-trait")
@@ -2446,7 +2529,7 @@ def check_l19() -> dict[str, Any]:
     )
     return record(
         "structural",
-        "random assignment supports a cause; one club limits the scope to similar runners",
+        "random assignment supports a cause among these volunteers, and no further",
         [
             "conclusion derived from the stem's design and result",
             "each wrong option eliminated for its own flaw",

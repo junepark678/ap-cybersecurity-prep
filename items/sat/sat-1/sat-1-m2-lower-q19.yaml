@@ -53,7 +53,7 @@ distractors:
 - option: D
   error: confuses-selection-with-assignment
   note: Denies any effect because the volunteers were not randomly selected, when random assignment is what matters for cause.
-skeleton: 'Decide what a randomized experiment on volunteers supports: a cause-and-effect conclusion from random assignment, limited to the kind of people who volunteered.'
+skeleton: 'Decide what a randomized experiment on volunteers supports: a cause-and-effect conclusion from random assignment, limited to the volunteers in the study.'
 params:
   volunteers: 80
   group: 40

@@ -258,6 +258,85 @@ def test_a_reversed_design_result_or_conclusion_in_q19_fails(
         machine.check_l19()
 
 
+# Each edit is made to the stem or to one option. Both routes must refuse it, each for its own
+# reason: the derivation cannot read or match the claim, the elimination finds no single option
+# left without a flaw.
+Q19_MUTATIONS = {
+    # the group that reported the difference is reversed
+    "the winning group is reversed": (
+        "the volunteers who wore the new design reported lower fatigue",
+        "the volunteers who wore their usual insoles reported lower fatigue",
+        "result is not|not about the volunteers who wore the new design",
+    ),
+    # the reported outcome is reversed
+    "the reported outcome is reversed": (
+        "reported lower fatigue",
+        "reported higher fatigue",
+        "the keyed option is",
+    ),
+    # the evidence against chance is negated
+    "the chance comparison is negated": (
+        "the difference was greater than would be expected by chance alone",
+        "the difference was no greater than would be expected by chance alone",
+        "result is not|does not say that the difference is beyond chance",
+    ),
+    # a distractor is replaced by a statement the evidence supports
+    "a distractor is supported by the evidence": (
+        "Membership in the running club, not the insole design, lowered the volunteers' reported "
+        "fatigue.",
+        "Membership in the running club was shared by both groups, so it cannot explain the "
+        "difference in reported fatigue.",
+        "cannot read the claim|the keyed option is",
+    ),
+    # the overgeneralization is negated
+    "the overgeneralization is negated": (
+        "The new insole design lowers reported fatigue, on average, for all runners everywhere.",
+        "The new insole design does not necessarily lower reported fatigue for all runners "
+        "everywhere.",
+        "cannot read the claim|the keyed option is",
+    ),
+    # the claim of no effect is negated
+    "the claim of no effect is negated": (
+        "The new insole design has no effect on reported fatigue, because",
+        "The new insole design has an effect on reported fatigue, even though",
+        "cannot read the claim|the keyed option is",
+    ),
+    # the supported conclusion itself is reversed
+    "the keyed conclusion is reversed": (
+        "the new insole design lowered reported fatigue",
+        "the new insole design raised reported fatigue",
+        "the keyed option is",
+    ),
+}
+
+
+@pytest.mark.parametrize("name", sorted(Q19_MUTATIONS))
+@pytest.mark.parametrize("route", ["derived", "eliminated"])
+def test_each_route_of_q19_refuses_each_mutation_for_its_own_reason(
+    copy_of_items: Path, name: str, route: str
+) -> None:
+    old, new, reasons = Q19_MUTATIONS[name]
+    edit(copy_of_items / "sat-1-m2-lower-q19.yaml", old, new)
+    item = machine.load("sat-1-m2-lower-q19")
+    check = machine.l19_derived if route == "derived" else machine.l19_eliminated
+    try:
+        found = check(item)
+    except machine.CheckFailure as error:
+        assert any(r in str(error) for r in reasons.split("|")), str(error)
+        return
+    # a route that finds no fault must at least leave the key in doubt
+    letters = found if route == "derived" else found[0]
+    assert letters != [item["key"]], f"{route} accepted {name!r}"
+    with pytest.raises(machine.CheckFailure, match=reasons):
+        machine.keyed(item, letters)
+
+
+def test_the_unmutated_q19_passes_both_routes() -> None:
+    item = machine.load("sat-1-m2-lower-q19")
+    assert machine.l19_derived(item) == ["B"]
+    assert machine.l19_eliminated(item)[0] == ["B"]
+
+
 def test_the_scale_of_q22_is_found_twice_and_the_two_must_agree(
     copy_of_items: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
