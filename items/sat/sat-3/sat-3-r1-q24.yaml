@@ -20,56 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: dependent-clause
+  concept: restoration-summary
   evidence_kind: glacier-measurement
   direction: concession
 passage:
   kind: text
   paragraphs:
-  - A research team tracked a glacier's surface with markers placed along two transects. After a winter
-    with unusually high snowfall, several markers moved farther downhill than they had in the previous
-    year. The team cautioned that this short-term advance did not show whether the glacier was gaining
-    mass overall; summer melting and ice thickness also mattered. The researchers plan to continue measuring
-    the same locations. ______
+  - A coastal town restored a wooden signal tower that had guided fishing boats into its harbor.
+    The project team replaced several unsafe floorboards and added a discreet support beneath the
+    roof. They kept the weathered exterior, however, because residents wanted the tower to retain
+    its familiar appearance. ______ the restoration improved the structure’s safety while preserving
+    its recognizable look.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: Although the markers moved downhill. The team could not determine the glacier's overall mass balance
-    from that observation alone.
-  B: Although the markers moved downhill, but the team could not determine the glacier's overall mass
-    balance from that observation alone.
-  C: Although the markers moved downhill, the team could not determine the glacier's overall mass balance
-    from that observation alone.
-  D: Although the markers moved downhill; the team could not determine the glacier's overall mass balance
-    from that observation alone.
+  A: In other words,
+  B: For instance,
+  C: Even so,
+  D: Thereafter,
 key: C
 support:
   convention: dependent-clause-attachment
   quotes:
-  - The team cautioned that this short-term advance did not show whether the glacier was gaining mass
-    overall; summer melting and ice thickness also mattered.
+  - They kept the weathered exterior, however, because residents wanted the tower to retain its
+    familiar appearance.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The sentence is complete and its punctuation follows standard written English.
+  text: Choice C is correct. The safety improvements and decision to preserve the old appearance
+    are compatible outcomes, so a concession is not needed.
 - type: paragraph
-  text: Choice A is incorrect. The dependent although-clause is left as a sentence fragment.
+  text: Choice A is incorrect. The final sentence restates the two aims and results already described.
 - type: paragraph
-  text: Choice B is incorrect. Although and but redundantly introduce the contrast in a single clause
-    structure.
+  text: Choice B is incorrect. The final sentence summarizes the restoration rather than giving
+    one example of it.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot separate a dependent clause from its main clause.
+  text: Choice D is incorrect. The final sentence summarizes the project’s results; it does not
+    introduce a later event.
 distractors:
 - option: A
   error: punctuation
-  note: The dependent although-clause is left as a sentence fragment.
+  note: The final sentence restates the two aims and results already described.
 - option: B
-  error: grammar
-  note: Although and but redundantly introduce the contrast in a single clause structure.
+  error: wrong-example
+  note: The final sentence summarizes the restoration rather than giving one example of it.
 - option: D
-  error: meaning
-  note: A semicolon cannot separate a dependent clause from its main clause.
+  error: wrong-sequence
+  note: The final sentence summarizes the project’s results; it does not introduce a later event.

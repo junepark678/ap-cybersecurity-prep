@@ -20,17 +20,16 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: historical-change
+  concept: canal-transport-shift
   evidence_kind: notes-2-3
   direction: before-after
 passage:
   kind: notes
-  lead: 'A local history display will introduce visitors to how a canal changed trade in a small inland
-    town. Which choice best uses the notes to meet that goal:'
+  lead: 'A local history display will explain how the canal changed the way goods reached the coast:'
   notes:
   - The canal opened in 1848.
   - Before the canal, merchants hauled goods by wagon over a rough road.
@@ -38,39 +37,43 @@ passage:
   - A stone lock on the canal is still visible beside the town path.
 stem:
 - type: paragraph
-  text: Which choice best uses the notes to meet the goal?
+  text: Which choice best meets the display’s goal?
 options:
-  A: After opening in 1848, the canal soon carried grain and timber to a coastal port, replacing the rough
-    wagon route.
-  B: The canal opened in 1848, and a stone lock remains beside the town path as a visible reminder of
-    its past.
-  C: Before the canal opened, merchants hauled goods by wagon along a rough road to reach the inland town.
-  D: The canal carried grain and timber to a coastal port, where merchants could then connect with other
-    routes.
+  A: The canal opened in 1848; soon, it carried grain and timber to a coastal port, after merchants
+    had used a rough road.
+  B: The canal opened in 1848, and a stone lock remains beside the town path as a visible reminder
+    of its past.
+  C: Before the canal opened, merchants hauled goods by wagon along a rough road to reach the inland
+    town.
+  D: The canal carried grain and timber to a coastal port, where merchants could then connect with
+    other routes.
 key: A
 support:
   notes:
   - 1
   - 2
   - 3
+  quotes:
+  - Before the canal, merchants hauled goods by wagon over a rough road.
+  - Within two years of opening, the canal carried grain and timber to a coastal port.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The choice directly meets the stated goal using the relevant notes.
+  text: Choice A is correct. It pairs the earlier wagon route with later canal shipments, showing
+    the documented change without claiming wagon use ended.
 - type: paragraph
-  text: Choice B is incorrect. This mentions opening and a surviving feature but omits the change in trade
-    the display must explain.
+  text: Choice B is incorrect. It gives the opening and a surviving feature but not the change in
+    how goods moved.
 - type: paragraph
-  text: Choice C is incorrect. This describes the earlier route but leaves out the canal's effect on trade.
+  text: Choice C is incorrect. It gives the earlier transport method without the canal’s later effect.
 - type: paragraph
-  text: Choice D is incorrect. The notes state the destination and cargo but do not say merchants found
-    buyers there.
+  text: Choice D is incorrect. It adds an unreported connection to other routes.
 distractors:
 - option: B
-  error: punctuation
-  note: This mentions opening and a surviving feature but omits the change in trade the display must explain.
+  error: missing-change
+  note: It gives the opening and a surviving feature but not the change in how goods moved.
 - option: C
-  error: grammar
-  note: This describes the earlier route but leaves out the canal's effect on trade.
+  error: missing-after
+  note: It gives the earlier transport method without the canal’s later effect.
 - option: D
-  error: meaning
-  note: The notes state the destination and cargo but do not say merchants found buyers there.
+  error: unsupported-route
+  note: It adds an unreported connection to other routes.
