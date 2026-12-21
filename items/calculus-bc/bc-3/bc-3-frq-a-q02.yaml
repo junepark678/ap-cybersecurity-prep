@@ -1,0 +1,192 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-frq-a-q02
+slot: {number: 2, module: frq-a, scope: bc, theme: vector, archetype: vector-motion, setting: none, representations: [analytic, graphical], figure: parametric-path, practice_points: [5, 0, 3, 1]}
+stem:
+  - type: paragraph
+    text: 'A particle has position \((x(t),y(t))=(t,t^2)\) for \(0\leq t\leq 2\). The coordinates are measured in meters and \(t\) is measured in seconds. The path is shown.'
+  - type: figure
+figure:
+  spec: figures/bc-3-frq-a-q02.fig.yaml
+  svg: figures/bc-3-frq-a-q02.svg
+  alt: 'A path on coordinate axes with two labeled endpoints and a direction arrow.'
+  long_description: 'The path starts at (0, 0), labeled t = 0, and ends at (2, 4), labeled t = 2. The curve passes through (0.5, 0.25), (1, 1) and (1.5, 2.25) in that order. The arrow points along the curve from the starting label toward the ending label.'
+params: {t_start: 0, t_end: 2, y_power: 2}
+bindings:
+  - {in: stem, text: 'A particle has position \((x(t),y(t))=(t,t^<<y_power>>)\) for \(<<t_start>>\leq t\leq <<t_end>>\). The coordinates are measured in meters and \(t\) is measured in seconds. The path is shown.'}
+  - {in: figure, at: parametric.x, text: t}
+  - {in: figure, at: parametric.y, text: 't^<<y_power>>'}
+  - {in: figure, at: parametric.domain.0, text: '<<t_start>>'}
+  - {in: figure, at: parametric.domain.1, text: '<<t_end>>'}
+parts:
+  - part: a
+    slot: {strand: u9-vector-calculus, calculator: {class: active, ops: [evaluate]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ['1.E-1.F']}
+    stem:
+      - {type: paragraph, text: 'Find the speed at time \(t=1\). Give your answer to three decimal places.'}
+    task: 'Find the speed at time \(t=1\)'
+    skeleton: Differentiate both position components and evaluate the magnitude of velocity at a specified time.
+    params: {a_time: 1}
+    bindings:
+      - {in: stem, text: '\(t=<<a_time>>\)'}
+      - {in: path, text: 'sqrt(1+(<<y_power>>*x)^2)'}
+    calculator_path:
+      - {op: evaluate, expr: 'sqrt(1+(2*x)^2)', at: '1', reads: 'Speed at time 1 is 2.2360679... meters per second.'}
+    answer: {text: 'The speed is \(2.236\) meters per second.', value: '2.236'}
+    solution:
+      - {type: math-display, tex: '(x''(t),y''(t))=(1,2t),\qquad \sqrt{(x''(1))^2+(y''(1))^2}=\sqrt{5}\approx 2.236'}
+      - {type: paragraph, text: 'The speed is \(2.236\) meters per second.'}
+    methods:
+      - {name: velocity-magnitude, summary: Differentiate the coordinates and evaluate the magnitude of the velocity.}
+      - {name: displacement-limit, summary: Evaluate the limit of displacement magnitude divided by elapsed time.}
+    space: {pages: 1, fits: The velocity and its magnitude fit on one line of mathematics.}
+    rubric:
+      - id: a1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: 'Obtains both velocity components at the stated time, or an equivalent instantaneous displacement quotient.'
+        not_earned: 'Uses the position as velocity or makes a component error.'
+        methods: [velocity-magnitude, displacement-limit]
+        examples:
+          earning: {response: '\((x''(1),y''(1))=(1,2)\)', verdict: 'Earned: both velocity components are correct.'}
+          not_earning: {response: '\((x''(1),y''(1))=(1,1)\)', verdict: 'Not earned: the second component is the vertical position.'}
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: 'Reports the speed as \(2.236\) from a correct magnitude calculation.'
+        not_earned: 'Adds rates or reports a component of velocity.'
+        methods: [velocity-magnitude, displacement-limit]
+        depends: {rule: requires, point: a1}
+        rounding: {accepted: ['2.236'], premature: null}
+        examples:
+          earning: {response: '\((x''(1),y''(1))=(1,2)\), so the speed is \(\sqrt{1^2+2^2}\approx 2.236\).', verdict: 'Earned: correct magnitude with the velocity shown.'}
+          not_earning: {response: 'The speed is \(1+2=3\).', verdict: 'Not earned: the component rates were added.'}
+  - part: b
+    slot: {strand: u9-planar-motion, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 9, skill_groups: ['1.C-1.D', '1.E-1.F']}
+    stem:
+      - {type: paragraph, text: 'Find the distance traveled from \(t=0\) to \(t=2\). Give your answer to three decimal places.'}
+    task: 'Find the distance traveled from \(t=0\) to \(t=2\)'
+    skeleton: Integrate the magnitude of the velocity over the stated time interval to find path length.
+    bindings:
+      - {in: stem, text: '\(t=<<t_start>>\)'}
+      - {in: stem, text: '\(t=<<t_end>>\)'}
+      - {in: path, text: 'sqrt(1+(<<y_power>>*x)^2)'}
+    calculator_path:
+      - {op: integral, expr: 'sqrt(1+(2*x)^2)', from: '0', to: '2', reads: 'Distance traveled is 4.6467837... meters.'}
+    answer: {text: 'The particle travels \(4.647\) meters.', value: '4.647'}
+    solution:
+      - {type: math-display, tex: 'L=\int_0^2\sqrt{(x''(t))^2+(y''(t))^2}\,dt=\int_0^2\sqrt{1+4t^2}\,dt\approx 4.647'}
+      - {type: paragraph, text: 'The particle travels \(4.647\) meters.'}
+    methods:
+      - {name: integrate-speed, summary: Integrate the velocity magnitude over the time interval.}
+      - {name: graph-arc-length, summary: Express the path as a Cartesian graph and integrate its arc length.}
+    space: {pages: 1, fits: The speed or arc length integral and its evaluation fit in a short display.}
+    rubric:
+      - id: b1
+        skill_group: 1.C-1.D
+        kind: setup
+        earns: 'Gives a definite integral of speed on the stated interval, or the equivalent Cartesian arc length integral.'
+        not_earned: 'Uses a component rate, the straight-line displacement, or different limits.'
+        methods: [integrate-speed, graph-arc-length]
+        setup: 'The integral of the velocity magnitude over the full time interval or the equivalent integral in the horizontal coordinate.'
+        examples:
+          earning: {response: '\(\int_0^2\sqrt{(x''(t))^2+(y''(t))^2}\,dt\)', verdict: 'Earned: integrates the velocity magnitude over the full interval.'}
+          not_earning: {response: '\(\int_0^2(1+2t)\,dt\)', verdict: 'Not earned: rates are added instead of forming speed.'}
+      - id: b2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: 'Uses the correct derivative to write the speed or arc length integrand in evaluable form.'
+        not_earned: 'Leaves the required derivatives unevaluated or substitutes incorrect derivatives.'
+        methods: [integrate-speed, graph-arc-length]
+        examples:
+          earning: {response: '\(x(t)=t\), so \(y=x^2\) and the arc length integrand is \(\sqrt{1+(2x)^2}\).', verdict: 'Earned: the Cartesian derivative gives the correct integrand.'}
+          not_earning: {response: '\(\sqrt{x(t)^2+y(t)^2}\)', verdict: 'Not earned: uses the position magnitude.'}
+      - id: b3
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: 'Reports \(4.647\) or \(4.646\) from the correctly set up integral.'
+        not_earned: 'Reports an incorrect distance or gives a value with no supporting integral.'
+        methods: [integrate-speed, graph-arc-length]
+        depends: {rule: requires, point: b1}
+        rounding: {accepted: ['4.647', '4.646'], premature: null}
+        examples:
+          earning: {response: '\(\int_0^2\sqrt{(x''(t))^2+(y''(t))^2}\,dt=\int_0^2\sqrt{1+4t^2}\,dt\approx 4.647\) meters.', verdict: 'Earned: correct setup and distance to three decimal places.'}
+          not_earning: {response: '\(\sqrt{2^2+4^2}\approx 4.472\) meters.', verdict: 'Not earned: the value is the length of the endpoint chord.'}
+  - part: c
+    slot: {strand: u9-vector-calculus, calculator: {class: neutral, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem:
+      - {type: paragraph, text: 'Can the particle have zero horizontal velocity at any time in the interior of the interval? Justify your answer.'}
+    task: 'Can the particle have zero horizontal velocity at any time in the interior of the interval?'
+    skeleton: Determine the horizontal velocity on an interval and use it to rule out zero horizontal motion.
+    answer: {text: 'No. The horizontal velocity is \(1\) meter per second throughout the interior of the interval.'}
+    solution:
+      - {type: paragraph, text: 'Since \(x(t)=t\), its derivative is \(x''(t)=1\) at every interior time. Thus the horizontal velocity is never zero there.'}
+    methods:
+      - {name: horizontal-velocity-sign, summary: Use the derivative of the horizontal coordinate at all interior times.}
+      - {name: horizontal-secant-limit, summary: Evaluate the limit of the horizontal difference quotient at a general interior time.}
+    space: {pages: 1, fits: One derivative and one sentence justify the conclusion.}
+    rubric:
+      - id: c1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Shows that the horizontal velocity is \(1\) at every interior time.'
+        not_earned: 'Uses the vertical coordinate, the sign of the horizontal position, or only one time.'
+        methods: [horizontal-velocity-sign, horizontal-secant-limit]
+        examples:
+          earning: {response: '\(x(t)=t\), so \(x''(t)=1\) for all interior times.', verdict: 'Earned: computes the horizontal velocity over the interval.'}
+          not_earning: {response: '\(x(t)\geq 0\) throughout the interval.', verdict: 'Not earned: the position sign does not establish the velocity.'}
+      - id: c2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: 'Explains that the positive horizontal velocity rules out a zero horizontal velocity anywhere in the interior.'
+        not_earned: 'States no without sufficient reasoning or bases the conclusion on a visual impression of the path alone.'
+        methods: [horizontal-velocity-sign, horizontal-secant-limit]
+        depends: {rule: requires, point: c1}
+        examples:
+          earning: {response: 'Since \(x''(t)=1>0\) at every interior time, the horizontal velocity is never zero there.', verdict: 'Earned: the constant derivative rules out a zero.'}
+          not_earning: {response: 'No, the arrow points up.', verdict: 'Not earned: the arrow does not establish the horizontal velocity throughout the interval.'}
+  - part: d
+    slot: {strand: u9-planar-motion, calculator: {class: active, ops: [derivative]}, answer_form: statement, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ['3.E-3.G', '4.A-4.E']}
+    stem:
+      - {type: paragraph, text: 'Is the particle speeding up or slowing down at time \(t=1\)? Justify your answer by finding the instantaneous rate of change of its speed. Include units in your rate.'}
+    task: 'Is the particle speeding up or slowing down at time \(t=1\)?'
+    skeleton: Use the instantaneous rate of change of speed to distinguish speeding up from slowing down.
+    params: {d_time: 1}
+    bindings:
+      - {in: stem, text: '\(t=<<d_time>>\)'}
+      - {in: path, text: 'sqrt(1+(<<y_power>>*x)^2)'}
+    calculator_path:
+      - {op: derivative, expr: 'sqrt(1+(2*x)^2)', at: '1', reads: 'Instantaneous rate of change of speed at time 1 is 1.7888543... meters per second squared.'}
+    answer: {text: 'The particle is speeding up. Its speed is increasing at \(\frac{4}{\sqrt{5}}\) meters per second squared.', value: '1.789'}
+    solution:
+      - {type: math-display, tex: 's(t)=\sqrt{1+4t^2},\qquad s''(1)=\frac{4}{\sqrt{5}}\approx 1.789'}
+      - {type: paragraph, text: 'The rate is positive, so the particle is speeding up. The rate is measured in meters per second squared.'}
+    methods:
+      - {name: differentiate-speed, summary: Find the rate by differentiating speed or its square and use its sign at the stated time.}
+      - {name: velocity-acceleration, summary: Divide the dot product of velocity and acceleration by the speed and use the sign.}
+    space: {pages: 1, fits: The calculation and its interpretation fit in a display and one sentence.}
+    rubric:
+      - id: d1
+        skill_group: 3.E-3.G
+        kind: interpretation
+        earns: 'Finds the instantaneous rate \(\frac{4}{\sqrt{5}}\) or an equivalent numerical value and uses its positive sign to conclude that the particle is speeding up.'
+        not_earned: 'Gives only a component of velocity or acceleration, or gives a conclusion without the rate of change of speed.'
+        methods: [differentiate-speed, velocity-acceleration]
+        examples:
+          earning: {response: '\(s''(1)=\frac{4}{\sqrt{5}}>0\), so the particle is speeding up.', verdict: 'Earned: finds and interprets the positive rate.'}
+          not_earning: {response: '\(y''(1)=2\), so the particle is speeding up.', verdict: 'Not earned: a velocity component is not the rate of change of speed.'}
+      - id: d2
+        skill_group: 4.A-4.E
+        kind: units
+        earns: 'Gives meters per second squared or equivalent units for the stated rate of change of speed, with follow-through for a numerical error.'
+        not_earned: 'Omits the units or uses units of speed or position.'
+        methods: [differentiate-speed, velocity-acceleration]
+        units: meters per second squared
+        depends: {rule: follows, point: d1}
+        examples:
+          earning: {response: 'The rate is \(\frac{4}{\sqrt{5}}\) meters per second squared.', verdict: 'Earned: gives the rate in meters per second squared.'}
+          not_earning: {response: 'The rate is \(\frac{4}{\sqrt{5}}\) meters per second.', verdict: 'Not earned: the response uses the units of speed.'}

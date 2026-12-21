@@ -333,7 +333,7 @@ def _text_rules(item: dict[str, Any]) -> list[Violation]:
     scopes = [shared_scope(item)] + [part_scope(item, p) for p in item["parts"]]
     for scope in scopes:
         found += bi._notation_rules(scope)  # noqa: SLF001 - one rule set for both record kinds
-        found += bi._table_rules(scope)  # noqa: SLF001
+        found += bi.stem_table_rules(scope)
         found += bi._minus_rules(scope)  # noqa: SLF001
     for path, text in rubric_strings(item):
         for problem in bi.math_problems(text):
