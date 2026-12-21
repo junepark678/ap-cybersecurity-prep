@@ -386,7 +386,7 @@ def test_excerpts_use_only_study_scenario_artifacts() -> None:
             "domains",
             "file_names",
         )
-        for name in entries[category]
+        for name in entries.get(category, [])
         if len(name) >= 3
     }
     for family, fence in _log_fences():

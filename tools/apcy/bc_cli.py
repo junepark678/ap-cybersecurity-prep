@@ -27,6 +27,7 @@ from apcy.bc_blueprint import (
     completeness_violations,
     file_sha256,
     load_batch,
+    load_form,
     matrix_violations,
     run_check,
 )
@@ -44,7 +45,7 @@ KEY_RULES = (
     "option order",
     "answer check",
 )
-USAGE = "usage: apcy blueprint bc {check|conform|keys|matrix|ledger|ledger-init} ..."
+USAGE = "usage: apcy blueprint bc {check|conform|keys|matrix|ledger|ledger-init|items} ..."
 
 
 class UsageError(Exception):
@@ -246,6 +247,11 @@ def ledger_command(argv: list[str]) -> int:
     parser = _parser("ledger")
     parser.add_argument("ledgers", nargs="+", help="reviews/calculus-bc/<form>/checks.yaml files")
     parser.add_argument("--hashes", help="YAML map of item id (or <item>/<part>) to current hash")
+    parser.add_argument(
+        "--complete",
+        action="store_true",
+        help="no slot may still be planned or drafted (the completion gate)",
+    )
     arguments = parser.parse_args(argv)
     root = _root(arguments.root)
     hashes: dict[str, str] | None = None
@@ -260,7 +266,7 @@ def ledger_command(argv: list[str]) -> int:
     problems: list[str] = []
     rows = 0
     for name in arguments.ledgers:
-        found, count = run_ledger_check(Path(name), root, hashes)
+        found, count = run_ledger_check(Path(name), root, hashes, arguments.complete)
         problems += found
         rows += count
     if hashes is None:
@@ -294,7 +300,95 @@ def ledger_init_command(argv: list[str]) -> int:
     return 0
 
 
+ITEMS_USAGE = "usage: apcy blueprint bc items {check|projection|hashes|plan|figures} FORM ..."
+
+
+def _items_form(name: str, root: Path, items_dir: Path):
+    """Load the blueprint of one form and its item records."""
+    from apcy import bc_items
+
+    if not re.fullmatch(K.FORM_ID_PATTERN, name):
+        raise UsageError(f"form: expected one form from bc-1 to bc-5, got {name!r}")
+    form, problems = load_form(root / f"{name}.yaml")
+    if form is None:
+        return None, {}, problems
+    items, more = bc_items.load_form_items(items_dir, name)
+    return form, items, [*problems, *more]
+
+
+def items_command(argv: list[str]) -> int:
+    """`items check|projection|hashes|plan|figures`: the Calculus BC item source records."""
+    from apcy import bc_figures, bc_items
+
+    if not argv or argv[0] not in ("check", "projection", "hashes", "plan", "figures"):
+        print(ITEMS_USAGE, file=sys.stderr)
+        return 2
+    action = argv[0]
+    parser = _parser(f"items {action}")
+    parser.add_argument("--items", default=str(bc_items.ITEMS_DIR), help="item records directory")
+    parser.add_argument(
+        "--registry", default=str(bc_items.REGISTRY_PATH), help="scenario registry (check)"
+    )
+    parser.add_argument("form", help="bc-1 to bc-5")
+    if action == "plan":
+        parser.add_argument("-o", "--output", required=True, help="directory to write")
+    if action == "figures":
+        parser.add_argument("--write", action="store_true", help="render every SVG from its spec")
+    arguments = parser.parse_args(argv[1:])
+    root = _root(arguments.root)
+    items_dir = Path(arguments.items)
+    if not items_dir.is_dir():
+        raise UsageError(f"{items_dir}: not a directory")
+    form, items, problems = _items_form(arguments.form, root, items_dir)
+    base = items_dir / arguments.form
+    if form is None:
+        return _report(f"apcy blueprint bc items {action}", [str(v) for v in problems], "")
+    if action == "check":
+        others = [
+            item
+            for other in sorted(p.name for p in items_dir.iterdir() if p.is_dir())
+            if other != arguments.form
+            for item in bc_items.load_form_items(items_dir, other)[0].values()
+        ]
+        registry = Path(arguments.registry)
+        problems += bc_items.check_form(form, items, base, registry, others)
+        return _report(
+            "apcy blueprint bc items check", [str(v) for v in problems], f" ({len(items)} item(s))"
+        )
+    if problems:
+        return _report(f"apcy blueprint bc items {action}", [str(v) for v in problems], "")
+    if action == "projection":
+        sys.stdout.write(
+            yaml.safe_dump(
+                bc_items.projection(form, items), sort_keys=False, width=100, allow_unicode=True
+            )
+        )
+        return 0
+    if action == "hashes":
+        sys.stdout.write(yaml.safe_dump(bc_items.hashes(items, base), sort_keys=False))
+        return 0
+    if action == "plan":
+        out = bc_items.plan_source(form, items, base, Path(arguments.output))
+        print(f"apcy blueprint bc items plan: wrote {out}")
+        return 0
+    found: list[str] = []
+    for item in items.values():
+        if "figure" not in item:
+            continue
+        spec = base / item["figure"]["spec"]
+        svg = base / item["figure"]["svg"]
+        try:
+            if arguments.write:
+                bc_figures.render_file(spec, svg)
+        except bc_figures.FigureError as error:
+            found += [f"{spec}: {line}" for line in str(error).splitlines()]
+            continue
+        found += bc_figures.check_files(spec, svg)
+    return _report("apcy blueprint bc items figures", found, f" ({len(items)} item(s))")
+
+
 COMMANDS = {
+    "items": items_command,
     "check": check_command,
     "conform": conform_command,
     "keys": keys_command,

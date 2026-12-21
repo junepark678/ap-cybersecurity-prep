@@ -1,0 +1,103 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q05
+slot:
+  number: 5
+  module: mcq-a
+  unit: 5
+  strand: u5-graph-connections
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: derivative-graph
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: analyze
+    given: graph-fprime
+    concept: relative-max-from-derivative-graph
+stem:
+  - type: paragraph
+    text: >-
+      The graph of \(f'\), the derivative of a function \(f\) that is continuous on the closed
+      interval \([-1, 6]\), is shown. At what value of \(x\) in the open interval \((-1, 6)\)
+      does \(f\) have a relative maximum?
+  - type: figure
+figure:
+  spec: figures/bc-1-mcq-a-q05.fig.yaml
+  svg: figures/bc-1-mcq-a-q05.svg
+  alt: >-
+    Graph of the curve y = f′(x) on the interval from x = −1 to 6, with 5 marked points.
+  long_description: >-
+    Reading from left to right, the curve y = f′(x) starts at (−1, −6), rises to a high point at (1,
+    1.33), falls to a low point at (3.75, −0.18), rises to a high point at (5, 0) and falls to (6,
+    −0.75). The curve y = f′(x) crosses the x-axis from below to above at x = 0, crosses the x-axis
+    from above to below at x = 3 and touches the x-axis without crossing it at x = 5. The curve y =
+    f′(x) has the marked points (−1, −6), (0, 0), (3, 0), (5, 0) and (6, −0.75).
+options:
+  A: '\(0\)'
+  B: '\(1\)'
+  C: '\(3\)'
+  D: '\(5\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      A relative maximum of \(f\) occurs where \(f'\) changes from positive to negative. The graph
+      of \(f'\) meets the x-axis at \(x = 0\), \(x = 3\) and \(x = 5\).
+  - type: paragraph
+    text: >-
+      At \(x = 0\) the graph goes from below the axis to above it, so \(f\) has a relative
+      minimum there. At \(x = 3\) it goes from above the axis to below it, so \(f\) has a relative
+      maximum there. At \(x = 5\) the graph touches the axis and stays below it on both sides, so
+      \(f'\) does not change sign and \(f\) has no relative extremum there. The highest point of
+      the graph of \(f'\), at \(x = 1\), is where \(f\) increases fastest, not where \(f\) has a
+      maximum.
+methods:
+  - name: sign-change-of-the-derivative
+    summary: >-
+      Read the sign of f' from the graph on each side of every zero and look for a change from
+      positive to negative; only x = 3 has one.
+  - name: slope-of-the-derivative-graph
+    summary: >-
+      Use f'' as the slope of the graph of f' at each zero: it is negative at x = 3 (relative
+      maximum), positive at x = 0 (relative minimum) and zero at x = 5, where the test says
+      nothing and the sign of f' settles it as no extremum.
+distractors:
+  - option: A
+    error: reversed-sign-change
+    note: >-
+      Chose the zero where f' goes from negative to positive, which is a relative minimum of f.
+  - option: B
+    error: peak-of-the-derivative-graph
+    note: >-
+      Chose the x-value where the graph of f' is highest, which is where f increases fastest, not
+      where f has a maximum.
+  - option: D
+    error: touch-without-sign-change
+    note: >-
+      Chose the zero where the graph of f' touches the axis without crossing it, so f' does not
+      change sign and f has no extremum.
+skeleton: >-
+  Read the sign change of a derivative graph at each of its zeros and keep the zero where it
+  goes from positive to negative.
+params:
+  lo: -1
+  hi: 6
+  zero_a: 3
+  zero_b: 5
+  power: 2
+  scale: 24
+bindings:
+  - {in: stem, text: 'The graph of \(f''\), the derivative of a function \(f\) that is continuous on the closed interval \([<<lo>>, <<hi>>]\), is shown.'}
+  - {in: stem, text: 'At what value of \(x\) in the open interval \((<<lo>>, <<hi>>)\) does \(f\) have a relative maximum?'}
+  - {in: figure, at: curves.fprime.expr, text: '-x*(x-<<zero_a>>)*(x-<<zero_b>>)^<<power>>/<<scale>>'}
+  - {in: figure, at: curves.fprime.label, text: 'y = f′(x)'}
+task: 'does \(f\) have a relative maximum?'

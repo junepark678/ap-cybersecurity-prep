@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/bc-figure.schema.json",
+  "title": "Calculus BC figure spec",
+  "description": "A figure of a Calculus BC item, written as data: the function or data, the domain, the window, the grid step and the marked points. tools/apcy/bc_figures.py draws the SVG from it and checks the drawing. Closed at every depth. The repository's YAML loader has no decimals, so a number that is not an integer is written as a quoted decimal such as \"0.6\".",
+  "type": "object",
+  "required": ["schema_version", "id", "kind", "title", "window", "grid"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 60 },
+    "kind": { "enum": ["function-graph", "derivative-graph", "slope-field", "region", "polar-curve"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "window": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": { "x": { "$ref": "#/$defs/range" }, "y": { "$ref": "#/$defs/range" } }
+    },
+    "grid": {
+      "type": "object",
+      "required": ["step"],
+      "additionalProperties": false,
+      "properties": { "step": { "$ref": "#/$defs/num" } }
+    },
+    "label_every": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "scale": { "$ref": "#/$defs/num" },
+    "curves": { "type": "array", "items": { "$ref": "#/$defs/curve" } },
+    "points": { "type": "array", "items": { "$ref": "#/$defs/point" } },
+    "field": {
+      "type": "object",
+      "required": ["expr", "lattice"],
+      "additionalProperties": false,
+      "properties": {
+        "expr": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "lattice": {
+          "type": "object",
+          "required": ["x", "y"],
+          "additionalProperties": false,
+          "properties": { "x": { "$ref": "#/$defs/range" }, "y": { "$ref": "#/$defs/range" } }
+        },
+        "segment": { "$ref": "#/$defs/num" }
+      }
+    },
+    "region": {
+      "type": "object",
+      "required": ["upper", "lower", "from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "upper": { "$ref": "#/$defs/name" },
+        "lower": { "$ref": "#/$defs/name" },
+        "from": { "$ref": "#/$defs/num" },
+        "to": { "anyOf": [{ "$ref": "#/$defs/num" }, { "const": "intersection" }] }
+      }
+    },
+    "polar": {
+      "type": "object",
+      "required": ["expr", "theta"],
+      "additionalProperties": false,
+      "properties": {
+        "expr": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "theta": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+        },
+        "label": { "$ref": "#/$defs/text_label" }
+      }
+    },
+    "axis": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "$ref": "#/$defs/num" },
+        "y": { "$ref": "#/$defs/num" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 }
+      },
+      "oneOf": [{ "required": ["x"] }, { "required": ["y"] }]
+    }
+  },
+  "$defs": {
+    "num": {
+      "description": "An integer, or a decimal written as a quoted string.",
+      "anyOf": [
+        { "type": "integer" },
+        { "type": "string", "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?![\\s\\S])" }
+      ]
+    },
+    "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/num" }
+    },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])", "maxLength": 30 },
+    "text_label": {
+      "type": "object",
+      "required": ["text", "x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "x": { "$ref": "#/$defs/num" },
+        "y": { "$ref": "#/$defs/num" },
+        "anchor": { "enum": ["start", "middle", "end"] }
+      }
+    },
+    "curve": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/name" },
+        "expr": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "domain": { "$ref": "#/$defs/range" },
+        "data": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/range" }
+        },
+        "style": { "enum": ["solid", "dashed"] },
+        "label": { "$ref": "#/$defs/text_label" }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "curve": { "$ref": "#/$defs/name" },
+        "x": { "$ref": "#/$defs/num" },
+        "y": { "$ref": "#/$defs/num" },
+        "theta": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "r": { "$ref": "#/$defs/num" },
+        "mark": { "enum": ["filled", "hollow"] },
+        "label": {
+          "type": "object",
+          "required": ["text"],
+          "additionalProperties": false,
+          "properties": {
+            "text": { "type": "string", "minLength": 1, "maxLength": 40 },
+            "dx": { "$ref": "#/$defs/num" },
+            "dy": { "$ref": "#/$defs/num" }
+          }
+        }
+      }
+    }
+  }
+}
