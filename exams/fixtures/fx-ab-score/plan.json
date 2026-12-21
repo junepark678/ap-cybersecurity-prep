@@ -600,7 +600,7 @@
             "Placeholder D"
           ],
           "response": "text",
-          "strand": "u6-integral-properties"
+          "strand": "u7-slope-field"
         },
         {
           "id": "fx-ab-score-mcq-a-q29",
@@ -620,7 +620,7 @@
             "Placeholder D"
           ],
           "response": "text",
-          "strand": "u6-riemann"
+          "strand": "u8-area"
         }
       ]
     },
@@ -878,7 +878,7 @@
             "Placeholder D"
           ],
           "response": "text",
-          "strand": "u3-higher-order"
+          "strand": "u7-separable"
         },
         {
           "id": "fx-ab-score-mcq-b-q13",
@@ -898,7 +898,7 @@
             "Placeholder D"
           ],
           "response": "text",
-          "strand": "u3-rule-selection"
+          "strand": "u8-volume-revolution"
         }
       ]
     },
@@ -946,7 +946,7 @@
           "subject": "synthetic",
           "options": [],
           "response": "paper",
-          "strand": "u2-product-quotient"
+          "strand": "u7-model-verify"
         }
       ]
     },
@@ -1025,7 +1025,7 @@
           ],
           "options": [],
           "response": "paper",
-          "strand": "u2-average-vs-instant"
+          "strand": "u8-motion-integral"
         }
       ]
     }
