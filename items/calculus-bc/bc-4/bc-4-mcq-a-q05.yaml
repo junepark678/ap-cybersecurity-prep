@@ -36,13 +36,13 @@ figure:
   long_description: Reading from left to right, the curve y = f(x) starts at (−2, −2), rises to a high point at (−1, 2), falls to a low point at (1, −2) and rises to (2, 2). The curve y = f(x) crosses the x-axis from below to above at x = about −1.73, crosses the x-axis from above to below at x = 0 and crosses the x-axis from below to above at x = about 1.73.
 options:
   A: \(2\)
-  B: \(7\)
-  C: \(13\)
-  D: \(19\)
+  B: \(3\)
+  C: \(8\)
+  D: \(9\)
 key: A
 solution:
 - type: paragraph
-  text: \(f(-2)=-2\) and \(f(2)=2\), so the secant slope is 1. The MVT values satisfy \(\frac{df}{dx}(c)=1\). For the displayed cubic, solving the derivative equation gives two interior values, \(c=\pm 2/\sqrt{3}\). Thus the count is 2.
+  text: \(f(-2)=-2\) and \(f(2)=2\), so the secant slope is 1. Since \(f'(x)=3x^2-3\), the MVT values satisfy \(3c^2-3=1\), giving \(c^2=4/3\) and \(c=\pm 2/\sqrt{3}\). Both lie in \((-2,2)\), so there are 2 values.
 methods:
 - name: solve-secant-slope-equation
   summary: Compute the endpoint secant slope and count intersections of the derivative with that slope.
@@ -50,14 +50,14 @@ methods:
   summary: Draw or imagine the secant through the endpoints and count interior tangents parallel to it.
 distractors:
 - option: B
-  error: count-intercepts-critical-points-and-endpoints
-  note: Counts the three x-intercepts, two critical points, and two endpoints to get seven locations.
+  error: count-zeros-of-function-instead-of-derivative-equation
+  note: Counts the three zeros of \(f(x)=x^3-3x\), rather than points where \(f'(x)=1\).
 - option: C
-  error: add-unrelated-feature-counts
-  note: Adds seven graph locations to the six upward or downward row changes in the written graph description, obtaining thirteen.
+  error: report-derivative-slope-difference
+  note: Computes \(f'(2)-1=9-1=8\) instead of counting the interior solutions.
 - option: D
-  error: multiply-feature-counts
-  note: Multiplies the seven distinct intercept, turning, and endpoint locations by the number of monotonic branches plus one, obtaining nineteen.
+  error: report-right-endpoint-derivative
+  note: Reports \(f'(2)=9\), the derivative at the right endpoint, rather than the number of interior solutions.
 skeleton: Find the endpoint secant slope of a smooth cubic graph and count interior points with matching tangent slope.
 params:
   left: -2

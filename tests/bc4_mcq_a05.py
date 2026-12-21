@@ -51,7 +51,7 @@ def check_q05() -> dict[str, Any]:
     expression = f"x^3-{bc_items.number_text(coefficient)}*x"
     need(spec["curves"][0]["expr"] == expression, "the plotted cubic matches the bound graph")
     need(
-        item["options"] == {"A": r"\(2\)", "B": r"\(7\)", "C": r"\(13\)", "D": r"\(19\)"},
+        item["options"] == {"A": r"\(2\)", "B": r"\(3\)", "C": r"\(8\)", "D": r"\(9\)"},
         "all four count choices",
     )
     graph = bc_calc_expr.compile_expr(expression)
@@ -76,9 +76,9 @@ def check_q05() -> dict[str, Any]:
     need(
         errors
         == {
-            "B": "count-intercepts-critical-points-and-endpoints",
-            "C": "add-unrelated-feature-counts",
-            "D": "multiply-feature-counts",
+            "B": "count-zeros-of-function-instead-of-derivative-equation",
+            "C": "report-derivative-slope-difference",
+            "D": "report-right-endpoint-derivative",
         },
         "each distractor has a concrete count pathway",
     )

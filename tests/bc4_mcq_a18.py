@@ -71,6 +71,14 @@ def check_q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(item["options"] == {letter: f"Graph {letter}" for letter in GRAPHS}, "panel choices")
     need(item["stem"][1]["alt"] == bc_items.table_alt(item["stem"][1]), "table description")
     need(
+        item["stem"][2]["text"]
+        == (
+            r"Within the displayed interval, all four graph alternatives have a horizontal "
+            r"tangent at \(x=-1\)."
+        ),
+        "the public stem states the shared horizontal tangent at x=-1",
+    )
+    need(
         item["figure"]["long_description"] == bc_figures.describe_long(bc_figures.normalize(spec)),
         "panel descriptions",
     )
