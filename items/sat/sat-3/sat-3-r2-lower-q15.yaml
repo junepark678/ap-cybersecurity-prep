@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: compound-subject
   concept: coordinated-nouns
@@ -31,9 +31,9 @@ passage:
   kind: text
   paragraphs:
   - At a port council meeting in 1912, shopkeepers argued that a new ferry route would bring customers
-    from across the inlet. The council approved a trial schedule, but required the operator to report
-    passenger totals after three months. The council's decision and its reporting requirement
-    ______ entered in the minutes.
+    from across the inlet. The council approved a trial schedule but required the operator to report
+    passenger totals after three months. The council's decision and its reporting requirement ______
+    entered in the minutes.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,27 +45,27 @@ options:
 key: A
 support:
   quotes:
-  - At a port council meeting in 1912, shopkeepers argued that a new ferry route would bring customers
-    from across the inlet. The council approved a trial schedule, but required the operator to report
-    passenger totals after three months. The council's de
+  - The council's decision and its reporting requirement ______ entered in the minutes.
   convention: compound-subject-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The compound subject joins ‘decision’ and ‘requirement,’ so the plural verb
-    ‘were’ agrees.
+  text: Choice A is correct. The coordinated nouns “decision” and “requirement” form a plural subject;
+    “were” agrees, and the past-tense context fits.
 - type: paragraph
-  text: Choice B is incorrect. The subject has two coordinated nouns, so singular ‘was’ does not agree.
+  text: Choice B is incorrect. “Was” is singular, so it does not agree with the two-part subject.
 - type: paragraph
-  text: Choice C is incorrect. The passage reports a past meeting, and the compound subject is plural.
+  text: Choice C is incorrect. “Is” is singular and present tense, while the sentence reports a
+    decision made in 1912.
 - type: paragraph
-  text: Choice D is incorrect. The singular auxiliary ‘has’ does not agree with the compound subject.
+  text: Choice D is incorrect. “Has been” uses a singular auxiliary and does not agree with the
+    coordinated subject.
 distractors:
 - option: B
   error: subject-verb-agreement
-  note: The subject has two coordinated nouns, so singular ‘was’ does not agree.
+  note: “Was” is singular, so it does not agree with the two-part subject.
 - option: C
   error: tense-and-agreement
-  note: The passage reports a past meeting, and the compound subject is plural.
+  note: “Is” is singular and present tense, while the sentence reports a decision made in 1912.
 - option: D
   error: agreement-and-tense
-  note: The singular auxiliary ‘has’ does not agree with the compound subject.
+  note: “Has been” uses a singular auxiliary and does not agree with the coordinated subject.

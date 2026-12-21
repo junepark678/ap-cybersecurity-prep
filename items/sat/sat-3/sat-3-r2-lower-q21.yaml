@@ -20,18 +20,18 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-connection
-  concept: contrast-conjunction
+  concept: contrast-clause-punctuation
   evidence_kind: sensor-speed-versus-prior-test
   direction: mark-contrast
 passage:
   kind: text
   paragraphs:
-  - A marine laboratory tests water samples from several coves each month. Its new sensor can detect a
-    trace mineral in minutes ______ earlier tests required a technician to prepare each sample overnight.
+  - A town historian compared two transit maps. The 1930 map shows a streetcar line ending at the
+    river ______ the 1950 map shows a bridge carrying buses across it.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -39,32 +39,34 @@ options:
   A: ' whereas,'
   B: ; whereas
   C: ', whereas'
-  D: ', earlier'
+  D: ', the 1950 map'
 key: C
 support:
   quotes:
-  - A marine laboratory tests water samples from several coves each month. Its new sensor can detect a
-    trace mineral in minutes ______ earlier tests required a technician to prepare each sample overnight.
+  - The 1930 map shows a streetcar line ending at the river ______ the 1950 map shows a bridge carrying
+    buses across it.
   convention: whereas-clause
 rationale:
 - type: paragraph
-  text: Choice C is correct. ‘Whereas’ contrasts the sensor's speed with the earlier process, and the
-    comma separates the clauses.
+  text: Choice C is correct. The comma plus “whereas” correctly introduces the contrast between
+    the two maps.
 - type: paragraph
-  text: Choice A is incorrect. The comma belongs before ‘whereas,’ which introduces the contrasting clause.
+  text: Choice A is incorrect. The comma is misplaced after “whereas”; the subordinate clause must
+    be introduced after the comma.
 - type: paragraph
-  text: Choice B is incorrect. The clause beginning with ‘whereas’ is subordinate and cannot follow a
-    semicolon as an independent sentence.
+  text: Choice B is incorrect. The clause introduced by “whereas” is subordinate and cannot follow
+    a semicolon as a complete clause.
 - type: paragraph
-  text: Choice D is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice D is incorrect. The comma alone joins two independent clauses, creating a comma splice.
 distractors:
 - option: A
   error: conjunction-punctuation
-  note: The comma belongs before ‘whereas,’ which introduces the contrasting clause.
+  note: The comma is misplaced after “whereas”; the subordinate clause must be introduced after
+    the comma.
 - option: B
   error: dependent-clause-after-semicolon
-  note: The clause beginning with ‘whereas’ is subordinate and cannot follow a semicolon as an independent
-    sentence.
+  note: The clause introduced by “whereas” is subordinate and cannot follow a semicolon as a complete
+    clause.
 - option: D
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: The comma alone joins two independent clauses, creating a comma splice.

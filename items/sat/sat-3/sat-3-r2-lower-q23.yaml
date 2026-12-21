@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
   concept: qualification-of-evidence
@@ -30,11 +30,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Biologist Mara Ilyan recorded the calls of tree frogs in wetlands with different amounts of roadside
-    noise. The frogs called at higher pitches near busy roads, but their calls returned to lower pitches
-    at quieter sites. A separate lab study found that some frog species can shift pitch within a single
-    evening. ______, Ilyan cautions that her field recordings cannot establish whether noise alone caused
-    the changes.
+  - Biologist Mara Ilyan recorded the calls of tree frogs in wetlands with different amounts of
+    roadside noise. The frogs called at higher pitches near busy roads, but their calls returned
+    to lower pitches at quieter sites. A separate lab study found that some frog species can shift
+    pitch within a single evening. ______, Ilyan cautions that her field recordings cannot establish
+    whether noise alone caused the changes.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -46,28 +46,31 @@ options:
 key: A
 support:
   quotes:
-  - Biologist Mara Ilyan recorded the calls of tree frogs in wetlands with different amounts of roadside
-    noise. The frogs called at higher pitches near busy roads, but their calls returned to lower pitches
-    at quieter sites. A separate lab study found tha
+  - The frogs called at higher pitches near busy roads, but their calls returned to lower pitches
+    at quieter sites.
+  - A separate lab study found that some frog species can shift pitch within a single evening. ______,
+    Ilyan cautions that her field recordings cannot establish whether noise alone caused the changes.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The final sentence limits the causal conclusion despite the pattern in the
-    observations and the lab finding.
+  text: Choice A is correct. “Still” signals that the caution remains despite a field pattern and
+    a separate finding that frogs can shift pitch.
 - type: paragraph
-  text: Choice B is incorrect. The evidence does not establish noise as the cause, as the final clause
-    explicitly says.
+  text: Choice B is incorrect. “Therefore” suggests the prior evidence establishes the causal conclusion;
+    the final sentence instead says it cannot.
 - type: paragraph
-  text: Choice C is incorrect. The caution is not an example of pitch shifting; it qualifies what the
-    recordings show.
+  text: Choice C is incorrect. The caution does not illustrate the lab finding; it limits what the
+    field recordings establish.
 - type: paragraph
-  text: Choice D is incorrect. A methodological limitation is not another instance of frogs shifting pitch.
+  text: Choice D is incorrect. A limitation on causal inference is not another parallel finding
+    about frogs’ pitch.
 distractors:
 - option: B
   error: unsupported-conclusion
-  note: The evidence does not establish noise as the cause, as the final clause explicitly says.
+  note: “Therefore” suggests the prior evidence establishes the causal conclusion; the final sentence
+    instead says it cannot.
 - option: C
   error: wrong-function
-  note: The caution is not an example of pitch shifting; it qualifies what the recordings show.
+  note: The caution does not illustrate the lab finding; it limits what the field recordings establish.
 - option: D
   error: false-equivalence
-  note: A methodological limitation is not another instance of frogs shifting pitch.
+  note: A limitation on causal inference is not another parallel finding about frogs’ pitch.

@@ -20,55 +20,62 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: cordgrass-flood-tolerance
+  concept: internal-airway-during-inundation
   evidence_kind: plant-structure-and-habitat
   direction: explain-function
 passage:
   kind: notes
-  lead: 'A student is explaining how a marsh plant functions during flooding and has taken these notes:'
+  lead: 'A student is explaining how a marsh plant functions during flooding and has taken these
+    notes:'
   notes:
-  - Salt-marsh cordgrass grows along tidal wetlands.
+  - Salt-marsh cordgrass grows in tidal wetlands.
   - Its stems keep air channels open when surrounding mud is flooded.
+  - The roots anchor the plant in soft sediment.
   - Its leaves often turn yellow in late autumn.
   - Dense stands can slow small waves near shore.
   - Marsh crabs shelter among the roots.
 stem:
 - type: paragraph
-  text: The student wants to explain how cordgrass can function when its habitat is flooded. Which choice
-    best accomplishes this goal?
+  text: The student wants to explain how cordgrass remains functional when tidal mud is underwater.
+    Which choice best accomplishes this goal?
 options:
-  A: In late autumn, cordgrass leaves often turn yellow as the season changes.
-  B: Cordgrass stems keep air channels open when tidal mud around them is flooded.
-  C: Dense cordgrass stands slow small waves as they approach the nearby shore.
-  D: Marsh crabs often shelter among cordgrass roots in the tidal wetland.
+  A: Cordgrass roots anchor it in soft sediment, helping keep the plant in place.
+  B: When floodwater covers the mud, air channels remain open inside cordgrass stems.
+  C: Cordgrass stands slow small waves, which can reduce erosion along a shore.
+  D: In autumn, yellow leaves and root shelter make the marsh a habitat for crabs.
 key: B
 support:
   notes:
   - 1
   - 2
+  quotes:
+  - Its stems keep air channels open when surrounding mud is flooded.
 rationale:
 - type: paragraph
-  text: Choice B is correct. Notes 1 and 2 identify the plant and describe the stem feature that helps
-    it function in flooded mud.
+  text: Choice B is correct. The stem feature and the flooded condition together explain the plant’s
+    function during inundation.
 - type: paragraph
-  text: Choice A is incorrect. This seasonal change does not explain how the plant functions during flooding.
+  text: Choice A is incorrect. This describes anchoring, but does not explain how the plant functions
+    while the surrounding mud is flooded.
 - type: paragraph
-  text: Choice C is incorrect. This describes an effect on waves, not how cordgrass functions in flooded
-    mud.
+  text: Choice C is incorrect. This describes an effect on waves and shorelines, not the plant’s
+    function underwater.
 - type: paragraph
-  text: Choice D is incorrect. This tells how crabs use the marsh, not how the plant functions during
-    flooding.
+  text: Choice D is incorrect. This combines seasonal leaf color and animal habitat, neither of
+    which explains function during flooding.
 distractors:
 - option: A
   error: seasonal-appearance
-  note: This seasonal change does not explain how the plant functions during flooding.
+  note: This describes anchoring, but does not explain how the plant functions while the surrounding
+    mud is flooded.
 - option: C
   error: wave-effect
-  note: This describes an effect on waves, not how cordgrass functions in flooded mud.
+  note: This describes an effect on waves and shorelines, not the plant’s function underwater.
 - option: D
   error: animal-shelter
-  note: This tells how crabs use the marsh, not how the plant functions during flooding.
+  note: This combines seasonal leaf color and animal habitat, neither of which explains function
+    during flooding.
