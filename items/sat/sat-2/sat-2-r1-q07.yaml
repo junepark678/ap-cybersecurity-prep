@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-structure
+  concept: museum-specimen-access
+  evidence_kind: problem-and-revision
+  direction: incomplete-then-broader-fix
+passage:
+  kind: text
+  paragraphs:
+  - A natural history museum stored bird specimens in tightly packed cabinets, making it difficult to
+    compare wing patterns across related species. Staff first reorganized labels, which made specimens
+    easier to find but left the comparison problem unresolved. They then arranged selected specimens on
+    sliding trays by family and added a catalog linking each tray to its records. The new system preserves
+    documentation while making side-by-side study possible.
+stem:
+- type: paragraph
+  text: Which choice best describes the structure of the text?
+options:
+  A: It compares collections and ranks their value.
+  B: It gives a problem, a weak fix, then a broader revision.
+  C: It traces bird traits and explains their evolution.
+  D: It describes a revision that was later reversed.
+key: B
+support:
+  quotes:
+  - left the comparison problem unresolved
+  - arranged selected specimens on sliding trays
+rationale:
+- type: paragraph
+  text: Choice B is correct. The text gives a problem, an inadequate fix, then a broader revision.
+- type: paragraph
+  text: Choice A is incorrect. Only one collection is discussed.
+- type: paragraph
+  text: Choice C is incorrect. The text concerns access, not evolution.
+- type: paragraph
+  text: Choice D is incorrect. The new arrangement is not reversed.
+distractors:
+- option: A
+  error: changes-subject
+  note: Only one collection is discussed.
+- option: C
+  error: unsupported-topic
+  note: The text concerns access, not evolution.
+- option: D
+  error: reverses-outcome
+  note: The new arrangement is not reversed.

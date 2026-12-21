@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q25
+slot:
+  number: 25
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-introduction
+  concept: multimodal-storytelling
+  evidence_kind: format-features
+  direction: introduce
+passage:
+  kind: notes
+  lead: 'A school library is preparing a display introducing graphic novels to readers who have not tried
+    the format:'
+  notes:
+  - Graphic novels combine sequential images with written language.
+  - Artists can use panel size and placement to control pacing.
+  - Captions may add information that a drawing does not show.
+  - Readers can follow visual action while interpreting dialogue and narration.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to introduce graphic novels
+    to new readers?
+options:
+  A: A school library display can invite newcomers to explore graphic novels as a distinct storytelling
+    format.
+  B: Panel size and placement can control the pace at which a graphic novel presents a story to its readers.
+  C: Graphic novels combine images and words; panel design shapes story pace, while captions can add context.
+  D: Readers interpret dialogue and narration while following visual action across the panels of a graphic
+    novel.
+key: C
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice C is correct. This introduces the format and combines the notes about image-text storytelling,
+    pacing, and captions for an unfamiliar audience.
+- type: paragraph
+  text: Choice A is incorrect. This restates the display context instead of explaining what makes graphic
+    novels distinct.
+- type: paragraph
+  text: Choice B is incorrect. This accurate detail explains one technique but does not introduce the
+    format as a whole.
+- type: paragraph
+  text: Choice D is incorrect. This describes what readers do, but omits the defining coordination of
+    sequential images and written language.
+distractors:
+- option: A
+  error: repeats-task-setting
+  note: This restates the display context instead of explaining what makes graphic novels distinct.
+- option: B
+  error: single-feature-only
+  note: This accurate detail explains one technique but does not introduce the format as a whole.
+- option: D
+  error: reader-activity-only
+  note: This describes what readers do, but omits the defining coordination of sequential images and written
+    language.

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q13
+slot:
+  number: 13
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-calibrated-uncertainty
+  concept: glassblower-notebook
+  evidence_kind: entry-context-and-reproduction
+  direction: question-mark-not-replacement
+passage:
+  kind: text
+  paragraphs:
+  - 'The glassblower kept a notebook of furnace adjustments, but entries were terse: ‘blue batch—cooler’;
+    ‘rim cloudy—hold longer.’ Years later, an apprentice tried to reproduce a blue bowl from a surviving
+    sketch. She followed the listed temperature and timing, yet her first bowl emerged clear. She noticed
+    that ‘cooler’ followed a page about a different glass mixture. The retired glassblower recalled that
+    blue batches needed a brief pause before shaping, a step absent from the notes. The apprentice added
+    a question mark beside the entry, not a replacement instruction.'
+stem:
+- type: paragraph
+  text: What is the most reasonable inference about the apprentice’s decision to add a question mark?
+options:
+  A: She decided the sketch must depict a clear bowl rather than a blue one.
+  B: She confirmed that the written temperature was correct and only the sketch was wrong.
+  C: She rejected all of the notebook’s instructions as unusable.
+  D: She was unsure whether the terse entry applied to the blue batch.
+key: D
+support:
+  quotes:
+  - a different glass mixture
+  - a brief pause before shaping
+rationale:
+- type: paragraph
+  text: Choice D fits the uncertain page context and the failed attempt. The recalled pause is absent
+    from the notes, so she marks doubt rather than claiming a definitive correction.
+- type: paragraph
+  text: Choice A is incorrect. The sketch remains her model; the clear result prompts her to question
+    the notes.
+- type: paragraph
+  text: Choice B is incorrect. Neither the experiment nor the recollection resolves the ambiguity that
+    way.
+- type: paragraph
+  text: Choice C is incorrect. Her question mark targets one entry; she does not discard the notebook.
+distractors:
+- option: A
+  error: reverses-evidence
+  note: The sketch remains her model; the clear result prompts her to question the notes.
+- option: B
+  error: claims-resolution
+  note: Neither the experiment nor the recollection resolves the ambiguity that way.
+- option: C
+  error: overgeneralizes-doubt
+  note: Her question mark targets one entry; she does not discard the notebook.

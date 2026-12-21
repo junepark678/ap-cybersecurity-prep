@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-choice
+  concept: archive-access
+  evidence_kind: paired-benefit-and-limit
+  direction: restatement
+passage:
+  kind: text
+  paragraphs:
+  - A coastal archive has digitized handwritten ship logs that were previously available only in its reading
+    room. The archive's new search interface lets researchers locate entries by vessel, date, or port,
+    and each result links to a high-resolution scan of the original page. Staff still recommend consulting
+    the physical log when ink is faded or a page is damaged. ______, digitization has widened access to
+    the records while leaving some cases dependent on in-person inspection.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: For instance,
+  B: By contrast,
+  C: As a result,
+  D: In other words,
+key: D
+support:
+  quotes:
+  - digitization has widened access to the records while leaving some cases dependent on in-person inspection.
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The final sentence restates the two-part situation described above: digital
+    access is broader, but damaged or faded pages may still require the originals.'
+- type: paragraph
+  text: Choice A is incorrect. The final sentence summarizes both access and inspection limits rather
+    than supplying a single example.
+- type: paragraph
+  text: Choice B is incorrect. The final sentence combines the benefits and remaining limits; it does
+    not set digitization against a competing approach.
+- type: paragraph
+  text: Choice C is incorrect. The preceding details describe what the interface offers, while the final
+    sentence paraphrases their combined implication rather than naming a new consequence.
+distractors:
+- option: A
+  error: example-marker
+  note: The final sentence summarizes both access and inspection limits rather than supplying a single
+    example.
+- option: B
+  error: opposition-marker
+  note: The final sentence combines the benefits and remaining limits; it does not set digitization against
+    a competing approach.
+- option: C
+  error: causal-marker
+  note: The preceding details describe what the interface offers, while the final sentence paraphrases
+    their combined implication rather than naming a new consequence.

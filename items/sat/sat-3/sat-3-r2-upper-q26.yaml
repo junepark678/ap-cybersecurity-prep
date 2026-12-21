@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q26
+slot:
+  number: 26
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes
+  concept: sampling-design
+  evidence_kind: paired-time-series
+  direction: explains-comparison-value
+passage:
+  kind: notes
+  lead: 'A science center is preparing a concise caption that explains why a team used a staggered sampling
+    schedule to study pond algae after rainfall:'
+  notes:
+  - Rain can carry nutrients into a pond, potentially changing algae concentration.
+  - The team sampled one pond each morning for five days after a storm.
+  - A nearby pond without recent rainfall was sampled on the same mornings.
+  - Algae concentration in the storm-affected pond rose on days two and three, then declined; the comparison
+    pond showed little change.
+stem:
+- type: paragraph
+  text: Which choice best uses the notes to explain the schedule's value?
+options:
+  A: The schedule tracked algae after one storm in two ponds; it cannot show that rainfall always raises
+    algae in every pond.
+  B: Matched morning samples tracked a post-storm rise and later decline in the affected pond, against
+    little change in the other.
+  C: The team sampled both ponds on the same mornings, rather than waiting until the affected pond returned
+    to its earlier level.
+  D: The affected pond rose on days two and three before declining; the comparison pond showed little
+    change.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice B is correct. The caption should link repeated, matched observations to tracking change
+    and comparison. Notes show a rise then decline only in the affected pond; they cannot establish universality,
+    sequential sampling, or steady rises in both.
+- type: paragraph
+  text: Choice A is incorrect. One storm and two ponds cannot establish a result for every pond or regardless
+    of nutrient levels.
+- type: paragraph
+  text: Choice C is incorrect. Both ponds were sampled on the same mornings, not at separate stages.
+- type: paragraph
+  text: Choice D is incorrect. The affected pond rose then declined; the comparison pond showed little
+    change.
+distractors:
+- option: A
+  error: universal-causation
+  note: One storm and two ponds cannot establish a result for every pond or regardless of nutrient levels.
+- option: C
+  error: misstates-timing
+  note: Both ponds were sampled on the same mornings, not at separate stages.
+- option: D
+  error: reverses-trend
+  note: The affected pond rose then declined; the comparison pond showed little change.

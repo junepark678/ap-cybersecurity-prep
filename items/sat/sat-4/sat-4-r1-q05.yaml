@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q05
+slot:
+  number: 5
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-evidence
+  concept: stress-response-acclimation
+  evidence_kind: controlled-comparison
+  direction: adaptation
+passage:
+  kind: text
+  paragraphs:
+  - In a lab study, two groups of seedlings received equal light and nutrients, but one group experienced
+    brief, repeated drying between waterings. Those seedlings later maintained photosynthesis longer during
+    a sustained dry spell. Because the earlier cycles were short enough to permit recovery, researchers
+    argue that the response is best understood as ______ rather than evidence that the plants were simply
+    larger or better supplied.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: acclimation
+  B: deprivation
+  C: coincidence
+  D: inheritance
+key: A
+support:
+  quotes:
+  - the earlier cycles were short enough to permit recovery
+rationale:
+- type: paragraph
+  text: Choice A is correct. The brief drying cycles allowed recovery yet preceded improved performance
+    in a later dry spell. That pattern supports acclimation to repeated stress, while equal initial resources
+    undermine explanations based on size or supply.
+- type: paragraph
+  text: Choice B is incorrect. Both groups had equal nutrients and light, and the early drying was brief
+    with recovery; the passage emphasizes adaptation, not persistent shortage.
+- type: paragraph
+  text: Choice C is incorrect. The repeated early drying and later drought response form the specific
+    pattern researchers interpret as adaptation.
+- type: paragraph
+  text: Choice D is incorrect. The study describes a response following conditions experienced by the
+    seedlings, not a trait passed between generations.
+distractors:
+- option: B
+  error: confuses-stress-with-shortage
+  note: Both groups had equal nutrients and light, and the early drying was brief with recovery; the passage
+    emphasizes adaptation, not persistent shortage.
+- option: C
+  error: ignores-pattern
+  note: The repeated early drying and later drought response form the specific pattern researchers interpret
+    as adaptation.
+- option: D
+  error: wrong-timescale
+  note: The study describes a response following conditions experienced by the seedlings, not a trait
+    passed between generations.
