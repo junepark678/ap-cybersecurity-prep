@@ -34,16 +34,16 @@ options:
 key: B
 solution:
 - type: paragraph
-  text: 'Differentiate implicitly: 2x+2y f′(x)=0, so f′(x)=−x/y near (0,2), where y≠0. Thus f′(0)=0. Differentiating again gives 2+2(f′)^2+2y f′′=0, so f′′(0)=−1/2<0. The second derivative test gives a local maximum.'
+  text: 'Differentiate implicitly: \(2x+2y f′(x)=0\), so \(f′(x)=−x/y\) near \((0,2)\), where \(y≠0\). Thus \(f′(0)=0\). Differentiating again gives \(2+2(f′)^2+2y f′′=0\), so \(f′′(0)=−1/2<0\). The second derivative test gives a local maximum.'
 methods:
 - name: second-derivative-test
   summary: Implicitly differentiate twice, evaluate the first and second derivatives at the point, and apply the second derivative test.
 - name: local-explicit-branch
-  summary: Near the point the upper branch is (f(x)=\sqrt{4-x^2}), whose value is largest at (x=0); differentiating confirms (f′(0)=0) and (f′′(0)<0).
+  summary: Near the point the upper branch is \(f(x)=\sqrt{4-x^2}\), whose value is largest at \(x=0\); differentiating confirms \(f′(0)=0\) and \(f′′(0)<0\).
 distractors:
 - option: A
-  error: reverse-concavity-classification
-  note: Correctly identifies a horizontal tangent but reverses the relationship between positive second derivative and a local minimum.
+  error: wrong-second-derivative-sign
+  note: Correctly identifies a horizontal tangent but incorrectly says the second derivative is positive; at the top of the circle it is negative.
 - option: C
   error: stop-after-first-derivative
   note: Treats a zero first derivative as enough to decide neither classification and incorrectly assumes the second derivative is zero.

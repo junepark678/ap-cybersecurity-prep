@@ -69,7 +69,7 @@ def check_q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "reverse-concavity-classification",
+            "A": "wrong-second-derivative-sign",
             "C": "stop-after-first-derivative",
             "D": "confuse-implicit-equation-with-undefined-slope",
         },
