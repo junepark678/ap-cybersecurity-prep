@@ -1,0 +1,63 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q22
+slot:
+  number: 22
+  module: mcq-a
+  unit: 10
+  strand: u10-alternating
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: B
+  fingerprint: {task_shape: justify, given: series-term, concept: alternating-test-failure-reason}
+stem:
+  - type: paragraph
+    text: >-
+      Consider the series \(\sum_{n=1}^{\infty}(-1)^{n+1}\frac{n}{n+1}\).
+      Which statement explains why the alternating series test does not establish
+      convergence?
+options:
+  A: The positive terms \(\frac{n}{n+1}\) are not decreasing.
+  B: The terms of the series do not approach zero.
+  C: The signs of the terms do not alternate.
+  D: The positive terms \(\frac{n}{n+1}\) are unbounded.
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      The positive magnitudes \(a_n=\frac{n}{n+1}\) increase toward 1, so they do not
+      approach zero. In particular, the terms of the series fail the necessary condition
+      \(\lim_{n\to\infty}(-1)^{n+1}a_n=0\). The alternating series test therefore
+      cannot establish convergence.
+methods:
+  - name: check-term-limit
+    summary: Check whether the terms approach zero, a necessary condition for convergence.
+  - name: inspect-alternating-test-conditions
+    summary: Verify the zero-limit and decreasing-magnitude conditions for the alternating series test.
+distractors:
+  - option: A
+    error: confuse-nondecreasing-with-not-decreasing
+    note: The magnitudes are increasing, but the decisive failure is that their limit is not zero.
+  - option: C
+    error: misread-alternating-signs
+    note: The factor (-1) to consecutive integer powers makes the signs alternate.
+  - option: D
+    error: confuse-unbounded-with-nonzero-limit
+    note: The magnitudes are bounded above by 1, although they do not tend to zero.
+skeleton: Check the limiting behavior of the term and the monotonicity of its positive magnitude before applying the alternating series test.
+
+params: {}
+bindings:
+  - {in: stem, at: '0', text: 'Consider the series \\(\\sum_{n=1}^{\\infty}(-1)^{n+1}\\frac{n}{n+1}\\). Which statement explains why the alternating series test does not establish convergence?'}
+task: 'Which statement explains why the alternating series test does not establish convergence?'
+

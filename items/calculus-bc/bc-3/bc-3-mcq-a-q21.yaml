@@ -1,0 +1,75 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q21
+slot:
+  number: 21
+  module: mcq-a
+  unit: 5
+  strand: u5-graph-connections
+  skill_group: 2.C-2.E
+  representation: graphical
+  figure: option-graphs
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: graph-choice
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: match, given: words, concept: graph-from-derivative-sign-properties}
+stem:
+  - type: paragraph
+    text: >-
+      A differentiable function \(f\) satisfies \(f(0)=1\). Its derivative is positive
+      for \(x<1\), negative for \(1<x<3\), and positive for \(x>3\). Which graph
+      could be the graph of \(f\)?
+  - type: figure
+figure:
+  spec: figures/bc-3-mcq-a-q21.fig.yaml
+  svg: figures/bc-3-mcq-a-q21.svg
+  alt: Four coordinate graphs labeled A through D, on the same scale.
+  long_description: >-
+    A is the derivative-like curve, crossing the x-axis at 1 and 3. B decreases to a low
+    point near x=1 and rises to a high point near x=3. C rises to a high point near x=1
+    and falls to a low point near x=3, and passes through (0,2). D rises to a high point
+    near x=1 and falls to a low point near x=3, and passes through (0,1).
+options:
+  A: Graph A
+  B: Graph B
+  C: Graph C
+  D: Graph D
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      Where \(f'\) is positive, \(f\) increases; where \(f'\) is negative, \(f\)
+      decreases. Thus \(f\) has a local maximum at \(x=1\) and a local minimum at
+      \(x=3\). The condition \(f(0)=1\) selects Graph D among the graphs with this
+      increase-decrease pattern.
+methods:
+  - name: translate-derivative-signs
+    summary: Convert the signs of the derivative into intervals of increase and decrease, then check the initial value.
+  - name: classify-critical-points
+    summary: Identify a positive-to-negative sign change as a maximum and a negative-to-positive sign change as a minimum.
+distractors:
+  - option: A
+    error: confuse-function-and-derivative
+    note: Selects a curve resembling the stated derivative instead of a possible graph of the function.
+  - option: B
+    error: reverse-derivative-sign-meaning
+    note: Treats a negative derivative as increasing and a positive derivative as decreasing.
+  - option: C
+    error: disregard-initial-value
+    note: Matches the increase-decrease pattern but does not pass through the required point at x=0.
+skeleton: Translate derivative signs into intervals of increase and decrease, then use the initial value to distinguish candidates.
+params: {}
+bindings:
+  - {in: stem, at: '0', text: 'A differentiable function \\(f\\) satisfies \\(f(0)=1\\). Its derivative is positive for \\(x<1\\), negative for \\(1<x<3\\), and positive for \\(x>3\\). Which graph could be the graph of \\(f\\)?'}
+  - {in: figure, at: graphs.a, text: '(x-1)*(x-3)'}
+  - {in: figure, at: graphs.b, text: '-(x-1)*(x-3)'}
+  - {in: figure, at: graphs.c, text: '2+x^3/3-2*x^2+3*x'}
+  - {in: figure, at: graphs.d, text: '1+x^3/3-2*x^2+3*x'}
+task: 'Which graph could be the graph of \\(f\\)?'
