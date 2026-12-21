@@ -24,52 +24,51 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: zeros-from-factored-nonlinear-function
-  concept: product-of-roots
+  task_shape: translate-nonlinear-roots
+  concept: quadratic-function-zeros
   evidence_kind: symbolic-numeric
-  direction: find-product
+  direction: find-product-of-zeros
 stem:
 - type: paragraph
-  text: A nonlinear function is defined by f(x) = (x − 4)(3x + 6). What is the product of all values of
-    x for which f(x) = 0?
+  text: A function is defined by f(x)=(x+2)^2+(x+2)−30. What is the product of all values of x for which
+    f(x)=0?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The function is zero when x − 4 = 0 or 3x + 6 = 0, giving x = 4 and x = −2.
-    Their product is 4(−2) = −8. Expanding gives 3x² − 6x − 24, whose roots have product (−24) ÷ 3 = −8.
+  text: Choice C is correct. Let u=x+2. Then u²+u−30=0, so (u−5)(u+6)=0 and u=5 or u=−6. Since x=u−2,
+    the zeros are x=3 and x=−8, whose product is −24. Expanding gives x²+5x−24, whose constant-to-leading-coefficient
+    ratio also gives a root product of −24.
 - type: paragraph
-  text: Choice A is incorrect. Finds the roots 4 and −2 but then multiplies their product by an incorrect
-    coefficient-based factor.
+  text: Choice A is incorrect. Leaves u=5 unchanged but converts u=−6 to x=−8, then multiplies 5×(−8)=−40.
 - type: paragraph
-  text: Choice B is incorrect. Finds the correct product, −8, then subtracts 2 again to obtain −10.
+  text: Choice B is incorrect. Multiplies the substituted-variable roots 5×(−6)=−30 without converting
+    both back to x.
 - type: paragraph
-  text: Choice D is incorrect. Reports the constant term of the expanded quadratic, −24 with its sign
-    lost and an adjustment, rather than finding the product of the roots.
+  text: Choice D is incorrect. Adds the actual roots, 3+(−8)=−5, instead of multiplying them.
 distractors:
 - option: A
-  error: multiplies-by-leading-coefficient
-  note: Finds the roots 4 and −2 but then multiplies their product by an incorrect coefficient-based factor.
+  error: shifts-only-one-root
+  note: Leaves u=5 unchanged but converts u=−6 to x=−8, then multiplies 5×(−8)=−40.
 - option: B
-  error: shifts-root-before-product
-  note: Finds the correct product, −8, then subtracts 2 again to obtain −10.
+  error: uses-substituted-variable-roots
+  note: Multiplies the substituted-variable roots 5×(−6)=−30 without converting both back to x.
 - option: D
-  error: reports-coefficient
-  note: Reports the constant term of the expanded quadratic, −24 with its sign lost and an adjustment,
-    rather than finding the product of the roots.
+  error: reports-root-sum
+  note: Adds the actual roots, 3+(−8)=−5, instead of multiplying them.
 skeleton: Set each linear factor of the nonlinear function equal to zero, find both zeros, and multiply
   them.
 params:
-  root1: 4
-  lead: 3
-  constant: 6
+  shift: 2
+  power: 2
+  constant: 30
   zero: 0
-task: What is the product of all values of x for which f(x) = 0?
+task: the product of all values of x for which f(x)=0?
 bindings:
 - in: stem
-  text: A nonlinear function is defined by f(x) = (x − <<root1>>)(<<lead>>x + <<constant>>). What is the
-    product of all values of x for which f(x) = <<zero>>?
+  text: A function is defined by f(x)=(x+<<shift>>)^<<power>>+(x+<<shift>>)−<<constant>>. What is the
+    product of all values of x for which f(x)=<<zero>>?
 options:
-  A: −24
-  B: −10
-  C: −8
-  D: '8'
+  A: −40
+  B: −30
+  C: −24
+  D: −5
 key: C

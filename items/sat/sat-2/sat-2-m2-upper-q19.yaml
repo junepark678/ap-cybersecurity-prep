@@ -24,56 +24,60 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: convert-rate-times-duration-to-volume
-  concept: compound-units
+  task_shape: multistage-volume-conversion
+  concept: fractions-and-units
   evidence_kind: contextual-numeric
-  direction: find-converted-total
+  direction: find-volume-after-drain
 stem:
 - type: paragraph
-  text: A beverage dispenser fills a container at a constant rate of 3 liters per minute. A batch runs
-    for 8 minutes. If 4 liters make one gallon, how many gallons are dispensed?
+  text: A dispenser fills a tank at 5 liters per minute for 7 minutes. One quarter of the liquid is then
+    drained. If 4 liters make one gallon, how many gallons remain?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The dispenser releases 3 × 8 = 24 liters. Dividing by 4 liters per gallon
-    gives 24 ÷ 4 = 6 gallons. Equivalently, the rate is 3 ÷ 4 = 0.75 gallon per minute, and 0.75 × 8 =
-    6.
+  text: Choice A is correct. The tank receives 5×7=35 liters. Draining one quarter leaves 35×(3/4)=26.25
+    liters. At 4 liters per gallon, 26.25÷4=6.5625 gallons remain. Converting before the drain gives (5÷4)×7×(3/4)=6.5625
+    as well.
 - type: paragraph
-  text: Choice B is incorrect. Reports the 8-minute operating time as the number of gallons and ignores the rate and conversion.
+  text: Choice B is incorrect. Reports the 7-minute operating time as the number of gallons and ignores
+    the rate and conversion.
 - type: paragraph
-  text: Choice C is incorrect. Divides 24 liters by 8/3 instead of by 4, reversing the stated conversion
-    relationship.
+  text: Choice C is incorrect. Uses 7/5 liters per gallon by dividing time by rate, then computes 35÷(7/5)=25
+    instead of using the stated 4 liters per gallon.
 - type: paragraph
-  text: Choice D is incorrect. Reverses the conversion factor and multiplies 24 liters by 4/3, giving 32.
+  text: Choice D is incorrect. Multiplies the full 35 liters by 4 instead of dividing by 4, obtaining
+    140, and also does not account for the drained quarter.
 distractors:
 - option: B
-  error: forgets-operating-time
-  note: Reports the 8-minute operating time as the number of gallons and ignores the rate and conversion.
+  error: reports-operating-time
+  note: Reports the 7-minute operating time as the number of gallons and ignores the rate and conversion.
 - option: C
-  error: misapplies-conversion-factor
-  note: Uses 8/3 liters per gallon, obtained by dividing time by rate, instead of 4; 24 ÷ (8/3) = 9.
+  error: uses-time-over-rate-as-conversion
+  note: Uses 7/5 liters per gallon by dividing time by rate, then computes 35÷(7/5)=25 instead of using
+    the stated 4 liters per gallon.
 - option: D
-  error: uses-half-conversion-factor
-  note: Reverses the conversion factor and multiplies 24 liters by 4/3, giving 32.
+  error: multiplies-by-liters-per-gallon
+  note: Multiplies the full 35 liters by 4 instead of dividing by 4, obtaining 140, and also does not
+    account for the drained quarter.
 skeleton: Multiply the constant rate by the operating time to find the total volume, then divide by the
   number of liters in one gallon.
 params:
-  rate: 3
-  mins: 8
+  rate: 5
+  mins: 7
   liters_per_gallon: 4
-task: how many gallons are dispensed?
+task: how many gallons remain?
 bindings:
 - in: stem
-  text: A beverage dispenser fills a container at a constant rate of <<rate>> liters per minute. A batch
-    runs for <<mins>> minutes. If <<liters_per_gallon>> liters make one gallon, how many gallons are dispensed?
+  text: A dispenser fills a tank at <<rate>> liters per minute for <<mins>> minutes. One quarter of the
+    liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?
 - in: path
-  text: <<rate>>*<<mins>>/<<liters_per_gallon>>
+  text: <<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>
 options:
-  A: '6'
-  B: '8'
-  C: '9'
-  D: '32'
+  A: '6.5625'
+  B: '7.0000'
+  C: '25.0000'
+  D: '140.0000'
 key: A
 calculator_path:
 - op: evaluate
-  expr: 3*8/4
-  reads: '6'
+  expr: 5*7*(3/4)/4
+  reads: '6.5625'
