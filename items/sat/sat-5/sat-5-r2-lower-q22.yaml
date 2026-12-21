@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q22
+slot:
+  number: 22
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: local-result-versus-broad-claim
+  evidence_kind: pilot-outcomes
+  direction: concession
+passage:
+  kind: text
+  paragraphs:
+  - A regional transit board is reviewing a pilot bus lane. During the pilot, buses crossed the central
+    corridor more quickly, while car travel times on nearby streets changed little. The board wants to
+    explain what the pilot showed without claiming that it reduced congestion across the entire region.
+stem:
+- type: paragraph
+  text: The pilot improved bus travel through the corridor, ______ it did not establish a regionwide reduction
+    in congestion.
+options:
+  A: however
+  B: therefore
+  C: for example
+  D: but
+key: D
+support:
+  quotes:
+  - A regional transit board is reviewing a pilot
+rationale:
+- type: paragraph
+  text: Choice D is correct. The two clauses contrast a supported local result with a broader conclusion
+    the data do not support.
+- type: paragraph
+  text: Choice A is incorrect. The first finding does not establish the second.
+- type: paragraph
+  text: Choice B is incorrect. A simple addition misses the limitation central to the board’s goal.
+- type: paragraph
+  text: Choice C is incorrect. The second clause is not the reason buses moved faster.
+distractors:
+- option: A
+  error: causal-overstatement
+  note: The first finding does not establish the second.
+- option: B
+  error: missing-contrast
+  note: A simple addition misses the limitation central to the board’s goal.
+- option: C
+  error: reversed-logic
+  note: The second clause is not the reason buses moved faster.
