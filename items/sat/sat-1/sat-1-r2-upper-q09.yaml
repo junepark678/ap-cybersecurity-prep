@@ -36,42 +36,41 @@ passage:
   kind: text
   paragraphs:
   - >-
-    At the Maddox Memory Laboratory, each volunteer learned forty word pairs and marked the pairs they
-    could already recall confidently before being assigned to a group. Half slept eight hours and half
-    stayed awake. The marked-pair recall rates were equal: the sleep group recalled 24 of 30, and the awake group 40 of 50.
+    At the Maddox Memory Laboratory, exactly twenty volunteers each learned twenty-three word pairs and marked the pairs they
+    could already recall confidently before being assigned to a group. Ten volunteers slept eight hours and ten
+    stayed awake, so each group learned 230 pairs. For marked pairs, the sleep group recalled 24 of 30 and the awake group 40 of 50.
     Among unmarked pairs, the sleep group recalled 150 of 200, while the awake group recalled 90 of 180.
 stem:
 - type: paragraph
-  text: Which choice correctly compares the sleep group with the awake group for both classes of pairs,
+  text: Which choice correctly compares the shares recalled by the sleep and awake groups for both classes of pairs,
     without inferring a cause?
 options:
-  A: The awake group recalled more marked pairs in total; the sleep group recalled more unmarked pairs in total.
+  A: The groups recalled equal shares of marked pairs; the awake group recalled a larger share of unmarked pairs.
   B: The sleep group recalled a larger share of marked pairs; the awake group recalled a larger share of unmarked pairs.
   C: The groups recalled equal numbers of marked pairs; the sleep group recalled a larger share of unmarked pairs.
   D: The groups recalled equal shares of marked pairs; the sleep group recalled a larger share of unmarked pairs.
 key: D
 support:
   quotes:
-  - The marked-pair recall rates were equal
+  - the sleep group recalled 24 of 30 and the awake group 40 of 50
   - the sleep group recalled 150 of 200
 rationale:
 - type: paragraph
   text: >-
-    Choice D is correct. It compares the sleep and awake groups for both classes: their recall shares
-    were equal for marked pairs (24/30 and 40/50, both 80%), while the sleep group recalled a larger share
+    Choice D is correct. It compares the sleep and awake groups for both classes: readers can calculate the marked-pair shares
+    from 24 of 30 and 40 of 50 (both 80%), while the sleep group recalled a larger share
     of unmarked pairs (150/200, or 75%, versus 90/180, or 50%). The comparison reports observed counts and rates without
     claiming the sleep assignment caused the difference.
 - type: paragraph
   text: >-
-    Choice A gets the marked-pair count comparison right but reverses the unmarked counts. Choice B invents a marked-rate advantage for sleep and reverses the unmarked rates. Choice C gets the unmarked rate comparison right but mistakes equal marked rates for equal counts despite the different denominators. D alone gives the reported group comparison for both classes.
+    Choice A correctly identifies equal marked shares but reverses the unmarked comparison. Choice B invents a marked-rate advantage for sleep and reverses the unmarked rates. Choice C gets the unmarked rate comparison right but mistakes equal marked rates for equal counts despite the different denominators. D alone gives the reported group comparison for both classes.
 distractors:
 - option: A
   error: reverses-groups
-  note: >-
-    Correctly notices more marked recalls in the awake group but reverses unmarked counts: 150 exceeds 90.
+  note: The marked shares are equal, but the sleep group has the higher unmarked share (150/200 versus 90/180).
 - option: B
   error: aggregate-overgeneralized
-  note: 'Reverses both comparisons: marked rates are equal and the sleep group has the higher unmarked rate.'
+  note: The marked shares are equal and the sleep group has the higher unmarked share.
 - option: C
   error: within-group-comparison
   note: Treats equal marked rates as equal counts, overlooking the 30-pair and 50-pair denominators.

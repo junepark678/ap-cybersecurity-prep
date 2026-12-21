@@ -37,18 +37,18 @@ passage:
   lead: 'A student is writing about the Daleford Women''s Savings Bank, an invented bank from a classroom case study, and has taken the following notes:'
   notes:
   - The Daleford Women's Savings Bank opened in 1887 and took deposits only from women.
-  - Between 1890 and 1910 the bank made 412 loans to women.
+  - Between 1890 and 1910 the bank made 412 loans, all to women.
   - Of those 412 loans, 180 paid for equipment or stock for a shop or dairy, and 88 paid for equipment or stock for a sewing business; the uses do not overlap.
   - In 31 cases the borrower fell behind on payments, though every loan was eventually settled.
   - A local newspaper in 1905 called the bank “a worthy charity.”
 stem:
 - type: paragraph
-  text: The student wants one sentence suggesting that the bank's loans mainly supported women's small businesses. It must give the total loans and number used for businesses during the stated period. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants one sentence reporting the total loans during the stated period and the numbers in both non-overlapping business categories. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Between 1890 and 1910, 180 of the Daleford Women's Savings Bank's 412 loans to women supported shops or dairies and 88 supported sewing businesses, so most women borrowers used loans for business.
-  B: Between 1890 and 1910, 180 of the Daleford Women's Savings Bank's 412 loans to women supported shops or dairies and 88 supported sewing businesses, so these uses made up most loans in 1890–1905.
-  C: Between 1890 and 1910, 180 of the Daleford Women's Savings Bank's 412 loans to women supported shops or dairies and 88 supported sewing businesses, so most of the money lent went to those businesses.
-  D: Between 1890 and 1910, 180 of the Daleford Women's Savings Bank's 412 loans to women supported shops or dairies and 88 supported sewing businesses, so most loans supported these business uses during that period.
+  A: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans, all to women; 180 supported shops or dairies and 88 supported sewing businesses, so most women borrowers used loans for business.
+  B: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans, all to women; 180 supported shops or dairies and 88 supported sewing businesses, so these uses made up most loans in 1890–1905.
+  C: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans, all to women; 180 supported shops or dairies and 88 supported sewing businesses, so most of the money lent went to those businesses.
+  D: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans, all to women; 180 supported shops or dairies and 88 supported sewing businesses, which are the two non-overlapping categories.
 key: D
 support:
   notes:
@@ -56,9 +56,9 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D combines the two nonoverlapping business counts, 180 and 88, to establish 268 business loans out of 412 total loans during 1890–1910. Because 268 exceeds half of 412, it supports a majority claim about loans in that period. A switches the denominator to women borrowers, B narrows the period without evidence, and C makes a claim about money despite having only loan counts.
+  text: Choice D reports the 412 total loans during 1890–1910 and both non-overlapping business categories (180 shop or dairy loans and 88 sewing-business loans); all loans in that period were to women. A switches from loans to women borrowers, B narrows the period without evidence, and C makes a claim about money despite having only loan counts.
 - type: paragraph
-  text: Choice A wrongly infers a majority of borrowers; Choice B applies the counts to a shorter period; and Choice C makes an unsupported claim about money lent. Choice D alone draws the majority inference from the combined loan count against the total for the same full period. The two business categories do not overlap, so their counts can be added.
+  text: Choice A wrongly infers a majority of borrowers; Choice B applies the counts to a shorter period; and Choice C makes an unsupported claim about money lent. Choice D alone reports the requested total and each of the two non-overlapping category counts for the same full period. Since all 412 loans in that period were to women, its wording does not leave the recipients ambiguous.
 distractors:
 - option: A
   error: denominator-switched

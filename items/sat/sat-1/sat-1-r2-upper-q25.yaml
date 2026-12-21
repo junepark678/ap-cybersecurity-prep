@@ -34,18 +34,18 @@ passage:
   kind: notes
   lead: 'A student is writing about a school''s rooftop garden and has taken the following notes:'
   notes:
-  - The rooftop garden at Pinecrest Academy was planted in 2019 on about 400 square meters of flat roof.
+  - The rooftop garden at Pinecrest Academy was planted in 2019; the garden occupies about 400 square meters of a larger flat roof.
   - Its beds hold sedum and native grasses chosen to survive dry spells.
   - In one large storm in 2022, the garden held back about 60 percent of the rain that fell on the roof, according to the school's flow meter.
   - On a hot day that summer, the roof under the garden was about 8 degrees Celsius cooler than the bare roof next door.
 stem:
 - type: paragraph
-  text: The student wants to identify the garden, planting year, roof area, and the share of rain falling on that roof retained during the 2022 storm, all in one sentence. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to identify the garden, planting year, garden area, and the share of rain falling on the whole roof retained during the 2022 storm, all in one sentence. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Pinecrest Academy's rooftop garden, planted in 2019 on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the garden during one large storm in 2022.
-  B: Pinecrest Academy's rooftop garden, planted in 2019 on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the roof during one large storm in 2019.
-  C: Pinecrest Academy's rooftop garden, planted in 2019 on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the roof during every large storm in 2022.
-  D: Pinecrest Academy’s rooftop garden, planted in 2019 on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the roof during one large storm in 2022.
+  A: Pinecrest Academy's rooftop garden, planted in 2019 and occupying about 400 square meters of a larger flat roof, held back about 60 percent of the rain that fell on the garden during one large storm in 2022.
+  B: Pinecrest Academy's rooftop garden, planted in 2019 and occupying about 400 square meters of a larger flat roof, held back about 60 percent of the rain that fell on the roof during one large storm in 2019.
+  C: Pinecrest Academy's rooftop garden, planted in 2019 and occupying about 400 square meters of a larger flat roof, held back about 60 percent of the rain that fell on the roof during every large storm in 2022.
+  D: Pinecrest Academy's rooftop garden, planted in 2019 and occupying about 400 square meters of a larger flat roof, held back about 60 percent of the rain that fell on the roof during one large storm in 2022.
 key: D
 support:
   notes:
@@ -53,16 +53,16 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D is correct. It distinguishes the 2019 planting date from the 2022 measurement date, identifies the school and roof area, and gives the measured share of rain falling on the roof in one storm. A changes the denominator from roof rainfall to rain falling on the garden; B assigns the storm to the planting year; C generalizes one observed storm to every large storm. Only D preserves the denominator, observation scope, and both dates.
+  text: Choice D is correct. It distinguishes the 2019 planting date from the 2022 measurement date, identifies the school and garden area (about 400 square meters, only part of the larger roof), and gives the measured share of rain falling on the whole roof in one storm. A changes the denominator from whole-roof rainfall to rain falling on the garden; B assigns the storm to the planting year; C generalizes one observed storm to every large storm. Only D preserves the denominator, observation scope, and both dates.
 - type: paragraph
-  text: Choice A changes what the percentage is of; Choice B confuses the planting date with the storm date; and Choice C extends a single-storm observation to all large storms. Choice D alone matches the notes' denominator and scope. All four name the school, planting year, area, and percentage.
+  text: Choice A changes what the percentage is of; Choice B confuses the planting date with the storm date; and Choice C extends a single-storm observation to all large storms. Choice D alone matches the notes' whole-roof denominator and scope. All four name the school, planting year, garden area, and percentage.
 distractors:
 - option: A
   error: runoff-scope-overclaim
-  note: Gives both dates and the area, but changes the measured denominator from rain falling on the roof to rain falling on the garden.
+  note: Gives both dates and the garden area, but changes the measured denominator from rain falling on the whole roof to rain falling on the garden.
 - option: B
   error: storm-year-omitted
-  note: Gives both dates and the area, but assigns the 2022 storm measurement to 2019, the planting year.
+  note: Gives both dates and the garden area, but assigns the 2022 storm measurement to 2019, the planting year.
 - option: C
   error: planting-year-omitted
-  note: Gives the planting year, roof area, and storm year, but extends a one-storm result to every large storm.
+  note: Gives the planting year, garden area, and storm year, but extends a one-storm result to every large storm.
