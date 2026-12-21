@@ -1,0 +1,64 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q13
+slot:
+  number: 42
+  module: mcq-b
+  unit: 10
+  strand: u10-alt-error
+  skill_group: "1.E-1.F"
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: active, ops: [evaluate]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: bound-error, given: series-term, concept: alternating-error-numerical-bound}
+stem:
+  - type: paragraph
+    text: >-
+      For the alternating series \(\arctan x=x-\frac{x^3}{3}-\cdots\), use its
+      first \(3\) nonzero terms to approximate \(\arctan(0.9)\). The first
+      omitted term is \(x^7/7\). What is the maximum possible error, to the nearest
+      thousandth?
+options:
+  A: '\(0.068\)'
+  B: '\(0.118\)'
+  C: '\(0.159\)'
+  D: '\(0.478\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      The terms decrease in magnitude and approach zero for \(x=0.9\), so the
+      alternating-series error is at most the magnitude of the first omitted term.
+      After \(3\) terms, that term is \(0.9^7/7\approx0.068328129\).
+      Rounded to the nearest thousandth, the maximum error bound is \(0.068\).
+methods:
+  - {name: first-omitted-term-bound, summary: 'Apply the alternating-series error bound using the first omitted term, then round the bound to the nearest thousandth.'}
+distractors:
+  - option: B
+    error: use-last-included-term
+    note: 'Uses the magnitude of the third included term, 0.9^5/5 approximately 0.118098, as the error bound and rounds it to 0.118.'
+  - option: C
+    error: divide-next-power-by-term-count
+    note: 'Divides 0.9^7 approximately 0.478297 by the three included terms, giving approximately 0.159 instead of dividing by the omitted index 7.'
+  - option: D
+    error: omit-denominator
+    note: 'Uses the numerator 0.9^7 approximately 0.478297 as the error bound and omits division by the omitted index 7.'
+calculator_path:
+  - op: evaluate
+    expr: 0.9^7/7
+    reads: The first omitted term has magnitude approximately 0.068328129, which rounds to 0.068.
+skeleton: Bound the truncation error of an alternating arctangent series with the first omitted term.
+params: {argument: 0.9, term_count: 3, omitted_index: 7}
+bindings:
+  - {in: stem, at: '0', text: 'For the alternating series \(\arctan x=x-\frac{x^3}{3}-\cdots\), use its first \(<<term_count>>\) nonzero terms to approximate \(\arctan(<<argument>>)\). The first omitted term is \(x^<<omitted_index>>/<<omitted_index>>\). What is the maximum possible error, to the nearest thousandth?'}
+  - {in: path, text: '<<argument>>^<<omitted_index>>/<<omitted_index>>'}
+task: What is the maximum possible error, to the nearest thousandth?
