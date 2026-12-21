@@ -24,7 +24,7 @@ stem:
   - type: paragraph
     text: 'Consider the series whose nth term is \(a_n = \frac{n! 2^n}{(2n)!}\). Which statement correctly describes the conclusion from the Ratio Test?'
 options:
-  A: The ratio limit is <<coefficient>>, so the series converges by the Ratio Test.
+  A: The ratio limit is 2, so the series converges by the Ratio Test.
   B: The ratio limit is 1, so the Ratio Test gives no conclusion.
   C: The ratio limit is 0, so the series diverges by the Ratio Test.
   D: The ratio limit is 0, so the series converges by the Ratio Test.
