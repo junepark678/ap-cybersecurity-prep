@@ -21,11 +21,11 @@ slot:
   planned_key: D
   fingerprint: {task_shape: compute, given: formula, concept: symmetry-and-numerical-integral}
 stem:
-  - {type: paragraph, text: 'Evaluate \(\int_{-\pi}^{\pi}(x^2+\cos x)\,dx\) to the nearest thousandth. The calculator is in radian mode.'}
+  - {type: paragraph, text: 'Evaluate \(\int_{-\pi}^{\pi}\left(x^2+\cos x\right)\,dx\) to the nearest thousandth. The calculator is in radian mode.'}
 options:
-  A: '\(19.500\)'
-  B: '\(19.900\)'
-  C: '\(20.300\)'
+  A: '\(2.000\)'
+  B: '\(18.000\)'
+  C: '\(19.861\)'
   D: '\(20.671\)'
 key: D
 solution:
@@ -33,14 +33,14 @@ solution:
 methods:
   - {name: symmetry-and-integral, summary: 'Use even symmetry to double the integral on the positive half interval, then evaluate the definite integral numerically.'}
 distractors:
-  - {option: A, error: wrong-symmetry-factor, note: 'Uses the integral over only one half interval and doubles only part of its value.'}
-  - {option: B, error: omit-even-symmetry-doubling, note: 'Integrates from zero to pi but forgets to double the even-function integral.'}
-  - {option: C, error: approximate-pi-too-early, note: 'Rounds pi prematurely in the polynomial contribution before evaluating the full expression.'}
+  - {option: A, error: omit-polynomial-contribution, note: 'Drops the x^2 term and incorrectly evaluates the cosine contribution as 2.'}
+  - {option: B, error: approximate-pi-to-integer, note: 'Uses pi=3 in 2pi^3/3, obtaining 18.'}
+  - {option: C, error: approximate-pi-to-one-decimal, note: 'Uses pi=3.1 in 2pi^3/3, obtaining 19.861.'}
 calculator_path:
   - {op: integral, expr: 'x^2+cos(x)', from: '-pi', to: 'pi', reads: 'In radian mode, the definite integral is approximately 20.670851.'}
 skeleton: 'Evaluate a symmetric definite integral whose even and odd contributions can be interpreted by symmetry.'
 params: {power: 2}
 bindings:
-  - {in: stem, at: '0', text: 'Evaluate \(\int_{-\pi}^{\pi}(x^<<power>>+\cos x)\,dx\) to the nearest thousandth. The calculator is in radian mode.'}
+  - {in: stem, at: '0', text: 'Evaluate \(\int_{-\pi}^{\pi}\left(x^<<power>>+\cos x\right)\,dx\) to the nearest thousandth. The calculator is in radian mode.'}
   - {in: path, text: 'x^<<power>>+cos(x)'}
-task: 'Evaluate \(\int_{-\pi}^{\pi}(x^2+\cos x)\,dx\) to the nearest thousandth.'
+task: 'Evaluate \(\int_{-\pi}^{\pi}\left(x^2+\cos x\right)\,dx\) to the nearest thousandth. The calculator is in radian mode.'
