@@ -203,14 +203,18 @@ read by a student), `segments` with an optional label and `side`, `angles` (a ri
 an arc with an optional label such as `40°`) and `circles` (a center and a radius, optionally
 labelled). It has no axes: the frame is the bounding box of the points and circles, and the drawing
 is to scale unless the spec says `to_scale: false`, when the figure prints "Not drawn to scale." A
-to-scale spec is refused if a numeric segment, angle or radius label is not the drawn measure, or a
-right angle is not perpendicular, so the labels and the coordinates cannot disagree; `check_svg`
-then reads the drawing back (vertices, segment ends, circles, arcs and right-angle squares at the
-positions the coordinates give). The long description lists the labelled points, the labelled
-lengths, angles and radii and the marked right angles by their point names, and nothing else: an
-unlabelled length, a coordinate and any value a solver works out stay out of it (the disclosure
-rule reads the numbers the figure prints, `visible_numbers`). Its binding inputs are the title and
-each label, at lower-case addresses (`segments.ad.label`, `angles.abc.label`, `circles.o.label`).
+to-scale spec is refused if a numeric segment, angle (with or without the degree sign) or radius
+label is not the drawn measure, a right angle is not perpendicular or carries a label, an angle
+has an arm no segment draws, two labels share a binding address or two labels overprint, so the
+labels and the coordinates cannot disagree. A labelled circle draws its radius (at `radius_angle`,
+default 0 degrees) and the label stands beside it; `check_svg` reads the drawing back (vertices,
+segment ends, circles, radii, arcs with their radius and sweep, right-angle squares, every label's
+text, names and position, and the scale note). The long description lists the labelled points, the
+outline and its inward corners when the segments form one closed polygon, the labelled lengths,
+angles and radii and the marked right angles by their point names, and nothing else: an unlabelled
+length, a coordinate and any value a solver works out stay out of it (the disclosure rule reads
+the numbers the figure prints, `visible_numbers`). Its binding inputs are the title and each
+label, at lower-case addresses (`segments.ad.label`, `angles.abc.label`, `circles.o.label`).
 Every figure is grayscale (ink `#111111`, grid `#d0d0d0`, two grays for fills), carries a title
 (a data display also its axis texts), and passes `safety_problems`: a fixed allowlist of
 elements and attributes, no script, `href`, `style`, external `url()` or non-gray colour, and a
@@ -327,52 +331,32 @@ item, not of a module); drafting by skill across modules (the module mix is what
 6. Hand the batch to a reviewer of another model line for the editorial check; leave the sealed
    solves to #370.
 
-## The pilot
+## The pilot and module m1 of sat-1
 
-| Item | Key | Stimulus / figure | Check kind | Result |
-|---|---|---|---|---|
-| `sat-1-r1-q08` | C | paired text: an editor's reason for modernised spelling and a critic's ranking of duties; the key relates the two | mechanical | rules pass; both quotes verbatim; rationale names A to D |
-| `sat-1-r1-q12` | A | text and a 4-row table of seed germination days (alt generated) | mechanical | rules pass; quote and cells verbatim; table alt equals generated |
-| `sat-1-r1-q16` | B | conventions: a semicolon and a comma around *however* between two sentences, one blank; each distractor has one clear error | mechanical | rules pass; convention named; article screen not applicable |
-| `sat-1-r1-q25` | B | five notes on a reading room; key draws on notes 1 and 3 | mechanical | rules pass; two distinct notes in range |
-| `sat-1-m1-q02` | B | `function-graph` of a parabola, five marked lattice points | structural | exact fit and evaluation agree; three sign distractors reproduced; SVG read back |
-| `sat-1-m1-q06` | 8 | context only (a mosaic panel's area) | exact | scan and quadratic formula (discriminant 529) agree; accepted forms `8`; 15, -15, 113 refused |
-| `sat-1-m1-q09` | 312.5 | context only (two percent changes); calculator path `281.25/0.75/1.2` | exact | division and half-dollar grid agree; accepted forms `312.5`; 375, 300, 468.75 refused |
-| `sat-1-m1-q14` | A | `bar-graph` of 20 students' books read; mean 2.65, median 2.5 | exact | sorted list and cumulative counts agree; calculator path reads 2.65; SVG read back |
-| `sat-1-m1-q16` | C | none (compose two linear functions) | exact | inverse-then-evaluate and `g(u) = 2u + 11` agree; three distractors reproduced |
+This guide is read first by every drafter and reviewer, and a reviewer's blind solve must stay
+blind (#370). It therefore holds **no item key, no answer value and no worked solution** of a
+`sat-1` item, and `tests/test_sat_authoring_guide.py` fails if it grows one. Keys live only in the
+item records and the ledger (`reviews/sat/<form>/drafts.yaml`); a method summary that names a value
+belongs in a rationale, not here.
 
-## Module m1 of sat-1
+The nine pilot items (four Reading and Writing, five Math) and the 17 further Math items of module
+`m1` (all 22 slots of `m1` are drafted) were checked the same way:
 
-All 22 slots are drafted. The 17 slots after the pilot (every key is recomputed in
-`tests/sat_machine_sat1.py` by two methods that share no code; every named wrong value or option is
-reproduced from the same params; each `spr` key is an exact rational and its accepted forms are
-derived twice and compared with the grader):
+| Items | Stimulus / figure | Check kind | What the check holds |
+|---|---|---|---|
+| Reading and Writing pilot (`r1-q08`, `q12`, `q16`, `q25`) | a paired text, a text with a table, a conventions sentence, a notes set | mechanical | the rules pass; quotes and cells are verbatim; the rationale names every option |
+| `m1-q02`, `m1-q05` | `function-graph` | structural for `q02`, exact for `q05` | the figure is read back; the marked points lie on the curve |
+| `m1-q14`, `m1-q20` | `bar-graph`, `scatterplot` | exact | the plotted values equal the params; the SVG is read back |
+| `m1-q04`, `m1-q19` | `geometry` | exact | the drawn coordinates agree with the labels; the SVG is read back |
+| the other `m1` items | none, or context only | exact | two independent routes agree; every named distractor is reproduced from the params |
+| the student-produced responses of `m1` | none, or a figure | exact | the key is an exact rational; the accepted spellings are derived twice, compared with the TypeScript grader and every named wrong value is refused |
 
-| Item | Key | Stimulus / figure | Check kind | Result |
-|---|---|---|---|---|
-| `m1-q01` | D | none; `5(x - 2) = 3x + 12` | exact | collect terms and scan agree; 3 distractors reproduced |
-| `m1-q03` | C | context; a pump's unit rate and hours to minutes; calculator reads 960 | exact | rate and whole-interval counts agree |
-| `m1-q04` | B | `geometry` polygon ABCDEF, four sides labelled; calculator reads 58 | exact | rectangles and the shoelace formula on the drawn corners agree; SVG read back |
-| `m1-q05` | 26 | `function-graph` of a line, two marked points; extrapolation to 11 hours | exact | slope from the points and the curve's own expression agree; accepted form `26` |
-| `m1-q07` | A | none; a line from slope and a point | exact | intercept and a two-point test agree |
-| `m1-q08` | D | none; a line meets a parabola; graph slot | exact | quadratic formula and a scan agree; plotted curves cross at the key |
-| `m1-q10` | C | context; two ticket types | exact | elimination and every split tried agree |
-| `m1-q11` | D | none; `(2x - 3)(x + 4) - (x^2 - 5)` | exact | coefficients and seven evaluations agree |
-| `m1-q12` | 42 | none; an isosceles triangle's angles | exact | angle sum and a scan agree; accepted form `42` |
-| `m1-q13` | C | none; two inequalities, four ordered pairs | exact | substitution and the allowed y-interval agree |
-| `m1-q15` | B | none; the minimum of a quadratic | exact | vertex formula, completed square and a scan agree |
-| `m1-q17` | 9 | none; `sqrt(x - 5) = x - 7`, extraneous root 6; graph slot | exact | squaring and an `x = 5 + k^2` scan agree; the plotted curves meet once |
-| `m1-q18` | 5.4 | none; a perpendicular line's x-intercept (pretest) | exact | slope and a parametric line along the normal agree; accepted form `5.4` |
-| `m1-q19` | A | `geometry` right triangle with an altitude, `AD` and `DC` labelled | exact | `AB^2 = AD * AC` and a cross product on the drawn points agree; SVG read back |
-| `m1-q20` | D | `scatterplot` of eight points; the least squares line (pretest); calculator checks the point of means | exact | `Sxy / Sxx` and Cramer's rule on the normal equations agree |
-| `m1-q21` | B | none; `3/(x - 2) - 2/(x + 1)` | exact | numerator coefficients and nine exact evaluations agree |
-| `m1-q22` | A | none; constants that make a system dependent | exact | scaling and a vanishing determinant agree |
-
-The module's keys in order of the choice slots are `D B C B A D C D C A B C A D B A` (each letter
-four times, no letter twice in a row). Two things changed outside the items: `apcy dupes` no longer
-reports two questions only because their numeric options share signs (a set `-<n>, -<n>, <n>, <n>`
-is compared as written, like four `<n>`), and the registry `sat-1` namespace gained three settings
-and three objects.
+Module `m1` has a key sequence like every module: each letter of the choice slots appears two to
+seven times, with no long run and no periodic pattern (rule `item key`, applied by `sat items
+check`). Two things changed outside the items: `apcy dupes` compares a numeric option set as
+written, with the sign of each number kept (a set `-<n>, -<n>, <n>, <n>` is compared like four
+`<n>`, and the same magnitudes with other signs are another set), and the registry `sat-1`
+namespace gained three settings and three objects.
 
 ## Unsettled
 
@@ -389,14 +373,12 @@ and three objects.
 * **Sealed solves, editorial report, scope and time screens.** Left to #370 and to a reviewer of
   another family; the pilot ledger has `solves: []` and no editorial event.
 
-## Work left for the other 138 questions of `sat-1`
+## Work left for the other 121 questions of `sat-1`
 
-Reading and Writing: 77 questions (62 text, 8 notes, 2 paired, 2 line graphs, 1 bar graph, 2 tables)
+The 26 drafted questions (the nine of the pilot and the 17 further ones of `m1`) leave 121 slots. Reading and Writing: 77 (62 text, 8 notes, 2 paired, 2 line graphs, 1 bar graph, 2 tables)
 across four modules; at the pilot's pace of four questions a batch, with the length and the quote
-check taking most of the time, about 20 batches. Math: 61 questions, 14 student-produced (5 of them
-with a graph or a data display), 7 that need a calculator path, 6 geometry figures that need the
-`geometry` kind first, and a `tests/sat_machine_sat1.py` entry for each; about 15 batches plus one
-change to build the geometry generator (a day of work comparable to `sat_figures`). The editorial
-check is one reviewer pass per module. (Module `m1` of `sat-1` is now drafted: see the table
-below.) Forms 2 to 5 are 4 x 147 further questions drafted the same
-way, and each needs its registry namespace filled.
+check taking most of the time, about 20 batches. Math: 44 slots in `m2`, 10 of them
+student-produced, 8 that need a calculator path (4 graph and 4 arithmetic), 4 geometry figures (the `geometry` kind is built) and a
+`tests/sat_machine_sat1.py` entry for each; about 11 batches. The editorial check is one reviewer
+pass per module. Forms 2 to 5 are 4 x 147 further questions drafted the same way, and each needs
+its registry namespace filled.

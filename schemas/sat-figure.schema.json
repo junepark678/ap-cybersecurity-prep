@@ -237,6 +237,12 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 30
+          },
+          "radius_angle": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 360,
+            "description": "Degrees counterclockwise from the positive x direction at which the radius that carries the label is drawn; default 0. Used only with `label`."
           }
         }
       }

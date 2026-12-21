@@ -49,10 +49,10 @@ distractors:
 calculator_path:
   - op: plot
     expr: x^2-5
-    reads: the parabola crosses the line at two points
+    reads: the curve is a parabola that opens upward, with its lowest point at (0, -5)
   - op: plot
     expr: 4*x
-    reads: the intersection with x greater than 0 is at (5, 20)
+    reads: the line meets the parabola at two points, and the one with x greater than 0 is (5, 20)
 skeleton: Equate the two expressions for the dependent variable, solve the resulting quadratic, choose the solution that meets the stated condition and evaluate the other coordinate.
 params:
   const: 5

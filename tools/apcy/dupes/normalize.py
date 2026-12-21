@@ -234,6 +234,7 @@ _POSSESSIVE_NAME = re.compile(
     r"(?=laptop|workstation|account|computer|device|phone|password|mailbox|email|desktop|machine)"
 )
 _TOKEN = re.compile(r"<[a-z0-9]+>|\w+", re.UNICODE)
+_SIGNED_TOKEN = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?|<[a-z0-9]+>|\w+", re.UNICODE)
 _QUOTES = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "–": "-", "—": "-", " ": " "})
 
 
@@ -452,6 +453,13 @@ def normalize(
 def tokens(normalized: str) -> list[str]:
     """Words and placeholders of normalized text; punctuation is dropped."""
     return _TOKEN.findall(normalized)
+
+
+def signed_tokens(text: str) -> list[str]:
+    """The tokens of `light(text)` with the minus sign kept on each number it opens (a hyphen, an en
+    or em dash and the minus glyph are one sign): the raw comparison of a set of numbers must tell
+    -25, -11, 3, 7 from 25, 11, 3, 7."""
+    return _SIGNED_TOKEN.findall(light(text).replace("\u2212", "-"))
 
 
 def light(text: str) -> str:

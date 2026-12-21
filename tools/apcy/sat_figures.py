@@ -750,6 +750,8 @@ GEOMETRY_PAD = {"left": 44, "right": 44, "top": 48, "bottom": 40}
 ARC_RADIUS = 20.0
 RIGHT_MARK = 11.0
 LABEL_OFFSET = 14.0
+CHAR_WIDTH = 8.4  # a 14 px label, to size the box the overlap rule keeps clear
+NOT_TO_SCALE = "Not drawn to scale."
 GEOMETRY_TOLERANCE = 0.02  # pixels between a drawn mark and the spec's position
 PLAIN_NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
 
@@ -774,10 +776,29 @@ def _angle_of(spec: dict[str, Any], angle: dict[str, Any]) -> float:
     return min(turn, 360 - turn)
 
 
+def _ray_is_drawn(
+    pts: dict[str, tuple[Fraction, Fraction]], spec: dict[str, Any], vertex: str, target: str
+) -> bool:
+    """Whether some segment of the figure runs from `vertex` toward `target` along the arm."""
+    (vx, vy), (tx, ty) = pts[vertex], pts[target]
+    dx, dy = tx - vx, ty - vy
+    for seg in spec.get("segments", []):
+        if seg["from"] not in pts or seg["to"] not in pts:
+            continue  # reported where it is named
+        ends = [pts[seg["from"]], pts[seg["to"]]]
+        if any((x - vx) * dy - (y - vy) * dx != 0 for x, y in ends):
+            continue  # the segment is not on the arm's line
+        if any((x - vx) * dx + (y - vy) * dy > 0 for x, y in ends):
+            return True
+    return False
+
+
 def geometry_problems(spec: dict[str, Any]) -> list[str]:
     """Why a geometry spec cannot be drawn faithfully (empty when it can): unknown or repeated
-    names, a zero-length segment, a right angle whose arms are not perpendicular and, in a
-    to-scale figure, a numeric label that is not the measure it sits on."""
+    names, a zero-length segment, an angle with an arm that is not drawn, a right angle whose arms
+    are not perpendicular or that carries a label, a numeric label (with or without the degree
+    sign) that is not the measure it sits on in a to-scale figure, two labels bound to one address
+    and two labels that overprint."""
     found: list[str] = []
     ids = [p["id"] for p in spec["points"]]
     if len(set(ids)) != len(ids):
@@ -791,6 +812,7 @@ def geometry_problems(spec: dict[str, Any]) -> list[str]:
         found.append("points: a repeated label")
     to_scale = spec.get("to_scale", True)
     seen: set[frozenset[str]] = set()
+    addresses: list[str] = []
     for index, seg in enumerate(spec.get("segments", [])):
         name = f"segments[{index}]"
         if seg["from"] not in known or seg["to"] not in known:
@@ -803,6 +825,8 @@ def geometry_problems(spec: dict[str, Any]) -> list[str]:
         if ends in seen:
             found.append(f"{name}: a repeated segment")
         seen.add(ends)
+        if "label" in seg:
+            addresses.append(f"segments.{seg['from']}{seg['to']}.label".lower())
         value = _plain(str(seg.get("label", "")))
         if to_scale and value is not None:
             (x1, y1), (x2, y2) = pts[seg["from"]], pts[seg["to"]]
@@ -820,12 +844,20 @@ def geometry_problems(spec: dict[str, Any]) -> list[str]:
         cross = (ax - vx) * (by - vy) - (ay - vy) * (bx - vx)
         if cross == 0:
             found.append(f"{name}: the arms lie on one line")
+        for arm in (angle["from"], angle["to"]):
+            if not _ray_is_drawn(pts, spec, angle["at"], arm):
+                found.append(f"{name}: the arm from {angle['at']} toward {arm} is not drawn")
         if angle.get("right") and dot != 0:
             found.append(f"{name}: marked as a right angle and not perpendicular")
+        if angle.get("right") and "label" in angle:
+            found.append(f"{name}: a right-angle mark carries no label")
         text = str(angle.get("label", ""))
-        if to_scale and text.endswith("°") and _plain(text[:-1]) is not None and cross != 0:
-            if abs(_angle_of(spec, angle) - float(_number(text[:-1]))) > 0.6:
+        digits = text[:-1] if text.endswith("°") else text
+        if to_scale and _plain(digits) is not None and cross != 0:
+            if abs(_angle_of(spec, angle) - float(_number(digits))) > 0.6:
                 found.append(f"{name}: labelled {text} and drawn to another measure")
+        if "label" in angle:
+            addresses.append(f"angles.{angle['from']}{angle['at']}{angle['to']}.label".lower())
     for index, circle in enumerate(spec.get("circles", [])):
         name = f"circles[{index}]"
         if circle["center"] not in known:
@@ -835,8 +867,14 @@ def geometry_problems(spec: dict[str, Any]) -> list[str]:
         value = _plain(str(circle.get("label", "")))
         if to_scale and value is not None and value != _number(circle["radius"]):
             found.append(f"{name}: labelled {value} and drawn to another radius")
+        if "label" in circle:
+            addresses.append(f"circles.{circle['center']}.label".lower())
+    for address in sorted({a for a in addresses if addresses.count(a) > 1}):
+        found.append(f"two labels share the binding address {address}")
     if not spec.get("segments") and not spec.get("circles"):
         found.append("a geometry figure needs a segment or a circle")
+    if not found:
+        found += _overlaps(spec)
     return found
 
 
@@ -911,6 +949,102 @@ def _arms(
     return (vx, vy), _unit(ax - vx, ay - vy), _unit(bx - vx, by - vy)
 
 
+def _exact(value: float) -> str:
+    """A frame coordinate to six places: the frame is the key to read the drawing back, so it must
+    not lose the position of the origin."""
+    return f"{value:.6f}".rstrip("0").rstrip(".") if value != int(value) else str(int(value))
+
+
+def _sweep(u: tuple[float, float], w_: tuple[float, float]) -> int:
+    return 1 if u[0] * w_[1] - u[1] * w_[0] > 0 else 0
+
+
+def _radius_ray(spec: dict[str, Any], circle: dict[str, Any]) -> tuple[float, float]:
+    """The unit direction, in plane coordinates, of the radius a labelled circle draws."""
+    turn = math.radians(float(_number(circle.get("radius_angle", 0))))
+    return math.cos(turn), math.sin(turn)
+
+
+def _labels(plane: _Plane, spec: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every text the figure prints, with the names that tie it to the spec and where it stands.
+    The one place that places a label: the renderer, the overlap rule and the read-back use it."""
+    pts = _point_map(spec)
+    out: list[dict[str, Any]] = []
+    for point in spec["points"]:
+        if "label" not in point:
+            continue
+        x, y = plane.at(pts[point["id"]])
+        dx, dy = _unit(x - plane.px(plane.centroid[0]), y - plane.py(plane.centroid[1]))
+        out.append(
+            {
+                "class": "point-label",
+                "data": {"data-id": point["id"]},
+                "x": x + dx * LABEL_OFFSET,
+                "y": y + dy * LABEL_OFFSET + 5,
+                "text": str(point["label"]),
+            }
+        )
+    for seg in spec.get("segments", []):
+        if "label" in seg:
+            x, y = _segment_label_at(plane, spec, seg)
+            out.append(
+                {
+                    "class": "segment-label",
+                    "data": {"data-from": seg["from"], "data-to": seg["to"]},
+                    "x": x,
+                    "y": y,
+                    "text": str(seg["label"]),
+                }
+            )
+    for angle in spec.get("angles", []):
+        if "label" in angle:
+            (vx, vy), u, w_ = _arms(plane, spec, angle)
+            bx, by = _unit(u[0] + w_[0], u[1] + w_[1])
+            reach = ARC_RADIUS + 16
+            out.append(
+                {
+                    "class": "angle-label",
+                    "data": {
+                        "data-at": angle["at"],
+                        "data-from": angle["from"],
+                        "data-to": angle["to"],
+                    },
+                    "x": vx + bx * reach,
+                    "y": vy + by * reach + 5,
+                    "text": str(angle["label"]),
+                }
+            )
+    for circle in spec.get("circles", []):
+        if "label" in circle:
+            (cx, cy), (rx, ry) = pts[circle["center"]], _radius_ray(spec, circle)
+            radius = float(_number(circle["radius"]))
+            mx, my = float(cx) + rx * radius / 2, float(cy) + ry * radius / 2
+            out.append(
+                {
+                    "class": "circle-label",
+                    "data": {"data-center": circle["center"]},
+                    "x": plane.px(mx) - ry * LABEL_OFFSET,
+                    "y": plane.py(my) - rx * LABEL_OFFSET + 4,
+                    "text": str(circle["label"]),
+                }
+            )
+    return out
+
+
+def _overlaps(spec: dict[str, Any]) -> list[str]:
+    """Labels whose boxes overprint, so that a student cannot read one of them."""
+    boxes = []
+    for label in _labels(_Plane(spec), spec):
+        half = len(label["text"]) * CHAR_WIDTH / 2
+        boxes.append((label, label["x"] - half, label["x"] + half, label["y"] - 12, label["y"] + 4))
+    found = []
+    for i, (one, l1, r1, t1, b1) in enumerate(boxes):
+        for two, l2, r2, t2, b2 in boxes[i + 1 :]:
+            if l1 < r2 and l2 < r1 and t1 < b2 and t2 < b1:
+                found.append(f"labels {one['text']!r} and {two['text']!r} overprint")
+    return found
+
+
 def render_geometry(spec: dict[str, Any]) -> str:
     """The SVG text of a geometry spec."""
     problems = geometry_problems(spec)
@@ -930,7 +1064,7 @@ def render_geometry(spec: dict[str, Any]) -> str:
     add(
         f'<g id="frame" data-kind="geometry" data-left="{_text(plane.left)}" '
         f'data-top="{_text(plane.top)}" data-scale="{_text(plane.scale)}" '
-        f'data-xmin="{_text(plane.xmin)}" data-ymax="{_text(plane.ymax)}">'
+        f'data-xmin="{_exact(plane.xmin)}" data-ymax="{_exact(plane.ymax)}">'
     )
     add(
         f'<text class="title" x="12" y="22" font-weight="bold" '
@@ -939,10 +1073,18 @@ def render_geometry(spec: dict[str, Any]) -> str:
     add(f'<g class="shapes" stroke="{INK}" stroke-width="1.8" fill="none">')
     for circle in spec.get("circles", []):
         cx, cy = plane.at(pts[circle["center"]])
+        radius = float(_number(circle["radius"]))
         add(
             f'<circle class="round" data-center="{circle["center"]}" cx="{_text(cx)}" '
-            f'cy="{_text(cy)}" r="{_text(float(_number(circle["radius"])) * plane.scale)}"/>'
+            f'cy="{_text(cy)}" r="{_text(radius * plane.scale)}"/>'
         )
+        if "label" in circle:
+            rx, ry = _radius_ray(spec, circle)
+            add(
+                f'<line class="radius" data-center="{circle["center"]}" x1="{_text(cx)}" '
+                f'y1="{_text(cy)}" x2="{_text(cx + rx * radius * plane.scale)}" '
+                f'y2="{_text(cy - ry * radius * plane.scale)}"/>'
+            )
     for seg in spec.get("segments", []):
         (x1, y1), (x2, y2) = plane.at(pts[seg["from"]]), plane.at(pts[seg["to"]])
         dash = ' stroke-dasharray="6 4"' if seg.get("style") == "dashed" else ""
@@ -954,99 +1096,94 @@ def render_geometry(spec: dict[str, Any]) -> str:
         (vx, vy), u, w_ = _arms(plane, spec, angle)
         names = f'data-at="{angle["at"]}" data-from="{angle["from"]}" data-to="{angle["to"]}"'
         if angle.get("right"):
-            p1 = (vx + RIGHT_MARK * u[0], vy + RIGHT_MARK * u[1])
-            p2 = (p1[0] + RIGHT_MARK * w_[0], p1[1] + RIGHT_MARK * w_[1])
-            p3 = (vx + RIGHT_MARK * w_[0], vy + RIGHT_MARK * w_[1])
-            points = " ".join(f"{_text(x)},{_text(y)}" for x, y in (p1, p2, p3))
+            points = " ".join(f"{_text(x)},{_text(y)}" for x, y in _square(vx, vy, u, w_))
             add(f'<polyline class="right-angle" {names} points="{points}"/>')
         else:
             start = (vx + ARC_RADIUS * u[0], vy + ARC_RADIUS * u[1])
             end = (vx + ARC_RADIUS * w_[0], vy + ARC_RADIUS * w_[1])
-            sweep = 1 if u[0] * w_[1] - u[1] * w_[0] > 0 else 0
             add(
                 f'<path class="angle-arc" {names} d="M {_text(start[0])} {_text(start[1])} '
-                f"A {_text(ARC_RADIUS)} {_text(ARC_RADIUS)} 0 0 {sweep} "
+                f"A {_text(ARC_RADIUS)} {_text(ARC_RADIUS)} 0 0 {_sweep(u, w_)} "
                 f'{_text(end[0])} {_text(end[1])}"/>'
             )
     add("</g>")
     add(f'<g class="labels" fill="{INK}" text-anchor="middle">')
     for point in spec["points"]:
-        if "label" not in point:
-            continue
-        x, y = plane.at(pts[point["id"]])
-        dx, dy = _unit(x - plane.px(plane.centroid[0]), y - plane.py(plane.centroid[1]))
+        if "label" in point:
+            x, y = plane.at(pts[point["id"]])
+            add(
+                f'<circle class="vertex" data-id="{point["id"]}" cx="{_text(x)}" cy="{_text(y)}" '
+                'r="3"/>'
+            )
+    for label in _labels(plane, spec):
+        data = " ".join(f'{key}="{value}"' for key, value in label["data"].items())
         add(
-            f'<circle class="vertex" data-id="{point["id"]}" cx="{_text(x)}" cy="{_text(y)}" '
-            'r="3"/>'
+            f'<text class="{label["class"]}" {data} x="{_text(label["x"])}" '
+            f'y="{_text(label["y"])}">{_escape(label["text"])}</text>'
         )
-        add(
-            f'<text class="point-label" data-id="{point["id"]}" x="{_text(x + dx * LABEL_OFFSET)}" '
-            f'y="{_text(y + dy * LABEL_OFFSET + 5)}">{_escape(point["label"])}</text>'
-        )
-    for seg in spec.get("segments", []):
-        if "label" in seg:
-            x, y = _segment_label_at(plane, spec, seg)
-            add(
-                f'<text class="segment-label" data-from="{seg["from"]}" data-to="{seg["to"]}" '
-                f'x="{_text(x)}" y="{_text(y)}">{_escape(str(seg["label"]))}</text>'
-            )
-    for angle in spec.get("angles", []):
-        if "label" in angle:
-            (vx, vy), u, w_ = _arms(plane, spec, angle)
-            bx, by = _unit(u[0] + w_[0], u[1] + w_[1])
-            reach = ARC_RADIUS + 16
-            add(
-                f'<text class="angle-label" data-at="{angle["at"]}" x="{_text(vx + bx * reach)}" '
-                f'y="{_text(vy + by * reach + 5)}">{_escape(str(angle["label"]))}</text>'
-            )
-    for circle in spec.get("circles", []):
-        if "label" in circle:
-            cx, cy = plane.at(pts[circle["center"]])
-            add(
-                f'<text class="circle-label" data-center="{circle["center"]}" '
-                f'x="{_text(cx + 10)}" y="{_text(cy + 20)}">{_escape(str(circle["label"]))}</text>'
-            )
     add("</g>")
     if spec.get("to_scale", True) is False:
         add(
             f'<text class="note" x="12" y="{_text(plane.total_height - 10)}" fill="{INK}" '
-            'font-style="italic">Not drawn to scale.</text>'
+            f'font-style="italic">{NOT_TO_SCALE}</text>'
         )
     add("</g>")
     add("</svg>")
     return "\n".join(out) + "\n"
 
 
-def _near(a: float, b: float) -> bool:
-    return abs(a - b) <= GEOMETRY_TOLERANCE
+def _square(
+    vx: float, vy: float, u: tuple[float, float], w_: tuple[float, float]
+) -> list[tuple[float, float]]:
+    """The three corners of the right-angle mark that is not the vertex."""
+    p1 = (vx + RIGHT_MARK * u[0], vy + RIGHT_MARK * u[1])
+    return [
+        p1,
+        (p1[0] + RIGHT_MARK * w_[0], p1[1] + RIGHT_MARK * w_[1]),
+        (vx + RIGHT_MARK * w_[0], vy + RIGHT_MARK * w_[1]),
+    ]
+
+
+def _near(a: float, b: float, tolerance: float = GEOMETRY_TOLERANCE) -> bool:
+    return abs(a - b) <= tolerance
+
+
+def _frame_numbers(a: dict[str, str]) -> tuple[float, ...] | None:
+    """The five numbers of the frame, or None when one is missing, not a number or out of range."""
+    try:
+        mapped = tuple(
+            float(a[name])
+            for name in ("data-left", "data-top", "data-scale", "data-xmin", "data-ymax")
+        )
+    except (KeyError, ValueError):
+        return None
+    if not all(math.isfinite(n) for n in mapped) or mapped[2] <= 0:
+        return None
+    return mapped
 
 
 def check_geometry(spec: dict[str, Any], root: ET.Element, frame_node: ET.Element) -> list[str]:
-    """Read the SVG, not the spec: vertices, segment ends, circles, angle arcs and right-angle marks
-    are where the spec's coordinates put them, and the frame states the spec's own map."""
+    """Read the SVG, not the spec: vertices, segment ends, circles, radii, angle marks (their
+    arms, radius and sweep), every label (text, names and position) and the scale note are where
+    and what the spec says, and the frame states the spec's own map."""
     found: list[str] = []
     try:
         plane = _Plane(spec)
     except (KeyError, ValueError):
         return ["the spec has no points to draw"]
     pts = _point_map(spec)
-    a = frame_node.attrib
-    mapped = (
-        float(a.get("data-left", "nan")),
-        float(a.get("data-top", "nan")),
-        float(a.get("data-scale", "nan")),
-        float(a.get("data-xmin", "nan")),
-        float(a.get("data-ymax", "nan")),
-    )
-    if a.get("data-kind") != "geometry" or not all(
-        _near(m, w)
-        for m, w in zip(
-            mapped, (plane.left, plane.top, plane.scale, plane.xmin, plane.ymax), strict=True
-        )
+    mapped = _frame_numbers(frame_node.attrib)
+    if mapped is None:
+        return [
+            "the frame's map from coordinates to pixels is missing, not a number or not positive"
+        ]
+    wanted_map = (plane.left, plane.top, plane.scale, plane.xmin, plane.ymax)
+    if frame_node.attrib.get("data-kind") != "geometry" or not all(
+        _near(m, w, 1e-4 if i >= 3 else GEOMETRY_TOLERANCE)
+        for i, (m, w) in enumerate(zip(mapped, wanted_map, strict=True))
     ):
         found.append("the frame does not state the spec's map from coordinates to pixels")
-    left, top, scale = mapped[0], mapped[1], mapped[2]
-    xmin, ymax = mapped[3], mapped[4]
+    left, top, scale, xmin, ymax = mapped
 
     def at(element: ET.Element, x: str, y: str) -> tuple[float, float]:
         return (
@@ -1083,16 +1220,40 @@ def check_geometry(spec: dict[str, Any], root: ET.Element, frame_node: ET.Elemen
             same(at(drawn, "x1", "y1"), seg["from"]) and same(at(drawn, "x2", "y2"), seg["to"])
         ):
             found.append(f"segment {seg['from']}{seg['to']} is not drawn between its points")
+        if ("stroke-dasharray" in drawn.attrib) != (seg.get("style") == "dashed"):
+            found.append(
+                f"segment {seg['from']}{seg['to']} is dashed exactly when the spec says so"
+            )
     circles = _classes(root, "round")
     wanted_circles = spec.get("circles", [])
     if len(circles) != len(wanted_circles):
         found.append(f"{len(circles)} circles drawn, {len(wanted_circles)} in the spec")
     for drawn, circle in zip(circles, wanted_circles, strict=False):
         radius = float(drawn.attrib["r"]) / scale
-        if not same(at(drawn, "cx", "cy"), circle["center"]) or not _near(
-            radius, float(_number(circle["radius"]))
+        if (
+            drawn.attrib.get("data-center") != circle["center"]
+            or not same(at(drawn, "cx", "cy"), circle["center"])
+            or not _near(radius, float(_number(circle["radius"])), GEOMETRY_TOLERANCE / scale)
         ):
             found.append(f"the circle at {circle['center']} is not drawn to its centre and radius")
+    radii = _classes(root, "radius")
+    labelled_circles = [c for c in wanted_circles if "label" in c]
+    if len(radii) != len(labelled_circles):
+        found.append(f"{len(radii)} radii drawn, {len(labelled_circles)} labelled in the spec")
+    for drawn, circle in zip(radii, labelled_circles, strict=False):
+        rx, ry = _radius_ray(spec, circle)
+        cx, cy = where(circle["center"])
+        radius = float(_number(circle["radius"]))
+        end = at(drawn, "x2", "y2")
+        if (
+            drawn.attrib.get("data-center") != circle["center"]
+            or not same(at(drawn, "x1", "y1"), circle["center"])
+            or not _near(end[0], cx + rx * radius, GEOMETRY_TOLERANCE / scale)
+            or not _near(end[1], cy + ry * radius, GEOMETRY_TOLERANCE / scale)
+        ):
+            found.append(
+                f"the radius of the circle at {circle['center']} is not drawn as specified"
+            )
     marks = [e for e in root.iter() if e.attrib.get("class") in ("right-angle", "angle-arc")]
     wanted_angles = spec.get("angles", [])
     if len(marks) != len(wanted_angles):
@@ -1102,14 +1263,12 @@ def check_geometry(spec: dict[str, Any], root: ET.Element, frame_node: ET.Elemen
         if drawn.attrib.get("class") != want_class:
             found.append(f"angle at {angle['at']} is drawn as a {drawn.attrib.get('class')}")
             continue
+        names = (angle["at"], angle["from"], angle["to"])
+        if tuple(drawn.attrib.get(k) for k in ("data-at", "data-from", "data-to")) != names:
+            found.append(f"the angle mark at {angle['at']} names other points than the spec")
         (vx, vy), u, w_ = _arms(plane, spec, angle)
         if drawn.attrib["class"] == "right-angle":
-            p1 = (vx + RIGHT_MARK * u[0], vy + RIGHT_MARK * u[1])
-            wanted_points = [
-                p1,
-                (p1[0] + RIGHT_MARK * w_[0], p1[1] + RIGHT_MARK * w_[1]),
-                (vx + RIGHT_MARK * w_[0], vy + RIGHT_MARK * w_[1]),
-            ]
+            wanted_points = _square(vx, vy, u, w_)
             have = [tuple(float(n) for n in p.split(",")) for p in drawn.attrib["points"].split()]
         else:
             numbers = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", drawn.attrib["d"])]
@@ -1117,29 +1276,37 @@ def check_geometry(spec: dict[str, Any], root: ET.Element, frame_node: ET.Elemen
                 (vx + ARC_RADIUS * u[0], vy + ARC_RADIUS * u[1]),
                 (vx + ARC_RADIUS * w_[0], vy + ARC_RADIUS * w_[1]),
             ]
-            have = [(numbers[0], numbers[1]), (numbers[-2], numbers[-1])]
+            if len(numbers) != 9 or numbers[2:7] != [ARC_RADIUS, ARC_RADIUS, 0, 0, _sweep(u, w_)]:
+                found.append(f"the arc at {angle['at']} has another radius or sweep than the spec")
+                continue
+            have = [(numbers[0], numbers[1]), (numbers[7], numbers[8])]
         if len(have) != len(wanted_points) or not all(
             _near(h[0], w[0]) and _near(h[1], w[1])
             for h, w in zip(have, wanted_points, strict=True)
         ):
             found.append(f"the angle mark at {angle['at']} is not drawn between its arms")
-    for klass, wanted in (
-        ("segment-label", sum("label" in s for s in wanted_segments)),
-        ("angle-label", sum("label" in a for a in wanted_angles)),
-        ("circle-label", sum("label" in c for c in wanted_circles)),
-        ("point-label", len(labelled)),
-    ):
-        if len(_classes(root, klass)) != wanted:
-            found.append(f"{len(_classes(root, klass))} {klass}s drawn, {wanted} in the spec")
-    for drawn, seg in zip(
-        _classes(root, "segment-label"), [s for s in wanted_segments if "label" in s], strict=False
-    ):
-        if "".join(drawn.itertext()) != str(seg["label"]):
-            found.append(
-                f"segment {seg['from']}{seg['to']} is labelled {''.join(drawn.itertext())!r}"
-            )
-    if (spec.get("to_scale", True) is False) != bool(_classes(root, "note")):
-        found.append("the note 'Not drawn to scale.' is drawn exactly when the spec says so")
+    wanted_labels = _labels(plane, spec)
+    for klass in ("point-label", "segment-label", "angle-label", "circle-label"):
+        drawn_labels = _classes(root, klass)
+        wanted = [label for label in wanted_labels if label["class"] == klass]
+        if len(drawn_labels) != len(wanted):
+            found.append(f"{len(drawn_labels)} {klass}s drawn, {len(wanted)} in the spec")
+        for drawn, label in zip(drawn_labels, wanted, strict=False):
+            printed = "".join(drawn.itertext())
+            have_data = {k: v for k, v in drawn.attrib.items() if k.startswith("data-")}
+            try:
+                standing = (float(drawn.attrib["x"]), float(drawn.attrib["y"]))
+            except (KeyError, ValueError):
+                standing = (math.nan, math.nan)
+            if printed != label["text"] or have_data != label["data"]:
+                found.append(f"a {klass} reads {printed!r}, the spec says {label['text']!r}")
+            elif not (_near(standing[0], label["x"]) and _near(standing[1], label["y"])):
+                found.append(f"the {klass} {label['text']!r} does not stand where it belongs")
+    notes = _classes(root, "note")
+    if (spec.get("to_scale", True) is False) != bool(notes):
+        found.append(f"the note {NOT_TO_SCALE!r} is drawn exactly when the spec says so")
+    elif notes and "".join(notes[0].itertext()) != NOT_TO_SCALE:
+        found.append(f"the note does not read {NOT_TO_SCALE!r}")
     return found
 
 
@@ -1177,6 +1344,45 @@ def geometry_alt(spec: dict[str, Any]) -> str:
     return " ".join(parts)
 
 
+def _outline(spec: dict[str, Any]) -> tuple[list[str], list[str]] | None:
+    """The points of the figure in order round its boundary when its segments form one closed
+    polygon through every point, with the points where it turns inward; None for another figure."""
+    points = [p["id"] for p in spec["points"]]
+    segments = spec.get("segments", [])
+    if len(points) < 3 or len(segments) != len(points):
+        return None
+    ring: dict[str, list[str]] = {p: [] for p in points}
+    for seg in segments:
+        ring[seg["from"]].append(seg["to"])
+        ring[seg["to"]].append(seg["from"])
+    if any(len(near) != 2 for near in ring.values()):
+        return None
+    order = [points[0]]
+    while len(order) < len(points):
+        nxt = [n for n in ring[order[-1]] if n not in order[-2:]]
+        if not nxt or nxt[0] in order:
+            return None
+        order.append(nxt[0])
+    if points[0] not in ring[order[-1]]:
+        return None
+    pts = _point_map(spec)
+    turns = []
+    for i, name in enumerate(order):
+        (px, py), (x, y), (nx, ny) = (
+            pts[order[i - 1]],
+            pts[name],
+            pts[order[(i + 1) % len(order)]],
+        )
+        turns.append((x - px) * (ny - y) - (y - py) * (nx - x))
+    area = sum(
+        pts[order[i]][0] * pts[order[(i + 1) % len(order)]][1]
+        - pts[order[(i + 1) % len(order)]][0] * pts[order[i]][1]
+        for i in range(len(order))
+    )
+    inward = [name for name, turn in zip(order, turns, strict=True) if turn * area < 0]
+    return order, inward
+
+
 def geometry_long(spec: dict[str, Any]) -> str:
     """Every labelled length, angle and radius and every right angle the figure marks, by the names
     of its points; never a value worked out from them."""
@@ -1185,6 +1391,13 @@ def geometry_long(spec: dict[str, Any]) -> str:
     names = [str(p["label"]) for p in spec["points"] if "label" in p]
     if names:
         lines.append(f"The labelled points are {_join(names)}.")
+    outline = _outline(spec)
+    if outline:
+        ring = "".join(name(i) for i in outline[0])
+        lines.append(f"The segments form the closed outline {ring}.")
+        if outline[1]:
+            corners = _join([name(i) for i in outline[1]])
+            lines.append(f"The outline turns inward at {corners}.")
     for seg in spec.get("segments", []):
         text = f"Segment {name(seg['from'])}{name(seg['to'])}"
         text += f" is labelled {seg['label']}" if "label" in seg else " has no label"
@@ -1200,8 +1413,10 @@ def geometry_long(spec: dict[str, Any]) -> str:
             text = f"Angle {arms} is marked with an arc."
         lines.append(text)
     for circle in spec.get("circles", []):
-        text = f"A circle has its center at {name(circle['center'])}"
-        text += f" and is labelled {circle['label']}." if "label" in circle else "."
+        text = f"A circle has its center at {name(circle['center'])}."
+        if "label" in circle:
+            center = name(circle["center"])
+            text += f" A radius drawn from {center} to the circle is labelled {circle['label']}."
         lines.append(text)
     if spec.get("to_scale", True) is False:
         lines.append("The figure is not drawn to scale.")
