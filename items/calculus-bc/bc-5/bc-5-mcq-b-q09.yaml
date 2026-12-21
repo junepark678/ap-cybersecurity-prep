@@ -1,0 +1,46 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q09
+slot:
+  number: 38
+  module: mcq-b
+  unit: 6
+  strand: u6-integral-properties
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: formula, concept: symmetry-and-numerical-integral}
+stem:
+  - {type: paragraph, text: 'Evaluate \(\int_{-\pi}^{\pi}(x^2+\cos x)\,dx\) to the nearest thousandth. The calculator is in radian mode.'}
+options:
+  A: '\(19.500\)'
+  B: '\(19.900\)'
+  C: '\(20.300\)'
+  D: '\(20.671\)'
+key: D
+solution:
+  - {type: paragraph, text: 'Both \(x^2\) and \(\cos x\) are even, so the integral equals \(2\int_0^\pi(x^2+\cos x)\,dx\). The cosine contribution is zero because \(\sin\pi-\sin0=0\), leaving \(2\pi^3/3\approx20.671\).'}
+methods:
+  - {name: symmetry-and-integral, summary: 'Use even symmetry to double the integral on the positive half interval, then evaluate the definite integral numerically.'}
+distractors:
+  - {option: A, error: wrong-symmetry-factor, note: 'Uses the integral over only one half interval and doubles only part of its value.'}
+  - {option: B, error: omit-even-symmetry-doubling, note: 'Integrates from zero to pi but forgets to double the even-function integral.'}
+  - {option: C, error: approximate-pi-too-early, note: 'Rounds pi prematurely in the polynomial contribution before evaluating the full expression.'}
+calculator_path:
+  - {op: integral, expr: 'x^2+cos(x)', from: '-pi', to: 'pi', reads: 'In radian mode, the definite integral is approximately 20.670851.'}
+skeleton: 'Evaluate a symmetric definite integral whose even and odd contributions can be interpreted by symmetry.'
+params: {power: 2}
+bindings:
+  - {in: stem, at: '0', text: 'Evaluate \(\int_{-\pi}^{\pi}(x^<<power>>+\cos x)\,dx\) to the nearest thousandth. The calculator is in radian mode.'}
+  - {in: path, text: 'x^<<power>>+cos(x)'}
+task: 'Evaluate \(\int_{-\pi}^{\pi}(x^2+\cos x)\,dx\) to the nearest thousandth.'

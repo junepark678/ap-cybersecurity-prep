@@ -1,0 +1,30 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q03
+slot: {number: 32, module: mcq-b, unit: 1, strand: u1-asymptotes, skill_group: '1.E-1.F', representation: analytic, figure: none, family: trigonometric, context: none, calculator: {class: active, ops: [table]}, answer_form: decimal-3, check: numeric, difficulty: medium, seconds: 160, option_order: natural-numeric, planned_key: D, fingerprint: {task_shape: compute, given: formula, concept: limit-at-infinity-relative-growth}}
+stem:
+- type: paragraph
+  text: 'What is \(\lim_{x\to\infty}\frac{3x+\sin x}{\sqrt{9x^2+4}}\)?'
+options: {A: '\(0.000\)', B: '\(0.450\)', C: '\(0.800\)', D: '\(1.000\)'}
+key: D
+solution:
+- type: paragraph
+  text: >-
+    Divide numerator and denominator by \(x\). Since \(\sin(x)/x\to0\) and \(4/x^2\to0\),
+    the ratio tends to \(3/\sqrt{9}=1\). A table at increasing positive inputs supports the limit.
+methods:
+- {name: dominant-growth, summary: Divide numerator and denominator by x and use boundedness of sine.}
+- {name: calculator-table-trend, summary: Evaluate at increasing positive inputs and identify the stabilized value.}
+distractors:
+- {option: A, error: retain-only-bounded-term, note: Focuses on the bounded sine term and treats the entire ratio as tending to zero.}
+- {option: B, error: fail-square-root-coefficient, note: Uses the radicand's leading coefficient without taking its square root correctly.}
+- {option: C, error: omit-square-root-effect, note: Divides the leading numerator coefficient by the radicand coefficient without taking a square root.}
+calculator_path:
+- {op: table, expr: '(3*x+sin(x))/sqrt(9*x^2+4)', reads: 'At increasing positive inputs the table values approach 1.000.'}
+skeleton: Compare dominant linear growth in a trigonometric numerator and radical denominator to determine a limit.
+params: {numerator_coefficient: 3, denominator_coefficient: 9, constant: 4, power: 2}
+bindings:
+- {in: stem, at: '0', text: 'What is \(\lim_{x\to\infty}\frac{<<numerator_coefficient>>x+\sin x}{\sqrt{<<denominator_coefficient>>x^<<power>>+<<constant>>}}\)?'}
+- {in: path, text: '(3*x+sin(x))/sqrt(9*x^2+4)'}
+task: What is \(\lim_{x\to\infty}\frac{3x+\sin x}{\sqrt{9x^2+4}}\)?
