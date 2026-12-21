@@ -45,31 +45,32 @@ options:
 key: A
 support:
   quotes:
-  - a radiator clicks at irregular intervals
+  - pauses beside the radiator
   - asks whether anyone else is home
+  - the visitor leaves before dusk
 rationale:
 - type: paragraph
-  text: Choice A is correct. The radiator’s irregular clicking accompanies the visitor’s unexplained
-    question and early departure, suggesting unease without showing a threat.
+  text: Choice A is correct. The visitor pauses by the radiator, asks if anyone else is home, and
+    leaves before dusk; these actions make the familiar room feel unsettling without confirming
+    a threat.
 - type: paragraph
-  text: Choice B is incorrect. The visitor asks whether anyone is home, but the passage reveals
-    neither a hidden danger nor another person.
+  text: Choice B is incorrect. The visitor’s question raises uncertainty, but no danger is revealed
+    and no other person appears.
 - type: paragraph
-  text: Choice C is incorrect. The text reports the hallway smell but does not connect it to the
-    visitor’s question or departure.
+  text: Choice C is incorrect. The hallway smell is mentioned separately; the passage never links
+    it to the visitor’s departure.
 - type: paragraph
-  text: Choice D is incorrect. The draft explicitly retains the radiator’s irregular clicking, so
-    it does not remove every sensory detail; the passage does not describe a finished chapter.
+  text: Choice D is incorrect. The passage describes notebook observations and a draft, but gives
+    no account of what was removed or retained in a finished chapter.
 distractors:
 - option: B
   error: unsupported-threat
-  note: The visitor asks whether anyone is home, but the passage reveals neither a hidden danger
-    nor another person.
+  note: The visitor’s question raises uncertainty, but no danger is revealed and no other person
+    appears.
 - option: C
   error: unsupported-causation
-  note: The text reports the hallway smell but does not connect it to the visitor’s question or
-    departure.
+  note: The hallway smell is mentioned separately; the passage never links it to the visitor’s departure.
 - option: D
-  error: contradicted-detail
-  note: The draft explicitly retains the radiator’s irregular clicking, so it does not remove every
-    sensory detail; the passage does not describe a finished chapter.
+  error: unsupported-revision-claim
+  note: The passage describes notebook observations and a draft, but gives no account of what was
+    removed or retained in a finished chapter.

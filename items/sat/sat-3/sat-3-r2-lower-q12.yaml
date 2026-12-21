@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: trend-with-population-limit
-  concept: controlled-seedling-growth
+  task_shape: two-series-trend-comparison
+  concept: relative-growth-trend
   evidence_kind: two-series-time-comparison
-  direction: summarize-pattern-with-scope
+  direction: compare-series-over-time
 passage:
   kind: text
   paragraphs:
@@ -37,42 +37,42 @@ passage:
     hold for other varieties or outdoor conditions.
 stem:
 - type: paragraph
-  text: Which choice best describes a pattern in the graph while respecting the study’s scope?
+  text: Which choice best describes how the two groups compare over the measurement period?
 options:
-  A: The short-light group overtook the long-light group by the final measurement.
-  B: The long-light group finished taller, but only one variety was tested indoors.
-  C: Both groups stayed at their starting height through day twelve.
-  D: All outdoor plant varieties will grow faster under longer light schedules.
+  A: The short-light group caught up with the long-light group by day 12.
+  B: The long-light group pulled ahead by day 4 and stayed higher at every later measurement.
+  C: The long-light group grew by the same amount in every two-day interval.
+  D: The short-light group gained more height than the long-light group after day 6.
 key: B
 support:
   quotes:
-  - it studied only one plant variety in a controlled room
+  - Both groups began at the same height
+  - The line graph shows measurements every two days
 rationale:
 - type: paragraph
-  text: Choice B is correct. At day 12, the long-light group averaged 7 cm and the short-light group
-    5.4 cm; the text limits the study to one variety in a controlled room.
+  text: Choice B is correct. The two series are tied at day 2; at each later plotted day, the solid
+    long-light series is above the dashed short-light series.
 - type: paragraph
-  text: Choice A is incorrect. The long-light series remains higher after the shared 2 cm starting
-    point, ending at 7 cm versus 5.4 cm.
+  text: Choice A is incorrect. The day-12 markers are separated, with the short-light series still
+    below the long-light series.
 - type: paragraph
-  text: Choice C is incorrect. Both plotted series rise from their initial 2 cm values, so neither
-    stays at its starting height.
+  text: Choice C is incorrect. The vertical gains between successive solid-series markers differ
+    across intervals.
 - type: paragraph
-  text: Choice D is incorrect. The experiment covered one variety indoors and does not establish
-    a result for all outdoor varieties.
+  text: Choice D is incorrect. From day 6 onward, the solid series has larger increases over the
+    plotted intervals than the dashed series.
 distractors:
 - option: A
-  error: missed-series-order
-  note: The long-light series remains higher after the shared 2 cm starting point, ending at 7 cm
-    versus 5.4 cm.
+  error: reversed-series-gap
+  note: The day-12 markers are separated, with the short-light series still below the long-light
+    series.
 - option: C
-  error: ignores-series-growth
-  note: Both plotted series rise from their initial 2 cm values, so neither stays at its starting
-    height.
+  error: constant-increment
+  note: The vertical gains between successive solid-series markers differ across intervals.
 - option: D
-  error: scope-expansion
-  note: The experiment covered one variety indoors and does not establish a result for all outdoor
-    varieties.
+  error: miscompared-interval-growth
+  note: From day 6 onward, the solid series has larger increases over the plotted intervals than
+    the dashed series.
 figure:
   spec: figures/sat-3-r2-lower-q12.fig.yaml
   svg: figures/sat-3-r2-lower-q12.svg
