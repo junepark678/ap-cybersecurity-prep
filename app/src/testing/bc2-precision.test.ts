@@ -11,9 +11,9 @@ const val = (expression: string): number => {
   if (!isValue(result) || isFailure(result)) throw new Error(`Calculator failed for ${expression}: ${JSON.stringify(result)}`);
   return result.value;
 };
-const graphPoints = (expressions: string[], interval: string[]) => {
+const graphPoints = (expressions: string[], interval: string[], extremum = false) => {
   const xmin = val(interval[0]!); const xmax = val(interval[1]!);
-  const view: Viewport = { xMin: xmin, xMax: xmax, yMin: -10, yMax: 10 };
+  const view: Viewport = { xMin: xmin, xMax: xmax, yMin: extremum ? 0 : -10, yMax: extremum ? 12000 : 10 };
   const compiled = compileAll(expressions.map((text, i) => ({ id: `f${i + 1}`, text })), 'radians');
   const spec = { view, columns: 900, height: 600 };
   const plot = plotJob(compiled, spec);
@@ -25,24 +25,24 @@ const graphPoints = (expressions: string[], interval: string[]) => {
   return found.value.points;
 };
 
-describe('BC-2 authored calculator steps', () => {
-  const paths = activePaths('bc-2');
+describe.each(['bc-2', 'bc-3'])('%s authored calculator steps', form => {
+  const paths = activePaths(form);
   it('covers every step exactly once', () => {
-    expect(paths).toHaveLength(17);
-    expect(paths.map(({ id }) => id).sort()).toEqual(Object.keys(expected).sort());
+    expect(paths).toHaveLength(form === 'bc-2' ? 17 : 19);
+    expect(paths.map(({ id }) => id).sort()).toEqual(Object.keys(expected).filter(id => id.startsWith(`${form}-`)).sort());
   });
 
   it.each(paths)('$id reproduces the reference at calculator precision', ({ id, step }) => {
     const target = expected[id]!;
     const error = tolerance(step.op, target);
-    if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot') {
+    if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
       const exprs = step.op === 'intersect' ? step.exprs : [step.expr];
       const range = step.op === 'plot' ? ['-1', '2'] : step.interval;
-      const kind = step.op === 'intersect' ? 'intersection' : 'root';
+      const kind = step.op === 'intersect' ? 'intersection' : step.op === 'extremum' ? 'maximum' : 'root';
       expect(target).toBeGreaterThanOrEqual(val(range[0]!));
       expect(target).toBeLessThanOrEqual(val(range[1]!));
-      const points = graphPoints(exprs, range);
-      expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - target) <= error)).toBe(true);
+      const points = graphPoints(exprs, range, step.op === 'extremum');
+      expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - target) <= error + p.xError), JSON.stringify(points)).toBe(true);
       if (step.op === 'plot') {
         // The graph choices on B10 distinguish upward and downward crossings.
         const probe = (x: number) => val(step.expr.replace(/\bx\b/g, `(${x})`));

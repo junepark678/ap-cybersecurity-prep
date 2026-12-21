@@ -1,6 +1,6 @@
 # Calculus BC calculator paths
 
-Use both checks for BC-2. They load the active steps from the authored multiple
+Use both checks for BC-2 and BC-3. They load the active steps from the authored multiple
 choice and written questions. Each compares the complete list of step IDs with
 the [reference values](../src/testing/bc-paths.ts). No reference is read from
 the displayed answer key.
@@ -24,7 +24,12 @@ visible viewport and checks the selected point type and coordinate at six
 significant digits. Scalar readings allow for rounding to twelve significant
 digits. B10 specifies no interval, so both checks use the window from −1 to 2
 and test that the value is negative before the zero and positive after it.
-The Playwright report identifies each step by question, part and operation.
+The Playwright report identifies each step by question, part and operation. BC-3 adds
+an authored table estimate, a bounded revenue maximum, two vector-motion integrals,
+an improper-looking but continuous logarithmic integral, Euler updates, and an
+implicit slope whose second step uses the root from its first step. The BC-3 reference
+values are independently derived from closed forms, Simpson quadrature, or numerical
+root solving; authored `reads` text is not used as the expected value.
 
 Two negative controls exercise the distinctions. In a scratch copy, changing
 B03's search interval to [0, 0.5] must fail because the root is outside the

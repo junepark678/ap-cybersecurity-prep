@@ -2,9 +2,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
-type Scalar = { op: 'evaluate' | 'derivative' | 'integral'; expr: string; at?: string; from?: string; to?: string };
+type Scalar = { op: 'evaluate' | 'derivative' | 'integral' | 'table'; expr: string; at?: string; from?: string; to?: string };
 type Graph = { op: 'plot'; expr: string }
   | { op: 'root'; expr: string; interval: [string, string] }
+  | { op: 'extremum'; expr: string; interval: [string, string] }
   | { op: 'intersect'; exprs: [string, string]; interval: [string, string] };
 type Step = Scalar | Graph;
 type Task = { slot: { calculator?: { class: string } }; calculator_path?: Step[] };
@@ -28,6 +29,7 @@ export function activePaths(form: string) {
 
 export function scalarInput(step: Scalar) {
   switch (step.op) {
+    case 'table': return step.expr.replace(/\bx\b/g, '(0.001)');
     case 'integral': return `integral(${step.expr},${step.from},${step.to})`;
     case 'derivative': return `derivative(${step.expr},${step.at})`;
     case 'evaluate': return step.at ? step.expr.replace(/\bx\b/g, `(${step.at})`) : step.expr;
@@ -39,6 +41,7 @@ export function tolerance(op: Step['op'], target: number) {
     case 'evaluate': return Math.abs(target) * 1e-12;
     case 'integral': return 1e-9;
     case 'derivative': return Math.abs(target) * 1e-8;
+    case 'table': return 1e-5;
     default: return 1e-8;
   }
 }
@@ -52,4 +55,15 @@ export const expected: Record<string, number> = {
   'bc-2-frq-a-q01.b.1': 144.9937620385657, 'bc-2-frq-a-q01.d.1': 2 + 0.75 * Math.cos(0.75),
   'bc-2-frq-a-q02.a.1': Math.PI / 2, 'bc-2-frq-a-q02.a.2': 2.392699081698724,
   'bc-2-frq-a-q02.b.1': 0.665685424949238, 'bc-2-frq-a-q02.c.1': -0.866025403784439,
+  'bc-3-frq-a-q01.a.1': 1.1252, 'bc-3-frq-a-q01.b.1': 1.834133333333333,
+  'bc-3-frq-a-q01.d.1': -0.1252, 'bc-3-frq-a-q02.a.1': Math.sqrt(5),
+  'bc-3-frq-a-q02.b.1': Math.sqrt(17) + Math.asinh(4) / 4,
+  'bc-3-frq-a-q02.d.1': 4 / Math.sqrt(5), 'bc-3-mcq-b-q01.1': 5 / 7,
+  'bc-3-mcq-b-q02.1': 45 * (1 - Math.exp(-0.8)) - 10,
+  'bc-3-mcq-b-q04.1': 0.576332574414833,
+  'bc-3-mcq-b-q05.1': Math.E - 1, 'bc-3-mcq-b-q07.1': Math.PI / 4,
+  'bc-3-mcq-b-q07.2': 2 * (Math.SQRT2 - 1), 'bc-3-mcq-b-q08.1': -1.894688,
+  'bc-3-mcq-b-q09.1': 27.57276138258758, 'bc-3-mcq-b-q10.1': 0.8647532499,
+  'bc-3-mcq-b-q10.2': -0.420708118193714, 'bc-3-mcq-b-q11.1': 1.4592,
+  'bc-3-mcq-b-q12.1': 0.5, 'bc-3-mcq-b-q12.2': 1 / Math.LN2 - 1,
 };

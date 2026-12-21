@@ -23,21 +23,20 @@ function rounded(value: number, digits: number) {
   return Number(value.toPrecision(digits));
 }
 
-test.describe('BC-2 active calculator paths @file', () => {
+test.describe('BC-2 and BC-3 active calculator paths @file', () => {
   test.skip(process.env.APCY_BC_PATHS !== '1', 'Set APCY_BC_PATHS=1 to run this offline qualification suite.');
 
   test('runs authored paths through the standalone graphing calculator', async ({ page, appUrl }) => {
-    const cases = activePaths('bc-2');
-    expect(cases.map(item => item.id).sort()).toEqual(Object.keys(expected).sort());
     await page.goto(new URL('gallery-calculator.html', appUrl).href);
     await page.getByRole('group', { name: 'Module calculator policy' }).getByRole('radio', { name: 'Graphing', exact: true }).check();
     const calculator = page.getByRole('region', { name: 'Calculator workspace' });
     await calculator.getByRole('radio', { name: 'Radians', exact: true }).check();
 
-    for (const { id, step } of cases) {
+    for (const form of ['bc-2', 'bc-3']) for (const { id, step } of activePaths(form)) {
+      expect(activePaths(form).map(item => item.id).sort()).toEqual(Object.keys(expected).filter(key => key.startsWith(`${form}-`)).sort());
       test.info().annotations.push({ type: 'path-step', description: `${id}: ${step.op}` });
       const target = expected[id]!;
-      if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot') {
+      if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
         // B10 specifies a crossing without an interval. Zoom in around it.
         const [left, right] = step.op === 'plot' ? ['-1', '2'] : step.interval;
         const value = (s: string) => s === 'pi' ? Math.PI : Number(s);
@@ -56,7 +55,7 @@ test.describe('BC-2 active calculator paths @file', () => {
           if (step.op === 'plot') await expect(field).toHaveAccessibleDescription(/^Graphed as y/);
         }
         await expect(calculator.getByRole('img', { name: /Graph of/ })).toHaveAttribute('data-render', 'done');
-        await calculator.getByLabel('Show', { exact: true }).selectOption({ label: step.op === 'intersect' ? 'Intersections' : 'Roots' });
+        await calculator.getByLabel('Show', { exact: true }).selectOption({ label: step.op === 'intersect' ? 'Intersections' : step.op === 'extremum' ? 'Extrema' : 'Roots' });
         const options = calculator.getByRole('listbox', { name: 'Points found' }).getByRole('option');
         await expect.poll(async () => (await options.allTextContents()).some(text => {
           const x = Number(text.replace('−', '-').match(/\(([-\d.]+),/)?.[1]);
