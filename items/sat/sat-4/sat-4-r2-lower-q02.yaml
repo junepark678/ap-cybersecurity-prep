@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q02
+slot:
+  number: 2
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: describe-imagery-effect
+  concept: temporary-light-on-decay
+  evidence_kind: visual-contrast
+  direction: momentary-beauty
+passage:
+  kind: text
+  paragraphs:
+  - The abandoned observatory appears in the poem only at dusk. Its cracked dome catches the last orange
+    light, while the empty hill below it disappears into shadow. The speaker never calls the building
+    beautiful or mourns its closure; instead, she lingers over the brief moment when its damaged surface
+    still seems to shine.
+stem:
+- type: paragraph
+  text: Which choice best describes the effect of the observatory's appearance in the text?
+options:
+  A: It establishes that the observatory has been carefully restored.
+  B: It gives the observatory a fleeting radiance that contrasts with its neglect.
+  C: It explains why the speaker wants to reopen the observatory.
+  D: It shows that the hill is more important to the speaker than the building.
+key: B
+support:
+  quotes:
+  - brief moment when its damaged surface still seems to shine
+rationale:
+- type: paragraph
+  text: Choice B is correct. The observatory is explicitly abandoned and cracked, yet the final light
+    makes it seem to shine briefly. That contrast between neglect and temporary radiance is the passage’s
+    central effect.
+- type: paragraph
+  text: Choice A is incorrect. The cracked dome and abandonment indicate neglect, and no restoration is
+    described.
+- type: paragraph
+  text: Choice C is incorrect. The speaker expresses no plan or desire to reopen it.
+- type: paragraph
+  text: Choice D is incorrect. The passage focuses its visual attention on the dome; the hill merely falls
+    into shadow.
+distractors:
+- option: A
+  error: reversal-of-condition
+  note: The cracked dome and abandonment indicate neglect, and no restoration is described.
+- option: C
+  error: invented-motive
+  note: The speaker expresses no plan or desire to reopen it.
+- option: D
+  error: misdirected-focus
+  note: The passage focuses its visual attention on the dome; the hill merely falls into shadow.
