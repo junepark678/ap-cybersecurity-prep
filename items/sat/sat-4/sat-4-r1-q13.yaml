@@ -24,53 +24,59 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: compare-change-across-groups
-  concept: boarding-change-by-bike-rack-status
+  concept: compare-treatment-effect-across-environments
   evidence_kind: bar-graph
-  direction: larger-gains-at-rack-stops
+  direction: cover-reduces-loss-more-in-dry-plots
 passage:
   kind: text
   paragraphs:
-  - A transit planner compared average weekday boardings before and after a protected bike lane
-    opened nearby. Stops A and B had bike racks; stop C did not. The planner predicted that stops
-    with racks might gain more boardings because people could combine cycling and transit. The chart
-    reports each stop’s average boardings in the two periods.
+  - A field team tested whether lightweight covers conserve water around young plants. At dry and
+    moist plots, it placed one covered tray and one uncovered tray beside seedlings for the same
+    interval. The graph shows water lost from each tray. The team predicted that covers would reduce
+    evaporation, especially where soil was dry.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses the graph to support the planner's hypothesis?
+  text: Which statement best uses the graph to evaluate the team’s prediction?
 options:
-  A: A and B each rose 20 boardings, while C rose 5.
-  B: Rack stops A and B each rose 30 boardings; C (no rack) rose 5.
-  C: Stop C rose 30 boardings, while rack stops A and B rose 5 each.
-  D: After opening, A had 70 boardings and B had 60, more than C at 40.
+  A: Covered trays lose less water only at dry plots; at moist plots the bars are equal.
+  B: Cover cuts water loss in both plots, more sharply in dry plots.
+  C: Uncovered trays lose less water at both soil conditions, with the larger gap in moist plots.
+  D: Dry plots lose less water overall than moist plots, regardless of cover.
 key: B
 support:
   quotes:
-  - Stops A and B had bike racks; stop C did not.
+  - The graph shows water lost from each tray
+  - especially where soil was dry
 rationale:
 - type: paragraph
-  text: Choice B is correct. A and B, the rack stops, each gained 30 boardings; C, without a rack,
-    gained 5.
+  text: 'Choice B is correct. Compare each pair of bars: covered trays lose less in both conditions,
+    with a larger gap in dry plots.'
 - type: paragraph
-  text: Choice A is incorrect. A and B each increased by 30 boardings, not 20.
+  text: Choice A is incorrect. The graph shows a smaller but nonzero cover effect in moist plots
+    too.
 - type: paragraph
-  text: Choice C is incorrect. The increases are 30 boardings at A and B and 5 at C, not the reverse.
+  text: Choice C is incorrect. In both paired comparisons, covered trays have lower water loss;
+    the larger gap is in dry plots.
 - type: paragraph
-  text: Choice D is incorrect. These after-period totals do not compare the changes across rack
-    categories.
+  text: Choice D is incorrect. The claim concerns the cover effect within each soil condition, not
+    the overall difference between conditions.
 distractors:
 - option: A
-  error: subtraction-error
-  note: A and B each increased by 30 boardings, not 20.
+  error: misses-second-condition
+  note: The graph shows a smaller but nonzero cover effect in moist plots too.
 - option: C
-  error: misassigns-categories
-  note: The increases are 30 boardings at A and B and 5 at C, not the reverse.
+  error: reverses-pattern
+  note: In both paired comparisons, covered trays have lower water loss; the larger gap is in dry
+    plots.
 - option: D
-  error: uses-endpoints-not-change
-  note: These after-period totals do not compare the changes across rack categories.
+  error: collapses-factor
+  note: The claim concerns the cover effect within each soil condition, not the overall difference
+    between conditions.
 figure:
   spec: figures/sat-4-r1-q13.fig.yaml
   svg: figures/sat-4-r1-q13.svg
-  alt: 'Bar graph: Average weekday boardings. The horizontal axis shows Transit stop, with the categories
-    A, B and C; the vertical axis shows Boardings from 0 to 80. It shows Before lane and After lane.'
-  long_description: 'Before lane by transit stop: A: 40; B: 30; C: 35. After lane by transit stop:
-    A: 70; B: 60; C: 40.'
+  alt: 'Bar graph: Water lost from trays. The horizontal axis shows Plot condition, with the categories
+    Dry plots and Moist plots; the vertical axis shows Water lost (mL) from 0 to 50. It shows Covered
+    and Uncovered.'
+  long_description: 'Covered by plot condition: Dry plots: 18; Moist plots: 12. Uncovered by plot
+    condition: Dry plots: 42; Moist plots: 20.'

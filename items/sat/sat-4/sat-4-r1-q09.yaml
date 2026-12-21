@@ -24,24 +24,25 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: interpret-shift-in-tone
-  concept: room-impression-shifts-after-visit
+  concept: impression-shifts-after-social-visit
   evidence_kind: contrasting-setting-impressions
   direction: sheltered-becomes-confining
 passage:
   kind: text
   paragraphs:
-  - At dusk, Mara set her book beside the green-shaded lamp. Its small pool of light made the rest
-    of the sitting room seem private, almost protective. After a crowded afternoon with cousins,
-    she returned to the same chair. The lamp still lit the same pages, but the close walls now seemed
-    to press inward, and the hush felt airless. She opened the window and listened to the street.
+  - Before her cousins arrived that afternoon, Mara set her book beside the green-shaded lamp. Its
+    small pool of light made the sitting room seem private, almost protective. After the crowded
+    visit, she returned to the same chair. The lamp still lit the same pages, but the close walls
+    now seemed to press inward, and the hush felt airless. She opened the window and listened to
+    the street.
 stem:
 - type: paragraph
   text: Which conclusion about Mara is best supported by the passage?
 options:
-  A: Mara finds the lamp has stopped working after she returns to the chair.
-  B: Mara wants her cousins to return because the room feels too quiet without them.
-  C: Mara decides to move out after noticing the room’s close walls.
-  D: Mara’s sense of the room shifts from sheltered to confining over the afternoon.
+  A: Mara discovers the lamp no longer lights her book.
+  B: Mara welcomes the silence and settles back into reading.
+  C: Mara decides to leave the house for good.
+  D: After the visit, Mara finds her protective room confining.
 key: D
 support:
   quotes:
@@ -49,24 +50,21 @@ support:
   - the close walls now seemed to press inward, and the hush felt airless
 rationale:
 - type: paragraph
-  text: Choice D is correct. At first the light makes the room seem “private, almost protective”;
-    after the visit Mara finds the walls pressing inward and the hush airless.
+  text: Choice D is correct. The room first feels protective; afterward its walls press inward and
+    its hush feels airless.
 - type: paragraph
-  text: Choice A is incorrect. The lamp still lights the same pages; the passage describes a change
-    in Mara’s impression.
+  text: Choice A is incorrect. The passage says the lamp still lights the same pages.
 - type: paragraph
-  text: Choice B is incorrect. Mara opens the window and listens to the street, but does not say
-    she wants her cousins back.
+  text: Choice B is incorrect. She opens the window and listens outside after finding the hush airless.
 - type: paragraph
-  text: Choice C is incorrect. Mara opens a window; she makes no plan to leave the room or home.
+  text: Choice C is incorrect. Opening a window does not establish a decision to move away.
 distractors:
 - option: A
-  error: invented-malfunction
-  note: The lamp still lights the same pages; the passage describes a change in Mara’s impression.
+  error: contradicted-detail
+  note: The passage says the lamp still lights the same pages.
 - option: B
-  error: unsupported-preference
-  note: Mara opens the window and listens to the street, but does not say she wants her cousins
-    back.
+  error: reverses-response
+  note: She opens the window and listens outside after finding the hush airless.
 - option: C
-  error: invented-decision
-  note: Mara opens a window; she makes no plan to leave the room or home.
+  error: unsupported-decision
+  note: Opening a window does not establish a decision to move away.
