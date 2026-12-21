@@ -46,7 +46,7 @@ options:
 key: D
 support:
   quotes:
-  - The library also offers a quiet room for recording.
+  - This lets the archive preserve recordings consistently and makes them easier to find later.
 rationale:
 - type: paragraph
   text: Choice D is correct. Standardization makes the archive consistent, and searchable tags help

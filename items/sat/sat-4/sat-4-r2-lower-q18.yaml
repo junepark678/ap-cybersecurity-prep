@@ -53,24 +53,24 @@ support:
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice C is correct. The plural subject ‘images’ takes the plural verb ‘help,’ matching
-    the present-tense sentence.
+  text: Choice C is correct. The plural subject ‘images’ takes ‘help’; the whole phrase ‘The images
+    help the team track changes’ is a complete present-tense clause.
 - type: paragraph
-  text: Choice A is incorrect. The plural subject ‘images’ requires ‘help,’ not singular ‘helps.’
+  text: Choice A is incorrect. The plural subject ‘images’ takes ‘help,’ not the singular form ‘helps.’
 - type: paragraph
-  text: Choice B is incorrect. The singular subject ‘image’ requires ‘helps’; it cannot take the
-    bare verb ‘help.’
+  text: Choice B is incorrect. The singular subject ‘image’ would take ‘helps’; the bare verb ‘help’
+    does not agree.
 - type: paragraph
-  text: Choice D is incorrect. The plural subject ‘images’ does not agree with singular ‘is’; the
-    progressive form would also need ‘helping.’
+  text: Choice D is incorrect. The plural subject ‘images’ requires the plural auxiliary ‘are,’
+    not singular ‘is.’ The participle ‘helping’ is already present.
 distractors:
 - option: A
   error: subject-verb-number
-  note: The plural subject ‘images’ requires ‘help,’ not singular ‘helps.’
+  note: The plural subject ‘images’ takes ‘help,’ not the singular form ‘helps.’
 - option: B
   error: subject-number-shift
-  note: The singular subject ‘image’ requires ‘helps’; it cannot take the bare verb ‘help.’
+  note: The singular subject ‘image’ would take ‘helps’; the bare verb ‘help’ does not agree.
 - option: D
   error: subject-verb-agreement
-  note: The plural subject ‘images’ does not agree with singular ‘is’; the progressive form would
-    also need ‘helping.’
+  note: The plural subject ‘images’ requires the plural auxiliary ‘are,’ not singular ‘is.’ The
+    participle ‘helping’ is already present.

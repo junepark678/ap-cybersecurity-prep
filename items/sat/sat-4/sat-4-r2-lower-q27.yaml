@@ -58,25 +58,26 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D is correct. The elevated, enlarged face answers the distance problem, and the lamps
-    keep it readable after sunset.
+  text: Choice D is correct. The enlarged face makes the clock readable from the platforms, and
+    its lamps keep the numerals visible after sunset.
 - type: paragraph
-  text: Choice A is incorrect. This pairs the visibility challenge with an unrelated fact about
-    the maker.
+  text: Choice A is incorrect. The ceiling describes the visibility problem, but the maker’s desk-clock
+    work does not explain how the station clock addressed it.
 - type: paragraph
-  text: Choice B is incorrect. This lists two features but does not link them to the difficulty
-    of seeing ordinary clocks.
+  text: Choice B is incorrect. These are two design features, but the choice does not state how
+    the enlarged face helps passengers on the platforms read the time.
 - type: paragraph
-  text: Choice C is incorrect. The notes attribute after-dark visibility to the clock’s lamps; they
-    do not say daylight lit the concourse.
+  text: Choice C is incorrect. The notes credit the lamps, not daylight, with keeping the numerals
+    visible after sunset.
 distractors:
 - option: A
   error: setting-plus-biography
-  note: This pairs the visibility challenge with an unrelated fact about the maker.
+  note: The ceiling describes the visibility problem, but the maker’s desk-clock work does not explain
+    how the station clock addressed it.
 - option: B
   error: features-without-problem
-  note: This lists two features but does not link them to the difficulty of seeing ordinary clocks.
+  note: These are two design features, but the choice does not state how the enlarged face helps
+    passengers on the platforms read the time.
 - option: C
   error: unsupported-condition
-  note: The notes attribute after-dark visibility to the clock’s lamps; they do not say daylight
-    lit the concourse.
+  note: The notes credit the lamps, not daylight, with keeping the numerals visible after sunset.

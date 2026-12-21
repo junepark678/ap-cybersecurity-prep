@@ -24,53 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: each-with-intervening-phrase
-  evidence_kind: present-progressive
-  direction: auxiliary
+  concept: each-object-past-passive
+  evidence_kind: past-time
+  direction: predicate
 passage:
   kind: text
   paragraphs:
-  - A small museum is preparing an exhibit on household sewing before electric machines became common.
-    The curator has gathered fabric samples, pattern envelopes, and a hand-cranked machine from
-    local donors. Before display, each of the three objects ______ photographed from several angles,
-    and the condition of each is recorded on a separate card. The exhibit will show how people repaired
-    garments and altered clothing to extend its use. Visitors may examine reproduction patterns
-    at a worktable without touching originals. An audio clip will feature a tailor describing one
-    difficult repair. Together, the materials illuminate the skill and planning behind routine sewing.
+  - 'A small museum is preparing an exhibit on household sewing before electric machines became
+    common. The curator has gathered three items: one fabric sample, one pattern envelope, and one
+    hand-cranked machine donated by local families. Last Friday, each of the three objects ______
+    photographed from several angles, and the condition of each was recorded on a separate card.
+    The exhibit will show how people repaired garments and altered clothing to extend its use. Visitors
+    may examine reproduction patterns at a worktable without touching originals. Together, the materials
+    illuminate the skill and planning behind routine sewing.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: are being
-  B: have been
-  C: is being
-  D: were being
+  A: were
+  B: has been
+  C: was
+  D: is being
 key: C
 support:
   quotes:
-  - each of the three objects ______ photographed from several angles
+  - Last Friday, each of the three objects ______ photographed from several angles
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice C is correct. The subject is ‘each,’ which is singular; the intervening phrase ‘of
-    the three objects’ does not change the subject’s number, so ‘is being photographed’ is correct.
+  text: Choice C is correct. ‘Each’ is the singular subject; the explicit past-time marker ‘Last
+    Friday’ calls for the past-tense passive ‘was photographed.’
 - type: paragraph
-  text: Choice A is incorrect. ‘Each’ is singular, so it takes ‘is being,’ not ‘are being.’
+  text: Choice A is incorrect. ‘Each’ is singular, so it takes ‘was,’ not the plural auxiliary ‘were.’
 - type: paragraph
-  text: Choice B is incorrect. ‘Each’ takes singular ‘has’; moreover the sentence describes the
-    planned process with a progressive passive form.
+  text: Choice B is incorrect. ‘Has been photographed’ is present perfect, which conflicts with
+    the completed event marked ‘Last Friday.’
 - type: paragraph
-  text: Choice D is incorrect. The passage describes what happens before the objects go on display,
-    not a past process; present ‘is being’ fits.
+  text: Choice D is incorrect. ‘Is being photographed’ describes a present ongoing event, not the
+    completed event marked ‘Last Friday.’
 distractors:
 - option: A
   error: agreement-number
-  note: ‘Each’ is singular, so it takes ‘is being,’ not ‘are being.’
+  note: ‘Each’ is singular, so it takes ‘was,’ not the plural auxiliary ‘were.’
 - option: B
-  error: agreement-and-form
-  note: ‘Each’ takes singular ‘has’; moreover the sentence describes the planned process with a
-    progressive passive form.
+  error: present-perfect-time
+  note: ‘Has been photographed’ is present perfect, which conflicts with the completed event marked
+    ‘Last Friday.’
 - option: D
-  error: tense
-  note: The passage describes what happens before the objects go on display, not a past process;
-    present ‘is being’ fits.
+  error: present-progressive-time
+  note: ‘Is being photographed’ describes a present ongoing event, not the completed event marked
+    ‘Last Friday.’
