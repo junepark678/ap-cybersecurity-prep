@@ -17,7 +17,8 @@ import { sampleFunction, SAMPLING, type Curve, type SampleSpec } from './sampler
  *   sampler's own root bar, and the root is polished to where |f| is within the rounding noise of zero. Two roots closer
  *   than a column can look like one, or like none, to the sampler: beside every turn of the curve whose lowest (or highest)
  *   value is on the other side of zero from a sample next to it, a root is looked for, and one the sampler did not list is
- *   found by bisection and checked the same way, or said in words when it cannot be.
+ *   found by bisection and checked the same way, or said in words when it cannot be. In cancellation regions, the root
+ *   output uses reliable-sign samples beyond the propagated error. It keeps a point when its interval contains the bracket.
  * - Intersections of f and g are the roots of h = f - g, sampled by the same sampler over the same view, so a pole or a jump of
  *   either is a break of h and never an intersection. Both f and g must have a value at the point, as printed and as found,
  *   and y must be known to within a pixel: where f and g both run off to infinity, h can still cross zero. Where f and g are
@@ -118,6 +119,7 @@ export type PointNote =
   | { readonly kind: 'gap'; readonly ids: readonly string[]; readonly at: number; readonly atText: string; readonly along?: 'y' }
   | { readonly kind: 'more'; readonly ids: readonly string[]; readonly what: 'roots' | 'extrema' | 'intersections' }
   | { readonly kind: 'rejected'; readonly ids: readonly string[]; readonly at: number; readonly along?: 'y' }
+  | { readonly kind: 'rootBand'; readonly ids: readonly string[]; readonly from: number; readonly to: number; readonly unresolved: boolean }
   | { readonly kind: 'unfinished'; readonly ids: readonly string[] }
   | { readonly kind: 'pairsLimited'; readonly count: number }
   /** Two relations, neither of the form x = g(y), are not searched for where they meet (#376). */
@@ -293,6 +295,18 @@ export function* pointsJob(
     // reach to check is not listed either.
     try {
       for (const point of merge(found.points)) {
+        if (point.kinds.includes('root') && !point.kinds.includes('endpoint')) {
+          if (found.notes.some(note => note.kind === 'rootBand' && note.ids[0] === fn.id && point.x >= note.from && point.x <= note.to)) continue;
+          const bound = yield* roundingBound([fn], point.x, budget, true);
+          const value = bound === null ? undefined : yield* valueOf(fn, point.x, budget);
+          if (bound !== null && bound > 0 && value !== undefined && Math.abs(value) <= bound) {
+            const band = yield* rootBand(fn, curve, { from: point.x, to: point.x }, context, budget, point.touch, 1);
+            if (band.unresolved || band.from < point.x - point.xError || band.to > point.x + point.xError) {
+              addRootBand(found, point.ids, band);
+              continue;
+            }
+          }
+        }
         const gap = yield* offGraph(fn, point.x, point.xText, budget);
         if (gap === null) points.push(point);
         else found.notes.push({ kind: 'gap', ids: [fn.id], at: gap, atText: gap === point.x ? honestText(gap, 0) : point.xText });
@@ -353,11 +367,12 @@ function* valueOf(fn: PlottableFunction, x: number, budget: Budget): Generator<v
 }
 
 /** The bound on the rounding in the value of each of `rows` at `x`, summed (`PlottableFunction.rounding`); null if one gives none. */
-function* roundingBound(rows: readonly PlottableFunction[], x: number, budget: Budget): Generator<void, number | null> {
+function* roundingBound(rows: readonly PlottableFunction[], x: number, budget: Budget, certified = false): Generator<void, number | null> {
   let sum = 0;
   for (const row of rows) {
-    if (!row.rounding) return null;
-    const bound = yield* row.rounding(x, budget);
+    const rounding = certified ? row.rootRounding : row.rounding;
+    if (!rounding) return null;
+    const bound = yield* rounding(x, budget);
     if (bound === null) return null;
     if (typeof bound !== 'number') {
       if (bound.code === 'budgetExceeded') throw new Exhausted();
@@ -1043,38 +1058,98 @@ function* zerosBeside(
   return [...zeros, ...flats.crossings].sort((a, b) => a.x - b.x);
 }
 
-/** A separating sign must survive rounding before nearby candidates can be reported as two roots. */
-function* distinctZeros(
-  fn: PlottableFunction, zeros: readonly CheckedZero[], context: Context, budget: Budget, found: Found,
-): Generator<void, CheckedZero[]> {
-  const ordered = [...zeros].sort((a, b) => a.x - b.x);
-  const ambiguous = new Set<CheckedZero>();
-  for (let index = 1; index < ordered.length; index += 1) {
-    const a = ordered[index - 1]!, b = ordered[index]!;
-    if (b.x - a.x > Math.max(2 * context.dx, a.xError + b.xError)) continue;
-    const mid = a.x + (b.x - a.x) / 2;
-    const y = yield* valueOf(fn, mid, budget);
-    const bound = yield* roundingBound([fn], mid, budget);
-    if (y === undefined || bound === null || Math.abs(y) > POINTS.roundingFactor * bound) continue;
-    ambiguous.add(a);
-    ambiguous.add(b);
+function* withinRootError(fn: PlottableFunction, x: number, budget: Budget): Generator<void, boolean> {
+  const bound = yield* roundingBound([fn], x, budget, true);
+  if (!(bound !== null && bound > 0)) return false;
+  const value = yield* valueOf(fn, x, budget);
+  return value !== undefined && Math.abs(value) <= bound;
+}
+
+/** Bracket a candidate within the nearest breaks. Broad bands use extra clearance from the scattered numerical zeros. */
+function* rootBand(
+  fn: PlottableFunction, curve: Curve, seed: Span, context: Context, budget: Budget, mayTouch = true, clearance = 4
+): Generator<void, Span & { unresolved: boolean }> {
+  let lower = context.spec.view.xMin, upper = context.spec.view.xMax;
+  for (const x of curve.breaks) {
+    if (x < seed.from) lower = Math.max(lower, x);
+    if (x > seed.to) upper = Math.min(upper, x);
   }
-  if (ambiguous.size) {
-    found.notes.push({ kind: 'unresolved', ids: [fn.id], at: [...ambiguous].map(zero => zero.x) });
+  const ends: number[] = [];
+  const signs: number[] = [];
+  for (const [edge, limit, side] of [[seed.from, lower, -1], [seed.to, upper, 1]] as const) {
+    let inner = edge;
+    let outer: number | undefined, sign = 0;
+    const resolution = Math.max(context.dx * 2 ** -55, ulp(edge));
+    let step = Math.max(resolution, context.dx * 2 ** -16);
+    for (let probe = 0; probe < 116; probe += 1) {
+      const x = outer === undefined ? clamp(edge + side * step, lower, upper) : inner + (outer - inner) / 2;
+      if (x === inner || x === outer) break;
+      try {
+        const value = yield* valueOf(fn, x, budget);
+        if (value === undefined) break;
+        const bound = yield* roundingBound([fn], x, budget, true);
+        if (bound !== null && Math.abs(value) > clearance * bound) {
+          outer = x;
+          sign = Math.sign(value);
+        } else inner = x;
+      } catch (error) {
+        if (!(error instanceof Exhausted)) throw error;
+        break;
+      }
+      if (outer !== undefined && Math.abs(outer - inner) <= resolution) break;
+      if (x === limit && outer === undefined) break;
+      step *= 2;
+    }
+    ends.push(outer ?? inner);
+    signs.push(sign);
   }
-  return ordered.filter(zero => !ambiguous.has(zero));
+  return { from: ends[0]!, to: ends[1]!, unresolved: signs.includes(0) || (!mayTouch && signs[0] === signs[1]) };
+}
+
+function addRootBand(found: Found, ids: readonly string[], band: Span & { unresolved: boolean }): void {
+  for (let index = found.notes.length - 1; index >= 0; index -= 1) {
+    const note = found.notes[index]!;
+    if (note.kind !== 'rootBand' || note.ids[0] !== ids[0] || band.from > note.to || band.to < note.from) continue;
+    band = { from: Math.min(note.from, band.from), to: Math.max(note.to, band.to), unresolved: note.unresolved || band.unresolved };
+    found.notes.splice(index, 1);
+  }
+  found.notes.push({ kind: 'rootBand', ids, ...band });
 }
 
 function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, budget: Budget, found: Found): Generator<void> {
   const ids = [fn.id];
   // Stretches zero to within rounding, with every root, turn and level of the rounding inside them left out.
+  const broad: (Span & { unresolved: boolean })[] = [];
+  for (const x of [...curve.roots, ...curve.unresolved]) {
+    if (broad.some(span => x >= span.from && x <= span.to)) continue;
+    const offset = context.dx / 16;
+    if (!(yield* withinRootError(fn, x, budget)) && (yield* valueOf(fn, x, budget)) !== 0) continue;
+    if (!curve.unresolved.includes(x) && (!(yield* withinRootError(fn, x - offset, budget)) ||
+      !(yield* withinRootError(fn, x + offset, budget)))) continue;
+    const band = yield* rootBand(fn, curve, { from: x, to: x }, context, budget);
+    if (band.from === band.to) continue;
+    broad.push(band);
+  }
+  for (const band of broad) addRootBand(found, ids, band);
+  const firstNote = found.notes.length;
   const flats = yield* zeroStretches(fn, [fn], curve, ids, context, budget, found);
-  const unresolved = curve.unresolved.filter(x => !inFlat(flats.flats, x, context));
+  for (const note of found.notes.splice(firstNote)) {
+    if (note.kind !== 'zero') { found.notes.push(note); continue; }
+    let uncertain = false;
+    for (const fraction of [0.25, 0.5, 0.75]) {
+      const bound = yield* roundingBound([fn], note.from + fraction * (note.to - note.from), budget, true);
+      if (bound !== null && bound > 0) { uncertain = true; break; }
+    }
+    if (uncertain) addRootBand(found, ids, yield* rootBand(fn, curve, note, context, budget));
+    else found.notes.push(note);
+  }
+  const covered = { ...flats, covered: [...flats.covered, ...broad] };
+  const unresolved = curve.unresolved.filter(x => !inFlat(flats.flats, x, context) && !broad.some(band => x >= band.from && x <= band.to));
   if (unresolved.length) found.notes.push({ kind: 'unresolved', ids, at: unresolved });
   if (moreThanListed(curve, flats, context)) found.notes.push({ kind: 'more', ids, what: 'roots' });
 
   // Roots: the sampler's, each checked again, and the ones it joined with a neighbour found again.
-  const zeros = yield* zerosBeside(fn, curve, flats, ids, context, budget, found);
+  const zeros = yield* zerosBeside(fn, curve, covered, ids, context, budget, found);
   // Extrema: a turn of the forward differences of the samples of one piece; and beside each turn, any root still missing.
   const { turns, levels } = outsideFlats(turnsOf(curve, context), flats);
   for (const level of levels) {
@@ -1082,7 +1157,14 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
   }
   const tops = yield* topsOf(fn, turns, true, context, budget, found);
   yield* rootsBesideTurns(fn, tops, zeros, ids, context, budget, found);
-  for (const zero of yield* distinctZeros(fn, zeros, context, budget, found)) {
+  for (const { top } of tops) {
+    if (Math.abs(top.y) > context.rootBar || inFlat(covered.covered, top.x, context) ||
+      zeros.some(zero => Math.abs(top.x - zero.x) <= context.dx / 2)) continue;
+    if (yield* withinRootError(fn, top.x, budget)) {
+      addRootBand(found, ids, yield* rootBand(fn, curve, { from: top.x, to: top.x }, context, budget));
+    }
+  }
+  for (const zero of zeros) {
     found.points.push(pointOf(['root'], ids, zero.x, 0, zero.xError, 0, zero.touch));
   }
 

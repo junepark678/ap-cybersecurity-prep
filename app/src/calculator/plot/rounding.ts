@@ -16,7 +16,9 @@ import type { Angle } from '../types';
  * subtraction, which is far larger than its value there.
  *
  * Where a root's slope is infinite (sqrt or nthroot of an inexact 0), the root of the error bounds it instead: sqrt(0 + e) is at
- * most sqrt(e). There is no bound (null) where the row is not computed by rounding alone or first order says nothing: a
+ * most sqrt(e). The root search uses the certified mode, which keeps higher-order terms or bounds the slope on the
+ * whole operand interval. Both modes allow for library rounding. There is no bound (null) where the row is not computed
+ * by rounding alone or the walk cannot give a finite bound: a
  * derivative or an integral (numeric, with errors of their own), the factorial of an inexact number, a negative base to an
  * inexact power, asin or acos of an inexact +/-1, or a failure.
  */
@@ -48,7 +50,7 @@ class Stop {
  * 'budget' when `budget` runs out first (one step a node visited, as for an evaluation), null where there is none.
  */
 export function roundingOf(
-  body: Node, parameter: string | null, x: number, names: Names, angle: Angle, budget: Budget
+  body: Node, parameter: string | null, x: number, names: Names, angle: Angle, budget: Budget, certified = false
 ): number | null | 'budget' {
   let visits = 0;
   const visit = (node: Node, scope: Frame | null): Bounded => {
@@ -57,14 +59,14 @@ export function roundingOf(
     budget.remaining -= 1;
     switch (node.type) {
       case 'number':
-        return exactly(node.value, Number.isInteger(node.value) ? 0 : U / 2 * Math.abs(node.value));
+        return exactly(node.value, certified ? literalError(node.value, node.literal) : Number.isInteger(node.value) ? 0 : U / 2 * Math.abs(node.value));
       case 'name': {
         for (let frame = scope; frame; frame = frame.parent) if (frame.name === node.name) return frame.bound;
         const constant = CONSTANTS.get(node.name);
         if (constant !== undefined) return exactly(constant, U / 2 * Math.abs(constant));
         const binding = names.binding(node.name);
         const error = names.error(node.name);
-        if (binding?.kind !== 'value' || error === null) throw new Stop(false);
+        if (binding?.kind !== 'value' || error === null || (certified && error === undefined)) throw new Stop(false);
         return exactly(binding.value, error ?? U * Math.abs(binding.value));
       }
       case 'unary': {
@@ -78,13 +80,13 @@ export function roundingOf(
         return exactly(value, Math.max(1, operand.value - 1) * U * Math.abs(value));
       }
       case 'binary':
-        return binary(node.op, visit(node.left, scope), visit(node.right, scope), node.op === '^' ? node.right : null);
+        return (certified ? binary : estimatedBinary)(node.op, visit(node.left, scope), visit(node.right, scope), node.op === '^' ? node.right : null);
       // A piecewise function picks a piece by comparing, and a sum adds terms it evaluates itself: no bound is given for either (#363).
       case 'piecewise': throw new Stop(false);
       case 'call': {
         if (node.name === 'derivative' || node.name === 'integral' || node.name === 'sum') throw new Stop(false);
         const args = node.args.map(arg => visit(arg, scope));
-        if (BUILTINS.has(node.name)) return builtin(node.name, args, angle);
+        if (BUILTINS.has(node.name)) return (certified ? builtin : estimatedBuiltin)(node.name, args, angle);
         const binding = names.binding(node.name);
         if (binding?.kind !== 'function' || args.length !== 1) throw new Stop(false);
         return visit(binding.body, { name: binding.parameter, bound: args[0]!, parent: null });
@@ -108,15 +110,146 @@ function exactly(value: number, error: number): Bounded {
   return { value, error };
 }
 
+/** Small dyadic decimal literals, including integer coefficients, need no rounding allowance. */
+function literalError(value: number, literal: string | undefined): number {
+  if (literal === undefined) return 0;
+  const plain = literal.match(/^(\d*)(?:\.(\d*))?$/);
+  if (plain) {
+    const fractional = (plain[2] ?? '').replace(/0+$/, '');
+    const numerator = Number(plain[1] + fractional);
+    if (fractional.length <= 15 && Number.isSafeInteger(numerator) && numerator % 5 ** fractional.length === 0) return 0;
+  }
+  return U / 2 * (1 + U) * Math.abs(value) + Number.MIN_VALUE;
+}
+
 function binary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, exponent: Node | null): Bounded {
   const l = left.value, r = right.value;
   switch (op) {
-    case '+': return rounded(l + r, left.error + right.error);
-    case '-': return rounded(l - r, left.error + right.error);
-    case '*': return rounded(l * r, Math.abs(r) * left.error + Math.abs(l) * right.error);
+    case '+':
+    case '-': {
+      const signed = op === '+' ? r : -r;
+      const value = l + signed;
+      const tail = value - l;
+      // TwoSum recovers the rounding residual, including under cancellation.
+      const residual = (l - (value - tail)) + (signed - tail);
+      return exactly(value, inflate(left.error + right.error + Math.abs(residual)));
+    }
+    case '*': {
+      const carried = (Math.abs(r) + right.error) * left.error + Math.abs(l) * right.error;
+      return rounded(l * r, carried, (left.error === 0 && right.error === 0) &&
+        (l === 0 || r === 0 || safeIntegerProduct(l, r) ||
+        Math.abs(l * r) >= 2 ** -1022 && (powerOfTwo(l) || powerOfTwo(r))));
+    }
+    case '/': {
+      const denominator = (Math.abs(r) - right.error) * (1 - U);
+      if (!(denominator > 0)) throw new Stop(false);
+      const value = l / r;
+      const carried = (left.error + (Math.abs(value) * (1 + U) + Number.MIN_VALUE) * right.error) / denominator;
+      const exact = l === 0 || ((safeIntegerProduct(value, r) || powerOfTwo(r) && Math.abs(value) >= 2 ** -1022) && value * r === l);
+      return rounded(value, carried, exact && left.error === 0 && right.error === 0);
+    }
+    case '^': {
+      const value = power(l, r, exponent ? literalRatio(exponent) : null);
+      const e = left.error;
+      if (right.error === 0 && Number.isInteger(r) && r >= 0) {
+        // The mean-value bound for (|l|+e)^r - |l|^r avoids subtracting nearly equal powers.
+        const carried = r === 0 || e === 0 ? 0 : r * Math.pow((Math.abs(l) + e) * (1 + U), r - 1) * e;
+        const exact = r === 0 || (e === 0 && (r === 1 || l === 0 || Math.abs(l) === 1 ||
+          (r === 2 && safeIntegerProduct(l, l))));
+        return rounded(value, carried, exact);
+      }
+      if (e === 0 && right.error === 0) return rounded(value, 0);
+      if (l - e <= 0) throw new Stop(false);
+      const low = (l - e) * (1 - U), high = (l + e) * (1 + U);
+      const rLow = (r - right.error) - U * Math.abs(r - right.error);
+      const rHigh = (r + right.error) + U * Math.abs(r + right.error);
+      const upper = Math.max(low ** rLow, low ** rHigh, high ** rLow, high ** rHigh) * (1 + 4 * U);
+      return rounded(value, Math.max(Math.abs(rLow), Math.abs(rHigh)) * upper / low * e +
+        Math.max(Math.abs(Math.log(low)), Math.abs(Math.log(high))) * upper * right.error);
+    }
+  }
+}
+
+const powerOfTwo = (value: number): boolean =>
+  Math.abs(value) > 0 && 2 ** Math.floor(Math.log2(Math.abs(value))) === Math.abs(value);
+
+const safeIntegerProduct = (l: number, r: number): boolean =>
+  Number.isSafeInteger(l) && Number.isSafeInteger(r) && Number.isSafeInteger(l * r);
+
+const inflate = (error: number): number => error === 0 ? 0 : error * (1 + 8 * U) + Number.MIN_VALUE;
+
+const rounded = (value: number, carried: number, exact = false): Bounded =>
+  exactly(value, inflate(carried + (exact ? 0 : U * Math.abs(value) + Number.MIN_VALUE)));
+
+function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded {
+  const value = BUILTINS.get(name)!.apply(args.map(arg => arg.value), angle);
+  const [first] = args;
+  const a = first?.value ?? 0;
+  const e = first?.error ?? 0;
+  // Degree mode: the derivative is in radians per degree, and turning the reduced angle into radians rounds it once more.
+  const perUnit = angle === 'degrees' ? Math.PI / 180 : 1;
+  const turned = angle === 'degrees' ? 2 * U * Math.abs(reducedRadians(a)) : 0;
+  switch (name) {
+    case 'sqrt': return rounded(value, e === 0 ? 0 : Math.min(Math.sqrt(e), e / value), e === 0 && safeIntegerProduct(value, value) && value * value === a);
+    case 'nthroot': {
+      const n = args[1]!;
+      if (n.error > 0) throw new Stop(false);
+      if (e === 0) return rounded(value, 0, a === 0 || a === 1);
+      const p = 1 / n.value;
+      const low = Math.max(0, (Math.abs(a) - e) * (1 - U));
+      const high = (Math.abs(a) + e) * (1 + U);
+      if (p < 0 && low === 0) throw new Stop(false);
+      const slope = Math.abs(p) * Math.pow(p <= 1 ? low : high, p - 1);
+      return rounded(value, p > 0 && p < 1 ? Math.min(slope * e, 2 ** (1 - p) * e ** p) : slope * e);
+    }
+    // A sign is changed exactly: the error carries over, and there is no rounding of its own.
+    case 'abs': return exactly(value, e);
+    case 'exp': return rounded(value, Math.abs(value) * Math.exp(e) * e, a === 0 && e === 0);
+    case 'ln': return rounded(value, e === 0 ? 0 : e / Math.max(0, (a - e) * (1 - U)), a === 1 && e === 0);
+    case 'log': return rounded(value, e === 0 ? 0 : e / (Math.max(0, (a - e) * (1 - U)) * Math.LN10), a === 1 && e === 0);
+    case 'sin': return rounded(value, perUnit * (Math.abs(Math.cos(a * perUnit)) + perUnit * e + turned) * e + turned, a === 0 && e === 0);
+    case 'cos': return rounded(value, perUnit * (Math.abs(Math.sin(a * perUnit)) + perUnit * e + turned) * e + turned, a === 0 && e === 0);
+    case 'tan': {
+      const displacement = perUnit * e + turned;
+      if (displacement >= Math.PI / 2) throw new Stop(false);
+      const t = Math.tan(displacement) * (1 + 4 * U);
+      const magnitude = Math.abs(value) * (1 + 4 * U);
+      return rounded(value, t * (1 + magnitude * magnitude) / Math.max(0, 1 - magnitude * t), a === 0 && e === 0);
+    }
+    case 'asin':
+    case 'acos': {
+      const limit = (Math.abs(a) + e) * (1 + U);
+      const slope = Math.sqrt(Math.max(0, (1 - limit) * (1 + limit)));
+      if (slope === 0 && e > 0) throw new Stop(false);
+      return rounded(value, (slope === 0 ? 0 : e / slope / perUnit) + (angle === 'degrees' ? U * Math.abs(value) : 0), name === 'asin' && a === 0 && e === 0);
+    }
+    case 'atan': return rounded(value, e / (1 + Math.max(0, (Math.abs(a) - e) * (1 - U)) ** 2) / perUnit + (angle === 'degrees' ? U * Math.abs(value) : 0), a === 0 && e === 0);
+    // A step: a whole number, exact, unless a step lies within its argument's error. The exact argument is in [a - e, a + e], so
+    // the exact floor and this one are both between the floors of its ends: off by at most their difference (1 within e < 1 of a
+    // whole number, more where e is larger: floor(10(x/0.07 - floor(x/0.07))) at x = 7 is 9 where it should be 0).
+    case 'floor': return exactly(value, e === 0 ? 0 : Math.max(Math.floor(a + e + U * Math.abs(a + e)) - value, value - Math.floor(a - e - U * Math.abs(a - e))));
+    // A selector returns one of its arguments unchanged, so it carries that argument's error and adds none: max(1, x) where it is
+    // 1 is exact. Where another argument is within both errors of the one returned, the exact pick may be that one instead, and
+    // the bound is the larger of their errors (min and max move no further than their arguments do).
+    case 'min':
+    case 'max': {
+      const picked = args.find(arg => arg.value === value)!;
+      return exactly(value, Math.max(...args.filter(arg => Math.abs(arg.value - value) <= arg.error + picked.error).map(arg => arg.error)));
+    }
+    default: throw new Stop(false);
+  }
+}
+
+// The sampler and intersection search retain their existing rounding estimates.
+function estimatedBinary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, exponent: Node | null): Bounded {
+  const l = left.value, r = right.value;
+  switch (op) {
+    case '+': return estimatedRounded(l + r, left.error + right.error);
+    case '-': return estimatedRounded(l - r, left.error + right.error);
+    case '*': return estimatedRounded(l * r, Math.abs(r) * left.error + Math.abs(l) * right.error);
     case '/':
       if (r === 0) throw new Stop(false);
-      return rounded(l / r, left.error / Math.abs(r) + Math.abs(l) * right.error / (r * r));
+      return estimatedRounded(l / r, left.error / Math.abs(r) + Math.abs(l) * right.error / (r * r));
     case '^': {
       const value = power(l, r, exponent ? literalRatio(exponent) : null);
       let error = U * Math.abs(value); // Math.pow is within about an ulp: one more unit than a basic operation
@@ -129,15 +262,15 @@ function binary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, 
         if (l < 0) throw new Stop(false); // a negative base needs an exact whole exponent
         error += Math.abs(Math.log(l) * value) * right.error;
       }
-      return rounded(value, error);
+      return estimatedRounded(value, error);
     }
   }
 }
 
 /** The result of one operation, with the error carried in plus one unit of its own rounding. */
-const rounded = (value: number, carried: number): Bounded => exactly(value, carried + U * Math.abs(value));
+const estimatedRounded = (value: number, carried: number): Bounded => exactly(value, carried + U * Math.abs(value));
 
-function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded {
+function estimatedBuiltin(name: string, args: readonly Bounded[], angle: Angle): Bounded {
   const value = BUILTINS.get(name)!.apply(args.map(arg => arg.value), angle);
   const [first] = args;
   const a = first?.value ?? 0;
@@ -146,27 +279,27 @@ function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded 
   const perUnit = angle === 'degrees' ? Math.PI / 180 : 1;
   const turned = angle === 'degrees' ? 2 * U * Math.abs(reducedRadians(a)) : 0;
   switch (name) {
-    case 'sqrt': return rounded(value, value > 0 ? e / (2 * value) : Math.sqrt(e));
+    case 'sqrt': return estimatedRounded(value, value > 0 ? e / (2 * value) : Math.sqrt(e));
     case 'nthroot': {
       const n = args[1]!;
       if (n.error > 0) throw new Stop(false);
-      return rounded(value, a !== 0 ? Math.abs(value / (n.value * a)) * e : Math.pow(e, 1 / Math.abs(n.value)));
+      return estimatedRounded(value, a !== 0 ? Math.abs(value / (n.value * a)) * e : Math.pow(e, 1 / Math.abs(n.value)));
     }
     // A sign is changed exactly: the error carries over, and there is no rounding of its own.
     case 'abs': return exactly(value, e);
-    case 'exp': return rounded(value, Math.abs(value) * e);
-    case 'ln': return rounded(value, e / Math.abs(a));
-    case 'log': return rounded(value, e / (Math.abs(a) * Math.LN10));
-    case 'sin': return rounded(value, perUnit * Math.abs(Math.cos(a * perUnit)) * e + turned);
-    case 'cos': return rounded(value, perUnit * Math.abs(Math.sin(a * perUnit)) * e + turned);
-    case 'tan': return rounded(value, (1 + value * value) * (perUnit * e + turned));
+    case 'exp': return estimatedRounded(value, Math.abs(value) * e);
+    case 'ln': return estimatedRounded(value, e / Math.abs(a));
+    case 'log': return estimatedRounded(value, e / (Math.abs(a) * Math.LN10));
+    case 'sin': return estimatedRounded(value, perUnit * Math.abs(Math.cos(a * perUnit)) * e + turned);
+    case 'cos': return estimatedRounded(value, perUnit * Math.abs(Math.sin(a * perUnit)) * e + turned);
+    case 'tan': return estimatedRounded(value, (1 + value * value) * (perUnit * e + turned));
     case 'asin':
     case 'acos': {
       const slope = Math.sqrt(1 - a * a);
       if (slope === 0 && e > 0) throw new Stop(false);
-      return rounded(value, (slope === 0 ? 0 : e / slope / perUnit) + (angle === 'degrees' ? U * Math.abs(value) : 0));
+      return estimatedRounded(value, (slope === 0 ? 0 : e / slope / perUnit) + (angle === 'degrees' ? U * Math.abs(value) : 0));
     }
-    case 'atan': return rounded(value, e / (1 + a * a) / perUnit + (angle === 'degrees' ? U * Math.abs(value) : 0));
+    case 'atan': return estimatedRounded(value, e / (1 + a * a) / perUnit + (angle === 'degrees' ? U * Math.abs(value) : 0));
     // A step: a whole number, exact, unless a step lies within its argument's error. The exact argument is in [a - e, a + e], so
     // the exact floor and this one are both between the floors of its ends: off by at most their difference (1 within e < 1 of a
     // whole number, more where e is larger: floor(10(x/0.07 - floor(x/0.07))) at x = 7 is 9 where it should be 0).

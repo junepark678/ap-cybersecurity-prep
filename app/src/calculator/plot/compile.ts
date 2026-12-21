@@ -40,6 +40,8 @@ export interface PlottableFunction {
    * derivative or an integral in it). Absent: none is known.
    */
   readonly rounding?: (x: number, budget: Budget) => Generator<void, number | Failure | null>;
+  /** Absolute error used to certify a sampled sign for root brackets. Null when no bound is known. */
+  readonly rootRounding?: PlottableFunction['rounding'];
   /**
    * Why the function cannot be evaluated at any x (a row it names failed), or null. Evaluates the rows it names, once,
    * the first time any function of the set is evaluated.
@@ -164,7 +166,7 @@ function bareAsDefinition(coordinates = false): (text: string) => ParseOutcome {
 const isHidden = (row: AnalyzedRow): boolean => row.defines?.startsWith(HIDDEN) === true;
 
 /** What the rows a graph job computes stand for: the bindings, and for each value, the bound on its own rounding (null: none). */
-interface Named { readonly bindings: ReadonlyMap<string, Binding>; readonly errors: ReadonlyMap<string, number | null> }
+interface Named { readonly bindings: ReadonlyMap<string, Binding>; readonly errors: ReadonlyMap<string, number | null>; readonly rootErrors: ReadonlyMap<string, number | null> }
 
 /** The rows a graph job computes, once: the values and functions the plotted rows may name. */
 class Definitions {
@@ -180,6 +182,8 @@ class Definitions {
     if (this.named) return this.named;
     const bindings = new Map<string, Binding>();
     const errors = new Map<string, number | null>();
+    const rootErrors = new Map<string, number | null>();
+    const rootBudget: Budget = { remaining: LIMITS.maxSteps };
     const budget: Budget = { remaining: LIMITS.maxSteps };
     for (const index of this.model.order) {
       const row = this.model.rows[index]!;
@@ -190,9 +194,12 @@ class Definitions {
         const names = { binding: (name: string) => bindings.get(name), error: (name: string) => errors.get(name) };
         const error = roundingOf(row.parsed.expression, null, 0, names, this.angle, budget);
         errors.set(row.defines, typeof error === 'number' ? error : null);
+        const rootError = roundingOf(row.parsed.expression, null, 0,
+          { ...names, error: name => rootErrors.get(name) }, this.angle, rootBudget, true);
+        rootErrors.set(row.defines, typeof rootError === 'number' ? rootError : null);
       }
     }
-    this.named ??= { bindings, errors };
+    this.named ??= { bindings, errors, rootErrors };
     return this.named;
   }
 }
@@ -283,15 +290,15 @@ function plottable(
     if (isFailure(result)) return direct ? result : stripCall(result, name);
     return { code: 'syntax', span: { start: 0, end: input.text.length }, message: 'This row has no value.' };
   }
-  function* rounding(x: number, budget: Budget): Generator<void, number | Failure | null> {
-    const { bindings, errors } = yield* definitions.withErrors();
-    const names = { binding: (name: string) => bindings.get(name), error: (name: string) => errors.get(name) };
-    const bound = roundingOf(expression, parameter, x, names, angle, budget);
+  function* rounding(x: number, budget: Budget, certified = false): Generator<void, number | Failure | null> {
+    const { bindings, errors, rootErrors } = yield* definitions.withErrors();
+    const names = { binding: (name: string) => bindings.get(name), error: (name: string) => (certified ? rootErrors : errors).get(name) };
+    const bound = roundingOf(expression, parameter, x, names, angle, budget, certified);
     yield;
     return bound === 'budget' ? { code: 'budgetExceeded', span: NOWHERE, message: 'The calculation is too long to finish.' } : bound;
   }
   const valueAt = (x: number): number | Failure => finish(evaluate(x, { remaining: LIMITS.maxSteps }));
-  return { ok: true, id: input.id, text: input.text, label, evaluate, valueAt, definition, rounding };
+  return { ok: true, id: input.id, text: input.text, label, evaluate, valueAt, definition, rounding, rootRounding: (x, budget) => rounding(x, budget, true) };
 }
 
 /** `<` read from the other side: `a < b` is `b > a`. */

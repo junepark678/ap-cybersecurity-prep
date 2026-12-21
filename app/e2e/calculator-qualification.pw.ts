@@ -155,7 +155,8 @@ async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations', 
     const expectedNotes = row.notes.map(({ from: _from, to: _to, y: _y, at: _at, ids, ...printed }) => ({
       ...printed, ids: ids.map(id => typeof id === 'number' ? `r${id + 1}` : id),
     }));
-    const observedNotes = actual.notes.map(note => ({
+    const notesWithoutBands = actual.notes.filter(note => note.kind !== 'rootBand');
+    const observedNotes = notesWithoutBands.map(note => ({
       kind: note.kind, ids: 'ids' in note ? note.ids : [],
       ...(suite === 'points' && note.kind === 'notDrawn' && note.failure ? { code: note.failure.code } : {}),
       ...(suite === 'points' && (note.kind === 'zero' || note.kind === 'level') ? { fromText: note.fromText, toText: note.toText } : {}),
@@ -163,7 +164,7 @@ async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations', 
     }));
     expect.soft(observedNotes, `${row.name}: notes`).toEqual(expectedNotes);
     if (suite === 'points') {
-      actual.notes.forEach((note, index) => {
+      notesWithoutBands.forEach((note, index) => {
         const want = independent.noteCoordinates[row.name][index];
         if (!want) return;
         for (const [key, value] of Object.entries(want)) {
@@ -180,7 +181,7 @@ async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations', 
     }
     results.push({ name: row.name, ...actual });
     const coordinates = independent[suite][row.name];
-    expect.soft(actual.points, `${row.name}: point count`).toHaveLength(row.points.length);
+    const bands = actual.notes.filter(note => note.kind === 'rootBand');
     const available = actual.points.slice();
     row.points.forEach((point, index) => {
       const ids = point.ids.map(id => typeof id === 'number' ? `r${id + 1}` : id);
@@ -189,6 +190,15 @@ async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations', 
       const closest = available.filter(p => p.ids.join() === ids.join() && p.kinds.join() === point.kinds.join())
         .sort((a, b) => distance(a) - distance(b))[0];
       const label = `${row.name}: ${point.kinds.join('+')} ${ids.join(',')} #${index + 1}`;
+      if (point.kinds.includes('root')) {
+        const index = bands.findIndex(band => band.ids.join() === ids.join() && band.from <= target.x && band.to >= target.x);
+        if (index >= 0) {
+          const band = bands.splice(index, 1)[0]!;
+          expect.soft(band.to - band.from, label).toBeLessThanOrEqual(
+            2 * (point.maxXError ?? (point.touch ? 1e-6 : 1e-12) * Math.max(1, Math.abs(target.x))));
+          return;
+        }
+      }
       expect.soft(closest, label).toBeDefined();
       if (!closest) return;
       available.splice(available.indexOf(closest), 1);
@@ -205,6 +215,8 @@ async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations', 
         expect.soft(measurement.absolute, measurement.id).toBeLessThanOrEqual(halfWidth + 1e-12 * scale);
       }
     });
+    expect.soft(available, `${row.name}: unmatched points`).toEqual([]);
+    expect.soft(bands, `${row.name}: unmatched bands`).toEqual([]);
     if (suite === 'relations') {
       expect.soft(actual.unsupported, row.name).toEqual(row.unsupported ?? []);
       for (const index of row.unsupported ?? []) {
@@ -350,35 +362,71 @@ test('ME1.7 installed timed plan transitions', async ({ page, appUrl }, info) =>
 });
 
 test('ME1.7 expanded multiple roots probe', async ({ page, appUrl }, info) => {
+  test.setTimeout(600_000);
   await open(page, appUrl, 'standalone');
   await page.addScriptTag({ url: new URL('calculator-qualification-engine.js', appUrl).href });
-  const probes = [
-    { expression: 'x^5-5*x^4+10*x^3-10*x^2+5*x-1', root: 1,
-      spec: { view: { xMin: 0, xMax: 2, yMin: -10, yMax: 10 }, columns: 867, height: 400 } },
-    { expression: 'x^3-9*x^2+27*x-27', root: 3,
-      spec: { view: { xMin: 2.99, xMax: 3.01, yMin: -10, yMax: 10 }, columns: 426, height: 400 } },
-  ];
-  for (const columns of [160, 305, 599, 601, 801]) {
-    probes.push(
-      { ...probes[0], spec: { ...probes[0].spec, columns, view: { xMin: 0.5, xMax: 1.5, yMin: -10, yMax: 10 } } },
-      { expression: 'x^3-3*x^2+3*x-1', root: 1, spec: { columns, height: 400, view: { xMin: 0.99, xMax: 1.01, yMin: -10, yMax: 10 } } },
-    );
+  const baseline = JSON.parse(readFileSync(new URL('../src/calculator/plot/ordinary-points-baseline.json', import.meta.url), 'utf8')) as typeof import('../src/calculator/plot/ordinary-points-baseline.json');
+  const view = { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
+  const changed: string[] = [];
+  for (const { text, results } of baseline.rows) {
+    const rowView = text === '(x^3-3*x^2+3*x-1)/2' ? { ...view, xMin: 0.99, xMax: 1.01 } : view;
+    const actual = await page.evaluate(({ text, specs }) => window.qualificationEngine.rootRecords(text, specs),
+      { text, specs: baseline.widths.map(columns => ({ view: rowView, columns, height: 400 })) });
+    actual.forEach(({ roots, notes }, index) => {
+      const columns = baseline.widths[index]!;
+      const record = results[index]!;
+      // Both browser engines already differ from Node for these two views at 123290d4.
+      const logRoot = text !== 'ln(x+2)-1' ? undefined : ({
+        505: { x: 0.7182818284590476, xError: 7.105427357601002e-15 },
+        1300: { x: 0.7182818284590444, xError: 3.552713678800501e-15 },
+      } as Record<number, { x: number; xError: number }>)[columns];
+      const expected = logRoot ? { ...record, roots: [{ ...record.roots[0]!, ...logRoot }] } : record;
+      const bands = notes.filter(note => note.kind === 'rootBand');
+      const label = `${text}, ${baseline.widths[index]} columns`;
+      if (text === '(x^3-3*x^2+3*x-1)/2' && info.project.name === 'webkit-file') {
+        // Library rounding changes the refined endpoints. A legacy point is also valid if its interval covers the root.
+        expect.soft(roots.length + bands.length, label).toBe(1);
+        expect.soft(roots.every(root => Math.abs(root.x - 1) <= root.xError && root.xError < 0.0005), label).toBe(true);
+        expect.soft(notes.filter(note => note.kind !== 'rootBand'), label)
+          .toEqual(expected.notes.filter(note => note.kind !== 'rootBand'));
+        expect.soft(bands.every(band => band.from <= 1 && band.to >= 1 && band.to - band.from < 0.001), label).toBe(true);
+        return;
+      }
+      if (!bands.length || text === '(x^3-3*x^2+3*x-1)/2') {
+        expect.soft({ roots, notes }, label).toEqual(expected);
+        return;
+      }
+      changed.push(label);
+      const replaced = expected.roots.filter(root => bands.some(band => band.from <= root.x + root.xError && band.to >= root.x - root.xError &&
+        (band.from < root.x - root.xError || band.to > root.x + root.xError)));
+      if (text === '1000*abs(x^2-2)') {
+        expect.soft(bands.every(band => [-Math.SQRT2, Math.SQRT2].some(x => band.from <= x && band.to >= x)), label).toBe(true);
+      } else expect.soft(replaced.length, label).toBeGreaterThan(0);
+      expect.soft(roots, label).toEqual(expected.roots.filter(root => !replaced.includes(root)));
+      expect.soft(notes.filter(note => note.kind !== 'rootBand'), label).toEqual(expected.notes);
+    });
   }
-  const results = [];
-  for (const probe of probes) {
-    const result = await page.evaluate(({ expression, spec }) => window.qualificationEngine.graph([expression], spec), probe);
-    results.push({ ...probe, ...result });
-    expect.soft(result.breaks.flat(), `${probe.expression}: continuous polynomial`).toHaveLength(0);
-    const roots = result.points.filter(point => point.kinds.includes('root'));
-    const dx = (probe.spec.view.xMax - probe.spec.view.xMin) / probe.spec.columns;
-    if (roots.length === 0) {
-      const unresolved = [...result.unresolved.flat(), ...result.notes.flatMap(note => note.kind === 'unresolved' ? note.at : [])];
-      expect.soft(unresolved.some(x => Math.abs(x - probe.root) <= dx),
-        `${probe.expression}: an uncertain crossing must be unresolved`).toBe(true);
-    } else {
-      expect.soft(roots, `${probe.expression}: one crossing root`).toHaveLength(1);
-      expect.soft(Math.abs(roots[0].x - probe.root), probe.expression).toBeLessThanOrEqual(roots[0].xError + 1e-12);
+  const expanded = ['x^2-2*x+1', 'x^3-3*x^2+3*x-1', 'x^4-4*x^3+6*x^2-4*x+1', 'x^5-5*x^4+10*x^3-10*x^2+5*x-1'];
+  const failures: string[] = [];
+  let checked = 0;
+  for (const text of expanded) {
+    for (const [xMin, xMax] of [[0.99, 1.01], [0.5, 1.5], [0, 2]] as const) {
+      for (let width = 160; width <= 1300; width += 100) {
+        const specs = Array.from({ length: Math.min(100, 1301 - width) }, (_, index) => ({
+          view: { ...view, xMin, xMax }, columns: width + index, height: 400,
+        }));
+        const rows = await page.evaluate(({ text, specs }) => window.qualificationEngine.rootRecords(text, specs), { text, specs });
+        for (const [index, { roots, notes }] of rows.entries()) {
+          const bands = notes.filter(note => note.kind === 'rootBand' || note.kind === 'zero');
+          if (roots.some(root => Math.abs(root.x - 1) > root.xError) ||
+              bands.some(band => band.from > 1 || band.to < 1) || (!roots.length && !bands.length)) {
+            if (failures.length < 20) failures.push(`${text} [${xMin},${xMax}] at ${width + index}: ${JSON.stringify({ roots, notes })}`);
+          }
+          checked += 1;
+        }
+      }
     }
   }
-  await attach(info, 'expanded-multiple-roots', results);
+  expect(failures).toEqual([]);
+  await attach(info, 'expanded-multiple-roots', { checked, changed });
 });

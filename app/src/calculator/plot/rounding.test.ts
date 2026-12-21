@@ -5,8 +5,8 @@ import { compileAll, type PlottableFunction } from './compile';
 const rowsOf = (texts: readonly string[]): PlottableFunction[] =>
   compileAll(texts.map((text, index) => ({ id: `r${index + 1}`, text })), 'radians').filter((fn): fn is PlottableFunction => fn.ok);
 
-function boundOf(fn: PlottableFunction, x: number): number | Failure | null {
-  const job = fn.rounding!(x, { remaining: 10_000 });
+function boundOf(fn: PlottableFunction, x: number, certified = false): number | Failure | null {
+  const job = (certified ? fn.rootRounding! : fn.rounding!)(x, { remaining: 10_000 });
   let step = job.next();
   while (!step.done) step = job.next();
   return step.value;
@@ -78,7 +78,7 @@ describe('the rounding bound of a row (review round 5 of #460)', () => {
     expect(boundOf(slope!, 1)).toBeNull();
     expect(boundOf(area!, 1)).toBeNull();
     expect(boundOf(root!, -1)).toBeNull();
-    expect(boundOf(root!, 4)).toBeGreaterThan(0);
+    expect(boundOf(root!, 2)).toBeGreaterThan(0);
   });
 
   it('spends one step a node from the budget it is given, and says when that runs out', () => {
@@ -89,4 +89,72 @@ describe('the rounding bound of a row (review round 5 of #460)', () => {
     while (!step.done) step = job.next();
     expect(step.value).toMatchObject({ code: 'budgetExceeded' });
   });
+});
+
+interface Fraction { readonly n: bigint; readonly d: bigint }
+
+const whole = (n: number): Fraction => ({ n: BigInt(n), d: 1n });
+const add = (a: Fraction, b: Fraction): Fraction => ({ n: a.n * b.d + b.n * a.d, d: a.d * b.d });
+const multiply = (a: Fraction, b: Fraction): Fraction => ({ n: a.n * b.n, d: a.d * b.d });
+const divide = (a: Fraction, b: Fraction): Fraction => b.n < 0n
+  ? { n: -a.n * b.d, d: -a.d * b.n }
+  : { n: a.n * b.d, d: a.d * b.n };
+const pow = (a: Fraction, n: number): Fraction => ({ n: a.n ** BigInt(n), d: a.d ** BigInt(n) });
+
+function binaryFraction(value: number): Fraction {
+  const bits = new DataView(new ArrayBuffer(8));
+  bits.setFloat64(0, value);
+  const word = bits.getBigUint64(0);
+  const exponent = Number(word >> 52n & 2047n);
+  const mantissa = (word & (2n ** 52n - 1n)) + (exponent === 0 ? 0n : 2n ** 52n);
+  const signed = value < 0 ? -mantissa : mantissa;
+  const shift = Math.max(1, exponent) - 1075;
+  return shift >= 0 ? { n: signed << BigInt(shift), d: 1n } : { n: signed, d: 1n << BigInt(-shift) };
+}
+
+function coversExact(row: PlottableFunction, x: number, exact: Fraction): void {
+  const bound = boundOf(row, x, true);
+  if (typeof bound !== 'number') throw new Error(`No bound for ${row.text} at ${x}`);
+  const computed = binaryFraction(value(row, x));
+  const difference = computed.n * exact.d - exact.n * computed.d;
+  const allowance = binaryFraction(bound);
+  expect((difference < 0n ? -difference : difference) * allowance.d <= allowance.n * computed.d * exact.d,
+    `${row.text} at ${x}, bound ${bound}`).toBe(true);
+}
+
+it('bounds polynomial and rational rounding against exact fractions', () => {
+  let seed = 0x3f970d9a;
+  const random = (): number => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed;
+  };
+  const expanded = [
+    'x^2-2*x+1', 'x^3-3*x^2+3*x-1',
+    'x^4-4*x^3+6*x^2-4*x+1', 'x^5-5*x^4+10*x^3-10*x^2+5*x-1',
+  ];
+  const rows = rowsOf(expanded);
+  for (let i = 0; i < 300; i += 1) {
+    const x = 1 + ((random() % 2048) - 1024) / 2 ** (18 + i % 35);
+    const exact = binaryFraction(x);
+    for (const [index, row] of rows.entries()) coversExact(row, x, pow(add(exact, whole(-1)), index + 2));
+
+    const a = (random() % 2001) - 1000, b = (random() % 2001) - 1000, c = random() % 700 + 1;
+    const polynomial = add(add(multiply(whole(a), pow(exact, 4)), multiply(whole(b), exact)), whole(-a - b));
+    const divisor = add(pow(add(exact, whole(-1)), 2), divide(whole(c), whole(1000)));
+    const [poly, ratio] = rowsOf([
+      `${a}*x^4+(${b})*x+(${-a - b})`, `(${a}*x^4+(${b})*x+(${-a - b}))/((x-1)^2+${c}/1000)`,
+    ]);
+    coversExact(poly!, x, polynomial);
+    coversExact(ratio!, x, divide(polynomial, divisor));
+  }
+  const cancellation = { n: 1n, d: 10n ** 16n };
+  const [cancelled, squared, product, quotient, underflow] = rowsOf([
+    '(1+1e-16)-1', '((1+1e-16)-1)^2', '((1+1e-16)-1)*((1+1e-16)-1)',
+    '((1+1e-16)-1)/(2+1e-16)', '1e-200*1e-200',
+  ]);
+  coversExact(cancelled!, 0, cancellation);
+  coversExact(squared!, 0, pow(cancellation, 2));
+  coversExact(product!, 0, pow(cancellation, 2));
+  coversExact(quotient!, 0, divide(cancellation, add(whole(2), cancellation)));
+  coversExact(underflow!, 0, { n: 1n, d: 10n ** 400n });
 });

@@ -245,7 +245,7 @@ export function GraphPanel(props: GraphPanelProps) {
     return {
       roots: roots.map(point => point.x),
       zeroSpans: found.notes.flatMap(note => (note.kind === 'zero' && own(note) ? [[note.fromText, note.toText] as const] : [])),
-      complete: !found.notes.some(note => (note.kind === 'unfinished' || note.kind === 'unresolved') && own(note))
+      complete: !found.notes.some(note => (note.kind === 'unfinished' || note.kind === 'unresolved' || note.kind === 'rootBand') && own(note))
     };
   };
   const anyGraph = plottable.length > 0 || relations.length > 0;
@@ -256,6 +256,9 @@ export function GraphPanel(props: GraphPanelProps) {
   const [chosenKey, setChosenKey] = useState<string | null>(null);
   const chosen = shownPoints.find(point => point.key === chosenKey) ?? null;
   const labelOf = (functionId: string): string => compiled.find(fn => fn.id === functionId)?.label ?? functionId;
+  const bandAnnouncement = (pointFilter === 'all' || pointFilter === 'roots') ? found?.notes
+    .filter(note => note.kind === 'rootBand')
+    .map(note => pointNoteText(note, labelOf, view, columns, rect.height)).join(' ') : '';
   /** The function a point is traced on: the first of its rows that is a function of x, or null for a point of relations alone. */
   const traceIdOf = (point: GraphPoint): string | null => point.ids.find(pointId => plottable.some(fn => fn.id === pointId)) ?? null;
 
@@ -780,7 +783,7 @@ export function GraphPanel(props: GraphPanelProps) {
           {POINT_FILTERS.map(filter => <option key={filter} value={filter}>{FILTER_LABEL[filter]}</option>)}
         </select>
       </div>
-      <p class="Graph__pointsStatus" role="status">{pointsStatus(anyGraph, pointsPending, found, shownPoints.length, pointFilter)}</p>
+      <p class="Graph__pointsStatus" role="status">{pointsStatus(anyGraph, pointsPending, found, shownPoints.length, pointFilter)}{bandAnnouncement && ` ${bandAnnouncement}`}</p>
       {shownPoints.length > 0 && <PointList
         id={id('point')} label={graphText.pointsList} points={shownPoints} chosen={chosen} busy={pointsPending}
         nameOf={point => pointName(point, labelOf)} whereOf={point => pointWhere(point, view)}
@@ -994,6 +997,9 @@ function hatchSegments(width: number, height: number, angle: number, spacing: nu
 function pointsStatus(anyFunction: boolean, pending: boolean, found: PointsResult | null, shown: number, filter: PointFilter): string {
   if (!anyFunction) return graphText.pointsNone;
   if (pending || !found) return graphText.pointsBusy;
+  if (shown === 0 && (filter === 'all' || filter === 'roots') && found.notes.some(note => note.kind === 'rootBand')) {
+    return graphText.pointsBandsFound;
+  }
   if (shown === 0) return filter === 'all' ? graphText.pointsEmptyAll : graphText.pointsEmptyKind;
   return shown === 1 ? graphText.pointsCountOne : graphLine('pointsCount', { count: shown });
 }

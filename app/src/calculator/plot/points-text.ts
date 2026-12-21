@@ -1,6 +1,6 @@
 import { graphLine, graphText, type GraphTextId } from '../../text/graph';
 import { formatAt, formatDistinct } from './numbers';
-import type { GraphPoint, PointKind, PointNote } from './points';
+import { honestText, type GraphPoint, type PointKind, type PointNote } from './points';
 import type { Viewport } from './viewport';
 
 /**
@@ -83,6 +83,12 @@ export function pointNoteText(note: PointNote, labelOf: (id: string) => string, 
         : graphLine('noteNotDrawnPlain', names);
     case 'coarse': return line('noteCoarse', 'noteCoarsePair');
     case 'unresolved': return line('noteUnresolved', 'noteUnresolvedPair', { list: formatDistinct(note.at.slice(0, 8), resolution).join(', ') + (note.at.length > 8 ? ', ...' : '') });
+    case 'rootBand': {
+      const precision = Math.max((note.to - note.from) / 100, resolution / 4096);
+      return graphLine(note.unresolved ? 'noteRootBandUnresolved' : 'noteRootBand', {
+        ...names, from: honestText(note.from, precision, -1), to: honestText(note.to, precision, 1)
+      });
+    }
     case 'zero': return line('noteZero', 'noteZeroPair', { from: note.fromText, to: note.toText });
     case 'level': return graphLine(note.extreme === 'maximum' ? 'noteLevelMaximum' : 'noteLevelMinimum', { ...names, y: formatAt(note.y, Math.abs(note.y) * 1e-12 || 1e-12), from: note.fromText, to: note.toText });
     case 'gap': return line('noteGap', 'noteGapPair', { x: note.atText });

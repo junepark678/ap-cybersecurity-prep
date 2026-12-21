@@ -6,7 +6,7 @@ import type { Span } from './types';
  */
 export type Node = NumberNode | NameNode | UnaryNode | BinaryNode | FactorialNode | CallNode | PiecewiseNode;
 
-export interface NumberNode { readonly type: 'number'; readonly value: number; readonly span: Span }
+export interface NumberNode { readonly type: 'number'; readonly value: number; readonly span: Span; readonly literal?: string }
 export interface NameNode { readonly type: 'name'; readonly name: string; readonly span: Span }
 export interface UnaryNode { readonly type: 'unary'; readonly op: '+' | '-'; readonly operand: Node; readonly span: Span }
 export interface BinaryNode {
