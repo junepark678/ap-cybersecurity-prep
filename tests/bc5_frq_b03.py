@@ -177,10 +177,22 @@ def _check_c(part: dict[str, Any], v: dict[str, Fraction]) -> dict[str, Any]:
     )
     need(
         part["rubric"][2]["examples"]["earning"]["response"]
-        == r"\(\int y\,dx=xy|_0^1-\int x\,dy\)."
+        == (
+            r"\(\int_0^1 2t^4\,dt=[2t^5]_0^1-\int_0^1 8t^4\,dt=2/5\), and "
+            r"\(\int_0^1-4t^2\,dt=-4/3\)."
+        )
         and part["rubric"][2]["examples"]["not_earning"]["response"]
         == r"\(\int y\,dx=xy|_0^1+\int x\,dy\).",
-        "c: integration-by-parts examples must distinguish the boundary identity sign",
+        "c: examples must accept valid polynomial integration by parts and reject a wrong sign",
+    )
+    c2, c3 = part["rubric"][1:]
+    need(
+        c2["depends"] == {"rule": "follows", "point": "c1"}
+        and "incorrect but coherent parameter integral" in c2["earns"]
+        and "correctly integrating and evaluating" in c2["earns"]
+        and "any valid application of integration by parts" in c3["earns"]
+        and "need not be written specifically" in c3["earns"],
+        "c: evaluation must carry forward a setup error and accept valid alternative parts choices",
     )
     return record(
         "structural",

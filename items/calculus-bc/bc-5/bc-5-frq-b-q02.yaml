@@ -85,8 +85,8 @@ parts:
   - id: a3
     skill_group: 3.E-3.G
     kind: justification
-    earns: Gives \(A(t)=120e^{-t\ln(5/4)/3}\) or an equivalent solution and verifies that it gives both \(A(0)=120\) and \(A(3)=96\). Follow through with a value of \(k\) from a2 if substituted consistently.
-    not_earned: Gives a formula without checking both observations, or a formula that fails the observations.
+    earns: Gives the exponential solution using the value of \(k\) from a2 (or the correct value) and substitutes it consistently into both observations. Award follow-through when an incorrect value from a2 is used consistently and both substitutions are shown, even though the second observation then fails; do not require the student to conceal or repair that carried error.
+    not_earned: Gives a formula without substituting into both observations, or does not use the value of \(k\) from a2 consistently.
     depends: {rule: follows, point: a2}
     methods: [exponential-decay-ivp]
     examples:
@@ -96,7 +96,7 @@ parts:
           \(A(t)=120e^{-t\ln(5/4)/3}\). It gives \(A(0)=120\) and
           \(A(3)=120\cdot\frac45=96\).
         verdict: 'Earned: the solution is obtained and both observations are verified.'
-      not_earning: {response: '\(A(t)=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: neither observation is verified.'}
+      not_earning: {response: '\(A(t)=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: neither observation is substituted into the formula.'}
 - part: b
   slot: {strand: u7-exponential-model, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 180}
   tags: {unit: 7, skill_groups: [1.C-1.D, 1.E-1.F]}
@@ -173,21 +173,21 @@ parts:
   - id: c1
     skill_group: 1.E-1.F
     kind: procedure
-    earns: Sets \(96=120e^{-t\ln(5/4)/3}\) or an equivalent target equation using the model and the target amount.
-    not_earned: Uses an incorrect target equation or does not show a setup.
+    earns: Sets \(96=120e^{-t\ln(5/4)/3}\) or an equivalent target equation using the model and target amount. Also earn this setup point by explicitly citing the given observation \(A(3)=96\) as the target-time setup.
+    not_earned: Uses an incorrect target equation and does not cite the given observation as a valid alternative setup, or gives no setup.
     methods: [solve-target-and-monotonicity]
     examples:
-      earning: {response: '\(96=120e^{-t\ln(5/4)/3}\).', verdict: 'Earned: the target is set equal to the model.'}
+      earning: {response: 'The observations state \(A(3)=96\), so \(t=3\) is a target time.', verdict: 'Earned: the observation directly gives a target time.'}
       not_earning: {response: '\(120=96e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the target and initial amount are interchanged.'}
   - id: c2
     skill_group: 3.E-3.G
     kind: interpretation
-    earns: Solves the equation to give \(t=3\) hours or an equivalent exact value.
-    not_earned: Gives an incorrect time or leaves the target equation unsolved.
+    earns: Solves the correct target equation to give \(t=3\) hours or an equivalent exact value. If c1 uses an incorrect target equation, award follow-through for solving that equation correctly and consistently; this point then assesses the student's algebra, while c3 separately assesses uniqueness.
+    not_earned: Gives an incorrect time for the equation used or leaves the equation unsolved.
     depends: {rule: follows, point: c1}
     methods: [solve-target-and-monotonicity]
     examples:
-      earning: {response: '\(t=3\) hours.', verdict: 'Earned: this exact time solves the target equation.'}
+      earning: {response: 'From \(120=96e^{-t\ln(5/4)/3}\), \(e^{-t\ln(5/4)/3}=5/4\), so \(t=-3\) hours.', verdict: 'Earned: correct algebra for the equation shown.'}
       not_earning: {response: '\(t=\frac{1}{3}\) hours.', verdict: 'Not earned: this time does not solve the target equation.'}
   - id: c3
     skill_group: 3.B-3.D
