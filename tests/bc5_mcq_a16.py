@@ -18,14 +18,15 @@ Q18 = "bc-5-mcq-a-q18"
 
 def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     need(item["id"] == Q16, "q16 full item ID")
-    t0, y0, target, first_offset, second_offset = inputs(
+    t0, y0, target, first_offset, second_offset, log_argument = inputs(
         item,
         "initial_t",
         "initial_y",
         "target_y",
         "first_offset",
         "second_offset",
-        task=r"Which value of k satisfies \(kT=\ln 2\)?",
+        "log_argument",
+        task=r"Which value of k satisfies \(kT=\ln 8\)?",
         bindings=[
             bound(
                 "stem",
@@ -37,13 +38,13 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
             bound(
                 "stem",
                 r"Let T be the positive time when y=<<target_y>>. "
-                r"Which value of k satisfies \(kT=\ln 2\)?",
+                r"Which value of k satisfies \(kT=\ln <<log_argument>>\)?",
                 "0",
             ),
         ],
     )
     need(
-        (t0, y0, target, first_offset, second_offset) == (0, 0, 2, 1, 4),
+        (t0, y0, target, first_offset, second_offset, log_argument) == (0, 0, 2, 1, 4, 8),
         "frozen initial state and target",
     )
     # Route 1: partial fractions give (1/(y+1)-1/(y+4))/3.
@@ -66,7 +67,7 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
         "implicit solution difference reaches the same x",
     )
     need(
-        item["options"] == {"A": r"\(-3\)", "B": r"\(1\)", "C": r"\(3\)", "D": r"\(5\)"},
+        item["options"] == {"A": r"\(1\)", "B": r"\(3\)", "C": r"\(9\)", "D": r"\(15\)"},
         "all value choices",
     )
     keyed(item, ["C"] if target == 2 else [])
@@ -89,24 +90,24 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "reverse-definite-integral-ratio",
+            "A": "invert-partial-fraction-coefficient",
             "B": "omit-partial-fraction-coefficient",
-            "D": "add-factor-offsets",
+            "D": "wrong-sign-substitution-in-partial-fractions",
         },
         "all distractor diagnoses",
     )
-    mistaken_values = {"A": -3, "B": 1, "D": first_offset + second_offset}
+    mistaken_values = {"A": 1, "B": 3, "D": 15}
     need(
-        mistaken_values == {"A": -3, "B": 1, "D": 5},
+        mistaken_values == {"A": 1, "B": 3, "D": 15},
         "each distractor follows its stated calculation",
     )
     solution = item["solution"][0]["text"]
     need(
-        "k=3" in solution and r"\frac13\ln 2" in solution,
+        "k=9" in solution and r"\frac13\ln 2" in solution and r"\ln 8=3\ln 2" in solution,
         "rationale reaches the keyed value",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
-    return record("exact", "3", list(methods))
+    return record("exact", "9", list(methods))
 
 
 def check_q17(item: dict[str, Any]) -> dict[str, Any]:

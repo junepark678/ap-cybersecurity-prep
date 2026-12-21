@@ -53,7 +53,7 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
     area = Fraction(amplitude, 2) * Fraction(2, frequency)
     endpoint_check = Fraction(amplitude, 2 * frequency) * (1 - (-1))
     need(area == endpoint_check == 6, "exact antiderivative and endpoint evaluations agree")
-    expected = {"A": r"\(0\)", "B": r"\(6\)", "C": r"\(7\)", "D": r"\(18\)"}
+    expected = {"A": r"\(0\)", "B": r"\(6\)", "C": r"\(18\)", "D": r"\(54\)"}
     need(item["options"] == expected, "all four area choices")
     keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == area])
     need(item["key"] == item["slot"]["planned_key"] == "B", "key and frozen plan")
@@ -67,22 +67,22 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "sign-error",
-            "C": "arithmetic-error",
-            "D": "omit-chain-factor",
+            "A": "wrong-antiderivative",
+            "C": "omit-chain-divisor",
+            "D": "multiply-by-frequency",
         },
         "all distractor diagnoses",
     )
     notes = {d["option"]: d["note"] for d in item["distractors"]}
     need(
-        "\\cos\\pi-\\cos0" in notes["A"] and "-6" in notes["A"],
-        "A shows the reversed endpoint subtraction",
+        r"\sin(3\theta)/3" in notes["A"] and "=0" in notes["A"],
+        "A shows the incorrect antiderivative and endpoint calculation",
     )
-    need("[-3\\cos(3\\theta)]_0^{\\pi/3}=6" in notes["C"] and "reports 7" in notes["C"],
-         "C shows the correct endpoint calculation followed by the stated arithmetic error")
+    need(r"[-9\cos(3\theta)]_0^{\pi/3}=18" in notes["C"],
+         "C shows the missing chain divisor calculation")
     need(
-        "omitting the factor \\(1/3\\)" in notes["D"] and "obtain 18" in notes["D"],
-        "D shows the omitted chain factor calculation",
+        "frequency instead of dividing" in notes["D"] and "=54" in notes["D"],
+        "D shows multiplication by frequency",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
     return record(
