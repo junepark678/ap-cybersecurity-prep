@@ -280,7 +280,10 @@ def _check_directions(
     c1, c2, c3 = part["rubric"]
     need(
         f"positive motion on {left} and {right} and negative motion on {middle}" in c1["earns"]
+        and "nearest thousandth" in c1["earns"]
+        and "inconsistent with the zero to the reported precision" in c1["not_earned"]
         and turns in c2["earns"]
+        and rf"t={round_half(float(first), 3):.3f}" in c2["earns"]
         and "velocity changes sign at each time" in c2["earns"]
         and c2["depends"] == {"rule": "requires", "point": "c1"}
         and "testing within each interval" in c3["earns"]
@@ -289,14 +292,23 @@ def _check_directions(
     )
     _examples(
         c1,
-        f"Positive on {left} and {right}, negative on {middle}.",
+        (
+            f"Positive on \\((0,{round_half(float(first), 3):.3f})\\) and "
+            f"\\(({second},4)\\), negative on "
+            f"\\(({round_half(float(first), 3):.3f},{second})\\)."
+        ),
         rf"Positive on {left}, negative on \(({first},{hi_tex})\).",
         reason="final positive interval",
     )
     _examples(
         c2,
-        rf"On {left}, {middle}, and {right}, the signs of velocity are \(+,-,+\). "
-        f"It reverses at {turns} because velocity changes sign at both times.",
+        (
+            rf"On \((0,{round_half(float(first), 3):.3f})\), "
+            rf"\(({round_half(float(first), 3):.3f},{second})\), and {right}, "
+            r"the signs of velocity are \(+,-,+\). "
+            f"It reverses at \\(t={round_half(float(first), 3):.3f}\\) "
+            f"and \\(t={second}\\) because velocity changes sign at both times."
+        ),
         rf"The cart changes direction at {turns} because \(v({first})=v({second})=0\).",
         reason="zero alone",
     )
