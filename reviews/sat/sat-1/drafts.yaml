@@ -6916,6 +6916,38 @@ editorial:
   report: reviews/sat/sat-1/editorial/math-round-fifteen.md
   findings:
   - sat-1-F117
+- id: sat-1-E023
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r2-lower-q02
+  - sat-1-r2-lower-q05
+  - sat-1-r2-lower-q09
+  source_sha256: 4befdf6152e5f97edfa048398c84ff85197e914127cd956eb095e3a74076d162
+  verdict: pass
+  report: reviews/sat/sat-1/editorial/reading-round-sixteen.md
+  findings: []
+- id: sat-1-E024
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m2-upper-q07
+  - sat-1-m2-upper-q11
+  source_sha256: adddca620d3a99e840ca494eb0a0699d6ea6db443efe92acde11493336963e01
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-round-sixteen.md
+  findings:
+  - sat-1-F118
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7679,21 +7711,28 @@ findings:
 - id: sat-1-F115
   item: sat-1-r2-lower-q02
   kind: rationale
-  status: open
+  status: fixed
   summary: The rationale and distractor note for D say the player accepts lessons. The passage says the
     older players teach her openings and does not describe her response. Ground the rejection of arrogance
     in the absence of boastful conduct and the evidence of persistence.
 - id: sat-1-F116
   item: sat-1-r2-lower-q05
   kind: rationale
-  status: open
+  status: fixed
   summary: The rationale and distractor note for B treat rehearsing for a week as proof of adequate preparation.
     The text establishes effort and gives a specific cause for the change in delivery. Explain that it
     gives no evidence that insufficient preparation caused the shift.
 - id: sat-1-F117
   item: sat-1-m2-upper-q11
   kind: duplicate
-  status: open
+  status: fixed
   summary: A10 and C11 both give the total amount and two per-unit weights, use the weighted total to
     solve for one component, and ask for the lower-weight component in A10 and higher-weight component
     in C11. The percentage-to-mass conversion adds arithmetic while preserving the same reasoning.
+- id: sat-1-F118
+  item: sat-1-m2-upper-q07
+  kind: duplicate
+  status: open
+  summary: C07 and B07 share the full graphing solution and the same two-intersection sum prompt. The
+    algebraic solutions differ. The permitted graphing route uses the same steps for either nonlinear
+    graph and either coordinate.

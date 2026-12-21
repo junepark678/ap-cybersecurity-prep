@@ -199,3 +199,13 @@ The inventory `f4aeea219055d8d2e54b0f8e614bf863a90f551e70680b1d5be479decd6da93e`
 **sat-1-F109 withdrawn in sat-d-3297.** B12 adds and subtracts a supplied margin from a supplied sample mean to construct a population-mean interval. C12 halves the width of a supplied interval and interprets the margin for the population mean.
 
 **sat-1-F110 withdrawn in sat-d-3299.** B17 matches a single constant after expansion because the x coefficients already match. C17 matches two independent coefficients in a one-variable identity and subtracts the resulting constants.
+
+## Recheck at 5fbd0121
+
+Inventory `901629edba50c53c662d2911bf05f2986a5ce30083caad7fed3785e50b7499fa`
+contains 444 candidates. Of the 22 refreshed comparisons, 21 were false
+positives. The chess explanation gives a partial meaning clue for the word
+“reluctant” on the other route. Replace the related distractor. The independent
+[Math editor](../sat-1/editorial/math-round-sixteen-cross.md) cleared the
+mixture question but flagged two items whose full graphing solution is to
+read two intersections and add a pair of coordinates. Revise the upper task.
