@@ -12,47 +12,56 @@ slot:
   figure: none
   family: trigonometric
   context: none
-  calculator: {class: none, ops: []}
+  calculator:
+    class: none
+    ops: []
   answer_form: exact-number
   check: exact
   difficulty: medium
   seconds: 120
   option_order: natural-numeric
   planned_key: B
-  fingerprint: {task_shape: recognize, given: formula, concept: sum-recognized-as-known-series}
+  fingerprint:
+    task_shape: recognize
+    given: formula
+    concept: sum-recognized-as-known-series
 stem:
-  - type: paragraph
-    text: >-
-      What is the sum of the series \(\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?
+- type: paragraph
+  text: What is the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
 options:
-  A: '\(0.1\)'
-  B: '\(0.5\)'
-  C: '\(0.866\)'
-  D: '\(1.047\)'
+  A: \(0.1\)
+  B: \(0.5\)
+  C: \(0.866\)
+  D: \(1.047\)
 key: B
 solution:
-  - type: paragraph
-    text: >-
-      The Maclaurin series for \(\sin x\) is \(\sum_{n=0}^{\infty}\frac{(-1)^n x^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\).
-      Substituting \(x=\pi/6\) gives the displayed series, so its sum is
-      \(\sin(\pi/6)=1/2\).
+- type: paragraph
+  text: The Maclaurin series for \(\sin x\) is \(\sum_{n=0}^{\infty}\frac{(-1)^n x^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\).
+    Substituting \(x=\pi/6\) gives the displayed series, so its sum is \(\sin(\pi/6)=1/2\).
 methods:
-  - name: recognize-sine-series
-    summary: Match the powers, alternating signs, and factorial denominators to the Maclaurin series for sine.
-  - name: evaluate-known-series
-    summary: Identify the displayed series as the Taylor series for sine at the stated input and evaluate.
+- name: recognize-sine-series
+  summary: Match the odd powers, alternating signs, and factorial denominators to the Maclaurin series
+    for sine.
+- name: differentiate-series-pattern
+  summary: Compare the powers and factorials with the sine expansion, then substitute pi/6.
 distractors:
-  - option: A
-    error: confuse-sine-and-cosine
-    note: Uses the cosine value at \(\pi/6\) instead of the sine value.
-  - option: C
-    error: use-first-term-only
-    note: Reports only the first term and ignores the remaining terms in the convergent series.
-  - option: D
-    error: double-series-input
-    note: Doubles the input angle when evaluating the recognized sine series.
+- option: A
+  error: decimal-place-evaluation-error
+  note: Makes an arithmetic or decimal-place error while evaluating the exact value 1/2.
+- option: C
+  error: confuse-sine-and-cosine
+  note: Uses cos(pi/6)=sqrt(3)/2 instead of sin(pi/6)=1/2.
+- option: D
+  error: report-angle-as-sine-value
+  note: Reports pi/3 as a decimal instead of evaluating sine at the given angle pi/6.
 skeleton: Recognize the Maclaurin series for sine and evaluate it at a familiar angle.
-params: {start: 0, angle_denominator: 6, exponent_base: 2, exponent_offset: 1, denominator_offset: 1}
+params:
+  start: 0
+  angle_denominator: 6
+  exponent_base: 2
+  exponent_offset: 1
 bindings:
-  - {in: stem, at: '0', text: 'What is the sum of the series \(\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?'}
-task: 'What is the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?'
+- in: stem
+  at: '0'
+  text: What is the sum of the series \(\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?
+task: What is the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
