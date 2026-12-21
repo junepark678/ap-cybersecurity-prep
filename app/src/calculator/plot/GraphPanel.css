@@ -1,0 +1,69 @@
+@layer components {
+  /* The calculator's graph panel (ADR 0004 section 4). Own design, built from the shared tokens; it reflows to one column
+     from 320 px up and every control keeps a 40 px target, so a narrow window or 200% zoom loses no control. */
+  .Graph { display: flex; flex-direction: column; gap: 14px; min-width: 0; max-width: 100%; color: var(--colour-ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.4; }
+  .Graph__title { margin: 0; font-size: var(--type-section-title); font-weight: var(--weight-medium); }
+
+  .Graph__legend { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .Graph__function { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); align-items: center; gap: 4px 10px; padding: 6px 10px; border: 1px solid var(--colour-divider); border-radius: 8px; }
+  .Graph__swatch { display: flex; align-items: center; }
+  .Graph__name { font-weight: var(--weight-bold); white-space: nowrap; }
+  .Graph__expression { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+  .Graph__facts { grid-column: 1 / -1; color: #3a3a3a; font-size: 14px; overflow-wrap: anywhere; }
+  .Graph__facts:empty { display: none; }
+  .Graph__empty { color: #3a3a3a; }
+
+  .Graph__tools, .Graph__row, .Graph__tableTools { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  .Graph__button {
+    min-height: 40px; padding: 0 14px; border: 1px solid var(--colour-ink); border-radius: 8px; background: var(--colour-page); color: var(--colour-ink);
+    font-size: var(--type-control); font-weight: var(--weight-bold); line-height: 1.2; text-align: center;
+  }
+  .Graph__button:hover { background: var(--colour-hover); }
+  .Graph__button:active { background: var(--colour-pressed); }
+  .Graph__button:disabled { border-color: var(--colour-disabled-fill); background: var(--colour-disabled-fill); color: var(--colour-disabled-ink); cursor: default; }
+  .Graph__button--primary { border-color: var(--colour-accent); background: var(--colour-accent); color: var(--colour-page); }
+  .Graph__button--primary:hover { background: var(--colour-accent-hover); }
+  .Graph__button--primary:active { background: var(--colour-accent-pressed); }
+
+  .Graph__stage { width: 100%; min-width: 0; }
+  .Graph__canvas { display: block; max-width: 100%; background: #ffffff; touch-action: none; cursor: crosshair; }
+  .Graph__hint { margin: 0; color: #3a3a3a; font-size: 13px; }
+  .Graph__view, .Graph__notice { margin: 0; font-size: 14px; }
+  .Graph__notice:empty { display: none; }
+
+  .Graph__group { min-width: 0; margin: 0; padding: 12px 16px 16px; border: 1px solid var(--colour-divider); border-radius: 8px; }
+  .Graph__legendTitle { margin: 0 0 8px; padding: 0 4px; font-size: 16px; font-weight: var(--weight-medium); }
+  .Graph__group > .Graph__legendTitle { padding: 0; }
+  .Graph__trace { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 10px 12px; align-items: end; }
+  .Graph__trace > .Graph__legendTitle, .Graph__trace > .Graph__field--wide, .Graph__trace > .Graph__readout { grid-column: 1 / -1; }
+  .Graph__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 10px 12px; margin-bottom: 8px; }
+  .Graph__field { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 16rem; }
+  .Graph__field--wide { max-width: none; }
+  .Graph__fieldLabel { font-size: 13px; font-weight: var(--weight-bold); }
+  .Graph__input {
+    width: 100%; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--colour-choice-border); border-radius: 6px; background: var(--colour-page);
+    font-family: var(--font-code); font-size: 14px;
+  }
+  select.Graph__input { font-family: var(--font-ui); }
+  .Graph__input[aria-invalid="true"] { border-color: var(--colour-danger); border-width: 2px; }
+  .Graph__input:disabled { border-color: var(--colour-disabled-fill); color: var(--colour-disabled-ink); }
+  .Graph__range { width: 100%; min-height: 40px; margin: 0; accent-color: var(--colour-accent); }
+  .Graph__readout { margin: 0; padding: 8px 10px; border-radius: 6px; background: var(--colour-chip); font-size: 14px; overflow-wrap: anywhere; }
+  .Graph__errors { margin: 8px 0 0; padding: 0; list-style: none; color: var(--colour-danger); font-size: 14px; font-weight: var(--weight-bold); }
+  .Graph__errors:empty { display: none; }
+  .Graph__bounds .Graph__button { align-self: start; }
+
+  .Graph__tableWrap { max-height: 22rem; margin-top: 10px; overflow: auto; border: 1px solid var(--colour-divider); border-radius: 6px; }
+  .Graph__table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .Graph__table caption { padding: 6px 10px; text-align: left; font-size: 13px; color: #3a3a3a; }
+  .Graph__table th, .Graph__table td { padding: 6px 10px; border-bottom: 1px solid #e3e3e3; text-align: right; font-family: var(--font-code); white-space: nowrap; }
+  .Graph__table thead th { position: sticky; top: 0; background: var(--colour-bar); font-family: var(--font-ui); font-weight: var(--weight-bold); }
+  .Graph__table tbody th { font-weight: var(--weight-regular); }
+
+  @media (max-width: 480px) {
+    .Graph__function { grid-template-columns: 44px minmax(0, 1fr); }
+    .Graph__expression { grid-column: 1 / -1; }
+    .Graph__group { padding: 10px 12px 14px; }
+    .Graph__field { max-width: none; }
+  }
+}
