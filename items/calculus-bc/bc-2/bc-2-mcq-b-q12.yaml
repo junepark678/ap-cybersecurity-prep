@@ -42,7 +42,7 @@ options:
   A: '\(14.197\)'
   B: '\(18.850\)'
   C: '\(28.274\)'
-  D: '\(28.394\)'
+  D: '\(32.927\)'
 key: A
 solution:
   - type: paragraph
@@ -51,14 +51,14 @@ solution:
   - type: math-display
     tex: 'A=2\left[\frac{1}{2}\int_0^{\pi/3}3^2\,d\theta+\frac{1}{2}\int_{\pi/3}^{\pi}(2+2\cos\theta)^2\,d\theta\right]=7\pi-\frac{9\sqrt{3}}{2}\approx14.197'
 methods:
-  - name: difference-of-polar-areas
+  - name: smaller-radius-split
     summary: Find the intersections, then integrate one half of the square of the smaller radius on each interval.
   - name: symmetry-and-half-interval
     summary: Use symmetry about the polar axis and split the half-plane integral at the positive intersection.
 distractors:
   - {option: B, error: use-full-cardioid, note: 'Uses the full cardioid area, 6π, or about 18.850.'}
   - {option: C, error: use-full-disk, note: 'Uses the full disk area, 9π, or about 28.274.'}
-  - {option: D, error: omit-symmetry-half, note: 'Doubles the common area without the polar-area factor of one half, giving about 28.394.'}
+  - {option: D, error: larger-radius-union, note: 'Uses the full cardioid and full disk areas, then subtracts the common area: 6π+9π−14.196920≈32.927.'}
 calculator_path:
   - op: intersect
     exprs: ["2+2*cos(x)", "3"]
@@ -68,7 +68,7 @@ calculator_path:
     expr: "0.5*(3^2+(2+2*cos(x))^2-abs(3^2-(2+2*cos(x))^2))"
     from: "0"
     to: "pi"
-    reads: θ=π/3≈1.0471976; smaller-radius split gives circle 3π/2≈4.712389 and cardioid 7π/2-9√3/4≈2.386; doubled total 7π-9√3/2≈14.197080, rounds to 14.197.
+    reads: θ=π/3≈1.0471976; smaller-radius split gives circle 3π/2≈4.712389 and cardioid 7π/2-9√3/4≈2.386; doubled total 7π-9√3/2≈14.196920, rounds to 14.197.
 skeleton: Find the two polar intersections, use symmetry, and integrate one half the square of the smaller radius on each interval split at the positive intersection.
 params: {base: 2, amplitude: 2, circle_radius: 3, theta_start: 0, turns: 2}
 bindings:
