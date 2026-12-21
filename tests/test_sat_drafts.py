@@ -316,6 +316,10 @@ def test_pilot_checks_join_current_items_and_measured_primary_returns(world: Any
     current = load_yaml(LEDGER.with_name("checks.yaml"))["rounds"][-1]
     checks = {row["id"]: row for row in current["covered_items"]}
     assert checks.keys() == items.keys()
+    final = ledger["editorial"][-1]
+    assert final["id"] == "sat-1-E027"
+    assert final["reviewer"]["line"] == "gpt-sol"
+    assert set(final["items"]) == items.keys()
     assert all(f["status"] in ("fixed", "withdrawn") for f in ledger["findings"])
     for row in ledger["rows"]:
         name = row["item"]
@@ -336,8 +340,10 @@ def test_pilot_checks_join_current_items_and_measured_primary_returns(world: Any
             )
         )
         assert Path(check["blind_result_ref"]).is_file()
-        primary = [s for s in row["solves"] if s["solver"]["line"] in {"gpt-astra", "gpt-terra"}]
-        assert len(primary) == len({s["solver"]["line"] for s in primary}) == 2
+        primary = row["solves"]
+        lines = {s["solver"]["line"] for s in primary}
+        assert len(primary) == 2 and lines == {"gpt-astra", "gpt-terra"}
+        assert final["reviewer"]["line"] not in lines
         assert len({s["sealed_sha256"] for s in primary}) == 2
         assert all(s["blind"] and s["agrees"] for s in primary)
         assert check["elapsed_seconds"] == max(s["seconds"] for s in primary)
