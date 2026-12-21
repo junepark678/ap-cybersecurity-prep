@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q03
+slot:
+  number: 3
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The flower bed, its dimensions and the four answer choices are composed for this form from general knowledge of area; no published, practice or public-domain question was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Cedar Fork community garden
+fingerprint:
+  task_shape: area-of-trapezoid-from-labelled-bases-and-height
+  concept: average-of-the-parallel-sides-times-height
+  evidence_kind: geometry-figure
+  direction: find-area
+stem:
+- type: paragraph
+  text: A flower bed at the Cedar Fork community garden is shaped like the figure shown, in which sides AB and DC are parallel and side AD is perpendicular to both of them. The lengths are given in feet.
+- type: figure
+- type: paragraph
+  text: What is the area, in square feet, of the flower bed?
+figure:
+  spec: figures/sat-1-m2-lower-q03.fig.yaml
+  svg: figures/sat-1-m2-lower-q03.svg
+  alt: 'Diagram: Flower bed ABCD with height AD. It shows 4 labelled points, 4 segments and 2 marked angles.'
+  long_description: The labelled points are A, B, C and D. Segment AB is labelled 21. Segment BC has no label. Segment CD is labelled 13. Segment DA is labelled 9. Angle BAD is marked as a right angle. Angle ADC is marked as a right angle.
+options:
+  A: \(34\)
+  B: \(117\)
+  C: \(153\)
+  D: \(189\)
+key: C
+rationale:
+- type: paragraph
+  text: Choice C is correct. The area of a trapezoid is the average of the lengths of the parallel sides times the distance between them. The parallel sides are 13 and 21 feet and the distance between them is 9 feet, so the area is \(\frac{13 + 21}{2} \times 9 = 17 \times 9 = 153\) square feet.
+- type: paragraph
+  text: Choice A is incorrect because 34 is the sum of the parallel sides; it is not multiplied by the height or halved. Choice B is incorrect because \(13 \times 9 = 117\) treats the shorter side as the width of a rectangle. Choice D is incorrect because \(21 \times 9 = 189\) treats the longer side as the width of a rectangle.
+distractors:
+- option: A
+  error: adds-the-parallel-sides-only
+  note: Adds 13 and 21 and stops, without halving the sum or multiplying by the height.
+- option: B
+  error: short-base-times-height
+  note: Multiplies the shorter parallel side, 13, by the height, 9, as if the bed were a rectangle.
+- option: D
+  error: long-base-times-height
+  note: Multiplies the longer parallel side, 21, by the height, 9, as if the bed were a rectangle.
+calculator_path:
+- op: evaluate
+  expr: (13+21)/2*9
+  reads: '153'
+skeleton: Use the labelled lengths of the two parallel sides and the perpendicular distance between them to find the area of a trapezoid as the average of the parallel sides times the height.
+params:
+  bottom: 21
+  top: 13
+  height: 9
+task: What is the area, in square feet, of the flower bed?
+bindings:
+- in: figure
+  at: segments.ab.label
+  text: <<bottom>>
+- in: figure
+  at: segments.cd.label
+  text: <<top>>
+- in: figure
+  at: segments.da.label
+  text: <<height>>
+- in: figure
+  at: title
+  text: Flower bed ABCD with height AD
+- in: path
+  text: (<<top>>+<<bottom>>)/2*<<height>>

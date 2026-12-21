@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q15
+slot:
+  number: 15
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The inequality and its four solution sets are composed for this form from general knowledge of linear inequalities; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: solve-inequality-with-negative-factor
+  concept: reverse-the-inequality-when-dividing-by-a-negative
+  evidence_kind: symbolic
+  direction: choose-the-solution-set
+stem:
+- type: paragraph
+  text: Which of the following is the solution set of the inequality \(-3(2x - 4) > 18\)?
+options:
+  A: \(x < -1\)
+  B: \(x > -1\)
+  C: \(x > -5\)
+  D: \(x < -5\)
+key: A
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Distributing gives \(-6x + 12 > 18\), so \(-6x > 6\). Dividing both sides by \(-6\) reverses the inequality: \(x < -1\). Check: at \(x = -2\), \(-3(-4 - 4) = 24 > 18\), and at \(x = 0\), \(-3(-4) = 12\), which is not greater than 18.'
+- type: paragraph
+  text: Choice B is incorrect because it divides by \(-6\) without reversing the inequality symbol. Choice C is incorrect because it has the distribution sign error of Choice D and also does not reverse the symbol. Choice D is incorrect because it distributes \(-3\) over \(-4\) as \(-12\), which leads to \(-6x > 30\).
+distractors:
+- option: B
+  error: does-not-reverse-the-inequality
+  note: Divides both sides by -6 to get x = -1 as the boundary and keeps the symbol >.
+- option: C
+  error: sign-error-and-no-reversal
+  note: Distributes -3 over -4 as -12, and also keeps the symbol > when dividing by -6.
+- option: D
+  error: sign-error-when-distributing
+  note: Distributes -3 over -4 as -12, which gives -6x > 30; it then reverses the symbol correctly but lands on the boundary -5.
+skeleton: Distribute a negative factor, isolate the variable and reverse the inequality symbol when dividing both sides by a negative number.
+params:
+  k: 3
+  a: 2
+  b: 4
+  c: 18
+task: Which of the following is the solution set of the inequality \(-3(2x - 4) > 18\)?
+bindings:
+- in: stem
+  text: \(-<<k>>(<<a>>x - <<b>>) > <<c>>\)

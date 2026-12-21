@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q14
+slot:
+  number: 14
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The right triangle, its two labelled sides and the four ratios are composed for this form from general knowledge of right-triangle trigonometry; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: tangent-from-hypotenuse-and-leg
+  concept: find-the-missing-leg-first
+  evidence_kind: geometry-figure
+  direction: find-trigonometric-ratio
+stem:
+- type: paragraph
+  text: In the figure, triangle \(ABC\) has a right angle at \(C\). The lengths of \(AB\) and \(BC\) are given, in the same unit.
+- type: figure
+- type: paragraph
+  text: What is the value of \(\tan A\)?
+figure:
+  spec: figures/sat-1-m2-lower-q14.fig.yaml
+  svg: figures/sat-1-m2-lower-q14.svg
+  alt: 'Diagram: Right triangle ABC with two labelled sides. It shows 3 labelled points, 3 segments and 1 marked angle.'
+  long_description: The labelled points are A, B and C. Segment AB is labelled 17. Segment BC is labelled 8. Segment CA has no label. Angle ACB is marked as a right angle.
+options:
+  A: \(\frac{8}{17}\)
+  B: \(\frac{8}{15}\)
+  C: \(\frac{15}{17}\)
+  D: \(\frac{15}{8}\)
+key: B
+rationale:
+- type: paragraph
+  text: Choice B is correct. The side opposite angle \(A\) is \(BC = 8\) and the side adjacent to it is \(AC\). By the Pythagorean theorem, \(AC = \sqrt{17^2 - 8^2} = \sqrt{225} = 15\). So \(\tan A = \frac{\text{opposite}}{\text{adjacent}} = \frac{8}{15}\).
+- type: paragraph
+  text: Choice A is incorrect because \(\frac{8}{17}\) is \(\sin A\), opposite over hypotenuse. Choice C is incorrect because \(\frac{15}{17}\) is \(\cos A\), adjacent over hypotenuse. Choice D is incorrect because \(\frac{15}{8}\) is the reciprocal of \(\tan A\), adjacent over opposite.
+distractors:
+- option: A
+  error: sine-for-tangent
+  note: Divides the opposite side, 8, by the hypotenuse, 17, which is the sine of A.
+- option: C
+  error: cosine-for-tangent
+  note: Divides the missing adjacent side, 15, by the hypotenuse, 17, which is the cosine of A.
+- option: D
+  error: ratio-inverted
+  note: Finds the missing leg and both legs correctly but divides adjacent by opposite.
+skeleton: Find the missing leg of a right triangle from the hypotenuse and the other leg, then form the ratio of the leg opposite the angle to the leg adjacent to it.
+params:
+  hyp: 17
+  leg: 8
+task: What is the value of \(\tan A\)?
+bindings:
+- in: figure
+  at: segments.ab.label
+  text: <<hyp>>
+- in: figure
+  at: segments.bc.label
+  text: <<leg>>
+- in: figure
+  at: title
+  text: Right triangle ABC with two labelled sides

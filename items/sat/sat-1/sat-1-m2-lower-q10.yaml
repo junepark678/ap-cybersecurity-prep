@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q10
+slot:
+  number: 10
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The quadratic expression and its four factored forms are composed for this form from general knowledge of equivalent expressions; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-factored-form-of-a-quadratic
+  concept: factor-pair-with-given-sum-and-product
+  evidence_kind: symbolic
+  direction: choose-equivalent-expression
+stem:
+- type: paragraph
+  text: Which of the following is equivalent to \(x^2 - 5x - 24\)?
+options:
+  A: \((x + 8)(x - 3)\)
+  B: \((x - 6)(x + 4)\)
+  C: \((x - 8)(x - 3)\)
+  D: \((x - 8)(x + 3)\)
+key: D
+rationale:
+- type: paragraph
+  text: Choice D is correct. The factors need a product of \(-24\) and a sum of \(-5\). The numbers \(-8\) and \(3\) do both, so \(x^2 - 5x - 24 = (x - 8)(x + 3)\). Expanding gives \(x^2 + 3x - 8x - 24\), which is the original expression.
+- type: paragraph
+  text: Choice A is incorrect because it expands to \(x^2 + 5x - 24\), which has the opposite middle term. Choice B is incorrect because it expands to \(x^2 - 2x - 24\); 6 and 4 have the product 24 but not the right difference. Choice C is incorrect because it expands to \(x^2 - 11x + 24\), which has a positive constant.
+distractors:
+- option: A
+  error: signs-of-both-factors-reversed
+  note: Chooses the right pair, 8 and 3, but gives the factors opposite signs, so the middle term is +5x.
+- option: B
+  error: factor-pair-with-wrong-difference
+  note: Uses 6 and 4, a factor pair of 24, but (x - 6)(x + 4) has the middle term -2x, not -5x.
+- option: C
+  error: both-factors-negative
+  note: Uses -8 and -3, whose sum is right in size but whose product is +24, not -24.
+skeleton: Find the two integers whose product is the constant term and whose sum is the coefficient of the linear term, and write them as binomial factors.
+params:
+  power: 2
+  b: 5
+  c: 24
+task: Which of the following is equivalent to \(x^2 - 5x - 24\)?
+bindings:
+- in: stem
+  text: \(x^<<power>> - <<b>>x - <<c>>\)

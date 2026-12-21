@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q09
+slot:
+  number: 9
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The parallel lines, the transversal and the two angle expressions are composed for this form from general knowledge of angle relationships; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: find-angle-from-corresponding-angle-expressions
+  concept: parallel-lines-and-a-transversal
+  evidence_kind: symbolic
+  direction: solve-then-substitute
+stem:
+- type: paragraph
+  text: Lines \(m\) and \(n\) are parallel and are cut by a transversal. An angle formed with line \(m\) measures \(5x + 8\) degrees, and the corresponding angle formed with line \(n\) measures \(3x + 40\) degrees. What is the measure, in degrees, of the angle formed with line \(m\)?
+options:
+  A: \(16\)
+  B: \(80\)
+  C: \(88\)
+  D: \(92\)
+key: C
+rationale:
+- type: paragraph
+  text: Choice C is correct. Corresponding angles of parallel lines are equal, so \(5x + 8 = 3x + 40\), which gives \(2x = 32\) and \(x = 16\). The angle formed with line \(m\) measures \(5(16) + 8 = 88\) degrees.
+- type: paragraph
+  text: Choice A is incorrect because 16 is the value of \(x\), not an angle measure. Choice B is incorrect because \(5(16) = 80\) leaves out the added 8. Choice D is incorrect because 92 is the supplement of 88; corresponding angles of parallel lines are equal, not supplementary.
+distractors:
+- option: A
+  error: reports-x-for-angle
+  note: Solves for x correctly, 16, and stops before substituting into the angle expression.
+- option: B
+  error: omits-constant-term
+  note: Substitutes x = 16 into the coefficient 5x only and leaves out the +8.
+- option: D
+  error: supplement-for-equal-angles
+  note: Treats the two angles as a supplementary pair, so the answer is 180 - 88 = 92.
+skeleton: Set the expressions for two corresponding angles of parallel lines equal, solve for the variable and substitute it into the expression for the requested angle.
+params:
+  a: 5
+  b: 8
+  c: 3
+  d: 40
+task: What is the measure, in degrees, of the angle formed with line \(m\)?
+bindings:
+- in: stem
+  text: \(<<a>>x + <<b>>\)
+- in: stem
+  text: \(<<c>>x + <<d>>\)

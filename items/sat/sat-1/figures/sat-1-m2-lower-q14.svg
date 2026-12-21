@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="216" viewBox="0 0 328 216" role="img" font-family="sans-serif" font-size="14">
+<title>Right triangle ABC with two labelled sides</title>
+<rect width="328" height="216" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="16" data-xmin="0" data-ymax="8">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right triangle ABC with two labelled sides</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="284" y1="176" x2="44" y2="48"/>
+<line class="segment" data-from="B" data-to="C" x1="44" y1="48" x2="44" y2="176"/>
+<line class="segment" data-from="C" data-to="A" x1="44" y1="176" x2="284" y2="176"/>
+<polyline class="right-angle" data-at="C" data-from="A" data-to="B" points="55,176 55,165 44,165"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="284" cy="176" r="3"/>
+<text class="point-label" data-id="A" x="297.53" y="184.61">A</text>
+<circle class="vertex" data-id="B" cx="44" cy="48" r="3"/>
+<text class="point-label" data-id="B" x="34.42" y="42.79">B</text>
+<circle class="vertex" data-id="C" cx="44" cy="176" r="3"/>
+<text class="point-label" data-id="C" x="31.65" y="187.59">C</text>
+<text class="segment-label" data-from="A" data-to="B" x="170.59" y="103.65">17</text>
+<text class="segment-label" data-from="B" data-to="C" x="30" y="116">8</text>
+</g>
+</g>
+</svg>

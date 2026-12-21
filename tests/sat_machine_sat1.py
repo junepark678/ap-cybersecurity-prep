@@ -1371,6 +1371,1106 @@ def check_q22() -> dict[str, Any]:
     )
 
 
+# -- module m2-lower (22 items) --------------------------------------------------------------------
+#
+# The easier second-stage Math module. Every key is recomputed by two methods that share no code and
+# every named wrong value or option is reproduced from the same params, as for module m1.
+
+
+def fraction_text(text: str) -> Fraction:
+    """A number written as an inline formula: an integer, a decimal or a fraction, with a sign."""
+    match = re.fullmatch(r"\\\((-?)(?:(\d+(?:\.\d+)?)|\\frac\{(\d+)\}\{(\d+)\})\\\)", text)
+    need(match is not None, f"the option {text!r} is not a number or a fraction")
+    sign, whole, top, bottom = match.groups()
+    value = Fraction(whole) if whole is not None else Fraction(int(top), int(bottom))
+    return -value if sign else value
+
+
+def inequality_text(text: str) -> tuple[str, Fraction]:
+    """(symbol, bound) of an option written `\\(v > n\\)`, `\\(v < n\\)` or `\\(v \\ge n\\)`."""
+    match = re.fullmatch(r"\\\([xk] (>|<|\\ge) (-?\d+)\\\)", text)
+    need(match is not None, f"the option {text!r} is not a one-variable inequality")
+    symbol = {">": ">", "<": "<", "\\ge": ">="}[match.group(1)]
+    return symbol, Fraction(int(match.group(2)))
+
+
+def holds(symbol: str, value: Fraction, bound: Fraction) -> bool:
+    return {">": value > bound, "<": value < bound, ">=": value >= bound}[symbol]
+
+
+def reads_match(item: dict[str, Any], index: int, at: float, claimed: Fraction) -> bool:
+    """Whether calculator step `index`, an evaluation at `at`, truly reads `claimed` and says so."""
+    step = item["calculator_path"][index]
+    result = bc_calc_expr.compile_expr(step["expr"])(at)
+    return (
+        step["op"] == "evaluate"
+        and abs(result - float(claimed)) < 1e-9
+        and Fraction(str(step["reads"])) == claimed
+    )
+
+
+def readout_is_held(
+    item: dict[str, Any], index: int, want: Fraction, wrong: list[Fraction] | None = None
+) -> None:
+    """The readout of an evaluation step is the true value, and a nearby or a distractor value is
+    refused as a readout of the same step."""
+    need(reads_match(item, index, 0.0, want), f"calculator step {index + 1} does not read {want}")
+    refused = [want + 1, want - 1, *(wrong or [])]
+    need(
+        not any(reads_match(item, index, 0.0, w) for w in refused if w != want),
+        f"calculator step {index + 1} would accept a wrong readout",
+    )
+
+
+def reads_numbers(step: dict[str, Any]) -> list[Fraction]:
+    return [Fraction(t) for t in re.findall(r"-?\d+(?:\.\d+)?", step["reads"])]
+
+
+def read_back(item: dict[str, Any]) -> dict[str, Any]:
+    spec = spec_of(item)
+    svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
+    need(sat_figures.check_svg(spec, svg) == [], "the drawn SVG disagrees with its spec")
+    return spec
+
+
+# -- m2-lower q01: an exponential function from its graph ------------------------------------------
+
+L01_TASK = r"Which of the following equations defines \(f\)?"
+L01_BINDINGS = [
+    bound("figure", "<<start>>*<<base>>^x", "curves.f.expr"),
+    bound("figure", "y = f(x)", "curves.f.label"),
+]
+L01_EXPONENTIAL = re.compile(r"\\\(f\(x\) = (\d+)\((\d+)\)\^x\\\)")
+
+
+def check_l01() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q01")
+    start, base = inputs(item, "start", "base", task=L01_TASK, bindings=L01_BINDINGS)
+    spec = read_back(item)
+    need(spec["curves"][0]["expr"] == f"{start}*{base}^x", "the figure's curve is not the params'")
+    marked = [(Fraction(str(p["x"])), Fraction(str(p["y"]))) for p in spec["points"]]
+    # Method 1: the marked values have a constant ratio and start at the y-intercept, so the
+    # equation is a(b)^x with a and b read from them; an option is the key only if it has that form.
+    ordered = sorted(marked)
+    ratios = {ordered[i + 1][1] / ordered[i][1] for i in range(len(ordered) - 1)}
+    need(len(ratios) == 1 and ordered[0][0] == 0, "the marked points are not a growth sequence")
+    ratio = ratios.pop()
+    forms = {k: L01_EXPONENTIAL.fullmatch(t) for k, t in item["options"].items()}
+    by_ratio = [
+        k
+        for k, m in forms.items()
+        if m is not None
+        and (Fraction(int(m.group(1))), Fraction(int(m.group(2)))) == (ordered[0][1], ratio)
+    ]
+    keyed(item, by_ratio)
+
+    # Method 2: every option, and the figure's own curve, evaluated at each marked point.
+    def function(text: str) -> Any:
+        body = text.removeprefix(r"\(f(x) = ").removesuffix(r"\)")
+        return bc_calc_expr.compile_expr(re.sub(r"(\d)([x(])", r"\1*\2", body))
+
+    curve = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
+    need(all(abs(curve(float(x)) - float(y)) < 1e-9 for x, y in marked), "the curve misses a point")
+
+    def through(letter: str) -> list[bool]:
+        f = function(item["options"][letter])
+        return [abs(f(float(x)) - float(y)) < 1e-9 for x, y in ordered]
+
+    keyed(item, [k for k in item["options"] if all(through(k))])
+    wrong = named_wrong(item)
+    need(
+        item["options"][wrong["swaps-initial-value-and-base"]]
+        == rf"\(f(x) = {int(base)}({int(start)})^x\)",
+        "swaps-initial-value-and-base is not the swapped form",
+    )
+    for error in ("linear-through-first-two-points", "power-function-for-exponential"):
+        flags = through(wrong[error])
+        need(flags == [True, True, False], f"{error} is not right at the first two points only")
+    return record(
+        "structural",
+        f"f(x) = {int(start)}({int(ratio)})^x from (0, {int(ordered[0][1])}), "
+        f"(1, {int(ordered[1][1])}), (2, {int(ordered[2][1])})",
+        ["constant ratio of the marked values", "options evaluated at the marked points"],
+    )
+
+
+# -- m2-lower q02: a linear equation with a fraction -----------------------------------------------
+
+L02_TASK = r"What value of \(x\) satisfies the equation \(\frac{3x}{5} + 4 = 13\)?"
+L02_BINDINGS = [bound("stem", r"\(\frac{<<a>>x}{<<b>>} + <<c>> = <<d>>\)")]
+
+
+def check_l02() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q02")
+    a, b, c, d = inputs(item, "a", "b", "c", "d", task=L02_TASK, bindings=L02_BINDINGS)
+    # Method 1: undo the constant, then the fraction, in reverse order.
+    by_inverse = (d - c) * b / a
+    # Method 2: substitute every option, and every integer in a range, into the equation.
+    options = numeric_options(item)
+    solutions = [Fraction(x) for x in range(-200, 201) if a * x / b + c == d]
+    need(solutions == [by_inverse], f"the scan finds {solutions}")
+    keyed(item, [k for k, v in options.items() if a * v / b + c == d])
+    wrong = named_wrong(item)
+    need(options[wrong["stops-before-isolating-x"]] == d - c, "stops-before-isolating-x")
+    need(options[wrong["multiplies-by-numerator"]] == (d - c) * a, "multiplies-by-numerator")
+    need(options[wrong["divides-by-coefficient-only"]] == (d - c) / a, "divides-by-coefficient")
+    return record(
+        "exact",
+        f"{int(a)}x/{int(b)} + {int(c)} = {int(d)}, x = {by_inverse}",
+        ["inverse operations in reverse order", "each option and an integer scan substituted"],
+    )
+
+
+# -- m2-lower q03: the area of a trapezoid ---------------------------------------------------------
+
+L03_TASK = "What is the area, in square feet, of the flower bed?"
+L03_BINDINGS = [
+    bound("figure", "<<bottom>>", "segments.ab.label"),
+    bound("figure", "<<top>>", "segments.cd.label"),
+    bound("figure", "<<height>>", "segments.da.label"),
+    bound("figure", "Flower bed ABCD with height AD", "title"),
+    bound("path", "(<<top>>+<<bottom>>)/2*<<height>>"),
+]
+
+
+def check_l03() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q03")
+    bottom, top, height = inputs(
+        item, "bottom", "top", "height", task=L03_TASK, bindings=L03_BINDINGS
+    )
+    spec = read_back(item)
+    drawn = {p["id"]: (Fraction(str(p["x"])), Fraction(str(p["y"]))) for p in spec["points"]}
+    need(
+        drawn
+        == {
+            "A": (Fraction(0), Fraction(0)),
+            "B": (bottom, Fraction(0)),
+            "C": (top, height),
+            "D": (Fraction(0), height),
+        },
+        "the drawn trapezoid is not the one the params give",
+    )
+    need(
+        {(a["at"], a["from"], a["to"]) for a in spec["angles"] if a.get("right")}
+        == {("A", "B", "D"), ("D", "A", "C")},
+        "the right angles are not at A and D",
+    )
+    # Method 1: the average of the parallel sides times the height.
+    by_formula = (top + bottom) / 2 * height
+    # Method 2: the shoelace formula on the drawn corners A, B, C, D.
+    by_shoelace = shoelace([drawn["A"], drawn["B"], drawn["C"], drawn["D"]])
+    need(by_formula == by_shoelace, f"{by_formula} and {by_shoelace} disagree")
+    options = numeric_options(item)
+    key_letter(item, options, by_formula)
+    wrong = named_wrong(item)
+    need(options[wrong["adds-the-parallel-sides-only"]] == top + bottom, "adds-the-parallel-sides")
+    need(options[wrong["short-base-times-height"]] == top * height, "short-base-times-height")
+    need(options[wrong["long-base-times-height"]] == bottom * height, "long-base-times-height")
+    readout_is_held(
+        item,
+        0,
+        by_formula,
+        [top + bottom, top * height, bottom * height],
+    )
+    return record(
+        "exact",
+        f"(({int(top)} + {int(bottom)}) / 2) x {int(height)} = {by_formula}",
+        ["average of the parallel sides times the height", "shoelace formula on the drawn corners"],
+    )
+
+
+# -- m2-lower q04: a probability from a bar graph --------------------------------------------------
+
+L04_TASK = (
+    "What is the probability that the member chosen plays a brass or a percussion instrument?"
+)
+L04_BINDINGS = [
+    bound("figure", "Orchestra members by section", "title"),
+    bound("figure", "Section", "x_label"),
+    bound("figure", "Number of members", "y_label"),
+    bound("figure", "Strings, Woodwinds, Brass, Percussion", "categories"),
+    bound("figure", "Members", "series.members.label"),
+    bound(
+        "figure",
+        "<<strings>>, <<woodwinds>>, <<brass>>, <<percussion>>",
+        "series.members.values",
+    ),
+]
+
+
+def check_l04() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q04")
+    strings, woodwinds, brass, percussion = inputs(
+        item, "strings", "woodwinds", "brass", "percussion", task=L04_TASK, bindings=L04_BINDINGS
+    )
+    spec = read_back(item)
+    need(
+        spec["categories"] == ["Strings", "Woodwinds", "Brass", "Percussion"]
+        and [Fraction(v) for v in spec["series"][0]["values"]]
+        == [strings, woodwinds, brass, percussion],
+        "the bars are not the params",
+    )
+    total = strings + woodwinds + brass + percussion
+    # Method 1: favourable members over all members.
+    by_count = (brass + percussion) / total
+    # Method 2: one minus the probability of the opposite event, and a list of every member.
+    by_complement = 1 - (strings + woodwinds) / total
+    members = (
+        ["s"] * int(strings) + ["w"] * int(woodwinds) + ["b"] * int(brass) + ["p"] * int(percussion)
+    )
+    by_list = Fraction(sum(1 for m in members if m in "bp"), len(members))
+    need(by_count == by_complement == by_list, "the three routes disagree")
+    key = entry_checks(item, [by_count])
+    wrong = named_wrong(item)
+    need(lib.parse(wrong["brass-only"]) == brass / total, "brass-only")
+    need(lib.parse(wrong["count-for-probability"]) == brass + percussion, "count-for-probability")
+    need(
+        lib.parse(wrong["complement-of-the-event"]) == (strings + woodwinds) / total,
+        "complement-of-the-event",
+    )
+    return record(
+        "exact",
+        f"({int(brass)} + {int(percussion)}) / {int(total)} = {by_count}",
+        [
+            "favourable count over the total",
+            "complement of the opposite event and a list of members",
+        ],
+        key,
+    )
+
+
+# -- m2-lower q05: the time a dropped stone is at a height -----------------------------------------
+
+L05_TASK = "After how many seconds is the stone 10 meters above the river?"
+L05_BINDINGS = [
+    bound("stem", r"\(h(t) = <<height>> - <<coef>>t^<<power>>\)"),
+    bound("stem", "<<target>> meters above the river"),
+]
+
+
+def check_l05() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q05")
+    height, coef, power, target = inputs(
+        item, "height", "coef", "power", "target", task=L05_TASK, bindings=L05_BINDINGS
+    )
+    need(power == 2, "this check reads a squared term")
+    # Method 1: isolate t^2 and take the exact positive root.
+    squared = (height - target) / coef
+    by_root = _exact_sqrt(squared)
+    # Method 2: the model evaluated at each whole second, and at each option.
+    scan = [Fraction(t) for t in range(0, 101) if height - coef * t * t == target]
+    need(scan == [by_root], f"the scan finds {scan}")
+    options = numeric_options(item)
+    keyed(item, [k for k, v in options.items() if height - coef * v * v == target])
+    wrong = named_wrong(item)
+    need(options[wrong["reports-t-squared"]] == squared, "reports-t-squared")
+    need(options[wrong["reports-the-drop-in-height"]] == height - target, "reports-the-drop")
+    need(options[wrong["reports-the-target-height"]] == target, "reports-the-target-height")
+    return record(
+        "exact",
+        f"{int(height)} - {int(coef)}t^2 = {int(target)}, t = {by_root}",
+        ["isolate t^2 and take the positive root", "model evaluated at each whole second"],
+    )
+
+
+# -- m2-lower q06: when a decreasing line reaches zero ---------------------------------------------
+
+L06_TASK = "How many hours after the hiker starts will the hiker reach the lookout?"
+L06_BINDINGS = [
+    bound("figure", "<<start>>-<<rate>>*x", "curves.f.expr"),
+    bound("figure", "Distance remaining", "curves.f.label"),
+]
+
+
+def check_l06() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q06")
+    start, rate = inputs(item, "start", "rate", task=L06_TASK, bindings=L06_BINDINGS)
+    spec = read_back(item)
+    need(spec["curves"][0]["expr"] == f"{start}-{rate}*x", "the curve is not the params'")
+    marked = [(Fraction(str(p["x"])), Fraction(str(p["y"]))) for p in spec["points"]]
+    (x1, y1), (x2, y2) = marked
+    # Method 1: slope and intercept from the two marked points, then the zero.
+    slope = (y2 - y1) / (x2 - x1)
+    intercept = y1 - slope * x1
+    by_points = -intercept / slope
+    # Method 2: the figure's own expression scanned on a quarter-hour grid for its zero.
+    curve = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
+    zeros = [Fraction(n, 4) for n in range(0, 81) if abs(curve(n / 4)) < 1e-9]
+    need(zeros == [by_points], f"the scan finds {zeros}")
+    key = entry_checks(item, [by_points])
+    wrong = named_wrong(item)
+    end = Fraction(str(spec["curves"][0]["domain"][1]))
+    need(lib.parse(wrong["reads-end-of-drawn-line"]) == end, "reads-end-of-drawn-line")
+    need(lib.parse(wrong["reports-the-speed"]) == rate, "reports-the-speed")
+    need(
+        lib.parse(wrong["reports-the-starting-distance"]) == start, "reports-the-starting-distance"
+    )
+    return record(
+        "exact",
+        f"d = {int(intercept)} - {int(-slope)}t, d = 0 at t = {by_points}",
+        [
+            "slope and intercept from the two marked points",
+            "the figure's expression scanned for its zero",
+        ],
+        key,
+    )
+
+
+# -- m2-lower q07: the sum of two intersection x-coordinates ---------------------------------------
+
+L07_TASK = r"What is the sum of the \(x\)-coordinates of these two points?"
+L07_BINDINGS = [
+    bound("stem", r"\(y = x^<<power>> - x - <<const>>\)"),
+    bound("stem", r"\(y = <<slope>>x + <<intercept>>\)"),
+    bound("path", "x^<<power>>-x-<<const>>"),
+    bound("path", "<<slope>>*x+<<intercept>>"),
+]
+
+
+def check_l07() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q07")
+    power, const, slope, intercept = inputs(
+        item, "power", "const", "slope", "intercept", task=L07_TASK, bindings=L07_BINDINGS
+    )
+    need(power == 2, "this check reads a parabola")
+    # Method 1: x^2 - (1 + slope)x - (const + intercept) = 0, so the roots add to 1 + slope.
+    by_vieta = 1 + slope
+    # Method 2: every whole x where the two expressions agree, and their sum.
+    meets = [Fraction(x) for x in range(-100, 101) if x * x - x - const == slope * x + intercept]
+    need(len(meets) == 2, f"the scan finds {meets}")
+    need(sum(meets) == by_vieta, f"{sum(meets)} and {by_vieta} disagree")
+    key = entry_checks(item, [by_vieta])
+    wrong = named_wrong(item)
+    low, high = meets
+    need(lib.parse(wrong["difference-instead-of-sum"]) == high - low, "difference-instead-of-sum")
+    need(lib.parse(wrong["product-instead-of-sum"]) == low * high, "product-instead-of-sum")
+    ys = sum(slope * x + intercept for x in meets)
+    need(lib.parse(wrong["sums-the-y-coordinates"]) == ys, "sums-the-y-coordinates")
+    first, second = item["calculator_path"]
+    need(
+        first["op"] == second["op"] == "plot"
+        and first["expr"] == f"x^{int(power)}-x-{int(const)}"
+        and second["expr"] == f"{int(slope)}*x+{int(intercept)}",
+        "the calculator path does not plot the two expressions of the stem, parabola first",
+    )
+    # The first readout comes before the line is plotted, so it claims only what the parabola
+    # alone shows (its lowest point), and the intersections are read after the second plot.
+    need(reads_numbers(first) == [Fraction(1, 2)], "the first readout is not the vertex")
+    need(
+        "intersect" not in first["reads"] and "cross" not in first["reads"],
+        "the first readout claims an intersection before the line is plotted",
+    )
+    claimed = sorted(reads_numbers(second))
+    need(claimed == sorted(meets), f"the second readout names {claimed}, not {sorted(meets)}")
+
+    def parabola(x: Fraction) -> Fraction:
+        return x * x - x - const
+
+    def line(x: Fraction) -> Fraction:
+        return slope * x + intercept
+
+    need(all(parabola(x) == line(x) for x in claimed), "a claimed point is not an intersection")
+    need(
+        not any(parabola(x + 1) == line(x + 1) or parabola(x - 1) == line(x - 1) for x in claimed),
+        "a shifted x-coordinate would still be read as an intersection",
+    )
+    return record(
+        "exact",
+        f"x^2 - 3x - 10 = 0, x = {int(low)} and {int(high)}, sum {by_vieta}",
+        ["sum of the roots of the quadratic", "scan of whole x where the expressions agree"],
+        key,
+    )
+
+
+# -- m2-lower q08: the y-intercept of a line in standard form --------------------------------------
+
+L08_TASK = r"What is the value of \(b\)?"
+L08_BINDINGS = [
+    bound("stem", r"\(<<a>>x + <<b>>y = <<c>>\)"),
+    bound("stem", r"\((<<zero>>, b)\)"),
+]
+
+
+def check_l08() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q08")
+    a, b, c, zero = inputs(item, "a", "b", "c", "zero", task=L08_TASK, bindings=L08_BINDINGS)
+    need(zero == 0, "the point is on the y-axis")
+    # Method 1: set x = 0 in the equation and solve for y.
+    by_substitution = (c - a * zero) / b
+    # Method 2: two other points of the line, found by choosing x = b and x = 2b, and the line
+    # through them carried back to x = 0.
+    first = (b, (c - a * b) / b)
+    second = (2 * b, (c - a * 2 * b) / b)
+    slope = (second[1] - first[1]) / (second[0] - first[0])
+    intercept = first[1] - slope * first[0]
+    need(slope == -a / b, f"the slope through the two points is {slope}")
+    need(by_substitution == intercept, f"{by_substitution} and {intercept} disagree")
+    options = numeric_options(item)
+    key_letter(item, options, intercept)
+    wrong = named_wrong(item)
+    need(options[wrong["coefficient-as-intercept"]] == b, "coefficient-as-intercept")
+    need(options[wrong["x-intercept-for-y-intercept"]] == c / a, "x-intercept-for-y-intercept")
+    need(options[wrong["constant-as-intercept"]] == c, "constant-as-intercept")
+    return record(
+        "exact",
+        f"{int(a)}(0) + {int(b)}b = {int(c)}, b = {by_substitution}",
+        ["x set to 0 in the equation", "line through two other points carried back to x = 0"],
+    )
+
+
+# -- m2-lower q09: corresponding angles of parallel lines ------------------------------------------
+
+L09_TASK = r"What is the measure, in degrees, of the angle formed with line \(m\)?"
+L09_BINDINGS = [
+    bound("stem", r"\(<<a>>x + <<b>>\)"),
+    bound("stem", r"\(<<c>>x + <<d>>\)"),
+]
+
+
+def check_l09() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q09")
+    a, b, c, d = inputs(item, "a", "b", "c", "d", task=L09_TASK, bindings=L09_BINDINGS)
+    # Method 1: equal corresponding angles, solved for x.
+    x = (d - b) / (a - c)
+    by_solving = a * x + b
+    # Method 2: every whole x from 0 to 90 whose two angles agree and fit in a straight line.
+    scan = [Fraction(v) for v in range(0, 91) if a * v + b == c * v + d and 0 < a * v + b < 180]
+    need(scan == [x], f"the scan finds {scan}")
+    by_scan = a * scan[0] + b
+    need(by_solving == by_scan, "the angle differs between the routes")
+    options = numeric_options(item)
+    key_letter(item, options, by_solving)
+    wrong = named_wrong(item)
+    need(options[wrong["reports-x-for-angle"]] == x, "reports-x-for-angle")
+    need(options[wrong["omits-constant-term"]] == a * x, "omits-constant-term")
+    need(options[wrong["supplement-for-equal-angles"]] == 180 - by_solving, "supplement")
+    return record(
+        "exact",
+        f"{int(a)}x + {int(b)} = {int(c)}x + {int(d)}, x = {x}, angle {by_solving}",
+        ["equal angles solved for x", "scan of whole x with both angles equal"],
+    )
+
+
+# -- m2-lower q10: factoring a quadratic -----------------------------------------------------------
+
+L10_TASK = r"Which of the following is equivalent to \(x^2 - 5x - 24\)?"
+L10_BINDINGS = [bound("stem", r"\(x^<<power>> - <<b>>x - <<c>>\)")]
+L10_OPTION = re.compile(r"\\\(\(x ([+-]) (\d+)\)\(x ([+-]) (\d+)\)\\\)")
+
+
+def shifts(text: str) -> tuple[int, int]:
+    match = L10_OPTION.fullmatch(text)
+    need(match is not None, f"the option {text!r} is not a product of two binomials")
+    s1, n1, s2, n2 = match.groups()
+    return (int(n1) if s1 == "+" else -int(n1), int(n2) if s2 == "+" else -int(n2))
+
+
+def check_l10() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q10")
+    power, b, c = inputs(item, "power", "b", "c", task=L10_TASK, bindings=L10_BINDINGS)
+    need(power == 2, "this check reads a quadratic")
+    # Method 1: the integer pair with product -c and sum -b.
+    pairs = {
+        tuple(sorted((p, q)))
+        for p in range(-60, 61)
+        for q in range(-60, 61)
+        if p * q == -c and p + q == -b
+    }
+    need(len(pairs) == 1, f"the pairs are {pairs}")
+    wanted = pairs.pop()
+    parsed = {k: shifts(t) for k, t in item["options"].items()}
+    keyed(item, [k for k, s in parsed.items() if tuple(sorted(s)) == wanted])
+    # Method 2: expand every option and compare it with the quadratic at nine points.
+    matching = [
+        k
+        for k, (p, q) in parsed.items()
+        if all((x + p) * (x + q) == x * x - b * x - c for x in range(-4, 5))
+    ]
+    keyed(item, matching)
+    wrong = named_wrong(item)
+    p, q = wanted
+    need(
+        parsed[wrong["signs-of-both-factors-reversed"]] == (-p, -q)
+        or parsed[wrong["signs-of-both-factors-reversed"]] == (-q, -p),
+        "signs reversed",
+    )
+    other = parsed[wrong["factor-pair-with-wrong-difference"]]
+    need(
+        other[0] * other[1] == -c and other[0] + other[1] != -b, "factor-pair-with-wrong-difference"
+    )
+    both = parsed[wrong["both-factors-negative"]]
+    need(
+        both[0] + both[1] == -(abs(p) + abs(q)) and both[0] * both[1] == c, "both-factors-negative"
+    )
+    return record(
+        "exact",
+        f"x^2 - {int(b)}x - {int(c)} = (x {'+' if p >= 0 else '-'} {abs(p)})"
+        f"(x {'+' if q >= 0 else '-'} {abs(q)})",
+        [
+            "integer pair with the right sum and product",
+            "options expanded and compared at nine points",
+        ],
+    )
+
+
+# -- m2-lower q11: the price of one muffin ---------------------------------------------------------
+
+L11_TASK = "What is the price, in dollars, of one muffin?"
+L11_BINDINGS = [
+    bound("stem", "<<t1>> dollars for <<m1>> muffins and <<s1>> scones"),
+    bound("stem", "<<t2>> dollars for <<m2>> muffins and <<s2>> scones"),
+]
+
+
+def check_l11() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q11")
+    t1, m1, s1, t2, m2, s2 = inputs(
+        item, "t1", "m1", "s1", "t2", "m2", "s2", task=L11_TASK, bindings=L11_BINDINGS
+    )
+    # Method 1: Cramer's rule.
+    det = m1 * s2 - m2 * s1
+    muffin = (t1 * s2 - t2 * s1) / det
+    scone = (m1 * t2 - m2 * t1) / det
+    # Method 2: every pair of prices on the quarter-dollar grid up to 10 dollars.
+    grid = [Fraction(n, 4) for n in range(1, 41)]
+    both = [(m, s) for m in grid for s in grid if m1 * m + s1 * s == t1 and m2 * m + s2 * s == t2]
+    need(both == [(muffin, scone)], f"the grid finds {both}")
+    key = entry_checks(item, [muffin])
+    wrong = named_wrong(item)
+    need(lib.parse(wrong["price-of-the-other-item"]) == scone, "price-of-the-other-item")
+    need(lib.parse(wrong["sum-of-both-prices"]) == muffin + scone, "sum-of-both-prices")
+    need(
+        lib.parse(wrong["assumes-the-first-purchase-is-all-muffins"]) == t1 / m1,
+        "assumes-the-first-purchase-is-all-muffins",
+    )
+    return record(
+        "exact",
+        f"muffin {muffin}, scone {scone}",
+        ["Cramer's rule", "every pair of quarter-dollar prices tried"],
+        key,
+    )
+
+
+# -- m2-lower q12: what a margin of error supports -------------------------------------------------
+
+L12_TASK = "Which of the following is the most appropriate conclusion?"
+L12_BINDINGS = [
+    bound("stem", "<<n>> riders"),
+    bound("stem", "<<mean>> minutes"),
+    bound("stem", "<<margin>> minutes at a <<conf>>% confidence level"),
+    bound("path", "<<mean>>-<<margin>>"),
+    bound("path", "<<mean>>+<<margin>>"),
+]
+L12_INTERVAL = re.compile(
+    r"The mean trip time for all riders is plausibly between (\d+) minutes and (\d+) minutes\."
+)
+L12_EXACT = re.compile(r"The mean trip time for all riders is exactly (\d+) minutes\.")
+L12_EACH = re.compile(r"Every rider's trip took between (\d+) minutes and (\d+) minutes\.")
+
+
+def reading(text: str) -> tuple[str, Fraction, Fraction]:
+    """(what the statement is about, low, high); an exact value has low equal to high."""
+    for kind, form in (("mean-interval", L12_INTERVAL), ("individuals", L12_EACH)):
+        match = form.fullmatch(text)
+        if match:
+            return kind, Fraction(int(match.group(1))), Fraction(int(match.group(2)))
+    match = L12_EXACT.fullmatch(text)
+    need(match is not None, f"cannot read the statement {text!r}")
+    return "mean-exact", Fraction(int(match.group(1))), Fraction(int(match.group(1)))
+
+
+def check_l12() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q12")
+    n, mean, margin, conf = inputs(
+        item, "n", "mean", "margin", "conf", task=L12_TASK, bindings=L12_BINDINGS
+    )
+    readings = {k: reading(t) for k, t in item["options"].items()}
+    # Method 1: the interval from the sample mean plus and minus the margin, about the mean.
+    low, high = mean - margin, mean + margin
+    keyed(item, [k for k, r in readings.items() if r == ("mean-interval", low, high)])
+    # Method 2: the interval is centred on the sample mean with half-width equal to the margin, and
+    # it is a statement about the mean and not about individuals.
+    keyed(
+        item,
+        [
+            k
+            for k, (kind, lo, hi) in readings.items()
+            if kind == "mean-interval" and (lo + hi) / 2 == mean and (hi - lo) / 2 == margin
+        ],
+    )
+    wrong = named_wrong(item)
+    need(
+        readings[wrong["sample-mean-equals-population-mean"]] == ("mean-exact", mean, mean), "exact"
+    )
+    need(readings[wrong["interval-for-individuals"]] == ("individuals", low, high), "individuals")
+    need(readings[wrong["one-sided-interval"]] == ("mean-interval", low, mean), "one-sided")
+    need(0 < conf < 100 and n > 0, "the sample size and confidence level are sensible")
+    readout_is_held(item, 0, low, [mean, high])
+    readout_is_held(item, 1, high, [mean, low])
+    return record(
+        "exact",
+        f"{int(mean)} +- {int(margin)} gives {int(low)} to {int(high)} for the mean",
+        ["sample mean plus and minus the margin", "centre and half-width of each stated interval"],
+    )
+
+
+# -- m2-lower q13: the percent decrease of an exponential function ---------------------------------
+
+L13_TASK = r"Which of the following statements about \(f\) is true?"
+L13_BINDINGS = [bound("stem", r"\(f(t) = <<start>>(<<factor>>)^t\)")]
+L13_OPTION = re.compile(
+    r"The value of \\\(f\(t\)\\\) decreases by ([\d,.]+)(%)? "
+    r"for each 1-unit increase in \\\(t\\\)\."
+)
+
+
+def check_l13() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q13")
+    start, factor = inputs(item, "start", "factor", task=L13_TASK, bindings=L13_BINDINGS)
+    claims: dict[str, tuple[Fraction, bool]] = {}
+    for letter, text in item["options"].items():
+        match = L13_OPTION.fullmatch(text)
+        need(match is not None, f"cannot read the statement {text!r}")
+        claims[letter] = (Fraction(match.group(1).replace(",", "")), match.group(2) is not None)
+
+    def value(t: int) -> Fraction:
+        return start * factor**t
+
+    # Method 1: the ratio of successive values is the factor, so the percent decrease is 100 less
+    # 100 times the factor.
+    need({value(t + 1) / value(t) for t in range(10)} == {factor}, "the ratio is not constant")
+    percent = 100 - 100 * factor
+    keyed(
+        item, [k for k, (amount, is_percent) in claims.items() if is_percent and amount == percent]
+    )
+    # Method 2: the drop in each of ten successive units, as an amount and as a percent.
+    drops = [value(t) - value(t + 1) for t in range(10)]
+    need(len(set(drops)) == 10, "the drops are not all different")
+    percents = {drop / value(t) * 100 for t, drop in enumerate(drops)}
+    need(len(percents) == 1, "the percent drop is not constant")
+
+    def true_for_every_unit(amount: Fraction, is_percent: bool) -> bool:
+        if is_percent:
+            return all(drop / value(t) * 100 == amount for t, drop in enumerate(drops))
+        return all(drop == amount for drop in drops)
+
+    keyed(item, [k for k, (a, p) in claims.items() if true_for_every_unit(a, p)])
+    wrong = named_wrong(item)
+    need(claims[wrong["remaining-percent-as-decrease"]] == (100 * factor, True), "remaining")
+    need(claims[wrong["constant-drop-for-exponential"]] == (drops[0], False), "constant drop")
+    need(claims[wrong["multiplier-as-percent"]] == (factor, True), "multiplier as percent")
+    return record(
+        "exact",
+        f"multiplier {factor}, a {percent}% decrease each unit",
+        ["ratio of successive values", "drop of each of ten successive units"],
+    )
+
+
+# -- m2-lower q14: a tangent in a right triangle ---------------------------------------------------
+
+L14_TASK = r"What is the value of \(\tan A\)?"
+L14_BINDINGS = [
+    bound("figure", "<<hyp>>", "segments.ab.label"),
+    bound("figure", "<<leg>>", "segments.bc.label"),
+    bound("figure", "Right triangle ABC with two labelled sides", "title"),
+]
+
+
+def check_l14() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q14")
+    hyp, leg = inputs(item, "hyp", "leg", task=L14_TASK, bindings=L14_BINDINGS)
+    spec = read_back(item)
+    other = _exact_sqrt(hyp * hyp - leg * leg)
+    drawn = {p["id"]: (Fraction(str(p["x"])), Fraction(str(p["y"]))) for p in spec["points"]}
+    need(
+        drawn
+        == {"A": (other, Fraction(0)), "B": (Fraction(0), leg), "C": (Fraction(0), Fraction(0))},
+        "the drawn triangle is not the one the params give",
+    )
+    # Method 1: the missing leg by the Pythagorean theorem, then opposite over adjacent.
+    by_sides = leg / other
+    # Method 2: the angle at A from the drawn points, as |cross| over dot of the two arms.
+    ax, ay = drawn["A"]
+    arm_c = (drawn["C"][0] - ax, drawn["C"][1] - ay)
+    arm_b = (drawn["B"][0] - ax, drawn["B"][1] - ay)
+    cross = arm_c[0] * arm_b[1] - arm_c[1] * arm_b[0]
+    dot = arm_c[0] * arm_b[0] + arm_c[1] * arm_b[1]
+    by_points = abs(cross) / dot
+    need(by_sides == by_points, f"{by_sides} and {by_points} disagree")
+    options = {k: fraction_option(t) for k, t in item["options"].items()}
+    key_letter(item, options, by_sides)
+    wrong = named_wrong(item)
+    need(options[wrong["sine-for-tangent"]] == leg / hyp, "sine-for-tangent")
+    need(options[wrong["cosine-for-tangent"]] == other / hyp, "cosine-for-tangent")
+    need(options[wrong["ratio-inverted"]] == other / leg, "ratio-inverted")
+    return record(
+        "exact",
+        f"AC = {other}, tan A = {by_sides}",
+        [
+            "Pythagorean theorem and opposite over adjacent",
+            "cross over dot product at A on the drawn points",
+        ],
+    )
+
+
+# -- m2-lower q15: a linear inequality with a negative factor --------------------------------------
+
+L15_TASK = r"Which of the following is the solution set of the inequality \(-3(2x - 4) > 18\)?"
+L15_BINDINGS = [bound("stem", r"\(-<<k>>(<<a>>x - <<b>>) > <<c>>\)")]
+
+
+def check_l15() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q15")
+    k, a, b, c = inputs(item, "k", "a", "b", "c", task=L15_TASK, bindings=L15_BINDINGS)
+    options = {letter: inequality_text(t) for letter, t in item["options"].items()}
+    # Method 1: distribute, divide by the negative coefficient and reverse the symbol.
+    bound_value = (c - k * b) / (-k * a)
+    keyed(item, [letter for letter, s in options.items() if s == ("<", bound_value)])
+    # Method 2: the original inequality and each option tested on a half-integer grid.
+    grid = [Fraction(n, 2) for n in range(-40, 41)]
+    truth = [-k * (a * x - b) > c for x in grid]
+    keyed(
+        item,
+        [
+            letter
+            for letter, (symbol, edge) in options.items()
+            if [holds(symbol, x, edge) for x in grid] == truth
+        ],
+    )
+    wrong = named_wrong(item)
+    slipped = (c + k * b) / (-k * a)
+    need(options[wrong["does-not-reverse-the-inequality"]] == (">", bound_value), "no reversal")
+    need(options[wrong["sign-error-when-distributing"]] == ("<", slipped), "sign error")
+    need(
+        options[wrong["sign-error-and-no-reversal"]] == (">", slipped), "sign error and no reversal"
+    )
+    return record(
+        "exact",
+        f"-6x + 12 > 18, x < {bound_value}",
+        ["distribute, divide by a negative and reverse", "inequality and options tested on a grid"],
+    )
+
+
+# -- m2-lower q16: a solution of a quadratic equation ----------------------------------------------
+
+L16_TASK = r"Which of the following is a solution to the equation \(2x^2 - 5x = 12\)?"
+L16_BINDINGS = [
+    bound("stem", r"\(<<lead>>x^<<power>> - <<b>>x = <<c>>\)"),
+    bound("path", "<<lead>>*x^<<power>>-<<b>>*x-<<c>>"),
+]
+
+
+def check_l16() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q16")
+    lead, power, b, c = inputs(
+        item, "lead", "power", "b", "c", task=L16_TASK, bindings=L16_BINDINGS
+    )
+    need(power == 2, "this check reads a quadratic")
+    options = {k: fraction_text(t) for k, t in item["options"].items()}
+    # Method 1: the quadratic formula with an exact root of the discriminant.
+    root = _exact_sqrt(b * b + 4 * lead * c)
+    roots = {(b + root) / (2 * lead), (b - root) / (2 * lead)}
+    keyed(item, [k for k, v in options.items() if v in roots])
+    # Method 2: every rational p/q with p dividing c and q dividing the leading coefficient.
+    divisors_c = [d for d in range(1, int(c) + 1) if c % d == 0]
+    divisors_a = [d for d in range(1, int(lead) + 1) if lead % d == 0]
+    candidates = {s * Fraction(p, q) for p in divisors_c for q in divisors_a for s in (1, -1)}
+    found = {v for v in candidates if lead * v**2 - b * v == c}
+    need(found == roots, f"the rational root scan finds {found}")
+    keyed(item, [k for k, v in options.items() if lead * v**2 - b * v == c])
+    wrong = named_wrong(item)
+    big = max(roots)
+    need(options[wrong["reports-the-product-of-the-solutions"]] == -c / lead, "product")
+    need(options[wrong["negates-the-solution"]] == -big, "negates-the-solution")
+    need(options[wrong["reports-the-vertex-x-coordinate"]] == b / (2 * lead), "vertex")
+    step = item["calculator_path"][0]
+    need(
+        step["op"] == "plot" and step["expr"] == f"{int(lead)}*x^{int(power)}-{int(b)}*x-{int(c)}",
+        "the calculator path does not plot the equation moved to one side",
+    )
+    plotted = bc_calc_expr.compile_expr(step["expr"])
+    claimed = sorted(reads_numbers(step))
+    need(claimed == sorted(roots), f"the readout names {claimed}, not {sorted(roots)}")
+    need(all(abs(plotted(float(r))) < 1e-9 for r in claimed), "the plotted curve misses a root")
+    need(
+        not any(abs(plotted(float(r) + 1)) < 1e-9 for r in claimed),
+        "a shifted point would still be read as a root",
+    )
+    return record(
+        "exact",
+        f"solutions {sorted(str(r) for r in roots)}",
+        ["quadratic formula, exact root", "rational root candidates substituted"],
+    )
+
+
+# -- m2-lower q17: the constant that gives infinitely many solutions -------------------------------
+
+L17_TASK = r"For which value of \(c\) does the equation have infinitely many solutions?"
+L17_BINDINGS = [bound("stem", r"\(<<m>>(x - <<k>>) + <<j>> = <<m>>x + c\)")]
+
+
+def check_l17() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q17")
+    m, k, j = inputs(item, "m", "k", "j", task=L17_TASK, bindings=L17_BINDINGS)
+    # Method 1: the left side is mx - mk + j, so the sides agree for every x when c = j - mk.
+    by_coefficients = j - m * k
+    # Method 2: each option tested at eleven values of x; it is an identity only if every one holds.
+    options = numeric_options(item)
+    keyed(
+        item,
+        [
+            letter
+            for letter, c in options.items()
+            if all(m * (x - k) + j == m * x + c for x in range(-5, 6))
+        ],
+    )
+    key_letter(item, options, by_coefficients)
+    wrong = named_wrong(item)
+    need(options[wrong["sign-error-on-the-constant"]] == -by_coefficients, "sign error")
+    need(options[wrong["omits-the-added-constant"]] == -m * k, "omits-the-added-constant")
+    need(
+        options[wrong["subtracts-the-added-constant"]] == -m * k - j, "subtracts-the-added-constant"
+    )
+    return record(
+        "exact",
+        f"{int(m)}x - {int(m * k - j)} = {int(m)}x + c, c = {by_coefficients}",
+        ["constants matched after simplifying", "each option tested at eleven values of x"],
+    )
+
+
+# -- m2-lower q18: the constants of a completed square ---------------------------------------------
+
+L18_TASK = r"What is the value of \(h + k\)?"
+L18_BINDINGS = [
+    bound("stem", r"\(x^<<power>> - <<b>>x + <<c>>\)"),
+    bound("stem", r"\((x - h)^<<power>> + k\)"),
+]
+
+
+def check_l18() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q18")
+    power, b, c = inputs(item, "power", "b", "c", task=L18_TASK, bindings=L18_BINDINGS)
+    need(power == 2, "this check reads a square")
+    # Method 1: match the x-term, then the constant.
+    h = b / 2
+    k = c - h * h
+    by_matching = h + k
+    # Method 2: for each whole h the constant k is the value of the quadratic at x = h; the identity
+    # must then hold at seven more points, and only one h survives.
+    survivors = []
+    for h2 in range(-30, 31):
+        k2 = Fraction(h2) ** 2 - b * h2 + c
+        if all((x - h2) ** 2 + k2 == x * x - b * x + c for x in range(-3, 4)):
+            survivors.append(Fraction(h2) + k2)
+    need(survivors == [by_matching], f"the scan finds {survivors}")
+    key = entry_checks(item, [by_matching])
+    wrong = named_wrong(item)
+    need(lib.parse(wrong["negative-h"]) == -h + k, "negative-h")
+    need(lib.parse(wrong["reports-k-only"]) == k, "reports-k-only")
+    need(
+        lib.parse(wrong["subtracts-the-linear-coefficient"]) == c - b,
+        "subtracts-the-linear-coefficient",
+    )
+    return record(
+        "exact",
+        f"(x - {h})^2 + {k}, h + k = {by_matching}",
+        ["terms of the expanded square matched", "scan of whole h with the identity tested"],
+        key,
+    )
+
+
+# -- m2-lower q19: what a randomized volunteer experiment supports ---------------------------------
+
+L19_TASK = "Which of the following conclusions is best supported by the study?"
+L19_BINDINGS = [
+    bound("stem", "<<volunteers>> volunteers from the Ridgeway Running Club"),
+    bound("stem", "<<group>> of the volunteers wore a new insole design"),
+    bound(
+        "stem", "the other <<group>> wore their usual insoles during a <<distance>>-kilometer race"
+    ),
+]
+
+
+def claim_of(text: str) -> tuple[str, str, str | None]:
+    """(claim, scope, reason given) of an option, read from the words that carry each."""
+    if "all runners everywhere" in text:
+        return "insole-effect", "all-runners", None
+    if "runners like the volunteers from this club" in text:
+        return "insole-effect", "volunteer-like", None
+    if text.startswith("Membership in the running club"):
+        return "club-effect", "volunteer-like", None
+    if "no effect" in text and "not randomly selected" in text:
+        return "no-effect", "volunteer-like", "selection"
+    raise CheckFailure(f"cannot read the claim {text!r}")
+
+
+def check_l19() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q19")
+    volunteers, group, distance = inputs(
+        item, "volunteers", "group", "distance", task=L19_TASK, bindings=L19_BINDINGS
+    )
+    claims = {k: claim_of(t) for k, t in item["options"].items()}
+    # The design facts: both groups are drawn from one club, assignment is random and covers every
+    # volunteer, and selection is not random.
+    need(2 * group == volunteers and distance > 0, "two equal groups cover every volunteer")
+    # Method 1: a cause-and-effect claim about the insole is supported by random assignment, and its
+    # scope is the kind of people who volunteered.
+    keyed(
+        item,
+        [k for k, (c, s, _) in claims.items() if c == "insole-effect" and s == "volunteer-like"],
+    )
+    # Method 2: eliminate each option for its own flaw; exactly one has none.
+    flaws: dict[str, str] = {}
+    for k, (claim, scope, reason) in claims.items():
+        if scope == "all-runners":
+            flaws[k] = "scope beyond the volunteers"
+        elif claim == "club-effect":
+            flaws[k] = "a trait both groups share cannot explain a difference between them"
+        elif claim == "no-effect" and reason == "selection":
+            flaws[k] = "random selection is not what supports a cause"
+    keyed(item, [k for k in item["options"] if k not in flaws])
+    wrong = named_wrong(item)
+    need(flaws[wrong["generalizes-beyond-the-volunteers"]].startswith("scope"), "generalizes")
+    need(flaws[wrong["credits-the-shared-trait"]].startswith("a trait"), "credits-the-shared-trait")
+    need(
+        flaws[wrong["confuses-selection-with-assignment"]].startswith("random selection"),
+        "selection",
+    )
+    return record(
+        "structural",
+        "random assignment supports a cause; one club limits the scope to similar runners",
+        [
+            "rule: assignment gives cause, volunteers limit scope",
+            "each wrong option eliminated for its own flaw",
+        ],
+    )
+
+
+# -- m2-lower q20: the center and radius of a circle -----------------------------------------------
+
+L20_TASK = r"What is the value of \(a + b + r\)?"
+L20_BINDINGS = [bound("stem", r"\(x^<<power>> + y^<<power>> - <<p>>x + <<q>>y = -<<c>>\)")]
+
+
+def check_l20() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q20")
+    power, p, q, c = inputs(item, "power", "p", "q", "c", task=L20_TASK, bindings=L20_BINDINGS)
+    need(power == 2, "this check reads a circle")
+    # Method 1: complete the square in x and in y.
+    a, b = p / 2, -q / 2
+    r = _exact_sqrt(-c + a * a + b * b)
+    by_square = a + b + r
+    # Method 2: scan whole centers and radii whose expanded equation has the same coefficients.
+    found = [
+        (Fraction(a2), Fraction(b2), Fraction(r2))
+        for a2 in range(-20, 21)
+        for b2 in range(-20, 21)
+        for r2 in range(1, 41)
+        if (-2 * a2, -2 * b2, a2 * a2 + b2 * b2 - r2 * r2) == (-p, q, c)
+    ]
+    need(found == [(a, b, r)], f"the scan finds {found}")
+    options = numeric_options(item)
+    key_letter(item, options, by_square)
+    wrong = named_wrong(item)
+    need(options[wrong["negates-the-center"]] == -a - b + r, "negates-the-center")
+    need(options[wrong["drops-the-sign-of-b"]] == a - b + r, "drops-the-sign-of-b")
+    need(options[wrong["radius-squared-for-radius"]] == a + b + r * r, "radius-squared-for-radius")
+    return record(
+        "exact",
+        f"center ({a}, {b}), radius {r}, a + b + r = {by_square}",
+        ["completing the square", "scan of whole centers and radii"],
+    )
+
+
+# -- m2-lower q21: values of k for which a system has a solution -----------------------------------
+
+L21_TASK = (
+    r"which of the following describes all values of \(k\) for which the system has at least one "
+    r"solution \((x, y)\)?"
+)
+L21_BINDINGS = [
+    bound("stem", r"\(y > <<m>>x - <<c1>>\)"),
+    bound("stem", r"\(y < <<m>>x + <<d>>k - <<c2>>\)"),
+]
+
+
+def check_l21() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q21")
+    m, c1, d, c2 = inputs(item, "m", "c1", "d", "c2", task=L21_TASK, bindings=L21_BINDINGS)
+    options = {letter: inequality_text(t) for letter, t in item["options"].items()}
+    # Method 1: the boundaries are parallel, so a solution exists when the upper one is higher:
+    # d*k - c2 > -c1, which is k > (c2 - c1) / d.
+    edge = (c2 - c1) / d
+    keyed(item, [k for k, s in options.items() if s == (">", edge)])
+    # Method 2: for each k on a half-integer grid, look for a point between the lines (the
+    # midpoint of the strip at x = 0 and at x = 1) that meets both strict inequalities.
+    grid = [Fraction(n, 2) for n in range(-20, 41)]
+
+    def solvable(k: Fraction) -> bool:
+        for x in (Fraction(0), Fraction(1)):
+            low, high = m * x - c1, m * x + d * k - c2
+            y = (low + high) / 2
+            if y > low and y < high:
+                return True
+        return False
+
+    truth = [solvable(k) for k in grid]
+    keyed(
+        item,
+        [k for k, (s, e) in options.items() if [holds(s, v, e) for v in grid] == truth],
+    )
+    wrong = named_wrong(item)
+    need(options[wrong["includes-the-boundary-value"]] == (">=", edge), "includes-the-boundary")
+    need(options[wrong["reverses-the-inequality"]] == ("<", edge), "reverses-the-inequality")
+    need(options[wrong["does-not-divide-by-the-coefficient"]] == (">", c2 - c1), "no division")
+    return record(
+        "exact",
+        f"3k - 12 > -3, k > {edge}",
+        [
+            "intercepts of the parallel boundaries compared",
+            "a point between the lines sought for each k",
+        ],
+    )
+
+
+# -- m2-lower q22: the minimum of a quadratic given its zeros and a point --------------------------
+
+L22_TASK = r"What is the minimum value of \(f\)?"
+L22_BINDINGS = [
+    bound("stem", r"\(f(x) = a(x - <<r1>>)(x + <<r2>>)\)"),
+    bound("stem", r"\((<<px>>, -<<py>>)\)"),
+]
+
+
+def check_l22() -> dict[str, Any]:
+    item = load("sat-1-m2-lower-q22")
+    r1, r2, px, py = inputs(item, "r1", "r2", "px", "py", task=L22_TASK, bindings=L22_BINDINGS)
+    # Method 1: the scale factor from the point, then the value halfway between the zeros.
+    a = -py / ((px - r1) * (px + r2))
+    need(a > 0, "the parabola opens upward")
+    vertex_x = (r1 - r2) / 2
+    by_vertex = a * (vertex_x - r1) * (vertex_x + r2)
+    # Method 2: expand to a x^2 + b x + c, minimum c - b^2 / (4a), and a half-integer scan.
+    b2, c2 = a * (r2 - r1), -a * r1 * r2
+    by_expansion = c2 - b2 * b2 / (4 * a)
+    scan = min(a * (x - r1) * (x + r2) for x in (Fraction(n, 2) for n in range(-40, 41)))
+    need(by_vertex == by_expansion == scan, f"{by_vertex}, {by_expansion} and {scan} disagree")
+    options = numeric_options(item)
+    key_letter(item, options, by_vertex)
+    wrong = named_wrong(item)
+    need(options[wrong["reports-the-given-point"]] == -py, "reports-the-given-point")
+    need(options[wrong["ignores-the-scale-factor"]] == (vertex_x - r1) * (vertex_x + r2), "a = 1")
+    need(options[wrong["sign-error-at-the-vertex"]] == a * (vertex_x + r2) ** 2, "sign error")
+    return record(
+        "exact",
+        f"a = {a}, vertex at x = {vertex_x}, minimum {by_vertex}",
+        [
+            "scale factor from the point, value between the zeros",
+            "expanded form and a scan",
+        ],
+    )
+
+
 CHECKS = {
     "sat-1-m1-q01": check_q01,
     "sat-1-m1-q02": check_q02,
@@ -1394,6 +2494,28 @@ CHECKS = {
     "sat-1-m1-q20": check_q20,
     "sat-1-m1-q21": check_q21,
     "sat-1-m1-q22": check_q22,
+    "sat-1-m2-lower-q01": check_l01,
+    "sat-1-m2-lower-q02": check_l02,
+    "sat-1-m2-lower-q03": check_l03,
+    "sat-1-m2-lower-q04": check_l04,
+    "sat-1-m2-lower-q05": check_l05,
+    "sat-1-m2-lower-q06": check_l06,
+    "sat-1-m2-lower-q07": check_l07,
+    "sat-1-m2-lower-q08": check_l08,
+    "sat-1-m2-lower-q09": check_l09,
+    "sat-1-m2-lower-q10": check_l10,
+    "sat-1-m2-lower-q11": check_l11,
+    "sat-1-m2-lower-q12": check_l12,
+    "sat-1-m2-lower-q13": check_l13,
+    "sat-1-m2-lower-q14": check_l14,
+    "sat-1-m2-lower-q15": check_l15,
+    "sat-1-m2-lower-q16": check_l16,
+    "sat-1-m2-lower-q17": check_l17,
+    "sat-1-m2-lower-q18": check_l18,
+    "sat-1-m2-lower-q19": check_l19,
+    "sat-1-m2-lower-q20": check_l20,
+    "sat-1-m2-lower-q21": check_l21,
+    "sat-1-m2-lower-q22": check_l22,
 }
 
 

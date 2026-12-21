@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q19
+slot:
+  number: 19
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The running club, the insole study and the four conclusions are invented for this form from general knowledge of study design; no published, practice or public-domain question was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Ridgeway Running Club
+fingerprint:
+  task_shape: randomized-volunteer-experiment-conclusion
+  concept: random-assignment-supports-cause-volunteers-limit-scope
+  evidence_kind: verbal-context
+  direction: choose-the-supported-conclusion
+stem:
+- type: paragraph
+  text: Researchers recruited 80 volunteers from the Ridgeway Running Club. By random assignment, 40 of the volunteers wore a new insole design, and the other 40 wore their usual insoles during a 10-kilometer race. Afterward, the volunteers who wore the new design reported lower fatigue, on average, and the difference was greater than would be expected by chance alone. Which of the following conclusions is best supported by the study?
+options:
+  A: The new insole design lowers fatigue for all runners everywhere.
+  B: The new insole design likely lowers fatigue for runners like the volunteers from this club.
+  C: Membership in the running club caused the volunteers' lower fatigue.
+  D: The new insole design has no effect on fatigue because the volunteers were not randomly selected.
+key: B
+rationale:
+- type: paragraph
+  text: Choice B is correct. The volunteers were randomly assigned to the two insole designs, so a difference larger than chance alone can reasonably be attributed to the insole design. The volunteers came from one running club, so the conclusion holds for runners like them.
+- type: paragraph
+  text: Choice A is incorrect because the volunteers came from one club and do not represent all runners everywhere. Choice C is incorrect because every volunteer belonged to the club, so club membership cannot explain a difference between the two groups. Choice D is incorrect because random assignment, not random selection, is what supports a cause-and-effect conclusion, and it does not show that there is no effect.
+distractors:
+- option: A
+  error: generalizes-beyond-the-volunteers
+  note: Extends the result to all runners although the volunteers were recruited from one club.
+- option: C
+  error: credits-the-shared-trait
+  note: Attributes the difference to club membership, which both groups share, instead of to the insole design.
+- option: D
+  error: confuses-selection-with-assignment
+  note: Denies any effect because the volunteers were not randomly selected, when random assignment is what matters for cause.
+skeleton: 'Decide what a randomized experiment on volunteers supports: a cause-and-effect conclusion from random assignment, limited to the kind of people who volunteered.'
+params:
+  volunteers: 80
+  group: 40
+  distance: 10
+task: Which of the following conclusions is best supported by the study?
+bindings:
+- in: stem
+  text: <<volunteers>> volunteers from the Ridgeway Running Club
+- in: stem
+  text: <<group>> of the volunteers wore a new insole design
+- in: stem
+  text: the other <<group>> wore their usual insoles during a <<distance>>-kilometer race

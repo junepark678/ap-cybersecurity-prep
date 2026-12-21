@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q12
+slot:
+  number: 12
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-06
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The transit survey, its sample mean and the margin of error are invented for this form from general knowledge of inference; no published, practice or public-domain question was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Eastgate Transit Agency
+fingerprint:
+  task_shape: conclusion-from-a-sample-mean-and-margin-of-error
+  concept: interval-for-the-population-mean
+  evidence_kind: verbal-context
+  direction: choose-the-supported-conclusion
+stem:
+- type: paragraph
+  text: The Eastgate Transit Agency surveyed a random sample of 500 riders. Each rider reported how many minutes a typical trip took. The sample mean was 32 minutes, and the margin of error for the mean was 3 minutes at a 95% confidence level. Which of the following is the most appropriate conclusion?
+options:
+  A: The mean trip time for all riders is plausibly between 29 minutes and 35 minutes.
+  B: The mean trip time for all riders is exactly 32 minutes.
+  C: Every rider's trip took between 29 minutes and 35 minutes.
+  D: The mean trip time for all riders is plausibly between 29 minutes and 32 minutes.
+key: A
+rationale:
+- type: paragraph
+  text: Choice A is correct. A margin of error of 3 minutes around the sample mean of 32 minutes gives the interval from \(32 - 3 = 29\) to \(32 + 3 = 35\) minutes, and it is plausible that the mean trip time for all riders lies in that interval.
+- type: paragraph
+  text: Choice B is incorrect because a sample mean estimates the mean of all riders and does not equal it exactly. Choice C is incorrect because the interval describes the mean, not the individual trips, which can be shorter or longer. Choice D is incorrect because the margin of error extends on both sides of the sample mean, so 35 minutes is also plausible.
+distractors:
+- option: B
+  error: sample-mean-equals-population-mean
+  note: Treats the sample mean of 32 minutes as the exact mean for all riders.
+- option: C
+  error: interval-for-individuals
+  note: Applies the interval for the mean to every individual rider's trip.
+- option: D
+  error: one-sided-interval
+  note: Subtracts the margin of error and stops at the sample mean, leaving out the upper side.
+calculator_path:
+- op: evaluate
+  expr: 32-3
+  reads: '29'
+- op: evaluate
+  expr: 32+3
+  reads: '35'
+skeleton: Add and subtract the margin of error from the sample mean to form an interval and choose the statement that applies it to the population mean and not to individuals.
+params:
+  n: 500
+  mean: 32
+  margin: 3
+  conf: 95
+task: Which of the following is the most appropriate conclusion?
+bindings:
+- in: stem
+  text: <<n>> riders
+- in: stem
+  text: <<mean>> minutes
+- in: stem
+  text: <<margin>> minutes at a <<conf>>% confidence level
+- in: path
+  text: <<mean>>-<<margin>>
+- in: path
+  text: <<mean>>+<<margin>>
