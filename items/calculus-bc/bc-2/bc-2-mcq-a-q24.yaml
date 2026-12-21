@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q24
+slot:
+  number: 24
+  module: mcq-a
+  unit: 5
+  strand: u5-optimization
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: algebraic
+  context: applied
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: words, concept: optimization-constrained-area}
+stem:
+  - type: paragraph
+    text: >-
+      At a riverside field station, a rectangular native-plant plot is built against a straight riverbank,
+      so fencing is needed along only three sides. If 40 meters of fencing are available, what is the
+      greatest possible area of the plot, in square meters?
+options:
+  A: '\(115\)'
+  B: '\(170\)'
+  C: '\(200\)'
+  D: '\(240\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      Let x be the width perpendicular to the bank and y the length parallel to it. The fencing constraint
+      is \(2x+y=40\), so \(y=40-2x\). The area is \(A(x)=x(40-2x)=40x-2x^2\), a downward-opening
+      quadratic. Its derivative is \(40-4x\), which is zero at x=10; then y=20 and the area is 200 square
+      meters. The endpoints give zero area, so this is the maximum.
+  - type: paragraph
+    text: >-
+      A corresponds to using a square of side 10 and fencing all four sides. B can result from using the
+      incorrect constraint x+y=40. D doubles the maximum by forgetting that only the product x times y
+      gives area after using the constraint.
+methods:
+  - name: substitute-constraint-and-differentiate
+    summary: Express the bank-parallel length from the three-side fencing constraint, then maximize the resulting quadratic area.
+  - name: complete-square
+    summary: Rewrite the quadratic area as a constant minus a positive multiple of a square to identify its maximum.
+distractors:
+  - {option: A, error: assume-four-fenced-sides, note: Uses the square configuration for a four-sided perimeter of 40 meters.}
+  - {option: B, error: count-two-fenced-sides, note: Uses x+y=40 and fails to account for the two perpendicular fenced sides.}
+  - {option: D, error: double-area, note: Doubles the product at the maximizing dimensions.}
+skeleton: Maximize a rectangle's area after expressing its bank-parallel side through a three-side fencing constraint.
+params: {fence: 40}
+bindings:
+  - in: stem
+    text: >-
+      At a riverside field station, a rectangular native-plant plot is built against a straight riverbank, so fencing is needed along only three sides. If <<fence>> meters of fencing are available, what is the greatest possible area of the plot, in square meters?
+scenario:
+  setting: riverside field station
+  objects: [native-plant plot]
+task: what is the greatest possible area of the plot, in square meters?

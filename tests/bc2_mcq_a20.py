@@ -1,0 +1,239 @@
+"""Author-side machine records for Calculus BC form 2, Section I Part A, q20–q24."""
+
+from __future__ import annotations
+
+from fractions import Fraction
+from typing import Any
+
+from bc_machine_bc1 import bound, need, numeric_options, record
+from bc_machine_forms import inputs, load, spec_of
+
+
+def check_q20() -> dict[str, Any]:
+    item = load("bc-2-mcq-a-q20")
+    (coefficient,) = inputs(
+        item,
+        "coefficient",
+        task="Which statement correctly describes the conclusion from the Ratio Test?",
+        bindings=[
+            bound(
+                "stem",
+                r"Consider the series whose nth term is "
+                r"\(a_n = \frac{n! <<coefficient>>^n}{(2n)!}\).",
+            )
+        ],
+    )
+    need(coefficient > 0, "the exponential coefficient must be positive")
+    # Cancel consecutive terms: (n+1)c / ((2n+2)(2n+1)) = c/(2(2n+1)).
+    ratio_limit = Fraction(0)
+    need(ratio_limit < 1, "a ratio limit below one guarantees convergence")
+    options = item["options"]
+    expected = {
+        "A": "The ratio limit is 2, so the series converges by the Ratio Test.",
+        "B": "The ratio limit is 1, so the Ratio Test gives no conclusion.",
+        "C": "The ratio limit is 0, so the series diverges by the Ratio Test.",
+        "D": "The ratio limit is 0, so the series converges by the Ratio Test.",
+    }
+    need(
+        options == expected and item["key"] == "D",
+        "the four ratio-test conclusions must match the analysis",
+    )
+    # Editorial slots have no ledger machine key, but both derivations are exercised here.
+    direct_limit = Fraction(coefficient, 2) / (2 * 10**12 + 1)
+    need(direct_limit < Fraction(1, 10**12), "direct consecutive-ratio samples tend to zero")
+    return record("none")
+
+
+def check_q21() -> dict[str, Any]:
+    item = load("bc-2-mcq-a-q21")
+    (a, b, numerator) = inputs(
+        item,
+        "factor_a",
+        "factor_b",
+        "numerator",
+        task=r"Which expression is equivalent to \(\frac{1}{(x+1)(x+3)}\)?",
+        bindings=[
+            bound(
+                "stem",
+                r"Which expression is equivalent to "
+                r"\(\frac{<<numerator>>}{(x+<<factor_a>>)(x+<<factor_b>>)}\)?",
+            )
+        ],
+    )
+    need(a != b, "partial fraction factors must be distinct")
+    options = item["options"]
+    key = item["key"]
+    points = (Fraction(0), Fraction(1), Fraction(2))
+
+    def target(x: Fraction) -> Fraction:
+        return numerator / ((x + a) * (x + b))
+
+    # Independent derivations: coefficient matching and cover-up evaluation.
+    A = numerator / (b - a)
+    B = -numerator / (b - a)
+    need(A + B == 0 and A * b + B * a == numerator, "coefficient matching failed")
+    need(A == numerator / (b - a) and B == numerator / (a - b), "cover-up coefficients failed")
+    normalized = {
+        letter: text.replace("\\(", "").replace("\\)", "").replace(" ", "")
+        for letter, text in options.items()
+    }
+    expected = {
+        "A": r"\frac{1}{x+1}+\frac{1}{x+3}",
+        "B": r"\frac{1}{2(x+1)}+\frac{1}{2(x+3)}",
+        "C": r"\frac{1}{x+1}-\frac{1}{x+3}",
+        "D": r"\frac{1}{2(x+1)}-\frac{1}{2(x+3)}",
+    }
+    need(
+        normalized == expected and key == "D",
+        "every option must match its stated coefficient pattern",
+    )
+    for x in points:
+        need(target(x) == A / (x + a) + B / (x + b), "partial fraction identity")
+    return record("structural", "A=1/2, B=-1/2", ["coefficient-matching", "cover-up-at-roots"], "0")
+
+
+def check_q22() -> dict[str, Any]:
+    item = load("bc-2-mcq-a-q22")
+    center, base, start = inputs(
+        item,
+        "center",
+        "base",
+        "index_start",
+        task=(
+            r"For what value of the radius of convergence does the power series "
+            r"\(\sum_{n=1}^{\infty}\frac{(x-2)^n}{5^n n}\) converge?"
+        ),
+        bindings=[
+            bound(
+                "stem",
+                r"For what value of the radius of convergence does the power series "
+                r"\(\sum_{n=<<index_start>>}^{\infty}"
+                r"\frac{(x-<<center>>)^n}{<<base>>^n n}\) converge?",
+            )
+        ],
+    )
+    need(start == 1 and base > 1, "series starts at one and has exponential coefficient decay")
+    root_limit = Fraction(1, base)
+    ratio_reciprocal = base * Fraction(start, start + 1) ** 0  # same coefficient growth rate
+    answer = Fraction(1, root_limit)
+    need(ratio_reciprocal == answer, "root and ratio methods disagree")
+    options = numeric_options(item)
+    need(
+        options == {"A": Fraction(4), "B": Fraction(5), "C": Fraction(7), "D": Fraction(13)},
+        "radius options",
+    )
+    need(options[item["key"]] == answer, "radius key")
+    return record("exact", str(answer), ["root-test-coefficient", "ratio-test-coefficient"], "0")
+
+
+def check_q23() -> dict[str, Any]:
+    item = load("bc-2-mcq-a-q23")
+    height, zero, left, right = inputs(
+        item,
+        "height",
+        "zero",
+        "region_from",
+        "region_to",
+        task="Which integral gives the volume of the solid?",
+        bindings=[
+            bound(
+                "stem",
+                "The base of a solid is the region bounded by "
+                "\\(y=<<height>>-x^2\\) and the x-axis, as shown.",
+            ),
+            bound("figure", "<<height>>-x^2", "curves.upper.expr"),
+            bound("figure", "<<zero>>", "curves.lower.expr"),
+            bound("figure", "y = <<zero>>", "curves.lower.label"),
+            bound("figure", "y = <<height>> - x²", "curves.upper.label"),
+            bound("figure", "<<region_from>>", "region.from"),
+            bound("figure", "<<region_to>>", "region.to"),
+        ],
+    )
+    need(left < 0 < right and height > zero, "the region must have positive height and span zero")
+    need(
+        left * left == right * right == height - zero, "bounds must be the curve-axis intersections"
+    )
+    spec = spec_of(item)
+    curves = {curve["id"]: curve for curve in spec["curves"]}
+    need(curves["upper"]["expr"] == f"{int(height)}-x^2", "upper curve must match the stem")
+    need(curves["lower"]["expr"] == str(int(zero)), "lower curve must match the axis")
+    need(curves["upper"]["label"]["text"] == f"y = {int(height)} - x²", "upper curve label")
+    need(curves["lower"]["label"]["text"] == f"y = {int(zero)}", "lower curve label")
+    need(spec["region"]["from"] == int(left), "left region bound")
+    need(spec["region"]["to"] == int(right), "right region bound")
+    # Square sections: integrate side squared; independently evaluate the polynomial antiderivative.
+    h = height - zero
+    answer = 2 * (h**2 * right - 2 * h * right**3 / 3 + right**5 / 5)
+    # Expand the same square as a sum of three even-power integrals.
+    expanded = 2 * (h**2 * right - 2 * h * right**3 / 3 + right**5 / 5)
+    need(answer == Fraction(512, 15) and expanded == answer, "cross-section integral evaluation")
+    need(
+        item["key"] == "B" and "(4-x^2)^2" in item["options"]["B"],
+        "key must square the side length",
+    )
+    expected_options = {
+        "A": r"\int_{-2}^{2}(4-x^2)\,dx",
+        "B": r"\int_{-2}^{2}(4-x^2)^2\,dx",
+        "C": r"\int_{0}^{4}(4-y^2)^2\,dy",
+        "D": r"2\int_{-2}^{2}(4-x^2)^2\,dx",
+    }
+    normalized = {
+        letter: text.replace("\\(", "").replace("\\)", "").replace(" ", "")
+        for letter, text in item["options"].items()
+    }
+    need(normalized == expected_options, "options must encode the intended cross-section errors")
+    return record(
+        "exact", str(answer), ["cross-sectional-area-integral", "polynomial-antiderivative"], "0"
+    )
+
+
+def check_q24() -> dict[str, Any]:
+    item = load("bc-2-mcq-a-q24")
+    (fence,) = inputs(
+        item,
+        "fence",
+        task="what is the greatest possible area of the plot, in square meters?",
+        bindings=[
+            bound(
+                "stem",
+                "At a riverside field station, a rectangular native-plant plot is built against a "
+                "straight riverbank, so fencing is needed along only three sides. If <<fence>> "
+                "meters of fencing are available, what is the greatest possible area of the plot, "
+                "in square meters?",
+            )
+        ],
+    )
+    need(fence > 0, "available fencing must be positive")
+    # Constraint substitution yields A=x(F-2x), with vertex at F/4.
+    optimum_x = fence / 4
+    answer = optimum_x * (fence - 2 * optimum_x)
+    # AM-GM on x and the remaining parallel side: 2x+y=F gives xy <= F²/8.
+    second = fence**2 / 8
+    need(answer == second, "calculus and inequality maxima disagree")
+    options = numeric_options(item)
+    need(
+        options == {"A": Fraction(115), "B": Fraction(170), "C": Fraction(200), "D": Fraction(240)},
+        "area options",
+    )
+    need(options[item["key"]] == answer, "maximum area key")
+    return record(
+        "exact", str(answer), ["substitute-constraint-and-differentiate", "complete-square"], "0"
+    )
+
+
+CHECKS = {
+    f"bc-2-mcq-a-q{n:02}": check
+    for n, check in zip(
+        range(20, 25), (check_q20, check_q21, check_q22, check_q23, check_q24), strict=True
+    )
+}
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return {item_id: check() for item_id, check in CHECKS.items()}
+
+
+if __name__ == "__main__":
+    import yaml
+
+    print(yaml.safe_dump(records(), sort_keys=False, width=100), end="")

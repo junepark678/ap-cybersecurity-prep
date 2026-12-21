@@ -1,0 +1,24 @@
+schema_version: 1
+id: bc-2-mcq-a-q23
+kind: region
+title: Base region under y = 4 - x squared
+window:
+  x: [-3, 3]
+  y: [-1, 5]
+grid:
+  step: 1
+scale: 42
+curves:
+  - id: upper
+    expr: 4-x^2
+    domain: [-2, 2]
+    label: {text: y = 4 - x², x: "0.7", y: "3.8"}
+  - id: lower
+    expr: "0"
+    domain: [-3, 3]
+    label: {text: y = 0, x: "2.2", y: "0.3"}
+region:
+  upper: upper
+  lower: lower
+  from: -2
+  to: 2
