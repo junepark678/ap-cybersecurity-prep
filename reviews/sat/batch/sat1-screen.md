@@ -86,3 +86,13 @@ and the pulsar question no longer uses the clock analogy. Two new observations
 also cover prior objections. The ledger combines both reasons at each of these
 ordered pairs. Standalone defects in upper reading items 9, 25 and 27 remain
 in the editorial and solve reports.
+
+## Revised pilot at 66df5858
+
+Inventory `62decaf923cec5aa54cc22f8f2607dcd377f64acdf9c18d871a62e06b6ebec80`
+covers 147 items and all 10,731 pairs. Of 484 hits, 383 had unchanged
+dispositions. GPT-6.2 Sol reviewed 61 stem matches and 40 other candidates.
+The editor cleared 100. One objection remains on the two animal-call tasks.
+The warbler explanation in r1 question 10 repeats the rejected assumption
+needed to answer r2-lower question 4. The planned repair retains the
+inheritance and learning comparison while removing the shared argument.

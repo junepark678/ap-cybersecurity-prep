@@ -35020,3 +35020,3745 @@ rounds:
     reviewer_model: gpt-6.2-sol
     date: '2026-12-22'
     supersedes: sat-d-1332
+- revision: 5
+  date: '2026-12-22'
+  reviewer_model: gpt-6.3-astra
+  inventory_hash: 62decaf923cec5aa54cc22f8f2607dcd377f64acdf9c18d871a62e06b6ebec80
+  items:
+  - id: sat-1-m1-q01
+    hash: 12f7c2c8785efac4bbb87817ab0461fd41ed750fae74e693e8d74f75d2d7bd5f
+  - id: sat-1-m1-q02
+    hash: dfccbfc19d97141cb5d8dcff91bf0c0cfdd6207043fbe1ebe1021c4222ca986c
+  - id: sat-1-m1-q03
+    hash: 9ea2d5df9d1abe43c28530d4761bfd9e8a481dffb8f9bb90e39f16c67b357ad3
+  - id: sat-1-m1-q04
+    hash: f65c5ad9a6e0c308c11e71d8312fed805153e2fab459f1723807427c769478cb
+  - id: sat-1-m1-q05
+    hash: 9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48
+  - id: sat-1-m1-q06
+    hash: 19442ef670ed81d44585fdffec7b0a83642a5b23ee8bcc67a995b0b88faa0449
+  - id: sat-1-m1-q07
+    hash: 7d4a65a73c6997ddd7060ca96991161ee0a8685b3feee6162431d86e45a3579e
+  - id: sat-1-m1-q08
+    hash: 321689bb14428d72678bdc0d1ff1c329d374b50f71b67ac3022d39d00f40c22d
+  - id: sat-1-m1-q09
+    hash: 092ad6f59d26ace6059d4754e99e5718d7605dd45404f2b93a411d9d1f5f312d
+  - id: sat-1-m1-q10
+    hash: 8229fd2642668982495730f4136185de2071f0565085854b2f5019a2e29dc89a
+  - id: sat-1-m1-q11
+    hash: 172a61f8d121654c2ea667bf2e27edeb292a76a90fe532a24ca725b93d8dab2a
+  - id: sat-1-m1-q12
+    hash: d93ae7989712b6fc89a4a4bc2327fff3c9bf2b0b57c3b96c25ef0dc964732cfc
+  - id: sat-1-m1-q13
+    hash: 5c6eb09f15888acfdb20d6a6c8a62cbb5e955ce52aff77a1b15b14ec79644fdb
+  - id: sat-1-m1-q14
+    hash: 192eacbeb6cad26ba9de8b5bcac413ae01f8f596022f429bd5ba738ed420571b
+  - id: sat-1-m1-q15
+    hash: 0cc793f320989b2eae9342c09597bad0507fed51e97ac896545b9f09b51d0d48
+  - id: sat-1-m1-q16
+    hash: 879d4039973e8ccb618fc355311ed475047c1ce71e67609f689960056d24d406
+  - id: sat-1-m1-q17
+    hash: 6239deed285d5d90f1035e306942ab680eed51381416e119f5dc16f10c1cbb7b
+  - id: sat-1-m1-q18
+    hash: 7ddb9e27467edb39c5eeb5db6951caeae46a064aef2f7ae6de2c1a2a6b6e03d0
+  - id: sat-1-m1-q19
+    hash: 2a56c5537871b95ca38192d610da6b10a5e98f5457477c73e5a9e033bb9ac02a
+  - id: sat-1-m1-q20
+    hash: b0a3088461ec4e349c9d1deac9a8a4df69280f06155e1822fe7f9331ad9b5fff
+  - id: sat-1-m1-q21
+    hash: 81d2b0e6617d3815d0c7e9c3f7516483209eb814285888c856399403d7d3089a
+  - id: sat-1-m1-q22
+    hash: 3de3e15ca0214cd2fda45bfb4767ac5bb805451729fee1d2b9f5ebaf07ad08d4
+  - id: sat-1-m2-lower-q01
+    hash: cf3165e48efd60734935acbdb3c8766d97e71dc0d5981b5c693ed988712db10c
+  - id: sat-1-m2-lower-q02
+    hash: 37bd5765e78702f7988488cd529749e30f21f56435dde83d54d4bfe5d0b4fa90
+  - id: sat-1-m2-lower-q03
+    hash: 73b7d86827133389be251bd4324b74909a381eecf334693393563d09b94901a4
+  - id: sat-1-m2-lower-q04
+    hash: 6748d88c1dcaf84f9350141d43b9c68a18a279f54cb125daa28fa0f0d2873f11
+  - id: sat-1-m2-lower-q05
+    hash: ee210a2ae1fdefdada3e126558156ea34c1005962d49060fe4035f8bc6e80b75
+  - id: sat-1-m2-lower-q06
+    hash: 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
+  - id: sat-1-m2-lower-q07
+    hash: 326024b74bcfb5848ba7d7e7697123281670068034ae236b588e06eb2bc6f180
+  - id: sat-1-m2-lower-q08
+    hash: a9cd3ed35afdedc77020eb111fc97958ae9617c253193b6b1f227d55864dbba7
+  - id: sat-1-m2-lower-q09
+    hash: 165172060146fc4efc2d4a15a49609ffdfd2dceced567a99bcbc85d5502a937a
+  - id: sat-1-m2-lower-q10
+    hash: 44ab59a8d35ea1c53019ec4edffc6fcf709462b4a77c031d3cff0c0c46640c05
+  - id: sat-1-m2-lower-q11
+    hash: cdb94ea2d7263adbd95ae9b126c9ea83b780ae02ce22b72538cb9afc50f8a4dc
+  - id: sat-1-m2-lower-q12
+    hash: 6d65ab3b1fedccde59a033628f448fb709ff3e8b42de6687f7a583f19a17be1f
+  - id: sat-1-m2-lower-q13
+    hash: 7b75b854bd67b4f99b333c42c3ffa98802ba0c8111c4c7797c30e53cfb1c619d
+  - id: sat-1-m2-lower-q14
+    hash: c792102c73a48993e6216066b076ff4b8dc7fba2f8e81607575a24294b35a5ad
+  - id: sat-1-m2-lower-q15
+    hash: 6aa8b5510812a3f22d16c14f138f369c47f5daa83c26d3e3322585a8639ce1d3
+  - id: sat-1-m2-lower-q16
+    hash: c4211daf40f3fe499418e40a83c036fc77214bd15084c76b514ed0b5fb281d0d
+  - id: sat-1-m2-lower-q17
+    hash: 5a862450d76a7f7d721840ea6ad5fe8435677eda7a6ca2023d4219c603e142a5
+  - id: sat-1-m2-lower-q18
+    hash: f43e7b49704336f9f3b85b9a8a9a8361a11a4924df82fc8b851a13911030bb0e
+  - id: sat-1-m2-lower-q19
+    hash: c3c5471487b6ca1f53efff8678f0ca6884306891213f8fb57d0614c798af1db7
+  - id: sat-1-m2-lower-q20
+    hash: ea928894e04521bb1eaf28ac07d9c47da6339d08df4363eb797f0e0617122adf
+  - id: sat-1-m2-lower-q21
+    hash: 9628e6e76d3ad9529b05bceba9447575e322a9f35a290b9e42f7d0840fa65e70
+  - id: sat-1-m2-lower-q22
+    hash: 2cb761fcfcf92e24a3b9a8638cadf90c6b2a1f7a739d5beb787c2c1b98933b3d
+  - id: sat-1-m2-upper-q01
+    hash: 0670455ec051913be215a035df546f6d914dad7c489c32d5c97e08ddca053bb8
+  - id: sat-1-m2-upper-q02
+    hash: 424db4c584a508735d0851c689a13b58465aba4a537fc4b4a6d8e09811a6d033
+  - id: sat-1-m2-upper-q03
+    hash: 40ef98d23b0920805383d699516e32fe2d166acc92ba8a9a25ddb871aeb7bf24
+  - id: sat-1-m2-upper-q04
+    hash: 21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3
+  - id: sat-1-m2-upper-q05
+    hash: 15247fd34b47befd5dfc53a69ef0c37879231684fa4be1e47bcf8c1279825ee2
+  - id: sat-1-m2-upper-q06
+    hash: c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
+  - id: sat-1-m2-upper-q07
+    hash: 381c84df4e7c23e77799abd947e413b802d0126de0945f247fe52eb503891e04
+  - id: sat-1-m2-upper-q08
+    hash: ddd7ecbc85e0f0530accc62c0d07d81f2bf1a0faf9d48b8f82024ba4d15d292b
+  - id: sat-1-m2-upper-q09
+    hash: 3583d54d315154f1f16761a8648e7595b0325f6205252c19f2db3a6de122d57d
+  - id: sat-1-m2-upper-q10
+    hash: cea644a689a80be0832eab04113f32c94f80966b0afefa62ef528e60ae6c6b48
+  - id: sat-1-m2-upper-q11
+    hash: 25742673c7dd4af6c7fbaece987d9155e7c34c9c5a432055b0570d7030bd8eb4
+  - id: sat-1-m2-upper-q12
+    hash: 85c2224e2d54fd9b72a5ba966fe8aaa28002f32d1435c6ec07504b0bc97d0e8e
+  - id: sat-1-m2-upper-q13
+    hash: d724c4be14a9fb3a2f8ea546c59a19ee67f89e423d72a4d2c7e84f2981f32bb4
+  - id: sat-1-m2-upper-q14
+    hash: 1e022c8e47a301117b7aa4b649080e2b299b77599e044f97676b9ef0b1703939
+  - id: sat-1-m2-upper-q15
+    hash: 5549a059f5a8129486c228fa01936383d3b4df4752223cd0fe4234ac727d0be2
+  - id: sat-1-m2-upper-q16
+    hash: f89d37635990da0d1022af42c364adbdc2a435ac2db9200727dd92c789c07dcc
+  - id: sat-1-m2-upper-q17
+    hash: db3d9d1d55910381b8608f6102ec72179dd5f9965c323ca606f1e9e62df5688c
+  - id: sat-1-m2-upper-q18
+    hash: 39048a2699a1aabfc2176e150894e974a068f3f2e4a66377f52e3bda022702ff
+  - id: sat-1-m2-upper-q19
+    hash: ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31
+  - id: sat-1-m2-upper-q20
+    hash: c5c331a0cfd26cd2de4a6d4c9c8ec62647a9a7713608d4faed7d885fe9e014f0
+  - id: sat-1-m2-upper-q21
+    hash: fbdf80174cb2eda2d5a2050c2116464931cc85ec6edc13dd63756a1e07d3dc69
+  - id: sat-1-m2-upper-q22
+    hash: c0d6a4e2ef34029d9c5e076af804984a02d97675d85508cdea248b44c1329982
+  - id: sat-1-r1-q01
+    hash: 5fc7aa83cb7daeb3c5e6d438739d184b0f19ee3b1ad6a265802751863790c888
+  - id: sat-1-r1-q02
+    hash: 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+  - id: sat-1-r1-q03
+    hash: 29f6f0f82d475da347da028a8609f776f5b82a7cec0944d80cbaf4cba76ef59f
+  - id: sat-1-r1-q04
+    hash: 9db3e702b052adc5862e83fee7a9d0404f1aa9e4c9ab312fbcb55c5e3bbf50e4
+  - id: sat-1-r1-q05
+    hash: f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+  - id: sat-1-r1-q06
+    hash: 5d45695fcd8b845fde659351e69ab1ea6d54b7caf4797a78b5f40585ff800ff4
+  - id: sat-1-r1-q07
+    hash: 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
+  - id: sat-1-r1-q08
+    hash: 57465fdca97ef963a66678af19a80165454961275f80036630cc600c247b7116
+  - id: sat-1-r1-q09
+    hash: 5ca033d49354d3572df43e6cd6b61487b4856c386cc83c66bcc15ae020084c94
+  - id: sat-1-r1-q10
+    hash: 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
+  - id: sat-1-r1-q11
+    hash: bfb9d4ee922488340b481bc6eab7b61b580dee82436cd7c252f23f2a03fc348b
+  - id: sat-1-r1-q12
+    hash: 38ece21711280e607d44d26f88c7037ed7a9f370e771c499af6ca1d49aa813be
+  - id: sat-1-r1-q13
+    hash: f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+  - id: sat-1-r1-q14
+    hash: 815cab4ed599777c31665d02cccb1fac3c9354cea77932b2f3507e55eee49c95
+  - id: sat-1-r1-q15
+    hash: 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+  - id: sat-1-r1-q16
+    hash: 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+  - id: sat-1-r1-q17
+    hash: 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+  - id: sat-1-r1-q18
+    hash: 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+  - id: sat-1-r1-q19
+    hash: 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+  - id: sat-1-r1-q20
+    hash: 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+  - id: sat-1-r1-q21
+    hash: 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+  - id: sat-1-r1-q22
+    hash: 405a4ac110903c1215ad4d1c2aad1712a3cbbb9fa220021514289247156cb5bb
+  - id: sat-1-r1-q23
+    hash: 8456f961bea10917dabd08029c52348354ca751cbb887953ea30279240250dcb
+  - id: sat-1-r1-q24
+    hash: 10f26b04caa16da0ef58261635b7a0a88b71374e1edcf3be03742b7634626a5b
+  - id: sat-1-r1-q25
+    hash: 1357d6e236707c63c503bd83fbb5562b693f333eba5537ac8a29b0196b60fae7
+  - id: sat-1-r1-q26
+    hash: b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+  - id: sat-1-r1-q27
+    hash: 804128ec59926937b304c45c3aa27aca4125066f46e9a1ed3f36dd75186e4c7b
+  - id: sat-1-r2-lower-q01
+    hash: 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+  - id: sat-1-r2-lower-q02
+    hash: 8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393
+  - id: sat-1-r2-lower-q03
+    hash: 79e99aa71aa9f5f9149615f9894d033f67a7ca0c0ba2aa27b2c76944dd2c1522
+  - id: sat-1-r2-lower-q04
+    hash: b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+  - id: sat-1-r2-lower-q05
+    hash: 5e0bec3ebf911538ecdd2d210a0ff1e694f7729875efe807c0564bbb5bf34d48
+  - id: sat-1-r2-lower-q06
+    hash: 298bae6dcea73cd6074535775fa2e86bdfd9709199849e7b4611f0bcd8c43382
+  - id: sat-1-r2-lower-q07
+    hash: 76afe4e4760ad623a0181e1d85e08ee53ea80b6105b71a16de88e803c2847146
+  - id: sat-1-r2-lower-q08
+    hash: 473f522406baf146e932d54cf0f54f4f1e29e7b671cccf004da987a2ca4d4451
+  - id: sat-1-r2-lower-q09
+    hash: 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+  - id: sat-1-r2-lower-q10
+    hash: f0bb5bbcbbb1819eb9b2c73973347ca306e2a57006542ec44e4480bdaca8aa85
+  - id: sat-1-r2-lower-q11
+    hash: 790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4
+  - id: sat-1-r2-lower-q12
+    hash: 1304f9d9f9d35e30d2c07cad8952e386fa98659fe0b00bbc1465fdb9bd41c9d7
+  - id: sat-1-r2-lower-q13
+    hash: 81a094d1270b1081296f9526e68c4577cca84ca3d5f6f91989fc3b3e20cdaa2d
+  - id: sat-1-r2-lower-q14
+    hash: 00515fa6145a13a15e39b9374bc142b54ba9188b6811db008aa24158d3ce178b
+  - id: sat-1-r2-lower-q15
+    hash: 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+  - id: sat-1-r2-lower-q16
+    hash: 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+  - id: sat-1-r2-lower-q17
+    hash: fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+  - id: sat-1-r2-lower-q18
+    hash: 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+  - id: sat-1-r2-lower-q19
+    hash: 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+  - id: sat-1-r2-lower-q20
+    hash: 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+  - id: sat-1-r2-lower-q21
+    hash: bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+  - id: sat-1-r2-lower-q22
+    hash: de4330488e6d815341dae9d6f6ccfb8bbc5086d5f13abac05386c84826f5395a
+  - id: sat-1-r2-lower-q23
+    hash: 6a1916b784cd63eaebcd74935b90cdf0a1a769c4e4e6a29a9c0753ecfa2a3050
+  - id: sat-1-r2-lower-q24
+    hash: 3441594c2b89224176338bb45f662902c18200b247b38bd1e6a26d46ee62540c
+  - id: sat-1-r2-lower-q25
+    hash: 4830e8569d9eae50a9fe10e69cb29f2309818b594fbd0f3245765bd64e517c50
+  - id: sat-1-r2-lower-q26
+    hash: 9ec24dcd5b3e9d0a073392e7fddba47fe600620a08992093c560082144879fad
+  - id: sat-1-r2-lower-q27
+    hash: 07b9fd81f009c04a851e393b5e89466c793fb2792fadcbc0986704c28a8c0322
+  - id: sat-1-r2-upper-q01
+    hash: 0e4590889f5b8c39faf9ea3cc1aa4109e6e70702c4da51ac96a09db5e13a9a5a
+  - id: sat-1-r2-upper-q02
+    hash: 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+  - id: sat-1-r2-upper-q03
+    hash: 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+  - id: sat-1-r2-upper-q04
+    hash: 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+  - id: sat-1-r2-upper-q05
+    hash: ad50a2997ac07e12011190081c90c33e7ff39ce38e2cf165bd13e22626cdaab0
+  - id: sat-1-r2-upper-q06
+    hash: 7e10b4a5de7209e5ed4b65d2b221dd9477779e85496ef50c076270f225908479
+  - id: sat-1-r2-upper-q07
+    hash: 98f71eef5071332b219d4384ba5b9a6fad639383c16ae6b69940a50f86e96c90
+  - id: sat-1-r2-upper-q08
+    hash: 0071ffb447b3a2e793d5ee3b5210415d66d1cf73844faa09482eeaea0768b55f
+  - id: sat-1-r2-upper-q09
+    hash: 0d1c18191daf46241d97bab5b9bf69011ab4570232a55f6304f7bbc519a8474a
+  - id: sat-1-r2-upper-q10
+    hash: 16ece46d7701f9f7cbad866175a5fa8d9866fcdc1db938cff713c6e71e386838
+  - id: sat-1-r2-upper-q11
+    hash: 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+  - id: sat-1-r2-upper-q12
+    hash: cdce17fd231c54c0424ad1633467fbd24589cb5fc38d7bdd998ac9eb5761caaf
+  - id: sat-1-r2-upper-q13
+    hash: da58b5fa25fad74582f06575333cb896eb07d6bd22568bda4b86ebfdc0fee4b6
+  - id: sat-1-r2-upper-q14
+    hash: 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+  - id: sat-1-r2-upper-q15
+    hash: c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+  - id: sat-1-r2-upper-q16
+    hash: 83aebc07b2d69d0df658d6f512e6f22b5d14e66ad15ecfefb9c532e0fb0e6c2b
+  - id: sat-1-r2-upper-q17
+    hash: 3c80b25c81422eb1885c90abe126cd7a2e459f7492866bba610812c9b3c043e9
+  - id: sat-1-r2-upper-q18
+    hash: 3eb6eb8c2bdf219cdc74e1a818cfca3e4503f5ad4be67066ed4af18f6738b42f
+  - id: sat-1-r2-upper-q19
+    hash: e28751f82c93cc77116c6e89d4f6500897d31a6fb9356b26fe951381b1804a5e
+  - id: sat-1-r2-upper-q20
+    hash: 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+  - id: sat-1-r2-upper-q21
+    hash: a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+  - id: sat-1-r2-upper-q22
+    hash: a062b7c91e253a24836269cb76c4f27770a95c576c40bff45ee0d8376e435384
+  - id: sat-1-r2-upper-q23
+    hash: 9ac37d4ded320acfee26f34e3e0d597c6cd65d0865078d79be702be6522a8f18
+  - id: sat-1-r2-upper-q24
+    hash: 9ae1d9f2429351313cadec095b77a93413cf4da24485940329f6269fa8ff2865
+  - id: sat-1-r2-upper-q25
+    hash: d0fb6a1d9f534086258c3030cdc24c6b63c2d6c2dbfa506d1d2a38c4a5bc0fc0
+  - id: sat-1-r2-upper-q26
+    hash: da57678693198cbdac13ce0d7f9794cd0d514339b2a36021e21eb4ed4cdb85eb
+  - id: sat-1-r2-upper-q27
+    hash: eb4b026246f24088b23a9bfe578489310703dffbc75fd0fb118cbc0d178221b2
+  pair_count: 10731
+  detector_version: 1
+  report: reviews/sat/batch/sat1-screen.md
+  adjudications:
+  - id: sat-d-1983
+    rule: answer-phrase
+    items:
+    - sat-1-m1-q05
+    - sat-1-r2-upper-q11
+    hashes:
+    - 9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"figure alt","text":"hours after the
+      storm"},{"kind":"short-phrase","source":"rationale","target":"figure description","text":"hours after the storm"},{"kind":"short-phrase","source":"rationale","target":"figure
+      label","text":"hours after the storm"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-1984
+    rule: answer-phrase
+    items:
+    - sat-1-m1-q05
+    - sat-1-r2-upper-q11
+    hashes:
+    - 9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: Reviewed both source records at the listed hashes for sat-d-1983.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The barrel rationale gives 26 gallons after 11 hours from a linear model. The river figure uses hours
+      after the storm as an axis label for two gauge series. Neither that wording nor the barrel result provides the
+      peaks, their ratio or their delay.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-1983
+  - id: sat-d-1985
+    rule: answer-phrase
+    items:
+    - sat-1-m2-upper-q04
+    - sat-1-m2-lower-q19
+    hashes:
+    - 21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3
+    - c3c5471487b6ca1f53efff8678f0ca6884306891213f8fb57d0614c798af1db7
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"option D","text":"randomly selected"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-1986
+    rule: answer-phrase
+    items:
+    - sat-1-m2-upper-q04
+    - sat-1-m2-lower-q19
+    hashes:
+    - 21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3
+    - c3c5471487b6ca1f53efff8678f0ca6884306891213f8fb57d0614c798af1db7
+    evidence: Reviewed both source records at the listed hashes for sat-d-1985.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Randomly selected describes drawing within the bicycle subset in the commuter probability rationale. In
+      D of the insole item it describes an absent feature of recruitment and supports a mistaken claim that the randomized
+      experiment shows no effect. The probability calculation provides no inference about assignment or fatigue.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-1985
+  - id: sat-d-1987
+    rule: answer-phrase
+    items:
+    - sat-1-m2-upper-q04
+    - sat-1-m2-upper-q19
+    hashes:
+    - 21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3
+    - ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"randomly selected"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-1988
+    rule: answer-phrase
+    items:
+    - sat-1-m2-upper-q04
+    - sat-1-m2-upper-q19
+    hashes:
+    - 21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3
+    - ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31
+    evidence: Reviewed both source records at the listed hashes for sat-d-1987.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Randomly selected in the commuter rationale identifies a draw from the bicycle column. In the teacher
+      stem it describes a sample from the district. The 27-of-60 conditional proportion says nothing about the difference
+      in mean planning time or the survey's scope for causal conclusions.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-1987
+  - id: sat-d-1989
+    rule: answer-phrase
+    items:
+    - sat-1-m2-upper-q19
+    - sat-1-m2-upper-q04
+    hashes:
+    - ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31
+    - 21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"selected at random"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-1990
+    rule: answer-phrase
+    items:
+    - sat-1-m2-upper-q19
+    - sat-1-m2-upper-q04
+    hashes:
+    - ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31
+    - 21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3
+    evidence: Reviewed both source records at the listed hashes for sat-d-1989.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The teacher rationale uses selected at random to justify generalizing a survey association. The commuter
+      prompt uses the phrase to define a uniform draw among bicycle commuters. Generalization does not provide the
+      student count or the denominator in that column.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-1989
+  - id: sat-d-1991
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q04
+    - sat-1-r2-upper-q25
+    hashes:
+    - 9db3e702b052adc5862e83fee7a9d0404f1aa9e4c9ab312fbcb55c5e3bbf50e4
+    - d0fb6a1d9f534086258c3030cdc24c6b63c2d6c2dbfa506d1d2a38c4a5bc0fc0
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"option A","text":"held back"},{"kind":"short-phrase","source":"rationale","target":"option
+      B","text":"held back"},{"kind":"short-phrase","source":"rationale","target":"option C","text":"held back"},{"kind":"short-phrase","source":"rationale","target":"option
+      D","text":"held back"},{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"held back"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-1992
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q04
+    - sat-1-r2-upper-q25
+    hashes:
+    - 9db3e702b052adc5862e83fee7a9d0404f1aa9e4c9ab312fbcb55c5e3bbf50e4
+    - d0fb6a1d9f534086258c3030cdc24c6b63c2d6c2dbfa506d1d2a38c4a5bc0fc0
+    evidence: Reviewed both source records at the listed hashes for sat-d-1991.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The critic's enthusiasm was held back by reservations. The garden held back measured rainfall, wording
+      repeated in every choice. The critic's rationale does not distinguish one storm from all storms or identify
+      which option includes both requested years.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-1991
+  - id: sat-d-1993
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q14
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"option D","text":"even though"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-1994
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q14
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: Reviewed both source records at the listed hashes for sat-d-1993.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The pulsar rationale's even though links accurately predicted timing to the rejection of erratic. The
+      salt option uses even though to connect a claim about repeal to a required cost rule. The conjunction carries
+      neither the causal claim nor an elimination.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-1993
+  - id: sat-d-1995
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q10
+    - sat-1-r2-lower-q04
+    hashes:
+    - 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
+    - b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"later recordings"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-1996
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q10
+    - sat-1-r2-lower-q04
+    hashes:
+    - 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
+    - b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+    evidence: Reviewed both source records at the listed hashes for sat-d-1995.
+    score_ppm: null
+    status: disputed
+    decision: rewrite
+    reason: Both animal-vocalization passages use later recordings showing context-specific variation to reject an
+      initial fixed-signal account. The warbler rationale explicitly gives the rejected view that exposure makes no
+      difference, supplying the model of context-insensitive signaling the prairie-dog blank asks the learner to recover.
+      The warbler item also asks the learner to retain an inherited core, but the decisive old-versus-new contrast
+      repeats closely enough to cue indiscriminate.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-1995
+  - id: sat-d-1997
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q12
+    - sat-1-r1-q15
+    hashes:
+    - 38ece21711280e607d44d26f88c7037ed7a9f370e771c499af6ca1d49aa813be
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"very different"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-1998
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q12
+    - sat-1-r1-q15
+    hashes:
+    - 38ece21711280e607d44d26f88c7037ed7a9f370e771c499af6ca1d49aa813be
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    evidence: Reviewed both source records at the listed hashes for sat-d-1997.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Very different refers to 9-day and 2-day germination benefits in the rationale and to unequal documentary
+      coverage in the trade passage. The sprouting comparison does not establish how trade volume can be inferred.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-1997
+  - id: sat-d-1999
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m1-q05
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2000
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m1-q05
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48
+    evidence: Reviewed both source records at the listed hashes for sat-d-1999.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows introduces fish counts and protected-minus-open gaps in the reef rationale. The barrel stem
+      uses it to present a linear gallons-over-time relationship. The reef results do not give the barrel's slope,
+      starting volume or extrapolated amount.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-1999
+  - id: sat-d-2001
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m1-q14
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 192eacbeb6cad26ba9de8b5bcac413ae01f8f596022f429bd5ba738ed420571b
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2002
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m1-q14
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 192eacbeb6cad26ba9de8b5bcac413ae01f8f596022f429bd5ba738ed420571b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2001.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows introduces the reef species counts in the rationale and the books-read frequency plot in the
+      math stem. The reef comparison supplies no mean or median for the 20 students.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2001
+  - id: sat-d-2003
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m2-lower-q04
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 6748d88c1dcaf84f9350141d43b9c68a18a279f54cb125daa28fa0f0d2873f11
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2004
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m2-lower-q04
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 6748d88c1dcaf84f9350141d43b9c68a18a279f54cb125daa28fa0f0d2873f11
+    evidence: Reviewed both source records at the listed hashes for sat-d-2003.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows introduces reef data in the rationale and orchestra section counts in the math stem. The reef
+      differences supply neither the combined brass-and-percussion count nor the total needed for the probability.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2003
+  - id: sat-d-2005
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m2-lower-q06
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2006
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m2-lower-q06
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
+    evidence: Reviewed both source records at the listed hashes for sat-d-2005.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows introduces differences in species counts in the reef rationale and a hiker's linear remaining
+      distance in the math stem. The reef graph supplies neither the hiker's rate nor the zero-distance time.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2005
+  - id: sat-d-2007
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m2-upper-q06
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2008
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-m2-upper-q06
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
+    evidence: Reviewed both source records at the listed hashes for sat-d-2007.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows introduces observed reef species counts in the rationale and dollars over time in the kayak
+      stem. The reef comparison gives no evidence about a cost at zero hours.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2007
+  - id: sat-d-2009
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-r2-lower-q11
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2010
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q13
+    - sat-1-r2-lower-q11
+    hashes:
+    - f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
+    - 790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4
+    evidence: Reviewed both source records at the listed hashes for sat-d-2009.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows in the reef rationale introduces paired species counts for three reef sizes. In the hive passage
+      it introduces the series styles. The reef differences cannot establish the hive comparisons at 6am, 8am or noon.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2009
+  - id: sat-d-2011
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q23
+    - sat-1-r1-q07
+    hashes:
+    - 8456f961bea10917dabd08029c52348354ca751cbb887953ea30279240250dcb
+    - 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"second sentence"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2012
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q23
+    - sat-1-r1-q07
+    hashes:
+    - 8456f961bea10917dabd08029c52348354ca751cbb887953ea30279240250dcb
+    - 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
+    evidence: Reviewed both source records at the listed hashes for sat-d-2011.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Second sentence points to shallow roots as the cause in the cactus rationale and to the whole proposed
+      explanation and unresolved dispute in the grain-port stem. The transition solution does not identify what the
+      grain-port sentence does.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2011
+  - id: sat-d-2013
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q24
+    - sat-1-r1-q07
+    hashes:
+    - 10f26b04caa16da0ef58261635b7a0a88b71374e1edcf3be03742b7634626a5b
+    - 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"second sentence"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2014
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q24
+    - sat-1-r1-q07
+    hashes:
+    - 10f26b04caa16da0ef58261635b7a0a88b71374e1edcf3be03742b7634626a5b
+    - 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
+    evidence: Reviewed both source records at the listed hashes for sat-d-2013.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Second sentence locates details about household errands in the archive rationale and the disputed explanation
+      for inconsistent grain weights in the function question. The archive's expectation reversal does not establish
+      the role of the grain-port sentence.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2013
+  - id: sat-d-2015
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q26
+    - sat-1-r2-upper-q09
+    hashes:
+    - b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+    - 0d1c18191daf46241d97bab5b9bf69011ab4570232a55f6304f7bbc519a8474a
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"correctly compares"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2016
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q26
+    - sat-1-r2-upper-q09
+    hashes:
+    - b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+    - 0d1c18191daf46241d97bab5b9bf69011ab4570232a55f6304f7bbc519a8474a
+    evidence: Reviewed both source records at the listed hashes for sat-d-2015.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Correctly compares in the creek rationale describes a distractor that includes temperature but omits insect
+      species. In the sleep stem it asks for the between-group result for both classes of pairs. The creek figures
+      provide neither recall comparison.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2015
+  - id: sat-d-2017
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q26
+    - sat-1-r2-upper-q19
+    hashes:
+    - b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+    - e28751f82c93cc77116c6e89d4f6500897d31a6fb9356b26fe951381b1804a5e
+    evidence: '{"matches":[{"kind":"short-phrase","source":"key","target":"stimulus","text":"degrees celsius"},{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"degrees
+      celsius"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2018
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q26
+    - sat-1-r2-upper-q19
+    hashes:
+    - b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+    - e28751f82c93cc77116c6e89d4f6500897d31a6fb9356b26fe951381b1804a5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2017.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Degrees Celsius is a unit for the creek's 11-versus-17 averages and the kiln's recorded 640-degree firing.
+      The kiln item turns on the verb form in an unreal past conditional. The shared unit gives no evidence for that
+      form.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2017
+  - id: sat-d-2019
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q26
+    - sat-1-r2-upper-q25
+    hashes:
+    - b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+    - d0fb6a1d9f534086258c3030cdc24c6b63c2d6c2dbfa506d1d2a38c4a5bc0fc0
+    evidence: '{"matches":[{"kind":"short-phrase","source":"key","target":"option A","text":"degrees celsius"},{"kind":"short-phrase","source":"key","target":"option
+      B","text":"degrees celsius"},{"kind":"short-phrase","source":"key","target":"stimulus","text":"degrees celsius"},{"kind":"short-phrase","source":"rationale","target":"option
+      A","text":"degrees celsius"},{"kind":"short-phrase","source":"rationale","target":"option B","text":"degrees
+      celsius"},{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"degrees celsius"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2020
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q26
+    - sat-1-r2-upper-q25
+    hashes:
+    - b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+    - d0fb6a1d9f534086258c3030cdc24c6b63c2d6c2dbfa506d1d2a38c4a5bc0fc0
+    evidence: Reviewed both source records at the listed hashes for sat-d-2019.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Degrees Celsius accompanies a temperature result required by the creek task. In the garden item it accompanies
+      an 8-degree roof comparison included in A and B and unnecessary for the requested storm result. The creek result
+      does not supply either date or distinguish the rainfall options.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2019
+  - id: sat-d-2021
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q01
+    - sat-1-r2-upper-q02
+    hashes:
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"thirty years"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2022
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q01
+    - sat-1-r2-upper-q02
+    hashes:
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2021.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Thirty years measures how long the coach arrived on schedule and how long the narrator has been away from
+      the street. The length of absence does not determine the precision of her description.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2021
+  - id: sat-d-2023
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q01
+    - sat-1-r2-upper-q27
+    hashes:
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    - eb4b026246f24088b23a9bfe578489310703dffbc75fd0fb118cbc0d178221b2
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"every thursday"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2024
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q01
+    - sat-1-r2-upper-q27
+    hashes:
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    - eb4b026246f24088b23a9bfe578489310703dffbc75fd0fb118cbc0d178221b2
+    evidence: Reviewed both source records at the listed hashes for sat-d-2023.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Every Thursday identifies the coach's precise schedule and the chapel choir's weekly practice. The bellows
+      question needs the restorers' explanation about uneven air and original sound. The choir schedule supplies no
+      reason for their action.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2023
+  - id: sat-d-2025
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q09
+    - sat-1-r1-q10
+    hashes:
+    - 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+    - 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"main idea"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2026
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q09
+    - sat-1-r1-q10
+    hashes:
+    - 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+    - 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2025.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Main idea in the kelp rationale concerns a predator's effect on its ecosystem. The warbler stem uses the
+      generic label to request a synthesis of inborn pattern and learned phrases. The ecological mechanism cannot
+      resolve the warbler alternatives.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2025
+  - id: sat-d-2027
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q22
+    - sat-1-r1-q07
+    hashes:
+    - de4330488e6d815341dae9d6f6ccfb8bbc5086d5f13abac05386c84826f5395a
+    - 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"second sentence"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2028
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q22
+    - sat-1-r1-q07
+    hashes:
+    - de4330488e6d815341dae9d6f6ccfb8bbc5086d5f13abac05386c84826f5395a
+    - 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
+    evidence: Reviewed both source records at the listed hashes for sat-d-2027.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Second sentence identifies the correction of a belief about bats in the transition rationale. The grain-port
+      second sentence reports a proposed cause and the dispute's persistence. The ordinal label does not transmit
+      the source sentence's function.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2027
+  - id: sat-d-2029
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q24
+    - sat-1-r1-q07
+    hashes:
+    - 3441594c2b89224176338bb45f662902c18200b247b38bd1e6a26d46ee62540c
+    - 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"second sentence"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2030
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q24
+    - sat-1-r1-q07
+    hashes:
+    - 3441594c2b89224176338bb45f662902c18200b247b38bd1e6a26d46ee62540c
+    - 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
+    evidence: Reviewed both source records at the listed hashes for sat-d-2029.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Second sentence locates the analogous glass-layering method in the artists rationale and the proposed
+      explanation in the grain-port stem. The artistic parallel does not explain how the grain-port sentence links
+      the problem to the remedy.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2029
+  - id: sat-d-2031
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q09
+    - sat-1-r2-upper-q10
+    hashes:
+    - 0d1c18191daf46241d97bab5b9bf69011ab4570232a55f6304f7bbc519a8474a
+    - 16ece46d7701f9f7cbad866175a5fa8d9866fcdc1db938cff713c6e71e386838
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"option C","text":"three quarters"},{"kind":"short-phrase","source":"rationale","target":"option
+      D","text":"three quarters"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2032
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q09
+    - sat-1-r2-upper-q10
+    hashes:
+    - 0d1c18191daf46241d97bab5b9bf69011ab4570232a55f6304f7bbc519a8474a
+    - 16ece46d7701f9f7cbad866175a5fa8d9866fcdc1db938cff713c6e71e386838
+    evidence: Reviewed both source records at the listed hashes for sat-d-2031.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Three quarters is the recall share for unmarked pairs in the sleep group. The dairy distractors give the
+      fraction over either one week or perishable freight. None supplies the first-season share of all outgoing freight
+      by weight, which is 34 plus 22 percent.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2031
+  - id: sat-d-2033
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m1-q05
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2034
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m1-q05
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48
+    evidence: Reviewed both source records at the listed hashes for sat-d-2033.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows locates the timing of two river peaks in the rationale and introduces a linear volume graph
+      in the barrel stem. The gauge delay and drop do not yield the barrel's volume at 11 hours.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2033
+  - id: sat-d-2035
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m1-q14
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 192eacbeb6cad26ba9de8b5bcac413ae01f8f596022f429bd5ba738ed420571b
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2036
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m1-q14
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 192eacbeb6cad26ba9de8b5bcac413ae01f8f596022f429bd5ba738ed420571b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2035.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows introduces the relative peak timing in the river rationale and the frequency plot of books
+      read in the math stem. The river peak readings cannot establish either center of the reading distribution.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2035
+  - id: sat-d-2037
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m2-lower-q04
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 6748d88c1dcaf84f9350141d43b9c68a18a279f54cb125daa28fa0f0d2873f11
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2038
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m2-lower-q04
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 6748d88c1dcaf84f9350141d43b9c68a18a279f54cb125daa28fa0f0d2873f11
+    evidence: Reviewed both source records at the listed hashes for sat-d-2037.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows appears with the observed river peak delay and with orchestra membership counts. The river
+      readings provide neither the favorable section total nor the orchestra total.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2037
+  - id: sat-d-2039
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m2-lower-q06
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2040
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m2-lower-q06
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
+    evidence: Reviewed both source records at the listed hashes for sat-d-2039.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows appears with the river's two peak times and introduces the hiker's distance-versus-time relation.
+      The river delay is not a hiking time or rate and does not locate zero distance.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2039
+  - id: sat-d-2041
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m2-upper-q06
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2042
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m2-upper-q06
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
+    evidence: Reviewed both source records at the listed hashes for sat-d-2041.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows identifies a timing fact about the river and introduces the rental price graph. Peak timing
+      does not supply the rate or initial fee for the kayak.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2041
+  - id: sat-d-2043
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-r2-lower-q11
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"graph shows"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2044
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-r2-lower-q11
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4
+    evidence: Reviewed both source records at the listed hashes for sat-d-2043.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Graph shows reports the river's two-hour peak delay and introduces the hive series' line styles. The two
+      gauges cannot supply the early-morning counts or midday equality of the hives.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2043
+  - id: sat-d-2045
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q25
+    - sat-1-r2-lower-q15
+    hashes:
+    - d0fb6a1d9f534086258c3030cdc24c6b63c2d6c2dbfa506d1d2a38c4a5bc0fc0
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"meets every"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2046
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q25
+    - sat-1-r2-lower-q15
+    hashes:
+    - d0fb6a1d9f534086258c3030cdc24c6b63c2d6c2dbfa506d1d2a38c4a5bc0fc0
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    evidence: Reviewed both source records at the listed hashes for sat-d-2045.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The garden rationale says the keyed sentence meets every part of a specified reporting goal. The film
+      passage says a club meets every other Friday. The shared words have different senses and give no punctuation
+      cue for the first list boundary.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2045
+  - id: sat-d-2047
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q26
+    - sat-1-r2-upper-q09
+    hashes:
+    - da57678693198cbdac13ce0d7f9794cd0d514339b2a36021e21eb4ed4cdb85eb
+    - 0d1c18191daf46241d97bab5b9bf69011ab4570232a55f6304f7bbc519a8474a
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"correctly compares"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2048
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q26
+    - sat-1-r2-upper-q09
+    hashes:
+    - da57678693198cbdac13ce0d7f9794cd0d514339b2a36021e21eb4ed4cdb85eb
+    - 0d1c18191daf46241d97bab5b9bf69011ab4570232a55f6304f7bbc519a8474a
+    evidence: Reviewed both source records at the listed hashes for sat-d-2047.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Correctly compares describes the accurate loan counts in a distractor that makes an unsupported claim
+      about money. The sleep stem uses it to request two group comparisons. The loan counts cannot establish recall
+      rates for either pair class.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2047
+  - id: sat-d-2049
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q26
+    - sat-1-r2-upper-q14
+    hashes:
+    - da57678693198cbdac13ce0d7f9794cd0d514339b2a36021e21eb4ed4cdb85eb
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"option D","text":"even though"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2050
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q26
+    - sat-1-r2-upper-q14
+    hashes:
+    - da57678693198cbdac13ce0d7f9794cd0d514339b2a36021e21eb4ed4cdb85eb
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: Reviewed both source records at the listed hashes for sat-d-2049.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Even though links mismatched time windows in the loan explanation. In the salt distractor it introduces
+      a guild pricing constraint. The concessive words do not establish or refute the asserted effect of repeal.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2049
+  - id: sat-d-2051
+    rule: fingerprint-match
+    items:
+    - sat-1-r2-lower-q10
+    - sat-1-r2-upper-q10
+    hashes:
+    - f0bb5bbcbbb1819eb9b2c73973347ca306e2a57006542ec44e4480bdaca8aa85
+    - 16ece46d7701f9f7cbad866175a5fa8d9866fcdc1db938cff713c6e71e386838
+    evidence: '{"equal_fields":["task_shape","evidence_kind","direction"],"skill":"RW-I-03"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2052
+    rule: fingerprint-match
+    items:
+    - sat-1-r2-lower-q10
+    - sat-1-r2-upper-q10
+    hashes:
+    - f0bb5bbcbbb1819eb9b2c73973347ca306e2a57006542ec44e4480bdaca8aa85
+    - 16ece46d7701f9f7cbad866175a5fa8d9866fcdc1db938cff713c6e71e386838
+    evidence: Reviewed both source records at the listed hashes for sat-d-2051.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The market quote needs explicit social motivation in competition with commercial activity. The rail-log
+      quote needs the sum of cream and butter shares to exceed half across the first season, with all loaded freight
+      by weight as the denominator. The shared historian-and-quotation frame does not repeat the evidence decision
+      across routes.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2051
+  - id: sat-d-2053
+    rule: fingerprint-match
+    items:
+    - sat-1-r2-lower-q11
+    - sat-1-r2-upper-q11
+    hashes:
+    - 790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: '{"equal_fields":["task_shape","evidence_kind","direction"],"skill":"RW-I-03"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2054
+    rule: fingerprint-match
+    items:
+    - sat-1-r2-lower-q11
+    - sat-1-r2-upper-q11
+    hashes:
+    - 790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2053.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The hive graph requires direct paired readings at three specified times and identification of equal midday
+      counts. The river graph requires finding each series' maximum, calculating a fractional drop from the upstream
+      peak and comparing the peak times against a threshold. Both use two-series graphs, but neither set of values
+      or operations solves the other.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2053
+  - id: sat-d-2055
+    rule: key-leak
+    items:
+    - sat-1-m1-q03
+    - sat-1-r2-upper-q11
+    hashes:
+    - 9ea2d5df9d1abe43c28530d4761bfd9e8a481dffb8f9bb90e39f16c67b357ad3
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: '{"matches":[{"kind":"value-with-unit","source":"rationale","target":"option A","text":"2 hours"},{"kind":"value-with-unit","source":"rationale","target":"option
+      B","text":"2 hours"},{"kind":"value-with-unit","source":"rationale","target":"stem","text":"2 hours"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2056
+    rule: key-leak
+    items:
+    - sat-1-m1-q03
+    - sat-1-r2-upper-q11
+    hashes:
+    - 9ea2d5df9d1abe43c28530d4761bfd9e8a481dffb8f9bb90e39f16c67b357ad3
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2055.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The pump rationale uses 2 hours as the assigned duration in a distractor explanation. The river stem gives
+      2 hours as a threshold and both A and B claim that delay. The pump item supplies neither river peak time nor
+      the denominator needed to distinguish A from B.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2055
+  - id: sat-d-2057
+    rule: key-leak
+    items:
+    - sat-1-m2-lower-q06
+    - sat-1-r2-upper-q11
+    hashes:
+    - 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: '{"matches":[{"kind":"value-with-unit","source":"rationale","target":"option A","text":"2 hours"},{"kind":"value-with-unit","source":"rationale","target":"option
+      B","text":"2 hours"},{"kind":"value-with-unit","source":"rationale","target":"stem","text":"2 hours"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2058
+    rule: key-leak
+    items:
+    - sat-1-m2-lower-q06
+    - sat-1-r2-upper-q11
+    hashes:
+    - 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2057.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Two hours in the hiking rationale is the interval used to find speed between marked points, with arrival
+      at 3.75 hours. In the river item 2 hours is a threshold and a delay claimed by two choices. The speed calculation
+      neither identifies the river maxima nor decides their fractional difference.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2057
+  - id: sat-d-2059
+    rule: key-leak
+    items:
+    - sat-1-m2-upper-q06
+    - sat-1-r2-upper-q11
+    hashes:
+    - c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: '{"matches":[{"kind":"value-with-unit","source":"rationale","target":"option A","text":"2 hours"},{"kind":"value-with-unit","source":"rationale","target":"option
+      B","text":"2 hours"},{"kind":"value-with-unit","source":"rationale","target":"stem","text":"2 hours"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2060
+    rule: key-leak
+    items:
+    - sat-1-m2-upper-q06
+    - sat-1-r2-upper-q11
+    hashes:
+    - c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2059.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Two hours is the interval between marked kayak rentals used to calculate an hourly rate. It is a threshold
+      and shared answer component in the river question. The kayak interval does not establish the elapsed time between
+      the two river peaks or their relative heights.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2059
+  - id: sat-d-2061
+    rule: key-leak
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m1-q03
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 9ea2d5df9d1abe43c28530d4761bfd9e8a481dffb8f9bb90e39f16c67b357ad3
+    evidence: '{"matches":[{"kind":"value-with-unit","source":"key","target":"stem","text":"2 hours"},{"kind":"value-with-unit","source":"rationale","target":"stem","text":"2
+      hours"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2062
+    rule: key-leak
+    items:
+    - sat-1-r2-upper-q11
+    - sat-1-m1-q03
+    hashes:
+    - 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+    - 9ea2d5df9d1abe43c28530d4761bfd9e8a481dffb8f9bb90e39f16c67b357ad3
+    evidence: Reviewed both source records at the listed hashes for sat-d-2061.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Two hours in the river key is a delay calculated from its two peak times. In the pump stem 2 hours is
+      the given run time, and the answer requires the pump rate and conversion to minutes. The river result does not
+      provide that volume.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2061
+  - id: sat-d-2063
+    rule: stem-identical
+    items:
+    - sat-1-r1-q01
+    - sat-1-r1-q05
+    hashes:
+    - 5fc7aa83cb7daeb3c5e6d438739d184b0f19ee3b1ad6a265802751863790c888
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2064
+    rule: stem-identical
+    items:
+    - sat-1-r1-q01
+    - sat-1-r1-q05
+    hashes:
+    - 5fc7aa83cb7daeb3c5e6d438739d184b0f19ee3b1ad6a265802751863790c888
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    evidence: Reviewed both source records at the listed hashes for sat-d-2063.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Warmer and saltier water calls for hardy animals. Gaps between pulsar sweeps call for intermittent reception
+      despite the steady source. The common completion question supplies neither inference.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2063
+  - id: sat-d-2065
+    rule: stem-identical
+    items:
+    - sat-1-r1-q01
+    - sat-1-r2-upper-q02
+    hashes:
+    - 5fc7aa83cb7daeb3c5e6d438739d184b0f19ee3b1ad6a265802751863790c888
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2066
+    rule: stem-identical
+    items:
+    - sat-1-r1-q01
+    - sat-1-r2-upper-q02
+    hashes:
+    - 5fc7aa83cb7daeb3c5e6d438739d184b0f19ee3b1ad6a265802751863790c888
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2065.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The tide-pool animals need to survive abrupt environmental changes. The narrator's porch count and shutter
+      color show painstaking specificity even if memory was incomplete. The vocabulary clue changes from resilience
+      to detail.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2065
+  - id: sat-d-2067
+    rule: stem-identical
+    items:
+    - sat-1-r1-q01
+    - sat-1-r2-upper-q03
+    hashes:
+    - 5fc7aa83cb7daeb3c5e6d438739d184b0f19ee3b1ad6a265802751863790c888
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2068
+    rule: stem-identical
+    items:
+    - sat-1-r1-q01
+    - sat-1-r2-upper-q03
+    hashes:
+    - 5fc7aa83cb7daeb3c5e6d438739d184b0f19ee3b1ad6a265802751863790c888
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2067.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Tide-pool survival establishes hardiness. The catalogue's praise, criticism and account of the artist's
+      intent establish judicious evaluation. The shared stem provides no evidence for either word.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2067
+  - id: sat-d-2069
+    rule: stem-identical
+    items:
+    - sat-1-r1-q02
+    - sat-1-r1-q05
+    hashes:
+    - 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2070
+    rule: stem-identical
+    items:
+    - sat-1-r1-q02
+    - sat-1-r1-q05
+    hashes:
+    - 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    evidence: Reviewed both source records at the listed hashes for sat-d-2069.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The ferryman's hints leave listeners uncertain about his meaning. The pulsar's arrivals are precisely
+      timed but separated by gaps. Ambiguity about meaning does not cue interruptions in reception.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2069
+  - id: sat-d-2071
+    rule: stem-identical
+    items:
+    - sat-1-r1-q02
+    - sat-1-r2-upper-q02
+    hashes:
+    - 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2072
+    rule: stem-identical
+    items:
+    - sat-1-r1-q02
+    - sat-1-r2-upper-q02
+    hashes:
+    - 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2071.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The ferryman's half sentences conceal what he means. The porch count and shutter color make the street
+      description exacting even if its provenance is mixed. The two blanks assess clarity of speech and specificity
+      of description respectively.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2071
+  - id: sat-d-2073
+    rule: stem-identical
+    items:
+    - sat-1-r1-q02
+    - sat-1-r2-upper-q03
+    hashes:
+    - 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2074
+    rule: stem-identical
+    items:
+    - sat-1-r1-q02
+    - sat-1-r2-upper-q03
+    hashes:
+    - 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2073.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The ferryman is ambiguous because he never identifies the best crossing plainly. The catalogue is judicious
+      because it weighs technical strength, unmet requests and intentional formality. Characterizing evasive speech
+      supplies no catalogue choice.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2073
+  - id: sat-d-2075
+    rule: stem-identical
+    items:
+    - sat-1-r1-q03
+    - sat-1-r1-q05
+    hashes:
+    - 29f6f0f82d475da347da028a8609f776f5b82a7cec0944d80cbaf4cba76ef59f
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2076
+    rule: stem-identical
+    items:
+    - sat-1-r1-q03
+    - sat-1-r1-q05
+    hashes:
+    - 29f6f0f82d475da347da028a8609f776f5b82a7cec0944d80cbaf4cba76ef59f
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    evidence: Reviewed both source records at the listed hashes for sat-d-2075.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Schedules organized around mill shifts show that the employer dominates community life. Reception between
+      beam sweeps determines whether the pulsar signal is intermittent. The common question frame does not transmit
+      either cue.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2075
+  - id: sat-d-2077
+    rule: stem-identical
+    items:
+    - sat-1-r1-q03
+    - sat-1-r2-upper-q02
+    hashes:
+    - 29f6f0f82d475da347da028a8609f776f5b82a7cec0944d80cbaf4cba76ef59f
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2078
+    rule: stem-identical
+    items:
+    - sat-1-r1-q03
+    - sat-1-r2-upper-q02
+    hashes:
+    - 29f6f0f82d475da347da028a8609f776f5b82a7cec0944d80cbaf4cba76ef59f
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2077.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The mill's influence is shown by schools, commerce and church bells organized around its shifts. Exacting
+      describes the precision of a narrator's particulars independently of whether she recalls them accurately. The
+      details in the two passages support different relationships.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2077
+  - id: sat-d-2079
+    rule: stem-identical
+    items:
+    - sat-1-r1-q03
+    - sat-1-r2-upper-q03
+    hashes:
+    - 29f6f0f82d475da347da028a8609f776f5b82a7cec0944d80cbaf4cba76ef59f
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2080
+    rule: stem-identical
+    items:
+    - sat-1-r1-q03
+    - sat-1-r2-upper-q03
+    hashes:
+    - 29f6f0f82d475da347da028a8609f776f5b82a7cec0944d80cbaf4cba76ef59f
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2079.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The mill example calls for a verb of control. The catalogue examples call for an adjective describing
+      a discerning assessment of merits and faults. Neither set of examples predicts the other's key.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2079
+  - id: sat-d-2081
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-lower-q01
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2082
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-lower-q01
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    evidence: Reviewed both source records at the listed hashes for sat-d-2081.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The coach is punctual because it arrives at the specified time each Thursday. The pulsar signal is intermittent
+      because reception stops between accurately predictable arrivals. Regularity is the coach's answer cue and is
+      already granted in the pulsar passage, where continuity is at issue.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2081
+  - id: sat-d-2083
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-lower-q02
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2084
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-lower-q02
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393
+    evidence: Reviewed both source records at the listed hashes for sat-d-2083.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The pulsar question distinguishes gaps in reception from irregular arrival times. The chess question distinguishes
+      persistence after losses from reluctance, amusement or arrogance. Repeated occurrence plays a different role
+      in each answer.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2083
+  - id: sat-d-2085
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-lower-q03
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 79e99aa71aa9f5f9149615f9894d033f67a7ca0c0ba2aa27b2c76944dd2c1522
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2086
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-lower-q03
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 79e99aa71aa9f5f9149615f9894d033f67a7ca0c0ba2aa27b2c76944dd2c1522
+    evidence: Reviewed both source records at the listed hashes for sat-d-2085.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The pulsar blank describes interrupted reception despite steady rotation. The architectural plans are
+      exploratory because the architect keeps four alternatives open before deciding. Neither option set resolves
+      the other's distinction.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2085
+  - id: sat-d-2087
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-lower-q04
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2088
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-lower-q04
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+    evidence: Reviewed both source records at the listed hashes for sat-d-2087.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Pulsar reception stops between sweeps, even on a predictable schedule. The calls' measured changes by
+      intruder establish that the rejected early view treated them as indiscriminate. The former tests continuity
+      and the latter tests variation by category.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2087
+  - id: sat-d-2089
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q01
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 0e4590889f5b8c39faf9ea3cc1aa4109e6e70702c4da51ac96a09db5e13a9a5a
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2090
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q01
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 0e4590889f5b8c39faf9ea3cc1aa4109e6e70702c4da51ac96a09db5e13a9a5a
+    evidence: Reviewed both source records at the listed hashes for sat-d-2089.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The pulsar signal repeatedly drops out between sweeps. Farmers delay signing up because they distrust
+      sending their milk to a shared creamery. The vocabulary answers describe different phenomena despite the same
+      question.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2089
+  - id: sat-d-2091
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q02
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2092
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q02
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2091.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The pulsar has predictable arrival times but gaps between arrivals. The narrator's exact figures and colors
+      support exacting detail despite differing sources. The shared contrast structure does not supply either item's
+      contextual meaning.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2091
+  - id: sat-d-2093
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q03
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2094
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q03
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2093.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The pulsar blank concerns intervals with no reception. The catalogue's evaluation recognizes skill and
+      shortcomings and explains the pose choice. Those clues lead independently to intermittent and judicious.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2093
+  - id: sat-d-2095
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q04
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2096
+    rule: stem-identical
+    items:
+    - sat-1-r1-q05
+    - sat-1-r2-upper-q04
+    hashes:
+    - f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
+    - 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+    evidence: Reviewed both source records at the listed hashes for sat-d-2095.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The pulsar passage separates reception continuity from timing. The salinity survey initially undermines
+      the hypothesis because the saltiest pond looked richest before a size adjustment. The required distinction is
+      different and neither key carries over.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2095
+  - id: sat-d-2097
+    rule: stem-identical
+    items:
+    - sat-1-r1-q09
+    - sat-1-r1-q10
+    hashes:
+    - 5ca033d49354d3572df43e6cd6b61487b4856c386cc83c66bcc15ae020084c94
+    - 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
+    evidence: '{"stem":"which choice best states the main idea of the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2098
+    rule: stem-identical
+    items:
+    - sat-1-r1-q09
+    - sat-1-r1-q10
+    hashes:
+    - 5ca033d49354d3572df43e6cd6b61487b4856c386cc83c66bcc15ae020084c94
+    - 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2097.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The bakery passage makes Lucia's repeated sweeping a gesture of hope. The warbler passage reconciles an
+      inherited song pattern with learned local additions. Choosing a main idea in either item depends on different
+      evidence.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2097
+  - id: sat-d-2099
+    rule: stem-identical
+    items:
+    - sat-1-r1-q10
+    - sat-1-r2-lower-q09
+    hashes:
+    - 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
+    - 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+    evidence: '{"stem":"which choice best states the main idea of the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2100
+    rule: stem-identical
+    items:
+    - sat-1-r1-q10
+    - sat-1-r2-lower-q09
+    hashes:
+    - 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
+    - 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2099.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The warblers' rough songs in isolation and learned local phrases establish two influences. The otter decline
+      and recovery trace an indirect causal chain through urchins to kelp. Each main idea depends on its own observations.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2099
+  - id: sat-d-2101
+    rule: stem-identical
+    items:
+    - sat-1-r1-q14
+    - sat-1-r1-q15
+    hashes:
+    - 815cab4ed599777c31665d02cccb1fac3c9354cea77932b2f3507e55eee49c95
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    evidence: '{"stem":"which choice most logically completes the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2102
+    rule: stem-identical
+    items:
+    - sat-1-r1-q14
+    - sat-1-r1-q15
+    hashes:
+    - 815cab4ed599777c31665d02cccb1fac3c9354cea77932b2f3507e55eee49c95
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    evidence: Reviewed both source records at the listed hashes for sat-d-2101.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The conductor's smile after a flawless run signals pleasure at the improvement. The trade records differ
+      in coverage, so their relative volumes cannot be inferred. Their logical completion stem supplies no shared
+      inference.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2101
+  - id: sat-d-2103
+    rule: stem-identical
+    items:
+    - sat-1-r1-q14
+    - sat-1-r2-upper-q14
+    hashes:
+    - 815cab4ed599777c31665d02cccb1fac3c9354cea77932b2f3507e55eee49c95
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: '{"stem":"which choice most logically completes the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2104
+    rule: stem-identical
+    items:
+    - sat-1-r1-q14
+    - sat-1-r2-upper-q14
+    hashes:
+    - 815cab4ed599777c31665d02cccb1fac3c9354cea77932b2f3507e55eee49c95
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: Reviewed both source records at the listed hashes for sat-d-2103.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: A smile after a successful rehearsal shows the conductor's reaction. Flat prices after repeal and the
+      guild and harbor changes constrain causal attribution of the later drop. Neither cue helps interpret the other.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2103
+  - id: sat-d-2105
+    rule: stem-identical
+    items:
+    - sat-1-r1-q15
+    - sat-1-r2-lower-q13
+    hashes:
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    - 81a094d1270b1081296f9526e68c4577cca84ca3d5f6f91989fc3b3e20cdaa2d
+    evidence: '{"stem":"which choice most logically completes the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2106
+    rule: stem-identical
+    items:
+    - sat-1-r1-q15
+    - sat-1-r2-lower-q13
+    hashes:
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    - 81a094d1270b1081296f9526e68c4577cca84ca3d5f6f91989fc3b3e20cdaa2d
+    evidence: Reviewed both source records at the listed hashes for sat-d-2105.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Orlen's and Dunmere's unequal recordkeeping prevents a comparison of trade volumes. A steaming cup beside
+      the scarf suggests Soren's sister stepped away recently. The items use different evidence and make different
+      inferences.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2105
+  - id: sat-d-2107
+    rule: stem-identical
+    items:
+    - sat-1-r1-q15
+    - sat-1-r2-lower-q14
+    hashes:
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    - 00515fa6145a13a15e39b9374bc142b54ba9188b6811db008aa24158d3ce178b
+    evidence: '{"stem":"which choice most logically completes the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2108
+    rule: stem-identical
+    items:
+    - sat-1-r1-q15
+    - sat-1-r2-lower-q14
+    hashes:
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    - 00515fa6145a13a15e39b9374bc142b54ba9188b6811db008aa24158d3ce178b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2107.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The trade documents omit a comparable measure for Dunmere. The census explicitly records most newly added
+      household heads' earlier residences outside the county. The first requires recognizing missing evidence and
+      the second requires using directly supplied evidence.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2107
+  - id: sat-d-2109
+    rule: stem-identical
+    items:
+    - sat-1-r1-q15
+    - sat-1-r2-upper-q13
+    hashes:
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    - da58b5fa25fad74582f06575333cb896eb07d6bd22568bda4b86ebfdc0fee4b6
+    evidence: '{"stem":"which choice most logically completes the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2110
+    rule: stem-identical
+    items:
+    - sat-1-r1-q15
+    - sat-1-r2-upper-q13
+    hashes:
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    - da58b5fa25fad74582f06575333cb896eb07d6bd22568bda4b86ebfdc0fee4b6
+    evidence: Reviewed both source records at the listed hashes for sat-d-2109.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Unequal documentation leaves trade volume unknown. The gardener's unique line prompting the others to
+      change plans, together with the changing speeches, signals increased dramatic weight. The same stem introduces
+      independent evidence.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2109
+  - id: sat-d-2111
+    rule: stem-identical
+    items:
+    - sat-1-r1-q15
+    - sat-1-r2-upper-q14
+    hashes:
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: '{"stem":"which choice most logically completes the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2112
+    rule: stem-identical
+    items:
+    - sat-1-r1-q15
+    - sat-1-r2-upper-q14
+    hashes:
+    - 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: Reviewed both source records at the listed hashes for sat-d-2111.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The trade item asks what can be inferred about relative volume from records with unequal coverage. The
+      salt item can establish that posted prices stayed flat under the guild after repeal, then asks whether the repeal's
+      effect on a later drop can be isolated amid other changes. The parallel limits in the answers rest on different
+      evidentiary problems.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2111
+  - id: sat-d-2113
+    rule: stem-identical
+    items:
+    - sat-1-r1-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2114
+    rule: stem-identical
+    items:
+    - sat-1-r1-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2113.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The textile sentence requires a semicolon and a comma around however at a clause boundary. Seto's sentence
+      needs a plural substitute for arguments on the other side of than. Punctuating a conjunctive adverb supplies
+      no pronoun.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2113
+  - id: sat-d-2115
+    rule: stem-identical
+    items:
+    - sat-1-r1-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2116
+    rule: stem-identical
+    items:
+    - sat-1-r1-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2115.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The Orsa Basin clauses need comma plus coordinating and. Seto's comparison needs those to refer to the
+      later arguments. The applicable syntax and option distinctions differ.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2115
+  - id: sat-d-2117
+    rule: stem-identical
+    items:
+    - sat-1-r1-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2118
+    rule: stem-identical
+    items:
+    - sat-1-r1-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2117.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The Accord sentence needs a closing comma for the inserted which clause. Seto's comparative phrase needs
+      a plural stand-in for arguments. Recognizing the closing boundary does not resolve the comparison.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2117
+  - id: sat-d-2119
+    rule: stem-identical
+    items:
+    - sat-1-r1-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2120
+    rule: stem-identical
+    items:
+    - sat-1-r1-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2119.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The theater verb must agree with singular production and accommodate since June. The essays comparison
+      needs a pronoun for the later arguments, which are plural. The first selects a finite verb and the second selects
+      a parallel referent.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2119
+  - id: sat-d-2121
+    rule: stem-identical
+    items:
+    - sat-1-r1-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2122
+    rule: stem-identical
+    items:
+    - sat-1-r1-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2121.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The beekeeper sentence needs possessive whose before hives inside a relative clause. The essays sentence
+      needs demonstrative those for the plural counterpart in a comparison. The two pronoun functions and distractors
+      differ.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2121
+  - id: sat-d-2123
+    rule: stem-identical
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q21
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2124
+    rule: stem-identical
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q21
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2123.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The shoreline sentence needs engineers directly after the opening modifier because they surveyed it. The
+      essays comparison needs those as the later arguments. Modifier attachment gives no shortcut to a parallel plural
+      referent.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2123
+  - id: sat-d-2125
+    rule: stem-identical
+    items:
+    - sat-1-r1-q22
+    - sat-1-r2-upper-q21
+    hashes:
+    - 405a4ac110903c1215ad4d1c2aad1712a3cbbb9fa220021514289247156cb5bb
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2126
+    rule: stem-identical
+    items:
+    - sat-1-r1-q22
+    - sat-1-r2-upper-q21
+    hashes:
+    - 405a4ac110903c1215ad4d1c2aad1712a3cbbb9fa220021514289247156cb5bb
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2125.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The wreck sentence needs a plural past verb agreeing with the inverted compound subject. The essays sentence
+      compares the early arguments with their later counterparts and needs those. General number agreement supplies
+      neither item's complete decision.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2125
+  - id: sat-d-2127
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q01
+    - sat-1-r2-upper-q02
+    hashes:
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2128
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q01
+    - sat-1-r2-upper-q02
+    hashes:
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2127.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The coach's precise arrival at Thursday noon demonstrates punctuality. The street's detailed description
+      demonstrates exacting specificity despite the narrator's mixed sources. Precision operates on different variables
+      and the keyed words are not interchangeable.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2127
+  - id: sat-d-2129
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q01
+    - sat-1-r2-upper-q03
+    hashes:
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2130
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q01
+    - sat-1-r2-upper-q03
+    hashes:
+    - 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2129.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Repeated arrival at exactly noon shows punctuality. Weighing the painter's mastery of light against the
+      shortcomings and purpose of the poses shows judicious assessment. The common question supplies no common clue.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2129
+  - id: sat-d-2131
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q02
+    - sat-1-r2-upper-q02
+    hashes:
+    - 8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2132
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q02
+    - sat-1-r2-upper-q02
+    hashes:
+    - 8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2131.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The chess player returns repeatedly after losses, showing determination. The street passage illustrates
+      specificity through an exact count and a color, leaving the accuracy of memory qualified. The two blanks depend
+      on different facts.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2131
+  - id: sat-d-2133
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q02
+    - sat-1-r2-upper-q03
+    hashes:
+    - 8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2134
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q02
+    - sat-1-r2-upper-q03
+    hashes:
+    - 8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2133.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Returning after twelve losses signals determination. The historian's discussion of both a success and
+      a limitation of the portraits signals judicious appraisal. Persistence does not provide an answer to the appraisal
+      question.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2133
+  - id: sat-d-2135
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q03
+    - sat-1-r2-upper-q02
+    hashes:
+    - 79e99aa71aa9f5f9149615f9894d033f67a7ca0c0ba2aa27b2c76944dd2c1522
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2136
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q03
+    - sat-1-r2-upper-q02
+    hashes:
+    - 79e99aa71aa9f5f9149615f9894d033f67a7ca0c0ba2aa27b2c76944dd2c1522
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2135.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The architect's four alternatives show that her plans are exploratory. The narrator's counted steps and
+      shutter color illustrate exacting description. The clues distinguish openness to alternatives and fineness of
+      detail.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2135
+  - id: sat-d-2137
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q03
+    - sat-1-r2-upper-q03
+    hashes:
+    - 79e99aa71aa9f5f9149615f9894d033f67a7ca0c0ba2aa27b2c76944dd2c1522
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2138
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q03
+    - sat-1-r2-upper-q03
+    hashes:
+    - 79e99aa71aa9f5f9149615f9894d033f67a7ca0c0ba2aa27b2c76944dd2c1522
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2137.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The architect deliberately drafts options before settling on a design. The catalogue reaches measured
+      judgments about paintings and explains the painter's aim. Considering alternatives in a design supplies no cue
+      about the historian's evaluation.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2137
+  - id: sat-d-2139
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q04
+    - sat-1-r2-upper-q02
+    hashes:
+    - b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2140
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q04
+    - sat-1-r2-upper-q02
+    hashes:
+    - b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2139.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The prairie-dog blank reconstructs a disproven assumption of invariant calls from documented differences
+      by intruder. The street blank describes actually precise details whose origins later complicate reviewers' conclusions
+      about memory. The later paragraph does not reverse the keyed description as the recordings reverse the calls
+      hypothesis.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2139
+  - id: sat-d-2141
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q04
+    - sat-1-r2-upper-q03
+    hashes:
+    - b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2142
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q04
+    - sat-1-r2-upper-q03
+    hashes:
+    - b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2141.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Differences in pitch and length overturn an assumption of indiscriminate calls. The art historian's praise,
+      criticism and explanation establish a judicious appraisal. The latter weighs considerations rather than identifying
+      a rejected hypothesis.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2141
+  - id: sat-d-2143
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q13
+    - sat-1-r2-upper-q14
+    hashes:
+    - 81a094d1270b1081296f9526e68c4577cca84ca3d5f6f91989fc3b3e20cdaa2d
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: '{"stem":"which choice most logically completes the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2144
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q13
+    - sat-1-r2-upper-q14
+    hashes:
+    - 81a094d1270b1081296f9526e68c4577cca84ca3d5f6f91989fc3b3e20cdaa2d
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: Reviewed both source records at the listed hashes for sat-d-2143.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Warm cider is evidence of recent presence. The salt episode distinguishes a failed immediate prediction
+      from an eventual fall with multiple possible causes. Temporal language alone does not make these two inferences
+      equivalent.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2143
+  - id: sat-d-2145
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q14
+    - sat-1-r2-upper-q14
+    hashes:
+    - 00515fa6145a13a15e39b9374bc142b54ba9188b6811db008aa24158d3ce178b
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: '{"stem":"which choice most logically completes the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2146
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q14
+    - sat-1-r2-upper-q14
+    hashes:
+    - 00515fa6145a13a15e39b9374bc142b54ba9188b6811db008aa24158d3ce178b
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: Reviewed both source records at the listed hashes for sat-d-2145.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The census gives outside-county residence for most of the added household heads and supports migration.
+      The eventual salt price fall coincides with multiple changes and cannot isolate repeal's effect. One relies
+      on specific attribution data and the other recognizes its limits.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2145
+  - id: sat-d-2147
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q15
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2148
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q15
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2147.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The film sentence needs a comma between kinds of film in a list. The essays comparison needs those as
+      the counterpart to plural arguments. The shared conventions stem masks different decisions.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2147
+  - id: sat-d-2149
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2150
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2149.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The island sentence requires a comma after an introductory although clause. The essays sentence requires
+      a plural comparison referent. Finding the clause boundary does not identify the pronoun.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2149
+  - id: sat-d-2151
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2152
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2151.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The dam sentence keeps the long subject attached to sold without punctuation. The essays sentence compares
+      two sets of arguments and uses those for the second. Subject-verb adjacency does not identify that referent.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2151
+  - id: sat-d-2153
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2154
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2153.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The harbor festival needs semicolons between list entries that contain internal commas. The comparative
+      needs a plural noun substitute. The list's punctuation gives no distinguishing evidence for the pronoun choices.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2153
+  - id: sat-d-2155
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2156
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2155.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The ice block broke free before the helicopter landed, so the earlier event needs the past perfect. The
+      essays sentence needs a plural replacement for the later arguments. Sequence of past events is irrelevant to
+      the pronoun decision.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2155
+  - id: sat-d-2157
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2158
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2157.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The roads sentence selects the comparative of good before than. Seto's sentence already supplies the comparative
+      more technical and asks which pronoun stands for the later arguments. The shared comparison marker does not
+      carry the inflection or referent decision across.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2157
+  - id: sat-d-2159
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q21
+    - sat-1-r2-upper-q21
+    hashes:
+    - bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2160
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q21
+    - sat-1-r2-upper-q21
+    hashes:
+    - bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2159.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The dance sentence matches to memorize with an infinitive after but also. The essays sentence substitutes
+      those for the second plural set of arguments. Matching infinitive structure does not identify the entity being
+      compared.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2159
+  - id: sat-d-2161
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q01
+    - sat-1-r2-upper-q02
+    hashes:
+    - 0e4590889f5b8c39faf9ea3cc1aa4109e6e70702c4da51ac96a09db5e13a9a5a
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2162
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q01
+    - sat-1-r2-upper-q02
+    hashes:
+    - 0e4590889f5b8c39faf9ea3cc1aa4109e6e70702c4da51ac96a09db5e13a9a5a
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    evidence: Reviewed both source records at the listed hashes for sat-d-2161.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The farmers' distrust and late signup support reluctant. The narrator's counts and descriptions support
+      exacting. The items use different evidence even though both ask for a precise word.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2161
+  - id: sat-d-2163
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q01
+    - sat-1-r2-upper-q03
+    hashes:
+    - 0e4590889f5b8c39faf9ea3cc1aa4109e6e70702c4da51ac96a09db5e13a9a5a
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2164
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q01
+    - sat-1-r2-upper-q03
+    hashes:
+    - 0e4590889f5b8c39faf9ea3cc1aa4109e6e70702c4da51ac96a09db5e13a9a5a
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2163.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The farmers' delayed participation shows hesitation. The catalogue evaluates the painter's skill, shortcoming
+      and purpose to support judicious. Hesitation over joining a creamery has no bearing on the evaluation.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2163
+  - id: sat-d-2165
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q02
+    - sat-1-r2-upper-q03
+    hashes:
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2166
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q02
+    - sat-1-r2-upper-q03
+    hashes:
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    evidence: Reviewed both source records at the listed hashes for sat-d-2165.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The narrator's step count and shutter color show precision while the later source details qualify her
+      memory. The catalogue is judicious because it weighs artistic control against unmet requests and accounts for
+      the painter's intent. Both include qualification, but the keyed traits and cues differ.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2165
+  - id: sat-d-2167
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q02
+    - sat-1-r2-upper-q04
+    hashes:
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    - 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2168
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q02
+    - sat-1-r2-upper-q04
+    hashes:
+    - 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+    - 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+    evidence: Reviewed both source records at the listed hashes for sat-d-2167.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The street description is painstaking regardless of how its details were obtained. The initial salinity
+      comparison seems to undermine a prediction because the saltiest pond has more species, before controlling for
+      size. The question frame does not transfer either contextual inference.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2167
+  - id: sat-d-2169
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q03
+    - sat-1-r2-upper-q04
+    hashes:
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    - 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+    evidence: '{"stem":"which choice completes the text with the most logical and precise word or phrase ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2170
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q03
+    - sat-1-r2-upper-q04
+    hashes:
+    - 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+    - 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+    evidence: Reviewed both source records at the listed hashes for sat-d-2169.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The catalogue assesses a painter thoughtfully by considering several aspects. The pond survey at first
+      appears to undermine a directional hypothesis before correcting a confound. Balancing an appraisal and reading
+      an apparent empirical contradiction are distinct tasks.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2169
+  - id: sat-d-2171
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q13
+    - sat-1-r2-upper-q14
+    hashes:
+    - da58b5fa25fad74582f06575333cb896eb07d6bd22568bda4b86ebfdc0fee4b6
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: '{"stem":"which choice most logically completes the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2172
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q13
+    - sat-1-r2-upper-q14
+    hashes:
+    - da58b5fa25fad74582f06575333cb896eb07d6bd22568bda4b86ebfdc0fee4b6
+    - 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
+    evidence: Reviewed both source records at the listed hashes for sat-d-2171.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The drafts give the gardener increasing influence by letting his line change everyone's plans. The salt
+      records show no immediate effect and leave the later fall open to several causes. The first identifies an increased
+      role and the second bounds a causal claim.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2171
+  - id: sat-d-2173
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q15
+    - sat-1-r2-upper-q21
+    hashes:
+    - c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2174
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q15
+    - sat-1-r2-upper-q21
+    hashes:
+    - c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2173.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The weaving sentence requires a semicolon between independent spring and autumn clauses. The essay sentence
+      requires a plural term for the later arguments. No punctuation decision carries over to the pronoun.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2173
+  - id: sat-d-2175
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 83aebc07b2d69d0df658d6f512e6f22b5d14e66ad15ecfefb9c532e0fb0e6c2b
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2176
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 83aebc07b2d69d0df658d6f512e6f22b5d14e66ad15ecfefb9c532e0fb0e6c2b
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2175.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The comet sentence needs a dash after across to close an interruption and leave brightened as the main
+      verb. The essays passage needs those to supply the parallel plural arguments. The two blanks select different
+      syntactic features.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2175
+  - id: sat-d-2177
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - 3c80b25c81422eb1885c90abe126cd7a2e459f7492866bba610812c9b3c043e9
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2178
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - 3c80b25c81422eb1885c90abe126cd7a2e459f7492866bba610812c9b3c043e9
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2177.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Odile identifies one of three sisters and takes no enclosing commas. Those stands for arguments in the
+      later essays. Choosing punctuation based on whether a name identifies a sister does not resolve the comparison.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2177
+  - id: sat-d-2179
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 3eb6eb8c2bdf219cdc74e1a818cfca3e4503f5ad4be67066ed4af18f6738b42f
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2180
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 3eb6eb8c2bdf219cdc74e1a818cfca3e4503f5ad4be67066ed4af18f6738b42f
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2179.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The director's sentence needs a colon after the complete clause that promises a reason. The essays sentence
+      needs a plural pronoun to name the parallel side of a comparison. Their stem is the only task wording in common.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2179
+  - id: sat-d-2181
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - e28751f82c93cc77116c6e89d4f6500897d31a6fb9356b26fe951381b1804a5e
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2182
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - e28751f82c93cc77116c6e89d4f6500897d31a6fb9356b26fe951381b1804a5e
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2181.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The glassworks if-clause requires past perfect for an unreal condition in a completed firing. The essays
+      comparison requires those for the later arguments. The choice of verb sequence does not help select a referent.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2181
+  - id: sat-d-2183
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2184
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+    - a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
+    evidence: Reviewed both source records at the listed hashes for sat-d-2183.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Historians is the plural antecedent of subject who and determines have in the relative clause. The plural
+      noun arguments determines what can fill the comparison after than. A common need to track number does not reproduce
+      the finite-verb and pronoun-substitution decisions.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2183

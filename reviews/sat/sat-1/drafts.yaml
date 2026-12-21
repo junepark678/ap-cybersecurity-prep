@@ -6531,6 +6531,50 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-1/editorial/math-round-five.md
   findings: []
+- id: sat-1-E010
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q05
+  - sat-1-r1-q07
+  - sat-1-r1-q10
+  - sat-1-r1-q13
+  - sat-1-r1-q15
+  - sat-1-r1-q26
+  - sat-1-r1-q27
+  - sat-1-r2-upper-q02
+  - sat-1-r2-upper-q03
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q10
+  - sat-1-r2-upper-q11
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q21
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q27
+  source_sha256: 93f78e9f233347e445d4489135206bcda4ec99b9795b8dfe314e05c8dbebc913
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-five.md
+  findings:
+  - sat-1-F058
+  - sat-1-F059
+  - sat-1-F060
+  - sat-1-F061
+  - sat-1-F062
+  - sat-1-F063
+  - sat-1-F064
+  - sat-1-F065
+  - sat-1-F066
+  - sat-1-F067
+  - sat-1-F068
+  - sat-1-F069
+  - sat-1-F070
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -6762,14 +6806,14 @@ findings:
 - id: sat-1-F035
   item: sat-1-r1-q27
   kind: rationale
-  status: open
+  status: fixed
   summary: The D distractor note says D gives the market's founding and omits the bridge. D explicitly
     mentions the bridge and gives only the ferry's former capacity and frequency. Its actual omission
     is the later growth in shipments.
 - id: sat-1-F036
   item: sat-1-r2-upper-q06
   kind: ambiguity
-  status: open
+  status: fixed
   summary: Choice A says the passage then dates the familiar account's evidence. The city accounts instead
     date construction before the raids, supplying the chronological evidence for the revised explanation.
     State the pre-raid construction date or sequence in the option.
@@ -6850,14 +6894,14 @@ findings:
 - id: sat-1-F048
   item: sat-1-r1-q27
   kind: rationale
-  status: open
+  status: fixed
   summary: B invents a motive for building the bridge. The 1893 and 1900 shipment rates do not establish
     when growth began, so the rationale and distractor note cannot rule out growth before the bridge opened
     simply by calling growth the later event.
 - id: sat-1-F049
   item: sat-1-r2-upper-q06
   kind: rationale
-  status: open
+  status: fixed
   summary: C says gate control continued after the raids began. It does not explicitly rule out a defensive
     use, as the rationale and distractor note claim. The passage explicitly introduces a later defensive
     purpose and does not establish continued gate control.
@@ -6899,7 +6943,7 @@ findings:
 - id: sat-1-F055
   item: sat-1-r2-upper-q25
   kind: rationale
-  status: open
+  status: fixed
   summary: The rationale and distractor note reject C for omitting the planting year, which D also omits.
     C gives the storm year and measurement but does not explicitly identify the garden as rooftop, specify
     that the area is roof area, or identify roof rainfall as the denominator.
@@ -6917,3 +6961,82 @@ findings:
   status: fixed
   summary: The text fallback presents Bus, Bicycle, and Car as values of Commuter type, then lists three
     unlabeled counts per group. Identify the modes as column headers and pair each count with its mode.
+- id: sat-1-F058
+  item: sat-1-r1-q05
+  kind: key
+  status: open
+  summary: Intermittent describes reception across repeated sweeps. During the stated gaps the signal
+    is absent, and no option says so.
+- id: sat-1-F059
+  item: sat-1-r1-q05
+  kind: rationale
+  status: open
+  summary: The explanation repeats the faulty time qualifier and should distinguish the gaps from the
+    overall reception pattern.
+- id: sat-1-F060
+  item: sat-1-r1-q13
+  kind: clue
+  status: open
+  summary: D alone changes the sentence frame. It also combines the most common value in the options at
+    each size. The distractors each add exactly one to a different value.
+- id: sat-1-F061
+  item: sat-1-r1-q15
+  kind: clue
+  status: open
+  summary: "Only C echoes \u201Cindependent measure.\u201D A, B, and D all rank Orlen above Dunmere, so\
+    \ the wording and answer pattern let students choose C without weighing the two sources."
+- id: sat-1-F062
+  item: sat-1-r2-upper-q08
+  kind: rationale
+  status: open
+  summary: "The support annotation quotes the loom\u2019s higher output, which cannot establish the risk.\
+    \ Pair the orders quote with the text about the sample blurring the identifying border."
+- id: sat-1-F063
+  item: sat-1-r2-upper-q09
+  kind: rationale
+  status: open
+  summary: A invents an awake-group advantage for marked pairs. Describing this as a reversal is inaccurate
+    because the passage reports similar shares.
+- id: sat-1-F064
+  item: sat-1-r2-upper-q09
+  kind: scope
+  status: open
+  summary: "The task annotation says \u201Cmain-idea\u201D and \u201Caggregate-versus-subgroup.\u201D\
+    \ The prompt asks for two between-group detail comparisons and gives no aggregate recall result."
+- id: sat-1-F065
+  item: sat-1-r2-upper-q10
+  kind: ambiguity
+  status: open
+  summary: "The claim places \u201Cduring its first season\u201D immediately after \u201Copened there\
+    \ in 1894,\u201D allowing it to modify the opening rather than set the period for the freight share."
+- id: sat-1-F066
+  item: sat-1-r2-upper-q11
+  kind: scope
+  status: open
+  summary: The fingerprint labels the task as choosing evidence to support a hypothesis. The actual task
+    tests two explicit thresholds, of which only one is reached.
+- id: sat-1-F067
+  item: sat-1-r2-upper-q14
+  kind: ambiguity
+  status: open
+  summary: "\u201CDuring those years\u201D follows two dates and can include 1846, while the next sentence\
+    \ dissolves the guild in 1845. Give the guild-control period a clear end."
+- id: sat-1-F068
+  item: sat-1-r2-upper-q21
+  kind: rationale
+  status: open
+  summary: "\u201CThose revisions\u201D appears later and concerns editing the essays. The explanation\
+    \ misleadingly calls it a nearer plural phrase. Explain the parallel comparison of arguments directly."
+- id: sat-1-F069
+  item: sat-1-r2-upper-q27
+  kind: scope
+  status: open
+  summary: The notes give the decision and the belief separately. State that the report gives the belief
+    as the reason for keeping the bellows, or ask for a plausible explanation rather than the reported
+    reason.
+- id: sat-1-F070
+  item: sat-1-r2-upper-q27
+  kind: rationale
+  status: open
+  summary: The note for D says the restorers believed the sound was part of the original sound. The relevant
+    belief concerns the slightly uneven air supply.
