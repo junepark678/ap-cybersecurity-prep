@@ -107,7 +107,7 @@ parts:
         not_earned: 'Tests only one endpoint, substitutes into the derivative series, or gives an unsupported endpoint classification.'
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: 'At \(-2\) the series is alternating harmonic and converges; at \(6\) it is harmonic and diverges.', verdict: 'Earned: both endpoints are tested in the original series.'}
+          earning: {response: 'At the left endpoint, alternating harmonic converges; at the right endpoint, harmonic diverges. With carried radius three, both endpoints converge in the original series, so the carried interval is closed at the point one unit below the center and at the point three units above it.', verdict: 'Earned: both endpoints are tested in the original series and assembled into the interval; consistently carried endpoints are accepted.'}
           not_earning: {response: 'At \(-2\) it converges, so the interval is \([-2,6]\).', verdict: 'Not earned: the right endpoint has not been tested.'}
   - part: c
     slot: {strand: u10-geometric, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
@@ -129,7 +129,7 @@ parts:
       - id: c1
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Substitutes \(x=-2\) into the original series and simplifies its terms to \((-1)^n/n\).'
+        earns: 'Substitutes the actual left endpoint \(x=-2\) into the original series and simplifies its terms to \((-1)^n/n\); no follow-through credit applies to this point if an incorrect endpoint is carried from part b.'
         not_earned: 'Substitutes into the derivative series or simplifies the endpoint terms incorrectly.'
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
@@ -138,19 +138,19 @@ parts:
       - id: c2
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Justifies convergence of the series obtained in c1 using a valid convergence argument; carry forward a consistently simplified endpoint expression from c1.'
+        earns: 'Justifies convergence of the series obtained by the endpoint substitution using a valid convergence argument; carry forward a consistently simplified endpoint expression from c1, including an incorrect endpoint carried from part b.'
         not_earned: 'Claims convergence without a valid reason or claims divergence because the terms do not have one sign.'
         depends: {rule: follows, point: c1}
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'The terms \(1/n\) decrease to zero, so the alternating series converges by the Alternating Series Test.', verdict: 'Earned: both conditions for the Alternating Series Test are stated.'}
+          earning: {response: 'The terms \(1/n\) decrease to zero, so the alternating series converges by the Alternating Series Test. If the carried endpoint is \(-1\), the terms \((-3/4)^n/n\) converge absolutely by comparison with a geometric series.', verdict: 'Earned: the actual or consistently carried substituted series has a valid convergence justification.'}
           not_earning: {response: 'The terms approach zero, so the series converges.', verdict: 'Not earned: a zero term limit alone is insufficient.'}
       - id: c3
         skill_group: '3.E-3.G'
         kind: justification
-        earns: 'Evaluates the convergent series from the student endpoint substitution to its consistent exact logarithmic value. For the stated endpoint, accept \(-\ln 2\); a valid integrate-geometric derivation integrates the finite geometric expansion on [0,1], whose remainder has absolute integral at most \(1/(N+1)\) and tends to zero.'
+        earns: 'Evaluates the convergent series from the student endpoint substitution to its consistent exact logarithmic value, with a justification for the value of that substituted series. For the stated endpoint, accept \(-\ln 2\); a valid integrate-geometric derivation integrates the finite geometric expansion on [0,1], whose remainder has absolute integral at most \(1/(N+1)\) and tends to zero.'
         not_earned: 'Gives an unsupported value, a decimal approximation only, or an incorrect logarithmic sum.'
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'Integrate \(1/(1+t)=\sum_{k=0}^{N}(-t)^k+(-t)^{N+1}/(1+t)\) from 0 to 1; the remainder integral is at most \(1/(N+1)\), so the series sum is \(\ln 2\), and the endpoint series is its negative, \(-\ln 2\).', verdict: 'Earned: the finite geometric remainder tends to zero, justifying the logarithmic identity and exact value.'}
+          earning: {response: 'Integrate the finite geometric expansion on the unit interval; the remainder integral tends to zero, so the alternating harmonic sum is negative log two. At a carried endpoint one unit below center, terms with ratio negative three fourths sum to negative log seven fourths.', verdict: 'Earned: the stated or carried convergent series is evaluated with a valid logarithmic-series justification.'}
           not_earning: {response: 'The sum is ln 2.', verdict: 'Not earned: the sign of the alternating logarithmic series is reversed.'}
