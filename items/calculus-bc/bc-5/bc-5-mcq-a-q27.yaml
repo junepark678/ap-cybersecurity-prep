@@ -1,0 +1,46 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q27
+slot:
+  number: 27
+  module: mcq-a
+  unit: 9
+  strand: u9-parametric-arc-length
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: parametric, concept: parametric-arc-length-perfect-square}
+stem:
+  - type: paragraph
+    text: 'A curve is given by (x(t)=3t) and (y(t)=4t) for (0\le t\le3). What is the length of the curve on this interval?'
+options:
+  A: '\(15\)'
+  B: '\(12\)'
+  C: '\(9\)'
+  D: '\(5\)'
+key: A
+solution:
+  - type: paragraph
+    text: 'The speed is \(\sqrt{3^2+4^2}=5\) throughout the interval. Thus the length is \(\int_0^3 5\,dt=15\).'
+methods:
+  - {name: integrate-parametric-speed, summary: 'Differentiate both coordinates, form the speed, and integrate over the parameter interval.'}
+  - {name: recognize-perfect-square-speed, summary: Simplify the speed using the perfect-square expression under the radical before integrating.}
+distractors:
+  - {option: B, error: subtract-endpoint-root, note: Subtracts the initial contribution incorrectly after evaluating the antiderivative.}
+  - {option: C, error: omit-speed-factor, note: Drops the factor of 2 in the speed.}
+  - {option: D, error: halve-arc-length, note: Divides the correct arc length by 2.}
+skeleton: Integrate the parametric speed after simplifying its perfect-square radicand.
+params: {upper: 3, x_coefficient: 3, y_coefficient: 4}
+bindings:
+  - {in: stem, at: '0', text: 'A curve is given by \(x(t)=3t\) and \(y(t)=<<y_coefficient>>t\) for \(0\le t\le<<upper>>\). What is the length of the curve on this interval?'}
+task: Find the arc length on 0 ≤ t ≤ 3 for the given parametric curve.

@@ -1,0 +1,46 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q26
+slot:
+  number: 26
+  module: mcq-a
+  unit: 5
+  strand: u5-optimization
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: formula, concept: minimum-distance-point-to-curve}
+stem:
+  - type: paragraph
+    text: 'What is the minimum distance from the point ((0,3)) to the parabola (y=x^2)?'
+options:
+  A: '\(\sqrt{\frac{11}{4}}\)'
+  B: '\(2\)'
+  C: '\(\sqrt{3}\)'
+  D: '\(\frac{3}{2}\)'
+key: A
+solution:
+  - type: paragraph
+    text: 'A point on the parabola is ((x,x^2)). Its squared distance from ((0,3)) is (D^2=x^2+(x^2-3)^2). Then ((D^2)''=2x+4x(x^2-3)=2x(2x^2-5)), so the minimum occurs at (x^2=5/2) or at (x=0). The corresponding squared distances are (11/4) and (9), respectively; hence the minimum distance is (\sqrt{11/4}).'
+methods:
+  - {name: minimize-squared-distance, summary: Minimize the squared distance as a function of the curve parameter.}
+  - {name: perpendicular-radius, summary: Find the point where the segment from the given point to the curve is perpendicular to the tangent and compare candidates.}
+distractors:
+  - {option: B, error: use-nearby-integer-distance, note: Rounds the minimum distance upward to 2.}
+  - {option: C, error: incorrect-stationary-substitution, note: Uses an incorrect squared distance of 3 at the minimizing point.}
+  - {option: D, error: omit-horizontal-offset-term, note: Uses only the vertical separation at the minimizing point.}
+skeleton: Minimize the squared distance from the fixed point to a general point on the curve.
+params: {point_x: 0, point_y: 3}
+bindings:
+  - {in: stem, at: '0', text: 'What is the minimum distance from the point \((<<point_x>>,<<point_y>>)\) to the parabola \(y=x^2\)?'}
+task: Find the minimum Euclidean distance from (0, 3) to y = x².

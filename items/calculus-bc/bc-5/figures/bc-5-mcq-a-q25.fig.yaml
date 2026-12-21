@@ -1,0 +1,11 @@
+schema_version: 1
+id: bc-5-mcq-a-q25
+kind: parametric-path
+title: Parametric particle path
+window: {x: [-1, 5], y: [-9, 9]}
+grid: {step: 2}
+scale: 32
+parametric:
+  x: t^2
+  y: t^3
+  domain: [-2, 1]
