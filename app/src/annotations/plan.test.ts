@@ -8,7 +8,7 @@ import {
   updateAnnotation, type PlanRecord,
 } from './index';
 
-// ADR 0006 (#452): a plan item's highlights through the annotate tool's store, keyed `P:<item id>:<surface>`.
+// ADR 0007 (#452): a plan item's highlights through the annotate tool's store, keyed `P:<item id>:<surface>`.
 const host = document.createElement('div');
 const other = document.createElement('div');
 document.body.append(host, other);

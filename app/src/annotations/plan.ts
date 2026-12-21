@@ -1,4 +1,4 @@
-// ADR 0006 (#452): a plan attempt's highlights through the annotate tool. The tool reads and writes the store shape of
+// ADR 0007 (#452): a plan attempt's highlights through the annotate tool. The tool reads and writes the store shape of
 // DEC-51: payloads under scope keys, each anchor carrying its key. A plan item keeps its records by surface (`stem`,
 // `passage`, `choice:<letter>`) in `state.items[<item id>].annotations`, and its anchors carry no key, so an address and
 // its anchor cannot disagree. Here each surface is keyed `P:<item id>:<surface>` for the tool, and a change the tool
@@ -9,7 +9,7 @@ import type { Annotation, AnnotationStore } from './index';
 const PREFIX = 'P:';
 const SURFACE = /^(?:stem|passage|choice:[A-Z])$/;
 
-/** The surface keys of ADR 0006. A passage is #373's optional field; an item without one has no passage surface. */
+/** The surface keys of ADR 0007. A passage is #373's optional field; an item without one has no passage surface. */
 export const planSurface = {
   stem: 'stem',
   passage: 'passage',
@@ -35,7 +35,7 @@ export interface PlanRecord {
   note: string;
   order: number;
 }
-/** An item's payload, version 1 (ADR 0006). */
+/** An item's payload, version 1 (ADR 0007). */
 export interface PlanPayload { v: 1; scopes: Record<string, PlanRecord[]> }
 
 /** A plan item's payload if it has the v1 shape; the session has already checked each record. */

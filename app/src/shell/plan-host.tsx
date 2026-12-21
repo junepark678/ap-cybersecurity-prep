@@ -116,7 +116,7 @@ export function usePlanHost(entries: readonly PlanCatalogueEntry[]) {
       } finally { clearTimeout(timer); }
     };
     refresh();
-    // What opening reset (ADR 0006 for highlights and notes): said once, in the sitting's warnings.
+    // What opening reset (ADR 0007 for highlights and notes): said once, in the sitting's warnings.
     const notice = [restored?.calculatorReset ? text.planCalculatorReset : '', restored?.annotationsReset ? text.planAnnotationsReset : '']
       .filter(Boolean).join(' ');
     setView({ kind: 'sitting', entry: form, session, onExport, notice });

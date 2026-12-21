@@ -34,7 +34,7 @@ function valid(value: unknown, scope: string): value is Annotation {
   const anchor = item?.anchor;
   const style = item?.style;
   return !!item && Number.isSafeInteger(item.order) && item.order > 0 &&
-    // A legacy section's key, or a plan item's surface (`P:<item id>:<surface>`, ADR 0006).
+    // A legacy section's key, or a plan item's surface (`P:<item id>:<surface>`, ADR 0007).
     !!anchor && anchor.scope === scope && /^(?:II?|P):.+/.test(scope) &&
     Number.isSafeInteger(anchor.start) && anchor.start >= 0 && Number.isSafeInteger(anchor.end) && anchor.end > anchor.start &&
     blockPath(anchor.startBlock) && blockPath(anchor.endBlock) &&

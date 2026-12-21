@@ -31,14 +31,14 @@ function countValues(value: unknown): number {
     ? Object.values(value).reduce<number>((sum, child) => sum + countValues(child), 0) : 0);
 }
 
-/** A valid v1 payload (ADR 0006): one yellow highlight on the stem's first word, with a note. */
+/** A valid v1 payload (ADR 0007): one yellow highlight on the stem's first word, with a note. */
 const keepNote = {
   v: 1, scopes: { stem: [{ anchor: { startBlock: '0', endBlock: '0', start: 0, end: 4 }, style: { colour: 'yellow', underline: false }, note: 'Keep', order: 1 }] },
 };
 
 /**
  * Calculator settings holding `padding` as their viewport: opaque to the snapshot, so the budget tests fill an attempt
- * with them. Highlights cannot: an attempt holds at most 400 of them, with notes of 250 units (ADR 0006).
+ * with them. Highlights cannot: an attempt holds at most 400 of them, with notes of 250 units (ADR 0007).
  */
 const paddedCalculator = (padding: unknown): CalculatorState => ({
   v: 1, angle: 'degrees', mode: 'scientific', expressions: [], viewport: padding, tables: null,
@@ -208,7 +208,7 @@ it('memory-only export and import preserve typed work, a frozen clock and calcul
   await expect(fresh.open(exam, 'new')).resolves.toMatchObject({ calculatorReset: true, initial: { tools: {} } });
 });
 
-describe('highlights and notes in a saved attempt (ADR 0006)', () => {
+describe('highlights and notes in a saved attempt (ADR 0007)', () => {
   const second = { ...keepNote, scopes: { 'choice:B': [{ ...keepNote.scopes.stem[0], note: '', order: 2 }] } };
 
   async function annotated(store: Store, exam: OpenVersionedExam) {
@@ -551,7 +551,7 @@ it('rejects edits and imports that would consume the plan’s transition headroo
   await expect(store.import(exam, { ...snapshot, id: 'over-budget', state: { ...snapshot.state, tools: { calculator: paddedCalculator(largeEdit) } } }))
     .rejects.toThrow('Invalid attempt file');
 
-  // The most padding an import takes leaves no room for the one highlight an edit would add (ADR 0006): the session
+  // The most padding an import takes leaves no room for the one highlight an edit would add (ADR 0007): the session
   // refuses it and the saved attempt is unchanged.
   const padded = (size: number) => ({ ...snapshot, id: 'near-budget', state: { ...snapshot.state, tools: { calculator: paddedCalculator(Array(size).fill(null)) } } });
   const fits = (size: number) => fitsPlanSnapshot(padded(size), maxPlanFileBytes - Buffer.byteLength(serializePlanAttempt(padded(size))), exam);

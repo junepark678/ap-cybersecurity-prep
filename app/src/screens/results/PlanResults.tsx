@@ -61,7 +61,7 @@ function Question({ frq, prompt, exam, onJudge, shown, saving, highlights }: {
     <p class="PlanMark__subject">{frq.item.subject === null ? text.planMarkNoSubject : t('planMarkSubject', { subject: frq.item.subject })}</p>
     <section class="PlanMark__block" aria-labelledby={domId('mark-prompt', key)}>
       <h4 id={domId('mark-prompt', key)}>{text.planMarkPrompt}</h4>
-      {/* The prompt's saved highlights, painted to read: nothing reopens them here (ADR 0006). The rubric and the
+      {/* The prompt's saved highlights, painted to read: nothing reopens them here (ADR 0007). The rubric and the
           worked answer are not annotatable. */}
       {prompt ? <PlanBlocks blocks={prompt.stem} scope={domId('mark-stem', key)} exam={exam}
         annotations={{ ...annotationsFor(highlights, planScope(key, planSurface.stem)), reopen: false }} /> : null}

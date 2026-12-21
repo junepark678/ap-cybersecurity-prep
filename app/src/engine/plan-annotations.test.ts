@@ -4,7 +4,7 @@ import {
   type PlanAnnotation, type PlanSurfaces,
 } from './plan-annotations';
 
-// ADR 0006 (#452): the v1 payload a plan item keeps, checked by shape and by the attempt's limits.
+// ADR 0007 (#452): the v1 payload a plan item keeps, checked by shape and by the attempt's limits.
 const record = (order: number, anchor: Partial<PlanAnnotation['anchor']> = {}, extra: Partial<PlanAnnotation> = {}): PlanAnnotation => ({
   anchor: { startBlock: '0', endBlock: '0', start: 0, end: 4, ...anchor },
   style: { colour: 'yellow', underline: false }, note: '', order, ...extra,
@@ -14,7 +14,7 @@ const passageItem: PlanSurfaces = { options: 4, passage: true };
 const writtenItem: PlanSurfaces = { options: 0, passage: false };
 const payload = (scopes: Record<string, unknown>) => ({ v: 1, scopes });
 
-describe('surfaces (ADR 0006)', () => {
+describe('surfaces (ADR 0007)', () => {
   it('has a stem always, a choice per option letter of a choice item, and a passage only where the item has one', () => {
     expect(planSurfaces({ kind: 'choice' }, 4)).toEqual({ options: 4, passage: false });
     expect(planSurfaces({ kind: 'typed' }, 4)).toEqual({ options: 0, passage: false });

@@ -1,9 +1,9 @@
-// ADR 0006 (#452): the highlights and notes a plan attempt keeps in `state.items[<item id>].annotations`. The engine
+// ADR 0007 (#452): the highlights and notes a plan attempt keeps in `state.items[<item id>].annotations`. The engine
 // checks their shape and the attempt's limits; it never reads the text they mark. Whether an anchor still lands on its
 // item's text is the renderer's question (an anchor that does not resolve paints nothing and cannot be reopened).
 import { fields, record } from './validation';
 
-/** The payload version this build reads and writes. Anything else is unsupported and resets (ADR 0006). */
+/** The payload version this build reads and writes. Anything else is unsupported and resets (ADR 0007). */
 export const PLAN_ANNOTATIONS_VERSION = 1;
 /** Records an attempt may hold across all its items, as a legacy attempt may (DEC-51). */
 export const PLAN_ANNOTATION_LIMIT = 400;
@@ -96,7 +96,7 @@ export function validAttemptAnnotations(items: Readonly<Record<string, { annotat
 }
 
 /**
- * The attempt's items with every item's `annotations` removed, and nothing else changed (ADR 0006). The field is
+ * The attempt's items with every item's `annotations` removed, and nothing else changed (ADR 0007). The field is
  * optional, so each item is still of its type.
  */
 export function withoutAnnotations<T extends { annotations?: unknown }>(items: Readonly<Record<string, T>>): Record<string, T> {

@@ -193,7 +193,7 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   point inside a formula.
 - **Highlights.** A highlight paints the whole formula as one mark. A quotation reads the formula's spoken text.
   The legacy sitting highlights through these rules. A versioned plan sitting does too, with the anchor, storage
-  format and surfaces of ADR 0006 (#452).
+  format and surfaces of ADR 0007 (#452).
 - **Stale anchors.** A stored anchor whose end falls inside a formula is stale and paints nothing.
 - **Choices.** Highlighting never selects a choice, and answers load only with the results. No pointer gesture that
   selects text inside a choice changes the answer or the choice's strike. A plain click and the keyboard still choose
@@ -213,7 +213,7 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
       from the selection at the press, or the pointer moved, or the document's selection changed, while the press was
       held. This is judged at the release and again at the click that follows it. Pixel distance plays no part, so a
       1 px drag across a character boundary and a Shift-click that extends a selection both count. A drag that selects
-      exactly the range already selected is a selection too, since the pointer moved (#452, ADR 0006 section 10). A
+      exactly the range already selected is a selection too, since the pointer moved (#452, ADR 0007 section 10). A
       click that does not move, and leaves a selection as it was, still chooses. Movement or a selection change after
       the release is not the press's. If WebKit's `selectionchange` timing proves unreliable, the movement decides.
     - The clicks of a double or triple click are one gesture while they stay on one choice. The click's `detail`

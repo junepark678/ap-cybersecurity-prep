@@ -16,7 +16,7 @@ export const HINT_MS = 4000;
 const OFFER_QUOTE = 60;
 
 /**
- * The offer of whole blocks (#452, ADR 0006): with nothing selected, Annotate lists the annotatable blocks drawn in
+ * The offer of whole blocks (#452, ADR 0007): with nothing selected, Annotate lists the annotatable blocks drawn in
  * `region`, and choosing one opens a highlight over all of its text. `label` names a block in the list.
  */
 export interface WholeBlocks {
@@ -129,7 +129,7 @@ function inView(block: Element, region: Element): boolean {
 /**
  * The annotate tool for one sitting (#85). It reads the attempt's annotations from `store` and writes through `write`,
  * and is not tied to a section: Section I's question view and the Section II screen draw `view` and place `overlay`.
- * The legacy sitting passes its engine's; a plan sitting passes its session's (#452, ADR 0006).
+ * The legacy sitting passes its engine's; a plan sitting passes its session's (#452, ADR 0007).
  *
  * - Annotate with usable selected text opens a provisional highlight and the sheet; a selection over a saved
  *   highlight opens the earliest one it touches instead (DEC-47, DEC-50). Without one it shows the hint (DEC-47).

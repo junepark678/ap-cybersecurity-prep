@@ -612,7 +612,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const next = { ...saved };
     const validChoice = (value: unknown) => validPlanChoice(value, profile.option_count);
     if (command.type === 'annotate') {
-      // ADR 0006: a valid v1 payload for the open item's own surfaces, whose orders no other item uses, within the
+      // ADR 0007: a valid v1 payload for the open item's own surfaces, whose orders no other item uses, within the
       // attempt's 400 records. Only `annotations` changes; an edit or a removal at the limit still fits.
       // The passage surface (#373) is the item's where its loaded question or its plan record has one.
       const question = prompts.get(item.module)?.items.find(prompt => prompt.id === item.id) as { passage?: unknown } | undefined;

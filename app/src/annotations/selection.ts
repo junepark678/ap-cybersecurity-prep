@@ -52,7 +52,7 @@ export interface BlockTarget extends AnnotationTarget { block: Element }
 
 /**
  * Each block of an annotatable scope that holds text, as a target over all of that text, in document order (#452,
- * ADR 0006). This is what Annotate offers when nothing is selected, since the keyboard alone cannot select text where
+ * ADR 0007). This is what Annotate offers when nothing is selected, since the keyboard alone cannot select text where
  * the engine has no caret browsing. A block holding only whitespace offers nothing.
  */
 export function blockTargets(element: Element): BlockTarget[] {

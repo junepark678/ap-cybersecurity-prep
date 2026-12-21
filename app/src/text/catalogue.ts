@@ -677,7 +677,7 @@ export const text = {
   // The annotate tool (#85): the selection hint, the sheet and its controls (UI-ANN, DEC-47 to DEC-52). Our own wording.
   annotateNeedsSelection: 'Select some text to annotate.',
   annotateLimit: 'This attempt already has {limit} highlights. Delete one to add another.',
-  // A plan sitting (#452, ADR 0006): Annotate with nothing selected offers the blocks in view, so the keyboard alone can
+  // A plan sitting (#452, ADR 0007): Annotate with nothing selected offers the blocks in view, so the keyboard alone can
   // highlight; an earlier section's prompt shown to read keeps its highlights as they are.
   annotateReadOnly: 'This prompt is shown to read only, so its highlights cannot be changed.',
   annotateBlocks: 'Highlight a whole block',

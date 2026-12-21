@@ -12,7 +12,7 @@ import {
 } from './support/plan-flow.ts';
 
 /**
- * Highlights and notes in a live plan sitting (#452, ADR 0006), in the built app over HTTP in Chromium and WebKit:
+ * Highlights and notes in a live plan sitting (#452, ADR 0007), in the built app over HTTP in Chromium and WebKit:
  * on a stem, a choice, a table, an inline formula and across a display formula; the note sheet; a choice's answer,
  * strike and mark left alone; the keyboard's whole-block offer; the reset of a payload this build cannot read; Export
  * and import; a save the attempt has no room for; a prompt included to read; the results; and a narrow and a zoomed

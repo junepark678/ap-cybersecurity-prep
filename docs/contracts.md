@@ -790,7 +790,7 @@ column, each in full view with its action. Where the plan store keeps attempts i
 Home's card say so and point to Export, never to this device. Home opens one form at a time: while a legacy form's
 questions load, no other launch is offered, and a plan launch supersedes a load still outstanding. A plan's request
 to focus its Choose or Resume on return Home is used once. A plan sitting highlights and notes through the
-legacy annotate tool, as ADR 0006 (#452) records. Annotate is in the frame's header, as in a legacy sitting; the
+legacy annotate tool, as ADR 0007 (#452) records. Annotate is in the frame's header, as in a legacy sitting; the
 More menu has no annotate row, and a plan sitting has no keyboard shortcuts. A stem (its tables and diagram labels
 included), a passage and each choice can be annotated; directions, explanations, rubrics and worked answers cannot.
 With nothing selected, Annotate offers each block in view as a whole, so the keyboard alone can highlight. A
@@ -864,7 +864,7 @@ allow 20,000 UTF-16 code units. The limits include opaque calculator data and
 annotations. Imports and edits reserve room within the value and 2 MiB portable file
 budgets for the remaining plan's item records, locks, route decisions, and phase
 and clock metadata.
-An item's `annotations` holds its highlights and notes (ADR 0006): `{ v: 1, scopes: { [surface]: Annotation[] } }`,
+An item's `annotations` holds its highlights and notes (ADR 0007): `{ v: 1, scopes: { [surface]: Annotation[] } }`,
 with surfaces `stem`, `passage` (only on an item with a passage) and `choice:<letter>` (only on a choice item, for the
 profile's letters). An `Annotation` is `{ anchor: { startBlock, endBlock, start, end }, style: { colour, underline },
 note, order }`, with half-open UTF-16 offsets into the surface's package text, a choice's blocks always `"0"`, colour

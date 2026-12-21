@@ -129,7 +129,7 @@ function guardPaste(event: ClipboardEvent, field: HTMLInputElement | HTMLTextAre
 }
 
 /**
- * What the open prompt paints of the attempt's highlights (#452, ADR 0006): the annotate tool's view, with an open
+ * What the open prompt paints of the attempt's highlights (#452, ADR 0007): the annotate tool's view, with an open
  * sheet's draft, and whether the prompt can be annotated. A prompt shown to read paints its saved highlights with no
  * keyboard stops, and no Annotate opens on it.
  */
@@ -203,7 +203,7 @@ function PlanChoices({ session, item, question, value, writable, send, highlight
     optionContent={(option, scope) => versionedWithSeparateStops({
       blocks: paragraphs([question.options![letters.indexOf(option)]]), scope,
       // Each choice is a surface of its own (`choice:<letter>`). Its highlight stops are drawn after the radio group,
-      // so a key on a stop reopens the highlight and never chooses (ADR 0006).
+      // so a key on a stop reopens the highlight and never chooses (ADR 0007).
       annotations: surfaceLayer(highlights, item.id, planSurface.choice(option)),
     })} />;
 }
@@ -269,7 +269,7 @@ function PlanItemPane({ session, state, policy, send, refuse, highlights: view }
         </span> : null}
       </div>
       <Separator placement="bar" />
-      {/* The stem is one surface (`stem`), its tables and diagram labels included (ADR 0006). #373's passage, where an
+      {/* The stem is one surface (`stem`), its tables and diagram labels included (ADR 0007). #373's passage, where an
           item has one, is the `passage` surface. */}
       <div class="QuestionPane__stem"><PlanBlocks blocks={question.stem} scope={['stem', entry.id].join('-')}
         annotations={surfaceLayer(highlights, entry.id, planSurface.stem)} /></div>
@@ -336,7 +336,7 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
   // Each prompt and the review page open at the top of the content band, as a legacy question does; a redraw of the
   // same screen, such as each tick of the timer, leaves the place the student scrolled to.
   const content = useRef<HTMLElement | null>(null);
-  /** With nothing selected, Annotate offers the blocks of the prompt in view, named by their surface (ADR 0006). */
+  /** With nothing selected, Annotate offers the blocks of the prompt in view, named by their surface (ADR 0007). */
   const wholeBlocks: WholeBlocks = {
     region: () => content.current,
     label: ({ anchor }, quote) => {
@@ -349,7 +349,7 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
     const band = content.current;
     if (band) { band.scrollTop = 0; band.scrollLeft = 0; }
   }, [screen]);
-  // Highlights and notes (#452, ADR 0006): the annotate tool over the session's items. Only the open prompt of this
+  // Highlights and notes (#452, ADR 0007): the annotate tool over the session's items. Only the open prompt of this
   // window's own part can be annotated; an included prompt shown to read paints its highlights and opens none.
   const store = useMemo(() => planAnnotationStore(state.items), [state.items]);
   const current = policy?.current;

@@ -1,4 +1,4 @@
-# 0006: Highlights and notes in a plan sitting
+# 0007: Highlights and notes in a plan sitting
 
 - Status: accepted (2026-12-21), issue #452 (ME0.15, ME0.16)
 - Applies to: the annotate tool in a versioned plan sitting, the `annotations` field of a v2 attempt's items, restore

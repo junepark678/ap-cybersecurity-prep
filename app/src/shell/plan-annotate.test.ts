@@ -14,7 +14,7 @@ import { text } from '../text/catalogue';
 import { PlanSittingScreen } from './plan-sitting';
 
 /**
- * The annotate tool in a live plan sitting (#452, ADR 0006): what reaches the session, and when. Geometry, the two
+ * The annotate tool in a live plan sitting (#452, ADR 0007): what reaches the session, and when. Geometry, the two
  * browser engines and the pointer are e2e/plan-annotate.spec.ts.
  */
 const options: PlanOptions = { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'freezes' };

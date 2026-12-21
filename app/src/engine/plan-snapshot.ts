@@ -207,7 +207,7 @@ function hasPlanClockHeadroom(exam: OpenVersionedExam, snapshot: PlanSnapshot) {
 }
 
 /**
- * Whether every item's highlights and notes in a snapshot are valid v1 within the attempt's limits (ADR 0006). An item's
+ * Whether every item's highlights and notes in a snapshot are valid v1 within the attempt's limits (ADR 0007). An item's
  * surfaces come from its record in the plan: the manifest names its kind (a choice has the profile's option letters)
  * and, where #373's optional field is present, its passage.
  */
@@ -222,7 +222,7 @@ export function validSnapshotAnnotations(exam: OpenVersionedExam, items: PlanSta
 
 /**
  * Check a stored or imported snapshot and read it as this build can sit it. Unsupported calculator settings are reset
- * (`calculatorReset`). So are highlights and notes (ADR 0006): if any item's payload is not valid v1, or the attempt
+ * (`calculatorReset`). So are highlights and notes (ADR 0007): if any item's payload is not valid v1, or the attempt
  * breaks its limits, every item's `annotations` is removed and `annotationsReset` is set; answers, marks and strikes
  * are kept. Either reset is saved the next time the attempt is opened.
  */

@@ -170,7 +170,7 @@ export interface ExamFrameProps {
    */
   sheetOpen?: boolean;
   /**
-   * Drops under Annotate: a plan sitting's offer of whole blocks when nothing is selected (#452, ADR 0006), so the
+   * Drops under Annotate: a plan sitting's offer of whole blocks when nothing is selected (#452, ADR 0007), so the
    * keyboard alone can highlight. The legacy sitting has none.
    */
   annotateMenu?: ComponentChildren;

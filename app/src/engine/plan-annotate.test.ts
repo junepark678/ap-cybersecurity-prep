@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { finishPart as finish, planFixture as fixture } from '../testing/plan-fixture';
 import type { PlanAnnotation } from './plan-annotations';
 
-// ADR 0006 (#452): what the session's `annotate` command accepts. The payload format itself is plan-annotations.test.ts.
+// ADR 0007 (#452): what the session's `annotate` command accepts. The payload format itself is plan-annotations.test.ts.
 const record = (order: number, note = ''): PlanAnnotation =>
   ({ anchor: { startBlock: '0', endBlock: '0', start: 0, end: 4 }, style: { colour: 'yellow', underline: false }, note, order });
 const payload = (scopes: Record<string, PlanAnnotation[]>) => ({ v: 1, scopes });
