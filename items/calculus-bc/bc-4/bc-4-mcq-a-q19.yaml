@@ -22,60 +22,59 @@ slot:
   fingerprint: {task_shape: analyze, given: graph-f, concept: speed-increasing-from-velocity-graph}
 stem:
 - type: paragraph
-  text: The graph shows the velocity \(v(t)\), in meters per second, of a particle moving along a line for \(0\le t\le 4\) seconds.
+  text: The graph shows the velocity \(v(t)\), in meters per second, of a particle moving along a line for \(0\le t\le 8\) seconds.
 - type: figure
 - type: paragraph
   text: On which interval is the particle's speed increasing?
 options:
-  A: \((2,4)\)
-  B: \((0,2)\)
-  C: \((0,4)\)
-  D: \((0,2)\text{ and }(2,4)\)
+  A: \((3,6)\)
+  B: \((0,3)\)
+  C: \((6,8)\)
+  D: \((0,6)\)
 key: A
 figure:
   spec: figures/bc-4-mcq-a-q19.fig.yaml
   svg: figures/bc-4-mcq-a-q19.svg
-  alt: Graph of the curve v(t) on the interval from x = 0 to 4, with no marked points.
-  long_description: Reading from left to right, the curve v(t) starts at (0, −2), rises to (4, 2). The curve v(t) crosses the x-axis from below to above at x = 2.
+  alt: >-
+    Graph of the curve v(t) on the interval from x = 0 to 8, with no marked points.
+  long_description: >-
+    The curve v(t) is drawn through the points (0, −3), (6, 3) and (8, 1). Between
+    neighbouring points the curve v(t) is a line segment: it rises from (0, −3) to (6, 3)
+    and falls from (6, 3) to (8, 1).
 solution:
 - type: paragraph
-  text: Speed is \(|v(t)|\), so it increases when velocity and acceleration have the same sign. The graph has negative velocity and positive slope before \(t=2\), so speed decreases there. After \(t=2\), both velocity and slope are positive, so speed increases on \((2,4)\).
+  text: >-
+    The velocity is zero at \(t=3\), halfway along the rising segment. Before
+    that time \(v(t)\) is negative and rises toward zero, so speed decreases.
+    On \((3,6)\), \(v(t)\) is positive and rises, so speed increases. After
+    \(t=6\), the graph stays above the axis but falls, so speed decreases.
 methods:
 - name: velocity-acceleration-signs
-  summary: Read the signs of velocity and the graph's slope, then identify where their product is positive.
-- name: absolute-velocity-shape
-  summary: View speed as the absolute value of the velocity graph and find where its magnitude rises.
+  summary: Find where the velocity and the slope of its graph have the same sign.
+- name: reflect-negative-velocity
+  summary: Reflect the part below the horizontal axis and find where the resulting speed graph rises.
 distractors:
 - option: B
-  error: confuse-velocity-with-speed
-  note: Treats positive acceleration alone as increasing speed, overlooking that negative velocity is moving toward zero.
+  error: read-motion-toward-zero-as-speeding-up
+  note: Chooses the rising portion below the axis, where the particle moves in the negative direction and slows down.
 - option: C
-  error: ignore-zero-crossing
-  note: Assumes the magnitude increases throughout because the velocity graph rises, without splitting at its zero.
+  error: use-positive-velocity-without-slope
+  note: Chooses the positive portion after the peak even though the particle's positive velocity is decreasing.
 - option: D
-  error: use-acceleration-sign-only
-  note: Marks both sides as increasing from the positive graph slope and fails to account for the negative velocity on the first interval.
-skeleton: Read velocity and acceleration signs from a motion graph to find where the magnitude of velocity increases.
-params:
-  t_start: 0
-  t_end: 4
+  error: equate-increasing-velocity-with-increasing-speed
+  note: Chooses the entire rising segment without splitting at the zero of velocity.
+skeleton: Use a velocity graph with a zero crossing and a change in slope to locate the rising portion of its absolute value.
+params: {t_start: 0, t_peak: 6, t_end: 8, v_start: -3, v_peak: 3, v_end: 1}
 bindings:
 - in: stem
   at: '0'
   text: 'The graph shows the velocity \(v(t)\), in meters per second, of a particle moving along a line for \(<<t_start>>\le t\le <<t_end>>\) seconds.'
-- in: stem
-  at: '2'
-  text: On which interval is the particle's speed increasing?
-- in: figure
-  at: curves.velocity.expr
-  text: -2+x
-- in: figure
-  at: curves.velocity.domain.0
-  text: '0'
-- in: figure
-  at: curves.velocity.domain.1
-  text: '4'
-- in: figure
-  at: curves.velocity.label
-  text: v(t)
+- {in: stem, at: '2', text: 'On which interval is the particle''s speed increasing?'}
+- {in: figure, at: curves.velocity.data.0.0, text: '<<t_start>>'}
+- {in: figure, at: curves.velocity.data.0.1, text: '<<v_start>>'}
+- {in: figure, at: curves.velocity.data.1.0, text: '<<t_peak>>'}
+- {in: figure, at: curves.velocity.data.1.1, text: '<<v_peak>>'}
+- {in: figure, at: curves.velocity.data.2.0, text: '<<t_end>>'}
+- {in: figure, at: curves.velocity.data.2.1, text: '<<v_end>>'}
+- {in: figure, at: curves.velocity.label, text: v(t)}
 task: On which interval is the particle's speed increasing?

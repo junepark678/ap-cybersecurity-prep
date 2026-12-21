@@ -1,62 +1,129 @@
-"""Editorial recomputation for Calculus BC form 4 Part A q18."""
+"""Author-side editorial check of the four BC-4 Part A q18 graphs."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from apcy import bc_items, bc_calc_expr
-from bc_machine_bc1 import keyed, record
+from apcy import bc_figures, bc_items
+from bc_machine_bc1 import keyed, poly_eval, poly_mul, record, written
 from bc_machine_forms import bound, inputs, load, need, spec_of
 
 Q18 = "bc-4-mcq-a-q18"
-TASK = "Which graph could be the graph of f?"
-GRAPH_BINDINGS = {
-    "A": "x^3/3-x^2/2-2*x",
-    "B": "-x^3/3+x^2/2+2*x",
-    "C": "x^4/4-3*x^2/2-2*x",
-    "D": "x^2/2+x",
+TASK = r"Which graph could be the graph of \(f\)?"
+QUARTIC = (
+    "(x^<<quartic>>/<<quartic>>-<<bend_coefficient>>*x^<<square>>/<<square>>"
+    "-<<linear_coefficient>>*x)/<<scale_divisor>>"
+)
+GRAPHS = {
+    "A": "(x^<<cubic>>/<<cubic>>-(<<stationary>>+<<minimum>>)*x^<<square>>/<<square>>"
+    "+(<<stationary>>)*<<minimum>>*x)/<<scale_divisor>>",
+    "B": "-" + QUARTIC,
+    "C": QUARTIC,
+    "D": "(x^<<square>>/<<square>>-(<<stationary>>)*x)/<<scale_divisor>>",
 }
+COLUMNS = (
+    "Interval or point",
+    r"\(x < <<stationary>>\)",
+    r"\(x = <<stationary>>\)",
+    r"\(<<stationary>> < x < <<minimum>>\)",
+    r"\(x = <<minimum>>\)",
+    r"\(x > <<minimum>>\)",
+)
+ROW = (r"Sign of \(f'(x)\)", "−", r"\(<<zero>>\)", "−", r"\(<<zero>>\)", "+")
 BINDINGS = [
-    bound("stem", r"The table gives the sign of \(f'(x)\) for a differentiable function \(f\). Which graph could be the graph of \(f\)?", "0"),
-    *[bound("figure", text, f"graphs.{letter.lower()}") for letter, text in GRAPH_BINDINGS.items()],
+    bound(
+        "stem",
+        r"The table gives the sign of \(f'(x)\) for a differentiable function \(f\). " + TASK,
+        "0",
+    ),
+    *[bound("stem", text, f"1.columns.{index}") for index, text in enumerate(COLUMNS)],
+    *[bound("stem", text, f"1.rows.0.{index}") for index, text in enumerate(ROW)],
+    *[bound("figure", text, f"graphs.{letter.lower()}") for letter, text in GRAPHS.items()],
 ]
 
 
 def check_q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = item or load(Q18)
-    stationary, minimum = inputs(item, "stationary", "minimum", task=TASK, bindings=BINDINGS)
-    need(stationary < minimum, "stationary point precedes minimum")
-    need(item["slot"]["check"] == "editorial", "the frozen slot requires editorial review")
-    need(item["slot"]["seconds"] == 120 and item["slot"]["number"] == 18, "preserve frozen slot timing and position")
-    need(item["options"] == {k: f"Graph {k}" for k in "ABCD"}, "panel choices")
+    if item is None:
+        item = load(Q18)
+    stationary, minimum, zero, square, cubic, quartic, bend, linear, divisor = inputs(
+        item,
+        "stationary",
+        "minimum",
+        "zero",
+        "square",
+        "cubic",
+        "quartic",
+        "bend_coefficient",
+        "linear_coefficient",
+        "scale_divisor",
+        task=TASK,
+        bindings=BINDINGS,
+    )
+    need((zero, square, cubic, quartic) == (0, 2, 3, 4), "the derivative zeros and powers")
+    need(divisor > 0, "the graph scale preserves the derivative signs")
     spec = spec_of(item)
-    values = bc_items.param_values(item)
-    rendered = {k: bc_items.render_binding(v, values) for k, v in GRAPH_BINDINGS.items()}
-    need(spec["graphs"] == rendered, "figure expressions must match bound choices")
-    need(item["figure"]["spec"].endswith("bc-4-mcq-a-q18.fig.yaml"), "figure spec linkage")
+    need(spec["id"] == Q18 and spec["kind"] == "option-graphs", "the four q18 panels")
+    need(item["options"] == {letter: f"Graph {letter}" for letter in GRAPHS}, "panel choices")
+    need(item["stem"][1]["alt"] == bc_items.table_alt(item["stem"][1]), "table description")
+    need(
+        item["figure"]["long_description"] == bc_figures.describe_long(bc_figures.normalize(spec)),
+        "panel descriptions",
+    )
+    left, right = map(written, spec["window"]["x"])
+    need(left < stationary < minimum < right, "both tested x-values are interior to the plot")
+    need(written(spec["grid"]["step"]) == 1 and spec.get("label_every", 1) == 1, "unit ticks")
 
-    lo, hi = map(float, spec["window"]["x"])
-    s, m = float(stationary), float(minimum)
-    need(lo < s < m < hi, "both stationary locations are visible in the window")
-    # Differentiate the plotted expressions using symmetric secants around each boundary.
-    def slope(expression: str, x: float) -> float:
-        f = bc_calc_expr.compile_expr(expression)
-        h = 1e-4
-        return (f(x + h) - f(x - h)) / (2 * h)
-
-    probes = [lo + (s - lo) / 2, (s + m) / 2, m + (hi - m) / 2]
-    expected = [-1, -1, 1]
-    signs: dict[str, list[int]] = {}
-    for letter, expression in rendered.items():
-        signs[letter] = [1 if slope(expression, x) > 0 else -1 for x in probes]
-    matches = [letter for letter, chart in signs.items() if chart == expected]
-    keyed(item, matches)
-    need(item["key"] == item["slot"]["planned_key"] == "C", "key must follow the sign table and frozen plan")
-    need(signs["A"] == [1, -1, 1], "A has an extra maximum at the stationary location")
-    need(signs["B"] == [1, 1, -1], "B reverses the required sign pattern")
-    need(signs["D"] == [-1, 1, 1], "D changes sign at the stationary location")
+    # Differentiate the bound polynomial templates. Independently expand the root factors
+    # to account for all zeros, so each interval's sampled sign holds on the whole interval.
+    quartic_derivative = [-linear, -bend, zero, quartic / quartic]
+    unscaled = {
+        "A": [stationary * minimum, -stationary - minimum, cubic / cubic],
+        "B": [-coefficient for coefficient in quartic_derivative],
+        "C": quartic_derivative,
+        "D": [-stationary, square / square],
+    }
+    first = [-stationary, square / square]
+    second = [-minimum, cubic / cubic]
+    both = poly_mul(first, second)
+    repeated = poly_mul(first, both)
+    need(
+        unscaled
+        == {"A": both, "B": [-coefficient for coefficient in repeated], "C": repeated, "D": first},
+        "the derivative factors give every stationary point and its multiplicity",
+    )
+    middle = (stationary + minimum) / 2
+    probes = (
+        (left + stationary) / 2,
+        stationary,
+        middle,
+        minimum,
+        (minimum + right) / 2,
+    )
+    signs = {
+        letter: tuple(
+            (value > 0) - (value < 0)
+            for value in (poly_eval(coefficients, probe) / divisor for probe in probes)
+        )
+        for letter, coefficients in unscaled.items()
+    }
+    expected = tuple({"−": -1, r"\(<<zero>>\)": 0, "+": 1}[cell] for cell in ROW[1:])
+    keyed(item, [letter for letter, chart in signs.items() if chart == expected])
+    need(item["slot"]["check"] == "editorial", "the slot requires editorial review")
+    need(item["key"] == item["slot"]["planned_key"] == "C", "the frozen slot key")
+    need(signs["A"] == (1, 0, -1, 0, 1), "A adds a maximum at the first zero")
+    need(signs["B"] == (1, 0, 1, 0, -1), "B reverses the derivative signs")
+    need(signs["D"] == (-1, 0, 1, 1, 1), "D places the minimum at the first zero")
     errors = {d["option"]: d["error"] for d in item["distractors"]}
-    need(errors == {"A": "treat-zero-as-sign-change", "B": "miss-negative-to-positive-change", "D": "confuse-stationary-point-with-minimum"}, "distractor diagnoses")
+    need(
+        len(item["distractors"]) == 3
+        and errors
+        == {
+            "A": "infer-a-maximum-from-a-zero",
+            "B": "reverse-derivative-sign-meaning",
+            "D": "put-the-minimum-at-the-first-zero",
+        },
+        "one matching diagnosis for each wrong panel",
+    )
     return record("none")
 
 

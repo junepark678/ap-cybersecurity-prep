@@ -24,14 +24,14 @@ slot:
   fingerprint: {task_shape: match, given: sign-table, concept: graph-from-derivative-sign-table}
 stem:
   - type: paragraph
-    text: >-
-      The table gives the sign of \(f'(x)\) for a differentiable function \(f\). Which graph
-      could be the graph of \(f\)?
-  - type: paragraph
-    text: >-
-      | Interval or point | \(x< -1\) | \(x=-1\) | \(-1<x<2\) | \(x=2\) | \(x>2\) |
-      |:--|:--:|:--:|:--:|:--:|:--:|
-      | Sign of \(f'(x)\) | − | 0 | − | 0 | + |
+    text: The table gives the sign of \(f'(x)\) for a differentiable function \(f\). Which graph could be the graph of \(f\)?
+  - type: table
+    columns: ['Interval or point', '\(x < -1\)', '\(x = -1\)', '\(-1 < x < 2\)', '\(x = 2\)', '\(x > 2\)']
+    rows:
+      - ['Sign of \(f''(x)\)', '−', '\(0\)', '−', '\(0\)', '+']
+    alt: >-
+      Table of values. Interval or point = x < -1, x = -1, −1 < x < 2, x = 2, x > 2; Sign of
+      \(f'(x)\) = −, 0, −, 0, +.
   - type: figure
 options:
   A: Graph A
@@ -41,43 +41,72 @@ options:
 figure:
   spec: figures/bc-4-mcq-a-q18.fig.yaml
   svg: figures/bc-4-mcq-a-q18.svg
-  alt: Four candidate function graphs labeled A through D on identical coordinate axes.
+  alt: >-
+    Four coordinate graphs labeled A through D, all on the same scale.
   long_description: >-
-    Each panel shows one candidate curve. Graph C decreases through a horizontal stationary
-    point at x = −1, reaches its only local minimum at x = 2, then increases. Graph A has a
-    local maximum at x = −1 and local minimum at x = 2. Graph B has the opposite monotonicity
-    pattern, increasing before x = 2 and decreasing after. Graph D has a local minimum at
-    x = −1 and increases thereafter.
+    A: Reading from left to right, the curve starts at (−2, about −0.22), rises to a high
+    point at (−1, about 0.39), falls to a low point at (2, about −1.11) and rises to (3,
+    −0.5). The curve crosses the x-axis from below to above at x = about −1.81 and crosses
+    the x-axis from above to below at x = 0. The y-intercept is (0, 0). B: Reading from left
+    to right, the curve starts at (−2, about −0.67), rises to a high point at (2, 2) and
+    falls to (3, −0.25). The curve crosses the x-axis from below to above at x = 0 and
+    crosses the x-axis from above to below at x = about 2.95. The y-intercept is (0, 0). C:
+    Reading from left to right, the curve starts at (−2, about 0.67), falls to a low point
+    at (2, −2) and rises to (3, 0.25). The curve crosses the x-axis from above to below at x
+    = 0 and crosses the x-axis from below to above at x = about 2.95. The y-intercept is (0,
+    0). D: Reading from left to right, the curve starts at (−2, 0), falls to a low point at
+    (−1, about −0.17) and rises to (3, 2.5). The curve crosses the x-axis from below to
+    above at x = 0. The y-intercept is (0, 0).
 key: C
 solution:
   - type: paragraph
     text: >-
-      The table says (f'(x)<0) on both intervals to the left of (2), so (f) decreases through
-      (x=-1); the zero derivative there does not produce an extremum because the sign does
-      not change. At (x=2), (f') changes from negative to positive, so (f) has a local
-      minimum and increases afterward. Graph C has exactly this behavior.
+      Since \(f'\) is negative on both sides of \(x=-1\), the graph continues to
+      decrease through its horizontal tangent there. At \(x=2\), \(f'\) changes
+      from negative to positive, so the graph has a local minimum and increases
+      to the right. Graph C has both features.
 methods:
   - name: derivative-sign-chart
-    summary: Read the sign on each interval; a zero without a sign change gives a horizontal tangent but no extremum, while a negative-to-positive change gives a local minimum.
-  - name: monotonicity-intervals
-    summary: Identify the decreasing intervals and increasing interval, then match their boundary behavior at x = -1 and x = 2 to the candidate curves.
+    summary: Match the three signs and both zeros of the derivative to the slopes of the four curves.
+  - name: eliminate-by-extrema
+    summary: Rule out every curve with an extremum at the first zero or without a minimum at the second zero.
 distractors:
   - option: A
-    error: treat-zero-as-sign-change
-    note: Assigns a local maximum at x = -1 merely because the derivative is zero there, even though it is negative on both adjacent intervals.
+    error: infer-a-maximum-from-a-zero
+    note: Assigns a local maximum at the first zero of the derivative even though the sign stays negative there.
   - option: B
-    error: miss-negative-to-positive-change
-    note: Continues decreasing after x = 2 and misses the derivative's change from negative to positive.
+    error: reverse-derivative-sign-meaning
+    note: Reads negative derivative as increasing and positive derivative as decreasing.
   - option: D
-    error: confuse-stationary-point-with-minimum
-    note: Makes x = -1 a local minimum and starts increasing immediately, contrary to the negative derivative on both sides of -1 and throughout (-1,2).
+    error: put-the-minimum-at-the-first-zero
+    note: Starts increasing at the first zero, where the derivative stays negative, and misses the minimum at the second zero.
 skeleton: Match a derivative sign table to monotonicity, distinguishing a stationary point without a sign change from a local extremum.
-params: {stationary: -1, minimum: 2}
+params:
+  stationary: -1
+  minimum: 2
+  zero: 0
+  square: 2
+  cubic: 3
+  quartic: 4
+  bend_coefficient: 3
+  linear_coefficient: 2
+  scale_divisor: 3
 bindings:
-  - {in: stem, at: '0', text: "The table gives the sign of \\(f'(x)\\) for a differentiable function \\(f\\). Which graph could be the graph of \\(f\\)?"}
-  - {in: stem, at: '1', text: '| Interval or point | \(x< <<stationary>>\) | \(x=<<stationary>>\) | \(<<stationary>><x<<minimum>>\) | \(x=<<minimum>>\) | \(x><<minimum>>\) |'}
-  - {in: figure, at: graphs.a, text: 'x^3/3-x^2/2-2*x'}
-  - {in: figure, at: graphs.b, text: '-x^3/3+x^2/2+2*x'}
-  - {in: figure, at: graphs.c, text: 'x^4/4-3*x^2/2-2*x'}
-  - {in: figure, at: graphs.d, text: 'x^2/2+x'}
-task: Which graph could be the graph of f?
+  - {in: stem, at: '0', text: 'The table gives the sign of \(f''(x)\) for a differentiable function \(f\). Which graph could be the graph of \(f\)?'}
+  - {in: stem, at: 1.columns.0, text: 'Interval or point'}
+  - {in: stem, at: 1.columns.1, text: '\(x < <<stationary>>\)'}
+  - {in: stem, at: 1.columns.2, text: '\(x = <<stationary>>\)'}
+  - {in: stem, at: 1.columns.3, text: '\(<<stationary>> < x < <<minimum>>\)'}
+  - {in: stem, at: 1.columns.4, text: '\(x = <<minimum>>\)'}
+  - {in: stem, at: 1.columns.5, text: '\(x > <<minimum>>\)'}
+  - {in: stem, at: 1.rows.0.0, text: 'Sign of \(f''(x)\)'}
+  - {in: stem, at: 1.rows.0.1, text: '−'}
+  - {in: stem, at: 1.rows.0.2, text: '\(<<zero>>\)'}
+  - {in: stem, at: 1.rows.0.3, text: '−'}
+  - {in: stem, at: 1.rows.0.4, text: '\(<<zero>>\)'}
+  - {in: stem, at: 1.rows.0.5, text: '+'}
+  - {in: figure, at: graphs.a, text: '(x^<<cubic>>/<<cubic>>-(<<stationary>>+<<minimum>>)*x^<<square>>/<<square>>+(<<stationary>>)*<<minimum>>*x)/<<scale_divisor>>'}
+  - {in: figure, at: graphs.b, text: '-(x^<<quartic>>/<<quartic>>-<<bend_coefficient>>*x^<<square>>/<<square>>-<<linear_coefficient>>*x)/<<scale_divisor>>'}
+  - {in: figure, at: graphs.c, text: '(x^<<quartic>>/<<quartic>>-<<bend_coefficient>>*x^<<square>>/<<square>>-<<linear_coefficient>>*x)/<<scale_divisor>>'}
+  - {in: figure, at: graphs.d, text: '(x^<<square>>/<<square>>-(<<stationary>>)*x)/<<scale_divisor>>'}
+task: 'Which graph could be the graph of \(f\)?'

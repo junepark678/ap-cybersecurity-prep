@@ -22,37 +22,48 @@ slot:
   fingerprint: {task_shape: compute, given: polar, concept: polar-area-exact-circle-sector}
 stem:
 - type: paragraph
-  text: A region is bounded by the polar curve \(r=2\cos\theta\) and the rays \(\theta=-\frac{\pi}{3}\) and \(\theta=\frac{\pi}{3}\). What is its area?
+  text: >-
+    A region is bounded by the polar curve \(r=6\cos\theta\) and the rays
+    \(\theta=-\frac{\pi}{3}\) and \(\theta=\frac{\pi}{3}\).
+- type: paragraph
+  text: If the area is \(a\pi+b\sqrt{3}\) with \(a\) and \(b\) rational, what is \(a+b\)?
 options:
-  A: \(\frac{\pi}{3}\)
-  B: \(\frac{2\pi}{3}\)
-  C: \(\frac{2\pi}{3}+\frac{\sqrt{3}}{2}\)
-  D: \(\pi+\sqrt{3}\)
+  A: \(1.50\)
+  B: \(8.25\)
+  C: \(10.50\)
+  D: \(13.50\)
 key: C
 solution:
 - type: paragraph
-  text: The polar area is \(\frac12\int_{-\pi/3}^{\pi/3}(2\cos\theta)^2\,d\theta=2\int_{-\pi/3}^{\pi/3}\cos^2\theta\,d\theta\). Using \(2\cos^2\theta=1+\cos(2\theta)\), this is \([\theta+\frac12\sin(2\theta)]_{-\pi/3}^{\pi/3}=\frac{2\pi}{3}+\frac{\sqrt3}{2}\).
+  text: The polar area is one half the integral of the squared radius over the indicated angles.
+- type: math-display
+  tex: '\frac12\int_{-\pi/3}^{\pi/3}(6\cos\theta)^2\,d\theta=9\left[\theta+\frac12\sin(2\theta)\right]_{-\pi/3}^{\pi/3}=6\pi+\frac{9\sqrt{3}}{2}'
+- type: paragraph
+  text: 'Thus \(a+b=6+\frac{9}{2}=10.50\).'
 methods:
 - name: polar-area-integral
-  summary: Set up one half the integral of the squared radius over the given angle interval and evaluate exactly.
-- name: circle-sector-geometry
-  summary: Recognize \(r=2\cos\theta\) as a circle and compute the area of the sector cut out by the two rays.
+  summary: Integrate half the squared radius using the cosine power-reduction identity, then add the two coefficients.
+- name: circle-sector-and-triangles
+  summary: Convert to a circle and decompose the region into a major sector about its center and two triangles with the center and the pole as vertices.
 distractors:
 - option: A
-  error: halve-area-twice
-  note: Applies an extra factor of one half to the correctly evaluated integral.
+  error: reverse-the-sine-endpoints
+  note: Evaluates the angular term correctly but subtracts the upper sine value from the lower sine value.
 - option: B
-  error: subtract-sine-contribution
-  note: Reverses the endpoint contribution of the sine term when evaluating the symmetric interval.
+  error: use-only-upper-sine-value
+  note: Uses the upper endpoint in the sine term but omits the lower endpoint's contribution.
 - option: D
-  error: double-angle-range
-  note: Doubles the angular contribution while keeping the endpoint contribution unchanged.
-skeleton: Integrate half the squared polar radius over a symmetric angular interval and simplify exactly.
-params:
-  radius_coefficient: 2
-  theta_magnitude_den: 3
+  error: use-the-full-circle-for-the-sector
+  note: Adds the two triangle areas to the entire disk's area instead of the area of the major sector.
+skeleton: Integrate half the squared polar radius over a symmetric angular interval and combine the resulting area coefficients.
+params: {radius_coefficient: 6, theta_magnitude_den: 3, radical: 3}
 bindings:
 - in: stem
   at: '0'
-  text: 'A region is bounded by the polar curve \(r=<<radius_coefficient>>\cos\theta\) and the rays \(\theta=-\frac{\pi}{<<theta_magnitude_den>>}\) and \(\theta=\frac{\pi}{<<theta_magnitude_den>>}\). What is its area?'
-task: What is its area?
+  text: >-
+    A region is bounded by the polar curve \(r=<<radius_coefficient>>\cos\theta\) and the rays
+    \(\theta=-\frac{\pi}{<<theta_magnitude_den>>}\) and \(\theta=\frac{\pi}{<<theta_magnitude_den>>}\).
+- in: stem
+  at: '1'
+  text: If the area is \(a\pi+b\sqrt{<<radical>>}\) with \(a\) and \(b\) rational, what is \(a+b\)?
+task: 'what is \(a+b\)?'
