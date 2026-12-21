@@ -24,48 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: coordinate-parallel-field-measures
+  concept: coordinate-independent-field-measures
   evidence_kind: local-sentence-structure
   direction: coordinate-parallel-findings
 passage:
   kind: text
   paragraphs:
-  - A field ecologist surveyed two marsh plots after spring flooding. One plot had been planted
-    with native sedges, while the other was left undisturbed. By midsummer, the planted plot had
-    fewer bare patches, but both plots supported similar numbers of dragonflies. The team recorded
-    vegetation cover at each visit ______
+  - A field ecologist surveyed two marsh plots after spring flooding. Native sedges were planted
+    in one plot; the other was left undisturbed. By midsummer, the planted plot had fewer bare patches,
+    while dragonfly counts were similar in both. The team recorded vegetation cover at each visit
+    ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', the dragonfly count was logged separately'
-  B: ' which the dragonfly count was logged separately'
-  C: ', and the dragonfly count was logged separately'
-  D: ' because the dragonfly count was logged separately'
+  A: ', the assistant logged dragonfly counts separately.'
+  B: ' the assistant logged dragonfly counts separately.'
+  C: ', and the assistant logged dragonfly counts separately.'
+  D: ', which the assistant logged dragonfly counts separately.'
 key: C
 support:
   quotes:
   - The team recorded vegetation cover at each visit
-  convention: comma-and-independent-clauses
+  convention: comma-coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice C is correct. The comma and coordinating conjunction join the two independent clauses
-    as parallel descriptions of what the team recorded.
+  text: 'Choice C is correct. The comma and coordinating conjunction join two independent clauses:
+    the team recorded vegetation cover, and the assistant logged the counts. The period supplies
+    the sentence’s terminal punctuation.'
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice A is incorrect. The comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. “Which” has no antecedent that can serve as the subject of the independent
-    clause.
+  text: Choice B is incorrect. The two independent clauses run together without punctuation or a
+    conjunction.
 - type: paragraph
-  text: Choice D is incorrect. “Because” subordinates the second clause and leaves no main clause
-    to complete the sentence.
+  text: Choice D is incorrect. “Which” is already the object of “logged,” which also has “dragonfly
+    counts” as its object. The clause therefore assigns the verb two direct objects without a grammatical
+    construction linking them.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: The comma alone cannot join the two independent clauses.
 - option: B
-  error: relative-clause-fragment
-  note: “Which” has no antecedent that can serve as the subject of the independent clause.
+  error: fused-sentence
+  note: The two independent clauses run together without punctuation or a conjunction.
 - option: D
-  error: subordinate-fragment
-  note: “Because” subordinates the second clause and leaves no main clause to complete the sentence.
+  error: relative-clause-structure
+  note: “Which” is already the object of “logged,” which also has “dragonfly counts” as its object.
+    The clause therefore assigns the verb two direct objects without a grammatical construction
+    linking them.

@@ -24,49 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: semicolon-interpretive-elaboration
+  concept: semicolon-between-related-interpretive-claims
   evidence_kind: sentence-structure
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - A lyric sequence can change its setting without announcing the change directly. In one poem,
-    the speaker describes a room through the sounds of rain and a ticking clock; in the next, the
-    same details recur beside an open window. The repeated images invite readers to notice a shift
-    in the speaker’s attention. ______
+  - In a sequence of lyric poems, rain and a ticking clock appear first in a closed room, then beside
+    an open window. The recurring sounds help readers track how the speaker’s attention changes
+    as the setting shifts ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The window is not merely scenery; it becomes a way to frame what the speaker now notices.
-  B: The window is not merely scenery, it becomes a way to frame what the speaker now notices.
-  C: 'The window is not merely scenery: becoming a way to frame what the speaker now notices.'
-  D: The window is not merely scenery because it becomes a way to frame what the speaker now notices.
+  A: ; the window frames what the speaker now notices.
+  B: ', the window frames what the speaker now notices.'
+  C: ' the window frames what the speaker now notices.'
+  D: ; the window frame what the speaker now notices.
 key: A
 support:
   quotes:
-  - the same details recur beside an open window
-  - invite readers to notice a shift in the speaker’s attention
+  - rain and a ticking clock appear first in a closed room, then beside an open window
+  - help readers track how the speaker’s attention changes
   convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice A is correct. The semicolon joins two independent clauses, and the second develops
-    the interpretive claim made in the first.
+  text: Choice A is correct. Both parts are independent clauses. The semicolon correctly joins the
+    claim about the setting shift to the related claim about the window’s role, and the period ends
+    the sentence.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice B is incorrect. A comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. The colon is followed by a participial phrase rather than an independent
-    clause.
+  text: Choice C is incorrect. The two independent clauses have no punctuation or conjunction between
+    them.
 - type: paragraph
-  text: Choice D is incorrect. Because makes the second clause dependent, leaving no main clause
-    after the blank.
+  text: Choice D is incorrect. The singular subject “window” requires “frames”; “frame” does not
+    agree with it.
 distractors:
 - option: B
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: A comma alone cannot join these two independent clauses.
 - option: C
-  error: fragment-after-colon
-  note: The colon is followed by a participial phrase rather than an independent clause.
+  error: fused-sentence
+  note: The two independent clauses have no punctuation or conjunction between them.
 - option: D
-  error: subordinate-clause-fragment
-  note: Because makes the second clause dependent, leaving no main clause after the blank.
+  error: subject-verb-agreement
+  note: The singular subject “window” requires “frames”; “frame” does not agree with it.
