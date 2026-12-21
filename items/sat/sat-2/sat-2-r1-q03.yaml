@@ -20,53 +20,51 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: atlas-label-clarity
-  evidence_kind: edition-comparison
-  direction: retain-system-add-distinction
+  concept: sculpture-inventory-locations
+  evidence_kind: catalog-record-and-added-access
+  direction: preserve-entry-add-navigation
 passage:
   kind: text
   paragraphs:
-  - A conservator comparing two editions of a hand-printed atlas noticed that the later edition uses the
-    same blue wash for rivers but changes the surrounding labels. A note in the printer’s ledger says
-    the revised labels were meant to help readers distinguish waterways from roads at a glance. Since
-    the colors remained constant, the later edition did not replace the earlier visual system; it ______
-    it by making one distinction clearer.
+  - A museum registrar is reconciling two inventories of a sculpture collection. The older ledger
+    lists objects by donor; a newer one keeps those donor entries but adds each sculpture's current
+    gallery and case number. The added locations let staff find an object without changing the record
+    of who gave it. In this way, the newer inventory ______ the older one by making the collection
+    easier to navigate.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
 options:
-  A: obscured
-  B: refined
-  C: abandoned
-  D: imitated
+  A: retracts
+  B: extends
+  C: conceals
+  D: duplicates
 key: B
 support:
   quotes:
-  - the revised labels were meant to help readers distinguish waterways from roads
-  - the colors remained constant
-  - making one distinction clearer
+  - keeps those donor entries but adds each sculpture's current gallery and case number
+  - let staff find an object
 rationale:
 - type: paragraph
-  text: Choice B is correct. The added labels sharpen one distinction while retaining the earlier color
-    system.
+  text: Choice B is correct. It preserves the donor record and adds current locations, giving the
+    inventory a further use.
 - type: paragraph
-  text: Choice A is incorrect. The labels make waterways and roads easier to distinguish.
+  text: Choice A is incorrect. Nothing is withdrawn; current locations are added.
 - type: paragraph
-  text: Choice C is incorrect. The later edition retains the blue wash.
+  text: Choice C is incorrect. The case numbers make objects easier to locate.
 - type: paragraph
-  text: Choice D is incorrect. The labels add a clearer distinction instead of simply copying the earlier
-    system.
+  text: Choice D is incorrect. The current locations add information absent from the older ledger.
 distractors:
 - option: A
-  error: reverses-effect
-  note: The labels make waterways and roads easier to distinguish.
+  error: reverses-addition
+  note: Nothing is withdrawn; current locations are added.
 - option: C
-  error: overstates-change
-  note: The later edition retains the blue wash.
+  error: reverses-access
+  note: The case numbers make objects easier to locate.
 - option: D
-  error: misses-addition
-  note: The labels add a clearer distinction instead of simply copying the earlier system.
+  error: misses-new-information
+  note: The current locations add information absent from the older ledger.

@@ -20,55 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-qualified-explanation
-  concept: transit-map-public-language
-  evidence_kind: stable-symbol-and-audience
-  direction: infer-tentative-presentation-change
+  task_shape: infer-qualified-presentation-effect
+  concept: clinic-pamphlet-evening-emphasis
+  evidence_kind: document-emphasis-and-audience-cue
+  direction: infer-visibility-not-service-change
 passage:
   kind: text
   paragraphs:
-  - An archivist compares several editions of a city transit map. Each edition keeps the same ferry symbol,
-    but the key changes the label beside it from “seasonal landing” to “regular service.” The dates show
-    that the wording changed over a decade, while route lines were redrawn more than once. Because the
-    maps were prepared for passengers, the archivist suspects that the revised phrase reflects a shift
-    in how the city presented ferry service to map readers, though the maps alone cannot reveal why officials
-    made that choice.
+  - A university archive holds two versions of a public health pamphlet issued several years apart.
+    Both versions list the same clinic addresses, but the later one moves a paragraph about evening
+    appointments to the front page and adds a heading inviting shift workers to call. The archive
+    has no correspondence from the pamphlet's editors, and appointment records from those years
+    are incomplete.
 stem:
 - type: paragraph
   text: What is the strongest inference from the passage?
 options:
-  A: Officials may have changed how they presented the ferry service to passengers.
-  B: The ferry’s actual schedule definitely changed from seasonal to regular service.
-  C: The symbol itself likely changed as the route lines were redrawn.
-  D: The maps establish why city officials revised the wording.
+  A: The later pamphlet may have made evening care more visible to shift workers.
+  B: The clinics definitely extended their evening hours in those years.
+  C: The later pamphlet removed the addresses of several clinics.
+  D: The archive can establish why the editors rearranged the pamphlet.
 key: A
 support:
   quotes:
-  - same ferry symbol
-  - maps were prepared for passengers
-  - archivist suspects that the revised phrase reflects a shift in how the city presented ferry service
-    to map readers
+  - moves a paragraph about evening appointments to the front page
+  - adds a heading inviting shift workers to call
+  - appointment records from those years are incomplete
 rationale:
 - type: paragraph
-  text: Choice A is correct. The stable symbol, changed wording, and passenger audience support the archivist’s
-    tentative interpretation of a change in public presentation.
+  text: Choice A is correct. Moving the appointment information and adding a targeted heading support
+    an inference about emphasis, while incomplete records leave actual use unknown.
 - type: paragraph
-  text: Choice B is incorrect. A changed label does not prove that the operating schedule changed.
+  text: Choice B is incorrect. The pamphlets describe appointments but do not establish a change
+    in clinic hours.
 - type: paragraph
-  text: Choice C is incorrect. The passage says the ferry symbol stayed the same.
+  text: Choice C is incorrect. Both versions list the same clinic addresses.
 - type: paragraph
-  text: Choice D is incorrect. The archivist suspects a reason, but the maps do not establish officials’
-    motives.
+  text: Choice D is incorrect. No correspondence from the editors is available.
 distractors:
 - option: B
-  error: certainty-overstatement
-  note: A changed label does not prove that the operating schedule changed.
+  error: infers-operation-from-presentation
+  note: The pamphlets describe appointments but do not establish a change in clinic hours.
 - option: C
-  error: symbol-change
-  note: The passage says the ferry symbol stayed the same.
+  error: contradicts-stable-detail
+  note: Both versions list the same clinic addresses.
 - option: D
   error: unsupported-motive
-  note: The archivist suspects a reason, but the maps do not establish officials’ motives.
+  note: No correspondence from the editors is available.

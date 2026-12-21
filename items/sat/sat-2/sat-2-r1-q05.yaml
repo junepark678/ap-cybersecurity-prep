@@ -20,22 +20,21 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: council-minutes-index
-  evidence_kind: source-tracing-and-uncertainty
-  direction: link-record-to-source
+  concept: council-record-source-links
+  evidence_kind: index-fields-and-linked-primary-record
+  direction: follow-decision-to-source
 passage:
   kind: text
   paragraphs:
-  - A county archive is indexing handwritten minutes from neighborhood councils. Its new catalog records
-    each meeting’s date, district, and agenda topics, so researchers can locate discussions across decades.
-    It also flags pages whose ink has faded enough to make a vote count uncertain. Staff declined to infer
-    missing totals, and they link each catalog entry to a scan so readers can inspect the source. With
-    both navigation and uncertainty made visible, the catalog is more ______ for comparing decisions over
-    time.
+  - A county archive is indexing handwritten minutes from neighborhood councils. The new catalog
+    records each meeting's date, district, and agenda topics, and links each entry to a scan. Researchers
+    can therefore move from a broad search to the original page. Because some ink has faded, the
+    catalog flags vote totals that cannot be read confidently rather than supplying estimates. Its
+    entries make council decisions more ______ across decades.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
@@ -47,28 +46,26 @@ options:
 key: B
 support:
   quotes:
-  - records each meeting’s date, district, and agenda topics
-  - flags pages whose ink has faded enough to make a vote count uncertain
-  - link each catalog entry to a scan
+  - records each meeting's date, district, and agenda topics
+  - links each entry to a scan
+  - flags vote totals that cannot be read confidently
 rationale:
 - type: paragraph
-  text: Choice B is correct. The catalog helps readers follow a decision back to its dated meeting and
-    source scan, while flagging uncertain counts.
+  text: Choice B is correct. The date and district fields organize searches, and each entry leads
+    to its source scan.
 - type: paragraph
-  text: Choice A is incorrect. The scan links aid inspection, but the faded handwriting itself has not
-    become easier to read.
+  text: Choice A is incorrect. A link to a scan does not make faded handwriting easier to read.
 - type: paragraph
-  text: Choice C is incorrect. Uncertain vote totals remain unresolved rather than established conclusively.
+  text: Choice C is incorrect. Unclear vote totals are flagged, not resolved.
 - type: paragraph
-  text: Choice D is incorrect. The catalog organizes records but does not make the historical decisions
-    or records alike.
+  text: Choice D is incorrect. The catalog organizes varied records without making them alike.
 distractors:
 - option: A
   error: confuses-access-with-clarity
-  note: The scan links aid inspection, but the faded handwriting itself has not become easier to read.
+  note: A link to a scan does not make faded handwriting easier to read.
 - option: C
   error: overstates-certainty
-  note: Uncertain vote totals remain unresolved rather than established conclusively.
+  note: Unclear vote totals are flagged, not resolved.
 - option: D
   error: confuses-index-with-standardization
-  note: The catalog organizes records but does not make the historical decisions or records alike.
+  note: The catalog organizes varied records without making them alike.

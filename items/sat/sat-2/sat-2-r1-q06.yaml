@@ -20,51 +20,50 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-function
-  concept: play-scene-return
-  evidence_kind: stage-action-sequence
-  direction: recount-then-develop
+  concept: siblings-cup-and-saucer
+  evidence_kind: object-pairing-and-dialogue-shift
+  direction: reunite-object-then-offer-care
 passage:
   kind: text
   paragraphs:
-  - In the opening scene of a play, a tenant arrives at a locked apartment carrying a repaired clock.
-    She knocks, hears movement inside, and sets the clock beside the door. In the next scene, the landlord
-    enters from the stairwell, notices the clock, and asks who fixed it. The tenant answers that she did,
-    but says nothing about why she has returned.
+  - In a short story, a cook places a second cup on the table each evening, though her brother has
+    not visited in months. One night, she hears a knock and leaves the cup untouched. Her brother
+    enters carrying the chipped saucer that once belonged with the cup; she moves it beside the
+    cup, then asks whether he has eaten.
 stem:
 - type: paragraph
   text: Which choice best describes the function of the final two sentences?
 options:
-  A: They show the new layout and then test it.
-  B: It explains why the tenant left the apartment.
-  C: It shows the landlord refusing to enter the building.
-  D: It resolves the conflict between the two characters.
+  A: They pair the objects and turn the exchange toward care.
+  B: They explain why the brother stopped visiting.
+  C: They show the cook rejecting her brother's attempt to speak.
+  D: They settle the disagreement that kept the siblings apart.
 key: A
 support:
   quotes:
-  - sets the clock beside the door
-  - notices the clock, and asks who fixed it
-  - says nothing about why she has returned
+  - moves it beside the cup
+  - asks whether he has eaten
 rationale:
 - type: paragraph
-  text: Choice A is correct. The agency adjusts its layout, then assesses the result.
+  text: Choice A is correct. The saucer is placed with its matching cup, and the cook's question
+    turns the moment toward hospitality.
 - type: paragraph
-  text: Choice B is incorrect. The scenes do not explain why the tenant left.
+  text: Choice B is incorrect. No reason for his absence is supplied.
 - type: paragraph
-  text: Choice C is incorrect. The landlord enters from the stairwell.
+  text: Choice C is incorrect. She places the saucer beside the cup and asks him a question.
 - type: paragraph
-  text: Choice D is incorrect. The tenant’s reason for returning remains unstated, so the conflict is
-    not resolved.
+  text: Choice D is incorrect. The passage does not describe a disagreement or its resolution.
 distractors:
 - option: B
   error: invented-backstory
-  note: The scenes do not explain why the tenant left.
+  note: No reason for his absence is supplied.
 - option: C
   error: reverses-action
-  note: The landlord enters from the stairwell.
+  note: She places the saucer beside the cup and asks him a question.
 - option: D
   error: overstates-resolution
-  note: The tenant’s reason for returning remains unstated, so the conflict is not resolved.
+  note: The passage does not describe a disagreement or its resolution.

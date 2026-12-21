@@ -20,51 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-method-purpose
-  concept: plateau-soil-sampling
-  evidence_kind: slope-and-vegetation-comparison
-  direction: account-for-alternative-influence
+  task_shape: infer-comparative-method-purpose
+  concept: school-board-election-comparison
+  evidence_kind: matched-election-records-under-different-rules
+  direction: compare-rules-control-timing
 passage:
   kind: text
   paragraphs:
-  - On a high plateau, a field team found tiny dark stones concentrated at the soil surface, while lighter
-    fragments of the same rock occurred more often just below it. The team proposed that wind had gradually
-    carried away finer particles, leaving heavier pieces exposed. To see whether the pattern was local
-    or repeated, they compared samples from several slopes. They also checked areas with sparse vegetation,
-    where plant cover would be less likely to trap loose material.
+  - In the 1890s, two neighboring towns adopted different rules for electing school boards. One
+    used ward-based seats; the other elected every member citywide. A historian compares newspaper
+    accounts and council minutes from both towns, noting that turnout records are incomplete in
+    several years. The records also show that both towns held elections in the same months, allowing
+    the historian to compare public debate under the two arrangements.
 stem:
 - type: paragraph
-  text: Why did the team compare samples from several slopes and check areas with sparse vegetation?
+  text: Why did the historian compare records from both towns and focus on elections held in the
+    same months?
 options:
-  A: To test recurrence across slopes and limit plant-cover effects.
-  B: The team directly watched wind remove the lighter particles.
-  C: The team concluded sparse vegetation caused the stones to become dark.
-  D: The team investigated how the rock fragments originally formed.
+  A: To compare debate under different rules while matching election timing.
+  B: To prove that ward elections always increased voter turnout.
+  C: To determine which town first created its school system.
+  D: To show that newspaper accounts replaced council minutes in both towns.
 key: A
 support:
   quotes:
-  - compared samples from several slopes
-  - areas with sparse vegetation
+  - One used ward-based seats; the other elected every member citywide
+  - turnout records are incomplete in several years
+  - both towns held elections in the same months
 rationale:
 - type: paragraph
-  text: Choice A is correct. Multiple slopes test recurrence; sparse cover limits plant effects.
+  text: Choice A is correct. The towns used different seat-allocation rules, and matching election
+    months makes the comparison more informative.
 - type: paragraph
-  text: Choice B is incorrect. The team did not directly observe wind carrying particles.
+  text: Choice B is incorrect. The turnout records are incomplete, and no consistent increase is
+    established.
 - type: paragraph
-  text: Choice C is incorrect. Sparse vegetation is considered as a possible influence, not identified
-    as the cause of dark coloration.
+  text: Choice C is incorrect. The records concern election rules and public debate, not school-system
+    origins.
 - type: paragraph
-  text: Choice D is incorrect. The team compares where fragments occur, not how the rock formed.
+  text: Choice D is incorrect. The historian compares both kinds of records; neither is said to
+    replace the other.
 distractors:
 - option: B
-  error: direct-observation
-  note: The team did not directly observe wind carrying particles.
+  error: overstates-evidence
+  note: The turnout records are incomplete, and no consistent increase is established.
 - option: C
-  error: vegetation-cause
-  note: Sparse vegetation is considered as a possible influence, not identified as the cause of dark coloration.
+  error: wrong-historical-question
+  note: The records concern election rules and public debate, not school-system origins.
 - option: D
-  error: rock-formation
-  note: The team compares where fragments occur, not how the rock formed.
+  error: misreads-sources
+  note: The historian compares both kinds of records; neither is said to replace the other.
