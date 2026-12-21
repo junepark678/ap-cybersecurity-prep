@@ -24,57 +24,57 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: council-approval-awaits-analysis-and-maintenance
+  concept: approval-requires-analysis-and-maintenance
   evidence_kind: explicit-decision-prerequisites
   direction: approval-contingent-on-prerequisites
 passage:
   kind: text
   paragraphs:
   - A coastal town is considering reopening a tidal channel narrowed decades ago. An engineering
-    model predicts that a wider channel could reduce floodwater on two streets during ordinary high
-    tides. For a rare storm surge, it predicts little change because a downstream barrier would
-    still restrict drainage. At a public meeting, residents asked the team to compare several surge
-    heights and durations. The council requested that analysis before its next vote. The model also
-    assumes that workers will clear the channel each spring. The public works department has not
-    agreed to take on that task. The council’s approval of the plan remains ______.
+    model predicts that widening it could reduce flooding on two streets during ordinary high tides.
+    For a rare storm surge, it predicts little change because a downstream barrier would still restrict
+    drainage. Before approving the plan, the council requires an analysis comparing several surge
+    heights and durations and a written commitment from Public Works to clear the channel each spring.
+    The analysis is unfinished, and the department has not agreed to the maintenance task. The council’s
+    approval therefore remains ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: settled
+  A: unconditional
   B: peripheral
   C: comprehensive
   D: conditional
 key: D
 support:
   quotes:
-  - residents asked the team to compare several surge heights and durations
-  - The council requested that analysis before its next vote
-  - The public works department has not agreed to take on that task
+  - Before approving the plan, the council requires an analysis comparing several surge heights
+    and durations
+  - a written commitment from Public Works to clear the channel each spring
+  - The analysis is unfinished, and the department has not agreed
 rationale:
 - type: paragraph
-  text: Choice D is correct. The requested analysis must precede the next vote, and the department
-    has not accepted the spring-clearing task, so approval depends on unresolved matters.
+  text: Choice D is correct. The council has explicitly made approval depend on both a completed
+    analysis and a maintenance commitment, neither of which is secured.
 - type: paragraph
-  text: Choice A is incorrect. The council has requested additional surge analysis before its vote,
-    and the public works department has not accepted the maintenance task; its approval has not
-    been settled.
+  text: 'Choice A is incorrect. Approval depends on two specified requirements: completed surge
+    analysis and a written spring-clearing commitment. Neither is in place, so approval is conditional.'
 - type: paragraph
-  text: Choice B is incorrect. The outstanding analysis and maintenance assignment bear directly
-    on whether the council will approve the plan, so the approval is not peripheral.
+  text: Choice B is incorrect. Both unresolved requirements directly govern whether the council
+    will approve the plan; they are not peripheral.
 - type: paragraph
-  text: Choice C is incorrect. The question concerns the council’s approval, which awaits an analysis
-    and a department’s acceptance of maintenance, not whether the model covers every aspect of flooding.
+  text: Choice C is incorrect. The missing elements concern the approval prerequisites, not whether
+    the model comprehensively studies every aspect of flooding.
 distractors:
 - option: A
-  error: certainty-inflation
-  note: The council has requested additional surge analysis before its vote, and the public works
-    department has not accepted the maintenance task; its approval has not been settled.
+  error: reverses-condition
+  note: 'Approval depends on two specified requirements: completed surge analysis and a written
+    spring-clearing commitment. Neither is in place, so approval is conditional.'
 - option: B
-  error: purpose-reversal
-  note: The outstanding analysis and maintenance assignment bear directly on whether the council
-    will approve the plan, so the approval is not peripheral.
+  error: misjudges-relevance
+  note: Both unresolved requirements directly govern whether the council will approve the plan;
+    they are not peripheral.
 - option: C
-  error: overlooks-stated-prediction
-  note: The question concerns the council’s approval, which awaits an analysis and a department’s
-    acceptance of maintenance, not whether the model covers every aspect of flooding.
+  error: confuses-scope
+  note: The missing elements concern the approval prerequisites, not whether the model comprehensively
+    studies every aspect of flooding.

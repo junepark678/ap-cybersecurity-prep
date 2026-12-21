@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-completion
-  concept: independent-record-corroboration
+  concept: matching-place-names-confirm-trade-account
   evidence_kind: matching-details-across-records
   direction: agreement-supports-account
 passage:
@@ -51,25 +51,27 @@ support:
   - agreement between the two records
 rationale:
 - type: paragraph
-  text: Choice D is correct. The three matching cove names let the mural independently support the
-    ledger’s account of harbor trade.
+  text: Choice D is correct. The shared cove names are independent matching evidence, so the mural
+    corroborates the ledger’s account.
 - type: paragraph
-  text: Choice A is incorrect. The mural supplies names, but the passage says those names corroborate
-    the ledger rather than merely illustrate it.
+  text: Choice A is incorrect. The matching cove names add a second record that confirms the ledger’s
+    account; supplementary would suggest the mural contributes additional information beyond that
+    confirmation.
 - type: paragraph
-  text: Choice B is incorrect. The mural and ledger agree on the three cove names instead of conflicting.
+  text: Choice B is incorrect. The two records agree on the cove names rather than conflict.
 - type: paragraph
-  text: Choice C is incorrect. The passage describes the ledger as former and the mural as faded,
-    not as records made at the same time.
+  text: Choice C is incorrect. The passage gives no dates for either record. Calling the ledger
+    one kept by a former chandlery identifies the business’s past status, not when the ledger and
+    mural were created.
 distractors:
 - option: A
   error: adds-detail
-  note: The mural supplies names, but the passage says those names corroborate the ledger rather
-    than merely illustrate it.
+  note: The matching cove names add a second record that confirms the ledger’s account; supplementary
+    would suggest the mural contributes additional information beyond that confirmation.
 - option: B
   error: reverses-agreement
-  note: The mural and ledger agree on the three cove names instead of conflicting.
+  note: The two records agree on the cove names rather than conflict.
 - option: C
   error: misstates-period
-  note: The passage describes the ledger as former and the mural as faded, not as records made at
-    the same time.
+  note: The passage gives no dates for either record. Calling the ledger one kept by a former chandlery
+    identifies the business’s past status, not when the ledger and mural were created.
