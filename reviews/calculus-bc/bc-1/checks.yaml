@@ -1,15 +1,3 @@
-# Plan-phase check ledger of bc-1 (protocol bc-checks/2). It records only checks that
-# happened: the structural validator run (bc-1-E001) and the independent editorial plan review
-# (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Forty-two
-# multiple-choice items are `drafted` (issue #355: 8 pilot, 15 in batch E, 7 in batch N, 12 in
-# batch S): each has an author-side row with its machine record and screens and no solve yet. The
-# six free-response questions (issue #356: bc-1-frq-a-q02 and bc-1-frq-b-q01 as the pilot, then
-# bc-1-frq-a-q01, bc-1-frq-b-q02, bc-1-frq-b-q03 and bc-1-frq-b-q04) are `drafted` the same way,
-# with one row for each of their 23 parts: the reference earns every point (`solvers: []`, no
-# self-solve counted as independent), the machine record comes from tests/bc_machine_frq.py and
-# the five screens are filled by the author.
-# A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
-# "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-1`.
 schema_version: 1
 protocol: bc-checks/2
 revision: bc-2027-r1
@@ -197,7 +185,30 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
+    answer: D
+    value: null
+    method: 'Product rule: derivative of (x^3 - 2x) times cos x, plus (x^3 - 2x) times
+      the derivative of cos x, giving (3x^2 - 2)cos x - (x^3 - 2x)sin x.'
+    seconds: 45
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
+    answer: D
+    value: null
+    method: Apply the product rule with derivatives 3x² − 2 and −sin x.
+    seconds: 40
+    agrees: true
   machine:
     kind: structural
     reference: D
@@ -213,17 +224,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Options are four expressions of similar length; the key and one distractor contain both a
-        cosine and a sine term and the other two contain only one of them, so shape alone does not
-        single the key out.
+      detail: Options are four expressions of similar length; the key and one distractor
+        contain both a cosine and a sine term and the other two contain only one of
+        them, so shape alone does not single the key out.
     figure:
       result: n/a
       detail: no figure
@@ -243,7 +252,31 @@ rows:
     family: openai
   key: A
   key_value: '0.80'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
+    answer: A
+    value: '0.8'
+    method: 'Multiply by the conjugate (or L''Hospital''s rule): the quotient becomes
+      24x / (3x(sqrt(25+24x)+5)), which tends to 24/(3*10) = 0.8.'
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
+    answer: A
+    value: '0.8'
+    method: Multiply by the conjugate and cancel 3x to get 8/(√(25 + 24x) + 5), which
+      tends to 8/10.
+    seconds: 50
+    agrees: true
   machine:
     kind: exact
     reference: '0.8'
@@ -262,8 +295,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -283,7 +316,30 @@ rows:
     family: openai
   key: B
   key_value: '126'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
+    answer: B
+    value: '126'
+    method: 'Antiderivative 2e^(3x); evaluate from 0 to ln 4: 2(4^3) - 2 = 128 - 2
+      = 126.'
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
+    answer: B
+    value: '126'
+    method: Evaluate 2e^(3x) at the bounds to obtain 2(4³ − 1).
+    seconds: 45
+    agrees: true
   machine:
     kind: exact
     reference: '126'
@@ -302,8 +358,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -323,7 +379,31 @@ rows:
     family: openai
   key: B
   key_value: '18.0'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
+    answer: B
+    value: '18'
+    method: 'Geometric series with first term 140(0.3)^2 = 12.6 and ratio 0.3: sum
+      = 12.6/(1 - 0.3) = 18.'
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
+    answer: B
+    value: '18'
+    method: The first term is 140(0.3)² = 12.6. Divide by 1 − 0.3 for the geometric
+      sum.
+    seconds: 45
+    agrees: true
   machine:
     kind: exact
     reference: '18'
@@ -342,8 +422,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -363,7 +443,32 @@ rows:
     family: claude
   key: C
   key_value: '3'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 8bfa4d9a98cc62686b709f6c0f1b12294bcff354d3d6b02a8ac1a71c2888ec3d
+    answer: C
+    value: '3'
+    method: 'First derivative test from the graph of f'': f'' changes from positive
+      to negative only at x = 3. At x = 0 it changes from negative to positive (relative
+      minimum), and at x = 5 it touches 0 without changing sign.'
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 8bfa4d9a98cc62686b709f6c0f1b12294bcff354d3d6b02a8ac1a71c2888ec3d
+    answer: C
+    value: '3'
+    method: Only at x = 3 does f′ change from positive to negative. It stays negative
+      on both sides of 5.
+    seconds: 40
+    agrees: true
   machine:
     kind: exact
     reference: '3'
@@ -379,18 +484,20 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and
+        solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order, so position carries no information; three
-        are marked zeros of the graph and one is its highest point, each the answer to a different misreading,
-        so the figure points to no single option.
+      detail: Options are plain numbers in ascending order, so position carries no
+        information; three are marked zeros of the graph and one is its highest point,
+        each the answer to a different misreading, so the figure points to no single
+        option.
     figure:
       result: clear
-      detail: 'The SVG is generated from its spec and read back by the figure checker: every marked point
-        lies within half a minor grid unit of the function. The alt text and shape description pass
-        the item figure disclosure check.'
+      detail: 'The SVG is generated from its spec and read back by the figure checker:
+        every marked point lies within half a minor grid unit of the function. The
+        alt text and shape description pass the item figure disclosure check.'
     scope:
       result: n/a
       detail: multiple-choice item
@@ -407,7 +514,29 @@ rows:
     family: openai
   key: C
   key_value: '77'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
+    answer: C
+    value: '77'
+    method: 'Chain rule: g''(3) = f''(f(3)) f''(3) = f''(8) * 7 = 11 * 7 = 77.'
+    seconds: 50
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
+    answer: C
+    value: '77'
+    method: By the chain rule, g′(3) = f′(8)f′(3) = 11 · 7.
+    seconds: 40
+    agrees: true
   machine:
     kind: exact
     reference: '77'
@@ -426,8 +555,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -446,7 +575,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: B
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
+    answer: B
+    value: null
+    method: 'Slopes are zero along the row y = 1 and along the column x = 0, so the
+      slope has factors x and (y - 1). Sign check: at (-3, 3) the slope x(y - 1) =
+      -6 is steeply negative, as drawn.'
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
+    answer: B
+    value: null
+    method: The slopes vanish along both x = 0 and y = 1 and are positive for x >
+      0 and y > 1.
+    seconds: 45
+    agrees: true
   machine:
     kind: structural
     reference: B
@@ -462,16 +616,18 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and
+        solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: Four equations of similar length and shape; no option names a feature of the drawing, and
-        the key is neither the first nor the simplest equation.
+      detail: Four equations of similar length and shape; no option names a feature
+        of the drawing, and the key is neither the first nor the simplest equation.
     figure:
       result: clear
-      detail: 'The SVG is generated from its spec and read back by the figure checker: every marked point
-        lies within half a minor grid unit of the function, and the alt text does not state the key.'
+      detail: 'The SVG is generated from its spec and read back by the figure checker:
+        every marked point lies within half a minor grid unit of the function, and
+        the alt text does not state the key.'
     scope:
       result: n/a
       detail: multiple-choice item
@@ -488,7 +644,30 @@ rows:
     family: openai
   key: D
   key_value: '4.00'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
+    answer: D
+    value: '4'
+    method: dy/dx = (dy/dt)/(dx/dt) = (7cos t + 13)/(2cos t + 3); at t = 0 this is
+      20/5 = 4.
+    seconds: 50
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
+    answer: D
+    value: '4'
+    method: At t = 0, divide dy/dt = 7 + 13 by dx/dt = 2 + 3.
+    seconds: 45
+    agrees: true
   machine:
     kind: exact
     reference: '4'
@@ -507,8 +686,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -527,7 +706,30 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: B
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
+    answer: B
+    value: null
+    method: 'Substitution u = 1 - 3x^2, du = -6x dx: the integral is -(1/6) ln|1 -
+      3x^2|.'
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
+    answer: B
+    value: null
+    method: Substitute u = 1 − 3x². Then x dx = −du/6, giving −ln|u|/6 plus a constant.
+    seconds: 45
+    agrees: true
   machine:
     kind: structural
     reference: B
@@ -543,17 +745,16 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four logarithms with a coefficient: three share the logarithm of the denominator, one takes the
-        logarithm of 1 - 3x. The key is neither first nor last; two options are multiples of the key by
-        named errors and none is the sum of two others, so only the work separates them.
+      detail: 'Four logarithms with a coefficient: three share the logarithm of the
+        denominator, one takes the logarithm of 1 - 3x. The key is neither first nor
+        last; two options are multiples of the key by named errors and none is the
+        sum of two others, so only the work separates them.'
     figure:
       result: n/a
       detail: no figure
@@ -572,7 +773,33 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
+    answer: D
+    value: null
+    method: The terms n/(n^2+4) decrease for n >= 2 and tend to 0, so the alternating
+      series test gives convergence. The series of absolute values behaves like the
+      harmonic series (limit comparison with 1/n gives 1), so it diverges. The convergence
+      is conditional.
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
+    answer: D
+    value: null
+    method: The magnitudes decrease for n > 2 and tend to zero, so the alternating
+      series converges. Their ratio to 1/n tends to 1, ruling out absolute convergence.
+    seconds: 85
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -586,13 +813,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and
+        solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: Every option names a convergence type and a reason in terms of the absolute values of the
-        terms; the key is the longest by a few words only, and each wrong reason is as specific as the
-        key, so length and wording single out no option.
+      detail: Every option names a convergence type and a reason in terms of the absolute
+        values of the terms; the key is the longest by a few words only, and each
+        wrong reason is as specific as the key, so length and wording single out no
+        option.
     figure:
       result: n/a
       detail: no figure
@@ -612,7 +841,31 @@ rows:
     family: openai
   key: C
   key_value: '10.00'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
+    answer: C
+    value: '10'
+    method: 'Maclaurin series: e^(10x) - 1 - 10x = 50x^2 + higher powers, so the quotient
+      tends to 50/5 = 10. Two applications of L''Hospital''s rule give the same value.'
+    seconds: 70
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
+    answer: C
+    value: '10'
+    method: The first surviving term of the exponential expansion is (10x)²/2, so
+      the limit is 50/5.
+    seconds: 60
+    agrees: true
   machine:
     kind: exact
     reference: '10'
@@ -631,8 +884,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -651,7 +904,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
+    answer: D
+    value: null
+    method: The left-hand limit at x = 2 is 3 (hollow point) and the right-hand limit
+      is 1 = f(2). The one-sided limits differ, so the two-sided limit does not exist.
+    seconds: 50
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
+    answer: D
+    value: null
+    method: The graph gives a left limit of 3 and a right limit of 1. The two-sided
+      limit does not exist.
+    seconds: 45
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -665,21 +942,20 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four statements of similar length, each naming a different reason; none repeats the stem's
-        wording more than the others, and the key is not the longest or the only negative claim.
+      detail: Four statements of similar length, each naming a different reason; none
+        repeats the stem's wording more than the others, and the key is not the longest
+        or the only negative claim.
     figure:
       result: clear
-      detail: >-
-        The SVG is generated from its spec and read back by the figure checker: every marked point
-        lies on the drawn curve, and the alt text describes the graph without stating the key.
+      detail: 'The SVG is generated from its spec and read back by the figure checker:
+        every marked point lies on the drawn curve, and the alt text describes the
+        graph without stating the key.'
     scope:
       result: n/a
       detail: multiple-choice item
@@ -696,7 +972,31 @@ rows:
     family: openai
   key: D
   key_value: '27'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
+    answer: D
+    value: '27'
+    method: Rewrite as 23 + 8 sin^2(3 pi x). Over [0, 1] (three full periods of sin^2)
+      the average of sin^2 is 1/2, so the average value is 23 + 4 = 27.
+    seconds: 90
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
+    answer: D
+    value: '27'
+    method: Both squared trigonometric functions average 1/2 over three complete periods.
+      Thus the average is 9 + 7 + 11.
+    seconds: 80
+    agrees: true
   machine:
     kind: exact
     reference: '27'
@@ -715,8 +1015,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -736,7 +1036,31 @@ rows:
     family: openai
   key: B
   key_value: (5,\infty)
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: bd090970f22df20cda3c3178247d970339d517950441616c58ffb11ef607e8e8
+    answer: B
+    value: null
+    method: f'(x) = (x - 6)e^x and f''(x) = (x - 5)e^x, which is positive exactly
+      when x > 5.
+    seconds: 70
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: bd090970f22df20cda3c3178247d970339d517950441616c58ffb11ef607e8e8
+    answer: B
+    value: null
+    method: Differentiate twice to get f″(x) = (x − 5)e^x, which is positive exactly
+      when x > 5.
+    seconds: 55
+    agrees: true
   machine:
     kind: exact
     reference: (5,∞)
@@ -755,8 +1079,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: Checked nested intervals. Only the key gives all x-values with positive second derivative.
-        Each proper subinterval omits values required by the stem.
+      detail: Checked nested intervals. Only the key gives all x-values with positive
+        second derivative. Each proper subinterval omits values required by the stem.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -775,7 +1099,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: C
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
+    answer: C
+    value: null
+    method: 'Integrate each component and use the initial position: x = (3/2)e^(2t)
+      + C with x(0) = 1 gives C = -1/2; y = 2t^2 + 5.'
+    seconds: 70
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
+    answer: C
+    value: null
+    method: Integrate the components to obtain (3/2)e^(2t) and 2t² plus constants.
+      The initial position makes those constants −1/2 and 5.
+    seconds: 75
+    agrees: true
   machine:
     kind: structural
     reference: C
@@ -791,16 +1139,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four vectors with the same second component shape in three of them; the key differs from
-        each distractor in exactly one component, so no option stands out by form or length.
+      detail: Four vectors with the same second component shape in three of them;
+        the key differs from each distractor in exactly one component, so no option
+        stands out by form or length.
     figure:
       result: n/a
       detail: no figure
@@ -820,7 +1167,31 @@ rows:
     family: openai
   key: C
   key_value: '0.300'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
+    answer: C
+    value: '0.3'
+    method: 'The limit is (12/5) times the derivative of ln x at x = 8: (12/5)(1/8)
+      = 0.3.'
+    seconds: 70
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
+    answer: C
+    value: '0.3'
+    method: Factor out 12/5 from the difference quotient to get (12/5) times the derivative
+      of ln x at 8.
+    seconds: 45
+    agrees: true
   machine:
     kind: exact
     reference: '0.3'
@@ -839,8 +1210,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -859,7 +1230,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: A
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
+    answer: A
+    value: null
+    method: 'Integration by parts with u = x and dv = sin 3x dx: -(x/3)cos 3x + (1/3)
+      times the integral of cos 3x, which gives -(x/3)cos 3x + (1/9)sin 3x + C.'
+    seconds: 80
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
+    answer: A
+    value: null
+    method: Integrate by parts with u = x and v = −cos(3x)/3. The remaining integral
+      of cos(3x)/3 gives sin(3x)/9.
+    seconds: 80
+    agrees: true
   machine:
     kind: structural
     reference: A
@@ -875,16 +1270,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four antiderivatives of similar length; three contain a sine term and one shares the leading
-        coefficient with the key, so no feature of the key's form singles it out.
+      detail: Four antiderivatives of similar length; three contain a sine term and
+        one shares the leading coefficient with the key, so no feature of the key's
+        form singles it out.
     figure:
       result: n/a
       detail: no figure
@@ -903,7 +1297,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: B
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
+    answer: B
+    value: null
+    method: 'Ratio test: |2x + 1|/3 < 1 gives -2 < x < 1. At x = 1 the series is the
+      harmonic series (diverges); at x = -2 it is the alternating harmonic series
+      (converges). Interval [-2, 1).'
+    seconds: 110
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
+    answer: B
+    value: null
+    method: The ratio test gives |2x + 1| < 3, or −2 < x < 1. At −2 the series is
+      alternating harmonic up to sign, and at 1 it is harmonic.
+    seconds: 115
+    agrees: true
   machine:
     kind: exact
     reference: '[-2, 1)'
@@ -919,12 +1338,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and
+        solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: All four options are intervals of the same form; the two endpoint brackets and the two interval
-        ends each appear in two options, so no bracket or number singles out the key.
+      detail: All four options are intervals of the same form; the two endpoint brackets
+        and the two interval ends each appear in two options, so no bracket or number
+        singles out the key.
     figure:
       result: n/a
       detail: no figure
@@ -944,7 +1365,31 @@ rows:
     family: openai
   key: A
   key_value: '-0.65'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
+    answer: A
+    value: '-0.65'
+    method: 'Implicit differentiation: 2x + 10y y'' + 7 = 0, so y'' = -(2x + 7)/(10y)
+      = -13/20 = -0.65 at (3, 2).'
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
+    answer: A
+    value: '-0.65'
+    method: Implicit differentiation gives 2x + 10y y′ + 7 = 0, so y′ = −13/20 at
+      (3, 2).
+    seconds: 60
+    agrees: true
   machine:
     kind: exact
     reference: '-0.65'
@@ -963,8 +1408,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -983,7 +1428,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: B
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
+    answer: B
+    value: '1.5'
+    method: 'Mean Value Theorem on [2, 6]: the average rate of change is (16 - 10)/(6
+      - 2) = 3/2, so some c in (2, 6) has f''(c) = 3/2. The other statements are not
+      forced by the table.'
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
+    answer: B
+    value: '1.5'
+    method: The mean value theorem on [2, 6] guarantees a derivative equal to the
+      secant slope (16 − 10)/(6 − 2).
+    seconds: 65
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -997,17 +1467,16 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four statements with the same sentence frame; the key and one distractor (a reciprocal
-        slope) use the narrower interval, two options are fractions, the key is not the longest or
-        shortest, and the other two are each a named misreading of the Mean Value Theorem.
+      detail: Four statements with the same sentence frame; the key and one distractor
+        (a reciprocal slope) use the narrower interval, two options are fractions,
+        the key is not the longest or shortest, and the other two are each a named
+        misreading of the Mean Value Theorem.
     figure:
       result: n/a
       detail: no figure
@@ -1027,7 +1496,31 @@ rows:
     family: openai
   key: D
   key_value: '4.0'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
+    answer: D
+    value: '4'
+    method: 'Improper integral: the antiderivative is -500(x + 5)^(-3); the limit
+      at infinity is 0 and the value at 0 is -500/125 = -4, so the integral is 4.'
+    seconds: 80
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
+    answer: D
+    value: '4'
+    method: The antiderivative −500/(x + 5)³ tends to 0 at infinity and equals −4
+      at x = 0.
+    seconds: 65
+    agrees: true
   machine:
     kind: exact
     reference: '4'
@@ -1046,8 +1539,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -1066,7 +1559,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: A
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
+    answer: A
+    value: null
+    method: 'Separate variables: dP/P = cos 2t dt, so ln P = (1/2) sin 2t + C. P(0)
+      = 3 gives P = 3e^((1/2) sin 2t).'
+    seconds: 80
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
+    answer: A
+    value: null
+    method: Separate variables and integrate from 0 to t to get ln(P/3) = sin(2t)/2.
+      Exponentiate.
+    seconds: 80
+    agrees: true
   machine:
     kind: structural
     reference: A
@@ -1082,16 +1599,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four closed forms of similar length; the key keeps the factor 3 and the exponential like one
-        distractor, so form alone does not identify it.
+      detail: Four closed forms of similar length; the key keeps the factor 3 and
+        the exponential like one distractor, so form alone does not identify it.
     figure:
       result: n/a
       detail: no figure
@@ -1111,7 +1626,33 @@ rows:
     family: claude
   key: A
   key_value: '2.2'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
+    answer: A
+    value: '2.2'
+    method: 'Two related-rates steps. Cable: L^2 = 16^2 + h^2 with h = 12 gives L
+      = 20, and L L'' = h h'' gives 20(-1.5) = 12 h'', so h'' = -2.5. Dolly to spotlight:
+      D^2 = x^2 + h^2 with x = 9 gives D = 15, and D D'' = x x'' + h h'' = 9(7) +
+      12(-2.5) = 33, so D'' = 33/15 = 2.2.'
+    seconds: 210
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
+    answer: A
+    value: '2.2'
+    method: For height h and cable length c, c² = 16² + h² gives hh′ = cc′ = 20(−1.5)
+      = −30. The dolly distance grows at (9 · 7 − 30)/15 ft/s by the same rule.
+    seconds: 155
+    agrees: true
   machine:
     kind: exact
     reference: '2.2'
@@ -1127,12 +1668,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and
+        solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order, as the slot requires, so position carries
-        no information; none is a number printed in the stem and each distractor comes from a named slip.
+      detail: Options are plain numbers in ascending order, as the slot requires,
+        so position carries no information; none is a number printed in the stem and
+        each distractor comes from a named slip.
     figure:
       result: n/a
       detail: no figure
@@ -1151,7 +1694,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: C
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
+    answer: C
+    value: null
+    method: Substitute -3t^2 into the series for e^u to get the sum of (-3)^n t^(2n)/n!,
+      then integrate term by term from 0 to x, which adds the factor x^(2n+1)/(2n+1).
+    seconds: 80
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
+    answer: C
+    value: null
+    method: Expand e^(−3t²) as the sum of (−3)^n t^(2n)/n! and integrate each term
+      from 0 to x.
+    seconds: 75
+    agrees: true
   machine:
     kind: structural
     reference: C
@@ -1167,17 +1734,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four sums with the same shape differing in the power and in the denominator; the key is the
-        only one with the double denominator, but each distractor is a plausible slip, so the odd
-        form does not point to it.
+      detail: Four sums with the same shape differing in the power and in the denominator;
+        the key is the only one with the double denominator, but each distractor is
+        a plausible slip, so the odd form does not point to it.
     figure:
       result: n/a
       detail: no figure
@@ -1196,7 +1761,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: A
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 9ea0b2854db3eddc78417ff70696734510fad36163cc42ed5c55e5de47d9685d
+    answer: A
+    value: '4.5'
+    method: 'Horizontal slices: the right boundary is x = 3y and the left boundary
+      is x = y^2 for 0 <= y <= 3, so the area is the integral of (3y - y^2) dy from
+      0 to 3 (= 4.5, which matches the integral of sqrt(x) - x/3 from 0 to 9).'
+    seconds: 90
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 9ea0b2854db3eddc78417ff70696734510fad36163cc42ed5c55e5de47d9685d
+    answer: A
+    value: null
+    method: For 0 ≤ y ≤ 3, a horizontal slice extends from x = y² to x = 3y. Integrate
+      its width with respect to y.
+    seconds: 65
+    agrees: true
   machine:
     kind: structural
     reference: A
@@ -1212,22 +1802,20 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four integrals over the same limits with different integrands; the key is neither the
-        shortest nor the longest, and the figure shows both curves, so the picture does not pick an
-        option.
+      detail: Four integrals over the same limits with different integrands; the key
+        is neither the shortest nor the longest, and the figure shows both curves,
+        so the picture does not pick an option.
     figure:
       result: clear
-      detail: >-
-        The SVG is generated from its spec and read back by the figure checker: the shaded region
-        lies between the two drawn curves, and the alt text does not state the key.
+      detail: 'The SVG is generated from its spec and read back by the figure checker:
+        the shaded region lies between the two drawn curves, and the alt text does
+        not state the key.'
     scope:
       result: n/a
       detail: multiple-choice item
@@ -1243,7 +1831,33 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: C
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
+    answer: C
+    value: null
+    method: 'Limit comparison with 1/n^2: the ratio n^3/(n^3 - 2) tends to 1, a finite
+      positive number, and the p-series with p = 2 converges. In B the stated inequality
+      is false (the term is larger than 1/n^2); A and D draw conclusions the tests
+      do not support.'
+    seconds: 100
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
+    answer: C
+    value: '1'
+    method: The ratio to 1/n² is n³/(n³ − 2), tending to 1. Limit comparison with
+      the convergent p-series for p = 2 applies.
+    seconds: 80
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1257,17 +1871,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four arguments of the same length and wording pattern; two reach 'converges' and two
-        'diverges', and each pairs one test with one comparison series, so the key has no
-        distinguishing feature.
+      detail: Four arguments of the same length and wording pattern; two reach 'converges'
+        and two 'diverges', and each pairs one test with one comparison series, so
+        the key has no distinguishing feature.
     figure:
       result: n/a
       detail: no figure
@@ -1287,7 +1899,33 @@ rows:
     family: openai
   key: A
   key_value: '-26'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
+    answer: A
+    value: '-26'
+    method: 'Areas from the graph: the triangle on [-3, 2] has area (1/2)(5)(4) =
+      10 and the triangle below the axis on [2, 8] has area (1/2)(6)(2) = 6, so the
+      integral of f from -3 to 8 is 4. Adding 2(11) = 22 gives 26, and reversing the
+      limits gives -26.'
+    seconds: 110
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
+    answer: A
+    value: '-26'
+    method: The signed triangles give 5 · 4/2 − 6 · 2/2 = 4. Add 2 · 11 and reverse
+      the sign for the reversed bounds.
+    seconds: 85
+    agrees: true
   machine:
     kind: exact
     reference: '-26'
@@ -1306,12 +1944,12 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: clear
-      detail: The offline SVG was generated and read back. Its marked vertices and signed areas agree
-        with the checked geometry and its accessible description.
+      detail: The offline SVG was generated and read back. Its marked vertices and
+        signed areas agree with the checked geometry and its accessible description.
     scope:
       result: n/a
       detail: Multiple-choice item.
@@ -1327,7 +1965,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
+    answer: D
+    value: null
+    method: Taylor coefficient f^(n)(2)/n! = (-1)^n (n+1)!/(3^n n!) = (-1)^n (n+1)/3^n,
+      multiplying (x - 2)^n.
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
+    answer: D
+    value: null
+    method: Divide each given derivative by n! to obtain (−1)^n(n + 1)/3^n as the
+      coefficient of (x − 2)^n.
+    seconds: 50
+    agrees: true
   machine:
     kind: structural
     reference: D
@@ -1343,16 +2005,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four series of one shape; the key shares the (x - 2)^n factor with two distractors and the
-        alternating factor with two others, so no feature of the key's form singles it out.
+      detail: Four series of one shape; the key shares the (x - 2)^n factor with two
+        distractors and the alternating factor with two others, so no feature of the
+        key's form singles it out.
     figure:
       result: n/a
       detail: no figure
@@ -1372,7 +2033,33 @@ rows:
     family: openai
   key: A
   key_value: '-1.600'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
+    answer: A
+    value: '-1.6'
+    method: 'dy/dx = (r'' sin t + r cos t)/(r'' cos t - r sin t). At t = pi/4, r =
+      13/sqrt(2) and r'' = 8cos t - 5sin t = 3/sqrt(2), so dy/dx = (3/2 + 13/2)/(3/2
+      - 13/2) = 8/(-5) = -1.6. Check: the curve is the circle with center (2.5, 4)
+      and the point is (6.5, 6.5).'
+    seconds: 150
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
+    answer: A
+    value: '-1.6'
+    method: Differentiate x = r cos θ and y = r sin θ. At π/4, r = 13/√2 and r′ =
+      3/√2, giving (dy/dθ)/(dx/dθ) = 8/(−5).
+    seconds: 115
+    agrees: true
   machine:
     kind: exact
     reference: '-1.6'
@@ -1391,8 +2078,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -1412,7 +2099,30 @@ rows:
     family: claude
   key: A
   key_value: '3.705'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
+    answer: A
+    value: '3.705'
+    method: f'(x) = e^(x/4)(1 + x/4); f'(3) = 1.75 e^(0.75) = 3.705 (or a numerical
+      derivative at x = 3).
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
+    answer: A
+    value: '3.705'
+    method: Use the product rule and evaluate (1 + x/4)e^(x/4) at 3.
+    seconds: 50
+    agrees: true
   machine:
     kind: numeric
     reference: '3.704750029072'
@@ -1428,13 +2138,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
-        fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions
+        loaded from the BC fields) found no pair at or above the report limit (0.50)
+        and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order; the key is the smallest and no other option
-        is a rounding variant of it, each being a named error (a secant slope, the function value, a dropped
-        chain-rule factor). No option is a number printed in the stem.
+      detail: Options are plain numbers in ascending order; the key is the smallest
+        and no other option is a rounding variant of it, each being a named error
+        (a secant slope, the function value, a dropped chain-rule factor). No option
+        is a number printed in the stem.
     figure:
       result: n/a
       detail: no figure
@@ -1454,7 +2166,31 @@ rows:
     family: openai
   key: D
   key_value: '111.5'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
+    answer: D
+    value: '111.5'
+    method: 'Trapezoidal sum with unequal widths: 4(18+13)/2 + 2(13+11)/2 + 3(11+6)/2
+      = 62 + 24 + 25.5 = 111.5.'
+    seconds: 90
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
+    answer: D
+    value: '111.5'
+    method: Multiply each width by the average of its endpoint rates. The sum is [4(18
+      + 13) + 2(13 + 11) + 3(11 + 6)]/2 liters.
+    seconds: 80
+    agrees: true
   machine:
     kind: exact
     reference: '111.5'
@@ -1473,8 +2209,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -1494,7 +2230,32 @@ rows:
     family: claude
   key: D
   key_value: '9'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
+    answer: D
+    value: '9'
+    method: Graph f' on (0, 19) and count the zeros where f' changes from negative
+      to positive. There are 17 zeros in all; 9 of them (near x = 1.03, 3.10, 5.16,
+      7.23, 9.29, 11.35, 13.42, 15.47, 17.53) are sign changes from negative to positive.
+    seconds: 150
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
+    answer: D
+    value: '9'
+    method: Count negative-to-positive crossings of x/6 − 4 sin(3x) inside (0, 19)
+      numerically. They run from about 1.033 to 17.529.
+    seconds: 125
+    agrees: true
   machine:
     kind: numeric
     reference: '9'
@@ -1510,14 +2271,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
-        fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions
+        loaded from the BC fields) found no pair at or above the report limit (0.50)
+        and no leak candidate.
     clues:
       result: clear
-      detail: Options are four counts with no sum, difference, half or double of another, so the options
-        give no arithmetic path to the key; the key is the largest count, and each other count is a named
-        error (the maxima, and the minima visible in two plotting windows). No option is a number printed
-        in the stem.
+      detail: Options are four counts with no sum, difference, half or double of another,
+        so the options give no arithmetic path to the key; the key is the largest
+        count, and each other count is a named error (the maxima, and the minima visible
+        in two plotting windows). No option is a number printed in the stem.
     figure:
       result: n/a
       detail: no figure
@@ -1536,7 +2298,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: A
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
+    answer: A
+    value: '3'
+    method: 'Intermediate Value Theorem: f changes sign on (0, 2), (4, 6) and (6,
+      8), so there are at least three solutions. Continuity alone gives no upper limit
+      and does not force a fourth.'
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
+    answer: A
+    value: '3'
+    method: Continuity guarantees a zero in each of (0, 2), (4, 6) and (6, 8) by the
+      intermediate value theorem. Linear interpolation attains this lower bound.
+    seconds: 65
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1550,13 +2337,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and
+        solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: The four statements have one shape and one length, differing only in "at least", "exactly"
-        or "at most" and in the count; no option reuses a word of the stem that the others lack, and each
-        of "exactly", "at most" and the count one higher is a single named misreading.
+      detail: The four statements have one shape and one length, differing only in
+        "at least", "exactly" or "at most" and in the count; no option reuses a word
+        of the stem that the others lack, and each of "exactly", "at most" and the
+        count one higher is a single named misreading.
     figure:
       result: n/a
       detail: no figure
@@ -1576,7 +2365,30 @@ rows:
     family: claude
   key: B
   key_value: '14.052'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
+    answer: B
+    value: '14.052'
+    method: 'Arc length of the path: numerically integrate sqrt((2t)^2 + (5cos t)^2)
+      from t = 0 to 3, which gives 14.052.'
+    seconds: 100
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
+    answer: B
+    value: '14.052'
+    method: Numerically integrate the speed √(4t² + 25 cos² t) from 0 to 3.
+    seconds: 95
+    agrees: true
   machine:
     kind: numeric
     reference: '14.05222365231'
@@ -1592,13 +2404,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
-        fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions
+        loaded from the BC fields) found no pair at or above the report limit (0.50)
+        and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order; the key is not the first or last, none is
-        printed in the stem, and each other option is a named error (the displacement, the sum of the
-        component speeds, the square of the speed).
+      detail: Options are plain numbers in ascending order; the key is not the first
+        or last, none is printed in the stem, and each other option is a named error
+        (the displacement, the sum of the component speeds, the square of the speed).
     figure:
       result: n/a
       detail: no figure
@@ -1617,7 +2430,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
+    answer: D
+    value: null
+    method: R'(3) is the rate of change of the draining rate at t = 3. It is negative,
+      so the draining rate is decreasing at 2.4 thousand gallons per hour per hour.
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
+    answer: D
+    value: '-2.4'
+    method: The negative derivative means the drain rate is falling. The units of
+      R′ are thousands of gallons per hour per hour.
+    seconds: 45
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1631,17 +2468,16 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: >-
-        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
-        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
-        leaks.
+      detail: apcy dupes over the drafted items of bc-1 (stems, options, figure text
+        and solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50); the leak candidates it listed are short numeric key texts of
+        pilot items matching incidental digit runs, not key leaks.
     clues:
       result: clear
-      detail: >-
-        Four interpretations of similar length with the same opening; two are about a rate of change
-        of the draining rate (one says increasing, one decreasing) and two are about the draining
-        rate or total, so the key is not the odd one out, and the number 2.4 appears in all four.
+      detail: Four interpretations of similar length with the same opening; two are
+        about a rate of change of the draining rate (one says increasing, one decreasing)
+        and two are about the draining rate or total, so the key is not the odd one
+        out, and the number 2.4 appears in all four.
     figure:
       result: n/a
       detail: no figure
@@ -1661,7 +2497,32 @@ rows:
     family: claude
   key: C
   key_value: '6.452'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
+    answer: C
+    value: '6.452'
+    method: 'F''(x) = 4cos x - x/2 has zeros at x = 1.395, 5.464 and 6.831. Compare
+      candidates F(x) = 3 + 4sin x - x^2/4: F(0) = 3, F(1.395) = 6.452, F(6.831) =
+      -6.582, F(10) = -24.176. The maximum is 6.452.'
+    seconds: 170
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
+    answer: C
+    value: '6.452'
+    method: Compare 3 + 4 sin x − x²/4 at 0, 10 and the zeros of 4 cos x − x/2 near
+      1.395, 5.464 and 6.831. The first zero gives the maximum.
+    seconds: 160
+    agrees: true
   machine:
     kind: numeric
     reference: '6.451844551104'
@@ -1677,13 +2538,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
-        fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions
+        loaded from the BC fields) found no pair at or above the report limit (0.50)
+        and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order; the key is the third, none is printed in the
-        stem, and each other option is a named error (the right end point, the place of the maximum, the
-        cosine term alone). No two options differ by a number printed in the stem.
+      detail: Options are plain numbers in ascending order; the key is the third,
+        none is printed in the stem, and each other option is a named error (the right
+        end point, the place of the maximum, the cosine term alone). No two options
+        differ by a number printed in the stem.
     figure:
       result: n/a
       detail: no figure
@@ -1703,7 +2566,31 @@ rows:
     family: openai
   key: A
   key_value: '18'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
+    answer: A
+    value: '18'
+    method: A logistic quantity grows fastest at half the carrying capacity, A = 65.
+      The increase from the starting area is 65 - 47 = 18.
+    seconds: 70
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
+    answer: A
+    value: '18'
+    method: The growth rate is a downward-opening quadratic in A with vertex at A
+      = 130/2. Subtract 47 from 65 for the increase.
+    seconds: 70
+    agrees: true
   machine:
     kind: exact
     reference: '18'
@@ -1722,8 +2609,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: All four options have the same notation style. Each wrong choice follows
+        a distinct named error and its value is recomputed.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -1743,7 +2630,31 @@ rows:
     family: claude
   key: C
   key_value: '232.802'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: aa43ff06f64f44faeb1e1471c5de3ae719726d3bb1dccc7c58fb85939916858e
+    answer: C
+    value: '232.802'
+    method: Washers about y = -2. The curves meet at x = 2.5035. Volume = pi times
+      the integral from 0 to 2.5035 of ((6 - x + 2)^2 - (e^(x/2) + 2)^2) dx = 232.802.
+    seconds: 180
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: aa43ff06f64f44faeb1e1471c5de3ae719726d3bb1dccc7c58fb85939916858e
+    answer: C
+    value: '232.802'
+    method: Solve 6 − b = e^(b/2) numerically, since the figure description rounds
+      b to 2.5. Integrate π[(8 − x)² − (e^(x/2) + 2)²] from 0 to b using washers.
+    seconds: 165
+    agrees: true
   machine:
     kind: numeric
     reference: '232.8023274037'
@@ -1759,16 +2670,19 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and
+        solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order, so position carries no information; the key
-        is not the first or last value and none is a value printed in the stem or the figure.
+      detail: Options are plain numbers in ascending order, so position carries no
+        information; the key is not the first or last value and none is a value printed
+        in the stem or the figure.
     figure:
       result: clear
-      detail: 'The SVG is generated from its spec and read back by the figure checker: every marked point
-        lies within half a minor grid unit of the function, and the alt text does not state the key.'
+      detail: 'The SVG is generated from its spec and read back by the figure checker:
+        every marked point lies within half a minor grid unit of the function, and
+        the alt text does not state the key.'
     scope:
       result: n/a
       detail: multiple-choice item
@@ -1785,7 +2699,32 @@ rows:
     family: claude
   key: B
   key_value: '6.733'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
+    answer: B
+    value: '6.733'
+    method: f'(x) = 2x - 4 ln x - 4 has one zero in [3, 8], at x = 5.357, where f'
+      changes from negative to positive. f(5.357) = 6.733, less than f(3) = 9.817
+      and f(8) = 11.458.
+    seconds: 140
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
+    answer: B
+    value: '6.733'
+    method: Solve 2x − 4 ln x − 4 = 0 on [3, 8]. The value at the sole root near 5.357
+      is less than both endpoint values, 9.817 and 11.458.
+    seconds: 125
+    agrees: true
   machine:
     kind: numeric
     reference: '6.732605524408'
@@ -1801,13 +2740,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
-        fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions
+        loaded from the BC fields) found no pair at or above the report limit (0.50)
+        and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order; the key is the second, none is printed in
-        the stem, and each other option is a named error (the x-coordinate, the smaller end-point value,
-        the absolute maximum), so no distractor is a rounding variant of the key.
+      detail: Options are plain numbers in ascending order; the key is the second,
+        none is printed in the stem, and each other option is a named error (the x-coordinate,
+        the smaller end-point value, the absolute maximum), so no distractor is a
+        rounding variant of the key.
     figure:
       result: n/a
       detail: no figure
@@ -1827,7 +2768,33 @@ rows:
     family: claude
   key: C
   key_value: '26.263'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 4b32452af26a605c7b13a7b72080bc726f81827fa1cd7d8178721d5b04628c8f
+    answer: C
+    value: '26.263'
+    method: The large loop is traced where r >= 0, for theta between -a and a with
+      a = arccos(-2/3) = 2.3005. Area = (1/2) times the integral of (2 + 3cos theta)^2
+      from -a to a = 26.263. The small loop is inside this region, so nothing is subtracted.
+    seconds: 170
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 4b32452af26a605c7b13a7b72080bc726f81827fa1cd7d8178721d5b04628c8f
+    answer: C
+    value: '26.263'
+    method: Set α = arccos(−2/3) using the exact pole equation since the description
+      rounds the angles. Integrate (2 + 3 cos θ)²/2 from −α to α to trace the outer
+      loop once.
+    seconds: 145
+    agrees: true
   machine:
     kind: numeric
     reference: '26.26265778819'
@@ -1843,16 +2810,19 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
-        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and
+        solutions loaded from the BC fields) found no pair at or above the report
+        limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: 'Options are plain numbers in ascending order; the key is not the first or last value, and
-        no other option is a rounding variant of the key: each is a named error.'
+      detail: 'Options are plain numbers in ascending order; the key is not the first
+        or last value, and no other option is a rounding variant of the key: each
+        is a named error.'
     figure:
       result: clear
-      detail: 'The SVG is generated from its spec and read back by the figure checker: every marked point
-        lies within half a minor grid unit of the function, and the alt text does not state the key.'
+      detail: 'The SVG is generated from its spec and read back by the figure checker:
+        every marked point lies within half a minor grid unit of the function, and
+        the alt text does not state the key.'
     scope:
       result: n/a
       detail: multiple-choice item
@@ -1869,7 +2839,30 @@ rows:
     family: claude
   key: C
   key_value: '0.235'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
+    answer: C
+    value: '0.235'
+    method: 'Solve 3x + e^(x/2) = 8 numerically: x = 1.8331. Then g''(8) = 1/f''(1.8331)
+      = 1/(3 + 0.5e^(0.9166)) = 0.235.'
+    seconds: 140
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
+    answer: C
+    value: '0.235'
+    method: Solve 3u + e^(u/2) = 8 for u ≈ 1.833, then evaluate 1/f′(u) = 1/(3 + e^(u/2)/2).
+    seconds: 105
+    agrees: true
   machine:
     kind: numeric
     reference: '0.2352757529497'
@@ -1885,13 +2878,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
-        fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions
+        loaded from the BC fields) found no pair at or above the report limit (0.50)
+        and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order; the key is the third, none is printed in the
-        stem, and each other option is a named error (f' at c, the exponential's chain-rule factor dropped,
-        g(c) itself). No option is the reciprocal or a power of another.
+      detail: Options are plain numbers in ascending order; the key is the third,
+        none is printed in the stem, and each other option is a named error (f' at
+        c, the exponential's chain-rule factor dropped, g(c) itself). No option is
+        the reciprocal or a power of another.
     figure:
       result: n/a
       detail: no figure
@@ -1911,7 +2906,30 @@ rows:
     family: claude
   key: B
   key_value: '0.383'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
+    answer: B
+    value: '0.383'
+    method: P(x) = 2x - (2x)^3/6 = 2x - (4/3)x^3, so P(1.1) = 0.4253. sin(2.2) = 0.8085.
+      The actual error is |0.8085 - 0.4253| = 0.383.
+    seconds: 110
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
+    answer: B
+    value: '0.383'
+    method: Use P(x) = 2x − (2x)³/6 and evaluate |sin(2.2) − (2.2 − 2.2³/6)| in radians.
+    seconds: 80
+    agrees: true
   machine:
     kind: numeric
     reference: '0.3831630704863'
@@ -1927,13 +2945,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
-        fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions
+        loaded from the BC fields) found no pair at or above the report limit (0.50)
+        and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order; the key is the second, none is printed in
-        the stem, and each other option is a named error (the polynomial of sin x, the Lagrange bound,
-        the linear polynomial alone), so no distractor is a rounding variant of the key.
+      detail: Options are plain numbers in ascending order; the key is the second,
+        none is printed in the stem, and each other option is a named error (the polynomial
+        of sin x, the Lagrange bound, the linear polynomial alone), so no distractor
+        is a rounding variant of the key.
     figure:
       result: n/a
       detail: no figure
@@ -1956,11 +2976,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
+    answer: 106.472 tons (a net increase)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
+    answer: 106.472 tons
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 120
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '106.4719291735'
@@ -1976,20 +3028,22 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem gives both rates and the start amount; the part asks for a net change and names
-        no value. The answer 106.472 appears nowhere else in the question or the form.
+      detail: The stem gives both rates and the start amount; the part asks for a
+        net change and names no value. The answer 106.472 appears nowhere else in
+        the question or the form.
     figure:
       result: n/a
       detail: no figure in the plan for this question
     scope:
       result: clear
-      detail: 'Every part uses a net change by integration, the sign of a rate, a maximum by the first-derivative
-        test and an average rate of change: AB content, with no series, parametric, polar or vector idea.'
+      detail: 'Every part uses a net change by integration, the sign of a rate, a
+        maximum by the first-derivative test and an average rate of change: AB content,
+        with no series, parametric, polar or vector idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2002,20 +3056,54 @@ rows:
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: 'Increasing: the rate of change of the amount of grain at t = 7.7 is 0.688 tons per
-    hour, which is positive'
+  reference_answer: 'Increasing: the rate of change of the amount of grain at t =
+    7.7 is 0.688 tons per hour, which is positive'
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
+    answer: Increasing, because L(7.7) - S(7.7) = 0.688 > 0
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 150
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
+    answer: Increasing
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 65
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '0.6879082038157'
-    claim: {kind: sign, sign: positive}
+    claim:
+      kind: sign
+      sign: positive
     methods:
     - net-rate-at-the-time
     - derivative-of-the-closed-form-change
@@ -2028,21 +3116,23 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The part names t = 7.7 and asks only for the direction. The rates are close (33.788 and
-        33.1), so the bound sin > 1/2 (L > 33) does not decide it. The answer (increasing) shows only
-        that the maximum of part c is after 7.7; 7.785 is not stated.
+      detail: The part names t = 7.7 and asks only for the direction. The rates are
+        close (33.788 and 33.1), so the bound sin > 1/2 (L > 33) does not decide it.
+        The answer (increasing) shows only that the maximum of part c is after 7.7;
+        7.785 is not stated.
     figure:
       result: n/a
       detail: no figure in the plan for this question
     scope:
       result: clear
-      detail: 'Every part uses a net change by integration, the sign of a rate, a maximum by the first-derivative
-        test and an average rate of change: AB content, with no series, parametric, polar or vector idea.'
+      detail: 'Every part uses a net change by integration, the sign of a rate, a
+        maximum by the first-derivative test and an average rate of change: AB content,
+        with no series, parametric, polar or vector idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2059,14 +3149,48 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
+    answer: 268.213 tons, at t = 7.785 hours
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 330
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
+    answer: 268.213 tons
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 235
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '268.2128920578'
@@ -2082,20 +3206,22 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The part asks for the time and the amount at that time; neither number is given anywhere.
-        The answer 268.213 and the time 7.785 appear nowhere else in the form.
+      detail: The part asks for the time and the amount at that time; neither number
+        is given anywhere. The answer 268.213 and the time 7.785 appear nowhere else
+        in the form.
     figure:
       result: n/a
       detail: no figure in the plan for this question
     scope:
       result: clear
-      detail: 'Every part uses a net change by integration, the sign of a rate, a maximum by the first-derivative
-        test and an average rate of change: AB content, with no series, parametric, polar or vector idea.'
+      detail: 'Every part uses a net change by integration, the sign of a rate, a
+        maximum by the first-derivative test and an average rate of change: AB content,
+        with no series, parametric, polar or vector idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2112,11 +3238,43 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
+    answer: 2.728 tons per hour per hour
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
+    answer: 2.728 tons per hour per hour
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 95
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '2.727892280477'
@@ -2132,20 +3290,22 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The part names the average rate of change of the loading rate over [0, 6] and its units;
-        the value 2.728 is not stated elsewhere. The units follow from the stem but not the number.
+      detail: The part names the average rate of change of the loading rate over [0,
+        6] and its units; the value 2.728 is not stated elsewhere. The units follow
+        from the stem but not the number.
     figure:
       result: n/a
       detail: no figure in the plan for this question
     scope:
       result: clear
-      detail: 'Every part uses a net change by integration, the sign of a rate, a maximum by the first-derivative
-        test and an average rate of change: AB content, with no series, parametric, polar or vector idea.'
+      detail: 'Every part uses a net change by integration, the sign of a rate, a
+        maximum by the first-derivative test and an average rate of change: AB content,
+        with no series, parametric, polar or vector idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2162,11 +3322,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
+    answer: dy/dx = 5.210 at t = 4
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 120
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
+    answer: '5.210'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 85
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '5.21025115686'
@@ -2182,13 +3374,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts of form 1: no pair at
-        or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        number of its answer is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem gives both rates and the time; the part names dy/dx, so no wording points to a
-        value. The answer 5.210 appears nowhere else in the question.
+      detail: The stem gives both rates and the time; the part names dy/dx, so no
+        wording points to a value. The answer 5.210 appears nowhere else in the question.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2207,20 +3399,54 @@ rows:
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: 'Decreasing: the rate of change of the speed at t = 2 is −0.505 meters per minute
-    per minute, which is negative'
+  reference_answer: 'Decreasing: the rate of change of the speed at t = 2 is −0.505
+    meters per minute per minute, which is negative'
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
+    answer: Decreasing, because the derivative of the speed at t = 2 is -0.505 < 0
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 300
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
+    answer: Decreasing
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 160
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '-0.5045472059641'
-    claim: {kind: sign, sign: negative}
+    claim:
+      kind: sign
+      sign: negative
     methods:
     - derivative-of-speed
     - speed-difference-quotient
@@ -2233,14 +3459,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts of form 1: no pair at
-        or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        number of its answer is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The part asks increasing or decreasing, so a guess is right half the time; the reason point
-        (the sign of the derivative of the speed) cannot be earned by a guess. Nothing else in the question
-        names the direction.
+      detail: The part asks increasing or decreasing, so a guess is right half the
+        time; the reason point (the sign of the derivative of the speed) cannot be
+        earned by a guess. Nothing else in the question names the direction.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2263,11 +3489,43 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
+    answer: 22.367 meters
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 150
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
+    answer: 22.367 meters
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 105
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '22.36728821307'
@@ -2283,13 +3541,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts of form 1: no pair at
-        or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        number of its answer is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The limits 0 and 5 are in the stem; the part says distance, not displacement, and asks for
-        units, so the units are asked for and not given. No other part states the value.
+      detail: The limits 0 and 5 are in the stem; the part says distance, not displacement,
+        and asks for units, so the units are asked for and not given. No other part
+        states the value.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2312,14 +3571,48 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
+    answer: y(6) = 28.745; the robot is above the guard rail
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
+    answer: 28.745 meters, above the guard rail
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 100
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '28.74532152892'
@@ -2335,15 +3628,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts of form 1: no pair at
-        or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        number of its answer is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: 'The rail at 25 equals the height 19 plus 6 that the motion reaches at t = 6 without its
-        oscillating term, so the answer is near the rail and above or below depends on the sign of cos
-        2: the rail tells a solver nothing without the integral. The answer is not written in any other
-        part.'
+      detail: 'The rail at 25 equals the height 19 plus 6 that the motion reaches
+        at t = 6 without its oscillating term, so the answer is near the rail and
+        above or below depends on the sign of cos 2: the rail tells a solver nothing
+        without the integral. The answer is not written in any other part.'
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2366,11 +3659,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
+    answer: g(-3) = -2 and g(4) = -4
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 240
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
+    answer: g(−3) = −2 and g(4) = −4
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 125
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: g(-3) = -2; g(4) = -4
@@ -2386,24 +3711,27 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates, one artefact pinned
-        in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23, read as the words `2 2`, against `(-2, 2)`
-        in this figure''s description; unrelated quantities.'
+      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates,
+        one artefact pinned in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23,
+        read as the words `2 2`, against `(-2, 2)` in this figure''s description;
+        unrelated quantities.'
     clues:
       result: clear
-      detail: The graph gives the vertices; g(-3) = -2 and g(4) = -4 are accumulated areas and are not on it.
-        The values -2 and -4 that appear as vertex coordinates are values of f', not of g. The long description
-        lists the points and the shape of each segment and nothing else.
+      detail: The graph gives the vertices; g(-3) = -2 and g(4) = -4 are accumulated
+        areas and are not on it. The values -2 and -4 that appear as vertex coordinates
+        are values of f', not of g. The long description lists the points and the
+        shape of each segment and nothing else.
     figure:
       result: clear
-      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure checker (half-grid-unit
-        rule) and by this question''s machine check from the SVG alone. The alt text and the long description
-        state no part''s key (rule `frq figure disclosure`).'
+      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure
+        checker (half-grid-unit rule) and by this question''s machine check from the
+        SVG alone. The alt text and the long description state no part''s key (rule
+        `frq figure disclosure`).'
     scope:
       result: clear
-      detail: 'Every part uses only the accumulation function, the first and second derivative tests and
-        the extreme value theorem on a closed interval: AB content, with no series, parametric, polar
-        or vector idea.'
+      detail: 'Every part uses only the accumulation function, the first and second
+        derivative tests and the extreme value theorem on a closed interval: AB content,
+        with no series, parametric, polar or vector idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2416,16 +3744,48 @@ rows:
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: x = 3; f changes from decreasing to increasing there because f′ changes from negative
-    to positive
+  reference_answer: x = 3; f changes from decreasing to increasing there because f′
+    changes from negative to positive
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
+    answer: x = 3
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 150
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
+    answer: x = 3
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 60
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: '3'
@@ -2441,24 +3801,27 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates, one artefact pinned
-        in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23, read as the words `2 2`, against `(-2, 2)`
-        in this figure''s description; unrelated quantities.'
+      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates,
+        one artefact pinned in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23,
+        read as the words `2 2`, against `(-2, 2)` in this figure''s description;
+        unrelated quantities.'
     clues:
       result: clear
-      detail: 'The generated description no longer names the axis crossings (the earlier text said f'' crosses
-        the x-axis from below to above at x = 3, which is the key and its reason): with `describe: vertices`
-        it lists the six vertices and the shape of each segment, so the student reads the zero from the graph.'
+      detail: 'The generated description no longer names the axis crossings (the earlier
+        text said f'' crosses the x-axis from below to above at x = 3, which is the
+        key and its reason): with `describe: vertices` it lists the six vertices and
+        the shape of each segment, so the student reads the zero from the graph.'
     figure:
       result: clear
-      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure checker (half-grid-unit
-        rule) and by this question''s machine check from the SVG alone. The alt text and the long description
-        state no part''s key (rule `frq figure disclosure`).'
+      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure
+        checker (half-grid-unit rule) and by this question''s machine check from the
+        SVG alone. The alt text and the long description state no part''s key (rule
+        `frq figure disclosure`).'
     scope:
       result: clear
-      detail: 'Every part uses only the accumulation function, the first and second derivative tests and
-        the extreme value theorem on a closed interval: AB content, with no series, parametric, polar
-        or vector idea.'
+      detail: 'Every part uses only the accumulation function, the first and second
+        derivative tests and the extreme value theorem on a closed interval: AB content,
+        with no series, parametric, polar or vector idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2471,15 +3834,48 @@ rows:
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: The open interval (−2, 0), because f′ is decreasing there (f″ is negative)
+  reference_answer: The open interval (−2, 0), because f′ is decreasing there (f″
+    is negative)
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
+    answer: The open interval (-2, 0)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 120
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
+    answer: (−2, 0)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 50
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: (-2, 0)
@@ -2495,24 +3891,27 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates, one artefact pinned
-        in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23, read as the words `2 2`, against `(-2, 2)`
-        in this figure''s description; unrelated quantities.'
+      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates,
+        one artefact pinned in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23,
+        read as the words `2 2`, against `(-2, 2)` in this figure''s description;
+        unrelated quantities.'
     clues:
       result: clear
-      detail: 'The description gives the vertices and that the segment from (-2, 2) to (0, -2) falls: the content
-        of the picture. The part turns it into concavity of f; no wording names concavity or the interval (-2,
-        0), and the disclosure rule finds no key in either text.'
+      detail: 'The description gives the vertices and that the segment from (-2, 2)
+        to (0, -2) falls: the content of the picture. The part turns it into concavity
+        of f; no wording names concavity or the interval (-2, 0), and the disclosure
+        rule finds no key in either text.'
     figure:
       result: clear
-      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure checker (half-grid-unit
-        rule) and by this question''s machine check from the SVG alone. The alt text and the long description
-        state no part''s key (rule `frq figure disclosure`).'
+      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure
+        checker (half-grid-unit rule) and by this question''s machine check from the
+        SVG alone. The alt text and the long description state no part''s key (rule
+        `frq figure disclosure`).'
     scope:
       result: clear
-      detail: 'Every part uses only the accumulation function, the first and second derivative tests and
-        the extreme value theorem on a closed interval: AB content, with no series, parametric, polar
-        or vector idea.'
+      detail: 'Every part uses only the accumulation function, the first and second
+        derivative tests and the extreme value theorem on a closed interval: AB content,
+        with no series, parametric, polar or vector idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2529,14 +3928,48 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
+    answer: The absolute minimum value is -2, attained at x = 3
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 300
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
+    answer: −2 at x = 3
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 175
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: '-2'
@@ -2552,23 +3985,26 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates, one artefact pinned
-        in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23, read as the words `2 2`, against `(-2, 2)`
-        in this figure''s description; unrelated quantities.'
+      detail: 'apcy dupes over the same set: no pair at or above 0.50. Four leak candidates,
+        one artefact pinned in tests/test_dupes_math.py: the key 2.2 of bc-1-mcq-a-q23,
+        read as the words `2 2`, against `(-2, 2)` in this figure''s description;
+        unrelated quantities.'
     clues:
       result: clear
-      detail: The key -2 is a value of f at x = 3. The coordinates (0, -2) and (2, -2) in the description are
-        values of f', a different quantity. No extreme, candidate or value of f is stated in either text.
+      detail: The key -2 is a value of f at x = 3. The coordinates (0, -2) and (2,
+        -2) in the description are values of f', a different quantity. No extreme,
+        candidate or value of f is stated in either text.
     figure:
       result: clear
-      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure checker (half-grid-unit
-        rule) and by this question''s machine check from the SVG alone. The alt text and the long description
-        state no part''s key (rule `frq figure disclosure`).'
+      detail: 'Drawn from its spec (`describe: vertices`) and read back by the figure
+        checker (half-grid-unit rule) and by this question''s machine check from the
+        SVG alone. The alt text and the long description state no part''s key (rule
+        `frq figure disclosure`).'
     scope:
       result: clear
-      detail: 'Every part uses only the accumulation function, the first and second derivative tests and
-        the extreme value theorem on a closed interval: AB content, with no series, parametric, polar
-        or vector idea.'
+      detail: 'Every part uses only the accumulation function, the first and second
+        derivative tests and the extreme value theorem on a closed interval: AB content,
+        with no series, parametric, polar or vector idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2585,11 +4021,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
+    answer: dy/dx = (x - y)/(x - 3y), equivalently (y - x)/(3y - x)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 150
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
+    answer: dy/dx = (x − y)/(x − 3y) where x ≠ 3y
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 95
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: structural
     reference: \(\frac{dy}{dx} = \frac{y - x}{3y - x}\)
@@ -2605,20 +4073,21 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem gives the curve; the derivative formula is not stated anywhere. A formula guess
-        is not scorable without the differentiation work.
+      detail: The stem gives the curve; the derivative formula is not stated anywhere.
+        A formula guess is not scorable without the differentiation work.
     figure:
       result: n/a
       detail: no figure in the plan for this question
     scope:
       result: clear
-      detail: 'Every part uses implicit differentiation, the tangent line and the second derivative: AB
-        content, with no series, parametric, polar or vector idea.'
+      detail: 'Every part uses implicit differentiation, the tangent line and the
+        second derivative: AB content, with no series, parametric, polar or vector
+        idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2635,11 +4104,43 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
+    answer: Tangent line y - 2 = 2(x - 10); the approximation is y = 1.8
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 150
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
+    answer: y − 2 = 2(x − 10), with y(9.9) ≈ 1.800
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 100
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: 9/5
@@ -2655,21 +4156,22 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem names the point and the nearby x-value; the slope 2 and the value 9/5 are not stated
-        elsewhere. The wording `near (10, 2)` picks the branch; the other point with x = 9.9 is about
-        4.79, far from the tangent value.
+      detail: The stem names the point and the nearby x-value; the slope 2 and the
+        value 9/5 are not stated elsewhere. The wording `near (10, 2)` picks the branch;
+        the other point with x = 9.9 is about 4.79, far from the tangent value.
     figure:
       result: n/a
       detail: no figure in the plan for this question
     scope:
       result: clear
-      detail: 'Every part uses implicit differentiation, the tangent line and the second derivative: AB
-        content, with no series, parametric, polar or vector idea.'
+      detail: 'Every part uses implicit differentiation, the tangent line and the
+        second derivative: AB content, with no series, parametric, polar or vector
+        idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2686,14 +4188,48 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
+    answer: x = 6 (the point (6, 6))
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 210
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
+    answer: x = 6
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 120
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: '6'
@@ -2709,20 +4245,22 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The part asks for the x-coordinate where the tangent is horizontal in the first quadrant;
-        the stem does not give it or the point (6, 6). The answer 6 is a small whole number and non-distinctive.
+      detail: The part asks for the x-coordinate where the tangent is horizontal in
+        the first quadrant; the stem does not give it or the point (6, 6). The answer
+        6 is a small whole number and non-distinctive.
     figure:
       result: n/a
       detail: no figure in the plan for this question
     scope:
       result: clear
-      detail: 'Every part uses implicit differentiation, the tangent line and the second derivative: AB
-        content, with no series, parametric, polar or vector idea.'
+      detail: 'Every part uses implicit differentiation, the tangent line and the
+        second derivative: AB content, with no series, parametric, polar or vector
+        idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2739,11 +4277,43 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
+    answer: Concave up, because the second derivative at (10, 2) is 9/4 > 0
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 300
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
+    answer: Concave up
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 150
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: none
     reference: null
@@ -2757,20 +4327,22 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: Concave up or down is a two-way guess, but the point needs the value of the second derivative
-        and a reason, which the stem does not give. Nothing in the stem states the answer.
+      detail: Concave up or down is a two-way guess, but the point needs the value
+        of the second derivative and a reason, which the stem does not give. Nothing
+        in the stem states the answer.
     figure:
       result: n/a
       detail: no figure in the plan for this question
     scope:
       result: clear
-      detail: 'Every part uses implicit differentiation, the tangent line and the second derivative: AB
-        content, with no series, parametric, polar or vector idea.'
+      detail: 'Every part uses implicit differentiation, the tangent line and the
+        second derivative: AB content, with no series, parametric, polar or vector
+        idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves
@@ -2787,11 +4359,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
+    answer: f(1) is approximately 255/64 = 3.984375
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 210
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
+    answer: f(1) ≈ 255/64
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 125
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: 255/64
@@ -2807,13 +4411,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem gives the differential equation and the initial value; the step count and size
-        are in the part. The value 255/64 and the middle value 15/4 are not stated elsewhere in the form.
+      detail: The stem gives the differential equation and the initial value; the
+        step count and size are in the part. The value 255/64 and the middle value
+        15/4 are not stated elsewhere in the form.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2832,17 +4437,50 @@ rows:
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx < 0), so each step
-    ends above the graph, and the second step, which starts higher than the graph, still ends above it
-    because 2y − y²/4 is strictly increasing on [3, 4] (its derivative 2 − y/2 is positive on [3, 4))'
+  reference_answer: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx
+    < 0), so each step ends above the graph, and the second step, which starts higher
+    than the graph, still ends above it because 2y − y²/4 is strictly increasing on
+    [3, 4] (its derivative 2 − y/2 is positive on [3, 4))'
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - false
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 63aea99d8d6580fedcc2c1693c02099a54bcfae8b31760ffd21e6c6690b8b574
+    answer: The approximation is greater than f(1) (an overestimate)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 240
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 63aea99d8d6580fedcc2c1693c02099a54bcfae8b31760ffd21e6c6690b8b574
+    answer: Greater than f(1)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: none
     reference: null
@@ -2856,14 +4494,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: Over or under is a two-way guess, but the point needs the reason for both steps (concave
-        down, and the second step starts above the graph), which the stem does not give. A bare concavity
-        statement does not earn it.
+      detail: Over or under is a two-way guess, but the point needs the reason for
+        both steps (concave down, and the second step starts above the graph), which
+        the stem does not give. A bare concavity statement does not earn it.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2886,17 +4524,53 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c4
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
+    answer: y = 12e^(2x)/(1 + 3e^(2x)), equivalently y = 12/(3 + e^(-2x))
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 420
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
+    answer: f(x) = 12/(3 + e^(−2x))
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 230
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: structural
     reference: \(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)
@@ -2912,13 +4586,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem gives the equation and the initial value; the closed form is stated nowhere. A
-        guessed formula fails the setup and procedure points.
+      detail: The stem gives the equation and the initial value; the closed form is
+        stated nowhere. A guessed formula fails the setup and procedure points.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2937,13 +4611,43 @@ rows:
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: 'The limit is 4: f increases from 3 and stays below the equilibrium 4, so it approaches
-    4 (also 12e^(2x)/(1 + 3e^(2x)) tends to 4)'
+  reference_answer: 'The limit is 4: f increases from 3 and stays below the equilibrium
+    4, so it approaches 4 (also 12e^(2x)/(1 + 3e^(2x)) tends to 4)'
   points:
   - id: d1
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
+    answer: The limit is 4
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 120
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
+    answer: '4'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 45
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: none
     reference: null
@@ -2957,14 +4661,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
-        or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50 and no leak candidate for this part. No
+        answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The cap 4 is a constant in the shared differential equation; the part is a justification,
-        so the reason (the sign of the rate on each side of y = 4) earns the point, not the number. The
-        stem does not state the limit.
+      detail: The cap 4 is a constant in the shared differential equation; the part
+        is a justification, so the reason (the sign of the rate on each side of y
+        = 4) earns the point, not the number. The stem does not state the limit.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2983,22 +4687,59 @@ rows:
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: \(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots = \sum_{n=0}^{\infty}
-    \frac{(-9)^n x^{2n+1}}{2n+1}\)
+  reference_answer: \(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots
+    = \sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
+    answer: x - 3x^3 + (81/5)x^5 - (729/7)x^7 + ...; general term (-1)^n 9^n x^(2n+1)/(2n+1),
+      n >= 0
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 270
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
+    answer: x − 3x³ + 81x⁵/5 − 729x⁷/7 + ⋯, with term (−9)^n x^(2n+1)/(2n+1) for n
+      ≥ 0
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 155
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: structural
-    reference: f(x) = x - 3x^3 + (81/5)x^5 - (729/7)x^7 + ...; term (-9)^n x^(2n+1) / (2n+1)
+    reference: f(x) = x - 3x^3 + (81/5)x^5 - (729/7)x^7 + ...; term (-9)^n x^(2n+1)
+      / (2n+1)
     methods:
     - coefficients-from-the-geometric-series
     - series-sums-against-the-integral
@@ -3011,13 +4752,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50; leak candidates are generic series notation in bc-1-mcq-a-q24 and q28, pinned
-        in tests/test_dupes_math.py. No answer number is in any other stem, option or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50; leak candidates are generic series notation
+        in bc-1-mcq-a-q24 and q28, pinned in tests/test_dupes_math.py. No answer number
+        is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem gives f(0) and f' only as a rational function; the series and its general term
-        are stated nowhere. The coefficients 81 and 729 appear in no other stem or option.
+      detail: The stem gives f(0) and f' only as a rational function; the series and
+        its general term are stated nowhere. The coefficients 81 and 729 appear in
+        no other stem or option.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -3040,14 +4783,48 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
+    answer: The interval of convergence is -1/3 <= x <= 1/3
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 330
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
+    answer: '[−1/3, 1/3]'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 175
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: '[-1/3, 1/3]'
@@ -3063,14 +4840,15 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50; leak candidates are generic series notation in bc-1-mcq-a-q24 and q28, pinned
-        in tests/test_dupes_math.py. No answer number is in any other stem, option or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50; leak candidates are generic series notation
+        in bc-1-mcq-a-q24 and q28, pinned in tests/test_dupes_math.py. No answer number
+        is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem does not state the radius or the end points. The interval [-1/3, 1/3] is not given
-        elsewhere; the point x = 1/6 in part c is inside the interval and shows only that the radius exceeds
-        1/6.
+      detail: The stem does not state the radius or the end points. The interval [-1/3,
+        1/3] is not given elsewhere; the point x = 1/6 in part c is inside the interval
+        and shows only that the radius exceeds 1/6.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -3089,18 +4867,53 @@ rows:
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: The error is at most \(\frac{1}{2688}\), the magnitude of the first omitted term
+  reference_answer: The error is at most \(\frac{1}{2688}\), the magnitude of the
+    first omitted term
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 462fa946f5a3730824488ecf7de795d25847568f11565fa04f52953b8585ae00
+    item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
+    answer: The error is at most 1/2688 (about 0.000372)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 300
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: a3bd9981cca345fab5adefe2f6c48b04f4df15ad9640768d5c1fc69f6f353c31
+    item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
+    answer: Absolute error ≤ 1/2688
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 155
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: 1/2688
@@ -3116,13 +4929,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
-        at or above 0.50; leak candidates are generic series notation in bc-1-mcq-a-q24 and q28, pinned
-        in tests/test_dupes_math.py. No answer number is in any other stem, option or figure text.'
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
+        of form 1: no pair at or above 0.50; leak candidates are generic series notation
+        in bc-1-mcq-a-q24 and q28, pinned in tests/test_dupes_math.py. No answer number
+        is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem names the partial sum and the point x = 1/6; the bound 1/2688 is stated nowhere.
-        The number 2688 appears in no other stem or option.
+      detail: The stem names the partial sum and the point x = 1/6; the bound 1/2688
+        is stated nowhere. The number 2688 appears in no other stem or option.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -3134,4 +4948,14 @@ rows:
       detail: author-side row; time is judged after the blind solves
   status: agree
   adjudication: null
-findings: []
+findings:
+- id: bc-1-F001
+  item: bc-1-frq-a-q02
+  kind: time
+  status: open
+  summary: 'bc-1-frq-a-q02/b: claude-fable took 300 s, over the 270 s limit.'
+- id: bc-1-F002
+  item: bc-1-frq-b-q02
+  kind: time
+  status: open
+  summary: 'bc-1-frq-b-q02/d: claude-fable took 300 s, over the 270 s limit.'
