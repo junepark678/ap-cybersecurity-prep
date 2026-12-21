@@ -1,0 +1,52 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q22
+slot:
+  number: 22
+  module: mcq-a
+  unit: 6
+  strand: u6-substitution
+  skill_group: 1.C-1.D
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: table, concept: substitution-with-tabulated-integrals}
+stem:
+- type: paragraph
+  text: >-
+    The table gives values of an antiderivative \(F\) of \(f\): \(F(1)=-2\) and \(F(2)=3\).
+    What is the value of \(\int_0^1 2x f(x^2+1)\,dx\)?
+options:
+  A: \(5\)
+  B: \(1\)
+  C: \(-5\)
+  D: \(10\)
+key: A
+solution:
+- type: paragraph
+  text: >-
+    Let \(u=x^2+1\), so \(du=2x\,dx\). The bounds \(x=0\) and \(x=1\) become
+    \(u=1\) and \(u=2\), respectively. Thus the integral is
+    \(\int_1^2 f(u)\,du=F(2)-F(1)=3-(-2)=5\).
+methods:
+- {name: substitution-and-antiderivative-table, summary: 'Change variables using the factor \(2x\,dx\), then apply the Fundamental Theorem of Calculus to the table values.'}
+- {name: recognize-derivative-composition, summary: 'Identify \(2x\) as the derivative of \(x^2+1\), convert the interval, and subtract the listed antiderivative values.'}
+distractors:
+- {option: B, error: add-endpoint-values, note: 'Adds \(F(2)\) and \(F(1)\) instead of subtracting the lower endpoint value.'}
+- {option: C, error: reverse-bounds, note: 'Subtracts \(F(2)\) from \(F(1)\), reversing the transformed interval.'}
+- {option: D, error: omit-negative-table-value, note: 'Ignores the negative sign in \(F(1)=-2\) when subtracting the lower endpoint.'}
+skeleton: Use the derivative inside the integrand to transform the bounds and read the resulting definite integral from antiderivative values.
+params: {lower_x: 0, upper_x: 1, shift: 1, lowerf: -2, upperf: 3}
+bindings:
+- {in: stem, at: '0', text: 'The table gives values of an antiderivative \(F\) of \(f\): \(F(<<lower_x>>+<<shift>>)=<<lowerf>>\) and \(F(<<upper_x>>+<<shift>>)=<<upperf>>\).'}
+- {in: stem, at: '0', text: 'What is the value of \(\int_<<lower_x>>^<<upper_x>> <<upper_x>>x f(x^2+<<shift>>)\,dx\)?'}
+task: 'What is the value of \(\int_0^1 2x f(x^2+1)\,dx\)?'

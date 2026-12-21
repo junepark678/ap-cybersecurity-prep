@@ -1,0 +1,50 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q23
+slot:
+  number: 23
+  module: mcq-a
+  unit: 10
+  strand: u10-absolute-conditional
+  skill_group: 3.B-3.D
+  representation: verbal
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: B
+  fingerprint: {task_shape: justify, given: words, concept: absolute-convergence-implication}
+stem:
+- {type: paragraph, text: 'A series \(\sum_{n=1}^{\infty} a_n\) converges absolutely. Which statement must be true?'}
+options:
+  A: The series \(\sum_{n=1}^{\infty} a_n\) diverges because its terms need not alternate.
+  B: The series \(\sum_{n=1}^{\infty} a_n\) converges, and its sum of absolute values is finite.
+  C: The series \(\sum_{n=1}^{\infty} |a_n|\) may diverge even though \(\sum_{n=1}^{\infty} a_n\) converges absolutely.
+  D: The terms \(a_n\) must eventually have the same sign.
+key: B
+solution:
+- type: paragraph
+  text: >-
+    By definition, absolute convergence means that \(\sum_{n=1}^{\infty}|a_n|\) converges.
+    Since \(|a_n|\ge a_n\) and \(|a_n|\ge -a_n\), comparison implies convergence of
+    \(\sum a_n\) as well. Therefore both the original series converges and its absolute-value
+    series has a finite sum.
+methods:
+- {name: definition-and-comparison, summary: 'State what absolute convergence means, then compare the positive and negative parts to establish convergence of the original series.'}
+- {name: absolute-convergence-implication, summary: 'Use the standard theorem that convergence of the absolute-value series guarantees convergence of the original series.'}
+distractors:
+- {option: A, error: confuse-alternation-with-convergence, note: 'Assumes a convergent series must alternate, although absolute convergence directly controls the sum regardless of sign pattern.'}
+- {option: C, error: contradict-definition, note: 'Claims the absolute-value series can diverge despite the given absolute convergence, contradicting the definition.'}
+- {option: D, error: infer-eventual-sign, note: 'Infers a fixed eventual sign from absolute convergence; terms may change sign indefinitely.'}
+skeleton: Apply the definition of absolute convergence and its implication for convergence of the original series.
+params: {first_index: 1}
+bindings:
+- {in: stem, at: '0', text: 'A series \(\sum_{n=<<first_index>>}^{\infty} a_n\) converges absolutely.'}
+- {in: stem, at: '0', text: 'Which statement must be true?'}
+task: 'Which statement must be true?'

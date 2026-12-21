@@ -1,0 +1,53 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q24
+slot:
+  number: 24
+  module: mcq-a
+  unit: 4
+  strand: u4-linearization
+  skill_group: 3.E-3.G
+  representation: verbal
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: justify, given: words, concept: linear-estimate-over-or-under}
+stem:
+- type: paragraph
+  text: >-
+    A function \(f\) is twice differentiable near \(x=1\), with \(f''(x)<0\) throughout
+    that neighborhood. How does the linearization \(L(x)=f(a)+f'(a)(x-a)\) compare with
+    \(f(x)\) for nearby \(x\ne 1\)?
+options:
+  A: \(L(x)<f(x)\), because a negative second derivative makes the tangent line lie below the graph.
+  B: \(L(x)=f(x)\), because the tangent line matches both the function value and derivative at \(1\).
+  C: \(L(x)>f(x)\), because the graph is concave down and lies below its tangent line.
+  D: The comparison cannot be determined without knowing whether \(x<a\) or \(x>a\).
+key: C
+solution:
+- type: paragraph
+  text: >-
+    Since \(f''<0\), \(f\) is concave down near \(1\). A concave-down graph lies below
+    each of its tangent lines on that neighborhood. The line \(L\) is tangent at \(x=1\),
+    so \(L(x)>f(x)\) for nearby \(x\ne 1\).
+methods:
+- {name: concavity-and-tangent-position, summary: 'Use the sign of the second derivative to determine concavity, then compare the graph with its tangent line.'}
+- {name: second-order-taylor-sign, summary: 'The local quadratic correction has sign determined by the second derivative times the positive square of the change in x, so it is negative and the function is below its linearization.'}
+distractors:
+- {option: A, error: reverse-concavity-tangent-position, note: 'Reverses the tangent-line position for a concave-down graph.'}
+- {option: B, error: confuse-tangent-contact-with-local-equality, note: 'Uses the shared value and derivative at \(1\) to claim equality at nearby points, ignoring curvature.'}
+- {option: D, error: make-curvature-direction-dependent, note: 'Treats the side of \(a\) as decisive even though \((x-a)^2\) is positive on either side.'}
+skeleton: Use the sign of the second derivative to determine which side of the tangent line contains the nearby graph.
+params: {center: 1}
+bindings:
+- {in: stem, at: '0', text: 'A function \(f\) is twice differentiable near \(x=<<center>>\), with \(f\prime\prime(x)<0\) throughout that neighborhood.'}
+- {in: stem, at: '0', text: 'How does the linearization \(L(x)=f(<<center>>)+f\prime(<<center>>)(x-<<center>>)\) compare with \(f(x)\) for nearby \(x\ne <<center>>\)?'}
+task: 'How does the linearization \(L(x)=f(1)+f\prime(1)(x-1)\) compare with \(f(x)\) for nearby \(x\ne 1\)?'
