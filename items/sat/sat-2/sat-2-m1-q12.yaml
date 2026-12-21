@@ -48,10 +48,14 @@ distractors:
 skeleton: Use the radius to determine the circumference of the circle.
 params:
   radius: 7
+  pi_num: 22
+  pi_den: 7
 task: Using π = 22/7, what is its circumference, in meters?
 bindings:
 - in: stem
   text: A circular fountain has radius <<radius>> meters. Using π = 22/7, what is its circumference, in
     meters?
+- in: stem
+  text: Using π = <<pi_num>>/<<pi_den>>
 key:
 - '44'

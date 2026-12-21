@@ -54,12 +54,14 @@ distractors:
 skeleton: Identify the lowest point on the nonlinear graph.
 params:
   h: 2
-  k: -1
+  k: 1
 task: What is the minimum value of the function?
 bindings:
 - in: figure
   at: curves.parabola.expr
-  text: (x-<<h>>)^2+<<k>>
+  text: (x-<<h>>)^2-<<k>>
+- in: stem
+  text: The graph shows the function y = (x − 2)² − 1. What is the minimum value of the function?
 options:
   A: −1
   B: '2'

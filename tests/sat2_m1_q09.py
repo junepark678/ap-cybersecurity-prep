@@ -84,25 +84,94 @@ def check_q10(item: dict) -> None:
 
 
 def check_q11(item: dict) -> None:
-    h, k = inputs(item, "h", "k", task="What is the minimum value of the function?", bindings=[bound("figure", "(x-<<h>>)^2+<<k>>", "curves.parabola.expr")])
+    h, k = inputs(
+        item,
+        "h",
+        "k",
+        task="What is the minimum value of the function?",
+        bindings=[
+            bound("figure", "(x-<<h>>)^2-<<k>>", "curves.parabola.expr"),
+            bound(
+                "stem",
+                "The graph shows the function y = (x − 2)² − 1. "
+                "What is the minimum value of the function?",
+            ),
+        ],
+    )
     base = Path(__file__).resolve().parents[1] / "items/sat/sat-2"
     spec = load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
-    need(h == 2 and k == -1 and spec["curves"][0]["expr"] == "(x-2)^2-1", "parabola changed")
-    vertex_value = k
-    need((h-h)**2+k == -1 and ((0-h)**2+k) == 3, "vertex or intercept calculation failed")
+    need(
+        h == 2
+        and k == 1
+        and spec
+        == {
+            "schema_version": 1,
+            "id": "sat-2-m1-q11",
+            "kind": "function-graph",
+            "title": "Parabola",
+            "window": {"x": [-1, 5], "y": [-2, 8]},
+            "grid": {"step": 1},
+            "scale": 36,
+            "curves": [{"id": "parabola", "expr": "(x-2)^2-1", "domain": [-1, 5]}],
+            "points": [],
+        },
+        "parabola source or figure bindings changed",
+    )
+    need(
+        item["stem"][0]["text"]
+        == "The graph shows the function y = (x − 2)² − 1. "
+        "What is the minimum value of the function?",
+        "literal function in the stem changed",
+    )
+    vertex_value = -k
+    need((h-h)**2-k == -1 and ((0-h)**2-k) == 3, "vertex or intercept calculation failed")
     opts = numeric_options(item)
-    need(opts == {"A": Fraction(-1), "B": Fraction(2), "C": Fraction(1), "D": Fraction(3)}, "options changed")
+    need(
+        opts == {"A": Fraction(-1), "B": Fraction(2), "C": Fraction(1), "D": Fraction(3)},
+        "options changed",
+    )
     keyed(item, [letter for letter, value in opts.items() if value == vertex_value])
 
 
 def check_q12(item: dict) -> None:
-    (radius,) = inputs(item, "radius", task="Using π = 22/7, what is its circumference, in meters?", bindings=[bound("stem", "A circular fountain has radius <<radius>> meters. Using π = 22/7, what is its circumference, in meters?")])
-    circumference = Fraction(44, 7) * radius
-    need(radius == 7 and circumference == 44, "circle circumference is not 44")
-    need(2 * radius == 14 and Fraction(22, 7) * (2 * radius) == circumference, "diameter method failed")
-    need(Fraction(22, 7) * radius == 22 and 2*circumference == 88 and Fraction(22,7)*radius**2 == 154, "distractors do not reproduce")
+    radius, pi_num, pi_den = inputs(
+        item,
+        "radius",
+        "pi_num",
+        "pi_den",
+        task="Using π = 22/7, what is its circumference, in meters?",
+        bindings=[
+            bound(
+                "stem",
+                "A circular fountain has radius <<radius>> meters. Using π = 22/7, "
+                "what is its circumference, in meters?",
+            ),
+            bound("stem", "Using π = <<pi_num>>/<<pi_den>>"),
+        ],
+    )
+    circumference = Fraction(2 * pi_num, pi_den) * radius
+    need(
+        item["stem"][0]["text"]
+        == "A circular fountain has radius 7 meters. Using π = 22/7, "
+        "what is its circumference, in meters?",
+        "literal radius or value of pi in the stem changed",
+    )
+    need(
+        radius == 7 and pi_num == 22 and pi_den == 7 and circumference == 44,
+        "circle circumference is not 44",
+    )
+    need(
+        2 * radius == 14 and Fraction(pi_num, pi_den) * (2 * radius) == circumference,
+        "diameter method failed",
+    )
+    need(
+        Fraction(pi_num, pi_den) * radius == 22
+        and 2 * circumference == 88
+        and Fraction(pi_num, pi_den) * radius**2 == 154,
+        "distractors do not reproduce",
+    )
     need(item["key"] == ["44"], "SPR key changed")
 
 
@@ -163,3 +232,17 @@ def test_changed_parameter_is_rejected() -> None:
     item["params"]["w1"] = 19
     with pytest.raises(CheckFailure):
         check_q09(item)
+
+
+def test_changed_q11_figure_binding_is_rejected() -> None:
+    item = deepcopy(load("sat-2-m1-q11"))
+    item["bindings"][0]["text"] = "Different graph"
+    with pytest.raises(CheckFailure):
+        check_q11(item)
+
+
+def test_changed_q12_literal_number_is_rejected() -> None:
+    item = deepcopy(load("sat-2-m1-q12"))
+    item["stem"][0]["text"] = item["stem"][0]["text"].replace("22/7", "3.14")
+    with pytest.raises(CheckFailure):
+        check_q12(item)
