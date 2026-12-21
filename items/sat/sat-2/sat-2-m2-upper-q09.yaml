@@ -53,7 +53,7 @@ distractors:
     one-part difference to 8 units.
 - option: B
   error: subtracts-one-from-ratio-scaled-side
-  note: Finds 15 using the ratio but then subtracts 2, the difference between the ratio terms, from the result.
+  note: Finds 15 using the ratio but then subtracts 1, the difference between the ratio terms, from the result.
 - option: D
   error: adds-ratio-terms-to-adjacent
   note: Adds 3 and 4 to form 7 and adds that number directly to the adjacent side length, producing 27.
@@ -69,8 +69,8 @@ bindings:
   text: In a right triangle, an acute angle θ has tan θ = <<opp_ratio>>/<<adj_ratio>>. If the side adjacent
     to θ is <<adjacent>> units long, how long is the side opposite θ?
 options:
-  A: '10'
-  B: '13'
+  A: '5'
+  B: '14'
   C: '15'
   D: '27'
 key: C

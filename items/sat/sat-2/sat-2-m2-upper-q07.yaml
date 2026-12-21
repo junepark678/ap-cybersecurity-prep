@@ -40,10 +40,9 @@ distractors:
 - value: '5'
   error: reports-smaller-root
   note: Finds the correct pair 5 and 8 but reports the smaller number.
-- value: '9'
+- value: '7'
   error: subtracts-product-root-from-sum
-  note: Takes the square root of 40 as if one number were √40, then subtracts it from 13 and reports the
-    resulting approximation as the larger number.
+  note: Takes the square root of 40 as if one number were √40, then subtracts it from 13 and rounds the resulting approximation, about 6.68, to 7.
 - value: '20'
   error: halves-product
   note: Halves the product 40 and reports 20 without using the sum condition.
