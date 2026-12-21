@@ -1,0 +1,157 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-b-q04
+slot:
+  number: 6
+  module: frq-b
+  scope: bc
+  theme: series
+  archetype: series-integral-approximation
+  setting: none
+  representations: [analytic]
+  figure: none
+  practice_points: [1, 1, 6, 1]
+stem:
+  - {type: paragraph, text: 'This question has 9 points. Give exact answers and show your work.'}
+params: {points: 9}
+bindings:
+  - {in: stem, text: 'This question has <<points>> points.'}
+parts:
+  - part: a
+    slot: {strand: u10-series-operations, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
+    tags: {unit: 10, skill_groups: ['2.C-2.E', '1.E-1.F', '4.A-4.E']}
+    stem:
+      - {type: paragraph, text: 'For \(0\leq x<1\), the geometric series for \(1/(1+x^2)\) can be integrated term by term from \(0\) to \(x\). Write the resulting power series for \(\int_0^x 1/(1+t^2)\,dt\), and give its first four nonzero terms.'}
+    task: 'Write the resulting power series for \(\int_0^x 1/(1+t^2)\,dt\), and give its first four nonzero terms.'
+    skeleton: Rewrite the integrand as a geometric series and integrate each term with respect to t.
+    params: {a_lower: 0, a_upper: 1, a_power: 2, a_terms: 4}
+    bindings:
+      - {in: stem, text: 'For \(<<a_lower>>\leq x< <<a_upper>>\), the geometric series for \(1/(1+x^{<<a_power>>})\) can be integrated term by term from \(<<a_lower>>\) to \(x\). Write the resulting power series for \(\int_<<a_lower>>^x 1/(1+t^{<<a_power>>})\,dt\), and give its first <<a_terms>> nonzero terms.'}
+    answer: {text: '\(x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots\).'}
+    solution:
+      - {type: paragraph, text: 'For \(0\leq t<1\), \(1/(1+t^2)=1-t^2+t^4-t^6+\cdots=\sum_{n=0}^{\infty}(-1)^n t^{2n}\). Integrating term by term from \(0\) to \(x\) gives \(\sum_{n=0}^{\infty}(-1)^n x^{2n+1}/(2n+1)\).'}
+      - {type: math-display, tex: '\int_0^x\frac{1}{1+t^2}\,dt=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots'}
+    methods: [{name: integrate-geometric-series, summary: Rewrite the rational function as a geometric series and integrate each power term.}]
+    space: {pages: 1, fits: The geometric rewrite and four integrated terms fit in a short response.}
+    rubric:
+      - id: a1
+        skill_group: 2.C-2.E
+        kind: procedure
+        earns: 'Rewrites \(1/(1+t^2)\) as \(sum_{n=0}^{infty}(-1)^n t^{2n}\) for \(|t|<1\), or gives an equivalent geometric expansion.'
+        not_earned: 'Uses an incorrect ratio, signs, or powers in the geometric expansion.'
+        methods: [integrate-geometric-series]
+        examples:
+          earning: {response: '\(1-t^2+t^4-t^6+cdots\), from the geometric ratio \((-t^2)\).', verdict: 'Earned: this is the correct geometric expansion.'}
+          not_earning: {response: '\(1+t^2+t^4+t^6+cdots\).', verdict: 'Not earned: the signs do not represent ratio \((-t^2)\).'}
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: 'Integrates the powers with respect to (t), producing terms \(((-1)^n x^{2n+1}/(2n+1))\) or equivalent.'
+        not_earned: 'Does not integrate term by term or gives incorrect powers or denominators.'
+        methods: [integrate-geometric-series]
+        depends: {rule: follows, point: a1}
+        examples:
+          earning: {response: '\(int_0^x(1-t^2+t^4),dt=x-x^3/3+x^5/5\).', verdict: 'Earned: each power is integrated with its correct denominator.'}
+          not_earning: {response: '\(int_0^x(1-t^2+t^4),dt=x-x^2/2+x^4/4\).', verdict: 'Not earned: the integrated powers and coefficients are incorrect.'}
+      - id: a3
+        skill_group: 4.A-4.E
+        kind: notation
+        earns: 'Reports the resulting series with the alternating signs and odd-power denominators in correct order, including at least the first four nonzero terms.'
+        not_earned: 'Gives fewer than four nonzero terms, misorders coefficients or powers, or does not present a power series.'
+        methods: [integrate-geometric-series]
+        depends: {rule: follows, point: a2}
+        examples:
+          earning: {response: '\(x-x^3/3+x^5/5-x^7/7+cdots\).', verdict: 'Earned: the first four nonzero terms follow the integrated series.'}
+          not_earning: {response: '\(x-x^3/3+x^5/5+x^7/7+cdots\).', verdict: 'Not earned: the sign of the fourth nonzero term is incorrect.'}
+  - part: b
+    slot: {strand: u10-alt-error, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem:
+      - {type: paragraph, text: 'Approximate \(\int_0^1 1/(1+t^2)\,dt\) using the first four nonzero terms of its integrated geometric series. State an upper bound for the absolute error and justify it with the Alternating Series Error Bound.'}
+    task: 'Approximate \(\int_0^1 1/(1+t^2)\,dt\) using the first four nonzero terms of its integrated geometric series. State an upper bound for the absolute error'
+    skeleton: Substitute the upper endpoint into the four-term partial sum and bound the remainder by the first omitted term.
+    params: {b_lower: 0, b_upper: 1, b_power: 2, b_terms: 4}
+    bindings:
+      - {in: stem, text: 'Approximate \(\int_<<b_lower>>^<<b_upper>> 1/(1+t^{<<b_power>>})\,dt\) using the first <<b_terms>> nonzero terms of its integrated geometric series. State an upper bound for the absolute error and justify it with the Alternating Series Error Bound.'}
+    answer: {text: 'The approximation is (1-1/3+1/5-1/7=76/105), and the absolute error is at most \(1/9\).', value: '76/105'}
+    solution:
+      - {type: paragraph, text: 'At \(x=1\), the four-term partial sum is (1-1/3+1/5-1/7=76/105).'}
+      - {type: paragraph, text: 'The alternating terms have magnitudes \(1/(2n+1)\), which decrease to zero. The Alternating Series Error Bound therefore bounds the error after four terms by the magnitude of the first omitted term, \(1/9\).'}
+    methods: [{name: alternating-series-error-bound, summary: Use the first omitted term to bound the error of an alternating series with decreasing terms tending to zero.}]
+    space: {pages: 1, fits: The partial sum and first omitted term fit in a short response.}
+    rubric:
+      - id: b1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Identifies that the term magnitudes \(1/(2n+1)\) decrease to zero, establishing the conditions for the alternating series error bound.'
+        not_earned: 'Does not establish decreasing magnitudes tending to zero or applies the bound to a nonalternating series.'
+        methods: [alternating-series-error-bound]
+        examples:
+          earning: {response: 'The signs alternate and \(1/(2n+1)\) decreases to zero as (n) increases.', verdict: 'Earned: these are the required term conditions.'}
+          not_earning: {response: 'The signs alternate, so the error bound applies.', verdict: 'Not earned: the term magnitudes condition is not addressed.'}
+      - id: b2
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Uses the magnitude of the first omitted term after four terms, \(1/9\), as an upper bound for the absolute error.'
+        not_earned: 'Uses a retained term, a later omitted term, or a nonpositive value as the claimed upper bound.'
+        methods: [alternating-series-error-bound]
+        depends: {rule: follows, point: b1}
+        examples:
+          earning: {response: 'The next term is \(1/9\), so the error is at most \(1/9\).', verdict: 'Earned: the first omitted term gives the bound.'}
+          not_earning: {response: 'The error is at most \(1/11\).', verdict: 'Not earned: \(1/11\) is smaller than the first omitted term and is not a guaranteed bound.'}
+      - id: b3
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: 'Evaluates the four-term approximation as \(76/105\) and clearly states the absolute error bound \(|E_4|leq1/9\).'
+        not_earned: 'Gives an incorrect partial sum, omits the error bound, or states equality for the actual error.'
+        methods: [alternating-series-error-bound]
+        depends: {rule: follows, point: b2}
+        examples:
+          earning: {response: '\(S_4=1-1/3+1/5-1/7=76/105\), with \(|E_4|leq1/9\).', verdict: 'Earned: the sum and absolute error bound are both correct.'}
+          not_earning: {response: '\(S_4=76/105\) and the error equals \(1/9\).', verdict: 'Not earned: the bound does not assert equality with the error.'}
+  - part: c
+    slot: {strand: u10-absolute-conditional, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
+    tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem:
+      - {type: paragraph, text: 'Determine whether the power series \(\sum_{n=0}^{\infty}(-1)^n x^{2n+1}/(2n+1)\) converges absolutely, conditionally, or diverges at \(x=1\). Justify your answer.'}
+    task: 'Determine whether the power series \(\sum_{n=0}^{\infty}(-1)^n x^{2n+1}/(2n+1)\) converges absolutely, conditionally, or diverges at \(x=1\).'
+    skeleton: Substitute the endpoint into the series and test both the alternating series and the series of absolute values.
+    params: {c_endpoint: 1}
+    bindings:
+      - {in: stem, text: 'Determine whether the power series \(\sum_{n=0}^{\infty}(-1)^n x^{2n+1}/(2n+1)\) converges absolutely, conditionally, or diverges at \(x=<<c_endpoint>>\). Justify your answer.'}
+    answer: {text: 'At \(x=1\), the series converges conditionally: it is the alternating harmonic series, while its absolute-value series diverges.'}
+    solution:
+      - {type: paragraph, text: 'At \(x=1\), the power series is \(1-1/3+1/5-1/7+\cdots\). Its term magnitudes decrease to zero, so it converges by the Alternating Series Test.'}
+      - {type: paragraph, text: 'The series of absolute values is \(1+1/3+1/5+1/7+\cdots\), which diverges by comparison with the harmonic series (or by grouping odd harmonic terms). Thus convergence is conditional.'}
+    methods: [{name: endpoint-absolute-test, summary: Test the alternating series and its absolute-value series separately at the endpoint.}]
+    space: {pages: 1, fits: The endpoint series and two tests fit in a short response.}
+    rubric:
+      - id: c1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Substitutes \(x=1\) to obtain the alternating odd harmonic series \(sum_{n=0}^{infty}(-1)^n/(2n+1)\).'
+        not_earned: 'Uses an incorrect endpoint series or does not show the substitution.'
+        methods: [endpoint-absolute-test]
+        examples:
+          earning: {response: 'At \(x=1\), the series is \(1-1/3+1/5-1/7+\cdots\).', verdict: 'Earned: the endpoint terms are correctly evaluated.'}
+          not_earning: {response: 'At \(x=1\), the series is \(1+1/3+1/5+1/7+\cdots\).', verdict: 'Not earned: the alternating signs were lost.'}
+      - id: c2
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Justifies convergence of the endpoint series by the Alternating Series Test because term magnitudes decrease to zero.'
+        not_earned: 'Claims convergence without a valid test or incorrectly applies a test.'
+        methods: [endpoint-absolute-test]
+        depends: {rule: follows, point: c1}
+        examples:
+          earning: {response: 'The magnitudes \(1/(2n+1)\) decrease to zero, so the alternating series converges.', verdict: 'Earned: the Alternating Series Test applies.'}
+          not_earning: {response: 'The terms go to zero, so the series converges.', verdict: 'Not earned: terms tending to zero alone does not prove convergence.'}
+      - id: c3
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: 'Shows the absolute-value series diverges and concludes the original series converges conditionally.'
+        not_earned: 'Claims absolute convergence, omits the absolute-value test, or gives an inconsistent classification.'
+        methods: [endpoint-absolute-test]
+        examples:
+          earning: {response: 'The absolute-value series \(\sum 1/(2n+1)\) diverges by comparison with the harmonic series, so the original series is conditionally convergent.', verdict: 'Earned: the absolute-value divergence and classification are correct.'}
+          not_earning: {response: 'The original series converges, so it converges absolutely.', verdict: 'Not earned: convergence of the alternating series does not imply absolute convergence.'}
