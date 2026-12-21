@@ -23,10 +23,10 @@ slot:
 stem:
 - {type: paragraph, text: 'Consider \(\lim_{x\to 0}\frac{\ln(1+2x)-2x}{x^2}\). Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?' }
 options:
-  A: 'The form is \(0/0\); the rule cannot be applied because the denominator derivative vanishes at the limit point.'
-  B: 'The form is \(0/0\); the rule cannot be applied because the numerator derivative is zero at the limit point.'
-  C: 'The form is \(0/0\); the rule cannot be applied a second time because the first derivative quotient is still \(0/0\).'
-  D: 'The form is \(0/0\); the rule can be applied once nearby because the denominator derivative is nonzero.'
+  A: '0/0; cannot apply because the denominator derivative is zero at the limit.'
+  B: '0/0; cannot apply because the numerator derivative is zero at the limit.'
+  C: 'After one application the form is still 0/0; cannot apply again.'
+  D: '0/0; can apply once nearby because the denominator derivative is nonzero.'
 key: D
 solution:
 - {type: paragraph, text: 'Direct substitution gives numerator ln(1) − 0 = 0 and denominator 0. The numerator and denominator are differentiable near 0, and the derivative of the denominator is 2x, which is nonzero for x ≠ 0 sufficiently close to 0. After one application the quotient is (2/(1+2x) − 2)/(2x), still 0/0, so the rule applies a second time; the resulting derivative quotient tends to −2.'}

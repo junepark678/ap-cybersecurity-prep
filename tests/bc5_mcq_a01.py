@@ -198,7 +198,7 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         "ln(1+u)/u" in solution and "u=2x" in solution and "2" in solution,
         "solution derives the correct limit",
     )
-    return record("editorial")
+    return record("none")
 
 
 def mutation_checks() -> None:

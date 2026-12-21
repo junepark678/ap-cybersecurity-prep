@@ -87,7 +87,7 @@ def _check_q10(item: dict[str, Any]) -> dict[str, Any]:
     solution = item["solution"][0]["text"]
     need("positive throughout" in solution and "(-1,2)" in solution, "rationale derives the key")
     need(item["slot"]["check"] == "editorial", "frozen editorial check type")
-    return record("editorial")
+    return record("none")
 
 
 def _check_q11(item: dict[str, Any]) -> dict[str, Any]:

@@ -110,7 +110,7 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
         "rationale uses the correct first derivatives and evaluated velocity",
     )
     need(item["slot"]["check"] == "editorial", "frozen editorial check type")
-    return record("editorial")
+    return record("none")
 
 
 def check_q26(item: dict[str, Any]) -> dict[str, Any]:

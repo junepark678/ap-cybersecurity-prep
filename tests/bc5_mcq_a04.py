@@ -119,22 +119,21 @@ def check_q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need((rate, limit_point, offset) == (2, 0, 1), "frozen limit parameters")
     need(item["slot"]["check"] == "editorial", "q05 is an editorial slot")
     options = item["options"]
-    need(options["A"].startswith("The form is \\(0/0\\);"), "A states direct form")
+    need(options["A"].startswith("0/0;"), "A states direct form")
     need(
-        "cannot be applied because the denominator derivative vanishes" in options["A"],
+        "cannot apply because the denominator derivative is zero" in options["A"],
         "A tests at the point instead of nearby",
     )
     need(
-        "cannot be applied because the numerator derivative is zero at the limit point"
+        "cannot apply because the numerator derivative is zero at the limit"
         in options["B"],
         "B incorrectly tests the numerator derivative at the point",
     )
     need(
-        "cannot be applied a second time because the first derivative quotient is still"
-        in options["C"],
+        "After one application the form is still 0/0; cannot apply again" in options["C"],
         "C misclassifies a second 0/0 form",
     )
-    need("can be applied once nearby" in options["D"], "D states the valid first application")
+    need("can apply once nearby" in options["D"], "D states the valid first application")
     numerator_at_limit = math.log(float(1 + rate * limit_point)) - float(rate * limit_point)
     denominator_at_limit = float(limit_point**2)
     need(numerator_at_limit == denominator_at_limit == 0, "direct substitution gives 0/0")

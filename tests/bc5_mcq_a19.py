@@ -213,7 +213,7 @@ def check_q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         },
         "all distractor explanations",
     )
-    return record("editorial")
+    return record("none")
 
 
 def check_q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
