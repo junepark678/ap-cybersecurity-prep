@@ -23,19 +23,19 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      A streaming service gains subscribers at 120+18t accounts per day and loses them at 35+6t^2 accounts per day. Find net change over the first 5 days, to the nearest thousandth.
+      A streaming service gains subscribers at 120+18t accounts per day and loses them at 35+6.01t^2 accounts per day. Find net change over the first 5 days, to the nearest thousandth.
 options:
   A: '\(175.000\)'
-  B: '\(400.000\)'
+  B: '\(399.583\)'
   C: '\(825.000\)'
-  D: '\(1250.000\)'
+  D: '\(1250.417\)'
 key: B
 solution:
   - type: paragraph
     text: >-
       Net change is the integral of the net rate, gained minus lost:
-      \(\int_0^5[(120+18t)-(35+6t^2)]\,dt\).
-      This equals \([85t+9t^2-2t^3]_0^5=400\) subscribers.
+      \(\int_0^5[(120+18t)-(35+6.01t^2)]\,dt\).
+      This equals \([85t+9t^2-2.0033333333t^3]_0^5\approx399.5833333333\) subscribers.
 methods:
   - {name: integrate-net-rate, summary: Subtract the loss rate from the gain rate and integrate over the five-day interval.}
   - {name: net-gains-minus-losses, summary: Integrate each rate over the interval and subtract total losses from total gains.}
@@ -44,9 +44,9 @@ distractors:
   - {option: C, error: use-gains-only, note: Integrates the subscriber gain rate but omits subscriber losses.}
   - {option: D, error: add-rates, note: Adds gains and losses rather than subtracting losses from gains.}
 calculator_path:
-  - {op: integral, expr: (120+18*x)-(35+6*x^2), from: '0', to: '5', reads: net change 400 subscribers}
+  - {op: integral, expr: (120+18*x)-(35+6.01*x^2), from: '0', to: '5', reads: net change 399.583 subscribers}
 skeleton: Integrate a described gain-minus-loss rate over a time interval to find net change.
-params: {gain_base: 120, gain_rate: 18, loss_base: 35, loss_quadratic: 6, days: 5, power: 2}
+params: {gain_base: 120, gain_rate: 18, loss_base: 35, loss_quadratic: 6.01, days: 5, power: 2}
 bindings:
   - in: stem
     text: 'A streaming service gains subscribers at <<gain_base>>+<<gain_rate>>t accounts per day and loses them at <<loss_base>>+<<loss_quadratic>>t^<<power>> accounts per day. Find net change over the first <<days>> days, to the nearest thousandth.'

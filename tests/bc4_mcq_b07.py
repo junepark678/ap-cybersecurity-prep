@@ -160,14 +160,12 @@ def check_q08() -> dict[str, Any]:
     )
     fn = compiled(step["expr"])
     typed = (lo + hi) / 2
-    for _ in range(100):
-        third = (hi - lo) / 3
-        left, right = lo + third, hi - third
-        if fn(left) < fn(right):
-            hi = right
-        else:
-            lo = left
-    typed = (lo + hi) / 2
+    for _ in range(12):
+        typed -= (2 * (typed - c) + math.sin(2 * typed)) / (2 + 2 * math.cos(2 * typed))
+    need(
+        lo <= typed <= hi and fn(typed) <= fn(lo) and fn(typed) <= fn(hi),
+        "independent Newton minimum escaped the calculator interval",
+    )
     need(
         step["reads"] == f"minimum near t={rounded_text(typed)} seconds",
         "calculator readout differs",
@@ -188,7 +186,10 @@ def check_q08() -> dict[str, Any]:
     return record(
         "numeric",
         f"{critical:.13g}",
-        ["unique-zero-of-increasing-squared-speed-derivative", "golden-section-minimum-of-speed"],
+        [
+            "unique-zero-of-increasing-squared-speed-derivative",
+            "newton-minimum-of-speed-derivative",
+        ],
         f"{abs(critical - typed):.2g}",
         active=True,
         rounded=rounded_text(critical),
@@ -236,11 +237,12 @@ def check_q09() -> dict[str, Any]:
     )
     typed = gauss_kronrod(compiled(step["expr"]), 0, t)
     need(
-        step["reads"] == "net change 400 subscribers" and rounded_text(typed) == "400.000",
+        step["reads"] == "net change 399.583 subscribers"
+        and rounded_text(typed) == "399.583",
         "calculator readout differs",
     )
     need(close(value, second) and close(typed, value), "independent integrations disagree")
-    keyed(item, [letter for letter in "ABCD" if option_text(item, letter) == "400.000"])
+    keyed(item, [letter for letter in "ABCD" if option_text(item, letter) == "399.583"])
     named_options(
         item,
         {
@@ -251,12 +253,12 @@ def check_q09() -> dict[str, Any]:
     )
     return record(
         "numeric",
-        "400",
+        f"{value:.13g}",
         ["integrate-gain-minus-loss", "integrate-each-rate-and-subtract"],
-        "0",
+        f"{abs(value - second):.2g}",
         active=True,
-        rounded="400.000",
-        truncated="400.000",
+        rounded=rounded_text(value),
+        truncated=truncated_text(value),
         margin_ok=True,
     )
 
