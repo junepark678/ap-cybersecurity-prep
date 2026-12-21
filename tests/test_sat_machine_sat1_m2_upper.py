@@ -142,7 +142,7 @@ M2_UPPER_PARAMS = [
     (17, "r: 5", "r: 6"),
     (18, "root_power: 5", "root_power: 4"),
     (19, "users: 24", "users: 25"),
-    (20, "line: 3", "line: 4"),
+    (20, "line_c: 26", "line_c: 27"),
     (21, "c: 14", "c: 15"),
     (22, "y2: 2", "y2: 3"),
 ]
