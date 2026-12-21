@@ -23,7 +23,7 @@ from apcy import svg_safe
 from apcy.mathtex import MathProblem, check_math_text, check_tex
 from apcy.package import sha256_hex
 from apcy.schemas import validator
-from apcy.yamlio import LoadError, load_json, load_json_text
+from apcy.yamlio import LoadError, load_json, load_json_text, load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSET_KINDS = ("questions", "answers", "route-keys")
@@ -397,6 +397,14 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
     profile_policies = _object(profile.get("policies"))
     route_scorable = profile.get("route_scorable")
     categories = _categories(profile)
+    strand_scope = profile.get("calculus_strand_scope")
+    allowed_strands = None
+    if strand_scope:
+        registry = load_yaml(ROOT / "blueprints/calculus-bc/strands.yaml")
+        allowed_strands = {
+            row["id"] for row in registry.get("strands", [])
+            if row.get("scope") == "ab" or strand_scope == "ab-and-bc"
+        }
 
     module_rows = _array(plan.get("modules"))
     modules = {}
@@ -536,6 +544,14 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                     f"{item_path}/subject",
                     "subject is not defined by the profile",
                 )
+            if allowed_strands is not None:
+                strand = item.get("strand")
+                if strand not in allowed_strands:
+                    report(
+                        "profile.strand",
+                        f"{item_path}/strand",
+                        "strand is outside the profile's certified scope",
+                    )
             _check_category(item, item_path, categories, report)
             _check_parts(item, item_path, report)
             for field, problem in _math_fields(item, item_path):

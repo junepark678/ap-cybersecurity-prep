@@ -386,6 +386,23 @@ def test_fx_bc_score_has_six_rubrics_and_a_current_compiled_copy(tmp_path: Path)
     assert files(out) == files(ROOT / "app/e2e/fixtures/plans/fx-bc-score")
 
 
+def test_fx_ab_score_is_synthetic_ab_scoped_and_compiles(tmp_path: Path) -> None:
+    form = ROOT / "exams/fixtures/fx-ab-score"
+    plan = json.loads((form / "plan.json").read_text())
+    assert plan["program"] == "calculus-ab" and plan["profile"] == "calculus-ab/1"
+    assert [s.get("minutes") for s in plan["slots"] if s["type"] == "break"] == [10]
+    assert [len(m["items"]) for m in plan["modules"]] == [29, 13, 2, 4]
+    assert all(item["strand"] for m in plan["modules"] for item in m["items"])
+    errors = validate_plan(plan)
+    assert not errors
+    out = tmp_path / "compiled"
+    compile_plan(form, out)
+    assert (out / "plan.js").is_file()
+    broken = json.loads(json.dumps(plan))
+    broken["modules"][0]["items"][0]["strand"] = "u9-parametric"
+    assert any(error[0] == "profile.strand" for error in validate_plan(broken))
+
+
 def test_fx_bc_frq_written_parts_compile_without_keys(tmp_path: Path) -> None:
     """#360: six handwritten prompts in lettered parts. The manifest names each item's part
     letters, the question assets carry each part's stem, and no worked answer or rubric line

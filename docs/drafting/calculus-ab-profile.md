@@ -1,0 +1,9 @@
+# Calculus AB versioned practice profile
+
+`calculus-ab/1` is the runtime profile for original AB practice plans. It reuses the existing versioned plan, timed module sequence, calculator policy, paper response/booklet, and rubric scoring contracts. Its only content distinction is `calculus_strand_scope: ab`: each calculus item must name a strand in the certified repository registry at `blueprints/calculus-bc/strands.yaml` whose scope is `ab`. That registry is shared with BC and remains the source of strand identity and boundary; AB does not copy it.
+
+The shared `fx-ab-score` fixture lives under `exams/fixtures`, never the released catalogue. It exercises 29/13 multiple-choice items, the 10-minute skippable break, 2/4 handwritten response items, calculator off/graphing modules, and six scoring rubrics. Items carry synthetic placeholder content and AB strand identifiers only. A future AB bank can plug in by assigning each item its certified strand and retaining this profile; the fixture is not a source of authored questions.
+
+The profile owner is the versioned profile and semantic validator (`profiles/calculus-ab/1.json`, `tools/apcy/versioned.py`). Plan authors consume it through `apcy compile` and `apcy validate`; the app consumes compiled plans through the existing versioned exam loader and shared session, calculator, booklet, and results screens. Example acceptance: any registry strand scoped `ab`. Example rejection: a Unit 9/10 or other `bc-only` strand such as `u9-parametric`.
+
+Known limit: AB scope is enforced on versioned plan items that carry `strand`; legacy items and BC plans remain compatible and are not retroactively required to carry one. This profile does not certify item quality, exact AB topic coverage, or a future bank. Keep AB coverage declarations on every new calculus item and update the shared certified registry through its established review process.

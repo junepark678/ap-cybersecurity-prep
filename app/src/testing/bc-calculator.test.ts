@@ -7,10 +7,10 @@ import { finishPart as finish, planFixture as fixture } from './plan-fixture';
 type Session = ReturnType<typeof createPlanSession>;
 
 describe('BC calculator boundaries', () => {
-  function calculatorAttempt() {
+  function calculatorAttempt(form = 'fx-bc-timed') {
     const onResult = vi.fn<(update: SessionUpdate) => void>();
     const calculator = new CalculatorSession({ schedule: queueMicrotask, now: () => 0, onResult });
-    const { start, setTime } = fixture('fx-bc-timed', {}, undefined, calculator);
+    const { start, setTime } = fixture(form, {}, undefined, calculator);
     const request = () => calculator.request([{ id: 'row', text: '6*7' }]);
     async function expectCancelled(transition: () => Promise<unknown>) {
       onResult.mockClear();
@@ -49,6 +49,17 @@ describe('BC calculator boundaries', () => {
     await finish(session);
     expect(session.getState().phase).toEqual({ kind: 'intro', module: 'frq-b' });
     expect(calculator.rows[0]?.result).toEqual({ value: 42 });
+  });
+
+  it('uses the shared graphing parts for the AB synthetic compatibility fixture', async () => {
+    const { calculator, start } = calculatorAttempt('fx-ab-score');
+    const session = start();
+    await enterMcqB(session);
+    expect(session.policy()?.tools.calculator.mode).toBe('graphing');
+    await finish(session);
+    await session.dispatch({ type: 'skipBreak' });
+    await session.dispatch({ type: 'begin' });
+    expect(session.policy()?.tools.calculator.mode).toBe('graphing');
   });
 
   it('abandons a queued calculator job when opening the first part, which offers none', async () => {
