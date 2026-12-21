@@ -74,31 +74,25 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                (
-                    "A tank is being filled at a constant rate. The graph shows the amount of "
-                    "water, "
-                    "in liters, "
-                    "t minutes after filling begins. Which equation gives the amount W, in liters, "
-                    "after t minutes?"
-                ),
+                "A tank is being filled at a constant rate. The graph shows the amount of water, "
+                "in liters, t minutes after filling begins. Which equation gives the amount W, "
+                "in liters, after t minutes?",
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
         ],
     )
     spec = figure(item)
-    checks.need(rate == 2 and start == 4, "unexpected graph inputs")
+    checks.need(rate == 3 and start == 5, "unexpected graph inputs")
     checks.need(spec["curves"][0]["expr"] == f"{rate}*x+{start}", "graph line differs")
     opts = item["options"]
     answer = f"W = {rate}t + {start}"
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
-    checks.need(opts["A"] == f"W = {start}t + {rate}", "rate/start swap option differs")
-    checks.need(opts["B"] == f"W = {2 * rate}t + 0", "rise-as-rate option differs")
-    checks.need(
-        opts["C"] == f"W = {rate}t + {start + rate * 2}", "later-point-as-start option differs"
-    )
+    checks.need(opts["A"] == f"W = {start}t + {rate}", "swapped coefficients differ")
+    checks.need(opts["B"] == f"W = {2 * rate}t + 0", "rise rate and omitted start differ")
+    checks.need(opts["C"] == f"W = {start}t + {start}", "wrong rate with correct start differs")
     checks.need(spec["curves"][0].get("label") is None, "equation label gives away model")
     return checks.record(
-        "exact", "water model W = 2t + 4", ["read vertical intercept", "compute rise over run"]
+        "exact", "water model W = 3t + 5", ["read vertical intercept", "compute rise over run"]
     )
 
 
@@ -198,7 +192,7 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "uses-week-four-input": slope * 4 + intercept,
         "omits-intercept": slope * day,
-        "overstates-slope": Fraction(18),
+        "projects-last-rise": ys[-1] + (ys[-1] - ys[-2]),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -218,14 +212,14 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "quadratic_a",
         "fixed_b",
         "linear_b",
-        task="At how many posters do the plans cost the same?",
+        task="What is the common total cost when the plans cost the same?",
         bindings=[
             checks.bound(
                 "stem",
-                "Plan A costs <<fixed_a>> dollars plus <<linear_a>> dollars per poster and a "
-                "<<quadratic_a>>-dollar charge times the square of the poster count. "
+                "Plan A costs <<fixed_a>> dollars plus <<linear_a>> dollars per poster and "
+                "a <<quadratic_a>>-dollar charge times the square of the poster count. "
                 "Plan B costs <<fixed_b>> dollars plus <<linear_b>> dollars per poster. "
-                "At how many posters do the plans cost the same?",
+                "What is the common total cost when the plans cost the same?",
             )
         ],
     )
@@ -240,24 +234,33 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "expected positive quadratic and matching linear terms",
     )
     gap = fixed_b - fixed_a
-    answer = isqrt(int(gap))
-    checks.need(answer * answer == gap, "fixed-cost gap is not a square")
-    cost_a = fixed_a + linear_a * answer + quadratic_a * answer * answer
-    cost_b = fixed_b + linear_b * answer
+    count = isqrt(int(gap))
+    checks.need(count * count == gap, "fixed-cost gap is not a square")
+    cost_a = fixed_a + linear_a * count + quadratic_a * count * count
+    cost_b = fixed_b + linear_b * count
     checks.need(cost_a == cost_b, "plan costs do not agree")
+    checks.need(count == 9 and cost_a == 107, "unexpected count or common total")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    checks.keyed(item, [k for k, v in opts.items() if v == cost_a])
     wrong = {
-        "uses-fixed-cost-gap-36": isqrt(36),
-        "uses-fixed-cost-gap-49": isqrt(49),
-        "uses-fixed-cost-gap-64": isqrt(64),
+        "reports-count-as-cost": count,
+        "stops-at-squared-count": count * count,
+        "reports-fixed-charge": fixed_b,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    path = item["calculator_path"]
+    checks.need(
+        path[0]["op"] == "plot" and path[0]["expr"] == "x^2-81", "cost difference graph differs"
+    )
+    checks.need(
+        path[1]["op"] == "evaluate" and path[1]["expr"] == "8+2*9+9^2",
+        "total-cost calculator step differs",
+    )
     return checks.record(
         "exact",
-        f"equal costs at {answer} posters",
-        ["equate quadratic and linear costs", "zero of cost difference after cancellation"],
+        f"equal costs at {count} posters are ${cost_a}",
+        ["equate cost models", "substitute into both totals"],
     )
 
 

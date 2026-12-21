@@ -32,31 +32,25 @@ stem:
 - type: paragraph
   text: Plan A costs 8 dollars plus 2 dollars per poster and a 1-dollar charge times
     the square of the poster count. Plan B costs 89 dollars plus 2 dollars per poster.
-    At how many posters do the plans cost the same?
+    What is the common total cost when the plans cost the same?
 rationale:
 - type: paragraph
   text: Choice D is correct. Equating 8 + 2n + n² and 89 + 2n cancels 2n and gives
-    n² = 81. Since n is a nonnegative poster count, n = 9. Substitution gives 107
-    dollars for each plan.
-- type: paragraph
-  text: Choice A is incorrect. Reading Plan B’s fixed cost as 44 gives the mistaken
-    gap 44 − 8 = 36, so the resulting square equation gives 6 posters.
-- type: paragraph
-  text: Choice B is incorrect. Reading Plan B’s fixed cost as 57 gives a mistaken
-    gap of 49 and therefore 7 posters.
-- type: paragraph
-  text: Choice C is incorrect. Using a fixed-cost gap of 64 gives a square root of
-    8, as if Plan B’s fixed cost were 72.
+    n² = 81, so the nonnegative poster count is n = 9. Substitution gives 8 + 2(9)
+    + 9² = 107 dollars for Plan A and 89 + 2(9) = 107 dollars for Plan B. Choice A
+    reports the poster count instead of its cost. Choice B stops after solving for
+    n², before taking the square root and evaluating either plan. Choice C reports
+    Plan B’s fixed charge without adding its per-poster charge.
 distractors:
 - option: A
-  error: uses-fixed-cost-gap-36
-  note: The mistaken gap 44 − 8 = 36 gives √36 = 6.
+  error: reports-count-as-cost
+  note: Reports the count n = 9 instead of the common cost.
 - option: B
-  error: uses-fixed-cost-gap-49
-  note: The mistaken gap 57 − 8 = 49 gives √49 = 7.
+  error: stops-at-squared-count
+  note: Stops at n² = 81 instead of finding the count and evaluating the cost.
 - option: C
-  error: uses-fixed-cost-gap-64
-  note: The mistaken gap 72 − 8 = 64 gives √64 = 8.
+  error: reports-fixed-charge
+  note: Reports Plan B’s fixed charge and omits 2 dollars per poster.
 skeleton: Equate a quadratic and a linear total-cost model and solve for a nonnegative
   count.
 params:
@@ -65,20 +59,22 @@ params:
   quadratic_a: 1
   fixed_b: 89
   linear_b: 2
-task: At how many posters do the plans cost the same?
+task: What is the common total cost when the plans cost the same?
 bindings:
 - in: stem
   text: Plan A costs <<fixed_a>> dollars plus <<linear_a>> dollars per poster and
-    a <<quadratic_a>>-dollar charge times the square of the poster count. Plan B costs
-    <<fixed_b>> dollars plus <<linear_b>> dollars per poster. At how many posters
-    do the plans cost the same?
+    a <<quadratic_a>>-dollar charge times the square of the poster count. Plan B costs <<fixed_b>> dollars plus <<linear_b>> dollars per poster. What is the common
+    total cost when the plans cost the same?
 options:
-  A: '6'
-  B: '7'
-  C: '8'
-  D: '9'
+  A: '9'
+  B: '81'
+  C: '89'
+  D: '107'
 key: D
 calculator_path:
 - op: plot
   expr: x^2-81
-  reads: the difference is zero at the nonnegative solution x = 9
+  reads: the two cost curves intersect at the nonnegative count x = 9
+- op: evaluate
+  expr: 8+2*9+9^2
+  reads: the common total cost is 107 dollars
