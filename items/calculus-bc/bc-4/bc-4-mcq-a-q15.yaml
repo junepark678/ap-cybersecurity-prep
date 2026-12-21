@@ -31,10 +31,10 @@ options:
 key: B
 solution:
 - type: paragraph
-  text: A horizontal tangent occurs where \(f'(x)=0\). By the power rule, \(f'(x)=3x^2-12=3(x-2)(x+2)\), so the critical values are \(x=2\) and \(x=-2\). The positive value is \(x=2\).
+  text: A horizontal tangent occurs where \(f'(x)=0\). By the power rule, \(f'(x)=3x^2-48=3(x-4)(x+4)\), so the critical values are \(x=4\) and \(x=-4\). The positive value is \(x=4\).
 methods:
 - name: differentiate-and-factor
-  summary: Differentiate the polynomial, factor the derivative and select its positive zero.
+  summary: Differentiate the polynomial to obtain \(f'(x)=3x^2-48\), factor it as \(3(x-4)(x+4)\), and select the positive zero \(x=4\).
 - name: set-derivative-equal-zero
   summary: Apply the power rule term by term, solve the resulting quadratic and retain its positive solution.
 distractors:

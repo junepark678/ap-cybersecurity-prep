@@ -19,8 +19,8 @@ Q17_TASK = (
 Q16_BINDINGS = [
     bound(
         "stem",
-        "The curve x^2+y^2=<<radius_squared>> has a local graph y=f(x) near "
-        "(<<point_x>>,<<point_y>>). Which statement correctly classifies that point?",
+        r"The curve \(x^2+y^2=<<radius_squared>>\) has a local graph \(y=f(x)\) near "
+        r"\((<<point_x>>,<<point_y>>)\). Which statement correctly classifies that point?",
         "0",
     ),
 ]
@@ -47,10 +47,10 @@ def check_q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need((radius_squared, point_x, point_y) == (4, 0, 2), "the bound circle and point")
     need(point_x**2 + point_y**2 == radius_squared, "the point lies on the curve")
     options = {
-        "A": "The point is a local minimum because (f′(0)=0) and (f′′(0)>0).",
-        "B": "The point is a local maximum because (f′(0)=0) and (f′′(0)<0).",
-        "C": "The point is neither because (f′(0)=0) but (f′′(0)=0).",
-        "D": "The point is a local minimum because (f′(0)) is undefined.",
+        "A": r"The point is a local minimum because \(f'(0)=0\) and \(f''(0)>0\).",
+        "B": r"The point is a local maximum because \(f'(0)=0\) and \(f''(0)<0\).",
+        "C": r"The point is neither because \(f'(0)=0\) but \(f''(0)=0\).",
+        "D": r"The point is a local minimum because \(f'(0)\) is undefined.",
     }
     need(item["options"] == options, "all four statements must match the tested classifications")
 

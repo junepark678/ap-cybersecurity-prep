@@ -145,6 +145,11 @@ def check_q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     need({d["option"]: d["error"] for d in item["distractors"]} == expected, "q15 wrong methods")
     need(item["slot"]["check"] == "exact", "q15 remains exact")
+    need(
+        "3x^2-48" in item["solution"][0]["text"]
+        and "3x^2-12" not in item["solution"][0]["text"],
+        "q15 worked solution uses the derivative of x^3-48x",
+    )
     return record("exact", "4", ["differentiate-and-factor", "solve-positive-critical-value"], "0")
 
 
