@@ -296,7 +296,10 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const decision = slot?.type === 'route' ? decisionFor(slot.source) : undefined;
     const part = partAt(plan.slots, state.slot, decision);
     const module = part.kind === 'module' ? modules.get(part.module)! : undefined;
-    if (module?.tools.calculator.onEnter === 'clear') calculatorSession?.reset();
+    // `clear` empties the calculator on entering a part that offers one. A part that is `off` leaves the saved state
+    // as it is, whatever its `onEnter`, for the next part that offers a calculator to keep or clear (docs/contracts.md).
+    const clears = module?.tools.calculator.onEnter === 'clear' && module.tools.calculator.mode !== 'off';
+    if (clears) calculatorSession?.reset();
     else if (module?.tools.calculator.mode === 'off') calculatorSession?.cancel();
     if (persistence && savedNow === undefined) await transact(() => save(state));
     switch (part.kind) {
@@ -331,7 +334,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
         await transact(() => update({
           phase: { kind: 'intro', module: module.id }, active: module.id, deadline: null,
           visited: [...state.visited, module.id], items: { ...state.items, ...items },
-          tools: module.tools.calculator.onEnter === 'clear' ? {} : state.tools
+          tools: clears ? {} : state.tools
         }));
         break;
       }
