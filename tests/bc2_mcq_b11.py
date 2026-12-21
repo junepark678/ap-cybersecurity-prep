@@ -7,12 +7,14 @@ from typing import Any
 
 from apcy import bc_items
 from apcy.bc_calc_expr import compile_expr
-from bc_machine_bc1 import keyed, record
+from bc_machine_bc1 import keyed, numeric_record, record
 from bc_machine_forms import bound, inputs, load, need
-from bc_machine_lib import bisect, derivative, gauss_kronrod, romberg, tex_function, tex_inner
+from bc_machine_lib import bisect, derivative, gauss_kronrod, romberg, tex_function
 
 Q11_TASK = r"What is the derivative of \(G\)?"
-Q12_TASK = "What is the area of the shaded region?"
+Q12_TASK = (
+    "What is the area inside the polar curve and outside the circle, to the nearest thousandth?"
+)
 
 
 def check_q11(item: dict[str, Any]) -> dict[str, Any]:
@@ -30,6 +32,7 @@ def check_q11(item: dict[str, Any]) -> dict[str, Any]:
     need(
         power.denominator == shift.denominator == 1 and power > 0, "invalid upper-limit parameters"
     )
+
     def upper(x: float) -> float:
         return x ** int(power) + float(shift)
 
@@ -57,8 +60,8 @@ def check_q11(item: dict[str, Any]) -> dict[str, Any]:
         ],
     )
     return record(
-        "exact",
-        tex_inner(item["options"][item["key"]]),
+        "structural",
+        item["key"],
         ["ftc-chain-rule", "antiderivative-chain-rule"],
         "0",
     )
@@ -82,7 +85,6 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
                 r"The other boundary is the circle centered at the pole with radius "
                 r"\(<<circle_radius>>\).",
             ),
-            bound("stem", "The region inside the polar curve and outside the circle is shaded."),
             bound("figure", "<<base>>+<<amplitude>>*cos(x)", "polar.expr"),
             bound("figure", "<<theta_start>>", "polar.theta.0"),
             bound("figure", "<<turns>>*pi", "polar.theta.1"),
@@ -100,8 +102,10 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
     # Solve a + b cos(theta) = r. The positive crossing bounds the right-hand lobe.
     crossing = math.acos(float((radius - base) / amplitude))
     lo, hi = -crossing, crossing
+
     def radial_difference(t: float) -> float:
         return 0.5 * ((a + b * math.cos(t)) ** 2 - r**2)
+
     quadrature = gauss_kronrod(radial_difference, lo, hi)
     independent = romberg(radial_difference, lo, hi)
     closed = (
@@ -135,15 +139,16 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
     }
     target = round(quadrature, 3)
     keyed(item, [letter for letter, value in option_values.items() if abs(value - target) < 1e-12])
-    return record(
-        "numeric",
-        f"{target:.3f}",
-        ["polar-area-quadrature", "polar-area-antiderivative"],
-        "0",
-        active=True,
-        rounded=f"{target:.3f}",
-        truncated=f"{target:.3f}",
-        margin_ok=True,
+    sector = crossing * r**2
+    cardioid = closed + sector
+    full = math.pi * (a**2 + b**2 / 2)
+    need(
+        list(option_values.values())
+        == sorted(round(value, 3) for value in (closed, cardioid, cardioid + sector, full)),
+        "the three distractors must omit the sector, add it, or use the full cardioid",
+    )
+    return numeric_record(
+        quadrature, closed, ["polar-area-quadrature", "polar-area-antiderivative"]
     )
 
 

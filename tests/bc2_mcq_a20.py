@@ -7,6 +7,7 @@ from typing import Any
 
 from bc_machine_bc1 import bound, need, numeric_options, record
 from bc_machine_forms import inputs, load, spec_of
+from bc_machine_lib import gauss_kronrod, tex_integral
 
 
 def check_q20() -> dict[str, Any]:
@@ -114,9 +115,15 @@ def check_q22() -> dict[str, Any]:
     )
     need(start == 1 and base > 1, "series starts at one and has exponential coefficient decay")
     root_limit = Fraction(1, base)
-    ratio_reciprocal = base * Fraction(start, start + 1) ** 0  # same coefficient growth rate
+
+    # For a_n = 1/(b^n n), a_n/a_(n+1) = b + b/n. Its constant
+    # term is the radius. Recover it from two coefficient ratios.
+    def ratio(n: int) -> Fraction:
+        return (base ** (n + 1) * (n + 1)) / (base**n * n)
+
+    ratio_limit = 2 * ratio(2) - ratio(1)
     answer = Fraction(1, root_limit)
-    need(ratio_reciprocal == answer, "root and ratio methods disagree")
+    need(ratio_limit == answer, "root and ratio methods disagree")
     options = numeric_options(item)
     need(
         options == {"A": Fraction(4), "B": Fraction(5), "C": Fraction(7), "D": Fraction(13)},
@@ -164,13 +171,14 @@ def check_q23() -> dict[str, Any]:
     # Square sections: integrate side squared; independently evaluate the polynomial antiderivative.
     h = height - zero
     answer = 2 * (h**2 * right - 2 * h * right**3 / 3 + right**5 / 5)
-    # Expand the same square as a sum of three even-power integrals.
-    expanded = 2 * (h**2 * right - 2 * h * right**3 / 3 + right**5 / 5)
-    need(answer == Fraction(512, 15) and expanded == answer, "cross-section integral evaluation")
+    # Integrate the actual printed setup independently of the polynomial expansion.
+    low, high, area = tex_integral(item["options"][item["key"]], "x")
+    need((low, high) == (left, right), "setup bounds must span the full base")
     need(
-        item["key"] == "B" and "(4-x^2)^2" in item["options"]["B"],
-        "key must square the side length",
+        all(area(x) == (h - x**2) ** 2 for x in (-1, 0, 1)),
+        "the integrand must square the side length",
     )
+    need(abs(gauss_kronrod(area, low, high) - answer) < 1e-10, "cross-section integral")
     expected_options = {
         "A": r"\int_{-2}^{2}(4-x^2)\,dx",
         "B": r"\int_{-2}^{2}(4-x^2)^2\,dx",
@@ -183,7 +191,7 @@ def check_q23() -> dict[str, Any]:
     }
     need(normalized == expected_options, "options must encode the intended cross-section errors")
     return record(
-        "exact", str(answer), ["cross-sectional-area-integral", "polynomial-antiderivative"], "0"
+        "structural", item["key"], ["integrate-printed-setup", "polynomial-antiderivative"], "0"
     )
 
 
@@ -216,9 +224,7 @@ def check_q24() -> dict[str, Any]:
         "area options",
     )
     need(options[item["key"]] == answer, "maximum area key")
-    return record(
-        "exact", str(answer), ["substitute-constraint-and-differentiate", "complete-square"], "0"
-    )
+    return record("exact", str(answer), ["substitute-constraint-and-differentiate", "am-gm"], "0")
 
 
 CHECKS = {
