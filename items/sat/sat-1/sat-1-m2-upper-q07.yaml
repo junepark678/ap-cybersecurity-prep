@@ -28,21 +28,21 @@ fingerprint:
   direction: find-sum
 stem:
 - type: paragraph
-  text: In the \(xy\)-plane, the graphs of \(y = \lvert 2x - 9 \rvert\) and \(y = x + 2\) intersect at two points. What is the sum of the \(y\)-coordinates of the two solutions? The ordinate of each intersection point is its \(y\)-coordinate.
+  text: In the \(xy\)-plane, the graphs of \(y = \lvert 2x - 9 \rvert\) and \(y = x + 2\) intersect at two points. What is the sum of the \(y\)-coordinates of the two solutions?
 key:
 - 52/3
 rationale:
 - type: paragraph
   text: At each intersection, \(\lvert 2x - 9 \rvert = x + 2\). If \(2x - 9 = x + 2\), then \(x = 11\) and \(y = 13\). If \(-(2x - 9) = x + 2\), then \(9 - 2x = x + 2\), so \(x = \frac{7}{3}\) and \(y = \frac{13}{3}\). Both intersections are valid because each has \(y \ge 0\).
 - type: paragraph
-  text: The sum of the ordinates is \(13 + \frac{13}{3} = \frac{52}{3}\). Graphing both equations shows the same two crossings, at about \((2.333, 4.333)\) and \((11, 13)\). Entering 52/3 is accepted, as is 17.33 or 17.34.
+  text: The sum of the y-coordinates is \(13 + \frac{13}{3} = \frac{52}{3}\). Graphing both equations shows the same two crossings, at about \((2.333, 4.333)\) and \((11, 13)\). Entering 52/3 is accepted.
 distractors:
 - value: 40/3
   error: sums-the-x-coordinates
-  note: Solves both cases, x = 11 and x = 7/3, but adds the x-coordinates, 11 + 7/3 = 40/3, instead of the ordinates.
+  note: Solves both cases, x = 11 and x = 7/3, but adds the x-coordinates, 11 + 7/3 = 40/3, instead of the y-coordinates.
 - value: '13'
   error: keeps-one-solution
-  note: Solves only the case 2x - 9 = x + 2, so x = 11, and reports its ordinate, 11 + 2 = 13.
+  note: Solves only the case 2x - 9 = x + 2, so x = 11, and reports its y-coordinate, 11 + 2 = 13.
 - value: '8'
   error: wrong-sign-in-second-case
   note: Writes the second case as 2x + 9 = x + 2, so x = -7 and y = -5, then adds 13 + (-5) = 8.
