@@ -60,14 +60,40 @@ describe('classifying a relation (#376)', () => {
     expect((constant as { failure: { message: string } }).failure.message).toMatch(/no x or y/);
   });
 
-  it('treats x and y as coordinates, never as rows, in the graph', () => {
-    // `y = 3` is a horizontal line, and names nothing: a relation in y beside it is still in the coordinate y.
+  it('draws a relation in the coordinates x and y, even beside a row that defines one', () => {
+    // `y = 3` is a horizontal line; a relation in y beside it is still in the coordinate y.
     const [flat, circle] = compile('y = 3', 'x^2 + y^2 = 25');
     expect(flat).toMatchObject({ ok: true, label: 'y1' });
     expect(finish(relationOf(circle!).evaluate(0, 5, { remaining: 1000 }))).toBe(0);
     const [vertical, bare] = compile('x = 3', 'x + 1');
     expect(relationOf(vertical!)).toMatchObject({ form: 'x' });
     expect((bare as PlottableFunction).valueAt(10)).toBe(11);
+  });
+
+  it('keeps a coordinate definition\'s value for the other rows, as the calculator does, and draws it too (review of #376)', () => {
+    // As on main: `y = 2` beside `f(x) = x + y` makes f(2) = 4, and `x = 3` beside `f(t) = x*t` makes f(2) = 6.
+    const [level, f] = compile('y = 2', 'f(x) = x + y');
+    expect(level).toMatchObject({ ok: true, label: 'y1' });
+    expect((level as PlottableFunction).valueAt(-7)).toBe(2);
+    expect(f).toMatchObject({ ok: true, label: 'f(x)' });
+    expect((f as PlottableFunction).valueAt(2)).toBe(4);
+    const [vertical, g] = compile('x = 3', 'f(t) = x*t');
+    expect(relationOf(vertical!)).toMatchObject({ form: 'x', label: 'r1' });
+    expect(finish(relationOf(vertical!).evaluate(5, 0, { remaining: 1000 }))).toBe(2);
+    expect((g as PlottableFunction).valueAt(2)).toBe(6);
+    // A definition in the other coordinate is still a curve to draw, and its error reaches the rows that use it, as on main.
+    const [line, uses] = compile('y = 2x + 1', 'f(t) = y*t');
+    expect((line as PlottableFunction).valueAt(1)).toBe(3);
+    expect((uses as PlottableFunction).valueAt(2)).toMatchObject({ code: 'unknownName', message: "'y' has an error: Unknown name 'x'." });
+  });
+
+  it('reads a call of a built-in function on the left as one side of a comparison, not as a definition (review of #376)', () => {
+    const [abs, root, flipped] = compile('abs(x) = y', 'sqrt(x + 1) = y', 'sin(x) < y') as PlottableFunction[];
+    expect(abs).toMatchObject({ ok: true, label: 'y1' });
+    expect(abs!.valueAt(-3)).toBe(3);
+    expect(root).toMatchObject({ ok: true, label: 'y2' });
+    expect(root!.valueAt(3)).toBe(2);
+    expect(flipped).toMatchObject({ ok: true, label: 'r3', region: { side: 'above', strict: true } });
   });
 
   it('uses the rows a relation names, and fails with them', () => {
@@ -131,5 +157,23 @@ describe('drawing a relation', () => {
     const parallel = compile('y > x + 2', 'y < x - 1');
     const none = finish(overlapJob(parallel, finish(plotJob(parallel, SMALL)), SMALL))!;
     expect(none).toEqual({ ids: ['r0', 'r1'], found: false, witness: null });
+  });
+
+  it('reads the grid by its own lines, where the last cell is cut short by the edge of the view (review of #376)', () => {
+    // At 325 columns a 4-pixel grid has 81 whole cells and a last one of 1 pixel. 2x < 10 is drawn on that grid; x > 4.7 along
+    // y. The lattice point (4.93827..., 0) is in both, and the overlap is found there or nearby, checked by evaluation.
+    const spec: SampleSpec = { view: DEFAULT_VIEWPORT, columns: 325, height: 199 };
+    const fns = compile('2x < 10', 'x > 4.7');
+    const entries = finish(plotJob(fns, spec));
+    const grid = shapeOf(entries[0]!);
+    expect(grid.form).toBe('implicit');
+    expect(insideDrawn(grid, 4.93827, 0)).toBe(true);
+    expect(insideDrawn(grid, 5.06, 0)).toBe(false);
+    expect(insideDrawn(grid, 9.99, 9.99)).toBe(false);
+    expect(insideDrawn(grid, -9.99, -9.99)).toBe(true);
+    const overlap = finish(overlapJob(fns, entries, spec))!;
+    expect(overlap.found).toBe(true);
+    const { x } = overlap.witness!;
+    expect(2 * x < 10 && x > 4.7).toBe(true);
   });
 });

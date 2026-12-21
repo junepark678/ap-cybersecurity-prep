@@ -103,18 +103,18 @@ const NOWHERE: Span = { start: 0, end: 0 };
  * exactly as a function's own parameter does. This is how a graph resolves names through the row model (ADR 0004
  * section 2: row references and user functions) without a change to the model or the evaluator.
  *
- * In the graph, x and y are the coordinates (#376): a definition of either (`y = 2x + 1`, `x = 3`) is read as the equation it
- * states, a relation, and names nothing the other rows can use. The calculator's own rows are unchanged: there, `x = 3` still
- * gives x a value.
+ * A definition of a coordinate (`y = 2`, `x = 3`) gives that name its value for the other rows, exactly as in the calculator
+ * (`f(x) = x + y` beside `y = 2` is x + 2). The graph also draws it as the equation it states (#376): with `coordinates` set,
+ * such a row is read as that relation instead, for the model the drawing of those rows is checked against.
  */
-function bareAsDefinition(): (text: string) => ParseOutcome {
+function bareAsDefinition(coordinates = false): (text: string) => ParseOutcome {
   let row = 0;
   return text => {
     const name = `${HIDDEN}${row}`;
     row += 1;
     const outcome = parseRow(text);
     if (!outcome.ok) return outcome;
-    const relation = outcome.row.kind === 'variable' ? relationOf(outcome.row) : null;
+    const relation = coordinates && outcome.row.kind === 'variable' ? relationOf(outcome.row) : null;
     if (relation) return { ok: true, row: { kind: 'relation', comparison: relation } };
     if (outcome.row.kind !== 'expression') return outcome;
     const parsed: ParsedRow = {
@@ -175,6 +175,10 @@ export function compileAll(inputs: readonly PlotFunction[], angle: Angle): Compi
   assertUniqueIds(inputs);
   const model = finish(planRowModel(inputs, bareAsDefinition()));
   const definitions = new Definitions(model, angle);
+  // A coordinate definition is drawn as a relation (#376), checked against a model where it is one: there it shadows x and y
+  // and names only the other rows. Planned only when there is such a row.
+  const coordinateRow = (row: AnalyzedRow): boolean => row.parsed?.kind === 'variable' && relationOf(row.parsed) !== null;
+  const drawing = model.rows.some(coordinateRow) ? finish(planRowModel(inputs, bareAsDefinition(true))) : model;
   const result: CompiledFunction[] = [];
   for (const [position, input] of inputs.entries()) {
     if (input.visible === false) continue;
@@ -184,7 +188,12 @@ export function compileAll(inputs: readonly PlotFunction[], angle: Angle): Compi
       ({ ok: false, id: input.id, text: input.text, label, reason, failure });
     const parsed = row.parsed;
     if (row.kind === 'blank') { result.push(unplottable('blank', null)); continue; }
-    if (parsed?.kind === 'variable') { result.push(unplottable('notFunction', null, parsed.name)); continue; }
+    if (parsed?.kind === 'variable') {
+      const comparison = relationOf(parsed);
+      if (comparison) result.push(relationRow(input, drawing.rows[position]!, comparison, position, definitions, angle));
+      else result.push(unplottable('notFunction', null, parsed.name));
+      continue;
+    }
     if (parsed?.kind === 'relation') { result.push(relationRow(input, row, parsed.comparison, position, definitions, angle)); continue; }
     const label = parsed?.kind === 'function' && !isHidden(row) ? `${parsed.name}(${parsed.parameter})` : fallback;
     if (row.staticFailure || !parsed || !row.defines) { result.push(unplottable('failure', row.staticFailure, label)); continue; }

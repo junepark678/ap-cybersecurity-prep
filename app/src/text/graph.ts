@@ -165,7 +165,7 @@ export const graphText = {
   overlapBusy: 'Looking for where the shaded regions overlap…',
   overlapAt: 'The shaded regions of {names} overlap, where their hatching crosses. For example, ({x}, {y}) is in all of them.',
   overlapUnconfirmed: 'The shaded regions of {names} seem to overlap in this view, but no point there could be confirmed by calculation.',
-  overlapNone: 'The shaded regions of {names} do not overlap anywhere in this view (checked every {px} pixels). Zoom out to look further.',
+  overlapNone: 'Sampling every {px} pixels found no point that is in all the shaded regions of {names} in this view. They may still meet along a boundary or in a strip narrower than that. Zoom in to look closer, or out to look further.',
   namesJoin: '{first} and {last}'
 } as const;
 

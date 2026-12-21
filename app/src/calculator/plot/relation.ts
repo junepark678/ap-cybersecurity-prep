@@ -421,17 +421,29 @@ export function insideDrawn(shape: RelationShape, x: number, y: number): boolean
     return false;
   }
   const { xs, ys, values } = membership.grid;
-  const nx = xs.length - 1, ny = ys.length - 1;
-  const i = clamp(Math.floor((x - xs[0]!) / (xs[nx]! - xs[0]!) * nx), 0, nx - 1);
-  const j = clamp(Math.floor((y - ys[0]!) / (ys[ny]! - ys[0]!) * ny), 0, ny - 1);
+  const i = cellOf(xs, x), j = cellOf(ys, y);
   const u = clamp((x - xs[i]!) / (xs[i + 1]! - xs[i]!), 0, 1), w = clamp((y - ys[j]!) / (ys[j + 1]! - ys[j]!), 0, 1);
-  const row = nx + 1;
+  const row = xs.length;
   const f00 = values[j * row + i]!, f10 = values[j * row + i + 1]!, f01 = values[(j + 1) * row + i]!, f11 = values[(j + 1) * row + i + 1]!;
   if ([f00, f10, f01, f11].some(Number.isNaN)) {
     const nearest = values[(w < 0.5 ? j : j + 1) * row + (u < 0.5 ? i : i + 1)]!;
     return !Number.isNaN(nearest) && holds(nearest, shape.op);
   }
   return holds(f00 * (1 - u) * (1 - w) + f10 * u * (1 - w) + f01 * (1 - u) * w + f11 * u * w, shape.op);
+}
+
+/**
+ * The cell of ascending grid lines `edges` that holds t: the last i, at most the last cell, with edges[i] <= t (0 below the
+ * first line). Found by the lines themselves, not by their count: the last cell of a grid is cut short by the view's edge.
+ */
+function cellOf(edges: Float64Array, t: number): number {
+  let low = 0, high = edges.length - 2;
+  while (low < high) {
+    const middle = (low + high + 1) >> 1;
+    if (edges[middle]! <= t) low = middle;
+    else high = middle - 1;
+  }
+  return low;
 }
 
 /** The value along a piece `[a0, b0, a1, b1, ...]` at parameter t, where the parameter is the coordinate at `along`. */

@@ -1,6 +1,6 @@
 import type { Comparison, ComparisonOp, Node, ParsedRow } from './ast';
 import { CalcFailure } from './errors';
-import { isReservedName } from './functions';
+import { BUILTINS, isReservedName } from './functions';
 import { LIMITS } from './limits';
 import { tokenize, type Token, type TokenKind } from './tokenizer';
 import type { Failure, Span } from './types';
@@ -100,7 +100,10 @@ class RowParser {
     return { operands, ops, opSpans, span: { start: operands[0]!.span.start, end: operands[operands.length - 1]!.span.end } };
   }
 
-  /** Recognizes `name =` or `name ( name ) =` at the start of the row and consumes it. */
+  /**
+   * Recognizes `name =` or `name ( name ) =` at the start of the row and consumes it. A call of a built-in function is never a
+   * head: `abs(x) = y` and `sqrt(x + 1) = y` compare two sides (#376), as `y = abs(x)` does written the other way round.
+   */
   private readDefinitionHead(): DefinitionHead | null {
     const [first, second, third, fourth, fifth] = this.tokens;
     if (first?.kind !== 'name') return null;
@@ -109,7 +112,7 @@ class RowParser {
       this.position = 2;
       return { kind: 'variable', name: first.text, nameSpan: first.span };
     }
-    if (second?.kind !== '(') return null;
+    if (second?.kind !== '(' || BUILTINS.has(first.text)) return null;
     if (third?.kind === 'name' && fourth?.kind === ')' && fifth?.kind === '=') {
       this.reserve(first);
       this.reserve(third);

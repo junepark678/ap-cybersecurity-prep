@@ -48,7 +48,24 @@ describe('the graph panel draws relations and says how', () => {
     host!.remove();
     mount([{ id: 'a', text: 'y>x+1' }, { id: 'b', text: 'y<x-1' }]);
     runTurns();
-    expect(overlap()).toBe('The shaded regions of r1 and r2 do not overlap anywhere in this view (checked every 4 pixels). Zoom out to look further.');
+    expect(overlap()).toBe('Sampling every 4 pixels found no point that is in all the shaded regions of r1 and r2 in this view. They may still meet along a boundary or in a strip narrower than that. Zoom in to look closer, or out to look further.');
+  });
+
+  it('never says that regions which touch do not overlap: the lattice can miss a shared boundary (review of #376)', () => {
+    // The disc x^2 + y^2 <= 4 and the half-plane y >= 2 share only (0, 2), which the points list finds; x >= 2 and x <= 2 share
+    // the line x = 2. A 4-pixel lattice need not land on either, so the panel says what sampling found and no more.
+    mount([{ id: 'a', text: 'x^2+y^2<=4' }, { id: 'b', text: 'y>=2' }]);
+    runTurns();
+    expect(options()).toContain('Intersection of r1 and r2(0, 2)');
+    expect(overlap()).toBe('Sampling every 4 pixels found no point that is in all the shaded regions of r1 and r2 in this view. They may still meet along a boundary or in a strip narrower than that. Zoom in to look closer, or out to look further.');
+    expect(overlap()).not.toMatch(/do not overlap|no overlap/);
+    render(null, host!);
+    host!.remove();
+    mount([{ id: 'a', text: 'x>=2' }, { id: 'b', text: 'x<=2' }]);
+    runTurns();
+    expect(options()).toEqual(['Root of r1(2, 0)', 'Root of r2(2, 0)']);
+    expect(overlap()).toBe('Sampling every 4 pixels found no point that is in all the shaded regions of r1 and r2 in this view. They may still meet along a boundary or in a strip narrower than that. Zoom in to look closer, or out to look further.');
+    expect(overlap()).not.toMatch(/do not overlap|no overlap/);
   });
 
   it('says plainly that a comparison it does not draw is not graphed, and why', () => {

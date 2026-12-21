@@ -134,7 +134,7 @@ In the graph lab's counted-clock test, a redraw of `1/x`, `tan(x)` and `1/(x - 2
 
 **Amendment (#376): relations, inequalities and systems.** The graph draws equations and inequalities in x and y as well as functions of x (`app/src/calculator/plot/relation.ts`). Every boundary and region is found numerically, as functions are. There is no symbolic algebra, and nothing is solved for y.
 
-- Grammar. `<`, `<=`, `>`, `>=` and `=` compare two whole expressions and bind looser than all arithmetic. They are parsed in one place, `parseComparison` in `parser.ts`, which a later syntax with conditions (#363) will read. A row that starts `name =` stays a definition, so `a = 2` and `y = 2x + 1` keep their meaning in every view, and the graph also draws a definition of `x` or `y` as the equation it is (`relationOf` in `ast.ts`). Any other comparison is a row of kind `relation`. It has no single value, so the scientific calculator reports a syntax failure at its operator, and the graph draws it.
+- Grammar. `<`, `<=`, `>`, `>=` and `=` compare two whole expressions and bind looser than all arithmetic. They are parsed in one place, `parseComparison` in `parser.ts`, which a later syntax with conditions (#363) will read. A row that starts `name =` stays a definition, so `a = 2` and `y = 2x + 1` keep their meaning in every view: beside `y = 2`, `f(x) = x + y` is x + 2 in the graph too. The graph also draws a definition of `x` or `y` as the equation it is (`relationOf` in `ast.ts`). A call of a built-in function is never a definition head, so `abs(x) = y` and `sqrt(x + 1) = y` are relations, as `y = abs(x)` is. Any other comparison is a row of kind `relation`. It has no single value, so the scientific calculator reports a syntax failure at its operator, and the graph draws it.
 - Forms (`classifyRelation` in `plot/compile.ts`).
   - `y op f(x)`, with no y in f and either way round, is f with a side. It is sampled, traced, tabulated and searched for points like any function, and its region runs from each drawn piece to the edge of the view.
   - `x op g(y)`, with no x in g, is sampled the same way with the view turned on its side, one sample per pixel row, so `x = 3` falls on its exact column.
@@ -146,6 +146,7 @@ In the graph lab's counted-clock test, a redraw of `1/x`, `tan(x)` and `1/(x - 2
   - When a boundary crosses more than a quarter of the cells, the relation is `coarse`: nothing is drawn, and the legend says so.
   - The legend always gives the grid spacing and two limits: a part smaller than a cell can be missed, and so can a curve where the two sides touch without crossing. F does not change sign there, so such a curve is drawn only through grid points where F is exactly 0: `(x - y)^2 = 0` is drawn, but `(x - y - 0.0123)^2 = 0` is not.
   - Steps come from the plot job's shared budget, as for functions (#348 amendment above). Crossings left unchecked when the steps run out are left out of the boundary, and the legend says so.
+  - Known limit: the shrinking of |F| alone can accept a jump of a step function as a crossing, so an implicit relation built on a step function can draw spurious segments at its jumps (`floor(x) + 5x = -0.5` draws a false vertical line at x = 0).
 - Drawing and cues.
   - A strict boundary is dashed (7 pixels on, 5 off) and an inclusive one is solid, 2.5 pixels wide, whatever the row's own dash. The row keeps its colour.
   - A region is tinted at 10 percent and hatched with lines 9 pixels apart, at an angle set by its row: 45, 135, 0, 90, 22.5, 112.5, 67.5 and 157.5 degrees for the first eight rows. Where regions overlap, their hatching crosses.
@@ -155,7 +156,7 @@ In the graph lab's counted-clock test, a redraw of `1/x`, `tan(x)` and `1/(x - 2
 - Systems. With two or more shaded rows, a separate overlap job runs once the drawing for the view is in, within `LIMITS.maxSteps`.
   - It reads what was drawn on a lattice 4 pixels apart and takes the lattice point deepest inside every region.
   - It moves that point to the roundest coordinates nearby and checks every row there by evaluation. A point that passes is printed as an example in the panel.
-  - When no lattice point lies in all the regions, the panel says the regions do not overlap anywhere in this view at that spacing, and suggests zooming out. It claims nothing finer than the lattice.
+  - When no lattice point lies in all the regions, the panel says only that sampling at that spacing found none in this view. Regions that touch along a boundary (`x^2 + y^2 <= 4` and `y >= 2` at (0, 2), `x >= 2` and `x <= 2`) or meet in a strip narrower than the lattice can still share points, so it never says they do not overlap, and suggests zooming in or out.
 - Points (#349 amendment above).
   - A relation meets a function f where h(x) = F(x, f(x)) is zero, and meets the x axis where F(x, 0) is zero.
   - A relation `x = g(y)` meets any other relation where F(g(y), y) is zero, searched along y.
@@ -163,8 +164,8 @@ In the graph lab's counted-clock test, a redraw of `1/x`, `tan(x)` and `1/(x - 2
   - Two relations of which neither is `x = g(y)` (two circles) are not searched for where they meet, and the panel says so for that pair.
   - A point on a relation can be chosen and read like any other. Only a relation of form `y op f(x)` is traced.
 - Pinned cases.
-  - `app/src/calculator/plot/relations-corpus.json` pins 15 views with points, inside and outside samples, notes and overlap outcomes, all derived by hand.
-  - They include a vertical line, a circle and a line, a tangent at two sizes, sideways parabolas, strict and inclusive half-planes, a triangle system, a parallel (empty) system, regions that only touch, nested discs, domain-clipped regions and unsupported rows.
+  - `app/src/calculator/plot/relations-corpus.json` pins 16 views with points, inside and outside samples, notes and overlap outcomes, all derived by hand.
+  - They include a vertical line, a circle and a line, a tangent at two sizes, sideways parabolas, strict and inclusive half-planes, a triangle system, a parallel (empty) system, regions that only touch, nested discs, domain-clipped regions, a narrow strip at 325 columns (where the grid's last cell is short) and unsupported rows.
   - `relations.corpus.test.ts` checks the app against them, and checks that each drawn boundary lies within a pixel of the true curve.
   - `tests/test_graph_relations_corpus.py` checks the same records independently, in 60-digit `decimal`, and scans each view for points the fixture missed.
 

@@ -92,7 +92,6 @@ describe('Pratt parser', () => {
     expectFailure(failureOf('f(x,y)=x+y'), 'arity', { start: 2, end: 5 });
     expectFailure(failureOf('f(2)=3'), 'syntax', { start: 2, end: 3 });
     expectFailure(failureOf('pi=3'), 'syntax', { start: 0, end: 2 });
-    expectFailure(failureOf('sin(x)=x'), 'syntax', { start: 0, end: 3 });
     expectFailure(failureOf('f(e)=e'), 'syntax', { start: 2, end: 3 });
     expectFailure(failureOf('a=b=2'), 'syntax', { start: 3, end: 4 });
   });
@@ -117,6 +116,18 @@ describe('comparisons and relations (#376)', () => {
     expect(parseRow('y = 2x + 1')).toMatchObject({ ok: true, row: { kind: 'variable', name: 'y' } });
     expect(parseRow('x=3')).toMatchObject({ ok: true, row: { kind: 'variable', name: 'x' } });
     expect(parseRow('2x + 1 = y')).toMatchObject({ ok: true, row: { kind: 'relation', comparison: { ops: ['='] } } });
+  });
+
+  it('reads a call of a built-in function on the left as a side, never as a definition, so either way round is a relation', () => {
+    expect(tree('abs(x) = y')).toBe('(abs x) = y');
+    expect(tree('sqrt(x+1)=y')).toBe('(sqrt (+ x 1)) = y');
+    expect(tree('sin(x)=x')).toBe('(sin x) = x');
+    expect(tree('ln(x) < y')).toBe('(ln x) < y');
+    expect(parseRow('sqrt(x+1)=y')).toMatchObject({ ok: true, row: { kind: 'relation', comparison: { ops: ['='], opSpans: [{ start: 9, end: 10 }] } } });
+    // A user function is still defined by its head, and a malformed head is still refused where it stands.
+    expect(parseRow('g(x) = abs(x)')).toMatchObject({ ok: true, row: { kind: 'function', name: 'g', parameter: 'x' } });
+    expectFailure(failureOf('g(x+1)=y'), 'syntax', { start: 2, end: 5 });
+    expectFailure(failureOf('pi=3'), 'syntax', { start: 0, end: 2 });
   });
 
   it('records each operator and its span, and the span of the whole comparison', () => {

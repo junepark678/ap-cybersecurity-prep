@@ -245,6 +245,25 @@
         { "x": "0", "y": "0", "in": [2], "out": [] },
         { "x": "5", "y": "5", "in": [], "out": [2] }
       ]
+    },
+    {
+      "name": "a narrow strip at a width whose last grid cell is short",
+      "rows": ["2x<10", "x>4.7"],
+      "columns": 325,
+      "height": 199,
+      "derivation": "2x < 10 is x < 5, drawn on the grid (no row is y or x alone on one side); x > 4.7 is drawn along y. Both hold exactly for 4.7 < x < 5, a strip 0.3 wide, about 5 pixels at 325 columns, where a 4-pixel grid has 81 whole cells and a last one of 1 pixel. The boundaries x = 5 and x = 4.7 are parallel and never meet; they meet the x axis at (5, 0) and (4.7, 0). (4.85, 0) and (4.85, 9) are in both; (0, 0) in the first only; (6, 0) in the second only. They overlap: (4.85, 0).",
+      "points": [
+        { "kinds": ["root"], "ids": [1], "x": "47/10", "y": "0" },
+        { "kinds": ["root"], "ids": [0], "x": "5", "y": "0" }
+      ],
+      "notes": [],
+      "inside": [
+        { "x": "4.85", "y": "0", "in": [0, 1], "out": [] },
+        { "x": "4.85", "y": "9", "in": [0, 1], "out": [] },
+        { "x": "0", "y": "0", "in": [0], "out": [1] },
+        { "x": "6", "y": "0", "in": [1], "out": [0] }
+      ],
+      "overlap": { "found": true, "witness": true }
     }
   ]
 }

@@ -182,7 +182,7 @@ test.describe('relations in the calculator tool of a sitting (#376)', () => {
   test('says a system of two parallel strict inequalities has no overlap in the view, and shades neither between them', async ({ page, appUrl }) => {
     const panel = await openGraphingSitting(page, appUrl, 'e2e-relations-empty');
     await typeRows(panel, ['y>x+1', 'y<x-1']);
-    await expect(overlap(panel)).toHaveText('The shaded regions of r1 and r2 do not overlap anywhere in this view (checked every 4 pixels). Zoom out to look further.');
+    await expect(overlap(panel)).toHaveText('Sampling every 4 pixels found no point that is in all the shaded regions of r1 and r2 in this view. They may still meet along a boundary or in a strip narrower than that. Zoom in to look closer, or out to look further.');
     // Boxes 4 px each way: a band 2 units high is 20 px here, and the box must stay inside it.
     const kinds = async (px: number, py: number) => {
       const box = await boxAround(panel, px, py, 4);
@@ -379,7 +379,7 @@ test.describe('relations on the graph lab, two attempts', () => {
     await settled(scope);
     await page.getByLabel('Row 3', { exact: true }).fill('x>=8');
     await settled(scope);
-    await expect(overlap(scope)).toHaveText('The shaded regions of r1, r2 and r3 do not overlap anywhere in this view (checked every 4 pixels). Zoom out to look further.');
+    await expect(overlap(scope)).toHaveText('Sampling every 4 pixels found no point that is in all the shaded regions of r1, r2 and r3 in this view. They may still meet along a boundary or in a strip narrower than that. Zoom in to look closer, or out to look further.');
     await page.getByRole('button', { name: 'Attempt 1', exact: true }).click();
     await settled(scope);
     expect(await page.locator('#graph-lab-stored').innerText()).toBe(first);
