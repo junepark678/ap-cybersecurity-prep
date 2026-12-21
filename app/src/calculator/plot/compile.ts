@@ -40,8 +40,11 @@ export interface PlottableFunction {
    * derivative or an integral in it). Absent: none is known.
    */
   readonly rounding?: (x: number, budget: Budget) => Generator<void, number | Failure | null>;
-  /** Absolute error for root brackets. Infinity indicates an uncertain power domain, and null means no bound is known. */
-  readonly rootRounding?: PlottableFunction['rounding'];
+  /**
+   * Absolute error for root brackets. Infinity indicates an uncertain power domain, and null means no bound is known.
+   * With `checkOutside`, -Infinity certifies that a power is outside its real domain.
+   */
+  readonly rootRounding?: (x: number, budget: Budget, checkOutside?: boolean) => Generator<void, number | Failure | null>;
   /**
    * Why the function cannot be evaluated at any x (a row it names failed), or null. Evaluates the rows it names, once,
    * the first time any function of the set is evaluated.
@@ -290,15 +293,16 @@ function plottable(
     if (isFailure(result)) return direct ? result : stripCall(result, name);
     return { code: 'syntax', span: { start: 0, end: input.text.length }, message: 'This row has no value.' };
   }
-  function* rounding(x: number, budget: Budget, certified = false): Generator<void, number | Failure | null> {
+  function* rounding(x: number, budget: Budget, certified = false, checkOutside = false): Generator<void, number | Failure | null> {
     const { bindings, errors, rootErrors } = yield* definitions.withErrors();
     const names = { binding: (name: string) => bindings.get(name), error: (name: string) => (certified ? rootErrors : errors).get(name) };
-    const bound = roundingOf(expression, parameter, x, names, angle, budget, certified);
+    const bound = roundingOf(expression, parameter, x, names, angle, budget, certified, checkOutside);
     yield;
     return bound === 'budget' ? { code: 'budgetExceeded', span: NOWHERE, message: 'The calculation is too long to finish.' } : bound;
   }
   const valueAt = (x: number): number | Failure => finish(evaluate(x, { remaining: LIMITS.maxSteps }));
-  return { ok: true, id: input.id, text: input.text, label, evaluate, valueAt, definition, rounding, rootRounding: (x, budget) => rounding(x, budget, true) };
+  return { ok: true, id: input.id, text: input.text, label, evaluate, valueAt, definition, rounding,
+    rootRounding: (x, budget, checkOutside) => rounding(x, budget, true, checkOutside) };
 }
 
 /** `<` read from the other side: `a < b` is `b > a`. */

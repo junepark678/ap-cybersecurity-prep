@@ -118,6 +118,36 @@ it('keeps reliable power crossings and an exact domain endpoint', () => {
   ]);
 });
 
+it.each([
+  ['(x-0.1)^0.5', 'sqrt(x-0.1)', [0.1]],
+  ['(3-x^2)^(1/2)', 'sqrt(3-x^2)', [-Math.sqrt(3), Math.sqrt(3)]],
+] as const)('reports the same domain endpoint roots for %s and %s', (power, sqrt, expected) => {
+  for (const columns of [160, 261, 533, 800, 1300]) {
+    const { points, notes } = plot(power, columns);
+    const roots = points.filter(point => shownBy('roots', point));
+    expect(roots.map(point => point.xText)).toEqual(
+      plot(sqrt, columns).points.filter(point => shownBy('roots', point)).map(point => point.xText),
+    );
+    expect(roots).toHaveLength(expected.length);
+    for (const [index, point] of roots.entries()) {
+      expect(point.kinds).toEqual(['root', 'endpoint']);
+      expect(Math.abs(point.x - expected[index]!)).toBeLessThanOrEqual(point.xError);
+    }
+    expect(notes).toEqual([]);
+  }
+});
+
+it.each([
+  '(x-(1+1e-16-0.9))^0.5', // The exact endpoint is 0.1000000000000001, beyond the sampled x tolerance.
+  '(x-0.1)^0.5+1e-9', // The domain ends near 0.1, where the function remains above zero.
+])('keeps the endpoint root unresolved for %s', text => {
+  for (const columns of [160, 800, 1300]) {
+    const { points, notes } = plot(text, columns);
+    expect(points.filter(point => shownBy('roots', point))).toEqual([]);
+    expect(notes).toEqual([expect.objectContaining({ kind: 'unresolved' })]);
+  }
+});
+
 it('does not report a resolved root at the removable hole at any width', () => {
   const failures: number[] = [];
   for (const columns of EVERY) {

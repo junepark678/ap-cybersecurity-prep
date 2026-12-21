@@ -40,15 +40,16 @@ export interface Names {
 interface Frame { readonly name: string; readonly bound: Bounded; readonly parent: Frame | null }
 
 class Stop {
-  constructor(readonly budget: boolean, readonly uncertainDomain = false) {}
+  constructor(readonly budget: boolean, readonly domain?: 'uncertain' | 'outside') {}
 }
 
 /**
  * The bound on the rounding in `body` evaluated with `parameter` = x (null for a bare value), the way the evaluator computes it:
  * 'budget' when `budget` runs out first (one step a node visited, as for an evaluation), null where there is none.
+ * With `checkOutside`, -Infinity certifies that x is outside the real domain of a row that is itself a positive power.
  */
 export function roundingOf(
-  body: Node, parameter: string | null, x: number, names: Names, angle: Angle, budget: Budget, certified = false
+  body: Node, parameter: string | null, x: number, names: Names, angle: Angle, budget: Budget, certified = false, checkOutside = false
 ): number | null | 'budget' {
   let visits = 0;
   // Intern the origin of inexact values so subtracting the same real value cancels its common error.
@@ -81,7 +82,7 @@ export function roundingOf(
         const binding = names.binding(node.name);
         const error = names.error(node.name);
         if (binding?.kind !== 'value' || error === null || (certified && error === undefined)) throw new Stop(false);
-        if (error === Infinity) throw new Stop(false, true);
+        if (error === Infinity) throw new Stop(false, 'uncertain');
         return track(exactly(binding.value, error ?? U * Math.abs(binding.value)), 'name ' + node.name);
       }
       case 'unary': {
@@ -97,6 +98,12 @@ export function roundingOf(
       case 'binary': {
         const left = visit(node.left, scope), right = visit(node.right, scope);
         const exponent = node.op === '^' ? node.right : null;
+        // A power in a larger expression can end where the expression's limit is nonzero.
+        if (checkOutside && node === body && exponent && left.value < -left.error &&
+            right.value > 0 && Math.abs(right.value - Math.round(right.value)) > right.error) {
+          const ratio = literalRatio(exponent);
+          if (!ratio || ratio.denominator % 2 === 0) throw new Stop(false, 'outside');
+        }
         return certified ? track(binary(node.op, left, right, exponent), node.op, [left, right]) :
           estimatedBinary(node.op, left, right, exponent);
       }
@@ -116,7 +123,11 @@ export function roundingOf(
     const result = visit(body, parameter === null ? null : { name: parameter, bound: { value: x, error: 0 }, parent: null });
     return Number.isFinite(result.error) ? result.error : null;
   } catch (error) {
-    if (error instanceof Stop) return error.budget ? 'budget' : error.uncertainDomain ? Infinity : null;
+    if (error instanceof Stop) {
+      if (error.budget) return 'budget';
+      if (error.domain === 'uncertain') return Infinity;
+      return error.domain === 'outside' ? -Infinity : null;
+    }
     // A domain failure: the evaluation fails there too, so there is nothing to bound.
     if (error instanceof MathFailure) return null;
     throw error;
@@ -199,13 +210,13 @@ function binary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, 
       if ((l <= e || (r > 0 && r < 1)) &&
           (integer || (exponent && ratio && ratio.denominator % 2 === 1 && literalRatio(exponent, exactLiteral)))) {
         // Odd-denominator powers are real on either side. A negative exponent still has a pole at zero.
-        if (r < 0 && Math.abs(l) <= e) throw new Stop(false, true);
+        if (r < 0 && Math.abs(l) <= e) throw new Stop(false, 'uncertain');
         const p = l < 0 && ratio && !Number.isInteger(r) ? ratio.numerator / ratio.denominator : r;
         return rounded(value, rootPowerError(Math.abs(l), e, p, right.error + Math.abs(p - r)), e === 0 && l === 0);
       }
       if (e === 0 && right.error === 0) return rounded(value, 0);
       if (l === 0 && e === 0 && r > right.error) return exactly(0, 0);
-      if (l - e <= 0) throw new Stop(false, true);
+      if (l - e <= 0) throw new Stop(false, 'uncertain');
       const low = (l - e) * (1 - U), high = (l + e) * (1 + U);
       const rLow = (r - right.error) - U * Math.abs(r - right.error);
       const rHigh = (r + right.error) + U * Math.abs(r + right.error);

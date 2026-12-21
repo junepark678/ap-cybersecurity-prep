@@ -367,12 +367,12 @@ function* valueOf(fn: PlottableFunction, x: number, budget: Budget): Generator<v
 }
 
 /** The bound on the rounding in the value of each of `rows` at `x`, summed (`PlottableFunction.rounding`); null if one gives none. */
-function* roundingBound(rows: readonly PlottableFunction[], x: number, budget: Budget, certified = false): Generator<void, number | null> {
+function* roundingBound(rows: readonly PlottableFunction[], x: number, budget: Budget, certified = false, checkOutside = false): Generator<void, number | null> {
   let sum = 0;
   for (const row of rows) {
     const rounding = certified ? row.rootRounding : row.rounding;
     if (!rounding) return null;
-    const bound = yield* rounding(x, budget);
+    const bound = yield* rounding(x, budget, checkOutside);
     if (bound === null) return null;
     if (typeof bound !== 'number') {
       if (bound.code === 'budgetExceeded') throw new Exhausted();
@@ -1220,7 +1220,7 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
     if (end.zero && inFlat(flats.covered, end.x, context)) continue;
     if (end.open) { found.notes.push({ kind: 'gap', ids, at: Number(end.xText), atText: end.xText }); continue; }
     const root = end.zero && !knownIn(zeros, end.x, end.xError, context);
-    if (root && (yield* roundingBound([fn], end.x, budget, true)) === Infinity) {
+    if (root && (yield* roundingBound([fn], end.x, budget, true)) === Infinity && !(yield* bracketsPowerDomain(fn, end, budget))) {
       if (!broad.some(band => band.from <= end.x && end.x <= band.to)) found.notes.push({ kind: 'unresolved', ids, at: [end.x] });
       continue;
     }
@@ -1233,10 +1233,19 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
 /** An end of a domain inside the view (`domainEnds`). */
 interface DomainEnd {
   readonly x: number; readonly y: number; readonly xError: number; readonly yError: number; readonly xText: string;
+  readonly direction: -1 | 1;
   /** The end as printed is not in the domain: the graph runs up to a point it never reaches (`x ln(x)` at 0). */
   readonly open: boolean;
   /** f there is zero, to within what it is known to and the root bar. */
   readonly zero: boolean;
+}
+
+/** A power domain may be uncertain at the sampled endpoint even when its edge is inside the reported x tolerance. */
+function* bracketsPowerDomain(fn: PlottableFunction, end: DomainEnd, budget: Budget): Generator<void, boolean> {
+  const offset = end.direction * end.xError;
+  const inside = yield* roundingBound([fn], end.x + offset, budget, true);
+  return inside !== null && Number.isFinite(inside) &&
+    (yield* roundingBound([fn], end.x - offset, budget, true, true)) === -Infinity;
 }
 
 /**
@@ -1301,7 +1310,7 @@ function* domainEnds(fn: PlottableFunction, curve: Curve, context: Context, budg
       open = (yield* valueOf(fn, Number(xText), budget)) === undefined;
     }
     const zero = Math.abs(y) <= context.rootBar && Math.abs(y) <= Math.max(yError, 2 * noise);
-    ends.push({ x: inside, y, xError, yError, xText, open, zero });
+    ends.push({ x: inside, y, xError, yError, xText, direction, open, zero });
   }
   return ends;
 }

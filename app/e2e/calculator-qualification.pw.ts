@@ -435,6 +435,21 @@ test('ME1.7 expanded multiple roots probe', async ({ page, appUrl }, info) => {
     { view: { ...view, xMin: 0.99, xMax: 1.01 }, columns: 160, height: 400 });
   expect.soft(powerEdge.roots).toEqual([]);
   expect.soft(powerEdge.notes.filter(note => note.kind === 'rootBand' && !note.unresolved)).toEqual([]);
+  for (const [text, expected] of [
+    ['(x-0.1)^0.5', [0.1]],
+    ['(3-x^2)^(1/2)', [-Math.sqrt(3), Math.sqrt(3)]],
+  ] as const) {
+    const widths = [160, 261, 533, 800, 1300];
+    const records = await page.evaluate(({ text, specs }) => window.qualificationEngine.rootRecords(text, specs), {
+      text, specs: widths.map(columns => ({ view, columns, height: 400 })),
+    });
+    for (const [index, { roots, notes }] of records.entries()) {
+      const label = `${text}, ${widths[index]} columns`;
+      expect.soft(roots.map(point => point.kinds), label).toEqual(expected.map(() => ['root', 'endpoint']));
+      expect.soft(roots.every((point, i) => Math.abs(point.x - expected[i]!) <= point.xError), label).toBe(true);
+      expect.soft(notes, label).toEqual([]);
+    }
+  }
   const [hole] = await page.evaluate(spec => window.qualificationEngine.rootRecords('(x^2-6*x+9)/(x-3)', [spec]),
     { view, columns: 980, height: 400 });
   expect(hole.roots).toEqual([]);
