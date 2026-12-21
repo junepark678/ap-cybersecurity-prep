@@ -198,12 +198,13 @@ def check_q08() -> dict[str, Any]:
     )
 
 
-Q09_TASK = r"Find net change over the first <<days>> days, to the nearest thousandth."
+Q09_TASK = r"Find the expected net change in the first <<days>> days, to the nearest thousandth."
 Q09_BINDINGS = [
     bound(
         "stem",
-        "A streaming service gains subscribers at <<gain_base>>+<<gain_rate>>t accounts per day "
-        "and loses them at <<loss_base>>+<<loss_quadratic>>t^<<power>> accounts per day. "
+        "Let t be days since the period began. Expected gain rate: "
+        "<<gain_base>>+<<gain_rate>>t accounts/day; expected loss rate: "
+        "<<loss_base>>+<<loss_quadratic>>t^<<power>> accounts/day. "
         + Q09_TASK,
     ),
     bound("path", "(<<gain_base>>+<<gain_rate>>*x)-(<<loss_base>>+<<loss_quadratic>>*x^2)"),

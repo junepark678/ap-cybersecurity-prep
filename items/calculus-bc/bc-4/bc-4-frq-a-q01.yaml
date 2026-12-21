@@ -97,7 +97,7 @@ parts:
       - id: b1
         skill_group: '1.C-1.D'
         kind: setup
-        earns: 'Gives any equivalent correct volume setup over \(0\) to \(2\), including washers \(\pi\int_0^2((2x)^2-(x^2)^2)\,dx\) or shells \(2\pi\int_0^4 y(\sqrt y-y/2)\,dy\). Shells are accepted as an equivalent setup.'
+        earns: 'Gives any equivalent correct volume setup over the full region, including washers \(\pi\int_0^2((2x)^2-(x^2)^2)\,dx\) or shells \(2\pi\int_0^4 y(\sqrt y-y/2)\,dy\). Shells are accepted as an equivalent setup.'
         not_earned: 'Does not give a correct volume setup or uses incorrect radii, shell height, or bounds.'
         setup: 'An equivalent washer or cylindrical-shell volume integral over the full region.'
         methods: [washer-method, calculator-washers]
