@@ -24,16 +24,15 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-prepositional-complement
-  concept: gerund-complement-preserve-ambiguity
+  concept: gerund-complement-translation-constraint
   evidence_kind: verb-form-and-context
   direction: preserve-uncertainty
 passage:
   kind: text
   paragraphs:
-  - A translator preparing a bilingual poetry collection kept the original poems’ unresolved images
-    and shifting tone. In English drafts, she changed line breaks to preserve rhythm and replaced
-    a few idioms that would confuse readers. Her goal was to make each poem accessible ______ its
-    deliberate ambiguity.
+  - A translator revising a cycle of poems recast several lines so their rhythm carried into English.
+    The new versions clarified the speakers’ shifting viewpoints ______ the uncertainty that gives
+    the cycle its meaning.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,26 +45,25 @@ key: C
 support:
   convention: gerund-after-preposition
   quotes:
-  - Her goal was to make each poem accessible ______ its deliberate ambiguity.
+  - The new versions clarified the speakers’ shifting viewpoints ______ the uncertainty that gives
+    the cycle its meaning.
 rationale:
 - type: paragraph
-  text: Choice C is correct. “Without erasing” is a grammatically complete prepositional phrase
-    and captures the aim of preserving ambiguity while improving accessibility.
+  text: Choice C is correct. After the preposition “without,” the sentence requires a gerund; the
+    resulting phrase also states the translator’s constraint.
 - type: paragraph
-  text: Choice A is incorrect. The preposition “without” requires a noun or gerund, not the bare
-    verb “erase.”
+  text: Choice A is incorrect. A bare verb cannot serve as the complement of “without.”
 - type: paragraph
-  text: Choice B is incorrect. “Erased” is a past participle and cannot serve as the complement
-    of “without” here.
+  text: Choice B is incorrect. A past-tense form cannot serve as the complement of “without.”
 - type: paragraph
-  text: Choice D is incorrect. The finite verb “erases” cannot function as the complement of “without.”
+  text: Choice D is incorrect. A finite verb cannot serve as the complement of “without.”
 distractors:
 - option: A
-  error: bare-verb-after-preposition
-  note: The preposition “without” requires a noun or gerund, not the bare verb “erase.”
+  error: bare-form
+  note: A bare verb cannot serve as the complement of “without.”
 - option: B
-  error: past-participle-complement-error
-  note: “Erased” is a past participle and cannot serve as the complement of “without” here.
+  error: past-form
+  note: A past-tense form cannot serve as the complement of “without.”
 - option: D
-  error: finite-verb-after-preposition
-  note: The finite verb “erases” cannot function as the complement of “without.”
+  error: finite-form
+  note: A finite verb cannot serve as the complement of “without.”

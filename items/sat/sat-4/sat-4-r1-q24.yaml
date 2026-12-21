@@ -24,53 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-choice
-  concept: archive-digitization-summary-with-access-limits
+  concept: gripper-pad-tradeoff-summary
   evidence_kind: paired-benefit-and-limit
   direction: restatement
 passage:
   kind: text
   paragraphs:
-  - A regional archive has scanned a collection of handwritten ferry timetables from the 1930s.
-    Its catalog records each timetable's route and date, and scans let readers enlarge faint entries
-    from home. Several sheets have torn corners that hide departure times, however, so staff keep
-    the originals available for consultation. ______, the online collection makes many schedules
-    easier to inspect, but it cannot recover information missing from the damaged sheets.
+  - An engineering class tested two rubber pads on a small gripper. Each pad lifted the same set
+    of smooth blocks ten times, and students recorded whether a block slipped at least once during
+    its lifts. Pad A had slips on three blocks; Pad B had slips on seven. Pad B completed each lift
+    faster, however. ______, Pad A slipped on fewer tested blocks, while Pad B kept its speed advantage.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For example
-  B: Instead
-  C: As a result
-  D: In sum
+  A: For instance
+  B: Meanwhile
+  C: Instead
+  D: Overall
 key: D
 support:
   quotes:
-  - scans let readers enlarge faint entries from home
-  - Several sheets have torn corners that hide departure times
-  - staff keep the originals available for consultation
+  - Pad A had slips on three blocks; Pad B had slips on seven.
+  - Pad B completed each lift faster, however.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The final sentence condenses both benefits and limits stated in the
-    passage, matching the balanced conclusion that follows.
+  text: Choice D is correct. The final sentence draws together the trial’s comparison and its stated
+    qualification about faster lifts.
 - type: paragraph
-  text: Choice A is incorrect. The final sentence summarizes the collection’s benefits and limits
-    instead of giving one instance.
+  text: Choice A is incorrect. The conclusion summarizes the full trial instead of introducing one
+    example.
 - type: paragraph
-  text: Choice B is incorrect. The online scans supplement access to the originals; they do not
-    replace the originals.
+  text: Choice B is incorrect. The final statement summarizes outcomes rather than describing concurrent
+    events.
 - type: paragraph
-  text: Choice C is incorrect. This wording presents the final sentence as a consequence, although
-    it summarizes two established points.
+  text: Choice C is incorrect. The conclusion does not replace the trial’s findings with a different
+    result.
 distractors:
 - option: A
-  error: unsupported-example
-  note: The final sentence summarizes the collection’s benefits and limits instead of giving one
-    instance.
+  error: example
+  note: The conclusion summarizes the full trial instead of introducing one example.
 - option: B
-  error: unsupported-replacement
-  note: The online scans supplement access to the originals; they do not replace the originals.
+  error: simultaneity
+  note: The final statement summarizes outcomes rather than describing concurrent events.
 - option: C
-  error: unsupported-causation
-  note: This wording presents the final sentence as a consequence, although it summarizes two established
-    points.
+  error: replacement
+  note: The conclusion does not replace the trial’s findings with a different result.

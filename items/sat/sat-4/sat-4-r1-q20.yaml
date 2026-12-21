@@ -24,50 +24,48 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-verb-form
-  concept: future-scheduled-outdoor-evaluation
+  concept: future-inversion-after-report
   evidence_kind: time-cue-and-subject
   direction: match-number-and-time
 passage:
   kind: text
   paragraphs:
-  - Materials engineer Nia Patel tested a coating on rooftop panels under a heat lamp. Coated samples
-    absorbed less heat than untreated ones. For the next phase, the team has reserved an outdoor
-    test site and scheduled measurements for early spring; the researchers ______ the coating under
-    changing wind and cloud conditions then.
+  - Materials engineer Nia Patel has finished the heat-lamp comparison of coated and untreated rooftop
+    panels. The outdoor phase begins next spring, after the current report is filed; only then ______
+    the researchers evaluate the coating under wind and cloud conditions.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: are evaluating
-  B: will evaluate
-  C: evaluated
-  D: have evaluated
+  A: did
+  B: will
+  C: have
+  D: had
 key: B
 support:
   convention: verb-tense
   quotes:
-  - the researchers ______ the coating under changing wind and cloud conditions then.
+  - only then ______ the researchers evaluate the coating under wind and cloud conditions.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The scheduled outdoor phase is in the future, so “will evaluate” expresses
-    the planned action at that time.
+  text: Choice B is correct. After the fronted restrictive phrase “only then,” English places the
+    auxiliary before the subject; “will” also matches the future outdoor phase.
 - type: paragraph
-  text: Choice A is incorrect. The present progressive says the evaluation is underway, but the
-    passage places it in the future.
+  text: Choice A is incorrect. This inverted past auxiliary places the outdoor evaluation in the
+    past.
 - type: paragraph
-  text: Choice C is incorrect. The simple past places the evaluation before the scheduled early-spring
-    phase.
+  text: Choice C is incorrect. This perfect auxiliary would describe an evaluation already completed
+    by that future point.
 - type: paragraph
-  text: Choice D is incorrect. The present perfect describes a completed evaluation, contrary to
-    the stated plan.
+  text: Choice D is incorrect. This past-perfect auxiliary requires a past reference point that
+    the sentence does not provide.
 distractors:
 - option: A
-  error: present-progressive-time-mismatch
-  note: The present progressive says the evaluation is underway, but the passage places it in the
-    future.
+  error: past-inversion
+  note: This inverted past auxiliary places the outdoor evaluation in the past.
 - option: C
-  error: simple-past-time-mismatch
-  note: The simple past places the evaluation before the scheduled early-spring phase.
+  error: perfect-inversion
+  note: This perfect auxiliary would describe an evaluation already completed by that future point.
 - option: D
-  error: present-perfect-time-mismatch
-  note: The present perfect describes a completed evaluation, contrary to the stated plan.
+  error: past-perfect-inversion
+  note: This past-perfect auxiliary requires a past reference point that the sentence does not provide.

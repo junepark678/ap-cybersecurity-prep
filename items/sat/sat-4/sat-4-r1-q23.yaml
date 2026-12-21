@@ -24,55 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-choice
-  concept: marsh-elevation-observation-limited-inference
+  concept: museum-signs-trial-evidence-limit
   evidence_kind: evidence-to-conclusion
   direction: result
 passage:
   kind: text
   paragraphs:
-  - At a coastal marsh, ecologist Ana Ruiz tracked young cordgrass through a month of unusually
-    high tides. Shoots in shallow channels were bent by the current, while those on slightly raised
-    hummocks stayed upright. By the final survey, the upright shoots had produced more new leaves.
-    The team had not measured root strength, so it could not tell whether elevation alone explained
-    the difference. ______, the field notes support a link between the raised ground and steadier
-    early growth, while leaving the cause unresolved.
+  - A science museum worried that families might struggle to choose among hands-on exhibits grouped
+    by age range. Staff tested a new set of color-coded signs during a busy weekend. Most visiting
+    families selected a suitable activity within a minute, and few asked staff to interpret the
+    labels. ______, the trial offers evidence about how quickly visitors used the signs, though
+    it does not show whether every family understood them.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Even so
-  B: For instance
-  C: At the same time
-  D: Taken together
+  A: For example
+  B: As a result
+  C: In addition
+  D: By contrast
 key: D
 support:
   quotes:
-  - By the final survey, the upright shoots had produced more new leaves.
-  - The team had not measured root strength, so it could not tell whether elevation alone explained
-    the difference.
+  - Most visiting families selected a suitable activity within a minute, and few asked staff to
+    interpret the labels.
+  - the trial offers evidence about how quickly visitors used the signs
 rationale:
 - type: paragraph
-  text: Choice D is correct. The observations establish an association between raised ground and
-    early growth, while the unmeasured root strength prevents a causal conclusion.
+  text: Choice D is correct. The final sentence sets the walk-in trial’s measured selection pattern
+    against the earlier concern that the labels might confuse families.
 - type: paragraph
-  text: Choice A is incorrect. No preceding claim is contradicted; the final sentence draws a limited
-    conclusion from the observations.
+  text: Choice A is incorrect. The sentence gives the trial’s outcome in contrast to the concern,
+    not an instance of a preceding claim.
 - type: paragraph
-  text: Choice B is incorrect. The final sentence synthesizes the observations rather than giving
-    an example of an earlier claim.
+  text: Choice B is incorrect. The labels’ effect is reported, but the passage does not establish
+    that the labels alone caused the outcome.
 - type: paragraph
-  text: Choice C is incorrect. The sentence states an inference from the survey, not an event occurring
-    simultaneously with another.
+  text: Choice C is incorrect. The sentence answers the stated concern instead of adding another
+    independent feature.
 distractors:
 - option: A
-  error: unsupported-concession
-  note: No preceding claim is contradicted; the final sentence draws a limited conclusion from the
-    observations.
+  error: example
+  note: The sentence gives the trial’s outcome in contrast to the concern, not an instance of a
+    preceding claim.
 - option: B
-  error: unsupported-example
-  note: The final sentence synthesizes the observations rather than giving an example of an earlier
-    claim.
+  error: causal-overreach
+  note: The labels’ effect is reported, but the passage does not establish that the labels alone
+    caused the outcome.
 - option: C
-  error: unsupported-simultaneity
-  note: The sentence states an inference from the survey, not an event occurring simultaneously
-    with another.
+  error: addition
+  note: The sentence answers the stated concern instead of adding another independent feature.

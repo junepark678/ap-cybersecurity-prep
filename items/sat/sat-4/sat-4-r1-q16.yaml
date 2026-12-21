@@ -24,16 +24,15 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-independent-clauses
-  concept: purpose-clause-distinguishes-record-tool
+  concept: display-arrangement-purpose
   evidence_kind: cause-and-result
   direction: select-logical-connector
 passage:
   kind: text
   paragraphs:
-  - At a mountain weather station, technician Leena Ortiz compared a handwritten snow log with a
-    brass depth gauge used decades earlier. The log records daily measurements; the gauge is the
-    tool that produced them. A display places the two objects side by side, ______ visitors can
-    distinguish the record from the instrument.
+  - At a mountain weather station, technician Leena Ortiz compared a handwritten snow log with the
+    brass gauge that produced its measurements. The display label identifies each object’s role;
+    the two objects are placed side by side, ______ visitors can compare the record with its instrument.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,28 +45,28 @@ key: A
 support:
   convention: subordinating-conjunction
   quotes:
-  - A display places the two objects side by side, ______ visitors can distinguish the record from
-    the instrument.
+  - the two objects are placed side by side, ______ visitors can compare the record with its instrument.
 rationale:
 - type: paragraph
-  text: Choice A is correct. “So that” introduces the purpose clause explaining why the display
-    places the objects together.
+  text: 'Choice A is correct. The display is arranged for the stated purpose: helping visitors tell
+    the record from the instrument.'
 - type: paragraph
-  text: Choice B is incorrect. It introduces a contrast, but the sentence gives no opposing condition.
+  text: Choice B is incorrect. The text gives no contrast between displaying the objects and distinguishing
+    them.
 - type: paragraph
-  text: Choice C is incorrect. It would make the display the reason visitors can distinguish the
-    objects, reversing the intended purpose relation.
+  text: Choice C is incorrect. This makes the visitors’ distinction the reason for arranging the
+    display, reversing the stated purpose.
 - type: paragraph
-  text: Choice D is incorrect. It coordinates two clauses without expressing the stated purpose
-    of the display.
+  text: Choice D is incorrect. This merely adds a second action and does not express why the display
+    was arranged.
 distractors:
 - option: B
-  error: concession-error
-  note: It introduces a contrast, but the sentence gives no opposing condition.
+  error: contrast
+  note: The text gives no contrast between displaying the objects and distinguishing them.
 - option: C
-  error: cause-direction-error
-  note: It would make the display the reason visitors can distinguish the objects, reversing the
-    intended purpose relation.
+  error: reverse-cause
+  note: This makes the visitors’ distinction the reason for arranging the display, reversing the
+    stated purpose.
 - option: D
-  error: coordination-error
-  note: It coordinates two clauses without expressing the stated purpose of the display.
+  error: coordination
+  note: This merely adds a second action and does not express why the display was arranged.

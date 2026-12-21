@@ -24,16 +24,15 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-clause-relationship
-  concept: causal-caution-directory-evidence
+  concept: directory-records-causal-limit
   evidence_kind: evidence-limitation
   direction: qualify-claim
 passage:
   kind: text
   paragraphs:
-  - A historian compared city directories from before and after a new tram line opened. The later
-    directories listed more businesses near stops, but the directories alone could not show whether
-    the tram caused the increase. The historian therefore limits the claim to a change in recorded
-    listings ______ actual business growth may have had other causes.
+  - A historian compared city directories from before and after a tram line opened. The later directories
+    list more businesses near stops, but they cannot establish why the count changed. The historian
+    reports only the change in listings ______ the records do not identify its cause.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,28 +45,25 @@ key: C
 support:
   convention: subordinating-conjunction
   quotes:
-  - The historian therefore limits the claim to a change in recorded listings ______ actual business
-    growth may have had other causes.
+  - The historian reports only the change in listings ______ the records do not identify its cause.
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. “Because” introduces the reason for limiting the claim: other causes
-    could explain actual growth.'
+  text: 'Choice C is correct. The clause gives the historian’s reason for limiting the claim: the
+    directory comparison cannot establish the cause of the increase.'
 - type: paragraph
-  text: Choice A is incorrect. It would signal a concession rather than explain why the claim is
-    limited.
+  text: Choice A is incorrect. This signals a concession, while the clause explains the reason for
+    the limitation.
 - type: paragraph
-  text: Choice B is incorrect. It makes the limitation depend on a condition that the passage does
-    not propose.
+  text: Choice B is incorrect. This makes the limitation conditional on other causes being possible.
 - type: paragraph
-  text: Choice D is incorrect. It suggests simultaneity or contrast instead of the stated reason
-    for caution.
+  text: Choice D is incorrect. This sets up a contrast or time relation rather than the stated reason.
 distractors:
 - option: A
-  error: concession-not-reason
-  note: It would signal a concession rather than explain why the claim is limited.
+  error: concession
+  note: This signals a concession, while the clause explains the reason for the limitation.
 - option: B
-  error: condition-not-reason
-  note: It makes the limitation depend on a condition that the passage does not propose.
+  error: condition
+  note: This makes the limitation conditional on other causes being possible.
 - option: D
-  error: time-or-contrast
-  note: It suggests simultaneity or contrast instead of the stated reason for caution.
+  error: contrast
+  note: This sets up a contrast or time relation rather than the stated reason.
