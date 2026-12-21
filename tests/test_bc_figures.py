@@ -309,3 +309,63 @@ def test_the_description_of_a_region_and_a_polar_curve_state_the_geometry() -> N
     assert "r positive from θ = 0 to 2.3, negative from θ = 2.3 to 3.98" in polar
     assert "(r = −1, θ = π)" in polar
     assert "2 + 3 cos θ" in figures.describe_alt(_pilot("bc-1-mcq-b-q11"))
+
+
+# -- the final narrow check of #355 (PR #454, c9e4cad1): three inputs of the generator ----
+
+
+def _graph(
+    curves: list[dict[str, Any]], points: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
+    spec = {
+        "schema_version": 1,
+        "id": "bc-1-mcq-a-q99",
+        "kind": "function-graph",
+        "title": "Graph of a function",
+        "window": {"x": [-4, 4], "y": [-4, 4]},
+        "grid": {"step": 1},
+        "curves": curves,
+    }
+    if points:
+        spec["points"] = points
+    return figures.normalize(spec)
+
+
+def test_a_graph_given_by_data_alone_is_described_from_its_points() -> None:
+    """The final check, bug 1: `{id: f, data: [[-3,-1],[0,2],[3,-1]]}` with no marks raised
+    `ValueError: min() iterable argument is empty` in `describe_alt`."""
+    spec = _graph([{"id": "f", "data": [[-3, -1], [0, 2], [3, -1]]}])
+    assert figures.spec_problems(spec) == []
+    assert figures.describe_alt(spec) == (
+        "Graph of the curve f on the interval from x = −3 to 3, with no marked points."
+    )
+    assert "(−3, −1), (0, 2) and (3, −1)" in figures.describe_long(spec)
+    figures.render(spec)
+
+
+def test_a_constant_curve_is_level_and_never_rising_or_falling() -> None:
+    """Bug 2: `expr: "2"` on [-3, 3] read "starts at (−3, 2), falls to (3, 2)"."""
+    spec = _graph([{"id": "f", "expr": "2", "domain": [-3, 3]}])
+    text = figures.describe_long(spec)
+    assert "starts at (−3, 2), stays level to (3, 2)" in text
+    assert "rises" not in text and "falls" not in text
+
+
+def test_a_polar_radius_that_is_nonnegative_with_a_zero_on_a_sample_is_not_negative() -> None:
+    """Bug 3: q11's curve changed to `2+2*cos(x)` (the zero at pi falls exactly on a sample)
+    read "r negative from θ = 0 to 6.28"."""
+    spec = _pilot("bc-1-mcq-b-q11")
+    spec["polar"]["expr"] = "2+2*cos(x)"
+    spec["polar"]["label"]["text"] = "r = 2 + 2 cos θ"
+    for point, r in zip(spec["points"], [4, 2, 0, 2], strict=True):
+        point["r"] = float(r)
+        point.pop("label", None)
+    assert figures.spec_problems(spec) == []
+    text = figures.describe_long(spec)
+    assert "negative" not in text
+    assert "r positive from θ = 0 to 6.28" in text
+    assert "passes through the pole at θ = 3.14" in text
+    # a true crossing through a sample is still a sign change (q11 itself, and x on [-1, 1])
+    assert "negative from θ = 2.3 to 3.98" in figures.describe_long(_pilot("bc-1-mcq-b-q11"))
+    line = figures.describe_long(_graph([{"id": "f", "expr": "x", "domain": [-1, 1]}]))
+    assert "crosses the x-axis from below to above at x = 0" in line

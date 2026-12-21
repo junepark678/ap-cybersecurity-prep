@@ -849,15 +849,37 @@ def _bisect(f: Any, low: float, high: float) -> float:
     return (low + high) / 2
 
 
+def _crossings(f: Any, xs: list[float], ys: list[float]) -> list[tuple[float, bool]]:
+    """Where f changes sign between the samples: (x, becomes positive). A sample that is exactly
+    zero is skipped, so a crossing through it is found between its nonzero neighbours, and a zero
+    with the same sign on both sides is no crossing."""
+    found: list[tuple[float, bool]] = []
+    last = None
+    for i, y in enumerate(ys):
+        if abs(y) < 1e-12:
+            continue
+        if last is not None and (ys[last] > 0) != (y > 0):
+            found.append((_bisect(f, xs[last], xs[i]), y > 0))
+        last = i
+    return found
+
+
 def _curve_name(curve: dict[str, Any]) -> str:
     label = curve.get("label")
     return f"curve {label['text']}" if label else f"curve {curve['id']}"
 
 
+def _ends(curve: dict[str, Any]) -> tuple[float, float]:
+    """The x-interval a curve covers: its domain, or the first and last x of its data."""
+    if "data" in curve:
+        return curve["data"][0][0], curve["data"][-1][0]
+    return curve["domain"][0], curve["domain"][1]
+
+
 def _describe_curve(curve: dict[str, Any]) -> list[str]:
     name = _curve_name(curve)
     if "data" in curve:
-        points = ", ".join(f"({_n(x)}, {_n(y)})" for x, y in curve["data"])
+        points = _join([f"({_n(x)}, {_n(y)})" for x, y in curve["data"]])
         return [f"The {name} is drawn through the points {points}."]
     low, high = curve["domain"]
     f = _fn(curve["expr"])
@@ -875,18 +897,19 @@ def _describe_curve(curve: dict[str, Any]) -> list[str]:
         way = "rises" if rising else "falls"
         steps.append(f"{way} to a {'high' if rising else 'low'} point at ({_n(x)}, {_n(y)})")
         rising = not rising
-    steps.append(f"{'rises' if rising else 'falls'} to ({_n(high)}, {_n(ys[-1])})")
+    if not turns and abs(ys[-1] - ys[0]) < 1e-9:
+        steps.append(f"stays level to ({_n(high)}, {_n(ys[-1])})")  # a constant is neither
+    else:
+        steps.append(f"{'rises' if rising else 'falls'} to ({_n(high)}, {_n(ys[-1])})")
     sentences = [
         f"Reading from left to right, the {name} starts at ({_n(low)}, {_n(ys[0])}), "
         + _join(steps)
         + "."
     ]
     meets = []
-    for i in range(1, SAMPLES + 1):
-        if ys[i - 1] * ys[i] < 0:
-            x = _bisect(f, xs[i - 1], xs[i])
-            way = "from below to above" if ys[i] > 0 else "from above to below"
-            meets.append(f"crosses the x-axis {way} at x = {_n(x)}")
+    for x, up in _crossings(f, xs, ys):
+        way = "from below to above" if up else "from above to below"
+        meets.append(f"crosses the x-axis {way} at x = {_n(x)}")
     meets += [
         f"touches the x-axis without crossing it at x = {_n(x)}"
         for x, y, _ in turns
@@ -946,10 +969,8 @@ def describe_alt(spec: dict[str, Any]) -> str:
         )
     curves = spec["curves"]
     names = _join([_curve_name(c).removeprefix("curve ") for c in curves])
-    low, high = (
-        min(c["domain"][0] for c in curves if "domain" in c),
-        max(c["domain"][1] for c in curves if "domain" in c),
-    )
+    ends = [_ends(c) for c in curves]
+    low, high = min(e[0] for e in ends), max(e[1] for e in ends)
     if kind == "region":
         region, axis = spec["region"], spec.get("axis")
         end = (
@@ -1019,16 +1040,24 @@ def _describe_polar(spec: dict[str, Any]) -> str:
     r = _fn(polar["expr"])
     thetas = [low + (high - low) * i / POLAR_SAMPLES for i in range(POLAR_SAMPLES + 1)]
     values = [r(t) for t in thetas]
-    zeros = [
-        _bisect(r, thetas[i - 1], thetas[i])
-        for i in range(1, len(thetas))
-        if values[i - 1] * values[i] < 0
-    ]
-    cuts = [low, *zeros, high]
+    crossings = [t for t, _ in _crossings(r, thetas, values)]
+    gap = 2 * (high - low) / POLAR_SAMPLES
+    touches = []
+    for i in range(1, POLAR_SAMPLES):
+        before, here, after = abs(values[i - 1]), abs(values[i]), abs(values[i + 1])
+        if here <= before and here < after:
+            t = _refine(lambda u: abs(r(u)), thetas[i - 1], thetas[i + 1], False)
+            if abs(r(t)) < 1e-6 and all(abs(t - z) > gap for z in crossings):
+                touches.append(t)
+    zeros = sorted([*crossings, *touches])
+    cuts = [low, *crossings, high]
     runs = []
-    for a, b in zip(cuts, cuts[1:], strict=False):
-        sign = "positive" if r((a + b) / 2) > 0 else "negative"
-        runs.append(f"{sign} from \u03b8 = {_n(a)} to {_n(b)}")
+    for a_, b_ in zip(cuts, cuts[1:], strict=False):
+        inside = [
+            v for t, v in zip(thetas, values, strict=True) if a_ <= t <= b_ and abs(v) > 1e-12
+        ]
+        sign = "positive" if inside and inside[len(inside) // 2] > 0 else "negative"
+        runs.append(f"{sign} from \u03b8 = {_n(a_)} to {_n(b_)}")
     sentences = [
         f"The polar curve {name} is drawn for \u03b8 from {t0} to {t1}, with r {_join(runs)}.",
         "Dashed circles about the pole mark each whole radius, and the polar axis is labelled "
