@@ -6854,6 +6854,69 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-1/editorial/reading-round-fourteen.md
   findings: []
+- id: sat-1-E021
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r2-lower-q01
+  - sat-1-r2-lower-q02
+  - sat-1-r2-lower-q03
+  - sat-1-r2-lower-q05
+  - sat-1-r2-lower-q06
+  - sat-1-r2-lower-q08
+  - sat-1-r2-lower-q09
+  - sat-1-r2-lower-q10
+  - sat-1-r2-lower-q15
+  - sat-1-r2-lower-q16
+  - sat-1-r2-lower-q19
+  - sat-1-r2-lower-q20
+  source_sha256: 8d3c4f306b72212a7b48d6948be01f030eede9b700c2c90bc04f3f2a445dc3dd
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-fifteen.md
+  findings:
+  - sat-1-F115
+  - sat-1-F116
+- id: sat-1-E022
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m2-upper-q01
+  - sat-1-m2-upper-q02
+  - sat-1-m2-upper-q03
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q05
+  - sat-1-m2-upper-q06
+  - sat-1-m2-upper-q07
+  - sat-1-m2-upper-q08
+  - sat-1-m2-upper-q09
+  - sat-1-m2-upper-q10
+  - sat-1-m2-upper-q11
+  - sat-1-m2-upper-q12
+  - sat-1-m2-upper-q13
+  - sat-1-m2-upper-q14
+  - sat-1-m2-upper-q15
+  - sat-1-m2-upper-q16
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q18
+  - sat-1-m2-upper-q19
+  - sat-1-m2-upper-q20
+  - sat-1-m2-upper-q21
+  - sat-1-m2-upper-q22
+  source_sha256: 67f723429e02686a8abd7f0d63b3f549705b24aad18221f6faf76e9ab271cc34
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-round-fifteen.md
+  findings:
+  - sat-1-F117
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7581,13 +7644,13 @@ findings:
 - id: sat-1-F109
   item: sat-1-m2-upper-q12
   kind: duplicate
-  status: open
+  status: withdrawn
   summary: The interval gives margin of error 1.4 mm, but B12 already tests interpreting a population-mean
     margin of error; revise to test a distinct M-PDA-06 reasoning task.
 - id: sat-1-F110
   item: sat-1-m2-upper-q17
   kind: duplicate
-  status: open
+  status: withdrawn
   summary: "Matching coefficients and constants for infinitely many solutions repeats B17\u2019s core\
     \ reasoning; revise to use a distinct M-A-01 task structure."
 - id: sat-1-F111
@@ -7614,3 +7677,24 @@ findings:
   status: fixed
   summary: The fingerprint calls for identifying a minority and a majority within a subgroup. The task
     instead asks for a count that removes overlap and a sourced description without assigning a motive.
+- id: sat-1-F115
+  item: sat-1-r2-lower-q02
+  kind: rationale
+  status: open
+  summary: The rationale and distractor note for D say the player accepts lessons. The passage says the
+    older players teach her openings and does not describe her response. Ground the rejection of arrogance
+    in the absence of boastful conduct and the evidence of persistence.
+- id: sat-1-F116
+  item: sat-1-r2-lower-q05
+  kind: rationale
+  status: open
+  summary: The rationale and distractor note for B treat rehearsing for a week as proof of adequate preparation.
+    The text establishes effort and gives a specific cause for the change in delivery. Explain that it
+    gives no evidence that insufficient preparation caused the shift.
+- id: sat-1-F117
+  item: sat-1-m2-upper-q11
+  kind: duplicate
+  status: open
+  summary: A10 and C11 both give the total amount and two per-unit weights, use the weighted total to
+    solve for one component, and ask for the lower-weight component in A10 and higher-weight component
+    in C11. The percentage-to-mass conversion adds arithmetic while preserving the same reasoning.

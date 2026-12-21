@@ -189,3 +189,13 @@ GPT-6 Luna reported these concerns in [E018](../sat-1/editorial/math-round-suppl
 **sat-1-F109 withdrawn in sat-d-3061.** Lower 12 constructs the interval 29 to 35 minutes from a rider mean and a stated margin. Upper 12 recovers the 1.4 mm half-width and distinguishes a population estimate from a prediction for another sample. The interpretation is shared, but neither prompt supplies the other’s inputs, direction or distractor decision.
 
 **sat-1-F110 withdrawn in sat-d-3063.** Lower 17 already has equal x-coefficients. Expanding and matching the constant gives -9. Upper 17 needs both 3a = b + 23 and 5 − 4a = b, then b − a. The identity principle is shared, but the single constant in the first equation cannot determine either parameter in the second.
+
+## Independent recheck at 69a084d7
+
+The [two-pass Math review](../sat-1/editorial/math-round-fifteen.md) covers all 22 upper Math items. E018 and the Astra dispositions above remain as history. Luna had edited questions and Astra was a primary solver, so neither is the editor of record here. GPT-6.2 Sol independently [compared all 67 cross-module pairs](../sat-1/editorial/math-round-fifteen-cross.md). The pilot excludes Sol’s prior supplemental solve from every decision.
+
+The inventory `f4aeea219055d8d2e54b0f8e614bf863a90f551e70680b1d5be479decd6da93e` covers 147 items and 10,731 pairs. All 103 refreshed stem and 13 lexical matches were false positives. The separate editorial comparison found a repeated weighted-total task in Math, recorded as F117 for revision.
+
+**sat-1-F109 withdrawn in sat-d-3297.** B12 adds and subtracts a supplied margin from a supplied sample mean to construct a population-mean interval. C12 halves the width of a supplied interval and interprets the margin for the population mean.
+
+**sat-1-F110 withdrawn in sat-d-3299.** B17 matches a single constant after expansion because the x coefficients already match. C17 matches two independent coefficients in a one-variable identity and subtracts the resulting constants.
