@@ -33,35 +33,36 @@ passage:
   kind: text
   paragraphs:
   - In a teaching case about the invented city of Torvale, historians have long explained its walls as
-    a defense against the raiders of the 1420s. The city's building accounts record work beginning in 1409,
-    the same year the city and its bishop disputed who could collect tolls at the gates; the first recorded
-    raid came in 1421. One interpretation therefore treats the walls as an assertion of control over the
-    gates at first, while allowing that they later served a defensive purpose.
+    protection from the raiders of the 1420s. Mara Venn objects that construction began in 1409, twelve
+    years before the first recorded raid in 1421, so that raid cannot explain the walls' original purpose.
+    She also notes that 1409 was the year the city and its bishop disputed who could collect tolls at the
+    gates. Venn therefore argues that the walls first asserted the city's control over the gates; their
+    later use against raiders remains possible.
 stem:
 - type: paragraph
-  text: Which choice best describes the overall structure of the text?
+  text: Which choice best describes how Venn develops her argument?
 options:
-  A: It gives a defense-based explanation, presents a construction date that precedes the first recorded raid and coincides with a toll dispute, then proposes gate control as the initial purpose while retaining a later defensive use.
-  B: It gives a defense-based explanation, presents a construction date that precedes the first recorded raid and coincides with a toll dispute, then proposes defense as the initial purpose and gate control as the later use.
-  C: It gives a defense-based explanation, presents a construction date before the first recorded raid, then proposes that gate control was the walls' sole purpose throughout their history.
-  D: It gives a defense-based explanation, presents the toll dispute and early construction date, then treats those details as confirmation that the walls were built in response to the later raids.
+  A: She cites the date gap against the raid explanation, then links construction to the toll dispute as evidence of initial gate control, while allowing later defense.
+  B: She treats the toll dispute as evidence of an initial defensive purpose, then uses the raid to argue that gate control became the later purpose.
+  C: She accepts the raid as the cause of construction, then cites the toll dispute to argue that the walls later regulated gate access.
+  D: She uses the early date to rule out any defensive role, then presents the toll dispute as proof of an exclusive gate-control purpose.
 key: A
 support:
   quotes:
-  - record work beginning in 1409, the same year the city and its bishop disputed who could collect tolls at the gates
-  - the first recorded raid came in 1421
+  - construction began in 1409, twelve
+    years before the first recorded raid in 1421
 rationale:
 - type: paragraph
-  text: Choice A is correct. The passage first gives the long-standing defense account, then places the start of construction in 1409, alongside a toll dispute and twelve years before the first recorded raid in 1421. It uses that chronology to motivate an interpretation in which the walls initially asserted gate control but could later serve defensively.
+  text: Choice A is correct. Venn first uses chronology to undercut the claim that the 1421 raid prompted construction begun in 1409. She then links the 1409 toll dispute to an initial gate-control purpose and explicitly allows later defense.
 - type: paragraph
-  text: Choice B reverses the proposed order of the purposes. Choice C makes gate control the only purpose, although the interpretation leaves room for a later defensive use. Choice D reads the toll dispute and early construction as support for a response to raids that occurred later, reversing the role of the chronology in the passage.
+  text: Choice B assigns the toll dispute a defensive purpose and makes the later raid evidence for a subsequent toll-control role; Venn argues the reverse about the original purpose and does not use the raid that way. Choice C says the raid explains the original construction, which conflicts with her chronology-based objection. Choice D turns her rejection of the raid as the original cause into rejection of every defensive use, and overstates the toll dispute as proof.
 distractors:
 - option: B
-  error: reverses-purpose-sequence
-  note: Keeps the claim, evidence and revised account structure but assigns the proposed purposes to the opposite stages.
+  error: misassigns-evidence-and-purpose
+  note: Makes the toll dispute support an initial defensive purpose and the raid support later gate control, contrary to Venn's reasoning.
 - option: C
-  error: erases-later-use
-  note: Makes gate control the sole purpose and excludes the interpretation's allowance for later defense.
+  error: accepts-challenged-cause
+  note: Treats the 1421 raid as explaining construction begun in 1409, the chronology Venn uses to challenge the familiar account.
 - option: D
-  error: reverses-chronology
-  note: Treats construction begun in 1409 as a response to a raid first recorded in 1421, contrary to the timeline.
+  error: overstates-rejection-and-evidence
+  note: Mistakes Venn's objection to the raid as the original cause for rejection of any later defense, and treats the toll dispute as proof of an exclusive purpose.
