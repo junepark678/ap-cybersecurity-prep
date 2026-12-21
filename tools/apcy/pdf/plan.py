@@ -325,37 +325,35 @@ def _points(item: Record, answer: Record) -> int:
 
 def _key(doc: PlanDocument, items: list[Record], answers: Record, *, worked: bool) -> None:
     for item in items:
-        answer = answers.get(item["id"], {})
-        # Keep the question heading attached to the first substantive answer line. The rest of
-        # a long worked answer remains page-breakable.
         doc.line(r"\begin{unit}")
         _label(doc, item)
+        answer = answers.get(item["id"], {})
         key = answer.get("key")
         if item.get("pretest"):
             doc.paragraph("Unscored practice item")
-        rationale = answer.get("rationale", "") if worked else ""
-        rationale_parts = [part for part in rationale.split("\n\n") if part]
         if key is not None:
             value = " / ".join(key) if isinstance(key, list) else key
             doc.line(text("Answer: " + value), r"\par")
-        elif rationale_parts:
-            doc.paragraph(rationale_parts[0])
-        else:
-            doc.line(r"\end{unit}")
-        if key is not None or rationale_parts:
-            doc.line(r"\end{unit}")
-        if key is not None:
-            for part in rationale_parts:
-                doc.paragraph(part)
-        else:
-            for part in rationale_parts[1:]:
-                doc.paragraph(part)
-        if worked and (scoring := _rubric(item, answer)):
+        scoring = _rubric(item, answer) if worked else None
+        rationale = answer.get("rationale", "") if worked else ""
+        if scoring:
+            paragraphs = [part for part in rationale.split("\n\n") if part]
+            if paragraphs:
+                doc.paragraph(paragraphs[0])
             doc.paragraph(f"Points available: {scoring['points']}")
+            doc.line(r"\end{unit}")
+            for paragraph in paragraphs[1:]:
+                doc.line(r"\begin{unit}")
+                doc.paragraph(paragraph)
+                doc.line(r"\end{unit}")
             for criterion in scoring.get("criteria", []):
                 doc.line(r"\begin{unit}")
                 doc.paragraph(f"{criterion['id']} ({criterion['points']}): {criterion['text']}")
                 doc.line(r"\end{unit}")
+        else:
+            if rationale:
+                doc.paragraph(rationale)
+            doc.line(r"\end{unit}")
 
 
 def _worksheet(
@@ -377,12 +375,12 @@ def _worksheet(
             case "break":
                 doc.paragraph(f"Optional break: {slot['minutes']} minutes")
     if keyed_total is not None and rubric_total is not None:
-        doc.paragraph(f"Keyed correct: ______ / {keyed_total}")
-        doc.paragraph(f"Rubric points: ______ / {rubric_total}")
+        doc.paragraph(f"Choice modules together: ______ / {keyed_total}")
+        doc.paragraph(f"Written modules together: ______ / {rubric_total}")
         doc.paragraph(
-            "Local practice estimate (when every rubric criterion is judged): "
-            "50 × keyed correct / keyed total + 50 × rubric points / rubric total, as a percent. "
-            "Round the final result to the nearest tenth; ties round up."
+            "Before weighting, add the two choice modules together and the two written modules "
+            "separately. Local practice estimate: ______%. Weight each total by its module "
+            "share and add the results."
         )
     else:
         doc.paragraph("Local practice tally: ______ earned / ______ available on this path")
@@ -397,7 +395,7 @@ def documents(
     questions = assets["questions"]
     output = {}
     denominators = {}
-    keyed_total = rubric_total = 0
+    module_counts = {}
     withheld = _withheld({
         iid: answer
         for asset in assets["answers"].values()
@@ -424,16 +422,7 @@ def documents(
         key = output[f"review-{mid}"] = PlanDocument(plan["title"], section, "Answers and scoring")
         _key(key, items, answers, worked=True)
         denominators[mid] = sum(_points(item, answers.get(item["id"], {})) for item in items)
-        keyed_total += sum(
-            int(item.get("pretest") is not True and item["kind"] in {"choice", "numeric"}
-                and "key" in answers.get(item["id"], {}))
-            for item in items
-        )
-        rubric_total += sum(
-            _rubric(item, answers.get(item["id"], {}))["points"]
-            for item in items
-            if _rubric(item, answers.get(item["id"], {})) is not None
-        )
+        module_counts[mid] = len(items)
     for slot in plan["slots"]:
         if slot["type"] != "route":
             continue
@@ -451,12 +440,18 @@ def documents(
         )
     sheet = PlanDocument(plan["title"], plan["form"], "Local practice tally")
     output["local-tally"] = sheet
-    bc_complete = (
-        plan.get("profile") == "calculus-bc/1" and "drafted items only" not in plan["title"]
+    from apcy.bc_blueprint_constants import MODULES
+
+    complete_bc = (
+        plan.get("profile") == "calculus-bc/1"
+        and set(module_counts) == set(MODULES)
+        and all(module_counts[mid] == spec["count"] for mid, spec in MODULES.items())
     )
+    keyed_total = sum(denominators[mid] for mid in ("mcq-a", "mcq-b")) if complete_bc else 0
+    rubric_total = sum(denominators[mid] for mid in ("frq-a", "frq-b")) if complete_bc else 0
     _worksheet(
         sheet, plan["slots"], denominators,
-        keyed_total=keyed_total if bc_complete else None,
-        rubric_total=rubric_total if bc_complete else None,
+        keyed_total=keyed_total or None,
+        rubric_total=rubric_total or None,
     )
     return output

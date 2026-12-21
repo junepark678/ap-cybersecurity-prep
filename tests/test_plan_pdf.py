@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from apcy.pdf import prepare, typeset
 from apcy.pdf.checks import inspect
-from apcy.pdf.plan import PlanDocument, _key, _points, _worksheet, formula
+from apcy.pdf.plan import PlanDocument, _content, _key, _points, _worksheet, formula
 from apcy.pdf.report import Report
 from apcy.pdf.study import StudyDocument
 from study_math_matrix import cases as study_matrix_cases
@@ -103,7 +103,7 @@ def test_worked_key_keeps_each_criterion_as_its_own_unit():
     doc = PlanDocument("Practice", "Review", "Answers")
     _key(doc, [item], {item["id"]: answer}, worked=True)
     source = _source(doc)
-    assert source.count(r"\begin{unit}") == source.count(r"\end{unit}") == 3
+    assert source.count(r"\begin{unit}") == source.count(r"\end{unit}") == 4
     assert source.index(r"\question{1}") < source.index("First solution paragraph.")
     assert source.index("a1 (1):") < source.index("a2 (1):")
     assert source.index(r"\end{unit}", source.index("First solution paragraph.")) < source.index(
@@ -117,10 +117,73 @@ def test_complete_bc_local_tally_separates_totals_and_formula():
     _worksheet(doc, [{"type": "module", "module": "mcq-a"}], {"mcq-a": 29},
                keyed_total=42, rubric_total=54)
     source = _source(doc)
-    assert "Keyed correct: ______ / 42" in source
-    assert "Rubric points: ______ / 54" in source
-    assert "50 × keyed correct / keyed total + 50 × rubric points / rubric total" in source
+    assert "Choice modules together: ______ / 42" in source
+    assert "Written modules together: ______ / 54" in source
+    assert "add the two choice modules together" in source
+    assert "the two written modules separately" in source
+    assert "Local practice estimate: ______%" in source
     assert "________ earned / ________ available on this path" not in source
+
+
+def test_underscore_control_symbol_is_removed_from_withheld_content():
+    assert _content(r"a\_b") == "ab"
+
+
+def test_unrubriced_mcq_key_keeps_answer_and_rationale_in_one_unit():
+    item = {"id": "practice-q01", "number": 1, "kind": "choice"}
+    answer = {"key": "B", "rationale": "First solution paragraph.\n\nSecond solution paragraph."}
+    doc = PlanDocument("Practice", "Review", "Answers")
+    _key(doc, [item], {item["id"]: answer}, worked=True)
+    source = _source(doc)
+    assert source.count(r"\begin{unit}") == source.count(r"\end{unit}") == 1
+    assert source.index(r"\question{1}") < source.index("Answer: B")
+    assert source.index("Answer: B") < source.index("First solution paragraph.")
+    assert source.index("First solution paragraph.") < source.index("Second solution paragraph.")
+    assert source.index("Second solution paragraph.") < source.index(r"\end{unit}")
+
+
+def test_actual_bc_mcq_review_keeps_each_question_and_solution_together(tmp_path):
+    from apcy.pdf.plan import documents
+    from apcy.svg_safe import check_svg
+    from apcy.versioned import package_with_figures
+
+    source_dir = tmp_path / "bc1"
+    subprocess.run(
+        ["uv", "run", "apcy", "blueprint", "bc", "items", "plan", "bc-1", "-o", str(source_dir)],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    manifest, assets, figures = package_with_figures(source_dir)
+    sizes = {}
+    for src, data in figures.items():
+        drawing = check_svg(data, src)
+        sizes[src] = (drawing.width, drawing.height)
+    books = documents(manifest, assets, sizes)
+    review = _source(books["review-mcq-a"])
+    units = re.findall(r"\\begin\{unit\}(.*?)\\end\{unit\}", review, flags=re.DOTALL)
+    items = assets["questions"]["mcq-a"]["items"]
+    assert len(units) == len(items) == 29
+    for item, unit in zip(items, units, strict=True):
+        answer = assets["answers"]["mcq-a"]["items"][item["id"]]
+        assert item["id"] in unit
+        assert f"Answer: {answer['key']}" in unit
+        opening = answer["rationale"].split("\\", 1)[0].strip()
+        assert opening in unit
+    tally = _source(books["local-tally"])
+    assert "Choice modules together: ______ / 42" in tally
+    assert "Written modules together: ______ / 54" in tally
+
+
+def test_partial_bc_plan_keeps_generic_local_tally():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    manifest, assets = package_from_plan(ROOT / "exams/fixtures/fx-bc-frq")
+    tally = _source(documents(manifest, assets)["local-tally"])
+    assert "Local practice tally: ______ earned / ______ available on this path" in tally
+    assert "Choice modules together:" not in tally
 
 
 def test_entire_notation_corpus_prints(tmp_path):
