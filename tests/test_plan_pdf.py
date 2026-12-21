@@ -13,6 +13,7 @@ from apcy.pdf.checks import inspect
 from apcy.pdf.plan import PlanDocument, _key, _points, formula
 from apcy.pdf.report import Report
 from apcy.pdf.study import StudyDocument
+from study_math_matrix import cases as study_matrix_cases
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -463,3 +464,45 @@ def test_study_print_production_inventory(tmp_path):
     inspect(tmp_path / "study-productions.pdf", "a4", study, report)
     assert not report.failures, report.json()
     assert "Missing character" not in (tmp_path / "study-productions.log").read_text()
+
+
+def _study_block_shape(body):
+    from apcy.pdf.study import MARKDOWN
+
+    return [(token.type, token.tag, token.level, token.attrs) for token in MARKDOWN.parse(body)]
+
+
+
+
+@pytest.mark.parametrize("context,body,control,span,display", study_matrix_cases())
+def test_study_math_context_matrix(context, body, control, span, display):
+    study = _study_document(body)
+    neutral = _study_document(control)
+    assert _study_block_shape(body) == _study_block_shape(control)
+    assert study.links == neutral.links
+    # Heading, cell, and link labels are inline boxes in the PDF.
+    inline_box = context in {"heading", "table", "link", "shortcut", "collapsed", "full"}
+    if inline_box and display:
+        span = r"\(" + span[2:-2] + r"\)"
+    assert _math_records(study) == _paper_math(span)
+
+
+def test_study_math_reference_annotations(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from study_math_matrix import matrix
+
+    for index, (context, body, control, _, _, _) in enumerate(matrix()):
+        if context not in {"shortcut", "collapsed", "full"}:
+            continue
+        study = _study_document(body)
+        neutral = _study_document(control)
+        assert study.links == neutral.links
+        work = tmp_path / str(index)
+        work.mkdir()
+        version = prepare(ROOT, set(), work)
+        name = f"reference-{index}"
+        typeset(name, study, work, tmp_path, "a4", version)
+        report = Report()
+        inspect(tmp_path / f"{name}.pdf", "a4", study, report)
+        assert not report.failures, report.json()
