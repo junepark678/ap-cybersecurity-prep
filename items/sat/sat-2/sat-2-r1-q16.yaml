@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: semicolon-between-research-steps
+  evidence_kind: two-clause-syntax
+  direction: complete-sentence
+passage:
+  kind: text
+  paragraphs:
+  - A spectrometer separates incoming light into wavelengths, allowing researchers to compare the
+    signatures of minerals in distant stars. To check whether a faint line was real, the team calibrated
+    the instrument before each session ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to Standard English?
+options:
+  A: ', measurements from the same star were then compared across three nights'
+  B: ; measurements from the same star were then compared across three nights
+  C: ' measurements from the same star were then compared across three nights'
+  D: ': measurements from the same star were then compared across three nights'
+key: B
+support:
+  quotes:
+  - the team calibrated the instrument before each session
+  convention: independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice B is correct. The material before and after the blank are independent clauses, so
+    the semicolon correctly separates the calibration procedure from the later comparison.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. Without punctuation, the independent clauses run together.
+- type: paragraph
+  text: Choice D is incorrect. The second clause reports the next procedure rather than explaining
+    or specifying the calibration.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join these two independent clauses.
+- option: C
+  error: run-on
+  note: Without punctuation, the independent clauses run together.
+- option: D
+  error: colon-misuse
+  note: The second clause reports the next procedure rather than explaining or specifying the calibration.

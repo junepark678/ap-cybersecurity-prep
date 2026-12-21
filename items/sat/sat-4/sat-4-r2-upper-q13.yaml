@@ -1,0 +1,91 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q13
+slot:
+  number: 13
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-ratios-and-report-counts
+  concept: leaflets-per-meeting-date
+  evidence_kind: table
+  direction: maximum-ratio
+passage:
+  kind: text
+  paragraphs:
+  - A municipal archive cataloged neighborhood meeting leaflets from four decades. To describe how
+    densely the surviving papers documented meetings, staff compared the number of leaflets with
+    the number of distinct meeting dates represented in each decade. Multiple leaflets could come
+    from a single meeting, so a decade with many leaflets did not necessarily have the most leaflets
+    per represented date. The table lists both counts. The exhibit team wants to identify the decade
+    with the greatest ratio of leaflets to distinct meeting dates, then report both underlying counts.
+  table:
+    columns:
+    - Decade
+    - Leaflets
+    - Meeting dates
+    rows:
+    - - 1950s
+      - '12'
+      - '9'
+    - - 1960s
+      - '31'
+      - '17'
+    - - 1970s
+      - '46'
+      - '22'
+    - - 1980s
+      - '28'
+      - '18'
+    alt: 'Table with the columns Decade and then Leaflets, Meeting dates. 1950s: 12, 9; 1960s: 31,
+      17; 1970s: 46, 22; 1980s: 28, 18.'
+stem:
+- type: paragraph
+  text: Which choice identifies the decade with the greatest number of leaflets per distinct meeting
+    date and gives both counts?
+options:
+  A: The 1960s, with 31 leaflets for 17 meeting dates.
+  B: The 1970s, with 46 leaflets for 22 meeting dates.
+  C: The 1980s, with 28 leaflets for 18 meeting dates.
+  D: The 1950s, with 12 leaflets for 9 meeting dates.
+key: B
+support:
+  quotes:
+  - The table lists both counts.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The 1970s have about 2.09 leaflets per date, more than each other decade’s
+    ratio.
+- type: paragraph
+  text: Choice A is incorrect. This is about 1.82 leaflets per date, below the 1970s ratio.
+- type: paragraph
+  text: Choice C is incorrect. This is about 1.56 leaflets per date, below the 1970s ratio.
+- type: paragraph
+  text: Choice D is incorrect. This is about 1.33 leaflets per date, the lowest ratio shown.
+distractors:
+- option: A
+  error: second-highest-ratio
+  note: This is about 1.82 leaflets per date, below the 1970s ratio.
+- option: C
+  error: lower-ratio
+  note: This is about 1.56 leaflets per date, below the 1970s ratio.
+- option: D
+  error: lowest-ratio
+  note: This is about 1.33 leaflets per date, the lowest ratio shown.

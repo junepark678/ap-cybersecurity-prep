@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q12
+slot:
+  number: 12
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-series-and-variable-gap-over-time
+  concept: seedling-irrigation-water-retention
+  evidence_kind: paired-medium-water-measurements
+  direction: compare-baseline-and-later-values
+passage:
+  kind: text
+  paragraphs:
+  - An agricultural lab compared two irrigation schedules for seedlings in identical trays. Both
+    schedules delivered the same weekly volume of water, but one supplied it in small daily amounts
+    and the other in two larger doses. Researchers weighed the trays at the end of each week to
+    estimate water remaining in the growing medium. The graph reports the mean remaining water for
+    each schedule; it does not measure plant growth.
+stem:
+- type: paragraph
+  text: Which statement about the results is best supported by the graph?
+options:
+  A: The two schedules began with different amounts of water in the medium.
+  B: The daily schedule left more water at each later point, with gaps that varied.
+  C: The two schedules left exactly the same amount at every measurement.
+  D: The daily schedule produced more plant growth at every measurement.
+key: B
+support:
+  quotes:
+  - Both schedules delivered the same weekly volume of water
+  - weighed the trays at the end of each week to estimate water remaining
+  - it does not measure plant growth
+rationale:
+- type: paragraph
+  text: Choice B is correct. At each post-start measurement the daily-schedule series is higher;
+    the vertical gaps are not constant.
+- type: paragraph
+  text: Choice A is incorrect. The plotted series share the same starting value.
+- type: paragraph
+  text: Choice C is incorrect. Their later plotted values differ.
+- type: paragraph
+  text: Choice D is incorrect. The graph measures remaining water, not plant growth.
+distractors:
+- option: A
+  error: misreads-baseline
+  note: The plotted series share the same starting value.
+- option: C
+  error: false-equality
+  note: Their later plotted values differ.
+- option: D
+  error: unsupported-outcome
+  note: The graph measures remaining water, not plant growth.
+figure:
+  spec: figures/sat-2-r1-q12.fig.yaml
+  svg: figures/sat-2-r1-q12.svg
+  alt: 'Line graph: Water remaining under two irrigation schedules. The horizontal axis shows Week,
+    with the categories 0, 1, 2, 3 and 4; the vertical axis shows Water remaining (mL) from 0 to
+    100. It shows Small daily doses and Two larger doses.'
+  long_description: 'Small daily doses by week: 0: 100; 1: 82; 2: 68; 3: 55; 4: 44. Two larger doses
+    by week: 0: 100; 1: 75; 2: 61; 3: 51; 4: 43.'

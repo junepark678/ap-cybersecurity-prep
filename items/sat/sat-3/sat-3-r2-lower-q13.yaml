@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: unstated-technique
+  concept: ordinary-detail-implied-unease
+  evidence_kind: juxtaposed-detail
+  direction: imply-mood
+passage:
+  kind: text
+  paragraphs:
+  - 'A novelist’s notebook records details from a rented room: a radiator clicks at irregular intervals,
+    a blue curtain lifts whenever a cart passes below, and the hallway smells faintly of oranges.
+    In the draft, a visitor enters, pauses beside the radiator, and asks whether anyone else is
+    home. The next line says the visitor leaves before dusk; no other person appears in the chapter.'
+stem:
+- type: paragraph
+  text: Which choice is the best inference about the novelist's approach?
+options:
+  A: The novelist uses ordinary details and the visitor’s response to create unease.
+  B: The novelist planned to reveal a visible danger hidden in the room.
+  C: The visitor leaves because the hallway carries a smell of oranges.
+  D: The novelist removed every sensory detail from the finished chapter.
+key: A
+support:
+  quotes:
+  - a radiator clicks at irregular intervals
+  - asks whether anyone else is home
+rationale:
+- type: paragraph
+  text: Choice A is correct. The radiator’s irregular clicking accompanies the visitor’s unexplained
+    question and early departure, suggesting unease without showing a threat.
+- type: paragraph
+  text: Choice B is incorrect. The visitor asks whether anyone is home, but the passage reveals
+    neither a hidden danger nor another person.
+- type: paragraph
+  text: Choice C is incorrect. The text reports the hallway smell but does not connect it to the
+    visitor’s question or departure.
+- type: paragraph
+  text: Choice D is incorrect. The draft explicitly retains the radiator’s irregular clicking, so
+    it does not remove every sensory detail; the passage does not describe a finished chapter.
+distractors:
+- option: B
+  error: unsupported-threat
+  note: The visitor asks whether anyone is home, but the passage reveals neither a hidden danger
+    nor another person.
+- option: C
+  error: unsupported-causation
+  note: The text reports the hallway smell but does not connect it to the visitor’s question or
+    departure.
+- option: D
+  error: contradicted-detail
+  note: The draft explicitly retains the radiator’s irregular clicking, so it does not remove every
+    sensory detail; the passage does not describe a finished chapter.
