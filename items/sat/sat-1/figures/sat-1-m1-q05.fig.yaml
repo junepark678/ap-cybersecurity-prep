@@ -1,0 +1,22 @@
+schema_version: 1
+id: sat-1-m1-q05
+kind: function-graph
+title: Water in a rain barrel by hours of rain
+window:
+  x: [0, 12]
+  y: [0, 28]
+grid:
+  step: 2
+label_every: 2
+scale: 20
+curves:
+  - id: f
+    expr: "2*x+4"
+    domain: [0, 8]
+    label:
+      text: Water in barrel
+      x: "4.4"
+      y: "10"
+points:
+  - {curve: f, x: 0, y: 4, mark: filled}
+  - {curve: f, x: 4, y: 12, mark: filled}

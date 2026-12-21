@@ -1,31 +1,92 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apcy.invalid/schemas/sat-figure.schema.json",
-  "title": "SAT data-display figure spec",
-  "description": "A bar graph, line graph or scatterplot of a SAT item, written as data. tools/apcy/sat_figures.py draws the SVG from it and checks the drawing. A coordinate graph (kind function-graph) uses the bc-figure schema and tools/apcy/bc_figures.py instead. Closed at every depth. The repository's YAML loader has no decimals, so a number that is not an integer is written as a quoted decimal such as \"0.5\".",
+  "title": "SAT figure spec (data display or geometry)",
+  "description": "A bar graph, line graph, scatterplot or geometry diagram of a SAT item, written as data. tools/apcy/sat_figures.py draws the SVG from it and checks the drawing. A geometry spec names points (coordinates are positions only; a student reads the labels), segments, angles (a right angle or an arc) and circles, and is drawn to scale unless to_scale is false. A coordinate graph (kind function-graph) uses the bc-figure schema and tools/apcy/bc_figures.py instead. Closed at every depth. The repository's YAML loader has no decimals, so a number that is not an integer is written as a quoted decimal such as \"0.5\".",
   "type": "object",
-  "required": ["schema_version", "id", "kind", "title", "x_label", "y_label", "y"],
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "title"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 60 },
-    "kind": { "enum": ["bar-graph", "line-graph", "scatterplot"] },
-    "title": { "type": "string", "minLength": 1, "maxLength": 100 },
-    "x_label": { "type": "string", "minLength": 1, "maxLength": 60 },
-    "y_label": { "type": "string", "minLength": 1, "maxLength": 60 },
-    "y": { "$ref": "#/$defs/axis" },
-    "x": { "$ref": "#/$defs/axis" },
-    "scale": { "type": "integer", "minimum": 16, "maximum": 60 },
-    "x_scale": { "type": "integer", "minimum": 16, "maximum": 60 },
-    "label_every": { "type": "integer", "minimum": 1, "maximum": 10 },
-    "x_label_every": { "type": "integer", "minimum": 1, "maximum": 10 },
-    "value_labels": { "type": "boolean" },
-    "point_labels": { "type": "boolean" },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])",
+      "maxLength": 60
+    },
+    "kind": {
+      "enum": [
+        "bar-graph",
+        "line-graph",
+        "scatterplot",
+        "geometry"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "x_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "y_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "y": {
+      "$ref": "#/$defs/axis"
+    },
+    "x": {
+      "$ref": "#/$defs/axis"
+    },
+    "scale": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 60
+    },
+    "x_scale": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 60
+    },
+    "label_every": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "x_label_every": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "value_labels": {
+      "type": "boolean"
+    },
+    "point_labels": {
+      "type": "boolean"
+    },
     "categories": {
       "type": "array",
       "minItems": 2,
       "maxItems": 12,
-      "items": { "type": ["string", "integer"], "minLength": 1, "maxLength": 20 }
+      "items": {
+        "type": [
+          "string",
+          "integer"
+        ],
+        "minLength": 1,
+        "maxLength": 20
+      }
     },
     "series": {
       "type": "array",
@@ -33,43 +94,350 @@
       "maxItems": 2,
       "items": {
         "type": "object",
-        "required": ["id", "label", "values"],
+        "required": [
+          "id",
+          "label",
+          "values"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])", "maxLength": 30 },
-          "label": { "type": "string", "minLength": 1, "maxLength": 40 },
-          "values": { "type": "array", "minItems": 2, "maxItems": 12, "items": { "$ref": "#/$defs/num" } }
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])",
+            "maxLength": 30
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "values": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/$defs/num"
+            }
+          }
         }
       }
     },
     "points": {
-      "type": "array",
-      "minItems": 3,
-      "maxItems": 30,
-      "items": {
-        "type": "object",
-        "required": ["x", "y"],
-        "additionalProperties": false,
-        "properties": { "x": { "$ref": "#/$defs/num" }, "y": { "$ref": "#/$defs/num" } }
-      }
+      "type": "array"
     },
     "line": {
       "type": "object",
-      "required": ["slope", "intercept"],
+      "required": [
+        "slope",
+        "intercept"
+      ],
       "additionalProperties": false,
-      "properties": { "slope": { "$ref": "#/$defs/num" }, "intercept": { "$ref": "#/$defs/num" } }
+      "properties": {
+        "slope": {
+          "$ref": "#/$defs/num"
+        },
+        "intercept": {
+          "$ref": "#/$defs/num"
+        }
+      }
+    },
+    "to_scale": {
+      "type": "boolean"
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "$ref": "#/$defs/ident"
+          },
+          "to": {
+            "$ref": "#/$defs/ident"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "side": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "style": {
+            "enum": [
+              "solid",
+              "dashed"
+            ]
+          }
+        }
+      }
+    },
+    "angles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "$ref": "#/$defs/ident"
+          },
+          "from": {
+            "$ref": "#/$defs/ident"
+          },
+          "to": {
+            "$ref": "#/$defs/ident"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "right": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "circles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "center",
+          "radius"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "center": {
+            "$ref": "#/$defs/ident"
+          },
+          "radius": {
+            "$ref": "#/$defs/num"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "radius_angle": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 360,
+            "description": "Degrees counterclockwise from the positive x direction at which the radius that carries the label is drawn; default 0. Used only with `label`."
+          }
+        }
+      }
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "kind": { "const": "scatterplot" } }, "required": ["kind"] },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "geometry"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
       "then": {
-        "required": ["x", "points"],
-        "not": { "anyOf": [{ "required": ["categories"] }, { "required": ["series"] }] }
+        "required": [
+          "points"
+        ],
+        "properties": {
+          "points": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 16,
+            "items": {
+              "$ref": "#/$defs/geometry_point"
+            }
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "x_label"
+              ]
+            },
+            {
+              "required": [
+                "y_label"
+              ]
+            },
+            {
+              "required": [
+                "x"
+              ]
+            },
+            {
+              "required": [
+                "y"
+              ]
+            },
+            {
+              "required": [
+                "categories"
+              ]
+            },
+            {
+              "required": [
+                "series"
+              ]
+            },
+            {
+              "required": [
+                "line"
+              ]
+            },
+            {
+              "required": [
+                "value_labels"
+              ]
+            },
+            {
+              "required": [
+                "point_labels"
+              ]
+            },
+            {
+              "required": [
+                "label_every"
+              ]
+            },
+            {
+              "required": [
+                "x_label_every"
+              ]
+            },
+            {
+              "required": [
+                "x_scale"
+              ]
+            }
+          ]
+        }
       },
       "else": {
-        "required": ["categories", "series"],
-        "not": { "anyOf": [{ "required": ["points"] }, { "required": ["x"] }, { "required": ["line"] }] }
+        "required": [
+          "x_label",
+          "y_label",
+          "y"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "segments"
+              ]
+            },
+            {
+              "required": [
+                "angles"
+              ]
+            },
+            {
+              "required": [
+                "circles"
+              ]
+            },
+            {
+              "required": [
+                "to_scale"
+              ]
+            }
+          ]
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "scatterplot"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "x",
+                "points"
+              ],
+              "properties": {
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 30,
+                  "items": {
+                    "$ref": "#/$defs/scatter_point"
+                  }
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "categories"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "series"
+                    ]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "categories",
+                "series"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "points"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "line"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
       }
     }
   ],
@@ -77,18 +445,78 @@
     "num": {
       "description": "An integer, or a decimal written as a quoted string.",
       "anyOf": [
-        { "type": "integer" },
-        { "type": "string", "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?![\\s\\S])" }
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?![\\s\\S])"
+        }
       ]
     },
     "axis": {
       "type": "object",
-      "required": ["min", "max", "step"],
+      "required": [
+        "min",
+        "max",
+        "step"
+      ],
       "additionalProperties": false,
       "properties": {
-        "min": { "$ref": "#/$defs/num" },
-        "max": { "$ref": "#/$defs/num" },
-        "step": { "$ref": "#/$defs/num" }
+        "min": {
+          "$ref": "#/$defs/num"
+        },
+        "max": {
+          "$ref": "#/$defs/num"
+        },
+        "step": {
+          "$ref": "#/$defs/num"
+        }
+      }
+    },
+    "ident": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9]?(?![\\s\\S])"
+    },
+    "scatter_point": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/num"
+        },
+        "y": {
+          "$ref": "#/$defs/num"
+        }
+      }
+    },
+    "geometry_point": {
+      "type": "object",
+      "required": [
+        "id",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ident"
+        },
+        "x": {
+          "$ref": "#/$defs/num"
+        },
+        "y": {
+          "$ref": "#/$defs/num"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        }
       }
     }
   }

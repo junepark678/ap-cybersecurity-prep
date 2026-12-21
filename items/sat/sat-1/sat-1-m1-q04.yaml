@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q04
+slot:
+  number: 4
+  module: m1
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: figure}
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The polygon, its labelled sides and the four answer choices are composed for this form from general knowledge of area; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: area-of-composite-rectilinear-polygon
+  concept: decompose-into-rectangles
+  evidence_kind: geometry-figure
+  direction: find-area
+stem:
+  - type: paragraph
+    text: 'The figure shows an L-shaped polygon ABCDEF with an inward corner at D. Each pair of adjacent sides is perpendicular. Four of the side lengths are given, in units.'
+  - type: figure
+  - type: paragraph
+    text: What is the area, in square units, of the polygon?
+figure:
+  spec: figures/sat-1-m1-q04.fig.yaml
+  svg: figures/sat-1-m1-q04.svg
+  alt: "Diagram: Polygon ABCDEF with four labelled sides. It shows 6 labelled points and 6 segments."
+  long_description: "The labelled points are A, B, C, D, E and F. The segments form the closed outline ABCDEF. The outline turns inward at D. Segment AB is labelled 10. Segment BC is labelled 4. Segment CD has no label. Segment DE has no label. Segment EF is labelled 6. Segment FA is labelled 7."
+options:
+  A: '\(34\)'
+  B: '\(58\)'
+  C: '\(70\)'
+  D: '\(82\)'
+key: B
+rationale:
+  - type: paragraph
+    text: 'Choice B is correct. Split the polygon into two rectangles. The lower rectangle is 10 units wide and 4 units tall, so its area is 40. The upper rectangle is 6 units wide and \(7 - 4 = 3\) units tall, so its area is 18. The total is \(40 + 18 = 58\) square units.'
+  - type: paragraph
+    text: 'Choice A is incorrect because 34 is the perimeter, found by adding all six sides, including the unlabelled sides of 4 and 3. Choice C is incorrect because 70 is the area of the full \(10 \times 7\) rectangle, which includes the missing corner. Choice D is incorrect because it adds the \(4 \times 3\) corner to the full rectangle instead of taking it away.'
+distractors:
+  - option: A
+    error: perimeter-for-area
+    note: Adds all six side lengths, 10 + 4 + 4 + 3 + 6 + 7, which is the perimeter, not the area.
+  - option: C
+    error: ignores-missing-corner
+    note: Multiplies the full width 10 by the full height 7 and does not remove the corner that is not part of the polygon.
+  - option: D
+    error: adds-corner-instead-of-removing
+    note: Finds the full rectangle, 70, and adds the 4 by 3 corner, 12, instead of subtracting it.
+calculator_path:
+  - op: evaluate
+    expr: 10*7-(10-6)*(7-4)
+    reads: "58"
+skeleton: Split a polygon with right angles into rectangles, or take a corner rectangle from the enclosing rectangle, using the missing side lengths found by subtraction, and add the areas.
+params:
+  bottom: 10
+  right: 4
+  top: 6
+  left: 7
+task: What is the area, in square units, of the polygon?
+bindings:
+  - {in: figure, at: segments.ab.label, text: '<<bottom>>'}
+  - {in: figure, at: segments.bc.label, text: '<<right>>'}
+  - {in: figure, at: segments.ef.label, text: '<<top>>'}
+  - {in: figure, at: segments.fa.label, text: '<<left>>'}
+  - {in: figure, at: title, text: 'Polygon ABCDEF with four labelled sides'}
+  - {in: path, text: '<<bottom>>*<<left>>-(<<bottom>>-<<top>>)*(<<left>>-<<right>>)'}
