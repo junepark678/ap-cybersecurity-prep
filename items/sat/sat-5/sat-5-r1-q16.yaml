@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: join-related-clauses
+  concept: coordinating-conjunction
+  evidence_kind: measurement-procedure
+  direction: result
+passage:
+  kind: text
+  paragraphs:
+  - 'At a small agricultural station, researchers compared two irrigation schedules for young bean plants.
+    One group received water before sunrise, and another received the same amount after sunset. By the
+    end of the trial, the morning-watered plants had produced more leaves. The researchers cautioned that
+    the result might not apply to mature crops, whose roots reach deeper soil and face different daily
+    temperature changes.
+
+    The researchers recorded leaf counts at the same interval for both groups______, the comparison did
+    not favor one schedule simply because it lasted longer.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ; so
+  B: so
+  C: ', because'
+  D: ; therefore
+key: B
+support:
+  quotes:
+  - The researchers recorded leaf counts at the same interval for both groups______, the comparison did
+    not favor one schedule simply because it lasted longer.
+  convention: clause-boundary
+rationale:
+- type: paragraph
+  text: Choice B is correct. The comma before the blank introduces a comma splice if followed by a full
+    clause; the conjunction so correctly joins the two related clauses.
+- type: paragraph
+  text: Choice A is incorrect. A semicolon before the coordinating conjunction is not used to join these
+    clauses.
+- type: paragraph
+  text: Choice C is incorrect. Because would make the second clause a reason for equal measurement, reversing
+    the stated logic.
+- type: paragraph
+  text: Choice D is incorrect. Therefore is a conjunctive adverb and needs a semicolon before it and a
+    comma after it; the printed comma cannot do that work.
+distractors:
+- option: A
+  error: extra-semicolon
+  note: A semicolon before the coordinating conjunction is not used to join these clauses.
+- option: C
+  error: cause-not-result
+  note: Because would make the second clause a reason for equal measurement, reversing the stated logic.
+- option: D
+  error: adverb-boundary
+  note: Therefore is a conjunctive adverb and needs a semicolon before it and a comma after it; the printed
+    comma cannot do that work.

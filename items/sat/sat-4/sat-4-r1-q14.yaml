@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-distinct-causes
+  concept: archive-migration
+  evidence_kind: checksum-and-index
+  direction: integrity-preserved-access-delayed
+passage:
+  kind: text
+  paragraphs:
+  - When a small archive moved its oral-history recordings to a new server, staff expected faster access
+    but worried that the move might alter the files. They compared checksums—digital summaries calculated
+    from each file—before and after transfer. All summaries matched. Yet a few recordings still opened
+    slowly because the playback software had to rebuild its search index from the new file locations.
+    Staff therefore kept the old server available until indexing finished.
+stem:
+- type: paragraph
+  text: What can most reasonably be inferred about the archive's response to the move?
+options:
+  A: The archive deleted the old server immediately after copying the files.
+  B: The matching checksums showed that the recordings were corrupted during transfer.
+  C: Matching checksums indicate intact recordings; unfinished indexing explains slow openings.
+  D: Rebuilding the search index altered the recordings’ audio content.
+key: C
+support:
+  quotes:
+  - All summaries matched
+  - the playback software had to rebuild its search index from the new file locations
+rationale:
+- type: paragraph
+  text: Choice C is correct. Checksums matching indicates file contents stayed intact, and the passage
+    attributes slow playback to rebuilding the index rather than damage to the recordings.
+- type: paragraph
+  text: Choice A is incorrect. Staff kept the old server available until indexing finished.
+- type: paragraph
+  text: Choice B is incorrect. Matching checksums support the conclusion that the transferred files had
+    not changed.
+- type: paragraph
+  text: Choice D is incorrect. The passage separates the indexing delay from file integrity; it gives
+    no indication that indexing altered recordings.
+distractors:
+- option: A
+  error: contradicts-response
+  note: Staff kept the old server available until indexing finished.
+- option: B
+  error: reverses-checksum-evidence
+  note: Matching checksums support the conclusion that the transferred files had not changed.
+- option: D
+  error: confuses-access-with-integrity
+  note: The passage separates the indexing delay from file integrity; it gives no indication that indexing
+    altered recordings.

@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q01
+slot:
+  number: 1
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: early-setback-later-gain
+  evidence_kind: trial-outcome
+  direction: qualified-positive
+passage:
+  kind: text
+  paragraphs:
+  - 'At the regional mail center, planners tested a new route for neighborhoods where delivery vans often
+    doubled back. The route reduced total mileage, but its success depended on drivers learning several
+    unfamiliar turns. During the first week, dispatchers recorded more missed delivery windows than usual.
+    By the third week, however, drivers had adjusted, and on-time arrivals rose above the old route''s
+    rate. The planners therefore called the change ______: its early disruption gave way to a measurable
+    improvement.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: temporary
+  B: counterproductive
+  C: routine
+  D: promising
+key: D
+support:
+  quotes:
+  - its early disruption gave way to a measurable improvement
+rationale:
+- type: paragraph
+  text: Choice D is correct. The route's initial problems were followed by better on-time performance,
+    so ‘promising’ captures the favorable evidence without claiming the trial is fully settled.
+- type: paragraph
+  text: Choice A is incorrect. The disruption was temporary, but that word describes duration rather than
+    the later improvement that supports the planners' judgment.
+- type: paragraph
+  text: Choice B is incorrect. The route ultimately improved on-time arrivals, so ‘counterproductive’
+    reverses the reported outcome.
+- type: paragraph
+  text: Choice C is incorrect. Nothing says the route was routine or already familiar; drivers had to
+    learn unfamiliar turns.
+distractors:
+- option: A
+  error: reversal
+  note: The disruption was temporary, but that word describes duration rather than the later improvement
+    that supports the planners' judgment.
+- option: B
+  error: opposite
+  note: The route ultimately improved on-time arrivals, so ‘counterproductive’ reverses the reported outcome.
+- option: C
+  error: overstatement
+  note: Nothing says the route was routine or already familiar; drivers had to learn unfamiliar turns.

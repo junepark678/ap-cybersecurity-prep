@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: synthesis-with-caveat
+  evidence_kind: observations-and-limit
+  direction: summarize-with-uncertainty
+passage:
+  kind: text
+  paragraphs:
+  - Researchers tracking seed movement in a restored grassland tagged seeds from several native plants.
+    Wind carried many seeds beyond the plots where they were released, but most seedlings appeared within
+    a few meters of those plots. The researchers suspect that small mammals transport some seeds farther,
+    yet the tags were recovered too rarely to confirm that explanation. ______ the observations show that
+    wind dispersal can extend beyond release plots, while the cause of most longer-distance movement remains
+    uncertain.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Overall
+  B: For example
+  C: Instead
+  D: Likewise
+key: A
+support:
+  quotes:
+  - the observations show that wind dispersal
+rationale:
+- type: paragraph
+  text: Choice A is correct. The last sentence synthesizes the supported finding and the uncertainty about
+    another cause.
+- type: paragraph
+  text: Choice B is incorrect. The sentence summarizes the observations and their limit rather than supplying
+    one example.
+- type: paragraph
+  text: Choice C is incorrect. The sentence does not replace one claim with another; it combines a supported
+    result with an unresolved question.
+- type: paragraph
+  text: Choice D is incorrect. No second comparable study or result is being added; the sentence draws
+    an overall conclusion.
+distractors:
+- option: B
+  error: summary-for-example
+  note: The sentence summarizes the observations and their limit rather than supplying one example.
+- option: C
+  error: false-alternative
+  note: The sentence does not replace one claim with another; it combines a supported result with an unresolved
+    question.
+- option: D
+  error: parallel-relation
+  note: No second comparable study or result is being added; the sentence draws an overall conclusion.
