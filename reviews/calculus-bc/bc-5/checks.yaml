@@ -187,7 +187,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 47585fbbc723d2268a1f03a98b4014fb77623c84f5e3dd8faee0aafc3828665a
+  source_sha256: 96ee908dce3f6625ee5bdb71fa63b06f1046ab0f6e0b90ee3c503beda8e3a57d
   verdict: pass
   report: reviews/calculus-bc/bc-5/drafts.md
   findings: []
@@ -291,7 +291,7 @@ rows:
     solvers: []
 - item: bc-5-frq-a-q01
   response_format: paper
-  item_hash: ef1b481730e7d8880cffbf2e2e8da858101c27e7e047f6343d134555e89b4519
+  item_hash: 623edfe33268ce2252cc3b61cbad0f7ee4e4c987a5c7121dab0a7771e715694d
   author:
     model: gpt-6-luna
     family: openai
@@ -315,19 +315,18 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: BC-1 A01/c maximizes temperature; this compares absolute deviations
-        above and below the start. BC-4 A01 concerns area and volume.
+      detail: BC-2 cooling uses equilibrium; BC-4 A01 is geometry. No equivalent absolute-deviation
+        task identified.
     clues:
       result: clear
-      detail: No identified prompt supplies 29.652 or the full global deviation comparison.
+      detail: No identified prompt gives the global comparison or 29.652.
     figure:
       result: n/a
-      detail: No figure; table alt lists times, rates and units. Print and assistive-technology
-        rendering untested.
+      detail: Table alt provides values and units; rendering untested.
     scope:
       result: clear
-      detail: AB-common extrema and accumulation; active root/integral; 270 seconds
-        is plausible but untimed. All candidates are compared.
+      detail: AB-common extrema and accumulation; root and integral active; 270 seconds
+        plausible, untimed.
     time:
       result: n/a
       detail: Blind pacing review follows drafting.
@@ -784,7 +783,7 @@ rows:
     solvers: []
 - item: bc-5-frq-b-q02
   response_format: paper
-  item_hash: 381cbee7fc6f8eca18a3179f8d138b89167ae3899789806ba984fbb919a4f44a
+  item_hash: 80829defad7f39fc89ec13a615b83e9fa991aea3574d1f9b06b02a42044ace4c
   author:
     model: gpt-6-luna
     family: openai
@@ -804,18 +803,18 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: bc-2-frq-b-q02/c solves a linear ambient-temperature ODE; this determines
-        a decay coefficient from two observations.
+      detail: BC-2 B02 is shifted cooling with supplied law; BC-4 A12 is growth with
+        supplied law.
     clues:
       result: clear
-      detail: The two observations are necessary model data; they intentionally supply
-        the later target in part c.
+      detail: Revised d asks for units without printing the equation scored in a1.
     figure:
       result: n/a
       detail: No figure.
     scope:
       result: clear
-      detail: 'AB-common: separable exponential growth/decay.'
+      detail: AB-common proportional decay; no calculator; 270 seconds plausible,
+        untimed. Practice counts are by skill across the question.
     time:
       result: n/a
       detail: Blind pacing review follows drafting.
@@ -836,7 +835,7 @@ rows:
     solvers: []
 - item: bc-5-frq-b-q02
   response_format: paper
-  item_hash: 30b0455ecde00c43a1558e4df86ba613746d75ff4e7302ccbefea0934206c1bf
+  item_hash: d64658733ced11da5098cf62c3e13b4622872c79bd21a397f87f9d2205f9032f
   author:
     model: gpt-6-luna
     family: openai
@@ -856,18 +855,18 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: bc-2-frq-b-q02/c obtains an exponential solution rather than differentiating
-        a given model for its rate.
+      detail: BC-2 B02 uses shifted cooling; BC-4 A12 asks for a growth solution.
     clues:
       result: clear
-      detail: The ODE in the shared stimulus gives the equivalent rate -kA; this is
-        intended within-question scaffolding.
+      detail: No identified prompt supplies the derivative; b1 and b2 accept direct
+        rate-law substitution.
     figure:
       result: n/a
       detail: No figure.
     scope:
       result: clear
-      detail: 'AB-common: chain rule for exponentials.'
+      detail: Correct derivative; both points accept the same correct unsimplified
+        product. No calculator; 180 seconds plausible, untimed.
     time:
       result: n/a
       detail: Blind pacing review follows drafting.
@@ -884,7 +883,7 @@ rows:
     solvers: []
 - item: bc-5-frq-b-q02
   response_format: paper
-  item_hash: 8e4bbbdf1d52bca10c75e1a44698c2a1acb4299281475c3b3429eccda4ee5e68
+  item_hash: 82353c63ccea528df7e27a54213e684841d3f4161bb6d19f942e992f4809a5ad
   author:
     model: gpt-6-luna
     family: openai
@@ -904,23 +903,25 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: bc-4-frq-b-q03/a uses a distinct logistic time calculation.
+      detail: BC-2 MCQ B08 also solves a decay threshold, but context, numbers and
+        uniqueness demand differ; BC-4 B03 is logistic.
     clues:
       result: clear
-      detail: Revised 61.44 target is not a supplied observation; ratios require reasoning.
+      detail: No identified prompt supplies the 9-hour target time.
     figure:
       result: n/a
       detail: No figure.
     scope:
       result: clear
-      detail: 'AB-common: exponential equation and monotonicity.'
+      detail: AB-common exponential target and monotonicity; no calculator; 270 seconds
+        plausible, untimed.
     time:
       result: n/a
       detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: c
-  reference_answer: The amount reaches \(61.44\) milligrams at \(t=9\) hours.
+  reference_answer: The pigment mass reaches \(61.44\) milligrams at \(t=9\) hours.
   points:
   - id: c1
     reference: true
@@ -933,7 +934,7 @@ rows:
     solvers: []
 - item: bc-5-frq-b-q02
   response_format: paper
-  item_hash: 608819efb0ac5b63f9e69b0c101651d70b6ecf59b7e87a423497fc1e4c4296cc
+  item_hash: 7923a17e0b46d92de5b197adc076f109559c7120223588fc74720d5bd596c23c
   author:
     model: gpt-6-luna
     family: openai
@@ -951,18 +952,19 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: bc-3-frq-b-q01/d interprets a tabulated rate, whereas this determines
-        the units of a proportionality constant.
+      detail: Related rate laws occur in BC-2 cooling and BC-4 logistic FRQs; no equivalent
+        units task identified.
     clues:
       result: clear
-      detail: Other occurrences of hours or milligrams do not directly give inverse
-        hours.
+      detail: The revised prompt asks for units without printing the rate equation
+        scored in a1.
     figure:
       result: n/a
       detail: No figure.
     scope:
       result: clear
-      detail: 'AB-common: dimensional analysis of an ODE.'
+      detail: AB-common dimensional analysis; inverse hours; no calculator; 90 seconds
+        plausible, untimed.
     time:
       result: n/a
       detail: Blind pacing review follows drafting.
@@ -2771,7 +2773,7 @@ rows:
   key_value: '23'
 - item: bc-5-mcq-b-q08
   response_format: choice-4
-  item_hash: b2d6bd9e7571b8be5d7b4b573b4c82a971704c7bea912b1fd314f1e297c9ddb8
+  item_hash: af880e115c9407b8b6a2e37b53dc0d8af1bbc5d8b9cc42d6f4ef4e1e4f044fbb
   author:
     model: gpt-6-luna
     family: openai
@@ -2791,15 +2793,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: bc-4-mcq-b-q04 integrates a trigonometric velocity across reversal for
-        signed displacement; no speed-target root.
+      detail: BC-4 B08 minimizes vector speed; BC-4 B03 integrates speed over fixed
+        time. Neither finds distance to first target speed.
     clues:
       result: clear
-      detail: 'D: t=asin(.8)=.927295; integral 2t+1−cos t=2.254590; distractor C now
-        correctly uses .8 as time.'
+      detail: No identified prompt supplies the root or 2.255.
     figure:
       result: n/a
-      detail: no figure
+      detail: No figure.
     scope:
       result: n/a
       detail: No written scope designation.
@@ -2983,8 +2984,8 @@ rows:
     reference: '0.02287656250000'
     methods:
     - signed-logarithmic-remainder-difference
-    - separate-alternating-remainder-bounds
-    agreement: '0'
+    - exact-partial-sum-interval-corners
+    agreement: '6.9e-18'
     rounded: '0.023'
     truncated: '0.022'
     margin_ok: true

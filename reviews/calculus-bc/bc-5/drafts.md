@@ -26,7 +26,9 @@ of 19 steps across 15 calculator paths belong to #399.
 GPT-6 Luna drafted all 48 questions. E003 records original authorship.
 After incomplete drafts, GPT-6.2 Sol completed the following revisions
 and checks. Luna handled the other checks and subsequent item corrections.
-GPT-6.3 Astra integrated the drafts and evidence. GPT-6.1 Terra conducted
+GPT-6.3 Astra integrated the drafts and evidence, applied the existing
+decimal-prefix rule to A01(c) and added the independent interval check in
+B13. GPT-6.1 Terra conducted
 the independent keyed reviews. All lines share one provider.
 
 | Revised items | Sol commits |
@@ -39,7 +41,7 @@ The review records are historical. Apply a decision to its stated hash.
 The [regression test](../../../tests/test_bc5_drafts.py) rebuilds all 65
 machine rows and requires evidence for every current hash. The final
 canonical inventory digest is
-`47585fbbc723d2268a1f03a98b4014fb77623c84f5e3dd8faee0aafc3828665a`.
+`96ee908dce3f6625ee5bdb71fa63b06f1046ab0f6e0b90ee3c503beda8e3a57d`.
 
 - The [first hand review](editorial/terra-a.md) and [second pass](editorial/terra-a2.md)
   found multiple correct choices, a prompt giving away the slope signs
@@ -63,6 +65,19 @@ canonical inventory digest is
   confirms the monotonicity argument covers both endpoints and both
   stationary temperatures. The maximum deviation occurs at 14 minutes.
   A grouped sum earns credit for the endpoint-estimate difference.
+
+- The [scenario recheck](editorial/terra-context.md) covers the drone
+  flight and pigment decay replacing two reused settings. The longer
+  decimal 29.6526 earns the kiln point because it begins with the three
+  reference decimals. The [pigment follow-up](editorial/terra-pigment.md)
+  confirms the units prompt leaves the rate law for students to derive.
+  Both direct substitution and the chain rule earn credit. A correct
+  product may remain unsimplified. The four practice totals count points
+  by skill. The parts have three, two, three and one rubric criteria.
+- B13's numerical check now constructs consecutive partial sums using
+  exact rational arithmetic and subtracts every pair of interval endpoints.
+  Its largest absolute difference agrees with the separate power formula.
+  Standard pytest discovery includes the individual Form 5 mutation tests.
 
 ## Similarity and answer clues
 
@@ -90,8 +105,8 @@ Form 4 draft present at the pinned revision. Repeat it after Form 4 qualificatio
 
 ## Print proof
 
-Source revision `694af3c8495e28478207993ab50077f0d76d2273` compiled to
-plan `75a66b934dbe2c2f4ba5bf7563278a003a425b178dd5c5d152d3ffb797b6d6fe`.
+Source revision `d9bd5d9559e837a82116d16c9701e8b64b5cb150` compiled to
+plan `280225a53aebc1820a2b0c8668b1a93b23c772b3a56cd4e0a8426b87d394673f`.
 All 64 [inventory hashes](proof.sha256) verified. Each paper size produced
 15 PDFs with 121 render checks and 108 separate checks, all passing.
 There are 68 A4 and 70 Letter pages.
@@ -102,9 +117,11 @@ The smaller graph kept the adjacent questions together on Letter and
 removed a sparse page. We confirmed the running header on page 6.
 The host extracted a radical on a different line on the first MCQ B page
 in both sizes. All 138 final page text hashes matched when extracted with
-the same PDF tools as the renderer. The final kiln correction changed only
-the two written A scoring guides. Physical print and assistive technology
-trials remain outside this draft review.
+the same PDF tools as the renderer. Luna checked both paper sizes after the
+scenario and precision changes. The last edit changed only the written B
+question booklet and scoring guide in each size. The equation is absent
+from the units prompt, and both rate methods appear in the key. Physical
+print and assistive technology trials remain outside this draft review.
 
 ## Reproduction
 
@@ -130,16 +147,22 @@ uv run --offline apcy blueprint bc items plan bc-5 -o "$proof/src"
 uv run --offline apcy compile-plan "$proof/src" -o "$proof/compiled"
 ```
 
-For print, use the repository PDF image with the same offline environment and
-run the following commands from the proof directory, with the source at `src`.
+Continue in the same shell with the [repository PDF image](../../../.github/pdf.Dockerfile)
+and a populated Linux Python 3.12 uv cache. The mounted tree includes the
+project, the generated source and a fresh offline installation.
 
 ```sh
-for size in a4 letter
-do
-    uv run --no-sync apcy render src -o "pdf-$size" --paper "$size"
-    uv run --no-sync apcy render src -o "pdf-$size" --paper "$size" --check
-done
-find src compiled pdf-a4 pdf-letter -type f ! -name '*.log' -print0 |
-    LC_ALL=C sort -z | xargs -0 sha256sum > inventory.sha256
-sha256sum hashes.yaml inventory.sha256
+out="$proof"
+git archive HEAD | tar -x -C "$out"
+mkdir -p "$out/tmp"
+podman run --rm --network=none -v "$out:/proof:rw" -w /proof \
+    -v "$(uv cache dir):/cache:rw" -e UV_CACHE_DIR=/cache \
+    -e UV_PROJECT_ENVIRONMENT=/proof/venv -e UV_OFFLINE=1 \
+    -e TMPDIR=/proof/tmp localhost/apcy-pdf:latest bash -ec '
+    uv sync --offline --frozen
+    for size in a4 letter; do
+        uv run --no-sync apcy render src -o "pdf-$size" --paper "$size"
+        uv run --no-sync apcy render src -o "pdf-$size" --paper "$size" --check
+    done'
+(cd "$out" && sha256sum -c reviews/calculus-bc/bc-5/proof.sha256)
 ```
