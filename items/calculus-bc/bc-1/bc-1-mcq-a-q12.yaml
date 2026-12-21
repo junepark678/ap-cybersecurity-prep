@@ -1,0 +1,112 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q12
+slot:
+  number: 12
+  module: mcq-a
+  unit: 1
+  strand: u1-continuity
+  skill_group: 3.B-3.D
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: classify
+    given: graph-f
+    concept: continuity-condition-failing-at-point
+stem:
+- type: paragraph
+  text: >-
+    The graph of a function \(f\) is shown. Consider \(f\) at \(x = 2\). Which of the following statements
+    is true?
+- type: figure
+figure:
+  spec: figures/bc-1-mcq-a-q12.fig.yaml
+  svg: figures/bc-1-mcq-a-q12.svg
+  alt: >-
+    Graph of the curves y = f(x), x < 2 and y = f(x), x ≥ 2 on the interval from x = −2 to 4, with 4 marked
+    points.
+  long_description: >-
+    Reading from left to right, the curve y = f(x), x < 2 starts at (−2, 3), falls to a low point at (0,
+    1) and rises to (2, 3). Reading from left to right, the curve y = f(x), x ≥ 2 starts at (2, 1), rises
+    to (4, 4). The curve y = f(x), x < 2 has the marked points (−2, 3) and (2, 3) (hollow). The curve
+    y = f(x), x ≥ 2 has the marked points (2, 1) and (4, 4).
+options:
+  A: >-
+    The function \(f\) is not continuous at \(x = 2\) because \(f(2)\) is not defined.
+  B: >-
+    The function \(f\) is not continuous at \(x = 2\) because \(\lim_{x \to 2} f(x)\) exists but does
+    not equal \(f(2)\).
+  C: >-
+    The function \(f\) is continuous at \(x = 2\) because \(f(2)\) equals \(\lim_{x \to 2^{+}} f(x)\).
+  D: >-
+    The function \(f\) is not continuous at \(x = 2\) because \(\lim_{x \to 2} f(x)\) does not exist.
+key: D
+solution:
+- type: paragraph
+  text: >-
+    The filled point at \((2, 1)\) shows that \(f(2) = 1\), so \(f(2)\) is defined. As \(x\) approaches
+    2 from the left, the graph approaches the open point \((2, 3)\), so \(\lim_{x \to 2^{-}} f(x) = 3\).
+    As \(x\) approaches 2 from the right, the graph approaches \((2, 1)\), so \(\lim_{x \to 2^{+}} f(x)
+    = 1\).
+- type: paragraph
+  text: >-
+    The one-sided limits are different, so \(\lim_{x \to 2} f(x)\) does not exist. Continuity at \(x =
+    2\) needs the limit to exist, so \(f\) is not continuous at \(x = 2\), even though \(f(2)\) is defined.
+methods:
+- name: one-sided-limits-from-the-graph
+  summary: >-
+    Read the value at x = 2 from the filled point and the two one-sided limits from the ends of the pieces,
+    then test the three conditions for continuity in order.
+distractors:
+- option: A
+  error: open-point-read-as-no-value
+  note: >-
+    Saw the open point at (2, 3) and concluded that f(2) is not defined, missing the filled point at (2,
+    1).
+- option: B
+  error: left-hand-value-read-as-the-limit
+  note: >-
+    Took the value the left piece approaches as the limit and compared it with f(2), without checking
+    the right piece.
+- option: C
+  error: one-sided-limit-read-as-continuity
+  note: >-
+    Matched f(2) with the limit from the right and called the function continuous, ignoring the limit
+    from the left.
+skeleton: >-
+  Read the value and both one-sided limits at a point from a graph with a jump, and say which condition
+  for continuity fails.
+params:
+  point: 2
+  power: 2
+  left_divisor: 2
+  shift: 1
+  right_divisor: 4
+bindings:
+- in: stem
+  text: Consider \(f\) at \(x = <<point>>\).
+- in: figure
+  at: curves.left.expr
+  text: x^<<power>>/<<left_divisor>>+<<shift>>
+- in: figure
+  at: curves.left.label
+  text: y = f(x), x < <<point>>
+- in: figure
+  at: curves.right.expr
+  text: x^<<power>>/<<right_divisor>>
+- in: figure
+  at: curves.right.label
+  text: y = f(x), x ≥ <<point>>
+task: Which of the following statements is true?

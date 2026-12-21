@@ -1,0 +1,91 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q15
+slot:
+  number: 15
+  module: mcq-a
+  unit: 9
+  strand: u9-vector-calculus
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: vector
+    concept: vector-position-from-velocity
+stem:
+- type: paragraph
+  text: >-
+    A particle moves in the \(xy\)-plane so that its velocity vector at time \(t \ge 0\) is \(\langle
+    3e^{2t}, 4t \rangle\). At time \(t = 0\), the particle is at the point \((1, 5)\). Which of the following
+    is the position vector \(\langle x(t), y(t) \rangle\) of the particle?
+options:
+  A: \(\langle 3e^{2t} - 2, 2t^2 + 5 \rangle\)
+  B: \(\langle \frac{3}{2}e^{2t} + 1, 2t^2 + 5 \rangle\)
+  C: \(\langle \frac{3}{2}e^{2t} - \frac{1}{2}, 2t^2 + 5 \rangle\)
+  D: \(\langle \frac{3}{2}e^{2t} - \frac{1}{2}, 4t + 5 \rangle\)
+key: C
+solution:
+- type: paragraph
+  text: >-
+    Integrate each component of the velocity. For the first, \(x(t) = \frac{3}{2}e^{2t} + C_1\), and \(x(0)
+    = 1\) gives \(\frac{3}{2} + C_1 = 1\), so \(C_1 = -\frac{1}{2}\). For the second, \(y(t) = 2t^2 +
+    C_2\), and \(y(0) = 5\) gives \(C_2 = 5\).
+- type: math-display
+  tex: >-
+    \langle x(t), y(t) \rangle = \langle \frac{3}{2}e^{2t} - \frac{1}{2}, 2t^2 + 5 \rangle
+methods:
+- name: antidifferentiate-each-component
+  summary: >-
+    Integrate x'(t) and y'(t), then use the starting point to find each constant of integration.
+- name: definite-integral-from-zero
+  summary: >-
+    Write the position as the starting point plus the integral of the velocity from 0 to t, component
+    by component.
+distractors:
+- option: A
+  error: exponential-integrated-without-the-chain-factor
+  note: >-
+    Integrated 3e^(2t) as 3e^(2t), leaving out the factor 1/2, and then chose the constant so that x(0)
+    = 1.
+- option: B
+  error: starting-coordinate-added-as-the-constant
+  note: >-
+    Integrated correctly but added the starting x-coordinate 1 as the constant, so x(0) is not 1.
+- option: D
+  error: component-left-as-the-velocity
+  note: >-
+    Integrated the first component but used the velocity 4t, plus the starting y-coordinate, as the second
+    component of the position.
+skeleton: >-
+  Integrate each component of a velocity vector with an exponential and a linear component, and use the
+  starting point to find each constant.
+params:
+  time_start: 0
+  x_speed: 3
+  rate: 2
+  y_speed: 4
+  x_start: 1
+  y_start: 5
+bindings:
+- in: stem
+  text: >-
+    A particle moves in the \(xy\)-plane so that its velocity vector at time \(t \ge <<time_start>>\)
+    is \(\langle <<x_speed>>e^{<<rate>>t}, <<y_speed>>t \rangle\).
+- in: stem
+  text: >-
+    At time \(t = <<time_start>>\), the particle is at the point \((<<x_start>>, <<y_start>>)\).
+task: >-
+  Which of the following is the position vector \(\langle x(t), y(t) \rangle\) of the particle?
