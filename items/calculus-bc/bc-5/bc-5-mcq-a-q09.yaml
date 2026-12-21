@@ -21,7 +21,7 @@ slot:
   planned_key: A
   fingerprint: {task_shape: justify, given: words, concept: continuity-from-stated-limits}
 stem:
-  - {type: paragraph, text: 'A function (h) has (h(2)=5), and its left-hand and right-hand limits as (x) approaches 2 both equal 5. Which conclusion is justified by this information?'}
+  - {type: paragraph, text: 'A function \(h\) has \(h(2)=5\), and its left-hand and right-hand limits as \(x\) approaches 2 both equal 5. Which conclusion is justified by this information?'}
 options:
   A: '\(h\) is continuous at \(x=2\), because both one-sided limits equal the function value.'
   B: '\(h\) is differentiable at \(x=2\), because the two one-sided limits agree.'
@@ -29,7 +29,7 @@ options:
   D: '\(h\) is continuous for every real \(x\), because it is continuous at \(x=2\).'
 key: A
 solution:
-  - {type: paragraph, text: 'Continuity at (x=2) requires that the limit exists and equals (h(2)). The two one-sided limits are both 5, so the limit exists and equals the given value (h(2)=5). This establishes continuity at 2 only.'}
+  - {type: paragraph, text: 'Continuity at \(x=2\) requires that the limit exists and equals \(h(2)\). The two one-sided limits are both 5, so the limit exists and equals the given value \(h(2)=5\). This establishes continuity at 2 only.'}
 methods:
   - {name: continuity-limit-definition, summary: 'Check that the two-sided limit exists and equals the function value at the point.'}
   - {name: one-sided-limit-continuity-test, summary: 'Compare each one-sided limit with the function value.'}
@@ -40,5 +40,5 @@ distractors:
 skeleton: 'Use the two one-sided limits and the function value to test continuity at one point.'
 params: { point: 2, value: 5 }
 bindings:
-  - {in: stem, at: '0', text: 'A function (h) has (h(<<point>>)=<<value>>), and its left-hand and right-hand limits as (x) approaches <<point>> both equal <<value>>. Which conclusion is justified by this information?'}
+  - {in: stem, at: '0', text: 'A function \(h\) has \(h(<<point>>)=<<value>>\), and its left-hand and right-hand limits as \(x\) approaches <<point>> both equal <<value>>. Which conclusion is justified by this information?'}
 task: 'Which conclusion is justified by this information?'

@@ -21,7 +21,7 @@ slot:
   planned_key: D
   fingerprint: {task_shape: compute, given: graph-f, concept: composite-derivative-from-two-graphs}
 stem:
-  - {type: paragraph, text: 'The graphs of f and g are shown. What is the value of the derivative of f after g at x=1?'}
+  - {type: paragraph, text: 'The graphs of f and g are shown. What is the value of the derivative of the composite function f(g(x)) at x=1?'}
   - {type: figure}
 options:
   A: '\(4\)'
@@ -41,7 +41,7 @@ distractors:
 skeleton: 'Read the inner graph value and both local slopes to evaluate a composite derivative.'
 params: {ix: 1, fx0: 0, fy0: -1, fx1: 2, fy1: 9, fx2: 4, fy2: 19, gx0: 0, gy0: 0, gx1: 1, gy1: 2, gx2: 2, gy2: 4}
 bindings:
-  - {in: stem, at: '0', text: 'The graphs of f and g are shown. What is the value of the derivative of f after g at x=<<ix>>?'}
+  - {in: stem, at: '0', text: 'The graphs of f and g are shown. What is the value of the derivative of the composite function f(g(x)) at x=<<ix>>?'}
   - {in: figure, at: 'curves.f.data.0.0', text: '<<fx0>>'}
   - {in: figure, at: 'curves.f.data.0.1', text: '<<fy0>>'}
   - {in: figure, at: 'curves.f.data.1.0', text: '<<fx1>>'}
@@ -56,7 +56,7 @@ bindings:
   - {in: figure, at: 'curves.g.data.2.0', text: '<<gx2>>'}
   - {in: figure, at: 'curves.g.data.2.1', text: '<<gy2>>'}
   - {in: figure, at: 'curves.g.label', text: 'y = g(x)'}
-task: 'What is the value of the derivative of f after g at x=1?'
+task: 'What is the value of the derivative of the composite function f(g(x)) at x=1?'
 figure:
   spec: figures/bc-5-mcq-a-q08.fig.yaml
   svg: figures/bc-5-mcq-a-q08.svg
