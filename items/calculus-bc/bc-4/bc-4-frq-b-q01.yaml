@@ -20,10 +20,13 @@ stem:
       in minutes. The graph of \(r\) is shown. The tank contains 12 liters at \(t=0\), and its
       volume \(V(t)\) satisfies \(V\prime(t)=r(t)\) for \(0\leq t\leq8\).
   - type: figure
-params: {start_volume: 12, first_time: 2, middle_time: 5, end_time: 8, initial_rate: 2, peak_rate: 6}
+params: {start_volume: 12, end_time: 8, first_time: 2, middle_time: 5, initial_rate: 2, peak_rate: 6}
 bindings:
   - {in: stem, text: 'The tank contains <<start_volume>> liters at \(t=0\), and its volume \(V(t)\) satisfies \(V\prime(t)=r(t)\) for \(0\leq t\leq<<end_time>>\).'}
-  - {in: figure, at: curves.r.expr, text: 'r(t)=2t+2 on [0,2], r(t)=6 on [2,5], and r(t)=16-2t on [5,8].'}
+  - {in: figure, at: curves.r.expr, text: '2*x+2'}
+  - {in: figure, at: curves.r.label, text: 'r(t)'}
+  - {in: figure, at: curves.r2.expr, text: '6'}
+  - {in: figure, at: curves.r3.expr, text: '16-2*x'}
 parts:
   - part: a
     slot: {strand: u8-net-change, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
@@ -36,7 +39,7 @@ parts:
     answer: {text: 'The net change is 26 liters.', value: '26'}
     solution:
       - {type: math-display, tex: '\int_0^5 r(t)\,dt=\frac{1}{2}(2)(2+6)+(5-2)(6)=8+18=26'}
-      - {type: paragraph, text: 'Because (r(t)) is nonnegative, this signed area is a 26-liter increase.'}
+      - {type: paragraph, text: 'Because \(r(t)\) is nonnegative, this signed area is a 26-liter increase.'}
     methods: [{name: geometric-net-change, summary: 'Add the geometric areas under the rate graph; areas above the axis contribute positively.'}]
     space: {pages: 1, fits: 'The two geometric areas and their sum fit in a few lines.'}
     rubric:
@@ -63,8 +66,8 @@ parts:
   - part: b
     slot: {strand: u6-accumulation-function, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
     tags: {unit: 6, skill_groups: ['2.A-2.B', '3.B-3.D']}
-    stem: [{type: paragraph, text: 'Find (V(5)), the volume of water in the tank at (t=5). Explain how the initial volume is used.'}]
-    task: Find the tank volume at t=5 and explain the initial value
+    stem: [{type: paragraph, text: 'Find the volume of water in the tank at 5 minutes. Explain how the initial volume is used.'}]
+    task: Find the volume of water in the tank at 5 minutes. Explain how the initial volume is used.
     skeleton: Add the accumulated rate integral to the tank's initial volume.
     params: {initial: 12, target: 5}
     bindings: [{in: stem, text: 'Find (V(<<target>>)), the volume of water in the tank at (t=<<target>>). Explain how the initial volume is used.'}]
@@ -78,7 +81,7 @@ parts:
       - id: b1
         skill_group: '2.A-2.B'
         kind: procedure
-        earns: 'Writes (V(5)=12+\int_0^5r(t)\,dt) or an equivalent accumulation equation.'
+        earns: 'Writes \(V(5)=12+\int_0^5r(t)\,dt\) or an equivalent accumulation equation.'
         not_earned: 'Omits the initial volume, uses the wrong endpoint, or subtracts the positive inflow.'
         methods: [accumulation-initial-value]
         examples:
@@ -87,7 +90,7 @@ parts:
       - id: b2
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Uses the area 26 liters and initial volume 12 liters to obtain (V(5)=38) liters, with a statement that the initial volume is added.'
+        earns: 'Uses the area 26 liters and initial volume 12 liters to obtain \(V(5)=38\) liters, with a statement that the initial volume is added.'
         not_earned: 'Adds or subtracts incorrectly, or gives no connection between the initial volume and accumulated rate.'
         depends: {rule: follows, point: b1}
         methods: [accumulation-initial-value]
@@ -97,15 +100,15 @@ parts:
   - part: c
     slot: {strand: u8-average-value, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
     tags: {unit: 8, skill_groups: ['2.C-2.E', '4.A-4.E']}
-    stem: [{type: paragraph, text: 'Find the average inflow rate over (0\leq t\leq8). Include units and show the integral or an equivalent area calculation.'}]
-    task: Find the average inflow rate over the eight-minute interval
+    stem: [{type: paragraph, text: 'Find the average inflow rate over the interval from 0 to 8 minutes. Include units and show the integral or an equivalent area calculation.'}]
+    task: Find the average inflow rate over the interval from 0 to 8 minutes
     skeleton: Divide the total rate-graph area by the length of the interval.
     params: {end_time: 8}
     bindings: [{in: stem, text: 'Find the average inflow rate over (0\leq t\leq<<end_time>>). Include units and show the integral or an equivalent area calculation.'}]
-    answer: {text: 'The average inflow rate is (35/8) liters per minute.', value: '35/8'}
+    answer: {text: 'The average inflow rate is \(35/8\) liters per minute.', value: '35/8'}
     solution:
       - {type: math-display, tex: '\frac{1}{8-0}\int_0^8r(t)\,dt=\frac{8+18+9}{8}=\frac{35}{8}'}
-      - {type: paragraph, text: 'The total area is 35 liters and the interval lasts 8 minutes, so the average rate is (35/8) liters per minute.'}
+      - {type: paragraph, text: 'The total area is 35 liters and the interval lasts 8 minutes, so the average rate is \(35/8\) liters per minute.'}
     methods: [{name: average-value-rate, summary: 'Divide the integral of the rate on the interval by the interval length.'}]
     space: {pages: 1, fits: 'The average value setup, areas, and units fit in a few lines.'}
     rubric:
@@ -121,7 +124,7 @@ parts:
       - id: c2
         skill_group: '4.A-4.E'
         kind: units
-        earns: 'Reports (35/8) liters per minute, or the equivalent exact average rate, with rate units.'
+        earns: 'Reports \(35/8\) liters per minute, or the equivalent exact average rate, with rate units.'
         not_earned: 'Gives an incorrect value, omits units, or gives liters as the units.'
         units: liters per minute
         depends: {rule: follows, point: c1}
@@ -132,23 +135,23 @@ parts:
   - part: d
     slot: {strand: u5-first-derivative, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
     tags: {unit: 5, skill_groups: ['3.B-3.D', '3.E-3.G', '4.A-4.E']}
-    stem: [{type: paragraph, text: 'On what open interval is (V) concave down? Justify your answer using the graph of (r), and explain what concave down means for the inflow rate.'}]
-    task: Identify and justify the interval where tank volume is concave down
+    stem: [{type: paragraph, text: 'On what open interval is the tank volume concave down? Justify your answer using the graph of (r), and explain what concave down means for the inflow rate.'}]
+    task: On what open interval is the tank volume concave down? Justify your answer using the graph of the rate, and explain what concave down means for the inflow rate.
     skeleton: Use (V''=r') and identify where the displayed rate graph is decreasing.
     params: {left: 5, right: 8}
-    bindings: [{in: stem, text: 'On what open interval is (V) concave down? Justify your answer using the graph of (r), and explain what concave down means for the inflow rate.'}]
+    bindings: [{in: stem, text: 'On what open interval is the tank volume concave down? Justify your answer using the graph of (r), and explain what concave down means for the inflow rate.'}]
     answer: {text: 'The volume is concave down on ((5,8)), where the inflow rate decreases.'}
     solution:
-      - {type: paragraph, text: 'Since (V\prime(t)=r(t)), (V\prime\prime(t)=r\prime(t)). The graph of (r) decreases on (5<t<8), so (r\prime(t)<0) and (V) is concave down on ((5,8)).'}
-      - {type: paragraph, text: 'The tank volume still increases there because (r(t)>0) for (5<t<8), but it increases at a decreasing rate.'}
+      - {type: paragraph, text: 'Since \(V\prime(t)=r(t)\), \(V\prime\prime(t)=r\prime(t)\). The graph of (r) decreases on (5<t<8), so \(r\prime(t)<0\) and (V) is concave down on ((5,8)).'}
+      - {type: paragraph, text: 'The tank volume still increases there because \(r(t)>0\) for (5<t<8), but it increases at a decreasing rate.'}
     methods: [{name: rate-derivative-concavity, summary: 'Relate the derivative of accumulated volume to the rate and its second derivative to the rate graph slope.'}]
     space: {pages: 1, fits: 'The derivative relationship, interval, and contextual interpretation fit in a few lines.'}
     rubric:
       - id: d1
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'States that (V\prime=r), so (V\prime\prime=r\prime), or gives the equivalent relationship between rate slope and volume concavity.'
-        not_earned: 'Confuses (r) with (V\prime\prime) or gives no derivative relationship.'
+        earns: 'States that \(V\prime=r\), so \(V\prime\prime=r\prime\), or gives the equivalent relationship between rate slope and volume concavity.'
+        not_earned: 'Confuses (r) with \(V\prime\prime\) or gives no derivative relationship.'
         methods: [rate-derivative-concavity]
         examples:
           earning: {response: 'Because \(V\prime=r\), the slope of \(r\) is \(V\prime\prime\).', verdict: 'Earned: connects the rate graph slope to volume concavity.'}
@@ -156,7 +159,7 @@ parts:
       - id: d2
         skill_group: '3.E-3.G'
         kind: justification
-        earns: 'Identifies ((5,8)) as the interval where the graph of (r) is decreasing and concludes that (V\prime\prime<0) there.'
+        earns: 'Identifies ((5,8)) as the interval where the graph of (r) is decreasing and concludes that \(V\prime\prime<0\) there.'
         not_earned: 'Includes an interval where (r) is constant or increasing, or gives an unsupported interval.'
         depends: {rule: requires, point: d1}
         methods: [rate-derivative-concavity]
@@ -176,7 +179,7 @@ parts:
           not_earning: {response: 'The tank loses water from 5 to 8 minutes.', verdict: 'Not earned: the graph remains above zero, so volume is still increasing.'}
 
 figure:
-  alt: The rate rises from 2 to 6, stays at 6, then falls linearly to 0.
-  long_description: The graph starts at (0,2), rises linearly to (2,6), remains horizontal to (5,6), then falls linearly to (8,0). The entire graph is on or above the t-axis.
+  alt: Graph of the curves r(t), r2 and r3 on the interval from x = 0 to 8, with 4 marked points.
+  long_description: Reading from left to right, the curve r(t) starts at (0, 2), rises to (2, 6). Reading from left to right, the curve r2 starts at (2, 6), stays level to (5, 6). Reading from left to right, the curve r3 starts at (5, 6), falls to (8, 0). The curve r(t) has the marked points (0, 2) and (2, 6). The curve r2 has the marked points (5, 6). The curve r3 has the marked points (8, 0).
   spec: figures/bc-4-frq-b-q01.fig.yaml
   svg: figures/bc-4-frq-b-q01.svg
