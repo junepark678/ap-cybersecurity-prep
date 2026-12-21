@@ -22,7 +22,7 @@ slot:
   fingerprint: {task_shape: classify, given: sign-table, concept: second-derivative-test-from-table}
 stem:
   - type: paragraph
-    text: 'The table gives the sign of \(f''(x)\) at every point in each listed open interval for a twice-differentiable function \(f\). On which interval is the graph of \(f\) concave up?'
+    text: 'The table gives the sign of \(f''''(x)\) at every point in each listed open interval for a twice-differentiable function \(f\). On which interval is the graph of \(f\) concave up?'
   - type: table
     columns: ['Interval or range', '\(-3 < x < -1\)', '\(-1 < x < 2\)', '\(2 < x < 5\)']
     rows:
@@ -55,7 +55,7 @@ distractors:
 skeleton: Classify concavity directly from the sign of the second derivative stated throughout each interval.
 params: {left: -3, first: -1, second: 2, right: 5}
 bindings:
-  - {in: stem, at: '0', text: 'The table gives the sign of \(f''(x)\) at every point in each listed open interval for a twice-differentiable function \(f\). On which interval is the graph of \(f\) concave up?'}
+  - {in: stem, at: '0', text: 'The table gives the sign of \(f''''(x)\) at every point in each listed open interval for a twice-differentiable function \(f\). On which interval is the graph of \(f\) concave up?'}
   - {in: stem, at: 1.columns.0, text: 'Interval or range'}
   - {in: stem, at: 1.columns.1, text: '\(<<left>> < x < <<first>>\)'}
   - {in: stem, at: 1.columns.2, text: '\(<<first>> < x < <<second>>\)'}
