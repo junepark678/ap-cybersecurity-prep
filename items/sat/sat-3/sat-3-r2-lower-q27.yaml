@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q27
+slot:
+  number: 27
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: reservoir-location-route-pump
+  evidence_kind: place-and-mechanism
+  direction: describe-system
+passage:
+  kind: notes
+  lead: 'A student is describing a town''s early water system and has taken these notes:'
+  notes:
+  - In 1894, Bellford residents formed a board to plan a public water system.
+  - The first reservoir stood on a ridge east of town.
+  - A steam pump moved water uphill from the river to the reservoir.
+  - The system initially supplied 140 homes.
+  - An electric pump replaced the steam pump in 1922.
+stem:
+- type: paragraph
+  text: The student wants to describe the first reservoir’s location and the route river water took
+    to reach it, including the kind of pump used. Which choice best accomplishes this goal?
+options:
+  A: The first reservoir stood east of town, on a ridge above the river from which water was pumped.
+  B: Water from the river was pumped uphill to Bellford’s first reservoir, which stood east of town.
+  C: A steam pump moved river water uphill to the town’s reservoir, which served 140 homes at first.
+  D: Bellford’s first reservoir stood on a ridge east of town, and a steam pump moved river water
+    uphill to it.
+key: D
+support:
+  notes:
+  - 1
+  - 2
+  quotes:
+  - The first reservoir stood on a ridge east of town.
+  - A steam pump moved water uphill from the river to the reservoir.
+rationale:
+- type: paragraph
+  text: Choice D is correct. This identifies the reservoir’s eastern ridge location, the river source,
+    the uphill route, and the steam pump.
+- type: paragraph
+  text: Choice A is incorrect. This locates the reservoir and mentions pumping from the river but
+    does not identify the steam pump.
+- type: paragraph
+  text: Choice B is incorrect. This gives the source, uphill route, and location but does not say
+    the pump was steam-powered.
+- type: paragraph
+  text: Choice C is incorrect. This identifies the source and mechanism but not that the reservoir
+    stood on a ridge east of town.
+distractors:
+- option: A
+  error: mechanism-omitted
+  note: This locates the reservoir and mentions pumping from the river but does not identify the
+    steam pump.
+- option: B
+  error: pump-type-omitted
+  note: This gives the source, uphill route, and location but does not say the pump was steam-powered.
+- option: C
+  error: location-omitted
+  note: This identifies the source and mechanism but not that the reservoir stood on a ridge east
+    of town.

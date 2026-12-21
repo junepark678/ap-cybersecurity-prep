@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q02
+slot:
+  number: 2
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word
+  concept: changed-attitude
+  evidence_kind: sequence-of-events
+  direction: freeing
+passage:
+  kind: text
+  paragraphs:
+  - In her travel diary, a young pianist describes arriving at a conservatory where every practice room
+    has a clock and a posted schedule. She initially regards the rules as fussy. Weeks later, after discovering
+    that the routine leaves her evenings free to explore the city, she calls the schedule ______. The
+    shift suggests that she has come to value the structure she once resisted.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: intrusive
+  B: unpredictable
+  C: liberating
+  D: ornamental
+key: C
+support:
+  quotes:
+  - leaves her evenings free to explore the city
+rationale:
+- type: paragraph
+  text: Choice C is correct. The schedule now seems to free her evenings for exploring, so she sees its
+    structure as enabling freedom rather than restricting her.
+- type: paragraph
+  text: Choice A is incorrect. This reflects her initial complaint, not her changed view.
+- type: paragraph
+  text: Choice B is incorrect. A posted schedule is structured and predictable, not changeable.
+- type: paragraph
+  text: Choice D is incorrect. The schedule affects how she organizes time; it is not merely decorative.
+distractors:
+- option: A
+  error: target-error-1
+  note: This reflects her initial complaint, not her changed view.
+- option: B
+  error: target-error-2
+  note: A posted schedule is structured and predictable, not changeable.
+- option: D
+  error: target-error-3
+  note: The schedule affects how she organizes time; it is not merely decorative.

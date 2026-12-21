@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q06
+slot:
+  number: 6
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-function
+  concept: failed-first-approach
+  evidence_kind: method-sequence
+  direction: motivation
+passage:
+  kind: text
+  paragraphs:
+  - A sound engineer restoring an old concert recording noticed that each instrument seemed faint whenever
+    the full ensemble played. Raising the volume of the entire track made the loud passages harsh, so
+    she separated the recording into frequency bands. The bass and percussion occupied much of the low
+    range, while several quiet woodwind parts were clearer in a higher band. She adjusted those bands
+    independently, then checked the combined track against the original performance notes. Her process
+    improved audibility without assuming that every instrument needed the same increase.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the second sentence in the text?
+options:
+  A: It introduces a failed broad adjustment that motivates the engineer's more targeted method.
+  B: It establishes that the engineer's restoration made the recording less faithful to the performance.
+  C: It explains why the woodwind parts had been recorded in a higher range than other instruments.
+  D: It reports the final result of the engineer's adjustments before describing how she made them.
+key: A
+support:
+  quotes:
+  - Raising the volume of the entire track made the loud passages harsh
+rationale:
+- type: paragraph
+  text: Choice A is correct. The sentence says a whole-track volume increase caused harshness, prompting
+    the engineer to separate and adjust frequency bands.
+- type: paragraph
+  text: Choice B is incorrect. The sentence describes a problem with one attempted adjustment, not a loss
+    of fidelity in the final restoration.
+- type: paragraph
+  text: Choice C is incorrect. The text says where the parts were clearer, not why the instruments had
+    been recorded that way.
+- type: paragraph
+  text: Choice D is incorrect. The second sentence reports an unsuccessful first attempt; the separate-band
+    method and its outcome follow.
+distractors:
+- option: B
+  error: unsupported
+  note: The sentence describes a problem with one attempted adjustment, not a loss of fidelity in the
+    final restoration.
+- option: C
+  error: wrong-cause
+  note: The text says where the parts were clearer, not why the instruments had been recorded that way.
+- option: D
+  error: order-error
+  note: The second sentence reports an unsuccessful first attempt; the separate-band method and its outcome
+    follow.

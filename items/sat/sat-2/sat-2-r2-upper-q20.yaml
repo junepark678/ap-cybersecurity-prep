@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-tense-and-agreement
+  concept: past-perfect-before-past-event
+  evidence_kind: plural-subject-and-time-marker
+  direction: match-completed-prior-action
+passage:
+  kind: text
+  paragraphs:
+  - A local-history researcher reconstructed the schedule of a neighborhood lecture series from
+    dated programs. The first surviving program is from 1938, but a newspaper notice confirms that
+    the talks began earlier. By the time the library hosted the final lecture in 1942, organizers
+    ______ five seasons of talks in the same hall.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: had completed
+  B: complete
+  C: has completed
+  D: were completing
+key: A
+support:
+  quotes:
+  - By the time the library hosted the final lecture in 1942
+  - five seasons of talks
+  convention: past-perfect-sequence
+rationale:
+- type: paragraph
+  text: Choice A is correct. The five seasons were completed before the later past reference point,
+    the final lecture in 1942, so the past perfect marks the sequence.
+- type: paragraph
+  text: Choice B is incorrect. The sentence locates the completed seasons before a past event, not
+    in the present.
+- type: paragraph
+  text: Choice C is incorrect. The singular present-perfect form does not agree with plural “organizers”
+    and does not fit the past reference point.
+- type: paragraph
+  text: Choice D is incorrect. This past-progressive form describes an ongoing action rather than
+    the completed seasons.
+distractors:
+- option: B
+  error: present-for-past-sequence
+  note: The sentence locates the completed seasons before a past event, not in the present.
+- option: C
+  error: present-perfect-for-past-reference
+  note: The singular present-perfect form does not agree with plural “organizers” and does not fit
+    the past reference point.
+- option: D
+  error: ongoing-action-for-completed-total
+  note: This past-progressive form describes an ongoing action rather than the completed seasons.

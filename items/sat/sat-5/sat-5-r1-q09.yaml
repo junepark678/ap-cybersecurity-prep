@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q09
+slot:
+  number: 9
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: garden-narrative
+  concept: inherited-routine
+  evidence_kind: passage-detail
+  direction: continuity
+passage:
+  kind: text
+  paragraphs:
+  - At the edge of a winter garden, Mara kept a chipped blue cup beside the seed trays. She had inherited
+    it from her aunt, who used it each spring to measure water for seedlings. When a sudden frost threatened
+    the young beans, Mara carried the cup outside and covered each plant with it. By morning the leaves
+    had survived, though the cup had cracked in the cold. Mara set the pieces on the sill, then reached
+    for another container and began again.
+stem:
+- type: paragraph
+  text: Which choice best states the central idea of the passage?
+options:
+  A: Mara’s aunt may have grown beans more successfully than Mara did during the frost.
+  B: Mara may conclude that winter bean growing is not worth the effort after the frost.
+  C: Mara keeps her aunt’s spring gardening routine going after the cup breaks.
+  D: Mara may value the cracked cup chiefly because it was an expensive antique.
+key: C
+support:
+  quotes:
+  - used it each spring
+  - began again
+rationale:
+- type: paragraph
+  text: Choice C is correct. The aunt’s cup gave Mara a useful spring routine, and Mara keeps tending
+    the plants after it breaks. The passage does not compare their skill, say she gives up, or establish
+    that the cup was valuable.
+- type: paragraph
+  text: Choice A is incorrect. It describes Mara rather than comparing the two gardeners’ effectiveness.
+- type: paragraph
+  text: Choice B is incorrect. Mara responds to the frost by protecting the beans and starting again.
+- type: paragraph
+  text: Choice D is incorrect. The cup is described as chipped and inherited, but not as expensive or
+    antique.
+distractors:
+- option: A
+  error: intergenerational-practice
+  note: It describes Mara rather than comparing the two gardeners’ effectiveness.
+- option: B
+  error: adaptation-after-loss
+  note: Mara responds to the frost by protecting the beans and starting again.
+- option: D
+  error: unsupported-value
+  note: The cup is described as chipped and inherited, but not as expensive or antique.

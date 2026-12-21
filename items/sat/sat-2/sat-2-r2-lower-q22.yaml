@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q22
+slot:
+  number: 22
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: concession
+  evidence_kind: weekday-vs-saturday
+  direction: qualified-plan
+passage:
+  kind: text
+  paragraphs:
+  - An urban planning class compared two proposed designs for a small plaza. One design
+    reserved the central space for a weekly market; the other placed benches and shade
+    trees there. The class concluded that the second design would be more useful on
+    ordinary weekdays, when few vendors were expected. ______ the market could still
+    be accommodated on Saturdays by closing the surrounding street to traffic.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example,
+  B: As a result,
+  C: In other words,
+  D: Even so,
+key: D
+support:
+  quotes:
+  - An urban planning class compared two proposed designs for a small plaza. One design
+    reserved the central space for a weekly market; the other placed benches and shade
+    trees there. The class concluded that the second design would be more use
+rationale:
+- type: paragraph
+  text: Choice D is correct. The Saturday plan acknowledges a possible limitation
+    of the weekday-focused design while showing the market can still happen.
+- type: paragraph
+  text: Choice A is incorrect. The Saturday plan is a concession to a limitation,
+    not an example supporting the weekday conclusion.
+- type: paragraph
+  text: Choice B is incorrect. The Saturday accommodation does not follow as a consequence
+    of the design being useful on weekdays.
+- type: paragraph
+  text: Choice C is incorrect. The final sentence adds a separate qualification rather
+    than restating the conclusion.
+distractors:
+- option: A
+  error: example-for-concession
+  note: The Saturday plan is a concession to a limitation, not an example supporting
+    the weekday conclusion.
+- option: B
+  error: false-cause
+  note: The Saturday accommodation does not follow as a consequence of the design
+    being useful on weekdays.
+- option: C
+  error: false-parallel
+  note: The final sentence adds a separate qualification rather than restating the
+    conclusion.

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuate-independent-clauses
+  concept: conjunctive-adverb
+  evidence_kind: clause-boundary
+  direction: join-with-semicolon
+passage:
+  kind: text
+  paragraphs:
+  - A team studying tidal marshes compared two restoration plots over four growing seasons. Plot North
+    received sediment additions in the first year; Plot South did not. By year four, both plots had similar
+    plant cover, but North had gained more elevation and South had more open water. The researchers cautioned
+    that storms and the plots’ different starting elevations could also affect the results. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: 'The plots began at different elevations: therefore, the team avoided attributing every later change
+    to sediment additions.'
+  B: The plots began at different elevations; therefore, the team avoided attributing every later change
+    to sediment additions.
+  C: The plots began at different elevations, the team avoided attributing every later change to sediment
+    additions.
+  D: The plots began at different elevations; therefore the team avoided attributing every later change
+    to sediment additions.
+key: B
+support:
+  quotes:
+  - Plot North received sediment additions in the first year; Plot South did not.
+  convention: conjunctive-adverb-between-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice B is correct. The choice directly fulfills the stated goal or completes the sentence using
+    the evidence and convention described.
+- type: paragraph
+  text: Choice A is incorrect. A colon cannot join these two independent clauses when the second begins
+    with the conjunctive adverb therefore.
+- type: paragraph
+  text: Choice C is incorrect. The comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice D is incorrect. A comma is required after the introductory conjunctive adverb therefore.
+distractors:
+- option: A
+  error: colon-before-conjunctive
+  note: A colon cannot join these two independent clauses when the second begins with the conjunctive
+    adverb therefore.
+- option: C
+  error: comma-splice
+  note: The comma alone cannot join the two independent clauses.
+- option: D
+  error: missing-comma-after-transition
+  note: A comma is required after the introductory conjunctive adverb therefore.

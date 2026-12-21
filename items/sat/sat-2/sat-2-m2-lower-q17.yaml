@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q17
+slot:
+  number: 17
+  module: m2-lower
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-point-linear-evaluation
+  concept: constant-rate-of-change
+  evidence_kind: symbolic
+  direction: evaluate-at-input
+stem:
+- type: paragraph
+  text: A linear function (f) satisfies (f(2) = 5) and (f(6) = 17). What is the value of f at input 8?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The slope is ((17-5)/(6-2)=3), so the function increases by 3 for each increase
+    of 1 in its input. From (f(2)=5), its rule is (f(x)=3x-1), and (f(8)=24-1=23). Equivalently, moving
+    from input 6 to input 8 adds (2(3)=6) to the output 17, giving 23.
+- type: paragraph
+  text: Choice A is incorrect. Uses the output change 12 as the rate and adds 2 to 17, obtaining 19.
+- type: paragraph
+  text: Choice C is incorrect. Uses the value 5 at input 2 as if the rate were 5, then adds 2(5) to 17.
+- type: paragraph
+  text: Choice D is incorrect. Finds the correct output change of 6 from input 6 to input 8 but adds it
+    twice to 17.
+distractors:
+- option: A
+  error: slope-as-one
+  note: Uses the output change 12 as the rate and adds 2 to 17, obtaining 19.
+- option: C
+  error: uses-intercept-as-slope
+  note: Uses the value 5 at input 2 as if the rate were 5, then adds 2(5) to 17.
+- option: D
+  error: adds-output-change-twice
+  note: Finds the correct output change of 6 from input 6 to input 8 but adds it twice to 17.
+skeleton: Find the constant rate of change from two function values, determine the linear rule, and evaluate
+  it at the requested input.
+params:
+  x_a: 2
+  y_a: 5
+  x_b: 6
+  y_b: 17
+  x_q: 8
+task: What is the value of f at input 8?
+bindings:
+- in: stem
+  text: A linear function (f) satisfies (f(<<x_a>>) = <<y_a>>) and (f(<<x_b>>) = <<y_b>>). What is the
+    value of f at input <<x_q>>?
+options:
+  A: '19'
+  B: '23'
+  C: '27'
+  D: '29'
+key: B
