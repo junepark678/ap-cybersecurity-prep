@@ -223,7 +223,11 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and d_text in d["solution"][1]["text"],
         "d: worked derivative conversion and value",
     )
-    for part, point_id, setup_id in ((b, "b2", "b1"), (c, "c3", "c1"), (d, "d2", "d1")):
+    for part, point_id, setup_id, prefix in (
+        (b, "b2", "b1", "10.497"),
+        (c, "c3", "c1", "0.710"),
+        (d, "d2", "d1", "0.909"),
+    ):
         point = next(point for point in part["rubric"] if point["id"] == point_id)
         need(
             point["depends"] == {"point": setup_id, "rule": "requires"},
@@ -234,9 +238,12 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
             f"{point_id}: rounding example",
         )
         need(
-            "longer decimal answer is accepted" in point["earns"].lower()
-            and "three decimal places" in point["earns"],
-            f"{point_id}: longer precision acceptance",
+            "longer decimal answer earns credit" in point["earns"].lower()
+            and "first three digits after the decimal point agree with the unrounded reference"
+            in point["earns"].lower()
+            and "regardless of later digits" in point["earns"].lower()
+            and f"accepted longer answers begin {prefix}" in point["earns"].lower(),
+            f"{point_id}: exact longer precision rule and permitted prefix",
         )
     d2 = d["rubric"][1]
     need(

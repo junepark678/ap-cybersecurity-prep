@@ -117,10 +117,15 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "omits the outer disk" in b1["verdict"].lower(),
         "b1 non-earning example must identify the omitted outer disk",
     )
-    for part_id in ("b", "c"):
+    for part_id, prefix in (("a", "1.333"), ("b", "13.404"), ("c", "1.066")):
+        earns = part_of(item, part_id)["rubric"][1]["earns"].lower()
         need(
-            "consistent additional decimal places" in part_of(item, part_id)["rubric"][1]["earns"],
-            f"{part_id}2 must allow consistent additional decimal places",
+            "longer decimal answer earns credit" in earns
+            and "first three digits after the decimal point agree with the unrounded reference"
+            in earns
+            and "regardless of later digits" in earns
+            and f"accepted longer answers begin {prefix}" in earns,
+            f"{part_id}2 must specify the exact longer-decimal rule and permitted prefix",
         )
     c2 = part_of(item, "c")["rubric"][1]
     need(
