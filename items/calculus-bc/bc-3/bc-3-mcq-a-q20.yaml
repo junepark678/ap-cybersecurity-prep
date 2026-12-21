@@ -1,0 +1,136 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q20
+slot:
+  number: 20
+  module: mcq-a
+  unit: 4
+  strand: u4-lhospital
+  skill_group: 3.B-3.D
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: table
+    concept: lhospital-with-tabulated-values
+stem:
+- type: paragraph
+  text: The functions \(g\) and \(h\) are continuously differentiable near \(x=2\), and \(g(2)=h(2)=0\).
+    The table gives values of their derivatives. What is the limit below?
+- type: table
+  columns:
+  - x
+  - g′(x)
+  - h′(x)
+  rows:
+  - - '1.99'
+    - '6.1'
+    - '1.9'
+  - - '2'
+    - '6'
+    - '2'
+  - - '2.01'
+    - '5.9'
+    - '2.1'
+  alt: Table of values. x = 1.99, g′(x) = 6.1, h′(x) = 1.9; x = 2, g′(x) = 6, h′(x) = 2; x = 2.01, g′(x) = 5.9, h′(x) = 2.1.
+- type: math-display
+  tex: \lim_{x\to 2}\frac{g(x)}{h(x)}
+options:
+  A: \(0\)
+  B: \(2\)
+  C: \(3\)
+  D: \(8\)
+key: C
+solution:
+- type: paragraph
+  text: Both functions tend to zero. Since \(h'(2)=2\) and \(h'\) is continuous, \(h'\) remains nonzero
+    near \(2\). Apply L’Hôpital’s Rule, then use continuity of both derivatives and the row at \(x=2\).
+- type: math-display
+  tex: \lim_{x\to 2}\frac{g(x)}{h(x)}=\lim_{x\to 2}\frac{g'(x)}{h'(x)}=\frac{6}{2}=3
+methods:
+- name: lhopital-derivative-ratio
+  summary: Apply L’Hôpital’s Rule and use continuity to evaluate the derivative ratio at the common zero.
+- name: quotient-of-difference-quotients
+  summary: Divide both numerator and denominator by the change in x from the common zero, then apply the
+    definition of the derivative to both limits.
+distractors:
+- option: A
+  error: substitute-numerator-only
+  note: Substitute into the numerator and conclude that a zero numerator makes the limit zero.
+- option: B
+  error: report-denominator-derivative
+  note: Report only the denominator derivative at the common zero.
+- option: D
+  error: add-derivatives
+  note: Add the two derivatives at the common zero.
+skeleton: Use the derivative values at the common zero to evaluate the resulting ratio under L’Hôpital’s Rule.
+params:
+  point: 2
+  zero: 0
+  left: '1.99'
+  gprime_left: '6.1'
+  hprime_left: '1.9'
+  gprime_at: 6
+  hprime_at: 2
+  right: '2.01'
+  gprime_right: '5.9'
+  hprime_right: '2.1'
+bindings:
+- in: stem
+  at: '0'
+  text: The functions \(g\) and \(h\) are continuously differentiable near \(x=<<point>>\), and \(g(<<point>>)=h(<<point>>)=<<zero>>\).
+- in: stem
+  at: '0'
+  text: The table gives values of their derivatives.
+- in: stem
+  at: 1.columns.0
+  text: x
+- in: stem
+  at: 1.columns.1
+  text: g′(x)
+- in: stem
+  at: 1.columns.2
+  text: h′(x)
+- in: stem
+  at: 1.rows.0.0
+  text: <<left>>
+- in: stem
+  at: 1.rows.0.1
+  text: <<gprime_left>>
+- in: stem
+  at: 1.rows.0.2
+  text: <<hprime_left>>
+- in: stem
+  at: 1.rows.1.0
+  text: <<point>>
+- in: stem
+  at: 1.rows.1.1
+  text: <<gprime_at>>
+- in: stem
+  at: 1.rows.1.2
+  text: <<hprime_at>>
+- in: stem
+  at: 1.rows.2.0
+  text: <<right>>
+- in: stem
+  at: 1.rows.2.1
+  text: <<gprime_right>>
+- in: stem
+  at: 1.rows.2.2
+  text: <<hprime_right>>
+- in: stem
+  at: '2'
+  text: \[\lim_{x\to <<point>>}\frac{g(x)}{h(x)}\]
+task: What is the limit below?

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q03
+slot:
+  number: 3
+  module: mcq-a
+  unit: 8
+  strand: u8-volume-revolution
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: disc-volume-about-axis
+stem:
+- type: paragraph
+  text: >-
+    The region bounded by \(x=2y+1\), the \(y\)-axis, \(y=0\), and \(y=3\) is revolved
+    about the \(y\)-axis. The resulting solid has volume \(k\pi\). What is the value of \(k\)?
+options:
+  A: \(3\)
+  B: \(21\)
+  C: \(48\)
+  D: \(57\)
+key: D
+solution:
+- type: paragraph
+  text: A cross section perpendicular to the \(y\)-axis is a disk with radius \(2y+1\).
+- type: math-display
+  tex: k=\int_0^3 (2y+1)^2\,dy=\left[\frac{(2y+1)^3}{6}\right]_0^3=\frac{7^3-1^3}{6}=57.
+methods:
+- name: disk-method
+  summary: Integrate pi times the squared horizontal distance from the axis over the vertical interval.
+- name: difference-of-cones
+  summary: Extend the slanted boundary to the axis and subtract the smaller cone from the larger cone.
+distractors:
+- option: A
+  error: use-bottom-radius-throughout
+  note: Uses a cylinder with constant radius \(1\) and height \(3\).
+- option: B
+  error: drop-radius-slope
+  note: Uses \(y+1\) as the disk radius instead of \(2y+1\).
+- option: C
+  error: use-midpoint-radius-throughout
+  note: Uses a cylinder with radius \(4\), the radius halfway up the solid.
+skeleton: Integrate squared horizontal disk radii for a linear boundary rotated about the vertical axis.
+params:
+  slope: 2
+  intercept: 1
+  lower: 0
+  upper: 3
+bindings:
+- in: stem
+  at: '0'
+  text: >-
+    The region bounded by \(x=<<slope>>y+<<intercept>>\), the \(y\)-axis, \(y=<<lower>>\), and
+    \(y=<<upper>>\) is revolved about the \(y\)-axis.
+- {in: stem, at: '0', text: 'The resulting solid has volume \(k\pi\).'}
+- {in: stem, at: '0', text: 'What is the value of \(k\)?'}
+task: What is the value of \(k\)?

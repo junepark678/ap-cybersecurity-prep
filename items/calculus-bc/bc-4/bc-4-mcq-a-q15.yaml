@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q15
+slot:
+  number: 15
+  module: mcq-a
+  unit: 2
+  strand: u2-basic-rules
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: analyze, given: formula, concept: horizontal-tangent-polynomial}
+stem:
+- type: paragraph
+  text: At what positive value of \(x\) does the graph of \(f(x)=x^3-3x\) have a horizontal tangent?
+options:
+  A: \(-4\)
+  B: \(1\)
+  C: \(8\)
+  D: \(19\)
+key: B
+solution:
+- type: paragraph
+  text: A horizontal tangent occurs where \(f'(x)=0\). By the power rule, \(f'(x)=3x^2-3=3(x-1)(x+1)\), so the critical values are \(x=1\) and \(x=-1\). The positive value is \(x=1\).
+methods:
+- name: differentiate-and-factor
+  summary: Differentiate the polynomial, factor the derivative and select its positive zero.
+- name: set-derivative-equal-zero
+  summary: Apply the power rule term by term, solve the resulting quadratic and retain its positive solution.
+distractors:
+- option: A
+  error: use-negative-critical-value
+  note: Selects the negative derivative zero, although the question asks for the positive value.
+- option: C
+  error: confuse-coefficient-and-root
+  note: Reports the coefficient 3 from differentiating the cubic term as the x-coordinate instead of solving the derivative equation.
+- option: D
+  error: use-derivative-coefficient
+  note: Reports the coefficient 6 in the derivative as the tangent location rather than setting the derivative equal to zero.
+skeleton: Set the derivative of a polynomial equal to zero and select its positive root.
+params: {linear_coefficient: -3}
+bindings:
+- {in: stem, at: '0', text: 'At what positive value of \(x\) does the graph of \(f(x)=x^3<<linear_coefficient>>x\) have a horizontal tangent?'}
+task: At what positive value of \(x\) does the graph of \(f(x)=x^3-3x\) have a horizontal tangent?

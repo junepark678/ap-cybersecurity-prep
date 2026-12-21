@@ -1,0 +1,138 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q17
+slot:
+  number: 17
+  module: mcq-a
+  unit: 5
+  strand: u5-concavity
+  skill_group: 2.C-2.E
+  representation: graphical
+  figure: derivative-graph
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: count
+    given: graph-fprime
+    concept: inflection-count-from-derivative-graph
+stem:
+- type: paragraph
+  text: The graph shows the derivative \(f'\) of a differentiable function \(f\).
+    How many inflection points does \(f\) have on the interval \(-3 < x < 3\)?
+- type: figure
+options:
+  A: \(3\)
+  B: \(4\)
+  C: \(5\)
+  D: \(15\)
+key: A
+solution:
+- type: paragraph
+  text: A change in concavity of \(f\) occurs where \(f'\) switches between increasing and decreasing.
+    Reading from left to right, the graph of \(f'\) falls, rises, falls, and rises. The switches occur
+    at \(x=-1\), \(x=1\), and \(x=2\), so \(f\) has three inflection points on the given interval.
+methods:
+- name: count-turns-of-derivative
+  summary: Count the interior turning points where f′ switches direction and the concavity of f changes.
+- name: compare-slopes-of-derivative
+  summary: Read the sign of the slope on each segment of f′ and count changes in the sign between adjacent segments.
+distractors:
+- option: B
+  error: count-intercepts
+  note: Treat each of the four zeros of f′ as an inflection point of f.
+- option: C
+  error: count-interior-integer-inputs
+  note: Count every integer x-value strictly between the endpoints as an inflection point.
+- option: D
+  error: sum-vertical-changes
+  note: Add the magnitudes of the vertical changes along f′ in place of counting its changes of direction.
+skeleton: Count interior reversals in the monotonicity of a derivative graph to identify changes in the original
+  function’s concavity.
+params:
+  left: -3
+  right: 3
+  x0: -3
+  y0: 3
+  x1: -2
+  y1: 0
+  x2: -1
+  y2: -2
+  x3: 0
+  y3: 0
+  x4: 1
+  y4: 2
+  x5: 2
+  y5: -1
+  x6: 3
+  y6: 2
+bindings:
+- in: stem
+  at: '0'
+  text: The graph shows the derivative \(f'\) of a differentiable function \(f\).
+- in: stem
+  at: '0'
+  text: How many inflection points does \(f\) have on the interval \(<<left>> < x < <<right>>\)?
+- in: figure
+  at: curves.derivative.data.0.0
+  text: <<x0>>
+- in: figure
+  at: curves.derivative.data.0.1
+  text: <<y0>>
+- in: figure
+  at: curves.derivative.data.1.0
+  text: <<x1>>
+- in: figure
+  at: curves.derivative.data.1.1
+  text: <<y1>>
+- in: figure
+  at: curves.derivative.data.2.0
+  text: <<x2>>
+- in: figure
+  at: curves.derivative.data.2.1
+  text: <<y2>>
+- in: figure
+  at: curves.derivative.data.3.0
+  text: <<x3>>
+- in: figure
+  at: curves.derivative.data.3.1
+  text: <<y3>>
+- in: figure
+  at: curves.derivative.data.4.0
+  text: <<x4>>
+- in: figure
+  at: curves.derivative.data.4.1
+  text: <<y4>>
+- in: figure
+  at: curves.derivative.data.5.0
+  text: <<x5>>
+- in: figure
+  at: curves.derivative.data.5.1
+  text: <<y5>>
+- in: figure
+  at: curves.derivative.data.6.0
+  text: <<x6>>
+- in: figure
+  at: curves.derivative.data.6.1
+  text: <<y6>>
+- in: figure
+  at: curves.derivative.label
+  text: f′(x)
+task: How many inflection points does \(f\) have on the interval \(-3 < x < 3\)?
+figure:
+  spec: figures/bc-3-mcq-a-q17.fig.yaml
+  svg: figures/bc-3-mcq-a-q17.svg
+  alt: Graph of the curve f′(x) on the interval from x = −3 to 3, with no marked points.
+  long_description: 'The curve f′(x) is drawn through the points (−3, 3), (−2, 0), (−1, −2), (0, 0), (1, 2), (2,
+    −1) and (3, 2). Between neighbouring points the curve f′(x) is a line segment: it falls from (−3, 3) to (−2,
+    0), falls from (−2, 0) to (−1, −2), rises from (−1, −2) to (0, 0), rises from (0, 0) to (1, 2), falls from (1,
+    2) to (2, −1) and rises from (2, −1) to (3, 2).'
