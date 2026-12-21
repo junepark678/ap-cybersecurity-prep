@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: approval-dependent-on-test-and-maintenance-prerequisites
+  concept: council-approval-awaits-analysis-and-maintenance
   evidence_kind: explicit-decision-prerequisites
   direction: approval-contingent-on-prerequisites
 passage:
@@ -32,13 +32,11 @@ passage:
   paragraphs:
   - A coastal town is considering reopening a tidal channel narrowed decades ago. An engineering
     model predicts that a wider channel could reduce floodwater on two streets during ordinary high
-    tides. It predicts little change during the rare storm surge because a downstream barrier would
-    still restrict drainage. The council has not received a maintenance estimate, and the model
-    assumes that the channel would be cleared each spring. The town has not assigned that work to
-    a department. At a public meeting, residents ask the team to test several surge heights and
-    durations. The model predicts little change during a rare surge but does not compare those conditions.
-    The council needs both the additional tests and a department to accept the spring-clearing responsibility
-    assumed by the model. Its approval of the plan therefore remains ______ on those two prerequisites.
+    tides. For a rare storm surge, it predicts little change because a downstream barrier would
+    still restrict drainage. At a public meeting, residents asked the team to compare several surge
+    heights and durations. The council requested that analysis before its next vote. The model also
+    assumes that workers will clear the channel each spring. The public works department has not
+    agreed to take on that task. The council’s approval of the plan remains ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -50,34 +48,33 @@ options:
 key: D
 support:
   quotes:
-  - predicts little change during the rare storm surge
-  - residents ask the team to test several surge heights and durations
-  - The town has not assigned that work to a department
+  - residents asked the team to compare several surge heights and durations
+  - The council requested that analysis before its next vote
+  - The public works department has not agreed to take on that task
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Approval depends on two stated prerequisites: additional surge testing
-    requested by residents and assignment of the spring-clearing work assumed by the model. The
-    model does address the rare surge, predicting little change; the requested tests would examine
-    several surge heights and durations.'
+  text: Choice D is correct. The requested analysis must precede the next vote, and the department
+    has not accepted the spring-clearing task, so approval depends on unresolved matters.
 - type: paragraph
-  text: Choice A is incorrect. The council has not approved the plan, and both named prerequisites
-    remain outstanding.
+  text: Choice A is incorrect. The council has requested additional surge analysis before its vote,
+    and the public works department has not accepted the maintenance task; its approval has not
+    been settled.
 - type: paragraph
-  text: Choice B is incorrect. The council is evaluating the proposal, so its assessment is central
-    to the decision.
+  text: Choice B is incorrect. The outstanding analysis and maintenance assignment bear directly
+    on whether the council will approve the plan, so the approval is not peripheral.
 - type: paragraph
-  text: Choice C is incorrect. The model already makes a prediction for a rare surge. The remaining
-    condition is that residents requested testing across surge heights and durations, along with
-    assignment of the assumed maintenance work.
+  text: Choice C is incorrect. The question concerns the council’s approval, which awaits an analysis
+    and a department’s acceptance of maintenance, not whether the model covers every aspect of flooding.
 distractors:
 - option: A
   error: certainty-inflation
-  note: The council has not approved the plan, and both named prerequisites remain outstanding.
+  note: The council has requested additional surge analysis before its vote, and the public works
+    department has not accepted the maintenance task; its approval has not been settled.
 - option: B
   error: purpose-reversal
-  note: The council is evaluating the proposal, so its assessment is central to the decision.
+  note: The outstanding analysis and maintenance assignment bear directly on whether the council
+    will approve the plan, so the approval is not peripheral.
 - option: C
   error: overlooks-stated-prediction
-  note: The model already makes a prediction for a rare surge. The remaining condition is that residents
-    requested testing across surge heights and durations, along with assignment of the assumed maintenance
-    work.
+  note: The question concerns the council’s approval, which awaits an analysis and a department’s
+    acceptance of maintenance, not whether the model covers every aspect of flooding.
