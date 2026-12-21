@@ -19,7 +19,7 @@ series:
   - 54
 y:
   min: 0
-  max: 70
+  max: 60
   step: 10
 scale: 16
 value_labels: true
