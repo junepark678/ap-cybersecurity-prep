@@ -1,0 +1,79 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q09
+slot:
+  number: 9
+  module: mcq-a
+  unit: 6
+  strand: u6-substitution
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: substitution-log-antiderivative
+stem:
+- type: paragraph
+  text: >-
+    Let \(f(x) = \frac{x}{1 - 3x^2}\). Which of the following is an antiderivative of \(f\)?
+options:
+  A: \(\frac{1}{6}\ln|1 - 3x^2|\)
+  B: \(-\frac{1}{6}\ln|1 - 3x^2|\)
+  C: \(-\frac{1}{3}\ln|1 - 3x^2|\)
+  D: \(-6\ln|1 - 3x^2|\)
+key: B
+solution:
+- type: paragraph
+  text: Let \(u = 1 - 3x^2\). Then \(du = -6x\,dx\), so \(x\,dx = -\frac{1}{6}\,du\).
+- type: math-display
+  tex: >-
+    \int \frac{x}{1 - 3x^2}\,dx = -\frac{1}{6}\int \frac{1}{u}\,du = -\frac{1}{6}\ln|u| + C = -\frac{1}{6}\ln|1
+    - 3x^2| + C
+- type: paragraph
+  text: >-
+    Differentiating \(-\frac{1}{6}\ln|1 - 3x^2|\) gives \(-\frac{1}{6}\cdot \frac{-6x}{1 - 3x^2} = \frac{x}{1
+    - 3x^2}\), as a check.
+methods:
+- name: u-substitution
+  summary: >-
+    Let u be the denominator, divide du = -6x dx by -6 to account for the numerator x dx, and integrate
+    1/u.
+- name: guess-and-differentiate
+  summary: >-
+    Guess a constant multiple of ln|1 - 3x^2| and fix the constant by differentiating with the chain rule.
+distractors:
+- option: A
+  error: lost-the-sign-of-the-inner-derivative
+  note: >-
+    Divided by 6 instead of -6, forgetting that the derivative of 1 - 3x^2 is negative.
+- option: C
+  error: inner-derivative-without-the-exponent-factor
+  note: >-
+    Took the derivative of 1 - 3x^2 to be -3x, forgetting the factor 2 from the power rule.
+- option: D
+  error: multiplied-by-the-inner-derivative
+  note: Multiplied by the constant -6 from du = -6x dx instead of dividing by it.
+skeleton: >-
+  Substitute for a quadratic denominator whose derivative is a constant multiple of the numerator, adjust
+  for the constant, and integrate to a logarithm.
+params:
+  constant: 1
+  coefficient: 3
+  power: 2
+bindings:
+- in: stem
+  text: \(f(x) = \frac{x}{<<constant>> - <<coefficient>>x^<<power>>}\)
+task: Which of the following is an antiderivative of \(f\)?

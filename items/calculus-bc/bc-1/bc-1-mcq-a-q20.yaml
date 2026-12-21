@@ -1,0 +1,133 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q20
+slot:
+  number: 20
+  module: mcq-a
+  unit: 5
+  strand: u5-mvt
+  skill_group: 3.B-3.D
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: justify
+    given: table
+    concept: mvt-guarantee-from-table
+stem:
+- type: paragraph
+  text: >-
+    Let \(f\) be a function that is differentiable on the closed interval \([0, 9]\). Selected values
+    of \(f\) are shown in the table. Which of the following statements must be true?
+- type: table
+  columns:
+  - \(x\)
+  - \(0\)
+  - \(2\)
+  - \(6\)
+  - \(9\)
+  rows:
+  - - \(f(x)\)
+    - \(4\)
+    - \(10\)
+    - \(16\)
+    - \(31\)
+  alt: Table of values. x = 0, 2, 6, 9; f(x) = 4, 10, 16, 31.
+options:
+  A: There is a value \(c\) in the open interval \((0, 9)\) for which \(f'(c) = 0\).
+  B: >-
+    There is a value \(c\) in the open interval \((2, 6)\) for which \(f'(c) = \frac{3}{2}\).
+  C: There is a value \(c\) in the open interval \((2, 6)\) for which \(f'(c) = 5\).
+  D: There is a value \(c\) in the open interval \((0, 9)\) for which \(f'(c) = 27\).
+key: B
+solution:
+- type: paragraph
+  text: >-
+    Because \(f\) is differentiable on \([0, 9]\), it is continuous on \([2, 6]\) and differentiable on
+    \((2, 6)\). The Mean Value Theorem gives a value \(c\) in \((2, 6)\) with \(f'(c) = \frac{f(6) - f(2)}{6
+    - 2} = \frac{16 - 10}{4} = \frac{3}{2}\), so statement B must be true.
+- type: paragraph
+  text: >-
+    The table does not force the other statements. The values of \(f\) at 0 and 9 differ, so Rolle's Theorem
+    does not apply; the slope 5 is the average rate of change on \([6, 9]\), not on \([2, 6]\); and 27
+    is the change in \(f\) from 0 to 9, not an average rate of change. A differentiable function through
+    the four points whose derivative stays between 1 and 6 satisfies the table and makes A, C and D false.
+methods:
+- name: mean-value-theorem-on-a-subinterval
+  summary: >-
+    Find the average rate of change on each subinterval between tabulated values and keep the statement
+    that matches the average rate on exactly the interval it names; the others do not follow from the
+    table.
+distractors:
+- option: A
+  error: rolles-theorem-without-equal-endpoint-values
+  note: >-
+    Used a value of 0 for the derivative as if f(0) = f(9), but the table gives different values at the
+    ends.
+- option: C
+  error: average-rate-of-the-wrong-subinterval
+  note: >-
+    Took the average rate of change on [6, 9], which is 5, and claimed it for the open interval (2, 6).
+- option: D
+  error: change-in-f-not-divided-by-the-width
+  note: >-
+    Used f(9) - f(0) = 27 as the slope, without dividing by the width of the interval.
+skeleton: >-
+  Find the average rate of change of a differentiable function on one subinterval of a table, apply the
+  Mean Value Theorem there, and reject claims that use the wrong interval or a different theorem.
+params:
+  x_0: 0
+  x_1: 2
+  x_2: 6
+  x_3: 9
+  f_0: 4
+  f_1: 10
+  f_2: 16
+  f_3: 31
+bindings:
+- in: stem
+  text: >-
+    Let \(f\) be a function that is differentiable on the closed interval \([<<x_0>>, <<x_3>>]\).
+  at: '0'
+- in: stem
+  text: \(x\)
+  at: 1.columns.0
+- in: stem
+  text: \(f(x)\)
+  at: 1.rows.0.0
+- in: stem
+  text: \(<<x_0>>\)
+  at: 1.columns.1
+- in: stem
+  text: \(<<x_1>>\)
+  at: 1.columns.2
+- in: stem
+  text: \(<<x_2>>\)
+  at: 1.columns.3
+- in: stem
+  text: \(<<x_3>>\)
+  at: 1.columns.4
+- in: stem
+  text: \(<<f_0>>\)
+  at: 1.rows.0.1
+- in: stem
+  text: \(<<f_1>>\)
+  at: 1.rows.0.2
+- in: stem
+  text: \(<<f_2>>\)
+  at: 1.rows.0.3
+- in: stem
+  text: \(<<f_3>>\)
+  at: 1.rows.0.4
+task: Which of the following statements must be true?

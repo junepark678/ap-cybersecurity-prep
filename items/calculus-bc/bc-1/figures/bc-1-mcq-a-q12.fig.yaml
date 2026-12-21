@@ -1,0 +1,30 @@
+schema_version: 1
+id: bc-1-mcq-a-q12
+kind: function-graph
+title: Graph of y = f(x)
+window:
+  x: [-3, 5]
+  y: [-1, 5]
+grid:
+  step: 1
+scale: 50
+curves:
+  - id: left
+    expr: "x^2/2+1"
+    domain: [-2, 2]
+    label:
+      text: y = f(x), x < 2
+      x: "-2.9"
+      y: "4.2"
+  - id: right
+    expr: "x^2/4"
+    domain: [2, 4]
+    label:
+      text: y = f(x), x ≥ 2
+      x: "2.2"
+      y: "0.3"
+points:
+  - {curve: left, x: -2, y: 3, mark: filled}
+  - {curve: left, x: 2, y: 3, mark: hollow}
+  - {curve: right, x: 2, y: 1, mark: filled}
+  - {curve: right, x: 4, y: 4, mark: filled}

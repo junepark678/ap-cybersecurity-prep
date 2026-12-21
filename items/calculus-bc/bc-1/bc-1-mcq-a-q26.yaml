@@ -1,0 +1,97 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q26
+slot:
+  number: 26
+  module: mcq-a
+  unit: 10
+  strand: u10-comparison
+  skill_group: 3.B-3.D
+  representation: verbal
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: justify
+    given: series-term
+    concept: comparison-test-selection
+stem:
+- type: paragraph
+  text: >-
+    Consider the series \(\sum_{n=2}^{\infty} \frac{n}{n^3 - 2}\). Which of the following gives a valid
+    argument about the series?
+options:
+  A: >-
+    The series diverges by the Direct Comparison Test with \(\sum_{n=2}^{\infty} \frac{1}{n}\), because
+    \(\frac{n}{n^3 - 2} < \frac{1}{n}\) for \(n \ge 2\) and the series \(\sum_{n=2}^{\infty} \frac{1}{n}\)
+    diverges.
+  B: >-
+    The series converges by the Direct Comparison Test with \(\sum_{n=2}^{\infty} \frac{1}{n^2}\), because
+    \(\frac{n}{n^3 - 2} < \frac{1}{n^2}\) for \(n \ge 2\) and the series \(\sum_{n=2}^{\infty} \frac{1}{n^2}\)
+    converges.
+  C: >-
+    The series converges by the Limit Comparison Test with \(\sum_{n=2}^{\infty} \frac{1}{n^2}\), because
+    \(\lim_{n \to \infty} \frac{n/(n^3 - 2)}{1/n^2} = 1\) and the series \(\sum_{n=2}^{\infty} \frac{1}{n^2}\)
+    converges.
+  D: >-
+    The series diverges by the Limit Comparison Test with \(\sum_{n=2}^{\infty} \frac{1}{n}\), because
+    \(\lim_{n \to \infty} \frac{n/(n^3 - 2)}{1/n} = 0\) and the series \(\sum_{n=2}^{\infty} \frac{1}{n}\)
+    diverges.
+key: C
+solution:
+- type: paragraph
+  text: >-
+    For large \(n\) the terms behave like \(\frac{n}{n^3} = \frac{1}{n^2}\). The terms are positive for
+    \(n \ge 2\), and \(\lim_{n \to \infty} \frac{n/(n^3 - 2)}{1/n^2} = \lim_{n \to \infty} \frac{n^3}{n^3
+    - 2} = 1\), which is finite and positive. The series \(\sum \frac{1}{n^2}\) is a convergent \(p\)-series,
+    so by the Limit Comparison Test the given series converges.
+- type: paragraph
+  text: >-
+    The other arguments fail. Being smaller than the terms of a divergent series proves nothing (A). The
+    inequality in B is false, because \(n^3 > n^3 - 2\) makes \(\frac{n}{n^3 - 2}\) larger than \(\frac{1}{n^2}\).
+    A limit of 0 with a divergent comparison series is inconclusive (D).
+methods:
+- name: limit-comparison-with-a-p-series
+  summary: >-
+    Compare the terms with the dominant ratio 1/n^2, show the limit of the ratio is a finite positive
+    number and use the convergence of the p-series.
+- name: test-each-argument
+  summary: >-
+    Check the inequality or limit each option states, and whether the test, applied in that direction,
+    can reach its conclusion.
+distractors:
+- option: A
+  error: smaller-than-a-divergent-series
+  note: >-
+    Used a true inequality, but being smaller than the terms of a divergent series does not show divergence.
+- option: B
+  error: inequality-in-the-wrong-direction
+  note: >-
+    Claimed the terms are smaller than 1/n^2 without checking; they are larger, so the Direct Comparison
+    Test does not apply.
+- option: D
+  error: zero-limit-with-a-divergent-series
+  note: >-
+    Computed a limit of 0 with the divergent series 1/n and concluded divergence, but the Limit Comparison
+    Test needs a finite positive limit.
+skeleton: >-
+  Choose the comparison test and comparison series that give a valid argument for a rational series term,
+  and reject arguments with the inequality or limit in the wrong direction.
+params:
+  start: 2
+  power: 3
+  shift: 2
+bindings:
+- in: stem
+  text: \(\sum_{n=<<start>>}^{\infty} \frac{n}{n^<<power>> - <<shift>>}\)
+task: Which of the following gives a valid argument about the series?

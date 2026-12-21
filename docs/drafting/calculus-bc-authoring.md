@@ -272,7 +272,13 @@ the stem or the figure from them; it never holds the numbers of the item itself.
 * `exact`: exact rational arithmetic (`fractions.Fraction`) against an independent second method
   (a scan of the antiderivative, a numeric derivative, partial sums and the root test).
 * `structural`: the drawn slope of every segment against each option's equation, then the up, flat
-  or down pattern of the long description against the same equations.
+  or down pattern of the long description against the same equations. For expression and setup
+  answers (batch S of #355, `tests/bc_machine_bc1_s.py`) the substitution helper of
+  `tests/bc_machine_lib.py` reads each option's own text with `tex_function` (numeric only, no
+  symbolic algebra: a TeX subset evaluated at sample points), compares options with
+  `same_function`, `same_up_to_constant` and `matching` at deterministic points, and rebuilds
+  every distractor from its named error; the second method is an independent route (for example
+  the derivative against the integral from zero).
 * `numeric`: two integrals and two root finders that share no code (`tests/bc_machine_lib.py`: adaptive
   Gauss-Kronrod 7-15 with bisection; Romberg with Newton), the reference to 13 significant digits,
   `agreement` as the larger relative gap, `rounded` (half away from zero) and `truncated` at 0.001,
@@ -305,8 +311,8 @@ compares them.
 **Choice.** The `bc-projection` that `bc conform` and `bc keys` read is derived from the item records
 by `bc items projection FORM` (and `bc_items.projection`); it is never committed or hand-written.
 `bc items check` runs `conform` and `keys` on it, so an item that fails to meet its slot fails the
-check. The pilot reports only the expected warnings: `40 of 48 slots have no item` (34 multiple-choice,
-6 free-response) and `8 of 42 keys drafted`.
+check. Each drafted item lowers `48` and raises `42` by one: the warnings read `N of 48 slots have no item`
+(the rest multiple-choice and 6 free-response) and `M of 42 keys drafted`, with `M` the items drafted.
 
 **Reason.** The projection reads what the student sees (the option text, the key) from the same file
 as everything else, so the conformance check and the question cannot disagree.
@@ -425,6 +431,5 @@ only), 4 `applied` (each needs a new setting and objects), 3 with figures (2 `fu
 `region`; the generator is ready, a spec and its render take minutes), 7 calculator-active (each needs
 its `calculator_path`). A rough estimate, from drafting the pilot: 3 to 4 hours for a hard or numeric slot, under 2 hours for
 the rest, so about 70 to 90 hours for the 34, most of it in the two-method checks and the distractor
-design rather than the tooling. Two further tooling gaps will show up there: `structural` checks for
-expression and setup answers need a substitution helper (none is built), and the premature-rounding
-check is written per item.
+design rather than the tooling. One tooling gap remains: the premature-rounding check is written per item. (The substitution helper for `structural` expression
+and setup answers is built: see Decision 3.)
