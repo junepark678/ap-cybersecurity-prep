@@ -3198,7 +3198,7 @@ def check_u06() -> dict[str, Any]:
 
 # -- q07: an absolute value meets a line (spr, graph calculator) --------------------------------
 
-U07_TASK = r"What is the sum of the \(y\)-coordinates of the two solutions?"
+U07_TASK = r"What is the horizontal distance between \(M\) and \(V\)?"
 U07_BINDINGS = [
     bound("stem", r"\(y = \lvert <<a>>x - <<b>> \rvert\)"),
     bound("stem", r"\(y = x + <<c>>\)"),
@@ -3210,27 +3210,28 @@ U07_BINDINGS = [
 def check_u07() -> dict[str, Any]:
     item = lu(7)
     a, b, c = inputs(item, "a", "b", "c", task=U07_TASK, bindings=U07_BINDINGS)
-    # Method 1: the two cases of the absolute value solved by hand; a case is valid when the line's
-    # height there is not negative.
+    # Method 1: solve both absolute-value cases, then take the horizontal offset from their
+    # midpoint to the V's vertex.
     xs = [(b + c) / (a - 1), (b - c) / (a + 1)]  # a x - b = x + c and -(a x - b) = x + c
     need(all(x + c >= 0 for x in xs) and len(set(xs)) == 2, f"the cases give {xs}")
-    by_cases = sum((x + c for x in xs), Fraction(0))
+    midpoint_x = sum(xs, Fraction(0)) / 2
+    vertex_x = b / a
+    by_cases = abs(midpoint_x - vertex_x)
     # Method 2: every rational with a denominator up to 6 on a wide range, tested on the equation.
     grid = {Fraction(n, d) for d in range(1, 7) for n in range(-60 * d, 60 * d + 1)}
     found = sorted(x for x in grid if abs(a * x - b) == x + c)
     need(found == sorted(xs), f"the scan finds {found}, the cases {sorted(xs)}")
-    by_scan = sum((x + c for x in found), Fraction(0))
+    by_scan = abs(sum(found, Fraction(0)) / 2 - vertex_x)
     need(by_cases == by_scan, "the two methods disagree")
     key = entry_checks(item, [by_cases])
     wrong = named_wrong(item)
-    need(lib.parse(wrong["sums-the-x-coordinates"]) == sum(xs, Fraction(0)), "sums-the-x")
-    need(lib.parse(wrong["keeps-one-solution"]) == max(xs) + c, "keeps-one-solution")
-    slipped_x = (c - b) / (a - 1)  # a x + b = x + c
-    need(slipped_x + c < 0, "the wrong second case must give an invalid solution")
+    need(lib.parse(wrong["reports-midpoint-x"]) == midpoint_x, "reports-midpoint-x")
     need(
-        lib.parse(wrong["wrong-sign-in-second-case"]) == (max(xs) + c) + (slipped_x + c),
-        "wrong-sign-in-second-case",
+        lib.parse(wrong["uses-half-intersection-span"]) == abs(xs[1] - xs[0]) / 2,
+        "uses-half-intersection-span",
     )
+    y_midpoint = sum((x + c for x in xs), Fraction(0)) / 2
+    need(lib.parse(wrong["uses-vertical-distance"]) == y_midpoint, "uses-vertical-distance")
     # The calculator path: the V first, then the line and its two crossings, checked against the
     # curves themselves.
     path_is(item, "plot", "plot")
@@ -3270,7 +3271,8 @@ def check_u07() -> dict[str, Any]:
     window_shows(item, 1, [(vertex, 0.0), *shown])
     return record(
         "exact",
-        f"|{int(a)}x - {int(b)}| = x + {int(c)}: y = {xs[0] + c} and {xs[1] + c}, sum {by_cases}",
+        f"|{int(a)}x - {int(b)}| = x + {int(c)}: intersections x = {xs[0]} and {xs[1]}, "
+        f"midpoint x = {midpoint_x}, vertex x = {vertex_x}, horizontal distance {by_cases}",
         ["the two cases of the absolute value", "rational scan of the equation itself"],
         key,
     )
