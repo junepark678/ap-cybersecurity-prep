@@ -9,329 +9,339 @@ slot:
   theme: function-analysis
   archetype: function-analysis
   setting: none
-  representations:
-  - analytic
+  representations: [analytic]
   figure: none
-  practice_points:
-  - 4
-  - 0
-  - 5
-  - 0
+  practice_points: [4, 0, 5, 0]
 stem:
 - type: paragraph
-  text: Consider the function \(f(x)=x+\frac{1}{x-1}\) on the interval \([\frac{3}{2},4]\).
+  text: Let \(u=x-1\) and let \(f(x)=u^2+6u+\frac{8}{u}\) on its natural real domain. Let \(I=[\frac{3}{2},4]\).
 params:
+  shift: 1
+  power: 2
+  linear: 6
+  reciprocal: 8
   left_num: 3
   left_den: 2
-  right_endpoint: 4
-  denominator_shift: 1
+  right: 4
 bindings:
 - in: stem
-  text: Consider the function \(f(x)=x+\frac{1}{x-<<denominator_shift>>}\) on the interval \([\frac{<<left_num>>}{<<left_den>>},<<right_endpoint>>]\).
+  text: >-
+    Let \(u=x-<<shift>>\) and let \(f(x)=u^<<power>>+<<linear>>u+\frac{<<reciprocal>>}{u}\) on its natural real domain.
+    Let \(I=[\frac{<<left_num>>}{<<left_den>>},<<right>>]\).
 parts:
 - part: a
   slot:
     strand: u5-first-derivative
-    calculator:
-      class: none
-      ops: []
+    calculator: {class: none, ops: []}
     answer_form: interval
     check: exact
     method_named: false
     seconds: 180
   tags:
     unit: 5
-    skill_groups:
-    - 1.E-1.F
-    - 3.E-3.G
+    skill_groups: [1.E-1.F, 3.E-3.G]
   stem:
   - type: paragraph
-    text: Find the intervals on which (f) is decreasing and increasing.
-  task: Find the intervals on which (f) is decreasing and increasing
-  skeleton: Differentiate the rational function, locate its critical number in the domain, and use the derivative
-    sign to report monotonicity intervals.
+    text: Find \(f'(x)\) and the maximal open interval contained in \(I\) on which \(f\) is decreasing. Justify your answer.
+  task: Find \(f'(x)\) and the maximal open interval contained in \(I\) on which \(f\) is decreasing.
+  skeleton: Differentiate a shifted sum of a quadratic and a reciprocal and locate the decreasing portion of a given interval.
   params: {}
   bindings:
   - in: stem
-    text: Find the intervals on which (f) is decreasing and increasing.
+    text: Find \(f'(x)\) and the maximal open interval contained in \(I\) on which \(f\) is decreasing. Justify your answer.
   answer:
-    text: The decreasing interval is ([\frac{3}{2},2]), and the increasing interval is ([2,4]).
-    interval:
-    - 3/2
-    - '2'
+    text: \(f'(x)=2u+6-\frac{8}{u^2}\). The maximal open interval is \((\frac{3}{2},2)\).
+    interval: ['3/2', '2']
   solution:
   - type: paragraph
-    text: The derivative is (f' (x)=1-\frac{1}{(x-1)^2}=\frac{x(x-2)}{(x-1)^2}). On the given interval the only
-      critical number is (x=2). The denominator is positive; (f' <0) on ((\frac{3}{2},2)) and (f'>0) on ((2,4)).
-      Thus f decreases on ([\frac{3}{2},2]) and increases on ([2,4]).
+    text: >-
+      Since \(\frac{du}{dx}=1\), we have \(f'(x)=2u+6-\frac{8}{u^2}=\frac{2(u-1)(u+2)^2}{u^2}\).
+  - type: paragraph
+    text: >-
+      On \(I\), \(u\) is positive, so the sign of \(f'(x)\) is the sign of \(u-1=x-2\).
+      The derivative is negative for \(x<2\) in \(I\) and positive for \(x>2\) in \(I\).
+      The maximal open interval on which \(f\) decreases is \((\frac{3}{2},2)\).
   methods:
-  - name: fprime-zero-intervals
-    summary: Differentiate the rational function, locate its critical number in the domain, and use the derivative
-      sign to report monotonicity intervals.
+  - name: first-derivative-sign
+    summary: Differentiate and determine the sign from a factorization or justified sign chart.
+  - name: secant-slope-comparison
+    summary: Compare the secant slopes of the original function to zero on either side of the turning point.
   space:
     pages: 1
-    fits: The derivative or candidate comparison and its conclusion fit in a few lines.
+    fits: The derivative, its factorization, and the sign argument fit in four lines.
   rubric:
   - id: a1
     skill_group: 1.E-1.F
     kind: procedure
-    earns: Obtains (f'(x)=1-\frac{1}{(x-1)^2}) or an equivalent derivative.
-    not_earned: Differentiates incorrectly or gives no derivative.
-    methods:
-    - differentiate-rational-function
+    earns: Obtains \(f'(x)=2u+6-\frac{8}{u^2}\) or an equivalent derivative.
+    not_earned: Omits the derivative or gives a derivative with a sign, power, or coefficient error.
+    methods: [first-derivative-sign]
     examples:
       earning:
-        response: (f'(x)=1-\frac{1}{(x-1)^2})
-        verdict: 'Earned: the derivative is correct'
+        response: \(f'(x)=2u+6-\frac{8}{u^2}\)
+        verdict: 'Earned: each term is differentiated correctly.'
       not_earning:
-        response: (f'(x)=1+\frac{1}{(x-1)^2)}
-        verdict: 'Not earned: Differentiates incorrectly or gives no derivative.'
+        response: \(f'(x)=2u+6+\frac{8}{u^2}\)
+        verdict: 'Not earned: the reciprocal term has the wrong derivative sign.'
   - id: a2
     skill_group: 3.E-3.G
     kind: justification
-    earns: Identifies (x=2) as the in-domain critical number and uses derivative signs to give decreasing interval
-      ((\frac{3}{2},2)) and increasing interval ((2,4)).
-    not_earned: Gives an interval inconsistent with the derivative sign or includes the excluded asymptote.
-    methods:
-    - sign-chart
+    earns: >-
+      Justifies that \(f\) decreases up to \(x=2\) in \(I\) and increases immediately to its right, and gives
+      \((\frac{3}{2},2)\) or the equivalent strict inequalities.
+    not_earned: Gives a bare interval, includes an endpoint in the requested open interval, or does not establish maximality.
+    methods: [first-derivative-sign, secant-slope-comparison]
     examples:
       earning:
-        response: (f'<0) on ((\frac{3}{2},2)) and (f'>0) on ((2,4)), so the stated intervals follow.
-        verdict: 'Earned: the signs and intervals agree'
+        response: >-
+          On \(I\), \(f'(x)=\frac{2(u-1)(u+2)^2}{u^2}\) has the sign of \(x-2\).
+          So \(f\) decreases on \((\frac{3}{2},2)\) and increases to the right of \(2\).
+        verdict: 'Earned: the sign change supports the maximal open interval.'
       not_earning:
-        response: (f'>0) on ((\frac{3}{2},2)).
-        verdict: 'Not earned: Gives an interval inconsistent with the derivative sign or includes the excluded asymptote.'
-    depends:
-      rule: requires
-      point: a1
+        response: \(f'(x)<0\) at \(x=\frac{7}{4}\), so \(f\) decreases on \((\frac{3}{2},2)\).
+        verdict: 'Not earned: a lone derivative value without a sign argument cannot justify the interval or its maximality.'
 - part: b
   slot:
     strand: u5-concavity
-    calculator:
-      class: none
-      ops: []
+    calculator: {class: none, ops: []}
     answer_form: interval
     check: exact
     method_named: false
     seconds: 270
   tags:
     unit: 5
-    skill_groups:
-    - 1.E-1.F
-    - 3.B-3.D
-    - 3.E-3.G
+    skill_groups: [1.E-1.F, 3.B-3.D, 3.E-3.G]
   stem:
   - type: paragraph
-    text: Find the interval on which (f) is concave up or concave down. Justify your answer.
-  task: Find the interval on which (f) is concave up or concave down
-  skeleton: Differentiate twice and determine the sign of the second derivative throughout the stated domain.
+    text: >-
+      Find \(f''(x)\) and the maximal open interval in the domain of \(f\) on which \(f\) is concave down.
+      Justify your answer.
+  task: Find \(f''(x)\) and the maximal open interval in the domain of \(f\) on which \(f\) is concave down.
+  skeleton: Compute the second derivative of a quadratic plus a reciprocal and distinguish its sign change from its singularity.
   params: {}
   bindings:
   - in: stem
-    text: Find the interval on which (f) is concave up or concave down. Justify your answer.
+    text: >-
+      Find \(f''(x)\) and the maximal open interval in the domain of \(f\) on which \(f\) is concave down.
+      Justify your answer.
   answer:
-    text: The function is concave up on ([\frac{3}{2},4]).
-    interval:
-    - 3/2
-    - '2'
+    text: \(f''(x)=2+\frac{16}{u^3}\). The maximal open interval is \((-1,1)\).
+    interval: ['-1', '1']
   solution:
   - type: paragraph
-    text: Since (f'(x)=1-(x-1)^{-2}), (f''(x)=2(x-1)^{-3}=\frac{2}{(x-1)^3}). Every x in ([\frac{3}{2},4]) is greater
-      than 1, so (f''(x)>0) throughout. The function is concave up on the whole interval.
+    text: >-
+      Differentiating \(f'(x)=2u+6-\frac{8}{u^2}\) gives
+      \(f''(x)=2+\frac{16}{u^3}=\frac{2(u+2)((u-1)^2+3)}{u^3}\).
+  - type: paragraph
+    text: >-
+      The factor \((u-1)^2+3\) is positive. For \(u<-2\), the factors \(u+2\) and \(u^3\)
+      are both negative, so \(f''(x)>0\). For \(-2<u<0\) they have opposite signs, so \(f''(x)<0\).
+      For \(u>0\) they are both positive, so \(f''(x)>0\).
+  - type: paragraph
+    text: >-
+      Since \(u=x-1\) and \(u=0\) is excluded from the domain, the maximal open interval on which
+      \(f\) is concave down is \((-1,1)\).
   methods:
   - name: second-derivative-sign
-    summary: Differentiate twice and determine the sign of the second derivative throughout the stated domain.
+    summary: Differentiate twice and use factors or a sign chart separated by zeros and undefined points.
+  - name: first-derivative-monotonicity
+    summary: Establish where the first derivative is decreasing and where it is increasing using direct comparisons.
   space:
     pages: 1
-    fits: The derivative or candidate comparison and its conclusion fit in a few lines.
+    fits: The second derivative, the sign analysis on three intervals, and the interval in x fit within a page.
   rubric:
   - id: b1
     skill_group: 1.E-1.F
     kind: procedure
-    earns: Obtains (f''(x)=\frac{2}{(x-1)^3}) or an equivalent expression.
-    not_earned: Gives an incorrect second derivative.
-    methods:
-    - differentiate-twice
+    earns: Obtains \(f''(x)=2+\frac{16}{u^3}\) or an equivalent expression.
+    not_earned: Gives only the first derivative or gives an incorrect second derivative.
+    methods: [second-derivative-sign]
     examples:
       earning:
-        response: (f''(x)=\frac{2}{(x-1)^3})
-        verdict: 'Earned: the second derivative is correct'
+        response: \(f''(x)=2+\frac{16}{u^3}\)
+        verdict: 'Earned: the constant and reciprocal terms are both correct.'
       not_earning:
-        response: (f''(x)=-\frac{2}{(x-1)^3})
-        verdict: 'Not earned: Gives an incorrect second derivative.'
+        response: \(f''(x)=2+\frac{8}{u^3}\)
+        verdict: 'Not earned: differentiating the reciprocal-square term contributes a factor of two.'
   - id: b2
     skill_group: 3.B-3.D
     kind: justification
-    earns: Establishes that the second derivative is positive for every x in the interval.
-    not_earned: Checks the sign at only one point or gives an incorrect sign.
-    methods:
-    - second-derivative-sign
+    earns: >-
+      Establishes that \(f\) is concave up for \(x<-1\) and for \(x>1\), using \(f''(x)>0\),
+      the increase of \(f'\), or equivalent reasoning. A justified sign chart suffices.
+    not_earned: Gives reasoning for only one of these two intervals or uses the sign of \(f'\) as a test for concavity.
+    methods: [second-derivative-sign, first-derivative-monotonicity]
     examples:
       earning:
-        response: For (x\geq\frac{3}{2}>1), both numerator and denominator are positive.
-        verdict: 'Earned: the sign argument covers the interval'
+        response: >-
+          For \(u<-2\), \(-2<\frac{16}{u^3}<0\), and for \(u>0\), \(\frac{16}{u^3}>0\).
+          Thus \(f''(x)=2+\frac{16}{u^3}>0\) for \(x<-1\) and for \(x>1\).
+        verdict: 'Earned: the response establishes positivity on both outer intervals.'
       not_earning:
-        response: It is positive at (x=2), so it is positive everywhere.
-        verdict: 'Not earned: Checks the sign at only one point or gives an incorrect sign.'
-    depends:
-      rule: requires
-      point: b1
+        response: For \(x>1\), \(u>0\) and \(2+\frac{16}{u^3}>0\), so \(f\) is concave up there.
+        verdict: 'Not earned: the response leaves the outer interval to the left of the zero untreated.'
   - id: b3
     skill_group: 3.E-3.G
     kind: justification
-    earns: Concludes that f is concave up on the full interval.
-    not_earned: States concave down or omits the interval.
-    methods:
-    - second-derivative-sign
+    earns: >-
+      Gives \((-1,1)\) or equivalent strict inequalities and supports concavity down throughout that interval
+      by showing \(f''(x)<0\), \(f'\) decreasing, or equivalent reasoning.
+    not_earned: Gives the interval without supporting concavity down, gives the bounds in \(u\) as bounds in \(x\), or includes an endpoint.
+    methods: [second-derivative-sign, first-derivative-monotonicity]
     examples:
       earning:
-        response: Thus f is concave up on ([\frac{3}{2},4]).
-        verdict: 'Earned: the conclusion follows from positivity'
+        response: >-
+          If \(-2<u<0\), then \(-8<u^3<0\) and \(\frac{16}{u^3}<-2\).
+          Thus \(f''(x)=2+\frac{16}{u^3}<0\) there and \(f\) is concave down on \((-1,1)\).
+        verdict: 'Earned: the negative second derivative supports the correct open interval in x.'
       not_earning:
-        response: Thus f is concave down on ([\frac{3}{2},4]).
-        verdict: 'Not earned: States concave down or omits the interval.'
-    depends:
-      rule: requires
-      point: b1
+        response: >-
+          If \(-2<u<0\), then \(\frac{16}{u^3}<-2\), so the answer is \((-2,0)\).
+        verdict: 'Not earned: the bounds in u must be translated to bounds in x.'
 - part: c
   slot:
     strand: u5-evt-critical
-    calculator:
-      class: none
-      ops: []
+    calculator: {class: none, ops: []}
     answer_form: exact-number
     check: exact
     method_named: false
     seconds: 180
   tags:
     unit: 5
-    skill_groups:
-    - 1.E-1.F
-    - 3.B-3.D
+    skill_groups: [1.E-1.F, 3.B-3.D]
   stem:
   - type: paragraph
-    text: Find the absolute minimum value of (f) on the given interval and justify that it is the minimum.
-  task: Find the absolute minimum value of (f) on the given interval
-  skeleton: Evaluate the function at its critical number and both endpoints, then compare the candidate values.
+    text: Find the absolute minimum value of \(f\) on \(I\). Justify your answer.
+  task: Find the absolute minimum value of \(f\) on \(I\).
+  skeleton: Compare endpoint and stationary values of the function on a compact interval completely to one side of its pole.
   params: {}
   bindings:
   - in: stem
-    text: Find the absolute minimum value of (f) on the given interval and justify that it is the minimum.
+    text: Find the absolute minimum value of \(f\) on \(I\). Justify your answer.
   answer:
-    text: The absolute minimum value is (3), attained at (x=2).
-    value: '3'
+    text: The absolute minimum value is \(15\), attained at \(x=2\).
+    value: '15'
   solution:
   - type: paragraph
-    text: The candidates are the endpoints and the critical number (x=2). We have (f(\frac{3}{2})=\frac{7}{2}),
-      (f(2)=3), and (f(4)=\frac{13}{3}). The least value is 3, so the absolute minimum value is 3.
+    text: >-
+      The function is continuous on \(I\) and differentiable in its interior because \(u>0\) on \(I\).
+      The derivative \(f'(x)=\frac{2(u-1)(u+2)^2}{u^2}\) has its only zero in \(I\) at \(x=2\).
+  - type: paragraph
+    text: >-
+      The candidate values are \(f(\frac{3}{2})=\frac{77}{4}\), \(f(2)=15\), and \(f(4)=\frac{89}{3}\).
+      The absolute minimum value is \(15\), since both endpoint values exceed \(15\).
   methods:
-  - name: closed-interval-extrema
-    summary: Evaluate the function at its critical number and both endpoints, then compare the candidate values.
+  - name: closed-interval-comparison
+    summary: Use continuity and compare both endpoint values with the value at the interior stationary point.
+  - name: derivative-sign-change
+    summary: Establish that the function decreases and then increases on the given closed interval and evaluate its turning value.
+  - name: algebraic-lower-bound
+    summary: Factor the difference between the function and its proposed minimum as a nonnegative expression on the interval.
   space:
     pages: 1
-    fits: The derivative or candidate comparison and its conclusion fit in a few lines.
+    fits: The stationary-point calculation and candidate comparison fit in five lines.
   rubric:
   - id: c1
     skill_group: 1.E-1.F
     kind: answer
-    earns: Evaluates (f(2)=3) correctly.
-    not_earned: Evaluates the function incorrectly at the critical number.
-    methods:
-    - candidate-evaluation
+    earns: Gives the absolute minimum value \(15\).
+    not_earned: Gives a different value or gives only the location where the minimum is attained.
+    methods: [closed-interval-comparison, derivative-sign-change, algebraic-lower-bound]
     examples:
       earning:
-        response: (f(2)=2+1=3)
-        verdict: 'Earned: the critical value is correct'
+        response: The absolute minimum value is \(15\).
+        verdict: 'Earned: the response gives the requested function value.'
       not_earning:
-        response: (f(2)=2-1=1)
-        verdict: 'Not earned: Evaluates the function incorrectly at the critical number.'
+        response: The absolute minimum occurs at \(x=2\).
+        verdict: 'Not earned: the response gives only the location.'
   - id: c2
     skill_group: 3.B-3.D
     kind: justification
-    earns: Compares the endpoint values (\frac{7}{2}) and (\frac{13}{3}) with 3 and identifies 3 as the least candidate
-      value.
-    not_earned: Does not check both endpoints or selects a larger value.
-    methods:
-    - closed-interval-extrema
+    earns: >-
+      Justifies the absolute minimum by identifying and comparing both endpoints and the only interior stationary point on
+      the continuous interval, by establishing the decrease and subsequent increase over the interval, or by proving
+      an attained lower bound. In a comparison of all correct candidates, allow an arithmetic error if the selected value
+      is the least of those computed.
+    not_earned: >-
+      Lists the stationary point without establishing a minimum, skips an endpoint in a candidate comparison,
+      or chooses a value greater than one of the computed candidate values.
+    methods: [closed-interval-comparison, derivative-sign-change, algebraic-lower-bound]
+    depends: {rule: follows, point: c1}
     examples:
       earning:
-        response: Since (3<\frac{7}{2}<\frac{13}{3}), the absolute minimum is 3 at (x=2).
-        verdict: 'Earned: all candidates are compared'
+        response: >-
+          The function is continuous on \(I\) and differentiable in its interior, with
+          \(f'(x)=\frac{2(u-1)(u+2)^2}{u^2}\) zero only at \(x=2\) there.
+          The values \(f(\frac{3}{2})=\frac{77}{4}\) and \(f(4)=\frac{89}{3}\) both exceed \(f(2)=15\).
+        verdict: 'Earned: the only interior candidate and both endpoints are accounted for and compared.'
       not_earning:
-        response: The endpoint values are 7/2 and 13/3, so the minimum is 7/2.
-        verdict: 'Not earned: Does not check both endpoints or selects a larger value.'
-    depends:
-      rule: requires
-      point: c1
+        response: \(f'(2)=0\) and \(f(2)=15\), so \(15\) is the absolute minimum value.
+        verdict: 'Not earned: a stationary point alone does not establish an absolute minimum.'
 - part: d
   slot:
     strand: u1-asymptotes
-    calculator:
-      class: none
-      ops: []
+    calculator: {class: none, ops: []}
     answer_form: exact-number
     check: exact
     method_named: false
     seconds: 180
   tags:
     unit: 1
-    skill_groups:
-    - 1.E-1.F
-    - 3.E-3.G
+    skill_groups: [1.E-1.F, 3.E-3.G]
   stem:
   - type: paragraph
-    text: Give the x-coordinate of the vertical asymptote of (f) and justify your answer.
-  task: Give the x-coordinate of the vertical asymptote of (f\) and justify your answer
-  skeleton: Locate the zero of the denominator and verify that the numerator term does not cancel the resulting
-    unbounded behavior.
+    text: Give the \(x\)-coordinate of the vertical asymptote of the graph of \(f\). Justify your answer.
+  task: Give the \(x\)-coordinate of the vertical asymptote of the graph of \(f\).
+  skeleton: Identify the finite input at which the shifted reciprocal diverges while the polynomial terms tend to finite limits.
   params: {}
   bindings:
   - in: stem
-    text: Give the x-coordinate of the vertical asymptote of (f) and justify your answer.
+    text: Give the \(x\)-coordinate of the vertical asymptote of the graph of \(f\). Justify your answer.
   answer:
-    text: The x-coordinate is (1).
+    text: The vertical asymptote is \(x=1\).
     value: '1'
   solution:
   - type: paragraph
-    text: The denominator of the rational term is (x-1), which is zero at (x=1). As (x) approaches 1, (1/(x-1))
-      is unbounded while x remains finite, so the graph has a vertical asymptote at (x=1).
+    text: >-
+      As \(x\to 1^{+}\), \(u\to 0^{+}\), so \(\frac{8}{u}\to +\infty\) while \(u^2+6u\to 0\).
+      Hence \(\lim_{x\to 1^{+}} f(x)=+\infty\), giving the vertical asymptote \(x=1\).
+      Every other real input is a point of continuity.
   methods:
-  - name: denominator-zero-asymptote
-    summary: Locate the zero of the denominator and verify that the numerator term does not cancel the resulting
-      unbounded behavior.
+  - name: reciprocal-limit
+    summary: Separate the divergent reciprocal from the finite polynomial terms and use a one-sided limit.
+  - name: combined-rational-limit
+    summary: Combine the terms over a common denominator and show that its zero has a nonzero numerator limit.
   space:
     pages: 1
-    fits: The derivative or candidate comparison and its conclusion fit in a few lines.
+    fits: The one-sided limit and asymptote statement fit in three lines.
   rubric:
   - id: d1
     skill_group: 1.E-1.F
     kind: answer
-    earns: Identifies (x=1) as the zero of the denominator and the asymptote coordinate.
-    not_earned: Gives a different coordinate or confuses the asymptote with an endpoint.
-    methods:
-    - denominator-zero-asymptote
+    earns: Gives \(1\) as the asymptote coordinate or writes \(x=1\).
+    not_earned: Gives a different coordinate or names a horizontal line.
+    methods: [reciprocal-limit, combined-rational-limit]
     examples:
       earning:
-        response: (x-1=0) gives (x=1).
-        verdict: 'Earned: the denominator zero is identified'
+        response: \(x=1\) is the vertical asymptote.
+        verdict: 'Earned: the equation specifies the correct coordinate.'
       not_earning:
-        response: (x=0) is the vertical asymptote.
-        verdict: 'Not earned: Gives a different coordinate or confuses the asymptote with an endpoint.'
+        response: \(x=0\) is the vertical asymptote.
+        verdict: 'Not earned: the response uses the excluded u-value as the x-coordinate.'
   - id: d2
     skill_group: 3.E-3.G
     kind: justification
-    earns: Explains that the reciprocal term is unbounded as x approaches 1, so the line (x=1) is a vertical asymptote.
-    not_earned: Names the denominator zero without explaining unbounded behavior or gives a horizontal asymptote.
-    methods:
-    - denominator-zero-asymptote
+    earns: >-
+      Justifies that \(f\) tends to \(+\infty\) from the right or \(-\infty\) from the left at \(x=1\).
+      Accept an equivalent explanation that establishes divergence on either side.
+    not_earned: Gives only the zero of the denominator or claims a finite limit or an incorrect divergence sign.
+    methods: [reciprocal-limit, combined-rational-limit]
     examples:
       earning:
-        response: As (x\to1), (1/(x-1)) is unbounded; hence (x=1) is a vertical asymptote.
-        verdict: 'Earned: unbounded behavior establishes the asymptote'
+        response: >-
+          As \(x\to 1^{-}\), \(u\to 0^{-}\) and \(\frac{8}{u}\to -\infty\), while \(u^2+6u\to 0\).
+          Therefore \(\lim_{x\to 1^{-}} f(x)=-\infty\).
+        verdict: 'Earned: the left-hand divergence gives the required justification.'
       not_earning:
-        response: The function is finite at x=1, so there is no asymptote.
-        verdict: 'Not earned: Names the denominator zero without explaining unbounded behavior or gives a horizontal
-          asymptote.'
-    depends:
-      rule: requires
-      point: d1
+        response: The denominator is zero at \(x=1\), so there is a vertical asymptote.
+        verdict: 'Not earned: a denominator zero alone does not distinguish a pole from a removable discontinuity.'
