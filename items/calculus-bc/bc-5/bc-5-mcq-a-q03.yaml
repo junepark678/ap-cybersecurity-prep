@@ -45,7 +45,7 @@ methods:
 distractors:
   - option: B
     error: substitute-zero-after-cancellation
-    note: Treats the numerator as though it were approximately x instead of 2x near zero.
+    note: Incorrectly substitutes x = 0 into the 0/0 form and reports the numerator's limiting value, 0, as the quotient limit.
   - option: C
     error: stop-at-indeterminate-form
     note: Concludes that a 0/0 form means the limit fails to exist without evaluating it.
