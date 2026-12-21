@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q18
+slot:
+  number: 18
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: complete-square-constant
+  concept: quadratic-equivalence
+  evidence_kind: symbolic
+  direction: find-remaining-constant
+stem:
+- type: paragraph
+  text: The expression \(x^{2}+8x+7\) can be written as \((x+4)^{2}+k\). What is the value of k?
+rationale:
+- type: paragraph
+  text: Expanding \((x+4)^2+k\) gives \(x^2+8x+16+k\). Matching the constant term with 7 gives \(16+k=7\),
+    so \(k=-9\). As a check, \(x^2+8x+7=(x+4)^2-16+7=(x+4)^2-9\).
+distractors:
+- value: '9'
+  error: fails-to-compensate
+  note: Adds 16 to the original constant 7 and reports 9, without compensating for the completed square.
+- value: '-16'
+  error: reports-square-adjustment
+  note: Finds the negative square adjustment but omits the original constant 7.
+- value: '23'
+  error: adds-square-adjustment
+  note: Adds 16 to 7 rather than subtracting 16, giving 23.
+skeleton: Complete the square in a quadratic expression and compare its constant term with the given constant
+  to determine the remaining value.
+params:
+  p: 2
+  b: 8
+  c: 7
+  h: 4
+task: What is the value of k?
+bindings:
+- in: stem
+  text: The expression \(x^{<<p>>}+<<b>>x+<<c>>\) can be written as \((x+<<h>>)^{<<p>>}+k\). What is the
+    value of k?
+key:
+- '-9'
