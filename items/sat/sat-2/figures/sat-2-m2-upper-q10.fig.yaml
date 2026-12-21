@@ -1,32 +1,25 @@
 schema_version: 1
 id: sat-2-m2-upper-q10
 kind: function-graph
-title: Graph of a nonlinear function
+title: Quadratic function graph
 window:
   x:
   - -1
   - 5
   y:
   - -7
-  - 7
+  - 12
 grid:
   step: 1
 label_every: 2
 scale: 12
 curves:
 - id: g
-  expr: (x-2)^2-5
+  expr: x^2-6*x+4
   domain:
   - -1
   - 5
   label:
     text: g
     x: 4
-    y: 2
-points:
-- curve: g
-  x: 2
-  y: -5
-  mark: filled
-  label:
-    text: (2, −5)
+    y: 0
