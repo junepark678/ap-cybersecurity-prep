@@ -24,17 +24,17 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: transition-introduces-parallel-example
+  concept: general-finding-followed-by-specific-instance
   evidence_kind: finding-followed-by-instance
   direction: mark-example
 passage:
   kind: text
   paragraphs:
-  - A city planning team cataloged small design changes that made an old rail depot easier to adapt
-    for public use. Its report notes that crews replaced two dim corridor lamps with brighter fixtures,
-    while leaving the original wiring in place. One entrance gained a wider handle that volunteers
-    could operate with an elbow when carrying supplies. ______, volunteers testing the workshop
-    found the storeroom door easier to open with full hands.
+  - A city planning team cataloged small changes that made an old rail depot easier to adapt for
+    public use. The report found that improvements to interior doors made carrying supplies easier.
+    At the storeroom, crews installed a broad lever that volunteers could press with an elbow while
+    holding boxes. ______, volunteers testing the workshop found the storeroom door easier to open
+    with full hands.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -46,29 +46,29 @@ options:
 key: B
 support:
   quotes:
-  - One entrance gained a wider handle that volunteers could operate with an elbow when carrying
-    supplies. ______, volunteers testing the workshop found the storeroom door easier to open with
-    full hands.
+  - The report found that improvements to interior doors made carrying supplies easier.
+  - At the storeroom, crews installed a broad lever that volunteers could press with an elbow while
+    holding boxes.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The final sentence gives another concrete instance of the accessibility
-    improvements described in the report.
+  text: Choice B is correct. The report gives a general finding about interior-door improvements,
+    and the storeroom lever and its practical use provide a specific example of that finding.
 - type: paragraph
-  text: Choice A is incorrect. The final door test supports the reported improvements instead of
-    contrasting with them.
+  text: Choice A is incorrect. The storeroom test supports the report’s finding; it does not qualify
+    or contradict it.
 - type: paragraph
-  text: Choice C is incorrect. The passage does not say the handle change caused the separate storeroom-door
-    result.
+  text: Choice C is incorrect. The text does not say the volunteers’ test result was caused by the
+    lever installation.
 - type: paragraph
-  text: Choice D is incorrect. The passage gives another example but does not establish that the
-    two events happened simultaneously.
+  text: Choice D is incorrect. The text gives no timing that makes the installation and the volunteers’
+    test simultaneous.
 distractors:
 - option: A
-  error: concession-misstates-relation
-  note: The final door test supports the reported improvements instead of contrasting with them.
+  error: unsupported-concession
+  note: The storeroom test supports the report’s finding; it does not qualify or contradict it.
 - option: C
   error: unsupported-causation
-  note: The passage does not say the handle change caused the separate storeroom-door result.
+  note: The text does not say the volunteers’ test result was caused by the lever installation.
 - option: D
-  error: false-simultaneity
-  note: The passage gives another example but does not establish that the two events happened simultaneously.
+  error: unsupported-simultaneity
+  note: The text gives no timing that makes the installation and the volunteers’ test simultaneous.

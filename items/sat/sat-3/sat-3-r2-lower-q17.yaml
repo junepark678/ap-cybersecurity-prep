@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: coating-causes-water-retention
+  concept: causal-subordinator-boundary
   evidence_kind: independent-and-dependent-clauses
   direction: join-reason
 passage:
@@ -49,23 +49,24 @@ support:
   convention: subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice B is correct. The coating slowed moisture loss, which explains why the coated strips
-    retained more water.
+  text: Choice B is correct. Because directly introduces the dependent clause “the coating slowed
+    moisture loss through the wood surface,” giving the cause of the strips’ greater water retention.
 - type: paragraph
-  text: Choice A is incorrect. The comma wrongly separates because from the dependent clause it
+  text: Choice A is incorrect. The comma separates because from the dependent clause it must introduce.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon cannot separate because from the dependent clause it
     introduces.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot separate because from its dependent clause.
-- type: paragraph
-  text: Choice D is incorrect. Because and therefore redundantly mark the same cause-and-result
-    relationship.
+  text: Choice D is incorrect. The comma separates because from its clause, and therefore presents
+    that clause as a consequence even though it gives the cause of retention.
 distractors:
 - option: A
   error: comma-after-subordinator
-  note: The comma wrongly separates because from the dependent clause it introduces.
+  note: The comma separates because from the dependent clause it must introduce.
 - option: C
   error: semicolon-after-subordinator
-  note: A semicolon cannot separate because from its dependent clause.
+  note: A semicolon cannot separate because from the dependent clause it introduces.
 - option: D
-  error: double-causal-link
-  note: Because and therefore redundantly mark the same cause-and-result relationship.
+  error: broken-conjunction-and-direction
+  note: The comma separates because from its clause, and therefore presents that clause as a consequence
+    even though it gives the cause of retention.
