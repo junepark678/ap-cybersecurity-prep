@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q06
+slot:
+  number: 6
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organizational-structure
+  concept: method-revision
+  evidence_kind: cause-and-effect
+  direction: explain-improvement
+passage:
+  kind: text
+  paragraphs:
+  - 'A coastal observatory once issued its daily fog estimates from a single sensor mounted near the inlet.
+    After staff installed three additional sensors along the shore, their forecasts matched local visibility
+    reports more often. The team did not simply add readings to a chart: it began comparing locations,
+    since fog could cling to one bay while leaving another clear. The account thus moves from a limitation
+    in the old method to a change in measurement, then to the reason the change improved forecasts.'
+stem:
+- type: paragraph
+  text: How is the text primarily organized?
+options:
+  A: It presents two competing explanations and rejects one.
+  B: It lists several locations and ranks their fog levels.
+  C: It describes a forecast, then questions whether any measurements are useful.
+  D: It traces a measurement problem, the team's response, and the response's benefit.
+key: D
+support:
+  quotes:
+  - their forecasts matched local visibility reports more often
+rationale:
+- type: paragraph
+  text: Choice D is correct. The passage first explains the single sensor's limitation, then describes
+    adding sensors and comparing locations, and finally reports better agreement with visibility reports.
+- type: paragraph
+  text: Choice A is incorrect. Only the observatory's revised approach is described; no rival explanation
+    appears.
+- type: paragraph
+  text: Choice B is incorrect. The text explains the reason for multiple locations but gives no ranking
+    of fog levels.
+- type: paragraph
+  text: Choice C is incorrect. The improved forecasts support the revised measurements; the account does
+    not dismiss measurement.
+distractors:
+- option: A
+  error: target-error-1
+  note: Only the observatory's revised approach is described; no rival explanation appears.
+- option: B
+  error: target-error-2
+  note: The text explains the reason for multiple locations but gives no ranking of fog levels.
+- option: C
+  error: target-error-3
+  note: The improved forecasts support the revised measurements; the account does not dismiss measurement.
