@@ -75,8 +75,11 @@ All 86 removed and 103 added records involve A19. Small exponents and
 coefficients recur, but no match supplies the derivative or the required
 second division. The [calculator test](../../../app/e2e/BC-PATHS.md)
 passed all 17 steps across 13 active paths through Chromium file controls.
-B10 additionally checks the plotted zero. The graph and numeric readouts
-support the intended work. They do not supply the required reasoning.
+The [precision suite](../../../app/src/testing/bc2-precision.test.ts) checked
+the unrounded values against the calculator tolerances and passed all 17
+steps plus the inventory check. Both suites rejected a B03 interval ending at
+0.5 and a reversed B10 crossing in separate scratch copies. These controls
+address the earlier test's reliance on the default viewport and zero alone.
 
 ## Paper and package comparison
 
