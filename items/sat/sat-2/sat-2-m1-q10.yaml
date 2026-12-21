@@ -24,44 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: invert-linear-cost-model
-  concept: one-variable-linear-equation
+  task_shape: combine-minimum-order-and-budget-bounds
+  concept: inclusive-linear-inequality
   evidence_kind: contextual-quantities
-  direction: find-input
+  direction: translate-lower-and-upper-bounds
 stem:
 - type: paragraph
-  text: A repair shop charges a fixed inspection fee of 28 dollars plus 16 dollars for each hour of labor. If a customer has a budget of 108 dollars before tax, which inequality gives the possible number h of labor hours?
+  text: A print shop charges a setup fee of 7 dollars plus 9 dollars for each poster. An order must include at least 2 posters, and the customer has a budget of 52 dollars. Which pair of inequalities gives the possible number n of posters?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The cost must not exceed the 108-dollar budget, so 28 + 16h ≤ 108, equivalently h ≤ 5. The fixed fee uses 28 dollars, leaving 80 dollars for labor; 80 ÷ 16 = 5 hours.
+  text: "Choice B is correct. The order must have at least 2 posters, and its total cost must not exceed 52 dollars. Thus n ≥ 2 and 7 + 9n ≤ 52. Subtracting 7 gives 9n ≤ 45, so n ≤ 5; the possible whole-number orders contain 2, 3, 4, or 5 posters."
 - type: paragraph
-  text: Choice A is incorrect. It subtracts the fixed fee but uses equality, 28 + 16h = 108, and then reports the resulting 5 hours as the only possible amount instead of a bound.
+  text: "Choice A is incorrect. It makes the budget equation exact: 7 + 9n = 52 gives n = 5, excluding the also affordable orders with 2, 3, or 4 posters."
 - type: paragraph
-  text: Choice C is incorrect. Dividing the full budget by the hourly rate gives 108 ÷ 16 = 6.75, but this ignores the fixed fee, so 6 hours is not within budget.
+  text: "Choice C is incorrect. The inequality 7 + 9n ≥ 52 requires spending at least 52 dollars. At n = 2, the order costs 25 dollars, so this reversed bound rejects affordable orders."
 - type: paragraph
-  text: Choice D is incorrect. It adds the fixed fee to the budget, giving (108 + 28) ÷ 16 = 8.5, which treats the fee as extra available money.
+  text: "Choice D is incorrect. It enforces the budget but omits the required minimum of 2 posters, so it allows n = 0 or n = 1."
 distractors:
 - option: A
   error: equality-instead-of-bound
-  note: Solves 28 + 16h = 108 to get h = 5, but the budget allows every h ≤ 5.
+  note: Solves 7 + 9n = 52 to get n = 5, but the budget allows orders with 2 through 5 posters.
 - option: C
-  error: omits-fixed-fee
-  note: Divides 108 by 16 and rounds down to 6, ignoring the 28-dollar fixed fee.
+  error: reverses-budget-bound
+  note: Uses 7 + 9n ≥ 52, requiring the order to spend at least the budget.
 - option: D
-  error: adds-fixed-fee-to-budget
-  note: "Adds the 28-dollar fee to the budget before dividing: (108 + 28) ÷ 16 = 8.5."
-skeleton: Model the total cost as no greater than the budget, then isolate the hours.
+  error: omits-minimum-order
+  note: Keeps 7 + 9n ≤ 52 but omits n ≥ 2, allowing orders below the required quantity.
+skeleton: Translate the minimum order and maximum spending as separate bounds on the quantity.
 params:
-  fee: 28
-  rate: 16
-  total: 108
-task: which inequality gives the possible number h of labor hours?
+  fee: 7
+  rate: 9
+  total: 52
+  minimum: 2
+task: Which pair of inequalities gives the possible number n of posters?
 bindings:
 - in: stem
-  text: A repair shop charges a fixed inspection fee of <<fee>> dollars plus <<rate>> dollars for each hour of labor. If a customer has a budget of <<total>> dollars before tax, which inequality gives the possible number h of labor hours?
+  text: A print shop charges a setup fee of <<fee>> dollars plus <<rate>> dollars for each poster. An order must include at least <<minimum>> posters, and the customer has a budget of <<total>> dollars. Which pair of inequalities gives the possible number n of posters?
 options:
-  A: 28 + 16h = 108
-  B: 28 + 16h ≤ 108
-  C: 28 + 16h ≥ 108
-  D: 16h ≤ 108
+  A: 7 + 9n = 52
+  B: n ≥ 2 and 7 + 9n ≤ 52
+  C: n ≥ 2 and 7 + 9n ≥ 52
+  D: 7 + 9n ≤ 52
 key: B
