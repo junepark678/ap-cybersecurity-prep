@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: interpret-shift-in-tone
-  concept: familiar-room-reinterpreted
-  evidence_kind: recurring-setting-and-contrast
-  direction: privacy-becomes-unease
+  concept: room-impression-shifts-after-visit
+  evidence_kind: contrasting-setting-impressions
+  direction: sheltered-becomes-confining
 passage:
   kind: text
   paragraphs:
@@ -36,35 +36,37 @@ passage:
     to press inward, and the hush felt airless. She opened the window and listened to the street.
 stem:
 - type: paragraph
-  text: Which conclusion is best supported by the passage?
+  text: Which conclusion about Mara is best supported by the passage?
 options:
-  A: The narrator finds that the lamp cannot light the room at all.
-  B: The narrator prefers the cousins’ lively visit to reading alone.
-  C: The narrator plans to replace the lamp before nightfall.
-  D: The contrast suggests the room once felt private and calm.
+  A: Mara finds the lamp has stopped working after she returns to the chair.
+  B: Mara wants her cousins to return because the room feels too quiet without them.
+  C: Mara decides to move out after noticing the room’s close walls.
+  D: Mara’s sense of the room shifts from sheltered to confining over the afternoon.
 key: D
 support:
   quotes:
-  - the hush felt airless
+  - private, almost protective
+  - the close walls now seemed to press inward, and the hush felt airless
 rationale:
 - type: paragraph
-  text: Choice D is correct. The room first feels protective, then close and airless after the crowded
-    visit; the same setting acquires a different emotional tone.
+  text: Choice D is correct. At first the light makes the room seem “private, almost protective”;
+    after the visit Mara finds the walls pressing inward and the hush airless.
 - type: paragraph
-  text: Choice A is incorrect. The lamp is unchanged; the passage describes a changed impression,
-    not a lighting failure.
+  text: Choice A is incorrect. The lamp still lights the same pages; the passage describes a change
+    in Mara’s impression.
 - type: paragraph
-  text: Choice B is incorrect. The narrator makes no comparison of preferences between company and
-    reading.
+  text: Choice B is incorrect. Mara opens the window and listens to the street, but does not say
+    she wants her cousins back.
 - type: paragraph
-  text: Choice C is incorrect. No replacement plan appears; the changed feeling comes from the visit.
+  text: Choice C is incorrect. Mara opens a window; she makes no plan to leave the room or home.
 distractors:
 - option: A
-  error: literal-detail-not-interpretation
-  note: The lamp is unchanged; the passage describes a changed impression, not a lighting failure.
+  error: invented-malfunction
+  note: The lamp still lights the same pages; the passage describes a change in Mara’s impression.
 - option: B
   error: unsupported-preference
-  note: The narrator makes no comparison of preferences between company and reading.
+  note: Mara opens the window and listens to the street, but does not say she wants her cousins
+    back.
 - option: C
-  error: invented-action
-  note: No replacement plan appears; the changed feeling comes from the visit.
+  error: invented-decision
+  note: Mara opens a window; she makes no plan to leave the room or home.

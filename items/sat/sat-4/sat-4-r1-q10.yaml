@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: evaluate-controlled-comparison
-  concept: control-for-lamp-reach
-  evidence_kind: experimental-controls
-  direction: replicated-violet-advantage
+  task_shape: identify-central-result-in-hypothetical
+  concept: repeat-violet-advantage-across-sites
+  evidence_kind: experimental-results
+  direction: violet-advantage-at-both-sites
 passage:
   kind: text
   paragraphs:
@@ -37,34 +37,40 @@ passage:
     to violet wavelengths, though they did not measure how far each lamp's light traveled.
 stem:
 - type: paragraph
-  text: Which finding, if true, would most directly strengthen the researchers' interpretation?
+  text: Which hypothetical finding would best reproduce the study’s central result?
 options:
-  A: The violet advantage persisted after both lamps were adjusted to the same reach.
-  B: Violet traps caught more moths whenever they stood nearer the forest edge.
-  C: Violet lamps had stronger batteries and illuminated a larger area.
-  D: White traps led in clearings, but violet traps led at forest edges.
+  A: With lamp reach matched and trap positions rotated, violet traps still catch more moths at
+    both site types.
+  B: With both traps at forest edges, the trap nearer the clearing catches more moths on every night.
+  C: After the study, biologists find that violet lamps illuminate a wider area than white lamps.
+  D: At forest edges violet traps catch more moths, while in clearings white traps catch more.
 key: A
 support:
   quotes:
-  - they did not measure how far each lamp's light traveled
+  - The violet traps caught more moths at both kinds of sites.
+  - trap positions were switched on alternating nights
 rationale:
 - type: paragraph
-  text: Choice A is correct. Equal illuminated areas directly address the stated possibility that
-    one lamp’s light traveled farther; a remaining catch difference better supports wavelength attraction.
+  text: Choice A is correct. This hypothetical result repeats the reported violet advantage at both
+    forest edges and clearings while matching reach and rotating positions, the study’s two relevant
+    comparisons.
 - type: paragraph
-  text: Choice B is incorrect. A location advantage remains an alternative cause.
+  text: Choice B is incorrect. This result compares trap location at one site type and does not
+    reproduce the violet advantage at both site types.
 - type: paragraph
-  text: Choice C is incorrect. A larger illuminated area could explain a larger catch without wavelength
-    attraction.
+  text: Choice C is incorrect. A wider reach could explain catch counts, but this finding does not
+    reproduce the reported comparison.
 - type: paragraph
-  text: Choice D is incorrect. A site-dependent reversal weakens a consistent violet effect.
+  text: Choice D is incorrect. This result reverses the reported violet advantage in clearings.
 distractors:
 - option: B
-  error: adds-position-confound
-  note: A location advantage remains an alternative cause.
+  error: location-pattern
+  note: This result compares trap location at one site type and does not reproduce the violet advantage
+    at both site types.
 - option: C
-  error: strengthens-alternative
-  note: A larger illuminated area could explain a larger catch without wavelength attraction.
+  error: alternative-explanation
+  note: A wider reach could explain catch counts, but this finding does not reproduce the reported
+    comparison.
 - option: D
-  error: inconsistent-pattern
-  note: A site-dependent reversal weakens a consistent violet effect.
+  error: reversed-at-one-site
+  note: This result reverses the reported violet advantage in clearings.

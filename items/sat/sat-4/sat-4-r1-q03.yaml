@@ -24,51 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-sentence
-  concept: revision-of-public-record
-  evidence_kind: administrative-records
-  direction: expand
+  concept: precision-from-gauge-record
+  evidence_kind: measurement-record
+  direction: greater-precision
 passage:
   kind: text
   paragraphs:
-  - The city clerk’s 1912 flood report initially relied on the central ward’s ledger. After three
-    outer wards submitted their own dated damage lists, the council asked the clerk to amend the
-    report. The revised volume retained the first ledger and added the new records, allowing later
-    readers to compare losses across neighborhoods. The clerk’s work therefore helped ______ the
-    city’s account of the flood.
+  - During a spring flood, the city clerk first summarized water levels from residents’ estimates.
+    Later, crews recovered a gauge that had recorded the river’s height every hour. The clerk used
+    those measurements to correct several figures in the report. With the gauge readings, the city
+    could ______ its account of how quickly the river rose.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: preserve
-  B: delay
-  C: condense
-  D: broaden
+  A: delay
+  B: discard
+  C: conceal
+  D: refine
 key: D
 support:
   quotes:
-  - retained the first ledger and added the new records
+  - used those measurements to correct several figures
 rationale:
 - type: paragraph
-  text: Choice D is correct. The minutes record a shift from one neighborhood’s account of the flood
-    to several wards’ records, so the historian describes the revision in the city’s official account.
+  text: Choice D is correct. The hourly gauge readings let the clerk correct estimates and describe
+    the river’s rise more precisely.
 - type: paragraph
-  text: Choice A is incorrect. Preserve means retaining the account unchanged, but the revised record
-    adds evidence from wards absent in the first account.
+  text: Choice A is incorrect. The clerk used the gauge to correct figures; the passage says nothing
+    about postponing the report.
 - type: paragraph
-  text: Choice B is incorrect. The text dates a later amendment; it does not say the publication
-    schedule moved.
+  text: Choice B is incorrect. The clerk corrected several figures but still produced an account
+    of the flood.
 - type: paragraph
-  text: Choice C is incorrect. Nothing says the clerk shortened the account; the added ward records
-    make its evidentiary base broader.
+  text: Choice C is incorrect. The measurements made the account more precise; no information was
+    hidden.
 distractors:
 - option: A
-  error: opposite-direction
-  note: Preserve means retaining the account unchanged, but the revised record adds evidence from
-    wards absent in the first account.
-- option: B
   error: wrong-effect
-  note: The text dates a later amendment; it does not say the publication schedule moved.
+  note: The clerk used the gauge to correct figures; the passage says nothing about postponing the
+    report.
+- option: B
+  error: overstates-change
+  note: The clerk corrected several figures but still produced an account of the flood.
 - option: C
-  error: unsupported-change
-  note: Nothing says the clerk shortened the account; the added ward records make its evidentiary
-    base broader.
+  error: unsupported-intent
+  note: The measurements made the account more precise; no information was hidden.
