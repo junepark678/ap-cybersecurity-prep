@@ -203,7 +203,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == min(left, right)])
     wrong = {
-        "misreads-intercept": Fraction(3),
+        "reports-y-coordinate": Fraction(0),
         "confuses-window-bound-with-zero": Fraction(6),
         "chooses-larger-zero": max(left, right),
     }
@@ -227,9 +227,9 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem",
                 (
-                    "A recreation center randomly assigns <<students>> adult volunteers to either a "
-                    "coached balance class or a self-guided class. After <<weeks>> weeks, the coached "
-                    "group has a higher average balance-test score. "
+                    "A recreation center randomly assigns <<students>> adult volunteers to either "
+                    "a coached balance class or a self-guided class. After <<weeks>> weeks, the "
+                    "coached group has a higher average balance-test score. "
                     "Which conclusion is best supported?"
                 ),
             )
@@ -265,11 +265,18 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 
 def records() -> dict[str, dict[str, Any]]:
-    return {"sat-2-m2-lower-q06": q06(), "sat-2-m2-lower-q07": q07()}
+    return {
+        "sat-2-m2-lower-q06": q06(),
+        "sat-2-m2-lower-q07": q07(),
+        "sat-2-m2-lower-q08": q08(),
+        "sat-2-m2-lower-q09": q09(),
+        "sat-2-m2-lower-q10": q10(),
+        "sat-2-m2-lower-q11": q11(),
+    }
 
 
 def test_real_items() -> None:
-    assert len(records()) == 2
+    assert len(records()) == 6
 
 
 def test_changed_key_is_rejected() -> None:
@@ -292,3 +299,14 @@ def test_changed_param_is_rejected() -> None:
     item["params"]["a"] = 6
     with pytest.raises(checks.CheckFailure):
         q07(item)
+    item = checks.load("sat-2-m2-lower-q10")
+    item["params"]["sum"] = 24
+    with pytest.raises(checks.CheckFailure):
+        q10(item)
+
+
+def test_q10_changed_key_is_rejected() -> None:
+    item = checks.load("sat-2-m2-lower-q10")
+    item["key"] = "A"
+    with pytest.raises(checks.CheckFailure):
+        q10(item)
