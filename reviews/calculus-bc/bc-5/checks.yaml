@@ -1,11 +1,11 @@
-# Plan-phase check ledger of bc-5 (protocol bc-checks/1). It records only checks that
+# Plan-phase check ledger of bc-5 (protocol bc-checks/2). It records only checks that
 # happened: the structural validator run (bc-5-E001) and the independent editorial plan review
 # (bc-5-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). No
 # question exists yet, so there are no rows.
 # A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
 # "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-5`.
 schema_version: 1
-protocol: bc-checks/1
+protocol: bc-checks/2
 revision: bc-2027-r1
 form: bc-5
 blueprint_sha256: 16815b19b8db29b779ae784f238a3a9574b1710d0b5137d55a7639a4041a548d

@@ -267,13 +267,12 @@ def test_each_committed_ledger_follows_its_form(name: str, batch: bp.Batch) -> N
     assert ledger["blueprint_sha256"] == bp.file_sha256(BC / f"{name}.yaml")
     drafted = drafted_items(name)
     assert sorted({r["item"] for r in ledger["rows"]}) == sorted(drafted)
-    assert ledger["findings"] == []
-    assert all(r["solves"] == [] for r in ledger["rows"])  # drafted: no solve yet
+    assert bc_ledger.check_ledger(ledger, form, batch.strands, ledger["blueprint_sha256"]) == []
     records = {path.stem for path in Path("items/calculus-bc", name).glob("*.yaml")}
     assert drafted == records  # every drafted slot has its item record, and no record lacks a row
     assert len(ledger["inventory"]) == 48
     states = {e["id"]: e["state"] for e in ledger["inventory"]}
-    assert {i for i, state in states.items() if state == "drafted"} == drafted
+    assert {i for i, state in states.items() if state != "planned"} == drafted
     # a slot with no record is still `planned`; once the last question is drafted none is left
     assert {state for i, state in states.items() if i not in drafted} <= {"planned"}
     assert {e["id"] for e in ledger["inventory"]} == set(bp.item_records(form, batch.strands))
@@ -321,7 +320,7 @@ def test_a_committed_ledger_without_its_events_does_not_pass(name: str, tmp_path
 
 
 @pytest.mark.parametrize("name", FORMS)
-def test_an_independent_editorial_event_is_all_a_form_needs_to_freeze(
+def test_ledger_accepts_an_independent_editorial_event_with_the_structural_event(
     name: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Built from a fresh skeleton and the structural event only, so it never meets the committed
@@ -337,7 +336,7 @@ def test_an_independent_editorial_event_is_all_a_form_needs_to_freeze(
         "kind": "editorial",
         "date": "2026-12-22",
         "author": {"model": "claude-sonnet-5-5", "family": "claude"},
-        "reviewer": {"model": "synthetic-editor", "family": "synthetic"},
+        "reviewer": {"model": "gpt-6-2-luna", "family": "openai"},
         "source_sha256": ledger["blueprint_sha256"],
         "verdict": "pass",
         "report": None,
