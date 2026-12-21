@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: singular-noun
+  evidence_kind: present-tense
+  direction: determiner-number
+passage:
+  kind: text
+  paragraphs:
+  - A field team studying tide pools records water temperature at dawn and again at midday. ______ often
+    warmer, but cloud cover and wind can affect how quickly a shallow pool heats. To compare sites fairly,
+    researchers use the same thermometer model and wait for its display to stabilize. They also note the
+    pool's depth, since deeper water may change temperature more slowly. After several weeks, the team
+    will look for patterns across locations rather than treating one unusual day as typical. A brief entry
+    in the log explains any missing reading, such as a sensor that was rinsed after a wave splashed over
+    it. Consistent procedures make the observations more useful.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: the second reading are
+  B: the second reading were
+  C: these second reading is
+  D: The second reading is
+key: D
+support:
+  quotes:
+  - ______ often warmer, but cloud cover and wind can affect how quickly a shallow pool heats.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct.  ‘the second reading’ is singular, so it takes ‘is.’
+- type: paragraph
+  text: Choice A is incorrect. The singular noun ‘reading’ requires the singular verb ‘is.’
+- type: paragraph
+  text: Choice B is incorrect. The passage describes the team's current procedure, not a hypothetical
+    or past condition.
+- type: paragraph
+  text: Choice C is incorrect. ‘These’ must modify a plural noun; ‘reading’ is singular here.
+distractors:
+- option: A
+  error: subject-verb-number
+  note: The singular noun ‘reading’ requires the singular verb ‘is.’
+- option: B
+  error: tense-mood-mismatch
+  note: The passage describes the team's current procedure, not a hypothetical or past condition.
+- option: C
+  error: determiner-number
+  note: ‘These’ must modify a plural noun; ‘reading’ is singular here.
