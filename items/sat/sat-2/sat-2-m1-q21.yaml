@@ -20,50 +20,48 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: use-exponent-law-then-substitute
-  concept: laws-of-exponents
-  evidence_kind: symbolic
-  direction: evaluate-expression
+  task_shape: infer-exponential-scale-and-growth-from-two-values
+  concept: exponential-functions
+  evidence_kind: paired-function-values
+  direction: evaluate-at-new-input
 stem:
 - type: paragraph
-  text: If \(3^x=4\), what is the value of \(\frac{3^{2x}+7\cdot3^x}{3^x}\)?
+  text: An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) are positive constants. If \(f(0)=5\) and \(f(2)=45\), what is \(f(4)\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. First, \(3^{2x}=(3^x)^2\), so \(\frac{3^{2x}}{3^x}=3^x=4\). Also, \(\frac{7\cdot3^x}{3^x}=7\),
-    giving \(4+7=11\).
+  text: Choice B is correct. Since \(f(0)=a=5\), the second output gives \(5r^2=45\), so \(r^2=9\) and, because \(r>0\), \(r=3\). Thus \(f(4)=5\cdot3^4=405\). Alternatively, each increase of 2 in the input multiplies the output by \(45/5=9\), so \(f(4)=45\cdot9=405\).
 - type: paragraph
-  text: Choice A is incorrect. Omitting the first term leaves \(7\cdot3^x/3^x=7\).
+  text: 'Choice A is incorrect. The output multiplies by 9 over each 2-unit interval; using that interval multiplier only once gives \(45\), which is the output at 2, not at 4.'
 - type: paragraph
-  text: Choice C is incorrect. Treating the exponent multiplier 2 as a coefficient gives \(2\cdot3+7=13\).
+  text: 'Choice C is incorrect. Starting from the output 45 at input 2, using an exponent of 3 instead of the two remaining input units gives \(45\times3^3=1215\).'
 - type: paragraph
-  text: Choice D is incorrect. Substituting before dividing gives \(4^2+7\cdot4=44\), omitting the denominator.
+  text: 'Choice D is incorrect. Using 45 as the scale instead of 5 and then applying the growth factor for the four-unit input gives \(45\times3^4=3645\).'
 distractors:
 - option: A
-  error: omits-exponential-term
-  note: Omits the first term, leaving 7 after cancellation.
+  error: applies-two-step-growth-once
+  note: \(45\) is the output at 2; the factor 9 over a 2-unit interval must be applied once more to reach 4.
 - option: C
-  error: multiplies-base-by-exponent
-  note: Treats the exponent multiplier 2 as a coefficient, giving 2·3 + 7 = 13.
+  error: uses-too-large-input-exponent
+  note: 'Starting at input 2, uses an exponent of 3 instead of 2: \(45\times3^3=1215\).'
 - option: D
-  error: omits-denominator
-  note: 'Substitutes first, then omits the denominator: 4² + 7·4 = 44.'
-skeleton: Use an exponent law to reduce a quotient, then substitute the given exponential value.
+  error: substitutes-output-for-scale
+  note: 'Uses 45 as the scale instead of 5, then computes \(45\times3^4=3645\).'
+skeleton: Infer the scale and growth factor of an exponential function from two outputs, then evaluate it at a new input.
 params:
-  base: 3
-  given: 4
-  power: 2
-  coefficient: 7
-task: what is the value of
+  input0: 0
+  output0: 5
+  input1: 2
+  output1: 45
+  target: 4
+task: what is
 bindings:
 - in: stem
-  text: If \(<<base>>^x=<<given>>\), what is the value of \(\frac{<<base>>^{<<power>>x}+<<coefficient>>\cdot<<base>>^x}{<<base>>^x}\)?
+  text: An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) are positive constants. If \(f(<<input0>>)=<<output0>>\) and \(f(<<input1>>)=<<output1>>\), what is \(f(<<target>>)\)?
 options:
-  A: '7'
-  B: '11'
-  C: '13'
-  D: '44'
+  A: '45'
+  B: '405'
+  C: '1215'
+  D: '3645'
 key: B
