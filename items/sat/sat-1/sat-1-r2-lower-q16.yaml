@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the island in it are invented for this form and written from the author's own ideas; no survey, study or published text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Skerrow Island
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: comma-after-introductory-clause
+  evidence_kind: complex-sentence
+  direction: close-introducer
+passage:
+  kind: text
+  paragraphs:
+  - From the deck of a passing ship, the volcanic island looks bare and lifeless. Although Skerrow Island seems empty from a ______ who landed there last spring counted more than two hundred kinds of insects living among its ferns and mosses.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: distance biologists
+  B: distance, biologists
+  C: distance; biologists
+  D: 'distance: biologists'
+key: B
+support:
+  convention: comma-after-introductory-clause
+rationale:
+- type: paragraph
+  text: Choice B is correct. Although the island seems empty from a distance is an introductory clause that cannot stand alone, and a comma separates it from the main clause that begins with biologists.
+- type: paragraph
+  text: Choice A leaves out the comma, so the introductory clause runs straight into the main clause. Choice C uses a semicolon, which needs a complete clause on each side. Choice D uses a colon, which must follow a complete clause.
+distractors:
+- option: A
+  error: missing-comma-after-introductory-clause
+  note: No comma after an introductory clause that begins with although, so the two parts of the sentence run together.
+- option: C
+  error: semicolon-after-dependent-clause
+  note: A semicolon needs a complete clause on each side, but the words before it begin with although and cannot stand alone.
+- option: D
+  error: colon-after-dependent-clause
+  note: A colon must follow a complete clause, and the opening clause that begins with although is not one.
