@@ -3086,7 +3086,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q26
   response_format: choice-4
-  item_hash: 98ca949002deedb139cc05b1d6bb31f4b5a2ba64a66454bf0c596bb1c03bffe3
+  item_hash: 63437cf7bf4f6bd7012b3186a6bb0a3aba3e09902a7d696212d81caf4ef73a65
   slot_hash: 7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273
   author:
     model: claude-sonnet-5-5
