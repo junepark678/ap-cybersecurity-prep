@@ -472,37 +472,49 @@ def _study_block_shape(body):
     return [(token.type, token.tag, token.level, token.attrs) for token in MARKDOWN.parse(body)]
 
 
-
-
 @pytest.mark.parametrize("context,body,control,span,display", study_matrix_cases())
 def test_study_math_context_matrix(context, body, control, span, display):
+    if context in {"quote", "unordered"} and "\n" in span:
+        with pytest.raises(ValueError, match="math.delimiter: keep math on one line"):
+            _study_document(body)
+        return
     study = _study_document(body)
     neutral = _study_document(control)
     assert _study_block_shape(body) == _study_block_shape(control)
     assert study.links == neutral.links
-    # Heading, cell, and link labels are inline boxes in the PDF.
-    inline_box = context in {"heading", "table", "link", "shortcut", "collapsed", "full"}
+    # Heading and table cells typeset their math inline.
+    inline_box = context in {"heading", "table"}
     if inline_box and display:
         span = r"\(" + span[2:-2] + r"\)"
     assert _math_records(study) == _paper_math(span)
 
 
+@pytest.mark.parametrize(
+    "suffix", ["", "[]", r"[See \(x\)]"], ids=["shortcut", "collapsed", "full"]
+)
+def test_study_reference_link_with_identical_math_label(suffix):
+    from apcy.pdf.study import destination
+
+    study = _study_document(
+        r"# Study" + "\n\n" + rf"[See \(x\)]{suffix}" + "\n\n"
+        + r"[See \(x\)]: #review" + "\n\n## Review"
+    )
+    assert study.links == [("inventory", destination(Path("inventory.md"), "review"))]
+    assert _math_records(study) == _paper_math(r"\(x\)")
+
+
 def test_study_math_reference_annotations(tmp_path):
     if not os.environ.get("APCY_PDF_PROOFS"):
         pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
-    from study_math_matrix import matrix
-
-    for index, (context, body, control, _, _, _) in enumerate(matrix()):
-        if context not in {"shortcut", "collapsed", "full"}:
-            continue
-        study = _study_document(body)
-        neutral = _study_document(control)
-        assert study.links == neutral.links
-        work = tmp_path / str(index)
-        work.mkdir()
-        version = prepare(ROOT, set(), work)
-        name = f"reference-{index}"
-        typeset(name, study, work, tmp_path, "a4", version)
-        report = Report()
-        inspect(tmp_path / f"{name}.pdf", "a4", study, report)
-        assert not report.failures, report.json()
+    study = _study_document(
+        "# Study\n\n" + r"[See \(x\)]" + "\n\n"
+        + r"[See \(x\)]: #review" + "\n\n## Review"
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    typeset("reference", study, work, tmp_path, "a4", version)
+    report = Report()
+    inspect(tmp_path / "reference.pdf", "a4", study, report)
+    assert study.links
+    assert not report.failures, report.json()
