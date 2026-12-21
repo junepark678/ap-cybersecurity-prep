@@ -1,0 +1,411 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-a-q01
+slot:
+  number: 1
+  module: frq-a
+  scope: ab-common
+  theme: accumulation
+  archetype: rate-table-and-model
+  setting: applied
+  representations:
+  - tabular
+  - analytic
+  figure: none
+  practice_points:
+  - 3
+  - 2
+  - 2
+  - 2
+scenario:
+  setting: greenhouse reservoir filling bay
+  objects:
+  - water reservoir
+  - filling pump
+stem:
+- type: paragraph
+  text: A greenhouse records the rate \(r(t)\), in liters per hour, at which a reservoir is being filled, where \(t\) is hours after the pump starts. The recorded rates are shown below.
+- type: paragraph
+  text: 'Table: \(t\) (hours) = 0, 2, 4, 6, 8; corresponding \(r(t)\) (liters per hour) = 4, 7, 8, 7, 4.'
+- type: paragraph
+  text: Use the filling-rate model \(r(t)=4+2t-\frac{t^2}{4}\), in liters per hour, on \(0\leq t\leq 8\). The reservoir starts empty.
+- type: paragraph
+  text: This question has 9 points.
+params:
+  t0: 0
+  t2: 2
+  t4: 4
+  t6: 6
+  t8: 8
+  r0: 4
+  r2: 7
+  r4: 8
+  r6: 7
+  r8: 4
+  linear: 2
+  quadratic: 4
+  initial: 0
+  point_total: 9
+bindings:
+- in: stem
+  text: A greenhouse records the rate \(r(t)\), in liters per hour, at which a reservoir is being filled, where \(t\) is hours after the pump starts.
+- in: stem
+  text: 'Table: \(t\) (hours) = <<t0>>, <<t2>>, <<t4>>, <<t6>>, <<t8>>; corresponding \(r(t)\) (liters per hour) = <<r0>>, <<r2>>, <<r4>>, <<r6>>, <<r8>>.'
+- in: stem
+  text: Use the filling-rate model \(r(t)=<<r0>>+<<linear>>t-\frac{t^2}{<<quadratic>>}\), in liters per hour, on \(0\leq t\leq <<t8>>\). The reservoir starts empty.
+- in: stem
+  text: This question has <<point_total>> points.
+parts:
+- part: a
+  slot:
+    strand: u6-riemann
+    calculator:
+      class: neutral
+      ops: []
+    answer_form: exact-number
+    check: exact
+    method_named: false
+    seconds: 180
+  tags:
+    unit: 6
+    skill_groups:
+    - 2.A-2.B
+    - 1.E-1.F
+  stem:
+  - type: paragraph
+    text: Use the trapezoidal rule with the five recorded values to estimate the total amount of water, in liters, pumped during the first <<t8>> hours.
+  task: Use the trapezoidal rule with the five recorded values to estimate the total amount of water, in liters, pumped during the first <<t8>> hours.
+  skeleton: Apply the trapezoidal rule to the recorded rate values.
+  params:
+    width: 2
+    first: 4
+    second: 7
+    third: 8
+    fourth: 7
+    fifth: 4
+  bindings:
+  - in: stem
+    text: Use the trapezoidal rule with the five recorded values to estimate the total amount of water, in liters, pumped during the first <<t8>> hours.
+  answer:
+    text: The estimate is 50 liters.
+    value: '50'
+  solution:
+  - type: math-display
+    tex: T=\frac{2}{2}\left(4+2(7)+2(8)+2(7)+4\right)=50
+  - type: paragraph
+    text: The trapezoidal rule approximates the area under the rate table, so the estimate is 50 liters.
+  methods:
+  - name: trapezoidal-rule
+    summary: Use half the subinterval width times the endpoint values plus twice each interior value.
+  space:
+    pages: 1
+    fits: The trapezoidal sum fits on one line.
+  rubric:
+  - id: a1
+    skill_group: 2.A-2.B
+    kind: procedure
+    earns: Uses all five rate readings in a trapezoidal estimate with width 2, such as (2/2)(4+2(7)+2(8)+2(7)+4).
+    not_earned: Uses a left or right sum, omits a reading, or weights endpoints as interior values.
+    methods:
+    - trapezoidal-rule
+    examples:
+      earning:
+        response: (2/2)(4+14+16+14+4)
+        verdict: 'Earned: all readings have the correct trapezoidal weights.'
+      not_earning:
+        response: 2(4+7+8+7)
+        verdict: 'Not earned: this is a left sum, not the trapezoidal rule.'
+  - id: a2
+    skill_group: 1.E-1.F
+    kind: answer
+    earns: Evaluates the trapezoidal estimate as 50 liters.
+    not_earned: Gives an incorrect estimate or no numerical total.
+    depends:
+      rule: requires
+      point: a1
+    methods:
+    - trapezoidal-rule
+    examples:
+      earning:
+        response: 50 liters
+        verdict: 'Earned: the estimate evaluates to 50 liters.'
+      not_earning:
+        response: 52 liters
+        verdict: 'Not earned: the weighted sum is 50.'
+- part: b
+  slot:
+    strand: u8-net-change
+    calculator:
+      class: active
+      ops:
+      - integral
+    answer_form: decimal-3
+    check: numeric
+    method_named: false
+    seconds: 180
+  tags:
+    unit: 8
+    skill_groups:
+    - 1.C-1.D
+    - 4.A-4.E
+  stem:
+  - type: paragraph
+    text: Using the model above, find the amount of water in the reservoir at t=8 hours. Show the definite integral and give the result to three decimal places, with units.
+  task: Using the model above, find the amount of water in the reservoir at t=8 hours. Show the definite integral and give the result to three decimal places, with units.
+  skeleton: Integrate the filling rate over the stated time interval and add the initial amount.
+  params:
+    upper: 8
+  bindings:
+  - in: stem
+    text: Using the model above, find the amount of water in the reservoir at t=<<upper>> hours. Show the definite integral and give the result to three decimal places, with units.
+  - in: path
+    text: 4+2*x-x^2/4
+  calculator_path:
+  - op: integral
+    expr: 4+2*x-x^2/4
+    from: '0'
+    to: '8'
+    reads: The definite integral is 272/3 = 90.666666..., which rounds to 90.667.
+  answer:
+    text: The reservoir contains 90.667 liters.
+    value: '90.667'
+  solution:
+  - type: math-display
+    tex: V(8)=0+\int_0^8\left(4+2t-\frac{t^2}{4}\right)dt=\left[4t+t^2-\frac{t^3}{12}\right]_0^8=\frac{272}{3}\approx90.667
+  - type: paragraph
+    text: The reservoir contains 90.667 liters.
+  methods:
+  - name: net-change-integral
+    summary: Add the accumulated rate from the initial amount.
+  space:
+    pages: 1
+    fits: The integral and evaluated amount fit in a few lines.
+  rubric:
+  - id: b1
+    skill_group: 1.C-1.D
+    kind: setup
+    earns: Sets up the amount as the initial value plus the definite integral of r(t) from 0 to 8.
+    not_earned: Integrates over incorrect bounds, uses a different function, or omits the net-change integral.
+    methods:
+    - net-change-integral
+    examples:
+      earning:
+        response: 0+∫₀⁸(4+2t−t²/4)dt
+        verdict: 'Earned: this is the initial amount plus accumulated rate.'
+      not_earning:
+        response: ∫₀⁸(4+2t−t²/4)dt/8
+        verdict: 'Not earned: this is an average rate, not the accumulated amount.'
+  - id: b2
+    skill_group: 4.A-4.E
+    kind: units
+    earns: Reports the amount as 90.667 liters, or an equivalent exact value 272/3 liters, with volume units.
+    not_earned: Reports an incorrect evaluated amount or gives rate units such as liters per hour.
+    depends:
+      rule: requires
+      point: b1
+    rounding:
+      accepted:
+      - '90.667'
+      premature: null
+    methods:
+    - net-change-integral
+    examples:
+      earning:
+        response: 272/3 liters
+        verdict: 'Earned: the exact amount and units are correct.'
+      not_earning:
+        response: 90.667 liters per hour
+        verdict: 'Not earned: this is an amount, not a rate.'
+- part: c
+  slot:
+    strand: u5-evt-critical
+    calculator:
+      class: active
+      ops:
+      - root
+      - integral
+    answer_form: statement
+    check: numeric
+    method_named: false
+    seconds: 270
+  tags:
+    unit: 5
+    skill_groups:
+    - 1.C-1.D
+    - 3.B-3.D
+    - 3.E-3.G
+  stem:
+  - type: paragraph
+    text: Using the model above, at what time does the filling rate reach its greatest value on 0≤t≤8? State the time and rate, and justify that the rate is greatest on the entire interval.
+  task: Using the model above, at what time does the filling rate reach its greatest value on 0≤t≤8? State the time and rate, and justify that the rate is greatest on the entire interval.
+  skeleton: Find interior critical points and compare their rates with the endpoint rates.
+  params:
+    upper: 8
+  bindings:
+  - in: stem
+    text: Using the model above, at what time does the filling rate reach its greatest value on 0≤t≤<<upper>>? State the time and rate, and justify that the rate is greatest on the entire interval.
+  - in: path
+    text: 2-x/2
+  - in: path
+    text: 4+2*x-x^2/4
+  calculator_path:
+  - op: root
+    expr: 2-x/2
+    interval:
+    - '0'
+    - '8'
+    reads: The derivative is zero at x=4.
+  - op: integral
+    expr: 4+2*x-x^2/4
+    from: '0'
+    to: '8'
+    reads: 'Check endpoints and the critical point: r(0)=4, r(4)=8, r(8)=4.'
+  answer:
+    text: The greatest rate is 8 liters per hour at t=4 hours.
+  solution:
+  - type: math-display
+    tex: \frac{dr}{dt}=2-\frac{t}{2}=0\Rightarrow t=4;\quad r(0)=4,\quad r(4)=8,\quad r(8)=4
+  - type: paragraph
+    text: The continuous model has its only interior critical point at 4. Comparing this value with both endpoints shows the absolute maximum is 8 liters per hour at 4 hours.
+  methods:
+  - name: closed-interval-extrema
+    summary: Check critical points and both endpoints for an absolute maximum on a closed interval.
+  space:
+    pages: 1
+    fits: The derivative and three comparisons fit in a few lines.
+  rubric:
+  - id: c1
+    skill_group: 1.C-1.D
+    kind: setup
+    earns: Finds the interior critical point by solving r′(t)=2−t/2=0, obtaining t=4.
+    not_earned: Uses r(t)=0 as the critical-point equation or gives a time outside the interval.
+    methods:
+    - closed-interval-extrema
+    examples:
+      earning:
+        response: r′(t)=2−t/2=0, so t=4
+        verdict: 'Earned: the derivative equation gives the interior critical point.'
+      not_earning:
+        response: r(t)=0 gives t=2 or 6
+        verdict: 'Not earned: zeros of the rate are not critical points for maximizing the rate.'
+  - id: c2
+    skill_group: 3.B-3.D
+    kind: justification
+    earns: Uses the closed-interval extreme value/critical-point check by considering the critical point and both endpoints.
+    not_earned: Claims a maximum from the derivative equation alone without addressing endpoints or the closed-interval test.
+    depends:
+      rule: requires
+      point: c1
+    methods:
+    - closed-interval-extrema
+    examples:
+      earning:
+        response: Since r is continuous, compare r(0), r(4), and r(8).
+        verdict: 'Earned: the complete candidate set is identified.'
+      not_earning:
+        response: The derivative is zero at 4, so it must be the maximum.
+        verdict: 'Not earned: this does not check endpoints or establish a maximum.'
+  - id: c3
+    skill_group: 3.E-3.G
+    kind: justification
+    earns: Evaluates r(0)=4, r(4)=8, and r(8)=4 and concludes the greatest rate is 8 liters per hour at t=4.
+    not_earned: Gives a wrong candidate comparison or does not state the maximum rate and its time.
+    depends:
+      rule: follows
+      point: c2
+    methods:
+    - closed-interval-extrema
+    examples:
+      earning:
+        response: The endpoint rates are both 4 and r(4)=8, so the greatest rate is 8 L/h at 4 h.
+        verdict: 'Earned: all candidates are compared and the contextual maximum is stated.'
+      not_earning:
+        response: The greatest rate is 8 liters at 4 hours.
+        verdict: 'Not earned: the rate units are missing the per-hour denominator.'
+- part: d
+  slot:
+    strand: u2-average-vs-instant
+    calculator:
+      class: active
+      ops:
+      - derivative
+    answer_form: decimal-3
+    check: numeric
+    method_named: false
+    seconds: 180
+  tags:
+    unit: 2
+    skill_groups:
+    - 2.C-2.E
+    - 4.A-4.E
+  stem:
+  - type: paragraph
+    text: Using the model above, at what time between t=2 and t=6 does the instantaneous rate of change of r equal its average rate of change on that interval? Give the time to three decimal places and include units.
+  task: Using the model above, at what time between t=2 and t=6 does the instantaneous rate of change of r equal its average rate of change on that interval? Give the time to three decimal places and include units.
+  skeleton: Compute the secant slope for r on the interval, then solve for when the derivative equals that slope.
+  params:
+    left: 2
+    right: 6
+  bindings:
+  - in: stem
+    text: Using the model above, at what time between t=<<left>> and t=<<right>> does the instantaneous rate of change of r equal its average rate of change on that interval? Give the time to three decimal places and include units.
+  - in: path
+    text: 4+2*x-x^2/4
+  - in: path
+    text: 2-x/2
+  calculator_path:
+  - op: derivative
+    expr: 4+2*x-x^2/4
+    at: '4'
+    reads: The average rate of change is (r(6)-r(2))/(6-2)=0; solve r'(t)=0 to get t=4.
+  answer:
+    text: The time is 4.000 hours.
+    value: '4.000'
+  solution:
+  - type: math-display
+    tex: \frac{r(6)-r(2)}{6-2}=\frac{7-7}{4}=0;\quad \frac{dr}{dt}=2-\frac{t}{2}=0\Rightarrow t=4
+  - type: paragraph
+    text: At 4 hours the instantaneous rate of change of the filling rate equals its average rate of change from 2 to 6 hours.
+  methods:
+  - name: mean-value-theorem
+    summary: Equate the derivative to the secant slope on the stated interval.
+  space:
+    pages: 1
+    fits: The secant slope and derivative equation fit in a few lines.
+  rubric:
+  - id: d1
+    skill_group: 2.C-2.E
+    kind: procedure
+    earns: Computes the average rate of change of r on [2,6] as (r(6)−r(2))/4=0 and solves r′(t)=0 to obtain t=4.
+    not_earned: Uses an average value of r instead of its average rate of change, or solves the wrong derivative equation.
+    methods:
+    - mean-value-theorem
+    examples:
+      earning:
+        response: (7−7)/4=0; 2−t/2=0, t=4
+        verdict: 'Earned: the secant slope is correctly matched to the derivative.'
+      not_earning:
+        response: (7+7)/2=7; set r′(t)=7
+        verdict: 'Not earned: this is an average rate value, not an average rate of change.'
+  - id: d2
+    skill_group: 4.A-4.E
+    kind: units
+    earns: Reports t=4.000 hours, or the equivalent exact time 4 hours.
+    not_earned: Reports an incorrect time or omits the time units.
+    depends:
+      rule: requires
+      point: d1
+    methods:
+    - mean-value-theorem
+    examples:
+      earning:
+        response: t=4 hours
+        verdict: 'Earned: the time and units are correct.'
+      not_earning:
+        response: r′(4)=0 liters/hour
+        verdict: 'Not earned: this gives a rate-change value, not the requested time.'
+    rounding:
+      accepted:
+      - '4.000'
+      premature: null
