@@ -32,7 +32,7 @@ Velocity integrates to displacement. Position at the end equals starting positio
 
 ### Worked example
 
-A runner is at (s\(1\)=5) m and has velocity (v\(t\)=2t-1) m/s. Then (s\(3\)=5+\int_1^3\(2t-1\)dt=5+[t^2-t]_1^3=10) m.
+A runner is at (s\(1\)=5) m and has velocity (v\(t\)=2t-1) m/s. Then \(s(3)=5+\int_1^3(2t-1)\,dt=5+[t^2-t]_1^3=5+4=9\) m.
 
 ### Why it works
 
@@ -40,7 +40,7 @@ Since \(s'=v\), the Fundamental Theorem accumulates signed velocity. A negative 
 
 ### Error check
 
-The average velocity on \([1,3]\) is (\(10-5\)/2=2.5) m/s, matching displacement \(5\) m over two seconds.
+The displacement is \(9-5=4\) m over two seconds, so the average velocity is \(4/2=2\) m/s, matching the average of the endpoint velocities \((1+3)/2=2\) m/s.
 
 [Practice motion from velocity by integration](../practice/unit-8.md#motion-from-velocity-by-integration)
 

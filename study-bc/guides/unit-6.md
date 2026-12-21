@@ -86,15 +86,15 @@ A left or right Riemann sum uses rectangle heights at partition endpoints. The t
 
 ### Worked example
 
-For x=0,1,2 with f-values 1,3,2, the trapezoidal estimate over [0,2] is (1/2)(1+3)+(1/2)(3+2)=13/2.
+For x=0,1,2 with f-values 1,3,2, the trapezoidal estimate over [0,2] is (1/2)(1+3)+(1/2)(3+2)=2+5/2=9/2.
 
 ### Why it works
 
-Each subinterval trapezoid has area width times the average of its two heights. summing joins the pieces.
+Each subinterval trapezoid has area width times the average of its two heights. Adding the pieces gives the total estimate.
 
 ### Error check
 
-The left sum is 1+3=4 and right sum is 3+2=5. The trapezoidal estimate 6.5 lies between them for these positive heights.
+The left sum is 1+3=4 and right sum is 3+2=5. The trapezoidal estimate 4.5 lies between them for these positive heights.
 
 [Practice riemann and trapezoidal sums](../practice/unit-6.md#riemann-and-trapezoidal-sums)
 
@@ -122,7 +122,7 @@ A definite integral is the limit of signed rectangle sums as the largest subinte
 
 ### Worked example
 
-For f(x)=x on [0,1], the sum from n equal right rectangles is (k/n)(1/n)= [n(n+1)/2]/n²=(n+1)/(2n). Its limit is 1/2, so ∫_0^1x dx=1/2.
+For f(x)=x on [0,1], the sum from n equal right rectangles is \(\sum_{k=1}^{n}(k/n)(1/n)=\frac{n(n+1)}{2n^2}=\frac{n+1}{2n}\). Its limit is 1/2, so ∫_0^1x dx=1/2.
 
 ### Why it works
 

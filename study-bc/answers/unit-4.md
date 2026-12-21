@@ -16,7 +16,7 @@ Differentiate \(V=\tfrac43\pi r^3\) with respect to time to obtain \(dV/dt=4\pi 
 
 ## Local linearization and tangent-line estimates
 
-For \(f(x)=\sqrt{x}\), \(f(9)=3\) and \(f'(9)=1/6\). Thus \(L(9.2)=3+(1/6)(0.2)=46/15\), about \(3.0667\). Since \(f''(x)<0\), the graph is concave down and the tangent estimate is high.
+For \(f(x)=\sqrt{x}\), \(f(9)=3\) and \(f'(9)=1/6\). Thus \(L(9.2)=3+(1/6)(0.2)=91/30\), about \(3.0333\). Since \(f''(x)<0\), the graph is concave down and the tangent estimate is high.
 
 ## Position, velocity and acceleration on a line
 
