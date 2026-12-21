@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q05
+slot:
+  number: 5
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: main-idea-synthesis
+  concept: inspection-funded-by-fee
+  evidence_kind: paired-policy-outcomes
+  direction: reliability-with-cost
+passage:
+  kind: text
+  paragraphs:
+  - A historian comparing two port towns found that one charged merchants a fee for using its public scales,
+    while the other let traders weigh goods without charge. In the first town, the fee funded regular
+    inspection of the scales; in the second, merchants had to rely on private weights. Records show that
+    disputes over measurement were less common in the first town, though its merchants paid more at the
+    market gate.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: Public weighing fees could fund reliable inspections, though merchants paid for that benefit.
+  B: Private weights eliminated disagreements by making every merchant responsible for measurement.
+  C: The two towns charged merchants the same fee but inspected scales at different intervals.
+  D: Merchants in the town with public inspections paid less because disputes were uncommon.
+key: A
+support:
+  quotes:
+  - the fee funded regular inspection of the scales
+  - disputes over measurement were less common
+rationale:
+- type: paragraph
+  text: Choice A is correct. The passage contrasts a fee that supported inspected public scales with free
+    weighing that relied on private weights, then notes fewer disputes but a higher cost in the first
+    town.
+- type: paragraph
+  text: Choice B is incorrect. The text says private weights were used in the town with more disputes,
+    not that they eliminated disagreements.
+- type: paragraph
+  text: Choice C is incorrect. One town charged a fee and the other did not; the passage never says the
+    fees were equal.
+- type: paragraph
+  text: Choice D is incorrect. The town with inspections had fewer disputes but merchants paid more, not
+    less.
+distractors:
+- option: B
+  error: reversal
+  note: The text says private weights were used in the town with more disputes, not that they eliminated
+    disagreements.
+- option: C
+  error: false-equivalence
+  note: One town charged a fee and the other did not; the passage never says the fees were equal.
+- option: D
+  error: cost-reversal
+  note: The town with inspections had fewer disputes but merchants paid more, not less.

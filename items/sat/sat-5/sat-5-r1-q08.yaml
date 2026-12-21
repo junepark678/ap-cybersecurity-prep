@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q08
+slot:
+  number: 8
+  module: r1
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: reconcile-competing-explanations
+  concept: migration-timing-confound
+  evidence_kind: shared-count-plus-survey-method
+  direction: causal-attribution-delayed
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - A group studying a migrating fish species argues that a new barrier is the main reason fewer fish
+      reach the upper river. In the years after construction, counts above the barrier fell, while counts
+      below it stayed similar. The group notes that the barrier has narrow openings, but its report does
+      not compare passage through those openings across seasons.
+  - label: Text 2
+    paragraphs:
+    - A second group agrees that the upper-river count fell but cautions that the barrier alone may not
+      explain the change. Its surveys show that the migration season shifted later in unusually warm years,
+      and the first group's counts were collected on the former schedule. The second group says the barrier
+      could still matter, but seasonal timing should be tested before its effect is estimated.
+stem:
+- type: paragraph
+  text: Which choice best describes how the second group would most likely respond to the first group's
+    claim?
+options:
+  A: It would question whether the decline is reliable, since counts below the barrier stayed similar even as fewer fish appeared upstream.
+  B: It would attribute the decline to the barrier alone, since the upper-river counts fell after it was built, despite the timing shift.
+  C: It would argue that seasonal timing may confound the comparison and should be examined before assigning
+    the decline to the barrier.
+  D: It would conclude that the barrier has no effect because its openings have not been compared across
+    seasons.
+key: C
+support:
+  quotes:
+  - the migration season shifted later in unusually warm years
+  - counts were collected on the former schedule
+  - the barrier could still matter
+rationale:
+- type: paragraph
+  text: Choice C is correct. The second group accepts that the upper-river count fell, but notes that
+    surveys followed the old schedule even as migration shifted later; it therefore wants timing tested
+    before estimating the barrier's effect.
+- type: paragraph
+  text: Choice A is incorrect. The second group agrees the count fell and does not call the counts fabricated.
+- type: paragraph
+  text: Choice B is incorrect. It explicitly says the barrier may still matter and does not call it the
+    sole cause.
+- type: paragraph
+  text: Choice D is incorrect. A missing seasonal comparison leaves the barrier's effect unresolved, not
+    disproven.
+distractors:
+- option: A
+  error: claim-rejection
+  note: The second group agrees the count fell and does not call the counts fabricated.
+- option: B
+  error: causal-overstatement
+  note: It explicitly says the barrier may still matter and does not call it the sole cause.
+- option: D
+  error: unsupported-null
+  note: A missing seasonal comparison leaves the barrier's effect unresolved, not disproven.

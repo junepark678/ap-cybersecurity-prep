@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-fit
+  concept: tradeoff-adequacy
+  evidence_kind: contrasted-material-effects
+  direction: cost-balanced-by-use
+passage:
+  kind: text
+  paragraphs:
+  - In coastal villages, shadow-puppet performers sometimes used a screen woven from pale, loosely spaced
+    fibers. A tightly woven cloth produced a sharper outline, but it also blocked nearly all light, forcing
+    the lamp to be moved close to the figures and making the screen heat up. The open weave let light
+    pass through while softening the edges of each silhouette, a trade-off the performers found ______
+    for long shows.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: incidental
+  B: unavoidable
+  C: serviceable
+  D: unrelated
+key: A
+support:
+  quotes:
+  - let light pass through while softening the edges
+rationale:
+- type: paragraph
+  text: Choice A is correct. Although the open weave softens outlines, it transmits light and avoids the
+    heat problem, so it is practical enough for extended performances.
+- type: paragraph
+  text: Choice B is incorrect. Incidental means secondary or accidental and does not evaluate the screen's
+    usefulness.
+- type: paragraph
+  text: Choice C is incorrect. The text presents a chosen trade-off, not something the performers had
+    no choice but to accept.
+- type: paragraph
+  text: Choice D is incorrect. Unrelated contradicts the explicit connection between the weave and the
+    performance conditions.
+distractors:
+- option: B
+  error: minor-detail
+  note: Incidental means secondary or accidental and does not evaluate the screen's usefulness.
+- option: C
+  error: necessity-confusion
+  note: The text presents a chosen trade-off, not something the performers had no choice but to accept.
+- option: D
+  error: topic-mismatch
+  note: Unrelated contradicts the explicit connection between the weave and the performance conditions.

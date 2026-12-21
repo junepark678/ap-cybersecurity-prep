@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q01
+slot:
+  number: 1
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-fit
+  concept: reach-across-distance
+  evidence_kind: explicit-contrast
+  direction: sound-to-audibility
+passage:
+  kind: text
+  paragraphs:
+  - 'At the harbor, dockworkers once relied on a bell to mark the start and end of each shift. A written
+    schedule might have seemed more precise, but fog often hid the clock face in the watch office, and
+    the bell''s sound carried across the water. The signal was therefore ______: workers on several piers
+    could hear it even when they could not see one another.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: A local archive recently displayed the bell beside a faded shift roster.
+  B: The bell was ______, reaching workers across the harbor even through fog.
+  C: Why did the dockworkers prefer a shared signal to a clock face?
+  D: The bell's sound carried across the water, while fog hid the clock face.
+key: D
+support:
+  quotes:
+  - the bell's sound carried across the water
+rationale:
+- type: paragraph
+  text: Choice D is correct. The final sentence explicitly says the sound reached workers on several piers,
+    so 'audible' precisely describes a signal they could hear.
+- type: paragraph
+  text: Choice A is incorrect. Visible concerns sight, which fog obstructed; it does not describe the
+    sound.
+- type: paragraph
+  text: Choice B is incorrect. Accurate details about the archive do not complete the claim about how
+    the signal worked.
+- type: paragraph
+  text: Choice C is incorrect. The sentence requires an adjective describing the signal, not a question
+    about the workers' choice.
+distractors:
+- option: A
+  error: wrong-sense
+  note: Visible concerns sight, which fog obstructed; it does not describe the sound.
+- option: B
+  error: unsupported-detail
+  note: Accurate details about the archive do not complete the claim about how the signal worked.
+- option: C
+  error: question-form
+  note: The sentence requires an adjective describing the signal, not a question about the workers' choice.
