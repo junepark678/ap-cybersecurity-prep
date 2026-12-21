@@ -122,8 +122,8 @@ parts:
   - id: c2
     skill_group: 1.E-1.F
     kind: procedure
-    earns: 'Evaluates the integral exactly as \(-14/15\).'
-    not_earned: Gives an incorrect antiderivative or endpoint evaluation, or leaves the integral unevaluated.
+    earns: 'Evaluates the correct parameter integral exactly as \(-14/15\). If c1 contains an incorrect but coherent parameter integral, award follow-through for correctly integrating and evaluating that stated integral; this point assesses the evaluation, while c1 assesses the setup.'
+    not_earned: Gives an incorrect antiderivative or endpoint evaluation for the integral used, or leaves it unevaluated.
     depends: {rule: follows, point: c1}
     methods: [parametric-integral-by-parts]
     examples:
@@ -132,11 +132,11 @@ parts:
   - id: c3
     skill_group: 4.A-4.E
     kind: notation
-    earns: 'Uses a clear equivalent integration-by-parts identity with the correct boundary term and integral term.'
+    earns: 'Shows any valid application of integration by parts in evaluating the requested integral, with the signs, boundary term, and differential correct for the chosen factors. This includes integrating one polynomial term by parts and integrating the other term directly; the identity need not be written specifically as \(\int y\,dx=xy|_0^1-\int x\,dy\).'
     not_earned: Does not show integration by parts, or writes a boundary or integral term with an incorrect sign or differential.
     methods: [parametric-integral-by-parts]
     examples:
-      earning: {response: '\(\int y\,dx=xy|_0^1-\int x\,dy\).', verdict: 'Earned: this is the integration-by-parts identity.'}
+      earning: {response: '\(\int_0^1 2t^4\,dt=[2t^5]_0^1-\int_0^1 8t^4\,dt=2/5\), and \(\int_0^1-4t^2\,dt=-4/3\).', verdict: 'Earned: this valid integration-by-parts evaluation of one polynomial term, together with direct integration of the other, gives the requested integral.'}
       not_earning: {response: '\(\int y\,dx=xy|_0^1+\int x\,dy\).', verdict: 'Not earned: the integral term has the wrong sign.'}
 - part: d
   slot: {strand: u9-parametric-arc-length, calculator: {class: none, ops: []}, answer_form: setup, check: structural, method_named: false, seconds: 180}

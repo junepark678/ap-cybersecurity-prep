@@ -95,6 +95,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         ),
         "a: solution no longer derives and verifies the model",
     )
+    a3 = a["rubric"][2]
+    need(
+        a3["depends"] == {"rule": "follows", "point": "a2"}
+        and "incorrect value from a2" in a3["earns"]
+        and "both substitutions are shown" in a3["earns"]
+        and "without substituting into both observations" in a3["not_earned"],
+        "a3: carried k earns follow-through only when both observations are substituted",
+    )
     need(
         b["answer"]["text"]
         == (
@@ -121,6 +129,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         rf"{observed_s}={initial_s}e^{{-t\ln(5/4)/{elapsed_s}}}" in ctext
         and "strictly decreasing" in ctext,
         "c: solve and uniqueness justification changed",
+    )
+    c1, c2 = c["rubric"][:2]
+    need(
+        "citing the given observation" in c1["earns"]
+        and c2["depends"] == {"rule": "follows", "point": "c1"}
+        and "solving that equation correctly and consistently" in c2["earns"]
+        and "t=-3" in c2["examples"]["earning"]["response"],
+        "c: observation citation and correct algebra follow-through must earn credit",
     )
     need(
         d["answer"]["text"] == "The units of \\(k\\) are inverse hours, or hours\\(^{-1}\\).",
