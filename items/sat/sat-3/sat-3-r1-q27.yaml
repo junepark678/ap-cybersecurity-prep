@@ -20,32 +20,32 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: glacier-variability
+  concept: glacier-net-change-monitoring
   evidence_kind: notes-1-3
   direction: temporary-change-and-monitoring
 passage:
   kind: notes
-  lead: 'A science newsletter will summarize evidence that a glacier''s recent advance was temporary,
-    while noting what researchers will monitor next. Which choice best uses the notes to meet the goal:'
+  lead: 'A science newsletter will report the glacier’s measured advance and retreat, then identify
+    quantities researchers will monitor in coming years:'
   notes:
-  - After two snowy winters, the glacier's front advanced 18 meters.
+  - After two snowy winters, the glacier’s front advanced 18 meters.
   - In the following summer, the front retreated 11 meters.
   - Researchers will measure snow accumulation and ice thickness each year.
-  - The monitoring team placed numbered stakes along the glacier's lower edge.
+  - The monitoring team placed numbered stakes along the glacier’s lower edge.
 stem:
 - type: paragraph
-  text: Which choice best uses the notes to meet the goal?
+  text: Which choice best meets the newsletter’s goal?
 options:
-  A: After two snowy winters the front advanced 18 meters, and numbered stakes now mark the glacier’s
-    lower edge.
-  B: The glacier’s front retreated 11 meters the summer after its advance, showing that the recent movement
-    did not last.
-  C: After snowy winters the glacier advanced, then retreated the next summer; researchers will track
-    snowfall and ice thickness.
+  A: After two snowy winters, the glacier advanced 18 meters, and numbered stakes now mark its lower
+    edge.
+  B: The glacier retreated 11 meters the summer after advancing 18 meters, leaving it 7 meters farther
+    forward; researchers will track snow accumulation and ice thickness each year.
+  C: After advancing 18 meters, the glacier retreated 11 meters the next summer, fully returning
+    to its earlier position.
   D: Researchers will measure yearly snow accumulation and ice thickness to understand future changes
     in the glacier.
 key: C
@@ -54,26 +54,31 @@ support:
   - 1
   - 2
   - 3
+  quotes:
+  - After two snowy winters, the glacier’s front advanced 18 meters.
+  - In the following summer, the front retreated 11 meters.
+  - Researchers will measure snow accumulation and ice thickness each year.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The choice directly meets the stated goal using the relevant notes.
+  text: Choice C is correct. The retreat did not fully cancel the 18-meter advance; the figures
+    leave a 7-meter net advance.
 - type: paragraph
-  text: Choice A is incorrect. This reports the advance and a monitoring tool but does not show that the
-    advance was temporary or what variables will be tracked.
+  text: Choice A is incorrect. It gives the advance and a monitoring detail but omits the measured
+    retreat and future quantities.
 - type: paragraph
-  text: Choice B is incorrect. This supports a temporary shift but omits what researchers plan to monitor
-    next.
+  text: Choice B is incorrect. It reports both directions and their net change, then names the quantities
+    researchers will monitor.
 - type: paragraph
-  text: Choice D is incorrect. This gives the future monitoring plan but omits evidence that the advance
-    was temporary.
+  text: Choice D is incorrect. It identifies monitoring quantities but omits the measured advance
+    and retreat.
 distractors:
 - option: A
-  error: punctuation
-  note: This reports the advance and a monitoring tool but does not show that the advance was temporary
-    or what variables will be tracked.
+  error: missing-retreat-monitoring
+  note: It gives the advance and a monitoring detail but omits the measured retreat and future quantities.
 - option: B
   error: grammar
-  note: This supports a temporary shift but omits what researchers plan to monitor next.
+  note: It reports both directions and their net change, then names the quantities researchers will
+    monitor.
 - option: D
-  error: meaning
-  note: This gives the future monitoring plan but omits evidence that the advance was temporary.
+  error: missing-measured-change
+  note: It identifies monitoring quantities but omits the measured advance and retreat.

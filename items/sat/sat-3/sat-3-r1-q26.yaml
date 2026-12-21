@@ -20,17 +20,17 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: community-artifact
+  concept: quilt-process-representation
   evidence_kind: notes-1-3
   direction: process-and-meaning
 passage:
   kind: notes
-  lead: 'A museum label will explain how a community quilt was made and why it mattered to the group that
-    created it. Which choice best uses the notes to meet that goal:'
+  lead: 'A museum label will explain how a community quilt was made and how it represented households
+    that contributed fabric:'
   notes:
   - The quilt contains 48 squares cut from clothing donated by residents.
   - A stitching circle met each Thursday in the school library.
@@ -38,42 +38,45 @@ passage:
   - The finished quilt was displayed at the annual harvest gathering.
 stem:
 - type: paragraph
-  text: Which choice best uses the notes to meet the goal?
+  text: Which choice best meets the label’s goal?
 options:
-  A: Residents made the quilt from donated clothing in a weekly stitching circle, with a square for each
-    contributing household.
-  B: The quilt had 48 squares cut from residents’ donated clothing and was displayed at the annual harvest
-    gathering.
-  C: Each Thursday, residents met in the school library stitching circle and worked together on the community
-    quilt.
-  D: The finished quilt appeared at the annual harvest gathering, where residents could see the completed
-    work.
+  A: Residents made the quilt from donated clothing in a weekly stitching circle, with a square
+    for each contributing household.
+  B: The quilt had 48 squares cut from residents’ donated clothing and was displayed at the annual
+    harvest gathering.
+  C: Each Thursday, residents met in the school library stitching circle and worked together on
+    the community quilt.
+  D: The finished quilt appeared at the annual harvest gathering, where residents could see the
+    completed work.
 key: A
 support:
   notes:
   - 1
   - 2
   - 3
+  quotes:
+  - A stitching circle met each Thursday in the school library.
+  - Members added a square for each household that contributed fabric.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The choice directly meets the stated goal using the relevant notes.
+  text: Choice A is correct. It links the weekly group process and donated clothing to the household-by-household
+    design, meeting both parts of the label’s goal.
 - type: paragraph
-  text: Choice B is incorrect. This gives construction details and a display event but omits the connection
-    between squares and households.
+  text: Choice B is incorrect. It reports materials and display but leaves out how each household
+    was represented.
 - type: paragraph
-  text: Choice C is incorrect. This states when and where they met but does not explain the quilt's significance
-    to the group.
+  text: Choice C is incorrect. It describes when and where the group met but not how the quilt represented
+    contributors.
 - type: paragraph
-  text: Choice D is incorrect. This focuses on where the quilt appeared and does not describe how it was
-    made or what it represented.
+  text: Choice D is incorrect. It describes the public display only and omits how the group made
+    the quilt.
 distractors:
 - option: B
-  error: punctuation
-  note: This gives construction details and a display event but omits the connection between squares and
-    households.
+  error: missing-representation
+  note: It reports materials and display but leaves out how each household was represented.
 - option: C
-  error: grammar
-  note: This states when and where they met but does not explain the quilt's significance to the group.
+  error: missing-design-purpose
+  note: It describes when and where the group met but not how the quilt represented contributors.
 - option: D
-  error: meaning
-  note: This focuses on where the quilt appeared and does not describe how it was made or what it represented.
+  error: missing-process
+  note: It describes the public display only and omits how the group made the quilt.

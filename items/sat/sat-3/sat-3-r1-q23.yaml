@@ -20,54 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: comma-splice
+  concept: conservation-consequence
   evidence_kind: independent-clauses
   direction: coordination
 passage:
   kind: text
   paragraphs:
-  - In a study of granite weathering, researchers compared blocks kept under a roof with blocks exposed
-    to rain. The sheltered samples lost little surface material over two years, whereas exposed samples
-    developed small pits. The team also found that water collected in narrow cracks after storms. These
-    observations suggest that repeated wetting can contribute to the gradual breakdown of stone. ______
+  - A conservator tested two cleaning solutions on small samples of a painted theater backdrop.
+    The milder solution removed less surface grime, but it also preserved more of the original pigment.
+    The team chose that solution for the full backdrop because retaining the historic colors mattered
+    more than removing every mark. ______, the conservators documented the remaining grime so future
+    staff could distinguish it from later damage.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: The researchers recorded the changes carefully, they photographed each block after every storm.
-  B: The researchers recorded the changes carefully; and they photographed each block after every storm.
-  C: The researchers recorded the changes carefully, and they photographed each block after every storm.
-  D: The researchers recorded the changes carefully because they photographed each block after every storm.
+  A: For example,
+  B: By contrast,
+  C: As a result,
+  D: Meanwhile,
 key: C
 support:
   convention: comma-splice-coordination
   quotes:
-  - The sheltered samples lost little surface material over two years, whereas exposed samples developed
-    small pits.
+  - The team chose that solution for the full backdrop because retaining the historic colors mattered
+    more than removing every mark.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The sentence is complete and its punctuation follows standard written English.
+  text: Choice C is correct. The final action adds to the conservation process rather than contrasting
+    with it.
 - type: paragraph
-  text: Choice A is incorrect. This joins two independent clauses with only a comma, creating a comma
-    splice.
+  text: Choice A is incorrect. The final documentation is not an example of the cleaning method.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon cannot be followed by a coordinating conjunction joining the
-    same clauses.
+  text: Choice B is incorrect. The documentation follows from choosing to preserve pigment and leave
+    some grime; it is a consequence of that decision.
 - type: paragraph
-  text: Choice D is incorrect. This makes photographing the cause of careful recording, a relationship
-    the sentence does not state.
+  text: Choice D is incorrect. The transition suggests parallel timing, but the passage presents
+    documentation as a follow-up to the cleaning decision.
 distractors:
 - option: A
-  error: punctuation
-  note: This joins two independent clauses with only a comma, creating a comma splice.
+  error: wrong-example
+  note: The final documentation is not an example of the cleaning method.
 - option: B
   error: grammar
-  note: A semicolon cannot be followed by a coordinating conjunction joining the same clauses.
+  note: The documentation follows from choosing to preserve pigment and leave some grime; it is
+    a consequence of that decision.
 - option: D
-  error: meaning
-  note: This makes photographing the cause of careful recording, a relationship the sentence does not
-    state.
+  error: wrong-sequence
+  note: The transition suggests parallel timing, but the passage presents documentation as a follow-up
+    to the cleaning decision.
