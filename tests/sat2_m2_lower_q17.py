@@ -18,7 +18,8 @@ def q17():
         bindings=[
             bound(
                 "stem",
-                r"A linear function \(f\) has slope \(<<slope>>\) and satisfies \(f(<<x_a>>)=<<y_a>>\). Which equation defines the function?",
+                r"A linear function \(f\) has slope \(<<slope>>\) and "
+                r"satisfies \(f(<<x_a>>)=<<y_a>>\). Which equation defines the function?",
             )
         ],
     )
@@ -32,10 +33,15 @@ def q17():
         "D": x * x - (x * x - y),
     }
     need(wrong == {"A": 19, "C": 0, "D": 17}, "wrong-rule calculations changed unexpectedly")
-    need(options["A"] == r"\(f(x)=3x+1\)", "q17 distractor A no longer represents the wrong intercept")
+    need(
+        options["A"] == r"\(f(x)=3x+1\)",
+        "q17 distractor A no longer represents the wrong intercept",
+    )
     need(options["C"] == r"\(f(x)=17x-85\)", "q17 distractor C no longer treats output as slope")
     need(options["D"] == r"\(f(x)=6x-19\)", "q17 distractor D no longer treats input as slope")
-    return record("exact", f"f(x)={slope}x+({intercept})", ["substitute point into slope-intercept form"], [])
+    return record(
+        "exact", f"f(x)={slope}x+({intercept})", ["substitute point into slope-intercept form"], []
+    )
 
 
 def q18():
@@ -49,7 +55,8 @@ def q18():
         bindings=[
             bound(
                 "stem",
-                r"The graph of \(y=x^{<<p>>}+<<b>>x+<<c>>\) is shifted vertically upward until it is tangent to the \(x\)-axis. By how many units must it be shifted?",
+                r"The graph of \(y=x^{<<p>>}+<<b>>x+<<c>>\) is shifted vertically upward "
+                r"until it is tangent to the \(x\)-axis. By how many units must it be shifted?",
             )
         ],
     )
@@ -58,11 +65,26 @@ def q18():
     minimum = vertex_x**2 + b * vertex_x + c
     answer = -minimum
     need(answer == 9 and answer > 0, "upward shift does not place the vertex on the x-axis")
+    original_roots = [
+        (-b + (b * b - 4 * c) ** Fraction(1, 2)) / 2,
+        (-b - (b * b - 4 * c) ** Fraction(1, 2)) / 2,
+    ]
+    need(
+        original_roots == [Fraction(-1), Fraction(-7)],
+        "original zeros must remain distinct from shifted repeated zero",
+    )
     actual = entry_checks(item, [answer])
     wrong = {"under-shifts": 8, "shifts-by-original-constant": c, "overshoots-vertex": 11}
     for d in item["distractors"]:
-        need(Fraction(d["value"]) == wrong[d["error"]], f"q18 distractor {d['error']} not reproduced")
-    return record("exact", f"vertex minimum={minimum}; upward shift={answer}", ["vertex value and vertical translation"], actual)
+        need(
+            Fraction(d["value"]) == wrong[d["error"]], f"q18 distractor {d['error']} not reproduced"
+        )
+    return record(
+        "exact",
+        f"vertex minimum={minimum}; upward shift={answer}",
+        ["vertex value and vertical translation"],
+        actual,
+    )
 
 
 def q19():
@@ -118,7 +140,7 @@ def q20():
         bindings=[
             bound(
                 "stem",
-                "A rectangular storage container has a rectangular base with a perimeter of <<p>> centimeters. Its length is <<l>> centimeters, and its interior volume is <<v>> cubic centimeters. What is the total area, in square centimeters, of its six interior rectangular faces?",  # noqa: E501
+                "A rectangular storage container has an interior rectangular base with a perimeter of <<p>> centimeters. Its interior length is <<l>> centimeters, and its interior volume is <<v>> cubic centimeters. What is the total area, in square centimeters, of its six interior rectangular faces?",  # noqa: E501
             ),
             bound("path", "<<p>>/2-<<l>>"),
             bound("path", "<<v>>/(<<l>>*6)"),
@@ -170,11 +192,14 @@ def q21():
         "x_min",
         "lower_slope",
         "lower_intercept",
-        task=r"Which value is the smallest integer \(k\) for which there is a real pair \((x,y)\) satisfying \(x \ge 2\), \(y > 3x+8\), and \(y \le k-x\)?",
+        task=r"Which value is the smallest integer \(k\) for which there is a real pair "
+        r"\((x,y)\) satisfying \(x \ge 2\), \(y > 3x+8\), and \(y \le k-x\)?",
         bindings=[
             bound(
                 "stem",
-                r"Which value is the smallest integer \(k\) for which there is a real pair \((x,y)\) satisfying \(x \ge <<x_min>>\), \(y > <<lower_slope>>x+<<lower_intercept>>\), and \(y \le k-x\)?",
+                r"Which value is the smallest integer \(k\) for which there is a real pair "
+                r"\((x,y)\) satisfying \(x \ge <<x_min>>\), "
+                r"\(y > <<lower_slope>>x+<<lower_intercept>>\), and \(y \le k-x\)?",
             )
         ],
     )
@@ -187,8 +212,7 @@ def q21():
         "strict threshold does not yield the least integer",
     )
     need(
-        lower_slope * x_min + lower_intercept
-        < answer - x_min,
+        lower_slope * x_min + lower_intercept < answer - x_min,
         "the y interval is empty at the least integer",
     )
     opts = numeric_options(item)
@@ -222,10 +246,9 @@ def q21():
 
 def q22():
     item = load("sat-2-m2-lower-q22")
-    r, s, vx, px, py, xq = inputs(
+    r, vx, px, py, xq = inputs(
         item,
         "r",
-        "s",
         "vx",
         "px",
         "py",
@@ -234,31 +257,36 @@ def q22():
         bindings=[
             bound(
                 "stem",
-                "The function \\(f\\) is defined by \\(f(x)=a(x-<<r>>)(x-<<s>>)\\), where a is a constant. Its vertex has x-coordinate <<vx>>, and its graph passes through \\((<<px>>,<<py>>)\\). What is the value of f at input <<xq>>?",  # noqa: E501
+                r"A quadratic function \(f\) has a zero at \(x=<<r>>\) and vertex "
+                r"x-coordinate <<vx>>. Its graph passes through \((<<px>>,<<py>>)\). "
+                r"What is the value of f at input <<xq>>?",
             )
         ],
     )
-    scale = py / ((px - r) * (px - s))
-    mid = (r + s) / 2
-    answer = scale * (xq - r) * (xq - s)
-    need(
-        vx == mid and scale > 0,
-        "stated vertex does not match the root midpoint or the parabola does not open up",
-    )
+    other_root = 2 * vx - r
+    scale = py / ((px - r) * (px - other_root))
+    answer = scale * (xq - r) * (xq - other_root)
+    need(other_root == 7, "vertex symmetry does not recover the second zero")
+    need(scale == Fraction(6, 5), "point does not determine the expected scale")
+    need(answer == Fraction(-48, 5), "symmetry-based evaluation is incorrect")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-vertex-as-input": scale * (vx - r) * (vx - s),
-        "assumes-unit-scale": (xq - r) * (xq - s),
+        "uses-vertex-as-input": scale * (vx - r) * (vx - other_root),
+        "assumes-unit-scale": (xq - r) * (xq - other_root),
         "reports-given-output": py,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"q22 distractor {d['error']} not reproduced")
     return record(
         "exact",
-        f"a={scale}; f({xq})={answer}",
-        ["derive scale factor from the given point", "evaluate the factored function"],
-        [answer],
+        f"other zero={2 * vx}-{r}={other_root}; a={scale}; f({xq})={answer}",
+        [
+            "reflect zero across vertex",
+            "derive scale then evaluate",
+            "quadratic symmetry and point scale",
+        ],
+        None,
     )
 
 
@@ -293,7 +321,8 @@ def test_changed_parameter_is_rejected():
             bindings=[
                 bound(
                     "stem",
-                    r"A linear function \(f\) has slope \(<<slope>>\) and satisfies \(f(<<x_a>>)=<<y_a>>\). Which equation defines the function?",
+                    r"A linear function \(f\) has slope \(<<slope>>\) and "
+                    r"satisfies \(f(<<x_a>>)=<<y_a>>\). Which equation defines the function?",
                 )
             ],
         )
