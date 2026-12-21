@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: semicolons-separate-complex-series
+  concept: complex-series-final-conjunction
   evidence_kind: sentence-structure
   direction: separates-complex-list-items
 passage:
@@ -34,16 +34,16 @@ passage:
     water temperatures. Each tray holds seedlings from the same collection, and the team keeps light
     and salinity constant. After six weeks, researchers record three measures for each temperature
     group: the survival rate, calculated from tray counts; the mean root length, measured from five
-    seedlings per tray ______. The team will repeat the trial before recommending conditions for
-    restoration beds.'
+    seedlings per ______. The team will repeat the trial before recommending conditions for restoration
+    beds.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', and the proportion of seedlings with new leaves, recorded at the final inspection'
-  B: ; the proportion of seedlings with new leaves, recorded at the final inspection
-  C: ; and the proportion of seedlings with new leaves, recorded at the final inspection
-  D: ': and the proportion of seedlings with new leaves, recorded at the final inspection'
+  A: tray, and the proportion of seedlings with new leaves, recorded at the final inspection
+  B: tray; and the proportion of seedlings with new leaves; recorded at the final inspection
+  C: tray; and the proportion of seedlings with new leaves, recorded at the final inspection
+  D: 'tray: and the proportion of seedlings with new leaves, recorded at the final inspection'
 key: C
 support:
   quotes:
@@ -53,27 +53,27 @@ support:
   convention: items-in-series
 rationale:
 - type: paragraph
-  text: Choice C is correct. The first two entries contain internal commas, so semicolons separate
-    all three measures clearly; and introduces the final entry.
+  text: Choice C is correct. The first two measures contain internal commas, so semicolons separate
+    the complex list items; and correctly introduces the third measure after the semicolon.
 - type: paragraph
-  text: Choice A is incorrect. A comma is too weak to separate this final item from the preceding
-    item, which itself contains a descriptive comma.
+  text: Choice A is incorrect. A comma does not clearly separate the third item from the preceding
+    item, which already contains an internal comma.
 - type: paragraph
-  text: Choice B is incorrect. This separates the item with a semicolon but omits and, so the three-item
-    series lacks its coordinating conjunction.
+  text: Choice B is incorrect. The semicolon after “leaves” wrongly separates the noun phrase from
+    its nonessential participial description.
 - type: paragraph
-  text: Choice D is incorrect. A colon cannot introduce the last member after the series has already
-    begun; the semicolon is the needed separator.
+  text: Choice D is incorrect. A colon cannot replace the semicolon that separates the final item
+    from the already-started complex series.
 distractors:
 - option: A
   error: comma-in-complex-series
-  note: A comma is too weak to separate this final item from the preceding item, which itself contains
-    a descriptive comma.
+  note: A comma does not clearly separate the third item from the preceding item, which already
+    contains an internal comma.
 - option: B
-  error: missing-final-conjunction
-  note: This separates the item with a semicolon but omits and, so the three-item series lacks its
-    coordinating conjunction.
+  error: semicolon-before-supplement
+  note: The semicolon after “leaves” wrongly separates the noun phrase from its nonessential participial
+    description.
 - option: D
   error: colon-inside-series
-  note: A colon cannot introduce the last member after the series has already begun; the semicolon
-    is the needed separator.
+  note: A colon cannot replace the semicolon that separates the final item from the already-started
+    complex series.

@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: colon-introduces-direct-question
+  concept: colon-introduces-direct-question-after-decision-verb
   evidence_kind: sentence-structure
   direction: introduces-direct-question
 passage:
@@ -33,46 +33,47 @@ passage:
   - 'A regional council is reviewing a proposal to restore a stone footbridge linking two market
     streets. Engineers found cracks in three supports, and residents supplied photographs showing
     how people use the crossing each day. The council will publish both kinds of evidence before
-    voting: the inspection describes structural condition, while the photographs document the bridge''s
+    voting: the inspection describes structural condition, while the photographs document the bridge’s
     neighborhood role. Members agreed that the damaged supports need attention before winter, but
-    they still need an estimate of the work. At their next meeting, they will decide ______ can
-    the original stones be reused safely? Residents also hope the repair will preserve the bridge''s
-    appearance.'
+    they still need an estimate of the work. At their next meeting, they will ______ Residents also
+    hope the repair will preserve the bridge’s appearance.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
-  B: ; whether
-  C: whether
-  D: ':'
+  A: decide, can the original stones be reused safely?
+  B: decide; whether can the original stones be reused safely?
+  C: decide whether can the original stones be reused safely?
+  D: 'decide: can the original stones be reused safely?'
 key: D
 support:
   quotes:
-  - At their next meeting, they will decide ______ can the original stones be reused safely?
+  - At their next meeting, they will ______ Residents also hope the repair will preserve the bridge’s
+    appearance.
   convention: colon-introducing-question
 rationale:
 - type: paragraph
-  text: Choice D is correct. The clause before the blank is complete, and the following words are
-    an independently phrased direct question that specifies what the council will decide.
+  text: Choice D is correct. The complete clause “they will decide” introduces the directly phrased
+    question; the colon marks the question that specifies what the council will decide.
 - type: paragraph
-  text: Choice A is incorrect. A comma cannot join the complete statement clause to this directly
-    worded question.
+  text: Choice A is incorrect. A comma cannot attach the directly phrased question to the complete
+    clause “they will decide.”
 - type: paragraph
-  text: Choice B is incorrect. Whether introduces an indirect question clause, which cannot stand
-    after a semicolon as an independent sentence.
+  text: Choice B is incorrect. Whether begins an indirect question, which cannot follow a semicolon
+    as an independent clause; it also requires statement word order.
 - type: paragraph
-  text: Choice C is incorrect. Whether requires statement word order (“whether the original stones
-    can be reused”), not the direct-question inversion “can the original stones be reused.”
+  text: Choice C is incorrect. Whether introduces an indirect question with statement order (“whether
+    the original stones can be reused”), not the direct-question inversion “can the original stones
+    be reused.”
 distractors:
 - option: A
   error: comma-before-direct-question
-  note: A comma cannot join the complete statement clause to this directly worded question.
+  note: A comma cannot attach the directly phrased question to the complete clause “they will decide.”
 - option: B
   error: semicolon-before-dependent-clause
-  note: Whether introduces an indirect question clause, which cannot stand after a semicolon as
-    an independent sentence.
+  note: Whether begins an indirect question, which cannot follow a semicolon as an independent clause;
+    it also requires statement word order.
 - option: C
   error: inverted-indirect-question
-  note: Whether requires statement word order (“whether the original stones can be reused”), not
-    the direct-question inversion “can the original stones be reused.”
+  note: Whether introduces an indirect question with statement order (“whether the original stones
+    can be reused”), not the direct-question inversion “can the original stones be reused.”

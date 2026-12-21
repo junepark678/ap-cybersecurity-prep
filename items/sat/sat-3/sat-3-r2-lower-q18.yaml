@@ -24,25 +24,25 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: comma-before-contrasting-dependent-clause
+  concept: comma-after-complete-clause-before-concessive-clause
   evidence_kind: independent-and-dependent-clauses
   direction: join-contrast
 passage:
   kind: text
   paragraphs:
-  - Listeners on the eastern ridge heard the conservator’s recovered signal bell clearly ______
-    although visitors beside the lower courtyard wall often missed its notes. In repeated trials,
-    a stone passage muffled the sound near the courtyard, while open ground carried it beyond the
-    fort’s outer wall. The conservator recorded each position and compared the results to map how
-    the structure shaped the bell’s reach.
+  - Listeners on the eastern ridge heard the conservator’s recovered signal bell ______ although
+    visitors beside the lower courtyard wall often missed its notes. In repeated trials, a stone
+    passage muffled the sound near the courtyard, while open ground carried it beyond the fort’s
+    outer wall. The conservator recorded each position and compared the results to map how the structure
+    shaped the bell’s reach.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: .
-  B: ','
-  C: ;
-  D: ':'
+  A: clearly.
+  B: clearly,
+  C: clearly;
+  D: 'clearly:'
 key: B
 support:
   quotes:
@@ -51,22 +51,25 @@ support:
   convention: dependent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. The first clause is independent, and although introduces the contrasting
-    dependent clause; a comma correctly separates the clauses.
+  text: Choice B is correct. The independent clause “Listeners on the eastern ridge heard the conservator’s
+    recovered signal bell clearly” is followed by a contrasting dependent although-clause, so a
+    comma separates them.
 - type: paragraph
-  text: Choice A is incorrect. A period strands the following although clause as a fragment.
+  text: Choice A is incorrect. A period leaves the following although-clause without an independent
+    clause.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot precede the dependent although clause.
+  text: Choice C is incorrect. A semicolon cannot join an independent clause to the dependent although-clause.
 - type: paragraph
-  text: Choice D is incorrect. A colon cannot introduce the dependent although clause as an independent
-    explanation.
+  text: Choice D is incorrect. A colon cannot introduce the dependent although-clause as though
+    it were an independent explanation.
 distractors:
 - option: A
   error: period-before-subordinator
-  note: A period strands the following although clause as a fragment.
+  note: A period leaves the following although-clause without an independent clause.
 - option: C
   error: semicolon-before-dependent-clause
-  note: A semicolon cannot precede the dependent although clause.
+  note: A semicolon cannot join an independent clause to the dependent although-clause.
 - option: D
   error: colon-before-dependent-clause
-  note: A colon cannot introduce the dependent although clause as an independent explanation.
+  note: A colon cannot introduce the dependent although-clause as though it were an independent
+    explanation.
