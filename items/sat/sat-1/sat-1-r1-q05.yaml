@@ -30,7 +30,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. Over many rotations, an observer on Earth receives the signal whenever the beam sweeps across our planet, once per turn. Reception is therefore ______ even though the source is among the steadiest clocks known.
+  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth receives a signal only for the duration of each sweep of the beam across our planet; between sweeps, no signal is received. Reception is therefore ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -42,10 +42,10 @@ options:
 key: D
 support:
   quotes:
-  - Over many rotations, an observer on Earth receives the signal whenever the beam sweeps across our planet, once per turn.
+  - An observer on Earth receives a signal only for the duration of each sweep of the beam across our planet; between sweeps, no signal is received.
 rationale:
 - type: paragraph
-  text: Choice D is correct. Over many rotations, Earth receives the signal only when the beam sweeps past once per turn, so reception occurs at intervals. Intermittent means occurring at intervals; the regular timing of the source does not make reception continuous.
+  text: Choice D is correct. Earth receives the signal only for the duration of each beam sweep, with no signal between sweeps, so reception occurs at intervals. Intermittent means occurring at intervals; the star’s steady rotation makes pulse timing predictable but does not make reception continuous.
 - type: paragraph
   text: Choice A contradicts the stated gaps by describing uninterrupted reception. Choice B wrongly suggests that arrivals are irregular, even though the text says their timing can be predicted to within a fraction of a millisecond. Choice C asserts that the signal is faint, a claim about its strength that the passage does not support.
 distractors:

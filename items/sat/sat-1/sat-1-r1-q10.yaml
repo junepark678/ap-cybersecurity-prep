@@ -30,7 +30,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Researchers raised young warblers under two controlled conditions. Birds reared without hearing adult songs still produced the same rough backbone found in the songs of birds reared near adult singers. Only birds reared near singers added the adults' distinctive phrases to that backbone. Together, the observations indicate that the species' song has a shared backbone and can also acquire phrases through hearing adult singers.
+  - Researchers raised young warblers under two controlled conditions. Birds reared without hearing adult songs still produced the same rough backbone found in the songs of birds reared near adult singers. Birds reared near singers in each valley added that valley’s distinctive phrases to the backbone.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
@@ -43,7 +43,7 @@ key: A
 support:
   quotes:
   - Birds reared without hearing adult songs still produced the same rough backbone found in the songs of birds reared near adult singers.
-  - Only birds reared near singers added the adults' distinctive phrases to that backbone.
+  - Birds reared near singers in each valley added that valley’s distinctive phrases to the backbone.
 rationale:
 - type: paragraph
   text: Choice A is correct. Both controlled rearing conditions produced the same rough song backbone, while only birds reared near adult singers added the adults' distinctive phrases. A accounts for both observations and preserves the joint inference that the song has a shared backbone and can acquire phrases through hearing singers.
