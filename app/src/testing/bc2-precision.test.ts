@@ -25,10 +25,10 @@ const graphPoints = (expressions: string[], interval: string[], [yMin, yMax]: [n
   return found.value.points;
 };
 
-describe.each(['bc-2', 'bc-3'])('%s authored calculator steps', form => {
+describe.each(['bc-2', 'bc-3', 'bc-4'])('%s authored calculator steps', form => {
   const paths = activePaths(form);
   it('covers every step exactly once', () => {
-    expect(paths).toHaveLength(form === 'bc-2' ? 17 : 19);
+    expect(paths).toHaveLength(form === 'bc-2' ? 17 : form === 'bc-3' ? 19 : 23);
     expect(paths.map(({ id }) => id).sort()).toEqual(Object.keys(expected).filter(id => id.startsWith(`${form}-`)).sort());
   });
 
@@ -46,16 +46,20 @@ describe.each(['bc-2', 'bc-3'])('%s authored calculator steps', form => {
     } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
       const exprs = step.op === 'intersect' ? step.exprs : [step.expr];
       const range = step.op === 'plot' ? ['-1', '2'] : step.interval;
-      const kind = step.op === 'intersect' ? 'intersection' : step.op === 'extremum' ? 'maximum' : 'root';
+      const kind = step.op === 'intersect' ? 'intersection' : step.op === 'extremum' ? 'minimum' : step.op === 'plot' ? 'minimum' : 'root';
       expect(target).toBeGreaterThanOrEqual(val(range[0]!));
       expect(target).toBeLessThanOrEqual(val(range[1]!));
       const points = graphPoints(exprs, range, verticalWindow(id, step));
       expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - target) <= error), JSON.stringify(points)).toBe(true);
+      if (step.op === 'extremum') {
+        const value = val(step.expr.replace(/\bx\b/g, `(${target})`));
+        const reported = /approximately ([−-]?[\d.]+)/.exec(step.reads)?.[1]?.replace('−', '-');
+        expect(reported, id).toBeDefined();
+        expect(Math.abs(value - Number(reported))).toBeLessThanOrEqual(1e-6);
+      }
       if (step.op === 'plot') {
-        // The graph choices on B10 distinguish upward and downward crossings.
-        const probe = (x: number) => val(step.expr.replace(/\bx\b/g, `(${x})`));
-        expect(probe(target - 1e-5)).toBeLessThan(0);
-        expect(probe(target + 1e-5)).toBeGreaterThan(0);
+        expect(points.some(p => p.kinds.includes('minimum') && p.x < 0), JSON.stringify(points)).toBe(true);
+        expect(points.some(p => p.kinds.includes('minimum') && p.x > 0), JSON.stringify(points)).toBe(true);
       }
     } else {
       expect(Math.abs(val(scalarInput(step)) - target)).toBeLessThanOrEqual(error);

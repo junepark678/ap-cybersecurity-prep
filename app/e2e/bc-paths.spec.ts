@@ -23,10 +23,10 @@ function rounded(value: number, digits: number) {
   return Number(value.toPrecision(digits));
 }
 
-test.describe('BC-2 and BC-3 active calculator paths @file', () => {
+test.describe('BC-2, BC-3, and BC-4 active calculator paths @file', () => {
   test.skip(process.env.APCY_BC_PATHS !== '1', 'Set APCY_BC_PATHS=1 to run this offline qualification suite.');
 
-  for (const form of ['bc-2', 'bc-3']) test(`replays ${form} through the standalone graphing calculator`, async ({ page, appUrl }) => {
+  for (const form of ['bc-2', 'bc-3', 'bc-4']) test(`replays ${form} through the standalone graphing calculator`, async ({ page, appUrl }) => {
     await page.goto(new URL('gallery-calculator.html', appUrl).href);
     await page.getByRole('group', { name: 'Module calculator policy' }).getByRole('radio', { name: 'Graphing', exact: true }).check();
     const calculator = page.getByRole('region', { name: 'Calculator workspace' });
@@ -73,14 +73,29 @@ test.describe('BC-2 and BC-3 active calculator paths @file', () => {
           if (step.op === 'plot') await expect(field).toHaveAccessibleDescription(/^Graphed as y/);
         }
         await expect(calculator.getByRole('img', { name: /Graph of/ })).toHaveAttribute('data-render', 'done');
-        await calculator.getByLabel('Show', { exact: true }).selectOption({ label: step.op === 'intersect' ? 'Intersections' : step.op === 'extremum' ? 'Maxima and minima' : 'Roots' });
+        await calculator.getByLabel('Show', { exact: true }).selectOption({ label: step.op === 'intersect' ? 'Intersections' : step.op === 'extremum' || step.op === 'plot' ? 'Maxima and minima' : 'Roots' });
         const options = calculator.getByRole('listbox', { name: 'Points found' }).getByRole('option');
-        await expect.poll(async () => (await options.allTextContents()).some(text => {
-          if (step.op === 'extremum' && !/maximum/i.test(text)) return false;
+        await expect.poll(async () => {
+          const contents = await options.allTextContents();
+          if (step.op === 'plot') {
+            const minima = contents.filter(text => /minimum/i.test(text)).map(text => Number(text.replace('−', '-').match(/\(([-\d.]+),/)?.[1]));
+            return minima.some(x => x < 0) && minima.some(x => rounded(x, 6) === rounded(target, 6));
+          }
+          return contents.some(text => {
+          if ((step.op === 'extremum' || step.op === 'plot') && !/minimum/i.test(text)) return false;
           const x = Number(text.replace('−', '-').match(/\(([-\d.]+),/)?.[1]);
           return rounded(x, 6) === rounded(target, 6);
-        }), { message: id }).toBe(true);
+          });
+        }, { message: id }).toBe(true);
 
+        if (step.op === 'extremum') {
+          const reported = /approximately ([−-]?[\d.]+)/.exec(step.reads)?.[1]?.replace('−', '-');
+          expect(reported, id).toBeDefined();
+          const value = await readout(await enter(calculator, step.expr.replace(/\bx\b/g, `(${target})`)));
+          expect(Math.abs(value - Number(reported)), id).toBeLessThanOrEqual(1e-6);
+          await calculator.getByRole('button', { name: 'Clear all', exact: true }).click();
+          continue;
+        }
         if (step.op === 'plot') {
           const probe = (x: number) => step.expr.replace(/\bx\b/g, `(${x})`);
           const before = await enter(calculator, probe(target - 0.1));
