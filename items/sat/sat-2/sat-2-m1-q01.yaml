@@ -73,5 +73,5 @@ key: A
 figure:
   spec: figures/sat-2-m1-q01.fig.yaml
   svg: figures/sat-2-m1-q01.svg
-  alt: Graph of the curve line on the interval from x = −2 to 4, with no marked points.
-  long_description: Reading from left to right, the curve line starts at (−2, −1), rises to (4, 11). The curve line crosses the x-axis from below to above at x = −1.5.
+  alt: Graph of the curve line on the interval from x = 0 to 4, with no marked points.
+  long_description: Reading from left to right, the curve line starts at (0, 3), rises to (4, 11).
