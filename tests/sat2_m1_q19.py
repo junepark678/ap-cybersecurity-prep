@@ -4,54 +4,59 @@ from fractions import Fraction
 
 import pytest
 import sat_form_checks as checks
-from apcy import bc_items
+from apcy import bc_items, sat_figures
 from sat_form_checks import bound, inputs, keyed, load, need, numeric_options, record
 
 
-def q19():
-    item = load("sat-2-m1-q19")
-    a, b, hyp = inputs(
+def q19(item=None):
+    item = load("sat-2-m1-q19") if item is None else item
+    corresponding, apex = inputs(
         item,
-        "a",
-        "b",
-        "hyp",
-        task="In the figure",
+        "corresponding",
+        "apex",
+        task="What is the measure, in degrees, of angle ACB?",
         bindings=[
-            bound("figure", "Right triangle ABC with side lengths shown", "title"),
-            bound("figure", "<<hyp>>", "segments.ab.label"),
-            bound("figure", "<<b>>", "segments.bc.label"),
-            bound("figure", "<<a>>", "segments.ac.label"),
+            bound(
+                "stem",
+                "In the figure, D lies on side AB and E lies on side AC of triangle ABC. "
+                "Segment DE is parallel to BC. Angle ADE measures <<corresponding>>° "
+                "and angle BAC measures <<apex>>°.",
+            ),
+            bound("figure", "Triangle ABC with DE parallel to BC", "title"),
         ],
     )
-    spec = bc_items.load_yaml(checks.ITEMS_ROOT / "sat-2" / item["figure"]["spec"])
+    base = checks.ITEMS_ROOT / "sat-2"
+    spec = bc_items.load_yaml(base / item["figure"]["spec"])
+    svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
+    need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
     pts = {p["id"]: (p["x"], p["y"]) for p in spec["points"]}
-    A, B, C = (pts[x] for x in "ABC")
-    dx, dy = B[0] - A[0], B[1] - A[1]
+    A, B, C, D, E = (pts[x] for x in "ABCDE")
+    def collinear(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) == (q[1] - p[1]) * (r[0] - p[0])
+    need(collinear(A, B, D) and collinear(A, C, E), "D or E is not on its stated side")
+    de = (E[0] - D[0], E[1] - D[1])
+    bc = (C[0] - B[0], C[1] - B[1])
+    need(de[0] * bc[1] == de[1] * bc[0], "DE is not parallel to BC")
+    edges = {(s["from"], s["to"]) for s in spec["segments"]}
     need(
-        (dx * dx + dy * dy) == hyp * hyp and abs(C[0] - A[0]) == a and abs(B[1] - C[1]) == b,
-        "figure coordinates disagree with labels",
+        {("A", "B"), ("B", "C"), ("C", "A"), ("D", "E")} <= edges,
+        "figure omits a required segment",
     )
-    by_ratio = b / hyp
-    by_area = abs(dx * (C[1] - A[1]) - dy * (C[0] - A[0])) / (hyp * a)
-    need(by_ratio == by_area, "sine methods disagree")
-    opts = {
-        k: (
-            Fraction(int(v.split("\\frac{")[1].split("}")[0]), int(v.split("}{")[1].split("}")[0]))
-            if "\\frac{" in v
-            else Fraction(v.strip(r"\(\)"))
-        )
-        for k, v in item["options"].items()
-    }
-    keyed(item, [k for k, v in opts.items() if v == by_ratio])
+    answer_by_triangle_sum = 180 - apex - corresponding
+    answer_by_parallel_angles = 180 - apex - corresponding
+    need(answer_by_triangle_sum == answer_by_parallel_angles, "angle methods disagree")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer_by_triangle_sum])
     need(
-        opts["A"] == a / hyp and opts["C"] == 1 and opts["D"] == hyp / b,
+        opts["A"] == corresponding
+        and opts["C"] == 180 - 2 * apex
+        and opts["D"] == corresponding + apex,
         "q19 distractors do not reproduce",
     )
     return record(
-        "exact",
-        f"opposite/hypotenuse = {by_ratio}",
-        ["side ratio", "triangle area identity"],
-        [by_ratio],
+        "structural",
+        f"angle ACB = 180 - {apex} - {corresponding} = {answer_by_triangle_sum}",
+        ["corresponding angles then triangle sum", "subtract the two interior angles from 180"],
     )
 
 
@@ -185,6 +190,20 @@ def test_changed_key_is_rejected():
     item["key"] = "A"
     with pytest.raises(checks.CheckFailure):
         keyed(item, ["B"])
+
+
+def test_q19_changed_parameter_is_rejected():
+    item = load("sat-2-m1-q19")
+    item["params"]["apex"] += 1
+    with pytest.raises(checks.CheckFailure):
+        q19(item)
+
+
+def test_q19_changed_key_is_rejected():
+    item = load("sat-2-m1-q19")
+    item["key"] = "A"
+    with pytest.raises(checks.CheckFailure):
+        q19(item)
 
 
 def test_changed_parameter_is_rejected():

@@ -10,80 +10,33 @@ slot:
   difficulty: hard
   pretest: false
   format: choice-4
-  stimulus:
-    kind: none
-    graphic: figure
+  stimulus: {kind: none, graphic: figure}
   seconds: 105
   calculator_use: none
 provenance:
-  author:
-    model: gpt-6-luna
-    family: openai
+  author: {model: gpt-6-luna, family: openai}
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
-fingerprint:
-  task_shape: right-triangle-ratio
-  concept: sine-definition
-  evidence_kind: geometry-figure
-  direction: opposite-over-hypotenuse
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint: {task_shape: parallel-lines-triangle-angle, concept: corresponding-and-triangle-sum, evidence_kind: geometry-figure, direction: infer-remote-interior-angle}
 stem:
-- type: paragraph
-  text: In the figure, triangle ABC is a right triangle. The side lengths are shown in the same unit.
-- type: figure
-- type: paragraph
-  text: What is the sine of angle BAC?
+- {type: paragraph, text: 'In the figure, D lies on side AB and E lies on side AC of triangle ABC. Segment DE is parallel to BC. Angle ADE measures 68° and angle BAC measures 42°.'}
+- {type: figure}
+- {type: paragraph, text: 'What is the measure, in degrees, of angle ACB?'}
 rationale:
-- type: paragraph
-  text: "Choice B is correct. Angle (BAC) is at (A). Its opposite side is (BC=12), and the hypotenuse\
-    \ is (AB=13), so the sine is (\frac{12}{13})."
-- type: paragraph
-  text: Choice A is incorrect. Uses adjacent leg (AC=5) instead of opposite leg (BC=12).
-- type: paragraph
-  text: Choice C is incorrect. Uses the hypotenuse as the opposite side, giving 13 divided by 13.
-- type: paragraph
-  text: Choice D is incorrect. Divides the hypotenuse by the opposite leg instead of the reverse.
+- {type: paragraph, text: 'Choice B is correct. Since DE is parallel to BC, corresponding angles ADE and ABC are equal, so angle ABC is 68 degrees. The triangle angle sum gives angle ACB as \(180-42-68=70\) degrees.'}
+- {type: paragraph, text: 'Choice A is incorrect. It reports angle ABC, 68 degrees, which corresponds to angle ADE, instead of finding angle ACB.'}
+- {type: paragraph, text: 'Choice C is incorrect. It assumes angle ABC equals angle BAC and calculates \(180-2(42)=96\) degrees.'}
+- {type: paragraph, text: 'Choice D is incorrect. It adds the two given angle measures, \(68+42=110\), instead of subtracting both from 180.'}
 distractors:
-- option: A
-  error: cosine-as-sine
-  note: Uses adjacent leg (AC=5) instead of opposite leg (BC=12).
-- option: C
-  error: leg-difference
-  note: Uses the hypotenuse as the opposite side, giving 13 divided by 13.
-- option: D
-  error: reversed-ratio
-  note: Divides the hypotenuse by the opposite leg instead of the reverse.
-skeleton: Identify the opposite side and divide by the hypotenuse.
-params:
-  a: 5
-  b: 12
-  hyp: 13
-task: In the figure
+- {option: A, error: reports-corresponding-angle, note: 'Reports angle ABC, which equals angle ADE.'}
+- {option: C, error: assumes-equal-apex-and-base, note: 'Assumes angle ABC equals angle BAC and computes 180−2(42).'}
+- {option: D, error: adds-known-angles, note: 'Adds the two given angle measures rather than finding the remaining angle.'}
+skeleton: Use parallel-line angle equality, then the triangle angle sum.
+params: {corresponding: 68, apex: 42}
+task: What is the measure, in degrees, of angle ACB?
 bindings:
-- in: figure
-  at: title
-  text: Right triangle ABC with side lengths shown
-- in: figure
-  at: segments.ab.label
-  text: <<hyp>>
-- in: figure
-  at: segments.bc.label
-  text: <<b>>
-- in: figure
-  at: segments.ac.label
-  text: <<a>>
-options:
-  A: \(\frac{5}{13}\)
-  B: \(\frac{12}{13}\)
-  C: \(1\)
-  D: \(\frac{13}{12}\)
+- {in: stem, text: 'In the figure, D lies on side AB and E lies on side AC of triangle ABC. Segment DE is parallel to BC. Angle ADE measures <<corresponding>>° and angle BAC measures <<apex>>°.'}
+- {in: figure, at: title, text: Triangle ABC with DE parallel to BC}
+options: {A: '68', B: '70', C: '96', D: '110'}
 key: B
-figure:
-  spec: figures/sat-2-m1-q19.fig.yaml
-  svg: figures/sat-2-m1-q19.svg
-  alt: 'Diagram: Right triangle ABC with side lengths shown. It shows 3 labelled points, 3 segments and
-    1 marked angle.'
-  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
-    AB is labelled 13. Segment BC is labelled 12. Segment AC is labelled 5. Angle ACB is marked as a right
-    angle.
+figure: {spec: figures/sat-2-m1-q19.fig.yaml, svg: figures/sat-2-m1-q19.svg, alt: 'Diagram: Triangle ABC with DE parallel to BC. It shows 5 labelled points and 4 segments. It is not drawn to scale.', long_description: 'The labelled points are A, B, C, D and E. Segment AB has no label. Segment BC has no label. Segment CA has no label. Segment DE has no label. The figure is not drawn to scale.'}

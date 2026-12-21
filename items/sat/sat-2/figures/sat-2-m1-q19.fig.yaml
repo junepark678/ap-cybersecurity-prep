@@ -1,33 +1,36 @@
 schema_version: 1
 id: sat-2-m1-q19
 kind: geometry
-title: Right triangle ABC with side lengths shown
-scale: 16
+to_scale: false
+title: Triangle ABC with DE parallel to BC
+scale: 20
 points:
 - id: A
   x: 0
   y: 0
   label: A
 - id: B
-  x: 5
-  y: 12
+  x: 10
+  y: 0
   label: B
 - id: C
+  x: 0
+  y: 10
+  label: C
+- id: D
   x: 5
   y: 0
-  label: C
+  label: D
+- id: E
+  x: 0
+  y: 5
+  label: E
 segments:
 - from: A
   to: B
-  label: '13'
 - from: B
   to: C
-  label: '12'
-- from: A
-  to: C
-  label: '5'
-angles:
-- at: C
-  from: A
-  to: B
-  right: true
+- from: C
+  to: A
+- from: D
+  to: E
