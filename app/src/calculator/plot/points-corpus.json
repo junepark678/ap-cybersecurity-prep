@@ -1,0 +1,1106 @@
+{
+  "about": [
+    "Point discovery (#349): expected roots, intersections, maxima, minima and endpoints, with closed forms written by hand.",
+    "Each point gives its kinds, the rows it belongs to (r1, r2 in row order), x and y as closed forms in a small grammar",
+    "(numbers, pi, sqrt, ln, + - * / ^, parentheses), and 'touch' where the curve meets zero (or the other curve) without",
+    "crossing. 'text' pins what the panel prints; 'maxXError' and 'maxYError' bound the half-widths the check may claim",
+    "(defaults: 1e-12 times max(1, |value|) for roots and intersections, 1e-6 for the x of an extremum or a touching",
+    "intersection). 'notes' lists every note by kind and rows; a stretch (zero, level) also gives its ends as closed forms",
+    "('from', 'to', and 'y' for a level) and as printed ('fromText', 'toText'), and a gap the x where a row has no value ('at',",
+    "'atText'). 'columns' and 'height' give the plot's size where it is not the default; 321 by 199 is the calculator's own",
+    "at its default width. tests/test_graph_points_corpus.py checks every closed form",
+    "and every listed property against the rows with stdlib Decimal arithmetic, and scans each view for points the fixture",
+    "would have missed; points.corpus.test.ts checks the implementation against this file."
+  ],
+  "defaults": { "columns": 800, "height": 400, "view": { "xMin": -10, "xMax": 10, "yMin": -10, "yMax": 10 } },
+  "records": [
+    {
+      "name": "crossing roots and the minimum of a quadratic",
+      "rows": ["x^2-2"],
+      "derivation": "x^2 = 2 at x = -sqrt(2), sqrt(2); f'(x) = 2x = 0 at x = 0, f(0) = -2, f'' = 2 > 0.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-sqrt(2)", "y": "0", "text": "(-1.41421356237, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "0", "y": "-2", "text": "(0, -2)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "sqrt(2)", "y": "0", "text": "(1.41421356237, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "two roots a thousandth apart",
+      "rows": ["(x-1)(x-1.001)"],
+      "derivation": "Roots 1 and 1.001; the vertex is midway, x = 2.001/2 = 1.0005, y = -(0.001/2)^2 = -2.5e-7.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "1", "y": "0", "text": "(1, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "2.001/2", "y": "-(0.001/2)^2", "text": "(1.0005, -2.5e-7)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "1.001", "y": "0", "text": "(1.001, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a tangent root and a tangent intersection",
+      "rows": ["x^2", "2x-1"],
+      "view": { "xMin": -3, "xMax": 3, "yMin": -2, "yMax": 6 },
+      "derivation": "x^2 touches 0 at x = 0 (double root, also the minimum). 2x - 1 = 0 at x = 1/2. x^2 - (2x - 1) = (x - 1)^2: the line is tangent at (1, 1).",
+      "points": [
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "0", "y": "0", "touch": true, "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "1/2", "y": "0", "text": "(0.5, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1", "y": "1", "touch": true, "maxXError": 1e-6, "maxYError": 1e-6, "text": "(1, 1)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a triple root, expanded",
+      "rows": ["x^3-3x^2+3x-1"],
+      "derivation": "x^3 - 3x^2 + 3x - 1 = (x - 1)^3: one root at 1, where the curve crosses flat; f' = 3(x - 1)^2 >= 0, so no maximum or minimum.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "1", "y": "0", "maxXError": 1e-4 }
+      ],
+      "notes": []
+    },
+    {
+      "name": "the roots and turning points of a cubic",
+      "rows": ["x^3-3x"],
+      "view": { "xMin": -3, "xMax": 3, "yMin": -5, "yMax": 5 },
+      "derivation": "x(x^2 - 3) = 0 at 0 and +-sqrt(3); f' = 3x^2 - 3 = 0 at x = +-1; f(-1) = 2 (maximum), f(1) = -2 (minimum).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-sqrt(3)", "y": "0", "text": "(-1.73205080757, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-1", "y": "2", "text": "(-1, 2)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "1", "y": "-2", "text": "(1, -2)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "sqrt(3)", "y": "0", "text": "(1.73205080757, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a cubic and a line: three intersections",
+      "rows": ["x^3-4x", "x"],
+      "view": { "xMin": -3, "xMax": 3, "yMin": -5, "yMax": 5 },
+      "derivation": "x^3 - 4x = x when x^3 = 5x: x = 0, +-sqrt(5). x^3 - 4x = 0 at 0, +-2. f' = 3x^2 - 4 = 0 at x = +-2/sqrt(3), f(-2/sqrt(3)) = -8/(3 sqrt(3)) + 8/sqrt(3) = 16/(3 sqrt(3)).",
+      "points": [
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "-sqrt(5)", "y": "-sqrt(5)", "maxYError": 1e-11, "text": "(-2.2360679775, -2.2360679775)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2", "y": "0", "text": "(-2, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-2/sqrt(3)", "y": "16/(3*sqrt(3))" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "2/sqrt(3)", "y": "-16/(3*sqrt(3))" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2", "y": "0", "text": "(2, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "sqrt(5)", "y": "sqrt(5)", "maxYError": 1e-11, "text": "(2.2360679775, 2.2360679775)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "sine and cosine meet again and again",
+      "rows": ["sin(x)", "cos(x)"],
+      "view": { "xMin": -7, "xMax": 7, "yMin": -2, "yMax": 2 },
+      "derivation": "sin x = 0 at k pi; cos x = 0 at pi/2 + k pi; sin has maxima at pi/2 + 2k pi and minima at -pi/2 + 2k pi; cos has maxima at 2k pi and minima at pi + 2k pi; sin x = cos x where tan x = 1, x = pi/4 + k pi, y = +-sqrt(2)/2. Only |x| <= 7 is in view (5 pi/2 > 7 > 2 pi).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-2*pi", "y": "1" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "-7*pi/4", "y": "sqrt(2)/2", "text": "(-5.49778714378, 0.707106781187)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi/2", "y": "0", "text": "(-4.71238898038, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-pi", "y": "-1" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "-3*pi/4", "y": "-sqrt(2)/2", "text": "(-2.35619449019, -0.707106781187)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi/2", "y": "0", "text": "(-1.57079632679, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "0", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "pi/4", "y": "sqrt(2)/2", "text": "(0.785398163397, 0.707106781187)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi/2", "y": "0", "text": "(1.57079632679, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/2", "y": "1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "pi", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "5*pi/4", "y": "-sqrt(2)/2", "text": "(3.92699081699, -0.707106781187)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi/2", "y": "0", "text": "(4.71238898038, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "2*pi", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "the poles of tan are not roots",
+      "rows": ["tan(x)"],
+      "view": { "xMin": -4, "xMax": 4, "yMin": -10, "yMax": 10 },
+      "derivation": "tan x = 0 at k pi: -pi, 0, pi in view. At +-pi/2 tan changes sign through a pole, not through zero.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a rational function: its pole is not a root",
+      "rows": ["(x-2)/(x+1)"],
+      "view": { "xMin": -5, "xMax": 5, "yMin": -10, "yMax": 10 },
+      "derivation": "Zero where x = 2; at x = -1 the sign changes through a pole.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "2", "y": "0", "text": "(2, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "1/x has no root, extremum or endpoint",
+      "rows": ["1/x"],
+      "derivation": "1/x is never 0, is monotonic on each side, and its domain has no end inside the view: x = 0 is a pole.",
+      "points": [],
+      "notes": []
+    },
+    {
+      "name": "a hole is neither a root nor an endpoint",
+      "rows": ["(x^2-1)/(x-1)"],
+      "derivation": "(x^2 - 1)/(x - 1) = x + 1 except at x = 1, where it is undefined: the root is x = -1 only.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-1", "y": "0", "text": "(-1, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a jump through zero is not a root",
+      "rows": ["abs(x)/x"],
+      "view": { "xMin": -3, "xMax": 3, "yMin": -2, "yMax": 2 },
+      "derivation": "abs(x)/x is -1 for x < 0 and 1 for x > 0, undefined at 0: it changes sign by a jump and is never 0.",
+      "points": [],
+      "notes": []
+    },
+    {
+      "name": "a corner minimum",
+      "rows": ["abs(x-1)-2"],
+      "view": { "xMin": -5, "xMax": 5, "yMin": -10, "yMax": 10 },
+      "derivation": "abs(x - 1) = 2 at x = -1, 3; the corner at x = 1 is the minimum, y = -2. At a corner the slope is 1 on both sides, so y is only as sure as x.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-1", "y": "0", "text": "(-1, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "1", "y": "-2", "maxYError": 1e-6, "text": "(1, -2)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3", "y": "0", "text": "(3, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "an exponential root",
+      "rows": ["exp(x)-3"],
+      "view": { "xMin": -3, "xMax": 3, "yMin": -10, "yMax": 10 },
+      "derivation": "e^x = 3 at x = ln 3.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "ln(3)", "y": "0", "text": "(1.09861228867, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a logarithm: a root, and no endpoint where it falls away",
+      "rows": ["ln(x)"],
+      "derivation": "ln x = 0 at x = 1. Its domain ends at 0, but ln x falls without bound there, so there is no end point to list.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "1", "y": "0", "text": "(1, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a semicircle: two endpoints on the axis and a maximum",
+      "rows": ["sqrt(4-x^2)"],
+      "derivation": "Defined for -2 <= x <= 2, zero at both ends; the top is (0, 2).",
+      "points": [
+        { "kinds": ["root", "endpoint"], "ids": ["r1"], "x": "-2", "y": "0", "maxYError": 1e-6, "text": "(-2, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "2", "text": "(0, 2)" },
+        { "kinds": ["root", "endpoint"], "ids": ["r1"], "x": "2", "y": "0", "maxYError": 1e-6, "text": "(2, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "an inverse sine: endpoints off the axis",
+      "rows": ["asin(x/3)"],
+      "view": { "xMin": -5, "xMax": 5, "yMin": -3, "yMax": 3 },
+      "derivation": "asin(x/3) is defined for -3 <= x <= 3; asin(-1) = -pi/2, asin(1) = pi/2; zero at x = 0. It is increasing, so no extremum.",
+      "points": [
+        { "kinds": ["endpoint"], "ids": ["r1"], "x": "-3", "y": "-pi/2", "maxYError": 1e-6 },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["endpoint"], "ids": ["r1"], "x": "3", "y": "pi/2", "maxYError": 1e-6 }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a step function: zero on a stretch, not at a point",
+      "rows": ["floor(x)"],
+      "view": { "xMin": -2.5, "xMax": 2.5, "yMin": -3, "yMax": 3 },
+      "derivation": "floor(x) is 0 for every x in [0, 1): no single root to list, and each jump is not a crossing.",
+      "points": [],
+      "notes": [{ "kind": "zero", "ids": ["r1"], "from": "0", "to": "1", "fromText": "0", "toText": "1" }]
+    },
+    {
+      "name": "a level minimum: the lowest value is taken on a stretch",
+      "rows": ["max(1,x^2)"],
+      "derivation": "max(1, x^2) = 1 for every x in [-1, 1]: the lowest value, but not at a single point.",
+      "points": [],
+      "notes": [{ "kind": "level", "ids": ["r1"], "y": "1", "from": "-1", "to": "1", "fromText": "-1", "toText": "1" }]
+    },
+    {
+      "name": "two poles that cancel are not an intersection (calculator size)",
+      "rows": ["1/(x-1)", "1/(x-1)+x-1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Both rows have a pole at 1, where their difference -(x - 1) is 0, but neither has a value there. g = 1/(x - 1) + x - 1 has g' = 1 - 1/(x - 1)^2 = 0 at x = 0 and 2; g(0) = -2 with g'' = 2/(x - 1)^3 = -2 < 0, a maximum; g(2) = 2 with g'' = 2, a minimum.",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "0", "y": "-2", "text": "(0, -2)" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "2", "y": "2", "text": "(2, 2)" }
+      ],
+      "notes": [{ "kind": "gap", "ids": ["r1", "r2"], "at": "1", "atText": "1" }]
+    },
+    {
+      "name": "a hole is not an intersection (calculator size)",
+      "rows": ["(x^2-1)/(x-1)", "2"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x^2 - 1)/(x - 1) = x + 1 except at x = 1, where it has no value: it approaches 2 there but never meets the line y = 2. Its root is x = -1.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-1", "y": "0", "text": "(-1, 0)" }
+      ],
+      "notes": [{ "kind": "gap", "ids": ["r1", "r2"], "at": "1", "atText": "1" }]
+    },
+    {
+      "name": "a hole at zero height is not a root (calculator size)",
+      "rows": ["(x^2-1)/(x-1)-2"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x^2 - 1)/(x - 1) - 2 = x - 1 except at x = 1, where it has no value: the line it follows reaches 0 only at the hole.",
+      "points": [],
+      "notes": [{ "kind": "gap", "ids": ["r1"], "at": "1", "atText": "1" }]
+    },
+    {
+      "name": "sin(x)/x: the hole at 0 is not a maximum (calculator size)",
+      "rows": ["sin(x)/x"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Zero where sin x = 0, x = k pi with k not 0. (sin x / x)' = (x cos x - sin x)/x^2 = 0 where tan x = x: Newton's method on x cos x - sin x from 4.49 and 7.72 gives 4.4934094579090641753078809272803 and 7.7252518369377071641950689330622, with sin(x)/x = -0.21723362821122165740827932556 and 0.128374553525899136693030778233 there; by symmetry the same at -x. It approaches 1 at x = 0 but has no value there.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-7.7252518369377071641950689330622", "y": "0.128374553525899136693030778233" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-4.4934094579090641753078809272803", "y": "-0.21723362821122165740827932556" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "4.4934094579090641753078809272803", "y": "-0.21723362821122165740827932556" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "7.7252518369377071641950689330622", "y": "0.128374553525899136693030778233" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" }
+      ],
+      "notes": [{ "kind": "gap", "ids": ["r1"], "at": "0", "atText": "0" }]
+    },
+    {
+      "name": "two roots closer than a column (calculator size)",
+      "rows": ["x^2-0.0001"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "x^2 = 0.0001 at x = -0.01, 0.01, a fiftieth apart where a column is 20/321 = 0.0623 wide; the vertex is (0, -0.0001).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-0.01", "y": "0", "text": "(-0.01, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "0", "y": "-0.0001", "text": "(0, -0.0001)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0.01", "y": "0", "text": "(0.01, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a parabola meets a level line twice within a column (calculator size)",
+      "rows": ["x^2", "0.0001"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "x^2 = 0.0001 at x = -0.01 and 0.01, where y = 0.0001; x^2 touches 0 at its vertex (0, 0).",
+      "points": [
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "-0.01", "y": "0.0001", "text": "(-0.01, 0.0001)" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "0", "y": "0", "touch": true, "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0.01", "y": "0.0001", "text": "(0.01, 0.0001)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "two roots a fiftieth apart (calculator size)",
+      "rows": ["(x-1)(x-1.02)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Roots 1 and 1.02; the vertex is midway, x = 2.02/2 = 1.01, y = -(0.02/2)^2 = -0.0001.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "1", "y": "0", "text": "(1, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "1.01", "y": "-0.0001", "text": "(1.01, -0.0001)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "1.02", "y": "0", "text": "(1.02, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "two roots a thousandth apart (calculator size)",
+      "rows": ["(x-1)(x-1.001)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Roots 1 and 1.001; the vertex is midway, x = 1.0005, y = -2.5e-7.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "1", "y": "0", "text": "(1, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "1.0005", "y": "-2.5e-7" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "1.001", "y": "0", "text": "(1.001, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a semicircle: its ends are its roots (calculator size)",
+      "rows": ["sqrt(4-x^2)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "Defined for -2 <= x <= 2 and zero at both ends; the top is (0, 2).",
+      "points": [
+        { "kinds": ["root", "endpoint"], "ids": ["r1"], "x": "-2", "y": "0", "maxYError": 1e-6, "text": "(-2, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "2", "text": "(0, 2)" },
+        { "kinds": ["root", "endpoint"], "ids": ["r1"], "x": "2", "y": "0", "maxYError": 1e-6, "text": "(2, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a square root meets a line where its domain starts (calculator size)",
+      "rows": ["sqrt(x-1)", "x-1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "sqrt(x - 1) starts at (1, 0), where x - 1 is 0 too; sqrt(t) = t again at t = 1, x = 2, y = 1.",
+      "points": [
+        { "kinds": ["root", "endpoint"], "ids": ["r1"], "x": "1", "y": "0", "maxYError": 1e-6, "text": "(1, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "1", "y": "0", "text": "(1, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1", "y": "0", "maxYError": 1e-6, "text": "(1, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "2", "y": "1", "text": "(2, 1)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a minimum on a double root (calculator size)",
+      "rows": ["(x-5)^2"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x - 5)^2 is 0 at x = 5 and positive on both sides: a touching root and the minimum.",
+      "points": [
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "5", "y": "0", "touch": true, "text": "(5, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a squared cosine: every touch of zero is a minimum (calculator size)",
+      "rows": ["cos(x)^2"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "cos(x)^2 = 1 at x = k pi (maxima) and 0 at x = pi/2 + k pi, where it touches without crossing (minima). In view: k pi for k = -3..3, and +-pi/2, +-3pi/2, +-5pi/2.",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "-5*pi/2", "y": "0", "touch": true, "text": "(-7.85398163397, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-2*pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "-3*pi/2", "y": "0", "touch": true, "text": "(-4.71238898038, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "-pi/2", "y": "0", "touch": true, "text": "(-1.57079632679, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "1", "text": "(0, 1)" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "pi/2", "y": "0", "touch": true, "text": "(1.57079632679, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "0", "touch": true, "text": "(4.71238898038, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "2*pi", "y": "1" },
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "5*pi/2", "y": "0", "touch": true, "text": "(7.85398163397, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "3*pi", "y": "1" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a small step function: its stretch of zeros ends where the steps are (calculator size)",
+      "rows": ["floor(x)/100"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "floor(x)/100 is 0 for every x in [0, 1) and -0.01 just below 0, 0.01 at 1: the stretch is from 0 to 1, not from wherever samples fell.",
+      "points": [],
+      "notes": [{ "kind": "zero", "ids": ["r1"], "from": "0", "to": "1", "fromText": "0", "toText": "1" }]
+    },
+    {
+      "name": "a level minimum ends where the parabola takes over (calculator size)",
+      "rows": ["max(1,x^2)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "max(1, x^2) = 1 exactly for -1 <= x <= 1 and x^2 > 1 outside: the level stretch is from -1 to 1.",
+      "points": [],
+      "notes": [{ "kind": "level", "ids": ["r1"], "y": "1", "from": "-1", "to": "1", "fromText": "-1", "toText": "1" }]
+    },
+    {
+      "name": "one parabola typed two ways is one curve, not a row of crossings (calculator size)",
+      "rows": ["(x-1)(x+1)", "x^2-1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x - 1)(x + 1) = x^2 - 1 for every x: the two rows are one curve, equal across the view, so no single intersection is listed; their values differ only by rounding. Each has roots at x = -1 and 1 and its minimum at (0, -1).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-1", "y": "0", "text": "(-1, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-1", "y": "0", "text": "(-1, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "0", "y": "-1", "text": "(0, -1)" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "0", "y": "-1", "text": "(0, -1)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "1", "y": "0", "text": "(1, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "1", "y": "0", "text": "(1, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "an identity: sin(x)^2 + cos(x)^2 and 1 are equal, not crossing (calculator size)",
+      "rows": ["sin(x)^2+cos(x)^2", "1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "sin(x)^2 + cos(x)^2 = 1 for every x: the rows are equal across the view, and their values differ only by rounding. Neither has a root, a maximum or a minimum.",
+      "points": [],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "a bell curve far out is tiny, not zero (calculator size)",
+      "rows": ["e^(-2x^2)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "e^(-2x^2) is positive for every x and largest at x = 0, where it is 1. Past x = 4.6 it is below 1e-20 (1.9e-22 at x = 5), far above its own rounding, so it is not zero anywhere: no stretch of zeros (review round 4 of #460).",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "1", "text": "(0, 1)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a damped sine keeps every root and turn far out, where it is near 1e-77 (calculator size)",
+      "rows": ["e^(-2x^2)*sin(x)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "e^(-2x^2) sin(x) is zero exactly where sin(x) is: at k pi, crossing each time. Its derivative is e^(-2x^2)(cos(x) - 4x sin(x)), zero where tan(x) = 1/(4x): once between each two roots, solved by Newton's method in 80-digit Decimal and written to 40 places; the function is odd. Beyond x = 3 the values are tiny (about 1e-77 next to 3 pi) but far above their rounding, so each sign change is a root (review round 4 of #460).",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-9.4512233961082545893432740827867924638512", "y": "6.839891013386084310953520645881e-80" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-6.3227047607941035439461949595611801376858", "y": "-7.472539590186356480877627221499e-37" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3.2190985752780746965547990642067712396534", "y": "7.727940644896802564057457770886e-11" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-0.4800944369573914297131587028920144749239", "y": "-0.2912805349865387057514943951787" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0.4800944369573914297131587028920144749239", "y": "0.2912805349865387057514943951787" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3.2190985752780746965547990642067712396534", "y": "-7.727940644896802564057457770886e-11" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "6.3227047607941035439461949595611801376858", "y": "7.472539590186356480877627221499e-37" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "9.4512233961082545893432740827867924638512", "y": "-6.839891013386084310953520645881e-80" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a sine and its Taylor polynomial cross once, at the origin, though they agree there to within rounding",
+      "rows": ["sin(x)", "x-x^3/6+x^5/120"],
+      "derivation": "sin(x) - (x - x^3/6 + x^5/120) = -x^7/5040 + x^9/362880 - ..., which is below 0 for every x > 0 and above 0 for every x < 0 (the polynomial is above the sine for x > 0): one crossing, at 0. For about a hundredth either side they differ by less than their rounding, so the crossing can be placed only to within that, not to the twelfth digit (maxXError, maxYError); it is still one crossing, not a stretch where they are equal (review round 4 of #460). sin has roots at k pi and turns at pi/2 + k pi. The polynomial is x(1 - x^2/6 + x^4/120), and x^4 - 20x^2 + 120 has no real roots: one root, at 0. It turns where 1 - x^2/2 + x^4/24 = 0, at x^2 = 6 -/+ sqrt(12); there x^4 = 12x^2 - 24, so its value is x(12 - x^2)/15.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-5*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-sqrt(6+sqrt(12))", "y": "-sqrt(6+sqrt(12))*(6-sqrt(12))/15" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-sqrt(6-sqrt(12))", "y": "-sqrt(6-sqrt(12))*(6+sqrt(12))/15" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0", "y": "0", "maxXError": 0.02, "maxYError": 0.02, "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "sqrt(6-sqrt(12))", "y": "sqrt(6-sqrt(12))*(6+sqrt(12))/15" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "sqrt(6+sqrt(12))", "y": "sqrt(6+sqrt(12))*(6-sqrt(12))/15" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "5*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a step function and a slightly tilted copy cross at 1/2, though each jumps by 1",
+      "rows": ["floor(x)", "floor(x)+0.00001(x-0.5)"],
+      "derivation": "The rows differ by 0.00001(x - 0.5), which changes sign at x = 1/2 only, where floor(x) = 0: one crossing at (1/2, 0). The second row is zero there and nowhere else (beyond [0, 1) floor(x) is a nonzero whole number, which 0.00001(x - 0.5) cannot cancel in this view). floor(x) is 0 for every x in [0, 1). The jumps of 1 at each whole number are not rounding (review round 4 of #460).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r2"], "x": "1/2", "y": "0", "text": "(0.5, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1/2", "y": "0", "text": "(0.5, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1"], "from": "0", "to": "1", "fromText": "0", "toText": "1" }]
+    },
+    {
+      "name": "cos(x) and sin(pi/2 - x) are one curve, equal across the view (calculator size)",
+      "rows": ["cos(x)", "sin(pi/2-x)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "sin(pi/2 - x) = cos(x) for every x: one curve, equal across the view, so no single intersection is listed. Computed, sin(pi/2 - x) carries the rounding of pi/2 and of the subtraction, which near a zero of cos is far larger than either value (review round 5 of #460). Each has roots at the odd multiples of pi/2, maxima at the even multiples of pi (y = 1) and minima at the odd multiples (y = -1).",
+      "points": [
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-3*pi", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-3*pi", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-5*pi/2", "y": "0", "text": "(-7.85398163397, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-5*pi/2", "y": "0", "text": "(-7.85398163397, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-2*pi", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-2*pi", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi/2", "y": "0", "text": "(-4.71238898038, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi/2", "y": "0", "text": "(-4.71238898038, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-pi", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi/2", "y": "0", "text": "(-1.57079632679, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi/2", "y": "0", "text": "(-1.57079632679, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "1", "text": "(0, 1)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "0", "y": "1", "text": "(0, 1)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi/2", "y": "0", "text": "(1.57079632679, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi/2", "y": "0", "text": "(1.57079632679, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "pi", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "pi", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi/2", "y": "0", "text": "(4.71238898038, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi/2", "y": "0", "text": "(4.71238898038, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "2*pi", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "2*pi", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "5*pi/2", "y": "0", "text": "(7.85398163397, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "5*pi/2", "y": "0", "text": "(7.85398163397, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "3*pi", "y": "-1" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "cos(x) and sin(pi/2 - x) are one curve, equal across the view",
+      "rows": ["cos(x)", "sin(pi/2-x)"],
+      "derivation": "sin(pi/2 - x) = cos(x) for every x: one curve, equal across the view, so no single intersection is listed. Computed, sin(pi/2 - x) carries the rounding of pi/2 and of the subtraction, which near a zero of cos is far larger than either value (review round 5 of #460). Each has roots at the odd multiples of pi/2, maxima at the even multiples of pi (y = 1) and minima at the odd multiples (y = -1).",
+      "points": [
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-3*pi", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-3*pi", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-5*pi/2", "y": "0", "text": "(-7.85398163397, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-5*pi/2", "y": "0", "text": "(-7.85398163397, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-2*pi", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-2*pi", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi/2", "y": "0", "text": "(-4.71238898038, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi/2", "y": "0", "text": "(-4.71238898038, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-pi", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi/2", "y": "0", "text": "(-1.57079632679, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi/2", "y": "0", "text": "(-1.57079632679, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "1", "text": "(0, 1)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "0", "y": "1", "text": "(0, 1)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi/2", "y": "0", "text": "(1.57079632679, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi/2", "y": "0", "text": "(1.57079632679, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "pi", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "pi", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi/2", "y": "0", "text": "(4.71238898038, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi/2", "y": "0", "text": "(4.71238898038, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "2*pi", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "2*pi", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "5*pi/2", "y": "0", "text": "(7.85398163397, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "5*pi/2", "y": "0", "text": "(7.85398163397, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "3*pi", "y": "-1" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "sin(x) and sin(x - 2pi) are one curve, equal across the view (calculator size)",
+      "rows": ["sin(x)", "sin(x-2pi)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "sin(x - 2pi) = sin(x) for every x: one curve, equal across the view, so no single intersection is listed. Computed, sin(x - 2pi) carries the rounding of 2pi and of x - 2pi, which near a root is far larger than the values (review round 5 of #460). Each has roots at k pi, maxima at pi/2 + 2k pi (y = 1) and minima at -pi/2 + 2k pi (y = -1).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-5*pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-5*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "5*pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "5*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "sin(x) and sin(x - 2pi) are one curve, equal across the view",
+      "rows": ["sin(x)", "sin(x-2pi)"],
+      "derivation": "sin(x - 2pi) = sin(x) for every x: one curve, equal across the view, so no single intersection is listed. Computed, sin(x - 2pi) carries the rounding of 2pi and of x - 2pi, which near a root is far larger than the values (review round 5 of #460). Each has roots at k pi, maxima at pi/2 + 2k pi (y = 1) and minima at -pi/2 + 2k pi (y = -1).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-5*pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-5*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "5*pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "5*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "sin(2x) and 2sin(x)cos(x) are one curve, equal across the view (calculator size)",
+      "rows": ["sin(2x)", "2sin(x)cos(x)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "2 sin(x) cos(x) = sin(2x) for every x: one curve, equal across the view, and their values differ only by rounding (review round 5 of #460). Each has roots at k pi/2, maxima at pi/4 + k pi (y = 1) and minima at -pi/4 + k pi (y = -1).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-11*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-11*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-5*pi/2", "y": "0", "text": "(-7.85398163397, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-5*pi/2", "y": "0", "text": "(-7.85398163397, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-9*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-9*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-7*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-7*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi/2", "y": "0", "text": "(-4.71238898038, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi/2", "y": "0", "text": "(-4.71238898038, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-5*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-5*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-3*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi/2", "y": "0", "text": "(-1.57079632679, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi/2", "y": "0", "text": "(-1.57079632679, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi/2", "y": "0", "text": "(1.57079632679, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi/2", "y": "0", "text": "(1.57079632679, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "3*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "5*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "5*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi/2", "y": "0", "text": "(4.71238898038, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi/2", "y": "0", "text": "(4.71238898038, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "7*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "7*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "9*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "9*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "5*pi/2", "y": "0", "text": "(7.85398163397, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "5*pi/2", "y": "0", "text": "(7.85398163397, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "11*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "11*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "sin(2x) and 2sin(x)cos(x) are one curve, equal across the view",
+      "rows": ["sin(2x)", "2sin(x)cos(x)"],
+      "derivation": "2 sin(x) cos(x) = sin(2x) for every x: one curve, equal across the view, and their values differ only by rounding (review round 5 of #460). Each has roots at k pi/2, maxima at pi/4 + k pi (y = 1) and minima at -pi/4 + k pi (y = -1).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-11*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-11*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-5*pi/2", "y": "0", "text": "(-7.85398163397, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-5*pi/2", "y": "0", "text": "(-7.85398163397, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-9*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-9*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-7*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-7*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi/2", "y": "0", "text": "(-4.71238898038, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi/2", "y": "0", "text": "(-4.71238898038, 0)" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-5*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-5*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-3*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi/2", "y": "0", "text": "(-1.57079632679, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi/2", "y": "0", "text": "(-1.57079632679, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi/2", "y": "0", "text": "(1.57079632679, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi/2", "y": "0", "text": "(1.57079632679, 0)" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "3*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "5*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "5*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi/2", "y": "0", "text": "(4.71238898038, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi/2", "y": "0", "text": "(4.71238898038, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "7*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "7*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "9*pi/4", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "9*pi/4", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "5*pi/2", "y": "0", "text": "(7.85398163397, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "5*pi/2", "y": "0", "text": "(7.85398163397, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "11*pi/4", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "11*pi/4", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "x and (x + 0.1) - 0.1 are one line, equal across the view (calculator size)",
+      "rows": ["x", "(x+0.1)-0.1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x + 0.1) - 0.1 = x for every x: one line, equal across the view; computed, the second carries the rounding of x + 0.1, a constant offset near 0 far above its value there (review round 5 of #460). Each crosses zero at 0.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "x and (x + 0.1) - 0.1 are one line, equal across the view",
+      "rows": ["x", "(x+0.1)-0.1"],
+      "derivation": "(x + 0.1) - 0.1 = x for every x: one line, equal across the view; computed, the second carries the rounding of x + 0.1, a constant offset near 0 far above its value there (review round 5 of #460). Each crosses zero at 0.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "an identity: sin(x)^2 + cos(x)^2 and 1 are equal, not crossing",
+      "rows": ["sin(x)^2+cos(x)^2", "1"],
+      "derivation": "sin(x)^2 + cos(x)^2 = 1 for every x: the rows are equal across the view, and their values differ only by rounding. Neither has a root, a maximum or a minimum.",
+      "points": [],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "e^x e^(-x) and 1 are equal across the view (calculator size)",
+      "rows": ["e^(x)*e^(-x)", "1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "e^x e^(-x) = 1 for every x: equal across the view, and their values differ only by the rounding of e and of the two powers (review round 5 of #460). Neither has a root, a maximum or a minimum.",
+      "points": [],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "e^x e^(-x) and 1 are equal across the view",
+      "rows": ["e^(x)*e^(-x)", "1"],
+      "derivation": "e^x e^(-x) = 1 for every x: equal across the view, and their values differ only by the rounding of e and of the two powers (review round 5 of #460). Neither has a root, a maximum or a minimum.",
+      "points": [],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "(x + 1)^2 and x^2 + 2x + 1 are one parabola, equal across the view (calculator size)",
+      "rows": ["(x+1)^2", "x^2+2x+1"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "(x + 1)^2 = x^2 + 2x + 1 for every x: one parabola, equal across the view. Near x = -1 the terms of x^2 + 2x + 1 are near 1 while their sum is near 0, so its rounding there is far above its value (review round 5 of #460). Each touches zero at x = -1, its minimum.",
+      "points": [
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "-1", "y": "0", "touch": true, "text": "(-1, 0)" },
+        { "kinds": ["root", "minimum"], "ids": ["r2"], "x": "-1", "y": "0", "touch": true, "text": "(-1, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "(x + 1)^2 and x^2 + 2x + 1 are one parabola, equal across the view",
+      "rows": ["(x+1)^2", "x^2+2x+1"],
+      "derivation": "(x + 1)^2 = x^2 + 2x + 1 for every x: one parabola, equal across the view. Near x = -1 the terms of x^2 + 2x + 1 are near 1 while their sum is near 0, so its rounding there is far above its value (review round 5 of #460). Each touches zero at x = -1, its minimum.",
+      "points": [
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "-1", "y": "0", "touch": true, "text": "(-1, 0)" },
+        { "kinds": ["root", "minimum"], "ids": ["r2"], "x": "-1", "y": "0", "touch": true, "text": "(-1, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "ln(e^x) and x are one line, equal across the view (calculator size)",
+      "rows": ["ln(e^x)", "x"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "e^x > 0 for every x, so ln(e^x) is defined across the view and equals x: one line, equal across the view, and their values differ only by rounding (review round 5 of #460). Each crosses zero at 0.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "ln(e^x) and x are one line, equal across the view",
+      "rows": ["ln(e^x)", "x"],
+      "derivation": "e^x > 0 for every x, so ln(e^x) is defined across the view and equals x: one line, equal across the view, and their values differ only by rounding (review round 5 of #460). Each crosses zero at 0.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "a bell curve far out is tiny, not zero",
+      "rows": ["e^(-2x^2)"],
+      "derivation": "e^(-2x^2) is positive for every x and largest at x = 0, where it is 1. Past x = 4.6 it is below 1e-20 (1.9e-22 at x = 5), far above its own rounding, so it is not zero anywhere: no stretch of zeros (review round 4 of #460).",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "1", "text": "(0, 1)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a damped sine keeps every root and turn far out, where it is near 1e-77",
+      "rows": ["e^(-2x^2)*sin(x)"],
+      "derivation": "e^(-2x^2) sin(x) is zero exactly where sin(x) is: at k pi, crossing each time. Its derivative is e^(-2x^2)(cos(x) - 4x sin(x)), zero where tan(x) = 1/(4x): once between each two roots, solved by Newton's method in 80-digit Decimal and written to 40 places; the function is odd. Beyond x = 3 the values are tiny (about 1e-77 next to 3 pi) but far above their rounding, so each sign change is a root (review round 4 of #460).",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-9.4512233961082545893432740827867924638512", "y": "6.839891013386084310953520645881e-80" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-6.3227047607941035439461949595611801376858", "y": "-7.472539590186356480877627221499e-37" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3.2190985752780746965547990642067712396534", "y": "7.727940644896802564057457770886e-11" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-0.4800944369573914297131587028920144749239", "y": "-0.2912805349865387057514943951787" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0.4800944369573914297131587028920144749239", "y": "0.2912805349865387057514943951787" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3.2190985752780746965547990642067712396534", "y": "-7.727940644896802564057457770886e-11" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "6.3227047607941035439461949595611801376858", "y": "7.472539590186356480877627221499e-37" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "9.4512233961082545893432740827867924638512", "y": "-6.839891013386084310953520645881e-80" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a sine and its Taylor polynomial cross once, at the origin, though they agree there to within rounding (calculator size)",
+      "rows": ["sin(x)", "x-x^3/6+x^5/120"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "sin(x) - (x - x^3/6 + x^5/120) = -x^7/5040 + x^9/362880 - ..., which is below 0 for every x > 0 and above 0 for every x < 0 (the polynomial is above the sine for x > 0): one crossing, at 0. For about a hundredth either side they differ by less than their rounding, so the crossing can be placed only to within that, not to the twelfth digit (maxXError, maxYError); it is still one crossing, not a stretch where they are equal (review round 4 of #460). sin has roots at k pi and turns at pi/2 + k pi. The polynomial is x(1 - x^2/6 + x^4/120), and x^4 - 20x^2 + 120 has no real roots: one root, at 0. It turns where 1 - x^2/2 + x^4/24 = 0, at x^2 = 6 -/+ sqrt(12); there x^4 = 12x^2 - 24, so its value is x(12 - x^2)/15.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-5*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-sqrt(6+sqrt(12))", "y": "-sqrt(6+sqrt(12))*(6-sqrt(12))/15" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-sqrt(6-sqrt(12))", "y": "-sqrt(6-sqrt(12))*(6+sqrt(12))/15" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0", "y": "0", "maxXError": 0.04, "maxYError": 0.04, "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "sqrt(6-sqrt(12))", "y": "sqrt(6-sqrt(12))*(6+sqrt(12))/15" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "sqrt(6+sqrt(12))", "y": "sqrt(6+sqrt(12))*(6-sqrt(12))/15" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "5*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a step function and a slightly tilted copy cross at 1/2, though each jumps by 1 (calculator size)",
+      "rows": ["floor(x)", "floor(x)+0.00001(x-0.5)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "The rows differ by 0.00001(x - 0.5), which changes sign at x = 1/2 only, where floor(x) = 0: one crossing at (1/2, 0). The second row is zero there and nowhere else (beyond [0, 1) floor(x) is a nonzero whole number, which 0.00001(x - 0.5) cannot cancel in this view). floor(x) is 0 for every x in [0, 1). The jumps of 1 at each whole number are not rounding (review round 4 of #460).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r2"], "x": "1/2", "y": "0", "text": "(0.5, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1/2", "y": "0", "text": "(0.5, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1"], "from": "0", "to": "1", "fromText": "0", "toText": "1" }]
+    },
+    {
+      "name": "floor(max(1, x)) and a line a millionth off it cross once, at 1/2",
+      "rows": ["floor(max(1,x))", "1+1e-6*(x-0.5)"],
+      "derivation": "floor(max(1, x)) is 1 for every x below 2, and there max returns its argument 1 unchanged, so the step carries no rounding of its own (review round 5 of #460). The line 1 + 1e-6(x - 0.5) differs from it by -1e-6(x - 0.5) on x < 2, which changes sign at x = 1/2 only: one crossing at (1/2, 1), and 2.5e-6 apart at x = -2, far above their rounding. From 2 on, floor(max(1, x)) is a whole number of at least 2 and the line stays within 1e-5 of 1, so they never meet there, and each jump of 1 is a break, not a crossing. Neither row has a root in the view.",
+      "points": [
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1/2", "y": "1", "maxXError": 1e-9, "text": "(0.5, 1)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "floor(max(1, x)) and a line a millionth off it cross once, at 1/2 (calculator size)",
+      "rows": ["floor(max(1,x))", "1+1e-6*(x-0.5)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "floor(max(1, x)) is 1 for every x below 2, and there max returns its argument 1 unchanged, so the step carries no rounding of its own (review round 5 of #460). The line 1 + 1e-6(x - 0.5) differs from it by -1e-6(x - 0.5) on x < 2, which changes sign at x = 1/2 only: one crossing at (1/2, 1), and 2.5e-6 apart at x = -2, far above their rounding. From 2 on, floor(max(1, x)) is a whole number of at least 2 and the line stays within 1e-5 of 1, so they never meet there, and each jump of 1 is a break, not a crossing. Neither row has a root in the view.",
+      "points": [
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1/2", "y": "1", "maxXError": 1e-9, "text": "(0.5, 1)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "x and x + 1e-6 neither meet nor are equal (calculator size)",
+      "rows": ["x", "x+1e-6"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "x + 1e-6 is above x by 1e-6 everywhere: they never meet, and a millionth is far above their rounding, so they are not equal anywhere either (review round 5 of #460). x crosses zero at 0, x + 1e-6 at -1e-6.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r2"], "x": "-1e-6", "y": "0", "text": "(-1e-6, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "x and x + 1e-6 neither meet nor are equal",
+      "rows": ["x", "x+1e-6"],
+      "derivation": "x + 1e-6 is above x by 1e-6 everywhere: they never meet, and a millionth is far above their rounding, so they are not equal anywhere either (review round 5 of #460). x crosses zero at 0, x + 1e-6 at -1e-6.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r2"], "x": "-1e-6", "y": "0", "text": "(-1e-6, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "sin(x) and sin(x) + 1e-4 neither meet nor are equal (calculator size)",
+      "rows": ["sin(x)", "sin(x)+1e-4"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "sin(x) + 1e-4 is above sin(x) by 1e-4 everywhere: no crossing, and no stretch where they are equal (review round 5 of #460). sin(x) has roots at k pi and turns at pi/2 + k pi. sin(x) + 1e-4 has roots where sin(x) = -1e-4, at -a + 2k pi and pi + a + 2k pi with a = asin(1e-4), written to 45 places, and the same turns, at y = 1.0001 and -0.9999.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi+0.000100000000166666667416666671130952411334326", "y": "0", "text": "(-9.42467796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-5*pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-5*pi/2", "y": "-0.9999" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-2*pi-0.000100000000166666667416666671130952411334326", "y": "0", "text": "(-6.28328530718, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-3*pi/2", "y": "1.0001" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi+0.000100000000166666667416666671130952411334326", "y": "0", "text": "(-3.14149265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-pi/2", "y": "-0.9999" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-0.000100000000166666667416666671130952411334326", "y": "0", "text": "(-0.000100000000167, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "pi/2", "y": "1.0001" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi+0.000100000000166666667416666671130952411334326", "y": "0", "text": "(3.14169265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "3*pi/2", "y": "-0.9999" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "2*pi-0.000100000000166666667416666671130952411334326", "y": "0", "text": "(6.28308530718, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "5*pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "5*pi/2", "y": "1.0001" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi+0.000100000000166666667416666671130952411334326", "y": "0", "text": "(9.42487796077, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "sin(x) and sin(x) + 1e-4 neither meet nor are equal",
+      "rows": ["sin(x)", "sin(x)+1e-4"],
+      "derivation": "sin(x) + 1e-4 is above sin(x) by 1e-4 everywhere: no crossing, and no stretch where they are equal (review round 5 of #460). sin(x) has roots at k pi and turns at pi/2 + k pi. sin(x) + 1e-4 has roots where sin(x) = -1e-4, at -a + 2k pi and pi + a + 2k pi with a = asin(1e-4), written to 45 places, and the same turns, at y = 1.0001 and -0.9999.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-3*pi+0.000100000000166666667416666671130952411334326", "y": "0", "text": "(-9.42467796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-5*pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-5*pi/2", "y": "-0.9999" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-2*pi-0.000100000000166666667416666671130952411334326", "y": "0", "text": "(-6.28328530718, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-3*pi/2", "y": "1.0001" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-pi+0.000100000000166666667416666671130952411334326", "y": "0", "text": "(-3.14149265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-pi/2", "y": "-0.9999" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "-0.000100000000166666667416666671130952411334326", "y": "0", "text": "(-0.000100000000167, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "pi/2", "y": "1.0001" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "pi+0.000100000000166666667416666671130952411334326", "y": "0", "text": "(3.14169265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "3*pi/2", "y": "-0.9999" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "2*pi-0.000100000000166666667416666671130952411334326", "y": "0", "text": "(6.28308530718, 0)" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "5*pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "5*pi/2", "y": "1.0001" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "3*pi+0.000100000000166666667416666671130952411334326", "y": "0", "text": "(9.42487796077, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "x^2 touches the zero row at its minimum (calculator size)",
+      "rows": ["x^2", "0"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "x^2 - 0 = x^2 is 0 at x = 0 and positive on both sides: one touching intersection, at the minimum of x^2. The zero row is zero across the view (review round 5 of #460).",
+      "points": [
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "0", "y": "0", "touch": true, "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0", "y": "0", "touch": true, "text": "(0, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "x^2 touches the zero row at its minimum",
+      "rows": ["x^2", "0"],
+      "derivation": "x^2 - 0 = x^2 is 0 at x = 0 and positive on both sides: one touching intersection, at the minimum of x^2. The zero row is zero across the view (review round 5 of #460).",
+      "points": [
+        { "kinds": ["root", "minimum"], "ids": ["r1"], "x": "0", "y": "0", "touch": true, "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0", "y": "0", "touch": true, "text": "(0, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "x^3 crosses the zero row once, at 0 (calculator size)",
+      "rows": ["x^3", "0"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "x^3 - 0 = x^3 changes sign at x = 0 only, where it has no turn: one crossing. The zero row is zero across the view (review round 5 of #460).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "maxXError": 3e-8, "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0", "y": "0", "maxXError": 3e-8, "text": "(0, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "x^3 crosses the zero row once, at 0",
+      "rows": ["x^3", "0"],
+      "derivation": "x^3 - 0 = x^3 changes sign at x = 0 only, where it has no turn: one crossing. The zero row is zero across the view (review round 5 of #460).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "maxXError": 2e-8, "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0", "y": "0", "maxXError": 2e-8, "text": "(0, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
+    },
+    {
+      "name": "a malformed row is reported, and only the other row's points are listed",
+      "rows": ["2x+", "x^2"],
+      "malformed": ["r1"],
+      "derivation": "'2x+' ends after an operator, so it is not an expression; x^2 touches 0 at x = 0, its minimum.",
+      "points": [
+        { "kinds": ["root", "minimum"], "ids": ["r2"], "x": "0", "y": "0", "touch": true, "text": "(0, 0)" }
+      ],
+      "notes": [{ "kind": "notDrawn", "ids": ["r1"], "code": "syntax" }]
+    }
+  ]
+}

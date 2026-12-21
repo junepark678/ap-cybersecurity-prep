@@ -25,7 +25,6 @@ export const calculatorLabText = {
   off: 'This module allows no calculator.',
   stored: 'Stored state of this attempt',
   nothingStored: 'Nothing stored yet.',
-  graphSlot: 'The graph panel of #348 mounts here in graphing mode.',
   frameTitle: 'Lab Module',
   frameStudent: 'Lab',
   frameQuestion: 'Question {number} of {total}',

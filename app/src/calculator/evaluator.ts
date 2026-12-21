@@ -294,7 +294,7 @@ function finite(value: number, span: Span): number {
  * An exponent written as a ratio of integer literals, such as `1/3`, `-2/5` or `-(1/3)`, with any number of
  * unary signs in front; null for anything else (a computed exponent has no exact ratio).
  */
-function literalRatio(node: Node): Rational | null {
+export function literalRatio(node: Node): Rational | null {
   if (node.type === 'unary') {
     const inner = literalRatio(node.operand);
     return inner && node.op === '-' ? { numerator: -inner.numerator, denominator: inner.denominator } : inner;

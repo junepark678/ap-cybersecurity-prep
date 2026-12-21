@@ -140,6 +140,35 @@ describe('the calculator store (#347)', () => {
     expect(single.state.mode).toBe('scientific');
   });
 
+  it('saves the graph view and tables (#349) as a view change, not an undo step, and keeps them through undo and redo', () => {
+    const { store, saved, advance } = setup();
+    store.edit('e1', 'x^2');
+    const view = { xMin: -2, xMax: 2, yMin: -1, yMax: 3 };
+    // Only the graph's own table, the first, is taken from it: the entries after it are the store's paired data.
+    const tables = [{ start: -2, step: 0.5 }, { stale: 'copy of the paired data' }];
+    store.setPlotState(view, tables);
+    expect(store.state.viewport).toEqual(view);
+    expect(store.state.tables).toEqual([tables[0]]);
+    expect(saved[saved.length - 1]!.viewport).toEqual(view);
+    // The same view again is no change.
+    const count = saved.length;
+    store.setPlotState({ ...view }, [...tables]);
+    expect(saved.length).toBe(count);
+    // Undo takes back the edit and leaves the view where it is; so does redo.
+    advance(TYPING_BURST_MS);
+    store.edit('e1', 'x^3');
+    store.undo();
+    expect(texts(store)).toEqual(['x^2']);
+    expect(store.state.viewport).toEqual(view);
+    store.setPlotState({ xMin: 0, xMax: 1, yMin: 0, yMax: 1 }, tables);
+    store.redo();
+    expect(texts(store)).toEqual(['x^3']);
+    expect(store.state.viewport).toEqual({ xMin: 0, xMax: 1, yMin: 0, yMax: 1 });
+    // Clearing every expression keeps the view.
+    store.clearAll();
+    expect(store.state.viewport).toEqual({ xMin: 0, xMax: 1, yMin: 0, yMax: 1 });
+  });
+
   it('hands every change to onChange as the ADR state shape and nothing else', () => {
     const { store, saved } = setup();
     store.edit('e1', '2+2');
