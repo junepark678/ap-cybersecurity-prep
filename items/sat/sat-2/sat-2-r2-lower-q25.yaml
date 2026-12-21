@@ -20,45 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: concession-with-benefit
+  concept: access-drawback-and-equipment-workaround
   evidence_kind: site-selection
   direction: tradeoff
 passage:
   kind: text
   paragraphs:
-  - A river restoration group wanted to choose a site for a trial planting. One candidate had broad banks and easy road access, but its water level changed sharply after storms. Another had narrower banks and required a longer walk from the road, yet its water level stayed relatively steady. Because young plants are vulnerable to sudden flooding, the group selected the second site. ______ volunteers could carry equipment in smaller loads. A temporary footbridge would let them move larger loads, but floodwater could damage young plants.
+  - A river restoration group chose a trial-planting site with steady water levels, even though
+    it required a longer walk from the road. Sudden flooding can damage young plants, and the chosen
+    site’s water level stayed relatively stable after storms. ______ volunteers could carry equipment
+    in smaller loads. The group planned to mark a narrow footpath so that repeated trips would not
+    disturb nearby seedlings.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Despite that access drawback,
-  B: After making that choice,
-  C: Compared with the first site,
-  D: To illustrate the benefit,
+  A: Despite the longer walk from the road,
+  B: Because the site had stable water levels,
+  C: As one example of the site’s stable conditions,
+  D: Before the restoration group chose this site,
 key: A
 support:
   quotes:
-  - Another had narrower banks and required a longer walk from the road, yet its water level stayed relatively steady. Because young plants are vulnerable to sudden flooding, the group selected the second site. ______ volunteers could carry equipment in smaller loads.
+  - A river restoration group chose a trial-planting site with steady water levels, even though
+    it required a longer walk from the road.
+  - volunteers could carry equipment in smaller loads.
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The next clause acknowledges a drawback already mentioned before explaining why the stable site was still preferable.
+  text: Choice A is correct. The following clause gives a practical way to manage the access drawback
+    named here.
 - type: paragraph
-  text: Choice B is incorrect. It places the detail in time after the choice but does not express the contrast between inconvenient access and the group’s willingness to accept it.
+  text: Choice B is incorrect. A steady water level does not cause volunteers to carry smaller loads.
 - type: paragraph
-  text: Choice C is incorrect. The next sentence describes the selected site alone rather than comparing the two sites.
+  text: Choice C is incorrect. Load size is a response to access, not an example of steady water.
 - type: paragraph
-  text: Choice D is incorrect. The sentence acknowledges a drawback and then gives a workaround, rather than illustrating the stable water level.
+  text: Choice D is incorrect. The passage describes equipment logistics after the site was selected.
 distractors:
 - option: B
-  error: sequence-for-concession
-  note: It gives timing but not the contrast between access and the reason for choosing the site.
+  error: wrong-cause
+  note: A steady water level does not cause volunteers to carry smaller loads.
 - option: C
-  error: comparison-without-comparison
-  note: The following sentence does not directly compare the sites.
+  error: wrong-example
+  note: Load size is a response to access, not an example of steady water.
 - option: D
-  error: example-for-concession
-  note: The statement acknowledges a drawback and offers a workaround rather than illustrating water stability.
+  error: wrong-sequence
+  note: The passage describes equipment logistics after the site was selected.

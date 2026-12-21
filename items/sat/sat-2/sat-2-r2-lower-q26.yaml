@@ -20,10 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: introduce-and-explain-function
+  concept: lighthouse-signal-range-and-ship-service
   evidence_kind: setting-and-mechanism
   direction: audience-orientation
 passage:
@@ -32,17 +33,24 @@ passage:
   notes:
   - The Bell Shoal Lighthouse was completed in 1884 on a low island at the mouth of a busy bay.
   - Its masonry tower rises 31 meters above the island.
-  - The rotating Fresnel lens sends a beam visible to ships approaching the bay from as far as 27 kilometers on a clear night.
+  - The rotating Fresnel lens sends a beam visible to ships approaching the bay from as far as 27
+    kilometers on a clear night.
   - The lighthouse was automated in 1972, and its light is still active.
   - A small visitor center opened nearby in 1998.
 stem:
 - type: paragraph
-  text: The student wants to introduce the lighthouse and explain how it served ships. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to introduce the lighthouse and explain how its light helped approaching
+    ships. Which choice most effectively uses relevant information from the notes to accomplish
+    this goal?
 options:
-  A: The Bell Shoal Lighthouse was automated in 1972, and its light remains active today; a visitor center opened nearby in 1998, helping visitors learn about its place in the bay's history.
-  B: Completed in 1884 on a low island at a busy bay's entrance, the Bell Shoal Lighthouse has a 31-meter tower whose rotating lens sends a beam up to 27 kilometers on clear nights.
-  C: A rotating Fresnel lens at the Bell Shoal Lighthouse sends a beam as far as 27 kilometers on a clear night, a feature that helped crews spot the island while approaching the bay.
-  D: The Bell Shoal Lighthouse stands on a low island at the mouth of a busy bay, where its visitor center opened in 1998 to share the story of the structure with the public.
+  A: Completed in 1884 on a low island, the Bell Shoal Lighthouse was automated in 1972 and remains
+    active today, but these details do not explain its signal to ships.
+  B: At the mouth of a busy bay, the Bell Shoal Lighthouse used a rotating lens to send a beam visible
+    to approaching ships from as far as 27 kilometers on a clear night.
+  C: The Bell Shoal Lighthouse stands on a low island at the mouth of a busy bay, and its masonry
+    tower rises 31 meters above the island.
+  D: The lighthouse sent a beam visible from 27 kilometers, allowing ships to enter the bay safely
+    in all weather conditions.
 key: B
 support:
   notes:
@@ -51,20 +59,24 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice B is correct. This identifies the lighthouse and its location, then explains the tower and lens feature that helped ships see its light from a distance.
+  text: Choice B is correct. It names the lighthouse and explains its service to ships with the
+    notes’ visibility fact.
 - type: paragraph
-  text: Choice A is incorrect. It gives later history and a visitor attraction but does not explain how the lighthouse served ships.
+  text: Choice A is incorrect. Its dates and continued operation do not explain how the light served
+    approaching ships.
 - type: paragraph
-  text: Choice C is incorrect. It explains the beam’s service to ships but does not introduce the lighthouse’s location and founding date.
+  text: Choice C is incorrect. This gives setting and height but omits the lens and its signal to
+    ships.
 - type: paragraph
-  text: Choice D is incorrect. Introduces the location but says nothing about how the light served ships; the visitor center does not meet that goal.
+  text: Choice D is incorrect. The notes limit visibility to clear nights and do not establish safe
+    entry in all weather.
 distractors:
 - option: A
-  error: dates-and-center
-  note: Gives later history and a nearby attraction but does not explain the lighthouse's function for ships.
+  error: irrelevant-milestones
+  note: Its dates and continued operation do not explain how the light served approaching ships.
 - option: C
-  error: function-without-introduction
-  note: It explains the beam’s service to ships but omits the requested introduction with location and date.
+  error: setting-without-function
+  note: This gives setting and height but omits the lens and its signal to ships.
 - option: D
-  error: location-with-irrelevant-detail
-  note: Introduces the location but says nothing about how the light served ships; the visitor center does not meet that goal.
+  error: overstated-conditions
+  note: The notes limit visibility to clear nights and do not establish safe entry in all weather.

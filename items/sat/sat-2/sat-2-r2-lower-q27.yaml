@@ -20,29 +20,39 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: growth-and-local-cultural-role
-  evidence_kind: origin-scale-survey
+  concept: heat-watch-growth-and-community-purpose
+  evidence_kind: origin-scale-survey-1-5
   direction: historical-development
 passage:
   kind: notes
-  lead: 'A student is preparing a local-history exhibit about a neighborhood music festival:'
+  lead: 'A student is preparing a local-history exhibit about a city volunteer heat-watch project
+    and has taken these notes:'
   notes:
-  - The Harbor Steps Music Day began in 2011 as a performance by three local school groups.
-  - It now features 18 ensembles on three outdoor stages.
-  - The event takes place on one Saturday each June.
-  - A neighborhood association coordinates the performances with nearby businesses.
-  - In a 2025 survey, 81 percent of attendees said they came to hear performers they knew from the area.
+  - A city launched a volunteer heat-watch project in 2011.
+  - At first, three neighborhood teams took afternoon readings.
+  - The project now has 18 teams monitoring streets in three districts.
+  - Teams take readings one Saturday each month from June through August, with a neighborhood association
+    coordinating the schedule alongside local clinics.
+  - In a 2025 survey, 81 percent of participating residents said they joined to identify blocks
+    where older neighbors might need cooling support.
 stem:
 - type: paragraph
-  text: The student wants to explain both how the market has grown and what makes it a community gathering. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to explain how the heat-watch project has grown and why residents consider
+    it useful to the community. Which choice most effectively uses relevant information from the
+    notes to accomplish this goal?
 options:
-  A: The festival takes place each June, and neighborhood groups coordinate performances with businesses along the waterfront.
-  B: A 2025 survey found that most attendees came to hear familiar local performers; today the program includes 18 ensembles.
-  C: Three school groups performed at the first festival in 2011, and a neighborhood association coordinates it today.
-  D: Since 2011, the festival has grown from three school groups to 18 ensembles on three stages; most attendees surveyed came to hear local performers.
+  A: The project takes readings monthly from June through August, and a neighborhood association
+    coordinates the schedule with local clinics to organize its work.
+  B: The project began with three teams in 2011 and has since grown to 18 teams monitoring three
+    districts across the city.
+  C: Most residents joined because the project proved its readings reduced heat-related illness
+    among older neighbors in the monitored districts.
+  D: Since 2011, the project grew from three teams to 18 in three districts; most surveyed residents
+    joined to identify blocks where older neighbors might need cooling support.
 key: D
 support:
   notes:
@@ -52,20 +62,24 @@ support:
   - 5
 rationale:
 - type: paragraph
-  text: Choice D is correct. It shows growth from three school groups to 18 ensembles on three stages and uses survey evidence to show the festival’s neighborhood role.
+  text: Choice D is correct. It combines project growth with survey evidence of its community purpose.
 - type: paragraph
-  text: Choice A is incorrect. It gives the recurring date and organizers but not the growth or survey evidence of community interest.
+  text: Choice A is incorrect. This gives timing and coordination but not growth or why residents
+    participate.
 - type: paragraph
-  text: Choice B is incorrect. It gives current scale and community interest but not the change from the first event.
+  text: Choice B is incorrect. This establishes growth but omits the survey evidence about community
+    purpose.
 - type: paragraph
-  text: Choice C is incorrect. It gives the original performers and an organizing detail but omits the current scale and attendees’ interest in local performers.
+  text: Choice C is incorrect. The survey reports participants’ reasons, not a measured health effect
+    or proof of reduced illness.
 distractors:
 - option: A
-  error: schedule-and-organizing
-  note: It gives the date and organizers but omits growth and evidence of attendees’ community interest.
+  error: schedule-only
+  note: This gives timing and coordination but not growth or why residents participate.
 - option: B
-  error: current-scale-without-origin
-  note: It gives current scale and survey evidence but not how the festival began or grew.
+  error: growth-only
+  note: This establishes growth but omits the survey evidence about community purpose.
 - option: C
-  error: origin-without-growth
-  note: It gives the first performers and organizer but omits current scale and the survey finding.
+  error: invented-outcome
+  note: The survey reports participants’ reasons, not a measured health effect or proof of reduced
+    illness.
