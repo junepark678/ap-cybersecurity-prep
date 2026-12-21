@@ -5,14 +5,18 @@ import { fitRows } from '../fit/fit';
 import { readFitTable } from '../fit/state';
 import type { Clock, Scheduler } from '../scheduler';
 import type { Angle, Failure } from '../types';
-import { compileAll, type CompiledFunction, type PlotFunction } from './compile';
-import { CURVE_STYLES, curveStyle, drawGraph, MARGINS, plotRectOf, type CanvasSize, type PointMarker } from './draw';
+import { compileAll, type CompiledFunction, type CompiledRelation, type PlotFunction } from './compile';
+import {
+  CURVE_STYLES, curveStyle, drawGraph, hatchAngle, MARGINS, plotRectOf, STRICT_DASH, type CanvasSize, type Contrast, type CurveStyle, type PointMarker
+} from './draw';
 import { factsOf, type CheckedRoots } from './facts';
 import { fitCurve } from './fit-curve';
 import { parseNumber } from './input';
-import { browserScheduler, LatestJob, plotJob, tableJob, traceJob, type PlotEntry, type TraceResult } from './jobs';
+import { browserScheduler, LatestJob, overlapJob, plotJob, tableJob, traceJob, type PlotEntry, type TraceResult } from './jobs';
 import { clamp, digitsFor, formatAt, formatColumn, formatNumber, niceStep, snapToStep, tidy, tidyFine } from './numbers';
 import { pointsJob, type GraphPoint, type PointNote, type PointsResult } from './points';
+import { relationFacts, regionFacts } from './relation-text';
+import { RELATIONS, type Overlap, type RelationShape } from './relation';
 import {
   FILTER_LABEL, POINT_FILTERS, pointCoordinates, pointName, pointNoteText, pointSentence, pointWhere, shownBy, type PointFilter
 } from './points-text';
@@ -80,6 +84,7 @@ const boundsMessage = (problem: BoundsProblem, axis: 'x' | 'y'): string => {
 interface PlotResult { readonly signature: string; readonly key: string; readonly entries: readonly PlotEntry[] }
 interface PointsRead { readonly key: string; readonly result: PointsResult }
 interface TraceRead { readonly key: string; readonly result: TraceResult }
+interface OverlapRead { readonly key: string; readonly result: Overlap | null }
 interface TableResult { readonly signature: string; readonly spec: TableSpec; readonly rows: readonly TableRow[] }
 
 export function GraphPanel(props: GraphPanelProps) {
@@ -95,7 +100,7 @@ export function GraphPanel(props: GraphPanelProps) {
   const now = props.now ?? defaults.current.now;
   const jobs = useMemo(() => ({
     plot: new LatestJob({ schedule, now }), table: new LatestJob({ schedule, now }), trace: new LatestJob({ schedule, now }),
-    points: new LatestJob({ schedule, now })
+    points: new LatestJob({ schedule, now }), overlap: new LatestJob({ schedule, now })
   }), [schedule, now]);
 
   // Functions are compiled once per distinct input; the compiled form holds no state, so jobs may share it.
@@ -110,6 +115,8 @@ export function GraphPanel(props: GraphPanelProps) {
   const compiled = useMemo<CompiledFunction[]>(() => regression.status === 'fit'
     ? [...rows, fitCurve(fitId, regression.fit)] : rows, [rows, regression, fitId]);
   const plottable = useMemo(() => compiled.flatMap(fn => (fn.ok ? [fn] : [])), [compiled]);
+  /** Relations that are not functions of x (#376): drawn, and searched for points, but not traced or tabulated. */
+  const relations = useMemo(() => compiled.flatMap(fn => (!fn.ok && fn.relation ? [fn.relation] : [])), [compiled]);
   /** Position of a function among the rows given: its curve style, which does not change when other rows are hidden. */
   const styleIndexOf = (functionId: string): number => functionId === fitId ? functions.length : Math.max(0, functions.findIndex(fn => fn.id === functionId));
 
@@ -137,6 +144,7 @@ export function GraphPanel(props: GraphPanelProps) {
   const viewRef = useRef(view);
   viewRef.current = view;
   const [notice, setNotice] = useState('');
+  const contrast = useContrast();
 
   const commitView = (next: Viewport): void => {
     if (sameViewport(next, viewRef.current)) return;
@@ -182,7 +190,7 @@ export function GraphPanel(props: GraphPanelProps) {
   }, [jobs, plottable, table.start, table.step, active]);
 
   const entries = plot && plot.signature === signature ? plot.entries : [];
-  const plotted = entries.filter(entry => entry.curve);
+  const plotted = entries.filter(entry => entry.curve || entry.relation);
 
   // Points (#349): found once the drawing for the same view and size is in, in a job of their own, so the curves never wait.
   const [pointsRead, setPointsRead] = useState<PointsRead | null>(null);
@@ -193,10 +201,23 @@ export function GraphPanel(props: GraphPanelProps) {
       return;
     }
     const key = drawnNow.key;
-    jobs.points.start(pointsJob(plottable, drawnNow.entries, { view, columns, height: rect.height }), result => setPointsRead({ key, result }));
+    jobs.points.start(pointsJob(plottable, drawnNow.entries, { view, columns, height: rect.height }, relations), result => setPointsRead({ key, result }));
     return () => jobs.points.cancel();
   }, [jobs, drawnNow, active]);
   const found = pointsRead && pointsRead.key === jobKey ? pointsRead.result : null;
+  // Where shaded regions overlap (#376): read from the same drawing, in a job of its own.
+  const [overlapRead, setOverlapRead] = useState<OverlapRead | null>(null);
+  useLayoutEffect(() => {
+    if (!active || !drawnNow) {
+      jobs.overlap.cancel();
+      return;
+    }
+    const key = drawnNow.key;
+    jobs.overlap.start(overlapJob(compiled, drawnNow.entries, { view, columns, height: rect.height }), result => setOverlapRead({ key, result }));
+    return () => jobs.overlap.cancel();
+  }, [jobs, drawnNow, active]);
+  const overlap = overlapRead && overlapRead.key === jobKey ? overlapRead.result : undefined;
+  const shadedNow = entries.filter(entry => entry.relation?.region && !entry.relation.coarse);
   /** The checked roots of one function, which the legend and the root buttons share with the points list; null while they are found. */
   const rootsOf = (functionId: string): GraphPoint[] | null =>
     found && found.points.filter(point => point.ids.length === 1 && point.ids[0] === functionId && point.kinds.includes('root'));
@@ -210,13 +231,16 @@ export function GraphPanel(props: GraphPanelProps) {
       complete: !found.notes.some(note => note.kind === 'unfinished' && own(note))
     };
   };
-  const pointsPending = active && found === null && plottable.length > 0;
+  const anyGraph = plottable.length > 0 || relations.length > 0;
+  const pointsPending = active && found === null && anyGraph;
   const [pointFilter, setPointFilter] = useState<PointFilter>('all');
   const shownPoints = found ? found.points.filter(point => shownBy(pointFilter, point)) : [];
   // The chosen point, by key: it stays chosen while a recomputation finds it again, and is let go when the trace moves on.
   const [chosenKey, setChosenKey] = useState<string | null>(null);
   const chosen = shownPoints.find(point => point.key === chosenKey) ?? null;
   const labelOf = (functionId: string): string => compiled.find(fn => fn.id === functionId)?.label ?? functionId;
+  /** The function a point is traced on: the first of its rows that is a function of x, or null for a point of relations alone. */
+  const traceIdOf = (point: GraphPoint): string | null => point.ids.find(pointId => plottable.some(fn => fn.id === pointId)) ?? null;
 
   // Tracing: one function at one x. Not saved: only the viewport and the table persist.
   const [traceId, setTraceId] = useState<string | null>(null);
@@ -260,13 +284,15 @@ export function GraphPanel(props: GraphPanelProps) {
   /** Chooses a point: the trace moves to it, on its (first) function, and reads it out with the digits its check supports. */
   const choosePoint = (point: GraphPoint): void => {
     setChosenKey(point.key);
-    setTraceId(point.ids[0]!);
+    const on = traceIdOf(point);
+    if (on) setTraceId(on);
     setTraceAt(point.x);
     setTraceDraft(null);
     setTraceNote('');
   };
-  // The trace is on the chosen point while it is where choosing put it.
-  const onChosen = chosen !== null && traceFn?.id === chosen.ids[0] && traceAt === chosen.x ? chosen : null;
+  // The trace is on the chosen point while it is where choosing put it. A point of relations alone has no function to trace on,
+  // and is read out while the trace stays where choosing put it.
+  const onChosen = chosen !== null && traceAt === chosen.x && (traceIdOf(chosen) === null || traceFn?.id === traceIdOf(chosen)) ? chosen : null;
   /** The next checked root along x, the same roots the points list shows, chosen as a point there. */
   const stepRoot = (direction: 1 | -1): void => {
     const roots = traceFn ? rootsOf(traceFn.id) : [];
@@ -285,9 +311,9 @@ export function GraphPanel(props: GraphPanelProps) {
   };
 
   const traceText = (() => {
-    if (!traceFn) return graphText.traceNone;
     if (traceNote) return traceNote;
     if (onChosen) return pointSentence(onChosen, labelOf, view);
+    if (!traceFn) return graphText.traceNone;
     const x = traceXText(traceX);
     if (traceValue === null) return graphLine('traceBusy', { name: traceFn.label, x });
     if (typeof traceValue !== 'number') return graphLine('traceUndefined', { name: traceFn.label, x, reason: traceValue.message });
@@ -314,20 +340,23 @@ export function GraphPanel(props: GraphPanelProps) {
     const context = canvas.getContext('2d');
     if (!context) return;
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const chosenOn = onChosen ? traceIdOf(onChosen) ?? onChosen.ids[0]! : '';
     const marker = onChosen
-      ? { x: onChosen.x, y: onChosen.y, style: curveStyle(traceStyleIndex), label: traceFn!.label, text: `${traceFn!.label}: ${pointCoordinates(onChosen)}` }
+      ? { x: onChosen.x, y: onChosen.y, style: curveStyle(styleIndexOf(chosenOn)), label: labelOf(chosenOn), text: `${labelOf(chosenOn)}: ${pointCoordinates(onChosen)}` }
       : traceFn && traceValue !== null
         ? {
           x: traceX, y: typeof traceValue === 'number' ? traceValue : undefined, style: curveStyle(traceStyleIndex), label: traceFn.label,
           text: typeof traceValue === 'number' ? `${traceFn.label}: (${traceXText(traceX)}, ${traceYText(traceValue)})` : ''
         }
         : null;
+    const computed = getComputedStyle(canvas);
+    const paint: Contrast = contrast === 'forced' ? { kind: 'forced', ink: computed.color, page: computed.backgroundColor } : { kind: contrast };
     drawGraph(context, {
       size, view, entries, styleIndex: entries.map(entry => styleIndexOf(entry.id)),
       trace: marker, points: markersOf(shownPoints, chosen, styleIndexOf), scatter: regression.points,
-      fontFamily: getComputedStyle(canvas).fontFamily
+      fontFamily: computed.fontFamily, contrast: paint
     });
-  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep, found, pointFilter, chosen, onChosen, regression]);
+  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep, found, pointFilter, chosen, onChosen, regression, contrast]);
 
   // Pointer: drag pans, a click without movement traces, Control with the wheel zooms about the pointer.
   const drag = useRef<{ x: number; y: number; startX: number; startY: number; moved: boolean } | null>(null);
@@ -484,16 +513,25 @@ export function GraphPanel(props: GraphPanelProps) {
       {compiled.flatMap(fn => (fn.ok || fn.reason !== 'blank' ? [fn] : [])).map(fn => {
         const entry = entries.find(candidate => candidate.id === fn.id);
         const curve = entry?.curve ?? null;
-        const style = curveStyle(styleIndexOf(fn.id));
+        const shape = entry?.relation ?? null;
+        const styleIndex = styleIndexOf(fn.id);
+        const style = curveStyle(styleIndex);
+        const drawn = fn.ok || fn.relation !== undefined;
+        const region = fn.ok ? fn.region ?? null : fn.relation?.region ?? null;
+        let facts: string;
+        if (curve) {
+          facts = factsOf(curve, view, columns, checkedOf(fn.id));
+          if (shape) facts = [facts, regionFacts(shape, styleIndex)].filter(Boolean).join(' ');
+        } else if (shape) facts = relationFacts(shape, styleIndex, view, rect.height);
+        else if (entry?.failure) facts = entry.reason === 'unsupported' ? graphLine('unsupported', { reason: entry.failure.message }) : failureText(entry.failure);
+        else facts = fn.ok ? '' : unplottableText(fn);
         return <li class="Graph__function" key={fn.id}>
           <span class="Graph__swatch" aria-hidden="true">
-            <svg width="44" height="12" viewBox="0 0 44 12" focusable="false">
-              <line x1="0" y1="6" x2="44" y2="6" stroke={fn.ok ? style.colour : PLAIN} stroke-width={style.width} stroke-dasharray={fn.ok ? style.dash.join(' ') : undefined} />
-            </svg>
+            <Swatch style={drawn ? style : null} region={region} angle={hatchAngle(styleIndex)} />
           </span>
           <span class="Graph__name">{fn.label}</span>
           <code class="Graph__expression">{fn.text}</code>
-          <span class="Graph__facts">{curve ? factsOf(curve, view, columns, checkedOf(fn.id)) : entry?.failure ? failureText(entry.failure) : fn.ok ? '' : unplottableText(fn)}</span>
+          <span class="Graph__facts">{facts}</span>
         </li>;
       })}
       {regression.points.length > 0 && <li class="Graph__function">
@@ -502,6 +540,7 @@ export function GraphPanel(props: GraphPanelProps) {
       </li>}
       {regression.points.length === 0 && plottable.length === 0 && compiled.every(fn => !fn.ok && fn.reason === 'blank') && <li class="Graph__empty">{graphText.noFunctions}</li>}
     </ul>
+    {shadedNow.length > 1 && <p class="Graph__overlap" role="status">{overlapText(overlap, labelOf)}</p>}
 
     <div class="Graph__tools" role="group" aria-label={graphText.viewControls}>
       <button type="button" class="Graph__button" onClick={() => panBy(-PAN_STEP, 0)}>{graphText.panLeft}</button>
@@ -576,7 +615,7 @@ export function GraphPanel(props: GraphPanelProps) {
           {POINT_FILTERS.map(filter => <option key={filter} value={filter}>{FILTER_LABEL[filter]}</option>)}
         </select>
       </div>
-      <p class="Graph__pointsStatus" role="status">{pointsStatus(plottable.length > 0, pointsPending, found, shownPoints.length, pointFilter)}</p>
+      <p class="Graph__pointsStatus" role="status">{pointsStatus(anyGraph, pointsPending, found, shownPoints.length, pointFilter)}</p>
       {shownPoints.length > 0 && <PointList
         id={id('point')} label={graphText.pointsList} points={shownPoints} chosen={chosen} busy={pointsPending}
         nameOf={point => pointName(point, labelOf)} whereOf={point => pointWhere(point, view)}
@@ -584,7 +623,7 @@ export function GraphPanel(props: GraphPanelProps) {
       />}
       {found && found.notes.length > 0 && <section class="Graph__pointNotes" aria-labelledby={id('point-notes')}>
         <h4 class="Graph__notesTitle" id={id('point-notes')}>{graphText.pointsNotes}</h4>
-        <ul class="Graph__notes">{found.notes.map((note, index) => <li key={index}>{pointNoteText(note, labelOf, view, columns)}</li>)}</ul>
+        <ul class="Graph__notes">{found.notes.map((note, index) => <li key={index}>{pointNoteText(note, labelOf, view, columns, rect.height)}</li>)}</ul>
       </section>}
     </section>
 
@@ -650,6 +689,8 @@ export function GraphPanel(props: GraphPanelProps) {
 
 /** The grey of a swatch for a row that has no curve. */
 const PLAIN = '#767676';
+/** Spacing of the lattice the overlap of shaded regions is looked for on, as the overlap summary says it. */
+const RELATIONS_OVERLAP_PX = RELATIONS.overlapPx;
 
 const viewKeyOf = (view: Viewport): string => `${view.xMin}|${view.xMax}|${view.yMin}|${view.yMax}`;
 
@@ -677,7 +718,89 @@ function failureText(failure: Failure): string {
 
 function unplottableText(fn: Extract<CompiledFunction, { ok: false }>): string {
   if (fn.reason === 'notFunction') return graphLine('notFunction', { name: fn.label });
+  if (fn.reason === 'unsupported' && fn.failure) return graphLine('unsupported', { reason: fn.failure.message });
+  if (fn.reason === 'relation') return '';
   return fn.failure ? fn.failure.message : graphText.blankRow;
+}
+
+/** "r1", "r1 and r2", "r1, r2 and r3". */
+function namesOf(ids: readonly string[], labelOf: (id: string) => string): string {
+  const names = ids.map(labelOf);
+  return names.length < 2 ? names.join('') : graphLine('namesJoin', { first: names.slice(0, -1).join(', '), last: names[names.length - 1]! });
+}
+
+/** The line under the legend about where the shaded regions overlap (#376); `undefined` while it is looked for. */
+function overlapText(overlap: Overlap | null | undefined, labelOf: (id: string) => string): string {
+  if (!overlap) return graphText.overlapBusy;
+  const names = namesOf(overlap.ids, labelOf);
+  if (!overlap.found) return graphLine('overlapNone', { names, px: RELATIONS_OVERLAP_PX });
+  if (!overlap.witness) return graphLine('overlapUnconfirmed', { names });
+  return graphLine('overlapAt', { names, x: overlap.witness.xText, y: overlap.witness.yText });
+}
+
+/**
+ * How the system asks for contrast (#376): forced colours (the system's own palette), more contrast, or neither. Follows
+ * changes while the panel is open.
+ */
+function useContrast(): Contrast['kind'] {
+  const read = (): Contrast['kind'] => {
+    if (typeof matchMedia !== 'function') return 'normal';
+    if (matchMedia('(forced-colors: active)').matches) return 'forced';
+    return matchMedia('(prefers-contrast: more)').matches ? 'more' : 'normal';
+  };
+  const [kind, setKind] = useState(read);
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return;
+    const queries = [matchMedia('(forced-colors: active)'), matchMedia('(prefers-contrast: more)')];
+    const update = (): void => setKind(read());
+    for (const query of queries) query.addEventListener?.('change', update);
+    update();
+    return () => { for (const query of queries) query.removeEventListener?.('change', update); };
+  }, []);
+  return kind;
+}
+
+const SWATCH = { width: 44, height: 16 } as const;
+
+/**
+ * A row's mark in the legend: its line, in its colour and dash, or for an inequality (#376) a patch hatched in the row's own
+ * direction under its boundary, dashed when strict and solid when inclusive, as on the canvas. Grey for a row not drawn.
+ */
+function Swatch({ style, region, angle }: { readonly style: CurveStyle | null; readonly region: RelationShape['region']; readonly angle: number }) {
+  const colour = style ? style.colour : PLAIN;
+  const { width, height } = SWATCH;
+  if (!style || !region) {
+    return <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} focusable="false">
+      <line x1="0" y1={height / 2} x2={width} y2={height / 2} stroke={colour} stroke-width={style?.width ?? 2.5} stroke-dasharray={style ? style.dash.join(' ') : undefined} />
+    </svg>;
+  }
+  return <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} focusable="false">
+    <rect class="Graph__swatchTint" x="0" y="3" width={width} height={height - 3} fill={colour} fill-opacity="0.1" />
+    {hatchSegments(width, height - 3, angle, 6).map(([x1, y1, x2, y2], index) =>
+      <line key={index} x1={x1} y1={y1 + 3} x2={x2} y2={y2 + 3} stroke={colour} stroke-width="1.25" />)}
+    <line x1="0" y1="2" x2={width} y2="2" stroke={colour} stroke-width="2.5" stroke-dasharray={region.strict ? STRICT_DASH.join(' ') : undefined} />
+  </svg>;
+}
+
+/** Parallel lines `spacing` apart at `angle` degrees (anticlockwise, y down on screen), cut to a width-by-height box. */
+function hatchSegments(width: number, height: number, angle: number, spacing: number): [number, number, number, number][] {
+  const radians = angle * Math.PI / 180;
+  const along = { x: Math.cos(radians), y: -Math.sin(radians) };
+  const across = { x: -along.y, y: along.x };
+  const reach = Math.hypot(width, height);
+  const lines: [number, number, number, number][] = [];
+  for (let offset = -Math.ceil(reach / spacing) * spacing; offset <= reach; offset += spacing) {
+    const cx = width / 2 + across.x * offset, cy = height / 2 + across.y * offset;
+    // Liang-Barsky: the part of the line through (cx, cy) inside the box.
+    let low = -reach, high = reach;
+    for (const [p, q] of [[-along.x, cx], [along.x, width - cx], [-along.y, cy], [along.y, height - cy]] as const) {
+      if (p === 0 || Math.abs(p) < 1e-12) { if (q < 0) { low = 1; high = 0; } continue; }
+      const t = q / p;
+      if (p < 0) low = Math.max(low, t); else high = Math.min(high, t);
+    }
+    if (low < high) lines.push([cx + along.x * low, cy + along.y * low, cx + along.x * high, cy + along.y * high]);
+  }
+  return lines;
 }
 
 /** The line under the points filter: what was found, or why nothing is listed yet. */

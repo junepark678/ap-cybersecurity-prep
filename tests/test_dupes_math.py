@@ -213,13 +213,22 @@ def test_the_loader_reads_each_part_of_a_bc_free_response_question() -> None:
     parts = [unit for unit in bc_bank().units if unit.kind == "frq-part"]
     assert [unit.id for unit in parts] == [
         f"{question}/{letter}"
-        for question, letters in (("bc-1-frq-a-q02", "abcd"), ("bc-1-frq-b-q01", "abcd"))
+        for question, letters in (
+            ("bc-1-frq-a-q01", "abcd"),
+            ("bc-1-frq-a-q02", "abcd"),
+            ("bc-1-frq-b-q01", "abcd"),
+            ("bc-1-frq-b-q02", "abcd"),
+            ("bc-1-frq-b-q03", "abcd"),
+            ("bc-1-frq-b-q04", "abc"),
+        )
         for letter in letters
     ]
     for unit in parts:
         assert unit.exam == "bc-1" and unit.body and not unit.options, unit.id
         assert unit.explanation and unit.key_text and unit.context, unit.id
-    assert {unit.group for unit in parts} == {"bc-1:bc-1-frq-a-q02", "bc-1:bc-1-frq-b-q01"}
+    assert {unit.group for unit in parts} == {
+        f"bc-1:bc-1-frq-{name}" for name in ("a-q01", "a-q02", "b-q01", "b-q02", "b-q03", "b-q04")
+    }
     figure = [unit for unit in parts if unit.id.startswith("bc-1-frq-b-q01")]
     assert all(" falls from " in unit.fields["stimulus"] for unit in figure)
     assert not any(" crosses " in unit.fields["stimulus"] for unit in figure)
@@ -241,6 +250,19 @@ ADJUDICATED_LEAK_CANDIDATES = {
     # The same key, 2.2, read as `2 2`, against `(-2, 2)` in the long description of the
     # free-response figure, once for each of its four parts: unrelated quantities.
     *(("bc-1-mcq-a-q23", f"bc-1-frq-b-q01/{part}", "stimulus", "2 2") for part in "abcd"),
+    # Generic series notation in the explanations of bc-1-frq-b-q04 (a, b and c): the words of
+    # the general term `... x^(2n+1) / (2n+1)` against option D of bc-1-mcq-a-q24 (a different
+    # function's series, with a factorial) and the sum header `sum_{n=0}^{infty} (-1)^n` against
+    # options A, B and D of bc-1-mcq-a-q28 (a Taylor series about x = 2). Neither reveals a value
+    # of q04: coincident notation only.
+    *(
+        ("bc-1-frq-b-q04/" + part, "bc-1-mcq-a-q24", "option D", "nx 2n 1 <div> 2n 1")
+        for part in "abc"
+    ),
+    *(
+        ("bc-1-frq-b-q04/b", "bc-1-mcq-a-q28", f"option {option}", "sum_ n 0 infty 1 n")
+        for option in "ABD"
+    ),
 }
 
 
