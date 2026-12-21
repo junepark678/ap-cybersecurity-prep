@@ -33,10 +33,16 @@ async function trace(calculator: Locator, parameter: string, value: string, read
   await expect(path.getByRole('status')).toHaveText(readout);
 }
 
+async function labBlocks(unit: number): Promise<string[]> {
+  const worksheet = await readFile(join(repoRoot, `study-bc/practice/unit-${unit}.md`), 'utf8');
+  const sections = worksheet.split(/^\*\*Calculator lab — [^\n]+\*\*$/m);
+  expect(sections, `one calculator lab in Unit ${unit}`).toHaveLength(2);
+  const lab = sections[1]!.split(/^(?:#{1,6} |\*\*Paper route\.\*\*)/m, 1)[0]!;
+  return [...lab.matchAll(/^```text\n([\s\S]*?)\n```$/gm)].map(match => match[1]!);
+}
+
 test('Unit 9 worksheet inputs draw polar paths, find the angle roots, and evaluate the area @file', async ({ page, appUrl }) => {
-  const worksheet = await readFile(join(repoRoot, 'study-bc/practice/unit-9.md'), 'utf8');
-  const lab = worksheet.split('**Calculator lab — Survey outside a planted bed**')[1] ?? '';
-  const blocks = [...lab.matchAll(/^```text\n([\s\S]*?)\n```$/gm)].map(match => match[1]!);
+  const blocks = await labBlocks(9);
   expect(blocks.map(block => block.split('\n').length)).toEqual([2, 1, 1]);
   const [polar, gap, area] = blocks as [string, string, string];
 

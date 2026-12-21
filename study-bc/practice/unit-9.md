@@ -63,7 +63,8 @@ which boundary is farther out on the positive horizontal axis and on the
 positive vertical axis.
 
 **2. Draw and trace.** In an app section that allows graphing, open **Calculator**.
-Choose **Graphing** under **Mode** if the app offers a mode switch.
+If the section allows both calculators, select **Graphing** under **Mode**.
+A graphing-only section opens directly in that mode.
 For standalone practice, open `app/dist/gallery-calculator.html` from the local
 development build and choose **Graphing** under **Module calculator policy**.
 Use an empty workspace or choose **Clear all** in an attempt reserved for this lab.
@@ -90,7 +91,8 @@ y={0<=x<=2*pi:5+2*sin(x)-(4+2*cos(x))}
 Under **Points**, set **Show** to **Roots** and read the **Points found** list.
 Call the smaller and larger root \(a\) and \(b\). Keep at least six decimal
 places. Give their units and test the sign of the radial difference on each
-side of the roots and between them. Explain which interval to use.
+side of the roots and between them. Try the positive horizontal and vertical
+axes and the end of the turn. Explain which interval to use.
 
 **4. Find the area.** Write the polar area integral by hand. In a new row, type
 `a=` followed by the smaller root and press **Enter**. Repeat with `b=` and

@@ -105,7 +105,12 @@ A=\tfrac12\int_a^b[(5+2\sin\theta)^2-(4+2\cos\theta)^2]\,d\theta.
 After expansion, the integrand including the factor of one-half is
 \(9/2+10\sin\theta-8\cos\theta-2\cos(2\theta)\). An antiderivative is
 \((9/2)\theta-10\cos\theta-8\sin\theta-\sin(2\theta)\).
-The endpoint difference gives \(41.2012328559\), so the result is
+At these endpoints, the sine and cosine each change by \(-\sqrt{7}/2\),
+and \(\sin(2b)=\sin(2a)\). Since \(b-a=\pi+2d\), the exact area is
+\[
+9(\pi/2+d+\sqrt{7})\ \text{m}^2.
+\]
+This gives \(41.2012328559\) before rounding, so the result is
 \(41.201\) square meters, between zero and the enclosing disk area
 \(49\pi\) square meters.
 
