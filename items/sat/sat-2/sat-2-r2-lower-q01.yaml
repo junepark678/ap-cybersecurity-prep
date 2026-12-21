@@ -20,53 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: catalog-search
+  concept: seed-index-utility
   evidence_kind: stated-limitations
   direction: qualified-utility
 passage:
   kind: text
   paragraphs:
-  - 'A city archive''s new catalog lets researchers search letters by subject, date, and recipient. The
-    archivist cautions that the system is not a complete account of the collection: several boxes remain
-    uncataloged, and older records sometimes use inconsistent names. Still, she says the catalog is ______
-    for locating correspondence that has already been entered, because its filters narrow a large set
-    of records to a manageable group.'
+  - 'A conservatory''s seed-exchange desk accepts packets from gardeners across the region. Staff
+    sort each packet by plant type and growing season, but they do not test every seed for viability.
+    The coordinator therefore describes the online index as ______: it helps visitors find packets
+    suited to a particular garden, though it cannot promise that every listed seed will sprout.
+    She recommends checking the packet notes before making a planting plan.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: useful
-  B: comprehensive
-  C: redundant
-  D: arbitrary
+  A: practical
+  B: exhaustive
+  C: decorative
+  D: obsolete
 key: A
 support:
   quotes:
-  - its filters narrow a large set of records to a manageable group
+  - it helps visitors find packets suited to a particular garden
 rationale:
 - type: paragraph
-  text: Choice A is correct. Although the catalog has gaps, its filters do help researchers locate entered
-    letters, so useful fits the limited claim.
+  text: Choice A is correct. The index narrows choices by plant type and season, so it is useful
+    for planning even though it cannot guarantee germination.
 - type: paragraph
-  text: Choice B is incorrect. The uncataloged boxes and inconsistent records prevent the catalog from
-    covering the whole collection.
+  text: Choice B is incorrect. The staff do not test every seed, so the index does not provide complete
+    information about viability.
 - type: paragraph
-  text: Choice C is incorrect. The passage says the filters narrow the records, not that they duplicate
-    another tool.
+  text: Choice C is incorrect. The index has a search function for selecting packets; it is not
+    merely ornamental.
 - type: paragraph
-  text: Choice D is incorrect. The archive's limitations do not suggest that its searchable entries were
-    chosen at random.
+  text: Choice D is incorrect. Nothing suggests the index is out of date; its limits concern seed
+    testing.
 distractors:
 - option: B
-  error: scope
-  note: The uncataloged boxes and inconsistent records prevent the catalog from covering the whole collection.
+  error: overstated-coverage
+  note: The staff do not test every seed, so the index does not provide complete information about
+    viability.
 - option: C
-  error: opposite-function
-  note: The passage says the filters narrow the records, not that they duplicate another tool.
+  error: function-confusion
+  note: The index has a search function for selecting packets; it is not merely ornamental.
 - option: D
-  error: evaluation
-  note: The archive's limitations do not suggest that its searchable entries were chosen at random.
+  error: unsupported-obsolescence
+  note: Nothing suggests the index is out of date; its limits concern seed testing.

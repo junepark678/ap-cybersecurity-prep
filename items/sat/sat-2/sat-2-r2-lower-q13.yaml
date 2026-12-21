@@ -20,53 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: inference-from-replication
-  concept: materials-process
+  concept: individual-reworking-of-family-tradition
   evidence_kind: cross-batch-pattern
   direction: identify-likely-cause
 passage:
   kind: text
   paragraphs:
-  - A ceramicist testing glazes kept a notebook of kiln results. One glaze appeared gray when the kiln
-    cooled quickly, but the same mixture looked blue after a slower cooling cycle. At first she suspected
-    that a trace mineral in the clay was responsible. She then repeated both cooling schedules with several
-    batches from different clay suppliers. The color shift followed the cooling schedule in every batch,
-    while the suppliers' clays varied in mineral content. She now plans to adjust cooling time before
-    changing her recipe.
+  - In a novella draft, a young violinist refuses to perform the melody her family expects at a
+    neighborhood gathering. In the next chapter, she listens to the same tune played slowly by her
+    younger brother and notices that he has changed its ending. She asks him to teach her the new
+    version, then practices it alone before the following gathering. The narrator never says whether
+    the family approves, but describes the violinist carrying the altered melody with her on the
+    walk home.
 stem:
 - type: paragraph
   text: What is most reasonably inferred about the ceramicist's view of the color shift?
 options:
-  A: She has proved that mineral content can never affect glaze color.
-  B: She plans to stop testing different cooling schedules.
-  C: Cooling time seems more likely than mineral content to explain the shift.
-  D: She believes every supplier's clay contains the same minerals.
+  A: She may be rejecting every family musical tradition.
+  B: Her brother may have changed the tune to embarrass her.
+  C: She may be reshaping a family tradition on her own terms.
+  D: Her family may already have accepted the change as its custom.
 key: C
 support:
   quotes:
-  - The color shift followed the cooling schedule in every batch
+  - She asks him to teach her the new version, then practices it alone
+  - The narrator never says whether the family approves
 rationale:
 - type: paragraph
-  text: Choice C is correct. The effect followed cooling time across suppliers with varying mineral content,
-    prompting her to adjust cooling before altering the recipe.
+  text: Choice C is correct. She moves from refusal to interest in a version she can practice herself,
+    suggesting a personal shift without settling the family’s response.
 - type: paragraph
-  text: Choice A is incorrect. The repeated trials favor cooling time here but do not rule out mineral
-    effects in all cases.
+  text: Choice A is incorrect. She continues to engage with a changed version of a family tune,
+    so rejection of every tradition is not supported.
 - type: paragraph
-  text: Choice B is incorrect. Her plan to adjust cooling time indicates that she intends to work with
-    that variable.
+  text: Choice B is incorrect. The passage gives no sign of an intent to embarrass her; she asks
+    him to teach her version.
 - type: paragraph
-  text: Choice D is incorrect. The passage says the suppliers' clays varied in mineral content.
+  text: Choice D is incorrect. The narrator leaves the family’s approval unresolved.
 distractors:
 - option: A
-  error: overgeneralized-conclusion
-  note: The repeated trials favor cooling time here but do not rule out mineral effects in all cases.
+  error: overgeneralized-rejection
+  note: She continues to engage with a changed version of a family tune, so rejection of every tradition
+    is not supported.
 - option: B
-  error: opposite-plan
-  note: Her plan to adjust cooling time indicates that she intends to work with that variable.
+  error: motive-invention
+  note: The passage gives no sign of an intent to embarrass her; she asks him to teach her version.
 - option: D
-  error: contradicted-variation
-  note: The passage says the suppliers' clays varied in mineral content.
+  error: unresolved-outcome-as-fact
+  note: The narrator leaves the family’s approval unresolved.

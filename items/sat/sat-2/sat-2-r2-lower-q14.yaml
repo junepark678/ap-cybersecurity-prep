@@ -20,53 +20,61 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: inference-from-process
-  concept: document-digitization
+  concept: scope-of-trained-document-recognition
   evidence_kind: training-and-review
   direction: infer-qualified-improvement
 passage:
   kind: text
   paragraphs:
-  - A neighborhood archive digitized a collection of handwritten shop ledgers, hoping researchers could
-    search them by product name. Its first transcription software performed well on clean pages but often
-    misread faded ink and crowded columns. Volunteers corrected the errors, and the corrections were added
-    to a second training set. On later pages with similar damage, the revised software made fewer mistakes.
-    The archive still asks a person to review uncertain entries, since a legible transcription is useful
-    only if it preserves what the merchant actually wrote.
+  - A neighborhood archive digitized a collection of handwritten shop ledgers, hoping researchers
+    could search them by product name. Its first transcription software performed well on clean
+    pages but often misread faded ink and crowded columns. Volunteers corrected the errors, and
+    the corrections were added to a second training set. On later pages with similar damage, the
+    revised software made fewer mistakes. The archive still asks a person to review uncertain entries,
+    since a legible transcription is useful only if it preserves what the merchant actually wrote.
 stem:
 - type: paragraph
-  text: Which conclusion about the archive's digitization process is best supported?
+  text: What does the archive’s decision to retain human review most reasonably suggest about the
+    revised software?
 options:
-  A: The revised software now transcribes every ledger page accurately without help.
-  B: Volunteers replaced the software because it could not read any handwritten text.
-  C: Corrections improved the software on similar pages, though people still review uncertain entries.
-  D: The archive added new products to the ledgers to make them easier to search.
+  A: Its improved accuracy is limited to some kinds of damaged pages.
+  B: The volunteers’ corrections made the software less accurate on clean pages.
+  C: Human reviewers are mainly needed to add product names absent from the ledgers.
+  D: The archive considers faster transcription more important than faithful wording.
 key: C
 support:
   quotes:
-  - Volunteers corrected the errors, and the corrections were added to a second training set.
+  - On later pages with similar damage, the revised software made fewer mistakes.
+  - The archive still asks a person to review uncertain entries
 rationale:
 - type: paragraph
-  text: Choice C is correct. The second training set used volunteer corrections, and the revised software
-    made fewer errors on similarly damaged pages; uncertain entries still receive human review.
+  text: Choice C is correct. The archive wants product-name searching, but reviewers check uncertain
+    transcriptions for fidelity, not to add new names.
 - type: paragraph
-  text: Choice A is incorrect. The passage reports fewer errors on similar pages and says people still
-    review uncertain entries.
+  text: Choice A is incorrect. The revised software made fewer mistakes on later pages with damage
+    similar to the training examples, while uncertain entries still require review. This suggests
+    the improvement has a defined scope.
 - type: paragraph
-  text: Choice B is incorrect. The software handled clean pages and was revised with volunteers' corrections.
+  text: Choice B is incorrect. The passage reports improvement on similarly damaged pages and gives
+    no evidence that clean-page performance declined.
 - type: paragraph
-  text: Choice D is incorrect. The archive digitized and transcribed existing ledgers; it did not alter
-    their contents.
+  text: Choice D is incorrect. The archive explicitly treats preserving the merchant’s wording as
+    necessary for a useful transcription.
 distractors:
 - option: A
   error: absolute-overclaim
-  note: The passage reports fewer errors on similar pages and says people still review uncertain entries.
+  note: The revised software made fewer mistakes on later pages with damage similar to the training
+    examples, while uncertain entries still require review. This suggests the improvement has a
+    defined scope.
 - option: B
-  error: role-reversal
-  note: The software handled clean pages and was revised with volunteers' corrections.
+  error: unsupported-regression
+  note: The passage reports improvement on similarly damaged pages and gives no evidence that clean-page
+    performance declined.
 - option: D
-  error: unsupported-action
-  note: The archive digitized and transcribed existing ledgers; it did not alter their contents.
+  error: priority-reversal
+  note: The archive explicitly treats preserving the merchant’s wording as necessary for a useful
+    transcription.

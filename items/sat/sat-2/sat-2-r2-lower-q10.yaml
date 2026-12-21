@@ -20,56 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-selection
-  concept: plant-physiology
+  concept: delayed-treatment-effect-on-paper
   evidence_kind: temporal-measurements
   direction: support-delayed-effect
 passage:
   kind: text
   paragraphs:
-  - At a university greenhouse, researchers moved one group of seedlings from a dry chamber to a humid
-    one halfway through a monthlong trial. A second group stayed in the dry chamber. Both groups received
-    the same amount of light and water, and the researchers measured leaf area every week. The moved seedlings
-    showed little change in leaf area during their first week in humidity, then expanded more quickly
-    in the next two measurements. The comparison helps separate a delayed response to the new air conditions
-    from a steady difference between groups.
+  - A conservator tested whether a brief humidification step would make brittle archival paper easier
+    to flatten. She treated one set of folded pages and left a matched set untreated, then measured
+    how far each page opened under the same gentle weight. Treated pages opened no farther immediately
+    than the controls, but they opened wider after resting overnight. The conservator wondered whether
+    the treatment's effect depended on time rather than simply on which pages had been selected.
 stem:
 - type: paragraph
-  text: Which finding, if true, would most directly support the researchers' interpretation of a delayed
-    response to humidity?
+  text: Which finding, if true, would most directly support the researchers' interpretation of a
+    delayed response to humidity?
 options:
-  A: Faster leaf growth began after a week in the humid chamber.
-  B: The moved seedlings were larger than the other group before the trial began.
-  C: Both groups received equal light and water throughout the month.
-  D: The seedlings in the dry chamber had leaves of several different shapes.
+  A: The treated pages opened farther than the controls after resting overnight.
+  B: The treated pages were already flatter before the humidification step.
+  C: Both sets were placed under the same weight during measurement.
+  D: The control pages came from a different archive collection.
 key: A
 support:
   quotes:
-  - The moved seedlings showed little change in leaf area during their first week in humidity, then expanded
-    more quickly in the next two measurements.
+  - they opened wider after resting overnight
 rationale:
 - type: paragraph
-  text: Choice A is correct. That timing matches the claimed delay after transfer and distinguishes the
-    response from an immediate change.
+  text: Choice A is correct. The later difference after treatment supports an effect that emerged
+    with time.
 - type: paragraph
-  text: Choice B is incorrect. An initial size difference does not support a response that begins after
-    transfer.
+  text: Choice B is incorrect. An initial difference would suggest the groups differed before treatment,
+    not that the treatment caused a delayed change.
 - type: paragraph
-  text: Choice C is incorrect. This confirms controlled conditions but does not show the predicted delayed
-    growth pattern.
+  text: Choice C is incorrect. This confirms a controlled measurement but does not itself show a
+    delayed treatment effect.
 - type: paragraph
-  text: Choice D is incorrect. Leaf shape variation in the comparison group does not establish a delayed
-    response to humidity.
+  text: Choice D is incorrect. Different collections would introduce a possible source difference
+    instead of supporting the treatment interpretation.
 distractors:
 - option: B
-  error: baseline-confound
-  note: An initial size difference does not support a response that begins after transfer.
+  error: baseline-difference
+  note: An initial difference would suggest the groups differed before treatment, not that the treatment
+    caused a delayed change.
 - option: C
-  error: control-not-response
-  note: This confirms controlled conditions but does not show the predicted delayed growth pattern.
+  error: method-not-result
+  note: This confirms a controlled measurement but does not itself show a delayed treatment effect.
 - option: D
-  error: irrelevant-variation
-  note: Leaf shape variation in the comparison group does not establish a delayed response to humidity.
+  error: confound-introduction
+  note: Different collections would introduce a possible source difference instead of supporting
+    the treatment interpretation.

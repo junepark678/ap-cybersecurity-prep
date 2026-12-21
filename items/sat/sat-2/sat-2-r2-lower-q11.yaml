@@ -20,21 +20,21 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: data-evidence
-  concept: coating-performance
+  concept: same-time-color-retention-comparison
   evidence_kind: matched-time-comparison
   direction: compare-retention
 passage:
   kind: text
   paragraphs:
-  - A materials lab tested three washable coatings on cotton swatches, applying each coating at the same
-    thickness. After the swatches dried, technicians exposed them to identical amounts of bright light
-    and recorded the percentage of each swatch's original color remaining. The lab was interested in whether
-    one coating slowed fading, not in how dark a fabric looked before exposure. A separate untreated swatch
-    served as a baseline.
+  - A materials lab compared washable coatings on cotton swatches, applying each at the same thickness.
+    The table reports the two coated samples selected for comparison, A and C, alongside an untreated
+    baseline. Technicians exposed all swatches to identical amounts of bright light and recorded
+    the percentage of original color remaining. The question was which coating better slowed fading,
+    rather than which fabric looked darkest before exposure.
   table:
     columns:
     - Exposure (hours)
@@ -54,39 +54,42 @@ passage:
       - '61'
       - '76'
       - '54'
-    alt: 'Table with the columns Exposure (hours) and then Coating A (%), Coating C (%), Untreated (%).
-      3: 88, 93, 79; 6: 75, 84, 66; 12: 61, 76, 54.'
+    alt: 'Table with the columns Exposure (hours) and then Coating A (%), Coating C (%), Untreated
+      (%). 3: 88, 93, 79; 6: 75, 84, 66; 12: 61, 76, 54.'
 stem:
 - type: paragraph
-  text: Which choice best uses the table to support the claim that coating C slowed fading more than coating
-    A?
+  text: Which choice best uses the table to support the claim that coating C slowed fading more
+    than coating A?
 options:
-  A: At 3 hours, coating A retained 88% of its color.
-  B: The untreated swatch retained 54% of its color after 12 hours.
-  C: Coating C retained 91% after 3 hours, while coating A retained 82% after 6 hours.
-  D: At 12 hours, C retained 76% of its color; A retained 61%.
+  A: At 3 hours, coating A retained 88% of its original color.
+  B: The untreated swatch retained 54% after 12 hours.
+  C: At 3 hours C retained 93%, while A retained 75% after 6 hours.
+  D: At 12 hours, C retained 76% and A retained 61%.
 key: D
 support:
   quotes:
-  - applying each coating at the same thickness
+  - Exposure (hours)
+  - Coating A (%)
+  - Coating C (%)
 rationale:
 - type: paragraph
-  text: Choice D is correct. At the same exposure time, C has a higher retention percentage than A, directly
-    showing less fading.
+  text: Choice D is correct. At the same 12-hour exposure, C retained 76% versus A’s 61%, directly
+    supporting slower fading with C.
 - type: paragraph
-  text: Choice A is incorrect. A's value alone cannot establish that C slowed fading more than A.
+  text: Choice A is incorrect. A’s single result does not compare its fading with coating C.
 - type: paragraph
-  text: Choice B is incorrect. The claim compares coatings C and A, not coating C with the untreated baseline.
+  text: Choice B is incorrect. The baseline is not one of the two coatings being compared.
 - type: paragraph
-  text: Choice C is incorrect. Different exposure durations prevent this pair from isolating which coating
-    slowed fading more.
+  text: Choice C is incorrect. These figures are transcribed correctly, but they come from different
+    exposure times and cannot establish which coating faded less over the same interval.
 distractors:
 - option: A
-  error: single-value-no-contrast
-  note: A's value alone cannot establish that C slowed fading more than A.
+  error: single-value
+  note: A’s single result does not compare its fading with coating C.
 - option: B
-  error: wrong-comparison
-  note: The claim compares coatings C and A, not coating C with the untreated baseline.
+  error: baseline-substitution
+  note: The baseline is not one of the two coatings being compared.
 - option: C
   error: unequal-time-comparison
-  note: Different exposure durations prevent this pair from isolating which coating slowed fading more.
+  note: These figures are transcribed correctly, but they come from different exposure times and
+    cannot establish which coating faded less over the same interval.

@@ -20,56 +20,59 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: causal-inference
-  concept: program-evaluation
+  concept: selection-confound-in-observational-program
   evidence_kind: observational-comparison
   direction: qualify-causal-claim
 passage:
   kind: text
   paragraphs:
-  - 'In one district, a municipal program offered small grants to storefronts that restored their original
-    signs. The program''s records show that participating shops were more likely than nonparticipants
-    to remain open three years later. Yet the comparison does not establish that sign restoration caused
-    the difference: shops able to complete an application may already have had steadier finances or more
-    committed owners. The records do suggest a useful question for future research—whether a modest public
-    investment can help preserve businesses that otherwise face pressure to close.'
+  - 'In one district, a municipal program offered small grants to storefronts that restored their
+    original signs. The program''s records show that participating shops were more likely than nonparticipants
+    to remain open three years later. Yet the comparison does not establish that sign restoration
+    caused the difference: shops able to complete an application may already have had steadier finances
+    or more committed owners. The records do suggest a useful question for future research—whether
+    a modest public investment can help preserve businesses that otherwise face pressure to close.'
 stem:
 - type: paragraph
   text: Which conclusion is best supported by the passage?
 options:
-  A: Restoring original signs may have helped participating shops stay open.
-  B: Nonparticipating shops had less committed owners than participating shops.
-  C: The grant program had no effect on any shop's chance of remaining open.
-  D: The survival gap could reflect the program, differences among shops, or both.
+  A: The grant may have contributed to the participating shops’ higher survival rate.
+  B: The application process ensured that only financially stable shops received grants.
+  C: The difference in survival proves the grants were ineffective.
+  D: The records show an association, but shop differences may explain some of the survival gap.
 key: D
 support:
   quotes:
-  - The program's records show that participating shops were more likely than nonparticipants to remain
-    open three years later.
+  - participating shops were more likely than nonparticipants to remain open three years later
+  - shops able to complete an application may already have had steadier finances or more committed
+    owners
 rationale:
 - type: paragraph
-  text: Choice D is correct. The passage reports greater survival among participants but identifies preexisting
-    advantages as a possible confound, so it does not establish causation.
+  text: Choice D is correct. The records establish a survival difference, while the application-related
+    differences could also contribute; the evidence cannot separate those possibilities.
 - type: paragraph
-  text: Choice A is incorrect. The records show an association, and the passage explicitly cautions that
-    it does not establish causation.
+  text: Choice A is incorrect. The association is compatible with a grant effect, but the passage
+    also raises a possible selection difference, so this omits an important qualification.
 - type: paragraph
-  text: Choice B is incorrect. The passage offers owner commitment as a possible difference, not a measured
-    finding.
+  text: Choice B is incorrect. The passage suggests applicants may have been steadier beforehand;
+    it does not say the process ensured that or establish who received grants.
 - type: paragraph
-  text: Choice C is incorrect. The comparison cannot prove the effect was zero; it leaves the program's
-    contribution unresolved.
+  text: Choice C is incorrect. The passage leaves the grant’s effect unresolved; it does not show
+    that the program had no effect.
 distractors:
 - option: A
-  error: causal-certainty
-  note: The records show an association, and the passage explicitly cautions that it does not establish
-    causation.
+  error: incomplete-qualification
+  note: The association is compatible with a grant effect, but the passage also raises a possible
+    selection difference, so this omits an important qualification.
 - option: B
-  error: unsupported-comparison
-  note: The passage offers owner commitment as a possible difference, not a measured finding.
+  error: certainty-invention
+  note: The passage suggests applicants may have been steadier beforehand; it does not say the process
+    ensured that or establish who received grants.
 - option: C
   error: unsupported-null
-  note: The comparison cannot prove the effect was zero; it leaves the program's contribution unresolved.
+  note: The passage leaves the grant’s effect unresolved; it does not show that the program had
+    no effect.
