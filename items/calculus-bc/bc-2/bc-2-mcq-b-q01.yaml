@@ -1,0 +1,75 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q01
+slot:
+  number: 30
+  module: mcq-b
+  unit: 8
+  strand: u8-arc-length
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: formula, concept: arc-length-numerical}
+stem:
+  - type: paragraph
+    text: >-
+      The graph of (y = x^2/2) is considered for (0 \le x \le 2). What is the length of
+      this portion of the graph, to the nearest thousandth?
+options:
+  A: '\(2.000\)'
+  B: '\(2.500\)'
+  C: '\(2.958\)'
+  D: '\(3.500\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      Arc length is the integral of the square root of one plus the square of the derivative.
+      Here (y' = x), so the length is evaluated with the calculator's definite integral.
+  - type: math-display
+    tex: '\int_0^2 \sqrt{1+x^2}\,dx = \frac{1}{2}\left(2\sqrt{5}+\ln(2+\sqrt{5})\right) \approx 2.957886'
+methods:
+  - name: arc-length-integral
+    summary: Set up the arc-length integral from the derivative and evaluate it numerically.
+  - name: antiderivative-and-evaluation
+    summary: Use the antiderivative of the square-root expression and evaluate at the bounds.
+distractors:
+  - option: A
+    error: integrated-the-derivative
+    note: Integrated (y'=x) over the interval, obtaining the vertical change instead of arc length.
+  - option: B
+    error: used-linear-endpoint-distance
+    note: Used a rough straight-line distance based on the horizontal and vertical changes rather than the curved length.
+  - option: D
+    error: added-derivative-before-squaring
+    note: Used an incorrect integrand that overestimates the arc-length integrand across the interval.
+calculator_path:
+  - op: integral
+    expr: "sqrt(1+x^2)"
+    from: "0"
+    to: "2"
+    reads: the arc-length integral from x = 0 to x = 2, approximately 2.957886
+skeleton: >-
+  Differentiate a quadratic curve, form the square-root arc-length integrand, and numerically
+  evaluate the definite integral over the stated interval.
+params:
+  two: 2
+  lower: 0
+  upper: 2
+bindings:
+  - {in: stem, text: 'The graph of \(y = x^2/<<two>>\)'}
+  - {in: stem, text: 'for \(<<lower>> \le x \le <<upper>>\).'}
+  - {in: path, text: 'sqrt(1+x^2)'}
+  - {in: path, text: '0'}
+  - {in: path, text: '2'}
+task: 'What is the length of this portion of the graph, to the nearest thousandth?'

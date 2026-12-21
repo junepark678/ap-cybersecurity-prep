@@ -1,0 +1,69 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q04
+slot:
+  number: 33
+  module: mcq-b
+  unit: 6
+  strand: u6-ftc-evaluate
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: derivative-formula, concept: value-from-derivative-and-initial-value}
+stem:
+  - type: paragraph
+    text: >-
+      A differentiable function (f) satisfies (f(0)=2) and (f'(x)=\cos(2x)+x). What is
+      (f(\pi/2)), to the nearest thousandth?
+options:
+  A: '\(2.000\)'
+  B: '\(2.500\)'
+  C: '\(2.734\)'
+  D: '\(3.234\)'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      By the Fundamental Theorem of Calculus, (f(\pi/2)=f(0)+\int_0^{\pi/2}f'(x)\,dx).
+      Integrating the cosine term gives zero over these bounds, while the integral of (x) is
+      \(\pi^2/8\). Thus (f(\pi/2)=2+\pi^2/8\approx3.234).
+methods:
+  - name: ftc-with-initial-value
+    summary: Add the definite integral of the derivative to the known initial value.
+  - name: antiderivative-evaluation
+    summary: Find an antiderivative of the derivative and use the initial value to evaluate the change.
+distractors:
+  - option: A
+    error: ignored-accumulated-change
+    note: Returned the initial value without adding the net change in (f) over the interval.
+  - option: B
+    error: integrated-cosine-as-positive-area
+    note: Added a positive cosine contribution instead of recognizing its signed integral is zero on the interval.
+  - option: C
+    error: omitted-initial-value
+    note: Reported only the net change \(\pi^2/8\) and omitted (f(0)=2).
+calculator_path:
+  - op: integral
+    expr: "cos(2*x)+x"
+    from: "0"
+    to: "pi/2"
+    reads: the net change in f from 0 to pi/2, approximately 1.233701
+skeleton: >-
+  Recover a function value from an initial value by integrating a trigonometric-polynomial derivative
+  over the interval.
+params: {initial_value: 2, lower: 0, frequency: 2}
+bindings:
+  - {in: stem, text: 'A differentiable function \(f\) satisfies \(f(<<lower>>)=<<initial_value>>\) and \(f\x27(x)=\\cos(<<frequency>>x)+x\).'}
+  - {in: path, text: 'cos(2*x)+x'}
+  - {in: path, text: '0'}
+task: 'What is \(f(\pi/2)\), to the nearest thousandth?'

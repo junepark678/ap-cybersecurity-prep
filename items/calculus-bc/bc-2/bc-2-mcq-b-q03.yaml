@@ -1,0 +1,74 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q03
+slot:
+  number: 32
+  module: mcq-b
+  unit: 2
+  strand: u2-tangent-line
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [derivative, root]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: formula, concept: tangent-parallel-to-secant}
+stem:
+  - type: paragraph
+    text: >-
+      Let (f(x)=\sin x). On the interval from 0 to \(\pi/2\), at what value of (x) is the
+      tangent line to the graph parallel to the secant line through the interval's endpoints?
+options:
+  A: '\(0.500\)'
+  B: '\(0.700\)'
+  C: '\(0.881\)'
+  D: '\(1.200\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      The secant slope is \((f(\pi/2)-f(0))/(\pi/2-0)=2/\pi\). A parallel tangent must have
+      (f'(x)=\cos x=2/\pi). Solve this equation numerically on the interval; its solution is
+      (x=\arccos(2/\pi)\approx0.880689).
+methods:
+  - name: derivative-and-root
+    summary: Find the derivative, equate it to the endpoint secant slope, and solve numerically.
+  - name: mean-value-theorem-slope
+    summary: Compute the secant slope and use a numerical root finder on the derivative minus that slope.
+distractors:
+  - option: A
+    error: used-midpoint
+    note: Chose the midpoint of the interval without requiring the tangent slope to equal the secant slope.
+  - option: B
+    error: equated-function-to-secant-slope
+    note: Solved \(\sin x=2/\pi\), using the function value instead of the derivative value.
+  - option: D
+    error: used-slope-complement
+    note: Solved \(\cos x=1-2/\pi\), subtracting the secant slope from 1 before solving.
+calculator_path:
+  - op: derivative
+    expr: "sin(x)"
+    at: "x"
+    reads: the derivative function cos(x)
+  - op: root
+    expr: "cos(x)-2/pi"
+    from: "0"
+    to: "pi/2"
+    reads: the x-value where the tangent slope equals the secant slope, approximately 0.880689
+skeleton: >-
+  Compute the secant slope of a trigonometric function, then solve for a point where its derivative
+  equals that slope.
+params: {lower: 0, frequency: 1}
+bindings:
+  - {in: stem, text: 'Let \(f(x)=\\sin(<<frequency>>x)\).'}
+  - {in: path, text: 'sin(x)'}
+  - {in: path, text: 'cos(x)-2/pi'}
+  - {in: path, text: '0'}
+task: 'at what value of \(x\) is the tangent line to the graph parallel to the secant line through the interval\x27s endpoints?'
