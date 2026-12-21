@@ -1,0 +1,76 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q17
+slot:
+  number: 17
+  module: mcq-a
+  unit: 6
+  strand: u6-parts
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: parts-polynomial-times-trig
+stem:
+- type: paragraph
+  text: Let \(f(x) = x \sin 3x\). Which of the following is \(\int f(x)\,dx\)?
+options:
+  A: \(-\frac{x}{3}\cos 3x + \frac{1}{9}\sin 3x + C\)
+  B: \(-\frac{x}{3}\cos 3x - \frac{1}{9}\sin 3x + C\)
+  C: \(-x\cos 3x + \frac{1}{3}\sin 3x + C\)
+  D: \(-\frac{x^2}{6}\cos 3x + C\)
+key: A
+solution:
+- type: paragraph
+  text: >-
+    Integrate by parts with \(u = x\) and \(dv = \sin 3x\,dx\). Then \(du = dx\) and \(v = -\frac{1}{3}\cos
+    3x\).
+- type: math-display
+  tex: >-
+    \int x \sin 3x\,dx = -\frac{x}{3}\cos 3x + \frac{1}{3}\int \cos 3x\,dx = -\frac{x}{3}\cos 3x + \frac{1}{9}\sin
+    3x + C
+methods:
+- name: integration-by-parts
+  summary: >-
+    Take u = x and dv = sin 3x dx, then integrate v du, which is a constant multiple of cos 3x.
+- name: tabular-integration
+  summary: >-
+    Differentiate x down to 0 in one column and integrate sin 3x twice in the other, with alternating
+    signs.
+distractors:
+- option: B
+  error: sign-error-in-the-second-integral
+  note: >-
+    Set up the parts correctly but integrated cos 3x as -(1/3) sin 3x, so the last term has the wrong
+    sign.
+- option: C
+  error: omitted-the-chain-factor-in-v
+  note: >-
+    Integrated sin 3x as -cos 3x, leaving out the factor 1/3 in v, so the first term loses its 1/3.
+- option: D
+  error: product-of-the-antiderivatives
+  note: >-
+    Integrated each factor separately, x to x^2/2 and sin 3x to -(1/3) cos 3x, and multiplied the results.
+skeleton: >-
+  Integrate a linear polynomial times a sine of a multiple of x by parts, keeping the factors from the
+  inner derivative and the signs of the two terms.
+params:
+  frequency: 3
+bindings:
+- in: stem
+  text: \(f(x) = x \sin <<frequency>>x\)
+task: Which of the following is \(\int f(x)\,dx\)?

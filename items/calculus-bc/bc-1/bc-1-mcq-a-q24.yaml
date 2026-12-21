@@ -1,0 +1,73 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q24
+slot:
+  number: 24
+  module: mcq-a
+  unit: 10
+  strand: u10-series-operations
+  skill_group: 2.C-2.E
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: construct
+    given: formula
+    concept: series-by-termwise-integration
+stem:
+- type: paragraph
+  text: >-
+    Let \(g(x) = \int_0^x e^{-3t^2}\,dt\). Which of the following is the Maclaurin series for \(g\)?
+options:
+  A: \(\sum_{n=0}^{\infty} \frac{(-3)^n x^{2n}}{n!}\)
+  B: \(\sum_{n=0}^{\infty} \frac{(-3)^n x^{2n+1}}{n!}\)
+  C: \(\sum_{n=0}^{\infty} \frac{(-3)^n x^{2n+1}}{n!(2n+1)}\)
+  D: \(\sum_{n=0}^{\infty} \frac{(-3)^n x^{2n+1}}{(2n+1)!}\)
+key: C
+solution:
+- type: paragraph
+  text: >-
+    Substitute \(u = -3t^2\) in \(e^u = \sum_{n=0}^{\infty} \frac{u^n}{n!}\) to get \(e^{-3t^2} = \sum_{n=0}^{\infty}
+    \frac{(-3)^n t^{2n}}{n!}\). Integrate term by term from 0 to \(x\); the antiderivative of \(t^{2n}\)
+    is \(\frac{t^{2n+1}}{2n+1}\).
+- type: math-display
+  tex: g(x) = \sum_{n=0}^{\infty} \frac{(-3)^n x^{2n+1}}{n!(2n+1)}
+methods:
+- name: termwise-integration-of-the-exponential-series
+  summary: >-
+    Write the series for the integrand, integrate each term from 0 to x, and divide each coefficient by
+    its new exponent.
+distractors:
+- option: A
+  error: series-of-the-integrand
+  note: Wrote the Maclaurin series of the integrand in x and did not integrate it.
+- option: B
+  error: raised-the-exponent-without-dividing
+  note: >-
+    Raised each exponent by 1 but did not divide each coefficient by the new exponent 2n + 1.
+- option: D
+  error: factorial-of-the-new-exponent
+  note: >-
+    Divided by (2n + 1)! as in the series for sine, replacing n! instead of also dividing by 2n + 1.
+skeleton: >-
+  Write the exponential series for the integrand with a quadratic exponent, integrate termwise from zero,
+  and divide each coefficient by its new exponent.
+params:
+  lower: 0
+  coefficient: 3
+  power: 2
+bindings:
+- in: stem
+  text: \(g(x) = \int_<<lower>>^x e^{-<<coefficient>>t^<<power>>}\,dt\)
+task: Which of the following is the Maclaurin series for \(g\)?

@@ -1,0 +1,109 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q25
+slot:
+  number: 25
+  module: mcq-a
+  unit: 8
+  strand: u8-area
+  skill_group: 2.C-2.E
+  representation: graphical
+  figure: region
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: setup
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: set-up
+    given: region
+    concept: area-between-curves-horizontal-slices
+stem:
+- type: paragraph
+  text: >-
+    Let \(R\) be the region in the first quadrant bounded by the graphs of \(y = \sqrt{x}\) and \(y =
+    \frac{x}{3}\), as shown. Which of the following integrals gives the area of \(R\)?
+- type: figure
+figure:
+  spec: figures/bc-1-mcq-a-q25.fig.yaml
+  svg: figures/bc-1-mcq-a-q25.svg
+  alt: >-
+    Graph of y = √x and y = x/3 with the region between them shaded from x = 0 to x = 9, and 2 marked
+    points.
+  long_description: >-
+    Reading from left to right, the curve y = √x starts at (0, 0), rises to (10, 3.16). Reading from left
+    to right, the curve y = x/3 starts at (0, 0), rises to (10, 3.33). The shaded region is bounded above
+    by the curve y = √x, below by the curve y = x/3, on the left by the vertical line x = 0 and on the
+    right by x = 9. The curve y = √x has the marked points (0, 0) and (9, 3).
+options:
+  A: \(\int_0^3 (3y - y^2)\,dy\)
+  B: \(\int_0^3 3y\,dy\)
+  C: \(\int_0^3 \left(\sqrt{y} - \frac{y}{3}\right)dy\)
+  D: \(\int_0^3 (3y - \sqrt{y})\,dy\)
+key: A
+solution:
+- type: paragraph
+  text: >-
+    The curves meet at \((0, 0)\) and \((9, 3)\), so the region lies between \(y = 0\) and \(y = 3\).
+    Use horizontal slices and solve each equation for \(x\): the right boundary is the line \(y = \frac{x}{3}\),
+    which is \(x = 3y\), and the left boundary is \(y = \sqrt{x}\), which is \(x = y^2\).
+- type: math-display
+  tex: \text{Area} = \int_0^3 (3y - y^2)\,dy
+methods:
+- name: horizontal-slices
+  summary: >-
+    Solve both boundaries for x, subtract the left boundary from the right boundary and integrate from
+    the lowest to the highest y-value of R.
+- name: vertical-slices-then-compare
+  summary: Integrate sqrt(x) - x/3 from 0 to 9 and find the option with the same value.
+distractors:
+- option: B
+  error: left-boundary-omitted
+  note: >-
+    Integrated only the right boundary x = 3y, which gives the area between the line and the y-axis.
+- option: C
+  error: boundaries-not-solved-for-x
+  note: >-
+    Integrated the difference of the two given functions, with x renamed y, without solving each equation
+    for x.
+- option: D
+  error: solved-the-root-for-x-incorrectly
+  note: Solved y = sqrt(x) for x as sqrt(y) instead of y^2.
+skeleton: >-
+  Set up the area between two curves with horizontal slices by solving each boundary for x and integrating
+  the right minus the left over the range of y.
+params:
+  divisor: 3
+  region_from: 0
+  region_to: 9
+bindings:
+- in: stem
+  text: >-
+    Let \(R\) be the region in the first quadrant bounded by the graphs of \(y = \sqrt{x}\) and \(y =
+    \frac{x}{<<divisor>>}\), as shown.
+- in: figure
+  at: curves.upper.expr
+  text: sqrt(x)
+- in: figure
+  at: curves.upper.label
+  text: y = √x
+- in: figure
+  at: curves.lower.expr
+  text: x/<<divisor>>
+- in: figure
+  at: curves.lower.label
+  text: y = x/<<divisor>>
+- in: figure
+  at: region.from
+  text: <<region_from>>
+- in: figure
+  at: region.to
+  text: <<region_to>>
+task: Which of the following integrals gives the area of \(R\)?

@@ -1,0 +1,33 @@
+schema_version: 1
+id: bc-1-mcq-a-q25
+kind: region
+title: Region R between y = √x and y = x/3
+window:
+  x: [-1, 10]
+  y: [-1, 4]
+grid:
+  step: 1
+scale: 46
+curves:
+  - id: upper
+    expr: "sqrt(x)"
+    domain: [0, 10]
+    label:
+      text: y = √x
+      x: "1.2"
+      y: "2.4"
+  - id: lower
+    expr: "x/3"
+    domain: [0, 10]
+    label:
+      text: y = x/3
+      x: "6.6"
+      y: "1.4"
+region:
+  upper: upper
+  lower: lower
+  from: 0
+  to: 9
+points:
+  - {curve: upper, x: 0, y: 0, mark: filled}
+  - {curve: upper, x: 9, y: 3, mark: filled}
