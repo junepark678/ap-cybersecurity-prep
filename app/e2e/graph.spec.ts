@@ -22,8 +22,14 @@ async function openLab(page: Page, appUrl: string, query = 'preset=mixed'): Prom
   await page.goto(new URL(`gallery-graph.html?${query}`, appUrl).href);
   await settled(page);
 }
-/** The graph has finished drawing: no sampling job is pending. */
-const settled = (page: Page) => expect(canvas(page)).toHaveAttribute('data-render', 'done');
+/**
+ * The graph has finished drawing (no sampling job is pending) and has found its points (#349): the roots the legend and the
+ * root buttons give are the checked ones, which come after the drawing.
+ */
+async function settled(page: Page): Promise<void> {
+  await expect(canvas(page)).toHaveAttribute('data-render', 'done');
+  await expect(page.locator('.Graph__pointsStatus')).not.toHaveText('Finding points…');
+}
 /** The table has its rows for the current start and step (aria-busy is false once they have arrived). */
 const tableSettled = (page: Page) => expect(page.locator('.Graph__table')).toHaveAttribute('aria-busy', 'false');
 const canvas = (page: Page) => page.locator('canvas.Graph__canvas');
@@ -154,7 +160,8 @@ test.describe('graph panel: curves', () => {
     await page.getByLabel('Row 3', { exact: true }).fill('g(x)=sin(x');
     await expect(legend(page).nth(2).locator('.Graph__facts')).toContainText('Expected');
     await page.getByLabel('Row 3', { exact: true }).fill('g(x)=cos(x)');
-    await expect(legend(page).nth(2).locator('.Graph__facts')).toContainText('Roots at x = -7.854');
+    // The checked roots, pi/2 + k pi to the digits the view tells apart.
+    await expect(legend(page).nth(2).locator('.Graph__facts')).toContainText('Roots at x = -7.85398, -4.71239, -1.5708, 1.5708, 4.71239, 7.85398.');
     await page.getByLabel('Row 3', { exact: true }).fill('k=2');
     await expect(legend(page).nth(2).locator('.Graph__facts')).toHaveText('k is a value, not a function of x, so it is not graphed.');
   });
@@ -433,18 +440,20 @@ test.describe('graph panel: tracing', () => {
     await expect(readout(page)).toContainText('Enter a number for x.');
   });
 
-  test('jumps to the next and previous root of the traced function', async ({ page, appUrl }) => {
+  test('jumps to the next and previous root of the traced function, the checked roots the points list shows', async ({ page, appUrl }) => {
     await openLab(page, appUrl, 'preset=roots');
     await page.getByLabel('Function', { exact: true }).selectOption({ label: 'g(x)' });
     await expect(readout(page)).toContainText('g(x): x = 0, y = 0.');
+    // Each root is chosen as a point, and read out with the digits its check supports.
     await button(page, 'Next root').click();
-    await expect(readout(page)).toContainText('g(x): x = 3.14159,');
+    await expect(readout(page)).toHaveText('Root of g(x): x = 3.14159265359, y = 0.');
+    await expect(page.locator('.Graph [role="option"][aria-selected="true"]')).toHaveText('Root of g(x)(3.14159265359, 0)');
     await button(page, 'Next root').click();
-    await expect(readout(page)).toContainText('g(x): x = 6.28319,');
+    await expect(readout(page)).toHaveText('Root of g(x): x = 6.28318530718, y = 0.');
     await button(page, 'Previous root').click();
     await button(page, 'Previous root').click();
     await button(page, 'Previous root').click();
-    await expect(readout(page)).toContainText('g(x): x = -3.14159,');
+    await expect(readout(page)).toHaveText('Root of g(x): x = -3.14159265359, y = 0.');
     for (let step = 0; step < 4; step += 1) await button(page, 'Previous root').click();
     await expect(readout(page)).toHaveText('No more roots in this direction.');
   });
@@ -512,7 +521,7 @@ test.describe('graph panel: keyboard and focus', () => {
     await openLab(page, appUrl);
     await button(page, 'Add row').focus();
     const names: string[] = [];
-    for (let step = 0; step < 25; step += 1) {
+    for (let step = 0; step < 27; step += 1) {
       await page.keyboard.press('Tab');
       names.push(await page.evaluate(() => {
         const element = document.activeElement as HTMLElement | null;
@@ -525,6 +534,8 @@ test.describe('graph panel: keyboard and focus', () => {
       'button:Pan left', 'button:Pan right', 'button:Pan up', 'button:Pan down', 'button:Zoom in', 'button:Zoom out', 'button:Reset view',
       expect.stringMatching(/^canvas:Graph of y1, f\(x\), g\(x\)\./),
       'select:Function', 'input:Trace position', 'input:x', 'button:Previous root', 'button:Next root',
+      // The points (#349): the filter, then the list box as one tab stop.
+      'select:Show', 'ul:Points found',
       'input:x min', 'input:x max', 'input:y min', 'input:y max', 'button:Apply bounds',
       'input:Start x', 'input:Step', 'button:Update table', 'button:Earlier rows', 'button:Later rows', 'button:Fit table to view',
       'div:Table of values, scrollable'
@@ -587,6 +598,48 @@ test.describe('graph panel: keyboard and focus', () => {
     }
   });
 
+  test('drops the search for the points of the old view at its next turn, and lists nothing from it (#349)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, 'preset=asymptotes&probe=1');
+    await canvas(page).focus();
+    const run = await page.evaluate(async () => {
+      const probe = (window as unknown as { __graphProbe: { slices: number[]; events: string[] } }).__graphProbe;
+      const element = document.querySelector('canvas.Graph__canvas') as HTMLCanvasElement;
+      const status = document.querySelector('.Graph__pointsStatus')!;
+      const key = (name: string): void => { element.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true })); };
+      const drawn = (): Promise<boolean> => new Promise(resolve => {
+        const check = (): void => { if (element.dataset.render === 'done') { watch.disconnect(); clearTimeout(giveUp); resolve(true); } };
+        const watch = new MutationObserver(check);
+        const giveUp = setTimeout(() => { watch.disconnect(); resolve(false); }, 10_000);
+        watch.observe(element, { attributes: true });
+        check();
+      });
+      // A new view: once it is drawn, its points are searched for. Let that search run a few turns.
+      key('ArrowRight');
+      await new Promise(resolve => setTimeout(resolve, 0));
+      const first = await drawn();
+      probe.slices.length = 0;
+      for (let wait = 0; wait < 500 && probe.slices.length < 3; wait += 1) await new Promise(resolve => setTimeout(resolve, 1));
+      const searching = status.textContent;
+      const mark = probe.slices.length;
+      // Another view while it is still searching. Until the new view is drawn, the status may say nothing else.
+      const said: string[] = [];
+      const watch = new MutationObserver(() => { said.push(status.textContent ?? ''); });
+      watch.observe(status, { childList: true, characterData: true, subtree: true });
+      key('ArrowRight');
+      await new Promise(resolve => setTimeout(resolve, 0));
+      const second = await drawn();
+      watch.disconnect();
+      return { first, second, searching, slices: probe.slices.slice(mark), said };
+    });
+    expect(run.first && run.second).toBe(true);
+    expect(run.searching).toBe('Finding points…');
+    // The search's queued turn reads nothing: it is dropped as the new view is rendered, before any work for it is done.
+    expect(run.slices[0]).toBe(0);
+    expect(run.said.every(text => text === 'Finding points…')).toBe(true);
+    await expect(summary(page)).toContainText('Showing x from -6 to 14');
+    await settled(page);
+  });
+
   test('cancels by the next slice: a new bound drops the sampling in progress at its next turn, and nothing from it reaches the screen', async ({ page, appUrl }) => {
     await openLab(page, appUrl, 'preset=asymptotes&probe=1');
     await canvas(page).focus();
@@ -621,9 +674,11 @@ test.describe('graph panel: keyboard and focus', () => {
 test.describe('graph panel: narrow window and zoom', () => {
   async function everyControlReachable(page: Page): Promise<void> {
     await expectNoHorizontalOverflow(page);
-    const controls = page.locator('.Graph button, .Graph input, .Graph select, .Graph canvas, .Graph .Graph__tableWrap');
+    const controls = page.locator('.Graph button, .Graph input, .Graph select, .Graph canvas, .Graph [role="listbox"], .Graph .Graph__tableWrap');
+    // The points list (#349) is there once the points of the view have been found.
+    await expect(page.locator('.Graph [role="listbox"]')).toBeVisible();
     const count = await controls.count();
-    expect(count).toBe(25);
+    expect(count).toBe(27);
     for (let index = 0; index < count; index += 1) {
       const control = controls.nth(index);
       await expectInView(control, page);
@@ -687,7 +742,7 @@ test.describe('graph panel: narrow window and zoom', () => {
       // The table fills in after the graph: tabbing while rows are still arriving moves the layout under the focus.
       await tableSettled(page);
       await button(page, 'Add row').focus();
-      for (let step = 0; step < 25; step += 1) {
+      for (let step = 0; step < 27; step += 1) {
         await page.keyboard.press('Tab');
         const box = await page.evaluate(() => {
           const rect = document.activeElement!.getBoundingClientRect();

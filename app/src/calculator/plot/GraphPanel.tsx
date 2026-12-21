@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { fitPointCount, fitText } from '../../text/fit';
 import { graphLine, graphText } from '../../text/graph';
 import { fitRows } from '../fit/fit';
@@ -6,18 +6,22 @@ import { readFitTable } from '../fit/state';
 import type { Clock, Scheduler } from '../scheduler';
 import type { Angle, Failure } from '../types';
 import { compileAll, type CompiledFunction, type PlotFunction } from './compile';
-import { CURVE_STYLES, curveStyle, drawGraph, MARGINS, plotRectOf, type CanvasSize } from './draw';
-import { factsOf } from './facts';
+import { CURVE_STYLES, curveStyle, drawGraph, MARGINS, plotRectOf, type CanvasSize, type PointMarker } from './draw';
+import { factsOf, type CheckedRoots } from './facts';
 import { fitCurve } from './fit-curve';
 import { parseNumber } from './input';
 import { browserScheduler, LatestJob, plotJob, tableJob, traceJob, type PlotEntry, type TraceResult } from './jobs';
 import { clamp, digitsFor, formatAt, formatColumn, formatNumber, niceStep, snapToStep, tidy, tidyFine } from './numbers';
+import { pointsJob, type GraphPoint, type PointNote, type PointsResult } from './points';
+import {
+  FILTER_LABEL, POINT_FILTERS, pointCoordinates, pointName, pointNoteText, pointSentence, pointWhere, shownBy, type PointFilter
+} from './points-text';
 import { tableOf, withTable, type PlotState } from './state';
 import {
   pageTable, tableForView, tableProblem, TABLE_LIMIT, TABLE_MIN_STEP, TABLE_ROWS, type TableRow, type TableSpec
 } from './table';
 import {
-  axisProblem, DEFAULT_VIEWPORT, panByFraction, panByPixels, pxToX, sameViewport, zoomAt, BOUND_LIMIT, type BoundsProblem, type Viewport
+  axisProblem, DEFAULT_VIEWPORT, panByFraction, panByPixels, pxToX, sameViewport, xToPx, yToPx, zoomAt, BOUND_LIMIT, type BoundsProblem, type Viewport
 } from './viewport';
 import './GraphPanel.css';
 
@@ -27,8 +31,9 @@ import './GraphPanel.css';
  * two things the calculator saves) and asks the owner to change it through `onStateChange`.
  *
  * Every number the canvas shows is also text: the legend lists each function's roots and breaks, the trace reads one
- * point out and moves by keyboard, and the table gives values at chosen x. Pan, zoom, bounds and trace all work from
- * the keyboard alone. Sampling runs in cooperative slices (scheduler.ts); changing the bounds or a function
+ * point out and moves by keyboard, the points list (#349) names every root, intersection, maximum, minimum and endpoint
+ * found and checked in the view, and the table gives values at chosen x. Pan, zoom, bounds, trace and choosing a point all
+ * work from the keyboard alone. Sampling runs in cooperative slices (scheduler.ts); changing the bounds or a function
  * cancels the sampling still running, so a stale picture can never replace a newer one.
  */
 export interface GraphPanelProps {
@@ -73,6 +78,7 @@ const boundsMessage = (problem: BoundsProblem, axis: 'x' | 'y'): string => {
 };
 
 interface PlotResult { readonly signature: string; readonly key: string; readonly entries: readonly PlotEntry[] }
+interface PointsRead { readonly key: string; readonly result: PointsResult }
 interface TraceRead { readonly key: string; readonly result: TraceResult }
 interface TableResult { readonly signature: string; readonly spec: TableSpec; readonly rows: readonly TableRow[] }
 
@@ -88,7 +94,8 @@ export function GraphPanel(props: GraphPanelProps) {
   const schedule = props.schedule ?? defaults.current.schedule;
   const now = props.now ?? defaults.current.now;
   const jobs = useMemo(() => ({
-    plot: new LatestJob({ schedule, now }), table: new LatestJob({ schedule, now }), trace: new LatestJob({ schedule, now })
+    plot: new LatestJob({ schedule, now }), table: new LatestJob({ schedule, now }), trace: new LatestJob({ schedule, now }),
+    points: new LatestJob({ schedule, now })
   }), [schedule, now]);
 
   // Functions are compiled once per distinct input; the compiled form holds no state, so jobs may share it.
@@ -145,14 +152,16 @@ export function GraphPanel(props: GraphPanelProps) {
   const panBy = (right: number, up: number): void => commitView(panByFraction(viewRef.current, right, up));
   const resetView = (): void => commitView(DEFAULT_VIEWPORT);
 
-  // Sampling. A new viewport, function or size cancels the job still running and starts another.
+  // Sampling. A new viewport, function or size cancels the job still running and starts another. Every job is started and
+  // cancelled in a layout effect, in the same task as the render that changes what it is for: a job for the old view never
+  // runs another turn after it (a passive effect waits for the next frame, and the old job would go on until then).
   const [plot, setPlot] = useState<PlotResult | null>(null);
   const viewKey = viewKeyOf(view);
   // What the picture in `plot` was sampled for. Pending is worked out from it in the same render that changes the view,
   // never set afterwards by an effect: a status line that already shows the new bounds must not still say it is drawn.
   const jobKey = `${signature}|${viewKey}|${columns}|${rect.height}`;
   const pending = active && !(plot !== null && plot.key === jobKey);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!active) {
       jobs.plot.cancel();
       return;
@@ -163,7 +172,7 @@ export function GraphPanel(props: GraphPanelProps) {
 
   const [tableResult, setTableResult] = useState<TableResult | null>(null);
   const table = tableOf(state);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!active) {
       jobs.table.cancel();
       return;
@@ -175,6 +184,40 @@ export function GraphPanel(props: GraphPanelProps) {
   const entries = plot && plot.signature === signature ? plot.entries : [];
   const plotted = entries.filter(entry => entry.curve);
 
+  // Points (#349): found once the drawing for the same view and size is in, in a job of their own, so the curves never wait.
+  const [pointsRead, setPointsRead] = useState<PointsRead | null>(null);
+  const drawnNow = plot !== null && plot.key === jobKey ? plot : null;
+  useLayoutEffect(() => {
+    if (!active || !drawnNow) {
+      jobs.points.cancel();
+      return;
+    }
+    const key = drawnNow.key;
+    jobs.points.start(pointsJob(plottable, drawnNow.entries, { view, columns, height: rect.height }), result => setPointsRead({ key, result }));
+    return () => jobs.points.cancel();
+  }, [jobs, drawnNow, active]);
+  const found = pointsRead && pointsRead.key === jobKey ? pointsRead.result : null;
+  /** The checked roots of one function, which the legend and the root buttons share with the points list; null while they are found. */
+  const rootsOf = (functionId: string): GraphPoint[] | null =>
+    found && found.points.filter(point => point.ids.length === 1 && point.ids[0] === functionId && point.kinds.includes('root'));
+  const checkedOf = (functionId: string): CheckedRoots | null => {
+    const roots = rootsOf(functionId);
+    if (!found || !roots) return null;
+    const own = (note: PointNote): boolean => 'ids' in note && note.ids.length === 1 && note.ids[0] === functionId;
+    return {
+      roots: roots.map(point => point.x),
+      zeroSpans: found.notes.flatMap(note => (note.kind === 'zero' && own(note) ? [[note.fromText, note.toText] as const] : [])),
+      complete: !found.notes.some(note => note.kind === 'unfinished' && own(note))
+    };
+  };
+  const pointsPending = active && found === null && plottable.length > 0;
+  const [pointFilter, setPointFilter] = useState<PointFilter>('all');
+  const shownPoints = found ? found.points.filter(point => shownBy(pointFilter, point)) : [];
+  // The chosen point, by key: it stays chosen while a recomputation finds it again, and is let go when the trace moves on.
+  const [chosenKey, setChosenKey] = useState<string | null>(null);
+  const chosen = shownPoints.find(point => point.key === chosenKey) ?? null;
+  const labelOf = (functionId: string): string => compiled.find(fn => fn.id === functionId)?.label ?? functionId;
+
   // Tracing: one function at one x. Not saved: only the viewport and the table persist.
   const [traceId, setTraceId] = useState<string | null>(null);
   const [traceAt, setTraceAt] = useState<number | null>(null);
@@ -185,12 +228,11 @@ export function GraphPanel(props: GraphPanelProps) {
   const traceXText = (x: number): string => formatAt(x, traceStep);
   const traceFn = plottable.find(fn => fn.id === traceId) ?? plottable[0] ?? null;
   const traceX = traceAt ?? snapToStep((view.xMin + view.xMax) / 2, traceStep);
-  const traceEntry = traceFn ? entries.find(entry => entry.id === traceFn.id) ?? null : null;
   // The value is read in a job, never during a render: the rows the function names can be many, and the first reading
   // prepares them all. What was read for another x or function is not shown.
   const [traceRead, setTraceRead] = useState<TraceRead | null>(null);
   const traceKey = traceFn ? `${signature}|${traceFn.id}|${traceX}|${traceStep}` : '';
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!active || !traceFn) {
       jobs.trace.cancel();
       return;
@@ -213,24 +255,39 @@ export function GraphPanel(props: GraphPanelProps) {
     setTraceAt(clamp(x, -BOUND_LIMIT, BOUND_LIMIT));
     setTraceDraft(null);
     setTraceNote('');
+    setChosenKey(null);
   };
+  /** Chooses a point: the trace moves to it, on its (first) function, and reads it out with the digits its check supports. */
+  const choosePoint = (point: GraphPoint): void => {
+    setChosenKey(point.key);
+    setTraceId(point.ids[0]!);
+    setTraceAt(point.x);
+    setTraceDraft(null);
+    setTraceNote('');
+  };
+  // The trace is on the chosen point while it is where choosing put it.
+  const onChosen = chosen !== null && traceFn?.id === chosen.ids[0] && traceAt === chosen.x ? chosen : null;
+  /** The next checked root along x, the same roots the points list shows, chosen as a point there. */
   const stepRoot = (direction: 1 | -1): void => {
-    const roots = traceEntry?.curve?.roots ?? [];
-    // A root that is the trace's own x (to rounding) is not the next one; the margin is that rounding, or a millionth of the view.
-    const margin = Math.max(Math.abs(traceX) * 2 ** -45, (view.xMax - view.xMin) * 1e-6);
-    const found = direction === 1 ? roots.find(root => root > traceX + margin) : [...roots].reverse().find(root => root < traceX - margin);
-    if (found === undefined) {
+    const roots = traceFn ? rootsOf(traceFn.id) : [];
+    if (roots === null) {
+      setTraceNote(graphText.traceRootsPending);
+      return;
+    }
+    // A root within its own half-width of the trace's x (or rounding) is where the trace is, not the next one.
+    const away = (point: GraphPoint): boolean => Math.abs(point.x - traceX) > Math.max(point.xError, Math.abs(traceX) * 2 ** -45);
+    const next = direction === 1 ? roots.find(point => point.x > traceX && away(point)) : [...roots].reverse().find(point => point.x < traceX && away(point));
+    if (!next) {
       setTraceNote(graphText.traceNoRoot);
       return;
     }
-    setTraceAt(found);
-    setTraceDraft(null);
-    setTraceNote('');
+    choosePoint(next);
   };
 
   const traceText = (() => {
     if (!traceFn) return graphText.traceNone;
     if (traceNote) return traceNote;
+    if (onChosen) return pointSentence(onChosen, labelOf, view);
     const x = traceXText(traceX);
     if (traceValue === null) return graphLine('traceBusy', { name: traceFn.label, x });
     if (typeof traceValue !== 'number') return graphLine('traceUndefined', { name: traceFn.label, x, reason: traceValue.message });
@@ -257,17 +314,20 @@ export function GraphPanel(props: GraphPanelProps) {
     const context = canvas.getContext('2d');
     if (!context) return;
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const marker = traceFn && traceValue !== null
-      ? {
-        x: traceX, y: typeof traceValue === 'number' ? traceValue : undefined, style: curveStyle(traceStyleIndex), label: traceFn.label,
-        text: typeof traceValue === 'number' ? `${traceFn.label}: (${traceXText(traceX)}, ${traceYText(traceValue)})` : ''
-      }
-      : null;
+    const marker = onChosen
+      ? { x: onChosen.x, y: onChosen.y, style: curveStyle(traceStyleIndex), label: traceFn!.label, text: `${traceFn!.label}: ${pointCoordinates(onChosen)}` }
+      : traceFn && traceValue !== null
+        ? {
+          x: traceX, y: typeof traceValue === 'number' ? traceValue : undefined, style: curveStyle(traceStyleIndex), label: traceFn.label,
+          text: typeof traceValue === 'number' ? `${traceFn.label}: (${traceXText(traceX)}, ${traceYText(traceValue)})` : ''
+        }
+        : null;
     drawGraph(context, {
       size, view, entries, styleIndex: entries.map(entry => styleIndexOf(entry.id)),
-      trace: marker, points: regression.points, fontFamily: getComputedStyle(canvas).fontFamily
+      trace: marker, points: markersOf(shownPoints, chosen, styleIndexOf), scatter: regression.points,
+      fontFamily: getComputedStyle(canvas).fontFamily
     });
-  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep, regression]);
+  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep, found, pointFilter, chosen, onChosen, regression]);
 
   // Pointer: drag pans, a click without movement traces, Control with the wheel zooms about the pointer.
   const drag = useRef<{ x: number; y: number; startX: number; startY: number; moved: boolean } | null>(null);
@@ -293,7 +353,10 @@ export function GraphPanel(props: GraphPanelProps) {
     const current = drag.current;
     drag.current = null;
     if (!current || current.moved) return;
-    const { px } = plotPoint(event);
+    const { px, py } = plotPoint(event);
+    // A click on (or within a few pixels of) a marked point chooses it.
+    const hit = nearestPoint(shownPoints, viewRef.current, rect, px, py);
+    if (hit) { choosePoint(hit); return; }
     // Snapped to the trace step, so a click reads as 2 and not 1.99984; the x field takes any exact number.
     if (px >= 0 && px <= rect.width) moveTrace(snapToStep(pxToX(viewRef.current, rect, px), niceStep((viewRef.current.xMax - viewRef.current.xMin) / 100, 'down')));
   };
@@ -430,7 +493,7 @@ export function GraphPanel(props: GraphPanelProps) {
           </span>
           <span class="Graph__name">{fn.label}</span>
           <code class="Graph__expression">{fn.text}</code>
-          <span class="Graph__facts">{curve ? factsOf(curve, view, columns) : entry?.failure ? failureText(entry.failure) : fn.ok ? '' : unplottableText(fn)}</span>
+          <span class="Graph__facts">{curve ? factsOf(curve, view, columns, checkedOf(fn.id)) : entry?.failure ? failureText(entry.failure) : fn.ok ? '' : unplottableText(fn)}</span>
         </li>;
       })}
       {regression.points.length > 0 && <li class="Graph__function">
@@ -470,7 +533,7 @@ export function GraphPanel(props: GraphPanelProps) {
       <legend class="Graph__legendTitle">{graphText.traceTitle}</legend>
       {plottable.length > 1 && <div class="Graph__field">
         <label class="Graph__fieldLabel" for={id('trace-function')}>{graphText.traceFunction}</label>
-        <select class="Graph__input" id={id('trace-function')} value={traceFn?.id} onChange={event => { setTraceId(event.currentTarget.value); setTraceNote(''); }}>
+        <select class="Graph__input" id={id('trace-function')} value={traceFn?.id} onChange={event => { setTraceId(event.currentTarget.value); setTraceNote(''); setChosenKey(null); }}>
           {plottable.map(fn => <option key={fn.id} value={fn.id}>{fn.label}</option>)}
         </select>
       </div>}
@@ -488,7 +551,7 @@ export function GraphPanel(props: GraphPanelProps) {
         <span class="Graph__fieldLabel">{graphText.traceX}</span>
         <input
           class="Graph__input" type="text" disabled={!traceFn} {...NUMERIC_FIELD}
-          value={traceDraft ?? traceXText(traceX)}
+          value={traceDraft ?? (onChosen ? onChosen.xText : traceXText(traceX))}
           onInput={event => setTraceDraft(event.currentTarget.value)}
           onChange={event => {
             const parsed = parseNumber(event.currentTarget.value);
@@ -503,6 +566,27 @@ export function GraphPanel(props: GraphPanelProps) {
       </div>
       <p class="Graph__readout" role="status">{traceText}</p>
     </fieldset>
+
+    <section class="Graph__group Graph__points" aria-labelledby={id('points')} aria-describedby={id('points-hint')}>
+      <h3 class="Graph__legendTitle" id={id('points')}>{graphText.pointsTitle}</h3>
+      <p class="Graph__hint" id={id('points-hint')}>{graphText.pointsHint}</p>
+      <div class="Graph__field">
+        <label class="Graph__fieldLabel" for={id('points-filter')}>{graphText.pointsShow}</label>
+        <select class="Graph__input" id={id('points-filter')} value={pointFilter} onChange={event => setPointFilter(event.currentTarget.value as PointFilter)}>
+          {POINT_FILTERS.map(filter => <option key={filter} value={filter}>{FILTER_LABEL[filter]}</option>)}
+        </select>
+      </div>
+      <p class="Graph__pointsStatus" role="status">{pointsStatus(plottable.length > 0, pointsPending, found, shownPoints.length, pointFilter)}</p>
+      {shownPoints.length > 0 && <PointList
+        id={id('point')} label={graphText.pointsList} points={shownPoints} chosen={chosen} busy={pointsPending}
+        nameOf={point => pointName(point, labelOf)} whereOf={point => pointWhere(point, view)}
+        styleOf={point => curveStyle(styleIndexOf(point.ids[0]!))} onChoose={choosePoint}
+      />}
+      {found && found.notes.length > 0 && <section class="Graph__pointNotes" aria-labelledby={id('point-notes')}>
+        <h4 class="Graph__notesTitle" id={id('point-notes')}>{graphText.pointsNotes}</h4>
+        <ul class="Graph__notes">{found.notes.map((note, index) => <li key={index}>{pointNoteText(note, labelOf, view, columns)}</li>)}</ul>
+      </section>}
+    </section>
 
     <form class="Graph__group Graph__bounds" onSubmit={applyBounds} noValidate aria-labelledby={id('bounds')}>
       <h3 class="Graph__legendTitle" id={id('bounds')}>{graphText.boundsTitle}</h3>
@@ -594,6 +678,93 @@ function failureText(failure: Failure): string {
 function unplottableText(fn: Extract<CompiledFunction, { ok: false }>): string {
   if (fn.reason === 'notFunction') return graphLine('notFunction', { name: fn.label });
   return fn.failure ? fn.failure.message : graphText.blankRow;
+}
+
+/** The line under the points filter: what was found, or why nothing is listed yet. */
+function pointsStatus(anyFunction: boolean, pending: boolean, found: PointsResult | null, shown: number, filter: PointFilter): string {
+  if (!anyFunction) return graphText.pointsNone;
+  if (pending || !found) return graphText.pointsBusy;
+  if (shown === 0) return filter === 'all' ? graphText.pointsEmptyAll : graphText.pointsEmptyKind;
+  return shown === 1 ? graphText.pointsCountOne : graphLine('pointsCount', { count: shown });
+}
+
+/** The listed points as markers for the canvas, in their curves' styles. */
+function markersOf(points: readonly GraphPoint[], chosen: GraphPoint | null, styleIndexOf: (id: string) => number): PointMarker[] {
+  return points.map(point => ({
+    x: point.x, y: point.y, kind: point.kinds[0]!, style: curveStyle(styleIndexOf(point.ids[0]!)), selected: point.key === chosen?.key
+  }));
+}
+
+/** A click this close to a marker, in CSS pixels, chooses its point. */
+const HIT_PX = 10;
+
+/** The listed point whose marker is nearest the plot-area pixel (px, py), if one is within `HIT_PX`. */
+function nearestPoint(points: readonly GraphPoint[], view: Viewport, rect: { width: number; height: number }, px: number, py: number): GraphPoint | null {
+  let best: GraphPoint | null = null;
+  let distance = HIT_PX;
+  for (const point of points) {
+    if (point.y < view.yMin || point.y > view.yMax) continue;
+    const away = Math.hypot(xToPx(view, rect, point.x) - px, yToPx(view, rect, point.y) - py);
+    if (away <= distance) { best = point; distance = away; }
+  }
+  return best;
+}
+
+interface PointListProps {
+  readonly id: string;
+  readonly label: string;
+  readonly points: readonly GraphPoint[];
+  readonly chosen: GraphPoint | null;
+  readonly busy: boolean;
+  readonly nameOf: (point: GraphPoint) => string;
+  readonly whereOf: (point: GraphPoint) => string;
+  readonly styleOf: (point: GraphPoint) => { readonly colour: string };
+  readonly onChoose: (point: GraphPoint) => void;
+}
+
+/**
+ * The points as a single-select list box: one tab stop, Up and Down (and Home and End) choose the next point and the
+ * choice follows them, as does the trace; a click chooses too. The chosen option is the list's active descendant and is
+ * kept scrolled into view.
+ */
+function PointList({ id, label, points, chosen, busy, nameOf, whereOf, styleOf, onChoose }: PointListProps) {
+  const list = useRef<HTMLUListElement>(null);
+  const index = chosen ? points.findIndex(point => point.key === chosen.key) : -1;
+  useLayoutEffect(() => {
+    if (index < 0) return;
+    list.current?.querySelector<HTMLElement>(`#${CSS.escape(`${id}-${index}`)}`)?.scrollIntoView?.({ block: 'nearest' });
+  }, [index, id]);
+  const onKeyDown = (event: KeyboardEvent): void => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const last = points.length - 1;
+    let next: number;
+    switch (event.key) {
+      case 'ArrowDown': next = index < 0 ? 0 : Math.min(last, index + 1); break;
+      case 'ArrowUp': next = index < 0 ? last : Math.max(0, index - 1); break;
+      case 'Home': next = 0; break;
+      case 'End': next = last; break;
+      case 'Enter': case ' ': next = index < 0 ? 0 : index; break;
+      default: return;
+    }
+    event.preventDefault();
+    onChoose(points[next]!);
+  };
+  return <ul
+    ref={list} class="Graph__pointList" role="listbox" tabIndex={0} aria-label={label} aria-busy={busy}
+    aria-activedescendant={index >= 0 ? `${id}-${index}` : undefined} onKeyDown={onKeyDown}
+  >
+    {points.map((point, at) => {
+      const where = whereOf(point);
+      return <li
+        key={point.key} id={`${id}-${at}`} class="Graph__point" role="option" aria-selected={at === index}
+        data-kind={point.kinds[0]} onClick={() => onChoose(point)}
+      >
+        <span class="Graph__pointMark" aria-hidden="true" style={{ borderColor: styleOf(point).colour }} />
+        <span class="Graph__pointName">{nameOf(point)}</span>
+        <span class="Graph__pointAt">{pointCoordinates(point)}{where ? <span class="Graph__pointWhere">{`, ${where}`}</span> : null}</span>
+      </li>;
+    })}
+  </ul>;
 }
 
 // Re-exported so the harness and the workspace can size things from the same constants.

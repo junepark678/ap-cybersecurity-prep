@@ -83,8 +83,8 @@
   .ExamFrame__contentOverlay { grid-row: 2 / 3; grid-column: 1 / 2; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
   /* #347: a tool panel docked at the right of the content band's grid area, as the overlay above is placed; the band
      and its overlay give up the panel's width, so the panel covers nothing. Below the frame's floor it keeps at most
-     the band's width. */
-  .ExamFrame__toolPanel { grid-row: 2 / 3; grid-column: 1 / 2; position: absolute; top: 0; bottom: 0; right: 0; z-index: 2;
+     the band's width. It sits under the header and footer (z-index 2), so their menus open over it (#349). */
+  .ExamFrame__toolPanel { grid-row: 2 / 3; grid-column: 1 / 2; position: absolute; top: 0; bottom: 0; right: 0; z-index: 1;
     width: min(var(--tool-panel-width), 100%); min-height: 0; }
   .ExamFrame__body--tool > .ExamFrame__content { margin-right: min(var(--tool-panel-width), 100%); }
   .ExamFrame__body--tool > .ExamFrame__contentOverlay { right: min(var(--tool-panel-width), 100%); }
