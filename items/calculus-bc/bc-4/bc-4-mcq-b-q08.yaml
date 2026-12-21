@@ -1,0 +1,55 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q08
+slot:
+  number: 37
+  module: mcq-b
+  unit: 9
+  strand: u9-vector-calculus
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [extremum]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: vector, concept: vector-speed-minimum-time}
+stem:
+  - type: paragraph
+    text: >-
+      A delivery robot has velocity components vx(t)=t-2 and vy(t)=sin(t), in meters per second. When does it attain minimum speed for 0<=t<=4? Give the time to the nearest thousandth.
+options:
+  A: '\(0.000\)'
+  B: '\(1.333\)'
+  C: '\(2.000\)'
+  D: '\(2.484\)'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      Speed is \(\sqrt{(t-2)^2+\sin^2 t}\), so minimize \(g(t)=(t-2)^2+\sin^2 t\).
+      The interior critical point satisfies \(g'(t)=2(t-2)+\sin(2t)=0\), giving approximately \(t=2.484\) seconds.
+methods:
+  - {name: minimize-speed, summary: Graph the magnitude of the velocity vector on the interval and locate its minimum.}
+  - {name: minimize-squared-speed, summary: Minimize (t-2)^2 + sin(t)^2 numerically on the interval.}
+distractors:
+  - {option: A, error: choose-interval-start, note: Assumes minimum speed occurs at the left endpoint without comparing values.}
+  - {option: B, error: use-one-third-interval-time, note: Uses one third of the interval length without minimizing the speed function.}
+  - {option: C, error: set-horizontal-component-zero, note: Sets v_x(t)=0 and ignores the nonzero vertical component and nearby lower total speed.}
+calculator_path:
+  - {op: extremum, expr: sqrt((x-2)^2+sin(x)^2), interval: ['0', '4'], reads: minimum near t=2.484 seconds}
+skeleton: Minimize the magnitude of a time-dependent velocity vector over a closed interval.
+params: {center_time: 2, interval_start: 0, interval_end: 4}
+bindings:
+  - in: stem
+    at: '0'
+    text: 'A delivery robot has velocity components vx(t)=t-<<center_time>> and vy(t)=sin(t), in meters per second. When does it attain minimum speed for <<interval_start>><=t<=<<interval_end>>? Give the time to the nearest thousandth.'
+  - in: path
+    text: 'sqrt((x-<<center_time>>)^2+sin(x)^2)'
+task: When does it attain minimum speed for 0<=t<=4? Give the time to the nearest thousandth.
