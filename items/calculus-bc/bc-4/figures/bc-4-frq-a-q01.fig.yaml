@@ -6,9 +6,9 @@ window: {x: ['-0.5', '2.8'], y: [-1, 5]}
 grid: {step: 1}
 scale: 70
 curves:
-  - {id: line, expr: '2*x', domain: ['-0.5', '2.1'], label: {text: 'y = 2x', x: '1.7', y: '3.4'}}
-  - {id: parabola, expr: 'x^2', domain: ['-0.5', '2.1'], label: {text: 'y = x^2', x: '1.8', y: '3.1'}}
+  - {id: line, expr: '2*x', domain: ['-0.5', '2.1'], label: {text: 'y = 2x', x: '0.6', y: '2.7'}}
+  - {id: parabola, expr: 'x^2', domain: ['-0.5', '2.1'], label: {text: 'y = x^2', x: '1.4', y: '1.55'}}
 region: {upper: line, lower: parabola, from: 0, to: 2}
 points:
-  - {curve: line, x: 0, y: 0, label: {text: '(0, 0)', dx: -4, dy: 14}}
-  - {curve: line, x: 2, y: 4, label: {text: '(2, 4)', dx: 5, dy: -5}}
+  - {curve: line, x: 0, y: 0, label: {text: '(0, 0)', dx: 11, dy: 23}}
+  - {curve: line, x: 2, y: 4, label: {text: '(2, 4)', dx: 15, dy: -8}}
