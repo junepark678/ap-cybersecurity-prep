@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  editor: {model: gpt-6-luna, family: openai}
-  statement: The three inequalities and the objective are composed for this form from general knowledge of systems of linear inequalities in two variables; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: The three inequalities and the objective are composed for this form from general knowledge of systems of linear inequalities in two variables; no published, practice or public-domain question was consulted, quoted or adapted. Edited by gpt-6-luna (openai) after independent review.
 fingerprint:
   task_shape: greatest-value-of-a-linear-expression-on-a-feasible-region
   concept: extreme-value-at-a-vertex

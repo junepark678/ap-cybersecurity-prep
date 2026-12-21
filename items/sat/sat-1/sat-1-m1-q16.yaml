@@ -16,8 +16,7 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  editor: {model: gpt-6-luna, family: openai}
-  statement: The two functions are composed for this form from general knowledge of linear functions and their composition; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: The two functions are composed for this form from general knowledge of linear functions and their composition; no published, practice or public-domain question was consulted, quoted or adapted. Edited by gpt-6-luna (openai) after independent review.
 fingerprint:
   task_shape: evaluate-unknown-function-from-composite
   concept: composition-of-linear-functions

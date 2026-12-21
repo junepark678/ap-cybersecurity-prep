@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  editor: {model: gpt-6-luna, family: openai}
-  statement: The kayak rental shop and its prices are invented for this form; the graph and the question are composed from general knowledge of linear functions and no published, practice or public-domain question was consulted or adapted.
+  statement: The kayak rental shop and its prices are invented for this form; the graph and the question are composed from general knowledge of linear functions and no published, practice or public-domain question was consulted or adapted. Edited by gpt-6-luna (openai) after independent review.
   registered:
     settings:
     - kayak rental shop

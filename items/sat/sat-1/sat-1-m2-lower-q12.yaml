@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  editor: {model: gpt-6-luna, family: openai}
-  statement: The transit survey, its sample mean and the margin of error are invented for this form from general knowledge of inference; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: The transit survey, its sample mean and the margin of error are invented for this form from general knowledge of inference; no published, practice or public-domain question was consulted, quoted or adapted. Edited by gpt-6-luna (openai) after independent review.
   registered:
     settings:
     - Eastgate Transit Agency

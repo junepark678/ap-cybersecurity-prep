@@ -16,8 +16,7 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  editor: {model: gpt-6-luna, family: openai}
-  statement: The greenhouse trial and every height in the scatterplot are invented for this form; no study, data set or published question was consulted, quoted or adapted.
+  statement: The greenhouse trial and every height in the scatterplot are invented for this form; no study, data set or published question was consulted, quoted or adapted. Edited by gpt-6-luna (openai) after independent review.
   registered:
     settings: [greenhouse sunflower trial]
     objects: [sunflower seedling]

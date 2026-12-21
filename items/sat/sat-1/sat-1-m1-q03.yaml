@@ -16,8 +16,7 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  editor: {model: gpt-6-luna, family: openai}
-  statement: The vineyard watering project, the pump and the rates are invented for this form; the question is composed from general knowledge of unit rates and no published, practice or public-domain question was consulted or adapted.
+  statement: The vineyard watering project, the pump and the rates are invented for this form; the question is composed from general knowledge of unit rates and no published, practice or public-domain question was consulted or adapted. Edited by gpt-6-luna (openai) after independent review.
   registered:
     settings: [vineyard watering project]
     objects: [transfer pump]

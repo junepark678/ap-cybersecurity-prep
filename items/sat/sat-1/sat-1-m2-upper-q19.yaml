@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  editor: {model: gpt-6-luna, family: openai}
-  statement: The school district, the scheduling app and the survey results are invented for this form; the question is composed from general knowledge of random sampling and association and no published, practice or public-domain question was consulted or adapted.
+  statement: The school district, the scheduling app and the survey results are invented for this form; the question is composed from general knowledge of random sampling and association and no published, practice or public-domain question was consulted or adapted. Edited by gpt-6-luna (openai) after independent review.
   registered:
     objects:
     - scheduling app
