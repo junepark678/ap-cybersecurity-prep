@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q26
+slot:
+  number: 26
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: portable-rice-parcel-presentation
+  evidence_kind: vendor-adaptation-and-audience
+  direction: explain-purpose-and-retention
+passage:
+  kind: notes
+  lead: 'A neighborhood food festival is preparing a program note about street-food vendors adapting recipes.
+    Explain one adaptation and show how it lets a familiar dish serve a different audience:'
+  notes:
+  - One vendor sells a rice parcel traditionally wrapped in leaves.
+  - For the festival, the vendor offers the filling in a small bowl with a spoon.
+  - The bowl version is easier for visitors who want to sample several foods while walking.
+  - The leaf-wrapped parcel remains available for customers who prefer the customary form.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish the goal?
+options:
+  A: A vendor at the festival sells a familiar rice parcel wrapped in leaves, and visitors can buy it.
+  B: The vendor serves rice filling in a bowl for walking festivalgoers and keeps the leaf-wrapped parcel
+    available.
+  C: The vendor serves the rice-parcel filling in a bowl because many customers prefer the customary leaf-wrapped
+    form.
+  D: Street-food vendors often adapt recipes to meet the needs of festival visitors.
+key: B
+support:
+  notes:
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice B is correct. This explains the specific recipe presentation adaptation, its benefit to
+    festival visitors, and the continuing traditional option.
+- type: paragraph
+  text: Choice A is incorrect. This mentions the customary dish but not the change the program note is
+    meant to explain.
+- type: paragraph
+  text: Choice C is incorrect. The notes link the bowl to people sampling while walking; the customary
+    form remains available for a different preference.
+- type: paragraph
+  text: Choice D is incorrect. This broad claim does not identify the vendor's particular adaptation or
+    how it serves visitors.
+distractors:
+- option: A
+  error: no-adaptation
+  note: This mentions the customary dish but not the change the program note is meant to explain.
+- option: C
+  error: reversed-audience-reason
+  note: The notes link the bowl to people sampling while walking; the customary form remains available
+    for a different preference.
+- option: D
+  error: generic-summary
+  note: This broad claim does not identify the vendor's particular adaptation or how it serves visitors.
