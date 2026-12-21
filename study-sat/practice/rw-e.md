@@ -6,37 +6,37 @@ Answer each item using the notes or sentence relationship provided. Write a brie
 
 ## RW-E-01 Rhetorical Synthesis
 
-Notes from a town bike-repair event:
+Notes from a neighborhood library program:
 
-- The event took place in the station courtyard.
-- Volunteers checked 27 bicycles.
-- Organizers hope to hold another event in spring.
-- A sign-up card asked visitors which repair topics they wanted next time.
+- The library hosted a free evening mapmaking workshop.
+- Twelve adults and nine teenagers attended.
+- The library plans to offer more weekend programs.
+- The workshop leader wants to show that the activity welcomed people of different ages.
 
-The writer wants to show how organizers gathered ideas for a future event. Which sentence best uses the notes for that purpose?
+The writer wants to show that the workshop drew participants from more than one age group. Which sentence best uses the notes for that purpose?
 
-A. The event was held in the station courtyard, where volunteers checked 27 bicycles.
+A. The free mapmaking workshop was hosted by the neighborhood library one evening.
 
-B. Organizers hope to hold another event in spring and asked visitors to choose a repair topic.
+B. Twelve adults and nine teenagers attended the library’s mapmaking workshop.
 
-C. Visitors used a sign-up card to suggest repair topics for a possible future event.
+C. The library plans to offer more weekend programs after its evening workshop.
 
-D. Since 27 bicycles were checked, the next event will take place in spring.
+D. The workshop leader used maps to welcome people to the library.
 
 Answer: ____  Reason: ______________________________________________
 
 ## RW-E-02 Transitions
 
-Mina moved the seed trays closer to the sunny window. ____ the seedlings grew straighter over the next week.
+The museum extended its Saturday hours for a month. ____ visitor numbers on Saturdays stayed about the same.
 
 Which transition best completes the sentence?
 
-A. Nevertheless,
+A. Consequently,
 
-B. For example,
+B. Similarly,
 
-C. As a result,
+C. By contrast,
 
-D. Instead,
+D. For instance,
 
 Answer: ____  Reason: ______________________________________________

@@ -14,7 +14,7 @@ Draft: “The mural team finished the outline, the paint was still drying.” Bo
 
 ### Error check
 
-Do not repair a comma splice by adding only a transition word after the comma. “The team finished the outline, however the paint was still drying” remains incorrectly joined and needs punctuation around “however” or a different connector. A simple repair is the comma plus “but” above.
+Do not repair a comma splice by adding only a transition word after the comma. “The team finished the outline, however the paint was still drying” remains incorrectly joined. Put a period before “however” and a comma after it: “The team finished the outline. However, the paint was still drying.” The two complete clauses are now separated correctly, and the contrast is clear.
 
 [Practice](../practice/rw-s.md)
 
