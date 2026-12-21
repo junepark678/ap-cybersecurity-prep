@@ -96,3 +96,13 @@ The editor cleared 100. One objection remains on the two animal-call tasks.
 The warbler explanation in r1 question 10 repeats the rejected assumption
 needed to answer r2-lower question 4. The planned repair retains the
 inheritance and learning comparison while removing the shared argument.
+
+## Revised pilot at 77510def
+
+Inventory `59bf270ba81c34ca34b9cc45f13ac417bbdff90424663ee1fa636b2adb054955`
+covers 147 items and all 10,731 pairs. Of the 475 candidates, 398 had
+unchanged dispositions. GPT-6.2 Sol cleared 63 new stem matches and 14
+other candidates. The warbler question now compares song learning in
+different rearing conditions. It no longer supplies the prairie-dog inference.
+The reviewer also caught two individual explanations that disagree with
+their options. The separate editorial round records both corrections needed.

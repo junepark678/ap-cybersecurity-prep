@@ -6575,6 +6575,43 @@ editorial:
   - sat-1-F068
   - sat-1-F069
   - sat-1-F070
+- id: sat-1-E011
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q05
+  - sat-1-r1-q10
+  - sat-1-r1-q13
+  - sat-1-r1-q15
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q10
+  - sat-1-r2-upper-q11
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q21
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q23
+  - sat-1-r2-upper-q24
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  - sat-1-r2-upper-q27
+  source_sha256: 954ef922c66b7bf32f33034f96504c2fa218256a5293f0c7dd8091213d0bc7cd
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-six.md
+  findings:
+  - sat-1-F071
+  - sat-1-F072
+  - sat-1-F073
+  - sat-1-F074
+  - sat-1-F075
+  - sat-1-F076
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -6799,7 +6836,7 @@ findings:
 - id: sat-1-F034
   item: sat-1-r1-q13
   kind: rationale
-  status: open
+  status: fixed
   summary: A provides matched protected/open-water counts at the smallest and largest sizes, which imply
     gains of 1 and 12 and do support the hypothesis. D is stronger because it explicitly compares all
     three gaps, including the medium reefs.
@@ -6887,7 +6924,7 @@ findings:
 - id: sat-1-F047
   item: sat-1-r1-q13
   kind: rationale
-  status: open
+  status: fixed
   summary: The distractor note says A does not compare matched sizes, but A gives matched counts at both
     the small and large endpoints. Its implied gaps of 1 and 12 already support the hypothesis. D is stronger
     because it also gives the medium result and states all three gaps explicitly.
@@ -6908,28 +6945,28 @@ findings:
 - id: sat-1-F050
   item: sat-1-r2-upper-q08
   kind: ambiguity
-  status: open
+  status: fixed
   summary: "The worn treadle suggests attachment to his mother\u2019s loom. The open-ended stem accepts\
     \ a possible reason, and neither the stem nor the text requires that reason to account for the village\u2019\
     s orders. Asking about fulfilling current orders would distinguish C."
 - id: sat-1-F051
   item: sat-1-r2-upper-q09
   kind: key
-  status: open
+  status: fixed
   summary: D does not identify which condition had higher recall for initially unconfident pairs. The
     passage supplies no absolute rates for confident pairs, so it cannot show that initially unconfident
     pairs had higher recall overall.
 - id: sat-1-F052
   item: sat-1-r2-upper-q09
   kind: ambiguity
-  status: open
+  status: fixed
   summary: "The stem does not require a comparison across both sets of pairs. A accurately describes the\
     \ similarity for confident pairs without a causal claim. B\u2019s phrase \u201Csleep-related difference\u201D\
     \ can also be read as a difference between the two groups."
 - id: sat-1-F053
   item: sat-1-r2-upper-q09
   kind: ambiguity
-  status: open
+  status: fixed
   summary: The final sentence says volunteers were assigned to subgroups using confidence, but confidence
     was recorded for each word pair. The two sleep conditions group volunteers and the confidence marks
     classify their pairs.
@@ -6950,7 +6987,7 @@ findings:
 - id: sat-1-F056
   item: sat-1-r2-upper-q27
   kind: ambiguity
-  status: open
+  status: fixed
   summary: The stem explicitly requires attribution to the report. C attributes the belief to the restorers
     without mentioning the report, contrary to its rationale. D says the report established what the notes
     present as a belief. A changes the belief to a claim about construction, and B substitutes the fire
@@ -6964,55 +7001,55 @@ findings:
 - id: sat-1-F058
   item: sat-1-r1-q05
   kind: key
-  status: open
+  status: fixed
   summary: Intermittent describes reception across repeated sweeps. During the stated gaps the signal
     is absent, and no option says so.
 - id: sat-1-F059
   item: sat-1-r1-q05
   kind: rationale
-  status: open
+  status: fixed
   summary: The explanation repeats the faulty time qualifier and should distinguish the gaps from the
     overall reception pattern.
 - id: sat-1-F060
   item: sat-1-r1-q13
   kind: clue
-  status: open
+  status: fixed
   summary: D alone changes the sentence frame. It also combines the most common value in the options at
     each size. The distractors each add exactly one to a different value.
 - id: sat-1-F061
   item: sat-1-r1-q15
   kind: clue
-  status: open
+  status: fixed
   summary: "Only C echoes \u201Cindependent measure.\u201D A, B, and D all rank Orlen above Dunmere, so\
     \ the wording and answer pattern let students choose C without weighing the two sources."
 - id: sat-1-F062
   item: sat-1-r2-upper-q08
   kind: rationale
-  status: open
+  status: fixed
   summary: "The support annotation quotes the loom\u2019s higher output, which cannot establish the risk.\
     \ Pair the orders quote with the text about the sample blurring the identifying border."
 - id: sat-1-F063
   item: sat-1-r2-upper-q09
   kind: rationale
-  status: open
+  status: fixed
   summary: A invents an awake-group advantage for marked pairs. Describing this as a reversal is inaccurate
     because the passage reports similar shares.
 - id: sat-1-F064
   item: sat-1-r2-upper-q09
   kind: scope
-  status: open
+  status: fixed
   summary: "The task annotation says \u201Cmain-idea\u201D and \u201Caggregate-versus-subgroup.\u201D\
     \ The prompt asks for two between-group detail comparisons and gives no aggregate recall result."
 - id: sat-1-F065
   item: sat-1-r2-upper-q10
   kind: ambiguity
-  status: open
+  status: fixed
   summary: "The claim places \u201Cduring its first season\u201D immediately after \u201Copened there\
     \ in 1894,\u201D allowing it to modify the opening rather than set the period for the freight share."
 - id: sat-1-F066
   item: sat-1-r2-upper-q11
   kind: scope
-  status: open
+  status: fixed
   summary: The fingerprint labels the task as choosing evidence to support a hypothesis. The actual task
     tests two explicit thresholds, of which only one is reached.
 - id: sat-1-F067
@@ -7030,13 +7067,55 @@ findings:
 - id: sat-1-F069
   item: sat-1-r2-upper-q27
   kind: scope
-  status: open
+  status: fixed
   summary: The notes give the decision and the belief separately. State that the report gives the belief
     as the reason for keeping the bellows, or ask for a plausible explanation rather than the reported
     reason.
 - id: sat-1-F070
   item: sat-1-r2-upper-q27
   kind: rationale
-  status: open
+  status: fixed
   summary: The note for D says the restorers believed the sound was part of the original sound. The relevant
     belief concerns the slightly uneven air supply.
+- id: sat-1-F071
+  item: sat-1-r1-q10
+  kind: rationale
+  status: open
+  summary: Both the rationale and the D alternative note discuss an accuracy comparison. D instead claims
+    isolated birds acquire local phrases from their parents, which the controlled observations do not
+    support.
+- id: sat-1-F072
+  item: sat-1-r2-upper-q13
+  kind: rationale
+  status: open
+  summary: "The second rationale paragraph says A mistakes added script space for increased influence.\
+    \ A expressly denies increased influence. It dismisses the gardener\u2019s plan-changing line despite\
+    \ recognizing the added script space."
+- id: sat-1-F073
+  item: sat-1-r2-upper-q14
+  kind: rationale
+  status: open
+  summary: "The rationale says the price drop coincided with guild dissolution. The guild dissolved in\
+    \ 1845 and prices held through 1845 before falling in 1846. The changed conditions prevent isolating\
+    \ the tax repeal\u2019s contribution."
+- id: sat-1-F074
+  item: sat-1-r2-upper-q21
+  kind: rationale
+  status: open
+  summary: "The rationale and B alternative note say \u201Cthem\u201D points to the early arguments, creating\
+    \ a self-comparison. This explanation drops \u201Cin her later ones\u201D from the completed phrase.\
+    \ Explain that the demonstrative supplies a parallel second set of arguments in the later essays.\
+    \ Object case after \u201Cthan\u201D alone does not supply that parallel construction."
+- id: sat-1-F075
+  item: sat-1-r2-upper-q25
+  kind: rationale
+  status: open
+  summary: "The B alternative note says that B \u201Cgives both dates,\u201D although B repeats 2019 and\
+    \ omits 2022. The storm date is the specific error."
+- id: sat-1-F076
+  item: sat-1-r2-upper-q26
+  kind: rationale
+  status: open
+  summary: "The rationale says D alone reports the total and category counts for the full period. All\
+    \ four choices give those same counts for 1890\u20131910. D is uniquely supported because A, B and\
+    \ C append claims about unique borrowers, a shorter period or dollar value that the notes do not establish."
