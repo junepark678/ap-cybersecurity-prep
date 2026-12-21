@@ -39,7 +39,7 @@ TASKS = {
         "Using the exponential model determined by the observations, find when the pigment mass "
         "reaches \\(<<target_amount>>\\) milligrams."
     ),
-    "d": "State the units of the constant \\(k\\) in the rate equation \\(\\frac{dA}{dt}=-kA\\).",
+    "d": "State the units of the proportionality constant in this exponential decay model.",
 }
 
 
@@ -119,6 +119,24 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         rf"-{int(initial / elapsed)}\ln(5/4)e^{{-t\ln(5/4)/{elapsed_s}}}" in btext,
         "b: chain-rule derivative changed",
     )
+    b1, b2 = b["rubric"]
+    need(
+        any(method["name"] == "substitute-into-rate-law" for method in b["methods"])
+        and "substitute-into-rate-law" in b1["methods"]
+        and "substitute-into-rate-law" in b2["methods"]
+        and
+        "directly substitutes the model" in b1["earns"]
+        and "proportional-rate law from part a" in b1["setup"]
+        and "corresponding proportional-rate factor" in b1["not_earned"],
+        "b1: direct substitution into the rate law must be accepted",
+    )
+    need(
+        "unsimplified product from b1" in b2["earns"]
+        and "proportional-rate law from part a" in b2["earns"]
+        and "omits a required factor" in b2["not_earned"]
+        and "unsimplified product" in b2["examples"]["earning"]["verdict"],
+        "b2: equivalent unsimplified and rate-law forms must earn the answer point",
+    )
     need(
         c["answer"]
         == {
@@ -146,6 +164,10 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(
         d["answer"]["text"] == "The units of \\(k\\) are inverse hours, or hours\\(^{-1}\\).",
         "d: dimensional key changed",
+    )
+    need(
+        "equation" not in d["task"] and "-kA" not in d["task"],
+        "d: prompt must not display the model equation",
     )
     dtext = " ".join(x["text"] for x in d["solution"])
     need(

@@ -112,28 +112,30 @@ parts:
     text: >-
       Differentiating \(A(t)=120e^{-t\ln(5/4)/3}\) gives
       \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) milligrams per hour.
-  methods: [{name: differentiate-exponential-model, summary: Apply the chain rule to the exponential pigment-mass function.}]
+  methods:
+  - {name: differentiate-exponential-model, summary: Apply the chain rule to the exponential pigment-mass function.}
+  - {name: substitute-into-rate-law, summary: Substitute the exponential model into the proportional-rate equation from part a.}
   space: {pages: 1, fits: One chain-rule derivative fits in a line.}
   rubric:
   - id: b1
     skill_group: 1.C-1.D
     kind: setup
-    earns: Shows the chain-rule derivative of an exponential model, including the factor \(-\frac{\ln(5/4)}{3}\) from the exponent.
-    not_earned: Omits the derivative of the exponent or gives no derivative setup.
-    methods: [differentiate-exponential-model]
-    setup: Differentiate the stated exponential pigment-mass function and include the derivative of its exponent.
+    earns: Shows the chain-rule derivative of the exponential model or directly substitutes the model into the proportional-rate law from part a, including the factor \(-\frac{\ln(5/4)}{3}\).
+    not_earned: Omits the derivative of the exponent or the corresponding proportional-rate factor, or gives no derivative setup.
+    methods: [differentiate-exponential-model, substitute-into-rate-law]
+    setup: Differentiate the stated exponential pigment-mass function by the chain rule, or directly substitute the model into the proportional-rate law from part a.
     examples:
       earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\left(-\frac{\ln(5/4)}{3}\right)\).', verdict: 'Earned: the chain-rule factor is included.'}
       not_earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the derivative of the exponent is missing.'}
   - id: b2
     skill_group: 1.E-1.F
     kind: answer
-    earns: Gives \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) or an equivalent expression.
-    not_earned: Gives an incorrect derivative or leaves the expression unevaluated beyond the derivative setup.
+    earns: Gives \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) or an equivalent correct expression, including the correct unsimplified product from b1 or direct substitution into the proportional-rate law from part a.
+    not_earned: Gives an incorrect derivative or omits a required factor from the derivative setup or proportional-rate substitution.
     depends: {rule: follows, point: b1}
-    methods: [differentiate-exponential-model]
+    methods: [differentiate-exponential-model, substitute-into-rate-law]
     examples:
-      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}(-\frac{\ln(5/4)}{3})=-40\ln(5/4)e^{-t\ln(5/4)/3}\).', verdict: 'Earned: the derivative is simplified correctly.'}
+      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}(-\frac{\ln(5/4)}{3})\).', verdict: 'Earned: this correct unsimplified product is equivalent to the simplified derivative.'}
       not_earning: {response: '\(\frac{dA}{dt}=-120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the factor \(\ln(5/4)/3\) is missing.'}
 - part: c
   slot: {strand: u7-separable, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
@@ -202,8 +204,8 @@ parts:
   tags: {unit: 4, skill_groups: [4.A-4.E]}
   stem:
   - type: paragraph
-    text: State the units of the constant \(k\) in the rate equation \(\frac{dA}{dt}=-kA\).
-  task: State the units of the constant \(k\) in the rate equation \(\frac{dA}{dt}=-kA\).
+    text: State the units of the proportionality constant in this exponential decay model.
+  task: State the units of the proportionality constant in this exponential decay model.
   skeleton: Match the units of the derivative to those of the product kA.
   params: {}
   bindings: []
@@ -213,7 +215,7 @@ parts:
     text: >-
       The derivative has units of milligrams per hour, while \(A\) has units of milligrams.
       Therefore \(k\) must have units of inverse hours, \(\text{hours}^{-1}\).
-  methods: [{name: rate-constant-units, summary: Compare the units on both sides of the proportional-rate differential equation.}]
+  methods: [{name: rate-constant-units, summary: Compare the units of the rate and pigment mass in the proportional-rate model.}]
   space: {pages: 1, fits: A units statement with one sentence of dimensional reasoning fits in two lines.}
   rubric:
   - id: d1
