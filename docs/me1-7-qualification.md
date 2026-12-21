@@ -2,6 +2,16 @@
 
 **Overall result: Pass.** Both file browsers pass the pinned corpora, the crossing probes and the interaction matrix. The calculator is within the amended ADR 0004 budget. The offline development AppImage passes Fedora smoke. [Issue #351](https://github.com/junepark678/ap-cybersecurity-prep/issues/351)
 
+## PR #479 ordinary-function retest
+
+The cancellation check preserves the previous path for roots with a reliable local signal. It rechecks candidates only when propagated error exceeds one rounding unit at half the viewport's y span and neither nearby sample gives a reliable sign. Local zero stretches also need reliable opposite signs outside the stretch before they are marked unresolved. Domain endpoints use the same one-sided settling check as before.
+
+The frozen fixture from `123290d4` compares full root records and all notes, including zero-stretch endpoints and printed intervals, for 30 functions at 10 widths from 160 to 1,300. The set includes all 16 named review cases and 14 other ordinary functions. All 300 views matched exactly. The previous head differed in 72 of those views. Separately, the expanded cubic and quintic passed the unique-root property at all 1,141 widths each. Of 2,282 views, 2,001 report one interval containing x = 1 and 281 report an unresolved root. None reports a zero stretch.
+
+The offline qualification passed all 20 Chromium and WebKit cases. Both deliberate browser mutations and the over-budget build failed as expected. The bundle used 213,313 B of the 262,144 B cap. The Python corpora passed 162 tests.
+
+Repeat with `npx --no-install vitest run src/calculator/plot/{ordinary-points,regression}.test.ts` in `app`. The current browser and check evidence is under `/home/june/.cache/apcy-fix-tmp/me1-7/round5/`.
+
 ## PR #479 final review retest
 
 The calculator revision `538f9c0284a59c0c18e4328c9230cf016de29f38` passes the offline browser qualification. Fresh evidence is under `/home/june/.cache/apcy-fix-tmp/me1-7/round4/`.

@@ -108,21 +108,15 @@ function exactly(value: number, error: number): Bounded {
 
 function binary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, exponent: Node | null): Bounded {
   const l = left.value, r = right.value;
-  const exactIntegers = left.error === 0 && right.error === 0 && Number.isSafeInteger(l) && Number.isSafeInteger(r);
-  const integerResult = (value: number, carried: number): Bounded =>
-    exactIntegers && Number.isSafeInteger(value) ? exactly(value, 0) : rounded(value, carried);
   switch (op) {
-    case '+': return integerResult(l + r, left.error + right.error);
-    case '-': return integerResult(l - r, left.error + right.error);
-    case '*': return integerResult(l * r, Math.abs(r) * left.error + Math.abs(l) * right.error);
+    case '+': return rounded(l + r, left.error + right.error);
+    case '-': return rounded(l - r, left.error + right.error);
+    case '*': return rounded(l * r, Math.abs(r) * left.error + Math.abs(l) * right.error);
     case '/':
       if (r === 0) throw new Stop(false);
       return rounded(l / r, left.error / Math.abs(r) + Math.abs(l) * right.error / (r * r));
     case '^': {
       const value = power(l, r, exponent ? literalRatio(exponent) : null);
-      if (exactIntegers && r >= 0 && r <= 53 && Number.isSafeInteger(value) && BigInt(l) ** BigInt(r) === BigInt(value)) {
-        return exactly(value, 0);
-      }
       let error = U * Math.abs(value); // Math.pow is within about an ulp: one more unit than a basic operation
       if (left.error > 0) {
         if (l !== 0) error += Math.abs(r * value / l) * left.error;

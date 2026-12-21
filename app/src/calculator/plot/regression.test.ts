@@ -385,7 +385,7 @@ it.each([
   const fn = compileFunction({ id: 'f', text }, 0, 'radians');
   if (!fn.ok) throw new Error('compile');
   const problems: string[] = [];
-  for (const columns of [...new Set([...range(160, 1300, 13), 261, 505, 537])].sort((a, b) => a - b)) {
+  for (const columns of EVERY) {
     const spec = { view: { ...DEFAULT, xMin, xMax }, columns, height: 400 };
     const curve = finish(sampleFunction(fn, spec));
     const result = finish(pointsJob([fn], [{
@@ -394,7 +394,7 @@ it.each([
     const roots = result.points.filter(point => point.kinds.includes('root'));
     const zeroStretch = result.notes.some(note => note.kind === 'zero');
     const uncertain = result.notes.some(note => note.kind === 'unresolved' || note.kind === 'unfinished');
-    if (roots.length > 1 || roots.some(root => Math.abs(root.x - 1) > root.xError + 1e-12) ||
+    if (roots.length > 1 || roots.some(root => Math.abs(root.x - 1) > root.xError) ||
       zeroStretch || (!roots.length && !uncertain)) {
       problems.push(`${columns}: ${JSON.stringify({ roots, notes: result.notes })}`);
     }
