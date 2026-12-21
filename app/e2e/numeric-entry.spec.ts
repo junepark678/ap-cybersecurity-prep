@@ -349,7 +349,7 @@ for (const [name, viewport, scale] of [
 }
 
 test('in a live SAT sitting, leaving and resuming keeps the typed entry, export carries it, and other attempts are untouched', async ({ page, appUrl }) => {
-  const title = 'Synthetic SAT Routing';
+  const title = 'Synthetic Adaptive Routing';
   await routePlans(page, [await planEntry(FORM)]);
   await page.goto(appUrl);
   type Saved = { snapshot: { id: string; state: { left: boolean; items: Record<string, { response?: unknown }> } } };

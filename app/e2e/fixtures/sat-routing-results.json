@@ -1,0 +1,159 @@
+{
+  "about": [
+    "Hand-counted results of fx-sat-routing (#373), one answer script per routing path. Counted by hand from the item map below and the keys (every choice key is A; m1-q01, m2-lower-q01 and m2-upper-q01 accept 1/2), not by the app.",
+    "A script lists one token per question in order: a letter is that choice, '.' leaves the question blank, any other token is typed into the answer box.",
+    "Reading and Writing items 1-3 RW-C-01, 4-5 RW-C-02, 6-7 RW-C-03, 8-9 RW-I-01, 10-11 RW-I-02, 12-14 RW-I-03, 15-17 RW-E-01, 18-19 RW-E-02, 20-22 RW-S-01, 23-25 RW-S-02; 26 and 27 are pretest.",
+    "Math items 1-2 M-A-01 (1 is typed), 3-4 M-A-02, 5 M-A-03, 6 M-A-04, 7 M-A-05, 8-9 M-AM-01, 10-11 M-AM-02, 12 M-AM-03, 13-14 M-AM-04, 15 M-PDA-01, 16 M-PDA-02, 17 M-PDA-04, 18 M-GT-01, 19 M-GT-02, 20 M-GT-03 in m1, M-GT with no skill in m2-lower, no domain in m2-upper; 21 and 22 are pretest.",
+    "A tally is [correct, scored]. Pretest items are unscored and counted in no tally. Only the modules on the path are counted."
+  ],
+  "paths": {
+    "lower-lower": {
+      "scripts": {
+        "r1": "A A A A A A A A A A A A A A B B B B B B . . . . . A .",
+        "r2-lower": "A A A A A A A A A A B B B B B B B B B B . . . . . . B",
+        "m1": "1/2 A A A A A A A A A A B B B B . . . . . A .",
+        "m2-lower": "2 A A A A A A A A A A A A A A B B B B . . ."
+      },
+      "routes": {
+        "r1": { "branch": "lower", "correct": 14, "scorable": 25 },
+        "m1": { "branch": "lower", "correct": 11, "scorable": 20 }
+      },
+      "modules": {
+        "r1": { "correct": 14, "incorrect": 6, "omitted": 5, "scored": 25, "unscored": 2 },
+        "r2-lower": { "correct": 10, "incorrect": 10, "omitted": 5, "scored": 25, "unscored": 2 },
+        "m1": { "correct": 11, "incorrect": 4, "omitted": 5, "scored": 20, "unscored": 2 },
+        "m2-lower": { "correct": 14, "incorrect": 5, "omitted": 1, "scored": 20, "unscored": 2 }
+      },
+      "subjects": { "reading-writing": [24, 50], "math": [25, 40] },
+      "domains": {
+        "RW-I": [10, 14], "RW-C": [14, 14], "RW-E": [0, 10], "RW-S": [0, 12],
+        "M-A": [13, 14], "M-AM": [11, 14], "M-PDA": [1, 6], "M-GT": [0, 6]
+      },
+      "skills": {
+        "RW-I-01": [4, 4], "RW-I-02": [3, 4], "RW-I-03": [3, 6],
+        "RW-C-01": [6, 6], "RW-C-02": [4, 4], "RW-C-03": [4, 4],
+        "RW-E-01": [0, 6], "RW-E-02": [0, 4],
+        "RW-S-01": [0, 6], "RW-S-02": [0, 6],
+        "M-A-01": [3, 4], "M-A-02": [4, 4], "M-A-03": [2, 2], "M-A-04": [2, 2], "M-A-05": [2, 2],
+        "M-AM-01": [4, 4], "M-AM-02": [4, 4], "M-AM-03": [1, 2], "M-AM-04": [2, 4],
+        "M-PDA-01": [1, 2], "M-PDA-02": [0, 2], "M-PDA-04": [0, 2],
+        "M-GT-01": [0, 2], "M-GT-02": [0, 2], "M-GT-03": [0, 1], "M-GT-unclassified": [0, 1]
+      },
+      "unclassified": null,
+      "total": [49, 90],
+      "incorrect": 25,
+      "omitted": 16
+    },
+    "upper-upper": {
+      "scripts": {
+        "r1": "A A A A A A A A A A A A A A A B B B B B B B B B B . .",
+        "r2-upper": "A A A A A A A A A A A A A A A A A A A A B B B . . A A",
+        "m1": "1/2 A A A A A A A A A A A . . . . . . . . . .",
+        "m2-upper": "1/2 A A A A A A A A A A A A A A A A A B A B A"
+      },
+      "routes": {
+        "r1": { "branch": "upper", "correct": 15, "scorable": 25 },
+        "m1": { "branch": "upper", "correct": 12, "scorable": 20 }
+      },
+      "modules": {
+        "r1": { "correct": 15, "incorrect": 10, "omitted": 0, "scored": 25, "unscored": 2 },
+        "r2-upper": { "correct": 20, "incorrect": 3, "omitted": 2, "scored": 25, "unscored": 2 },
+        "m1": { "correct": 12, "incorrect": 0, "omitted": 8, "scored": 20, "unscored": 2 },
+        "m2-upper": { "correct": 19, "incorrect": 1, "omitted": 0, "scored": 20, "unscored": 2 }
+      },
+      "subjects": { "reading-writing": [35, 50], "math": [31, 40] },
+      "domains": {
+        "RW-I": [14, 14], "RW-C": [14, 14], "RW-E": [6, 10], "RW-S": [1, 12],
+        "M-A": [14, 14], "M-AM": [12, 14], "M-PDA": [3, 6], "M-GT": [1, 5]
+      },
+      "skills": {
+        "RW-I-01": [4, 4], "RW-I-02": [4, 4], "RW-I-03": [6, 6],
+        "RW-C-01": [6, 6], "RW-C-02": [4, 4], "RW-C-03": [4, 4],
+        "RW-E-01": [4, 6], "RW-E-02": [2, 4],
+        "RW-S-01": [1, 6], "RW-S-02": [0, 6],
+        "M-A-01": [4, 4], "M-A-02": [4, 4], "M-A-03": [2, 2], "M-A-04": [2, 2], "M-A-05": [2, 2],
+        "M-AM-01": [4, 4], "M-AM-02": [4, 4], "M-AM-03": [2, 2], "M-AM-04": [2, 4],
+        "M-PDA-01": [1, 2], "M-PDA-02": [1, 2], "M-PDA-04": [1, 2],
+        "M-GT-01": [1, 2], "M-GT-02": [0, 2], "M-GT-03": [0, 1]
+      },
+      "unclassified": [1, 1],
+      "total": [66, 90],
+      "incorrect": 14,
+      "omitted": 10
+    },
+    "upper-lower": {
+      "scripts": {
+        "r1": "A A A A A A A A A A A A A A A A A A A A A A A A A B B",
+        "r2-upper": ". . . . . . . . . . . . . . . . . . . . . . . . . . .",
+        "m1": ". A A A A A A A A A A A B B B B B B B B . .",
+        "m2-lower": "1/2 B B B B B B B B B A A A A A A A A A A A B"
+      },
+      "routes": {
+        "r1": { "branch": "upper", "correct": 25, "scorable": 25 },
+        "m1": { "branch": "lower", "correct": 11, "scorable": 20 }
+      },
+      "modules": {
+        "r1": { "correct": 25, "incorrect": 0, "omitted": 0, "scored": 25, "unscored": 2 },
+        "r2-upper": { "correct": 0, "incorrect": 0, "omitted": 25, "scored": 25, "unscored": 2 },
+        "m1": { "correct": 11, "incorrect": 8, "omitted": 1, "scored": 20, "unscored": 2 },
+        "m2-lower": { "correct": 11, "incorrect": 9, "omitted": 0, "scored": 20, "unscored": 2 }
+      },
+      "subjects": { "reading-writing": [25, 50], "math": [22, 40] },
+      "domains": {
+        "RW-I": [7, 14], "RW-C": [7, 14], "RW-E": [5, 10], "RW-S": [6, 12],
+        "M-A": [7, 14], "M-AM": [9, 14], "M-PDA": [3, 6], "M-GT": [3, 6]
+      },
+      "skills": {
+        "RW-I-01": [2, 4], "RW-I-02": [2, 4], "RW-I-03": [3, 6],
+        "RW-C-01": [3, 6], "RW-C-02": [2, 4], "RW-C-03": [2, 4],
+        "RW-E-01": [3, 6], "RW-E-02": [2, 4],
+        "RW-S-01": [3, 6], "RW-S-02": [3, 6],
+        "M-A-01": [2, 4], "M-A-02": [2, 4], "M-A-03": [1, 2], "M-A-04": [1, 2], "M-A-05": [1, 2],
+        "M-AM-01": [2, 4], "M-AM-02": [3, 4], "M-AM-03": [2, 2], "M-AM-04": [2, 4],
+        "M-PDA-01": [1, 2], "M-PDA-02": [1, 2], "M-PDA-04": [1, 2],
+        "M-GT-01": [1, 2], "M-GT-02": [1, 2], "M-GT-03": [0, 1], "M-GT-unclassified": [1, 1]
+      },
+      "unclassified": null,
+      "total": [47, 90],
+      "incorrect": 17,
+      "omitted": 26
+    },
+    "lower-upper": {
+      "scripts": {
+        "r1": "B B B B B B B B B B B B . . . . . . . . . . . . . A .",
+        "r2-lower": "A A A A A A A A A A A A A A A A A A A A A A A A A . .",
+        "m1": "2 A A A A A A A A A A A A A A A A A A A . .",
+        "m2-upper": ". A A A A A A A B B B B B B . . . . . B . ."
+      },
+      "routes": {
+        "r1": { "branch": "lower", "correct": 0, "scorable": 25 },
+        "m1": { "branch": "upper", "correct": 19, "scorable": 20 }
+      },
+      "modules": {
+        "r1": { "correct": 0, "incorrect": 12, "omitted": 13, "scored": 25, "unscored": 2 },
+        "r2-lower": { "correct": 25, "incorrect": 0, "omitted": 0, "scored": 25, "unscored": 2 },
+        "m1": { "correct": 19, "incorrect": 1, "omitted": 0, "scored": 20, "unscored": 2 },
+        "m2-upper": { "correct": 7, "incorrect": 7, "omitted": 6, "scored": 20, "unscored": 2 }
+      },
+      "subjects": { "reading-writing": [25, 50], "math": [26, 40] },
+      "domains": {
+        "RW-I": [7, 14], "RW-C": [7, 14], "RW-E": [5, 10], "RW-S": [6, 12],
+        "M-A": [12, 14], "M-AM": [8, 14], "M-PDA": [3, 6], "M-GT": [3, 5]
+      },
+      "skills": {
+        "RW-I-01": [2, 4], "RW-I-02": [2, 4], "RW-I-03": [3, 6],
+        "RW-C-01": [3, 6], "RW-C-02": [2, 4], "RW-C-03": [2, 4],
+        "RW-E-01": [3, 6], "RW-E-02": [2, 4],
+        "RW-S-01": [3, 6], "RW-S-02": [3, 6],
+        "M-A-01": [2, 4], "M-A-02": [4, 4], "M-A-03": [2, 2], "M-A-04": [2, 2], "M-A-05": [2, 2],
+        "M-AM-01": [3, 4], "M-AM-02": [2, 4], "M-AM-03": [1, 2], "M-AM-04": [2, 4],
+        "M-PDA-01": [1, 2], "M-PDA-02": [1, 2], "M-PDA-04": [1, 2],
+        "M-GT-01": [1, 2], "M-GT-02": [1, 2], "M-GT-03": [1, 1]
+      },
+      "unclassified": [0, 1],
+      "total": [51, 90],
+      "incorrect": 20,
+      "omitted": 19
+    }
+  }
+}

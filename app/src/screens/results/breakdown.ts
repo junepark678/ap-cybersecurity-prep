@@ -1,5 +1,5 @@
 import { practiceComposite } from '../../engine/composite';
-import { pathParts, type ResponseKind, type Scoring, type SubjectItem, type SubjectView } from '../../content/subject';
+import { pathParts, type ResponseKind, type Scoring, type SubjectItem, type SubjectPart, type SubjectView } from '../../content/subject';
 import { t, text } from '../../text/catalogue';
 import { formatDuration, type Outcome, type SummaryModel, type TallyRow } from './model';
 
@@ -129,12 +129,32 @@ export interface PlanItemResult {
   rubric: { criteria: number; decided: number; points: number; possible: number } | null;
 }
 
+/**
+ * A part's time (#373), in milliseconds: `allowed` is null for an untimed part, and `used` is null where the attempt
+ * recorded none (an attempt saved before times were kept).
+ */
+export interface PlanPartTime { used: number | null; allowed: number | null; endedBy: 'timeUp' | 'student' | null }
+
+/** How a route on the path was decided (#373): the source part's count against the rule, and the part it chose. */
+export interface PlanRouteOutcome {
+  branch: 'lower' | 'upper';
+  threshold: number;
+  /** The decision's own count where it carries one (sat/1); otherwise the source part's keyed tally, which is the same. */
+  counts: { correct: number; scorable: number } | null;
+  /** The part the route chose. */
+  chosen: string;
+}
+
 export interface PlanScoreInput {
   subject: SubjectView;
   /** The part ids the attempt sat, in order (one alternative per route). */
   path: readonly string[];
   /** A result for every item of every part on the path: a provider refuses a map that lacks one. */
   results: ReadonlyMap<string, PlanItemResult>;
+  /** Each part's time on the path, by part id, where the sitting's options are known. */
+  times?: ReadonlyMap<string, PlanPartTime>;
+  /** Each route on the path, by its source part id. */
+  routes?: ReadonlyMap<string, PlanRouteOutcome>;
 }
 
 const KEYED: readonly ResponseKind[] = ['choice', 'numeric'];
@@ -206,14 +226,94 @@ function sectionTable(parts: ReturnType<typeof sat>): BreakdownTable {
 
 const pretestNote = (results: readonly PlanItemResult[]) => results.some(result => result.item.pretest) ? [text.summaryPretest] : [];
 
-/** raw-tallies: the keyed count for each part on the path, then by section and by subject. No weights, no composite. */
+/** Each part's time on the path, as the summary lists it: used of allowed, untimed, or not recorded. */
+function partTimes(input: PlanScoreInput, parts: ReturnType<typeof sat>): BreakdownTime[] {
+  const { times } = input;
+  if (!times) return [];
+  return parts.map(({ part }) => {
+    const time = times.get(part.id);
+    const label = t('summarySectionShort', { section: part.label });
+    if (!time || time.allowed === null) return { id: part.label, label, text: text.summaryTimeUntimed, how: null };
+    if (time.used === null) return { id: part.label, label, text: text.summaryTimeNotRecorded, how: null };
+    return {
+      id: part.label, label,
+      text: t('summaryTimeUsed', { used: formatDuration(time.used / 1000), allowed: formatDuration(time.allowed / 1000) }),
+      how: time.endedBy === 'timeUp' ? text.summaryTimeUp : time.endedBy === 'student' ? text.summaryEndedEarly : null,
+    };
+  });
+}
+
+/**
+ * A raw-tallies part's card (#373): its keyed count, what was wrong and left blank, how many pretest questions it held
+ * unscored, and how a route that starts or ends at it was decided.
+ */
+function rawCard(input: PlanScoreInput, part: SubjectPart, results: readonly PlanItemResult[]): BreakdownCard {
+  const id = `section-${part.label}`;
+  const shown = keyedCard(id, t('sectionTitle', { label: part.label }), results);
+  const unscored = results.filter(result => result.item.pretest).length;
+  if (unscored) shown.facts.push(figure(`${id}-unscored`, unscored === 1 ? text.summaryUnscoredOne : t('summaryUnscored', { count: unscored })));
+  const route = input.routes?.get(part.id);
+  if (route) {
+    const chosen = input.subject.parts.get(route.chosen);
+    const tally = keyedTally(results);
+    const { correct, scorable } = route.counts ?? { correct: tally.correct, scorable: tally.total };
+    shown.notes.push(figure(`${id}-route`, t(route.branch === 'upper' ? 'summaryRouteUpper' : 'summaryRouteLower', {
+      correct, total: scorable, threshold: route.threshold, section: chosen?.label ?? '' })));
+  }
+  for (const [source, outcome] of input.routes ?? []) {
+    if (outcome.chosen !== part.id) continue;
+    const from = input.subject.parts.get(source);
+    shown.notes.push(figure(`${id}-routed`, t(outcome.branch === 'upper' ? 'summaryRoutedUpper' : 'summaryRoutedLower', { section: from?.label ?? '' })));
+  }
+  return shown;
+}
+
+/**
+ * The keyed items by the profile's domains and their skills (#373), in the profile's order, listing only those with a
+ * question on the path. Items naming no domain, or a skill-less item of a domain, fall into an Unclassified row or child,
+ * so the rows always add up to the total. None for a profile with no domains whose items name none.
+ */
+function domainTable(input: PlanScoreInput, results: readonly PlanItemResult[]): BreakdownTable | null {
+  const { domains } = input.subject;
+  const keyed = results.filter(result => isKeyed(result.item) && !result.item.pretest);
+  if (!domains.length && keyed.every(result => result.item.domain === null)) return null;
+  const known = new Set(domains.map(domain => domain.id));
+  const rows: BreakdownRow[] = domains.flatMap(domain => {
+    const own = keyed.filter(result => result.item.domain === domain.id);
+    if (!own.length) return [];
+    const skills = new Set(domain.skills.map(skill => skill.id));
+    const children: TallyRow[] = domain.skills.flatMap(skill => {
+      const group = own.filter(result => result.item.skill === skill.id);
+      return group.length ? [{ id: skill.id, label: skill.label, ...pick(keyedTally(group)) }] : [];
+    });
+    const loose = own.filter(result => result.item.skill === null || !skills.has(result.item.skill));
+    if (loose.length) children.push({ id: `${domain.id}-unclassified`, label: text.summaryNoSkill, ...pick(keyedTally(loose)) });
+    return [{ ...tallyRow(domain.id, domain.label, keyedTally(own)), children, childrenName: t('summarySkillsName', { category: domain.label }) }];
+  });
+  const unclassified = keyed.filter(result => result.item.domain === null || !known.has(result.item.domain));
+  // The empty id cannot be a domain (the profile schema requires one character), so this row never meets a real one.
+  if (unclassified.length) rows.push(tallyRow('', text.summaryNoDomain, keyedTally(unclassified), 'domains-unclassified'));
+  return { id: 'domains', headingId: 'summary-domains', heading: text.summaryByDomain, column: text.summaryColumnDomain,
+    kind: 'domain', childKind: 'skill', grouped: true, rows, total: pick(keyedTally(keyed)), empty: text.summaryNoKeyed };
+}
+
+const pick = (tally: { correct: number; total: number }) => ({ correct: tally.correct, total: tally.total });
+
+/**
+ * raw-tallies: the keyed count for each part on the path, with its time and route, then by section, by domain and skill,
+ * and by subject. No weights, no composite and no scaled score (#373): only the parts the sitting took are counted.
+ */
 export function rawTallies(input: PlanScoreInput): ScoreBreakdown {
   const parts = sat(input);
   const results = parts.flatMap(({ results }) => results);
+  const routed = (input.routes?.size ?? 0) > 0;
+  const domains = domainTable(input, results);
   return {
-    scoring: 'raw-tallies', notes: pretestNote(results), times: [],
-    cards: parts.map(({ part, results }) => keyedCard(`section-${part.label}`, t('sectionTitle', { label: part.label }), results)),
-    tables: [sectionTable(parts), subjectTable(input, results)],
+    scoring: 'raw-tallies',
+    notes: [text.summaryRawCounts, ...(routed ? [text.summaryPathOnly] : []), ...pretestNote(results)],
+    times: partTimes(input, parts),
+    cards: parts.map(({ part, results }) => rawCard(input, part, results)),
+    tables: [sectionTable(parts), ...(domains ? [domains] : []), subjectTable(input, results)],
   };
 }
 

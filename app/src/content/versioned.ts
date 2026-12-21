@@ -96,6 +96,10 @@ function checkPlanSemantics(plan: Plan | VersionedPlan, profile: Profile): Versi
       }
       if (item.subject !== undefined && !profile.subjects.includes(item.subject))
         report('profile.subject', itemPath);
+      const domain = item.domain === undefined ? undefined : profile.domains?.find(entry => entry.id === item.domain);
+      if (item.domain !== undefined && !domain) report('profile.domain', `${itemPath}.domain`);
+      if (item.skill !== undefined && (item.domain === undefined || (domain && !domain.skills.some(skill => skill.id === item.skill))))
+        report('profile.skill', `${itemPath}.skill`);
       // Written parts (#360) belong to paper items only, lettered a, b, c and on in order.
       const letters = partLetters(item);
       if (letters) {
@@ -136,16 +140,24 @@ function checkPlanSemantics(plan: Plan | VersionedPlan, profile: Profile): Versi
   return problems;
 }
 
-/** The item's own stem, then each written part's stem (#360), with the path the loader names its fields by. */
-function stemsOf(item: QuestionItem, itemPath: string): [string, readonly VersionedBlock[]][] {
-  return [[`${itemPath}.stem`, item.stem], ...(item.parts ?? []).map(part => [`${itemPath}.parts.${part.part}.stem`, part.stem] as [string, VersionedBlock[]])];
+/**
+ * Each block an item shows, with the path the loader names its fields by, in the compiler's order: the stem, the
+ * passage beside it (#373), then each written part's stem (#360).
+ */
+function itemBlocks(item: QuestionItem, itemPath: string): [string, VersionedBlock][] {
+  const lists: [string, readonly VersionedBlock[] | undefined][] = [
+    [`${itemPath}.stem`, item.stem], [`${itemPath}.passage`, item.passage],
+    ...(item.parts ?? []).map((part): [string, VersionedBlock[]] => [`${itemPath}.parts.${part.part}.stem`, part.stem]),
+  ];
+  return lists.flatMap(([listPath, blocks]) =>
+    (blocks ?? []).map((block, index): [string, VersionedBlock] => [`${listPath}[${index}]`, block]));
 }
 
 function checkDiagrams(item: QuestionItem, itemPath: string): VersionedProblem[] {
   const problems: VersionedProblem[] = [];
-  for (const [stemPath, stem] of stemsOf(item, itemPath)) for (const [index, block] of stem.entries()) {
+  for (const [blockPath, block] of itemBlocks(item, itemPath)) {
     if (block.type !== 'diagram') continue;
-    const path = `${stemPath}[${index}].data`;
+    const path = `${blockPath}.data`;
     const { nodes, edges } = block.data;
     const nodeIds = new Set(nodes.map(node => node.id));
     if (nodeIds.size !== nodes.length)
@@ -163,8 +175,7 @@ function checkDiagrams(item: QuestionItem, itemPath: string): VersionedProblem[]
 /** Every formula-bearing field of an item, in the compiler's order (ADR 0005 section 3). */
 function checkItemMath(item: QuestionItem, itemPath: string): VersionedProblem[] {
   const fields: [string, MathProblem | null][] = [];
-  for (const [stemPath, stem] of stemsOf(item, itemPath)) for (const [index, block] of stem.entries()) {
-    const path = `${stemPath}[${index}]`;
+  for (const [path, block] of itemBlocks(item, itemPath)) {
     if (block.type === 'paragraph') fields.push([`${path}.text`, checkMathText(block.text)]);
     else if (block.type === 'math-inline' || block.type === 'math-display') fields.push([`${path}.tex`, checkTex(block.tex)]);
     else if (block.type === 'table') {
@@ -324,9 +335,12 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
           const module = moduleFor(mid);
           const value = await read(entry, 'questions', mid);
           if (!validateVersionedQuestionsShape(value)) throw new VersionedDataError('schema.invalid', `questions/${mid}`);
-          const summaries = value.items.map(({ id, kind, pretest, subject, parts }) => ({
+          const summaries = value.items.map(({ id, kind, pretest, subject, domain, skill, parts, passage }) => ({
             id, kind, ...(pretest === undefined ? {} : { pretest }), ...(subject === undefined ? {} : { subject }),
+            ...(domain === undefined ? {} : { domain }), ...(skill === undefined ? {} : { skill }),
             ...(parts === undefined ? {} : { parts: partLetters({ parts }) }),
+            // The manifest marks an item with a passage, so restore can check its passage highlights (ADR 0007).
+            ...(passage === undefined ? {} : { passage: true }),
           }));
           if (canonical(summaries) !== canonical(module.items) ||
               value.items.some(item => item.kind === 'choice' && item.options?.length !== profile.option_count))

@@ -93,6 +93,7 @@ export const text = {
   planSaveError: 'Could not save this attempt. Accepted edits are held in this window. Retry saving or export a copy.',
   planLoadError: 'Could not prepare this section. Your work is held.',
   planCalculatorReset: 'Calculator settings were reset because their saved version is unsupported.',
+  planAnnotationsReset: 'Highlights and notes were removed because their saved version is unsupported. Answers, marks for review and struck choices are kept.',
   planOpenError: 'Could not open this exam.',
   planFinished: 'Practice exam complete',
   planLeave: 'Leave Attempt',
@@ -238,6 +239,7 @@ export const text = {
   paneShares: 'Left pane {left} percent, right pane {right} percent',
   setLabel: 'Questions {first}–{last} refer to this material.',
   stimulusPane: 'Material for this question',
+  passagePane: 'Passage for this question',
   questionArea: 'Question area',
 
   // The option eliminator (#83): UI-CHOICE-09, UI-ELM-02, UI-ELM-03, DEC-12. Undo is the label a student operates; the
@@ -458,6 +460,8 @@ export const text = {
   kindParts: '{count} written parts',
   listPair: '{first} and {second}',
   listMore: '{rest}, and {last}',
+  listPairOr: '{first} or {second}',
+  listMoreOr: '{rest}, or {last}',
   durationMinutes: '{minutes} minutes',
   durationUntimed: 'untimed',
   setupName: 'Name or alias',
@@ -593,6 +597,54 @@ export const text = {
   summaryTimeUntimed: 'Untimed, so time is not measured',
   summaryEndedEarly: 'ended early',
   summaryTimeUp: 'time ran out',
+  summaryTimeNotRecorded: 'Not recorded for this attempt',
+  // Raw diagnostics of routed plan forms (#373): counts only, by the path the sitting took. No scaled or estimated score.
+  summaryRawCounts: 'These are raw counts for practice diagnosis only. A scaled score cannot be worked out from them: scaling depends on how each question performed across many test takers and on how the modules were assembled, and a count of correct answers carries neither. No scaled or estimated score is shown.',
+  summaryPathOnly: 'Only the modules you sat are counted. The module a route did not choose is not part of any total.',
+  summaryUnscored: '{count} unscored pretest questions',
+  summaryUnscoredOne: '1 unscored pretest question',
+  summaryRouteUpper: 'Routing: {correct}/{total} correct met the local threshold of {threshold}, so Section {section} was the upper module.',
+  summaryRouteLower: 'Routing: {correct}/{total} correct was below the local threshold of {threshold}, so Section {section} was the lower module.',
+  summaryRoutedUpper: 'The upper module, chosen by your count in Section {section}.',
+  summaryRoutedLower: 'The lower module, chosen by your count in Section {section}.',
+  summaryByDomain: 'Keyed questions by domain and skill',
+  summaryColumnDomain: 'Domain',
+  summaryNoDomain: 'Unclassified: no domain given',
+  summaryNoSkill: 'Unclassified: no skill given',
+  // The question review of a raw-tallies sitting (#373).
+  planReviewIntro: 'Every question of the modules you sat, with your answer, the key and a worked explanation.',
+  planReviewModules: 'Modules you sat',
+  planReviewQuestion: 'Question {number}',
+  planReviewCorrect: 'Correct',
+  planReviewIncorrect: 'Incorrect',
+  planReviewOmitted: 'Omitted',
+  planReviewUnscored: 'Unscored pretest question',
+  planReviewCategory: '{domain}: {skill}',
+  planReviewDomainOnly: '{domain}: no skill given',
+  planReviewYourAnswer: 'Your answer',
+  planReviewKey: 'Correct answer',
+  planReviewNoAnswer: 'No answer',
+  planReviewNoKey: 'None: this question is not scored',
+  planReviewNumericKey: '{value}, or any equal value',
+  planReviewNumericKeys: '{values}, or any value equal to one of them',
+  // A key whose exact decimal does not fit also accepts it cut off or rounded at each written form's last place (#372).
+  planReviewNumericRounded: '{value} has a decimal too long to fit, so it is also accepted cut off or rounded at the last place that fits: {forms}.',
+  planReviewNumericLeads: '{bare}, or {zero} with the 0 before the point',
+  // An attempt begun before #372 keeps routing v1's matching: the listed forms, as text, after trimming.
+  planReviewListedKey: '{forms}, as listed; spaces before or after the answer are ignored. This attempt was begun before other equal forms were accepted.',
+  planReviewInvalidEntry: 'Not a valid entry, so it cannot be correct. {problem}',
+  planReviewSpace: 'space',
+  planReviewShow: 'Show question and explanation',
+  planReviewHide: 'Hide question and explanation',
+  planReviewShowName: 'Show question {number} and its explanation',
+  planReviewHideName: 'Hide question {number} and its explanation',
+  planReviewDetail: 'Question {number} and its explanation',
+  planReviewPassage: 'Passage',
+  planReviewQuestionHeading: 'Question',
+  planReviewKeyMark: 'Correct answer',
+  planReviewChosenMark: 'Your answer',
+  planReviewWorked: 'Worked explanation',
+  planReviewNoWorked: 'No worked explanation is given for this question.',
   summaryByUnit: 'By unit',
   summaryBySkill: 'By skill category',
   summaryColumnUnit: 'Unit',
@@ -700,6 +752,16 @@ export const text = {
   // The annotate tool (#85): the selection hint, the sheet and its controls (UI-ANN, DEC-47 to DEC-52). Our own wording.
   annotateNeedsSelection: 'Select some text to annotate.',
   annotateLimit: 'This attempt already has {limit} highlights. Delete one to add another.',
+  // A plan sitting (#452, ADR 0007): Annotate with nothing selected offers the blocks in view, so the keyboard alone can
+  // highlight; an earlier section's prompt shown to read keeps its highlights as they are.
+  annotateReadOnly: 'This prompt is shown to read only, so its highlights cannot be changed.',
+  annotateBlocks: 'Highlight a whole block',
+  annotateBlockStem: 'Question, block {n}: {quote}',
+  annotateBlockPassage: 'Passage, block {n}: {quote}',
+  annotateBlockChoice: 'Choice {letter}: {quote}',
+  annotateBlockQuote: '{quote}…',
+  sheetSaving: 'Saving…',
+  sheetRefused: 'Could not save this highlight. The attempt may have no room left for it.',
   sheetNew: 'New highlight:',
   sheetEdit: 'Edit highlight:',
   sheetQuote: '“{quote}”',
@@ -915,3 +977,22 @@ export function listOf(values: readonly string[]): string {
   if (values.length === 2) return t('listPair', { first: values[0], second: values[1] });
   return t('listMore', { rest: values.slice(0, -1).join(', '), last: values[values.length - 1] });
 }
+
+/** "A", "A or B", "A, B, or C": alternatives, in the catalogue's own words. */
+export function alternativesOf(values: readonly string[]): string {
+  if (values.length < 2) return values[0] ?? '';
+  if (values.length === 2) return t('listPairOr', { first: values[0], second: values[1] });
+  return t('listMoreOr', { rest: values.slice(0, -1).join(', '), last: values[values.length - 1] });
+}
+
+/**
+ * The wording for each problem the shared response grader finds with a numeric entry (`EntryProblem` in
+ * contracts/numeric-entry.ts, #372), for the response field and the question review alike. Keyed by name, since the
+ * catalogue imports nothing; each user types it as `Record<EntryProblem, …>`, so a problem without wording fails there.
+ */
+export const entryProblemText = {
+  space: 'numericProblemSpace', mixed: 'numericProblemMixed', comma: 'numericProblemComma',
+  percent: 'numericProblemPercent', symbol: 'numericProblemSymbol', minus: 'numericProblemMinus',
+  sign: 'numericProblemSign', unfinished: 'numericProblemUnfinished', room: 'numericProblemRoom',
+  shape: 'numericProblemShape', zero: 'numericProblemZero', long: 'numericProblemLong',
+} as const satisfies Record<string, keyof typeof text>;

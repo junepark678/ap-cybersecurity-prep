@@ -1,6 +1,7 @@
 import { validNumericKey } from '../contracts/route-keys';
 import type { ResponseDoc } from '../contracts/session';
 import { isRouteScorable, LEGACY_NUMERIC_GRADER, modulePolicy, NUMERIC_GRADER, partAt, routeKeyMatches, sameRule, validRouteDecision, type NumericGrader, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
+import { planAnnotationOrders, planSurfaces, PLAN_ANNOTATION_LIMIT, validPlanAnnotations, type PlanAnnotations } from './plan-annotations';
 import { isWritten, usableRubric } from './rubric';
 import { minute, remainingMs, seconds } from './time';
 import { fields, freeze, isBoundedPlanJson, maxPlanStringLength, record, validClock, validResponse } from './validation';
@@ -37,6 +38,13 @@ type Phase =
 /** Self-marking judgments of a finished sitting: item id, then criterion id, then 1 (earned) or 0 (not earned). */
 export type PlanDecisions = Record<string, Record<string, 0 | 1>>;
 
+/**
+ * How long a timed module took (#373): milliseconds of its allowed time used when it ended, and whether its time ran
+ * out or the student finished it. Kept for a module once it locks; an untimed module has none.
+ */
+export interface PlanModuleTime { used: number; endedBy: 'timeUp' | 'student' }
+export type PlanTimes = Record<string, PlanModuleTime>;
+
 export interface PlanState {
   phase: Phase;
   slot: number;
@@ -59,6 +67,11 @@ export interface PlanState {
    * before #372 has none and is graded by routing v1 for life: read it through `numericGraderOf`.
    */
   numericGrader?: NumericGrader;
+  /**
+   * Time used by each timed module the sitting has locked (#373). A new attempt starts with none recorded; an attempt
+   * saved before #373 has no field, records none and shows its times as not recorded.
+   */
+  times?: PlanTimes;
 }
 
 /** The attempt's numeric grader: its own, or routing v1's when it was created before the field existed. */
@@ -179,6 +192,21 @@ export async function recoverPlanRoute(
   return decision;
 }
 
+/** Whether `payload` can replace item `id`'s annotations: its orders unused by every other item, and 400 records at most. */
+function fitsAttemptAnnotations(items: Readonly<Record<string, PlanItemState>>, id: string, payload: PlanAnnotations) {
+  const orders = planAnnotationOrders(payload);
+  const taken = new Set(orders);
+  if (taken.size !== orders.length) return false;
+  for (const [other, { annotations }] of Object.entries(items)) {
+    if (other === id || annotations === undefined) continue;
+    for (const order of planAnnotationOrders(annotations as PlanAnnotations)) {
+      if (taken.has(order)) return false;
+      taken.add(order);
+    }
+  }
+  return taken.size <= PLAN_ANNOTATION_LIMIT;
+}
+
 export function createPlanSession({ exam, id, options, clock, checkpoint, persistence, calculator: calculatorSession }: {
   exam: OpenVersionedExam; id: string; options: PlanOptions;
   clock: { now(): number }; checkpoint?: RouteCheckpointPort;
@@ -202,7 +230,9 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     phase: { kind: 'loading' }, slot: 0, active: null, deadline: null, now: clock.now(), left: false,
     error: false, frozen: null, tools: {}, visited: [], locked: [], items: {}, routes: {}, decisions: {},
     // A new attempt is graded by the shared response grader for life (#372).
-    numericGrader: NUMERIC_GRADER
+    numericGrader: NUMERIC_GRADER,
+    // A new attempt records the time each timed module takes (#373).
+    times: {}
   };
   let state: PlanState = freeze({ ...initial, decisions: initial.decisions ?? {}, saveFailed: false });
 
@@ -401,13 +431,33 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     return true;
   }
 
+  /**
+   * The time a timed module used when it ends at `anchor` (#373): its allowed time less what was left on its clock.
+   * The deadline already carries any frozen time away, so that is not counted. Null for an untimed module, or an
+   * attempt saved before times were recorded.
+   */
+  function timeAt(anchor: number): PlanTimes | null {
+    const module = state.active && modules.get(state.active);
+    if (!state.times || !module || state.deadline === null) return null;
+    const minutes = modulePolicy(module, modules, options, null).minutes;
+    if (minutes === null) return null;
+    const allowed = minutes * minute;
+    const endedBy = anchor >= state.deadline ? 'timeUp' : 'student';
+    const used = endedBy === 'timeUp' ? allowed : Math.min(allowed, Math.max(0, allowed - (state.deadline - anchor)));
+    return { ...state.times, [module.id]: { used, endedBy } };
+  }
+
   function advance(anchor: number) {
     const slot = state.slot + 1;
     const next = plan.slots[slot];
     const phase: Phase = next?.type === 'route' ? { kind: 'routePending', source: next.source } : { kind: 'loading' };
     const active = state.active;
+    const times = timeAt(anchor);
     if (!calculatorClosed()) calculatorSession?.cancel();
-    update({ phase, slot, deadline: anchor, active: null, locked: active ? [...state.locked, active] : state.locked });
+    update({
+      phase, slot, deadline: anchor, active: null, locked: active ? [...state.locked, active] : state.locked,
+      ...(times ? { times } : {})
+    });
     return job ? job.then(load) : load();
   }
 
@@ -618,7 +668,14 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const next = { ...saved };
     const validChoice = (value: unknown) => validPlanChoice(value, profile.option_count);
     if (command.type === 'annotate') {
-      if (!isBoundedPlanJson(command.payload)) return reject();
+      // ADR 0007: a valid v1 payload for the open item's own surfaces, whose orders no other item uses, within the
+      // attempt's 400 records. Only `annotations` changes; an edit or a removal at the limit still fits.
+      // The passage surface (#373) is the item's where its loaded question or its plan record has one.
+      const question = prompts.get(item.module)?.items.find(prompt => prompt.id === item.id) as { passage?: unknown } | undefined;
+      const planned = modules.get(item.module)?.items.find(entry => entry.id === item.id) as { passage?: unknown } | undefined;
+      const surfaces = planSurfaces({ kind: item.kind, passage: question?.passage ?? planned?.passage }, profile.option_count);
+      if (!isBoundedPlanJson(command.payload) || !validPlanAnnotations(command.payload, surfaces) ||
+          !fitsAttemptAnnotations(state.items, item.id, command.payload)) return reject();
       next.annotations = structuredClone(command.payload);
     } else if (command.type === 'mark') {
       if (typeof command.marked !== 'boolean') return reject();
