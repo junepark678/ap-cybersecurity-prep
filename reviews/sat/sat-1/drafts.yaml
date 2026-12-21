@@ -5641,7 +5641,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q17
   response_format: choice-4
-  item_hash: 3df3ca19be3a0640046738a3be11d3c61451e3f637413ffc81f7a3fc1d336f60
+  item_hash: a9847d4831c5fc97de959d0b0d6fb9f3c15622c5abed4093c3b83ed0d6e19039
   slot_hash: c62d8ac35e7fe4d07f226520156f28f229406106c0d87ab4ccb40cf2666530d7
   author:
     model: claude-sonnet-5-5
@@ -5652,7 +5652,7 @@ rows:
     methods:
     - coefficient and constant matching
     - scan of pairs of constants, three points tested
-    reference: a = 4, b = -11, b - a = -15
+    reference: '3a = b + 23, -4a + 5 = b: a = 4, b = -11, b - a = -15'
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -5682,7 +5682,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q18
   response_format: spr
-  item_hash: 9471300eaf35806460c0681d7ad7c2912092b54b20c11933b30c86a1c1cd0569
+  item_hash: 39048a2699a1aabfc2176e150894e974a068f3f2e4a66377f52e3bda022702ff
   slot_hash: b362531311e43f0bd9ef1317e15002f6fbd1164d8300b97b8cb196b16a7e88c6
   author:
     model: claude-sonnet-5-5
@@ -5693,7 +5693,7 @@ rows:
     methods:
     - rational exponents equated
     - the radicals evaluated at two values of x
-    reference: 'k/4 + 2/3 - 1/2 = 5/6: k = 8/3'
+    reference: 'k/4 + (3k - 6)/3 - 1/2 = 5/6: k = 8/3'
     accepted_forms:
     - '2.666'
     - '2.667'
@@ -5767,7 +5767,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q20
   response_format: choice-4
-  item_hash: 6c3684a7c9e79e544ce7b86539d02aecd2bb81b8865d693bc705c09d22b87087
+  item_hash: c5c331a0cfd26cd2de4a6d4c9c8ec62647a9a7713608d4faed7d885fe9e014f0
   slot_hash: 293514dfc4172401900a143ab8db510c048f039fd6bf123f55a4d49b961fdeb6
   author:
     model: claude-sonnet-5-5
@@ -5778,7 +5778,7 @@ rows:
     methods:
     - complete the square, half chord by Pythagoras
     - whole x on the line found in the equation
-    reference: 'center (3, -2), radius 13, chord at y = 3: 24'
+    reference: 'center (3, -2), radius 13, secant distance 5: 24'
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -5808,7 +5808,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q21
   response_format: choice-4
-  item_hash: e6b4386e72b0bf4bc6df1274a86aaa22da5854a7bd8e9bd214e29a74d41b4d5d
+  item_hash: f5d36f19c1d8ce6985d734570a7f57f345869f8fb5935080f633cb82ae2b167d
   slot_hash: c94fe1d48ee9a0e5014fc7433bbb550986da25cf78484f6f2e8deac42ac170cf
   author:
     model: claude-sonnet-5-5
