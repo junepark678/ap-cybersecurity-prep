@@ -280,6 +280,57 @@ def test_notation_outside_adr_0005_fails(
     assert "item math" in rules(found)
 
 
+@pytest.mark.parametrize(
+    ("name", "path", "value", "expected_path"),
+    [
+        ("bc-1-mcq-a-q18", "stem__0__text", "Prompt <<missing>>", "stem[0].text"),
+        ("bc-1-mcq-a-q18", "options__A", "Answer <<missing>>", "options.A"),
+        ("bc-1-mcq-a-q18", "solution__0__text", "Why <<missing>>", "solution[0].text"),
+        (
+            "bc-1-mcq-a-q05",
+            "figure__long_description",
+            "Graph <<missing>>",
+            "figure.long_description",
+        ),
+        (
+            "bc-1-frq-a-q02",
+            "parts__0__answer__text",
+            "Result <<missing>>",
+            "parts[0].answer.text",
+        ),
+        (
+            "bc-1-frq-a-q02",
+            "parts__0__rubric__0__earns",
+            "Credit <<missing>>",
+            "parts[0].rubric[0].earns",
+        ),
+    ],
+)
+def test_unresolved_placeholders_in_content_fail_with_field_path(
+    name: str,
+    path: str,
+    value: str,
+    expected_path: str,
+    form: bp.Form,
+    items: dict[str, dict[str, Any]],
+) -> None:
+    item = mutated(items, name, **{path: value})
+    if "parts" in item:
+        found = bc_items._unresolved_placeholder_rules(item)
+    else:
+        found = [v for v in check(form, item) if v.rule == "item placeholder"]
+    assert len(found) == 1
+    assert found[0].where == f"{name} {expected_path}"
+
+
+def test_authoring_binding_templates_remain_allowed(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    item = copy.deepcopy(items["bc-1-mcq-a-q18"])
+    item["bindings"] = [{"in": "stem", "text": "<<allowed_name>>"}]
+    assert "item placeholder" not in rules(check(form, item))
+
+
 def test_a_calculator_expression_with_an_implicit_product_fails(
     form: bp.Form, items: dict[str, dict[str, Any]]
 ) -> None:

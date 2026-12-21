@@ -1,0 +1,64 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q10
+slot:
+  number: 39
+  module: mcq-b
+  unit: 9
+  strand: u9-polar-derivative
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [derivative, evaluate]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: compute, given: polar, concept: polar-tangent-slope-numerical}
+stem:
+  - type: paragraph
+    text: >-
+      A curve is given in polar form by \(r=3e^{2\theta}\). Find the slope of the tangent
+      line at \(\theta=0.22\) radians. Give the slope to the nearest thousandth.
+options:
+  A: '\(0.224\)'
+  B: '\(0.815\)'
+  C: '\(1.227\)'
+  D: '\(1.576\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      With \(x=r\cos\theta\) and \(y=r\sin\theta\), the product rule gives the
+      slope below. At \(\theta=0.22\), the denominator is positive and
+      \(r'=6e^{0.44}\approx 9.3162433111\).
+  - type: math-display
+    tex: '\frac{dy}{dx}=\frac{r''\sin\theta+r\cos\theta}{r''\cos\theta-r\sin\theta}\approx 0.814712152'
+  - type: paragraph
+    text: The slope rounds to 0.815.
+methods:
+  - {name: polar-product-rule, summary: Differentiate both coordinate functions and divide the vertical derivative by the horizontal derivative.}
+distractors:
+  - {option: A, error: omit-angle-derivatives, note: Holds the sine and cosine factors fixed in the product rule and gets only tan(theta).}
+  - {option: C, error: reverse-the-derivative-ratio, note: Divides the horizontal derivative by the vertical derivative.}
+  - {option: D, error: omit-exponential-chain-factor, note: Uses r prime equal to r by omitting the factor of two from the chain rule.}
+calculator_path:
+  - op: derivative
+    expr: 3*exp(2*x)
+    at: '0.22'
+    reads: The radial derivative at the given angle is approximately 9.3162433111.
+  - op: evaluate
+    expr: (9.3162433111*sin(x)+3*exp(2*x)*cos(x))/(9.3162433111*cos(x)-3*exp(2*x)*sin(x))
+    at: '0.22'
+    reads: In radian mode the slope is approximately 0.814712152, which rounds to 0.815.
+skeleton: Differentiate the polar coordinate equations and evaluate the tangent slope at a specified angle.
+params: {coefficient: 3, rate: 2, angle: '0.22'}
+bindings:
+  - {in: stem, at: '0', text: 'A curve is given in polar form by \(r=<<coefficient>>e^{<<rate>>\theta}\). Find the slope of the tangent line at \(\theta=<<angle>>\) radians. Give the slope to the nearest thousandth.'}
+  - {in: path, text: '<<coefficient>>*exp(<<rate>>*x)'}
+task: Give the slope to the nearest thousandth.

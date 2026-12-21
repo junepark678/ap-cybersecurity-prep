@@ -1,0 +1,24 @@
+schema_version: 1
+id: bc-4-mcq-a-q01
+kind: slope-field
+title: Slope field for a first-order differential equation
+window:
+  x:
+  - -3
+  - 3
+  y:
+  - -1
+  - 5
+grid:
+  step: 1
+scale: 42
+field:
+  expr: 2-y
+  lattice:
+    x:
+    - -3
+    - 3
+    y:
+    - -1
+    - 5
+  segment: '0.6'
