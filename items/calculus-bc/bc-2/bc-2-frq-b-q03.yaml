@@ -1,0 +1,161 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-frq-b-q03
+slot:
+  number: 5
+  module: frq-b
+  scope: bc
+  theme: techniques
+  archetype: parts-improper-region
+  setting: none
+  representations: [analytic]
+  figure: none
+  practice_points: [4, 0, 4, 1]
+stem:
+  - {type: paragraph, text: 'For x at least 1, consider the following function:'}
+  - {type: math-display, tex: 'f(x) = \frac{\ln x}{x^2}'}
+params: {lower: 1, exponent: 2}
+bindings:
+  - {in: stem, at: '1', text: 'f(x) = \frac{\ln x}{x^{<<exponent>>}}'}
+  - {in: stem, text: 'For x at least <<lower>>, consider the following function:'}
+parts:
+  - part: a
+    slot: {strand: u6-parts, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
+    tags: {unit: 6, skill_groups: ['1.C-1.D', '1.E-1.F']}
+    stem:
+      - {type: paragraph, text: 'Use integration by parts to find an expression for an antiderivative of \(f(x)\).'}
+    task: 'Use integration by parts to find an expression for an antiderivative of \(f(x)\)'
+    skeleton: 'Apply integration by parts to a logarithm multiplied by a negative power and simplify the resulting antiderivative.'
+    answer: {text: 'An antiderivative is \(-\frac{\ln x+1}{x}\).'}
+    solution:
+      - {type: paragraph, text: 'Let \(u=\ln x\) and \(dv=x^{-2}\,dx\), so \(du=\frac{1}{x}\,dx\) and \(v=-\frac{1}{x}\).'}
+      - {type: math-display, tex: '\int \frac{\ln x}{x^2}\,dx=-\frac{\ln x}{x}+\int x^{-2}\,dx=-\frac{\ln x+1}{x}+C'}
+    methods:
+      - {name: integration-by-parts, summary: 'Choose the logarithm for u and integrate the negative power for dv, then combine the resulting terms.'}
+    space: {pages: 1, fits: 'The choices of u and dv and the two integration-by-parts terms fit in a few lines.'}
+    rubric:
+      - id: a1
+        skill_group: '1.C-1.D'
+        kind: setup
+        earns: 'Identifies \(u=\ln x\) and \(dv=x^{-2}\,dx\), or an equivalent valid integration-by-parts choice.'
+        not_earned: 'Chooses an invalid integration-by-parts assignment or gives no valid setup.'
+        setup: 'Show the assignments for u and dv in the integration-by-parts identity.'
+        methods: [integration-by-parts]
+        examples:
+          earning: {response: '\(u=\ln x,\quad dv=x^{-2}\,dx\)', verdict: 'Earned: these choices make both resulting integrals elementary.'}
+          not_earning: {response: '\(u=x^{-2},\quad dv=\ln x\,dx\)', verdict: 'Not earned: this choice does not provide a useful directly integrable dv.'}
+      - id: a2
+        skill_group: '1.E-1.F'
+        kind: procedure
+        earns: 'Uses \(v=-1/x\) and \(du=dx/x\) to obtain \(-\ln x/x+\int x^{-2}\,dx\).'
+        not_earned: 'Uses \(v=1/x\), omits the integral term, or changes its sign.'
+        depends: {rule: requires, point: a1}
+        methods: [integration-by-parts]
+        examples:
+          earning: {response: '\(-\frac{\ln x}{x}+\int x^{-2}\,dx\)', verdict: 'Earned: the parts identity has the correct signs.'}
+          not_earning: {response: '\(\frac{\ln x}{x}+\int x^{-2}\,dx\)', verdict: 'Not earned: the product term has the wrong sign.'}
+      - id: a3
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Gives an antiderivative equivalent to \(-\frac{\ln x+1}{x}\), with an arbitrary constant permitted.'
+        not_earned: 'Gives a function whose derivative is not \(f(x)\), or leaves the antiderivative unfinished.'
+        depends: {rule: follows, point: a2}
+        methods: [integration-by-parts]
+        examples:
+          earning: {response: '\(-\frac{\ln x+1}{x}+C\)', verdict: 'Earned: differentiation gives \(\ln x/x^2\).'}
+          not_earning: {response: '\(-\frac{\ln x}{x}+C\)', verdict: 'Not earned: the antiderivative of the remaining term is missing.'}
+  - part: b
+    slot: {strand: u6-improper, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 6, skill_groups: ['3.B-3.D', '1.E-1.F', '3.E-3.G']}
+    stem:
+      - {type: paragraph, text: 'Determine whether the improper integral \(\int_{1}^{\infty} f(x)\,dx\) converges, and if it does, find its value.'}
+    task: 'Determine whether the improper integral \(\int_{1}^{\infty} f(x)\,dx\) converges, and if it does, find its value'
+    skeleton: 'Express an improper integral as a limit, evaluate it with an antiderivative, and test the limit for finiteness.'
+    bindings:
+      - {in: stem, text: 'Determine whether the improper integral \(\int_{<<lower>>}^{\infty} f(x)\,dx\) converges, and if it does, find its value'}
+    answer: {text: 'The integral converges to 1.', value: '1'}
+    solution:
+      - {type: math-display, tex: '\int_1^\infty \frac{\ln x}{x^2}\,dx=\lim_{b\to\infty}\left[-\frac{\ln x+1}{x}\right]_1^b'}
+      - {type: paragraph, text: 'Since \((\ln b+1)/b\to0\) as \(b\to\infty\), the limit exists and equals \(0-(-1)=1\). Thus the improper integral converges to \(1\).'}
+    methods:
+      - {name: improper-limit, summary: 'Replace infinity by an upper endpoint, evaluate the antiderivative, then take the endpoint limit.'}
+      - {name: comparison-with-known-integral, summary: 'Use a valid comparison to establish convergence, then evaluate the integral by its antiderivative.'}
+    space: {pages: 1, fits: 'The limit expression, endpoint evaluation, and convergence statement fit in a few lines.'}
+    rubric:
+      - id: b1
+        skill_group: '3.B-3.D'
+        kind: justification
+        earns: 'Recognizes the infinite upper endpoint and represents the integral with a limit as the upper endpoint tends to infinity.'
+        not_earned: 'Treats infinity as an ordinary endpoint or omits the limiting process.'
+        methods: [improper-limit, comparison-with-known-integral]
+        examples:
+          earning: {response: '\(\lim_{b\to\infty}\int_1^b \frac{\ln x}{x^2}\,dx\)', verdict: 'Earned: the infinite endpoint is handled with a limit.'}
+          not_earning: {response: '\(\int_1^\infty \frac{\ln x}{x^2}\,dx=F(\infty)-F(1)\)', verdict: 'Not earned: infinity is substituted as an ordinary endpoint.'}
+      - id: b2
+        skill_group: '1.E-1.F'
+        kind: procedure
+        earns: 'Evaluates the finite-endpoint integral using an antiderivative equivalent to \(-\frac{\ln x+1}{x}\).'
+        not_earned: 'Uses an incorrect antiderivative or substitutes the endpoints into only one term.'
+        depends: {rule: requires, point: b1}
+        methods: [improper-limit, comparison-with-known-integral]
+        examples:
+          earning: {response: '\(\left[-\frac{\ln x+1}{x}\right]_1^b=-\frac{\ln b+1}{b}+1\)', verdict: 'Earned: both finite endpoints are evaluated correctly.'}
+          not_earning: {response: '\(\left[-\frac{\ln x+1}{x}\right]_1^b=-\frac{\ln b}{b}+1\)', verdict: 'Not earned: the constant term at the upper endpoint is omitted.'}
+      - id: b3
+        skill_group: '3.E-3.G'
+        kind: justification
+        earns: 'States that the integral converges and justifies that \((\ln b+1)/b\to0\), yielding the value \(1\).'
+        not_earned: 'States divergence, gives the value without evaluating the limit, or claims the logarithmic term does not approach zero.'
+        depends: {rule: follows, point: b2}
+        methods: [improper-limit, comparison-with-known-integral]
+        examples:
+          earning: {response: '\(\lim_{b\to\infty}(-\frac{\ln b+1}{b}+1)=1\), so it converges.', verdict: 'Earned: the endpoint term vanishes and the finite limit is identified.'}
+          not_earning: {response: '\(\lim_{b\to\infty}(-\frac{\ln b+1}{b}+1)=\infty\), so it diverges.', verdict: 'Not earned: the endpoint quotient tends to zero, not infinity.'}
+  - part: c
+    slot: {strand: u6-improper, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
+    tags: {unit: 6, skill_groups: ['3.B-3.D', '3.E-3.G', '4.A-4.E']}
+    stem:
+      - {type: paragraph, text: 'Explain why replacing \(f(x)\) by \(1/x\) in the improper integral from the stated integrand changes a convergent integral into a divergent one. Include the relevant comparison or antiderivative limit.'}
+    bindings:
+      - {in: stem, text: '\(<<lower>>/x\)'}
+    task: 'Explain why replacing \(f(x)\) by \(1/x\) in the improper integral from the stated integrand changes a convergent integral into a divergent one'
+    skeleton: 'Contrast the finite endpoint limit of a logarithmic power integral with the unbounded logarithmic antiderivative of the harmonic integral.'
+    answer: {text: 'The integral of \(1/x\) from 1 to infinity diverges because its truncated integral is \(\ln b\), which tends to infinity, whereas the given integral converges.'}
+    solution:
+      - {type: math-display, tex: '\int_1^b \frac{1}{x}\,dx=\ln b'}
+      - {type: paragraph, text: 'As \(b\to\infty\), \(\ln b\to\infty\), so \(\int_1^\infty 1/x\,dx\) diverges. In contrast, part (b) has finite value \(1\).'}
+    methods:
+      - {name: truncated-integral-limit, summary: 'Evaluate the integral of 1/x on a finite interval and take the upper-endpoint limit.'}
+      - {name: antiderivative-comparison, summary: 'Compare the improper-integral endpoint behavior of 1/x with that found for f.'}
+    space: {pages: 1, fits: 'One truncated integral and its limit establish divergence and contrast with part (b).'}
+    rubric:
+      - id: c1
+        skill_group: '3.B-3.D'
+        kind: justification
+        earns: 'Identifies the truncated integral of \(1/x\) from \(1\) to \(b\) as \(\ln b\), or gives an equivalent antiderivative evaluation.'
+        not_earned: 'Uses \(1/x\) as the antiderivative, omits the lower endpoint, or gives no integral evaluation.'
+        methods: [truncated-integral-limit, antiderivative-comparison]
+        examples:
+          earning: {response: '\(\int_1^b \frac{1}{x}\,dx=\ln b\)', verdict: 'Earned: the finite-interval integral is evaluated correctly.'}
+          not_earning: {response: '\(\int_1^b \frac{1}{x}\,dx=1/b\)', verdict: 'Not earned: the integrand is mistaken for its antiderivative.'}
+      - id: c2
+        skill_group: '3.E-3.G'
+        kind: justification
+        earns: 'Uses \(\ln b\to\infty\) as \(b\to\infty\) to conclude that the improper integral of \(1/x\) diverges, and contrasts this with the finite value in part (b).'
+        not_earned: 'Claims convergence because the integrand tends to zero or fails to state the truncated integral limit.'
+        depends: {rule: requires, point: c1}
+        methods: [truncated-integral-limit, antiderivative-comparison]
+        examples:
+          earning: {response: '\(\ln b\to\infty\), so the integral diverges, unlike the finite integral in part (b).', verdict: 'Earned: the unbounded limit establishes divergence and makes the contrast.'}
+          not_earning: {response: '\(1/x\to0\), so the integral converges.', verdict: 'Not earned: a zero integrand limit does not establish convergence.'}
+      - id: c3
+        skill_group: '4.A-4.E'
+        kind: notation
+        earns: 'Uses correct improper-integral notation with a limit on the truncated interval or an infinity endpoint and states convergence or divergence consistently.'
+        not_earned: 'Writes an ordinary endpoint substitution at infinity or uses notation that contradicts the conclusion.'
+        depends: {rule: follows, point: c2}
+        methods: [truncated-integral-limit, antiderivative-comparison]
+        examples:
+          earning: {response: '\(\lim_{b\to\infty}\int_1^b \frac{1}{x}\,dx=\infty\)', verdict: 'Earned: the limit notation correctly represents the divergent improper integral.'}
+          not_earning: {response: '\(\int_1^\infty \frac{1}{x}\,dx=0\)', verdict: 'Not earned: the notation gives an incorrect value and conclusion.'}
