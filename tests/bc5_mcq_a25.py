@@ -67,8 +67,9 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
     spec = spec_of(item)
     need(
         spec["kind"] == "parametric-path"
-        and spec["parametric"] == {"x": "t^2+0.1*t", "y": "t^3", "domain": [-1.2, -0.8]},
-        "figure plots the stated path and domain",
+        and spec["parametric"] == {"x": "t^2+0.1*t", "y": "t^3", "domain": [-1.2, -0.8]}
+        and spec["window"] == {"x": [0.4, 1.5], "y": [-2.1, -0.2]},
+        "figure plots the stated path and domain in a focused window",
     )
     need(
         "(1.1, about −1.33)" in item["figure"]["long_description"]
@@ -97,8 +98,8 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "A": "Reverses both signs: treats x′(−1)=−1.9 as positive and "
-            "y′(−1)=3 as negative, giving down-right motion.",
+            "A": "Reverses both component signs: treats x′(−1)=−1.9 as positive and "
+            "y′(−1)=3 as negative, giving down and to the right.",
             "C": "Treats positive x-position as motion to the right and correctly "
             "identifies positive vertical velocity.",
             "D": "Correctly identifies negative horizontal velocity but treats the "
