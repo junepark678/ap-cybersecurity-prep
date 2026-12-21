@@ -28,9 +28,9 @@ stem:
       at \(t=1\), to the nearest thousandth?
 options:
   A: '\(1.718\)'
-  B: '\(2.718\)'
+  B: '\(2.632\)'
   C: '\(3.718\)'
-  D: '\(4.718\)'
+  D: '\(8.389\)'
 key: C
 solution:
   - type: paragraph
@@ -44,9 +44,9 @@ methods:
   - name: antiderivatives-components
     summary: Evaluate an antiderivative of each component at the two time endpoints, then add each displacement to the initial position.
 distractors:
-  - {option: A, error: omit-initial-position, note: Uses the two displacements as the final coordinates and omits the given initial coordinates.}
-  - {option: B, error: omit-x-initial-position, note: Reports the x displacement alone without adding the initial x-coordinate.}
-  - {option: D, error: double-x-displacement, note: Doubles the x displacement before adding it to the initial coordinate.}
+  - {option: A, error: omit-initial-position, note: Reports the x displacement as the final x-coordinate and omits the given initial x-coordinate.}
+  - {option: B, error: use-y-displacement, note: Adds the y displacement to the initial x-coordinate instead of using the x displacement.}
+  - {option: D, error: use-time-two, note: Integrates the x velocity to t=2 instead of the stated t=1.}
 calculator_path:
   - {op: integral, expr: exp(x), from: '0', to: '1', reads: x displacement 1.718 to three decimal places}
 skeleton: Integrate both components of a velocity vector and add each displacement to the initial coordinate.

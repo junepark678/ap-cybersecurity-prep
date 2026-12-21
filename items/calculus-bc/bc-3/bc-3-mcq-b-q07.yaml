@@ -27,9 +27,9 @@ stem:
       \(0\le x\le\frac{\pi}{2}\). Give your answer to the nearest thousandth.
 options:
   A: '\(0.828\)'
-  B: '\(0.900\)'
-  C: '\(1.200\)'
-  D: '\(1.571\)'
+  B: '\(1.500\)'
+  C: '\(2.000\)'
+  D: '\(2.399\)'
 key: A
 solution:
   - type: paragraph
@@ -43,12 +43,12 @@ methods:
     summary: Find the intersection, identify the upper curve on each subinterval, and add the two integrals of upper minus lower.
   - {name: integrate-absolute-difference, summary: Integrate the absolute value of the difference of the two functions across the stated interval.}
 distractors:
-  - {option: B, error: take-half-area, note: Computes the area on just one side of the intersection and omits the congruent area on the other side.}
-  - {option: C, error: use-endpoint-height-difference, note: Reports the difference in function values at an endpoint as the area.}
-  - {option: D, error: report-interval-length, note: Reports the width of the interval without integrating the distance between the curves.}
+  - {option: B, error: coarsely-round-interval-length, note: "Reports the interval width after rounding it to the nearest half unit, without integrating the curves."}
+  - {option: C, error: add-curves-as-area, note: Adds the integrals of sine and cosine instead of integrating their difference.}
+  - {option: D, error: add-interval-width-to-area, note: Adds the interval width to the actual area.}
 calculator_path:
   - {op: intersect, exprs: ["sin(x)", "cos(x)"], interval: ["0", "1.571"], reads: "intersection at x approximately 0.785"}
-  - {op: integral, expr: abs(sin(x)-cos(x)), from: '0', to: '1.571', reads: total area approximately 0.828}
+  - {op: integral, expr: abs(sin(x)-cos(x)), from: '0', to: pi/2, reads: total area approximately 0.828}
 skeleton: Find the trigonometric curves' intersection and add the integrals of upper minus lower on each side.
 params: {lower: 0, half_pi_power: 2}
 bindings:

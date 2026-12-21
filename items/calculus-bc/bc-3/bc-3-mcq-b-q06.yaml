@@ -29,10 +29,11 @@ stem:
 figure:
   spec: figures/bc-3-mcq-b-q06.fig.yaml
   svg: figures/bc-3-mcq-b-q06.svg
-  alt: Graph of the curve y = f(x) on the interval from x = −1 to 1, with no marked points.
+  alt: Graph of the curve y = f(x) on the interval from x = −2 to 2, with no marked points.
   long_description: >-
-    Reading from left to right, the curve y = f(x) starts at (−1, 0), falls to a low point at
-    (0, −1) and rises to (1, 0).
+    Reading from left to right, the curve y = f(x) starts at (−2, 3), falls to a low point at
+    (0, −1) and rises to (2, 3). The curve y = f(x) crosses the x-axis from above to below at
+    x = −1 and crosses the x-axis from below to above at x = 1.
 options:
   A: '\(F\) increases between the zeros and has a local maximum at the second zero.'
   B: '\(F\) decreases before the first zero and has a local minimum there.'
