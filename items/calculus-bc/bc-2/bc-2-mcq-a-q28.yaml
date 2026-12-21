@@ -1,0 +1,85 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q28
+slot:
+  number: 28
+  module: mcq-a
+  unit: 9
+  strand: u9-polar-area
+  skill_group: 1.C-1.D
+  representation: graphical
+  figure: polar-curve
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: setup
+  check: structural
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: set-up
+    given: polar
+    concept: polar-petal-area-setup
+stem:
+  - type: paragraph
+    text: >-
+      The graph of \(r=2+4\cos(2\theta)\) for \(0\le\theta\le 2\pi\) is shown.
+      Which integral gives the area of the petal whose interior lies entirely above the polar axis?
+  - type: figure
+figure:
+  spec: figures/bc-2-mcq-a-q28.fig.yaml
+  svg: figures/bc-2-mcq-a-q28.svg
+  alt: >-
+    Graph of the polar curve r = 2 + 4 cos(2θ) for θ from 0 to 2π, drawn over dashed circles about
+    the pole, with no marked points.
+  long_description: >-
+    The polar curve r = 2 + 4 cos(2θ) forms 4 loops meeting at the pole. The
+    farthest point of each loop is the upper loop at (0, 2), about 2 units from the
+    pole, the right loop at (6, 0), about 6 units from the pole, the left loop at
+    (−6, 0), about 6 units from the pole and the lower loop at (0, −2), about 2
+    units from the pole. Dashed circles mark each whole radius, and the polar axis
+    is labelled with the radii.
+options:
+  A: '\(\int_{4\pi/3}^{5\pi/3}\frac{(2+4\cos(2\theta))^2}{2}\,d\theta\)'
+  B: '\(\int_{4\pi/3}^{5\pi/3}(2+4\cos(2\theta))^2\,d\theta\)'
+  C: '\(\int_{2\pi/3}^{4\pi/3}\frac{(2+4\cos(2\theta))^2}{2}\,d\theta\)'
+  D: '\(\int_{4\pi/3}^{3\pi/2}\frac{(2+4\cos(2\theta))^2}{2}\,d\theta\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      The upper petal reaches its tip when \(\theta=\frac{3\pi}{2}\), where
+      \(r=-2\) places the point on the positive vertical axis.
+      The neighboring solutions of \(2+4\cos(2\theta)=0\) are
+      \(\theta=\frac{4\pi}{3}\) and \(\theta=\frac{5\pi}{3}\).
+      Between them both \(r\) and \(\sin\theta\) are negative, so the curve stays
+      above the polar axis and traces the upper petal once.
+  - type: math-display
+    tex: 'A=\frac{1}{2}\int_{4\pi/3}^{5\pi/3}(2+4\cos(2\theta))^2\,d\theta'
+methods:
+  - name: integrate-between-adjacent-pole-crossings
+    summary: Locate the upper tip and the pole crossings on either side, then integrate half the squared radius over that interval.
+  - name: double-the-area-of-a-half-petal
+    summary: Integrate half the squared radius from the first pole crossing to the upper tip and double the result by symmetry.
+distractors:
+  - option: B
+    error: omit-polar-area-factor
+    note: Used the complete angle interval but omitted the factor of one half in the polar area formula.
+  - option: C
+    error: trace-the-left-petal
+    note: Used the pole crossings on either side of the leftward tip, where the positive radius traces the left petal.
+  - option: D
+    error: stop-at-tip
+    note: Stopped at the upper tip after tracing only one half of the petal.
+skeleton: Locate a petal traced with negative radius using its tip and the adjacent pole crossings, then set up the polar area integral.
+params: {offset: 2, amplitude: 4, frequency: 2, theta_start: 0, theta_span_pi: 2}
+bindings:
+  - {in: stem, at: '0', text: 'The graph of \(r=<<offset>>+<<amplitude>>\cos(<<frequency>>\theta)\) for \(<<theta_start>>\le\theta\le <<theta_span_pi>>\pi\) is shown.'}
+  - {in: figure, at: polar.expr, text: '<<offset>>+<<amplitude>>*cos(<<frequency>>*x)'}
+  - {in: figure, at: polar.theta.0, text: '<<theta_start>>'}
+  - {in: figure, at: polar.theta.1, text: '<<theta_span_pi>>*pi'}
+  - {in: figure, at: polar.label, text: 'r = <<offset>> + <<amplitude>> cos(<<frequency>>θ)'}
+task: Which integral gives the area of the petal whose interior lies entirely above the polar axis?

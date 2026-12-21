@@ -77,6 +77,14 @@ def set_figure_input(spec: dict[str, Any], label: str, text: str) -> None:
         spec["polar"]["theta"][int(rest[1])] = text
     elif part == "polar" and rest[0] == "label":
         spec["polar"]["label"]["text"] = text
+    elif part == "graphs":
+        spec["graphs"][rest[0].upper()] = text
+    elif part == "segments":
+        segment = spec["segments"][rest[0]]
+        if rest[1] == "label":
+            segment["label"]["text"] = text
+        else:
+            segment[rest[1]] = text
     else:
         spec[part][rest[0]] = text
 

@@ -19,6 +19,7 @@ from apcy import bc_figures as figures
 
 ITEMS = Path("items/calculus-bc/bc-1/figures")
 FIXTURES = Path("tests/fixtures/bc_figures")
+BC2 = Path("items/calculus-bc/bc-2/figures")
 PILOT = {
     "bc-1-mcq-a-q05": "derivative-graph",
     "bc-1-mcq-a-q07": "slope-field",
@@ -26,7 +27,9 @@ PILOT = {
     "bc-1-mcq-b-q11": "polar-curve",
 }
 FIGURE_SPECS = [ITEMS / f"{name}.fig.yaml" for name in PILOT] + [
-    FIXTURES / "function-graph.fig.yaml"
+    FIXTURES / "function-graph.fig.yaml",
+    BC2 / "bc-2-mcq-b-q10.fig.yaml",
+    BC2 / "bc-2-mcq-b-q13.fig.yaml",
 ]
 SVG = "{http://www.w3.org/2000/svg}"
 
@@ -57,7 +60,7 @@ def test_every_spec_renders_to_a_checked_figure(path: Path) -> None:
     assert svg.startswith("<svg ") and "<script" not in svg and "href" not in svg
 
 
-def test_the_five_kinds_are_all_exercised() -> None:
+def test_all_figure_kinds_are_exercised() -> None:
     kinds = {figures.load_spec(path)["kind"] for path in FIGURE_SPECS}
     assert kinds == set(figures.KINDS)
 
@@ -112,6 +115,23 @@ def test_polar_marks_lie_on_the_curve_within_half_a_grid_unit() -> None:
         r = radius(theta)
         assert abs(x - r * expr.compile_expr("cos(x)")(theta)) <= half
         assert abs(y - r * expr.compile_expr("sin(x)")(theta)) <= half
+
+
+def test_unmarked_polar_crossing_description_reports_visible_loop_geometry() -> None:
+    path = BC2 / "bc-2-mcq-a-q28.fig.yaml"
+    spec = figures.load_spec(path)
+    description = figures.describe_long(spec)
+    assert "forms 4 loops meeting at the pole" in description
+    assert "upper loop at (0, 2), about 2 units from the pole" in description
+    assert "right loop at (6, 0), about 6 units from the pole" in description
+    assert "left loop at (−6, 0), about 6 units from the pole" in description
+    assert "lower loop at (0, −2), about 2 units from the pole" in description
+    assert "whole radius" in description
+    assert "θ =" not in description and "positive" not in description and "negative" not in description
+    assert "Marked points:" in figures.describe_long(
+        figures.load_spec(ITEMS / "bc-1-mcq-b-q11.fig.yaml")
+    )
+    assert figures.check_svg(spec, figures.render(spec)) == []
 
 
 def with_point(spec: dict[str, Any], **change: Any) -> dict[str, Any]:

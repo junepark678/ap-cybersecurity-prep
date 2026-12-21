@@ -1,0 +1,83 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q12
+slot:
+  number: 41
+  module: mcq-b
+  unit: 9
+  strand: u9-polar-area-between
+  skill_group: 1.E-1.F
+  representation: graphical
+  figure: polar-curve
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [intersect, integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: polar, concept: polar-area-between-curves}
+stem:
+  - type: paragraph
+    text: >-
+      The graph shows the polar curve \(r=2+2\cos\theta\). The other boundary is the circle
+      centered at the pole with radius \(3\). This circle is dashed on the grid. What is the area common to the regions enclosed by the cardioid and
+      the circle, to the nearest thousandth?
+  - type: figure
+figure:
+  spec: figures/bc-2-mcq-b-q12.fig.yaml
+  svg: figures/bc-2-mcq-b-q12.svg
+  alt: >-
+    Graph of the polar curve r = 2 + 2 cos θ for θ from 0 to 2π, drawn over dashed circles about the
+    pole, with 4 marked points.
+  long_description: >-
+    The polar curve r = 2 + 2 cos θ is drawn for θ from 0 to 2π, with r nonnegative from θ = 0 to
+    2π. The curve passes through the pole at θ = about 3.14. Dashed circles about the pole mark
+    each whole radius, and the polar axis is labelled with the radii. Marked points: (r = 4, θ = 0),
+    (r = 2, θ = π/2), (r = 0, θ = π) and (r = 2, θ = 3π/2).
+options:
+  A: '\(14.197\)'
+  B: '\(18.850\)'
+  C: '\(28.274\)'
+  D: '\(28.394\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      Set the radii equal: \(2+2\cos\theta=3\), so \(\cos\theta=1/2\) and the intersection angles are \(-\pi/3\) and \(\pi/3\). By symmetry, integrate from 0 to \(\pi\), using the circle as the smaller radius on \([0,\pi/3]\) and the cardioid on \([\pi/3,\pi]\), then double.
+  - type: math-display
+    tex: 'A=2\left[\frac{1}{2}\int_0^{\pi/3}3^2\,d\theta+\frac{1}{2}\int_{\pi/3}^{\pi}(2+2\cos\theta)^2\,d\theta\right]=7\pi-\frac{9\sqrt{3}}{2}\approx14.197'
+methods:
+  - name: difference-of-polar-areas
+    summary: Find the intersections, then integrate one half of the square of the smaller radius on each interval.
+  - name: symmetry-and-half-interval
+    summary: Use symmetry about the polar axis and split the half-plane integral at the positive intersection.
+distractors:
+  - {option: B, error: use-full-cardioid, note: 'Uses the full cardioid area, 6π, or about 18.850.'}
+  - {option: C, error: use-full-disk, note: 'Uses the full disk area, 9π, or about 28.274.'}
+  - {option: D, error: omit-symmetry-half, note: 'Doubles the common area without the polar-area factor of one half, giving about 28.394.'}
+calculator_path:
+  - op: intersect
+    exprs: ["2+2*cos(x)", "3"]
+    interval: ["0", "2"]
+    reads: the positive intersection angle, π/3 ≈ 1.0471976 to 7 decimal places
+  - op: integral
+    expr: "0.5*(3^2+(2+2*cos(x))^2-abs(3^2-(2+2*cos(x))^2))"
+    from: "0"
+    to: "pi"
+    reads: θ=π/3≈1.0471976; smaller-radius split gives circle 3π/2≈4.712389 and cardioid 7π/2-9√3/4≈2.386; doubled total 7π-9√3/2≈14.197080, rounds to 14.197.
+skeleton: Find the two polar intersections, use symmetry, and integrate one half the square of the smaller radius on each interval split at the positive intersection.
+params: {base: 2, amplitude: 2, circle_radius: 3, theta_start: 0, turns: 2}
+bindings:
+  - {in: stem, text: 'The graph shows the polar curve \(r=<<base>>+<<amplitude>>\cos\theta\).'}
+  - {in: stem, text: 'The other boundary is the circle centered at the pole with radius \(<<circle_radius>>\).'}
+  - {in: figure, at: polar.expr, text: '<<base>>+<<amplitude>>*cos(x)'}
+  - {in: figure, at: polar.theta.0, text: '<<theta_start>>'}
+  - {in: figure, at: polar.theta.1, text: '<<turns>>*pi'}
+  - {in: figure, at: polar.label, text: 'r = <<base>> + <<amplitude>> cos θ'}
+  - {in: path, text: '<<base>>+<<amplitude>>*cos(x)'}
+  - {in: path, text: '0.5*(<<circle_radius>>^2+(<<base>>+<<amplitude>>*cos(x))^2-abs(<<circle_radius>>^2-(<<base>>+<<amplitude>>*cos(x))^2))'}
+task: What is the area common to the regions enclosed by the cardioid and the circle, to the nearest thousandth?
