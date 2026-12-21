@@ -4,18 +4,18 @@ kind: function-graph
 title: Parabola
 window:
   x:
-  - -1
-  - 5
-  y:
-  - -2
+  - 0
   - 8
+  y:
+  - -6
+  - 12
 grid:
   step: 1
 scale: 36
 curves:
 - id: parabola
-  expr: (x-2)^2-1
+  expr: (x-4)*(x-4)-5
   domain:
-  - -1
-  - 5
+  - 0
+  - 8
 points: []

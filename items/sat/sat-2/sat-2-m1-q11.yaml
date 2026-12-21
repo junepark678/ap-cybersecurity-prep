@@ -30,46 +30,49 @@ fingerprint:
   direction: identify-minimum-value
 stem:
 - type: paragraph
-  text: The graph shows the function y = (x − 2)² − 1. What is the minimum value of the function?
+  text: The graph shows a function. What is the minimum value of the function?
 - type: figure
 rationale:
 - type: paragraph
-  text: The graph is an upward-opening parabola with vertex (2, −1), so its lowest y-value is −1.
+  text: >-
+    Choice A is correct. The parabola opens upward and has its vertex at x = 4. Substituting x = 4
+    into the graph’s rule gives y = (4 − 4)(4 − 4) − 5 = −5, so the minimum value is −5.
 - type: paragraph
-  text: Choice A is incorrect. It reports the x-coordinate of the vertex.
+  text: Choice B is incorrect. It reports the x-coordinate of the vertex, 4, rather than its y-coordinate.
 - type: paragraph
-  text: Choice C is incorrect. It reports the positive distance of the vertex from the x-axis.
+  text: Choice C is incorrect. It gives the unsigned depth of the vertex, 5, instead of the negative minimum value.
 - type: paragraph
-  text: Choice D is incorrect. It reports the y-intercept, since (0 − 2)² − 1 = 3.
+  text: >-
+    Choice D is incorrect. It reports the y-intercept: (0 − 4)(0 − 4) − 5 = 11.
 distractors:
 - option: B
   error: reports-vertex-x-coordinate
-  note: Reports the vertex x-coordinate, 2, instead of its y-coordinate.
+  note: Reports the vertex x-coordinate, 4, instead of its y-coordinate.
 - option: C
   error: drops-negative-vertex-value
-  note: Changes the minimum value −1 to its absolute value 1.
+  note: Changes the minimum value −5 to its absolute value 5.
 - option: D
   error: reports-y-intercept
-  note: Evaluates the function at x=0, giving 3.
+  note: Evaluates the function at x=0, giving 11.
 skeleton: Identify the lowest point on the nonlinear graph.
 params:
-  h: 2
-  k: 1
+  h: 4
+  k: 5
 task: What is the minimum value of the function?
 bindings:
 - in: figure
   at: curves.parabola.expr
-  text: (x-<<h>>)^2-<<k>>
+  text: (x-<<h>>)*(x-<<h>>)-<<k>>
 - in: stem
-  text: The graph shows the function y = (x − 2)² − 1. What is the minimum value of the function?
+  text: The graph shows a function. What is the minimum value of the function?
 options:
-  A: −1
-  B: '2'
-  C: '1'
-  D: '3'
+  A: −5
+  B: '4'
+  C: '5'
+  D: '11'
 key: A
 figure:
   spec: figures/sat-2-m1-q11.fig.yaml
   svg: figures/sat-2-m1-q11.svg
-  alt: Graph of an upward-opening parabola with vertex at (2, −1).
-  long_description: The parabola opens upward and has its lowest point at (2, −1).
+  alt: Graph of the curve parabola on the interval from x = 0 to 8, with no marked points.
+  long_description: Reading from left to right, the curve parabola starts at (0, 11), falls to a low point at (4, −5) and rises to (8, 11). The curve parabola crosses the x-axis from above to below at x = about 1.76 and crosses the x-axis from below to above at x = about 6.24.

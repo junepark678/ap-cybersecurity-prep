@@ -90,12 +90,8 @@ def check_q11(item: dict) -> None:
         "k",
         task="What is the minimum value of the function?",
         bindings=[
-            bound("figure", "(x-<<h>>)^2-<<k>>", "curves.parabola.expr"),
-            bound(
-                "stem",
-                "The graph shows the function y = (x − 2)² − 1. "
-                "What is the minimum value of the function?",
-            ),
+            bound("figure", "(x-<<h>>)*(x-<<h>>)-<<k>>", "curves.parabola.expr"),
+            bound("stem", "The graph shows a function. What is the minimum value of the function?"),
         ],
     )
     base = Path(__file__).resolve().parents[1] / "items/sat/sat-2"
@@ -103,36 +99,46 @@ def check_q11(item: dict) -> None:
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
     need(
-        h == 2
-        and k == 1
-        and spec
-        == {
-            "schema_version": 1,
-            "id": "sat-2-m1-q11",
-            "kind": "function-graph",
-            "title": "Parabola",
-            "window": {"x": [-1, 5], "y": [-2, 8]},
-            "grid": {"step": 1},
-            "scale": 36,
-            "curves": [{"id": "parabola", "expr": "(x-2)^2-1", "domain": [-1, 5]}],
+        h == 4 and k == 5
+        and spec == {
+            "schema_version": 1, "id": "sat-2-m1-q11", "kind": "function-graph",
+            "title": "Parabola", "window": {"x": [0, 8], "y": [-6, 12]},
+            "grid": {"step": 1}, "scale": 36,
+            "curves": [{"id": "parabola", "expr": "(x-4)*(x-4)-5", "domain": [0, 8]}],
             "points": [],
         },
         "parabola source or figure bindings changed",
     )
     need(
         item["stem"][0]["text"]
-        == "The graph shows the function y = (x − 2)² − 1. "
-        "What is the minimum value of the function?",
-        "literal function in the stem changed",
+        == "The graph shows a function. What is the minimum value of the function?",
+        "stem gives away equation",
+    )
+    need(item["figure"]["alt"] == sat_figures.describe_alt(spec), "figure alt text")
+    need(
+        item["figure"]["long_description"] == sat_figures.describe_long(spec),
+        "figure long description",
     )
     vertex_value = -k
-    need((h-h)**2-k == -1 and ((0-h)**2-k) == 3, "vertex or intercept calculation failed")
+    need((h-h)**2-k == -5 and (0-h)**2-k == 11, "vertex or intercept calculation failed")
     opts = numeric_options(item)
     need(
-        opts == {"A": Fraction(-1), "B": Fraction(2), "C": Fraction(1), "D": Fraction(3)},
+        opts == {"A": Fraction(-5), "B": Fraction(4), "C": Fraction(5), "D": Fraction(11)},
         "options changed",
     )
     keyed(item, [letter for letter, value in opts.items() if value == vertex_value])
+    rationale = [row["text"] for row in item["rationale"]]
+    need(
+        rationale[0].startswith("Choice A is correct."),
+        "correct rationale must start with Choice A is correct",
+    )
+    need(
+        all(
+            rationale[i].startswith(f"Choice {letter} is incorrect.")
+            for i, letter in enumerate("BCD", 1)
+        ),
+        "incorrect rationales are mislabeled",
+    )
 
 
 def check_q12(item: dict) -> None:
