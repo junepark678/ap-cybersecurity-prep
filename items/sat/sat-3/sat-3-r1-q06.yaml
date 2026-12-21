@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q06
+slot:
+  number: 6
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: function-of-examples
+  concept: illustrative-support
+  evidence_kind: intermittent-versus-continuous
+  direction: claim-to-detail
+passage:
+  kind: text
+  paragraphs:
+  - An essay about neighborhood sound begins with a claim that quiet streets are not necessarily empty
+    ones. It then describes a block where residents hold evening chess games outdoors, followed by one
+    where shopkeepers leave radios on low volume while closing. The writer ends by noting that these sounds
+    are intermittent and locally produced, unlike the steady traffic noise heard on the avenue. The examples
+    primarily
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the examples in the text?
+options:
+  A: show that a quiet street can still have intermittent human activity
+  B: demonstrate that residents prefer outdoor games to indoor recreation
+  C: argue that shopkeepers should replace traffic with recorded music
+  D: show that the avenue's traffic is caused by neighborhood businesses
+key: A
+support:
+  quotes:
+  - these sounds are intermittent and locally produced
+rationale:
+- type: paragraph
+  text: Choice A is correct. The chess games and low radios are specific instances of activity; their
+    intermittent, local character supports the opening claim and the contrast with traffic.
+- type: paragraph
+  text: Choice B is incorrect. The examples report activities but do not compare residents' preferences
+    for indoor and outdoor recreation.
+- type: paragraph
+  text: Choice C is incorrect. The writer describes low radios and contrasts them with traffic, but makes
+    no proposal to replace one with the other.
+- type: paragraph
+  text: Choice D is incorrect. The avenue is a point of comparison; the passage does not connect businesses
+    to its traffic.
+distractors:
+- option: B
+  error: unsupported-preference
+  note: The examples report activities but do not compare residents' preferences for indoor and outdoor
+    recreation.
+- option: C
+  error: mistakes-description-for-policy
+  note: The writer describes low radios and contrasts them with traffic, but makes no proposal to replace
+    one with the other.
+- option: D
+  error: unsupported-causation
+  note: The avenue is a point of comparison; the passage does not connect businesses to its traffic.

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: independent-ledger-clause-boundary
+  evidence_kind: archival-records
+  direction: clause-joining
+passage:
+  kind: text
+  paragraphs:
+  - A town clerk compared two nineteenth-century council ledgers. One recorded each speaker’s name
+    ______ the other preserved only the motion and its final vote. Historians use both volumes to
+    reconstruct how meetings were conducted.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', and'
+  B: ','
+  C: '; '
+  D: ', because'
+key: C
+support:
+  quotes:
+  - One recorded each speaker’s name ______ the other preserved only the motion and its final vote.
+  convention: independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice C is correct. Each side is an independent clause, and a semicolon joins them directly
+    to present the records’ contrasting contents.
+- type: paragraph
+  text: Choice A is incorrect. The choice lacks the comma required before a coordinating conjunction
+    joining these independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice D is incorrect. Because asserts that one ledger’s format caused the other format,
+    a relationship the passage does not establish.
+distractors:
+- option: A
+  error: comma-before-coordinator
+  note: The choice lacks the comma required before a coordinating conjunction joining these independent
+    clauses.
+- option: B
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: D
+  error: unsupported-cause
+  note: Because asserts that one ledger’s format caused the other format, a relationship the passage
+    does not establish.

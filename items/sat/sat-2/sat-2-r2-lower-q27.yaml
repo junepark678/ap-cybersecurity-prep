@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q27
+slot:
+  number: 27
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesis
+  concept: heat-watch-growth-and-community-purpose
+  evidence_kind: origin-scale-survey-1-5
+  direction: historical-development
+passage:
+  kind: notes
+  lead: 'A student is preparing a local-history exhibit about a city volunteer heat-watch project
+    and has taken these notes:'
+  notes:
+  - A city launched a volunteer heat-watch project in 2011.
+  - At first, three neighborhood teams took afternoon readings.
+  - The project now has 18 teams monitoring streets in three districts.
+  - Teams take readings one Saturday each month from June through August, with a neighborhood association
+    coordinating the schedule alongside local clinics.
+  - In a 2025 survey, 81 percent of participating residents said they joined to identify blocks
+    where older neighbors might need cooling support.
+stem:
+- type: paragraph
+  text: The student wants to explain how the heat-watch project has grown and why residents consider
+    it useful to the community. Which choice most effectively uses relevant information from the
+    notes to accomplish this goal?
+options:
+  A: The project takes readings monthly from June through August, and a neighborhood association
+    coordinates the schedule with local clinics to organize its work.
+  B: The project began with three teams in 2011 and has since grown to 18 teams monitoring three
+    districts across the city.
+  C: Most residents joined because the project proved its readings reduced heat-related illness
+    among older neighbors in the monitored districts.
+  D: Since 2011, the project grew from three teams to 18 in three districts; most surveyed residents
+    joined to identify blocks where older neighbors might need cooling support.
+key: D
+support:
+  notes:
+  - 1
+  - 2
+  - 4
+  - 5
+rationale:
+- type: paragraph
+  text: Choice D is correct. It combines project growth with survey evidence of its community purpose.
+- type: paragraph
+  text: Choice A is incorrect. This gives timing and coordination but not growth or why residents
+    participate.
+- type: paragraph
+  text: Choice B is incorrect. This establishes growth but omits the survey evidence about community
+    purpose.
+- type: paragraph
+  text: Choice C is incorrect. The survey reports participants’ reasons, not a measured health effect
+    or proof of reduced illness.
+distractors:
+- option: A
+  error: schedule-only
+  note: This gives timing and coordination but not growth or why residents participate.
+- option: B
+  error: growth-only
+  note: This establishes growth but omits the survey evidence about community purpose.
+- option: C
+  error: invented-outcome
+  note: The survey reports participants’ reasons, not a measured health effect or proof of reduced
+    illness.

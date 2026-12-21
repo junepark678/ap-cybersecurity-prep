@@ -1,0 +1,25 @@
+schema_version: 1
+id: sat-3-r2-upper-q11
+kind: bar-graph
+title: Lecture attendance by start time
+x_label: Start time
+y_label: Attendees
+categories:
+- 5h30
+- 6h00
+- 6h30
+- 7h00
+series:
+- id: attendance
+  label: Attendees
+  values:
+  - 42
+  - 55
+  - 50
+  - 54
+y:
+  min: 0
+  max: 60
+  step: 10
+scale: 5
+value_labels: true

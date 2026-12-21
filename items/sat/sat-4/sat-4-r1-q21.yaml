@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-clause-relationship
+  concept: causal-caution-directory-evidence
+  evidence_kind: evidence-limitation
+  direction: qualify-claim
+passage:
+  kind: text
+  paragraphs:
+  - A historian compared city directories from before and after a new tram line opened. The later
+    directories listed more businesses near stops, but the directories alone could not show whether
+    the tram caused the increase. The historian therefore limits the claim to a change in recorded
+    listings ______ actual business growth may have had other causes.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: although
+  B: unless
+  C: because
+  D: while
+key: C
+support:
+  convention: subordinating-conjunction
+  quotes:
+  - The historian therefore limits the claim to a change in recorded listings ______ actual business
+    growth may have had other causes.
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. “Because” introduces the reason for limiting the claim: other causes
+    could explain actual growth.'
+- type: paragraph
+  text: Choice A is incorrect. It would signal a concession rather than explain why the claim is
+    limited.
+- type: paragraph
+  text: Choice B is incorrect. It makes the limitation depend on a condition that the passage does
+    not propose.
+- type: paragraph
+  text: Choice D is incorrect. It suggests simultaneity or contrast instead of the stated reason
+    for caution.
+distractors:
+- option: A
+  error: concession-not-reason
+  note: It would signal a concession rather than explain why the claim is limited.
+- option: B
+  error: condition-not-reason
+  note: It makes the limitation depend on a condition that the passage does not propose.
+- option: D
+  error: time-or-contrast
+  note: It suggests simultaneity or contrast instead of the stated reason for caution.
