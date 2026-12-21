@@ -34,7 +34,7 @@ stem:
   text: A transit agency conducted a commuter survey of 200 residents. Each resident chose exactly one way to commute and is a student, an employee or a retiree. The results are shown in the table.
 - type: table
   columns:
-  - Commute mode
+  - Commuter type
   - Bus
   - Bicycle
   - Car
@@ -51,7 +51,7 @@ stem:
     - '19'
     - '12'
     - '31'
-  alt: 'Table of values. Commute mode = Bus, Bicycle, Car; Student = 18, 27, 13; Employee = 22, 21, 37; Retiree = 19, 12, 31.'
+  alt: 'Table of values. Commuter type = Bus, Bicycle, Car; Student = 18, 27, 13; Employee = 22, 21, 37; Retiree = 19, 12, 31.'
 - type: paragraph
   text: One of the residents who commute by bicycle is selected at random. What is the probability that the selected resident is a student?
 key:
@@ -90,7 +90,7 @@ bindings:
   text: A transit agency conducted a commuter survey of <<total>> residents. Each resident chose exactly one way to commute and is a student, an employee or a retiree. The results are shown in the table.
 - in: stem
   at: 1.columns.0
-  text: Commute mode
+  text: Commuter type
 - in: stem
   at: 1.columns.1
   text: Bus

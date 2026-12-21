@@ -499,8 +499,8 @@ def check_q16() -> dict[str, Any]:
         "sign-slip-solving-inner is not the slipped inverse",
     )
     need(
-        options[wrong["evaluates-f-not-g"]] == h_slope * x2 + h_const,
-        "evaluates-f-not-g is not f at the input",
+        options[wrong["omits-first-addend"]] == h_slope * x2 + h_const,
+        "omits-first-addend does not report only the second addend",
     )
     need(
         options[wrong["plugs-into-composite"]]
@@ -3038,7 +3038,7 @@ def check_u03() -> dict[str, Any]:
 # -- q04: a conditional probability from a two-way table ----------------------------------------
 
 U04_TASK = "What is the probability that the selected resident is a student?"
-U04_COLUMNS = ["Commute mode", "Bus", "Bicycle", "Car"]
+U04_COLUMNS = ["Commuter type", "Bus", "Bicycle", "Car"]
 U04_ROWS = ["Student", "Employee", "Retiree"]
 U04_STEM = (
     "A transit agency conducted a commuter survey of <<total>> residents. Each resident chose "
@@ -3066,6 +3066,17 @@ def check_u04() -> dict[str, Any]:
     total = values[0]
     grid = [[values[1 + 3 * r + c] for c in range(3)] for r in range(3)]
     table = item["stem"][1]
+    need(
+        table["columns"] == U04_COLUMNS,
+        "the table headers do not identify commuter types and modes",
+    )
+    alt_rows = [f"{row[0]} = {', '.join(row[1:])}" for row in table["rows"]]
+    expected_alt = (
+        f"Table of values. {table['columns'][0]} = {', '.join(table['columns'][1:])}; "
+        + "; ".join(alt_rows)
+        + "."
+    )
+    need(table["alt"] == expected_alt, "the table accessibility text does not match its cells")
     need(
         [[Fraction(cell) for cell in row[1:]] for row in table["rows"]] == grid,
         "the table of the stem is not the params",
@@ -4290,7 +4301,7 @@ def check_u21() -> dict[str, Any]:
     need(options[wrong["x-axis-corner"]] == 14, "x-axis distractor")
     most = (max(k[0] for k in corners), max(k[1] for k in corners))
     need(not feasible(*most), "the largest x and the largest y together must be infeasible")
-    need(options[wrong["combines-largest-x-and-largest-y"]] == 46, "combines")
+    need(options[wrong["combines-largest-x-and-largest-y"]] == 50, "combines")
     return record(
         "exact",
         "corners "
