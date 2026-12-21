@@ -30,48 +30,47 @@ fingerprint:
   direction: count-integer-solutions
 stem:
 - type: paragraph
-  text: Which value is the number of integers x that satisfy both 2x + 7 ≤ 25 and 5x − 4 > 16?
+  text: Which value is the number of integers x that satisfy both −2x + 3 ≤ 8 and −3x − 2 > −17?
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The first inequality gives x≤9, and the second gives x>4, so the integer
-    solutions are 5, 6, 7, 8, and 9: there are 5.'
+  text: 'Choice B is correct. Dividing −2x≤5 by −2 reverses the sign, giving x≥−2.5. Dividing −3x>−15
+    by −3 also reverses the sign, giving x<5. Thus the integers are −2, −1, 0, 1, 2, 3, and 4: there
+    are 7.'
 - type: paragraph
-  text: Choice A is incorrect. Reports the strict lower boundary 4 as the count instead of counting the
-    integers in the intersection.
+  text: Choice A is incorrect. Omits one valid integer from the intersection, giving 6.
 - type: paragraph
-  text: Choice C is incorrect. Includes the excluded lower endpoint 4 along with the five valid integers,
-    giving 6.
+  text: Choice C is incorrect. Reports the upper endpoint 5 as the count rather than listing the integers
+    below it.
 - type: paragraph
-  text: Choice D is incorrect. Reports the second inequality's right-hand side, 16, as the count instead
-    of counting integers in the intersection.
+  text: Choice D is incorrect. Counts one extra integer below the lower endpoint as well as including 5,
+    giving 9 instead of respecting both bounds.
 distractors:
 - option: A
-  error: reports-lower-bound
-  note: Reports the strict lower boundary 4 as the count instead of counting the integers in the intersection.
+  error: stops-count-early
+  note: Omits one valid integer from the intersection, giving 6.
 - option: C
-  error: includes-excluded-lower-bound
-  note: Includes the excluded lower endpoint 4 along with the five valid integers, giving 6.
+  error: reports-upper-endpoint
+  note: Reports the upper endpoint 5 as the count rather than listing the integers below it.
 - option: D
-  error: reports-upper-bound
-  note: Reports the second inequality's right-hand side, 16, as the count instead of counting integers
-    in the intersection.
-skeleton: Solve each linear inequality, intersect the resulting bounds, and identify the greatest integer
-  in the intersection.
+  error: includes-strict-upper-endpoint
+  note: Counts one extra integer below the lower endpoint as well as including 5, giving 9 instead of respecting both bounds.
+skeleton: Divide both inequalities by negative coefficients and reverse each inequality sign. Intersect the
+  resulting bounds, then count the integers in that interval while applying each endpoint's strictness.
 params:
-  coef1: 2
-  const1: 7
-  bound1: 25
-  coef2: 5
-  const2: 4
-  bound2: 16
-task: Which value is the number of integers x that satisfy both 2x + 7 ≤ 25 and 5x − 4 > 16?
+  coef1: -2
+  const1: 3
+  bound1: 8
+  coef2: -3
+  const2: 2
+  bound2: -17
+task: Which value is the number of integers x that satisfy both −2x + 3 ≤ 8 and −3x − 2 > −17?
 bindings:
 - in: stem
   text: Which value is the number of integers x that satisfy both <<coef1>>x + <<const1>> ≤ <<bound1>>
     and <<coef2>>x − <<const2>> > <<bound2>>?
 options:
-  A: '4'
-  B: '5'
-  C: '6'
-  D: '16'
+  A: '6'
+  B: '7'
+  C: '8'
+  D: '9'
 key: B

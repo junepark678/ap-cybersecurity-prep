@@ -32,7 +32,7 @@ def q19():
     need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"B": Fraction(mins), "C": delivered / Fraction(mins, rate), "D": delivered * lpg}
+    wrong = {"B": Fraction(delivered, lpg), "C": remaining, "D": remaining * lpg}
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q19 distractor {letter} does not reproduce")
     return record(
@@ -101,7 +101,7 @@ def q21():
         "coef2",
         "const2",
         "bound2",
-        task="Which value is the number of integers x that satisfy both 2x + 7 ≤ 25 and 5x − 4 > 16?",  # noqa: E501
+        task="Which value is the number of integers x that satisfy both −2x + 3 ≤ 8 and −3x − 2 > −17?",  # noqa: E501
         bindings=[
             bound(
                 "stem",
@@ -109,28 +109,33 @@ def q21():
             )
         ],
     )
-    upper = (c - b) / a
-    lower = (f + e) / d
+    first = (c - b) / a
+    second = (f + e) / d
+    lower, upper = (first, second) if a < 0 else (second, first)
     integers = [
         x
         for x in range(
             lower.numerator // lower.denominator - 1, upper.numerator // upper.denominator + 2
         )
-        if lower < x <= upper
+        if lower <= x < upper
     ]
     answer = Fraction(len(integers))
-    need(integers == [5, 6, 7, 8, 9], "inequality intersection has changed")
+    need(integers == [-2, -1, 0, 1, 2, 3, 4], "inequality intersection has changed")
     need(
         all(a * x + b <= c and d * x - e > f for x in integers), "count includes an invalid integer"
     )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"A": lower, "C": len(integers) + 1, "D": f}
+    wrong = {
+        "A": Fraction(len(integers) - 1),
+        "C": Fraction(len(integers) + 1),
+        "D": Fraction(len(integers) + 2),
+    }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q21 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"{lower}<x≤{upper}; integers={integers}; count={answer}",
+        f"{lower}≤x<{upper}; integers={integers}; count={answer}",
         ["solve both bounds then count", "test the inclusive and strict endpoints"],
         [answer],
     )
@@ -161,7 +166,7 @@ def q22():
     answer = roots[0] * roots[1]
     expanded_product = shift**2 + shift - constant
     need(
-        roots == [3, -8] and answer == expanded_product,
+        roots == [4, -7] and answer == expanded_product,
         "substitution and expanded quadratic disagree",
     )
     opts = numeric_options(item)
@@ -213,3 +218,18 @@ def test_changed_parameter_is_rejected():
                 bound("path", "<<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>"),
             ],
         )
+
+
+@pytest.mark.parametrize(
+    ("item_id", "parameter"),
+    [
+        ("sat-2-m2-upper-q20", "chord"),
+        ("sat-2-m2-upper-q21", "coef1"),
+        ("sat-2-m2-upper-q22", "shift"),
+    ],
+)
+def test_changed_item_parameter_is_rejected(item_id, parameter):
+    item = load(item_id)
+    item["params"][parameter] += 1
+    with pytest.raises(checks.CheckFailure):
+        keyed(item, ["impossible-key"])
