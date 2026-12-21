@@ -7,51 +7,63 @@ slot:
   module: mcq-a
   unit: 7
   strand: u7-model-verify
-  skill_group: '3.E-3.G'
+  skill_group: 3.E-3.G
   representation: analytic
   figure: none
   family: exponential
   context: none
-  calculator: {class: none, ops: []}
+  calculator:
+    class: none
+    ops: []
   answer_form: statement
   check: editorial
   difficulty: easy
   seconds: 75
   option_order: free
   planned_key: A
-  fingerprint: {task_shape: justify, given: formula, concept: verify-solution-of-differential-equation}
+  fingerprint:
+    task_shape: justify
+    given: formula
+    concept: verify-solution-of-differential-equation
 stem:
-  - type: paragraph
-    text: 'Which function satisfies the differential equation \(\frac{dy}{dx}=2y\) and the initial condition \(y(0)=3\)?'
+- type: paragraph
+  text: Which function satisfies the differential equation \(\frac{dy}{dx}-y=e^x\) and the initial condition
+    \(y(0)=1\)?
 options:
-  A: '\(y=3e^{2x}\)'
-  B: '\(y=3e^{x}\)'
-  C: '\(y=2e^{3x}\)'
-  D: '\(y=3e^{2x}+1\)'
+  A: \(y=e^x(x+1)\)
+  B: \(y=e^x\)
+  C: \(y=e^x(x+2)\)
+  D: \(y=xe^x\)
 key: A
 solution:
-  - type: paragraph
-    text: 'For \(y=3e^{2x}\), differentiation gives \(\frac{dy}{dx}=6e^{2x}=2y\), and substituting x=0 gives y(0)=3. The other choices fail either the differential equation or the initial condition.'
+- type: paragraph
+  text: For \(y=e^x(x+1)\), the product rule gives \(\frac{dy}{dx}=e^x(x+1)+e^x\). Thus \(\frac{dy}{dx}-y=e^x\),
+    and \(y(0)=1\).
 methods:
-  - name: substitute-and-differentiate
-    summary: Differentiate each candidate and check both the differential equation and the initial value.
-  - name: exponential-solution-form
-    summary: Recognize that solutions to dy/dx=2y have the form Ce^(2x), then use the initial value to find C.
+- name: product-rule-substitution
+  summary: Differentiate the product, substitute into the differential equation, and check the initial
+    value.
+- name: integrating-factor
+  summary: Multiply by e^{-x}; then the derivative of e^{-x}y is 1. Integrate and use y(0)=1.
 distractors:
-  - option: B
-    error: exponent-rate-mismatch
-    note: Satisfies the initial condition but its derivative is y, not 2y.
-  - option: C
-    error: coefficient-exponent-confusion
-    note: Its derivative is 3y, and its initial value is 2 rather than 3.
-  - option: D
-    error: added-constant
-    note: The added constant makes the initial value 4 and the derivative is not twice the full function.
-skeleton: Verify a proposed exponential solution by checking its derivative and initial value.
+- option: B
+  error: omit-forcing-term
+  note: For \(y=e^x\), \(\frac{dy}{dx}-y=0\), not \(e^x\).
+- option: C
+  error: initial-value-offset
+  note: This function satisfies \(\frac{dy}{dx}-y=e^x\), but gives \(y(0)=2\), not 1.
+- option: D
+  error: omit-homogeneous-term
+  note: For \(y=xe^x\), the product rule gives \(\frac{dy}{dx}-y=e^x\), but \(y(0)=0\), not 1.
+skeleton: Verify an exponential particular solution of a nonhomogeneous first-order differential equation
+  using the product rule and an initial value.
 params:
-  rate: 2
-  initial: 3
+  initial: 1
   initial_x: 0
 bindings:
-  - {in: stem, at: '0', text: 'Which function satisfies the differential equation \(\frac{dy}{dx}=<<rate>>y\) and the initial condition \(y(<<initial_x>>)=<<initial>>\)?'}
-task: Which function satisfies the differential equation \(\frac{dy}{dx}=2y\) and the initial condition \(y(0)=3\)?
+- in: stem
+  at: '0'
+  text: Which function satisfies the differential equation \(\frac{dy}{dx}-y=e^x\) and the initial condition
+    \(y(<<initial_x>>)=<<initial>>\)?
+task: Which function satisfies the differential equation \(\frac{dy}{dx}-y=e^x\) and the initial condition
+  \(y(0)=1\)?
