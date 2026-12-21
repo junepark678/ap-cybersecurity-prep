@@ -112,6 +112,7 @@ export interface Curve {
   readonly breaks: readonly number[];
   /** Ascending x of places the sampling could not settle (too fine for a column, or not checked): nothing is drawn across them. */
   readonly unresolved: readonly number[];
+  readonly illConditioned?: readonly number[];
   /** Stretches `[from, to]`, to the nearest sample, where the curve is exactly zero: a flat run, not one root. Empty when `coarse`. */
   readonly zeroSpans: readonly (readonly [number, number])[];
   /** True when so many columns are unresolved that no root or break is listed: the sampling is too coarse. */
@@ -144,7 +145,7 @@ class Starved extends Error {}
 interface Point { readonly x: number; readonly y: number }
 interface Interval { readonly xa: number; readonly ya: number; readonly xb: number; readonly yb: number }
 /** `gap` is the undefined stretch between two defined sides (`xa`..`xb` are its two edges); `weak` is left unresolved. */
-type Leaf = Interval & { readonly tag: 'ok' | 'weak' | 'jump' | 'gap'; /** Accepted with its allowance spent: its midpoint is near its chord, but it was never halved. */ readonly loose?: boolean };
+type Leaf = Interval & { readonly tag: 'ok' | 'weak' | 'jump' | 'gap'; /** Accepted with its allowance spent: its midpoint is near its chord, but it was never halved. */ readonly loose?: boolean; readonly numerical?: boolean; readonly steep?: readonly Point[] };
 interface Open { readonly interval: Interval; readonly depth: number; readonly error: number; readonly middle: number; readonly ym: number; readonly fresh: boolean }
 
 type Crossing =
@@ -205,6 +206,8 @@ export function* sampleFunction(
    * to a true domain edge. They are kept apart, because the audit trial forgets what it listed, and joined to `unresolved` at the end.
    */
   const illPlaces: number[] = [];
+  const numericalFailures = new Set<number>();
+  const trustworthy: number[] = [];
   const unsure = (x: number): void => {
     if (!(x >= view.xMin && x <= view.xMax) || unresolved.length >= SAMPLING.maxUnresolved) return;
     const last = unresolved[unresolved.length - 1];
@@ -213,14 +216,18 @@ export function* sampleFunction(
 
   function* evaluate(x: number): Generator<void, number | undefined> {
     const result = yield* fn.evaluate(x, budget);
-    if (typeof result === 'number') return result;
+    if (typeof result === 'number') {
+      if (illPlaces.length) trustworthy.push(x);
+      return result;
+    }
     if (result.code === 'budgetExceeded') throw second ? new Exhausted() : sampled ? new Starved() : new Abandon(result);
+    if (result.code === 'illConditioned' || result.code === 'notConverged') numericalFailures.add(x);
     if (result.code === 'illConditioned' && x >= view.xMin && x <= view.xMax) illPlaces.push(x);
     return undefined;
   }
 
   /** The point of the defined side nearest to the undefined point `xu`, found by bisection from the defined point. */
-  function* boundary(xd: number, yd: number, xu: number): Generator<void, Point> {
+  function* boundary(xd: number, yd: number, xu: number): Generator<void, Point & { numerical: boolean }> {
     let low = xd;
     let lowY = yd;
     let high = xu;
@@ -232,7 +239,7 @@ export function* sampleFunction(
       if (y === undefined) high = middle;
       else { low = middle; lowY = y; }
     }
-    return { x: low, y: lowY };
+    return { x: low, y: lowY, numerical: numericalFailures.has(xu) && numericalFailures.has(high) };
   }
 
   /**
@@ -250,13 +257,32 @@ export function* sampleFunction(
   };
 
   /** The finest interval: a step this big between its ends is a pole or a jump, not a curve. */
-  const finest = (interval: Interval): Leaf => {
+  function* finest(interval: Interval): Generator<void, Leaf> {
     const { ya, yb } = interval;
     // A pole whose two sides run off the same way has no step between its ends (both are clamped), but no
     // continuous curve is still far outside the view after 28 halvings that each failed to flatten it.
     const diverging = (ya > above && yb > above) || (ya < below && yb < below);
-    return { ...interval, tag: diverging || Math.abs(pixel(yb) - pixel(ya)) > SAMPLING.jumpPx ? 'jump' : 'ok' };
-  };
+    if (!diverging && Math.abs(pixel(yb) - pixel(ya)) <= SAMPLING.jumpPx) return { ...interval, tag: 'ok' };
+    const step = yb - ya;
+    const visible = Math.max(ya, yb) >= view.yMin && Math.min(ya, yb) <= view.yMax;
+    if (fn.rounding && visible && !diverging && Number.isFinite(step) && step !== 0) {
+      const width = interval.xb - interval.xa;
+      const a = interval.xa + width / 4;
+      const b = interval.xb - width / 4;
+      if (interval.xa < a && a < b && b < interval.xb) {
+        const left = yield* evaluate(a);
+        const right = yield* evaluate(b);
+        const part = left === undefined ? NaN : (left - ya) / step;
+        const rest = right === undefined ? NaN : (right - ya) / step;
+        // An odd root can still be steep at the depth limit. A real step cannot account for
+        // a significant part of the change in each of three disjoint subintervals.
+        if (left !== undefined && right !== undefined && Math.min(part, rest - part, 1 - rest) > 1 / 256) {
+          return { ...interval, tag: 'ok', steep: [{ x: a, y: left }, { x: b, y: right }] };
+        }
+      }
+    }
+    return { ...interval, tag: 'jump' };
+  }
 
   /**
    * Refines one interval with at most `allow` midpoint evaluations, worst sub-interval first, then appends its points in
@@ -264,11 +290,13 @@ export function* sampleFunction(
    * break; if its chord is far off it is listed as unresolved and nothing is drawn across it. A midpoint with no value
    * splits the interval into its two defined sides, found by bisection, and each side is refined in turn.
    */
-  function* refine(whole: Interval, allow: number, verify = false, edge = false): Generator<void, boolean> {
+  function* refine(whole: Interval, allow: number, verify = false, edge = false, retry = true): Generator<void, boolean> {
     let leaves: Leaf[] = [];
     // A binary heap on error, the largest on top: `open` holds the intervals whose midpoint is known and too far from the
     // chord, and the defined sides of an undefined stretch, whose midpoint is not looked at yet (error Infinity, so first).
     const open: Open[] = [];
+    const retryCrossings = new Set<number>();
+    const retried = new Set<number>();
     const sift = (at: number): void => {
       for (let child = at; child > 0;) {
         const parent = (child - 1) >> 1;
@@ -309,7 +337,15 @@ export function* sampleFunction(
       holed = true;
       const left = yield* boundary(interval.xa, interval.ya, hole);
       const right = yield* boundary(interval.xb, interval.yb, hole);
-      leaves.push({ xa: left.x, ya: left.y, xb: right.x, yb: right.y, tag: 'gap' });
+      let numerical = left.numerical || right.numerical;
+      if (numerical) {
+        const near = tidy(Math.round(hole / unit) * unit);
+        if (near !== hole && left.x < near && near < right.x) {
+          const value = yield* evaluate(near);
+          if (value === undefined && !numericalFailures.has(near)) numerical = false;
+        }
+      }
+      leaves.push({ xa: left.x, ya: left.y, xb: right.x, yb: right.y, tag: 'gap', numerical });
       if (left.x > interval.xa) push({ interval: { xa: interval.xa, ya: interval.ya, xb: left.x, yb: left.y }, depth: depth + 1, error: Infinity, middle: NaN, ym: NaN, fresh: true });
       if (right.x < interval.xb) push({ interval: { xa: right.x, ya: right.y, xb: interval.xb, yb: interval.yb }, depth: depth + 1, error: Infinity, middle: NaN, ym: NaN, fresh: true });
     }
@@ -322,7 +358,7 @@ export function* sampleFunction(
       const width = interval.xb - interval.xa;
       const middle = interval.xa + width / 2;
       if (depth >= SAMPLING.maxDepth || !(middle > interval.xa && middle < interval.xb)) {
-        leaves.push(finest(interval));
+        leaves.push(yield* finest(interval));
         return;
       }
       used += 1;
@@ -361,6 +397,7 @@ export function* sampleFunction(
       const checked: Leaf[] = [];
       for (const leaf of leaves) {
         let tag = leaf.tag;
+        const steep = leaf.steep?.slice();
         if (tag === 'ok' && (verify || holed || leaf.loose)) {
           // Next to an undefined or ill-conditioned point (a column that ends in one, or an interval that held one) a leaf is
           // also looked at where neither the halving nor the first look went: a fast oscillation can match its chord at those.
@@ -369,32 +406,74 @@ export function* sampleFunction(
             const x = leaf.xa + (leaf.xb - leaf.xa) * t;
             if (!(x > leaf.xa && x < leaf.xb)) continue;
             const y = yield* evaluate(x);
-            if (y === undefined || errorAt(leaf, y, t) > SAMPLING.verifyPx) { tag = 'weak'; break; }
+            let error = y === undefined ? Infinity : errorAt(leaf, y, t);
+            if (y !== undefined && steep) {
+              // Audit the split chord, then keep each additional sample as a vertex. Accept
+              // only a small deviation inside its two enclosing ordinates.
+              const next = steep.findIndex(point => point.x >= x);
+              const index = next === -1 ? steep.length : next;
+              const lo = steep[index - 1] ?? { x: leaf.xa, y: leaf.ya };
+              const hi = steep[index] ?? { x: leaf.xb, y: leaf.yb };
+              if (y >= Math.min(lo.y, hi.y) && y <= Math.max(lo.y, hi.y)) {
+                error = errorAt({ xa: lo.x, ya: lo.y, xb: hi.x, yb: hi.y }, y, (x - lo.x) / (hi.x - lo.x));
+                if (x !== hi.x && error <= 2 * SAMPLING.unresolvedPx) steep.splice(index, 0, { x, y });
+              } else {
+                error = Infinity;
+              }
+            }
+            if (error > (steep ? 2 * SAMPLING.unresolvedPx : SAMPLING.verifyPx)) {
+              if (retry && fn.rounding && y !== undefined && (leaf.ya < 0) !== (leaf.yb < 0) && leaf.ya !== 0 && leaf.yb !== 0) {
+                retryCrossings.add(leaf.xa);
+              }
+              tag = 'weak';
+              break;
+            }
           }
         }
-        checked.push({ ...leaf, tag });
+        checked.push({ ...leaf, tag, steep });
       }
       leaves = checked;
     }
     leaves.sort((a, b) => a.xa - b.xa || a.xb - b.xb);
+    let retriedRough = false;
     for (const leaf of leaves) {
       if (leaf.tag === 'gap') {
         // The undefined stretch: the defined side before it ended at `xa`, the one after it starts at `xb`.
-        breakAt(leaf.xa);
-        breakAt(leaf.xb);
+        if (leaf.numerical) {
+          current = null;
+          unsure((leaf.xa + leaf.xb) / 2);
+        } else {
+          breakAt(leaf.xa);
+          breakAt(leaf.xb);
+        }
         emit(leaf.xb, leaf.yb);
         continue;
       }
       if (leaf.tag === 'jump') breakAt(leaf.xa + (leaf.xb - leaf.xa) / 2);
       if (leaf.tag === 'weak') {
+        if (retryCrossings.has(leaf.xa) && allow - used >= 8) {
+          // The midpoint can agree with a chord that straddles a vertical tangent. Recheck its two halves.
+          const remainder = allow - used;
+          const middle = leaf.xa + (leaf.xb - leaf.xa) / 2;
+          const y = yield* evaluate(middle);
+          if (y !== undefined) {
+            const left = yield* refine({ xa: leaf.xa, ya: leaf.ya, xb: middle, yb: y }, Math.floor(remainder / 2), true, edge, false);
+            const right = yield* refine({ xa: middle, ya: y, xb: leaf.xb, yb: leaf.yb }, Math.floor(remainder / 2), true, edge, false);
+            used = allow;
+            retried.add(leaf.xa);
+            retriedRough ||= left || right;
+            continue;
+          }
+        }
         // Not settled and far from its chord: nothing is drawn across it, and the place is listed.
         current = null;
         unsure(leaf.xa + (leaf.xb - leaf.xa) / 2);
       }
+      if (leaf.tag === 'ok' && leaf.steep) for (const point of leaf.steep) emit(point.x, point.y);
       emit(leaf.xb, leaf.yb);
     }
     // A column that ends in a jump, or in a place it could not settle, is one the sampling cannot follow.
-    return leaves.some(leaf => leaf.tag === 'jump' || leaf.tag === 'weak');
+    return retriedRough || leaves.some(leaf => leaf.tag === 'jump' || (leaf.tag === 'weak' && !retried.has(leaf.xa)));
   }
 
   /**
@@ -406,6 +485,18 @@ export function* sampleFunction(
    * What is neither (the steps ran out of floating-point resolution, or noise) is unresolved. The root is the end of the
    * final bracket with the smaller |f|, so it always lies inside the bracket.
    */
+  /** Find a simple exact zero in a crossing whose last bits are dominated by rounding. */
+  function* roundedZero(x: number, left: number, right: number): Generator<void, { kind: 'root' | 'break'; x: number } | null> {
+    for (const step of [100 * unit, 10 * unit, unit]) {
+      const candidate = tidy(Math.round(x / step) * step);
+      if (!(left < candidate && candidate < right) || candidate === x) continue;
+      const value = yield* evaluate(candidate);
+      if (value === 0) return { kind: 'root', x: candidate };
+      if (value === undefined && !numericalFailures.has(candidate)) return { kind: 'break', x: candidate };
+    }
+    return null;
+  }
+
   function* crossing(a: Point, b: Point, precise: boolean): Generator<void, Crossing> {
     let low = a;
     let high = b;
@@ -427,11 +518,13 @@ export function* sampleFunction(
       // After 14 halvings a continuous curve's step has shrunk with the bracket; one that is still as big six halvings
       // later is a jump or a pole, and need not be bisected to the end.
       if (probe === 14) settled = Math.abs(high.y - low.y);
-      if (probe === 20 && Math.abs(high.y - low.y) > 0.5 * settled && persists() && !tiny()) break;
+      if (probe === 20 && Math.abs(high.y - low.y) > 0.5 * settled && persists() && !tiny()) {
+        if (!fn.rounding || Math.abs(high.y - low.y) >= settled || (yield* growsInward(low, high))) break;
+      }
       const x = low.x + width / 2;
       if (x === low.x || x === high.x) { adjacent = true; break; }
       const y = yield* evaluate(x);
-      if (y === undefined) return { kind: 'break', low, high, at: x };
+      if (y === undefined) return { kind: numericalFailures.has(x) ? 'unresolved' : 'break', low, high, at: x };
       const here = { x, y };
       if ((y < 0) === (low.y < 0)) low = here;
       else high = here;
@@ -439,11 +532,26 @@ export function* sampleFunction(
     }
     const at = low.x + (high.x - low.x) / 2;
     const closed = (high.x - low.x <= target && Math.max(Math.abs(low.y), Math.abs(high.y)) <= rootBar) || adjacent;
+    function* jumpVerdict(): Generator<void, Crossing> {
+      if (tiny() && fn.rounding) {
+        const rounding = yield* fn.rounding(at, budget);
+        if (typeof rounding === 'number' && Math.max(Math.abs(low.y), Math.abs(high.y)) <= 2 * rounding) {
+          const candidate = yield* roundedZero(at, a.x, b.x);
+          if (candidate?.kind === 'root') return { kind: 'root', x: candidate.x };
+          if (candidate?.kind === 'break') return { kind: 'break', low, high, at: candidate.x };
+          return { kind: 'unresolved', low, high, at };
+        }
+      }
+      return { kind: 'break', low, high, at };
+    }
     // A step that did not shrink while the bracket did is a jump or a pole, never a root. A continuous curve's step falls at
     // least as the fifth root of the bracket (a vertical tangent falls as the cube root).
     // The test is against the step the search started with: a bracket that closed in a few probes (adjacent doubles, in a deep
     // zoom) has no earlier step of its own to be compared with.
-    if (persists() && (!tiny() || (yield* twoLevels(low, high, LEVEL_REACH)))) return { kind: 'break', low, high, at };
+    if (persists() && ((!tiny() && (!fn.rounding || Math.abs(high.y - low.y) >= start ||
+      (yield* growsInward(low, high)))) || (yield* twoLevels(low, high, LEVEL_REACH)))) {
+      return yield* jumpVerdict();
+    }
     // A step that fell from the start (a slope) and then stopped falling is a jump on a slope (x - 0.3 + 0.002 floor(x - 0.3)
     // + 0.001: the slope gives the start step, the jump is what stays): a break, though it is smaller than the start-referenced
     // test allows for. It must stay level (within a factor of two) over the last six halvings, and the values just outside the
@@ -451,9 +559,10 @@ export function* sampleFunction(
     // are 81) can stay level for a few halvings, but wanders.
     if (steps.length >= LEVEL_HALVINGS) {
       const last = steps.slice(-LEVEL_HALVINGS);
-      if (Math.max(...last) <= 2 * Math.min(...last) && (yield* twoLevels(low, high, LEVEL_REACH))) return { kind: 'break', low, high, at };
+      if (Math.max(...last) <= 2 * Math.min(...last) && (yield* twoLevels(low, high, LEVEL_REACH))) return yield* jumpVerdict();
     }
-    if (closed && Math.max(Math.abs(low.y), Math.abs(high.y)) <= rootBar) return { kind: 'root', x: Math.abs(low.y) <= Math.abs(high.y) ? low.x : high.x };
+    // At an odd root with a vertical tangent, adjacent doubles can still have large ordinates.
+    if (closed && (tiny() || (adjacent && (low.y === 0 || high.y === 0)))) return { kind: 'root', x: Math.abs(low.y) <= Math.abs(high.y) ? low.x : high.x };
     return { kind: 'unresolved', low, high, at };
   }
 
@@ -466,26 +575,67 @@ export function* sampleFunction(
   function* twoLevels(low: Point, high: Point, multiples: readonly number[]): Generator<void, boolean> {
     const width = high.x - low.x;
     const step = Math.abs(high.y - low.y);
-    let wander = 0;
+    const samples: { distance: number; left: number; right: number }[] = [];
     let largest = Math.max(Math.abs(low.y), Math.abs(high.y));
     for (const k of multiples) {
-      const left = yield* evaluate(low.x - k * width);
-      const right = yield* evaluate(high.x + k * width);
-      if (left === undefined || right === undefined) return true;
-      wander = Math.max(wander, Math.abs(left - low.y), Math.abs(right - high.y));
+      const a = low.x - k * width;
+      const b = high.x + k * width;
+      const left = yield* evaluate(a);
+      const right = yield* evaluate(b);
+      if (left === undefined || right === undefined) return !numericalFailures.has(a) && !numericalFailures.has(b);
+      samples.push({ distance: k, left, right });
       largest = Math.max(largest, Math.abs(left), Math.abs(right));
     }
-    return step > 4 * wander && step > SAMPLING.touchEpsilons * Number.EPSILON * largest;
+    if (step <= SAMPLING.touchEpsilons * Number.EPSILON * largest) return false;
+    const wander = (a: number, b: number): number => Math.max(...samples.map(sample =>
+      Math.max(Math.abs(sample.left - a), Math.abs(sample.right - b))));
+    if (step > 4 * wander(low.y, high.y)) return true;
+    if (!fn.rounding) return false;
+    // Extrapolate each side separately: a small jump can sit on top of a much larger smooth slope.
+    const far = samples[samples.length - 1]!;
+    const near = samples[samples.length - 2]!;
+    const slope = (a: number, b: number) => (a - b) / (far.distance - near.distance);
+    const leftSlope = slope(far.left, near.left);
+    const rightSlope = slope(far.right, near.right);
+    const left = near.left - leftSlope * near.distance;
+    const right = near.right - rightSlope * near.distance;
+    const jump = Math.abs(right - left);
+    const residual = Math.max(...samples.map(sample => Math.max(
+      Math.abs(sample.left - (left + leftSlope * sample.distance)),
+      Math.abs(sample.right - (right + rightSlope * sample.distance)))));
+    return jump > 4 * Math.max(residual, Math.abs(left - low.y), Math.abs(right - high.y), Math.abs(leftSlope), Math.abs(rightSlope))
+      && jump > SAMPLING.touchEpsilons * Number.EPSILON * largest;
+  }
+
+  /** A pole's values grow towards the bracket instead of falling towards zero. */
+  function* growsInward(low: Point, high: Point): Generator<void, boolean> {
+    const width = high.x - low.x;
+    const left = yield* evaluate(low.x - 2 * width);
+    const right = yield* evaluate(high.x + 2 * width);
+    return left !== undefined && right !== undefined &&
+      (left < 0) === (low.y < 0) && (right < 0) === (high.y < 0) &&
+      Math.abs(left) < Math.abs(low.y) && Math.abs(right) < Math.abs(high.y);
   }
 
   /** Whether a lone zero sample between values of opposite sign is a crossing: the values beside it must fall away to it. */
-  function* crossesAt(x: number, before: Point, after: Point): Generator<void, boolean> {
+  function* crossesAt(x: number, before: Point, after: Point): Generator<void, number | 'break' | 'unresolved'> {
     const e = Math.min(x - before.x, after.x - x) * 2 ** -20;
     const left = yield* evaluate(x - e);
     const right = yield* evaluate(x + e);
-    if (left === undefined || right === undefined) return false;
-    const bound = 0.1 * Math.min(Math.abs(before.y), Math.abs(after.y));
-    return Math.abs(left) <= bound && Math.abs(right) <= bound;
+    if (left === undefined || right === undefined) {
+      return numericalFailures.has(x - e) || numericalFailures.has(x + e) ? 'unresolved' : 'break';
+    }
+    const bound = (fn.rounding ? 0.2 : 0.1) * Math.min(Math.abs(before.y), Math.abs(after.y));
+    if (Math.abs(left) <= bound && Math.abs(right) <= bound) return x;
+    // Pair differences have a separate flat/rounding analysis in point discovery.
+    if (!fn.rounding) return 'break';
+    const rounding = yield* fn.rounding(x, budget);
+    if (typeof rounding === 'number' && Math.max(Math.abs(left), Math.abs(right)) <= 2 * rounding) {
+      const candidate = yield* roundedZero(x, before.x, after.x);
+      return candidate?.kind === 'root' ? candidate.x : candidate?.kind ?? 'unresolved';
+    }
+    return (yield* twoLevels({ x: x - e, y: left }, { x: x + e, y: right }, [1, 2, 4, 16]))
+      ? 'break' : 'unresolved';
   }
 
   /**
@@ -692,12 +842,14 @@ export function* sampleFunction(
           if (starved || share < 1) throw new Starved();
           const edge = yield* boundary(xa, ya, xb);
           if (edge.x > xa && (yield* refine({ xa, ya, xb: edge.x, yb: edge.y }, clamp(share, 0, SAMPLING.columnWork), true, true))) roughColumns += 1;
-          breakAt(edge.x);
+          if (edge.numerical) { current = null; unsure(edge.x); }
+          else breakAt(edge.x);
         } else if (yb !== undefined) {
           const share = shareAt(column);
           if (starved || share < 1) throw new Starved();
           const edge = yield* boundary(xb, yb, xa);
-          breakAt(edge.x);
+          if (edge.numerical) { current = null; unsure(edge.x); }
+          else breakAt(edge.x);
           emit(edge.x, edge.y);
           if (edge.x < xb && (yield* refine({ xa: edge.x, ya: edge.y, xb, yb }, clamp(share, 0, SAMPLING.columnWork), true, true))) roughColumns += 1;
         }
@@ -817,10 +969,10 @@ export function* sampleFunction(
             if (before !== 0 && after !== 0 && (before < 0) !== (after < 0)) {
               // A zero between values of opposite sign is a crossing only if the curve falls away to it on both sides.
               const verdict = !checked ? null : yield* guarded(crossesAt(px(k), { x: px(k - 1), y: before }, { x: px(k + 1), y: after }), px(k));
-              if (verdict === true) yield* addRoot(px(k), rootBar);
-              else if (verdict === false) breakAt(px(k)); // a jump through zero: the curve is cut there
+              if (typeof verdict === 'number') yield* addRoot(verdict, rootBar);
+              else if (verdict === 'break') breakAt(px(k)); // a jump through zero: the curve is cut there
               else unsure(px(k));
-              if (verdict !== true && k + 1 < n) {
+              if (typeof verdict !== 'number' && k + 1 < n) {
                 // Cut at the zero: the left piece ends on it, the right starts on it.
                 segments.push(out);
                 out = [px(k), yk];
@@ -844,7 +996,10 @@ export function* sampleFunction(
             const slope = f01 + c * (x1 - x0);
             const vertex = c > 0 ? a1 - slope * slope / (4 * c) : a1;
             const near = a1 * scale <= 1.5 || (c > 0 && vertex <= 0.25 * a1 && Math.abs(slope / (2 * c)) <= x2 - x0);
-            if (near && !roots.some(root => Math.abs(root - x1) <= 2 * dx)) {
+            // A steep corner can look like two straight sides whose extrapolated intersection
+            // is near zero even when a quadratic through the samples has a high minimum.
+            const corner = Math.min(-f01, f12) * Math.min(x1 - x0, x2 - x1) >= 0.25 * a1;
+            if ((near || corner) && !roots.some(root => Math.abs(root - x1) <= 2 * dx)) {
               touches += 1;
               const found = yield* guarded(lowest(x0, x2), x1);
               const limit = found ? yield* guarded(touchLimit(found), found.x) : null;
@@ -889,16 +1044,59 @@ export function* sampleFunction(
     }
     segments = segments.filter(segment => !sliver(segment));
     roots.sort((a, b) => a - b);
-    breaks.sort((a, b) => a - b);
     unresolved.sort((a, b) => a - b);
-    // A place the function cannot be trusted at is unresolved too, one entry for each run of them.
-    let previousIll = -Infinity;
+    // Use the end of each ill-conditioned run next to trustworthy samples. Refine its boundary
+    // when a column spans it, without borrowing another function's budget.
+    const illConditioned: number[] = [];
+    const illRuns: { first: number; last: number }[] = [];
     for (const place of illPlaces.sort((a, b) => a - b)) {
-      if (place - previousIll > 2 * dx) unsure(place);
-      previousIll = place;
+      const run = illRuns[illRuns.length - 1];
+      if (run && place - run.last <= 2 * dx) run.last = place;
+      else illRuns.push({ first: place, last: place });
+    }
+    const known = [...trustworthy, ...xs.filter((_, index) => ys[index] !== undefined)].sort((a, b) => a - b);
+    let at = 0;
+    for (const run of illRuns) {
+      while (at < known.length && known[at]! < run.first) at += 1;
+      const left = known[at - 1];
+      while (at < known.length && known[at]! <= run.last) at += 1;
+      const right = known[at];
+      const useLeft = left !== undefined && (right === undefined || run.first - left <= right - run.last);
+      let bad = useLeft ? run.first : run.last;
+      let good = useLeft ? left : right;
+      if (good !== undefined) {
+        try {
+          for (let probe = 0; probe < 16; probe += 1) {
+            const mid: number = (bad + good) / 2;
+            if (mid === bad || mid === good) break;
+            const value = yield* evaluate(mid);
+            if (value === undefined) bad = mid;
+            else good = mid;
+          }
+        } catch (error) {
+          if (!(error instanceof Exhausted)) throw error;
+        }
+      }
+      // A hole surrounded by inaccurate values still breaks the curve if the rounded
+      // coordinate is in the unreliable run and evaluation confirms a domain failure there.
+      const centre = tidy(Math.round(((run.first + run.last) / 2) / unit) * unit);
+      if (run.first - unit < centre && centre < run.last + unit &&
+        view.xMin < centre && centre < view.xMax && !numericalFailures.has(centre)) {
+        try {
+          const value = yield* evaluate(centre);
+          if (value === undefined && !numericalFailures.has(centre)) breakAt(centre);
+        } catch (error) {
+          if (!(error instanceof Exhausted)) throw error;
+        }
+      }
+      if (illConditioned.length < SAMPLING.maxUnresolved) {
+        illConditioned.push(tidy(bad));
+        unsure(bad);
+      }
     }
     unresolved.sort((a, b) => a - b);
     const distinctUnresolved = unresolved.filter((x, index) => index === 0 || x - unresolved[index - 1]! > 2 * dx);
+    breaks.sort((a, b) => a - b);
     const distinctBreaks = breaks.filter((x, index) => index === 0 || x - breaks[index - 1]! > 2 * dx);
     allowance.remaining = checking.remaining;
     // Too coarse to say anything about roots or breaks: nothing is listed rather than something invented.
@@ -906,7 +1104,7 @@ export function* sampleFunction(
       && (roughColumns >= Math.max(needed, consideredColumns * SAMPLING.coarseShare) || (audits >= needed && roughAudits >= audits * SAMPLING.coarseShare));
     return {
       id: fn.id, label: fn.label, segments: coarse ? [] : segments, roots: coarse ? [] : roots, rootsLimited: coarse ? false : rootsLimited,
-      breaks: coarse ? [] : distinctBreaks, unresolved: distinctUnresolved, zeroSpans: coarse ? [] : zeroSpans, coarse, failure: null
+      breaks: coarse ? [] : distinctBreaks, unresolved: distinctUnresolved, ...(illConditioned.length ? { illConditioned } : {}), zeroSpans: coarse ? [] : zeroSpans, coarse, failure: null
     };
   } catch (error) {
     allowance.remaining = 0;

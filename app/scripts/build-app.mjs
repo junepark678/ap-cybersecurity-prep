@@ -7,13 +7,16 @@ import { dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
 import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
 
-export async function buildApp({ release, loadExams, output = process.env.APCY_BUILD_OUT ?? 'dist' }) {
+export async function buildApp({ release, loadExams, extraFixturePlans = [], output = process.env.APCY_BUILD_OUT ?? 'dist' }) {
   // APCY_BUILD_OUT builds elsewhere (the build tests write a release build to a temporary directory).
   const dist = resolve(output);
   // ADR 0002 section 6: a release build fails before it writes anything unless every type role resolves to a vendored
   // WOFF2 face whose bytes match the manifest. APCY_FONT_MANIFEST names another manifest (the seeded-failure test).
   const fonts = checkFonts(readManifest().manifest, { release });
   for (const problem of fonts.problems) console.warn(`build: font warning: ${problem}`);
+  if (release) execFileSync(process.execPath, [resolve(import.meta.dirname, 'calculator-qualification-budget.mjs')], {
+    cwd: resolve(import.meta.dirname, '..'), stdio: 'inherit',
+  });
   const { packages, figures, define } = await loadExams();
 
   await rm(dist, { recursive: true, force: true });
@@ -117,7 +120,7 @@ export async function buildApp({ release, loadExams, output = process.env.APCY_B
   const compiled = [];
   if (!release) {
     const display = await readPlanDisplay(resolve(FIXTURE_DISPLAY));
-    for (const form of FIXTURE_PLANS) {
+    for (const form of [...FIXTURE_PLANS, ...extraFixturePlans]) {
       await cp(resolve('e2e/fixtures/plans', form), resolve(dist, 'exams', form), { recursive: true });
       compiled.push(await readCompiledPlan(resolve(dist, 'exams', form), `exams/${form}`, display));
     }
