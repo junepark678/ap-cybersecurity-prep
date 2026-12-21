@@ -1,0 +1,62 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q10
+slot:
+  number: 39
+  module: mcq-b
+  unit: 9
+  strand: u9-polar-derivative
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [derivative, evaluate]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: compute, given: polar, concept: polar-tangent-slope-numerical}
+stem:
+  - type: paragraph
+    text: >-
+      A curve is given in polar form by \(r=<<coefficient>>e^{\theta}\). What is the slope of its tangent
+      line at the point where \(\theta=0.25\), to the nearest thousandth?
+options:
+  A: '\(0.000\)'
+  B: '\(1.686\)'
+  C: '\(2.000\)'
+  D: '\(2.500\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      For a polar curve, \(\frac{dy}{dx}=\frac{(dr/d\theta)\sin\theta+r\cos\theta}
+      {(dr/d\theta)\cos\theta-r\sin\theta}\). Here \(dr/d\theta=r=<<coefficient>>e^{\theta}\), so
+      the slope simplifies to \(\frac{\sin\theta+\cos\theta}{\cos\theta-\sin\theta}\).
+      At \(\theta=0.25\), this is \(\frac{\sin(0.25)+\cos(0.25)}{\cos(0.25)-\sin(0.25)}\approx1.685796\), which rounds
+      to 1.686. The denominator is nonzero, so the tangent is not vertical.
+methods:
+  - {name: polar-slope-formula, summary: Differentiate the polar equations and divide the derivatives.}
+  - {name: parametric-derivatives, summary: Compute dy/dtheta and dx/dtheta and divide.}
+distractors:
+  - {option: A, error: omit-angle-derivative-terms, note: Drops the angular contributions in both coordinate derivatives and incorrectly reports zero slope.}
+  - {option: C, error: substitute-sixty-degrees, note: Uses theta = pi/6 instead of the stated angle.}
+  - {option: D, error: complementary-angle, note: Uses a complementary angle in the slope expression.}
+calculator_path:
+  - op: derivative
+    expr: 2*exp(x)
+    at: '0.25'
+    reads: The calculator gives dr/dtheta = 2*exp(theta), which equals r at the stated angle.
+  - op: evaluate
+    expr: (sin(x)+cos(x))/(cos(x)-sin(x))
+    at: '0.25'
+    reads: The simplified slope expression evaluates to approximately 1.685796 and rounds to 1.686.
+skeleton: Differentiate the polar coordinate equations and evaluate the tangent slope at a specified angle.
+params: {coefficient: 2, angle: 0.25}
+bindings:
+  - {in: stem, text: 'A curve is given in polar form by \(r=<<coefficient>>e^{\theta}\). What is the slope of its tangent line at the point where \(\theta=0.25\), to the nearest thousandth?'}
+task: A curve is given in polar form by \(r=<<coefficient>>e^{\theta}\). What is the slope of its tangent line at the point where \(\theta=0.25\), to the nearest thousandth?

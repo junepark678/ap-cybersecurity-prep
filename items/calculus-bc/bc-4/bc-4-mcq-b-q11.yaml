@@ -1,0 +1,67 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q11
+slot:
+  number: 40
+  module: mcq-b
+  unit: 10
+  strand: u10-taylor-polynomial
+  skill_group: 2.C-2.E
+  representation: graphical
+  figure: function-graph
+  family: trigonometric
+  context: none
+  calculator: {class: neutral, ops: []}
+  answer_form: graph-choice
+  check: editorial
+  difficulty: medium
+  seconds: 160
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: match, given: graph-f, concept: taylor-polynomial-graph-match}
+stem:
+  - type: paragraph
+    text: 'The graph of f is shown. Which labeled curve is the second-degree Taylor polynomial for f centered at x=0?'
+  - type: figure
+figure:
+  spec: figures/bc-4-mcq-b-q11.fig.yaml
+  svg: figures/bc-4-mcq-b-q11.svg
+  alt: Graph of the curves y = f(x), A, B, C and D on the interval from x = −1.5 to 1.5, with no marked points.
+  long_description: >-
+    Reading from left to right, the curve y = f(x) starts at (−1.5, about 0.07), rises to a high point at (0, 1) and falls to (1.5, about 0.07). Reading from left to right, the curve A starts at (−1.5, 1), stays level to (1.5, 1). Reading from left to right, the curve B starts at (−1.5, −1.25), rises to a high point at (0, 1) and falls to (1.5, −1.25). The curve B crosses the x-axis from below to above at x = −1 and crosses the x-axis from above to below at x = 1. Reading from left to right, the curve C starts at (−1.5, about 2.12), falls to a low point at (0, 1) and rises to (1.5, about 2.12). Reading from left to right, the curve D starts at (−1.5, about −0.12), rises to a high point at (0, 1) and falls to (1.5, about −0.12). The curve D crosses the x-axis from below to above at x = about −1.41 and crosses the x-axis from above to below at x = about 1.41.
+options:
+  A: Curve A
+  B: Curve B
+  C: Curve C
+  D: Curve D
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      The Maclaurin series for cosine begins \(\cos x=1-\frac{x^2}{2}+\cdots\). Keeping
+      terms through degree two gives \(T_2(x)=1-\frac{x^2}{2}\). Its value and first two
+      derivatives at zero agree with cosine, so the matching curve is D.
+methods:
+  - {name: maclaurin-coefficients, summary: Use the Taylor formula at the center.}
+  - {name: local-graph-match, summary: Match the local shape.}
+distractors:
+  - {option: A, error: omit-quadratic-term, note: Keeps only the constant term f(0)=1 and omits the nonzero second derivative term.}
+  - {option: B, error: double-quadratic-coefficient, note: 'Uses 1-x^2 instead of 1-x^2/2 and falls faster near zero.'}
+  - {option: C, error: reverse-concavity, note: 'Gives the quadratic term a positive sign and opens upward near zero.'}
+skeleton: Match the local value, slope, and concavity of a function to its second-degree Taylor polynomial.
+params: {center: 0, one: 1, degree: 2}
+bindings:
+  - {in: stem, text: 'The graph of f is shown. Which labeled curve is the second-degree Taylor polynomial for f centered at x=0?'}
+  - {in: figure, at: curves.f.expr, text: cos(x)}
+  - {in: figure, at: curves.f.label, text: 'y = f(x)'}
+  - {in: figure, at: curves.a.expr, text: '<<one>>'}
+  - {in: figure, at: curves.a.label, text: A}
+  - {in: figure, at: curves.b.expr, text: '<<one>>-x^<<degree>>'}
+  - {in: figure, at: curves.b.label, text: B}
+  - {in: figure, at: curves.c.expr, text: '<<one>>+x^<<degree>>/<<degree>>'}
+  - {in: figure, at: curves.c.label, text: C}
+  - {in: figure, at: curves.d.expr, text: '<<one>>-x^<<degree>>/<<degree>>'}
+  - {in: figure, at: curves.d.label, text: D}
+
+task: Which labeled curve is the second-degree Taylor polynomial for f centered at x=0?
