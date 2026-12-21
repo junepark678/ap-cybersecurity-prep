@@ -1,0 +1,582 @@
+import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
+import { graphLine, graphText } from '../../text/graph';
+import type { Clock, Scheduler } from '../scheduler';
+import type { Angle, Failure } from '../types';
+import { compileAll, type CompiledFunction, type PlotFunction } from './compile';
+import { CURVE_STYLES, curveStyle, drawGraph, MARGINS, plotRectOf, type CanvasSize } from './draw';
+import { factsOf } from './facts';
+import { parseNumber } from './input';
+import { browserScheduler, LatestJob, plotJob, tableJob, traceJob, type PlotEntry, type TraceResult } from './jobs';
+import { clamp, digitsFor, formatAt, formatColumn, formatNumber, niceStep, snapToStep, tidy, tidyFine } from './numbers';
+import { tableOf, withTable, type PlotState } from './state';
+import {
+  pageTable, tableForView, tableProblem, TABLE_LIMIT, TABLE_MIN_STEP, TABLE_ROWS, type TableRow, type TableSpec
+} from './table';
+import {
+  axisProblem, DEFAULT_VIEWPORT, panByFraction, panByPixels, pxToX, sameViewport, zoomAt, BOUND_LIMIT, type BoundsProblem, type Viewport
+} from './viewport';
+import './GraphPanel.css';
+
+/**
+ * The calculator's graph (ADR 0004 section 4): several functions of x on labelled axes, with pan, zoom, reset, manual
+ * bounds, tracing and a table of values. The panel is controlled: it draws `state` (the `viewport` and `tables`, the
+ * two things the calculator saves) and asks the owner to change it through `onStateChange`.
+ *
+ * Every number the canvas shows is also text: the legend lists each function's roots and breaks, the trace reads one
+ * point out and moves by keyboard, and the table gives values at chosen x. Pan, zoom, bounds and trace all work from
+ * the keyboard alone. Sampling runs in cooperative slices (scheduler.ts); changing the bounds or a function
+ * cancels the sampling still running, so a stale picture can never replace a newer one.
+ */
+export interface GraphPanelProps {
+  /**
+   * The calculator's rows, in order. Every row is resolved through the row model, so a function may use the values and
+   * functions of other rows (`a*x`, `g(x)=f(x)+1`), hidden rows included. Blank rows and rows that are not functions of
+   * x are listed but not drawn.
+   */
+  readonly functions: readonly PlotFunction[];
+  readonly angle?: Angle;
+  readonly state: PlotState;
+  readonly onStateChange: (state: PlotState) => void;
+  /** False while the calculator is hidden or unavailable: running work is cancelled and none is started. */
+  readonly active?: boolean;
+  /** Injected for tests; the browser's message-channel scheduler and `performance.now` by default. */
+  readonly schedule?: Scheduler;
+  readonly now?: Clock;
+}
+
+const ZOOM_STEP = 1.5;
+const PAN_STEP = 0.1;
+const SMALL_SIZE: CanvasSize = { width: 640, height: 400 };
+const FIELDS = ['xMin', 'xMax', 'yMin', 'yMax'] as const;
+type Field = (typeof FIELDS)[number];
+const FIELD_LABEL: Record<Field, string> = { xMin: graphText.xMin, xMax: graphText.xMax, yMin: graphText.yMin, yMax: graphText.yMax };
+/** Attributes for a field that takes a number or an expression: kept apart so the catalogue lint sees only words. */
+const NUMERIC_FIELD = { inputMode: 'decimal', autoComplete: 'off', spellCheck: false, autoCapitalize: 'off' } as const;
+const SCOPE = { col: 'col', row: 'row' } as const;
+const RENDER = { pending: 'pending', done: 'done' } as const;
+
+function canvasHeightFor(width: number): number {
+  return clamp(Math.round(width * 0.62), 240, 520);
+}
+
+const boundsMessage = (problem: BoundsProblem, axis: 'x' | 'y'): string => {
+  switch (problem) {
+    case 'notFinite': return graphLine('boundsNotFinite', { field: axis });
+    case 'order': return graphLine('boundsOrder', { axis });
+    case 'tooLarge': return graphLine('boundsTooLarge', { axis });
+    case 'tooNarrow': return graphLine('boundsTooNarrow', { axis });
+  }
+};
+
+interface PlotResult { readonly signature: string; readonly key: string; readonly entries: readonly PlotEntry[] }
+interface TraceRead { readonly key: string; readonly result: TraceResult }
+interface TableResult { readonly signature: string; readonly spec: TableSpec; readonly rows: readonly TableRow[] }
+
+export function GraphPanel(props: GraphPanelProps) {
+  const { functions, angle = 'radians', state, onStateChange, active = true } = props;
+  const ids = useId();
+  const id = (name: string): string => `${ids}-${name}`;
+  const view = state.viewport;
+
+  // Injected scheduling; the defaults are created once per panel.
+  const defaults = useRef<{ schedule: Scheduler; now: Clock } | null>(null);
+  if (!defaults.current) defaults.current = { schedule: browserScheduler(), now: () => performance.now() };
+  const schedule = props.schedule ?? defaults.current.schedule;
+  const now = props.now ?? defaults.current.now;
+  const jobs = useMemo(() => ({
+    plot: new LatestJob({ schedule, now }), table: new LatestJob({ schedule, now }), trace: new LatestJob({ schedule, now })
+  }), [schedule, now]);
+
+  // Functions are compiled once per distinct input; the compiled form holds no state, so jobs may share it.
+  const signature = JSON.stringify([functions.map(fn => [fn.id, fn.text, fn.visible !== false]), angle]);
+  const compiled = useMemo<CompiledFunction[]>(() => compileAll(functions, angle), [signature]);
+  const plottable = useMemo(() => compiled.flatMap(fn => (fn.ok ? [fn] : [])), [compiled]);
+  /** Position of a function among the rows given: its curve style, which does not change when other rows are hidden. */
+  const styleIndexOf = (functionId: string): number => Math.max(0, functions.findIndex(fn => fn.id === functionId));
+
+  // Size follows the stage; the canvas has one pixel column per CSS pixel of the plot area.
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [size, setSize] = useState<CanvasSize>(SMALL_SIZE);
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const measure = (): void => {
+      const width = Math.max(240, Math.floor(stage.clientWidth));
+      setSize(previous => (previous.width === width ? previous : { width, height: canvasHeightFor(width) }));
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+  const rect = plotRectOf(size);
+  const columns = Math.floor(rect.width);
+
+  // The newest viewport, for handlers that run several times between renders (dragging).
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const [notice, setNotice] = useState('');
+
+  const commitView = (next: Viewport): void => {
+    if (sameViewport(next, viewRef.current)) return;
+    viewRef.current = next;
+    setNotice('');
+    onStateChange({ ...state, viewport: next });
+  };
+  const zoomBy = (factor: number, ax = 0.5, ay = 0.5): void => {
+    const result = zoomAt(viewRef.current, factor, ax, ay);
+    commitView(result.viewport);
+    if (result.limited) setNotice(graphText.zoomLimit);
+  };
+  const panBy = (right: number, up: number): void => commitView(panByFraction(viewRef.current, right, up));
+  const resetView = (): void => commitView(DEFAULT_VIEWPORT);
+
+  // Sampling. A new viewport, function or size cancels the job still running and starts another.
+  const [plot, setPlot] = useState<PlotResult | null>(null);
+  const viewKey = viewKeyOf(view);
+  // What the picture in `plot` was sampled for. Pending is worked out from it in the same render that changes the view,
+  // never set afterwards by an effect: a status line that already shows the new bounds must not still say it is drawn.
+  const jobKey = `${signature}|${viewKey}|${columns}|${rect.height}`;
+  const pending = active && !(plot !== null && plot.key === jobKey);
+  useEffect(() => {
+    if (!active) {
+      jobs.plot.cancel();
+      return;
+    }
+    jobs.plot.start(plotJob(compiled, { view, columns, height: rect.height }), entries => setPlot({ signature, key: jobKey, entries }));
+    return () => jobs.plot.cancel();
+  }, [jobs, compiled, viewKey, columns, rect.height, active]);
+
+  const [tableResult, setTableResult] = useState<TableResult | null>(null);
+  const table = tableOf(state);
+  useEffect(() => {
+    if (!active) {
+      jobs.table.cancel();
+      return;
+    }
+    jobs.table.start(tableJob(plottable, table), rows => setTableResult({ signature, spec: table, rows }));
+    return () => jobs.table.cancel();
+  }, [jobs, plottable, table.start, table.step, active]);
+
+  const entries = plot && plot.signature === signature ? plot.entries : [];
+  const plotted = entries.filter(entry => entry.curve);
+
+  // Tracing: one function at one x. Not saved: only the viewport and the table persist.
+  const [traceId, setTraceId] = useState<string | null>(null);
+  const [traceAt, setTraceAt] = useState<number | null>(null);
+  const [traceDraft, setTraceDraft] = useState<string | null>(null);
+  const [traceNote, setTraceNote] = useState('');
+  const traceStep = niceStep((view.xMax - view.xMin) / 100, 'down');
+  // Digits follow the step and the span, so a view a thousandth wide at x = 1000 reads 1000.0005, not 1000.
+  const traceXText = (x: number): string => formatAt(x, traceStep);
+  const traceFn = plottable.find(fn => fn.id === traceId) ?? plottable[0] ?? null;
+  const traceX = traceAt ?? snapToStep((view.xMin + view.xMax) / 2, traceStep);
+  const traceEntry = traceFn ? entries.find(entry => entry.id === traceFn.id) ?? null : null;
+  // The value is read in a job, never during a render: the rows the function names can be many, and the first reading
+  // prepares them all. What was read for another x or function is not shown.
+  const [traceRead, setTraceRead] = useState<TraceRead | null>(null);
+  const traceKey = traceFn ? `${signature}|${traceFn.id}|${traceX}|${traceStep}` : '';
+  useEffect(() => {
+    if (!active || !traceFn) {
+      jobs.trace.cancel();
+      return;
+    }
+    jobs.trace.start(traceJob(traceFn, traceX, traceStep), result => setTraceRead({ key: traceKey, result }));
+    return () => jobs.trace.cancel();
+  }, [jobs, traceFn, traceX, traceStep, active, signature]);
+  const traced = traceRead && traceRead.key === traceKey ? traceRead.result : null;
+  const traceValue = traced ? traced.value : null;
+  // Digits of y follow the view's height, and also the change of y between neighbouring trace positions: with only x
+  // zoomed (1 + x on [0, 1e-9]) the view says nothing about it, and two positions would read the same.
+  const traceYText = (y: number): string => {
+    const viewResolution = (view.yMax - view.yMin) / 1000;
+    const next = traced?.next;
+    const change = next === undefined ? 0 : Math.abs(next - y);
+    return formatNumber(y, digitsFor(y, change > 0 ? Math.min(viewResolution, change / 4) : viewResolution));
+  };
+  const traceStyleIndex = traceFn ? styleIndexOf(traceFn.id) : 0;
+  const moveTrace = (x: number): void => {
+    setTraceAt(clamp(x, -BOUND_LIMIT, BOUND_LIMIT));
+    setTraceDraft(null);
+    setTraceNote('');
+  };
+  const stepRoot = (direction: 1 | -1): void => {
+    const roots = traceEntry?.curve?.roots ?? [];
+    // A root that is the trace's own x (to rounding) is not the next one; the margin is that rounding, or a millionth of the view.
+    const margin = Math.max(Math.abs(traceX) * 2 ** -45, (view.xMax - view.xMin) * 1e-6);
+    const found = direction === 1 ? roots.find(root => root > traceX + margin) : [...roots].reverse().find(root => root < traceX - margin);
+    if (found === undefined) {
+      setTraceNote(graphText.traceNoRoot);
+      return;
+    }
+    setTraceAt(found);
+    setTraceDraft(null);
+    setTraceNote('');
+  };
+
+  const traceText = (() => {
+    if (!traceFn) return graphText.traceNone;
+    if (traceNote) return traceNote;
+    const x = traceXText(traceX);
+    if (traceValue === null) return graphLine('traceBusy', { name: traceFn.label, x });
+    if (typeof traceValue !== 'number') return graphLine('traceUndefined', { name: traceFn.label, x, reason: traceValue.message });
+    let line = graphLine('traceValue', { name: traceFn.label, x, y: traceYText(traceValue) });
+    if (traceX < view.xMin) line += graphText.traceLeft;
+    else if (traceX > view.xMax) line += graphText.traceRight;
+    if (traceValue > view.yMax) line += graphText.traceAbove;
+    else if (traceValue < view.yMin) line += graphText.traceBelow;
+    return line;
+  })();
+
+  // Drawing. Curves of the same functions drawn for older bounds are kept on screen (placed by the new bounds) until
+  // the new sampling finishes; curves of other functions never are.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const dpr = clamp(window.devicePixelRatio || 1, 1, 3);
+    const width = Math.round(size.width * dpr);
+    const height = Math.round(size.height * dpr);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    canvas.style.width = `${size.width}px`;
+    canvas.style.height = `${size.height}px`;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const marker = traceFn && traceValue !== null
+      ? {
+        x: traceX, y: typeof traceValue === 'number' ? traceValue : undefined, style: curveStyle(traceStyleIndex), label: traceFn.label,
+        text: typeof traceValue === 'number' ? `${traceFn.label}: (${traceXText(traceX)}, ${traceYText(traceValue)})` : ''
+      }
+      : null;
+    drawGraph(context, {
+      size, view, entries, styleIndex: entries.map(entry => styleIndexOf(entry.id)),
+      trace: marker, fontFamily: getComputedStyle(canvas).fontFamily
+    });
+  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep]);
+
+  // Pointer: drag pans, a click without movement traces, Control with the wheel zooms about the pointer.
+  const drag = useRef<{ x: number; y: number; startX: number; startY: number; moved: boolean } | null>(null);
+  const plotPoint = (event: { clientX: number; clientY: number }): { px: number; py: number } => {
+    const box = canvasRef.current!.getBoundingClientRect();
+    return { px: event.clientX - box.left - MARGINS.left, py: event.clientY - box.top - MARGINS.top };
+  };
+  const onPointerDown = (event: PointerEvent): void => {
+    if (event.button !== 0) return;
+    canvasRef.current?.setPointerCapture(event.pointerId);
+    drag.current = { x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, moved: false };
+  };
+  const onPointerMove = (event: PointerEvent): void => {
+    const current = drag.current;
+    if (!current) return;
+    if (!current.moved && Math.hypot(event.clientX - current.startX, event.clientY - current.startY) < 4) return;
+    current.moved = true;
+    commitView(panByPixels(viewRef.current, rect, event.clientX - current.x, event.clientY - current.y));
+    current.x = event.clientX;
+    current.y = event.clientY;
+  };
+  const onPointerUp = (event: PointerEvent): void => {
+    const current = drag.current;
+    drag.current = null;
+    if (!current || current.moved) return;
+    const { px } = plotPoint(event);
+    // Snapped to the trace step, so a click reads as 2 and not 1.99984; the x field takes any exact number.
+    if (px >= 0 && px <= rect.width) moveTrace(snapToStep(pxToX(viewRef.current, rect, px), niceStep((viewRef.current.xMax - viewRef.current.xMin) / 100, 'down')));
+  };
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const onWheel = (event: WheelEvent): void => {
+      if (!event.ctrlKey) return; // plain wheel scrolls the page
+      event.preventDefault();
+      const box = canvas.getBoundingClientRect();
+      const ax = clamp((event.clientX - box.left - MARGINS.left) / rect.width, 0, 1);
+      const ay = clamp((event.clientY - box.top - MARGINS.top) / rect.height, 0, 1);
+      zoomBy(event.deltaY < 0 ? ZOOM_STEP : 1 / ZOOM_STEP, ax, ay);
+    };
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    return () => canvas.removeEventListener('wheel', onWheel);
+  });
+
+  const onKeyDown = (event: KeyboardEvent): void => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return; // the browser's own zoom and shortcuts keep their keys
+    const amount = event.shiftKey ? 0.5 : PAN_STEP;
+    switch (event.key) {
+      case 'ArrowLeft': panBy(-amount, 0); break;
+      case 'ArrowRight': panBy(amount, 0); break;
+      case 'ArrowUp': panBy(0, amount); break;
+      case 'ArrowDown': panBy(0, -amount); break;
+      case '+': case '=': zoomBy(ZOOM_STEP); break;
+      case '-': case '_': zoomBy(1 / ZOOM_STEP); break;
+      case '0': resetView(); break;
+      default: return;
+    }
+    event.preventDefault();
+  };
+
+  // Manual bounds. The text of a field is only parsed if the person changed it, so an untouched field keeps its exact number.
+  // What was typed belongs to the view it was typed against: it is read back only while that view is the current one, so
+  // a zoom or pan never leaves old text in a field, and nothing an effect does later can overwrite what is typed after it.
+  const [draftState, setDraftState] = useState<BoundsDraft | null>(null);
+  // A draft that was typed against a view the person has since left is dropped, so it does not come back when they return to the same bounds.
+  useEffect(() => { setDraftState(draft => (draft && draft.key !== viewKey ? null : draft)); }, [viewKey]);
+  const drafts = draftState && draftState.key === viewKey ? draftState.values : draftsOf(view);
+  const boundsErrors = draftState && draftState.key === viewKey ? draftState.errors : NO_BOUNDS_ERRORS;
+  const applyBounds = (event: Event): void => {
+    event.preventDefault();
+    const messages: string[] = [];
+    const fields: Field[] = [];
+    const values = { ...view };
+    for (const field of FIELDS) {
+      if (drafts[field] === boundText(view, field)) continue;
+      const parsed = parseNumber(drafts[field]);
+      if (parsed.ok) values[field] = tidy(parsed.value);
+      else {
+        fields.push(field);
+        messages.push(graphLine('boundsNotNumber', { field: FIELD_LABEL[field], reason: parsed.reason }).trim());
+      }
+    }
+    if (!messages.length) {
+      for (const axis of ['x', 'y'] as const) {
+        const problem = axisProblem(values[`${axis}Min`], values[`${axis}Max`]);
+        if (problem) {
+          messages.push(boundsMessage(problem, axis));
+          fields.push(`${axis}Min`, `${axis}Max`);
+        }
+      }
+    }
+    if (messages.length) {
+      setDraftState({ key: viewKey, values: drafts, errors: { messages, fields } });
+      return;
+    }
+    commitView(values);
+    setDraftState({ key: viewKeyOf(values), values: draftsOf(values), errors: NO_BOUNDS_ERRORS });
+    setNotice(graphText.boundsApplied);
+  };
+
+  // The table's own fields, handled the same way.
+  const tableKey = `${table.start}|${table.step}`;
+  const tableTexts = { start: formatAt(table.start, table.step), step: formatNumber(table.step) };
+  const [tableDraftState, setTableDraftState] = useState<TableDraft | null>(null);
+  const tableDraft = tableDraftState && tableDraftState.key === tableKey ? tableDraftState.values : tableTexts;
+  const tableErrors = tableDraftState && tableDraftState.key === tableKey ? tableDraftState.errors : NO_TABLE_ERRORS;
+  const setTable = (next: TableSpec): void => onStateChange(withTable(state, next));
+  const applyTable = (event: Event): void => {
+    event.preventDefault();
+    const errors: string[] = [];
+    let { start, step } = table;
+    if (tableDraft.start !== tableTexts.start) {
+      const parsed = parseNumber(tableDraft.start);
+      if (parsed.ok) start = tidyFine(parsed.value);
+      else errors.push(graphText.tableBadStart);
+    }
+    if (tableDraft.step !== tableTexts.step) {
+      const parsed = parseNumber(tableDraft.step);
+      if (parsed.ok) step = tidyFine(parsed.value);
+      else errors.push(graphText.tableBadStep);
+    }
+    const problem = errors.length ? null : tableProblem({ start, step });
+    if (problem === 'start') errors.push(graphText.tableBadStart);
+    else if (problem) errors.push(graphText.tableBadStep);
+    if (errors.length) {
+      setTableDraftState({ key: tableKey, values: tableDraft, errors });
+      return;
+    }
+    setTable({ start, step });
+    setTableDraftState({ key: `${start}|${step}`, values: { start: formatAt(start, step), step: formatNumber(step) }, errors: NO_TABLE_ERRORS });
+    setNotice(graphText.tableApplied);
+  };
+
+  const ariaLabel = graphLine(plotted.length ? 'canvasLabel' : 'canvasLabelEmpty', {
+    functions: plotted.map(entry => entry.label).join(', '),
+    xMin: boundText(view, 'xMin'), xMax: boundText(view, 'xMax'), yMin: boundText(view, 'yMin'), yMax: boundText(view, 'yMax')
+  });
+  const tableCurrent = tableResult && tableResult.signature === signature && tableResult.spec.start === table.start && tableResult.spec.step === table.step
+    ? tableResult.rows : null;
+  // Digits follow the step (x) and the neighbours (each column), so rows that differ never read alike.
+  const tableRowsNow = tableCurrent ?? [];
+  const xTexts = tableRowsNow.map(row => formatAt(row.x, table.step));
+  const valueTexts = plottable.map((_, column) => formatColumn(tableRowsNow.map(row => { const cell = row.cells[column]; return typeof cell === 'number' ? cell : undefined; })));
+
+  return <section class="Graph" aria-labelledby={id('title')}>
+    <h2 class="Graph__title" id={id('title')}>{graphText.title}</h2>
+
+    <ul class="Graph__legend" aria-label={graphText.legend}>
+      {compiled.flatMap(fn => (fn.ok || fn.reason !== 'blank' ? [fn] : [])).map(fn => {
+        const entry = entries.find(candidate => candidate.id === fn.id);
+        const curve = entry?.curve ?? null;
+        const style = curveStyle(styleIndexOf(fn.id));
+        return <li class="Graph__function" key={fn.id}>
+          <span class="Graph__swatch" aria-hidden="true">
+            <svg width="44" height="12" viewBox="0 0 44 12" focusable="false">
+              <line x1="0" y1="6" x2="44" y2="6" stroke={fn.ok ? style.colour : PLAIN} stroke-width={style.width} stroke-dasharray={fn.ok ? style.dash.join(' ') : undefined} />
+            </svg>
+          </span>
+          <span class="Graph__name">{fn.label}</span>
+          <code class="Graph__expression">{fn.text}</code>
+          <span class="Graph__facts">{curve ? factsOf(curve, view, columns) : entry?.failure ? failureText(entry.failure) : fn.ok ? '' : unplottableText(fn)}</span>
+        </li>;
+      })}
+      {plottable.length === 0 && compiled.every(fn => !fn.ok && fn.reason === 'blank') && <li class="Graph__empty">{graphText.noFunctions}</li>}
+    </ul>
+
+    <div class="Graph__tools" role="group" aria-label={graphText.viewControls}>
+      <button type="button" class="Graph__button" onClick={() => panBy(-PAN_STEP, 0)}>{graphText.panLeft}</button>
+      <button type="button" class="Graph__button" onClick={() => panBy(PAN_STEP, 0)}>{graphText.panRight}</button>
+      <button type="button" class="Graph__button" onClick={() => panBy(0, PAN_STEP)}>{graphText.panUp}</button>
+      <button type="button" class="Graph__button" onClick={() => panBy(0, -PAN_STEP)}>{graphText.panDown}</button>
+      <button type="button" class="Graph__button" onClick={() => zoomBy(ZOOM_STEP)}>{graphText.zoomIn}</button>
+      <button type="button" class="Graph__button" onClick={() => zoomBy(1 / ZOOM_STEP)}>{graphText.zoomOut}</button>
+      <button type="button" class="Graph__button" onClick={resetView}>{graphText.resetView}</button>
+    </div>
+
+    <div class="Graph__stage" ref={stageRef} aria-busy={pending}>
+      <canvas
+        ref={canvasRef} class="Graph__canvas" width={size.width} height={size.height} tabIndex={0} role="img"
+        aria-label={ariaLabel} aria-describedby={id('hint')} aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + - 0"
+        data-render={pending ? RENDER.pending : RENDER.done}
+        onKeyDown={onKeyDown} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}
+        onPointerCancel={() => { drag.current = null; }}
+      />
+    </div>
+    <p class="Graph__hint" id={id('hint')}>{graphText.canvasHint}</p>
+    <p class="Graph__view" role="status">
+      {graphLine('viewSummary', { xMin: boundText(view, 'xMin'), xMax: boundText(view, 'xMax'), yMin: boundText(view, 'yMin'), yMax: boundText(view, 'yMax') })}
+      {pending ? ` ${graphText.drawing}` : ''}
+    </p>
+    <p class="Graph__notice" role="status">{notice}</p>
+
+    <fieldset class="Graph__group Graph__trace">
+      <legend class="Graph__legendTitle">{graphText.traceTitle}</legend>
+      {plottable.length > 1 && <div class="Graph__field">
+        <label class="Graph__fieldLabel" for={id('trace-function')}>{graphText.traceFunction}</label>
+        <select class="Graph__input" id={id('trace-function')} value={traceFn?.id} onChange={event => { setTraceId(event.currentTarget.value); setTraceNote(''); }}>
+          {plottable.map(fn => <option key={fn.id} value={fn.id}>{fn.label}</option>)}
+        </select>
+      </div>}
+      <label class="Graph__field Graph__field--wide">
+        <span class="Graph__fieldLabel">{graphText.traceSlider}</span>
+        <input
+          class="Graph__range" type="range" disabled={!traceFn}
+          min={tidy(Math.ceil(view.xMin / traceStep) * traceStep)} max={tidy(Math.floor(view.xMax / traceStep) * traceStep)} step={traceStep}
+          value={clamp(snapToStep(traceX, traceStep), view.xMin, view.xMax)}
+          aria-valuetext={traceText}
+          onInput={event => moveTrace(Number(event.currentTarget.value))}
+        />
+      </label>
+      <label class="Graph__field">
+        <span class="Graph__fieldLabel">{graphText.traceX}</span>
+        <input
+          class="Graph__input" type="text" disabled={!traceFn} {...NUMERIC_FIELD}
+          value={traceDraft ?? traceXText(traceX)}
+          onInput={event => setTraceDraft(event.currentTarget.value)}
+          onChange={event => {
+            const parsed = parseNumber(event.currentTarget.value);
+            if (parsed.ok) moveTrace(parsed.value);
+            else { setTraceNote(graphLine('traceBadX', { reason: parsed.reason }).trim()); setTraceDraft(null); }
+          }}
+        />
+      </label>
+      <div class="Graph__row">
+        <button type="button" class="Graph__button" disabled={!traceFn} onClick={() => stepRoot(-1)}>{graphText.tracePrevious}</button>
+        <button type="button" class="Graph__button" disabled={!traceFn} onClick={() => stepRoot(1)}>{graphText.traceNext}</button>
+      </div>
+      <p class="Graph__readout" role="status">{traceText}</p>
+    </fieldset>
+
+    <form class="Graph__group Graph__bounds" onSubmit={applyBounds} noValidate aria-labelledby={id('bounds')}>
+      <h3 class="Graph__legendTitle" id={id('bounds')}>{graphText.boundsTitle}</h3>
+      <div class="Graph__fields">
+        {FIELDS.map(field => <label class="Graph__field" key={field}>
+          <span class="Graph__fieldLabel">{FIELD_LABEL[field]}</span>
+          <input
+            class="Graph__input" type="text" {...NUMERIC_FIELD} value={drafts[field]}
+            aria-invalid={boundsErrors.fields.includes(field) ? 'true' : undefined}
+            aria-describedby={id('bounds-hint')}
+            onInput={event => setDraftState({ key: viewKey, values: { ...drafts, [field]: event.currentTarget.value }, errors: boundsErrors })}
+          />
+        </label>)}
+      </div>
+      <p class="Graph__hint" id={id('bounds-hint')}>{graphText.boundsHint}</p>
+      <button type="submit" class="Graph__button Graph__button--primary">{graphText.applyBounds}</button>
+      <ul class="Graph__errors" role="alert">{boundsErrors.messages.map(message => <li key={message}>{message}</li>)}</ul>
+    </form>
+
+    <section class="Graph__group Graph__tableSection" aria-labelledby={id('table')}>
+      <h3 class="Graph__legendTitle" id={id('table')}>{graphText.tableTitle}</h3>
+      <form class="Graph__tableTools" onSubmit={applyTable} noValidate>
+        <label class="Graph__field">
+          <span class="Graph__fieldLabel">{graphText.tableStart}</span>
+          <input class="Graph__input" type="text" {...NUMERIC_FIELD} value={tableDraft.start}
+            onInput={event => setTableDraftState({ key: tableKey, values: { ...tableDraft, start: event.currentTarget.value }, errors: tableErrors })} />
+        </label>
+        <label class="Graph__field">
+          <span class="Graph__fieldLabel">{graphText.tableStep}</span>
+          <input class="Graph__input" type="text" {...NUMERIC_FIELD} value={tableDraft.step}
+            onInput={event => setTableDraftState({ key: tableKey, values: { ...tableDraft, step: event.currentTarget.value }, errors: tableErrors })} />
+        </label>
+        <button type="submit" class="Graph__button Graph__button--primary">{graphText.tableApply}</button>
+        <button type="button" class="Graph__button" onClick={() => setTable(pageTable(table, -1))}>{graphText.tableEarlier}</button>
+        <button type="button" class="Graph__button" onClick={() => setTable(pageTable(table, 1))}>{graphText.tableLater}</button>
+        <button type="button" class="Graph__button" onClick={() => setTable(tableForView(viewRef.current))}>{graphText.tableFit}</button>
+      </form>
+      <ul class="Graph__errors" role="alert">{tableErrors.map(message => <li key={message}>{message}</li>)}</ul>
+      {plottable.length === 0
+        ? <p class="Graph__empty">{graphText.tableNone}</p>
+        : <div class="Graph__tableWrap" tabIndex={0} role="region" aria-label={graphText.tableRegion}>
+          <table class="Graph__table" aria-busy={tableCurrent === null}>
+            <caption>{graphLine('tableCaption', { start: tableTexts.start, step: tableTexts.step })}</caption>
+            <thead>
+              <tr>
+                <th scope={SCOPE.col}>{graphText.tableX}</th>
+                {plottable.map(fn => <th scope={SCOPE.col} key={fn.id}>{fn.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {tableRowsNow.map((row, at) => <tr key={row.x}>
+                <th scope={SCOPE.row}>{xTexts[at]}</th>
+                {row.cells.map((cell, index) => <td key={plottable[index]?.id ?? index}>{typeof cell === 'number' ? valueTexts[index]?.[at] : graphText.tableUndefined}</td>)}
+              </tr>)}
+            </tbody>
+          </table>
+        </div>}
+    </section>
+  </section>;
+}
+
+/** The grey of a swatch for a row that has no curve. */
+const PLAIN = '#767676';
+
+const viewKeyOf = (view: Viewport): string => `${view.xMin}|${view.xMax}|${view.yMin}|${view.yMax}`;
+
+/**
+ * A bound as text, with the digits its axis needs: a thousandth of the span is the finest difference shown, so x from
+ * 1000 to 1000.001 reads 1000 and 1000.001, not 1000 and 1000. Never fewer than six digits.
+ */
+function boundText(view: Viewport, field: Field): string {
+  const span = field.startsWith('x') ? view.xMax - view.xMin : view.yMax - view.yMin;
+  return formatNumber(view[field], digitsFor(view[field], span / 1000));
+}
+
+function draftsOf(view: Viewport): Record<Field, string> {
+  return { xMin: boundText(view, 'xMin'), xMax: boundText(view, 'xMax'), yMin: boundText(view, 'yMin'), yMax: boundText(view, 'yMax') };
+}
+
+interface BoundsDraft { readonly key: string; readonly values: Record<Field, string>; readonly errors: { readonly messages: readonly string[]; readonly fields: readonly Field[] } }
+interface TableDraft { readonly key: string; readonly values: { readonly start: string; readonly step: string }; readonly errors: readonly string[] }
+const NO_BOUNDS_ERRORS = { messages: [], fields: [] } as const;
+const NO_TABLE_ERRORS: readonly string[] = [];
+
+function failureText(failure: Failure): string {
+  return failure.code === 'budgetExceeded' ? graphText.budget : failure.message;
+}
+
+function unplottableText(fn: Extract<CompiledFunction, { ok: false }>): string {
+  if (fn.reason === 'notFunction') return graphLine('notFunction', { name: fn.label });
+  return fn.failure ? fn.failure.message : graphText.blankRow;
+}
+
+// Re-exported so the harness and the workspace can size things from the same constants.
+export { CURVE_STYLES, DEFAULT_VIEWPORT, TABLE_LIMIT, TABLE_MIN_STEP, TABLE_ROWS };
