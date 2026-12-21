@@ -37,7 +37,9 @@ options:
 key: B
 solution:
   - type: paragraph
-    text: 'The velocity components are \(x''(t)=2t\) and \(y''(t)=3t^2\). At \(t=-1\), they are \(-2\) and \(3\), so the particle moves up and to the left.'
+    text: >-
+      The velocity components are \(x'(t)=2t+0.1\) and \(y'(t)=3t^2\). At \(t=-1\), they are
+      \(-1.9\) and \(3\), so the particle moves up and to the left.
 methods:
   - {name: parametric-velocity-signs, summary: Differentiate both coordinate functions and use the signs of the velocity components.}
   - {name: local-parametric-change, summary: Compare both coordinates at parameter values immediately before and after the stated time.}
