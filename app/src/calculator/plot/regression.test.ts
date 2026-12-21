@@ -279,3 +279,26 @@ describe('C12: tolerances scale with the function (round 7, Astra G1 and G2)', (
     expect(problems.slice(0, 12)).toEqual([]);
   }, 300_000);
 });
+
+describe('C13: a touch whose residual is the same at every double beside it, and one between two doubles (round 8, Astra)', () => {
+  const lists = (root: number) => ({ curve, dx }: Result): string | null => (near(curve.roots, root, Math.max(dx, 1e-6)) ? null : `roots ${curve.roots}`);
+  const cases: [string, number, number, number, number][] = [
+    ['x^2-6*x+9', 3, 819, 472, 3], ['x^2-10*x+25', 5, 603, 374, 5], ['x^2+6*x+9', -3, 498, 309, -3], ['exp(x)-1-x', 0, 671, 416, 0], ['abs(exp(x)-3)', Math.log(3), 620, 385, Math.log(3)]
+  ];
+  for (const [text, root, columns, height] of cases) {
+    it(`${text} lists its root at ${columns}x${height}`, () => {
+      expect(sweep(text, DEFAULT, [columns], [height], lists(root))).toEqual([]);
+    });
+  }
+  it('the same functions list their root at every 7th width, 160-1300', () => {
+    const problems = cases.flatMap(([text, root]) => sweep(text, DEFAULT, range(160, 1300, 7), [400], lists(root)));
+    expect(problems.slice(0, 12)).toEqual([]);
+  }, 300_000);
+  it('x^2-6*x+9 zoomed to x [2.9, 3.1] y +-0.01 lists its root at every 7th width', () => {
+    expect(sweep('x^2-6*x+9', { xMin: 2.9, xMax: 3.1, yMin: -0.01, yMax: 0.01 }, range(160, 1300, 7), [400], lists(3)).slice(0, 12)).toEqual([]);
+  }, 300_000);
+  it('x^2-6*x+9.0001 and x^2-6*x+9+1e-14 list no root (positive-offset controls) at every 7th width', () => {
+    const none = ({ curve }: Result): string | null => (curve.roots.length ? `roots ${curve.roots}` : null);
+    expect([...sweep('x^2-6*x+9.0001', DEFAULT, range(160, 1300, 7), [400], none), ...sweep('x^2-6*x+9+1e-14', DEFAULT, range(160, 1300, 7), [400], none)].slice(0, 12)).toEqual([]);
+  }, 300_000);
+});

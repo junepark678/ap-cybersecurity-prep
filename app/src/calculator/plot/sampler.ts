@@ -559,15 +559,14 @@ export function* sampleFunction(
       }
       if (Math.abs(best.y) <= 0) break;
     }
-    // A corner (3 |x - 9|) can sit exactly between the last two doubles the search reached, which tie: the double between them is
-    // the corner. When the two best samples tie to within the touch allowance and have a double between them, it is looked at.
+    // The minimum can sit exactly between the last two doubles the search reached (3 |x - 9| at 9, abs(exp(x) - 3) at ln 3, whose two
+    // best samples are 4e-16 and 9e-16 from it): the double between the two best samples is looked at, and kept if it is lower.
     if (best.y !== 0) {
       let second: Point | undefined;
       for (const point of seen) if (point.x !== best.x && (second === undefined || Math.abs(point.y) < Math.abs(second.y))) second = point;
       if (second !== undefined) {
-        const allowance = SAMPLING.touchEpsilons * Number.EPSILON * Math.max(Math.abs(best.y), Math.abs(second.y));
         const middle = best.x + (second.x - best.x) / 2;
-        if (Math.abs(Math.abs(second.y) - Math.abs(best.y)) <= allowance && middle !== best.x && middle !== second.x) {
+        if (middle !== best.x && middle !== second.x) {
           const y = yield* evaluate(middle);
           if (y !== undefined && Math.abs(y) < Math.abs(best.y)) best = { x: middle, y };
         }
@@ -768,6 +767,13 @@ export function* sampleFunction(
         return raw;
       }
     }
+    /** The column unit nearest `raw`, when it lies within `[lo, hi]` and f there is exactly zero; otherwise null. */
+    function* zeroNear(raw: number, lo: number, hi: number): Generator<void, number | null> {
+      const at = tidy(Math.round(raw / unit) * unit || 0);
+      if (at < lo || at > hi || Math.abs(at - raw) > unit) return null;
+      const y = yield* evaluate(at);
+      return y === 0 ? at : null;
+    }
     function* addRoot(found: number, bar: number): Generator<void> {
       const x = yield* snap(found, bar);
       if (roots.some(root => Math.abs(root - x) <= dx / 8)) return;
@@ -843,6 +849,12 @@ export function* sampleFunction(
               const found = yield* guarded(lowest(x0, x2), x1);
               const limit = found ? yield* guarded(touchLimit(found), found.x) : null;
               if (found && limit !== null && limit !== undefined) yield* addRoot(found.x, limit);
+              else if (found) {
+                // Cancellation can leave the same small residual at every double beside the minimum (x^2 - 6x + 9 at 3, exp(x) - 1 - x at 0),
+                // which reads as an offset: the column unit nearest the minimum is a touch if f there is exactly zero.
+                const exact = yield* guarded(zeroNear(found.x, x0, x2), found.x);
+                if (exact !== null && exact !== undefined) yield* addRoot(exact, 0);
+              }
             }
           }
         }
