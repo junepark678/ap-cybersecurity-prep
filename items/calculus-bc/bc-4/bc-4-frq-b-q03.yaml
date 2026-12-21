@@ -1,0 +1,74 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-frq-b-q03
+slot: {number: 5, module: frq-b, scope: bc, theme: differential-equation, archetype: logistic-model, setting: applied, representations: [verbal, analytic], figure: none, practice_points: [5, 0, 3, 1]}
+scenario: {setting: local commuter card adoption, objects: [commuter card, passenger count]}
+stem:
+  - {type: paragraph, text: 'A local transit agency models the number of passengers who have adopted its new commuter card, P(t), t weeks after the card is introduced.'}
+  - {type: paragraph, text: 'The logistic differential equation is \(\frac{dP}{dt}=\frac{\ln 3}{800}P(800-P)\), with \(P(0)=200\). Passenger counts are measured in people.'}
+params: {carrying_capacity: 800, initial: 200, growth_log: 3, start_time: 0, target_count: 400, factor_one: 1, factor_two: 2, numerator: 3}
+bindings:
+  - {in: stem, text: 'The logistic differential equation is \(\frac{dP}{dt}=\frac{\ln <<growth_log>>}{<<carrying_capacity>>}P(<<carrying_capacity>>-P)\), with \(P(<<start_time>>)=<<initial>>\).'}
+parts:
+  - part: a
+    slot: {strand: u7-logistic, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    tags: {unit: 7, skill_groups: ['1.E-1.F']}
+    stem: [{type: paragraph, text: 'Solve the differential equation for P(t), then find when the passenger count reaches 400.'}]
+    bindings: [{in: stem, text: 'Solve the differential equation for P(t), then find when the passenger count reaches <<target_count>>.'}]
+    task: 'find when the passenger count reaches 400'
+    skeleton: 'Separate the variables in a logistic differential equation, integrate, and apply the initial condition to determine the solution constant.'
+    answer: {text: 'The passenger count reaches 400 after 1 week.', value: '1'}
+    solution:
+      - {type: paragraph, text: 'The logistic solution has form \(P(t)=800/(1+Ae^{-(\ln 3)t})\). Since \(P(0)=200\), we get \(200=800/(1+A)\), so \(A=3\).'}
+      - {type: math-display, tex: 'P(t)=\frac{800}{1+3e^{-(\ln 3)t}}'}
+      - {type: math-display, tex: '400=\frac{800}{1+3e^{-(\ln 3)t}}\Rightarrow e^{-(\ln 3)t}=\frac{1}{3}\Rightarrow t=1'}
+    methods: [{name: logistic-separation, summary: 'Separate variables and integrate, then use the initial condition to determine the logistic constant.'}]
+    space: {pages: 1, fits: 'The logistic form and initial value substitution fit in a few lines.'}
+    rubric:
+      - {id: a1, skill_group: '1.E-1.F', kind: procedure, earns: 'Uses the logistic solution form with carrying capacity 800 and rate ln 3.', not_earned: 'Uses a non-logistic model or omits the carrying capacity or rate.', setup: 'State the logistic solution form.', methods: [logistic-separation], examples: {earning: {response: '\(P=800/(1+Ae^{-(\ln 3)t})\)', verdict: 'Earned: the form uses the stated capacity and rate.'}, not_earning: {response: '\(P=200e^{(\ln 3)t}\)', verdict: 'Not earned: this has no carrying capacity.'}}}
+      - {id: a2, skill_group: '1.E-1.F', kind: answer, earns: 'Applies the initial value and gives an equivalent expression to \(P(t)=800/(1+3e^{-(\ln 3)t})\).', not_earned: 'Gives a non-equivalent function or leaves the constant undetermined.', depends: {rule: follows, point: a1}, methods: [logistic-separation], examples: {earning: {response: '\(200=800/(1+A)\), hence \(A=3\) and \(P(t)=800/(1+3e^{-(\ln 3)t})\).', verdict: 'Earned: the initial value determines the correct constant.'}, not_earning: {response: '\(P(t)=800/(1+3e^{(\ln 3)t})\)', verdict: 'Not earned: the exponent sign is reversed.'}}}
+  - part: b
+    slot: {strand: u6-partial-fractions, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 360}
+    tags: {unit: 6, skill_groups: ['1.C-1.D', '1.E-1.F', '4.A-4.E']}
+    stem: [{type: paragraph, text: 'Find \(\int \frac{<<numerator>>x+3}{(x+1)(x+2)}\,dx\) using partial fractions. Show your work.'}]
+    task: 'Find \(\int \frac{2x+3}{(x+1)(x+2)}\,dx\) using partial fractions'
+    bindings: [{in: stem, text: 'Find \(\int \frac{<<numerator>>x+3}{(x+1)(x+2)}\,dx\) using partial fractions. Show your work.'}]
+    skeleton: 'Decompose a rational function into simple fractions, integrate each term, and include a constant of integration.'
+    answer: {text: '\(\ln|x+1|+\ln|x+2|+C\).'}
+    solution:
+      - {type: math-display, tex: '\frac{2x+3}{(x+1)(x+2)}=\frac{1}{x+1}+\frac{1}{x+2}'}
+      - {type: math-display, tex: '\int\frac{2x+3}{(x+1)(x+2)}\,dx=\ln|x+1|+\ln|x+2|+C'}
+    methods: [{name: partial-fractions-integration, summary: 'Decompose the rational integrand into linear factors and integrate each logarithmic term.'}]
+    space: {pages: 1, fits: 'The decomposition and integration require only a few lines.'}
+    rubric:
+      - {id: b1, skill_group: '1.C-1.D', kind: setup, earns: 'Sets the integrand equal to A/(x+1)+B/(x+2) or an equivalent partial fraction form.', not_earned: 'Does not decompose over the given linear factors.', setup: 'Write one constant numerator over each linear factor.', methods: [partial-fractions-integration], examples: {earning: {response: '\((2x+3)/((x+1)(x+2))=A/(x+1)+B/(x+2)\)', verdict: 'Earned: both linear factors are represented.'}, not_earning: {response: '\((2x+3)/((x+1)(x+2))=A/(x+1)^2+B/(x+2)\)', verdict: 'Not earned: the decomposition changes a factor multiplicity.'}}}
+      - {id: b2, skill_group: '1.E-1.F', kind: procedure, earns: 'Finds \(A=1\) and \(B=1\) by equating coefficients or substituting values.', not_earned: 'Finds coefficients that do not reproduce the numerator.', depends: {rule: requires, point: b1}, methods: [partial-fractions-integration], examples: {earning: {response: '\(2x+3=(A+B)x+2A+B\), so \(A=B=1\).', verdict: 'Earned: the coefficients match both terms.'}, not_earning: {response: '\(A=2, B=3\)', verdict: 'Not earned: these values do not satisfy the identity.'}}}
+      - {id: b3, skill_group: '1.E-1.F', kind: answer, earns: 'Integrates to ln|x+1|+ln|x+2|, or an equivalent expression.', not_earned: 'Does not integrate the decomposed terms correctly.', depends: {rule: follows, point: b2}, methods: [partial-fractions-integration], examples: {earning: {response: '\(\ln|x+1|+\ln|x+2|+C\)', verdict: 'Earned: both reciprocal terms integrate to logarithms.'}, not_earning: {response: '\((x+1)^{-1}+(x+2)^{-1}+C\)', verdict: 'Not earned: the reciprocal terms have not been integrated.'}}}
+      - {id: b4, skill_group: '4.A-4.E', kind: notation, earns: 'Includes absolute values in logarithms and a constant of integration.', not_earned: 'Omits the constant or writes logarithms without absolute values.', depends: {rule: follows, point: b3}, methods: [partial-fractions-integration], examples: {earning: {response: '\(\ln|x+1|+\ln|x+2|+C\)', verdict: 'Earned: the logarithmic antiderivative is properly written.'}, not_earning: {response: '\(\ln(x+1)+\ln(x+2)\)', verdict: 'Not earned: the constant and absolute values are omitted.'}}}
+  - part: c
+    slot: {strand: u7-logistic, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 7, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem: [{type: paragraph, text: 'Explain why the passenger adoption rate is greatest when the passenger count is 400.'}]
+    bindings: [{in: stem, text: 'Explain why the passenger adoption rate is greatest when the passenger count is 400.'}]
+    task: 'Explain why the passenger adoption rate is greatest when the passenger count is 400'
+    skeleton: 'Use the quadratic population factor in the logistic rate to establish where its maximum occurs.'
+    answer: {text: 'The factor P(800-P)=-(P-400)^2+160000 is maximized at P=400, so the adoption rate is greatest then.'}
+    solution: [{type: paragraph, text: '\(P(800-P)=-(P-400)^2+160000\) is maximized at \(P=400\); this maximizes the logistic rate.'}]
+    methods: [{name: logistic-maximum-rate, summary: 'Maximize the quadratic population factor in the logistic rate.'}]
+    space: {pages: 1, fits: 'A quadratic vertex argument fits in one line.'}
+    rubric:
+      - {id: c1, skill_group: '3.B-3.D', kind: justification, earns: 'Shows that P(800-P) is maximized at \(P=400\).', not_earned: 'States a maximum without a valid argument.', methods: [logistic-maximum-rate], examples: {earning: {response: '\(P(800-P)=-(P-400)^2+160000\)', verdict: 'Earned: the quadratic vertex is at \(P=400\).'}, not_earning: {response: 'The rate is greatest at 400 because 400 is half of 800.', verdict: 'Not earned: this does not establish a maximum.'}}}
+      - {id: c2, skill_group: '3.E-3.G', kind: interpretation, earns: 'Interprets the maximum of the logistic factor as the greatest passenger adoption rate.', not_earned: 'Does not connect the factor maximum to the adoption rate.', depends: {rule: follows, point: c1}, methods: [logistic-maximum-rate], examples: {earning: {response: 'Thus adoption is fastest when 400 passengers have adopted the card.', verdict: 'Earned: the maximum is interpreted in context.'}, not_earning: {response: 'The passenger count is 400.', verdict: 'Not earned: this does not interpret the rate.'}}}
+  - part: d
+    slot: {strand: u7-logistic, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 90}
+    tags: {unit: 7, skill_groups: ['3.E-3.G']}
+    stem: [{type: paragraph, text: 'State what happens to the number of passengers who adopt the card as time increases without bound.'}]
+    task: 'State what happens to the number of passengers who adopt the card as time increases without bound'
+    skeleton: 'Interpret the limiting value of the logistic model as time increases without bound.'
+    answer: {text: 'The passenger count approaches the carrying capacity of 800 passengers.'}
+    solution: [{type: math-display, tex: '\lim_{t\to\infty}P(t)=\lim_{t\to\infty}\frac{800}{1+3e^{-(\ln 3)t}}=800'}]
+    methods: [{name: logistic-carrying-capacity, summary: 'Evaluate the long-term limit of the logistic solution and interpret the carrying capacity.'}]
+    space: {pages: 1, fits: 'The exponential limit and contextual statement fit in one line.'}
+    rubric:
+      - {id: d1, skill_group: '3.E-3.G', kind: interpretation, earns: 'States that the passenger count approaches 800 as time increases without bound.', not_earned: 'Gives a different limiting value or no contextual conclusion.', methods: [logistic-carrying-capacity], examples: {earning: {response: 'As time increases, the passenger count approaches 800.', verdict: 'Earned: this identifies the carrying capacity.'}, not_earning: {response: 'The count grows without bound.', verdict: 'Not earned: the logistic model approaches 800.'}}}
