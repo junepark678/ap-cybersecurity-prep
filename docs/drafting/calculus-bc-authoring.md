@@ -236,10 +236,13 @@ where "no setting, object or person is shared between forms" can be checked.
 
 **Choice.** A figure is a spec plus a generated SVG, both committed.
 
-* The spec (`schemas/bc-figure.schema.json`) names the `kind` (`function-graph`, `derivative-graph`,
-  `slope-field`, `region` or `polar-curve`), the function (an ADR 0004 `expr`, or `data` points), the
+* The spec (`schemas/bc-figure.schema.json`) names the `kind`, the function or data, the
   `domain`, the `window`, the `grid.step`, the `scale` and the marked `points`. A decimal is a quoted
   string because the repository's YAML reader has no floats. A curve must stay inside the window.
+* Use `parametric-path` for a continuous trajectory given by two coordinate expressions in
+  `t`. The generator samples both coordinates over the shared parameter interval and draws a
+  direction arrow and endpoint parameter labels. The item binds the expressions and interval
+  from the stem and uses the generated description of the path.
 * `bc_figures.render(spec)` writes the SVG with the standard library only, byte-for-byte
   deterministically, with the window, scale and step in a `<g id="frame">` so the drawing can be read
   back.
@@ -247,7 +250,8 @@ where "no setting, object or person is shared between forms" can be checked.
   every marked point lies within half a minor grid unit (`grid.step / 2`) of the function value and is
   drawn where it says, slope-field segments are of equal length, centred on integer lattice points and
   have the field's slope, and a polar curve and its marks agree. `bc items figures` also requires the
-  committed SVG to equal a fresh render, so a hand edit fails.
+  committed SVG to equal a fresh render, so a hand edit fails. The parametric-path check compares
+  the full drawing against the canonical SVG, including the curves, arrow and endpoint labels.
 * The long description of a slope field is generated from its spec
   (`bc_figures.describe_slope_field`) and the item must carry exactly that text.
 * **Hash.** The item hash (Decision 6) covers the SVG's own SHA-256, the alt text and the long

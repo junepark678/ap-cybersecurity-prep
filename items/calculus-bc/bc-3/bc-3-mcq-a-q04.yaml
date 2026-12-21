@@ -1,0 +1,79 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q04
+slot:
+  number: 4
+  module: mcq-a
+  unit: 10
+  strand: u10-geometric
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: general
+  context: applied
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: words
+    concept: geometric-total-from-described-process
+stem:
+- type: paragraph
+  text: >-
+    At a seed library, a volunteer sets aside 30 grams of seeds on the first day and 12 grams
+    on the next day. Each day after the first, the mass of seeds set aside is the same fraction
+    of the mass set aside on the previous day. If this process continues indefinitely, what total
+    mass of seeds, in grams, will be set aside?
+options:
+  A: \(30\)
+  B: \(50\)
+  C: \(70\)
+  D: \(75\)
+key: B
+solution:
+- type: paragraph
+  text: >-
+    The daily masses form a geometric sequence with first term \(30\) and common ratio
+    \(\frac{12}{30}=\frac{2}{5}\). The total is
+    \(\frac{30}{1-\frac{2}{5}}=50\) grams.
+methods:
+- name: infinite-geometric-sum
+  summary: Divide the second daily mass by the first to find the ratio, then use the geometric series formula.
+- name: separate-first-day-from-tail
+  summary: Express the total as the first day's mass plus the common ratio times the total, then solve.
+distractors:
+- option: A
+  error: report-first-day-only
+  note: Counts only the first day's mass.
+- option: C
+  error: combine-two-days-as-first-term
+  note: Uses \(30+12\) as the first term in the infinite geometric sum.
+- option: D
+  error: divide-by-ratio
+  note: Uses the common ratio itself as the denominator instead of subtracting it from one.
+scenario:
+  setting: seed library
+  objects: [seed allotment]
+skeleton: Infer the geometric ratio from two successive daily masses and find the total mass over all days.
+params:
+  first_mass: 30
+  next_mass: 12
+bindings:
+- in: stem
+  at: '0'
+  text: At a seed library, a volunteer sets aside <<first_mass>> grams of seeds on the first day and <<next_mass>> grams on the next day.
+- in: stem
+  at: '0'
+  text: Each day after the first, the mass of seeds set aside is the same fraction of the mass set aside on the previous day.
+- in: stem
+  at: '0'
+  text: If this process continues indefinitely, what total mass of seeds, in grams, will be set aside?
+task: If this process continues indefinitely, what total mass of seeds, in grams, will be set aside?

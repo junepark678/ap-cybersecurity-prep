@@ -1,0 +1,97 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q09
+slot:
+  number: 38
+  module: mcq-b
+  unit: 5
+  strand: u5-optimization
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: exponential
+  context: applied
+  calculator: {class: active, ops: [extremum]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: words, concept: optimization-numerical-critical-point}
+stem:
+- type: paragraph
+  text: >-
+    A workshop sells a custom component at a price of \(p\) dollars per component.
+    The number of components it expects to sell per day is modeled by
+    \(q(p)=800e^{-0.043p}+260e^{-0.024p}\).
+- type: paragraph
+  text: >-
+    The workshop can set any price from \(9.25\) to \(86\) dollars. What price, in dollars,
+    maximizes its expected daily revenue? Give your answer to the nearest thousandth.
+options:
+  A: \(9.250\)
+  B: \(23.256\)
+  C: \(27.573\)
+  D: \(41.667\)
+key: C
+solution:
+- type: paragraph
+  text: >-
+    Multiply the price by the expected number sold to obtain
+    \(R(p)=p(800e^{-0.043p}+260e^{-0.024p})\).
+    The two terms in \(R'(p)\) have signs determined by \(1-0.043p\)
+    and \(1-0.024p\), respectively. Thus \(R'(p)\) is positive below \(1/0.043\)
+    and negative above \(1/0.024\). Between those prices, each term in \(R'(p)\)
+    is strictly decreasing. In fact, the derivative of a term \(Ae^{-kp}(1-kp)\)
+    is \(Ake^{-kp}(kp-2)<0\) there for either rate \(k\).
+- type: paragraph
+  text: >-
+    There is therefore a unique peak on the allowed interval. Graph \(R\) on that interval
+    with a vertical window from \(0\) to \(12000\) and find its maximum. The price coordinate
+    is approximately \(27.572761\), so the workshop should charge \(27.573\) dollars per
+    component to the nearest thousandth.
+methods:
+- name: revenue-extremum
+  summary: Graph price times demand over the allowed interval and read the price coordinate of the maximum.
+- name: derivative-sign
+  summary: Solve for the zero of the revenue derivative numerically and use the derivative signs to verify the maximum.
+distractors:
+- option: A
+  error: maximize-demand
+  note: Maximizes the decreasing demand function at the lowest allowed price, \(9.25\), without multiplying by price.
+- option: B
+  error: omit-slower-demand-term
+  note: Maximizes \(800p e^{-0.043p}\) alone, with its peak at \(1/0.043\approx 23.256\).
+- option: D
+  error: omit-faster-demand-term
+  note: Maximizes \(260p e^{-0.024p}\) alone, with its peak at \(1/0.024\approx 41.667\).
+calculator_path:
+- op: extremum
+  expr: x*(800*exp(-0.043*x)+260*exp(-0.024*x))
+  interval: ['9.25', '86']
+  reads: >-
+    With a vertical window from \(0\) to \(12000\), the maximum’s horizontal coordinate
+    is approximately \(27.572761\) dollars per component.
+scenario:
+  setting: custom component workshop pricing
+  objects: [custom component, workshop]
+skeleton: Form revenue from price and exponential demand, then locate its maximum on the allowed price interval.
+params: {fast_scale: 800, fast_rate: '0.043', slow_scale: 260, slow_rate: '0.024', lower_price: '9.25', upper_price: 86}
+bindings:
+- in: stem
+  at: '0'
+  text: >-
+    A workshop sells a custom component at a price of \(p\) dollars per component.
+    The number of components it expects to sell per day is modeled by
+    \(q(p)=<<fast_scale>>e^{-<<fast_rate>>p}+<<slow_scale>>e^{-<<slow_rate>>p}\).
+- in: stem
+  at: '1'
+  text: The workshop can set any price from \(<<lower_price>>\) to \(<<upper_price>>\) dollars.
+- in: stem
+  at: '1'
+  text: What price, in dollars, maximizes its expected daily revenue? Give your answer to the nearest thousandth.
+- in: path
+  text: 'x*(<<fast_scale>>*exp(-<<fast_rate>>*x)+<<slow_scale>>*exp(-<<slow_rate>>*x))'
+task: What price, in dollars, maximizes its expected daily revenue? Give your answer to the nearest thousandth.

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q02
+slot:
+  number: 31
+  module: mcq-b
+  unit: 8
+  strand: u8-net-change
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: exponential
+  context: applied
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: compute, given: words, concept: net-amount-from-two-rates}
+stem:
+  - type: paragraph
+    text: 'At a brewery, a heat-removal coil removes heat from a cooling vat at a rate of \(R(t)=18e^{-0.4t}\) kilojoules per hour. Heat enters the vat at a rate of \(S(t)=3+2t\) kilojoules per hour. Time \(t\) is measured in hours.'
+  - type: paragraph
+    text: 'What is the net amount of heat removed from the vat over the interval \(0\le t\le 2\), to the nearest thousandth of a kilojoule?'
+options:
+  A: '\(2.176\)'
+  B: '\(14.780\)'
+  C: '\(24.780\)'
+  D: '\(34.780\)'
+key: B
+solution:
+  - type: paragraph
+    text: 'Heat entering the vat offsets heat removed by the coil, so the net removal rate is \(R(t)-S(t)\). Accumulate this rate over the given two hours.'
+  - type: math-display
+    tex: '\int_0^2\left(18e^{-0.4t}-(3+2t)\right)\,dt\approx 14.780197'
+  - type: paragraph
+    text: 'The net amount removed is \(14.780\) kilojoules to the nearest thousandth. You can also integrate the two rates separately. The coil removes about \(24.780197\) kilojoules and \(10\) kilojoules enter the vat. Subtract the incoming heat from the amount removed.'
+methods:
+  - name: integrate-net-rate
+    summary: Use a calculator to integrate the removal rate minus the entering rate over the given interval.
+  - name: difference-of-accumulations
+    summary: Find the accumulated removal and entry separately using antiderivatives and subtract the incoming heat.
+distractors:
+  - option: A
+    error: use-final-net-rate-for-entire-interval
+    note: 'Assume the final net rate holds throughout the interval. Then \(2[R(2)-S(2)]\approx 2.176\).'
+  - option: C
+    error: integrate-removal-only
+    note: 'Integrate just the coil’s removal rate to get \(\int_0^2 R(t)\,dt\approx 24.780\).'
+  - option: D
+    error: add-the-entering-rate
+    note: 'Treat entering heat as additional removal. Integrating \(R(t)+S(t)\) gives \(34.780\) kilojoules to the nearest thousandth.'
+calculator_path:
+  - op: integral
+    expr: 18*exp(-0.4*x)-(3+2*x)
+    from: '0'
+    to: '2'
+    reads: 'The net amount removed is approximately 14.780197 kilojoules.'
+scenario:
+  setting: brewery cooling vat heat balance
+  objects: [cooling vat, heat-removal coil]
+skeleton: Integrate the difference between heat removal and heat entry to find net heat removed.
+params: {start: 0, end: 2, removal_scale: 18, decay_rate: '0.4', entering_base: 3, entering_slope: 2}
+bindings:
+  - {in: stem, at: '0', text: 'At a brewery, a heat-removal coil removes heat from a cooling vat at a rate of \(R(t)=<<removal_scale>>e^{-<<decay_rate>>t}\) kilojoules per hour.'}
+  - {in: stem, at: '0', text: 'Heat enters the vat at a rate of \(S(t)=<<entering_base>>+<<entering_slope>>t\) kilojoules per hour.'}
+  - {in: stem, at: '0', text: 'Time \(t\) is measured in hours.'}
+  - {in: stem, at: '1', text: 'What is the net amount of heat removed from the vat over the interval \(<<start>>\le t\le <<end>>\), to the nearest thousandth of a kilojoule?'}
+  - {in: path, text: '<<removal_scale>>*exp(-<<decay_rate>>*x)-(<<entering_base>>+<<entering_slope>>*x)'}
+task: 'What is the net amount of heat removed from the vat over the interval \(0\le t\le 2\), to the nearest thousandth of a kilojoule?'

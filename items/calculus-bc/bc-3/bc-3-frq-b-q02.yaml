@@ -1,0 +1,238 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-frq-b-q02
+slot: {number: 4, module: frq-b, scope: ab-common, theme: related-rates, archetype: related-rates-linearization, setting: applied, representations: [verbal], figure: diagram, practice_points: [4, 1, 2, 2]}
+stem:
+  - type: paragraph
+    text: >-
+      At a warehouse loading bay, an extension ladder of fixed length 15 feet leans against
+      a vertical wall that meets a level concrete floor at a right angle. The ladder stays
+      in a vertical plane perpendicular to the wall, with its foot on the floor and its top
+      on the wall.
+  - type: paragraph
+    text: >-
+      Let \(t\) be time in seconds, \(x\) the horizontal distance of the foot from the wall
+      in feet, and \(y\) the height of the top above the floor in feet. At the instant shown,
+      the foot is 9 feet from the wall and is moving away from it at 2 feet per second.
+      The diagram is not to scale.
+  - type: figure
+figure:
+  spec: figures/bc-3-frq-b-q02.fig.yaml
+  svg: figures/bc-3-frq-b-q02.svg
+  alt: Ladder against the loading-bay wall.
+  long_description: >-
+    A solid segment runs right from A to B, labeled 9 ft. A solid segment runs up and left
+    from B to C, labeled 15 ft. A solid segment runs up from A to C, labeled y.
+scenario: {setting: warehouse loading bay, objects: [extension ladder, vertical wall, level concrete floor]}
+params: {foot_distance: 9, ladder_length: 15, foot_speed: 2}
+bindings:
+  - in: stem
+    at: '0'
+    text: >-
+      At a warehouse loading bay, an extension ladder of fixed length <<ladder_length>> feet leans against
+      a vertical wall that meets a level concrete floor at a right angle. The ladder stays
+      in a vertical plane perpendicular to the wall, with its foot on the floor and its top
+      on the wall.
+  - in: stem
+    at: '1'
+    text: >-
+      Let \(t\) be time in seconds, \(x\) the horizontal distance of the foot from the wall
+      in feet, and \(y\) the height of the top above the floor in feet.
+  - in: stem
+    at: '1'
+    text: >-
+      At the instant shown, the foot is <<foot_distance>> feet from the wall and is moving
+      away from it at <<foot_speed>> feet per second.
+      The diagram is not to scale.
+  - {in: figure, at: segments.floor.from, text: A}
+  - {in: figure, at: segments.floor.to, text: B}
+  - {in: figure, at: segments.floor.label, text: '<<foot_distance>> ft'}
+  - {in: figure, at: segments.wall.from, text: A}
+  - {in: figure, at: segments.wall.to, text: C}
+  - {in: figure, at: segments.wall.label, text: y}
+  - {in: figure, at: segments.ladder.from, text: B}
+  - {in: figure, at: segments.ladder.to, text: C}
+  - {in: figure, at: segments.ladder.label, text: '<<ladder_length>> ft'}
+parts:
+  - part: a
+    slot: {strand: u4-related-rates, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 4, skill_groups: ['1.C-1.D', '1.E-1.F']}
+    stem:
+      - type: paragraph
+        text: Find the signed rate of change of the ladder top's height with respect to time at the instant shown. Show your work and include units.
+    task: Find the signed rate of change of the ladder top's height with respect to time at the instant shown
+    skeleton: Relate perpendicular ladder distances with a fixed hypotenuse, differentiate with respect to time, and evaluate at the stated instant.
+    params: {}
+    bindings:
+      - {in: stem, text: "Find the signed rate of change of the ladder top's height with respect to time at the instant shown. Show your work and include units."}
+    answer: {text: 'The signed vertical rate is \(-\frac{3}{2}\) feet per second.', value: '-3/2'}
+    solution:
+      - type: paragraph
+        text: 'By the right-triangle relationship, \(x^2+y^2=15^2\). At the instant shown, \(y=\sqrt{15^2-9^2}=12\) feet.'
+      - type: paragraph
+        text: Differentiate the constraint with respect to time.
+      - {type: math-display, tex: '2x\frac{dx}{dt}+2y\frac{dy}{dt}=0'}
+      - type: paragraph
+        text: 'With \(\frac{dx}{dt}=2\) feet per second, the signed vertical rate is \(\frac{dy}{dt}=-\frac{9}{12}(2)=-\frac{3}{2}\) feet per second.'
+    methods:
+      - {name: differentiate-ladder-constraint, summary: Differentiate the fixed-length right-triangle relationship with respect to time and evaluate the vertical rate.}
+      - {name: height-function-chain-rule, summary: Express height as a function of the foot distance and apply the chain rule with the horizontal rate.}
+    space: {pages: 1, fits: 'The constraint, time derivative, and rate evaluation fit in a few lines.'}
+    rubric:
+      - id: a1
+        skill_group: '1.C-1.D'
+        kind: setup
+        earns: 'Uses \(x^2+y^2=15^2\) or an equivalent geometric constraint relating both changing distances to the fixed length.'
+        not_earned: Uses an incorrect constraint or gives only the dimensions at one instant.
+        setup: Relate the varying horizontal distance and vertical height to the fixed ladder length.
+        methods: [differentiate-ladder-constraint, height-function-chain-rule]
+        examples:
+          earning: {response: '\(x^2+y^2=15^2\)', verdict: 'Earned: the relationship holds for the two varying distances.'}
+          not_earning: {response: '\(x+y=15\)', verdict: 'Not earned: the perpendicular legs do not add to the fixed length.'}
+      - id: a2
+        skill_group: '1.E-1.F'
+        kind: procedure
+        earns: 'Obtains \(2x\frac{dx}{dt}+2y\frac{dy}{dt}=0\) or an equivalent equation for the time rates by differentiation.'
+        not_earned: Omits a needed time rate or treats a moving distance as constant.
+        methods: [differentiate-ladder-constraint, height-function-chain-rule]
+        depends: {rule: requires, point: a1}
+        examples:
+          earning: {response: '\(x^2+y^2=15^2\), so \(2x\frac{dx}{dt}+2y\frac{dy}{dt}=0\).', verdict: 'Earned: both changing distances are differentiated with respect to time.'}
+          not_earning: {response: '\(x^2+y^2=15^2\), so \(2x+2y=0\).', verdict: 'Not earned: the time rates are missing.'}
+      - id: a3
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Evaluates the signed vertical rate as \(-\frac{3}{2}\) feet per second (equivalently, 1.5 feet per second downward) or consistently carries an arithmetic error from evaluating an equivalent differentiated relationship.'
+        not_earned: Gives an unsigned rate without direction, omits or misstates the units, or incorrectly evaluates the derivative from the stated inputs.
+        units: feet per second
+        methods: [differentiate-ladder-constraint, height-function-chain-rule]
+        depends: {rule: follows, point: a2}
+        examples:
+          earning: {response: '\(\frac{dy}{dt}=-\frac{9}{12}(2)=-\frac{3}{2}\) feet per second.', verdict: 'Earned: the derivative is evaluated with the correct sign and units.'}
+          not_earning: {response: '\(\frac{dy}{dt}=\frac{3}{2}\) feet per second.', verdict: 'Not earned: the sign is reversed.'}
+  - part: b
+    slot: {strand: u4-linearization, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    tags: {unit: 4, skill_groups: ['1.E-1.F', '4.A-4.E']}
+    stem:
+      - type: paragraph
+        text: Estimate the change in the ladder top's height when the foot moves from 9 feet to 9.2 feet from the wall. Use a linear approximation at the shown position, show your work, and give your estimate in feet.
+    task: Estimate the change in the ladder top's height when the foot moves from 9 feet to 9.2 feet from the wall
+    skeleton: Linearize the height function defined by a fixed-length right triangle at the given foot position and estimate a nearby change.
+    params: {later_distance: '9.2'}
+    bindings:
+      - in: stem
+        text: >-
+          Estimate the change in the ladder top's height when the foot moves from <<foot_distance>>
+          feet to <<later_distance>> feet from the wall. Use a linear approximation at the shown
+          position, show your work, and give your estimate in feet.
+    answer: {text: 'The estimated change in height is \(-0.15\) feet.', value: '-0.15'}
+    solution:
+      - type: paragraph
+        text: 'Write the height as \(h(x)=\sqrt{15^2-x^2}\), so \(h''(x)=-\frac{x}{\sqrt{15^2-x^2}}\). At the shown position, \(h(9)=12\) and \(h''(9)=-\frac{9}{12}=-\frac{3}{4}\).'
+      - {type: math-display, tex: '\Delta y\approx h''(9)(9.2-9)=\left(-\frac{3}{4}\right)(0.2)=-0.15'}
+      - {type: paragraph, text: The ladder top is estimated to descend by 0.15 feet.}
+    methods:
+      - {name: tangent-line-approximation, summary: Use the derivative of the height with respect to the foot distance to estimate the change in height.}
+    space: {pages: 1, fits: The local slope and the tangent-line estimate fit in a few lines.}
+    rubric:
+      - id: b1
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Evaluates the slope of height with respect to foot distance at the shown position as \(h''(9)=-\frac{3}{4}\), or gives an equivalent expression.'
+        not_earned: Uses a time rate as the slope or gives a slope at a different position.
+        methods: [tangent-line-approximation]
+        examples:
+          earning: {response: '\(h''(9)=-\frac{9}{12}=-\frac{3}{4}\)', verdict: 'Earned: the height derivative is evaluated at the starting position.'}
+          not_earning: {response: '\(h''(9)=2\)', verdict: 'Not earned: this uses the foot speed in place of the height derivative.'}
+      - id: b2
+        skill_group: '4.A-4.E'
+        kind: units
+        earns: 'Applies the slope from b1 to the 0.2-foot increase in foot distance and gives the resulting signed change in feet. With the correct slope, the estimate is \(-0.15\) feet, or a decrease of 0.15 feet.'
+        not_earned: Uses the final position in place of the change in position, gives a value inconsistent with the stated slope and increment, or omits feet.
+        units: feet
+        methods: [tangent-line-approximation]
+        depends: {rule: follows, point: b1}
+        examples:
+          earning: {response: '\(\Delta y\approx\left(-\frac{3}{4}\right)(0.2)=-0.15\) feet.', verdict: 'Earned: the slope is multiplied by the position change and the result is in feet.'}
+          not_earning: {response: '\(\Delta y\approx\left(-\frac{3}{4}\right)(9.2)=-6.9\) feet.', verdict: 'Not earned: the multiplier is the final position rather than the change in position.'}
+  - part: c
+    slot: {strand: u5-concavity, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 5, skill_groups: ['2.C-2.E', '3.E-3.G']}
+    stem:
+      - type: paragraph
+        text: 'Is the ladder top''s height as a function of foot distance concave up or concave down for \(0 < x < 15\)? Justify your answer.'
+    task: 'Is the ladder top''s height as a function of foot distance concave up or concave down for \(0 < x < 15\)'
+    skeleton: Differentiate the square-root height function twice and determine the sign of its second derivative on the physical interval.
+    params: {lower_distance: 0}
+    bindings:
+      - {in: stem, text: 'Is the ladder top''s height as a function of foot distance concave up or concave down for \(<<lower_distance>> < x < <<ladder_length>>\)? Justify your answer.'}
+    answer: {text: 'The height is concave down on \(0<x<15\) because its second derivative with respect to foot distance is negative throughout that interval.'}
+    solution:
+      - {type: paragraph, text: 'Write the height as \(h(x)=\sqrt{225-x^2}\).'}
+      - {type: math-display, tex: 'h''(x)=-\frac{x}{\sqrt{225-x^2}},\quad h''''(x)=-\frac{225}{(225-x^2)^{3/2}}'}
+      - {type: paragraph, text: 'For \(0<x<15\), \(225-x^2>0\), so \(h''''(x)<0\) throughout the interval and the height function is concave down.'}
+    methods:
+      - {name: second-derivative-sign, summary: Find the second derivative with respect to foot distance and establish its sign throughout the interval.}
+      - name: decreasing-height-slope
+        summary: 'Write the height derivative as \(-\frac{1}{\sqrt{(15/x)^2-1}}\) and show that it decreases as foot distance increases.'
+    space: {pages: 1, fits: The second derivative and its sign establish concavity in a few lines.}
+    rubric:
+      - id: c1
+        skill_group: '2.C-2.E'
+        kind: procedure
+        earns: 'Obtains \(h''''(x)=-\frac{225}{(225-x^2)^{3/2}}\) or an equivalent second derivative with respect to foot distance. Alternatively, obtains a correct first derivative and rewrites it or compares its values to determine how the slope changes.'
+        not_earned: Gives an incorrect second derivative or states the first derivative without analyzing how it changes.
+        methods: [second-derivative-sign, decreasing-height-slope]
+        examples:
+          earning: {response: '\(h''''(x)=-\frac{225}{(225-x^2)^{3/2}}\)', verdict: 'Earned: the second derivative with respect to foot distance is correct.'}
+          not_earning: {response: '\(h''''(x)=\frac{225}{(225-x^2)^{3/2}}\)', verdict: 'Not earned: the second derivative has the wrong sign.'}
+      - id: c2
+        skill_group: '3.E-3.G'
+        kind: justification
+        earns: 'Justifies that \(h''''(x)<0\) or that \(h''(x)\) is strictly decreasing throughout \(0<x<15\) and concludes that the height function is concave down.'
+        not_earned: Gives the wrong concavity or fails to justify the slope behavior throughout the interval.
+        methods: [second-derivative-sign, decreasing-height-slope]
+        depends: {rule: requires, point: c1}
+        examples:
+          earning: {response: '\(225-x^2>0\) for \(0<x<15\), so \(h''''(x)<0\) and the height function is concave down.', verdict: 'Earned: the sign throughout the interval supports the conclusion.'}
+          not_earning: {response: '\(h''''(9)<0\), so the height function is concave down for \(0<x<15\).', verdict: 'Not earned: the sign at one position does not justify concavity on the interval.'}
+  - part: d
+    slot: {strand: u4-rate-meaning, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 4, skill_groups: ['3.E-3.G', '4.A-4.E']}
+    stem:
+      - type: paragraph
+        text: The route from the foot to the wall along the floor and then up the wall to the top has length \(x+y\). At the instant shown, describe how fast and in what direction the route length is changing. Justify your answer from the two motions and include units.
+    task: describe how fast and in what direction the route length is changing
+    skeleton: Combine the rates of the two changing parts of the route and interpret the signed total rate.
+    params: {}
+    bindings:
+      - {in: stem, text: 'The route from the foot to the wall along the floor and then up the wall to the top has length \(x+y\). At the instant shown, describe how fast and in what direction the route length is changing. Justify your answer from the two motions and include units.'}
+    answer: {text: 'The route length is increasing at 0.5 feet per second.'}
+    solution:
+      - type: paragraph
+        text: The foot moves away from the wall at 2 feet per second, so the floor part of the route is increasing at 2 feet per second. From the fixed ladder constraint, the top moves down at 1.5 feet per second, so the wall part is changing at negative 1.5 feet per second.
+      - type: paragraph
+        text: 'Adding the two rates gives \(2+(-1.5)=0.5\) feet per second, so the route length is increasing at 0.5 feet per second.'
+    methods: [{name: combine-component-rates, summary: Add the signed rates of the floor and wall portions of the route and interpret the result.}]
+    space: {pages: 1, fits: The two component rates and their signed sum fit in a few lines.}
+    rubric:
+      - id: d1
+        skill_group: '3.E-3.G'
+        kind: interpretation
+        earns: 'Interprets the sign of the route-length rate calculated from the two signed component rates consistently, including a carried signed vertical rate from part (a): a positive sum means the route length is increasing, a negative sum means it is decreasing, and a zero sum means it is stationary.'
+        not_earned: 'Gives a direction inconsistent with the sign of the route-length rate used, or fails to connect direction to that sign.'
+        methods: [combine-component-rates]
+        examples:
+          earning: {response: 'The floor portion increases at 2 feet per second and the wall portion decreases at 2 feet per second, so their sum is zero and the route length is momentarily stationary.', verdict: 'Earned: the zero sum is interpreted as no instantaneous change in route length.'}
+          not_earning: {response: 'The floor portion increases at 2 feet per second and the wall portion decreases at 1.5 feet per second, so the route length is decreasing.', verdict: 'Not earned: the positive sum indicates increasing route length.'}
+      - id: d2
+        skill_group: '4.A-4.E'
+        kind: units
+        earns: 'Gives the magnitude of the route-length rate calculated from the two signed component rates, or the magnitude of a consistently carried sum using a signed vertical rate from part (a), as the speed in feet per second; correctly converted equivalent length-per-time units are also accepted. A zero sum gives zero feet per second.'
+        not_earned: 'Gives a speed inconsistent with the magnitude of the route-length rate used, including changing units without converting the numerical value; omits units; or uses a unit other than length per time.'
+        units: feet per second
+        methods: [combine-component-rates]
+        examples:
+          earning: {response: 'I calculate a route-length rate of +0.5 feet per second, so the route length changes at a speed of 0.5 feet per second.', verdict: 'Earned: the speed is the magnitude of the signed sum and has correct rate units.'}
+          not_earning: {response: 'I calculate a route-length rate of +0.5 feet per second, so the route length changes at a speed of 0.5 feet.', verdict: 'Not earned: feet alone is not a rate unit.'}

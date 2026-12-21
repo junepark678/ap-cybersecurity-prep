@@ -8,6 +8,7 @@ in the SVG, so a bug in the checker cannot excuse a bad figure.
 from __future__ import annotations
 
 import copy
+import math
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -20,6 +21,7 @@ from apcy import bc_figures as figures
 ITEMS = Path("items/calculus-bc/bc-1/figures")
 FIXTURES = Path("tests/fixtures/bc_figures")
 BC2 = Path("items/calculus-bc/bc-2/figures")
+PARAMETRIC = Path("items/calculus-bc/bc-3/figures/bc-3-frq-a-q02.fig.yaml")
 PILOT = {
     "bc-1-mcq-a-q05": "derivative-graph",
     "bc-1-mcq-a-q07": "slope-field",
@@ -30,6 +32,7 @@ FIGURE_SPECS = [ITEMS / f"{name}.fig.yaml" for name in PILOT] + [
     FIXTURES / "function-graph.fig.yaml",
     BC2 / "bc-2-mcq-b-q10.fig.yaml",
     BC2 / "bc-2-mcq-b-q13.fig.yaml",
+    PARAMETRIC,
 ]
 SVG = "{http://www.w3.org/2000/svg}"
 
@@ -63,6 +66,104 @@ def test_every_spec_renders_to_a_checked_figure(path: Path) -> None:
 def test_all_figure_kinds_are_exercised() -> None:
     kinds = {figures.load_spec(path)["kind"] for path in FIGURE_SPECS}
     assert kinds == set(figures.KINDS)
+
+
+def test_parametric_pixels_follow_the_path_and_arrow_points_forward() -> None:
+    spec = figures.load_spec(PARAMETRIC)
+    svg_path = PARAMETRIC.with_name("bc-3-frq-a-q02.svg")
+    svg = svg_path.read_text(encoding="utf-8")
+    assert figures.check_files(PARAMETRIC, svg_path) == []
+    root = ET.fromstring(svg)
+    frame = frame_of(svg)
+
+    def vertices(tag: str, klass: str) -> list[tuple[float, float]]:
+        element = root.find(f".//{SVG}{tag}[@class='{klass}']")
+        assert element is not None
+        return [
+            (float(x), float(y))
+            for x, y in (pair.split(",") for pair in element.attrib["points"].split())
+        ]
+
+    curve = vertices("polyline", "parametric-curve")
+    assert len(curve) == 401
+    for i, (px, py) in enumerate(curve):
+        x = frame["xmin"] + (px - frame["left"]) / frame["scale"]
+        y = frame["ymax"] - (py - frame["top"]) / frame["scale"]
+        t = 2 * i / 400
+        assert (x, y) == pytest.approx((t, t**2), abs=0.0051 / frame["scale"])
+
+    tip, left_wing, right_wing = vertices("polygon", "parametric-arrow")
+    base_x, base_y = ((left + right) / 2 for left, right in zip(left_wing, right_wing, strict=True))
+    dx, dy = tip[0] - base_x, tip[1] - base_y
+    assert tip == curve[len(curve) // 2]
+    assert math.hypot(dx, dy) == pytest.approx(10, abs=0.01)
+    assert dx > 0 and dy / dx == pytest.approx(-2, abs=0.01)
+
+    marks = root.findall(f".//{SVG}circle[@class='parametric-endpoint']")
+    assert [drawn_point(svg, mark) for mark in marks] == [(0, 0), (2, 4)]
+    labels = root.findall(f".//{SVG}text[@class='parametric-label']")
+    assert [label.text for label in labels] == ["t = 0", "t = 2"]
+    description = figures.describe_long(spec)
+    for phrase in ("(0, 0), labeled t = 0", "(2, 4), labeled t = 2", "(1, 1)", "arrow"):
+        assert phrase in description
+    assert not any(
+        word in description for word in ("velocity", "speed", "acceleration", "distance traveled")
+    )
+
+
+def test_parametric_arrow_tracks_time_when_x_decreases() -> None:
+    spec = figures.load_spec(PARAMETRIC)
+    spec["parametric"]["x"] = "2-t"
+    root = ET.fromstring(figures.render(spec))
+    arrow = root.find(f".//{SVG}polygon[@class='parametric-arrow']")
+    assert arrow is not None
+    tip_x, wing_x, other_wing_x = [
+        float(pair.split(",")[0]) for pair in arrow.attrib["points"].split()
+    ]
+    assert tip_x < (wing_x + other_wing_x) / 2
+    assert "(2, 0), labeled t = 0" in figures.describe_long(spec)
+    assert "(0, 4), labeled t = 2" in figures.describe_long(spec)
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "problem"),
+    [
+        ("  y: t^2\n", "", r"parametric\.y: schema: measured absent"),
+        ("  y: t^2", "  y: t^2\n  labels: []", "unknown field 'labels'"),
+        ("  domain: [0, 2]", "  domain: [2, 0]", "finite increasing interval"),
+        ("  y: t^2", "  y: x^2", r"parametric\.y"),
+        ("  y: t^2", "  y: 1/(t-1)", "sampled coordinates must be real and finite"),
+        ("  y: t^2", "  y: (-t)^0.5", "sampled coordinates must be real and finite"),
+        ("  y: t^2", "  y: 10^400", "sampled coordinates must be real and finite"),
+        ("  y: t^2", "  y: 2*t^2", "sampled path leaves the window"),
+        ("  x: t\n  y: t^2", "  x: 0*t\n  y: 0*t", "midpoint needs a direction"),
+        ("grid: {step: 1}", "grid: {step: 0}", "grid.step must be finite"),
+    ],
+)
+def test_parametric_spec_rejects_invalid_inputs(
+    tmp_path: Path, old: str, new: str, problem: str
+) -> None:
+    path = tmp_path / PARAMETRIC.name
+    source = PARAMETRIC.read_text(encoding="utf-8")
+    assert old in source
+    path.write_text(source.replace(old, new), encoding="utf-8")
+    with pytest.raises(figures.FigureError, match=problem):
+        figures.load_spec(path)
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ('class="parametric-curve"', 'class="wrong-curve"'),
+        ('class="parametric-arrow"', 'class="wrong-arrow"'),
+        (">t = 2</text>", ">t = 3</text>"),
+    ],
+)
+def test_parametric_svg_rejects_edits(old: str, new: str) -> None:
+    spec = figures.load_spec(PARAMETRIC)
+    svg = figures.render(spec)
+    assert old in svg
+    assert figures.check_svg(spec, svg.replace(old, new)) == ["the SVG differs from a fresh render"]
 
 
 @pytest.mark.parametrize("name", sorted(PILOT))

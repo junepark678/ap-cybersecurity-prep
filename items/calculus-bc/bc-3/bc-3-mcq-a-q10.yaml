@@ -1,0 +1,60 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q10
+slot:
+  number: 10
+  module: mcq-a
+  unit: 6
+  strand: u6-partial-fractions
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: solve-parameter
+    given: formula
+    concept: partial-fraction-decomposition-constants
+stem:
+- type: paragraph
+  text: The partial fraction decomposition of \(\frac{4x+7}{(x+1)(x+2)}\) is \(\frac{A}{x+1}+\frac{B}{x+2}\). What is the value of \(A\)?
+options:
+  A: \(1\)
+  B: \(3\)
+  C: \(7\)
+  D: \(11\)
+key: B
+solution:
+- type: paragraph
+  text: Clearing the denominators gives \(4x+7=A(x+2)+B(x+1)\). This polynomial identity holds for all \(x\), so substituting \(x=-1\) gives \(3=A\).
+methods:
+- name: substitute-at-pole
+  summary: Clear the denominators and use the root that eliminates the other coefficient.
+- name: match-polynomial-coefficients
+  summary: Match the linear and constant coefficients and solve the resulting system.
+distractors:
+- option: A
+  error: swap-partial-fraction-coefficients
+  note: Find the coefficient of the other fraction by substituting the wrong root.
+- option: C
+  error: copy-numerator-constant
+  note: Use the constant from the numerator as the coefficient of the first fraction.
+- option: D
+  error: use-positive-pole-location
+  note: Evaluate the numerator at the positive shift instead of the negative root, while using the correct factor difference.
+skeleton: Clear the denominators of a partial fraction identity and isolate the requested coefficient.
+params: {linear: 4, constant: 7, first_shift: 1, second_shift: 2}
+bindings:
+- {in: stem, at: '0', text: 'The partial fraction decomposition of \(\frac{<<linear>>x+<<constant>>}{(x+<<first_shift>>)(x+<<second_shift>>)}\) is \(\frac{A}{x+<<first_shift>>}+\frac{B}{x+<<second_shift>>}\).'}
+- {in: stem, at: '0', text: 'What is the value of \(A\)?'}
+task: What is the value of \(A\)?

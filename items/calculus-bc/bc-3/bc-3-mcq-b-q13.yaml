@@ -1,0 +1,60 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q13
+slot:
+  number: 42
+  module: mcq-b
+  unit: 9
+  strand: u9-polar-area-between
+  skill_group: 2.C-2.E
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: neutral, ops: []}
+  answer_form: setup
+  check: structural
+  difficulty: hard
+  seconds: 220
+  option_order: free
+  planned_key: A
+  fingerprint: {task_shape: set-up, given: polar, concept: polar-shared-region-setup}
+stem:
+  - type: paragraph
+    text: Two polar regions are enclosed by the following curves.
+  - type: math-display
+    tex: 'r=2+\sin\theta'
+  - type: math-display
+    tex: 'r=2-\sin\theta'
+  - type: paragraph
+    text: Which integral gives their common area over one full turn?
+options:
+  A: '\(\frac{1}{2}\int_{0}^{2\pi}(2-|\sin\theta|)^2\,d\theta\)'
+  B: '\(\frac{1}{2}\int_{0}^{2\pi}((2+\sin\theta)^2+(2-\sin\theta)^2)\,d\theta\)'
+  C: '\(\frac{1}{2}\int_{0}^{2\pi}((2+\sin\theta)-(2-\sin\theta))^2\,d\theta\)'
+  D: '\(\frac{1}{2}\int_{0}^{2\pi}(2+|\sin\theta|)^2\,d\theta\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      At each angle, the common region extends from the pole to the smaller of the two radii.
+      Since \(\min(2+\sin\theta,2-\sin\theta)=2-|\sin\theta|\), the polar area formula gives
+      \(\frac12\int_0^{2\pi}(2-|\sin\theta|)^2\,d\theta\). Both radii stay positive, so each
+      boundary is traced once over this interval.
+  - type: math-display
+    tex: 'A=\frac{1}{2}\int_{0}^{2\pi}(2-|\sin\theta|)^2\,d\theta'
+methods:
+  - {name: smaller-radius-polar-area, summary: Square the smaller radius and apply the polar area formula.}
+  - {name: symmetry-split-at-equality, summary: Split where the radii are equal and integrate the active inner radius on each interval.}
+distractors:
+  - {option: B, error: add-boundary-areas, note: Adds the polar areas enclosed by both curves instead of using the shared interior.}
+  - {option: C, error: square-radial-gap, note: Squares the radial difference instead of the inner radius.}
+  - {option: D, error: use-larger-radius, note: Uses the outer radius at every angle.}
+skeleton: Identify the smaller radial boundary at each angle and integrate half its square over one full turn.
+params: {base: 2}
+bindings:
+  - {in: stem, text: '\[r=<<base>>+\sin\theta\]'}
+  - {in: stem, text: '\[r=<<base>>-\sin\theta\]'}
+  - {in: stem, text: 'Which integral gives their common area over one full turn?'}
+task: Which integral gives their common area over one full turn?
