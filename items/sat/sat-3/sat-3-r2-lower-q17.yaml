@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: resin-explains-moisture-retention
+  concept: coating-causes-water-retention
   evidence_kind: independent-and-dependent-clauses
   direction: join-reason
 passage:
@@ -40,7 +40,7 @@ options:
   A: because,
   B: because
   C: because;
-  D: because, so
+  D: because, therefore
 key: B
 support:
   quotes:
@@ -49,24 +49,23 @@ support:
   convention: subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice B is correct. Because introduces the finite clause giving the cause of the resin-sealed
-    samples’ lower moisture loss.
+  text: Choice B is correct. The coating slowed moisture loss, which explains why the coated strips
+    retained more water.
 - type: paragraph
-  text: Choice A is incorrect. The comma after because incorrectly separates the subordinating conjunction
-    from the finite clause it introduces.
-- type: paragraph
-  text: Choice C is incorrect. A semicolon cannot separate because from the dependent clause it
+  text: Choice A is incorrect. The comma wrongly separates because from the dependent clause it
     introduces.
 - type: paragraph
-  text: Choice D is incorrect. Because and so redundantly mark the same reason and result.
+  text: Choice C is incorrect. A semicolon cannot separate because from its dependent clause.
+- type: paragraph
+  text: Choice D is incorrect. Because and therefore redundantly mark the same cause-and-result
+    relationship.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma after because incorrectly separates the subordinating conjunction from the finite
-    clause it introduces.
+  error: comma-after-subordinator
+  note: The comma wrongly separates because from the dependent clause it introduces.
 - option: C
-  error: semicolon-before-subordinator
-  note: A semicolon cannot separate because from the dependent clause it introduces.
+  error: semicolon-after-subordinator
+  note: A semicolon cannot separate because from its dependent clause.
 - option: D
   error: double-causal-link
-  note: Because and so redundantly mark the same reason and result.
+  note: Because and therefore redundantly mark the same cause-and-result relationship.

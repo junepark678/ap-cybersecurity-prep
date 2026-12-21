@@ -24,50 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: fort-bell-location-contrast
+  concept: comma-before-contrasting-dependent-clause
   evidence_kind: independent-and-dependent-clauses
   direction: join-contrast
 passage:
   kind: text
   paragraphs:
-  - During a survey of an old hilltop fort, a conservator tested a recovered signal bell at several
-    positions. The bell sounded clear from the eastern gate, where open ground carried its tone
-    beyond the outer wall. In the lower courtyard, stonework muffled the same bell during repeated
-    trials. From the ridge, listeners heard every strike clearly ______ visitors beside the courtyard
-    wall often missed it.
+  - Listeners on the eastern ridge heard the conservator’s recovered signal bell clearly ______
+    although visitors beside the lower courtyard wall often missed its notes. In repeated trials,
+    a stone passage muffled the sound near the courtyard, while open ground carried it beyond the
+    fort’s outer wall. The conservator recorded each position and compared the results to map how
+    the structure shaped the bell’s reach.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ; whereas
-  B: ', while'
-  C: ', and while'
-  D: ; while
+  A: .
+  B: ','
+  C: ;
+  D: ':'
 key: B
 support:
   quotes:
-  - From the ridge, listeners heard every strike clearly ______ visitors beside the courtyard wall
-    often missed it.
-  convention: subordinating-conjunction
+  - Listeners on the eastern ridge heard the conservator’s recovered signal bell clearly ______
+    although visitors beside the lower courtyard wall often missed its notes.
+  convention: dependent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. While introduces the contrasting dependent clause, and the comma correctly
-    separates it from the preceding independent clause.
+  text: Choice B is correct. The first clause is independent, and although introduces the contrasting
+    dependent clause; a comma correctly separates the clauses.
 - type: paragraph
-  text: Choice A is incorrect. A semicolon cannot be followed by the dependent clause introduced
-    by whereas.
+  text: Choice A is incorrect. A period strands the following although clause as a fragment.
 - type: paragraph
-  text: Choice C is incorrect. And redundantly coordinates with while, which already introduces
-    the dependent clause.
+  text: Choice C is incorrect. A semicolon cannot precede the dependent although clause.
 - type: paragraph
-  text: Choice D is incorrect. Whereas requires a comma after the preceding independent clause here.
+  text: Choice D is incorrect. A colon cannot introduce the dependent although clause as an independent
+    explanation.
 distractors:
 - option: A
-  error: missing-comma-subordinator
-  note: A semicolon cannot be followed by the dependent clause introduced by whereas.
+  error: period-before-subordinator
+  note: A period strands the following although clause as a fragment.
 - option: C
-  error: semicolon-before-subordinator
-  note: And redundantly coordinates with while, which already introduces the dependent clause.
+  error: semicolon-before-dependent-clause
+  note: A semicolon cannot precede the dependent although clause.
 - option: D
-  error: redundant-coordination
-  note: Whereas requires a comma after the preceding independent clause here.
+  error: colon-before-dependent-clause
+  note: A colon cannot introduce the dependent although clause as an independent explanation.

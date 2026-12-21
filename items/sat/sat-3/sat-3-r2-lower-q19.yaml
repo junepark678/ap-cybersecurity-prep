@@ -24,49 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: archive-index-singular-head
+  concept: singular-index-agreement-with-interruption
   evidence_kind: singular-head-with-intervening-phrase
   direction: match-subject-and-verb
 passage:
   kind: text
   paragraphs:
-  - An archive is reconstructing the calendar used by a farming district before standardized almanacs
-    became common. Researchers compared handwritten first-frost dates across several decades with
-    local planting records. The earliest surviving lists came from separate villages, and their
-    dates varied from year to year. The archive’s index of frost dates ______ researchers compare
-    planting schedules across the district without treating one village’s record as universal.
+  - A regional archive is assembling a reference guide from handwritten frost calendars kept by
+    farming villages. Some calendars list dates without naming the observer, so researchers compare
+    each entry with planting notes and nearby weather logs. The archive’s index, unlike the village
+    lists, ______ each frost date beside the source that recorded it, allowing readers to trace
+    a claim before using it in a study.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: help
-  B: helped
-  C: have helped
-  D: helps
+  A: place
+  B: placing
+  C: are placing
+  D: places
 key: D
 support:
   quotes:
-  - The archive’s index of frost dates ______ researchers compare planting schedules across the
-    district without treating one village’s record as universal.
+  - The archive’s index, unlike the village lists, ______ each frost date beside the source that
+    recorded it
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice D is correct. The singular head noun index takes the singular verb helps; the intervening
-    phrase of frost dates does not change the subject.
+  text: Choice D is correct. The singular subject index takes the singular present-tense verb places;
+    the phrase unlike the village lists does not alter that subject.
 - type: paragraph
-  text: Choice A is incorrect. Help is plural, but the head noun index is singular.
+  text: Choice A is incorrect. Place is plural, but the grammatical subject index is singular.
 - type: paragraph
-  text: Choice B is incorrect. The passage describes what the archive index does now, so the past-tense
-    verb does not fit.
+  text: Choice B is incorrect. Placing is a participle and cannot serve as the finite main verb
+    after the subject.
 - type: paragraph
-  text: Choice C is incorrect. Have helped uses a plural auxiliary with the singular head noun index.
+  text: Choice C is incorrect. Are placing uses a plural auxiliary with the singular subject index.
 distractors:
 - option: A
-  error: plural-verb-with-singular-head
-  note: Help is plural, but the head noun index is singular.
+  error: plural-verb-with-singular-subject
+  note: Place is plural, but the grammatical subject index is singular.
 - option: B
-  error: past-tense-shift
-  note: The passage describes what the archive index does now, so the past-tense verb does not fit.
+  error: nonfinite-fragment
+  note: Placing is a participle and cannot serve as the finite main verb after the subject.
 - option: C
-  error: plural-perfect-agreement
-  note: Have helped uses a plural auxiliary with the singular head noun index.
+  error: plural-auxiliary-with-singular-subject
+  note: Are placing uses a plural auxiliary with the singular subject index.

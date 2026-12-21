@@ -23,51 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: clause-boundary
-  concept: transit-map-route-comparison
-  evidence_kind: independent-and-dependent-clauses
-  direction: punctuate-parallel-findings
+  task_shape: verb-form
+  concept: gerund-complement-after-method-preposition
+  evidence_kind: gerund-object-of-preposition
+  direction: match-complement-form
 passage:
   kind: text
   paragraphs:
-  - A municipal historian traced how a river crossing changed the town’s transit network. The 1930
-    route register lists a streetcar terminus at the east bank, with no service beyond it. A later
-    register records a bus route extending across a newly built bridge. In the surviving maps, the
-    streetcar line stopped at the river ______ the bus route reached the western market.
+  - A municipal historian rebuilt a transit index from two route registers. One lists a streetcar
+    terminus at the east bank; the later register records a bus line crossing the new bridge to
+    the western market. To confirm the index entries, researchers verified each one by checking
+    it against the original register and by ______ questionable dates against notes from the bridge
+    survey. The comparison helped them separate documented changes from later annotations.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', the'
-  B: ; while
-  C: ', while'
-  D: ' and while'
+  A: compare
+  B: to compare
+  C: comparing
+  D: compares
 key: C
 support:
   quotes:
-  - In the surviving maps, the streetcar line stopped at the river ______ the bus route reached
-    the western market.
-  convention: subordinating-conjunction
+  - researchers verified each one by checking it against the original register and by ______ questionable
+    dates against notes from the bridge survey
+  convention: verb-form-after-preposition
 rationale:
 - type: paragraph
-  text: Choice C is correct. The comma plus while joins the independent clause to a dependent clause
-    and marks the contrast between routes.
+  text: Choice C is correct. The preposition by takes a gerund, and comparing parallels checking
+    in the paired method phrases.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice A is incorrect. A bare verb cannot follow the preposition by; it must be a gerund
+    here.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon cannot be followed by the dependent clause introduced
-    by while.
+  text: Choice B is incorrect. An infinitive cannot serve as the object of the preposition by in
+    this phrase.
 - type: paragraph
-  text: Choice D is incorrect. The dependent while clause cannot be attached this way without punctuation
-    after the first independent clause.
+  text: Choice D is incorrect. A finite verb cannot follow by as its object; the sentence needs
+    a gerund.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  error: bare-verb-after-preposition
+  note: A bare verb cannot follow the preposition by; it must be a gerund here.
 - option: B
-  error: colon-without-explanation
-  note: A semicolon cannot be followed by the dependent clause introduced by while.
+  error: infinitive-after-preposition
+  note: An infinitive cannot serve as the object of the preposition by in this phrase.
 - option: D
-  error: semicolon-before-dependent-clause
-  note: The dependent while clause cannot be attached this way without punctuation after the first
-    independent clause.
+  error: finite-verb-after-preposition
+  note: A finite verb cannot follow by as its object; the sentence needs a gerund.

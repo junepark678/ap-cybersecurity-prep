@@ -24,55 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: depot-funding-despite-access-constraints
-  evidence_kind: constraints-followed-by-decision
-  direction: mark-concession
+  concept: transition-introduces-parallel-example
+  evidence_kind: finding-followed-by-instance
+  direction: mark-example
 passage:
   kind: text
   paragraphs:
-  - A city council considered converting an unused rail depot into a public workshop. The loading
-    doors are too narrow for large equipment, and widening them would exceed the current renovation
-    budget. The proposal includes no interim plan for moving such equipment into the building. ______,
-    council members voted to fund the workshop and defer equipment upgrades until a later budget
-    cycle.
+  - A city planning team cataloged small design changes that made an old rail depot easier to adapt
+    for public use. Its report notes that crews replaced two dim corridor lamps with brighter fixtures,
+    while leaving the original wiring in place. One entrance gained a wider handle that volunteers
+    could operate with an elbow when carrying supplies. ______, volunteers testing the workshop
+    found the storeroom door easier to open with full hands.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Specifically
-  B: Even so
+  A: Even so
+  B: For example
   C: As a result
   D: At the same time
 key: B
 support:
   quotes:
-  - The loading doors are too narrow for large equipment, and widening them would exceed the current
-    renovation budget.
-  - council members voted to fund the workshop and defer equipment upgrades until a later budget
-    cycle.
+  - One entrance gained a wider handle that volunteers could operate with an elbow when carrying
+    supplies. ______, volunteers testing the workshop found the storeroom door easier to open with
+    full hands.
 rationale:
 - type: paragraph
-  text: Choice B is correct. This marks the decision as proceeding despite the immediately preceding
-    access and budget obstacles.
+  text: Choice B is correct. The final sentence gives another concrete instance of the accessibility
+    improvements described in the report.
 - type: paragraph
-  text: Choice A is incorrect. This introduces a specific detail of a prior point, but the final
-    sentence reports a decision despite the constraints.
+  text: Choice A is incorrect. The final door test supports the reported improvements instead of
+    contrasting with them.
 - type: paragraph
-  text: Choice C is incorrect. The obstacles do not cause the council to fund the project; the sentence
-    explicitly presents the vote as proceeding despite them.
+  text: Choice C is incorrect. The passage does not say the handle change caused the separate storeroom-door
+    result.
 - type: paragraph
-  text: Choice D is incorrect. This signals simultaneous events, but the final sentence reports
-    a decision in response to the prior constraints.
+  text: Choice D is incorrect. The passage gives another example but does not establish that the
+    two events happened simultaneously.
 distractors:
 - option: A
-  error: unsupported-result
-  note: This introduces a specific detail of a prior point, but the final sentence reports a decision
-    despite the constraints.
+  error: concession-misstates-relation
+  note: The final door test supports the reported improvements instead of contrasting with them.
 - option: C
-  error: wrong-example
-  note: The obstacles do not cause the council to fund the project; the sentence explicitly presents
-    the vote as proceeding despite them.
+  error: unsupported-causation
+  note: The passage does not say the handle change caused the separate storeroom-door result.
 - option: D
   error: false-simultaneity
-  note: This signals simultaneous events, but the final sentence reports a decision in response
-    to the prior constraints.
+  note: The passage gives another example but does not establish that the two events happened simultaneously.
