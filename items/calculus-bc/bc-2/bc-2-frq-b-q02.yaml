@@ -123,7 +123,7 @@ parts:
     answer: {text: '\(T(t) = 20 + 60e^{-t/10}\)'}
     solution:
       - {type: paragraph, text: 'Separate variables: \(dT/(T - 20) = -dt/10\). Integrating gives \(\ln|T - 20| = -t/10 + C\).'}
-      - {type: paragraph, text: 'Since T(0) = 80, the temperature is above 20 initially, so T − 20 = 60e^(−t/10). Therefore \(T(t) = 20 + 60e^{-t/10}\). Its derivative is \(dT/dt=-6e^{-t/10}\), while \(-(T(t)-20)/10=-6e^{-t/10}\), so it satisfies the differential equation. Also, \(T(0)=20+60=80\), as required.'}
+      - {type: paragraph, text: 'Since T(0) = 80, the temperature is above 20 initially, so \(T - 20 = 60e^{-t/10}\). Therefore \(T(t) = 20 + 60e^{-t/10}\). Its derivative is \(dT/dt=-6e^{-t/10}\), while \(-(T(t)-20)/10=-6e^{-t/10}\), so it satisfies the differential equation. Also, \(T(0)=20+60=80\), as required.'}
     methods:
       - name: separate-and-integrate
         summary: Separate dT and dt, integrate both sides, then use the initial condition to determine the constant.
@@ -164,7 +164,7 @@ parts:
       - id: c4
         skill_group: "3.E-3.G"
         kind: justification
-        earns: 'For the correct family, 20 + 60e earns when the student independently checks the stated function against the original differential equation and initial condition, showing the derivative and substitution and checking the initial value. Credit a correct check of the student’s own function even when it detects a mismatch.'
+        earns: 'Checks the proposed function against the original equation and initial value. For \(T(t) = 20 + 60e^{-t/10}\), show the derivative, substitute into the equation and evaluate at zero. Credit a correct check of the student’s own function even when it detects a mismatch.'
         not_earned: 'Does not check the derivative against the original differential equation and check the initial value, or makes an incorrect check.'
         methods: [separate-and-integrate, shifted-exponential-recognition]
         examples:
