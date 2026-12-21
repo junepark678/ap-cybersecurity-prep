@@ -195,71 +195,68 @@ def check_q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def check_q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = item or load(Q21)
-    coefficient, left_endpoint, endpoint_factor = inputs(
+    coefficient, left_endpoint = inputs(
         item,
         "upper_coefficient",
         "left_endpoint",
-        "right_endpoint_factor",
-        task=r"What is the total area between the curves \(y=e^x\) and \(y=4e^{-x}\) from \(x=0\) to \(x=\ln 8\)?",  # noqa: E501
+        task=r"What is the vertical distance between the curves \(y=e^x\) and \(y=4e^{-x}\) at the left endpoint \(x=0\)?",  # noqa: E501
         bindings=[
             bound(
                 "stem",
-                r"What is the total area between the curves \(y=e^x\) and \(y=<<upper_coefficient>>e^{-x}\) from \(x=<<left_endpoint>>\) to \(x=\ln <<right_endpoint_factor>>\)?",  # noqa: E501
+                r"What is the vertical distance between the curves \(y=e^x\) and \(y=<<upper_coefficient>>e^{-x}\) at the left endpoint \(x=<<left_endpoint>>\)?",  # noqa: E501
                 "0",
             )
         ],
     )
+    need((coefficient, left_endpoint) == (4, 0), "frozen exponential curves and endpoint")
+    left_lower = Fraction(1)  # e^0
+    left_upper = Fraction(coefficient)  # 4e^0
+    vertical_gap = left_upper - left_lower
     need(
-        (coefficient, left_endpoint, endpoint_factor) == (4, 0, 8),
-        "frozen exponential curves and endpoint",
+        (left_lower, left_upper, vertical_gap) == (1, 4, 3),
+        "left-endpoint curve values and vertical gap",
     )
-    crossing_squared = Fraction(4)  # e^(2x)=4, hence x=ln(2)
-    first_area = Fraction(1)  # [-4e^(-x)-e^x]_0^ln(2) = -4 - (-5)
-    second_area = Fraction(9, 2)  # [e^x+4e^(-x)]_ln(2)^ln(8) = 17/2 - 4
-    need(
-        (crossing_squared, first_area, second_area, first_area + second_area)
-        == (4, 1, Fraction(9, 2), Fraction(11, 2)),
-        "intersection and both exact lobe areas",
-    )
-    expected = {"A": r"\(1\)", "B": r"\(3.5\)", "C": r"\(4.5\)", "D": r"\(5.5\)"}
+    expected = {"A": r"\(3\)", "B": r"\(3.5\)", "C": r"\(4.5\)", "D": r"\(5.5\)"}
     need(item["options"] == expected, "all four ordered choices")
-    keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == Fraction(11, 2)])
-    need(item["key"] == item["slot"]["planned_key"] == "D", "key and frozen plan")
+    keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == vertical_gap])
+    need(item["key"] == item["slot"]["planned_key"] == "A", "key and frozen plan")
     need(
-        "x=\\ln 2" in item["solution"][0]["text"] and "1+4.5=5.5" in item["solution"][0]["text"],
-        "rationale splits and sums both areas",
+        "e^0=1" in item["solution"][0]["text"] and "4-1=3" in item["solution"][0]["text"],
+        "rationale evaluates endpoint values and subtracts",
     )
     need(
         [(m["name"], m["summary"]) for m in item["methods"]]
         == [
             (
-                "split-integral-at-intersection",
-                "Solve for the crossing point, then integrate upper minus lower on each side and add the two exact areas.",  # noqa: E501
+                "evaluate-and-subtract",
+                "Evaluate both curves at the specified x-coordinate and subtract the lower "
+                "value from the upper value.",
             ),
             (
-                "antiderivative-endpoint-changes",
-                "Use antiderivatives of both exponentials on each interval, taking the absolute difference of their changes across the crossing.",  # noqa: E501
+                "endpoint-values",
+                "Use the exponential values at x=0 to find the distance between the two points "
+                "on the curves.",
             ),
         ],
         "two distinct area methods",
     )
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
-        == {"A": "first-lobe-only", "B": "subtract-lobes", "C": "omit-first-lobe"},
-        "distinct area errors",
+        == {"B": "subtract-lobes", "C": "omit-first-lobe", "D": "total-area"},
+        "distinct distractor errors",
     )
     need(
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "A": r"Integrates only the first interval \([0,\ln 2]\), whose area is 1, and omits the second lobe.",  # noqa: E501
-            "B": r"Subtracts the smaller lobe from the larger, \(4.5-1=3.5\), instead of adding disjoint areas.",  # noqa: E501
+            "B": r"Subtracts the smaller lobe from the larger, \(4.5-1=3.5\), instead of "
+            r"finding the endpoint gap.",
             "C": r"Counts only the second interval \([\ln 2,\ln 8]\), whose area is 4.5.",
+            "D": r"Computes the total area between the curves, \(1+4.5=5.5\), instead of "
+            r"the endpoint gap.",
         },
         "each distractor calculation",
     )
-    return record(
-        "exact", "5.5", ["split-integral-at-intersection", "antiderivative-endpoint-changes"]
-    )
+    return record("exact", "3", ["evaluate-and-subtract", "endpoint-values"])
 
 
 CHECKS = {Q19: check_q19, Q20: check_q20, Q21: check_q21}
@@ -269,7 +266,7 @@ def mutation_checks() -> None:
     for item_id, check, field, value in (
         (Q19, check_q19, "upper_value", 7),
         (Q20, check_q20, "initial", 2),
-        (Q21, check_q21, "right_endpoint_factor", 9),
+        (Q21, check_q21, "left_endpoint", 1),
     ):
         original = load(item_id)
         changed = deepcopy(original)
