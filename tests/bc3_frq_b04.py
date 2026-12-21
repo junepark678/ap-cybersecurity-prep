@@ -136,6 +136,10 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "harmonic series" in work,
         "b: both endpoints are tested with correct conclusions",
     )
+    need(
+        part_b["solution"][2]["text"] == f"Therefore the interval is \\([{left},{right})\\).",
+        "b: final interval assembles the endpoint conclusions",
+    )
     b_points = part_b["rubric"]
     need([p["id"] for p in b_points] == ["b1", "b2", "b3"], "b: rubric point identities")
     need(
@@ -154,6 +158,12 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "consistently applying earlier work" in b_points[2]["earns"]
         and "depends" not in b_points[2],
         "b3: endpoint examples and independent follow-through",
+    )
+    carried_b_example = b_points[2]["examples"]["earning"]["response"]
+    need(
+        "both endpoints converge in the original series" in carried_b_example
+        and "carried interval is closed at the point" in carried_b_example,
+        "b3: carried endpoint example gives the resulting interval",
     )
     need(
         "follow-through" in b_points[1]["earns"]
@@ -200,14 +210,43 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "c2: convergence examples",
     )
     need(
-        "-\\ln 2" in c_points[2]["examples"]["earning"]["response"]
+        "negative log two" in c_points[2]["examples"]["earning"]["response"]
         and "ln 2" in c_points[2]["examples"]["not_earning"]["response"]
-        and "remainder integral" in c_points[2]["examples"]["earning"]["response"]
+        and "remainder integral tends to zero" in c_points[2]["examples"]["earning"]["response"]
         and "depends" not in c_points[2],
         "c3: sum examples and endpoint derivation",
     )
+    need(
+        "no follow-through credit applies" in c_points[0]["earns"]
+        and "incorrect endpoint is carried from part b" in c_points[0]["earns"]
+        and "including an incorrect endpoint carried from part b" in c_points[1]["earns"],
+        "c1-c2: actual-endpoint requirement and carried convergence credit are explicit",
+    )
+    need(
+        "negative log seven fourths" in c_points[2]["examples"]["earning"]["response"]
+        and "ratio negative three fourths" in c_points[2]["examples"]["earning"]["response"],
+        "c3: carried endpoint example evaluates the substituted convergent series",
+    )
 
-    return {f"{ID}/a": record("none"), f"{ID}/b": record("none"), f"{ID}/c": record("none")}
+    return {
+        f"{ID}/a": record(
+            "structural",
+            r"\sum_{n=1}^{\infty}\frac{(x-2)^{n-1}}{4^n}",
+            ["power-rule-term-differentiation", "differentiate-reindexed-geometric-series"],
+        ),
+        f"{ID}/b": record(
+            "exact",
+            "[-2, 6)",
+            ["ratio-test-endpoints", "root-test-endpoints"],
+            "0",
+        ),
+        f"{ID}/c": record(
+            "exact",
+            "-ln(2)",
+            ["alternating-series-log-sum", "integrate-geometric-series"],
+            "0",
+        ),
+    }
 
 
 def records() -> dict[str, dict[str, Any]]:
