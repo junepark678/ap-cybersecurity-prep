@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: provisional-cross-town-comparison
-  evidence_kind: method-and-limitation
-  direction: assign-category
+  concept: flood-impact-records-relevance
+  evidence_kind: records-as-indirect-measure
+  direction: judge-evidentiary-use
 passage:
   kind: text
   paragraphs:
@@ -42,32 +42,35 @@ stem:
 options:
   A: precise
   B: provisional
-  C: irrelevant
+  C: defensible
   D: chronological
 key: C
 support:
   quotes:
+  - council minutes list which bridges closed
+  - merchants’ letters describe how long carts waited at crossings
   - checking whether a pattern in the reported disruptions appears across other surviving records
 rationale:
 - type: paragraph
-  text: Choice C is correct. The bridge closures and delays bear directly on flood effects, so the
-    records are relevant.
+  text: Choice C is correct. Each account records disruptions plausibly linked to flooding, so using
+    them as clues is justified even though they do not permit a direct measurement.
 - type: paragraph
-  text: Choice A is incorrect. The sources do not report measured water heights, so a precise comparison
-    is not possible.
+  text: Choice A is incorrect. The accounts record bridge closures and cart delays rather than measured
+    water heights.
 - type: paragraph
-  text: Choice B is incorrect. The historian uses incomplete, differing records and checks them
-    against other evidence, so the comparison remains provisional.
+  text: Choice B is incorrect. The text describes how the historian checks the accounts but does
+    not qualify the eventual conclusion as tentative.
 - type: paragraph
-  text: Choice D is incorrect. The task is to compare severity, not establish when the floods occurred.
+  text: Choice D is incorrect. The historian is comparing flood severity, not arranging events by
+    date.
 distractors:
 - option: A
-  error: wrong-task
-  note: The sources do not report measured water heights, so a precise comparison is not possible.
+  error: measurement-overclaim
+  note: The accounts record bridge closures and cart delays rather than measured water heights.
 - option: B
-  error: reversal
-  note: The historian uses incomplete, differing records and checks them against other evidence,
-    so the comparison remains provisional.
+  error: unsupported-qualification
+  note: The text describes how the historian checks the accounts but does not qualify the eventual
+    conclusion as tentative.
 - option: D
   error: wrong-dimension
-  note: The task is to compare severity, not establish when the floods occurred.
+  note: The historian is comparing flood severity, not arranging events by date.
