@@ -42,10 +42,11 @@ async function openBcToolPolicy(page: Page, appUrl: string, mode = '') {
   await page.goto(mode ? new URL(`?${mode}`, appUrl).href : appUrl);
 }
 
-test('a persistent first part publishes only the empty calculator reset', async ({ page, appUrl }) => {
+test('a persistent first part that offers no calculator publishes nothing to it, its `clear` unapplied (#350)', async ({ page, appUrl }) => {
   await openBcToolPolicy(page, appUrl, 'persistent');
   await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
-  expect(await page.evaluate(() => window.bcBoundary!.updates.map(update => update.rows))).toEqual([[]]);
+  expect(await page.evaluate(() => window.bcBoundary!.updates.map(update => update.rows))).toEqual([]);
+  expect(await page.evaluate(() => window.bcBoundary!.session.policy()?.tools.calculator)).toEqual({ mode: 'off', onEnter: 'clear' });
   expect(await savedPlans(page)).toHaveLength(1);
 });
 

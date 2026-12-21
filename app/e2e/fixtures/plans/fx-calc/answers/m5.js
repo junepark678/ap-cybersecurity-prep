@@ -1,0 +1,1 @@
+(function(r){r["cyber/1/fx-calc/answers/m5"]=JSON.parse("{\"exam_hash\":\"a4e2b48295ab0af5cb97b47865c1c6ede9724e65a4cc238ac12c77847cb8e43e\",\"exam_id\":\"cyber/1/fx-calc\",\"format\":1,\"kind\":\"answers\",\"payload\":{\"items\":{\"fx-calc-m5-q01\":{\"key\":\"A\"},\"fx-calc-m5-q02\":{\"key\":\"B\"}}},\"schema_version\":2}");})(self.APCY_DATA=self.APCY_DATA||{});

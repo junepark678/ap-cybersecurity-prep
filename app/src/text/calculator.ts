@@ -5,6 +5,12 @@
 export const calculatorText = {
   calculator: 'Calculator',
   closeCalculator: 'Close calculator',
+  // The panel in the exam frame (#350): docked at the right until it is moved or resized, then floating.
+  movePanel: 'Move calculator',
+  resizePanel: 'Resize calculator',
+  dockPanel: 'Dock calculator at the right',
+  moveHint: 'Arrow keys move the calculator; Shift with an arrow key moves it farther. Its title bar can also be dragged.',
+  resizeHint: 'Arrow keys make the calculator wider, narrower, taller or shorter; Shift takes larger steps. Its corner and edges can also be dragged.',
   workspace: 'Calculator workspace',
   controls: 'Calculator controls',
 
@@ -85,6 +91,8 @@ export const calculatorText = {
   announceCaretStart: 'Expression {number}: cursor at the start.',
   announceCaretEnd: 'Expression {number}: cursor at the end.',
   announceLimit: 'A calculator holds at most {limit} expressions.',
+  // #350, from #437: more Enters waited than the calculator keeps, so the oldest is skipped, unsaid and unrecorded.
+  announceSkipped: 'Too many results were waiting: the result of {text} was skipped and not added to History.',
 
   // Keypad.
   keypad: 'Keypad',
