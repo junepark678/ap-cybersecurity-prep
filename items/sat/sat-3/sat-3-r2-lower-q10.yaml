@@ -20,51 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: finding-with-limit
-  concept: experimental-comparison
+  concept: paperboard-water-uptake-test
   evidence_kind: scope-caveat
   direction: conditional-result
 passage:
   kind: text
   paragraphs:
-  - To test whether a new coating slows the fading of dyed cloth, a materials team placed coated and uncoated
-    samples under identical lamps. After four weeks, both sets had faded, but the coated samples retained
-    more of their original color. The team noted that the lamps were brighter than typical indoor lighting
-    and said the result should not yet be generalized to curtains in homes.
+  - A materials group tested whether a wax treatment reduced water uptake in paperboard seedling
+    pots. Twelve treated pots and twelve untreated pots were weighed, submerged for ten minutes,
+    and weighed again. Treated pots gained an average of 4 grams; untreated pots gained 11 grams.
+    Because the test used still water at room temperature, the team said performance in wet, moving
+    soil remained to be studied.
 stem:
 - type: paragraph
   text: Which choice best describes the team's finding?
 options:
-  A: The coating stopped every sample from fading under the lamps.
-  B: The coating made the samples fade more quickly in the bright lamps.
-  C: The coating reduced fading in the test, but home effects remain uncertain.
-  D: The coating works only when fabric is kept away from light.
+  A: The treatment stopped all water uptake in the test.
+  B: Treated pots absorbed more water than untreated pots.
+  C: It reduced uptake in the test; field results remain unknown.
+  D: It worked only in still water at room temperature.
 key: C
 support:
   quotes:
-  - coated samples retained more of their original color
+  - Treated pots gained an average of 4 grams; untreated pots gained 11 grams.
+  - performance in wet, moving soil remained to be studied
 rationale:
 - type: paragraph
-  text: Choice C is correct. The coated samples retained more color, but the unusually bright lamps may
-    not reflect homes.
+  text: Choice C is correct. Treated pots gained 4 grams on average versus 11 grams for untreated
+    pots; moving soil remains untested.
 - type: paragraph
-  text: Choice A is incorrect. Both coated and uncoated samples faded during the test.
+  text: Choice A is incorrect. The treated pots gained an average of 4 grams, so they took up some
+    water rather than none.
 - type: paragraph
-  text: Choice B is incorrect. The coated samples retained more color, so the coating did not make them
-    fade faster.
+  text: Choice B is incorrect. Treated pots gained 4 grams on average compared with 11 grams for
+    untreated pots, the reverse of this claim.
 - type: paragraph
-  text: Choice D is incorrect. All samples were exposed to lamps, so the experiment does not support avoiding
-    light.
+  text: Choice D is incorrect. Testing under one condition does not establish that the treatment
+    works only there.
 distractors:
 - option: A
-  error: target-error-1
-  note: Both coated and uncoated samples faded during the test.
+  error: absolute-overclaim
+  note: The treated pots gained an average of 4 grams, so they took up some water rather than none.
 - option: B
-  error: target-error-2
-  note: The coated samples retained more color, so the coating did not make them fade faster.
+  error: reversed-comparison
+  note: Treated pots gained 4 grams on average compared with 11 grams for untreated pots, the reverse
+    of this claim.
 - option: D
-  error: target-error-3
-  note: All samples were exposed to lamps, so the experiment does not support avoiding light.
+  error: unsupported-exclusivity
+  note: Testing under one condition does not establish that the treatment works only there.

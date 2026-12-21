@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: trend-with-population-limit
   concept: controlled-seedling-growth
@@ -30,11 +30,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A greenhouse team tracked mean seedling height under two daily light schedules. Both groups began
-    at the same height and received equal water and soil; the longer schedule provided more hours of light
-    each day. The line graph shows measurements every two days. The team notes that it studied only one
-    plant variety in a controlled room, leaving open whether the pattern would hold for other varieties
-    or outdoor conditions.
+  - A greenhouse team tracked mean seedling height under two daily light schedules. Both groups
+    began at the same height and received equal water and soil; the longer schedule provided more
+    hours of light each day. The line graph shows measurements every two days. The team notes that
+    it studied only one plant variety in a controlled room, leaving open whether the pattern would
+    hold for other varieties or outdoor conditions.
 stem:
 - type: paragraph
   text: Which choice best describes a pattern in the graph while respecting the study’s scope?
@@ -49,22 +49,22 @@ support:
   - it studied only one plant variety in a controlled room
 rationale:
 - type: paragraph
-  text: Choice B is correct. The lines start together, then the long-light group stays higher; the study
-    covered one variety in a controlled room.
+  text: Choice B is correct. At day 12, the long-light group averaged 7 cm and the short-light group
+    5.4 cm; the study covered one variety indoors.
 - type: paragraph
-  text: Choice A is incorrect. After the shared starting point, the long-light series remains higher;
-    the short-light group never overtakes it.
+  text: Choice A is incorrect. The long-light group stayed above the short-light group after their
+    shared 2 cm starting point, including 7 cm versus 5.4 cm at day 12.
 - type: paragraph
-  text: Choice C is incorrect. Both lines rise from their initial values, so neither group stays at its
-    starting height.
+  text: Choice C is incorrect. Both lines rise from their initial values, so neither group stays
+    at its starting height.
 - type: paragraph
   text: Choice D is incorrect. The team tested one variety indoors, not all plant varieties or outdoor
     conditions.
 distractors:
 - option: A
   error: missed-divergence
-  note: After the shared starting point, the long-light series remains higher; the short-light group never
-    overtakes it.
+  note: After the shared starting point, the long-light series remains higher; the short-light group
+    never overtakes it.
 - option: C
   error: reversed-series
   note: Both lines rise from their initial values, so neither group stays at its starting height.
@@ -74,8 +74,9 @@ distractors:
 figure:
   spec: figures/sat-3-r2-lower-q12.fig.yaml
   svg: figures/sat-3-r2-lower-q12.svg
-  alt: 'Line graph: Seedling height under two light schedules. The horizontal axis shows Day after planting,
-    with the categories 2, 4, 6, 8, 10 and 12; the vertical axis shows Mean height (cm) from 0 to 8. It
-    shows Long light period and Short light period.'
-  long_description: 'Long light period by day after planting: 2: 2; 4: 3.1; 6: 4; 8: 5.2; 10: 6.1; 12:
-    7. Short light period by day after planting: 2: 2; 4: 2.8; 6: 3.5; 8: 4.1; 10: 4.8; 12: 5.4.'
+  alt: 'Line graph: Seedling height under two light schedules. The horizontal axis shows Day after
+    planting, with the categories 2, 4, 6, 8, 10 and 12; the vertical axis shows Mean height (cm)
+    from 0 to 8. It shows Long light period and Short light period.'
+  long_description: 'Long light period by day after planting: 2: 2; 4: 3.4; 6: 4; 8: 5.2; 10: 6.1;
+    12: 7. Short light period by day after planting: 2: 2; 4: 2.6; 6: 3.5; 8: 4.1; 10: 4.8; 12:
+    5.4.'
