@@ -30,30 +30,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the director could ______ the actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
+  - During restoration of a theater's painted ceiling, the conservators, after comparing pigment samples from several panels with notes in the original production ledger, settled on one explanation for the fading ______ the lamps had burned hotter than the records specified, and the heat had altered the blue pigment.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: 'name: only one reason the second act dragged'
-  B: 'name only one reason the second act: dragged'
-  C: 'name only one: reason the second act dragged'
-  D: 'name only one reason the second act dragged:'
-key: D
+  A: 'of the central panel: the lamps had burned hotter than the records specified, and the heat had altered the blue pigment.'
+  B: 'of the central panel: the lamps had burned hotter than the records specified and the heat had altered the blue pigment.'
+  C: 'of: the central panel, the lamps had burned hotter than the records specified, and the heat had altered the blue pigment.'
+  D: 'of: the central panel, the lamps had burned hotter than the records specified and the heat had altered the blue pigment.'
+key: A
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The complete main clause “the director could name only one reason the second act dragged” comes before the colon; the clause “the actors had never once run the act with the full set” explains that reason. The nonessential clause “who had spent three weeks rehearsing on a bare stage” is enclosed by commas.
+  text: Choice A is correct. The long opening phrase ends with the complete main clause “the conservators ... settled on one explanation for the fading of the central panel.” The colon introduces the explanation, which consists of two independent clauses joined by “and” and separated by a comma.
 - type: paragraph
-  text: Choice A puts a colon between the verb “name” and its object. Choice B puts a colon between the subject “the second act” and its verb “dragged.” Choice C puts a colon inside the noun phrase “only one reason,” before the complete main clause has been stated.
+  text: Choice B omits the comma before “and,” which joins two independent clauses. Choices C and D place the colon inside the noun phrase “the fading of the central panel,” before the main clause is complete; the colon must follow the complete clause about the conservators’ explanation. Choice D also omits the comma required before “and.”
 distractors:
-- option: A
-  error: colon-between-verb-and-object
-  note: Puts a colon between the verb “name” and its object, before the complete main clause.
 - option: B
-  error: colon-between-subject-and-verb
-  note: Puts a colon between the subject “the second act” and its verb “dragged.”
+  error: missing-comma-before-coordinating-conjunction
+  note: Omits the comma before “and,” which joins two independent clauses.
 - option: C
-  error: colon-within-noun-phrase
-  note: Puts a colon inside the noun phrase “only one reason,” before the complete main clause.
+  error: colon-before-complete-clause
+  note: Places the colon inside a noun phrase, before the main clause is complete.
+- option: D
+  error: early-colon-and-missing-comma
+  note: Places the colon inside a noun phrase and omits the comma between independent clauses.

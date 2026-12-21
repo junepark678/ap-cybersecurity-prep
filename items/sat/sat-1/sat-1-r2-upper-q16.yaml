@@ -35,31 +35,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Astronomers at the invented Corvane Observatory tracked the comet Aldane through the winter and reported that its brightness changed in an unexpected way. The comet ______, then faded again within days.
+  - Astronomers at the invented Corvane Observatory tracked the comet Aldane through the winter and reported that its brightness changed in an unexpected way. The comet ______.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: —a ball of ice and dust barely three kilometers across—brightened sharply in March as it neared, the Sun
-  B: —a ball of ice and dust barely three kilometers across brightened—sharply in March as it neared the Sun
-  C: —a ball of ice and dust barely three kilometers across brightened—sharply in March as it neared, the Sun
-  D: —a ball of ice and dust barely three kilometers across—brightened sharply in March as it neared the Sun
-key: D
+  A: —a ball of ice and dust barely three kilometers across brightened—sharply in March as it neared the Sun, and it dimmed again by April
+  B: —a ball of ice and dust barely three kilometers across—brightened sharply in March as it neared the Sun, and it dimmed again by April
+  C: —a ball of ice and dust barely three kilometers across—brightened sharply in March as it neared the Sun and it dimmed again by April
+  D: —a ball of ice and dust barely three kilometers across brightened—sharply in March as it neared the Sun and it dimmed again by April
+key: B
 support:
   convention: paired-dashes-around-interruption
 rationale:
 - type: paragraph
-  text: Choice D is correct. The opening dash begins the comet description, and the matching dash closes it after across before the main verb brightened. The verb neared also stays directly with its required complement, the Sun.
+  text: Choice B is correct. The matching dash closes the description after “across,” leaving the main verb “brightened” outside the interruption. A comma and “and” join the two independent clauses about the comet brightening and dimming.
 - type: paragraph
-  text: >-
-    Choice A wrongly puts a comma between neared and its complement the Sun. Choice B closes the interruption after brightened, enclosing the main verb in the dashes. Choice C makes both errors: it closes the interruption after brightened and separates neared from the Sun with a comma.
+  text: Choice A closes the interruption after “brightened,” incorrectly enclosing the main verb. Choice C closes the interruption correctly but omits the comma needed before “and” when it joins two independent clauses. Choice D makes both errors.
 distractors:
 - option: A
-  error: comma-before-complement
-  note: Puts a comma between neared and its required complement the Sun.
-- option: B
   error: dash-closes-too-late
-  note: Closes the interruption after brightened, enclosing the main verb in the dashes.
+  note: Closes the interruption after the main verb “brightened.”
 - option: C
-  error: late-dash-and-comma-before-complement
-  note: Closes the interruption after brightened and separates neared from its required complement the Sun with a comma.
+  error: missing-comma-before-coordinating-conjunction
+  note: Omits the comma before “and,” which joins two independent clauses.
+- option: D
+  error: late-dash-and-missing-comma
+  note: Closes the interruption after the main verb and omits the comma between independent clauses.
