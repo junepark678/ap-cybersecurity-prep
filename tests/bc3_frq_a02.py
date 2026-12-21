@@ -164,6 +164,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     d_record = numeric_record(
         rate, derivative(centered_speed, td), ["velocity-dot-acceleration", "differentiate-chords"]
     )
+    d_record["claim"] = {"kind": "sign", "sign": "positive"}
     need(rate > 0 and d["answer"]["value"] == rounded_text(rate), "d: positive speed derivative")
     need(
         d["answer"]["text"]
