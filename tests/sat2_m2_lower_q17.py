@@ -9,75 +9,60 @@ from sat_form_checks import bound, entry_checks, inputs, keyed, load, need, nume
 
 def q17():
     item = load("sat-2-m2-lower-q17")
-    xa, ya, xb, yb, xq = inputs(
+    slope, x, y = inputs(
         item,
+        "slope",
         "x_a",
         "y_a",
-        "x_b",
-        "y_b",
-        "x_q",
-        task="What is the value of f at input 8?",
+        task="Which equation defines the function?",
         bindings=[
             bound(
                 "stem",
-                "A linear function (f) satisfies (f(<<x_a>>) = <<y_a>>) and (f(<<x_b>>) = <<y_b>>). What is the value of f at input <<x_q>>?",  # noqa: E501
+                r"A linear function \(f\) has slope \(<<slope>>\) and satisfies \(f(<<x_a>>)=<<y_a>>\). Which equation defines the function?",
             )
         ],
     )
-    slope = (yb - ya) / (xb - xa)
-    answer = ya + slope * (xq - xa)
-    intercept_form = slope * xq + (ya - slope * xa)
-    need(answer == intercept_form, "point-slope and slope-intercept methods disagree")
-    opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"A": yb + (xq - xb), "C": yb + (xq - xb) * ya, "D": yb + 2 * slope * (xq - xb)}
-    for letter, value in wrong.items():
-        need(opts[letter] == value, f"q17 distractor {letter} does not reproduce its stated error")
-    return record(
-        "exact",
-        f"slope={slope}; f({xq})={answer}",
-        ["point-slope evaluation", "slope-intercept evaluation"],
-        [answer],
-    )
+    intercept = y - slope * x
+    need(intercept == -1, "point-slope rule gives an incorrect intercept")
+    options = item["options"]
+    keyed(item, [k for k, text in options.items() if text == r"\(f(x)=3x-1\)"])
+    wrong = {
+        "A": slope * x + 1,
+        "C": y * x - y * x,
+        "D": x * x - (x * x - y),
+    }
+    need(wrong == {"A": 19, "C": 0, "D": 17}, "wrong-rule calculations changed unexpectedly")
+    need(options["A"] == r"\(f(x)=3x+1\)", "q17 distractor A no longer represents the wrong intercept")
+    need(options["C"] == r"\(f(x)=17x-85\)", "q17 distractor C no longer treats output as slope")
+    need(options["D"] == r"\(f(x)=6x-19\)", "q17 distractor D no longer treats input as slope")
+    return record("exact", f"f(x)={slope}x+({intercept})", ["substitute point into slope-intercept form"], [])
 
 
 def q18():
     item = load("sat-2-m2-lower-q18")
-    p, b, c, h = inputs(
+    p, b, c = inputs(
         item,
         "p",
         "b",
         "c",
-        "h",
-        task="What is the value of k?",
+        task="By how many units must it be shifted?",
         bindings=[
             bound(
                 "stem",
-                "The expression \\(x^{<<p>>}+<<b>>x+<<c>>\\) can be written as \\((x+<<h>>)^{<<p>>}+k\\). What is the value of k?",  # noqa: E501
+                r"The graph of \(y=x^{<<p>>}+<<b>>x+<<c>>\) is shifted vertically upward until it is tangent to the \(x\)-axis. By how many units must it be shifted?",
             )
         ],
     )
-    half = b / 2
-    k = c - half * half
-    expanded_constant = h * h + k
-    need(h == half and expanded_constant == c, "complete-square expansion does not match")
-    need(
-        (Fraction(c) - Fraction(b * b, 4)) == k,
-        "constant-term and completing-square methods disagree",
-    )
-    actual = entry_checks(item, [k])
-    wrong = {
-        "fails-to-compensate": h * h - c,
-        "reports-square-adjustment": -h * h,
-        "adds-square-adjustment": c + h * h,
-    }
+    need(p == 2, "q18 must remain quadratic")
+    vertex_x = -b / 2
+    minimum = vertex_x**2 + b * vertex_x + c
+    answer = -minimum
+    need(answer == 9 and answer > 0, "upward shift does not place the vertex on the x-axis")
+    actual = entry_checks(item, [answer])
+    wrong = {"under-shifts": 8, "shifts-by-original-constant": c, "overshoots-vertex": 11}
     for d in item["distractors"]:
-        need(
-            Fraction(d["value"]) == wrong[d["error"]], f"q18 distractor {d['error']} not reproduced"
-        )
-    return record(
-        "exact", f"k={k}", ["expand and compare constants", "complete-square identity"], actual
-    )
+        need(Fraction(d["value"]) == wrong[d["error"]], f"q18 distractor {d['error']} not reproduced")
+    return record("exact", f"vertex minimum={minimum}; upward shift={answer}", ["vertex value and vertical translation"], actual)
 
 
 def q19():
@@ -261,20 +246,18 @@ def test_changed_key_is_rejected():
 
 def test_changed_parameter_is_rejected():
     item = load("sat-2-m2-lower-q17")
-    item["params"]["x_q"] += 1
+    item["params"]["slope"] += 1
     with pytest.raises(checks.CheckFailure):
         inputs(
             item,
+            "slope",
             "x_a",
             "y_a",
-            "x_b",
-            "y_b",
-            "x_q",
-            task="What is the value of f at input 8?",
+            task="Which equation defines the function?",
             bindings=[
                 bound(
                     "stem",
-                    "A linear function (f) satisfies (f(<<x_a>>) = <<y_a>>) and (f(<<x_b>>) = <<y_b>>). What is the value of f at input <<x_q>>?",  # noqa: E501
+                    r"A linear function \(f\) has slope \(<<slope>>\) and satisfies \(f(<<x_a>>)=<<y_a>>\). Which equation defines the function?",
                 )
             ],
         )
