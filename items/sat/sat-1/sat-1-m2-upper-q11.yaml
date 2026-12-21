@@ -20,46 +20,48 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The garden supply store, the two fertilizers and the masses are invented for this form; the question is composed from general knowledge of mixture problems and no published, practice or public-domain question was consulted or adapted.
+  statement: The garden supply store, the two fertilizers and the masses are invented for this form; the question is composed from general knowledge of mixture problems and no published, practice or public-domain question was consulted or adapted. Edited by gpt-6-luna (openai).
   registered:
     settings:
     - garden supply store
     objects:
     - fertilizer
 fingerprint:
-  task_shape: mass-of-stronger-blend-in-a-mixture
+  task_shape: stronger-ingredient-mass-from-difference-in-a-mixture
   concept: mixture-as-a-system-of-two-equations
-  evidence_kind: verbal-context
+  evidence_kind: verbal-context-with-mass-difference
   direction: find-mass
 stem:
 - type: paragraph
-  text: At a garden supply store, an employee mixes a fertilizer that is 20% nitrogen by mass with a fertilizer that is 50% nitrogen by mass to make 12 kilograms of a fertilizer that is 38% nitrogen by mass. How many kilograms of the 50% fertilizer does the employee use?
+  text: At a garden supply store, an employee mixes a fertilizer that is 20% nitrogen by mass with a fertilizer that is 50% nitrogen by mass to make a fertilizer that is 38% nitrogen by mass. The employee uses 2.4 kilograms more of the 50% fertilizer than of the 20% fertilizer. How many kilograms of the 50% fertilizer does the employee use?
 key:
 - '7.2'
 rationale:
 - type: paragraph
-  text: Let \(s\) be the kilograms of the 50% fertilizer and \(w\) the kilograms of the 20% fertilizer. The masses satisfy \(s + w = 12\), and the nitrogen in the mixture satisfies \(0.50s + 0.20w = 0.38(12) = 4.56\) kilograms. Substituting \(w = 12 - s\) gives \(0.50s + 2.4 - 0.20s = 4.56\), so \(0.30s = 2.16\) and \(s = 7.2\) kilograms. Either 7.2 or 36/5 is accepted.
+  text: Let \(s\) be the kilograms of the 50% fertilizer and \(w\) the kilograms of the 20% fertilizer. The nitrogen equation is \(0.50s + 0.20w = 0.38(s+w)\), so \(0.12s = 0.18w\) and \(s = 1.5w\). Since \(s-w=2.4\), \(0.5w=2.4\), giving \(w=4.8\) and \(s=7.2\) kilograms. Either 7.2 or 36/5 is accepted.
 - type: paragraph
-  text: The value 4.8 is the mass of the 20% fertilizer, \(12 - 7.2\). The value 9.12 divides the 4.56 kilograms of nitrogen by 0.50, as if all of the nitrogen came from the 50% fertilizer. The value 6 splits the 12 kilograms equally, which would make a 35% fertilizer.
+  text: 'The value 4.8 is the mass of the 20% fertilizer, which is the other fertilizer''s mass rather than the requested mass. The value 2.4 is the difference between the two masses, not the mass of the 50% fertilizer. The value 3.6 results from treating the 2.4-kilogram difference as the mass of the 20% fertilizer: the 50% mass would then be 1.5(2.4)=3.6 kilograms.'
 distractors:
 - value: '4.8'
   error: mass-of-the-other-fertilizer
-  note: Solves the system correctly but reports the 12 - 7.2 = 4.8 kilograms of the 20% fertilizer instead of the 7.2 kilograms of the 50% fertilizer.
-- value: '9.12'
-  error: all-nitrogen-from-the-stronger
-  note: 'Divides the 4.56 kilograms of nitrogen in the mixture by 0.50, as if all of it came from the 50% fertilizer: 4.56 / 0.50 = 9.12.'
-- value: '6'
-  error: equal-masses
-  note: Assumes the employee uses equal masses of the two fertilizers, 12 / 2 = 6 kilograms of each.
-skeleton: Write one equation for the total mass and one for the mass of the ingredient, eliminate the other mass and solve for the quantity asked.
+  note: Solves the mixture relationship and mass difference but reports the 4.8-kilogram mass of the 20% fertilizer instead of the requested 7.2 kilograms.
+- value: '2.4'
+  error: reports-mass-difference
+  note: Reports the given 2.4-kilogram difference between masses as the stronger fertilizer's mass.
+- value: '3.6'
+  error: treats-difference-as-weaker-mass
+  note: Treats 2.4 as the weaker fertilizer's mass and multiplies by 1.5 to get 3.6 kilograms for the stronger fertilizer.
+skeleton: Use the nitrogen percentages to relate the two ingredient masses, then combine that relationship with their stated difference and solve for the requested mass.
 params:
   low: 20
   high: 50
-  total: 12
   target: 38
+  difference: 2.4
 task: How many kilograms of the 50% fertilizer does the employee use?
 bindings:
 - in: stem
-  text: mixes a fertilizer that is <<low>>% nitrogen by mass with a fertilizer that is <<high>>% nitrogen by mass to make <<total>> kilograms of a fertilizer that is <<target>>% nitrogen by mass
+  text: mixes a fertilizer that is <<low>>% nitrogen by mass with a fertilizer that is <<high>>% nitrogen by mass to make a fertilizer that is <<target>>% nitrogen by mass
+- in: stem
+  text: uses <<difference>> kilograms more of the <<high>>% fertilizer than of the <<low>>% fertilizer
 - in: stem
   text: How many kilograms of the <<high>>% fertilizer does the employee use?

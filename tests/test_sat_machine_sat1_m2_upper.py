@@ -136,7 +136,7 @@ M2_UPPER_PARAMS = [
     (8, "a_sum: 4", "a_sum: 3"),
     (9, "side_sum: 16", "side_sum: 17"),
     (10, "c: 3", "c: 4"),
-    (11, "total: 12", "total: 13"),
+    (11, "difference: 2.4", "difference: 2.5"),
     (12, "lo: '24.6'", "lo: '24.8'"),
     (13, "out: 50", "out: 51"),
     (14, "bd: 8", "bd: 9"),
