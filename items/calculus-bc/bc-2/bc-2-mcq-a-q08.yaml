@@ -1,0 +1,71 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q08
+slot:
+  number: 8
+  module: mcq-a
+  unit: 10
+  strand: u10-integral-p
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: interval
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: solve-parameter
+    given: series-term
+    concept: p-series-parameter-range
+stem:
+- type: paragraph
+  text: For which values of \(p\) does the following series converge?
+- type: math-display
+  tex: \sum_{n=1}^{\infty}\frac{1}{n^{2p}}
+options:
+  A: \([0,\infty)\)
+  B: \((0,\infty)\)
+  C: \([\frac{1}{2},\infty)\)
+  D: \((\frac{1}{2},\infty)\)
+key: D
+solution:
+- type: paragraph
+  text: A \(p\)-series converges exactly when its denominator exponent is greater than \(1\).
+    Here the exponent is \(2p\), so \(2p>1\), or \(p>\frac{1}{2}\).
+methods:
+- name: p-series-test
+  summary: Require the denominator exponent \(2p\) to exceed \(1\).
+- name: integral-test
+  summary: For \(p>0\) apply the Integral Test to \(x^{-2p}\). The integral diverges logarithmically
+    at \(2p=1\) and converges only for \(2p>1\). For \(p\leq 0\) the terms do not tend to zero.
+distractors:
+- option: A
+  error: allow-zero-exponent
+  note: Treat a nonnegative denominator exponent as sufficient, including the constant-term case.
+- option: B
+  error: confuse-term-and-series-limits
+  note: Treat the terms tending to zero as sufficient for convergence.
+- option: C
+  error: include-harmonic-boundary
+  note: Include equality in the exponent condition, which admits the harmonic series.
+skeleton: Apply the p-series convergence criterion to a scaled exponent and solve the strict inequality.
+params:
+  start: 1
+  numerator: 1
+  exponent_scale: 2
+bindings:
+- in: stem
+  at: '0'
+  text: For which values of \(p\) does the following series converge?
+- in: stem
+  at: '1'
+  text: \[\sum_{n=<<start>>}^{\infty}\frac{<<numerator>>}{n^{<<exponent_scale>>p}}\]
+task: For which values of \(p\) does the following series converge?

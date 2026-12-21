@@ -1,0 +1,12 @@
+schema_version: 1
+id: bc-2-mcq-b-q10
+kind: option-graphs
+title: Four possible graphs of f
+window: {x: ["-0.24", "3.75"], y: [-2, 3]}
+grid: {step: 1}
+scale: 49
+graphs:
+  A: "exp(-x)-2*exp(-2*x)"
+  B: "2+exp(-x)-exp(-2*x)"
+  C: "2+exp(-2*x)-exp(-x)"
+  D: "1+exp(-2*x)-exp(-x)"

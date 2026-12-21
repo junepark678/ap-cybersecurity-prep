@@ -1,0 +1,20 @@
+schema_version: 1
+id: bc-2-mcq-a-q06
+kind: function-graph
+title: Graphs of g and h
+window:
+  x: [-6, 6]
+  y: [0, 15]
+grid:
+  step: 1
+scale: 26
+curves:
+  - id: g
+    expr: 5-3*sin(pi*x/8)^2
+    domain: [-4, 4]
+    label: {text: y = g(x), x: "2.8", y: "1.5"}
+  - id: h
+    expr: 5+9*sin(pi*x/8)^2
+    domain: [-4, 4]
+    label: {text: y = h(x), x: "1.8", y: "12.5"}
+points: []

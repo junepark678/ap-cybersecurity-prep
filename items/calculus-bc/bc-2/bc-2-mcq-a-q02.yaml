@@ -1,0 +1,83 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q02
+slot:
+  number: 2
+  module: mcq-a
+  unit: 7
+  strand: u7-model-verify
+  skill_group: 2.C-2.E
+  representation: verbal
+  figure: none
+  family: general
+  context: applied
+  calculator:
+    class: none
+    ops: []
+  answer_form: equation
+  check: structural
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: set-up
+    given: words
+    concept: de-from-proportionality-statement
+stem:
+- type: paragraph
+  text: At a pottery glazing bench, dry glaze powder is added to a mixing bowl toward a target mass of
+    18 grams. Before the target is reached, the rate at which the mass increases is
+    proportional to the mass of powder still needed to reach the target.
+- type: paragraph
+  text: Let \(m\) be the mass of powder in the bowl, in grams, at time \(t\), and let \(k\) be the positive
+    constant of proportionality. Which differential equation models \(m\) before the target is reached?
+options:
+  A: \(\frac{dm}{dt}=k(m-18)\)
+  B: \(\frac{dm}{dt}=k(18-m)\)
+  C: \(\frac{dm}{dt}=km\)
+  D: \(\frac{dm}{dt}=18k\)
+key: B
+solution:
+- type: paragraph
+  text: When the bowl contains \(m\) grams of powder, \(18-m\) grams are still needed. Multiplying this
+    difference by the positive constant \(k\) gives the rate of increase, so \(\frac{dm}{dt}=k(18-m)\).
+methods:
+- name: proportional-rate
+  summary: Write the remaining mass as the target minus the current mass and multiply by the proportionality
+    constant.
+distractors:
+- option: A
+  error: reverse-target-difference
+  note: Subtract the target mass from the current mass. This gives a negative rate while powder is being
+    added.
+- option: C
+  error: use-current-mass
+  note: Make the rate proportional to the powder already in the bowl.
+- option: D
+  error: use-target-mass
+  note: Make the rate proportional to the full target mass, so the rate stays constant.
+scenario:
+  setting: pottery glazing bench
+  objects:
+  - dry glaze powder
+  - glaze mixing bowl
+skeleton: Subtract the current quantity from its target and make the rate of increase proportional to
+  the remaining quantity.
+params:
+  target: 18
+bindings:
+- in: stem
+  at: '0'
+  text: At a pottery glazing bench, dry glaze powder is added to a mixing bowl toward a target mass of
+    <<target>> grams.
+- in: stem
+  at: '0'
+  text: Before the target is reached, the rate at which the mass increases is proportional to the mass
+    of powder still needed to reach the target.
+- in: stem
+  at: '1'
+  text: Let \(m\) be the mass of powder in the bowl, in grams, at time \(t\), and let \(k\) be the positive
+    constant of proportionality.
+task: Which differential equation models \(m\) before the target is reached?

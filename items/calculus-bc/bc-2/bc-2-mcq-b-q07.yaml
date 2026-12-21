@@ -1,0 +1,105 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q07
+slot:
+  number: 36
+  module: mcq-b
+  unit: 3
+  strand: u3-rule-selection
+  skill_group: 2.A-2.B
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: neutral
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 110
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: table
+    concept: quotient-rule-from-value-table
+stem:
+- type: paragraph
+  text: The table gives values of differentiable functions \(f\) and \(g\) and their derivatives at \(x=2\). What is the value of the derivative of \(f(x)/g(x)\) at \(x=2\)?
+- type: table
+  columns:
+  - function
+  - value at 2
+  - derivative at 2
+  rows:
+  - - f
+    - '3'
+    - '4'
+  - - g
+    - '2'
+    - '1'
+  alt: Table of values. function = value at 2, derivative at 2; f = 3, 4; g = 2, 1.
+options:
+  A: \(0.75\)
+  B: \(1.25\)
+  C: \(1.75\)
+  D: \(2.75\)
+key: B
+solution:
+- type: paragraph
+  text: 'The quotient rule gives \(\left(\frac{f}{g}\right)''=\frac{f''g-fg''}{g^2}\). Substituting the values at \(x=2\) gives \(\frac{4\cdot 2-3\cdot 1}{2^2}=\frac{5}{4}=1.25\).'
+methods:
+- name: quotient-rule-substitution
+  summary: Apply the quotient rule and substitute the four tabulated values.
+- name: differentiate-product-with-reciprocal
+  summary: Write f/g as f times 1/g, differentiate using the product and chain rules, and substitute the table values.
+distractors:
+- option: A
+  error: subtracted-derivatives-only
+  note: Subtracted the derivatives in the numerator without multiplying by the corresponding function values, giving \((4-1)/2^2=0.75\).
+- option: C
+  error: omitted-f-factor
+  note: Differentiated the product \(f(1/g)\) but omitted the factor \(f\) from the term containing the derivative of the reciprocal, giving \(4/2-1/2^2=1.75\).
+- option: D
+  error: added-numerator-terms
+  note: Added the two terms in the numerator of the quotient rule, giving \((4\cdot 2+3\cdot 1)/2^2=2.75\).
+skeleton: Apply the quotient rule to values and derivative values supplied in a table.
+params:
+  x_value: 2
+  f_value: 3
+  f_prime: 4
+  g_value: 2
+  g_prime: 1
+bindings:
+- in: stem
+  text: The table gives values of differentiable functions \(f\) and \(g\) and their derivatives at \(x=<<x_value>>\). What is the value of the derivative of \(f(x)/g(x)\) at \(x=<<x_value>>\)?
+- in: stem
+  at: 1.columns.0
+  text: function
+- in: stem
+  at: 1.columns.1
+  text: value at <<x_value>>
+- in: stem
+  at: 1.columns.2
+  text: derivative at <<x_value>>
+- in: stem
+  at: 1.rows.0.0
+  text: f
+- in: stem
+  at: 1.rows.0.1
+  text: <<f_value>>
+- in: stem
+  at: 1.rows.0.2
+  text: <<f_prime>>
+- in: stem
+  at: 1.rows.1.0
+  text: g
+- in: stem
+  at: 1.rows.1.1
+  text: <<g_value>>
+- in: stem
+  at: 1.rows.1.2
+  text: <<g_prime>>
+task: What is the value of the derivative of \(f(x)/g(x)\) at \(x=2\)?

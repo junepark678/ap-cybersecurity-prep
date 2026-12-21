@@ -1,0 +1,101 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q06
+slot:
+  number: 6
+  module: mcq-a
+  unit: 1
+  strand: u1-squeeze
+  skill_group: 3.B-3.D
+  representation: graphical
+  figure: function-graph
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: justify
+    given: graph-bounds
+    concept: squeeze-between-graphed-bounds
+stem:
+- type: paragraph
+  text: The graphs of \(g\) and \(h\) are shown. A function \(f\) satisfies \(g(x)\le f(x)\le h(x)\) for
+    every \(x\) in \((-4,4)\) other than \(0\). What is the value of \(\lim_{x\to 0} f(x)\)?
+- type: figure
+figure:
+  spec: figures/bc-2-mcq-a-q06.fig.yaml
+  svg: figures/bc-2-mcq-a-q06.svg
+  alt: Graph of the curves y = g(x) and y = h(x) on the interval from x = −4 to 4, with no marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−4, 2), rises to a high
+    point at (0, 5) and falls to (4, 2). Reading from left to right, the curve y = h(x) starts at (−4,
+    14), falls to a low point at (0, 5) and rises to (4, 14).
+options:
+  A: \(0\)
+  B: \(5\)
+  C: \(8\)
+  D: \(14\)
+key: B
+solution:
+- type: paragraph
+  text: As \(x\) approaches \(0\) from either side, both graphed bounds approach \(5\). For \(x\) near
+    \(0\) with \(x\ne0\), the values of \(f(x)\) lie between the values of \(g(x)\) and \(h(x)\). The
+    Squeeze Theorem gives \(\lim_{x\to0}f(x)=5\).
+methods:
+- name: squeeze-theorem-from-graph
+  summary: Read the common limiting height of the two bounds at the approach input, then apply the Squeeze
+    Theorem.
+distractors:
+- option: A
+  error: report-approach-input
+  note: Give the x-coordinate where the bounds meet instead of the y-coordinate they approach.
+- option: C
+  error: average-bound-heights-at-edge
+  note: Average the two heights at the edge of the plotted interval instead of finding the value both
+    bounds approach.
+- option: D
+  error: read-upper-bound-at-edge
+  note: Use the height of the upper curve at the edge of the plotted interval instead of near the approach
+    input.
+skeleton: Read the common limiting height of two graphed bounds and use the Squeeze Theorem for the function
+  between them.
+params:
+  left: -4
+  right: 4
+  at: 0
+  center: 5
+  lower_scale: 3
+  upper_scale: 9
+  period_divisor: 8
+  power: 2
+bindings:
+- in: stem
+  at: '0'
+  text: The graphs of \(g\) and \(h\) are shown.
+- in: stem
+  at: '0'
+  text: A function \(f\) satisfies \(g(x)\le f(x)\le h(x)\) for every \(x\) in \((<<left>>,<<right>>)\)
+    other than \(<<at>>\).
+- in: stem
+  at: '0'
+  text: What is the value of \(\lim_{x\to <<at>>} f(x)\)?
+- in: figure
+  at: curves.g.expr
+  text: <<center>>-<<lower_scale>>*sin(pi*x/<<period_divisor>>)^<<power>>
+- in: figure
+  at: curves.g.label
+  text: y = g(x)
+- in: figure
+  at: curves.h.expr
+  text: <<center>>+<<upper_scale>>*sin(pi*x/<<period_divisor>>)^<<power>>
+- in: figure
+  at: curves.h.label
+  text: y = h(x)
+task: What is the value of \(\lim_{x\to 0} f(x)\)?

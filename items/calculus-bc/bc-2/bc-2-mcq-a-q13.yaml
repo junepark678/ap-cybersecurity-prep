@@ -1,0 +1,71 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q13
+slot:
+  number: 13
+  module: mcq-a
+  unit: 5
+  strand: u5-mvt
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: mvt-value-for-cubic
+stem:
+- type: paragraph
+  text: Let \(f(x)=x^{3}-3x\) on \([2,11]\).
+    What is the value of \(c\) guaranteed by the Mean Value Theorem for \(f\) on this interval?
+options:
+  A: \(6.5\)
+  B: \(7.0\)
+  C: \(9.0\)
+  D: \(11.0\)
+key: B
+solution:
+- type: paragraph
+  text: The polynomial is continuous on \([2,11]\) and differentiable on \((2,11)\).
+    The secant slope is \(\frac{f(11)-f(2)}{11-2}=144\).
+    Setting \(3c^2-3=144\) gives \(c^2=49\), and only \(c=7\) is in \((2,11)\).
+methods:
+- name: secant-derivative-equation
+  summary: Evaluate the secant slope, set the derivative equal to it, and choose the root in the open interval.
+- name: factor-cubic-difference
+  summary: Factor the difference of cubes in the secant quotient to get \(3c^2=11^2+11(2)+2^2\).
+distractors:
+- option: A
+  error: use-interval-midpoint
+  note: Assume the guaranteed point must be halfway between the endpoints.
+- option: C
+  error: use-interval-width
+  note: Report the length used in the secant quotient as the location of the tangent point.
+- option: D
+  error: use-right-endpoint
+  note: Use the right endpoint of the secant as the tangent point.
+skeleton: Equate a cubic's derivative to its secant slope and select the solution inside the interval.
+params:
+  lo: 2
+  hi: 11
+  linear: 3
+  power: 3
+bindings:
+- in: stem
+  at: '0'
+  text: Let \(f(x)=x^{<<power>>}-<<linear>>x\) on \([<<lo>>,<<hi>>]\).
+- in: stem
+  at: '0'
+  text: What is the value of \(c\) guaranteed by the Mean Value Theorem for \(f\) on this interval?
+task: What is the value of \(c\) guaranteed by the Mean Value Theorem for \(f\) on this interval?

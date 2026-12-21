@@ -1,0 +1,73 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q18
+slot:
+  number: 18
+  module: mcq-a
+  unit: 6
+  strand: u6-sum-limit
+  skill_group: 2.C-2.E
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: setup
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: translate
+    given: limit-expression
+    concept: riemann-limit-to-integral
+stem:
+- type: paragraph
+  text: Which definite integral is represented by the following limit?
+- type: math-display
+  tex: \lim_{n\to\infty}\sum_{i=1}^{n}\left(1+\frac{3i}{n}\right)^{2}\frac{3}{n}
+options:
+  A: \(\int_{0}^{3} x^2\,dx\)
+  B: \(\int_{1}^{2} x^2\,dx\)
+  C: \(\int_{1}^{4} x\,dx\)
+  D: \(\int_{1}^{4} x^2\,dx\)
+key: D
+solution:
+- type: paragraph
+  text: >-
+    The subinterval width is \(\Delta x=\frac{3}{n}\), so the full interval has length \(n\Delta x=3\).
+    The right endpoints are \(x_i=1+i\Delta x\), giving a starting point of \(1\) and an ending point of \(4\).
+    The function evaluated at each endpoint is \(f(x)=x^2\), so the limit is \(\int_{1}^{4} x^2\,dx\).
+methods:
+- name: identify-riemann-sum-parts
+  summary: Read the starting point, width, and integrand from the right-endpoint sum, then compute the ending point.
+- name: normalize-to-unit-interval
+  summary: Recognize the sum on the unit interval and use the substitution \(x=1+3u\) to change intervals.
+distractors:
+- option: A
+  error: ignore-interval-origin
+  note: Keep the interval length but start at zero by dropping the shift.
+- option: B
+  error: assume-unit-interval-length
+  note: Keep the starting point but treat the width as \(\frac{1}{n}\), giving a unit-length interval.
+- option: C
+  error: drop-square
+  note: Keep the interval but omit the square on the sample point.
+skeleton: Recover the interval from a shifted right-endpoint sum with a scaled width and use its sampled function as the integrand.
+params:
+  start: 1
+  power: 2
+  index_start: 1
+  width_numerator: 3
+bindings:
+- in: stem
+  at: '0'
+  text: Which definite integral is represented by the following limit?
+- in: stem
+  at: '1'
+  text: \[\lim_{n\to\infty}\sum_{i=<<index_start>>}^{n}\left(<<start>>+\frac{<<width_numerator>>i}{n}\right)^{<<power>>}\frac{<<width_numerator>>}{n}\]
+task: Which definite integral is represented by the following limit?

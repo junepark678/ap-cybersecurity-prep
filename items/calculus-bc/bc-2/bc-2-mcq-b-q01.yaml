@@ -1,0 +1,69 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q01
+slot:
+  number: 30
+  module: mcq-b
+  unit: 8
+  strand: u8-arc-length
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: formula, concept: arc-length-numerical}
+stem:
+  - type: paragraph
+    text: >-
+      Consider the graph of \(y = \frac{x^{2}}{2}\) for \(0 \le x \le 2\).
+      What is the length of this portion of the graph, to the nearest thousandth?
+options:
+  A: '\(2.000\)'
+  B: '\(2.828\)'
+  C: '\(2.958\)'
+  D: '\(4.667\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      The derivative is \(y'=x\). Enter the arc-length integrand in the calculator and take the
+      definite integral over the stated interval.
+  - type: math-display
+    tex: '\int_0^2 \sqrt{1+x^2}\,dx \approx 2.957886'
+  - type: paragraph
+    text: The length to the nearest thousandth is \(2.958\).
+methods:
+  - name: arc-length-integral
+    summary: Set up the arc-length integral from the derivative and evaluate it numerically.
+distractors:
+  - option: A
+    error: integrate-the-derivative
+    note: Integrate \(y'=x\) from \(0\) to \(2\) to get the vertical change, \(2.000\).
+  - option: B
+    error: measure-the-chord
+    note: Use the distance between the endpoints, \(\sqrt{2^2+2^2}\approx 2.828\).
+  - option: D
+    error: drop-the-square-root
+    note: Integrate \(1+x^2\) from \(0\) to \(2\) to get \(2+\frac{8}{3}\approx 4.667\).
+calculator_path:
+  - op: integral
+    expr: "sqrt(1+(2*x/2)^2)"
+    from: "0"
+    to: "2"
+    reads: The arc length is approximately 2.957886, which rounds to 2.958.
+skeleton: >-
+  Differentiate a quadratic curve, form the square-root arc-length integrand, and numerically
+  evaluate the definite integral over the stated interval.
+params: {power: 2, denominator: 2, lower: 0, upper: 2}
+bindings:
+  - {in: stem, at: '0', text: 'Consider the graph of \(y = \frac{x^{<<power>>}}{<<denominator>>}\) for \(<<lower>> \le x \le <<upper>>\).'}
+  - {in: path, text: 'sqrt(1+(<<power>>*x/<<denominator>>)^2)'}
+task: 'What is the length of this portion of the graph, to the nearest thousandth?'

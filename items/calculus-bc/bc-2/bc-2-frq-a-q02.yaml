@@ -1,0 +1,119 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-frq-a-q02
+slot: {number: 2, module: frq-a, scope: bc, theme: polar, archetype: polar-area-rates, setting: none, representations: [graphical], figure: polar-curve, practice_points: [5, 1, 2, 1]}
+stem:
+  - type: paragraph
+    text: >-
+      The solid curve is \(r=2+\cos\theta\) for \(0\leq\theta\leq2\pi\).
+      The dashed circle labeled \(2\) on the polar axis has equation \(r=2\).
+      Distances are in centimeters and angles are in radians.
+  - type: figure
+  - type: paragraph
+    text: >-
+      For \(0\leq\theta\leq\pi\), let \(A(\theta)\) be the area inside the solid curve and
+      outside the circle swept from the positive polar axis to the ray at angle \(\theta\).
+      The ray rotates counterclockwise at \(0.4\) radians per second.
+figure:
+  spec: figures/bc-2-frq-a-q02.fig.yaml
+  svg: figures/bc-2-frq-a-q02.svg
+  alt: Graph of the polar curve r = 2 + cos θ for θ from 0 to 2π, drawn over dashed circles about the pole, with no marked points.
+  long_description: >-
+    The polar curve r = 2 + cos θ is drawn for θ from 0 to 2π, with r positive from
+    θ = 0 to 2π. Dashed circles about the pole mark each whole radius, and the polar
+    axis is labelled with the radii.
+params: {base: 2, circle_radius: 2, theta_start: 0, turn_multiple: 2, omega: "0.4"}
+bindings:
+  - {in: stem, text: 'The solid curve is \(r=<<base>>+\cos\theta\) for \(<<theta_start>>\leq\theta\leq<<turn_multiple>>\pi\).'}
+  - {in: stem, text: 'The dashed circle labeled \(<<circle_radius>>\) on the polar axis has equation \(r=<<circle_radius>>\).'}
+  - {in: stem, text: 'For \(<<theta_start>>\leq\theta\leq\pi\), let \(A(\theta)\) be the area inside the solid curve and outside the circle swept from the positive polar axis to the ray at angle \(\theta\).'}
+  - {in: stem, text: 'The ray rotates counterclockwise at \(<<omega>>\) radians per second.'}
+  - {in: figure, at: polar.expr, text: '<<base>>+cos(x)'}
+  - {in: figure, at: polar.theta.0, text: '<<theta_start>>'}
+  - {in: figure, at: polar.theta.1, text: '<<turn_multiple>>*pi'}
+  - {in: figure, at: polar.label, text: 'r = <<base>> + cos θ'}
+parts:
+  - part: a
+    slot: {strand: u9-polar-area-between, calculator: {class: active, ops: [root, integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 9, skill_groups: ["1.C-1.D", "1.E-1.F"]}
+    stem: [{type: paragraph, text: 'Find the area in the upper half-plane that is inside the solid curve and outside the circle. Give the answer in square centimeters to three decimal places.'}]
+    task: 'Find the area in the upper half-plane that is inside the solid curve and outside the circle'
+    skeleton: Find a polar area between two radii by locating their intersection and integrating half the difference of their squares.
+    params: {}
+    bindings:
+      - {in: path, text: '<<base>>+cos(x)-<<circle_radius>>'}
+      - {in: path, text: '(1/2)*((<<base>>+cos(x))^2-<<circle_radius>>^2)'}
+    calculator_path:
+      - {op: root, expr: "2+cos(x)-2", interval: ["0", "pi"], reads: 'intersection angle in radians, 1.5707963 to 7 decimal places'}
+      - {op: integral, expr: "(1/2)*((2+cos(x))^2-2^2)", from: "0", to: "pi/2", reads: 'area in square centimeters, 2.3926991 to 7 decimal places'}
+    answer: {text: '\(2.393\) square centimeters', value: '2.393'}
+    solution:
+      - type: paragraph
+        text: >-
+          The curves meet above the polar axis when \(2+\cos\theta=2\), so
+          \(\theta=\frac{\pi}{2}\). On \(0\leq\theta\leq\frac{\pi}{2}\) the solid curve
+          is the outer boundary because \(\cos\theta\geq0\). On the rest of the upper
+          half-plane the solid curve is inside the circle.
+      - {type: math-display, tex: '\frac12\int_0^{\pi/2}\left((2+\cos\theta)^2-2^2\right)d\theta=2+\frac{\pi}{8}\approx2.393\text{ cm}^2'}
+    methods: [{name: polar-area-difference, summary: Use one half the integral of the outer radius squared minus the inner radius squared.}, {name: expand-integrand, summary: Expand the difference of squares and integrate each term over the stated angular interval.}]
+    space: {pages: 1, fits: 'The intersection equation and one definite integral with its evaluated area fit in two lines.'}
+    rubric:
+      - {id: a1, skill_group: "1.C-1.D", kind: setup, earns: 'Starts at the polar axis and integrates half the outer radius squared minus half the inner radius squared up to the intersection. A symbolic intersection limit is allowed.', not_earned: 'Uses only one radius, adds the squared radii, or reverses the radii.', methods: [polar-area-difference, expand-integrand], setup: '\(\frac12\int_0^{\pi/2}((2+\cos\theta)^2-2^2)d\theta\)', examples: {earning: {response: '\(\frac12\int_0^{\pi/2}((2+\cos\theta)^2-2^2)d\theta\)', verdict: 'Earned: the difference of squared radii, the polar area factor, and the limits are correct.'}, not_earning: {response: '\(\frac12\int_0^{\pi/2}(2+\cos\theta)^2d\theta\)', verdict: 'Not earned: the circle area contribution is omitted.'}}}
+      - {id: a2, skill_group: "1.E-1.F", kind: procedure, earns: 'Uses the intersection equation \(2+\cos\theta=2\) to identify the upper boundary angle \(\frac{\pi}{2}\) radians or a sufficiently precise numerical equivalent.', not_earned: 'Uses an angle where the radii differ or selects the intersection below the polar axis.', methods: [polar-area-difference, expand-integrand], examples: {earning: {response: '\(2+\cos\theta=2\), so \(\theta=\frac{\pi}{2}\) above the polar axis.', verdict: 'Earned: the upper intersection is obtained from equal radii.'}, not_earning: {response: '\(2+\cos\theta=2\) at \(\theta=\frac{3\pi}{2}\).', verdict: 'Not earned: this intersection is below the polar axis.'}}}
+      - {id: a3, skill_group: "1.E-1.F", kind: answer, earns: 'Gives \(2.393\) or \(2.392\) square centimeters from a correct area setup.', not_earned: 'Gives a value without the setup, a wrong area, or incorrect units.', methods: [polar-area-difference, expand-integrand], depends: {rule: requires, point: a1}, units: 'square centimeters', rounding: {accepted: ['2.393', '2.392'], premature: null}, examples: {earning: {response: '\(\frac12\int_0^{\pi/2}((2+\cos\theta)^2-2^2)d\theta\approx2.393\) square centimeters', verdict: 'Earned: the setup and three-place area are correct.'}, not_earning: {response: '\(\frac12\int_0^{\pi/2}((2+\cos\theta)^2-2^2)d\theta\approx4.785\) square centimeters', verdict: 'Not earned: the value is twice the area given by the integral.'}}}
+  - part: b
+    slot: {strand: u9-polar-derivative, calculator: {class: active, ops: [evaluate]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ["1.E-1.F", "4.A-4.E"]}
+    stem: [{type: paragraph, text: 'Find the instantaneous rate of change of \(A\) with respect to time when \(\theta=\frac{\pi}{4}\). Give the answer to three decimal places and include units.'}]
+    task: 'Find the instantaneous rate of change of \(A\) with respect to time when \(\theta=\frac{\pi}{4}\)'
+    skeleton: Differentiate the polar area accumulation with respect to angle and multiply by the angular velocity.
+    params: {b_denominator: 4}
+    bindings: [{in: stem, text: '\(\theta=\frac{\pi}{<<b_denominator>>}\)'}, {in: path, text: '(1/2)*((<<base>>+cos(x))^2-<<circle_radius>>^2)*<<omega>>'}]
+    calculator_path: [{op: evaluate, expr: "(1/2)*((2+cos(x))^2-2^2)*0.4", at: "pi/4", reads: 'area rate in square centimeters per second, 0.6656854 to 7 decimal places'}]
+    answer: {text: '\(0.666\) square centimeters per second', value: '0.666'}
+    solution:
+      - {type: paragraph, text: 'The outside-circle area accumulates only while the solid curve is outside the circle, from \(0\) through \(\pi/2\); from \(\pi/2\) to \(\pi\), \(A\) remains constant. Thus the rate formula applies in the interior \(0<\theta<\pi/2\), including the requested evaluation at \(\theta=\pi/4\).'}
+      - {type: math-display, tex: '\frac{dA}{dt}=\frac12((2+\cos\theta)^2-2^2)\frac{d\theta}{dt}'}
+      - {type: math-display, tex: '\frac12((2+\cos(\pi/4))^2-2^2)(0.4)\approx0.666\text{ cm}^2/\text{s}'}
+    methods: [{name: chain-rule-area-rate, summary: Differentiate the area integral with respect to its upper limit and multiply by dθ/dt.}, {name: geometric-rate, summary: Use the polar area swept per radian and multiply by the angular speed.}]
+    space: {pages: 1, fits: 'One chain rule expression and its evaluated value fit in one line.'}
+    rubric:
+      - {id: b1, skill_group: "1.E-1.F", kind: procedure, earns: 'Evaluates \(\frac12((2+\cos\theta)^2-4)\frac{d\theta}{dt}\) at \(\theta=\frac{\pi}{4}\).', not_earned: 'Omits the factor one half, uses a sum of squared radii, or omits angular speed.', methods: [chain-rule-area-rate, geometric-rate], examples: {earning: {response: '\(\frac12((2+\cos(\pi/4))^2-4)(0.4)\)', verdict: 'Earned: area swept per radian is multiplied by angular speed.'}, not_earning: {response: '\(((2+\cos(\pi/4))^2-4)(0.4)\)', verdict: 'Not earned: the polar area factor one half is missing.'}}}
+      - {id: b2, skill_group: "4.A-4.E", kind: units, earns: 'States \(0.666\) or \(0.665\) square centimeters per second with the rate expression shown.', not_earned: 'Gives an incorrect magnitude, omits units, or gives units other than area per time.', methods: [chain-rule-area-rate, geometric-rate], depends: {rule: requires, point: b1}, units: 'square centimeters per second', rounding: {accepted: ['0.666', '0.665'], premature: null}, examples: {earning: {response: '\(\frac12((2+\cos(\pi/4))^2-4)(0.4)\approx0.666\) square centimeters per second', verdict: 'Earned: the calculation, value, and rate units are correct.'}, not_earning: {response: '\(\frac12((2+\cos(\pi/4))^2-4)(0.4)\) square centimeters', verdict: 'Not earned: the response omits both a three-place value and the time denominator.'}}}
+  - part: c
+    slot: {strand: u9-polar-derivative, calculator: {class: active, ops: [derivative]}, answer_form: statement, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ["2.A-2.B", "3.E-3.G"]}
+    stem: [{type: paragraph, text: 'At \(\theta=\frac{\pi}{3}\), is the time rate of change of \(A\) increasing or decreasing as \(\theta\) increases? Justify your answer.'}]
+    task: 'At \(\theta=\frac{\pi}{3}\), is the time rate of change of \(A\) increasing or decreasing as \(\theta\) increases?'
+    skeleton: Differentiate the area rate with respect to the sweep angle and interpret the sign.
+    params: {c_denominator: 3}
+    bindings: [{in: stem, text: '\(\theta=\frac{\pi}{<<c_denominator>>}\)'}, {in: path, text: '(1/2)*((<<base>>+cos(x))^2-<<circle_radius>>^2)*<<omega>>'}]
+    calculator_path: [{op: derivative, expr: "(1/2)*((2+cos(x))^2-2^2)*0.4", at: "pi/3", reads: 'derivative of the area rate with respect to angle, −0.8660254 to 7 decimal places'}]
+    answer: {text: 'The area rate is decreasing because its derivative with respect to the angle is negative.', value: '-0.866'}
+    solution:
+      - {type: paragraph, text: 'The outside-circle area accumulates only through \(\theta=\pi/2\), then remains constant until \(\pi\). The rate formula applies in the interior \(0<\theta<\pi/2\); the stated angle \(\pi/3\) is in this interval. Write \(Q(\theta)=\frac{dA}{dt}\) for the area rate there.'}
+      - {type: math-display, tex: 'Q(\theta)=\frac12((2+\cos\theta)^2-2^2)(0.4),\quad \frac{dQ}{d\theta}=-0.4(2+\cos\theta)\sin\theta'}
+      - {type: paragraph, text: 'Since \(\frac{dQ}{d\theta}=-\frac{\sqrt{3}}{2}<0\) at \(\theta=\frac{\pi}{3}\), the area rate is decreasing as the angle increases.'}
+    methods: [{name: differentiate-area-rate, summary: Differentiate the area rate with respect to the angle and evaluate at the stated angle.}, {name: calculator-derivative, summary: Evaluate the numerical derivative of the area rate with respect to the angle and use its sign.}]
+    space: {pages: 1, fits: 'The rate formula, its derivative or calculator input, and a sign conclusion fit in three short lines.'}
+    rubric:
+      - {id: c1, skill_group: "2.A-2.B", kind: procedure, earns: 'Shows that the derivative of the time rate with respect to the angle is negative at \(\theta=\frac{\pi}{3}\) by evaluating it or establishing its sign.', not_earned: 'Evaluates only the time rate or uses the wrong sign for its derivative.', methods: [differentiate-area-rate, calculator-derivative], examples: {earning: {response: 'At \(\theta=\frac{\pi}{3}\), \(\frac{dQ}{d\theta}=-0.4(2+\cos(\pi/3))\sin(\pi/3)=-\frac{\sqrt{3}}{2}\), where \(Q=\frac{dA}{dt}\).', verdict: 'Earned: the derivative of the time rate is evaluated at the stated angle.'}, not_earning: {response: '\(\frac{dA}{dt}=\frac12((2+\cos(\pi/3))^2-2^2)(0.4)=0.45\).', verdict: 'Not earned: this evaluates the time rate itself.'}}}
+      - {id: c2, skill_group: "3.E-3.G", kind: justification, earns: 'Concludes that the area rate is decreasing as the angle increases because the derivative of the rate with respect to the angle is negative.', not_earned: 'Gives no sign justification or interprets the derivative as the sign of change in the area itself.', methods: [differentiate-area-rate, calculator-derivative], depends: {rule: requires, point: c1}, examples: {earning: {response: 'The area rate decreases because its derivative with respect to the angle is negative at \(\theta=\frac{\pi}{3}\).', verdict: 'Earned: the negative derivative of the rate justifies the direction.'}, not_earning: {response: 'The area decreases because the derivative of its rate is negative.', verdict: 'Not earned: the sign describes the change of the rate.'}}}
+  - part: d
+    slot: {strand: u9-polar-derivative, calculator: {class: neutral, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ["1.E-1.F", "3.B-3.D"]}
+    stem: [{type: paragraph, text: 'As \(\theta\) increases on \(0<\theta<\pi\), does the point on the solid curve move closer to the pole or farther away? Justify your answer.'}]
+    task: 'As \(\theta\) increases on \(0<\theta<\pi\), does the point on the solid curve move closer to the pole or farther away?'
+    skeleton: Establish the direction of change of a positive polar radius and interpret it as distance from the pole.
+    params: {}
+    bindings: [{in: stem, text: '\(<<theta_start>><\theta<\pi\)'}]
+    answer: {text: 'The point moves closer to the pole because its positive radius decreases throughout the interval.'}
+    solution:
+      - {type: math-display, tex: '\frac{dr}{d\theta}=-\sin\theta<0\quad\text{for }0<\theta<\pi'}
+      - {type: paragraph, text: 'The radius is positive, so \(r\) is the distance from the pole. The point therefore moves closer to the pole throughout the interval.'}
+    methods: [{name: radial-derivative, summary: Find the derivative of the radius and interpret its sign as a change in distance from the pole.}, {name: cosine-monotonicity, summary: Use the decrease of cosine across the upper half of the unit circle to establish that the positive radius decreases.}]
+    space: {pages: 1, fits: 'The derivative and its interpretation fit in two short lines.'}
+    rubric:
+      - {id: d1, skill_group: "1.E-1.F", kind: procedure, earns: 'Shows that \(\frac{dr}{d\theta}=-\sin\theta<0\) throughout the stated interval or establishes that the radius decreases using cosine.', not_earned: 'Uses the sign of the radius alone or evaluates its derivative only at an endpoint.', methods: [radial-derivative, cosine-monotonicity], examples: {earning: {response: '\(\frac{dr}{d\theta}=-\sin\theta<0\) for \(0<\theta<\pi\).', verdict: 'Earned: the radial derivative is negative throughout the interval.'}, not_earning: {response: '\(\frac{dr}{d\theta}=0\) at \(\theta=\pi\).', verdict: 'Not earned: the derivative at the endpoint does not establish its sign throughout the interval.'}}}
+      - {id: d2, skill_group: "3.B-3.D", kind: justification, earns: 'Concludes that the point moves closer to the pole because the radius is positive and decreasing.', not_earned: 'Equates a positive radius with motion away from the pole or gives a direction without a reason.', methods: [radial-derivative, cosine-monotonicity], depends: {rule: requires, point: d1}, examples: {earning: {response: 'Since \(r>0\) and \(\frac{dr}{d\theta}<0\), the distance from the pole decreases and the point moves closer to it.', verdict: 'Earned: the decreasing positive radius gives the direction of motion relative to the pole.'}, not_earning: {response: 'The point moves farther away because \(r>0\).', verdict: 'Not earned: a positive radius does not imply increasing distance.'}}}
