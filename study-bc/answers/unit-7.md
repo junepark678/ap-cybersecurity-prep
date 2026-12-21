@@ -12,16 +12,16 @@ The derivative is \(-8e^{-2x}\), equal to \(-2y\). At \(x=0\), \(y=4\). Both the
 
 ## Separable differential equations
 
-Separation gives \(dy/y=2x,dx\), hence \(ln|y|=x^2+C\) and \(y=Ae^{x^2}\). The initial value yields \(y=5e^{x^2}\). Its derivative \(10xe^{x^2}\) equals \(2xy\).
+Separation gives \(dy/y=2x\,dx\), hence \(\ln|y|=x^2+C\) and \(y=Ae^{x^2}\). The initial value yields \(y=5e^{x^2}\). Its derivative \(10xe^{x^2}\) equals \(2xy\).
 
 ## Exponential growth and decay models
 
-The solution is (A\(t\)=80e^{-0.25t}) mg. Thus (A\(3\)=80e^{-0.75}\approx37.8) mg. The negative coefficient means decay.
+The solution is \(A(t)=80e^{-0.25t}\) mg. Thus \(A(3)=80e^{-0.75}\approx37.8\) mg. The negative coefficient means decay.
 
 ## Euler's method
 
-At \(0,2\), the slope is \(2\), so (y_1=2+0.2\(2\)=2.4) at \(x_1=0.2\). The next slope is \(2.4-0.2=2.2\), so (y_2=2.4+0.2\(2.2\)=2.84) at \(x_2=0.4\).
+At \(0,2\), the slope is \(2\), so \(y_1=2+0.2\cdot2=2.4\) at \(x_1=0.2\). The next slope is \(2.4-0.2=2.2\), so \(y_2=2.4+0.2\cdot2.2=2.84\) at \(x_2=0.4\).
 
 ## Logistic models
 
-The carrying capacity is \(60\), and equilibria are \(P=0\) and \(P=60\). At \(P=15\), the rate is (0.2\(15\)\(1-15/60\)=2.25>0), so the population increases.
+The carrying capacity is \(60\), and equilibria are \(P=0\) and \(P=60\). At \(P=15\), the rate is \(0.2\cdot15\cdot(1-15/60)=2.25>0\), so the population increases.

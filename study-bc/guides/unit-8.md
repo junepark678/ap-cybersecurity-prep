@@ -14,7 +14,7 @@ The integral of a rate over an interval gives net change. Add the initial amount
 
 ### Worked example
 
-A tank contains \(18\) L and receives water at (r\(t\)=4-t) L/min for \(0\le t\le3\). The net change is \(\int_0^3(4-t)dt=12-4.5=7.5\) L, so the final amount is \(25.5\) L.
+A tank contains \(18\) L and receives water at \(r(t)=4-t\) L/min for \(0\le t\le3\). The net change is \(\int_0^3(4-t)dt=12-4.5=7.5\) L, so the final amount is \(25.5\) L.
 
 ### Why it works
 
@@ -22,7 +22,7 @@ The Fundamental Theorem of Calculus says integrating the derivative accumulates 
 
 ### Error check
 
-The rate stays positive on this interval, so the tank amount must increase. The units (\(\text{L/min}\)\(\text{min}\)) reduce to liters.
+The rate stays positive on this interval, so the tank amount must increase. The units \(\text{L/min}\cdot\text{min}\) reduce to liters.
 
 [Practice net change and accumulated amount](../practice/unit-8.md#net-change-and-accumulated-amount)
 
@@ -32,7 +32,7 @@ Velocity integrates to displacement. Position at the end equals starting positio
 
 ### Worked example
 
-A runner is at (s\(1\)=5) m and has velocity (v\(t\)=2t-1) m/s. Then \(s(3)=5+\int_1^3(2t-1)\,dt=5+[t^2-t]_1^3=5+4=9\) m.
+A runner is at \(s(1)=5\) m and has velocity \(v(t)=2t-1\) m/s. Then \(s(3)=5+\int_1^3(2t-1)\,dt=5+[t^2-t]_1^3=5+(6-0)=11\) m.
 
 ### Why it works
 
@@ -40,7 +40,7 @@ Since \(s'=v\), the Fundamental Theorem accumulates signed velocity. A negative 
 
 ### Error check
 
-The displacement is \(9-5=4\) m over two seconds, so the average velocity is \(4/2=2\) m/s, matching the average of the endpoint velocities \((1+3)/2=2\) m/s.
+The displacement is \(11-5=6\) m over two seconds, so the average velocity is \(6/2=3\) m/s, matching the average of the endpoint velocities \((1+5)/2=3\) m/s.
 
 [Practice motion from velocity by integration](../practice/unit-8.md#motion-from-velocity-by-integration)
 
@@ -76,7 +76,7 @@ The disk area is \(\pi r^2\). Summing these cross sections along the axis gives 
 
 ### Error check
 
-The radius ranges from 0 to 2, so the volume is between 0 and the cylinder volume (4\pi\(2\)=8\pi). The computed \(8\pi/3\) is plausible.
+The radius ranges from 0 to 2, so the volume is between 0 and the cylinder volume \(4\pi\cdot2=8\pi\). The computed \(8\pi/3\) is plausible.
 
 [Practice volumes of revolution](../practice/unit-8.md#volumes-of-revolution)
 
@@ -104,7 +104,7 @@ The average value of \(f\) on \([a,b]\) is its accumulated signed value divided 
 
 ### Worked example
 
-For (f\(x\)=x^2) on \([0,3]\), \(f_{avg}=\frac13\int_0^3x^2dx=3\). The continuous function reaches this value at \(x=\sqrt3\), since \(x^2=3\).
+For \(f(x)=x^2\) on \([0,3]\), \(f_{avg}=\frac13\int_0^3x^2dx=3\). The continuous function reaches this value at \(x=\sqrt3\), since \(x^2=3\).
 
 ### Why it works
 

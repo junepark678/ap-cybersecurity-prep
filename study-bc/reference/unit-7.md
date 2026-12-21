@@ -14,7 +14,7 @@ To verify a proposed solution, differentiate it, substitute the function and der
 
 ### Separable differential equations
 
-For an equation that can be written (g\(y\),dy=f\(x\),dx), integrate both sides and use the initial condition to determine the constant.
+For an equation that can be written \(g(y)\,dy=f(x)\,dx\), integrate both sides and use the initial condition to determine the constant.
 
 ### Exponential growth and decay models
 

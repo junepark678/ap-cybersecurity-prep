@@ -6,11 +6,11 @@ Write a setup, a reason for the method and a check for each result. Give exact v
 
 ## Net change and accumulated amount
 
-A reservoir starts with \(40\) \(\text{m}^3\). Its net inflow rate is (3t-2) \(\text{m}^3\)/hour for \(0\le t\le2\). Find the net change and final amount.
+A reservoir starts with \(40\) \(\text{m}^3\). Its net inflow rate is \(3t-2\) \(\text{m}^3\)/hour for \(0\le t\le2\). Find the net change and final amount.
 
 ## Motion from velocity by integration
 
-A particle has (s\(0\)=-2) m and (v\(t\)=3-t) m/s. Find (s\(4\)) and its displacement on \([0,4]\).
+A particle has \(s(0)=-2\) m and \(v(t)=3-t\) m/s. Find \(s(4)\) and its displacement on \([0,4]\).
 
 ## Area between curves
 
@@ -22,11 +22,11 @@ Rotate the region between \(y=3\) and \(y=1\), for \(0\le x\le2\), about the \(x
 
 ## Volumes by cross sections
 
-A solid has semicircular cross sections perpendicular to the \(x\)-axis with diameter (d\(x\)=x), \(0\le x\le2\). Find its volume.
+A solid has semicircular cross sections perpendicular to the \(x\)-axis with diameter \(d(x)=x\), \(0\le x\le2\). Find its volume.
 
 ## Average value of a function
 
-Find the average value of (g\(t\)=2t+1) on \([1,4]\).
+Find the average value of \(g(t)=2t+1\) on \([1,4]\).
 
 ## Arc length of a smooth planar curve
 

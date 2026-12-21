@@ -8,7 +8,7 @@ The net change is \(\int_0^2(3t-2)dt=[1.5t^2-2t]_0^2=2\) \(\text{m}^3\). The fin
 
 ## Motion from velocity by integration
 
-Displacement is \(\int_0^4(3-t)dt=[3t-t^2/2]_0^4=4\) m. Thus (s\(4\)=-2+4=2) m.
+Displacement is \(\int_0^4(3-t)dt=[3t-t^2/2]_0^4=4\) m. Thus \(s(4)=-2+4=2\) m.
 
 ## Area between curves
 
@@ -24,7 +24,7 @@ A semicircle with diameter \(x\) has radius \(x/2\) and area \(\tfrac12\pi(x/2)^
 
 ## Average value of a function
 
-\(g_{avg}=\frac13\int_1^4(2t+1)dt=\frac13[t^2+t]_1^4=\frac{20-2}{3}=6\). This is the midpoint value (g\(2.5\)=6) for this linear function.
+\(g_{avg}=\frac13\int_1^4(2t+1)dt=\frac13[t^2+t]_1^4=\frac{20-2}{3}=6\). This is the midpoint value \(g(2.5)=6\) for this linear function.
 
 ## Arc length of a smooth planar curve
 

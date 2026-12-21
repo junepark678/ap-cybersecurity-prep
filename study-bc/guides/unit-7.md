@@ -26,7 +26,7 @@ Each short segment represents the derivative at its location. The initial condit
 
 ### Error check
 
-At the initial point the tangent should slope downward. A curve rising there would contradict (y'\(0\)=-1).
+At the initial point \((0,1)\), the tangent should slope downward because \(y'=0-1=-1\). A curve rising there would contradict the differential equation.
 
 [Practice slope fields](../practice/unit-7.md#slope-fields)
 
@@ -36,7 +36,7 @@ To verify a proposed solution, differentiate it, substitute the function and der
 
 ### Worked example
 
-Verify \(y=2e^{3x}\) for \(y'=3y\), (y\(0\)=2). Its derivative is \(6e^{3x}\), while \(3y=6e^{3x}\). Also (y\(0\)=2), so it satisfies both requirements.
+Verify \(y=2e^{3x}\) for \(y'=3y\), with \(y(0)=2\). Its derivative is \(6e^{3x}\), while \(3y=6e^{3x}\). Also \(y(0)=2\), so it satisfies both requirements.
 
 ### Why it works
 
@@ -50,11 +50,11 @@ Substitution gives \(y'-3y=0\) identically. If the initial value were \(1\), the
 
 ## Separable differential equations
 
-For an equation that can be written (g\(y\),dy=f\(x\),dx), integrate both sides and use the initial condition to determine the constant.
+For an equation that can be written \(g(y)\,dy=f(x)\,dx\), integrate both sides and use the initial condition to determine the constant.
 
 ### Worked example
 
-Solve \(dy/dx=xy\), (y\(0\)=3). Separate to \(dy/y=x,dx\). Then \(ln|y|=x^2/2+C\), so \(y=Ae^{x^2/2}\). The initial value gives \(A=3\), hence \(y=3e^{x^2/2}\).
+Solve \(dy/dx=xy\), with \(y(0)=3\). Separate to \(dy/y=x\,dx\). Then \(\ln|y|=x^2/2+C\), so \(y=Ae^{x^2/2}\). The initial value gives \(A=3\), hence \(y=3e^{x^2/2}\).
 
 ### Why it works
 
@@ -80,7 +80,7 @@ The proportional rate means equal time intervals multiply the quantity by equal 
 
 ### Error check
 
-The model predicts more than the initial 120 because \(k>0\). Its instantaneous rate at \(t=0\) is (0.08\(120\)=9.6) units per hour.
+The model predicts more than the initial 120 because \(k>0\). Its instantaneous rate at \(t=0\) is \(0.08\cdot120=9.6\) units per hour.
 
 [Practice exponential growth and decay models](../practice/unit-7.md#exponential-growth-and-decay-models)
 
@@ -90,7 +90,7 @@ Euler's method estimates a solution by repeatedly taking a tangent step: \(y_{n+
 
 ### Worked example
 
-For \(y'=x+y\), (y\(0\)=1), take two steps of size \(0.1\). First slope (f\(0,1\)=1), so (y_1=1+0.1\(1\)=1.1). Next slope (f\(0.1,1.1\)=1.2), giving \(y_2=1.22\).
+For \(y'=x+y\), with \(y(0)=1\), take two steps of size \(0.1\). First slope \(f(0,1)=1\), so \(y_1=1+0.1\,\cdot1=1.1\). Next slope \(f(0.1,1.1)=1.2\), giving \(y_2=1.1+0.1\,\cdot1.2=1.22\).
 
 ### Why it works
 

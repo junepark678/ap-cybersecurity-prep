@@ -26,7 +26,7 @@ When slices perpendicular to an axis have a specified shape, find one cross-sect
 
 ### Average value of a function
 
-The average value of \(f\) on \([a,b]\) is its accumulated signed value divided by interval length: \(f_{avg}=\frac1{b-a}\int_a^bf(x)dx\).
+The average value of \(f\) on \([a,b]\) is its accumulated signed value divided by interval length: \(f_{\text{avg}}=\frac1{b-a}\int_a^b f(x)\,dx\).
 
 ### Arc length of a smooth planar curve
 
