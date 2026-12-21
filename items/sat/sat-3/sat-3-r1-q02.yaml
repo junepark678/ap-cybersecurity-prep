@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q02
+slot:
+  number: 2
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: specificity-and-implication
+  evidence_kind: character-record
+  direction: make-meaning-visible
+passage:
+  kind: text
+  paragraphs:
+  - In a novel, a caretaker keeps a ledger of every object left in the rooms of a closed seaside hotel.
+    At first the entries are brisk—“one blue cup, chipped rim”—but as the building is cleared, she begins
+    adding details about who used each object and when. The ledger's growing specificity does not slow
+    the work; instead, it makes the caretaker's account increasingly ______.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: detached
+  B: repetitive
+  C: revealing
+  D: uncertain
+key: C
+support:
+  quotes:
+  - adding details about who used each object and when
+rationale:
+- type: paragraph
+  text: Choice C is correct. The added details expose histories and associations that the bare inventory
+    entries did not convey.
+- type: paragraph
+  text: Choice A is incorrect. The new information makes the account more connected to people and events,
+    not more distant from them.
+- type: paragraph
+  text: Choice B is incorrect. The passage says the entries gain details; it does not suggest that the
+    same information is repeated.
+- type: paragraph
+  text: Choice D is incorrect. Specificity increases, but nothing indicates that the caretaker is less
+    sure of what she records.
+distractors:
+- option: A
+  error: opposite-meaning
+  note: The new information makes the account more connected to people and events, not more distant from
+    them.
+- option: B
+  error: wrong-effect
+  note: The passage says the entries gain details; it does not suggest that the same information is repeated.
+- option: D
+  error: unsupported-implication
+  note: Specificity increases, but nothing indicates that the caretaker is less sure of what she records.
