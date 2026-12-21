@@ -34,7 +34,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The explorer Ilse Torrance had three sisters, including Odile, and all three sisters kept travel journals. Historians distinguish the journal that Ilse’s sister ______ kept for fifty years from the journals that her other two sisters kept.
+  - The explorer Ilse Torrance had three sisters, and all three sisters kept travel journals. Historians distinguish the journal that Ilse’s sister ______ kept for fifty years from the journals that her other two sisters kept.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
