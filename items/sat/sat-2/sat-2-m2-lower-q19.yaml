@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q19
+slot:
+  number: 19
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: unit-price-discount
+  concept: proportional-rate-and-percent
+  evidence_kind: verbal-context
+  direction: calculate-final-cost
+stem:
+- type: paragraph
+  text: A market sells 3 kilograms of dried fruit at a price of 4 dollars per kilogram. A customer receives
+    a discount of 25% off the total price. What is the discounted price, in dollars?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The full price is \(3(4)=12\) dollars. A 25% discount leaves 75% of that
+    amount, so the discounted price is \(12(0.75)=9\) dollars. Alternatively, the discount is \(12(0.25)=3\)
+    dollars, and \(12-3=9\).
+- type: paragraph
+  text: Choice B is incorrect. Subtracts 2 dollars instead of the correct 3-dollar discount from the 12-dollar
+    total.
+- type: paragraph
+  text: Choice C is incorrect. Calculates the unit-price total correctly but does not apply the discount.
+- type: paragraph
+  text: Choice D is incorrect. Adds the 3-dollar discount to the 12-dollar total instead of subtracting
+    it.
+distractors:
+- option: B
+  error: miscomputes-discount
+  note: Subtracts 2 dollars instead of the correct 3-dollar discount from the 12-dollar total.
+- option: C
+  error: omits-discount
+  note: Calculates the unit-price total correctly but does not apply the discount.
+- option: D
+  error: adds-discount
+  note: Adds the 3-dollar discount to the 12-dollar total instead of subtracting it.
+skeleton: Multiply a unit price by the quantity, then apply a percentage discount to that total.
+params:
+  mass: 3
+  price: 4
+  discount: 25
+task: What is the discounted price, in dollars?
+bindings:
+- in: stem
+  text: A market sells <<mass>> kilograms of dried fruit at a price of <<price>> dollars per kilogram.
+    A customer receives a discount of <<discount>>% off the total price. What is the discounted price,
+    in dollars?
+- in: path
+  text: <<mass>>*<<price>>
+- in: path
+  text: (<<mass>>*<<price>>)*(1-<<discount>>/100)
+options:
+  A: '9'
+  B: '10'
+  C: '12'
+  D: '15'
+key: A
+calculator_path:
+- op: evaluate
+  expr: 3*4
+  reads: '12'
+- op: evaluate
+  expr: (3*4)*(1-25/100)
+  reads: '9'

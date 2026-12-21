@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q06
+slot:
+  number: 6
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: predict-next-paragraph
+  concept: fare-response-records
+  evidence_kind: two-behavioral-indicators
+  direction: compare-outcomes-to-test-claim
+passage:
+  kind: text
+  paragraphs:
+  - In the 1930s, a city replaced a flat streetcar fare with a lower base charge and an added fee
+    for longer rides. Officials said the change would make brief trips more affordable. Receipts
+    later showed more tickets for short rides, while inspectors recorded riders walking to boundary
+    stops before boarding to avoid the added fee. Total revenue changed little. A historian comparing
+    these records would need to determine whether ______.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: streetcar design made the new fare easier to collect
+  B: stable revenue meant the policy left travel habits unchanged
+  C: officials chose the plan mainly to raise more money from long-distance riders
+  D: the fare change altered trip length or where riders boarded
+key: D
+support:
+  quotes:
+  - more tickets for short rides
+  - walking to boundary stops before boarding
+  - Total revenue changed little
+rationale:
+- type: paragraph
+  text: Choice D is correct. Receipts show more short-trip tickets, while other records show riders
+    walking to boundary stops to avoid the surcharge. Comparing these responses would test how behavior
+    changed under the policy.
+- type: paragraph
+  text: Choice A is incorrect. The passage supplies no evidence about fare collection or vehicle
+    design.
+- type: paragraph
+  text: Choice B is incorrect. Nearly unchanged revenue does not rule out the reported shifts in
+    trip tickets and boarding locations.
+- type: paragraph
+  text: Choice C is incorrect. Officials’ stated aim was cheaper short rides; the passage gives
+    no evidence of a revenue-raising motive.
+distractors:
+- option: A
+  error: confuses-implementation
+  note: The passage supplies no evidence about fare collection or vehicle design.
+- option: B
+  error: treats-revenue-as-proof
+  note: Nearly unchanged revenue does not rule out the reported shifts in trip tickets and boarding
+    locations.
+- option: C
+  error: invented-motive
+  note: Officials’ stated aim was cheaper short rides; the passage gives no evidence of a revenue-raising
+    motive.

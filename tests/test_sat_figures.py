@@ -157,6 +157,37 @@ def test_every_kind_draws_and_reads_back_to_its_values(make: Any) -> None:
     assert sat_figures.render(spec) == svg  # deterministic
 
 
+@pytest.mark.parametrize("kind", ["bar-graph", "line-graph"])
+def test_small_y_scale_keeps_a_100_high_chart_compact_and_readable(kind: str) -> None:
+    spec = line()
+    spec.update(
+        kind=kind,
+        y={"min": 0, "max": 100, "step": 20},
+        scale=3,
+        series=[{"id": "s", "label": "Series", "values": [0, 20, 40]}],
+    )
+    svg = sat_figures.render(spec)
+    root = ET.fromstring(svg)
+    assert float(root.get("height", "0")) < 500
+    assert 'data-scale="3"' in svg
+    assert sat_figures.check_svg(spec, svg) == []
+
+
+def test_small_y_scale_requires_sixteen_pixels_per_y_tick() -> None:
+    spec = line()
+    spec["scale"] = 3
+    spec["y"]["step"] = 5
+    assert any("at least 16 pixels" in p for p in sat_figures.spec_problems(spec))
+    with pytest.raises(sat_figures.FigureError, match="at least 16 pixels"):
+        sat_figures.render(spec)
+
+
+def test_geometry_scale_still_has_a_sixteen_pixel_minimum() -> None:
+    spec = triangle()
+    spec["scale"] = 3
+    assert any("geometry needs an integer from 16" in p for p in sat_figures.spec_problems(spec))
+
+
 def test_every_drawn_figure_passes_the_compile_time_figure_check() -> None:
     """ADR 0008: each kind's SVG (and each committed one) is accepted by `svg_safe.check_svg`, so a
     figure the generator draws always compiles."""

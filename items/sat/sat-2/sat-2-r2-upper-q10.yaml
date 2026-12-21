@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q10
+slot:
+  number: 10
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-bounded-comparison
+  concept: archive-folder-stain-monitoring
+  evidence_kind: sampled-before-after-inventory
+  direction: observed-difference-with-confound
+passage:
+  kind: text
+  paragraphs:
+  - A conservator compared inventory reports for two groups of archival letters. In one group, staff
+    used a new acid-free folder; the other remained in its original paper sleeve. After six months,
+    the new-folder group had fewer newly observed stains, while both groups already contained some
+    older marks. The reports describe only the sampled letters, and staff handled the folders during
+    different shifts. The conservator therefore treats the difference as a reason for further monitoring
+    rather than proof that the folder alone prevented damage.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported?
+options:
+  A: The sample had fewer new stains with folders, though cause is uncertain.
+  B: The folders eliminated every stain from all the archive’s letters.
+  C: Original sleeves produced fewer new stains than the folders.
+  D: One shift handled letters more carefully than the other.
+key: A
+support:
+  quotes:
+  - the new-folder group had fewer newly observed stains
+  - both groups already contained some older marks
+  - handled the folders during different shifts
+rationale:
+- type: paragraph
+  text: Choice A is correct. The reports show fewer new stains in that group; different shifts and
+    a limited sample leave cause uncertain.
+- type: paragraph
+  text: Choice B is incorrect. Older marks remained, and the reports cover only a sample.
+- type: paragraph
+  text: Choice C is incorrect. The reports found fewer newly observed stains in the new-folder group.
+- type: paragraph
+  text: Choice D is incorrect. The groups were handled on different shifts, but staff behavior was
+    not compared.
+distractors:
+- option: B
+  error: universalizes-and-erases
+  note: Older marks remained, and the reports cover only a sample.
+- option: C
+  error: reverses-comparison
+  note: The reports found fewer newly observed stains in the new-folder group.
+- option: D
+  error: infers-unmeasured-cause
+  note: The groups were handled on different shifts, but staff behavior was not compared.

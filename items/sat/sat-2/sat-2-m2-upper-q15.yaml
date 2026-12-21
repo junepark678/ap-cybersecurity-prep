@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: equate-distributed-linear-models
+  concept: linear-equations
+  evidence_kind: symbolic
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: Two pricing models charge \(5(2x-3) + 7\) dollars and \(3(3x+4) + 20\) dollars for an order of
+    \(x\) units. For what value of \(x\) are the charges equal?
+rationale:
+- type: paragraph
+  text: 'Equality requires \(5(2x-3)+7=3(3x+4)+20\). Distributing gives \(10x-8=9x+32\), so \(x=40\).
+    As a check, each model then gives \(392\) dollars: \(5(80-3)+7=392\) and \(3(120+4)+20=392\). Equivalently,
+    the left model exceeds the right by \(x-40\), which is zero only at \(x=40\). The exact response is
+    40.'
+distractors:
+- value: '20'
+  error: omits-right-addend
+  note: Drops the final 20, leaving 10x−8=9x+12 and obtaining 20.
+- value: '39'
+  error: constant-collection-slip
+  note: Distributes correctly but combines the right constants as 31 rather than 32, obtaining x=39.
+- value: '-7'
+  error: equates-inner-expressions-only
+  note: Sets the expressions inside the parentheses equal and ignores the multipliers and outside constants,
+    solving 2x−3=3x+4 to get −7.
+skeleton: Equate two expressions containing a linear expression inside parentheses, distribute both multipliers,
+  and solve the resulting linear equation.
+params:
+  leftmult: 5
+  leftcoef: 2
+  leftsub: 3
+  leftadd: 7
+  rightmult: 3
+  rightcoef: 3
+  rightconst: 4
+  rightadd: 20
+task: For what value of \(x\) are the charges equal?
+bindings:
+- in: stem
+  text: Two pricing models charge \(<<leftmult>>(<<leftcoef>>x-<<leftsub>>) + <<leftadd>>\) dollars and
+    \(<<rightmult>>(<<rightcoef>>x+<<rightconst>>) + <<rightadd>>\) dollars for an order of \(x\) units.
+    For what value of \(x\) are the charges equal?
+key:
+- '40'
