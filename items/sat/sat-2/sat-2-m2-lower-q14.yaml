@@ -30,14 +30,14 @@ fingerprint:
 stem:
 - type: paragraph
   text: The two circles are externally tangent at P. Their centers are O and Q, and the distance between the centers
-    is \(<<distance>>\) units. The radius of the circle centered at O is \(<<radius>>\) units.
+    is \(10\) units. The radius of the circle centered at O is \(3\) units.
 - type: figure
 - type: paragraph
   text: What is the radius of the circle centered at Q, in units?
 rationale:
 - type: paragraph
-  text: 'The radius of the circle centered at O is \(<<radius>>=3\). Because the circles are externally tangent,
-    the segment between centers is the sum of the radii: \(OQ=r_O+r_Q\). Thus \(r_Q=<<distance>>-3=7\). Independently,
+  text: 'The radius of the circle centered at O is \(r_O=3\). Because the circles are externally tangent,
+    the segment between centers is the sum of the radii: \(OQ=r_O+r_Q\). Thus \(r_Q=10-3=7\). Independently,
     the figure marks the radii along the line of centers, and subtracting the known radius from the center distance
     gives the same value.'
 distractors:
