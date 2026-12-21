@@ -24,49 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: measurement-bias-word-choice
+  concept: sampling-interval-bias-in-field-observation
   evidence_kind: stated-purpose
   direction: reduce-transfer
 passage:
   kind: text
   paragraphs:
-  - A coastal observatory compares the brightness of a distant moon at several points in its orbit.
-    Because thin clouds can dim the incoming light, technicians record the sky conditions alongside
-    each reading. They plan to exclude observations made through cloud cover before estimating the
-    moon's usual brightness; otherwise, the estimate may ______ the object's actual reflectivity.
+  - A botanist estimates the average flowering date of a rare orchid from weekly field visits. Several
+    plants may bloom and fade between visits, so the survey records only flowers visible on inspection
+    days. The team plans to report the earliest observed bloom, while acknowledging that its schedule
+    may ______ how early flowering actually begins in the population.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: catalog
-  B: equal
-  C: translate
-  D: understate
+  A: confirm
+  B: calculate
+  C: preserve
+  D: misrepresent
 key: D
 support:
   quotes:
-  - thin clouds can dim the incoming light
+  - may bloom and fade between visits
+  - records only flowers visible on inspection days
 rationale:
 - type: paragraph
-  text: Choice D is correct. Clouds dim the observed light, so including those readings could make
-    the moon seem less reflective than it is.
+  text: Choice D is correct. Because brief blooms can fall between weekly visits, the first flower
+    observed may give an inaccurate picture of when flowering begins.
 - type: paragraph
-  text: Choice A is incorrect. The log catalogs sky conditions, but the estimate is about brightness
-    rather than the record itself.
+  text: Choice A is incorrect. The unobserved intervals prevent the survey from confirming the population’s
+    true earliest date.
 - type: paragraph
-  text: Choice B is incorrect. A dimmed reading would not necessarily match the moon’s actual reflectivity.
+  text: Choice B is incorrect. The survey records an observed date; it does not compute a date from
+    other quantities.
 - type: paragraph
-  text: Choice C is incorrect. The technicians are not converting the measurements into another
-    form; they are correcting for cloud interference.
+  text: Choice C is incorrect. The concern is accuracy of the estimate, not keeping a date unchanged.
 distractors:
 - option: A
-  error: adjacent-task
-  note: The log catalogs sky conditions, but the estimate is about brightness rather than the record
-    itself.
+  error: evidence-reversal
+  note: The unobserved intervals prevent the survey from confirming the population’s true earliest
+    date.
 - option: B
-  error: false-equivalence
-  note: A dimmed reading would not necessarily match the moon’s actual reflectivity.
+  error: task-mismatch
+  note: The survey records an observed date; it does not compute a date from other quantities.
 - option: C
-  error: process-confusion
-  note: The technicians are not converting the measurements into another form; they are correcting
-    for cloud interference.
+  error: meaning-mismatch
+  note: The concern is accuracy of the estimate, not keeping a date unchanged.
