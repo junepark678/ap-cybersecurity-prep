@@ -38,18 +38,18 @@ parts:
       - id: a1
         skill_group: '1.C-1.D'
         kind: setup
-        earns: 'Identifies \(u=\ln x\) and \(dv=x^{-2}\,dx\), or an equivalent valid integration-by-parts choice.'
-        not_earned: 'Chooses an invalid integration-by-parts assignment or gives no valid setup.'
+        earns: 'Identifies a valid integration-by-parts assignment whose product \(u\,dv\) equals the integrand differential, including \(u=\ln x,\ dv=x^{-2}\,dx\) or \(u=x^{-2},\ dv=\ln x\,dx\).'
+        not_earned: 'Gives assignments whose product does not equal \(f(x)\,dx\), or gives no setup.'
         setup: 'Show the assignments for u and dv in the integration-by-parts identity.'
         methods: [integration-by-parts]
         examples:
           earning: {response: '\(u=\ln x,\quad dv=x^{-2}\,dx\)', verdict: 'Earned: these choices make both resulting integrals elementary.'}
-          not_earning: {response: '\(u=x^{-2},\quad dv=\ln x\,dx\)', verdict: 'Not earned: this choice does not provide a useful directly integrable dv.'}
+          not_earning: {response: '\(u=\ln x,\quad dv=x^{-1}\,dx\)', verdict: 'Not earned: these assignments multiply to \((\ln x)/x\,dx\), not \(f(x)\,dx\).'}
       - id: a2
         skill_group: '1.E-1.F'
         kind: procedure
-        earns: 'Uses \(v=-1/x\) and \(du=dx/x\) to obtain \(-\ln x/x+\int x^{-2}\,dx\).'
-        not_earned: 'Uses \(v=1/x\), omits the integral term, or changes its sign.'
+        earns: 'Correctly applies the integration-by-parts identity to the valid assignments shown, with consistent signs and terms; equivalent intermediate expressions are accepted.'
+        not_earned: 'Misapplies the integration-by-parts identity, omits a required term, or has an incorrect sign.'
         depends: {rule: requires, point: a1}
         methods: [integration-by-parts]
         examples:
@@ -116,25 +116,25 @@ parts:
     slot: {strand: u6-improper, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
     tags: {unit: 6, skill_groups: ['3.B-3.D', '3.E-3.G', '4.A-4.E']}
     stem:
-      - {type: paragraph, text: 'Explain why replacing \(f(x)\) by \(1/x\) in the improper integral from the stated integrand changes a convergent integral into a divergent one. Include the relevant comparison or antiderivative limit.'}
+      - {type: paragraph, text: 'Determine whether the improper integral of \(1/x\) from one to infinity converges. Justify your conclusion with a comparison or by evaluating the truncated integral and its limit.'}
     bindings:
       - {in: stem, text: '\(<<lower>>/x\)'}
-    task: 'Explain why replacing \(f(x)\) by \(1/x\) in the improper integral from the stated integrand changes a convergent integral into a divergent one'
-    skeleton: 'Contrast the finite endpoint limit of a logarithmic power integral with the unbounded logarithmic antiderivative of the harmonic integral.'
-    answer: {text: 'The integral of \(1/x\) from 1 to infinity diverges because its truncated integral is \(\ln b\), which tends to infinity, whereas the given integral converges.'}
+    task: 'Determine whether the improper integral of \(1/x\) from one to infinity converges'
+    skeleton: 'Use comparison or the truncated integral limit to determine convergence of the improper integral of one over x.'
+    answer: {text: 'The integral of \(1/x\) from 1 to infinity diverges because its truncated integral is \(\ln b\), which tends to infinity.'}
     solution:
       - {type: math-display, tex: '\int_1^b \frac{1}{x}\,dx=\ln b'}
-      - {type: paragraph, text: 'As \(b\to\infty\), \(\ln b\to\infty\), so \(\int_1^\infty 1/x\,dx\) diverges. In contrast, part (b) has finite value \(1\).'}
+      - {type: paragraph, text: 'As \(b\to\infty\), \(\ln b\to\infty\), so \(\int_1^\infty 1/x\,dx\) diverges.'}
     methods:
       - {name: truncated-integral-limit, summary: 'Evaluate the integral of 1/x on a finite interval and take the upper-endpoint limit.'}
-      - {name: antiderivative-comparison, summary: 'Compare the improper-integral endpoint behavior of 1/x with that found for f.'}
-    space: {pages: 1, fits: 'One truncated integral and its limit establish divergence and contrast with part (b).'}
+      - {name: antiderivative-comparison, summary: 'Compare 1/x with a known divergent positive integrand.'}
+    space: {pages: 1, fits: 'A comparison or one truncated integral and its limit establish divergence.'}
     rubric:
       - id: c1
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Identifies the truncated integral of \(1/x\) from \(1\) to \(b\) as \(\ln b\), or gives an equivalent antiderivative evaluation.'
-        not_earned: 'Uses \(1/x\) as the antiderivative, omits the lower endpoint, or gives no integral evaluation.'
+        earns: 'Evaluates the truncated integral of \(1/x\) as \(\ln b\), or gives a valid comparison that establishes its divergence.'
+        not_earned: 'Uses \(1/x\) as the antiderivative, omits the lower endpoint, or gives no integral evaluation or valid comparison.'
         methods: [truncated-integral-limit, antiderivative-comparison]
         examples:
           earning: {response: '\(\int_1^b \frac{1}{x}\,dx=\ln b\)', verdict: 'Earned: the finite-interval integral is evaluated correctly.'}
@@ -142,12 +142,12 @@ parts:
       - id: c2
         skill_group: '3.E-3.G'
         kind: justification
-        earns: 'Uses \(\ln b\to\infty\) as \(b\to\infty\) to conclude that the improper integral of \(1/x\) diverges, and contrasts this with the finite value in part (b).'
-        not_earned: 'Claims convergence because the integrand tends to zero or fails to state the truncated integral limit.'
+        earns: 'Uses a valid comparison argument or establishes that the truncated integral of \(1/x\) tends to infinity, and concludes that its improper integral diverges.'
+        not_earned: 'Claims convergence because the integrand tends to zero or gives no valid divergence argument.'
         depends: {rule: requires, point: c1}
         methods: [truncated-integral-limit, antiderivative-comparison]
         examples:
-          earning: {response: '\(\ln b\to\infty\), so the integral diverges, unlike the finite integral in part (b).', verdict: 'Earned: the unbounded limit establishes divergence and makes the contrast.'}
+          earning: {response: '\(\ln b\to\infty\), so the integral diverges.', verdict: 'Earned: the unbounded truncated integral establishes divergence.'}
           not_earning: {response: '\(1/x\to0\), so the integral converges.', verdict: 'Not earned: a zero integrand limit does not establish convergence.'}
       - id: c3
         skill_group: '4.A-4.E'
