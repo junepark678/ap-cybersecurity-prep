@@ -101,14 +101,15 @@ def check_q07() -> dict[str, Any]:
 
 
 Q08_TASK = (
-    r"When does it attain minimum speed for <<interval_start>><=t<=<<interval_end>>? "
-    r"Give the time to the nearest thousandth."
+    r"For \(<<interval_start>>\le t\le <<interval_end>>\), when is its speed minimum? "
+    r"Give time in seconds to the nearest thousandth."
 )
 Q08_BINDINGS = [
     bound(
         "stem",
-        "A delivery robot has velocity components vx(t)=t-<<center_time>> and vy(t)=sin(t), "
-        "in meters per second. " + Q08_TASK,
+        r"A delivery robot's velocity components are \(v_x(t)=t-<<center_time>>\) and "
+        r"\(v_y(t)=\sin t\) m/s, where \(t\) is elapsed time in seconds. "
+        + Q08_TASK,
         "0",
     ),
     bound("path", "sqrt((x-<<center_time>>)^2+sin(x)^2)"),
@@ -128,6 +129,16 @@ def check_q08() -> dict[str, Any]:
 
     def slope(t: float) -> float:
         return 2 * (t - c) + math.sin(2 * t)
+
+    def slope_derivative(t: float) -> float:
+        return 2 + 2 * math.cos(2 * t)
+
+    need(
+        slope_derivative(lo) >= 0
+        and slope_derivative(hi) >= 0
+        and slope(lo) < 0 < slope(hi),
+        "squared-speed derivative is strictly increasing and crosses zero",
+    )
 
     left_root, right_root = c, hi
     for _ in range(100):
@@ -177,7 +188,7 @@ def check_q08() -> dict[str, Any]:
     return record(
         "numeric",
         f"{critical:.13g}",
-        ["bisect-derivative-of-squared-speed", "golden-section-minimum-of-speed"],
+        ["unique-zero-of-increasing-squared-speed-derivative", "golden-section-minimum-of-speed"],
         f"{abs(critical - typed):.2g}",
         active=True,
         rounded=rounded_text(critical),
