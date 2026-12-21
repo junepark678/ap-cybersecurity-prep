@@ -27,7 +27,7 @@ export function activePaths(form: string) {
   return cases;
 }
 
-// BC-3 B01 specifies the table settings in its written calculator instructions.
+// BC-3 B01 and BC-5 B03 specify the table settings in their written calculator instructions.
 export function limitTable(reads: string) {
   const settings = /Start x(?: to|=)\s*(-?\d+(?:\.\d+)?)\s+and Step(?: to|=)\s*(\d+(?:\.\d+)?)/.exec(reads);
   if (!settings) throw new Error(`Missing table settings: ${reads}`);
@@ -42,6 +42,7 @@ export function verticalWindow(id: string, step: Graph): [number, number] {
     throw new Error(`Missing or invalid vertical window for ${id}`);
   }
   if (id === 'bc-4-frq-a-q01.a.1') return [0, 4];
+  if (id === 'bc-5-frq-a-q01.c.1') return [-12, 6];
   if (id.startsWith('bc-4-mcq-b-q02.')) return [-0.15, 0.15];
   return [-10, 10];
 }
@@ -63,6 +64,25 @@ export function tolerance(op: Step['op'], target: number) {
     case 'derivative': return Math.abs(target) * 1e-8;
     default: return 1e-8;
   }
+}
+
+// Additional calculations requested in a step's instructions.
+export function scalarChecks(id: string, step: Scalar) {
+  const main = { input: scalarInput(step), reference: expected[id]! };
+  if (id === 'bc-5-frq-a-q01.c.2') {
+    return [main, ...[0.7802361022, 14].map(t => ({
+      input: scalarInput({ ...step, to: String(t) }),
+      reference: 7 * (1 - Math.cos(0.36 * t)) / 0.36 - 1.8 * t - 0.09 * t ** 2,
+    }))];
+  }
+  if (id === 'bc-5-frq-a-q01.d.1') {
+    return [main, ...[3, 10].map(t => ({
+      input: scalarInput({ op: 'evaluate', expr: step.expr, at: String(t) }),
+      reference: 7 * Math.sin(0.36 * t) - 1.8 - 0.18 * t,
+    }))];
+  }
+  if (id === 'bc-5-mcq-b-q13.1') return [main, { input: '0.51^6/6', reference: 0.51 ** 6 / 6 }];
+  return [main];
 }
 
 // B10 and B12 explicitly carry a ten-place constant into the second input.
@@ -133,7 +153,13 @@ export function graphSearches(id: string, step: Graph): Search[] {
     throw new Error('Missing plot reference for ' + id);
   }
   const range = step.interval;
-  if (id === 'bc-5-mcq-b-q02.2') return [{ range: ['1', '1.2'], kind: 'root', features: [target] }];
+  if (id === 'bc-5-frq-a-q01.c.1') {
+    return [
+      { range: ['0', '14'], kind: 'root', features: [{ x: 0.7802361022 }, target] },
+      { range, kind: 'root', features: [target] },
+      { range: ['0', '1'], kind: 'root', features: [{ x: 0.7802361022 }] },
+    ];
+  }
   if (id === 'bc-4-mcq-b-q02.2') {
     const heights = [...step.reads.matchAll(/approximately ([−-]?\d+\.\d+)/g)]
       .map(match => Number(match[1]!.replace('−', '-')));

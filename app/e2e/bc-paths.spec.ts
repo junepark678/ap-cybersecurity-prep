@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { activePaths, expected, graphSearches, limitTable, scalarInput, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
+import { activePaths, expected, graphSearches, limitTable, scalarChecks, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
 import { expect, test } from './fixtures.ts';
 
 const row = (calculator: Locator, n: number) => calculator.getByRole('textbox', { name: `Expression ${n}`, exact: true });
@@ -46,15 +46,15 @@ test.describe('BC-2 through BC-5 active calculator paths @file', () => {
         const rows = calculator.locator('.Graph__table tbody tr');
         const tableXs = form === 'bc-5' ? [start, start + increment, start + 2 * increment] : [-0.001, 0.001];
         for (const [index, x] of tableXs.entries()) {
-          const row = rows.nth(index + 1);
+          const row = rows.nth(form === 'bc-5' ? index : index + 1);
           await expect(row.locator('th')).toHaveText(String(x));
           const reference = form === 'bc-5'
             ? (3 * x + Math.sin(x)) / Math.sqrt(7 * x ** 2 + 4) : target;
-          await expect(row.locator('td').first()).toHaveText(String(rounded(reference, 6)));
+          await expect(row.locator('td').first()).toHaveText(String(rounded(reference, form === 'bc-5' ? 9 : 6)));
         }
       } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
         for (const { range: [left, right], kind, features } of graphSearches(id, step)) {
-          const value = (s: string) => s === 'pi' ? Math.PI : Number(s);
+          const value = (s: string) => s === 'pi' ? Math.PI : s === 'pi/2' ? Math.PI / 2 : Number(s);
           for (const { x } of features) {
             expect(x, id).toBeGreaterThanOrEqual(value(left));
             expect(x, id).toBeLessThanOrEqual(value(right));
@@ -81,6 +81,17 @@ test.describe('BC-2 through BC-5 active calculator paths @file', () => {
           await calculator.getByLabel('Show', { exact: true }).selectOption({ label });
           const options = calculator.getByRole('listbox', { name: 'Points found' }).getByRole('option');
           for (const { x, y } of features) {
+            if (id === 'bc-5-mcq-b-q02.2') {
+              const band = calculator.getByRole('listitem').filter({ hasText: /possible root between/ });
+              await expect(band).toHaveCount(1);
+              const bounds = (await band.innerText()).match(/between ([\d.]+) and ([\d.]+)\.$/);
+              const lo = Number(bounds?.[1]);
+              const hi = Number(bounds?.[2]);
+              expect(lo).toBeLessThanOrEqual(x);
+              expect(hi).toBeGreaterThanOrEqual(x);
+              expect(hi - lo).toBeLessThanOrEqual(tolerance('root', x));
+              continue;
+            }
             await expect.poll(async () => (await options.allTextContents()).some(text => {
               if ((kind === 'minimum' || kind === 'maximum') && !text.toLowerCase().includes(kind)) return false;
               const pair = text.replace(/−/g, '-').match(/\(([-\d.]+),\s*([-\d.]+)\)/);
@@ -97,11 +108,13 @@ test.describe('BC-2 through BC-5 active calculator paths @file', () => {
           await expect.poll(() => readout(after), { message: `${id} above axis after crossing` }).toBeGreaterThan(0);
         }
       } else {
-        const field = await enter(calculator, scalarInput(step));
-        // The UI rounds to twelve significant digits. Vitest checks the unrounded value.
-        const rounding = 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(target))) - 11);
-        await expect.poll(async () => Math.abs(await readout(field) - target), { message: id })
-          .toBeLessThanOrEqual(tolerance(step.op, target) + rounding);
+        for (const { input, reference } of scalarChecks(id, step)) {
+          const field = await enter(calculator, input);
+          // The UI rounds to twelve significant digits. Vitest checks the unrounded value.
+          const rounding = 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(reference))) - 11);
+          await expect.poll(async () => Math.abs(await readout(field) - reference), { message: id })
+            .toBeLessThanOrEqual(tolerance(step.op, reference) + rounding);
+        }
       }
       await calculator.getByRole('button', { name: 'Clear all', exact: true }).click();
     }
