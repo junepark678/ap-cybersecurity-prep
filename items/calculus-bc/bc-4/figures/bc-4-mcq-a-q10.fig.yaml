@@ -1,0 +1,18 @@
+schema_version: 1
+id: bc-4-mcq-a-q10
+kind: function-graph
+title: Graph of f on the interval from 0 to 4
+window:
+  x: [-1, 5]
+  y: [-1, 10]
+grid:
+  step: 1
+scale: 42
+curves:
+- id: f
+  expr: 2*x+1
+  domain: [0, 4]
+  label: {text: y = f(x), x: '3.2', y: '3.5', anchor: end}
+points:
+- {curve: f, x: 0, y: 1, mark: filled}
+- {curve: f, x: 4, y: 9, mark: filled}

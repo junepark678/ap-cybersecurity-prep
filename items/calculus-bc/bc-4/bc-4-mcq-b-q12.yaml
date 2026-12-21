@@ -1,0 +1,46 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q12
+slot: {number: 41, module: mcq-b, unit: 6, strand: u6-integral-properties, skill_group: 1.E-1.F, representation: analytic, figure: none, family: algebraic, context: none, calculator: {class: active, ops: [integral, evaluate]}, answer_form: decimal-3, check: numeric, difficulty: hard, seconds: 220, option_order: natural-numeric, planned_key: A, fingerprint: {task_shape: solve-parameter, given: formula, concept: constant-making-net-integral-zero}}
+stem:
+  - type: paragraph
+    text: >-
+      On the interval \([2,4]\), the integral of \(\sqrt{1+x^3}-cx^2\)
+      is zero. What is the value of \(c\), to the nearest thousandth?
+options:
+  A: '\(0.575\)'
+  B: '\(0.600\)'
+  C: '\(1.790\)'
+  D: '\(5.371\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      By linearity, the two integrals below are equal. The calculator gives
+      \(\int_2^4 \sqrt{1+x^3}\,dx\approx 10.7415871151\).
+  - type: math-display
+    tex: '\int_2^4 \sqrt{1+x^3}\,dx=c\int_2^4 x^2\,dx=c\left[\frac{x^3}{3}\right]_2^4'
+  - type: paragraph
+    text: 'Divide the numerical integral by \((4^3-2^3)/3\) to get \(c\approx 0.575442167\), which rounds to 0.575.'
+methods:
+  - {name: linearity-and-definite-integral, summary: Separate the integrals and divide the numerical integral by the exact integral of the coefficient function.}
+distractors:
+  - {option: B, error: average-the-pointwise-coefficient, note: Divides the entire integrand by x squared before setting the integral to zero and takes the unweighted average of sqrt(1+x^3)/x^2.}
+  - {option: C, error: drop-the-square-on-the-coefficient-function, note: Divides by the integral of x instead of the integral of x squared.}
+  - {option: D, error: treat-cx-squared-as-constant, note: Divides by the interval length and finds the average height of the radical curve.}
+calculator_path:
+  - op: integral
+    expr: sqrt(1+x^3)
+    from: '2'
+    to: '4'
+    reads: The radical integral is approximately 10.7415871151.
+  - op: evaluate
+    expr: 10.7415871151/((4^3-2^3)/3)
+    reads: The quotient is approximately 0.575442167, which rounds to 0.575.
+skeleton: Use linearity to balance a numerical integral against a constant multiple of a power function integral.
+params: {left: 2, right: 4, shift: 1, radicand_power: 3, coefficient_power: 2}
+bindings:
+  - {in: stem, at: '0', text: 'On the interval \([<<left>>,<<right>>]\), the integral of \(\sqrt{<<shift>>+x^<<radicand_power>>}-cx^<<coefficient_power>>\) is zero. What is the value of \(c\), to the nearest thousandth?'}
+  - {in: path, text: 'sqrt(<<shift>>+x^<<radicand_power>>)'}
+task: 'What is the value of \(c\), to the nearest thousandth?'
