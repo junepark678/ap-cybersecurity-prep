@@ -1,0 +1,58 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q05
+slot:
+  number: 34
+  module: mcq-b
+  unit: 9
+  strand: u9-planar-motion
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: vector, concept: position-from-velocity-vector-numerical}
+stem:
+  - type: paragraph
+    text: >-
+      A particle moves in the plane with velocity components \(v_x(t)=e^t\) and
+      \(v_y(t)=e^{-t}\). At time \(t=0\), its position is \((2,1)\). What is its x-coordinate
+      at \(t=1\), to the nearest thousandth?
+options:
+  A: '\(1.718\)'
+  B: '\(2.718\)'
+  C: '\(3.718\)'
+  D: '\(4.718\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      Position is initial position plus the integral of velocity. Thus
+      \(x(1)=2+\int_0^1 e^t\,dt=2+(e-1)\approx3.718\) and
+      \(y(1)=1+\int_0^1 e^{-t}\,dt=1+(1-e^{-1})\approx1.632\).
+methods:
+  - name: integrate-components
+    summary: Integrate each velocity component over the time interval and add its displacement to the corresponding initial coordinate.
+  - name: antiderivatives-components
+    summary: Evaluate an antiderivative of each component at the two time endpoints, then add each displacement to the initial position.
+distractors:
+  - {option: A, error: omit-initial-position, note: Uses the two displacements as the final coordinates and omits the given initial coordinates.}
+  - {option: B, error: omit-x-initial-position, note: Reports the x displacement alone without adding the initial x-coordinate.}
+  - {option: D, error: double-x-displacement, note: Doubles the x displacement before adding it to the initial coordinate.}
+calculator_path:
+  - {op: integral, expr: exp(x), from: '0', to: '1', reads: x displacement 1.718 to three decimal places}
+skeleton: Integrate both components of a velocity vector and add each displacement to the initial coordinate.
+params: {time_start: 0, time_end: 1, initial_x: 2, initial_y: 1}
+bindings:
+  - in: stem
+    text: 'A particle moves in the plane with velocity components \(v_x(t)=e^t\) and \(v_y(t)=e^{-t}\). At time \(t=<<time_start>>\), its position is \((<<initial_x>>,<<initial_y>>)\). What is its x-coordinate at \(t=<<time_end>>\), to the nearest thousandth?'
+  - {in: path, text: 'exp(x)'}
+task: What is its x-coordinate at \(t=1\), to the nearest thousandth?

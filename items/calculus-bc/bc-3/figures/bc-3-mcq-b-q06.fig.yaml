@@ -1,0 +1,13 @@
+schema_version: 1
+id: bc-3-mcq-b-q06
+kind: function-graph
+title: Graph of f
+window: {x: [-1, 1], y: [-1, 1]}
+grid: {step: 1}
+scale: 52
+curves:
+  - id: f
+    expr: x^2-1
+    domain: [-1, 1]
+    label: {text: y = f(x), x: '1.4', y: '1.2'}
+points: []
