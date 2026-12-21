@@ -24,51 +24,48 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: singular-head-with-of-phrase
+  concept: singular-collective-with-plural-intervening-modifier
   evidence_kind: intervening-modifier
   direction: singular-subject-with-plural-nearby-noun
 passage:
   kind: text
   paragraphs:
-  - At a regional history center, archivists maintain a catalog of entries for petitions sent to
-    the county board. Each entry records the date received, the neighborhood represented, and the
-    action requested. Staff add new petitions every month, so the catalog ______ current as the
-    collection grows.
+  - In a coastal ecology lab, researchers tracked a population of marsh snails at three sampling
+    sites. A field log lists the snails collected at each site; another table records salinity there.
+    The study team, including technicians who catalog dozens of snails each week, ______ useful
+    for comparing the population counts across the marsh.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: is
-  B: are
-  C: was
-  D: were
+  A: finds the field log
+  B: find
+  C: found
+  D: have found
 key: A
 support:
   quotes:
-  - Staff add new petitions every month
-  - the catalog
+  - The study team, including technicians who catalog dozens of snails each week
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The singular head noun “catalog” is the subject of “is”; the plural
-    “entries” appears only inside a phrase beginning with “of.”
+  text: Choice A is correct. The singular subject “study team” takes “finds”; the plural “technicians”
+    is inside an intervening modifier and does not control the verb.
 - type: paragraph
-  text: Choice B is incorrect. “Are” agrees with the nearby plural noun “entries,” but “entries”
-    is inside an of-phrase and is not the subject.
+  text: Choice B is incorrect. “Find” is plural and does not agree with the singular subject “team.”
 - type: paragraph
-  text: Choice C is incorrect. “Was” is singular but shifts the present description to the past.
+  text: Choice C is incorrect. “Found” shifts the present description into past tense.
 - type: paragraph
-  text: Choice D is incorrect. “Were” is plural and past, so it matches neither the singular subject
-    nor the present-time context.
+  text: Choice D is incorrect. “Have found” is plural and present perfect, while “team” is singular
+    and the sentence describes a current comparison.
 distractors:
 - option: B
-  error: plural-nearby-noun
-  note: “Are” agrees with the nearby plural noun “entries,” but “entries” is inside an of-phrase
-    and is not the subject.
+  error: number-disagreement
+  note: “Find” is plural and does not agree with the singular subject “team.”
 - option: C
-  error: past-tense
-  note: “Was” is singular but shifts the present description to the past.
+  error: tense-shift
+  note: “Found” shifts the present description into past tense.
 - option: D
-  error: plural-and-past
-  note: “Were” is plural and past, so it matches neither the singular subject nor the present-time
-    context.
+  error: number-and-tense
+  note: “Have found” is plural and present perfect, while “team” is singular and the sentence describes
+    a current comparison.

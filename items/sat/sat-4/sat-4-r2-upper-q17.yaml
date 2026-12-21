@@ -23,49 +23,47 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-boundary
-  concept: singular-possessive-determiner
-  evidence_kind: independent-clauses
-  direction: conclusion-after-evidence
+  task_shape: pronoun-antecedent-agreement
+  concept: each-singular-possessive-archive
+  evidence_kind: singular-each-with-plural-context
+  direction: select-singular-possessive
 passage:
   kind: text
   paragraphs:
-  - During a review of town tax records, clerks compare handwritten ledgers with annual totals copied
-    into a bound register. Several ledgers contain notes in the margins, but every ledger must retain
-    ______ original cover when it is returned to storage.
+  - In a survey of two neighborhood archives, volunteers compare the condition of a map in each
+    collection. The East Archive has a climate-controlled cabinet, while the West Archive stores
+    maps in an open reading room. Each archive logs ______ conservation needs before the annual
+    review.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: their
   B: its
-  C: it’s
-  D: they’re
+  C: his
+  D: her
 key: B
 support:
   quotes:
-  - every ledger must retain
-  - original cover
+  - Each archive logs
   convention: pronoun-antecedent-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. “Every ledger” is singular, so the possessive determiner for the cover
-    belonging to each ledger is “its.”
+  text: Choice B is correct. “Each archive” is singular, so the singular possessive “its” refers
+    to each archive in turn.
 - type: paragraph
-  text: Choice A is incorrect. “Their” assigns plural possession, while “every ledger” refers to
-    each ledger individually.
+  text: Choice A is incorrect. “Their” requires a plural antecedent, but “each archive” is singular.
 - type: paragraph
-  text: Choice C is incorrect. “It’s” means “it is” or “it has” and cannot mark possession before
-    “cover.”
+  text: Choice C is incorrect. “His” assigns a human masculine referent to an archive.
 - type: paragraph
-  text: Choice D is incorrect. “They’re” means “they are,” so it cannot modify the noun “cover.”
+  text: Choice D is incorrect. “Her” assigns a human feminine referent to an archive.
 distractors:
 - option: A
-  error: plural-possessor
-  note: “Their” assigns plural possession, while “every ledger” refers to each ledger individually.
+  error: plural-antecedent
+  note: “Their” requires a plural antecedent, but “each archive” is singular.
 - option: C
-  error: contraction
-  note: “It’s” means “it is” or “it has” and cannot mark possession before “cover.”
+  error: human-masculine-reference
+  note: “His” assigns a human masculine referent to an archive.
 - option: D
-  error: wrong-contraction
-  note: “They’re” means “they are,” so it cannot modify the noun “cover.”
+  error: human-feminine-reference
+  note: “Her” assigns a human feminine referent to an archive.

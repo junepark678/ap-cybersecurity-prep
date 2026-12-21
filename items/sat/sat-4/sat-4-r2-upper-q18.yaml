@@ -24,51 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: semicolon-between-independent-clauses
+  concept: semicolon-between-independent-clauses-with-modifier
   evidence_kind: two-independent-clauses
-  direction: related-details
+  direction: join-related-claims
 passage:
   kind: text
   paragraphs:
-  - A conservator records the pigments used on a painted theater backdrop. Another record maps patches
-    where the fabric has been repaired. The two documents answer separate questions______read together,
-    they help staff plan safe storage.
+  - The museum curator keeps one card listing pigments and another describing fabric repairs. Each
+    card answers a different storage question______read side by side, the cards reveal which materials
+    need extra support.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: '; '
-  B: ','
-  C: 'that '
-  D: 'because '
+  B: ', '
+  C: 'because '
+  D: 'which '
 key: A
 support:
   quotes:
-  - The two documents answer separate questions
-  - read together, they help staff plan safe storage
+  - Each card answers a different storage question
+  - read side by side, the cards reveal which materials need extra support
   convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice A is correct. “The two documents answer separate questions” and “read together, they
-    help staff plan safe storage” each have a subject and a finite verb, so a semicolon joins the
-    independent clauses.
+  text: Choice A is correct. “Each card answers a different storage question” and “read side by
+    side, the cards reveal which materials need extra support” are independent clauses, so a semicolon
+    joins them.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice B is incorrect. A comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. “That” would introduce a clause, but “questions” has no role in “that
-    read together, they help staff plan safe storage.”
+  text: Choice C is incorrect. “Because read side by side” lacks a subject and finite verb to complete
+    the dependent clause.
 - type: paragraph
-  text: Choice D is incorrect. “Because” makes the second clause a reason the documents answer separate
-    questions, which the passage does not establish.
+  text: Choice D is incorrect. “Which read side by side” does not form a clause that can connect
+    the two statements.
 distractors:
 - option: B
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: A comma alone cannot join these two independent clauses.
 - option: C
-  error: missing-clause-role
-  note: “That” would introduce a clause, but “questions” has no role in “that read together, they
-    help staff plan safe storage.”
+  error: subordinate-clause-fragment
+  note: “Because read side by side” lacks a subject and finite verb to complete the dependent clause.
 - option: D
-  error: illogical-subordinator
-  note: “Because” makes the second clause a reason the documents answer separate questions, which
-    the passage does not establish.
+  error: unattached-relative-pronoun
+  note: “Which read side by side” does not form a clause that can connect the two statements.
