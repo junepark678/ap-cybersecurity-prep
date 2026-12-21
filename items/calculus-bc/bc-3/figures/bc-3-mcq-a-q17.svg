@@ -53,7 +53,7 @@
 <text x="12" y="192" font-style="italic">y</text>
 </g>
 <g clip-path="url(#plot)">
-<polyline class="curve" data-curve="derivative" data-expr="" fill="none" stroke="#111111" stroke-width="2.2" points="82,102 118,210 154,282 190,210 226,138 262,210 298,138"/>
+<polyline class="curve" data-curve="derivative" data-expr="" fill="none" stroke="#111111" stroke-width="2.2" points="82,102 118,210 154,282 190,210 226,138 262,246 298,138"/>
 </g>
 <text class="curve-label" x="271" y="253.2" text-anchor="start" fill="#111111" font-style="italic">f′(x)</text>
 </g>

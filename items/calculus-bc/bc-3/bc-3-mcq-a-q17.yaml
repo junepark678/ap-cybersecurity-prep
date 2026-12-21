@@ -27,35 +27,35 @@ slot:
     concept: inflection-count-from-derivative-graph
 stem:
 - type: paragraph
-  text: The graph shown is the graph of the derivative f′ of a differentiable function f. How many inflection points
-    does f have on the interval −3 < x < 3?
+  text: The graph shows the derivative \(f'\) of a differentiable function \(f\).
+    How many inflection points does \(f\) have on the interval \(-3 < x < 3\)?
 - type: figure
 options:
   A: \(3\)
-  B: \(7\)
-  C: \(11\)
+  B: \(4\)
+  C: \(5\)
   D: \(15\)
 key: A
 solution:
 - type: paragraph
-  text: An inflection point occurs where concavity changes, which corresponds to f′ changing from increasing to
-    decreasing or vice versa. The graph of f′ has local extrema at x = −1, 1, and 2 in the stated interval, so f
-    has 3 inflection points.
+  text: A change in concavity of \(f\) occurs where \(f'\) switches between increasing and decreasing.
+    Reading from left to right, the graph of \(f'\) falls, rises, falls, and rises. The switches occur
+    at \(x=-1\), \(x=1\), and \(x=2\), so \(f\) has three inflection points on the given interval.
 methods:
 - name: count-turns-of-derivative
-  summary: Count the interior local extrema of f′; each changes the sign of f″ and hence the concavity of f.
-- name: track-monotonicity-of-derivative
-  summary: Partition the graph of f′ into increasing and decreasing intervals and count their switches.
+  summary: Count the interior turning points where f′ switches direction and the concavity of f changes.
+- name: compare-slopes-of-derivative
+  summary: Read the sign of the slope on each segment of f′ and count changes in the sign between adjacent segments.
 distractors:
 - option: B
   error: count-intercepts
-  note: Count the four x-intercepts of f′ rather than the changes in monotonicity of f′.
+  note: Treat each of the four zeros of f′ as an inflection point of f.
 - option: C
-  error: count-vertices-and-intercepts
-  note: Mix the three turning points with two nearby crossings and count five events.
+  error: count-interior-integer-inputs
+  note: Count every integer x-value strictly between the endpoints as an inflection point.
 - option: D
-  error: count-all-segment-joins
-  note: Treat every plotted vertex and axis crossing as an inflection point of f.
+  error: sum-vertical-changes
+  note: Add the magnitudes of the vertical changes along f′ in place of counting its changes of direction.
 skeleton: Count interior reversals in the monotonicity of a derivative graph to identify changes in the original
   function’s concavity.
 params:
@@ -72,16 +72,16 @@ params:
   x4: 1
   y4: 2
   x5: 2
-  y5: 0
+  y5: -1
   x6: 3
   y6: 2
 bindings:
 - in: stem
   at: '0'
-  text: The graph shown is the graph of the derivative f′ of a differentiable function f.
+  text: The graph shows the derivative \(f'\) of a differentiable function \(f\).
 - in: stem
   at: '0'
-  text: How many inflection points does f have on the interval <<left>> < x < <<right>>?
+  text: How many inflection points does \(f\) have on the interval \(<<left>> < x < <<right>>\)?
 - in: figure
   at: curves.derivative.data.0.0
   text: <<x0>>
@@ -127,12 +127,12 @@ bindings:
 - in: figure
   at: curves.derivative.label
   text: f′(x)
-task: How many inflection points does f have on the interval −3 < x < 3?
+task: How many inflection points does \(f\) have on the interval \(-3 < x < 3\)?
 figure:
   spec: figures/bc-3-mcq-a-q17.fig.yaml
   svg: figures/bc-3-mcq-a-q17.svg
   alt: Graph of the curve f′(x) on the interval from x = −3 to 3, with no marked points.
   long_description: 'The curve f′(x) is drawn through the points (−3, 3), (−2, 0), (−1, −2), (0, 0), (1, 2), (2,
-    0) and (3, 2). Between neighbouring points the curve f′(x) is a line segment: it falls from (−3, 3) to (−2,
+    −1) and (3, 2). Between neighbouring points the curve f′(x) is a line segment: it falls from (−3, 3) to (−2,
     0), falls from (−2, 0) to (−1, −2), rises from (−1, −2) to (0, 0), rises from (0, 0) to (1, 2), falls from (1,
-    2) to (2, 0) and rises from (2, 0) to (3, 2).'
+    2) to (2, −1) and rises from (2, −1) to (3, 2).'

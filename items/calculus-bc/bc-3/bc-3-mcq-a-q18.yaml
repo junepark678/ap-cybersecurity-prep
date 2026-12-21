@@ -27,34 +27,33 @@ slot:
     concept: center-and-radius-from-interval-data
 stem:
 - type: paragraph
-  text: A power series centered at c has interval of convergence (−7, 11]. What is its radius of convergence?
-- type: math-display
-  tex: \sum_{n=0}^{\infty} a_n(x-c)^n
+  text: The power series \(\sum_{n=0}^{\infty} a_n(x-c)^n\) has interval of convergence \((-7,11]\).
+    What is its radius of convergence?
 options:
-  A: \(2\)
-  B: \(5\)
-  C: \(9\)
-  D: \(16\)
+  A: \(3.5\)
+  B: \(8.5\)
+  C: \(9.0\)
+  D: \(11.0\)
 key: C
 solution:
 - type: paragraph
-  text: The radius is half the distance between the endpoints. The interval (−7, 11] has midpoint 2 and half-length
-    9, so its radius of convergence is 9.
+  text: The endpoints are each one radius from the center, whether or not the series converges there.
+    The radius is half the distance between \(-7\) and \(11\), which is \(\frac{11-(-7)}{2}=9\).
 methods:
 - name: half-interval-length
-  summary: Find the interval midpoint and take half the distance between the endpoints.
-- name: endpoint-distance
-  summary: Use the center of convergence interval and measure the distance to either endpoint.
+  summary: Take half the distance between the endpoints of the convergence interval.
+- name: match-centers-from-endpoints
+  summary: Test a proposed radius by moving inward from each endpoint and checking that both moves reach the same center.
 distractors:
 - option: A
   error: halve-left-endpoint-distance
-  note: Use half the distance from −7 to 0 rather than half the full interval width.
+  note: Use only the distance from the left endpoint to the origin as the interval width and halve it.
 - option: B
-  error: halve-right-endpoint-distance
-  note: Use half the distance from 0 to 11 rather than half the full interval width.
+  error: advance-past-open-endpoint
+  note: Replace the excluded left endpoint with the first included integer before taking half the width.
 - option: D
-  error: use-full-width
-  note: Report a value unrelated to the interval width rather than taking half the endpoint distance.
+  error: assume-center-at-origin
+  note: Assume the series is centered at the origin and use the distance from there to the right endpoint.
 skeleton: Find the radius by taking half the distance between the endpoints of a power series convergence interval.
 params:
   left: -7
@@ -63,8 +62,5 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: A power series centered at c has interval of convergence (<<left>>, <<right>>]. What is its radius of convergence?
-- in: stem
-  at: '1'
-  text: \[\sum_{n=<<start>>}^{\infty} a_n(x-c)^n\]
+  text: The power series \(\sum_{n=<<start>>}^{\infty} a_n(x-c)^n\) has interval of convergence \((<<left>>,<<right>>]\).
 task: What is its radius of convergence?
