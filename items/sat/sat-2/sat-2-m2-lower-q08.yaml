@@ -36,16 +36,16 @@ rationale:
   text: Choice C is correct. Set 2x + 1 = −x + 10. Then 3x = 9, so x = 3. Substitution gives y = 7 in
     both equations, confirming their intersection.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts the constants in reverse order while combining the x-terms, producing
-    3x = −9.
+  text: Choice A is incorrect. Reverses the constants to get 3x = −9, then reports −9 without dividing
+    by 3.
 - type: paragraph
   text: Choice B is incorrect. Reaches 3x = 9 but changes the sign when dividing to isolate x.
 - type: paragraph
   text: Choice D is incorrect. Obtains 3x = 9 and reports 9 without dividing by 3.
 distractors:
 - option: A
-  error: reverses-subtraction
-  note: Subtracts the constants in reverse order while combining the x-terms, producing 3x = −9.
+  error: reports-before-dividing
+  note: Reverses the constants to get 3x = −9, then reports the right-hand side without dividing by 3.
 - option: B
   error: sign-error-isolation
   note: Reaches 3x = 9 but changes the sign when dividing to isolate x.

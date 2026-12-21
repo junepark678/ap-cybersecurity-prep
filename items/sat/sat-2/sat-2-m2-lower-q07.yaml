@@ -46,7 +46,7 @@ distractors:
     = 2.
 - value: '100'
   error: squares-constants-only
-  note: Subtracts or combines the constant terms and loses the variable terms.
+  note: Squares only the difference of the constants, (5 − (−5))² = 100, and omits the variable terms.
 skeleton: Simplify a difference of squared binomials by expansion or the difference-of-squares identity.
 params:
   a: 5
