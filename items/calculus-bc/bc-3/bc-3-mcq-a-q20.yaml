@@ -44,7 +44,7 @@ stem:
   - - '2.01'
     - '5.9'
     - '2.1'
-  alt: Table of values. x = g′(x), h′(x); 1.99 = 6.1, 1.9; 2 = 6, 2; 2.01 = 5.9, 2.1.
+  alt: Table of values. x = 1.99, g′(x) = 6.1, h′(x) = 1.9; x = 2, g′(x) = 6, h′(x) = 2; x = 2.01, g′(x) = 5.9, h′(x) = 2.1.
 - type: math-display
   tex: \lim_{x\to 2}\frac{g(x)}{h(x)}
 options:
