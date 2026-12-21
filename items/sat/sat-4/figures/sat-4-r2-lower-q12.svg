@@ -1,54 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="315" height="892" viewBox="0 0 315 892" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="508" viewBox="0 0 315 508" role="img" font-family="sans-serif" font-size="12">
 <title>Nesting pairs at restored marshes</title>
-<rect width="315" height="892" fill="#ffffff"/>
-<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="24" data-left="62" data-top="62" data-scale="32" data-count="4" data-catw="56">
+<rect width="315" height="508" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="24" data-left="62" data-top="62" data-scale="16" data-count="4" data-catw="56">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Nesting pairs at restored marshes</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="830" x2="286" y2="830"/>
-<line x1="62" y1="702" x2="286" y2="702"/>
-<line x1="62" y1="574" x2="286" y2="574"/>
 <line x1="62" y1="446" x2="286" y2="446"/>
+<line x1="62" y1="382" x2="286" y2="382"/>
 <line x1="62" y1="318" x2="286" y2="318"/>
+<line x1="62" y1="254" x2="286" y2="254"/>
 <line x1="62" y1="190" x2="286" y2="190"/>
+<line x1="62" y1="126" x2="286" y2="126"/>
 <line x1="62" y1="62" x2="286" y2="62"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="830" x2="286" y2="830"/>
-<line x1="62" y1="62" x2="62" y2="830"/>
+<line x1="62" y1="446" x2="286" y2="446"/>
+<line x1="62" y1="62" x2="62" y2="446"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="834">0</text>
-<text x="54" y="706">4</text>
-<text x="54" y="578">8</text>
-<text x="54" y="450">12</text>
-<text x="54" y="322">16</text>
-<text x="54" y="194">20</text>
+<text x="54" y="450">0</text>
+<text x="54" y="386">4</text>
+<text x="54" y="322">8</text>
+<text x="54" y="258">12</text>
+<text x="54" y="194">16</text>
+<text x="54" y="130">20</text>
 <text x="54" y="66">24</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="848">1</text>
-<text x="146" y="848">2</text>
-<text x="202" y="848">3</text>
-<text x="258" y="848">4</text>
+<text x="90" y="464">1</text>
+<text x="146" y="464">2</text>
+<text x="202" y="464">3</text>
+<text x="258" y="464">4</text>
 </g>
-<polyline class="series" data-series="alder" fill="none" stroke="#111111" stroke-width="2.2" points="90,446 146,350 202,254 258,158"/>
-<circle class="mark" data-series="alder" data-category="1" data-value="12" cx="90" cy="446" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="90" y="437" text-anchor="middle" fill="#111111">12</text>
-<circle class="mark" data-series="alder" data-category="2" data-value="15" cx="146" cy="350" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="341" text-anchor="middle" fill="#111111">15</text>
-<circle class="mark" data-series="alder" data-category="3" data-value="18" cx="202" cy="254" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="245" text-anchor="middle" fill="#111111">18</text>
-<circle class="mark" data-series="alder" data-category="4" data-value="21" cx="258" cy="158" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="149" text-anchor="middle" fill="#111111">21</text>
-<polyline class="series" data-series="birch" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,446 146,382 202,318 258,222"/>
-<circle class="mark" data-series="birch" data-category="1" data-value="12" cx="90" cy="446" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
-<circle class="mark" data-series="birch" data-category="2" data-value="14" cx="146" cy="382" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="373" text-anchor="middle" fill="#111111">14</text>
-<circle class="mark" data-series="birch" data-category="3" data-value="16" cx="202" cy="318" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="309" text-anchor="middle" fill="#111111">16</text>
-<circle class="mark" data-series="birch" data-category="4" data-value="19" cx="258" cy="222" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="213" text-anchor="middle" fill="#111111">19</text>
-<text class="x-title" x="174" y="874" text-anchor="middle" fill="#111111">Spring count</text>
+<polyline class="series" data-series="alder" fill="none" stroke="#111111" stroke-width="2.2" points="90,254 146,206 202,158 258,110"/>
+<circle class="mark" data-series="alder" data-category="1" data-value="12" cx="90" cy="254" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="245" text-anchor="middle" fill="#111111">12</text>
+<circle class="mark" data-series="alder" data-category="2" data-value="15" cx="146" cy="206" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="197" text-anchor="middle" fill="#111111">15</text>
+<circle class="mark" data-series="alder" data-category="3" data-value="18" cx="202" cy="158" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="149" text-anchor="middle" fill="#111111">18</text>
+<circle class="mark" data-series="alder" data-category="4" data-value="21" cx="258" cy="110" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="101" text-anchor="middle" fill="#111111">21</text>
+<polyline class="series" data-series="birch" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,254 146,222 202,190 258,142"/>
+<circle class="mark" data-series="birch" data-category="1" data-value="12" cx="90" cy="254" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" data-series="birch" data-category="2" data-value="14" cx="146" cy="222" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="213" text-anchor="middle" fill="#111111">14</text>
+<circle class="mark" data-series="birch" data-category="3" data-value="16" cx="202" cy="190" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="181" text-anchor="middle" fill="#111111">16</text>
+<circle class="mark" data-series="birch" data-category="4" data-value="19" cx="258" cy="142" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="133" text-anchor="middle" fill="#111111">19</text>
+<text class="x-title" x="174" y="490" text-anchor="middle" fill="#111111">Spring count</text>
 <text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Nesting pairs</text>
 <line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>
 <circle class="swatch-marker" cx="70" cy="36" r="3.5" fill="#111111" stroke="#111111" stroke-width="1.25"/>

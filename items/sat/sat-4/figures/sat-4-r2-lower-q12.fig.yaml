@@ -1,6 +1,7 @@
 schema_version: 1
 id: sat-4-r2-lower-q12
 kind: line-graph
+scale: 16
 title: Nesting pairs at restored marshes
 x_label: Spring count
 y_label: Nesting pairs
