@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from copy import deepcopy
 from fractions import Fraction
-from math import pi, sin
 from typing import Any
 
 import yaml
@@ -18,76 +17,77 @@ Q24 = "bc-5-mcq-a-q24"
 
 def check_q22(item: dict[str, Any]) -> dict[str, Any]:
     need(item["id"] == Q22, "q22 full item ID")
-    inner, coefficient, radical, intersection_denominator = inputs(
+    inner, constant, amplitude, frequency, lower, upper_den = inputs(
         item,
         "inner_radius",
-        "outer_coefficient",
-        "radical_factor",
-        "intersection_denominator",
-        task=r"What is the area inside \(r=2\sqrt{2}\cos\theta\) and outside \(r=2\)?",
+        "constant_term",
+        "sine_coefficient",
+        "sine_frequency",
+        "lower_angle",
+        "upper_denominator",
+        task=(
+            r"For \(0\le\theta\le\frac{\pi}{3}\), what is the area inside "
+            r"\(r=\sqrt{16+18\sin(3\theta)}\) and outside \(r=4\)?"
+        ),
         bindings=[
             bound(
                 "stem",
                 (
-                    r"The polar curves \(r=<<inner_radius>>\) and "
-                    r"\(r=<<outer_coefficient>>\sqrt{<<radical_factor>>}\cos\theta\) "
-                    r"intersect at \(\theta=\pm\frac{\pi}{<<intersection_denominator>>}\). "
-                    r"What is the area inside \(r=<<outer_coefficient>>"
-                    r"\sqrt{<<radical_factor>>}\cos\theta\) and outside \(r=<<inner_radius>>\)?"
+                    r"For \(<<lower_angle>>\le\theta\le"
+                    r"\frac{\pi}{<<upper_denominator>>}\), "
+                    r"what is the area inside "
+                    r"\(r=\sqrt{<<constant_term>>+<<sine_coefficient>>"
+                    r"\sin(<<sine_frequency>>\theta)}\) and outside "
+                    r"\(r=<<inner_radius>>\)?"
                 ),
                 "0",
             )
         ],
     )
     need(
-        (inner, coefficient, radical, intersection_denominator) == (2, 2, 2, 4),
-        "frozen polar radii and intersection",
+        (inner, constant, amplitude, frequency, lower, upper_den)
+        == (4, 16, 18, 3, 0, 3),
+        "frozen polar radii and angular interval",
     )
-    # Route 1 integrates half the difference of squared radii.
-    outer_sector = pi + 2
-    inner_sector = pi
-    integral = outer_sector - inner_sector
-    # Route 2 uses symmetry and the exact antiderivative sin(2 theta).
-    symmetric = sin(pi / 2) - sin(-pi / 2)
-    need(
-        abs(integral - 2) < 1e-12 and symmetric == 2, "polar integral and symmetry evaluation agree"
-    )
-    expected = {"A": r"\(1.7\)", "B": r"\(2\)", "C": r"\(5\)", "D": r"\(8\)"}
+    # The half-difference of squared radii is 9 sin(3 theta).
+    area = Fraction(amplitude, 2) * Fraction(2, frequency)
+    endpoint_check = Fraction(amplitude, 2 * frequency) * (1 - (-1))
+    need(area == endpoint_check == 6, "exact antiderivative and endpoint evaluations agree")
+    expected = {"A": r"\(0\)", "B": r"\(6\)", "C": r"\(7\)", "D": r"\(18\)"}
     need(item["options"] == expected, "all four area choices")
-    keyed(item, ["B"] if integral == 2 else [])
+    keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == area])
     need(item["key"] == item["slot"]["planned_key"] == "B", "key and frozen plan")
     need(
         item["slot"]["number"] == 22 and item["slot"]["strand"] == "u9-polar-area-between",
         "frozen slot identity",
     )
-    need("=2." in item["solution"][0]["text"], "rationale states evaluated area")
+    rationale = item["solution"][0]["text"]
+    need("9\\int_0^{\\pi/3}\\sin(3\\theta)d\\theta" in rationale and "=6" in rationale,
+         "rationale shows the chain factor and both endpoint evaluations")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "wrong-intersection-angle",
-            "C": "approximate-outer-sector",
-            "D": "double-symmetry",
+            "A": "sign-error",
+            "C": "arithmetic-error",
+            "D": "omit-chain-factor",
         },
         "all distractor diagnoses",
     )
     notes = {d["option"]: d["note"] for d in item["distractors"]}
     need(
-        "\\sqrt3" in notes["A"] and "rounds to 1.7" in notes["A"],
-        "A shows the wrong-intersection calculation",
+        "\\cos\\pi-\\cos0" in notes["A"] and "-6" in notes["A"],
+        "A shows the reversed endpoint subtraction",
     )
+    need("[-3\\cos(3\\theta)]_0^{\\pi/3}=6" in notes["C"] and "reports 7" in notes["C"],
+         "C shows the correct endpoint calculation followed by the stated arithmetic error")
     need(
-        "2+\\pi" in notes["C"] and "approximates" in notes["C"],
-        "C shows the outer-sector approximation",
-    )
-    need(
-        "full interval" in notes["D"] and "obtaining 8" in notes["D"],
-        "D doubles after using full bounds",
+        "omitting the factor \\(1/3\\)" in notes["D"] and "obtain 18" in notes["D"],
+        "D shows the omitted chain factor calculation",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
     return record(
-        "exact", "2", ["polar-area-between-curves", "symmetry-and-trigonometric-integral"]
+        "exact", "6", ["polar-area-between-curves", "exact-trigonometric-integral"]
     )
-
 
 def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     need(item["id"] == Q23, "q23 full item ID")
@@ -233,6 +233,11 @@ def check_q24(item: dict[str, Any]) -> dict[str, Any]:
             "D": "use-last-row",
         },
         "all distractor diagnoses",
+    )
+    c_note = next(d["note"] for d in item["distractors"] if d["option"] == "C")
+    need(
+        "f(4)-f(1)=5-(-2)=7" in c_note,
+        "C explicitly calculates the endpoint-value subtraction that gives 7",
     )
     need(item["slot"]["check"] == "exact" and item["slot"]["number"] == 24, "frozen exact slot")
     return record("exact", "5", ["fundamental-theorem-accumulation", "read-integrand-value"])
