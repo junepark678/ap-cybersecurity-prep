@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuate-independent-clauses
+  concept: coordinating-conjunction
+  evidence_kind: clause-boundary
+  direction: join-with-comma
+passage:
+  kind: text
+  paragraphs:
+  - In a discussion of local archives, a curator explains why a collection of handwritten ferry schedules
+    is useful. The schedules list departures from several piers, and marginal notes record delays caused
+    by fog or mechanical trouble. Because the entries were made during each trip rather than reconstructed
+    later, they let researchers compare routine service with interruptions as riders experienced them.
+    ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The schedules are valuable records their marginal notes document delays that official summaries often
+    omit.
+  B: The schedules are valuable records, their marginal notes document delays that official summaries
+    often omit.
+  C: The schedules are valuable records, and their marginal notes document delays that official summaries
+    often omit.
+  D: The schedules are valuable records, their marginal notes, document delays that official summaries
+    often omit.
+key: C
+support:
+  quotes:
+  - The schedules list departures from several piers, and marginal notes record delays caused by fog or
+    mechanical trouble.
+  convention: comma-before-coordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice C is correct. The choice directly fulfills the stated goal or completes the sentence using
+    the evidence and convention described.
+- type: paragraph
+  text: Choice A is incorrect. The two independent clauses need punctuation or a conjunction between them.
+- type: paragraph
+  text: Choice B is incorrect. A comma alone cannot join these two independent clauses.
+- type: paragraph
+  text: Choice D is incorrect. The comma after notes incorrectly separates the subject from its verb and
+    still leaves a comma splice.
+distractors:
+- option: A
+  error: missing-clause-boundary
+  note: The two independent clauses need punctuation or a conjunction between them.
+- option: B
+  error: comma-splice
+  note: A comma alone cannot join these two independent clauses.
+- option: D
+  error: misplaced-comma
+  note: The comma after notes incorrectly separates the subject from its verb and still leaves a comma
+    splice.

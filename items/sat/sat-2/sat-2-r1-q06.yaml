@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q06
+slot:
+  number: 6
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-function
+  concept: siblings-cup-and-saucer
+  evidence_kind: object-pairing-and-dialogue-shift
+  direction: reunite-object-then-offer-care
+passage:
+  kind: text
+  paragraphs:
+  - In a short story, a cook places a second cup on the table each evening, though her brother has
+    not visited in months. One night, she hears a knock and leaves the cup untouched. Her brother
+    enters carrying the chipped saucer that once belonged with the cup; she moves it beside the
+    cup, then asks whether he has eaten.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the final two sentences?
+options:
+  A: They pair the objects and turn the exchange toward care.
+  B: They explain why the brother stopped visiting.
+  C: They show the cook rejecting her brother's attempt to speak.
+  D: They settle the disagreement that kept the siblings apart.
+key: A
+support:
+  quotes:
+  - moves it beside the cup
+  - asks whether he has eaten
+rationale:
+- type: paragraph
+  text: Choice A is correct. The saucer is placed with its matching cup, and the cook's question
+    turns the moment toward hospitality.
+- type: paragraph
+  text: Choice B is incorrect. No reason for his absence is supplied.
+- type: paragraph
+  text: Choice C is incorrect. She places the saucer beside the cup and asks him a question.
+- type: paragraph
+  text: Choice D is incorrect. The passage does not describe a disagreement or its resolution.
+distractors:
+- option: B
+  error: invented-backstory
+  note: No reason for his absence is supplied.
+- option: C
+  error: reverses-action
+  note: She places the saucer beside the cup and asks him a question.
+- option: D
+  error: overstates-resolution
+  note: The passage does not describe a disagreement or its resolution.

@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-evaluative-adjective
+  concept: conservation-approval-caution
+  evidence_kind: trial-duration
+  direction: limited-evidence-caution
+passage:
+  kind: text
+  paragraphs:
+  - A museum conservator tests a new backing cloth on fragments of a fragile map. The cloth holds
+    the torn edges flat during handling and can be removed with a solvent that does not affect the
+    ink. The trial, however, lasted only three weeks, while the map may be displayed for years under
+    changing humidity. The conservator therefore describes approval for treating the full map as
+    promising but ______, pending a longer trial.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: settled
+  B: tentative
+  C: permanent
+  D: unrelated
+key: B
+support:
+  quotes:
+  - holds the torn edges flat during handling
+  - trial, however, lasted only three weeks
+  - pending a longer trial
+rationale:
+- type: paragraph
+  text: Choice B is correct. The conservator sees useful early results but wants a longer trial
+    before approving treatment of the full map, so the approval remains tentative.
+- type: paragraph
+  text: Choice A is incorrect. A three-week trial does not establish how the cloth will perform
+    over years of changing humidity.
+- type: paragraph
+  text: Choice C is incorrect. The passage says the cloth can be removed; this choice describes
+    the treatment rather than the conservator’s approval.
+- type: paragraph
+  text: Choice D is incorrect. The cloth held torn edges flat, so the trial bears directly on its
+    possible use.
+distractors:
+- option: A
+  error: overstates-evidence
+  note: A three-week trial does not establish how the cloth will perform over years of changing
+    humidity.
+- option: C
+  error: confuses-referent
+  note: The passage says the cloth can be removed; this choice describes the treatment rather than
+    the conservator’s approval.
+- option: D
+  error: contradicts-evidence
+  note: The cloth held torn edges flat, so the trial bears directly on its possible use.

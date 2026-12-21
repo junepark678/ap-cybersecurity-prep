@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: semicolon-interpretive-elaboration
+  evidence_kind: sentence-structure
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - A lyric sequence can change its setting without announcing the change directly. In one poem,
+    the speaker describes a room through the sounds of rain and a ticking clock; in the next, the
+    same details recur beside an open window. The repeated images invite readers to notice a shift
+    in the speaker’s attention. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The window is not merely scenery; it becomes a way to frame what the speaker now notices.
+  B: The window is not merely scenery, it becomes a way to frame what the speaker now notices.
+  C: 'The window is not merely scenery: becoming a way to frame what the speaker now notices.'
+  D: The window is not merely scenery because it becomes a way to frame what the speaker now notices.
+key: A
+support:
+  quotes:
+  - the same details recur beside an open window
+  - invite readers to notice a shift in the speaker’s attention
+  convention: independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice A is correct. The semicolon joins two independent clauses, and the second develops
+    the interpretive claim made in the first.
+- type: paragraph
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. The colon is followed by a participial phrase rather than an independent
+    clause.
+- type: paragraph
+  text: Choice D is incorrect. Because makes the second clause dependent, leaving no main clause
+    after the blank.
+distractors:
+- option: B
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: C
+  error: fragment-after-colon
+  note: The colon is followed by a participial phrase rather than an independent clause.
+- option: D
+  error: subordinate-clause-fragment
+  note: Because makes the second clause dependent, leaving no main clause after the blank.

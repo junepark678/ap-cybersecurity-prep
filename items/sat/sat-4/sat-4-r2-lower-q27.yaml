@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q27
+slot:
+  number: 27
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: clock-design-solves-platform-visibility
+  evidence_kind: design-purpose
+  direction: visitor-label
+passage:
+  kind: notes
+  lead: 'A design museum gathered these notes for its label:'
+  notes:
+  - The station's high arched ceiling made ordinary wall clocks difficult to see from the platforms.
+  - The clock face was enlarged and mounted above the central concourse.
+  - A ring of small lamps illuminated the numerals after sunset.
+  - The clock's maker also designed brass desk clocks for private homes.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to explain how the
+    station clock addressed the problem of seeing time from the platforms?
+options:
+  A: The station had a high arched ceiling, and the clock’s maker also designed brass desk clocks
+    for private homes.
+  B: Designers mounted the clock above the concourse, and its lamps illuminated the numerals after
+    sunset.
+  C: After sunset, the enlarged face remained visible from the platforms because the concourse was
+    brightly lit by daylight.
+  D: From the platforms, passengers could read the enlarged clock face, whose lamps kept its numerals
+    visible after sunset.
+key: D
+support:
+  quotes:
+  - The station's high arched ceiling made ordinary wall clocks difficult to see from the platforms.
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice D is correct. The elevated, enlarged face answers the distance problem, and the lamps
+    keep it readable after sunset.
+- type: paragraph
+  text: Choice A is incorrect. This pairs the visibility challenge with an unrelated fact about
+    the maker.
+- type: paragraph
+  text: Choice B is incorrect. This lists two features but does not link them to the difficulty
+    of seeing ordinary clocks.
+- type: paragraph
+  text: Choice C is incorrect. The notes attribute after-dark visibility to the clock’s lamps; they
+    do not say daylight lit the concourse.
+distractors:
+- option: A
+  error: setting-plus-biography
+  note: This pairs the visibility challenge with an unrelated fact about the maker.
+- option: B
+  error: features-without-problem
+  note: This lists two features but does not link them to the difficulty of seeing ordinary clocks.
+- option: C
+  error: unsupported-condition
+  note: The notes attribute after-dark visibility to the clock’s lamps; they do not say daylight
+    lit the concourse.

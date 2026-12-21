@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complement-form
+  concept: infinitive-complement-after-recommend
+  evidence_kind: purpose-clause
+  direction: select-required-complement
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tests paper labels intended for outdoor equipment. Researchers coat half the
+    labels with a clear sealant and leave the others untreated. They place both groups outside for
+    a month, recording how much of each printed instruction remains legible after rain and sun.
+    At the end of the trial, the treated labels retain more ink, while the untreated labels fade.
+    The team recommends ______ a clear coating to keep printed instructions legible during routine
+    exposure.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: to apply
+  B: apply
+  C: applied
+  D: applying
+key: D
+support:
+  quotes:
+  - The team recommends
+  - a clear coating to keep printed instructions legible during routine exposure
+  convention: gerund-complement-after-recommend
+rationale:
+- type: paragraph
+  text: Choice D is correct. 'Recommends' takes the gerund 'applying' as its complement, and the
+    following infinitive phrase states the coating's purpose.
+- type: paragraph
+  text: Choice A is incorrect. In this construction, 'recommend' takes a gerund or a that-clause;
+    the infinitive 'to apply' does not complete it.
+- type: paragraph
+  text: Choice B is incorrect. The bare verb 'apply' cannot serve as the complement of 'recommends.'
+- type: paragraph
+  text: Choice C is incorrect. The past-tense or participial form 'applied' cannot complete the
+    verb phrase after 'recommends.'
+distractors:
+- option: A
+  error: infinitive-complement
+  note: In this construction, 'recommend' takes a gerund or a that-clause; the infinitive 'to apply'
+    does not complete it.
+- option: B
+  error: bare-verb-complement
+  note: The bare verb 'apply' cannot serve as the complement of 'recommends.'
+- option: C
+  error: past-form-complement
+  note: The past-tense or participial form 'applied' cannot complete the verb phrase after 'recommends.'

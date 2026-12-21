@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q09
+slot:
+  number: 9
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-shift-in-tone
+  concept: familiar-room-reinterpreted
+  evidence_kind: recurring-setting-and-contrast
+  direction: privacy-becomes-unease
+passage:
+  kind: text
+  paragraphs:
+  - At dusk, Mara set her book beside the green-shaded lamp. Its small pool of light made the rest
+    of the sitting room seem private, almost protective. After a crowded afternoon with cousins,
+    she returned to the same chair. The lamp still lit the same pages, but the close walls now seemed
+    to press inward, and the hush felt airless. She opened the window and listened to the street.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the passage?
+options:
+  A: The narrator finds that the lamp cannot light the room at all.
+  B: The narrator prefers the cousins’ lively visit to reading alone.
+  C: The narrator plans to replace the lamp before nightfall.
+  D: The contrast suggests the room once felt private and calm.
+key: D
+support:
+  quotes:
+  - the hush felt airless
+rationale:
+- type: paragraph
+  text: Choice D is correct. The room first feels protective, then close and airless after the crowded
+    visit; the same setting acquires a different emotional tone.
+- type: paragraph
+  text: Choice A is incorrect. The lamp is unchanged; the passage describes a changed impression,
+    not a lighting failure.
+- type: paragraph
+  text: Choice B is incorrect. The narrator makes no comparison of preferences between company and
+    reading.
+- type: paragraph
+  text: Choice C is incorrect. No replacement plan appears; the changed feeling comes from the visit.
+distractors:
+- option: A
+  error: literal-detail-not-interpretation
+  note: The lamp is unchanged; the passage describes a changed impression, not a lighting failure.
+- option: B
+  error: unsupported-preference
+  note: The narrator makes no comparison of preferences between company and reading.
+- option: C
+  error: invented-action
+  note: No replacement plan appears; the changed feeling comes from the visit.

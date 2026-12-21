@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: head-noun-agreement
+  evidence_kind: syntax
+  direction: agreement
+passage:
+  kind: text
+  paragraphs:
+  - A local museum assembled recordings from vendors who worked at the town’s riverside market over
+    several decades. Some speakers recalled routes that vanished after a new road opened; others
+    described stalls that moved when the river flooded. Curators compared the recordings with dated
+    market permits. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The collection offers a record of the changing routes.
+  B: The collection of histories offer a record of changing routes.
+  C: The collection, of histories, offers a record of changing routes.
+  D: The collection of histories offering a record of changing routes.
+key: A
+support:
+  convention: subject-verb-agreement
+  quotes:
+  - Curators compared the recordings with dated market permits
+rationale:
+- type: paragraph
+  text: Choice A is correct. Collection is the singular subject head, so it takes offers.
+- type: paragraph
+  text: Choice B is incorrect. Offer incorrectly agrees with histories instead of singular collection.
+- type: paragraph
+  text: Choice C is incorrect. The commas wrongly interrupt the subject and its modifier.
+- type: paragraph
+  text: Choice D is incorrect. Offering does not supply a finite verb.
+distractors:
+- option: B
+  error: agreement-with-nearest-noun
+  note: Offer incorrectly agrees with histories instead of singular collection.
+- option: C
+  error: misplaced-comma
+  note: The commas wrongly interrupt the subject and its modifier.
+- option: D
+  error: fragment
+  note: Offering does not supply a finite verb.

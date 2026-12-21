@@ -1,0 +1,89 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q26
+slot:
+  number: 26
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes
+  concept: repeated-matched-sampling
+  evidence_kind: paired-time-series
+  direction: explains-value-of-repeated-comparison
+passage:
+  kind: notes
+  lead: 'A science center is preparing a concise caption about repeated measurements of pond algae
+    after rainfall:'
+  notes:
+  - Rain can carry nutrients into a pond, potentially changing algae concentration.
+  - The team sampled a storm-affected pond each morning for five days after a storm.
+  - A nearby pond without recent rainfall was sampled on the same mornings.
+  - Algae concentration in the storm-affected pond rose on days two and three, then declined; the
+    comparison pond showed little change.
+stem:
+- type: paragraph
+  text: Which choice best uses the notes to explain the schedule's value?
+options:
+  A: The two ponds were sampled after a storm, proving rainfall causes algae to rise in any pond
+    that receives nutrients.
+  B: Repeated morning measurements captured a rise and decline in the affected pond while the comparison
+    pond changed little.
+  C: The team waited until the affected pond’s concentration returned to its earlier level before
+    sampling the other pond.
+  D: The affected pond’s algae rose throughout the five days, whereas the comparison pond declined
+    steadily.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+  quotes:
+  - The team sampled a storm-affected pond each morning for five days after a storm.
+  - A nearby pond without recent rainfall was sampled on the same mornings.
+  - Algae concentration in the storm-affected pond rose on days two and three, then declined; the
+    comparison pond showed little change.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The repeated matched schedule captures change over time and gives a
+    same-day comparison with little change.
+- type: paragraph
+  text: Choice A is incorrect. One storm and two ponds cannot prove a universal causal effect; the
+    measurements also show a later decline.
+- type: paragraph
+  text: Choice C is incorrect. Both ponds were sampled on the same mornings, so the comparison was
+    not delayed until the affected pond returned to an earlier level.
+- type: paragraph
+  text: Choice D is incorrect. The affected pond declined after day three, and the comparison pond
+    showed little change rather than a steady decline.
+distractors:
+- option: A
+  error: universal-causation
+  note: One storm and two ponds cannot prove a universal causal effect; the measurements also show
+    a later decline.
+- option: C
+  error: misstates-timing
+  note: Both ponds were sampled on the same mornings, so the comparison was not delayed until the
+    affected pond returned to an earlier level.
+- option: D
+  error: reverses-trend
+  note: The affected pond declined after day three, and the comparison pond showed little change
+    rather than a steady decline.
