@@ -13,7 +13,7 @@ import pytest
 import yaml
 from apcy import bc_blueprint as bp
 from apcy import bc_blueprint_constants as K
-from apcy import bc_conform, bc_items
+from apcy import bc_conform, bc_figures, bc_items
 from apcy.blueprint import schema_violations
 from apcy.blueprint_cli import blueprint_main
 from apcy.versioned import compile_plan
@@ -86,6 +86,65 @@ def test_the_committed_pilot_passes_every_rule(
     form: bp.Form, items: dict[str, dict[str, Any]]
 ) -> None:
     assert bc_items.check_form(form, items, BASE) == []
+
+
+def test_default_q05_figure_description_discloses_the_key(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    item = copy.deepcopy(items["bc-1-mcq-a-q05"])
+    spec = bc_figures.load_spec(BASE / item["figure"]["spec"])
+    assert spec.pop("describe") == "shape"
+    item["figure"]["long_description"] = bc_figures.describe_long(spec)
+    assert "item figure disclosure" in rules(check(form, item))
+
+
+@pytest.mark.parametrize(
+    ("alt", "discloses"), [("x = 3", True), ("x = 13", False), ("x = 3.75", False)]
+)
+def test_figure_disclosure_matches_the_whole_numeric_key(
+    form: bp.Form, items: dict[str, dict[str, Any]], alt: str, discloses: bool
+) -> None:
+    item = copy.deepcopy(items["bc-1-mcq-a-q05"])
+    item["figure"]["alt"] = alt
+    assert ("item figure disclosure" in rules(check(form, item))) == discloses
+
+
+@pytest.mark.parametrize(
+    ("answer", "text", "discloses"),
+    [
+        ("3", "crosses the x-axis from above to below at 3", True),
+        ("3", "crosses the x-axis from above to below at 13", False),
+        ("-26", "The integral is −26", True),
+        ("-26", "The integral is −26.5", False),
+        ("232.802", "The volume is 232.802", True),
+        ("232.802", "The volume is 232.8021", False),
+        ("3", "the point is (3, 0)", False),
+        ("3", "x ≈ 0.3", False),
+        ("3", "x equals 3", True),
+        ("3", "the value is approximately 3", False),
+        ("3", "an area of 3", True),
+        ("3", "the areas are 3", True),
+        ("3", "x ≈ 3", True),
+        ("6", "y = 6 − x", False),
+        ("6", "y = 6", True),
+        ("6", "y = 6 x", False),
+        ("6", "y = 6x", False),
+        (r"\(\frac{dy}{dx} = x(y - 1)\)", "dy/dx = x(y − 1)", True),
+        (r"\(\frac{dy}{dx} = x(y - 1)\)", "dy/dx = x(y − 2)", False),
+        (r"\(\int_0^3 (3y - y^2)\,dy\)", r"\int_0^3 (3y − y^2)\,dy", True),
+        (r"\(\int_0^3 (3y - y^2)\,dy\)", r"\int_0^3 (3y − y^3)\,dy", False),
+        (r"\(x \cdot \left(y - 1\right)\)", "x(y − 1)", True),
+        (r"\(\pi\)", r"the radius is \pi", False),
+        ("x", "x", False),
+    ],
+)
+def test_figure_disclosure_stated_answers(
+    form: bp.Form, items: dict[str, dict[str, Any]], answer: str, text: str, discloses: bool
+) -> None:
+    item = copy.deepcopy(items["bc-1-mcq-a-q05"])
+    item["options"][item["key"]] = answer
+    item["figure"]["long_description"] = text
+    assert ("item figure disclosure" in rules(check(form, item))) == discloses
 
 
 @pytest.mark.parametrize("name", PILOT)

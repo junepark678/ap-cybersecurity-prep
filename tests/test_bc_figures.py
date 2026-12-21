@@ -282,10 +282,15 @@ def test_an_input_of_another_kind_is_refused(name: str, extra: dict[str, Any]) -
 
 def test_the_description_of_a_graph_is_read_from_its_curve() -> None:
     spec = _pilot("bc-1-mcq-a-q05")
+    shape_text = figures.describe_long(spec)
+    assert spec.pop("describe") == "shape"
     text = figures.describe_long(spec)
     assert "crosses the x-axis from below to above at x = 0" in text
     assert "crosses the x-axis from above to below at x = 3" in text
     assert "touches the x-axis without crossing it at x = 5" in text
+    shape, axis_events, marks = text.split(". The curve y = f′(x) ")
+    assert axis_events.startswith("crosses the x-axis")
+    assert shape_text == f"{shape}. The curve y = f′(x) {marks}"
     assert "starts at (−1, −6)" in text and "falls to (6, −0.75)" in text
     # an extra curve, a moved mark or another expression changes the text
     for edit in (
