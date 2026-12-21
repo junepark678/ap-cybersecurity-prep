@@ -315,11 +315,15 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     )
     c3_earning = c3["examples"]["earning"]["response"]
     need(
-        "first decreases to zero" in c3_earning
-        and "between the endpoint temperatures" in c3_earning
-        and "without locating any return to 720" in c3_earning
-        and "the deviation increases there" not in c3_earning,
-        "c: earning example must use the endpoint bound, not claim deviation increases throughout",
+        "signs negative, positive, negative" in c3_earning
+        and "only zeros" in c3_earning
+        and "monotone on each" in c3_earning
+        and "bounding deviation by endpoints" in c3_earning
+        and all(value in c3_earning for value in ("0.697", "18.466", "29.652"))
+        and "0,0.697,18.466,29.652" in c3_earning.replace(" ", "")
+        and "no need locate a return to 720" in c3_earning
+        and "Last is greatest" in c3_earning,
+        "c: earning example must establish signs, monotonicity and compare all four deviations",
     )
 
     # Part (d): compare analytic slopes against a numerical derivative and its average integral.

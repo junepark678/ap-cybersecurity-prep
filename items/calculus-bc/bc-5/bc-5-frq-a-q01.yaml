@@ -251,7 +251,7 @@ parts:
           Gives a rigorous global justification by comparing both endpoints and all interior
           candidates, or an equivalent sign or bound argument that rules out omitted candidates.
           Any time with \(T(t)=720\) has zero deviation and may be ruled out implicitly.
-        not_earned: Omits any endpoint or interior critical candidate, or assumes a local temperature maximum gives the greatest absolute deviation.
+        not_earned: Omits an endpoint or interior critical candidate without otherwise ruling it out, or assumes a local temperature maximum gives the greatest absolute deviation.
         methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
         examples:
           earning:
@@ -268,16 +268,16 @@ parts:
           absolute deviation as positive \(29.652\) degrees Celsius at \(t=14\), by evaluating all
           required candidates or an equivalent global sign or bound argument. Accept three-place
           results, longer decimals with the same rounded value, and equivalent evaluated values.
-        not_earned: Compares rates or temperatures without taking absolute deviations, omits a candidate, or gives an incorrect deviation or time.
+        not_earned: Compares rates or temperatures without taking absolute deviations, omits a candidate without otherwise ruling it out, or gives an incorrect deviation or time.
         depends: {rule: requires, point: c1}
         methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
         examples:
           earning:
             response: >-
-              After later zero, T decreases; deviation first decreases to zero if T returns to
-              720, then increases. Temperatures lie between the endpoint temperatures, so endpoints
-              bound deviation. At 14 the deviation is 29.652, above 18.466 at later zero.
-              Max is at 14 without locating any return to 720.
+              \(r\) has signs negative, positive, negative on intervals split by its only zeros
+              near \(0.780\) and \(7.435\); thus \(T\) is monotone on each, bounding deviation by
+              endpoints. At \(t=0,0.780,7.435,14\), deviations are \(0,0.697,18.466,29.652\)
+              °C. Last is greatest; no need locate a return to 720.
             verdict: >-
               Earned: a complete sign argument and endpoint bound establish the global maximum;
               it does not need to locate any return to 720.
