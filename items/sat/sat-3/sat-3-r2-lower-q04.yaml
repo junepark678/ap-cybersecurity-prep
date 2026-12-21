@@ -25,47 +25,47 @@ provenance:
 fingerprint:
   task_shape: contextual-word
   concept: art-interpretation
-  evidence_kind: part-whole-relation
-  direction: assembled
+  evidence_kind: deliberate-sequence
+  direction: cohesive
 passage:
   kind: text
   paragraphs:
   - A museum labels a set of woven panels as a single work, although each panel uses a different pattern.
     The curator's catalogue explains that the panels were made separately over many years, then arranged
     together by the artist to create a path visitors can follow. Read individually, the panels seem like
-    unrelated experiments; seen in sequence, they form a ______ whole whose meaning depends on their placement.
+    unrelated experiments; seen in sequence, they form a ______ work whose meaning depends on their placement.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Which choice completes the text with the most logical and precise word?
 options:
-  A: coherent whole whose parts share one pattern
-  B: haphazard whole whose parts were placed by chance
-  C: composite whole whose parts work together in sequence
-  D: randomly assembled whole whose parts have no relation
+  A: separate
+  B: decorative
+  C: cohesive
+  D: temporary
 key: C
 support:
   quotes:
   - arranged together by the artist to create a path visitors can follow
 rationale:
 - type: paragraph
-  text: Choice C is correct. The panels were made separately but arranged as one work; composite names
-    a whole assembled from distinct pieces.
+  text: Choice C is correct. Although the panels use different patterns and were made separately, the artist
+    deliberately arranged them into a sequence with a shared effect, so the work is cohesive.
 - type: paragraph
-  text: Choice A is incorrect. Different patterns alone do not mean the completed work lacks coherence
-    as an artwork.
+  text: Choice A is incorrect. The panels were made separately, but the artist arranged them into one
+    path, so their role in the completed work is not separate.
 - type: paragraph
-  text: Choice B is incorrect. The placement was deliberate, so chance does not describe how the panels
-    were assembled.
+  text: Choice B is incorrect. The sentence concerns how the panels function together, not their visual
+    appeal as decoration.
 - type: paragraph
-  text: Choice D is incorrect. The artist arranged the panels to form a path, giving their sequence a
-    clear relation.
+  text: Choice D is incorrect. The passage describes the work's arrangement and meaning, not a brief
+    duration; the panels form a lasting sequence.
 distractors:
 - option: A
   error: target-error-1
-  note: Different patterns alone do not mean the completed work lacks coherence as an artwork.
+  note: The panels were made separately, but the artist arranged them into one path, so their role in the completed work is not separate.
 - option: B
   error: target-error-2
-  note: The placement was deliberate, so chance does not describe how the panels were assembled.
+  note: The sentence concerns how the panels function together, not their visual appeal as decoration.
 - option: D
   error: target-error-3
-  note: The artist arranged the panels to form a path, giving their sequence a clear relation.
+  note: The passage describes the work's arrangement and meaning, not a brief duration.
