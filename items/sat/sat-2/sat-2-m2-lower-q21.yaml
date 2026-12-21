@@ -20,58 +20,46 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: overlap-between-parallel-bounds
+  task_shape: feasible-region-parameter-threshold
   concept: strict-linear-inequalities
   evidence_kind: symbolic
   direction: find-smallest-integer-parameter
 stem:
 - type: paragraph
-  text: Which value is the smallest integer \(k\) for which the system \(4x-2 < y < 4x+3k-20\) has at least
-    one solution \((x,y)\)?
+  text: "Which value is the smallest integer \\(k\\) for which there is a real pair \\((x,y)\\) satisfying \\(x \\ge 2\\), \\(y > 3x+8\\), and \\(y \\le k-x\\)?"
 rationale:
 - type: paragraph
-  text: Choice D is correct. For a fixed \(x\), the interval of possible \(y\)-values is nonempty exactly
-    when \(4x+3k-20>4x-2\). Canceling \(4x\) gives \(3k>18\), or \(k>6\), so the smallest integer that
-    works is 7. At \(k=7\), the upper bound is exactly 1 greater than the lower bound, confirming that
-    such \(y\)-values exist.
+  text: "Choice D is correct. For a fixed \\(x\\), the lower bound on \\(y\\) must be strictly below its upper bound, so \\(3x+8 < k-x\\), or \\(k>4x+8\\). Since \\(x\\ge2\\), the right side \\(4x+8\\) is at least \\(16\\), so any solution requires \\(k>16\\). The smallest such integer is \\(17\\). It works: at \\(x=2\\), the bounds are \\(y>14\\) and \\(y\\le15\\), so \\(y=14.5\\) is a witness."
 - type: paragraph
-  text: Choice A is incorrect. From 3k>18, divides 18 by a number other than the coefficient 3 and reports
-    4.
+  text: "Choice A is incorrect. If the lower bound \\(x\\ge2\\) is ignored and \\(x=0\\) is used, then \\(k>4(0)+8=8\\), giving the mistaken least integer \\(9\\)."
 - type: paragraph
-  text: Choice B is incorrect. Mishandles the constant terms and obtains the incorrect bound k>5.
+  text: "Choice B is incorrect. Reversing the sign of the \\(x\\)-term when combining \\(y>3x+8\\) with \\(y\\le k-x\\) gives \\(k>2x+8\\); using the required endpoint \\(x=2\\) then gives the mistaken least integer \\(13\\)."
 - type: paragraph
-  text: Choice C is incorrect. Finds the boundary k=6 but reports it even though the strict bounds coincide,
-    leaving no possible y.
+  text: "Choice C is incorrect. It reports the boundary \\(k=16\\) as sufficient, although the strict condition is \\(k>16\\); at \\(x=2\\) both y-bounds would meet at 14 and no y would satisfy them."
 distractors:
 - option: A
-  error: divides-by-wrong-value
-  note: From 3k>18, divides 18 by a number other than the coefficient 3 and reports 4.
+  error: ignores-x-lower-bound
+  note: Uses x=0 rather than the allowed minimum x=2, obtaining k>8 and least integer 9.
 - option: B
-  error: drops-constant-term
-  note: Mishandles the constant terms and obtains the incorrect bound k>5.
+  error: reverses-x-term
+  note: Combines the y-bounds with the wrong sign, obtaining k>2x+8; at x=2 this gives least integer 13.
 - option: C
   error: includes-strict-boundary
-  note: Finds the boundary k=6 but reports it even though the strict bounds coincide, leaving no possible
-    y.
-skeleton: Compare the lower and upper parallel bounds on y, retain strictness, and solve for the smallest
-  integer parameter that makes the interval nonempty.
+  note: Uses k=16 even though the required condition is k>16.
+skeleton: Combine the strict lower bound and inclusive upper bound on y to derive a condition on x and k; then use the allowed x-range and preserve strictness to find the least integer parameter.
 params:
-  m: 4
-  a: 2
-  n: 3
-  c: 20
-task: Which value is the smallest integer \(k\) for which the system \(4x-2 < y < 4x+3k-20\) has at least one solution \((x,y)\)?
+  x_min: 2
+  lower_slope: 3
+  lower_intercept: 8
+task: Which value is the smallest integer \(k\) for which there is a real pair \((x,y)\) satisfying \(x \ge 2\), \(y > 3x+8\), and \(y \le k-x\)?
 bindings:
 - in: stem
-  text: Which value is the smallest integer \(k\) for which the system \(<<m>>x-<<a>> < y < <<m>>x+<<n>>k-<<c>>\)
-    has at least one solution \((x,y)\)?
+  text: "Which value is the smallest integer \\(k\\) for which there is a real pair \\((x,y)\\) satisfying \\(x \\ge <<x_min>>\\), \\(y > <<lower_slope>>x+<<lower_intercept>>\\), and \\(y \\le k-x\\)?"
 options:
-  A: '4'
-  B: '5'
-  C: '6'
-  D: '7'
+  A: '9'
+  B: '13'
+  C: '16'
+  D: '17'
 key: D
