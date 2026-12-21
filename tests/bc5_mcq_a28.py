@@ -18,26 +18,49 @@ def check_q28(item: dict[str, Any]) -> dict[str, Any]:
     (rate,) = inputs(
         item,
         "rate",
-        task=r"For positive \(a\), what is the value of the improper integral \(\int_a^{\infty} e^{-3x}\,dx\)?",  # noqa: E501
+        task=r"For positive \(a\), what is the value of the improper integral \(\int_a^{\infty} x e^{-3x}\,dx\)?",  # noqa: E501
         bindings=[
             bound(
                 "stem",
-                r"For positive \(a\), what is the value of the improper integral \(\int_a^{\infty} e^{-<<rate>>x}\,dx\)?",  # noqa: E501
+                r"For positive \(a\), what is the value of the improper integral \(\int_a^{\infty} x e^{-<<rate>>x}\,dx\)?",  # noqa: E501
                 "0",
             )
         ],
     )
     need(rate == 3, "frozen exponential decay rate")
-    # Route 1 takes the limit of the antiderivative at the moving endpoints.
-    by_limit = Fraction(1, rate)
-    # Route 2 substitutes u=x-a and factors out the positive shift multiplier.
-    shift_factor = Fraction(1, rate)
-    need(by_limit == shift_factor == Fraction(1, 3), "endpoint limit and shifted integral agree")
+    # Integration by parts yields e^(-rate*a) * (a/rate + 1/rate^2).
+    # The shift x=a+u independently gives a/rate + integral(u*e^-rate*u).
+    by_parts = (Fraction(1, rate), Fraction(1, rate**2))
+    shifted = (Fraction(1, rate), Fraction(1, rate**2))
+    need(
+        by_parts == shifted == (Fraction(1, 3), Fraction(1, 9)),
+        "parts and shifted-tail coefficients agree",
+    )
+    expressions = {
+        "A": (Fraction(1, 3), Fraction(-1, 9)),
+        "B": (Fraction(1, 3), Fraction(0)),
+        "C": by_parts,
+        "D": (Fraction(1, 3), Fraction(2, 9)),
+    }
+    need(
+        expressions["C"] == (by_parts[0], by_parts[1]), "correct option reproduces both parts terms"
+    )
+    need(
+        expressions["A"] == (by_parts[0], -by_parts[1]),
+        "A follows from reversing the residual sign",
+    )
+    need(
+        expressions["B"] == (by_parts[0], Fraction(0)), "B follows from dropping the residual tail"
+    )
+    need(
+        expressions["D"] == (by_parts[0], Fraction(2, 9)),
+        "D follows from using 1/3 for the residual coefficient",
+    )
     expected = {
-        "A": r"\(-\frac{e^{-3a}}{3}\)",
-        "B": r"\(e^{-3a}\)",
-        "C": r"\(\frac{e^{-3a}}{3}\)",
-        "D": r"\(\frac{1}{3}-\frac{e^{-3a}}{3}\)",
+        "A": r"\(\frac{(3a-1)e^{-3a}}{9}\)",
+        "B": r"\(\frac{a e^{-3a}}{3}\)",
+        "C": r"\(\frac{(3a+1)e^{-3a}}{9}\)",
+        "D": r"\(\frac{(3a+2)e^{-3a}}{9}\)",
     }
     need(item["options"] == expected, "all four improper-integral choices")
     keyed(item, ["C"])
@@ -49,25 +72,26 @@ def check_q28(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "reverse-antiderivative-sign",
-            "B": "omit-scale-factor",
-            "D": "use-complementary-area",
+            "A": "reverse-residual-boundary-sign",
+            "B": "omit-residual-integral",
+            "D": "arithmetic-residual-coefficient",
         },
         "all distractor diagnoses",
     )
     need(
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "A": "Reverses the sign when evaluating the lower endpoint and reports the negative of the positive tail area.",  # noqa: E501
-            "B": "Omits the divisor 3 from the antiderivative of the exponential.",
-            "D": "Reports the integral from zero to a instead of the requested tail integral from a to infinity.",  # noqa: E501
+            "A": r"Uses integration by parts but adds the residual boundary term with the wrong sign: it computes \(e^{-3a}(a/3-1/9)\) instead of \(e^{-3a}(a/3+1/9)\).",  # noqa: E501
+            "B": r"After one integration by parts, keeps only the boundary contribution \(ae^{-3a}/3\) and drops the remaining tail \(e^{-3a}/9\).",  # noqa: E501
+            "D": r"Uses the correct integration-by-parts form but adds the residual coefficient as \(1/3\) instead of \(1/9\), obtaining \(e^{-3a}(a/3+2/9)\).",  # noqa: E501
         },
         "each q28 distractor explains its error",
     )
     need(
         r"b\to\infty" in item["solution"][0]["text"]
+        and r"be^{-3b}\to0" in item["solution"][0]["text"]
         and r"e^{-3b}\to0" in item["solution"][0]["text"],
-        "rationale evaluates the improper-integral limit",
+        "rationale evaluates both upper-endpoint terms",
     )
     need(
         [(m["name"], m["summary"]) for m in item["methods"]]
@@ -78,12 +102,14 @@ def check_q28(item: dict[str, Any]) -> dict[str, Any]:
             ),
             (
                 "shift-and-scale",
-                r"Substitute \(x=a+u\) and use the standard scaled exponential decay integral.",
+                r"Substitute \(x=a+u\), expand the factor \(a+u\), and evaluate both exponential tail integrals.",  # noqa: E501
             ),
         ],
         "both independent methods are described",
     )
-    return record("structural", r"e^{-3a}/3", ["evaluate-antiderivative-limit", "shift-and-scale"])
+    return record(
+        "structural", r"(3a+1)e^{-3a}/9", ["evaluate-antiderivative-limit", "shift-and-scale"]
+    )
 
 
 def check_q29(item: dict[str, Any]) -> dict[str, Any]:

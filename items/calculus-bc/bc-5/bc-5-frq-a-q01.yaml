@@ -1,0 +1,353 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-a-q01
+slot:
+  number: 1
+  module: frq-a
+  scope: ab-common
+  theme: accumulation
+  archetype: rate-table-and-model
+  setting: applied
+  representations: [tabular, analytic]
+  figure: none
+  practice_points: [3, 2, 2, 2]
+scenario:
+  setting: ceramics studio kiln trial
+  objects: [electric kiln, kiln temperature]
+stem:
+  - type: paragraph
+    text: >-
+      During a trial at a ceramics studio, \(T(t)\) is the temperature inside an electric kiln,
+      in degrees Celsius, \(t\) minutes after the trial begins. At \(t = 0\), the temperature is
+      \(720\) degrees Celsius. The table shows recorded rates of change of the kiln temperature.
+  - type: table
+    columns: ['Time (minutes)', '\(0\)', '\(2\)', '\(5\)', '\(9\)', '\(14\)']
+    rows:
+      - ['Rate (degrees Celsius per minute)', '\(-1.8\)', '\(2.5\)', '\(4.1\)', '\(-4.1\)', '\(-10.9\)']
+    alt: 'Table of values. Time (minutes) = 0, 2, 5, 9, 14; Rate (degrees Celsius per minute) = −1.8, 2.5, 4.1, −4.1, −10.9.'
+  - type: paragraph
+    text: >-
+      The trial runs over \(0 \le t \le 14\). The function \(r(t) = 7\sin(0.36t) - 1.8 - 0.18t\)
+      models \(T'(t)\), the rate of change of the kiln temperature in degrees Celsius per minute.
+      The sine argument is in radians.
+params:
+  start: 0
+  end: 14
+  initial: 720
+  amplitude: 7
+  frequency: '0.36'
+  offset: '1.8'
+  drift: '0.18'
+  time_b: 2
+  time_c: 5
+  time_d: 9
+  rate_a: '-1.8'
+  rate_b: '2.5'
+  rate_c: '4.1'
+  rate_d: '-4.1'
+  rate_e: '-10.9'
+bindings:
+  - in: stem
+    at: '0'
+    text: 'At \(t = <<start>>\), the temperature is \(<<initial>>\) degrees Celsius.'
+  - {in: stem, at: 1.columns.0, text: 'Time (minutes)'}
+  - {in: stem, at: 1.columns.1, text: '\(<<start>>\)'}
+  - {in: stem, at: 1.columns.2, text: '\(<<time_b>>\)'}
+  - {in: stem, at: 1.columns.3, text: '\(<<time_c>>\)'}
+  - {in: stem, at: 1.columns.4, text: '\(<<time_d>>\)'}
+  - {in: stem, at: 1.columns.5, text: '\(<<end>>\)'}
+  - {in: stem, at: 1.rows.0.0, text: 'Rate (degrees Celsius per minute)'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<rate_a>>\)'}
+  - {in: stem, at: 1.rows.0.2, text: '\(<<rate_b>>\)'}
+  - {in: stem, at: 1.rows.0.3, text: '\(<<rate_c>>\)'}
+  - {in: stem, at: 1.rows.0.4, text: '\(<<rate_d>>\)'}
+  - {in: stem, at: 1.rows.0.5, text: '\(<<rate_e>>\)'}
+  - in: stem
+    at: '2'
+    text: >-
+      The trial runs over \(<<start>> \le t \le <<end>>\). The function
+      \(r(t) = <<amplitude>>\sin(<<frequency>>t) - <<offset>> - <<drift>>t\) models \(T'(t)\),
+      the rate of change of the kiln temperature in degrees Celsius per minute.
+parts:
+  - part: a
+    slot: {strand: u6-riemann, calculator: {class: neutral, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    tags: {unit: 6, skill_groups: ['2.A-2.B', '1.E-1.F']}
+    stem:
+      - type: paragraph
+        text: >-
+          Assume the rate changes linearly between consecutive readings in the table.
+          Estimate the net change in the kiln temperature over the entire trial. Show your work.
+    task: 'Estimate the net change in the kiln temperature over the entire trial.'
+    skeleton: Add the signed changes using the mean of consecutive readings and the length of each interval.
+    solution:
+      - {type: math-display, tex: '\frac{2}{2}(-1.8+2.5)+\frac{3}{2}(2.5+4.1)+\frac{4}{2}(4.1-4.1)+\frac{5}{2}(-4.1-10.9)'}
+      - {type: math-display, tex: '0.7+9.9+0-37.5=-26.9'}
+      - type: paragraph
+        text: The temperature decreased by an estimated \(26.9\) degrees Celsius.
+    answer: {text: 'The estimated net change is \(-26.9\) degrees Celsius.', value: '-26.9'}
+    methods:
+      - {name: trapezoidal-sum, summary: 'Multiply the mean of the two readings on each interval by its width, then add the signed changes.'}
+      - {name: integrate-linear-rate, summary: 'Integrate the linear interpolant on each interval or add the signed areas of its geometric regions.'}
+    space: {pages: 1, fits: 'The four interval contributions and the net change fit in three lines.'}
+    rubric:
+      - id: a1
+        skill_group: 2.A-2.B
+        kind: procedure
+        earns: Uses the correct widths and consecutive rates to add the four signed changes under the linear-rate assumption. Accept equivalent grouped terms and signed-area calculations.
+        not_earned: Uses a common width for the unequal intervals, keeps the rate fixed at a reading, or treats a negative contribution as positive.
+        methods: [trapezoidal-sum, integrate-linear-rate]
+        examples:
+          earning:
+            response: '\(\frac{2}{2}(-1.8+2.5)+\frac{3}{2}(2.5+4.1)+\frac{4}{2}(4.1-4.1)+\frac{5}{2}(-4.1-10.9)\)'
+            verdict: 'Earned: each consecutive pair of readings contributes with its own interval width and its sign.'
+          not_earning:
+            response: '\(2(-1.8)+3(2.5)+4(4.1)+5(-4.1)=-0.2\)'
+            verdict: 'Not earned: the left-endpoint sum assumes a constant rate on each interval.'
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: Gives a net change of \(-26.9\) degrees Celsius, a decrease of \(26.9\) degrees Celsius, or an equivalent exact value with the correct direction.
+        not_earned: Reverses the direction of change, gives an incorrect net change, or gives the final temperature instead of the change.
+        depends: {rule: requires, point: a1}
+        methods: [trapezoidal-sum, integrate-linear-rate]
+        examples:
+          earning:
+            response: '\(0.7+9.9+0-37.5=-26.9\). The temperature fell by \(26.9\) degrees Celsius.'
+            verdict: 'Earned: the signed contributions give the correct net change.'
+          not_earning:
+            response: 'The temperature increased by \(26.9\) degrees Celsius.'
+            verdict: 'Not earned: the response reverses the direction of the change.'
+  - part: b
+    slot: {strand: u8-net-change, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 8, skill_groups: ['1.C-1.D', '4.A-4.E']}
+    stem:
+      - type: paragraph
+        text: >-
+          Use the model to find the kiln temperature at \(t = 10\). Show the mathematical setup.
+          Give your answer to three decimal places with units.
+    task: 'Use the model to find the kiln temperature at \(t = 10\).'
+    skeleton: Add the initial temperature to the signed integral of the modeled rate up to the requested time.
+    params: {at_temp: 10}
+    bindings:
+      - {in: stem, text: 'Use the model to find the kiln temperature at \(t = <<at_temp>>\).'}
+      - {in: path, text: '<<amplitude>>*sin(<<frequency>>*x)-<<offset>>-<<drift>>*x'}
+    calculator_path:
+      - op: integral
+        expr: '7*sin(0.36*x)-1.8-0.18*x'
+        from: '0'
+        to: '10'
+        reads: 'In radian mode the integral is about 9.881413651. Add 720 to obtain 729.881 degrees Celsius to three decimal places.'
+    answer: {text: 'The modeled temperature is \(729.881\) degrees Celsius.', value: '729.881'}
+    solution:
+      - {type: math-display, tex: 'T(10)=720+\int_0^{10}r(t)\,dt\approx 720+9.881413651\approx 729.881'}
+      - {type: paragraph, text: 'Integrating degrees Celsius per minute over minutes gives a change in degrees Celsius. Adding the starting temperature gives a temperature of \(729.881\) degrees Celsius.'}
+    methods:
+      - {name: temperature-net-change, summary: 'Add the starting temperature to the net change from the definite integral, evaluated numerically or with an antiderivative.'}
+    space: {pages: 1, fits: 'The integral, evaluation and units fit in two lines.'}
+    rubric:
+      - id: b1
+        skill_group: 1.C-1.D
+        kind: setup
+        setup: '\(720+\int_0^{10}r(t)\,dt\) or the starting temperature plus the corresponding difference of antiderivative values.'
+        earns: Adds the initial temperature to the signed change from the correct modeled rate and time bounds. Accept an equivalent antiderivative difference.
+        not_earned: Omits the initial temperature, changes the integrand, or uses an incorrect bound.
+        methods: [temperature-net-change]
+        examples:
+          earning:
+            response: '\(720+\int_0^{10}r(t)\,dt\)'
+            verdict: 'Earned: adds the starting temperature to the signed change over the requested interval.'
+          not_earning:
+            response: '\(\int_0^{10}r(t)\,dt\)'
+            verdict: 'Not earned: this integral gives only the change in temperature.'
+      - id: b2
+        skill_group: 4.A-4.E
+        kind: units
+        earns: >-
+          With the correct setup, reports \(729.881\) degrees Celsius, which is both the rounded
+          and truncated result. Accept a longer decimal beginning \(729.881\) or an equivalent
+          exact value from evaluating the setup.
+        not_earned: Gives an incorrect value, leaves the setup unevaluated, or omits or misstates the units.
+        depends: {rule: requires, point: b1}
+        units: degrees Celsius
+        rounding: {accepted: ['729.881'], premature: null}
+        methods: [temperature-net-change]
+        examples:
+          earning:
+            response: '\(720+\int_0^{10}r(t)\,dt\approx729.881\) degrees Celsius.'
+            verdict: 'Earned: evaluates the correct setup and gives temperature units.'
+          not_earning:
+            response: '\(\int_0^{10}r(t)\,dt\approx9.881\) degrees Celsius.'
+            verdict: 'Not earned: the net change alone does not give the final temperature.'
+  - part: c
+    slot: {strand: u5-evt-critical, calculator: {class: active, ops: [root, integral]}, answer_form: statement, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 5, skill_groups: ['1.C-1.D', '3.B-3.D', '3.E-3.G']}
+    stem:
+      - type: paragraph
+        text: >-
+          Use the model to find the greatest kiln temperature during the trial and the time at which
+          it occurs. Justify your answer for the entire trial. Give the temperature and time to three
+          decimal places with units.
+    task: 'Use the model to find the greatest kiln temperature during the trial and the time at which it occurs.'
+    skeleton: Find the zeros of the modeled temperature rate, then use definite integrals and the closed-interval test or a global sign analysis.
+    bindings:
+      - {in: path, text: '<<amplitude>>*sin(<<frequency>>*x)-<<offset>>-<<drift>>*x'}
+    calculator_path:
+      - op: root
+        expr: '7*sin(0.36*x)-1.8-0.18*x'
+        interval: ['7', '8']
+        reads: 'In radian mode, graph the rate for x from 0 to 14 and y from −12 to 6 to locate both crossings. Find x about 7.4352522705 on [7, 8]. Repeat to find x about 0.7802361022 on [0, 1].'
+      - op: integral
+        expr: '7*sin(0.36*x)-1.8-0.18*x'
+        from: '0'
+        to: '7.4352522705'
+        reads: 'Use the unrounded second zero as the upper bound. The integral is about 18.466242103. Repeating with the first zero and with 14 gives about −0.697195851 and −29.652428347. Add 720 to each net change.'
+    answer: {text: 'The greatest temperature is \(738.466\) degrees Celsius at \(t\approx7.435\) minutes.', value: '738.466'}
+    solution:
+      - type: paragraph
+        text: >-
+          The modeled \(T\) is continuous on \([0,14]\) and differentiable in its interior.
+          Interior extrema can occur only where \(T'(t)=r(t)=0\). The graph of \(r\) crosses the axis
+          twice, and solving \(r(t)=0\) gives \(t_1\approx 0.7802361022\) and \(t_2\approx7.4352522705\).
+      - type: paragraph
+        text: >-
+          To see why the graph shows all the zeros, observe that \(r\) is strictly concave down
+          for \(0<0.36t<\pi\), since \(r''(t)=-0.9072\sin(0.36t)<0\) there.
+          Its signs at \(t=0,4,8\) are negative, positive and negative, so it has two zeros
+          on that first half-wave and strict concavity rules out a third.
+          When \(\pi\le0.36t\le5.04\), the sine is nonpositive and the other terms make \(r(t)<0\).
+      - {type: math-display, tex: 'T(t)=720+\int_0^t r(s)\,ds'}
+      - {type: math-display, tex: 'T(0)=720,\quad T(t_1)\approx719.303,\quad T(t_2)\approx738.466,\quad T(14)\approx690.348'}
+      - type: paragraph
+        text: >-
+          The greatest of these temperatures is \(738.466\) degrees Celsius at \(t\approx7.435\)
+          minutes. Alternatively, \(r\) is negative, then positive, then negative across the intervals
+          separated by the zeros. This leaves \(T(0)\) and \(T(t_2)\) as the only possible global
+          maxima, and \(T(t_2)>T(0)\).
+    methods:
+      - {name: closed-interval-temperature, summary: 'Compare the temperatures at both interior zeros of the rate and the two endpoints, using a signed integral for each temperature reached after the start.'}
+      - {name: global-sign-of-temperature-rate, summary: 'Use the sign of the rate on the full interval to narrow the candidates to the starting time and the local maximum, then compare their temperatures by accumulation.'}
+    space: {pages: 1, fits: 'The rate equation, critical times, integral and comparison fit on one response page.'}
+    rubric:
+      - id: c1
+        skill_group: 1.C-1.D
+        kind: setup
+        setup: '\(T''(t)=r(t)=0\) for interior critical times.'
+        earns: Identifies zeros of the modeled temperature rate as the interior critical times. Accept equivalent zero or sign-change setup for the rate.
+        not_earned: Sets the temperature or the derivative of the modeled rate equal to zero.
+        methods: [closed-interval-temperature, global-sign-of-temperature-rate]
+        examples:
+          earning:
+            response: '\(T''(t)=r(t)=7\sin(0.36t)-1.8-0.18t=0\) for interior critical times.'
+            verdict: 'Earned: sets the derivative of the temperature equal to zero.'
+          not_earning:
+            response: '\(r''(t)=2.52\cos(0.36t)-0.18=0\).'
+            verdict: 'Not earned: this equation gives critical times of the modeled rate.'
+      - id: c2
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Applies the closed-interval test by identifying both endpoints and both interior zeros
+          of the rate as the candidates. Alternatively, uses the rate signs on the entire interval
+          to identify the starting temperature and the interior local maximum as the candidates.
+        not_earned: Omits a possible global maximum without a sign argument or asserts that a local maximum must be global.
+        methods: [closed-interval-temperature, global-sign-of-temperature-rate]
+        examples:
+          earning:
+            response: 'The modeled temperature is continuous on \([0,14]\) and differentiable inside. The graph of \(r\) gives just two zeros, near \(0.780\) and \(7.435\), so I compare the temperatures there and at \(0\) and \(14\).'
+            verdict: 'Earned: accounts for all the endpoint and interior candidates under the closed-interval test.'
+          not_earning:
+            response: 'The rate goes from positive to negative at the later zero, so the temperature must be greatest there over the entire trial.'
+            verdict: 'Not earned: this establishes a local maximum while leaving the starting temperature as a candidate.'
+      - id: c3
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Uses \(720+\int_0^t r(s)\,ds\) or an equivalent setup to evaluate and compare the
+          temperatures required by the chosen test. Concludes that the greatest temperature is
+          \(738.466\) degrees Celsius at \(7.435\) minutes. Accept those three-place results,
+          longer decimals with the same first three decimal digits, and equivalent evaluated values.
+        not_earned: Compares rates instead of temperatures, omits a required comparison, or gives an incorrect greatest temperature or time.
+        depends: {rule: requires, point: c1}
+        methods: [closed-interval-temperature, global-sign-of-temperature-rate]
+        examples:
+          earning:
+            response: >-
+              The rate is negative, positive, and negative on the successive intervals cut by its
+              two zeros. For the later zero \(t_2\), \(720+\int_0^{t_2}r(s)\,ds\approx738.466>720\).
+              So the greatest temperature is \(738.466\) degrees Celsius at \(7.435\) minutes.
+            verdict: 'Earned: assesses the interior peak against the starting temperature after the sign analysis narrows the candidate set.'
+          not_earning:
+            response: 'At \(t_2\approx7.435\), the integral from the start is about \(18.466\), so the greatest temperature is \(18.466\) degrees Celsius.'
+            verdict: 'Not earned: the integral gives the net change, and the response gives neither the temperature nor a comparison of candidates.'
+  - part: d
+    slot: {strand: u2-average-vs-instant, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 2, skill_groups: ['2.C-2.E', '4.A-4.E']}
+    stem:
+      - type: paragraph
+        text: >-
+          Find the instantaneous rate of change of \(r\) at \(t = 7\) minus the average rate of
+          change of \(r\) over \([3,10]\). Show your work and give the difference to three decimal
+          places with units.
+    task: 'Find the instantaneous rate of change of \(r\) at \(t = 7\) minus the average rate of change of \(r\) over \([3,10]\).'
+    skeleton: Subtract the secant slope of the modeled rate from its derivative at the specified time.
+    params: {at_slope: 7, secant_start: 3, secant_end: 10}
+    bindings:
+      - in: stem
+        text: >-
+          Find the instantaneous rate of change of \(r\) at \(t = <<at_slope>>\) minus the average
+          rate of change of \(r\) over \([<<secant_start>>,<<secant_end>>]\).
+      - {in: path, text: '<<amplitude>>*sin(<<frequency>>*x)-<<offset>>-<<drift>>*x'}
+    calculator_path:
+      - op: derivative
+        expr: '7*sin(0.36*x)-1.8-0.18*x'
+        at: '7'
+        reads: 'In radian mode the derivative is about −2.228639133. Using r(3) and r(10) in the secant slope gives about −1.504478250. Subtract the unrounded secant slope from the unrounded derivative.'
+    answer: {text: 'The difference is \(-0.724\) degrees Celsius per minute squared.', value: '-0.724'}
+    solution:
+      - {type: math-display, tex: '\frac{r(10)-r(3)}{10-3}\approx -1.504478250,\quad r''(7)=2.52\cos(0.36(7))-0.18\approx -2.228639133'}
+      - {type: math-display, tex: 'r''(7)-\frac{r(10)-r(3)}{10-3}\approx -0.724160883\approx -0.724'}
+      - type: paragraph
+        text: >-
+          The difference is \(-0.724\) degrees Celsius per minute squared. Both slopes measure the
+          change in degrees Celsius per minute per minute of elapsed time.
+    methods:
+      - {name: tangent-minus-secant, summary: 'Evaluate the tangent slope of the modeled rate numerically or analytically and subtract the secant slope computed from the model.'}
+      - {name: slope-minus-average-derivative, summary: 'Use the average value of the rate derivative over the interval as the secant slope, then subtract it from the instantaneous slope.'}
+    space: {pages: 1, fits: 'The two slopes and their signed difference fit in three lines.'}
+    rubric:
+      - id: d1
+        skill_group: 2.C-2.E
+        kind: procedure
+        earns: >-
+          Sets up the instantaneous slope as the derivative of the modeled rate at \(7\) and the
+          average slope as the secant slope over \([3,10]\), then subtracts in the given order.
+          Accept equivalent setups, including the average value of \(r'\) for the secant slope.
+        not_earned: Uses the rate itself for the instantaneous slope, uses the average value of the rate for the secant slope, or reverses the subtraction.
+        methods: [tangent-minus-secant, slope-minus-average-derivative]
+        examples:
+          earning:
+            response: '\(r''(7)-\frac{r(10)-r(3)}{10-3}\)'
+            verdict: 'Earned: forms the requested difference of tangent and secant slopes of the modeled rate.'
+          not_earning:
+            response: '\(r''(7)-\frac{1}{7}\int_3^{10}r(t)\,dt\)'
+            verdict: 'Not earned: the second term is the average value of the modeled rate.'
+      - id: d2
+        skill_group: 4.A-4.E
+        kind: units
+        earns: >-
+          With the correct setup, reports \(-0.724\) degrees Celsius per minute squared, which is
+          both the rounded and truncated result. Accept a longer decimal beginning \(-0.724\) or
+          an equivalent exact value from evaluating the setup, with the correct units.
+        not_earned: Gives an incorrect difference, rounds a slope early and changes the result, or omits or misstates the units.
+        depends: {rule: requires, point: d1}
+        units: degrees Celsius per minute squared
+        rounding: {accepted: ['-0.724'], premature: '-0.725'}
+        methods: [tangent-minus-secant, slope-minus-average-derivative]
+        examples:
+          earning:
+            response: '\(r''(7)-\frac{r(10)-r(3)}{10-3}\approx -0.724\) degrees Celsius per minute squared.'
+            verdict: 'Earned: the tangent and secant slopes are subtracted in order and the answer includes the correct units.'
+          not_earning:
+            response: 'Rounding the slopes first gives \(-2.229-(-1.504)=-0.725\) degrees Celsius per minute squared.'
+            verdict: 'Not earned: rounding the slopes before subtraction changes the three-place answer.'

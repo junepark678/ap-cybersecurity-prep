@@ -32,10 +32,10 @@ stem:
       - ['4', '\(6\)']
     alt: 'Table of values. x = 0, F(x) = −2; x = 1, F(x) = 1; x = 2, F(x) = 3; x = 4, F(x) = 6.'
 options:
-  A: '\(2\)'
-  B: '\(7\)'
+  A: '\(5\)'
+  B: '\(6\)'
   C: '\(8\)'
-  D: '\(13\)'
+  D: '\(9\)'
 key: C
 solution:
   - type: paragraph
@@ -48,13 +48,13 @@ methods:
 distractors:
   - option: A
     error: subtract-interior-value
-    note: Reports a small table entry instead of using the two endpoint values of the integral.
+    note: 'Subtracts the interior table value at x=1 instead of the lower endpoint: F(4)-F(1)=6-1=5.'
   - option: B
-    error: omit-negative-lower-value
-    note: Reports F(4) alone and omits subtracting the lower endpoint value.
+    error: upper-value-only
+    note: 'Uses only the upper endpoint value, \(F(4)=6\), and omits the lower endpoint.'
   - option: D
-    error: add-endpoint-values
-    note: Adds the endpoint values instead of taking their signed difference, then makes an arithmetic error.
+    error: add-upper-and-interior-values
+    note: 'Adds the upper endpoint and the interior value at \(x=2\): \(F(4)+F(2)=6+3=9\).'
 skeleton: Use the Fundamental Theorem of Calculus with endpoint values from a table of an antiderivative.
 params:
   lower: 0
