@@ -47,6 +47,32 @@ export function captureSelection(selection: Selection | null): AnnotationTarget 
   return null;
 }
 
+/** A whole block of a scope as an annotation target, with the block's element for placing and measuring it. */
+export interface BlockTarget extends AnnotationTarget { block: Element }
+
+/**
+ * Each block of an annotatable scope that holds text, as a target over all of that text, in document order (#452,
+ * ADR 0007). This is what Annotate offers when nothing is selected, since the keyboard alone cannot select text where
+ * the engine has no caret browsing. A block holding only whitespace offers nothing.
+ */
+export function blockTargets(element: Element): BlockTarget[] {
+  const scope = element.getAttribute(ANNOTATIONS_ATTRIBUTE);
+  if (!scope) return [];
+  const spans = new Map<string, { block: Element; start: number; end: number }>();
+  for (const run of runsOf(element)) {
+    const block = run.element.closest('[' + BLOCK_ATTRIBUTE + ']');
+    const path = block?.getAttribute(BLOCK_ATTRIBUTE);
+    if (!block || !path || !element.contains(block)) continue;
+    const span = spans.get(path);
+    if (span) span.end = run.end;
+    else spans.set(path, { block, start: run.start, end: run.end });
+  }
+  return [...spans].flatMap(([path, { block, start, end }]) => {
+    const anchor = { scope, startBlock: path, endBlock: path, start, end };
+    return restoreAnchor(element, anchor) ? [{ element, anchor, block }] : [];
+  });
+}
+
 export function selectionAnchor(selection: Selection | null): Anchor | null {
   return captureSelection(selection)?.anchor ?? null;
 }

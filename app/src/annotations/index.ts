@@ -3,8 +3,13 @@
 import type { Highlight, HighlightStyle } from '../render/dom-contract';
 import { restoreAnchor, type AnnotationTarget } from './selection';
 export type { Anchor, HighlightStyle } from '../render/dom-contract';
-export { captureSelection, restoreAnchor, selectionAnchor, type AnnotationTarget } from './selection';
-export { choiceGestures, createChoiceGestures, type ChoiceBinding, type ChoiceContext, type ChoiceGestures } from './choice-gesture';
+export { blockTargets, captureSelection, restoreAnchor, selectionAnchor, type AnnotationTarget, type BlockTarget } from './selection';
+export {
+  parsePlanScope, planAnnotationEdit, planAnnotationStore, planScope, planSurface, type AnnotationChange, type PlanPayload, type PlanRecord,
+} from './plan';
+export {
+  choiceGestures, createChoiceGestures, watchSelectingPress, type ChoiceBinding, type ChoiceContext, type ChoiceGestures,
+} from './choice-gesture';
 
 export const annotationScope = {
   stem: (question: number) => 'I:q:' + question + ':stem',
@@ -21,7 +26,9 @@ export const defaultStyle = { colour: 'yellow', underline: false } as const;
 export interface Annotation extends Highlight { note: string }
 export type AnnotationStore = Readonly<Record<string, unknown>>;
 export interface AnnotationPayload { v: 1; items: Annotation[] }
-type Change = { type: 'setAnnotations'; scope: string; payload: AnnotationPayload };
+/** The command the annotate tool sends: the records one key now holds. A plan sitting turns it into `annotate` (#452). */
+export type AnnotationCommand = { type: 'setAnnotations'; scope: string; payload: AnnotationPayload };
+type Change = AnnotationCommand;
 const blockPath = (path: unknown) => typeof path === 'string' && /^\d+(?:\.\d+)*$/.test(path);
 
 function valid(value: unknown, scope: string): value is Annotation {
@@ -29,7 +36,8 @@ function valid(value: unknown, scope: string): value is Annotation {
   const anchor = item?.anchor;
   const style = item?.style;
   return !!item && Number.isSafeInteger(item.order) && item.order > 0 &&
-    !!anchor && anchor.scope === scope && /^II?:.+/.test(scope) &&
+    // A legacy section's key, or a plan item's surface (`P:<item id>:<surface>`, ADR 0007).
+    !!anchor && anchor.scope === scope && /^(?:II?|P):.+/.test(scope) &&
     Number.isSafeInteger(anchor.start) && anchor.start >= 0 && Number.isSafeInteger(anchor.end) && anchor.end > anchor.start &&
     blockPath(anchor.startBlock) && blockPath(anchor.endBlock) &&
     !!style && ['yellow', 'blue', 'pink'].includes(style.colour) && typeof style.underline === 'boolean' &&

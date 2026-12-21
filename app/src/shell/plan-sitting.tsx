@@ -1,5 +1,9 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import {
+  annotationsFor, parsePlanScope, planAnnotationEdit, planAnnotationStore, planScope, planSurface, type AnnotationCommand,
+  type AnnotationStore,
+} from '../annotations';
 import { Checkbox, Dialog, Icon, Menu, Pill, Separator, TextButton, type MenuItem } from '../components';
 import { optionLetters, type SubjectPart } from '../content/subject';
 import type { Command, OptionId } from '../engine';
@@ -14,6 +18,7 @@ import {
 } from '../screens/frame';
 import { UnscheduledBreakView } from '../screens/more';
 import { NavigatorPopover, ReviewCard, type GridCell } from '../screens/navigator';
+import { useAnnotateTool, type WholeBlocks } from '../screens/annotate';
 import { PlanAction, PlanAlert, PlanPage } from '../screens/plan';
 import { Choices, NumericResponse, PaperParts, PaperResponse, TypedResponse, type ChoiceState, type Question } from '../screens/question';
 import { t, text } from '../text/catalogue';
@@ -123,6 +128,19 @@ function guardPaste(event: ClipboardEvent, field: HTMLInputElement | HTMLTextAre
   }
 }
 
+/**
+ * What the open prompt paints of the attempt's highlights (#452, ADR 0007): the annotate tool's view, with an open
+ * sheet's draft, and whether the prompt can be annotated. A prompt shown to read paints its saved highlights with no
+ * keyboard stops, and no Annotate opens on it.
+ */
+interface PlanHighlights { store: AnnotationStore; editing?: number; writable: boolean }
+
+/** The layer one surface of an item draws: its records, the record being edited, and on a read-only prompt no stops. */
+const surfaceLayer = (highlights: PlanHighlights, item: string, surface: string) => {
+  const layer = annotationsFor(highlights.store, planScope(item, surface), highlights.writable ? highlights.editing : undefined);
+  return highlights.writable ? layer : { ...layer, reopen: false };
+};
+
 /** What a choice item shows: its answer, and its struck choices (DEC-33, DEC-35). */
 interface ChoiceWork { selected: OptionId | null; eliminated: OptionId[] }
 
@@ -140,8 +158,9 @@ const choiceWork = (value: PlanItemState | undefined): ChoiceWork => ({
  * whether this window may change it now, so a press held while any of these changes chooses nothing and puts nothing
  * back. Once every edit has settled the session's own state shows.
  */
-function PlanChoices({ session, item, question, value, writable, send }: {
+function PlanChoices({ session, item, question, value, writable, send, highlights }: {
   session: PlanSession; item: { id: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send;
+  highlights: PlanHighlights;
 }) {
   const letters = optionLetters(question.options?.length ?? 0) as OptionId[];
   // The latest answer and strikes not yet settled, and how many edits are outstanding.
@@ -181,7 +200,12 @@ function PlanChoices({ session, item, question, value, writable, send }: {
   const shape = { number: question.number, options: {} } as unknown as Question;
   return <Choices question={shape} exam={item.id} selected={shown.selected} letters={letters} readOnly={!writable}
     eliminated={shown.eliminated} onEliminate={eliminate} onChoose={choose} read={read}
-    optionContent={(option, scope) => versionedWithSeparateStops({ blocks: paragraphs([question.options![letters.indexOf(option)]]), scope })} />;
+    optionContent={(option, scope) => versionedWithSeparateStops({
+      blocks: paragraphs([question.options![letters.indexOf(option)]]), scope,
+      // Each choice is a surface of its own (`choice:<letter>`). Its highlight stops are drawn after the radio group,
+      // so a key on a stop reopens the highlight and never chooses (ADR 0007).
+      annotations: surfaceLayer(highlights, item.id, planSurface.choice(option)),
+    })} />;
 }
 
 /**
@@ -207,6 +231,8 @@ function PlanPaperParts({ session, item, question, value, writable, owner, send 
       redraw(count => count + 1);
     });
   };
+  // A part's stem is drawn here, in the response, outside the question's `stem` surface: it has no annotation layer,
+  // so it is not annotatable and the Annotate menu never offers its blocks (ADR 0007 section 5).
   return <PaperParts id={`paper-${item.id}`} number={question.number} calculator={owner.calculator} section={partTitle(owner)}
     done={intended.current?.done ?? partsDone(value.response)} readOnly={!writable} onDone={onDone}
     parts={parts.map(entry => ({
@@ -220,9 +246,9 @@ function PlanPaperParts({ session, item, question, value, writable, owner, send 
  * typed response box. A field shows what was typed until its edit settles; an edit the session refuses puts back the
  * saved response and says so.
  */
-function PlanResponse({ session, item, question, value, writable, owner, send, refuse }: {
+function PlanResponse({ session, item, question, value, writable, owner, send, refuse, highlights }: {
   session: PlanSession; item: { id: string; kind: string }; question: PlanQuestion; value: PlanItemState; writable: boolean;
-  owner: SubjectPart; send: Send; refuse: () => void;
+  owner: SubjectPart; send: Send; refuse: () => void; highlights: PlanHighlights;
 }) {
   const [draft, setDraft] = useState<{ text: string }>();
   const respond = (response: PlanItemState['response']) => send({ type: 'respond', id: item.id, value: response });
@@ -233,7 +259,7 @@ function PlanResponse({ session, item, question, value, writable, owner, send, r
     void respond(response).then(() => setDraft(current => current === mine ? undefined : current));
   };
   const { response } = value;
-  if (item.kind === 'choice') return <PlanChoices session={session} item={item} question={question} value={value} writable={writable} send={send} />;
+  if (item.kind === 'choice') return <PlanChoices session={session} item={item} question={question} value={value} writable={writable} send={send} highlights={highlights} />;
   if (item.kind === 'numeric') return <div class="PlanResponse" onPasteCapture={(event: ClipboardEvent) => {
     if (event.target instanceof HTMLInputElement) guardPaste(event, event.target, maxPlanStringLength, refuse);
   }}>
@@ -253,8 +279,9 @@ function PlanResponse({ session, item, question, value, writable, owner, send, r
  * the stem drawn by the v2 renderer and the response. An included prompt of an earlier part (ADR 0003 section 5) is
  * named with its part and shown to read, with its answer fixed.
  */
-function PlanItemPane({ session, state, policy, send, refuse }: {
+function PlanItemPane({ session, state, policy, send, refuse, highlights: view }: {
   session: PlanSession; state: PlanState; policy: PlanPolicy; send: Send; refuse: () => void;
+  highlights: Omit<PlanHighlights, 'writable'>;
 }) {
   const entry = policy.current!;
   const question = session.question(entry.id);
@@ -265,6 +292,7 @@ function PlanItemPane({ session, state, policy, send, refuse }: {
   const { writable } = entry;
   const name = writable ? t('questionLabel', { number: question.number }) : includedName(owner, question.number);
   const marked = value?.marked === true;
+  const highlights = { ...view, writable };
   return <div class="QuestionColumn PlanColumn">
     <section class="QuestionPane" aria-label={name} data-question={question.number} data-item={entry.id} data-kind={entry.kind}
       data-readonly={writable ? undefined : ''}>
@@ -276,9 +304,12 @@ function PlanItemPane({ session, state, policy, send, refuse }: {
         </span> : null}
       </div>
       <Separator placement="bar" />
-      <div class="QuestionPane__stem"><PlanBlocks blocks={question.stem} scope={['stem', entry.id].join('-')} /></div>
+      {/* The stem is one surface (`stem`), its tables and diagram labels included (ADR 0007). #373's passage, where an
+          item has one, is the `passage` surface. */}
+      <div class="QuestionPane__stem"><PlanBlocks blocks={question.stem} scope={['stem', entry.id].join('-')}
+        annotations={surfaceLayer(highlights, entry.id, planSurface.stem)} /></div>
       {value ? <PlanResponse key={entry.id} session={session} item={entry} question={question} value={value} writable={writable} owner={owner}
-        send={send} refuse={refuse} /> : null}
+        send={send} refuse={refuse} highlights={highlights} /> : null}
     </section>
   </div>;
 }
@@ -374,10 +405,37 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
   // Each prompt and the review page open at the top of the content band, as a legacy question does; a redraw of the
   // same screen, such as each tick of the timer, leaves the place the student scrolled to.
   const content = useRef<HTMLElement | null>(null);
+  /** With nothing selected, Annotate offers the blocks of the prompt in view, named by their surface (ADR 0007). */
+  const wholeBlocks: WholeBlocks = {
+    region: () => content.current,
+    label: ({ anchor }, quote) => {
+      const surface = parsePlanScope(anchor.scope)?.surface ?? '';
+      if (surface.startsWith('choice:')) return t('annotateBlockChoice', { letter: surface.slice('choice:'.length), quote });
+      return t(surface === planSurface.passage ? 'annotateBlockPassage' : 'annotateBlockStem', { n: Number(anchor.startBlock) + 1, quote });
+    },
+  };
   useLayoutEffect(() => {
     const band = content.current;
     if (band) { band.scrollTop = 0; band.scrollLeft = 0; }
   }, [screen]);
+  // Highlights and notes (#452, ADR 0007): the annotate tool over the session's items. Only the open prompt of this
+  // window's own part can be annotated; an included prompt shown to read paints its highlights and opens none.
+  const store = useMemo(() => planAnnotationStore(state.items), [state.items]);
+  const current = policy?.current;
+  const included = working && phase.kind === 'item' && current?.id === phase.id && !current.writable;
+  const tool = useAnnotateTool({
+    resetKey: working ? screen : null, store, readOnly: !working || included, readOnlyHint: included ? text.annotateReadOnly : undefined,
+    // The session applies an edit after the edits queued before it. Save waits for it, and a refusal (the attempt's
+    // budget, or this window losing the attempt) keeps the sheet open with Retry.
+    write: async (command: AnnotationCommand) => {
+      const edit = planAnnotationEdit(session.getState().items, command);
+      if (!edit) return false;
+      let accepted = false;
+      await session.dispatch({ type: 'annotate', id: edit.id, payload: edit.payload }, () => { accepted = true; });
+      return accepted;
+    },
+    wholeBlocks,
+  });
   useEffect(() => {
     if (panel !== 'more') return undefined;
     const outside = (event: Event) => {
@@ -546,7 +604,15 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
       case 'dismissFiveMinuteNotice': session.dismissFiveMinuteNotice(); break;
     }
   };
-  const toggle = (next: Exclude<Panel, null>) => setPanel(current => current === next ? null : next);
+  // Another panel opening discards an open draft or offer, and Annotate opening closes the panels (DEC-14).
+  const toggle = (next: Exclude<Panel, null>) => {
+    tool.close();
+    setPanel(current => current === next ? null : next);
+  };
+  const onAnnotate = () => {
+    setPanel(current => current === 'more' ? null : current);
+    if (tool.activate()) setPanel(null);
+  };
   const focusMore = () => moreRef.current?.focus({ preventScroll: true });
   const choose = (next: Dialogs) => () => { focusMore(); setPanel(null); setDialog(next); };
   const untimed = policy.minutes === null;
@@ -572,9 +638,9 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
     reference: policy.tools.reference ? true : undefined,
   };
   return <>
-    {/* No Annotate until plan highlights have their anchor and storage format (#452): no control, menu row or shortcut. */}
-    <ExamFrame model={model} onCommand={onCommand} annotate={false} contentRef={content}
+    <ExamFrame model={model} onCommand={onCommand} contentRef={content} sheetOpen={tool.open} annotateMenu={tool.menu}
       controls={{
+        annotateMuted: tool.open, onAnnotate,
         directionsOpen: panel === 'directions', onDirections: () => toggle('directions'),
         toolOpen: open ? open.id : null, onTool: id => toggle(id),
         navigatorOpen: panel === 'navigator', onNavigator: () => toggle('navigator'),
@@ -593,13 +659,14 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
       moreMenu={panel === 'more' ? <div class="MoreMenu">
         <Menu items={rows} label={text.moreMenu} onDismiss={() => { setPanel(null); focusMore(); }} autoFocus />
       </div> : null}
-      modalOpen={dialog !== null} overlay={overlay}>
+      modalOpen={dialog !== null} overlay={<>{overlay}{tool.overlay}</>}>
       {tools && (toolPolicy.calculator || toolPolicy.reference) ? <div class="PlanTools">{tools(toolPolicy)}</div> : null}
       {onReview && reviewGrid
         ? <ReviewCard model={reviewGrid} onChoose={(_, cell) => { returning.current = true; go(cell.id!); }}>
           <PartsReview subject={subject} policy={policy} state={state} onChoose={id => { returning.current = true; go(id); }} />
         </ReviewCard>
-        : <PlanItemPane key={policy.current?.id} session={session} state={state} policy={policy} send={send} refuse={() => setEditRejected(true)} />}
+        : <PlanItemPane key={policy.current?.id} session={session} state={state} policy={policy} send={send} refuse={() => setEditRejected(true)}
+          highlights={tool.view} />}
     </ExamFrame>
     {alerts}
   </>;
