@@ -568,12 +568,21 @@ def path_is(item: dict[str, Any], *ops: str) -> None:
     need(have == ops, f"the calculator path runs {have}, not {ops}")
 
 
+def path_exprs(item: dict[str, Any], *exprs: str) -> None:
+    """Step by step, the calculator path types exactly these expressions: a swap of two plots
+    describes the wrong curve in each readout."""
+    have = tuple(step["expr"] for step in item["calculator_path"])
+    need(have == exprs, f"the calculator path types {have}, not {exprs}")
+
+
 def reads_say(item: dict[str, Any], index: int, *phrases: str, never: tuple[str, ...] = ()) -> None:
     """What plot step `index` says it shows names every phrase and none of the words in `never`
     (a first plot cannot report a crossing with a curve that is not yet plotted)."""
     text = str(item["calculator_path"][index]["reads"])
     for phrase in phrases:
-        need(phrase in text, f"calculator step {index + 1} does not say {phrase!r}: {text!r}")
+        # a whole number: "x = 9" is not found in "x = 99", nor "(5, 0)" in "(5, 01)"
+        found = re.search(rf"(?<![\d.]){re.escape(phrase)}(?![\d.]*\d)", text)
+        need(found is not None, f"calculator step {index + 1} does not say {phrase!r}: {text!r}")
     for word in never:
         need(word not in text, f"calculator step {index + 1} speaks of {word!r} too early")
 
@@ -848,8 +857,10 @@ def check_q08() -> dict[str, Any]:
     )
     # The first plot shows the parabola alone; the crossings are reported after the second plot.
     path_is(item, "plot", "plot")
+    path_exprs(item, f"x^{int(power)}-{int(const)}", f"{int(slope)}*x")
     reads_say(item, 0, f"({int(low)}, {-int(const)})", never=("line", "cross", "intersect"))
-    reads_say(item, 1, "two points", f"({chosen[0]}, {by_roots})")
+    # the default window stops at y = 10, so the readout says to extend it to the key's y
+    reads_say(item, 1, "two points", f"y reaches {by_roots}", f"({chosen[0]}, {by_roots})")
     return record(
         "exact",
         f"x^2 - {int(const)} = {int(slope)}x at x = {chosen[0]}, y = {by_roots}",
@@ -1121,6 +1132,7 @@ def check_q17() -> dict[str, Any]:
         "the plotted curves must meet at the key and not at the extraneous root",
     )
     path_is(item, "plot", "plot")
+    path_exprs(item, f"sqrt(x-{int(radicand)})", f"x-{int(shift)}")
     reads_say(item, 0, f"({int(radicand)}, 0)")
     reads_say(item, 1, "once", f"x = {valid[0]}")
     return record(

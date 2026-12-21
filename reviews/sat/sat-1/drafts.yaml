@@ -284,7 +284,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q04
   response_format: choice-4
-  item_hash: 4ff25a6c7c2fd69985941567840ab934b04ba3d89b1c7710e5acb50d92a5e667
+  item_hash: f65c5ad9a6e0c308c11e71d8312fed805153e2fab459f1723807427c769478cb
   slot_hash: 44fed213ba8540d8effd37aec38bf5c0b60e4e25329de7bc0ba2089545e053bd
   author:
     model: claude-sonnet-5-5
@@ -450,7 +450,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q08
   response_format: choice-4
-  item_hash: f354acde81140af1484e1055b53c624a9df5432087c2e141f0478cbd1b4027f9
+  item_hash: 321689bb14428d72678bdc0d1ff1c329d374b50f71b67ac3022d39d00f40c22d
   slot_hash: 76eedaac00740ebbc52070eea8173d07912878ec157d53474a820e22190c8d5f
   author:
     model: claude-sonnet-5-5

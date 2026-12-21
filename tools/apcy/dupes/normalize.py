@@ -234,7 +234,9 @@ _POSSESSIVE_NAME = re.compile(
     r"(?=laptop|workstation|account|computer|device|phone|password|mailbox|email|desktop|machine)"
 )
 _TOKEN = re.compile(r"<[a-z0-9]+>|\w+", re.UNICODE)
-_SIGNED_TOKEN = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?|<[a-z0-9]+>|\w+", re.UNICODE)
+_SIGNED_TOKEN = re.compile(
+    r"(?<![\w.])(?:-\s*)?(?:\d+(?:\.\d+)?|\.\d+)|<[a-z0-9]+>|\w+", re.UNICODE
+)
 _QUOTES = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "–": "-", "—": "-", " ": " "})
 
 
@@ -457,9 +459,16 @@ def tokens(normalized: str) -> list[str]:
 
 def signed_tokens(text: str) -> list[str]:
     """The tokens of `light(text)` with the minus sign kept on each number it opens (a hyphen, an en
-    or em dash and the minus glyph are one sign): the raw comparison of a set of numbers must tell
-    -25, -11, 3, 7 from 25, 11, 3, 7."""
-    return _SIGNED_TOKEN.findall(light(text).replace("\u2212", "-"))
+    or em dash and the minus glyph are one sign, and a space after it, as in `- 25` inside math,
+    does not detach it): the raw comparison of a set of numbers must tell -25, -11, 3, 7 from
+    25, 11, 3, 7. A decimal with no leading zero (`.5`) is the number `0.5`."""
+    found = []
+    for token in _SIGNED_TOKEN.findall(light(text).replace("\u2212", "-")):
+        token = "".join(token.split())
+        if token.lstrip("-").startswith("."):
+            token = token.replace(".", "0.", 1)
+        found.append(token)
+    return found
 
 
 def light(text: str) -> str:

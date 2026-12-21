@@ -852,7 +852,7 @@ def geometry_problems(spec: dict[str, Any]) -> list[str]:
         if angle.get("right") and "label" in angle:
             found.append(f"{name}: a right-angle mark carries no label")
         text = str(angle.get("label", ""))
-        digits = text[:-1] if text.endswith("°") else text
+        digits = text.strip().removesuffix("°").strip()  # "90 °" and "90° " state 90 too
         if to_scale and _plain(digits) is not None and cross != 0:
             if abs(_angle_of(spec, angle) - float(_number(digits))) > 0.6:
                 found.append(f"{name}: labelled {text} and drawn to another measure")
@@ -965,22 +965,101 @@ def _radius_ray(spec: dict[str, Any], circle: dict[str, Any]) -> tuple[float, fl
     return math.cos(turn), math.sin(turn)
 
 
+def _box(x: float, y: float, text: str) -> tuple[float, float, float, float]:
+    """The box a 14 px label occupies: left, top, right, bottom (the text is centred on x)."""
+    half = len(text) * CHAR_WIDTH / 2
+    return x - half, y - 12, x + half, y + 4
+
+
+def _crosses(box: tuple[float, float, float, float], line: tuple[float, ...]) -> bool:
+    """Whether a drawn line passes through a box (Liang-Barsky clipping)."""
+    left, top, right, bottom = box
+    x1, y1, x2, y2 = line
+    low, high = 0.0, 1.0
+    for p, q in (
+        (x1 - x2, x1 - left),
+        (x2 - x1, right - x1),
+        (y1 - y2, y1 - top),
+        (y2 - y1, bottom - y1),
+    ):
+        if p == 0:
+            if q < 0:
+                return False
+        else:
+            t = q / p
+            if p < 0:
+                low = max(low, t)
+            else:
+                high = min(high, t)
+    return low <= high
+
+
+def _obstacles(plane: _Plane, spec: dict[str, Any]) -> tuple[list[tuple[Any, ...]], list[Any]]:
+    """The drawn lines (segments, and the radius a labelled circle draws, tagged by its centre) and
+    the vertex dots a label must keep clear of, in pixels."""
+    pts = _point_map(spec)
+    lines: list[tuple[Any, ...]] = []
+    for seg in spec.get("segments", []):
+        (x1, y1), (x2, y2) = plane.at(pts[seg["from"]]), plane.at(pts[seg["to"]])
+        lines.append((x1, y1, x2, y2, None))
+    for circle in spec.get("circles", []):
+        if "label" in circle:
+            cx, cy = plane.at(pts[circle["center"]])
+            rx, ry = _radius_ray(spec, circle)
+            reach = float(_number(circle["radius"])) * plane.scale
+            lines.append((cx, cy, cx + rx * reach, cy - ry * reach, circle["center"]))
+    dots = [plane.at(pts[p["id"]]) for p in spec["points"] if "label" in p]
+    return lines, dots
+
+
+def _clear(
+    box: tuple[float, float, float, float],
+    lines: list[tuple[Any, ...]],
+    dots: list[Any],
+    own: Any = None,
+) -> bool:
+    left, top, right, bottom = box
+    if any(left < x + 4 and x - 4 < right and top < y + 4 and y - 4 < bottom for x, y in dots):
+        return False
+    return not any(line[4] is None or line[4] != own for line in lines if _crosses(box, line[:4]))
+
+
+def _point_label_at(
+    plane: _Plane, spec: dict[str, Any], point: dict[str, Any], lines: list[Any], dots: list[Any]
+) -> tuple[float, float]:
+    """Where a point's name stands: away from the figure's centre when that is clear of every line
+    and dot, else in the nearest of sixteen directions that is (up when the point is the centre)."""
+    x, y = plane.at(_point_map(spec)[point["id"]])
+    away = (x - plane.px(plane.centroid[0]), y - plane.py(plane.centroid[1]))
+    first = math.atan2(away[1], away[0]) if math.hypot(*away) > 1e-9 else -math.pi / 2
+    tries = [0.0]
+    for k in range(1, 9):
+        tries += [k * math.pi / 8, -k * math.pi / 8]
+    for turn in tries:
+        dx, dy = math.cos(first + turn), math.sin(first + turn)
+        at = (x + dx * LABEL_OFFSET, y + dy * LABEL_OFFSET + 5)
+        if _clear(_box(at[0], at[1], str(point["label"])), lines, dots):
+            return at
+    dx, dy = math.cos(first), math.sin(first)
+    return x + dx * LABEL_OFFSET, y + dy * LABEL_OFFSET + 5
+
+
 def _labels(plane: _Plane, spec: dict[str, Any]) -> list[dict[str, Any]]:
     """Every text the figure prints, with the names that tie it to the spec and where it stands.
     The one place that places a label: the renderer, the overlap rule and the read-back use it."""
     pts = _point_map(spec)
+    lines, dots = _obstacles(plane, spec)
     out: list[dict[str, Any]] = []
     for point in spec["points"]:
         if "label" not in point:
             continue
-        x, y = plane.at(pts[point["id"]])
-        dx, dy = _unit(x - plane.px(plane.centroid[0]), y - plane.py(plane.centroid[1]))
+        x, y = _point_label_at(plane, spec, point, lines, dots)
         out.append(
             {
                 "class": "point-label",
                 "data": {"data-id": point["id"]},
-                "x": x + dx * LABEL_OFFSET,
-                "y": y + dy * LABEL_OFFSET + 5,
+                "x": x,
+                "y": y,
                 "text": str(point["label"]),
             }
         )
@@ -1032,16 +1111,22 @@ def _labels(plane: _Plane, spec: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _overlaps(spec: dict[str, Any]) -> list[str]:
-    """Labels whose boxes overprint, so that a student cannot read one of them."""
-    boxes = []
-    for label in _labels(_Plane(spec), spec):
-        half = len(label["text"]) * CHAR_WIDTH / 2
-        boxes.append((label, label["x"] - half, label["x"] + half, label["y"] - 12, label["y"] + 4))
+    """Labels whose boxes overprint one another, and a point or radius label that stands on a drawn
+    line or a vertex dot, so that a student cannot read it."""
+    plane = _Plane(spec)
+    labels = _labels(plane, spec)
+    lines, dots = _obstacles(plane, spec)
+    boxes = [(label, _box(label["x"], label["y"], label["text"])) for label in labels]
     found = []
-    for i, (one, l1, r1, t1, b1) in enumerate(boxes):
-        for two, l2, r2, t2, b2 in boxes[i + 1 :]:
+    for i, (one, (l1, t1, r1, b1)) in enumerate(boxes):
+        for two, (l2, t2, r2, b2) in boxes[i + 1 :]:
             if l1 < r2 and l2 < r1 and t1 < b2 and t2 < b1:
                 found.append(f"labels {one['text']!r} and {two['text']!r} overprint")
+    for label, box in boxes:
+        if label["class"] in ("point-label", "circle-label"):
+            own = label["data"].get("data-center")
+            if not _clear(box, lines, dots, own):
+                found.append(f"label {label['text']!r} stands on a line or a vertex")
     return found
 
 

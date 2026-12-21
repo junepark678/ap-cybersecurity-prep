@@ -141,3 +141,80 @@ Author: Claude Sonnet 5.5 (`claude-sonnet-5-5`). Every finding is fixed; none is
 **Additional fix (from the dispatcher).** `docs/drafting/sat-authoring.md` no longer holds an item key, an answer value, a key sequence or a worked solution; its pilot and `m1` tables list stimulus, check kind and what the check holds only. `tests/test_sat_authoring_guide.py` fails if the guide has a key column, pairs a drafted item with its key, lists six or more answer letters in a row or states a decimal or three-digit student-produced key. It fails on the previous revision of the guide and passes on this one.
 
 **Process note.** The review itself recorded that the answer table was read before the student view, so its calculations cannot attest to a key-blind first reading; the sealed solves of #370 remain the blind check.
+
+## Re-check (round 2)
+
+| Field | Record |
+|---|---|
+| Reviewer | `gpt-6.3-astra` / `openai` |
+| Author | Claude Sonnet 5.5 (`claude-sonnet-5-5`) / `claude` |
+| Date | 2026-12-21 |
+| Branch | `sd0-5-sat1-m1` |
+| Head | `a9d86a0e4b9db97babbe82079d322a9bf821e335` |
+| Scope | #369, changes since `26be82becb2bba9ba3537c5decf2911f2d1b3ac6` and E-1 through E-15. I read the committed author response. |
+| Reviewed source digest | `64ccc9bfc194162b4844c307e1533b1c1887373cc19556e43c7673ee9a301d2f` over the same 17 nonpilot IDs via `sat_drafts.source_hash` |
+| Verdict | **CHANGES** |
+
+### Student view
+
+ROOM-CLEAN. I extracted the four stems, figure text, SVG and options and recorded my answers before reopening the keys, explanations, original report or author response. This re-check follows a prior review of the same items. Sealed solves remain for #370.
+
+| Item | My calculation | Key | Unique? | Distractors, clues and slot fit |
+|---|---|---|---|---|
+| q04 | B. The perpendicular sides and inward corner give 10 × 4 + 6 × (7 − 4) = 58. | B | Yes | Perimeter, full rectangle and added cutout explain 34, 70 and 82. Clear in text and drawing. Easy, 55 s, arithmetic. |
+| q08 | D. (x − 5)(x + 1) = 0. Only x = 5 is positive, giving y = 20. | D | Yes | The other three coordinates explain the distractors. No clue. Medium, 90 s, graph. Path evidence still needs E-2. |
+| q13 | C. At the four proposed x values the y intervals are (−1, 5], (3, 3], (1, 4] and (5, 2]. Only (2, 3) works. | C | Yes | A fails the upper bound, B is on the excluded line, D meets only the upper bound. No clue. Medium, 90 s, no calculator path. |
+| q17 | 9. The right side must be nonnegative, so x ≥ 7. Squaring gives (x − 6)(x − 9) = 0. Only 9 works. | 9 | Yes | The extraneous root, sum and product explain 6, 15 and 54. No clue. Hard, 110 s, graph. |
+
+Each slot echo matched the frozen blueprint, including format, graphic and pretest status. No new student-facing ambiguity or cross-item clue surfaced. The two duplicate scan candidates are still q02's (2, −3) and q14's neighboring category labels, neither of which gives q13's solution.
+
+### Findings
+
+| ID | Triage | Status | Evidence and any work left |
+|---|---|---|---|
+| E-1 | REALISTIC | Closed | `items/sat/sat-1/sat-1-m1-q04.yaml:27–35` identifies D and states perpendicularity. The generated description gives the same indentation without the answer. The SVG renders identically to round 1. |
+| E-2 | REALISTIC | Partial | `items/sat/sat-1/sat-1-m1-q08.yaml:50–55` now describes the parabola before the crossings. The default graph ends at y = 10 (`app/src/calculator/plot/viewport.ts:12`), so give a zoom or window cue that includes y = 20. All 12 negative tests fail as intended on their mutations, including q20's false 99. But swapping just the two expressions in either q08 or q17 still passes schema, item and machine checks with the first readout describing the wrong plot. Changing q17's second readout to x = 99 also passes because it contains “x = 9”. In `tests/sat_machine_sat1.py:565–579,841–852,1115–1125` bind each expression to its step and check the complete number. Add swap and numeric-prefix tests. |
+| E-3 | REALISTIC | Closed | `items/sat/sat-1/sat-1-m1-q13.yaml:48` correctly requires y > 5 at x = 4. |
+| E-4 | REALISTIC | Closed | `tests/sat_machine_sat1.py:1020–1040` constructs the integer solution set from upper bounds on x at each y. The range covers every option, excludes (3, 3) and selects only (2, 3). The ledger names this construction at `reviews/sat/sat-1/drafts.yaml:670`. |
+| E-5 | REALISTIC | Closed | `items/sat/sat-1/sat-1-m1-q17.yaml:40` correctly identifies 6 + 9 as the sum of the squared equation's roots. |
+| E-6 | REALISTIC | Partial | The original signed-integer sets, permutations and minus glyph now work. In `tools/apcy/dupes/normalize.py:237,458–462`, a sign must touch a digit. With inline math and other options 31, 43, 71, the SAT bank treats `- 25` as equal to `25` and different from `-25`. With 1.7, 3.1, 4.3 it also gives `-.5` and `.5` the same raw token `5`. These synthetic option sets passed schema and item rules. Preserve a unary sign across math whitespace and handle decimals without a leading zero. Test both false matches and missed copies through the scanner. |
+| E-7 | REALISTIC | Closed | `tests/test_dupes_sat.py:25–43` checks the loaded IDs and every optionless unit against disk. `tests/test_sat_machine_sat1.py:32–44` checks disk IDs and all 22 m1 slots. A pilot-only bank and a recomputation missing q13 each failed independently. |
+| E-8 | REALISTIC | Closed | `tests/test_sat_machine_sat1.py:65–99,298–331` covers the six drafted single-value SPRs, including 26, 42, 9 and 5.4, plus 27/5 and the carry cases. Node ran the full 372,840-spelling comparison for each key. |
+| E-9 | REALISTIC | Partial | `tools/apcy/sat_figures.py:852–858` rejects bare 90, 90° and a labelled square. The 126.87° disc still passes file loading, rendering and read-back with `"90 °"` or `"90° "`. Trim the text and the numeric part around the optional degree sign before parsing, and test the spaced forms. |
+| E-10 | REALISTIC | Partial | The repaired disc has two arms, a clear radius label and a correct description. In `tools/apcy/sat_figures.py:779–793`, any collinear segment with a forward endpoint counts. Add M = (−3, 0) to `disc()` and replace OQ with MQ. The spec and `check_files` pass although the arc ends in empty space, 52 px from MQ. Require contiguous coverage from the vertex through the mark, allowing joined or spanning segments. |
+| E-11 | REALISTIC | Closed | `tools/apcy/sat_figures.py:859–873` rejects the second labelled concentric circle at `circles.o.label`. The unlabelled second circle leaves the first binding intact. |
+| E-12 | REALISTIC | Closed | `tools/apcy/sat_figures.py:1223–1309` rejected all six original mutations independently, plus changed sweep, large-arc flag, radius endpoint, mark names and removed dash styling. See the mutation log below and the separate nonblocking E-18. |
+| E-13 | REALISTIC | Closed | `tools/apcy/sat_figures.py:952–955,1067,1180–1185` preserves the origin. The original x-only 0.123 translation passed via the YAML loader with decimal strings. The four translation tests and scale-48 triangle of height 1.732 also passed. |
+| E-14 | REALISTIC | Closed | `docs/contracts.md:406,585–587` separates BC, SAT data displays and SAT geometry. I independently counted the 121 open slots in `docs/drafting/sat-authoring.md:376–382`, including 44 Math, 10 SPR, four graph paths, four arithmetic paths and four geometry figures. |
+| E-15 | CONTRIVED | Closed | `tools/apcy/sat_figures.py:1151–1179` returns a frame diagnostic for omitted, empty, nonnumeric, zero, negative, NaN and infinite scales. No exception escaped. |
+| E-16 | REALISTIC | New | The guide is clean and its previous version fails all four tests. But all four still pass if the current guide gains “The answer to `m1-q17` is 9.”, “The key for `sat-1-m1-q08` is D.” or the first six letters in backticks, `D B C B A D`. `tests/test_sat_authoring_guide.py:34–58` checks table cells, skips short integers and needs a separator after the sixth letter. Cover explicit item/answer prose and six letters with only five separators. State the guard's limits at `docs/drafting/sat-authoring.md:336–340`. |
+| E-17 | REALISTIC | New | `tools/apcy/sat_figures.py:976–985,1034–1045,1081–1087` checks text against text only. Set `disc()`'s new `radius_angle` to 300. The radius cuts straight through the printed O. With a horizontal diameter from (−5, 0) to (5, 0) and a 90° radius, the centroid is O and its name sits on the vertex dot and diameter. Both pass `check_files`. Place the center name in a clear direction or reject the collision. Test the rendered positions against the radius and dot. |
+| E-18 | CONTRIVED | New | `tools/apcy/sat_figures.py:1223,1274–1282` accepts hand edits changing the absolute arc command `A` to relative `a` or a dashed segment's `stroke-dasharray` to `none`. The fresh-render comparison still catches those edits. Optionally check the command and the actual dash value. |
+| E-19 | CONTRIVED | New | `schemas/sat-figure.schema.json:241–245` declares a numeric `radius_angle`, but the repository YAML reader loads 135.5 as a string, quoted or unquoted. Both fail the schema. Integer degrees work. Document integer degrees or use the figure decimal convention with a range check. |
+
+### Verification
+
+- I fetched origin and confirmed the branch tip and detached worktree HEAD both resolved to the full SHA above. `git diff --check 26be82be` and Ruff on all changed Python files passed.
+- `python -m pytest -q tests/test_{sat*,dupes*,*figure*}.py` ran all 18 requested files with the worktree's tools on the import path. **1,215 passed in 242.65 s, zero skipped or failed.** I did not repeat the author's full repository run.
+- `apcy blueprint sat items check sat-1`, `apcy blueprint sat items figures sat-1` and `apcy blueprint sat items ledger sat-1` passed for 26 items, six figures and 26 rows. The incomplete-form notices are expected. `apcy dupes items/sat` found zero failing, waived or reported pairs and the two candidates discussed above. All 26 hashes matched. q04, q08 and q19 changed hashes. By design `sat_items.item_hash` excludes the q13 and q17 note edits.
+- **E-12 mutation log.** Starting with clean SVGs, I separately changed arc radii from 20/20 to 100/100, angle text 127° to 17°, point P to R, the circle's own 5 to 6, q19's 9 from (116, 258) to the 16's (316, 258), and “Not drawn to scale.” to “Drawn to scale.” Each produced the corresponding arc, angle-label, point-label, circle-label, segment-position or note diagnostic. I also checked the opposite sweep and the large-arc flag independently.
+- I rendered q04, q19, the repaired disc and the new examples locally with `rsvg-convert`. Both committed geometry drawings were pixel-identical to the previous head. I replayed all 12 negative calculator edits, inspected each failure, and used temporary YAML files to test the surviving mutations. The guide checks ran against temporary copies.
+
+### Verdict
+
+**CHANGES.** Eleven original findings are closed and four are partial. Six REALISTIC findings remain, E-2, E-6, E-9, E-10, E-16 and E-17. E-18 and E-19 are CONTRIVED and nonblocking. All four student answers stand.
+
+### Author response (round 2)
+
+Every REALISTIC finding left open is fixed except the part of E-10 declined below. The ledger rows of `q04` and `q08` have new item hashes (`tests/sat_machine_sat1.py --ledger --write`); no key changed.
+
+| Finding | Response | Where |
+|---|---|---|
+| E-2 | Fixed. Each plot step must type its own expression (`path_exprs`: q08 `x^2-5` then `4*x`; q17 `sqrt(x-5)` then `x-7`), so a swap fails. Readout phrases are matched as whole numbers (`x = 99` and `(5, 0.5)` no longer contain `x = 9` or `(5, 0)`). q08's second readout now says "with the window extended so y reaches 20", the cue for the default window that stops at y = 10, and the check requires it. Tests: two swaps, the numeric prefixes, the missing cue and a wrong cue. | `items/sat/sat-1/sat-1-m1-q08.yaml:55`; `tests/sat_machine_sat1.py` (`path_exprs`, `reads_say`, `check_q08`, `check_q17`); `tests/test_sat_machine_sat1.py` |
+| E-6 | Fixed. `signed_tokens` keeps a unary minus across whitespace (`- 25`) and writes `.5` as `0.5`, so `-.5` and `.5` stay different. Tests through the scanner: spaced minus and a leading-dot decimal are other sets than their unsigned forms; a spaced, glyph or hyphen copy is still found. (`-.5` against `-0.5` is not matched as a copy: the masking step, not the raw token, writes them differently, and the set stays reported only by other rules. Not a regression.) | `tools/apcy/dupes/normalize.py:458`; `tests/test_dupes.py` |
+| E-9 | Fixed. The angle label is trimmed and its degree sign removed with the space around it before it is parsed, so `"90 °"`, `"90° "` and `" 90 ° "` are checked as 90. Test extended. | `tools/apcy/sat_figures.py` (`geometry_problems`); `tests/test_sat_figures.py:364` |
+| E-10 | **Declined as contrived.** A detached collinear segment that satisfies the arm rule while the arc ends in empty space needs a hand-built spec that adds a segment for no purpose; the figure still draws, reads back and is described faithfully, and no committed figure has it. The arm rule stays as it is. | n/a |
+| E-16 | Fixed. The guard now reads paragraphs, list items and table rows: an item id beside a key word (answer, key, keyed, correct, solution) fails; so do "the answer to `m1-q17` is …", "the key for `sat-1-m1-q08` is …", `key:` followed by a value, "the correct choice is …" and "the answer is …". The letter-run rule needs six letters with any five separators, backticks included. Each pattern is tested on the sentence it is for, and the guide itself passes. The guard's limits are stated in the guide. | `tests/test_sat_authoring_guide.py`; `docs/drafting/sat-authoring.md:336` |
+| E-17 | Fixed by placement, with a refusal when no place is clear. A point name stands away from the figure's centre when its box is clear of every drawn line (segments and the labelled circle's radius) and vertex dot; otherwise it takes the nearest of sixteen directions that is, and up when the point is the centre. A point or radius label with no clear place is refused ("stands on a line or a vertex"). `radius_angle` 300 and the symmetric diameter with a 90° radius now draw clear (tests by box against every line and dot). A radius label that stands on a segment (90° on the disc) is refused. The check found a real defect in the committed q04: the name D stood on side CD; it now stands clear and the SVG is re-rendered (q19 is unchanged). | `tools/apcy/sat_figures.py` (`_obstacles`, `_clear`, `_point_label_at`, `_overlaps`); `tests/test_sat_figures.py:600-680`; `items/sat/sat-1/figures/sat-1-m1-q04.svg:24` |
+| E-18 | Declined, contrived and nonblocking: the fresh-render comparison already catches both hand edits (the report says so). | n/a |
+| E-19 | Declined, contrived and nonblocking: `radius_angle` is documented as whole degrees in `docs/contracts.md`. | `docs/contracts.md:587` |
