@@ -1,0 +1,81 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q01
+slot:
+  number: 1
+  module: mcq-a
+  unit: 2
+  strand: u2-product-quotient
+  skill_group: 2.A-2.B
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: table
+    concept: product-rule-from-value-table
+stem:
+- type: paragraph
+  text: The table gives values of differentiable functions \(f\) and \(g\) and their derivatives at \(x=2\).
+- type: table
+  columns: [Quantity, '\(f\)', '\(g\)']
+  rows:
+  - [Function value, '\(2\)', '\(3\)']
+  - [Derivative, '\(1\)', '\(4\)']
+  alt: Table of values. Quantity = f, g; Function value = 2, 3; Derivative = 1, 4.
+- type: paragraph
+  text: Let \(h(x)=f(x)g(x)\). What is the value of \(h'(2)\)?
+options:
+  A: \(5\)
+  B: \(8\)
+  C: \(11\)
+  D: \(14\)
+key: C
+solution:
+- type: paragraph
+  text: The product rule gives \(h'(2)=f'(2)g(2)+f(2)g'(2)=1\cdot 3+2\cdot 4=11\).
+methods:
+- name: product-rule-at-point
+  summary: Substitute both function values and both derivative values into the product rule.
+distractors:
+- option: A
+  error: add-derivatives
+  note: Adds \(f'(2)\) and \(g'(2)\), as if differentiating a sum.
+- option: B
+  error: omit-first-product-term
+  note: Uses \(f(2)g'(2)\) alone.
+- option: D
+  error: pair-each-value-with-own-derivative
+  note: Computes \(f(2)f'(2)+g(2)g'(2)\).
+skeleton: Pair each tabulated derivative with the other function's value at the same input and add the products.
+params:
+  at: 2
+  f_value: 2
+  g_value: 3
+  f_derivative: 1
+  g_derivative: 4
+bindings:
+- {in: stem, at: '0', text: 'The table gives values of differentiable functions \(f\) and \(g\) and their derivatives at \(x=<<at>>\).'}
+- {in: stem, at: 1.columns.0, text: Quantity}
+- {in: stem, at: 1.columns.1, text: '\(f\)'}
+- {in: stem, at: 1.columns.2, text: '\(g\)'}
+- {in: stem, at: 1.rows.0.0, text: Function value}
+- {in: stem, at: 1.rows.0.1, text: '\(<<f_value>>\)'}
+- {in: stem, at: 1.rows.0.2, text: '\(<<g_value>>\)'}
+- {in: stem, at: 1.rows.1.0, text: Derivative}
+- {in: stem, at: 1.rows.1.1, text: '\(<<f_derivative>>\)'}
+- {in: stem, at: 1.rows.1.2, text: '\(<<g_derivative>>\)'}
+- {in: stem, at: '2', text: 'Let \(h(x)=f(x)g(x)\).'}
+- {in: stem, at: '2', text: 'What is the value of \(h''(<<at>>)\)?'}
+task: What is the value of \(h'(2)\)?
