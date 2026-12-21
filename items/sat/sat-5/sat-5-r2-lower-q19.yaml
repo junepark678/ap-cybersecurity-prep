@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q19
+slot:
+  number: 19
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: evidence-limitation
+  evidence_kind: receipt-and-records
+  direction: concession
+passage:
+  kind: text
+  paragraphs:
+  - A museum catalog lists several objects from a traveling exhibit. Curators know the objects were carried
+    between towns, but shipping records are incomplete. A newly found receipt identifies one crate and
+    its destination; it does not list the crate’s contents. The receipt can therefore clarify a route
+    without establishing which artifact traveled in that shipment.
+stem:
+- type: paragraph
+  text: A receipt helps reconstruct one route; ______, it cannot identify the crate’s contents.
+options:
+  A: lasting
+  B: equal
+  C: nevertheless
+  D: accidental
+key: C
+support:
+  quotes:
+  - A museum catalog lists several objects from a
+  convention: museum-shipping
+rationale:
+- type: paragraph
+  text: Choice C is correct. The second clause limits what the first piece of evidence can establish.
+- type: paragraph
+  text: Choice A is incorrect. The receipt does not cause the absence of a contents list.
+- type: paragraph
+  text: Choice B is incorrect. The clauses make different, limiting claims.
+- type: paragraph
+  text: Choice D is incorrect. The second clause is a qualification, not an example.
+distractors:
+- option: A
+  error: cause-mismatch
+  note: The receipt does not cause the absence of a contents list.
+- option: B
+  error: false-parallel
+  note: The clauses make different, limiting claims.
+- option: D
+  error: example-mismatch
+  note: The second clause is a qualification, not an example.

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q21
+slot:
+  number: 21
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: conjunction
+  concept: result-clause
+  evidence_kind: visible-marking
+  direction: causal-connection
+passage:
+  kind: text
+  paragraphs:
+  - A field biologist marked individual beetles with tiny, harmless dots of paint.
+    During each visit, the team checked whether the marks were still visible and ______
+    each beetle's location in a log. The method reduced the need to recapture the
+    insects.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of
+    Standard English?
+options:
+  A: recording
+  B: records
+  C: recorded
+  D: record
+key: C
+support:
+  quotes:
+  - During each visit, the team checked whether the marks were still visible and ______
+    each beetle's location in a log.
+  convention: parallel-verb-forms
+rationale:
+- type: paragraph
+  text: Choice C is correct. Recorded is the past-tense verb coordinated with checked
+    by and, keeping the compound predicate parallel.
+- type: paragraph
+  text: Choice A is incorrect. Recording is a participle and leaves the coordinated
+    predicate incomplete.
+- type: paragraph
+  text: Choice B is incorrect. Records is present tense, while the preceding verb
+    checked is past tense.
+- type: paragraph
+  text: Choice D is incorrect. The base form record does not match the past-tense
+    verb checked in this sentence.
+distractors:
+- option: A
+  error: participle-in-coordination
+  note: Recording is a participle and leaves the coordinated predicate incomplete.
+- option: B
+  error: present-for-past
+  note: Records is present tense, while the preceding verb checked is past tense.
+- option: D
+  error: base-for-past
+  note: The base form record does not match the past-tense verb checked in this sentence.

@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q12
+slot:
+  number: 12
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: track-treatment-gap-over-time
+  concept: fabric-light-exposure
+  evidence_kind: retention-measurements
+  direction: compare-series-at-timepoints
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tested a new coating intended to slow the fading of dyed fabric under bright light.
+    Identical cloth strips received either the coating or a clear rinse with no active ingredient, then
+    were exposed to the same lamp. Technicians measured color retention on a scale from 0 to 100 at regular
+    intervals; higher values indicate less fading. The lab’s report cautions that these controlled results
+    do not establish how the coating will perform after repeated washing.
+stem:
+- type: paragraph
+  text: Which statement about the test results is best supported by the graph?
+options:
+  A: The coated fabric retained less color than the control at every later measurement.
+  B: After exposure began, coated fabric retained more color at every measurement.
+  C: The coating will prevent fading after any number of washes.
+  D: Both fabrics retained the same color throughout the exposure period.
+key: B
+support:
+  quotes:
+  - higher values indicate less fading
+rationale:
+- type: paragraph
+  text: Choice B is correct. The coated line remains above the control at each later time, supporting
+    better retention.
+- type: paragraph
+  text: Choice A is incorrect. The coated line is higher, not lower, at the later measurements.
+- type: paragraph
+  text: Choice C is incorrect. The graph ends at 12 hours and gives no results after repeated washing.
+- type: paragraph
+  text: Choice D is incorrect. The question concerns the pattern after exposure begins; the lines separate
+    across later measurements.
+distractors:
+- option: A
+  error: reversed-series
+  note: The coated line is higher, not lower, at the later measurements.
+- option: C
+  error: extrapolation
+  note: The graph ends at 12 hours and gives no results after repeated washing.
+- option: D
+  error: first-point-only
+  note: The question concerns the pattern after exposure begins; the lines separate across later measurements.
+figure:
+  spec: figures/sat-2-r1-q12.fig.yaml
+  svg: figures/sat-2-r1-q12.svg
+  alt: 'Line graph: Color retention under bright light. The horizontal axis shows Hours of exposure, with
+    the categories 0, 3, 6, 9 and 12; the vertical axis shows Color retention from 40 to 100. It shows
+    Coated fabric and Control fabric.'
+  long_description: 'Coated fabric by hours of exposure: 0: 95; 3: 90; 6: 84; 9: 78; 12: 72. Control fabric
+    by hours of exposure: 0: 95; 3: 82; 6: 69; 9: 57; 12: 46.'

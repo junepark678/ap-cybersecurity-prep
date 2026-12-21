@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: qualify-overall-trend
+  concept: oxygen-declines-with-midweek-rebound
+  evidence_kind: line-graph
+  direction: overall-down-not-monotonic
+passage:
+  kind: text
+  paragraphs:
+  - An ecologist monitored dissolved oxygen in a restored pond at dawn during a warm spell. She proposed
+    that oxygen would decline as the week progressed, but also noted that cloudy weather could affect
+    daily readings. The team wants to assess the overall direction and whether the series supports a strictly
+    uninterrupted decline.
+stem:
+- type: paragraph
+  text: Which choice best evaluates the ecologist's proposal using the graph?
+options:
+  A: Oxygen declined each day of the week, moving from 8.4 mg/L on Monday to 5.9 mg/L on Saturday.
+  B: Oxygen increased over the whole week because Thursday's reading exceeded Wednesday's reading.
+  C: The graph proves that cloudy weather, rather than another factor, caused Thursday's increase.
+  D: Overall, oxygen fell from 8.4 to 5.9 mg/L, despite a brief rise from Wednesday to Thursday.
+key: D
+support:
+  quotes:
+  - cloudy weather could affect daily readings
+rationale:
+- type: paragraph
+  text: Choice D is correct. The endpoints establish an overall decline of 2.5 mg/L, while the 7.1-to-7.3
+    increase interrupts any claim of a strictly day-by-day decrease.
+- type: paragraph
+  text: Choice A is incorrect. Thursday's 7.3 mg/L reading exceeds Wednesday's 7.1 mg/L.
+- type: paragraph
+  text: Choice B is incorrect. The small midweek rise does not undo the decline from 8.4 on Monday to
+    5.9 on Saturday.
+- type: paragraph
+  text: Choice C is incorrect. Cloudiness is mentioned as a possible influence, but no weather readings
+    or causal test are shown.
+distractors:
+- option: A
+  error: overlooked-rebound
+  note: Thursday's 7.3 mg/L reading exceeds Wednesday's 7.1 mg/L.
+- option: B
+  error: local-change-as-overall
+  note: The small midweek rise does not undo the decline from 8.4 on Monday to 5.9 on Saturday.
+- option: C
+  error: unsupported-cause
+  note: Cloudiness is mentioned as a possible influence, but no weather readings or causal test are shown.
+figure:
+  spec: figures/sat-3-r2-upper-q12.fig.yaml
+  svg: figures/sat-3-r2-upper-q12.svg
+  alt: 'Line graph: Dawn oxygen in restored pond. The horizontal axis shows Day, with the categories Mon,
+    Tue, Wed, Thu, Fri and Sat; the vertical axis shows Dissolved oxygen (mg/L) from 5 to 9. It shows
+    Oxygen.'
+  long_description: 'Oxygen by day: Mon: 8.4; Tue: 7.8; Wed: 7.1; Thu: 7.3; Fri: 6.5; Sat: 5.9.'

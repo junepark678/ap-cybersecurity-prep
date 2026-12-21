@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q01
+slot:
+  number: 1
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: word-in-context
+  concept: marsh-channel-redesign
+  evidence_kind: stated-outcome
+  direction: positive-assessment
+passage:
+  kind: text
+  paragraphs:
+  - 'On the edge of a tidal marsh, the town council replaced a straight concrete drain with a winding
+    channel. The new channel took longer to build, and at first several shop owners complained that the
+    work disrupted deliveries. After two rainy seasons, however, water spread across the channel''s planted
+    banks instead of rushing toward the market street. The council called the redesign ______: it had
+    reduced flood risk while restoring habitat.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: expensive
+  B: temporary
+  C: successful
+  D: controversial
+key: C
+support:
+  quotes:
+  - reduced flood risk while restoring habitat
+rationale:
+- type: paragraph
+  text: Choice C is correct. The following clause gives two achieved aims—lower flood risk and restored
+    habitat—so successful precisely describes the redesign's result.
+- type: paragraph
+  text: Choice A is incorrect. Cost is not stated, and expense would not express the two benefits that
+    define the redesign's result.
+- type: paragraph
+  text: Choice B is incorrect. The text reports outcomes after two rainy seasons, not that the redesign
+    was short-lived.
+- type: paragraph
+  text: Choice D is incorrect. Some shop owners initially objected to construction, but the blank characterizes
+    the redesign in light of its measured results.
+distractors:
+- option: A
+  error: cost-not-result
+  note: Cost is not stated, and expense would not express the two benefits that define the redesign's
+    result.
+- option: B
+  error: duration-not-result
+  note: The text reports outcomes after two rainy seasons, not that the redesign was short-lived.
+- option: D
+  error: opinion-not-result
+  note: Some shop owners initially objected to construction, but the blank characterizes the redesign
+    in light of its measured results.

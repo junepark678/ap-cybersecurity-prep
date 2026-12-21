@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q17
+slot:
+  number: 17
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: purpose-subordinator
+  evidence_kind: syntax-and-punctuation
+  direction: complete-sentence
+passage:
+  kind: text
+  paragraphs:
+  - Before cutting the cabinet's curved trim, the carpenter clamped the narrow board firmly to the bench
+    ______ the saw could follow the pencil line without the wood shifting.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to Standard English?
+options:
+  A: although
+  B: unless
+  C: meanwhile
+  D: so that
+key: D
+support:
+  quotes:
+  - Before cutting the c
+  convention: purpose-subordinator
+rationale:
+- type: paragraph
+  text: Choice D is correct. So that correctly introduces the intended result of clamping the board.
+- type: paragraph
+  text: Choice A is incorrect. The saw following the line is an intended result, not a concession.
+- type: paragraph
+  text: Choice B is incorrect. The sentence states a purpose, not a condition under which clamping occurs.
+- type: paragraph
+  text: Choice C is incorrect. Meanwhile marks simultaneous events and cannot express the purpose here.
+distractors:
+- option: A
+  error: concession-misread
+  note: The saw following the line is an intended result, not a concession.
+- option: B
+  error: condition-misread
+  note: The sentence states a purpose, not a condition under which clamping occurs.
+- option: C
+  error: illogical-adverb
+  note: Meanwhile marks simultaneous events and cannot express the purpose here.

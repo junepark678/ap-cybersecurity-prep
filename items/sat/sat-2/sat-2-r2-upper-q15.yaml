@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-clause-colon
+  concept: colon-introduces-specific-result
+  evidence_kind: punctuation-structure
+  direction: general-to-specific
+passage:
+  kind: text
+  paragraphs:
+  - During a survey of tidal marshes, an ecologist recorded an unexpected ______ the plots nearest the
+    inlet contained the most juvenile crabs. The team had assumed that sheltered interior pools would
+    be safer, but those pools held fewer young crabs despite having similar water temperatures. The ecologist
+    proposed that incoming tides deliver plankton to inlet-side grasses, where juveniles feed. A second
+    season of sampling will test whether the pattern persists.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: pattern; the plots nearest the inlet contained the most juvenile crabs
+  B: 'pattern: the plots nearest the inlet contained the most juvenile crabs'
+  C: pattern, the plots nearest the inlet contained the most juvenile crabs
+  D: pattern, which the plots nearest the inlet contained the most juvenile crabs
+key: B
+support:
+  quotes:
+  - recorded an unexpected
+  - the plots nearest the inlet contained the most juvenile crabs
+  convention: colon-after-independent-clause
+rationale:
+- type: paragraph
+  text: Choice B is correct. The clause before the colon introduces the specific pattern stated after
+    it.
+- type: paragraph
+  text: 'Choice A is incorrect. The words before the semicolon do not form an independent clause: ‘recorded
+    an unexpected pattern’ requires an object.'
+- type: paragraph
+  text: Choice C is incorrect. The comma joins the independent clause about what the ecologist recorded
+    to another independent clause without a conjunction.
+- type: paragraph
+  text: Choice D is incorrect. The relative clause does not grammatically complete the sentence after
+    ‘pattern’; the intended explanation needs a colon.
+distractors:
+- option: A
+  error: semicolon-misuse
+  note: 'The words before the semicolon do not form an independent clause: ‘recorded an unexpected pattern’
+    requires an object.'
+- option: C
+  error: comma-splice
+  note: The comma joins the independent clause about what the ecologist recorded to another independent
+    clause without a conjunction.
+- option: D
+  error: faulty-relative-clause
+  note: The relative clause does not grammatically complete the sentence after ‘pattern’; the intended
+    explanation needs a colon.

@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: structural-function
+  concept: qualified-recovery
+  evidence_kind: sequence-of-events
+  direction: partial-resolution
+passage:
+  kind: text
+  paragraphs:
+  - In the opening section, a poet describes a lighthouse keeper carefully polishing the glass, winding
+    the mechanism, and recording each passing ship. The next section shifts to a storm that extinguishes
+    the lamp despite the keeper's diligence; the final lines show a distant vessel changing course only
+    after a break in the clouds reveals the coastline. The poem's movement from routine to failure to
+    partial recovery suggests that its central concern is guidance that can remain useful even when its
+    usual signal fails.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the text's final section?
+options:
+  A: It confirms that the keeper's routine reliably prevents danger.
+  B: It shows that guidance can still help after the usual signal fails.
+  C: It introduces a separate conflict that has no connection to the storm.
+  D: It shows that the vessel ignored a working lamp throughout the storm.
+key: B
+support:
+  quotes:
+  - extinguishes the lamp despite the keeper's diligence
+  - a break in the clouds reveals the coastline
+rationale:
+- type: paragraph
+  text: Choice B is correct. The storm defeats the keeper's work, but the vessel eventually uses the revealed
+    coastline to change course; the ending offers a qualified recovery rather than a complete victory.
+- type: paragraph
+  text: Choice A is incorrect. The storm extinguishes the lamp despite the keeper's diligence, so routine
+    does not always prevent danger.
+- type: paragraph
+  text: Choice C is incorrect. The vessel's course change follows the storm and the disrupted lighthouse
+    signal.
+- type: paragraph
+  text: Choice D is incorrect. The passage says the lamp went out and later the coastline became visible;
+    it does not say the vessel ignored a working lamp.
+distractors:
+- option: A
+  error: contradicts-outcome
+  note: The storm extinguishes the lamp despite the keeper's diligence, so routine does not always prevent
+    danger.
+- option: C
+  error: false-disconnection
+  note: The vessel's course change follows the storm and the disrupted lighthouse signal.
+- option: D
+  error: unsupported-cause
+  note: The passage says the lamp went out and later the coastline became visible; it does not say the
+    vessel ignored a working lamp.

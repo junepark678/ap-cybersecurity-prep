@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q01
+slot:
+  number: 1
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-sentence
+  concept: water-retention-response
+  evidence_kind: causal-context
+  direction: reduce-loss
+passage:
+  kind: text
+  paragraphs:
+  - The leaves of some desert shrubs curl during the hottest part of the day, reducing the surface exposed
+    to direct sun. At night, when temperatures fall and moisture loss slows, the leaves unfold again.
+    This reversible movement lets the plants ______ water without permanently shutting down the photosynthesis
+    their leaves perform.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: conserve
+  B: produce
+  C: measure
+  D: release
+key: A
+support:
+  quotes:
+  - reducing the surface exposed to direct sun
+rationale:
+- type: paragraph
+  text: Choice A is correct. By curling in the heat, the leaves reduce exposure and moisture loss; unfolding
+    later allows photosynthesis to continue. Conserving water captures both the benefit and the temporary
+    nature of the response.
+- type: paragraph
+  text: Choice B is incorrect. The passage describes limiting water loss, not making new water.
+- type: paragraph
+  text: Choice C is incorrect. No measurement is described; the movement changes exposure to sun.
+- type: paragraph
+  text: Choice D is incorrect. The leaves curl to reduce moisture loss, the opposite of releasing water.
+distractors:
+- option: B
+  error: wrong-process
+  note: The passage describes limiting water loss, not making new water.
+- option: C
+  error: unsupported-action
+  note: No measurement is described; the movement changes exposure to sun.
+- option: D
+  error: reversed-effect
+  note: The leaves curl to reduce moisture loss, the opposite of releasing water.

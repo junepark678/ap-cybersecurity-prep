@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-selection
+  concept: cause-and-result
+  evidence_kind: reported-effects
+  direction: conclude-from-evidence
+passage:
+  kind: text
+  paragraphs:
+  - At a night market, one food stall replaced its paper menu with a board showing each dish's ingredients
+    and heat level. The owner made the change after customers repeatedly asked whether sauces contained
+    peanuts. The board has reduced those questions, and the line now moves more quickly.______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: For example, the clearer menu has improved both communication and service speed.
+  B: As a result, the clearer menu has improved both communication and service speed.
+  C: Nevertheless, the clearer menu has improved both communication and service speed.
+  D: Meanwhile, the clearer menu has improved both communication and service speed.
+key: B
+support:
+  quotes:
+  - The board has reduced those questions, and the line now moves more quickly.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The concluding transition connects the board's practical effects to the two
+    outcomes just described.
+- type: paragraph
+  text: Choice A is incorrect. The sentence summarizes results rather than giving an example of the menu
+    itself.
+- type: paragraph
+  text: Choice C is incorrect. No contrast with the preceding evidence is expressed; the outcomes support
+    the claim directly.
+- type: paragraph
+  text: Choice D is incorrect. The sentence draws a conclusion from the effects instead of describing
+    a simultaneous event.
+distractors:
+- option: A
+  error: example-transition
+  note: The sentence summarizes results rather than giving an example of the menu itself.
+- option: C
+  error: contrast-transition
+  note: No contrast with the preceding evidence is expressed; the outcomes support the claim directly.
+- option: D
+  error: parallel-time-transition
+  note: The sentence draws a conclusion from the effects instead of describing a simultaneous event.
