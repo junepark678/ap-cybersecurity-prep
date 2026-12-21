@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-chronological-evidence
+  concept: archive-acquisition-vs-map-date
+  evidence_kind: catalog-and-cartographic-details
+  direction: limit-of-sequence-inference
+passage:
+  kind: text
+  paragraphs:
+  - A city archive's catalog records the date each map was acquired, but its earliest surviving street
+    plan bears no maker's name. A later map, signed by a surveyor, labels several lanes as newly laid
+    out; yet those lanes appear on the unsigned plan too. The catalog date marks when the archive obtained
+    each sheet, not when it was drawn. Since paper and ink can be reused, archivists compare street alignments
+    and boundary changes before assigning a map to a period. The unsigned plan therefore offers evidence
+    about the city's layout, but its position in the archive's sequence alone cannot establish when that
+    layout existed.
+stem:
+- type: paragraph
+  text: Which conclusion about the unsigned plan is best supported by the text?
+options:
+  A: It must predate the signed map because the archive acquired it first.
+  B: It must postdate the signed map because it lacks a surveyor's signature.
+  C: The archive's order alone cannot date the street layout on the unsigned plan.
+  D: It cannot provide evidence about the city's earlier street layout.
+key: C
+support:
+  quotes:
+  - The catalog date marks when the archive obtained each sheet, not when it was drawn.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The acquisition order is not necessarily the drawing order, and reused materials
+    further complicate dating; the archivists therefore rely on alignment and boundary evidence instead.
+- type: paragraph
+  text: Choice A is incorrect. The catalog records acquisition, which the passage explicitly distinguishes
+    from the date a map was drawn.
+- type: paragraph
+  text: Choice B is incorrect. The absence of a name supplies no chronology, and the later map's lanes
+    also appear on the unsigned sheet.
+- type: paragraph
+  text: Choice D is incorrect. The passage says it offers layout evidence; only its dating from catalog
+    order is uncertain.
+distractors:
+- option: A
+  error: acquisition-as-creation-date
+  note: The catalog records acquisition, which the passage explicitly distinguishes from the date a map
+    was drawn.
+- option: B
+  error: signature-date-inference
+  note: The absence of a name supplies no chronology, and the later map's lanes also appear on the unsigned
+    sheet.
+- option: D
+  error: overstated-uncertainty
+  note: The passage says it offers layout evidence; only its dating from catalog order is uncertain.

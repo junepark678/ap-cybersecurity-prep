@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q01
+slot:
+  number: 1
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: sampling-location
+  evidence_kind: measurement-validity
+  direction: invalidate
+passage:
+  kind: text
+  paragraphs:
+  - A town's soil survey initially seemed to show that the eastern allotments were unusually dry. But
+    technicians later found that the sampling probe had been inserted through a layer of coarse gravel,
+    which lets water drain quickly, rather than into the finer soil below where most roots grow. The team
+    therefore treated those readings as ______, and repeated the measurements at root depth.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: conclusive
+  B: routine
+  C: consistent
+  D: misleading
+key: D
+support:
+  quotes:
+  - rather than into the finer soil below where most roots grow
+rationale:
+- type: paragraph
+  text: Choice D is correct. The gravel-layer readings did not represent the conditions around most roots,
+    so they could lead the team to a false conclusion.
+- type: paragraph
+  text: Choice A is incorrect. The readings came from a layer that did not represent root depth, so they
+    could not settle the question.
+- type: paragraph
+  text: Choice B is incorrect. Routine means customary; it does not describe why the team discounted the
+    readings.
+- type: paragraph
+  text: Choice C is incorrect. The problem is where the probe sampled, not whether repeated readings agreed
+    with one another.
+distractors:
+- option: A
+  error: overstates-evidence
+  note: The readings came from a layer that did not represent root depth, so they could not settle the
+    question.
+- option: B
+  error: wrong-meaning
+  note: Routine means customary; it does not describe why the team discounted the readings.
+- option: C
+  error: wrong-focus
+  note: The problem is where the probe sampled, not whether repeated readings agreed with one another.

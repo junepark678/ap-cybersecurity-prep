@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-transition
+  concept: biological-process
+  evidence_kind: temporal-sequence
+  direction: state-result
+passage:
+  kind: text
+  paragraphs:
+  - Some desert plants open tiny pores at night, taking in carbon dioxide while losing less water than
+    they would during the day. By morning, they have stored the gas in compounds that can release it for
+    photosynthesis. This timing helps the plants conserve moisture, but it also means that their growth
+    depends on nighttime conditions as well as daytime light. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: For instance, a plant’s nighttime gas intake can support photosynthesis after sunrise.
+  B: However, a plant’s nighttime gas intake can support photosynthesis after sunrise.
+  C: Thus, a plant’s nighttime gas intake can support photosynthesis after sunrise.
+  D: Likewise, a plant’s nighttime gas intake can support photosynthesis after sunrise.
+key: C
+support:
+  quotes:
+  - By morning, they have stored the gas in compounds that can release it for photosynthesis.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The choice directly fulfills the stated goal or completes the sentence using
+    the evidence and convention described.
+- type: paragraph
+  text: Choice A is incorrect. The sentence explains a process already described rather than introducing
+    a specific example.
+- type: paragraph
+  text: Choice B is incorrect. The stored gas supporting later photosynthesis follows from the described
+    sequence; it does not oppose it.
+- type: paragraph
+  text: Choice D is incorrect. No second plant or process is being compared; this sentence states a consequence
+    of the storage process.
+distractors:
+- option: A
+  error: example-when-explanation
+  note: The sentence explains a process already described rather than introducing a specific example.
+- option: B
+  error: contrast-when-result
+  note: The stored gas supporting later photosynthesis follows from the described sequence; it does not
+    oppose it.
+- option: D
+  error: comparison-when-result
+  note: No second plant or process is being compared; this sentence states a consequence of the storage
+    process.

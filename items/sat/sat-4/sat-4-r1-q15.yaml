@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-limit-of-observation
+  concept: tidal-crab-movement
+  evidence_kind: recapture-survey
+  direction: movement-with-residence-uncertain
+passage:
+  kind: text
+  paragraphs:
+  - 'A field ecologist tagged young crabs in a tidal marsh and later searched both the marsh and a connected
+    lagoon. Most recaptured crabs were found in the marsh, but several appeared in the lagoon after unusually
+    high tides. The ecologist cautioned that the survey could not show whether the lagoon crabs had settled
+    there permanently: the tags recorded identity but not daily movement, and sampling occurred only once
+    each month.'
+stem:
+- type: paragraph
+  text: Which inference is best supported by the passage?
+options:
+  A: The tagged crabs may have permanently left the marsh for the lagoon.
+  B: Tagged crabs moved into the lagoon, but the survey cannot show whether they stayed.
+  C: The tags recorded each crab’s daily route through the marsh and lagoon.
+  D: High tides may have prevented crabs from entering the lagoon.
+key: B
+support:
+  quotes:
+  - several appeared in the lagoon after unusually high tides
+  - the survey could not show whether the lagoon crabs had settled there permanently
+rationale:
+- type: paragraph
+  text: Choice B is correct. Finding tagged crabs in the connected lagoon after high tides suggests movement
+    from the marsh, while monthly sampling and tags that do not track daily movement leave their longer-term
+    status unknown.
+- type: paragraph
+  text: Choice A is incorrect. Most recaptured crabs were found in the marsh, and the lagoon sightings
+    do not establish permanent movement.
+- type: paragraph
+  text: Choice C is incorrect. The passage says the tags recorded identity but not daily movement.
+- type: paragraph
+  text: Choice D is incorrect. Several tagged crabs were found there after unusually high tides, so this
+    reverses the evidence.
+distractors:
+- option: A
+  error: overgeneralizes-movement
+  note: Most recaptured crabs were found in the marsh, and the lagoon sightings do not establish permanent
+    movement.
+- option: C
+  error: misstates-tag-function
+  note: The passage says the tags recorded identity but not daily movement.
+- option: D
+  error: contradicts-observation
+  note: Several tagged crabs were found there after unusually high tides, so this reverses the evidence.

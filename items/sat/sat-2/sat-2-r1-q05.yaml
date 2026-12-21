@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q05
+slot:
+  number: 5
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: river-map-digitization
+  evidence_kind: archival-access
+  direction: searchability-with-caveat
+passage:
+  kind: text
+  paragraphs:
+  - A regional archive began digitizing hand-drawn river maps. The first scans preserved the lines clearly
+    but rendered pale annotations nearly invisible. Archivists adjusted contrast and added a note field
+    where staff could transcribe uncertain labels without altering the image. The revision made records
+    easier to search, although a transcription could not replace the original when a label’s exact shape
+    mattered. The note field made the records more ______.
+stem:
+- type: paragraph
+  text: Which choice best completes the text?
+options:
+  A: conclusive
+  B: useful
+  C: decorative
+  D: permanent
+key: B
+support:
+  quotes:
+  - easier to search
+  - transcribe uncertain labels without altering the image
+rationale:
+- type: paragraph
+  text: Choice B is correct. The field helps users search while preserving uncertainty about faint labels.
+- type: paragraph
+  text: Choice A is incorrect. Uncertain readings remain marked as such.
+- type: paragraph
+  text: Choice C is incorrect. The field supports searching, not appearance.
+- type: paragraph
+  text: Choice D is incorrect. No claim is made about record longevity.
+distractors:
+- option: A
+  error: overstates-certainty
+  note: Uncertain readings remain marked as such.
+- option: C
+  error: wrong-purpose
+  note: The field supports searching, not appearance.
+- option: D
+  error: unsupported-duration
+  note: No claim is made about record longevity.
