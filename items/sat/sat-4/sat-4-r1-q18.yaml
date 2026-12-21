@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: introduce-dependent-clause
+  concept: causal-subordinator
+  evidence_kind: sentence-logic
+  direction: state-reason
+passage:
+  kind: text
+  paragraphs:
+  - During a town council hearing on a proposed night bus, transit planner Luis Ortega summarized the
+    pilot program. The route ran for six months and served three neighborhoods. ______ the ridership data
+    were incomplete, the council postponed its decision until the agency could collect another season
+    of records.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Despite
+  B: However
+  C: Because
+  D: Although
+key: C
+support:
+  convention: causal-subordinator
+rationale:
+- type: paragraph
+  text: Choice C is correct. The dependent clause states the reason for the council's postponement, and
+    Because correctly introduces it before the independent clause.
+- type: paragraph
+  text: Choice A is incorrect. Despite must introduce a noun phrase or gerund, not the clause 'the ridership
+    data were incomplete.'
+- type: paragraph
+  text: Choice B is incorrect. However is a conjunctive adverb and cannot subordinate the clause to the
+    following independent clause.
+- type: paragraph
+  text: Choice D is incorrect. Although would frame incomplete data as a concession, while the sentence
+    gives that incompleteness as the reason for postponement.
+distractors:
+- option: A
+  error: preposition-needs-noun
+  note: Despite must introduce a noun phrase or gerund, not the clause 'the ridership data were incomplete.'
+- option: B
+  error: adverb-cannot-introduce-dependent-clause
+  note: However is a conjunctive adverb and cannot subordinate the clause to the following independent
+    clause.
+- option: D
+  error: concession-conflicts-with-reason
+  note: Although would frame incomplete data as a concession, while the sentence gives that incompleteness
+    as the reason for postponement.

@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: head-noun-agreement
+  evidence_kind: syntax
+  direction: agreement
+passage:
+  kind: text
+  paragraphs:
+  - A harbor study logged ferry departures during six weeks of changing weather. On several windy
+    days, crews waited for a lull before loading freight, while on calmer days they followed the
+    posted timetable. Researchers compared the logs with interviews conducted after each shift.
+    ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: A series of interviews show how crews adjust loading.
+  B: A series of interviews have shown how crews adjust loading.
+  C: A series of interviews showing how crews adjust loading.
+  D: A series of interviews shows how crews adjust loading.
+key: D
+support:
+  convention: subject-verb-agreement
+  quotes:
+  - Researchers compared the logs with interviews conducted after each shift
+rationale:
+- type: paragraph
+  text: Choice D is correct. Series is the singular subject head, so it takes shows.
+- type: paragraph
+  text: Choice A is incorrect. Show incorrectly agrees with interviews instead of singular series.
+- type: paragraph
+  text: Choice B is incorrect. Have incorrectly agrees with interviews instead of singular series.
+- type: paragraph
+  text: Choice C is incorrect. Showing does not provide a finite verb.
+distractors:
+- option: A
+  error: agreement-with-nearest-noun
+  note: Show incorrectly agrees with interviews instead of singular series.
+- option: B
+  error: auxiliary-agreement
+  note: Have incorrectly agrees with interviews instead of singular series.
+- option: C
+  error: participle-fragment
+  note: Showing does not provide a finite verb.

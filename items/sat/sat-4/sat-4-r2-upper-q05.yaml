@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: predict-next-paragraph
+  concept: seasonal-survey-purpose
+  evidence_kind: paired-cost-and-benefit
+  direction: evaluate-unresolved-tradeoff
+passage:
+  kind: text
+  paragraphs:
+  - For years, an island community has used a stone path to reach a spring. Maintenance crews proposed
+    widening it so carts could pass, which would remove a strip of groundcover beside the stones.
+    An ecologist surveyed the plants and found that several small flowers attract pollinators early
+    in the season. The council has not decided whether to approve the work. The survey’s seasonal
+    detail is relevant because the next paragraph will most likely explain ______.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: how the island’s first residents located the spring
+  B: whether the stone path can support a fully loaded maintenance cart
+  C: how early-season pollination affects the timing of the proposed work
+  D: which flowering species produces the largest crop of seeds
+key: C
+support:
+  quotes:
+  - remove a strip of groundcover beside the stones
+  - attract pollinators early in the season
+  - has not decided whether to approve the work
+rationale:
+- type: paragraph
+  text: Choice C is correct. The survey identifies an early-season pollinator benefit; explaining
+    how that seasonal benefit bears on when the work occurs would develop the evidence’s role in
+    the decision.
+- type: paragraph
+  text: Choice A is incorrect. The passage gives no account of the spring’s discovery.
+- type: paragraph
+  text: Choice B is incorrect. No load test or information about the stones’ strength is given.
+- type: paragraph
+  text: Choice D is incorrect. The survey concerns pollinators and seasonal timing, not seed production.
+distractors:
+- option: A
+  error: unintroduced-history
+  note: The passage gives no account of the spring’s discovery.
+- option: B
+  error: unsupported-engineering
+  note: No load test or information about the stones’ strength is given.
+- option: D
+  error: unsupported-botany
+  note: The survey concerns pollinators and seasonal timing, not seed production.

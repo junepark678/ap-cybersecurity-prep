@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q17
+slot:
+  number: 17
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-boundary
+  concept: essential-relative-clause
+  evidence_kind: restoration-record
+  direction: restrictive-attachment
+passage:
+  kind: text
+  paragraphs:
+  - A restoration crew cataloged tiles recovered from beneath a theater floor. The tiles ______ had a maker’s stamp were grouped separately because the stamp could identify their workshop.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: that
+  B: ', that'
+  C: ; they
+  D: ', and they'
+key: A
+support:
+  quotes:
+  - The tiles ______ had a maker’s stamp were grouped separately
+  convention: essential-relative-clause
+rationale:
+- type: paragraph
+  text: Choice A is correct. The essential relative clause identifies which tiles were grouped, so that introduces it without commas.
+- type: paragraph
+  text: Choice B is incorrect. In Standard English, that does not introduce a relative clause set off with a comma.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon cannot split the subject The tiles from its predicate were grouped.
+- type: paragraph
+  text: Choice D is incorrect. The comma separates the subject from its predicate, and and has no clause to coordinate.
+distractors:
+- option: B
+  error: comma-before-that
+  note: In Standard English, that does not introduce a relative clause set off with a comma.
+- option: C
+  error: subject-interruption-semicolon
+  note: The semicolon interrupts the subject before its predicate.
+- option: D
+  error: subject-predicate-separation
+  note: The comma separates the subject from its predicate.
