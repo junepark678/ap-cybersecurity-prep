@@ -24,49 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-selection
-  concept: trial-tests-choice-confusion-concern
+  concept: infer-efficiency-from-trial
   evidence_kind: trial-observation
   direction: draw-implication
 passage:
   kind: text
   paragraphs:
-  - A museum’s new audio guide lets visitors choose a short route or a longer one with extra context.
-    Staff initially worried that the choices would confuse families. In a weekend trial, most groups
-    selected a route quickly, and visitors on both routes spent about the same amount of time looking
-    at exhibits. ______
+  - A public library tested a new check-in desk that lets visitors scan several borrowed items at
+    once. Staff worried that the scanner might create bottlenecks. During a two-week trial, the
+    line moved faster at busy hours, while the number of staff on duty stayed the same. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The findings contrast with the concern that route choices might confuse families.
-  B: For instance, the findings suggest that offering route options need not disrupt a visit.
-  C: Before the trial, the findings suggested that route options would disrupt a visit.
-  D: The findings therefore suggest that offering route options need not disrupt a visit.
+  A: For instance, the trial suggests that the revised check-in process can reduce delays without
+    adding staff.
+  B: Before the trial, the revised process had already reduced delays without adding staff.
+  C: However, the trial suggests that the revised check-in process can reduce delays without adding
+    staff.
+  D: Therefore, the trial suggests that the revised check-in process can reduce delays without adding
+    staff.
 key: D
 support:
   quotes:
-  - most groups selected a route quickly
+  - the line moved faster at busy hours
+  - the number of staff on duty stayed the same
 rationale:
 - type: paragraph
-  text: Choice D is correct. Quick route selection and similar exhibit-viewing time address the
-    staff’s concern and support this measured inference.
+  text: Choice D is correct. The trial records shorter lines at the same staffing level after the
+    revised check-in process began, supporting the limited conclusion in D.
 - type: paragraph
-  text: Choice A is incorrect. This describes the contrast but does not state the inference supported
-    by the trial.
+  text: Choice A is incorrect. The sentence states a general inference from the trial rather than
+    giving a particular instance.
 - type: paragraph
-  text: Choice B is incorrect. The sentence draws a general inference from the trial rather than
-    supplying a particular instance.
+  text: Choice B is incorrect. The passage reports the result during the trial and does not establish
+    an earlier effect.
 - type: paragraph
-  text: Choice C is incorrect. The concern came before the trial, but the trial’s findings do not
-    support disruption.
+  text: Choice C is incorrect. The shorter lines and unchanged staffing align; the passage gives
+    no opposing result for a contrast marker.
 distractors:
 - option: A
-  error: contrast-but-no-completion
-  note: This describes the contrast but does not state the inference supported by the trial.
+  error: example-without-instance
+  note: The sentence states a general inference from the trial rather than giving a particular instance.
 - option: B
-  error: example-transition
-  note: The sentence draws a general inference from the trial rather than supplying a particular
-    instance.
+  error: unsupported-time-claim
+  note: The passage reports the result during the trial and does not establish an earlier effect.
 - option: C
-  error: reversed-time-and-claim
-  note: The concern came before the trial, but the trial’s findings do not support disruption.
+  error: unsupported-contrast
+  note: The shorter lines and unchanged staffing align; the passage gives no opposing result for
+    a contrast marker.

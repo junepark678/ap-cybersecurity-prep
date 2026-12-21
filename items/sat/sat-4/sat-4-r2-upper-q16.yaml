@@ -23,49 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-boundary
-  concept: singular-head-with-intervening-phrase
-  evidence_kind: independent-clauses
-  direction: separate-then-continue
+  task_shape: subject-verb-agreement
+  concept: singular-head-with-of-phrase
+  evidence_kind: intervening-modifier
+  direction: singular-subject-with-plural-nearby-noun
 passage:
   kind: text
   paragraphs:
-  - At a coastal observatory, technicians compare paired readings from three tide sensors. Each
-    sensor has its own clock, so the team checks the devices against one reference signal before
-    combining their records. A set of paired readings from the northern sensor, along with its calibration
-    notes, ______ in the daily report so later analysts can inspect the comparison.
+  - At a regional history center, archivists maintain a catalog of entries for petitions sent to
+    the county board. Each entry records the date received, the neighborhood represented, and the
+    action requested. Staff add new petitions every month, so the catalog ______ current as the
+    collection grows.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: appears
-  B: appear
-  C: have appeared
-  D: are appearing
+  A: is
+  B: are
+  C: was
+  D: were
 key: A
 support:
   quotes:
-  - A set of paired readings from the northern sensor, along with its calibration notes
+  - Staff add new petitions every month
+  - the catalog
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The singular head noun 'set' is the subject; the intervening phrase
-    'along with its calibration notes' does not change the singular verb form.
+  text: Choice A is correct. The singular head noun “catalog” is the subject of “is”; the plural
+    “entries” appears only inside a phrase beginning with “of.”
 - type: paragraph
-  text: Choice B is incorrect. 'Appear' is plural, but the subject is the singular noun 'set.'
+  text: Choice B is incorrect. “Are” agrees with the nearby plural noun “entries,” but “entries”
+    is inside an of-phrase and is not the subject.
 - type: paragraph
-  text: Choice C is incorrect. 'Have appeared' uses a plural auxiliary with the singular subject
-    'set.'
+  text: Choice C is incorrect. “Was” is singular but shifts the present description to the past.
 - type: paragraph
-  text: Choice D is incorrect. 'Are appearing' also uses a plural auxiliary with the singular subject
-    'set.'
+  text: Choice D is incorrect. “Were” is plural and past, so it matches neither the singular subject
+    nor the present-time context.
 distractors:
 - option: B
-  error: plural-present-verb
-  note: '''Appear'' is plural, but the subject is the singular noun ''set.'''
+  error: plural-nearby-noun
+  note: “Are” agrees with the nearby plural noun “entries,” but “entries” is inside an of-phrase
+    and is not the subject.
 - option: C
-  error: plural-perfect-auxiliary
-  note: '''Have appeared'' uses a plural auxiliary with the singular subject ''set.'''
+  error: past-tense
+  note: “Was” is singular but shifts the present description to the past.
 - option: D
-  error: plural-progressive-auxiliary
-  note: '''Are appearing'' also uses a plural auxiliary with the singular subject ''set.'''
+  error: plural-and-past
+  note: “Were” is plural and past, so it matches neither the singular subject nor the present-time
+    context.
