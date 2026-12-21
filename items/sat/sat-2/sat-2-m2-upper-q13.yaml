@@ -30,52 +30,53 @@ fingerprint:
   direction: count-real-solutions
 stem:
 - type: paragraph
-  text: A graphing calculator displays the graphs of \(y=(x−3)^2\) and \(y=2x+4\). What is the product
+  text: A graphing calculator displays the graphs of \(y=(x−2)^2\) and \(y=3x+5\). What is the product
     of the corresponding y-coordinates at their two intersections?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Equating the functions gives x²−8x+5=0, so the intersection x-values have
-    sum 8 and product 5. Since each y-coordinate is 2x+4, their product is 4(5)+8(8)+16=100.
+  text: Choice D is correct. The calculator shows intersections near (−0.1401, 4.5797) and (7.1401,
+    26.4203). Equating the functions gives x²−7x−1=0, so the intersection x-values have sum 7 and
+    product −1. Since each y-coordinate is 3x+5, their product is 9(−1)+15(7)+25=121.
 - type: paragraph
-  text: Choice A is incorrect. Reports the product of the x-coordinates, 5, instead of transforming them
+  text: Choice A is incorrect. Reports the product of the x-coordinates, −1, instead of transforming them
     through the line to find the requested y-coordinate product.
 - type: paragraph
-  text: Choice B is incorrect. Adds the y-coordinates, giving 2(8)+8=24.
+  text: Choice B is incorrect. Adds the y-coordinates, giving 3(7)+10=31.
 - type: paragraph
-  text: Choice C is incorrect. Reports the square of the horizontal separation, calculated as (x₂−x₁)²=(x₁+x₂)²−4x₁x₂=64−20=44.
+  text: Choice C is incorrect. Reports the square of the horizontal separation, calculated as (x₂−x₁)²=(x₁+x₂)²−4x₁x₂=49+4=53.
 distractors:
 - option: A
   error: reports-x-product
   note: Reports the product of the x-coordinates instead of transforming to y-coordinates.
 - option: B
   error: reports-y-sum
-  note: Adds the y-coordinates, giving 2(8)−8=8.
+  note: Adds the y-coordinates, giving 3(7)+10=31.
 - option: C
   error: reports-separation-squared
-  note: Reports squared horizontal separation, (x₁+x₂)²−4x₁x₂=64−20=44.
+  note: Reports squared horizontal separation, (x₁+x₂)²−4x₁x₂=49+4=53.
 skeleton: Use symmetric information about nonlinear intersections to calculate a product of transformed coordinates.
 params:
-  shift: 3
-  slope: 2
-  intercept: 4
+  shift: 2
+  slope: 3
+  intercept: 5
 task: product of the corresponding y-coordinates
 bindings:
 - in: stem
   text: A graphing calculator displays the graphs of \(y=(x−<<shift>>)^2\) and \(y=<<slope>>x+<<intercept>>\).
     What is the product of the corresponding y-coordinates at their two intersections?
 options:
-  A: '5'
-  B: '24'
-  C: '44'
-  D: '100'
+  A: '−1'
+  B: '31'
+  C: '53'
+  D: '121'
 key: D
 calculator_path:
 - op: plot
-  expr: (x-3)^2
-  reads: The parabola with vertex at x=3.
+  expr: (x-2)^2
+  reads: The parabola with vertex at x=2.
 - op: plot
-  expr: 2*x+4
-  reads: The line with slope 2 and y-intercept positive 4.
+  expr: 3*x+5
+  reads: The line with slope 3 and y-intercept positive 5.
 - op: plot
-  expr: (x-3)^2-(2*x+4)
-  reads: The difference has two real zeros with sum 8 and product 5. The corresponding line outputs have product 100.
+  expr: (x-2)^2-(3*x+5)
+  reads: 'Zeros: x=−0.1401 and x=7.1401; line readings y≈4.5797 and y≈26.4203. Vieta: sum 7 and product −1; exact y-value product 121.'
