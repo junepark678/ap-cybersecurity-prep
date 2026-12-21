@@ -20,54 +20,51 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-distinct-causes
-  concept: archive-migration
-  evidence_kind: checksum-and-index
-  direction: integrity-preserved-access-delayed
+  concept: dramatic-syntax-signals-hesitant-farewell
+  evidence_kind: dramatic-dialogue-and-stage-direction
+  direction: hesitation-at-departure
 passage:
   kind: text
   paragraphs:
-  - When a small archive moved its oral-history recordings to a new server, staff expected faster access
-    but worried that the move might alter the files. They compared checksums—digital summaries calculated
-    from each file—before and after transfer. All summaries matched. Yet a few recordings still opened
-    slowly because the playback software had to rebuild its search index from the new file locations.
-    Staff therefore kept the old server available until indexing finished.
+  - In the final scene of the fictional verse drama The Lantern Room, Ivo stands at a station just
+    before dawn. “The train is here. Is it?” he asks, then folds a letter and opens it again. “You
+    said tomorrow. Which tomorrow?” The stage direction gives no reply from the empty platform.
+    He steps aboard only after the bell sounds, still holding the unopened letter.
 stem:
 - type: paragraph
-  text: What can most reasonably be inferred about the archive's response to the move?
+  text: What does the scene’s use of brief statements and repeated questions chiefly suggest about
+    Ivo’s farewell?
 options:
-  A: The archive deleted the old server immediately after copying the files.
-  B: The matching checksums showed that the recordings were corrupted during transfer.
-  C: Matching checksums indicate intact recordings; unfinished indexing explains slow openings.
-  D: Rebuilding the search index altered the recordings’ audio content.
+  A: Ivo’s orderly future plans make the farewell sound confident as the final scene ends.
+  B: The long landscape descriptions make the farewell feel leisurely while the letter remains unopened.
+  C: The clipped lines and repeated questions make Ivo’s farewell feel unsettled.
+  D: Ivo’s cheerful jokes make the farewell seem comic at the empty station.
 key: C
 support:
   quotes:
-  - All summaries matched
-  - the playback software had to rebuild its search index from the new file locations
+  - “You said tomorrow. Which tomorrow?”
 rationale:
 - type: paragraph
-  text: Choice C is correct. Checksums matching indicates file contents stayed intact, and the passage
-    attributes slow playback to rebuilding the index rather than damage to the recordings.
+  text: Choice C is correct. The scene’s abrupt statements and repeated questions convey uncertainty
+    as Ivo boards while still holding the unopened letter.
 - type: paragraph
-  text: Choice A is incorrect. Staff kept the old server available until indexing finished.
+  text: Choice A is incorrect. The excerpt shows no orderly plan; his repeated questions signal
+    uncertainty.
 - type: paragraph
-  text: Choice B is incorrect. Matching checksums support the conclusion that the transferred files had
-    not changed.
+  text: Choice B is incorrect. No extended landscape description appears.
 - type: paragraph
-  text: Choice D is incorrect. The passage separates the indexing delay from file integrity; it gives
-    no indication that indexing altered recordings.
+  text: Choice D is incorrect. The scene contains no jokes and leaves his questions unanswered.
 distractors:
 - option: A
-  error: contradicts-response
-  note: Staff kept the old server available until indexing finished.
+  error: opposite-tone
+  note: The excerpt shows no orderly plan; his repeated questions signal uncertainty.
 - option: B
-  error: reverses-checksum-evidence
-  note: Matching checksums support the conclusion that the transferred files had not changed.
+  error: unsupported-technique
+  note: No extended landscape description appears.
 - option: D
-  error: confuses-access-with-integrity
-  note: The passage separates the indexing delay from file integrity; it gives no indication that indexing
-    altered recordings.
+  error: unsupported-purpose
+  note: The scene contains no jokes and leaves his questions unanswered.

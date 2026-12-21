@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: interpret-evidence
   concept: stress-response-acclimation
@@ -31,46 +31,45 @@ passage:
   kind: text
   paragraphs:
   - In a lab study, two groups of seedlings received equal light and nutrients, but one group experienced
-    brief, repeated drying between waterings. Those seedlings later maintained photosynthesis longer during
-    a sustained dry spell. Because the earlier cycles were short enough to permit recovery, researchers
-    argue that the response is best understood as ______ rather than evidence that the plants were simply
-    larger or better supplied.
+    brief, repeated drying between waterings. Those seedlings later maintained photosynthesis longer
+    during a sustained dry spell. Because the earlier cycles were short enough to permit recovery,
+    researchers argue that the response is best understood as ______ rather than evidence that the
+    plants were simply larger or better supplied.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: acclimation
-  B: deprivation
-  C: coincidence
-  D: inheritance
+  B: starvation
+  C: inheritance
+  D: chance
 key: A
 support:
   quotes:
   - the earlier cycles were short enough to permit recovery
 rationale:
 - type: paragraph
-  text: Choice A is correct. The brief drying cycles allowed recovery yet preceded improved performance
-    in a later dry spell. That pattern supports acclimation to repeated stress, while equal initial resources
-    undermine explanations based on size or supply.
+  text: Choice A is correct. The repeated short drying periods precede longer photosynthesis during
+    a later dry spell, and the plants recovered between exposures; this describes a response developed
+    during the plants’ own growth.
 - type: paragraph
-  text: Choice B is incorrect. Both groups had equal nutrients and light, and the early drying was brief
-    with recovery; the passage emphasizes adaptation, not persistent shortage.
+  text: Choice B is incorrect. The groups received equal nutrients, and the described treatment
+    was brief drying rather than an ongoing lack of food.
 - type: paragraph
-  text: Choice C is incorrect. The repeated early drying and later drought response form the specific
-    pattern researchers interpret as adaptation.
+  text: Choice C is incorrect. No parent plants or offspring appear; the observation concerns the
+    treated seedlings themselves.
 - type: paragraph
-  text: Choice D is incorrect. The study describes a response following conditions experienced by the
-    seedlings, not a trait passed between generations.
+  text: Choice D is incorrect. The researchers compare a defined series of drying cycles with later
+    performance, rather than reporting an isolated coincidence.
 distractors:
 - option: B
-  error: confuses-stress-with-shortage
-  note: Both groups had equal nutrients and light, and the early drying was brief with recovery; the passage
-    emphasizes adaptation, not persistent shortage.
+  error: confuses-water-stress-with-nutrient-shortage
+  note: The groups received equal nutrients, and the described treatment was brief drying rather
+    than an ongoing lack of food.
 - option: C
-  error: ignores-pattern
-  note: The repeated early drying and later drought response form the specific pattern researchers interpret
-    as adaptation.
+  error: wrong-generation
+  note: No parent plants or offspring appear; the observation concerns the treated seedlings themselves.
 - option: D
-  error: wrong-timescale
-  note: The study describes a response following conditions experienced by the seedlings, not a trait
-    passed between generations.
+  error: ignores-repeatable-pattern
+  note: The researchers compare a defined series of drying cycles with later performance, rather
+    than reporting an isolated coincidence.

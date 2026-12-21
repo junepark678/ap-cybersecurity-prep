@@ -20,55 +20,51 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: compare-treatment-outcomes
-  concept: coating-durability
-  evidence_kind: repeated-measurement
-  direction: pine-outlasts-citrus
+  task_shape: interpret-shift-in-tone
+  concept: familiar-room-reinterpreted
+  evidence_kind: recurring-setting-and-contrast
+  direction: privacy-becomes-unease
 passage:
   kind: text
   paragraphs:
-  - A team testing reusable food wraps coated them with one of two plant waxes. After each wash, the wraps
-    were dried and weighed; a separate set was left unwashed to estimate ordinary moisture loss. The pine-wax
-    wraps retained nearly all their mass through six washes, while the citrus-wax wraps lost more mass
-    after each wash. Because both coatings were applied at the same thickness, the team attributed the
-    difference to the waxes' resistance to washing.
+  - At dusk, Mara set her book beside the green-shaded lamp. Its small pool of light made the rest
+    of the sitting room seem private, almost protective. After a crowded afternoon with cousins,
+    she returned to the same chair. The lamp still lit the same pages, but the close walls now seemed
+    to press inward, and the hush felt airless. She opened the window and listened to the street.
 stem:
 - type: paragraph
   text: Which conclusion is best supported by the passage?
 options:
-  A: Citrus wax made the wraps more resistant to washing because its wraps lost mass steadily.
-  B: Both coatings caused the wraps to gain mass over six washes.
-  C: The team used a single wrap and changed its coating after each wash.
-  D: Pine wax made the wraps more resistant to repeated washing than citrus wax did.
+  A: The narrator finds that the lamp cannot light the room at all.
+  B: The narrator prefers the cousins’ lively visit to reading alone.
+  C: The narrator plans to replace the lamp before nightfall.
+  D: The contrast suggests the room once felt private and calm.
 key: D
 support:
   quotes:
-  - The pine-wax wraps retained nearly all their mass through six washes
-  - the citrus-wax wraps lost more mass after each wash
+  - the hush felt airless
 rationale:
 - type: paragraph
-  text: Choice D is correct. The two coatings were applied at the same thickness, yet the pine-wax wraps
-    retained nearly all their mass while the citrus-wax wraps steadily lost mass.
+  text: Choice D is correct. The room first feels protective, then close and airless after the crowded
+    visit; the same setting acquires a different emotional tone.
 - type: paragraph
-  text: Choice A is incorrect. The passage says the citrus-wax wraps lost more mass with each wash, the
-    opposite of this comparison.
+  text: Choice A is incorrect. The lamp is unchanged; the passage describes a changed impression,
+    not a lighting failure.
 - type: paragraph
-  text: Choice B is incorrect. The reported trend is mass retention for one coating and mass loss for
-    the other, not a gain.
+  text: Choice B is incorrect. The narrator makes no comparison of preferences between company and
+    reading.
 - type: paragraph
-  text: Choice C is incorrect. The passage describes separate sets with two coatings and an unwashed comparison
-    set, not one wrap.
+  text: Choice C is incorrect. No replacement plan appears; the changed feeling comes from the visit.
 distractors:
 - option: A
-  error: reverses-comparison
-  note: The passage says the citrus-wax wraps lost more mass with each wash, the opposite of this comparison.
+  error: literal-detail-not-interpretation
+  note: The lamp is unchanged; the passage describes a changed impression, not a lighting failure.
 - option: B
-  error: reverses-trend
-  note: The reported trend is mass retention for one coating and mass loss for the other, not a gain.
+  error: unsupported-preference
+  note: The narrator makes no comparison of preferences between company and reading.
 - option: C
-  error: misstates-method
-  note: The passage describes separate sets with two coatings and an unwashed comparison set, not one
-    wrap.
+  error: invented-action
+  note: No replacement plan appears; the changed feeling comes from the visit.

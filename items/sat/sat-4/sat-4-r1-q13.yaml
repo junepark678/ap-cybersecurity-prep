@@ -20,59 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: compare-change-across-groups
-  concept: bike-lane-transit-ridership
+  concept: ridership-change-by-rack-status
   evidence_kind: bar-graph
   direction: larger-rack-stop-increases
 passage:
   kind: text
   paragraphs:
-  - A transit planner compared the average number of riders boarding at three neighborhood stops before
-    and after a protected bike lane opened nearby. The planner hypothesized that the lane would be associated
-    with a larger ridership increase at stops with bike racks, where riders could combine cycling and
-    transit. The chart reports average weekday boardings for each stop.
+  - A transit planner compared average weekday boardings before and after a protected bike lane
+    opened nearby. Stops A and B had bike racks; stop C did not. The planner predicted that stops
+    with racks might gain more riders because people could combine cycling and transit. The chart
+    reports each stop’s average boardings in the two periods.
 stem:
 - type: paragraph
   text: Which choice most effectively uses the graph to support the planner's hypothesis?
 options:
-  A: Boardings rose by 20 at both rack stops and by 5 at the other stop.
-  B: Boardings rose 30 at each rack stop and 5 at the stop without a rack.
-  C: The stop without a rack gained 30 boardings, while the rack stops gained 5 each.
-  D: The rack stops had 70 and 60 boardings after opening, more than the other stop's 40.
+  A: A and B each rose 20 riders, while C rose 5.
+  B: Rack stops A and B each rose 30; C (no rack) rose 5.
+  C: Stop C rose 30 riders, while rack stops A and B rose 5 each.
+  D: After opening, A had 70 riders and B had 60, more than C at 40.
 key: B
 support:
   quotes:
-  - The planner hypothesized that the lane would be associated with a larger ridership increase at stops
-    with bike racks
+  - Stops A and B had bike racks; stop C did not.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The two rack-equipped stops each gained 30 average boardings, whereas the
-    stop without a rack gained 5, matching the predicted larger increase at rack-equipped stops.
+  text: Choice B is correct. The chart shows A rising 40 to 70 and B 30 to 60, while C rises 35
+    to 40; the accompanying stop descriptions identify racks at A and B only.
 - type: paragraph
-  text: Choice A is incorrect. The graph shows gains of 30 at each rack-equipped stop, not 20.
+  text: Choice A is incorrect. The increases at A and B are 30, not 20.
 - type: paragraph
-  text: Choice C is incorrect. This reverses the changes shown by the three series.
+  text: Choice C is incorrect. A and B each rise by 30; C rises by 5.
 - type: paragraph
-  text: Choice D is incorrect. Those final totals are accurate, but the hypothesis concerns the increase,
-    and the initial totals differed too.
+  text: Choice D is incorrect. These endpoints do not compare the changes by rack status.
 distractors:
 - option: A
-  error: understates-rack-increase
-  note: The graph shows gains of 30 at each rack-equipped stop, not 20.
+  error: subtraction-error
+  note: The increases at A and B are 30, not 20.
 - option: C
-  error: reverses-series-changes
-  note: This reverses the changes shown by the three series.
+  error: misassigns-categories
+  note: A and B each rise by 30; C rises by 5.
 - option: D
-  error: compares-endpoints-only
-  note: Those final totals are accurate, but the hypothesis concerns the increase, and the initial totals
-    differed too.
+  error: uses-endpoints-not-change
+  note: These endpoints do not compare the changes by rack status.
 figure:
   spec: figures/sat-4-r1-q13.fig.yaml
   svg: figures/sat-4-r1-q13.svg
   alt: 'Bar graph: Average weekday boardings. The horizontal axis shows Transit stop, with the categories
     A, B and C; the vertical axis shows Riders from 0 to 80. It shows Before lane and After lane.'
-  long_description: 'Before lane by transit stop: A: 40; B: 30; C: 35. After lane by transit stop: A:
-    70; B: 60; C: 40.'
+  long_description: 'Before lane by transit stop: A: 40; B: 30; C: 35. After lane by transit stop:
+    A: 70; B: 60; C: 40.'
