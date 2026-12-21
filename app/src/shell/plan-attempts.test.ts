@@ -727,16 +727,18 @@ describe('BC calculator access follows the saved attempt', () => {
     }
   });
 
-  it('resets the calculator for the first part before an initial save that fails, then again on Retry', async () => {
+  it('stops the calculator for the first part, which offers none, before an initial save that fails, then again on Retry', async () => {
     const { session, calculator, fillStorage, freeStorage } = attempt();
     fillStorage();
     expect(await session.ready).toBe(false);
-    expect(calculator.reset).toHaveBeenCalledTimes(1);
+    expect(calculator.cancel).toHaveBeenCalledTimes(1);
     expect(session.getState()).toMatchObject({ saveFailed: true, phase: { kind: 'loading' } });
     freeStorage();
     expect(await session.dispatch({ type: 'retry' })).toBe(true);
     expect(session.getState()).toMatchObject({ saveFailed: false, phase: { kind: 'intro', module: 'mcq-a' } });
-    expect(calculator.reset).toHaveBeenCalledTimes(2);
+    expect(calculator.cancel).toHaveBeenCalledTimes(2);
+    // mcq-a is `off` with `clear`: a part that offers no calculator applies no reset rule (#350).
+    expect(calculator.reset).not.toHaveBeenCalled();
   });
 });
 

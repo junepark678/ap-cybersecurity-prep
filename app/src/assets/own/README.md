@@ -29,6 +29,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `copy.svg` | Copy: copies the selected response text to the clipboard. |
 | `corner-mark.svg` | Marked cell: the triangle in the lower-left corner of a question-menu cell whose question is marked. |
 | `cut.svg` | Cut: moves the selected response text to the clipboard. |
+| `dock.svg` | Dock: puts a floating panel back in its place at the right of the screen. |
 | `eliminator.svg` | Option Eliminator: switches answer-elimination mode on and off for the question. |
 | `exit.svg` | Exit the Exam: leaves the attempt so that it can be resumed later. |
 | `eye-off.svg` | Hidden: the entry's result is hidden; pressing shows it again. |
@@ -41,11 +42,13 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `keyboard.svg` | Shortcuts: opens the list of keyboard shortcuts. |
 | `location.svg` | Current question: marks the question that is open, in the question menu and its legend. |
 | `more.svg` | More: opens the menu of further tools and options. |
+| `move.svg` | Move panel: drags a floating panel by its title bar, or moves it with the arrow keys. |
 | `paste.svg` | Paste: inserts the clipboard text at the caret. |
 | `pencil.svg` | Annotate: highlights the selected text and opens a note for it. |
 | `plus.svg` | Add: adds a new empty entry, such as a calculator expression. |
 | `redo.svg` | Redo: reapplies the change that was undone. |
 | `reference.svg` | Reference: opens the reference sheet a section's tool policy allows. |
+| `resize.svg` | Resize panel: changes a panel's size by dragging its corner, or with the arrow keys. |
 | `return.svg` | Next entry: finishes the current entry and moves to the next one, adding it if needed. |
 | `special-characters.svg` | Special characters: opens the picker of symbols to insert at the caret. |
 | `strike.svg` | Eliminate choice: crosses out one answer choice while elimination mode is on. |

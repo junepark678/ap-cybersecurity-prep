@@ -13,16 +13,16 @@ export const calculatorMode = (mode: Extract<FrameTool, { id: 'calculator' }>['m
 const openerOf = (element: Element | null) => element?.closest('.PopoverAnchor')?.querySelector<HTMLElement>(':scope > button') ?? null;
 
 /**
- * The panel under a policy tool (#341). The active part's policy decides which tools the header shows (ADR 0003
- * section 5); the tools themselves belong to later issues, so the panel says what the part allows and that the tool
- * is not in this build. It never reaches the network or another app.
+ * The panel under the Reference tool (#341). The active part's policy decides which tools the header shows (ADR 0003
+ * section 5); the reference sheet itself belongs to a later issue (#377), so the panel says what the part allows and
+ * that the sheet is not in this build. The Calculator opens the calculator's own panel instead (#350). It never
+ * reaches the network or another app.
  *
  * Focus moves to Close when it opens. Close and Escape dismiss it and return focus to the tool button that opened it;
  * the tool button toggles it. When focus or a press goes anywhere else (Tab past Close, say) it closes and leaves
  * focus where it went, so it never stays open over the question without focus in it.
  */
-export function ToolPanel({ tool, section, onClose }: { tool: FrameTool; section: string; onClose: () => void }) {
-  const name = tool.id === 'calculator' ? text.toolCalculator : text.toolReference;
+export function ToolPanel({ section, onClose }: { section: string; onClose: () => void }) {
   const inner = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
@@ -54,10 +54,9 @@ export function ToolPanel({ tool, section, onClose }: { tool: FrameTool; section
       if (opener?.isConnected && (restore || !active || active === document.body || panel.contains(active))) opener.focus({ preventScroll: true });
     };
   }, []);
-  return <Popover placement="below" class="ToolPanel" label={t('toolPanel', { tool: name, section })} onDismiss={onClose}>
+  return <Popover placement="below" class="ToolPanel" label={t('toolPanel', { tool: text.toolReference, section })} onDismiss={onClose}>
     <div ref={inner}>
-      <p class="ToolPanel__text">{tool.id === 'calculator'
-        ? t('calculatorAllowed', { section, mode: calculatorMode(tool.mode) }) : t('referenceAllowed', { section })}</p>
+      <p class="ToolPanel__text">{t('referenceAllowed', { section })}</p>
       <div class="ToolPanel__actions"><TextButton variant="underlined" onClick={onClose}>{text.close}</TextButton></div>
     </div>
   </Popover>;
