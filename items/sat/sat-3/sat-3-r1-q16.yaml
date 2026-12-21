@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: singular-subject-agreement
+  concept: coordinating-independent-clauses
   evidence_kind: syntax
-  direction: agreement
+  direction: sentence-boundary
 passage:
   kind: text
   paragraphs:
@@ -38,33 +38,34 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The archive, groups the plans and report by phase.
-  B: The archive grouping the plans and report by phase.
-  C: The archive group the plans and report by phase.
-  D: The archive groups the plans and report by phase.
+  A: The survey map records the arches, the notebook lists later repairs.
+  B: The survey map records the arches; while the notebook lists later repairs.
+  C: The survey map records the arches while lists later repairs.
+  D: The survey map records the arches, and the notebook lists later repairs.
 key: D
 support:
-  convention: subject-verb-agreement
+  convention: sentence-boundary
   quotes:
   - A survey map records the arches before a major flood
   - a later engineer’s notebook lists repairs after the water receded
 rationale:
 - type: paragraph
-  text: Choice D is correct. The present-tense singular verb groups agrees with the singular subject
-    archive.
+  text: Choice D is correct. The two independent clauses are correctly joined by a comma and the
+    coordinating conjunction and.
 - type: paragraph
-  text: Choice A is incorrect. A comma separates the subject from its verb.
+  text: Choice A is incorrect. The comma alone joins two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. The participle grouping does not form a finite predicate.
+  text: Choice B is incorrect. The semicolon is followed by a dependent while-clause, leaving no
+    main clause after it.
 - type: paragraph
-  text: Choice C is incorrect. The plural verb group disagrees with singular archive.
+  text: Choice C is incorrect. The while-clause has no subject before lists.
 distractors:
 - option: A
-  error: comma-boundary
-  note: A comma separates the subject from its verb.
+  error: comma-splice
+  note: The comma alone joins two independent clauses.
 - option: B
-  error: fragment
-  note: The participle grouping does not form a finite predicate.
+  error: semicolon-before-dependent-clause
+  note: The semicolon is followed by a dependent while-clause, leaving no main clause after it.
 - option: C
-  error: subject-verb-agreement
-  note: The plural verb group disagrees with singular archive.
+  error: missing-subject
+  note: The while-clause has no subject before lists.

@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: head-noun-agreement
+  concept: coordination-of-independent-clauses
   evidence_kind: syntax
-  direction: agreement
+  direction: sentence-boundary
 passage:
   kind: text
   paragraphs:
@@ -38,31 +38,33 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The collection offers a record of the changing routes.
-  B: The collection of histories offer a record of changing routes.
-  C: The collection, of histories, offers a record of changing routes.
-  D: The collection of histories offering a record of changing routes.
+  A: The permits were incomplete, so curators checked them against the recordings.
+  B: The permits were incomplete, curators checked them against the recordings.
+  C: The permits were incomplete; so curators checked them against the recordings.
+  D: Because the permits were incomplete. Curators checked them against the recordings.
 key: A
 support:
-  convention: subject-verb-agreement
+  convention: sentence-boundary
   quotes:
-  - Curators compared the recordings with dated market permits
+  - Curators found several years missing from the dated market permits
 rationale:
 - type: paragraph
-  text: Choice A is correct. Collection is the singular subject head, so it takes offers.
+  text: Choice A is correct. The comma and so correctly join the two independent clauses and show
+    the result of the permits’ gaps.
 - type: paragraph
-  text: Choice B is incorrect. Offer incorrectly agrees with histories instead of singular collection.
+  text: Choice B is incorrect. The comma alone joins two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. The commas wrongly interrupt the subject and its modifier.
+  text: Choice C is incorrect. A semicolon cannot be followed by the coordinating conjunction so
+    in this construction.
 - type: paragraph
-  text: Choice D is incorrect. Offering does not supply a finite verb.
+  text: Choice D is incorrect. Because makes the first sentence dependent, so it cannot stand alone.
 distractors:
 - option: B
-  error: agreement-with-nearest-noun
-  note: Offer incorrectly agrees with histories instead of singular collection.
+  error: comma-splice
+  note: The comma alone joins two independent clauses.
 - option: C
-  error: misplaced-comma
-  note: The commas wrongly interrupt the subject and its modifier.
+  error: semicolon-before-coordinator
+  note: A semicolon cannot be followed by the coordinating conjunction so in this construction.
 - option: D
-  error: fragment
-  note: Offering does not supply a finite verb.
+  error: dependent-fragment
+  note: Because makes the first sentence dependent, so it cannot stand alone.
