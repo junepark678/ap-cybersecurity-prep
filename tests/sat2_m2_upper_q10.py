@@ -171,9 +171,16 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(disc > 0, "two distinct real intersections required")
     root_sum, root_product = -b / a, c / a
     answer = slope**2 * root_product + slope * intercept * root_sum + intercept**2
-    checks.need(answer == 100 and root_sum == 8 and root_product == 5, "Vieta calculation differs")
+    checks.need(answer == 121 and root_sum == 7 and root_product == -1, "Vieta calculation differs")
     checks.need(
-        "sum 8 and product 5" in path[2]["reads"] and "product 100" in path[2]["reads"],
+        "x=−0.1401" in path[2]["reads"]
+        and "x=7.1401" in path[2]["reads"]
+        and "y≈4.5797" in path[2]["reads"]
+        and "y≈26.4203" in path[2]["reads"],
+        "calculator intersection readings differ",
+    )
+    checks.need(
+        "sum 7 and product −1" in path[2]["reads"] and "product 121" in path[2]["reads"],
         "calculator interpretation differs",
     )
     options = checks.numeric_options(item)
@@ -264,6 +271,6 @@ def test_q13_changed_key_fails():
 
 def test_q13_changed_parameter_fails():
     item = checks.load("sat-2-m2-upper-q13")
-    item["params"]["slope"] = 3
+    item["params"]["slope"] = 4
     with pytest.raises(checks.CheckFailure):
         q13(item)
