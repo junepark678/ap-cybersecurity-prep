@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: singular-clause-subject
+  evidence_kind: guide-instruction
+  direction: select-verb-form
+passage:
+  kind: text
+  paragraphs:
+  - 'A graphic novel workshop asks students to revise one page after a peer review. The editor''s guide
+    says that a panel should give the reader enough visual information to follow an action, while the
+    caption should add context the drawing cannot show on its own. Students then compare their revised
+    page with the first draft and mark which details changed.
+
+    The guide asks students to check whether each panel gives enough information and whether its caption
+    ______ context that the drawing cannot show.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: add
+  B: adds
+  C: adding
+  D: have added
+key: B
+support:
+  quotes:
+  - The guide asks students to check whether each panel gives enough information and whether its caption
+    ______ context that the drawing cannot show.
+  convention: clause-boundary
+rationale:
+- type: paragraph
+  text: Choice B is correct. The compound subject consists of two whether-clauses; its verb is singular
+    adds. The singular caption is the subject of that second clause.
+- type: paragraph
+  text: Choice A is incorrect. Add is plural and fails to agree with the singular subject caption.
+- type: paragraph
+  text: Choice C is incorrect. Adding cannot serve as the finite verb in the whether-clause without an
+    auxiliary.
+- type: paragraph
+  text: Choice D is incorrect. Have added is plural and shifts the present general instruction into a
+    completed-action construction.
+distractors:
+- option: A
+  error: plural-subject-confusion
+  note: Add is plural and fails to agree with the singular subject caption.
+- option: C
+  error: missing-finite-verb
+  note: Adding cannot serve as the finite verb in the whether-clause without an auxiliary.
+- option: D
+  error: agreement-and-tense
+  note: Have added is plural and shifts the present general instruction into a completed-action construction.

@@ -1,0 +1,89 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: contextual-model-intersection
+  concept: quadratic-linear-system
+  evidence_kind: graph-intersections
+  direction: larger-x-coordinate
+stem:
+- type: paragraph
+  text: 'A prototype''s performance must satisfy two models, where x is a nonnegative control setting
+    and y is a response score:'
+- type: paragraph
+  text: \[y=(x-2)^2+4\qquad\text{and}\qquad y=3x-2.\]
+- type: paragraph
+  text: The acceptable settings occur where the graphs intersect. What is the x-coordinate of the second
+    intersection, counting from left to right? Use a graphing calculator to graph both equations.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The graphs intersect where the two expressions for y agree. Setting them
+    equal gives (x − 2)² + 4 = 3x − 2, or x² − 7x + 10 = 0 = (x − 2)(x − 5). The intersections have x-coordinates
+    2 and 5, so the second from left to right has x-coordinate 5.
+- type: paragraph
+  text: Choice A is incorrect. This is the x-coordinate of the first intersection, not the second intersection
+    from left to right.
+- type: paragraph
+  text: Choice C is incorrect. At the second intersection y = 3(5) − 2 = 13; the question asks for its
+    x-coordinate.
+- type: paragraph
+  text: Choice D is incorrect. This squares the second intersection's x-coordinate, 5, instead of reporting
+    the x-coordinate itself.
+distractors:
+- option: A
+  error: selects-first-intersection
+  note: This is the x-coordinate of the first intersection, not the second intersection from left to right.
+- option: C
+  error: reports-y-coordinate
+  note: At the second intersection y = 3(5) − 2 = 13; the question asks for its x-coordinate.
+- option: D
+  error: squares-requested-coordinate
+  note: This squares the second intersection's x-coordinate, 5, instead of reporting the x-coordinate
+    itself.
+skeleton: Graph a quadratic and a line from a contextual model, then identify the larger x-coordinate
+  of their two intersections.
+params:
+  shift: 2
+  offset: 4
+  slope: 3
+  intercept: 2
+task: What is the x-coordinate of the second intersection, counting from left to right?
+bindings:
+- in: stem
+  text: \[y=(x-<<shift>>)^2+<<offset>>\qquad\text{and}\qquad y=<<slope>>x-<<intercept>>.\]
+options:
+  A: '2'
+  B: '5'
+  C: '13'
+  D: '25'
+key: B
+calculator_path:
+- op: plot
+  expr: (x-2)^2+4
+  reads: the upward-opening quadratic response curve
+- op: plot
+  expr: 3*x-2
+  reads: the linear response graph; the two intersections occur at x = 2 and x = 5, so the second has
+    x = 5

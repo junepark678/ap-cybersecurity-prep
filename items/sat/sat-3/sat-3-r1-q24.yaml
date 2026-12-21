@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: temporary-access-despite-closure
+  evidence_kind: closure-and-access-response
+  direction: concede-obstacle
+passage:
+  kind: text
+  paragraphs:
+  - A coastal town repaired a wooden signal tower that had guided fishing boats into its harbor.
+    Engineers found that the stair landing needed extensive work, and the tower had to close for
+    most of the summer. Residents worried that visitors would lose access to the landmark during
+    the busy season. ______, the crew arranged a temporary viewing platform beside the harbor, where
+    visitors could still see the tower up close.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For that matter,
+  B: For instance,
+  C: Even so,
+  D: Thereafter,
+key: C
+support:
+  quotes:
+  - the tower had to close for most of the summer.
+  - the crew arranged a temporary viewing platform beside the harbor
+rationale:
+- type: paragraph
+  text: Choice C is correct. Despite the closure and residents’ concern about losing access, the
+    crew created a way for visitors to see the landmark.
+- type: paragraph
+  text: Choice A is incorrect. The final sentence introduces a workaround to the closure, not an
+    additional point about the preceding concern.
+- type: paragraph
+  text: Choice B is incorrect. The platform is a response to the closure, not an example of a reason
+    the tower needed repair.
+- type: paragraph
+  text: Choice D is incorrect. The platform was arranged as a workaround during the closure; the
+    passage does not establish that it happened afterward.
+distractors:
+- option: A
+  error: wrong-function
+  note: The final sentence introduces a workaround to the closure, not an additional point about
+    the preceding concern.
+- option: B
+  error: wrong-example
+  note: The platform is a response to the closure, not an example of a reason the tower needed repair.
+- option: D
+  error: wrong-sequence
+  note: The platform was arranged as a workaround during the closure; the passage does not establish
+    that it happened afterward.
