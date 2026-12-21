@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the town in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted, and no real library or council is described.
+  registered:
+    settings:
+    - Brisken
+fingerprint:
+  task_shape: choose-transition
+  concept: closure-expected-move-chosen
+  evidence_kind: contrast-with-expectation
+  direction: alternative-action
+passage:
+  kind: text
+  paragraphs:
+  - When the roof of the old harbor library in the town of Brisken failed in 1962, many residents expected the town council to close the building for good. ______ the council voted to move the collection into the vacant post office, and within a year the new reading room was busier than the old one had ever been.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Likewise,
+  B: For example,
+  C: Previously,
+  D: Instead,
+key: D
+support:
+  quotes:
+  - expected the town council to close the building for good
+rationale:
+- type: paragraph
+  text: Choice D is correct. Residents expected the council to close the library, and the council chose a different course, moving the collection. Instead marks the council's action as a replacement for the expected one.
+- type: paragraph
+  text: Choice A would suggest that the council acted as expected, which it did not. Choice B would present the move as an example of closing the building. Choice C would place the vote earlier than the expectation, but the text puts the expectation first and the vote after it.
+distractors:
+- option: A
+  error: likeness-for-contrast
+  note: Signals that the council did what the residents expected, but the text says it did something else.
+- option: B
+  error: example-for-contrast
+  note: Introduces an example of closing the building, which the council did not do.
+- option: C
+  error: time-for-contrast
+  note: Points to an earlier time, but the council's vote is not set before the residents' expectation.

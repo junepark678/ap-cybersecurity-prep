@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the film club are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Linden Street Film Club
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: colon-before-list
+  evidence_kind: sentence-structure
+  direction: introduce-list
+passage:
+  kind: text
+  paragraphs:
+  - The Linden Street Film Club meets every other Friday in the basement of the public library. Its autumn program features three kinds of ______ silent comedies, short documentaries and animated films made by students in the district.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: films
+  B: films,
+  C: films;
+  D: 'films:'
+key: D
+support:
+  convention: colon-before-list
+rationale:
+- type: paragraph
+  text: Choice D is correct. The words before the blank form a complete clause, Its autumn program features three kinds of films, and the words after it are a list that names the three kinds. A colon is the mark that introduces such a list.
+- type: paragraph
+  text: Choice A puts no mark between the clause and the list, so the list runs on without any signal. Choice B uses a comma, which cannot join a complete clause to the list that follows. Choice C uses a semicolon, which belongs between two independent clauses, but a list is not a clause.
+distractors:
+- option: A
+  error: no-punctuation-before-list
+  note: No mark after a complete clause, so the list of kinds runs straight on from the clause that introduces it.
+- option: B
+  error: comma-before-list
+  note: A comma cannot link a complete clause to a list that explains it; a colon is the mark that introduces such a list.
+- option: C
+  error: semicolon-before-list
+  note: A semicolon joins two independent clauses, but the words after it are a list and not a clause.

@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the festival and the two siblings are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Soren
+fingerprint:
+  task_shape: infer-from-details
+  concept: warm-cider-and-recent-presence
+  evidence_kind: situational-clue
+  direction: just-stepped-away
+passage:
+  kind: text
+  paragraphs:
+  - When the lantern festival began, Soren searched the crowd for his sister, who had promised to meet him by the fountain in the square. He found only her blue scarf folded on the stone rim, with a paper cup of cider beside it, still steaming. Soren looked at the cup and concluded that his sister ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: had stepped away only a moment earlier and would soon return.
+  B: had forgotten the festival and gone home without him.
+  C: had left the square hours ago and was not coming back.
+  D: had never intended to meet him by the fountain at all.
+key: A
+support:
+  quotes:
+  - a paper cup of cider beside it, still steaming
+rationale:
+- type: paragraph
+  text: Choice A is correct. Her scarf is folded on the rim of the fountain and her cider is still steaming, so she most likely set them down only minutes earlier and intends to come back.
+- type: paragraph
+  text: Choice B conflicts with the evidence, since she left her scarf and her drink behind and had promised to meet him. Choice C conflicts with the steaming cider, which was poured recently. Choice D contradicts the text, which says she promised to meet him by the fountain.
+distractors:
+- option: B
+  error: ignores-belongings
+  note: She promised to meet him, and her scarf and warm cider are still at the fountain, so she has not gone home.
+- option: C
+  error: contradicts-timing
+  note: Cider that is still steaming was poured only minutes ago, so she cannot have left hours earlier.
+- option: D
+  error: contradicts-text
+  note: The text says she promised to meet him by the fountain, so her intention is not in doubt.

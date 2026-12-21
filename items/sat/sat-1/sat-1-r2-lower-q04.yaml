@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the observations in it are invented for this form and written from the author's own ideas; no study, recording or published text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-text-with-word
+  concept: alarm-calls-and-variation
+  evidence_kind: contrast-clue
+  direction: undifferentiated
+passage:
+  kind: text
+  paragraphs:
+  - For decades, biologists regarded the alarm call of the prairie dog as ______, a single shriek that meant only that something dangerous was near. Then a team that analyzed hundreds of recorded calls found that the pitch and the length of the sound changed depending on whether the intruder was a hawk, a coyote or a person walking across the colony.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: indiscriminate
+  B: calculated
+  C: sporadic
+  D: ornate
+key: A
+support:
+  quotes:
+  - a single shriek that meant only that something dangerous was near
+rationale:
+- type: paragraph
+  text: Choice A is correct. The earlier view was that the call was a single shriek that meant only that something dangerous was near, so it made no distinction between kinds of danger. Indiscriminate means making no distinctions, and the word Then marks the later finding of variation as a contrast.
+- type: paragraph
+  text: Choice B describes what the later recordings suggest, calls adjusted to the intruder, not what biologists believed before them. Choice C concerns how often a call occurs, not whether it varies. Choice D has the opposite meaning, because a single shriek is plain and not elaborate.
+distractors:
+- option: B
+  error: describes-the-later-finding
+  note: Fits the recordings that showed the calls varying with the intruder, not the earlier view of a single shriek for any danger.
+- option: C
+  error: wrong-sense
+  note: Sporadic describes how often a sound occurs, not whether it differs from one danger to another.
+- option: D
+  error: opposite-meaning
+  note: A single shriek is plain, the reverse of ornate, so the word contradicts the earlier view.

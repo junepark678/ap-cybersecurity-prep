@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage is invented for this form and written from the author's own ideas about predators and kelp; no study, data set or published text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: identify-main-idea
+  concept: predator-shapes-kelp-forest
+  evidence_kind: cause-and-recovery
+  direction: single-species-effect
+passage:
+  kind: text
+  paragraphs:
+  - When sea otters were hunted nearly to extinction along one northern coast, the kelp forests there began to vanish. Sea urchins, which otters eat, multiplied without check and grazed the kelp down to bare rock. After the otters were protected and their numbers recovered, the urchins grew scarce and the kelp returned. In some stretches of coast, the new kelp canopy is thicker than any recorded before the hunting began.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: Kelp forests grow best in places where sea urchins are especially plentiful.
+  B: Hunting has been the main cause of decline among marine animals around the world.
+  C: Changes in the number of one predator can transform the condition of an entire kelp forest.
+  D: Sea urchins have damaged kelp forests in many parts of the world.
+key: C
+support:
+  quotes:
+  - the urchins grew scarce and the kelp returned
+rationale:
+- type: paragraph
+  text: Choice C is correct. The text follows the otters' decline, the urchins' increase and the loss of kelp, then the otters' recovery and the kelp's return, so a change in one predator's numbers transformed the whole forest.
+- type: paragraph
+  text: Choice A reverses the text, which links many urchins to the loss of kelp. Choice B generalizes to marine animals around the world, but the text describes one coast. Choice D extends the urchins' harm to many parts of the world, though only one coast is described.
+distractors:
+- option: A
+  error: reverses-relationship
+  note: Reverses the text, in which kelp disappeared when urchins multiplied and returned when they grew scarce.
+- option: B
+  error: beyond-the-text
+  note: Generalizes from one coast and one animal to marine animals worldwide, which the text does not discuss.
+- option: D
+  error: overgeneralized-from-one-case
+  note: Extends the damage on one coast to many parts of the world, though the text describes only that case.

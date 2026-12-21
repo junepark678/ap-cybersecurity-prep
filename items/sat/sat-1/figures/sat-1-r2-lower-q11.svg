@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="534" height="390" viewBox="0 0 534 390" role="img" font-family="sans-serif" font-size="12">
+<title>Bees leaving each hive</title>
+<rect width="534" height="390" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="12" data-left="62" data-top="40" data-scale="24" data-count="8" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Bees leaving each hive</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="328" x2="510" y2="328"/>
+<line x1="62" y1="280" x2="510" y2="280"/>
+<line x1="62" y1="232" x2="510" y2="232"/>
+<line x1="62" y1="184" x2="510" y2="184"/>
+<line x1="62" y1="136" x2="510" y2="136"/>
+<line x1="62" y1="88" x2="510" y2="88"/>
+<line x1="62" y1="40" x2="510" y2="40"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="328" x2="510" y2="328"/>
+<line x1="62" y1="40" x2="62" y2="328"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="332">0</text>
+<text x="54" y="284">2</text>
+<text x="54" y="236">4</text>
+<text x="54" y="188">6</text>
+<text x="54" y="140">8</text>
+<text x="54" y="92">10</text>
+<text x="54" y="44">12</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="346">6am</text>
+<text x="146" y="346">8am</text>
+<text x="202" y="346">10am</text>
+<text x="258" y="346">Noon</text>
+<text x="314" y="346">2pm</text>
+<text x="370" y="346">4pm</text>
+<text x="426" y="346">6pm</text>
+<text x="482" y="346">8pm</text>
+</g>
+<polyline class="series" data-series="sunny" fill="none" stroke="#111111" stroke-width="2.2" points="90,232 146,136 202,88 258,88 314,136 370,232 426,280 482,328"/>
+<circle class="mark" data-series="sunny" data-category="6am" data-value="4" cx="90" cy="232" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="223" text-anchor="middle" fill="#111111">4</text>
+<circle class="mark" data-series="sunny" data-category="8am" data-value="8" cx="146" cy="136" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="127" text-anchor="middle" fill="#111111">8</text>
+<circle class="mark" data-series="sunny" data-category="10am" data-value="10" cx="202" cy="88" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="79" text-anchor="middle" fill="#111111">10</text>
+<circle class="mark" data-series="sunny" data-category="Noon" data-value="10" cx="258" cy="88" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="79" text-anchor="middle" fill="#111111">10</text>
+<circle class="mark" data-series="sunny" data-category="2pm" data-value="8" cx="314" cy="136" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="127" text-anchor="middle" fill="#111111">8</text>
+<circle class="mark" data-series="sunny" data-category="4pm" data-value="4" cx="370" cy="232" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="370" y="223" text-anchor="middle" fill="#111111">4</text>
+<circle class="mark" data-series="sunny" data-category="6pm" data-value="2" cx="426" cy="280" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="426" y="271" text-anchor="middle" fill="#111111">2</text>
+<circle class="mark" data-series="sunny" data-category="8pm" data-value="0" cx="482" cy="328" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="482" y="319" text-anchor="middle" fill="#111111">0</text>
+<polyline class="series" data-series="shaded" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,280 146,232 202,136 258,88 314,136 370,184 426,280 482,328"/>
+<circle class="mark" data-series="shaded" data-category="6am" data-value="2" cx="90" cy="280" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="271" text-anchor="middle" fill="#111111">2</text>
+<circle class="mark" data-series="shaded" data-category="8am" data-value="4" cx="146" cy="232" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="223" text-anchor="middle" fill="#111111">4</text>
+<circle class="mark" data-series="shaded" data-category="10am" data-value="8" cx="202" cy="136" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="127" text-anchor="middle" fill="#111111">8</text>
+<circle class="mark" data-series="shaded" data-category="Noon" data-value="10" cx="258" cy="88" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="79" text-anchor="middle" fill="#111111">10</text>
+<circle class="mark" data-series="shaded" data-category="2pm" data-value="8" cx="314" cy="136" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="127" text-anchor="middle" fill="#111111">8</text>
+<circle class="mark" data-series="shaded" data-category="4pm" data-value="6" cx="370" cy="184" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="370" y="175" text-anchor="middle" fill="#111111">6</text>
+<circle class="mark" data-series="shaded" data-category="6pm" data-value="2" cx="426" cy="280" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="426" y="271" text-anchor="middle" fill="#111111">2</text>
+<circle class="mark" data-series="shaded" data-category="8pm" data-value="0" cx="482" cy="328" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="482" y="319" text-anchor="middle" fill="#111111">0</text>
+<text class="x-title" x="286" y="372" text-anchor="middle" fill="#111111">Time of day</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Bees per 10 seconds</text>
+<rect class="swatch" x="270" y="10" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="288" y="21" fill="#111111">Sunny hive</text>
+<rect class="swatch" x="390" y="10" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="408" y="21" fill="#111111">Shaded hive</text>
+</g>
+</svg>

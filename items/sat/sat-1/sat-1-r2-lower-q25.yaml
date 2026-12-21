@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q25
+slot:
+  number: 25
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The notes and the bird in them are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Ochre Plateau
+    objects:
+    - Teller's wren
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: introduce-bird-and-nest
+  evidence_kind: notes
+  direction: introduce-subject
+passage:
+  kind: notes
+  lead: 'While researching a desert bird, a student has taken the following notes:'
+  notes:
+  - The Teller's wren is a small brown bird found in the dry scrublands of the Ochre Plateau.
+  - It builds a ball-shaped nest of grass and twigs, usually inside a thorny shrub.
+  - The male needs about five days to finish a nest.
+  - The female lines the nest with feathers before she lays her eggs.
+  - A pair of wrens raises about two broods in a year.
+stem:
+- type: paragraph
+  text: The student wants to introduce the bird and its nest to an audience that knows nothing about it. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: A male Teller's wren needs about five days to finish a nest, and the female then lines it with feathers before she lays her eggs there.
+  B: A pair of Teller's wrens raises about two broods in a year, and the female lines each new nest with feathers before laying.
+  C: The Teller's wren, a small brown bird of the Ochre Plateau's scrublands, builds a ball-shaped nest of grass and twigs in a thorny shrub.
+  D: The Teller's wren, a small brown bird of the Ochre Plateau's scrublands, raises about two broods in a year with its mate.
+key: C
+support:
+  notes:
+  - 1
+  - 2
+rationale:
+- type: paragraph
+  text: Choice C is correct. It combines note 1, which says what the bird is and where it lives, with note 2, which describes its nest, so it introduces both the bird and its nest to readers who know nothing about it.
+- type: paragraph
+  text: Choice A draws on notes 3 and 4, which give details of building and lining the nest but never say what the bird is. Choice B draws on notes 4 and 5, which concern lining and broods, so the bird and the shape of the nest go unmentioned. Choice D draws on notes 1 and 5 and introduces the bird, but it leaves out the nest.
+distractors:
+- option: A
+  error: wrong-notes-nest-work
+  note: Draws on the notes about who builds and lines the nest, which are true but never introduce the bird or say where it lives.
+- option: B
+  error: wrong-notes-broods
+  note: Uses the notes about broods and lining, which leave the bird unidentified and say nothing about its nest's shape or site.
+- option: D
+  error: bird-without-nest
+  note: Introduces the bird but not its nest, so half of the goal is missing.

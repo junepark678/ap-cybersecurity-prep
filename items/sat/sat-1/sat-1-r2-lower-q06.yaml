@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q06
+slot:
+  number: 6
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the town in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Ashgrove
+fingerprint:
+  task_shape: describe-text-structure
+  concept: fountain-as-meeting-place
+  evidence_kind: claim-then-example
+  direction: general-to-specific
+passage:
+  kind: text
+  paragraphs:
+  - In some river towns, a public fountain was more than a source of water. In Ashgrove, for instance, women gathered at the fountain each morning to trade news, merchants pinned their notices to its stone rim, and travelers arriving by road were told to wait beside it until someone could point them toward a lodging house.
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It names a difficulty faced by river towns and then describes how one town overcame it.
+  B: It makes a general claim about fountains and then supports it with an example from one town.
+  C: It traces how the role of a public fountain in a single town changed over several generations.
+  D: It contrasts the ways in which two different towns made use of their public fountains.
+key: B
+support:
+  quotes:
+  - In Ashgrove, for instance
+rationale:
+- type: paragraph
+  text: Choice B is correct. The first sentence claims that a public fountain was more than a source of water, and the second, introduced by for instance, gives Ashgrove as a specific case, listing the news-trading, the notices and the directions for travelers.
+- type: paragraph
+  text: Choice A describes a problem and its solution, but no problem appears. Choice C describes change over generations, but the text gives only one picture of the fountain's use. Choice D describes a comparison of two towns, but only Ashgrove is named.
+distractors:
+- option: A
+  error: invented-problem
+  note: No difficulty is mentioned; the text says what a fountain was used for, not a problem that was solved.
+- option: C
+  error: invented-change-over-time
+  note: Describes a change across time, but the text shows only what the fountain was used for, with no sequence of changes.
+- option: D
+  error: invented-comparison
+  note: Only one town, Ashgrove, is named, so there is nothing to contrast it with.

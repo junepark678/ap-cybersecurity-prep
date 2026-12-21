@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q27
+slot:
+  number: 27
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The notes, the novelist and the novel are invented for this form and written from the author's own ideas; no published text, review or reference was consulted, quoted or adapted.
+  registered:
+    people:
+    - Edda Lund
+    objects:
+    - The Salt Road
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: novel-reception-reversal
+  evidence_kind: notes
+  direction: contrast-then-and-now
+passage:
+  kind: notes
+  lead: 'A student is writing about the reception of a novel and has taken the following notes:'
+  notes:
+  - Edda Lund's novel The Salt Road was published in 1952.
+  - Reviewers in 1952 called the book "slow" and "shapeless."
+  - The novel went out of print in 1958.
+  - A new edition appeared in 1991, after a literature teacher campaigned to bring the book back.
+  - Since 1991, the novel has been assigned in more than forty high school courses.
+stem:
+- type: paragraph
+  text: The student wants to emphasize how opinion of the novel has changed since its first reviews. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: Published in 1952, Edda Lund's The Salt Road went out of print in 1958 and returned in a new edition in 1991, after a teacher campaigned for it.
+  B: Reviewers in 1952 called Edda Lund's The Salt Road "slow" and "shapeless," yet since 1991 it has been assigned in more than forty high school courses.
+  C: Reviewers in 1952 called Edda Lund's The Salt Road "slow" and "shapeless," and the book went out of print six years later.
+  D: Edda Lund's The Salt Road, published in 1952, has been assigned in more than forty high school courses since 1991.
+key: B
+support:
+  notes:
+  - 2
+  - 5
+rationale:
+- type: paragraph
+  text: Choice B is correct. It joins note 2, which gives the critical verdict of 1952, with note 5, which reports the novel's use in more than forty courses since 1991, so it sets the early opinion against the later one and shows the change.
+- type: paragraph
+  text: Choice A draws on notes 1, 3 and 4 and traces printing history without mentioning opinion. Choice C draws on notes 2 and 3 and stops at the early criticism. Choice D draws on notes 1 and 5 and gives only the later success.
+distractors:
+- option: A
+  error: publication-history-only
+  note: Traces when the book was printed and reprinted but says nothing about how readers' opinion of it changed.
+- option: C
+  error: negative-side-only
+  note: Gives only the early criticism and what followed it, so it never shows that opinion changed later.
+- option: D
+  error: positive-side-only
+  note: Gives only the later success, so it leaves out the early reviews that the change is measured against.

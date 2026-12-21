@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the festival stages are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Cooper Stage
+    - Tanner Stage
+    - Chandler Stage
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: semicolons-in-complex-series
+  evidence_kind: series-with-internal-commas
+  direction: separate-items
+passage:
+  kind: text
+  paragraphs:
+  - 'At the end of summer, the harbor district holds a music festival along its waterfront. The festival''s three stages are named for the oldest trades of the district: the Cooper Stage, where barrel makers once worked beside the ______ Tanner Stage, behind the old market hall; and the Chandler Stage, under the arches of the covered bridge.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: river; the
+  B: river, the
+  C: 'river: the'
+  D: river the
+key: A
+support:
+  convention: semicolons-in-complex-series
+rationale:
+- type: paragraph
+  text: Choice A is correct. The three stages form a series, and each item already contains commas, so semicolons are needed to show where one item ends and the next begins. The sentence uses a semicolon after hall as well, so a semicolon after river matches it.
+- type: paragraph
+  text: Choice B uses a comma, which would blur the boundary between items that already contain commas. Choice C uses a colon, but the second stage is another item of the series and does not explain the first. Choice D uses no mark at all, so the two items run together.
+distractors:
+- option: B
+  error: comma-in-series-with-internal-commas
+  note: A comma here cannot tell the reader where one stage ends and the next begins, since each item already contains commas.
+- option: C
+  error: colon-between-series-items
+  note: A colon introduces something that explains what came before, but the next stage is a parallel item of the series.
+- option: D
+  error: no-mark-between-series-items
+  note: With no mark, the first stage and the second run together and the series cannot be followed.

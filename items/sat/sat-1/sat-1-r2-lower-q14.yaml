@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q14
+slot:
+  number: 14
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the two towns and every figure in it are invented for this form; no census, study or published text was consulted, quoted or adapted, and no real towns are described.
+  registered:
+    settings:
+    - Harrow Bend
+    - Wick Crossing
+fingerprint:
+  task_shape: infer-from-details
+  concept: households-up-births-flat
+  evidence_kind: quantitative-clue
+  direction: migration-inferred
+passage:
+  kind: text
+  paragraphs:
+  - Demographers comparing the census returns of two neighboring river towns, Harrow Bend and Wick Crossing, found that between 1880 and 1900 the number of households recorded in each town rose by about half. During the same years, the number of births recorded in each town stayed almost exactly the same. These figures suggest that the growth of the towns in that period came mainly from ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: couples in the towns having more children than they had in earlier years.
+  B: families moving in from elsewhere, not from a rise in the number of births.
+  C: a drop in the number of families who made their homes in the towns.
+  D: census takers counting births more carefully than they counted households.
+key: B
+support:
+  quotes:
+  - the number of births recorded in each town stayed almost exactly the same
+rationale:
+- type: paragraph
+  text: Choice B is correct. Households rose by about half while births stayed almost the same, so the new households did not come from more children being born. The most logical explanation is that families arrived from elsewhere.
+- type: paragraph
+  text: Choice A conflicts with the flat birth figures, since more children per couple would have raised the number of births. Choice C conflicts with the rise in households. Choice D offers a reason about how the counting was done, which nothing in the text supports.
+distractors:
+- option: A
+  error: contradicts-birth-figures
+  note: More children per couple would have raised the number of births, which stayed almost the same.
+- option: C
+  error: contradicts-household-figures
+  note: The number of households rose by about half, so the number of families did not drop.
+- option: D
+  error: unsupported-speculation
+  note: Offers a reason about the counting itself, which nothing in the text suggests or supports.
