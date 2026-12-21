@@ -1,0 +1,37 @@
+schema_version: 1
+id: sat-2-m2-upper-q14
+kind: geometry
+title: Circle chord and perpendicular radius
+points:
+- id: o
+  x: 0
+  y: 0
+- id: m
+  x: 0
+  y: -2
+- id: a
+  x: -2.5
+  y: -2
+  label: A
+- id: b
+  x: 2.5
+  y: -2
+  label: B
+circles:
+- center: o
+  radius: 3.25
+segments:
+- from: a
+  to: b
+  label: '10'
+- from: o
+  to: a
+  label: '13'
+- from: o
+  to: m
+angles:
+- at: m
+  from: o
+  to: a
+  right: true
+to_scale: false

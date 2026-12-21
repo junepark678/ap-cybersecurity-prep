@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q05
+slot:
+  number: 5
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: substitute-coordinate-linear-equation
+  concept: linear-equation-two-variables
+  evidence_kind: symbolic
+  direction: find-variable
+stem:
+- type: paragraph
+  text: 'A technician asks: what is the value of y if the linear equation (4x + 3y = 18) holds and (x
+    = 3)?'
+rationale:
+- type: paragraph
+  text: Substituting x = 3 gives 12 + 3y = 18, so 3y = 6 and y = 2. Equivalently, y = (18 - 4x)/3, which
+    gives y = 2 when x = 3.
+distractors:
+- value: '6'
+  error: forgets-divide-by-coefficient
+  note: Finds 3y = 6 but reports 6 without dividing by the coefficient of y.
+- value: '10'
+  error: adds-x-term
+  note: Adds 4x to the total instead of subtracting it, then divides (18 + 12) by 3.
+- value: '1.5'
+  error: uses-coefficient-as-value
+  note: Subtracts 4 from 3 and divides by 2, treating the coefficient and coordinate as interchangeable.
+skeleton: Substitute a given coordinate into a linear equation in two variables and isolate the remaining
+  variable.
+params:
+  coefx: 4
+  coefy: 3
+  total: 18
+  xval: 3
+task: what is the value of y
+bindings:
+- in: stem
+  text: 'A technician asks: what is the value of y if the linear equation (<<coefx>>x + <<coefy>>y = <<total>>)
+    holds and (x = <<xval>>)?'
+key:
+- '2'

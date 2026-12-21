@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q10
+slot:
+  number: 10
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: identify-reported-comparison
+  concept: mineral-treatment-leaf-count
+  evidence_kind: controlled-group-outcome
+  direction: treatment-higher-average
+passage:
+  kind: text
+  paragraphs:
+  - In a controlled study, seedlings of the same species received equal light and water. One group grew
+    in soil with a moderate amount of mineral X; another received none. After three weeks, plants with
+    mineral X had more leaves on average, though the researchers noted that leaf count alone does not
+    measure every aspect of plant health. They plan a follow-up measuring root mass and survival after
+    transplanting.
+stem:
+- type: paragraph
+  text: Which choice best describes the study's result?
+options:
+  A: Mineral X improved every aspect of the seedlings' health.
+  B: The mineral X group averaged more leaves than the group given none.
+  C: Seedlings without mineral X grew more leaves on average.
+  D: Equal light and water caused the mineral X group to grow more leaves.
+key: B
+support:
+  quotes:
+  - plants with mineral X had more leaves on average
+rationale:
+- type: paragraph
+  text: Choice B is correct. The stated comparison is average number of leaves after three weeks. The
+    researchers explicitly reserve broader health conclusions for additional measures.
+- type: paragraph
+  text: Choice A is incorrect. Leaf count is the only reported outcome, and the text warns that it does
+    not measure every aspect of health.
+- type: paragraph
+  text: Choice C is incorrect. The passage reports the higher average leaf count for the group given mineral
+    X.
+- type: paragraph
+  text: Choice D is incorrect. Both groups received equal light and water, so those conditions do not
+    explain the difference between groups.
+distractors:
+- option: A
+  error: measure-overreach
+  note: Leaf count is the only reported outcome, and the text warns that it does not measure every aspect
+    of health.
+- option: C
+  error: reversed-groups
+  note: The passage reports the higher average leaf count for the group given mineral X.
+- option: D
+  error: confounded-cause
+  note: Both groups received equal light and water, so those conditions do not explain the difference
+    between groups.
