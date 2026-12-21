@@ -2145,8 +2145,8 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: bc-4-frq-a-q01/a uses a line and parabola; here exponential curves cross
-        within an independently specified interval.
+      detail: Form 4 A01(a) ends at a numerical crossing with a perturbed fifth power.
+        Here exponential curves cross within an independently specified interval.
     clues:
       result: clear
       detail: leaks7 flags A02 key 3/5 in option B; the unrelated interval does not

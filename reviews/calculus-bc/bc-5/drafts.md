@@ -65,7 +65,6 @@ canonical inventory digest is
   confirms the monotonicity argument covers both endpoints and both
   stationary temperatures. The maximum deviation occurs at 14 minutes.
   A grouped sum earns credit for the endpoint-estimate difference.
-
 - The [scenario recheck](editorial/terra-context.md) covers the drone
   flight and pigment decay replacing two reused settings. The longer
   decimal 29.6526 earns the kiln point because it begins with the three
@@ -92,16 +91,22 @@ pins every source and location.
 | A10 | 9 | The interval (−1, 2) collides with numbers in bounds, tables, graph labels and options. None establishes the sign of the second derivative. |
 | A26 | 13 | The distance 2.5 collides with numbers on other graphs and tables, including four appearances of the shared kiln table. Those displays supply no distance calculation. |
 
-The [number screen](../../../tests/bc_number_screen.py) also found 13,803
+The [number screen](../../../tests/bc_number_screen.py) also found 13,808
 ordered answer-to-prompt overlaps, including 1,611 on Form 5 itself.
 The output digest is
-`1cb67e51142ee0596333c951bd73a6a133f44a012b7fdc301b00a10db9b844d3`.
+`df76c5e58908f2d2078293248ecf5c82f4e820ed417fe0f0e5dd5d0451b791d3`.
 It includes signs stripped from constants, powers and plot ticks. Just 37
 distinct absolute values recur. The ledger records the question-level
 comparisons, including the distinction between maximizing temperature and
 maximizing absolute deviation. We used the matches to select comparisons.
-We did not manually prove independence for every pair. This scan uses the
-Form 4 draft present at the pinned revision. Repeat it after Form 4 qualification.
+We did not manually prove independence for every pair. Repeating the scan with
+the Form 4 qualification inputs at `67ae45e3` removed 23 rows and added
+28. Every change concerned its new numerical region or one-sided sector.
+The new crossing uses a line and a perturbed fifth power. Form 5 A21
+requires splitting the area between exponential curves at an interior
+crossing. Neither task supplies the other result. The one-sided polar
+sector asks for a coefficient sum, distinct from the area in Form 5.
+No new phrase match appeared.
 
 ## Print proof
 
