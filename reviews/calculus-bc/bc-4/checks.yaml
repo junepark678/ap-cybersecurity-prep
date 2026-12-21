@@ -187,7 +187,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 44a7b25dcb2a549aec8a3a598af29cf18f2104a4f1cb1defe80959b14bd34bd3
+  source_sha256: 833296d907c0b5ba1092ccbe423ae3a911d4c9da4e6d1c7820a4c7df03588a04
   verdict: pass
   report: reviews/calculus-bc/bc-4/drafts.md
   findings: []
@@ -243,7 +243,7 @@ rows:
     solvers: []
 - item: bc-4-frq-a-q01
   response_format: paper
-  item_hash: 80a4239a8c5d9a0488ec764f92c627c9e562f526aa3324fab8639ba2a1ecf4a0
+  item_hash: 1113ff2369094ca1b5e2024b6200e410880b3ebb6e5c296fd8c790deb8d06244
   author:
     model: gpt-6-luna
     family: openai

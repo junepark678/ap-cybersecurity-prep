@@ -48,10 +48,15 @@ only to the affected hashes.
 - The [written review](editorial/terra-frq.md) and [scoring recheck](editorial/terra-frq2.md)
   led to an expanded figure window and revised criteria for exact values,
   three decimals, additional digits and units. The [interval and volume review](editorial/terra-final.md)
-  verified the alternative volume integral. The [last recheck](editorial/terra-rates.md)
+  verified the alternative volume integral. The [rate recheck](editorial/terra-rates.md)
   confirmed that all three scoring points recognize cylindrical shells with
   vertical bounds 0 to 4 and washers with horizontal bounds 0 to 2. It also
   confirmed the printed gain and loss expressions in B09.
+- After PR review, Astra aligned the example checks and exported guidance with
+  the unrounded decimal prefix. The volume criterion accepts any equivalent
+  correct integral and its evaluation. Washers and shells are examples.
+  Terra's [export recheck](editorial/terra-export.md) covers the revised
+  A01(b) hash, the two rounding cases and the prior screening decisions.
 
 ## Comparison across four forms
 
@@ -81,7 +86,7 @@ may evade the automated screen.
 
 ## Print evidence
 
-All 3,816 archived files matched commit `5aab5f5d6afedffda305ec989aa422eeb0352095`.
+The initial 3,816 archived files matched commit `5aab5f5d6afedffda305ec989aa422eeb0352095`.
 Each size passed 121 checks when rendered and 108 on the separate check
 of the existing output. The 15 PDFs per size cover 68 pages on A4 and 73
 on Letter. Luna inspected all 141 pages at `bc28aacb`, then the five changed
@@ -90,14 +95,38 @@ Letter MCQ A page 7 has substantial writing space after A17. Page 8 keeps
 the A18 table and all four graph choices together. No clipping or answer
 exposure was found. Physical printing and assistive technology remain untested.
 
-The archive preceded the ledger import. Its 155 missing screen entries
-are filled in the draft ledger. No question changed during that import.
+The original proof preceded the import of 155 screen entries. After PR review,
+all 3,829 archived files in the revised proof matched
+`d132afbe35792d418e814affb46a0dc159c11ac1`. Only A01(b) changed item hash.
+The ledger and keyed recheck cover that revision. The 9,479 numeric matches
+reproduced byte for byte.
+
+Luna compared both sizes for all four forms against their prior proofs.
+All 968 render checks passed. Of 120 PDFs, only the eight written A scoring
+guides changed. The other 112 PDFs matched byte for byte. Raster comparison
+at 110 dpi covered pages 1–2 for forms 1 and 2, page 2 for form 3 and pages
+1–3 for form 4, with no clipping or collisions. Longer answers start with
+the unrounded prefix even when a three-place rounded answer is also valid.
+For example, 1.067 earns credit at three places while 1.0679 does not.
+
+The rebuilt packages below update the exported scoring guidance. The original
+qualification archives and blind scores for forms 1–3 remain intact. Their
+student material, keys and source item hashes are unchanged. Reproduce each
+inventory with the commands below using the corresponding form ID.
+
+| Form | Compiled plan SHA-256 | Inventory SHA-256 |
+| --- | --- | --- |
+| 1 | `6cfa12166b5e9a974a2954d9d500d5788cdedebc6d8fc0012ea1a7591b088093` | `d49566df9ed6c2c746bba5867259d4bc07e3aff524bd29c1f18f9a6a61b3bac9` |
+| 2 | `db91b2d2570dbce69425175d499c6c6062c87f99c3e8c0c5635c78f803deb800` | `28379b000c5ee195aab8df9dceae6fe45c43c52df90f336a75a41f88ec0f0010` |
+| 3 | `94bc845dfe73cbfcdeae39b895598e026f890d781a7fc4e6b95ac119c3b1e75a` | `52863d2a6de3c9013512cc6f93ec5b34e49a396a291bef2996bfc11252e23dcb` |
+
+The current Form 4 evidence follows.
 
 | Evidence | SHA-256 |
 | --- | --- |
-| Item and part hash map | `44a7b25dcb2a549aec8a3a598af29cf18f2104a4f1cb1defe80959b14bd34bd3` |
-| Compiled plan | `ebcab3b71addd8acf617c05fc7fd13142e9db9e5924d803484d68654edb68904` |
-| [Inventory of 72 files](proof.sha256) | `fa9f62c52503238e3724e23fdae64751d9616f5b69cb95ee5d84059d7b58dd34` |
+| Item and part hash map | `833296d907c0b5ba1092ccbe423ae3a911d4c9da4e6d1c7820a4c7df03588a04` |
+| Compiled plan | `a70080b7f1d2c1d21aaeb59b33c55df3dae86c3e7e77c66b1f17ddfc05f47168` |
+| [Inventory of 72 files](proof.sha256) | `a4f2e0d92b94debadf19295a31bded5a18cc6b98faac68d871e1b001fd32f60b` |
 | Number matches | `dd6e83c9a90a4a1443d56de8b8a23252f23f41c547db5df4afd34c67f59febd7` |
 
 ## Reproduction
