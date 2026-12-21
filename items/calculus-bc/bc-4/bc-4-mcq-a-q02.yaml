@@ -27,7 +27,7 @@ slot:
     concept: partial-sums-table-limit
 stem:
 - type: paragraph
-  text: The table gives the first four partial sums S_n of a series.
+  text: The table gives the first four partial sums S_n of a series. Each new term after the first is half the preceding term, for every index.
 - type: table
   columns:
   - n
@@ -41,9 +41,9 @@ stem:
     - \(\frac{7}{8}\)
   - - '4'
     - \(\frac{15}{16}\)
-  alt: Table of values. n = 1, S_n = \frac{1}{2}; n = 2, S_n = \frac{3}{4}; n = 3, S_n = \frac{7}{8}; n = 4, S_n = \frac{15}{16}.
+  alt: Table of values. n = 1, S_n = 1/2; n = 2, S_n = 3/4; n = 3, S_n = 7/8; n = 4, S_n = 15/16.
 - type: paragraph
-  text: Based on the pattern, what is the limit of the sequence of partial sums?
+  text: What is the limit of the sequence of partial sums shown in the table?
 options:
   A: The partial sums approach 1.
   B: The partial sums approach 15/16.
@@ -52,12 +52,12 @@ options:
 key: A
 solution:
 - type: paragraph
-  text: 'The partial sums are 1-2^{-n}: each additional term halves the remaining gap to 1. Thus S_n approaches 1 as n increases.'
+  text: Each new term is half the preceding term for every index, so the series is geometric with first term 1/2 and common ratio 1/2. Its partial sums approach 1.
 methods:
 - name: identify-geometric-partial-sums
-  summary: Recognize the partial sums as 1-2^{-n} and take their limit.
+  summary: Use the stated common ratio of 1/2 to find the sum of the infinite geometric series.
 - name: remaining-tail
-  summary: Observe that the positive gap 1-S_n halves at each step and tends to zero.
+  summary: The remaining terms form a geometric tail with ratio 1/2, so the tail tends to zero.
 distractors:
 - option: B
   error: use-last-listed-partial-sum
@@ -115,5 +115,5 @@ bindings:
   text: \(\frac{<<s4_num>>}{<<s4_den>>}\)
 - in: stem
   at: '2'
-  text: Based on the pattern, what is the limit of the sequence of partial sums?
-task: Based on the pattern, what is the limit of the sequence of partial sums?
+  text: What is the limit of the sequence of partial sums shown in the table?
+task: What is the limit of the sequence of partial sums shown in the table?
