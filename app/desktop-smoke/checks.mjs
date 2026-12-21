@@ -902,7 +902,7 @@ for (const mode of ['sigterm', 'sigkill-app', 'sigkill-tree']) {
   });
 }
 
-add('app.plan-sitting', 'the v2 paper fixture opens question 1 and saves its choice without loading answers', async (ctx, a) => {
+add('app.plan-sitting', 'the v2 branching fixture opens question 1 and saves its choice without loading answers', async (ctx, a) => {
   const form = 'cyber/1/fx-branch';
   const question = '.QuestionPane[data-item="fx-branch-r1-q01"]';
   const prefix = 'apcy:v2:attempt:';
