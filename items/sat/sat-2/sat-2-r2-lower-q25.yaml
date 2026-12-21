@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: archival-limitation-and-permitted-inference
+  concept: incomplete-records-and-surviving-comparison
   evidence_kind: incomplete-municipal-records
   direction: concession
 passage:
@@ -39,10 +39,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Despite those gaps,
-  B: For that reason,
-  C: In date order,
-  D: By naming passengers,
+  A: Despite those gaps
+  B: For that reason
+  C: In date order
+  D: By naming passengers
 key: A
 support:
   quotes:
@@ -55,22 +55,23 @@ rationale:
     a useful inference the surviving records still permit.
 - type: paragraph
   text: Choice B is incorrect. The missing pages and absent passenger names limit reconstruction;
-    they do not cause the researchers’ ability to compare surviving records.
+    they do not cause researchers to compare the surviving records.
 - type: paragraph
-  text: Choice C is incorrect. The final clause states an inference, not an ordered sequence of
-    dates or steps.
+  text: Choice C is incorrect. The final clause gives a conclusion about service activity, not an
+    ordered sequence of dates or steps.
 - type: paragraph
-  text: Choice D is incorrect. The registers do not name passengers, and naming them would not itself
-    produce the comparison described.
+  text: Choice D is incorrect. The passage says the registers do not name passengers; naming them
+    is not the method described for identifying the busiest period.
 distractors:
 - option: B
   error: wrong-cause
-  note: The missing pages and absent passenger names limit reconstruction; they do not cause the
-    researchers’ ability to compare surviving records.
+  note: The missing pages and absent passenger names limit reconstruction; they do not cause researchers
+    to compare the surviving records.
 - option: C
   error: wrong-example
-  note: The final clause states an inference, not an ordered sequence of dates or steps.
+  note: The final clause gives a conclusion about service activity, not an ordered sequence of dates
+    or steps.
 - option: D
   error: wrong-sequence
-  note: The registers do not name passengers, and naming them would not itself produce the comparison
-    described.
+  note: The passage says the registers do not name passengers; naming them is not the method described
+    for identifying the busiest period.

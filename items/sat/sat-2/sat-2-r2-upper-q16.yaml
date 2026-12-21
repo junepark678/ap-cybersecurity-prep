@@ -31,9 +31,9 @@ passage:
   kind: text
   paragraphs:
   - A municipal archivist found two versions of a zoning amendment in the records of one town council.
-    The clerk had stamped the council’s copy with the date of the vote, but the duplicate lacked
-    a date. The archivist compared the handwriting on the ______ own copy with signatures in the
-    minutes to identify which version had been filed first.
+    The clerk had stamped one copy with the date of the vote, but the duplicate lacked a date. The
+    archivist compared the handwriting on the ______ own copy with signatures in the minutes to
+    identify which version had been filed first.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,6 +46,7 @@ key: C
 support:
   quotes:
   - records of one town council
+  - The clerk had stamped one copy with the date of the vote
   - the ______ own copy
   convention: singular-possessive-noun
 rationale:
