@@ -1,0 +1,86 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q10
+slot:
+  number: 10
+  module: mcq-a
+  unit: 10
+  strand: u10-alternating
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: determine-convergence
+    given: series-term
+    concept: alternating-test-conditions
+stem:
+  - type: paragraph
+    text: >-
+      Consider the series \(\sum_{n=1}^{\infty} (-1)^{n+1} \frac{n}{n^2 + 4}\). Which of the
+      following statements describes the series?
+options:
+  A: The series converges absolutely, since the absolute values of its terms approach 0 and eventually decrease.
+  B: The series diverges, since the absolute values of its terms increase from the first term to the second.
+  C: The series diverges, since the series of the absolute values of its terms behaves like a divergent harmonic series.
+  D: The series converges conditionally, since the alternating series test applies but the series of absolute values diverges.
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      Let \(a_n = \frac{n}{n^2 + 4}\), the absolute value of the \(n\)th term. Then \(a_n \to 0\).
+      The derivative of \(g(x) = \frac{x}{x^2 + 4}\) is \(\frac{4 - x^2}{(x^2 + 4)^2}\), which is
+      negative for \(x > 2\), so \(a_n\) decreases for \(n \ge 2\). A change in the first term
+      does not affect convergence, so the Alternating Series Test shows that the series converges.
+  - type: paragraph
+    text: >-
+      For absolute convergence, \(\lim_{n \to \infty} \frac{a_n}{1/n} = 1\), so by the Limit
+      Comparison Test with the harmonic series \(\sum a_n\) diverges. The series converges, but
+      not absolutely: it converges conditionally.
+methods:
+  - name: derivative-test-for-eventual-decrease
+    summary: >-
+      Show that the absolute values of the terms approach 0 and decrease from n = 2 on by the sign
+      of the derivative of x/(x^2 + 4), then apply the Alternating Series Test; compare with the
+      harmonic series by the Limit Comparison Test.
+  - name: difference-of-consecutive-terms
+    summary: >-
+      Show that the difference of two consecutive absolute values is positive from n = 2 on,
+      apply the Alternating Series Test, and compare the absolute values with 1/(2n) by the
+      Direct Comparison Test.
+distractors:
+  - option: A
+    error: terms-test-taken-as-absolute-convergence
+    note: >-
+      Took the fact that the absolute values of the terms decrease to 0 as enough for absolute
+      convergence, which only gives convergence of the alternating series.
+  - option: B
+    error: monotonicity-required-from-the-first-term
+    note: >-
+      Required the absolute values of the terms to decrease from n = 1, although a finite number
+      of early terms does not change convergence.
+  - option: C
+    error: absolute-divergence-taken-as-divergence
+    note: >-
+      Concluded divergence from the divergence of the series of absolute values, which says
+      nothing about the signed series.
+skeleton: >-
+  Check the alternating series test on a rational term whose absolute values decrease only
+  eventually, then test absolute convergence against the harmonic series.
+params:
+  start: 1
+  sign_offset: 1
+  power: 2
+  shift: 4
+bindings:
+  - {in: stem, text: '\(\sum_{n=<<start>>}^{\infty} (-1)^{n+<<sign_offset>>} \frac{n}{n^<<power>> + <<shift>>}\)'}
+task: 'Which of the following statements describes the series?'

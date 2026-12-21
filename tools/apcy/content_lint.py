@@ -75,6 +75,16 @@ CATEGORIES = (
     "address_blocks",
     "file_names",
 )
+# A Calculus BC namespace (`bc-1` to `bc-5`) lists only what applied calculus items use: the
+# settings, the objects and the named people of a form (decision log #336, 2026-12-21).
+BC_CATEGORIES = ("settings", "objects", "people")
+BC_NAMESPACES = tuple(f"bc-{number}" for number in range(1, 6))
+
+
+def categories_of(namespace: str) -> tuple[str, ...]:
+    return BC_CATEGORIES if namespace in BC_NAMESPACES else CATEGORIES
+
+
 ALLOWED_NETS = tuple(
     ipaddress.ip_network(value)
     for value in (
@@ -181,7 +191,9 @@ class Registry:
     @classmethod
     def build(cls, data: dict[str, Any], path: str, errors: list[str]) -> Registry:
         values = {
-            namespace: {category: list(entries.get(category, [])) for category in CATEGORIES}
+            namespace: {
+                category: list(entries.get(category, [])) for category in categories_of(namespace)
+            }
             for namespace, entries in data["namespaces"].items()
         }
         registry = cls(path, values)
@@ -372,7 +384,7 @@ def leak_patterns(registry: Registry) -> list[Leak]:
     for namespace, categories in registry.values.items():
         groups: dict[tuple[str, bool], list[str]] = {}
         for category in ("organizations", "people", "hostnames", "usernames"):
-            for raw in categories[category]:
+            for raw in categories.get(category, ()):
                 key = normalize_org(raw) if category == "organizations" else normalize_name(raw)
                 if len(key) < 3 or (category == "hostnames" and "." in key):
                     continue

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apcy.invalid/schemas/registry.schema.json",
   "title": "Scenario registry",
-  "description": "Fictional scenario artifacts per namespace. Every namespace lists every category; a category may be empty.",
+  "description": "Fictional scenario artifacts per namespace. Every Cybersecurity namespace lists every category and every Calculus BC namespace (bc-1 to bc-5) lists settings, objects and people; a list may be empty.",
   "type": "object",
   "required": [
     "namespaces"
@@ -18,7 +18,12 @@
         "exam-4",
         "exam-5",
         "study",
-        "fixtures"
+        "fixtures",
+        "bc-1",
+        "bc-2",
+        "bc-3",
+        "bc-4",
+        "bc-5"
       ],
       "additionalProperties": false,
       "properties": {
@@ -42,6 +47,21 @@
         },
         "fixtures": {
           "$ref": "#/$defs/namespace"
+        },
+        "bc-1": {
+          "$ref": "#/$defs/bc_namespace"
+        },
+        "bc-2": {
+          "$ref": "#/$defs/bc_namespace"
+        },
+        "bc-3": {
+          "$ref": "#/$defs/bc_namespace"
+        },
+        "bc-4": {
+          "$ref": "#/$defs/bc_namespace"
+        },
+        "bc-5": {
+          "$ref": "#/$defs/bc_namespace"
         }
       }
     }
@@ -99,6 +119,27 @@
         "pattern": "^\\S(?:.*\\S)?$"
       },
       "uniqueItems": true
+    },
+    "bc_namespace": {
+      "type": "object",
+      "description": "A Calculus BC form's pool: the applied settings, the objects and the named people its drafted items use. Nothing here is shared with another namespace.",
+      "required": [
+        "settings",
+        "objects",
+        "people"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "settings": {
+          "$ref": "#/$defs/list"
+        },
+        "objects": {
+          "$ref": "#/$defs/list"
+        },
+        "people": {
+          "$ref": "#/$defs/list"
+        }
+      }
     }
   }
 }

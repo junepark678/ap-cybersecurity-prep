@@ -590,3 +590,211 @@ def test_a_yaml_construction_error_in_a_ledger_or_hashes_file_is_a_diagnostic(
     code = blueprint_main(["bc", "ledger", str(good), "--root", str(root), "--hashes", str(bad)])
     err = capsys.readouterr().err
     assert code == 2 and "--hashes" in err and "Traceback" not in err
+
+
+# -- drafted rows: author-side evidence before any blind solve (issue #355) ---------------------
+
+
+def with_state(base: dict[str, Any], item: str, state: str, solves: list[Any]) -> dict[str, Any]:
+    import copy
+
+    data = copy.deepcopy(base)
+    next(e for e in data["inventory"] if e["id"] == item)["state"] = state
+    next(r for r in data["rows"] if r["item"] == item)["solves"] = solves
+    return data
+
+
+def rules_of(found: list[Any]) -> set[str]:
+    return {v.rule for v in found}
+
+
+def test_a_drafted_row_may_have_no_solve_yet(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    from bc_ledger_base import EASY_MCQ
+
+    data = with_state(base, EASY_MCQ, "drafted", [])
+    assert judge(data, form, strands, blueprint_sha, current_hashes(data)) == []
+
+
+@pytest.mark.parametrize("state", ["checked", "accepted"])
+def test_a_checked_row_still_needs_its_solve(
+    state: str, base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    from bc_ledger_base import EASY_MCQ
+
+    data = with_state(base, EASY_MCQ, state, [])
+    found = judge(data, form, strands, blueprint_sha, current_hashes(data))
+    assert "ledger solve count" in rules_of(found)
+
+
+def test_a_drafted_row_keeps_every_other_rule(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    """Drafted only excuses the missing solve: a stale machine record or a wrong key still fails."""
+    import copy
+
+    from bc_ledger_base import EASY_MCQ
+
+    data = with_state(base, EASY_MCQ, "drafted", [])
+    broken = copy.deepcopy(data)
+    row = next(r for r in broken["rows"] if r["item"] == EASY_MCQ)
+    row["machine"]["result"] = "fail"
+    row["key"] = "D" if row["key"] != "D" else "C"
+    found = judge(broken, form, strands, blueprint_sha, current_hashes(broken))
+    assert {"ledger machine", "ledger key"} <= rules_of(found)
+
+
+def test_a_drafted_row_with_a_solve_is_judged_as_a_checked_row(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    import copy
+
+    from bc_ledger_base import EASY_MCQ, SOLVER_B, solve
+
+    data = with_state(base, EASY_MCQ, "drafted", [])
+    row = next(r for r in data["rows"] if r["item"] == EASY_MCQ)
+    wrong = "D" if row["key"] != "D" else "C"
+    broken = copy.deepcopy(data)
+    next(r for r in broken["rows"] if r["item"] == EASY_MCQ)["solves"] = [
+        solve(SOLVER_B, wrong, row["item_hash"], agrees=False)
+    ]
+    found = judge(broken, form, strands, blueprint_sha, current_hashes(broken))
+    assert "ledger solve" in rules_of(found)
+
+
+# -- decision log #336 (2026-12-21): the exemption is the solve count, nothing else ------
+
+
+def drafted_copy(base: dict[str, Any], item: str, **row_edit: Any) -> dict[str, Any]:
+    import copy
+
+    data = with_state(base, item, "drafted", [])
+    next(r for r in data["rows"] if r["item"] == item).update(copy.deepcopy(row_edit))
+    return data
+
+
+def test_a_disputed_drafted_row_fails(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    from bc_ledger_base import EASY_MCQ
+
+    data = drafted_copy(base, EASY_MCQ, status="disputed")
+    found = judge(data, form, strands, blueprint_sha, current_hashes(data))
+    assert any(v.rule == "ledger solve" and "disputed" in v.measured for v in found)
+
+
+def test_an_adjudicated_drafted_row_without_a_record_fails(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    from bc_ledger_base import EASY_MCQ
+
+    data = drafted_copy(base, EASY_MCQ, status="adjudicated", adjudication=None)
+    found = judge(data, form, strands, blueprint_sha, current_hashes(data))
+    assert any(v.rule == "ledger solve" and "adjudicated" in v.measured for v in found)
+
+
+def test_a_drafted_row_with_a_stale_hash_fails(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    from bc_ledger_base import EASY_MCQ
+
+    data = with_state(base, EASY_MCQ, "drafted", [])
+    stale = {**current_hashes(data), EASY_MCQ: "0" * 64}
+    assert "ledger item hash" in rules_of(judge(data, form, strands, blueprint_sha, stale))
+
+
+def test_a_drafted_hard_row_with_one_solve_is_still_counted(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    """Zero solves are exempt; one solve on a hard slot is not zero, so the count rule applies."""
+    from bc_ledger_base import HARD_MCQ, SOLVER_B, solve
+
+    data = with_state(base, HARD_MCQ, "drafted", [])
+    row = next(r for r in data["rows"] if r["item"] == HARD_MCQ)
+    row["solves"] = [solve(SOLVER_B, row["key"], row["item_hash"])]
+    found = judge(data, form, strands, blueprint_sha, current_hashes(data))
+    assert "ledger solve count" in rules_of(found)
+
+
+def test_the_completion_gate_rejects_drafted_and_planned_entries(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    from bc_ledger_base import EASY_MCQ
+
+    data = with_state(base, EASY_MCQ, "drafted", [])
+    plain = led.check_ledger(data, form, strands, blueprint_sha, current_hashes(data))
+    assert "ledger complete" not in rules_of(plain)
+    gated = led.check_ledger(data, form, strands, blueprint_sha, current_hashes(data), True)
+    complete = [v for v in gated if v.rule == "ledger complete"]
+    assert any(v.where.endswith(f"{EASY_MCQ} row") for v in complete)
+    assert any("inventory state drafted" in v.measured for v in complete)
+
+
+def test_the_completion_gate_passes_a_ledger_with_no_open_slot(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    import copy
+
+    data = copy.deepcopy(base)
+    for entry in data["inventory"]:
+        entry["state"] = "accepted"
+    gated = led.check_ledger(data, form, strands, blueprint_sha, None, True)
+    assert "ledger complete" not in rules_of(gated)
+
+
+def test_the_complete_flag_fails_the_committed_pilot_ledger(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    ledger = "reviews/calculus-bc/bc-1/checks.yaml"
+    assert blueprint_main(["bc", "ledger", ledger]) == 0
+    capsys.readouterr()
+    assert blueprint_main(["bc", "ledger", ledger, "--complete"]) == 1
+    assert "ledger complete" in capsys.readouterr().err
+
+
+# -- the keyed option of an exact-number row is compared with the exact reference ---------------
+
+
+@pytest.mark.parametrize(
+    ("item", "reference"), [("bc-1-mcq-a-q05", "3"), ("bc-1-mcq-a-q23", "2.2")]
+)
+def test_an_exact_row_is_held_to_its_key_value(
+    item: str,
+    reference: str,
+    form: bp.Form,
+    strands: bp.Strands,
+    blueprint_sha: str,
+) -> None:
+    """Opus and Fable: the comparison ran for `kind: numeric` only, so a q05 row whose
+    `key_value` was `4` or `5` and whose reference was `3` passed."""
+    import copy
+
+    committed = load_yaml(Path("reviews/calculus-bc/bc-1/checks.yaml"))
+    assert "ledger exact key" not in rules_of(
+        led.check_ledger(committed, form, strands, blueprint_sha, None)
+    )
+    for wrong in ("4", "5", "3.5"):
+        data = copy.deepcopy(committed)
+        row = next(r for r in data["rows"] if r["item"] == item)
+        assert row["machine"]["kind"] == "exact" and row["machine"]["reference"] == reference
+        row["key_value"] = wrong
+        found = led.check_ledger(data, form, strands, blueprint_sha, None)
+        assert "ledger exact key" in rules_of(found), wrong
+    data = copy.deepcopy(committed)
+    del next(r for r in data["rows"] if r["item"] == item)["key_value"]
+    assert "ledger exact key" in rules_of(
+        led.check_ledger(data, form, strands, blueprint_sha, None)
+    )
+
+
+def test_an_exact_number_row_needs_a_numeric_reference(
+    form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    import copy
+
+    data = copy.deepcopy(load_yaml(Path("reviews/calculus-bc/bc-1/checks.yaml")))
+    row = next(r for r in data["rows"] if r["item"] == "bc-1-mcq-a-q05")
+    row["machine"]["reference"] = "C"
+    found = led.check_ledger(data, form, strands, blueprint_sha, None)
+    assert "ledger reference" in rules_of(found)

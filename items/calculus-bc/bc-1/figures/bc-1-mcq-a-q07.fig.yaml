@@ -1,0 +1,16 @@
+schema_version: 1
+id: bc-1-mcq-a-q07
+kind: slope-field
+title: Slope field of a differential equation
+window:
+  x: [-4, 4]
+  y: [-4, 4]
+grid:
+  step: 1
+scale: 44
+field:
+  expr: "x*(y-1)"
+  lattice:
+    x: [-3, 3]
+    y: [-3, 3]
+  segment: "0.6"

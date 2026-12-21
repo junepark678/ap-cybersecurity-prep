@@ -100,6 +100,20 @@ def placeholder_only(text: str) -> bool:
     return all(word.startswith("<") for word in tokens(text))
 
 
+def _option_lines(value: Any) -> list[str]:
+    """An option is a list of blocks (the exam records) or plain text (the Calculus BC records)."""
+    return [value] if isinstance(value, str) else block_lines(value)
+
+
+def _figure_lines(data: dict[str, Any]) -> list[str]:
+    """What a student with the figure reads besides the stem: its alt text and long description
+    (the Calculus BC records keep both beside the stem; the exam records have no such field)."""
+    figure = data.get("figure")
+    if not isinstance(figure, dict):
+        return []
+    return [text for key in ("alt", "long_description") if isinstance(text := figure.get(key), str)]
+
+
 def _norm_lines(
     lines: list[str], masks: RegistryMasks | None, literal_numbers: bool = False
 ) -> list[str]:
@@ -207,7 +221,9 @@ def _item_unit(
     if not isinstance(item_id, str) or not isinstance(options, dict) or not options:
         errors.append(f"{path}: not a usable item record (needs `id`, `stem` and `options`)")
         return None
-    exam = str(data.get("exam", ""))
+    # The exam records name their pack `exam` and their worked answer `explanation`; the Calculus
+    # BC records name the form `form` and the answer `solution`.
+    exam = str(data.get("exam", data.get("form", "")))
     slot = data.get("stimulus")
     group: str | None = None
     stimulus_id: str | None = None
@@ -219,11 +235,11 @@ def _item_unit(
             return None
         group = f"{exam}:{ref}"
         stimulus_id = ref
-    context_raw = _stimulus_lines(resolve_stimulus(data, known))
+    context_raw = [*_stimulus_lines(resolve_stimulus(data, known)), *_figure_lines(data)]
     letters = [letter for letter in OPTION_LETTERS if letter in options] or sorted(options)
-    raw_options = {letter: " ".join(block_lines(options[letter])) for letter in letters}
+    raw_options = {letter: " ".join(_option_lines(options[letter])) for letter in letters}
     stem_lines = block_lines(data.get("stem"))
-    explanation_lines = block_lines(data.get("explanation"))
+    explanation_lines = block_lines(data.get("explanation", data.get("solution")))
     context = _norm_lines(context_raw, masks)
     body = _norm_lines(stem_lines, masks)
     normalized = {letter: normalize(text, masks) for letter, text in raw_options.items()}

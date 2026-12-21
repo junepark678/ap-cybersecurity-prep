@@ -18,6 +18,8 @@ SCHEMA_NAMES = (
     "blueprint-vocab",
     "bc-blueprint",
     "bc-checks",
+    "bc-figure",
+    "bc-item",
     "bc-profile-expectation",
     "bc-projection",
     "bc-strands",

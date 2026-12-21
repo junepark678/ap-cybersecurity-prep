@@ -1,0 +1,97 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q23
+slot:
+  number: 23
+  module: mcq-a
+  unit: 4
+  strand: u4-related-rates
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: algebraic
+  context: applied
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: words
+    concept: related-rates-two-linked-lengths
+stem:
+  - type: paragraph
+    text: >-
+      On a film set, a camera dolly rolls along a straight horizontal track, moving away from the
+      foot of a vertical mast at 7 feet per second. A spotlight slides up and down the mast. At
+      one instant the dolly is 9 feet from the foot of the mast and the spotlight is 12 feet above
+      it. A steel cable joins the spotlight to a fixed anchor on the track, 16 feet from the foot
+      of the mast, and the length of the cable is decreasing at 1.5 feet per second. At that
+      instant, at what rate, in feet per second, is the distance between the dolly and the
+      spotlight increasing?
+options:
+  A: '\(2.2\)'
+  B: '\(3.0\)'
+  C: '\(4.2\)'
+  D: '\(6.2\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      Let \(y\) be the height of the spotlight and \(L\) the length of the cable, so \(L^2 = 16^2 +
+      y^2\). When \(y = 12\), \(L = 20\). Differentiating, \(2L\frac{dL}{dt} = 2y\frac{dy}{dt}\),
+      so \(\frac{dy}{dt} = \frac{L}{y}\frac{dL}{dt} = \frac{20}{12}(-1.5) = -2.5\): the spotlight
+      is moving down.
+  - type: paragraph
+    text: >-
+      Let \(x\) be the distance of the dolly from the foot of the mast and \(s\) the distance
+      between the dolly and the spotlight, so \(s^2 = x^2 + y^2\). When \(x = 9\) and \(y = 12\),
+      \(s = 15\). Then \(\frac{ds}{dt} = \frac{x\frac{dx}{dt} + y\frac{dy}{dt}}{s} = \frac{9(7) +
+      12(-2.5)}{15} = 2.2\) feet per second.
+methods:
+  - name: two-stage-implicit-differentiation
+    summary: >-
+      Differentiate L^2 = 16^2 + y^2 to get dy/dt = -2.5, then differentiate s^2 = x^2 + y^2 and
+      substitute.
+  - name: velocity-component-along-the-separation
+    summary: >-
+      Find the velocity of the spotlight from the cable as above, then project the relative
+      velocity of the dolly and the spotlight on the line between them, whose direction cosines
+      are 9/15 and 12/15.
+distractors:
+  - option: B
+    error: cable-rate-used-as-the-height-rate
+    note: >-
+      Used the rate at which the cable shortens, 1.5 feet per second, as the rate at which the
+      spotlight descends, and did not convert it with the factor L/y.
+  - option: C
+    error: ignored-the-spotlight-motion
+    note: >-
+      Held the height of the spotlight constant, which gives the part of the rate that comes from
+      the dolly alone.
+  - option: D
+    error: dropped-the-sign-of-the-falling-height
+    note: >-
+      Found the speed of the spotlight correctly but treated its height as increasing, so its
+      contribution was added instead of subtracted.
+skeleton: >-
+  Find one leg's rate from an auxiliary fixed-offset cable, then differentiate the hypotenuse
+  relation of two legs that both change.
+params:
+  dolly_speed: 7
+  dolly_distance: 9
+  height: 12
+  anchor_distance: 16
+  cable_rate: "1.5"
+scenario:
+  setting: film set lighting rig
+  objects: [camera dolly, spotlight, vertical mast, steel cable, horizontal track]
+bindings:
+  - {in: stem, text: 'moving away from the foot of a vertical mast at <<dolly_speed>> feet per second.'}
+  - {in: stem, text: 'At one instant the dolly is <<dolly_distance>> feet from the foot of the mast and the spotlight is <<height>> feet above it.'}
+  - {in: stem, text: 'A steel cable joins the spotlight to a fixed anchor on the track, <<anchor_distance>> feet from the foot of the mast, and the length of the cable is decreasing at <<cable_rate>> feet per second.'}
+task: 'At that instant, at what rate, in feet per second, is the distance between the dolly and the spotlight increasing?'

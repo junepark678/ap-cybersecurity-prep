@@ -1,0 +1,111 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q11
+slot:
+  number: 40
+  module: mcq-b
+  unit: 9
+  strand: u9-polar-area
+  skill_group: 1.E-1.F
+  representation: graphical
+  figure: polar-curve
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [root, integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: polar
+    concept: polar-area-single-loop
+stem:
+  - type: paragraph
+    text: >-
+      The graph of the polar curve \(r = 2 + 3\cos\theta\) for \(0 \le \theta \le 2\pi\) is shown.
+      The curve has a large loop that contains a small loop. What is the area of the region
+      enclosed by the large loop, including the points inside the small loop?
+  - type: figure
+figure:
+  spec: figures/bc-1-mcq-b-q11.fig.yaml
+  svg: figures/bc-1-mcq-b-q11.svg
+  alt: >-
+    Graph of the polar curve r = 2 + 3 cos θ for θ from 0 to 2π, drawn over dashed circles about the
+    pole, with 4 marked points.
+  long_description: >-
+    The polar curve r = 2 + 3 cos θ is drawn for θ from 0 to 2π, with r positive from θ = 0 to 2.3,
+    negative from θ = 2.3 to 3.98 and positive from θ = 3.98 to 6.28. The curve passes through the
+    pole at θ = 2.3 and 3.98. Dashed circles about the pole mark each whole radius, and the polar
+    axis is labelled with the radii. Marked points: (r = 5, θ = 0), (r = 2, θ = π/2), (r = −1, θ =
+    π) and (r = 2, θ = 3π/2).
+options:
+  A: '\(6.837\)'
+  B: '\(13.352\)'
+  C: '\(26.263\)'
+  D: '\(27.144\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      The curve passes through the pole where \(2 + 3\cos\theta = 0\), at \(\theta = c \approx
+      2.3005\). On the closed interval \(-c \le \theta \le c\) we have \(r \ge 0\), and this
+      interval traces the large loop once. By symmetry about the polar axis its area is twice the
+      area for \(0 \le \theta \le c\).
+  - type: math-display
+    tex: 'A = 2 \cdot \frac{1}{2}\int_0^{c} (2 + 3\cos\theta)^2\, d\theta \approx 26.263'
+methods:
+  - name: symmetry-and-half-the-loop
+    summary: >-
+      Find c with the calculator and integrate r squared from 0 to c; the factor 2 for the two
+      halves cancels the factor 1/2 of the area formula.
+  - name: whole-loop-from-minus-c-to-c
+    summary: >-
+      Integrate one half of r squared from -c to c without using symmetry.
+distractors:
+  - option: A
+    error: integrated-r-instead-of-r-squared
+    note: >-
+      Integrated r from 0 to c, with no square, instead of using one half of r squared for the
+      area of a polar region.
+  - option: B
+    error: integrated-over-half-the-period
+    note: >-
+      Integrated one half of r squared from 0 to pi, which takes in part of the small loop and
+      stops at the polar axis instead of at the pole.
+  - option: D
+    error: second-pole-crossing-as-the-limit
+    note: >-
+      Took the upper limit of the integral of r squared as 2 pi - c, the second time the curve
+      passes through the pole, instead of c, which adds the part of the curve that runs back
+      through the small loop.
+calculator_path:
+  - op: root
+    expr: "2+3*cos(x)"
+    interval: ["2", "2.6"]
+    reads: the value of theta where r = 0, 2.3005240 to 7 decimal places
+  - op: integral
+    expr: "(2+3*cos(x))^2"
+    from: "0"
+    to: "2.300524"
+skeleton: >-
+  Find where a limaçon passes through the pole, then integrate one half of the square of the
+  radius over the interval that traces the outer loop once.
+params:
+  base: 2
+  amplitude: 3
+  theta_start: 0
+  periods: 2
+bindings:
+  - {in: stem, text: 'The graph of the polar curve \(r = <<base>> + <<amplitude>>\cos\theta\) for \(<<theta_start>> \le \theta \le <<periods>>\pi\) is shown.'}
+  - {in: stem, text: 'The curve has a large loop that contains a small loop.'}
+  - {in: figure, at: polar.expr, text: '<<base>>+<<amplitude>>*cos(x)'}
+  - {in: figure, at: polar.theta.0, text: '<<theta_start>>'}
+  - {in: figure, at: polar.theta.1, text: '<<periods>>*pi'}
+  - {in: figure, at: polar.label, text: 'r = <<base>> + <<amplitude>> cos θ'}
+  - {in: path, text: '<<base>>+<<amplitude>>*cos(x)'}
+  - {in: path, text: '(<<base>>+<<amplitude>>*cos(x))^2'}
+task: 'What is the area of the region enclosed by the large loop, including the points inside the small loop?'
