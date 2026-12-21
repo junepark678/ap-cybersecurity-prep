@@ -24,49 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: introductory-clause-punctuation
-  concept: introductory-dependent-clause-boundary
+  concept: parallel-infinitives-in-procedure
   evidence_kind: punctuation
   direction: comma-after-introductory-clause
 passage:
   kind: text
   paragraphs:
-  - An ecology lab installed temperature sensors beside a shallow stream to compare shaded and open
-    banks. The team first tested the probes in a bucket whose temperature was measured with a calibrated
-    thermometer. Several readings differed slightly, so the lab repeated the setup before collecting
-    field data. ______
+  - An ecology lab tested whether a new sensor housing reduced measurement drift during long field
+    deployments. Before the instruments went into the marsh, the protocol required each technician
+    to calibrate the sensors, record a baseline reading, and ______. The team then compared the
+    baseline with readings taken after each deployment.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Before the trial began the assistants checked each sensor.
-  B: Before the trial began, the assistants checks each sensor.
-  C: Before the trial began; the assistants checked each sensor.
-  D: Before the trial began, the assistants checked each sensor.
+  A: labeling the housing with its assigned station number
+  B: the housing was labeled with its assigned station number
+  C: labels the housing with its assigned station number
+  D: label the housing with its assigned station number
 key: D
 support:
   convention: introductory-clause-comma
   quotes:
-  - The team first tested the probes in a bucket whose temperature was measured with a calibrated
-    thermometer
+  - the protocol required each technician to calibrate the sensors, record a baseline reading, and
+    label the housing with its assigned station number
 rationale:
 - type: paragraph
-  text: Choice D is correct. The introductory dependent clause is followed by a comma, and assistants
-    agrees with checked.
+  text: 'Choice D is correct. The three actions governed by “required each technician to” are parallel
+    infinitives: calibrate, record, and label. The final action also fits the protocol’s need to
+    identify each housing by station.'
 - type: paragraph
-  text: Choice A is incorrect. The introductory dependent clause needs a comma to mark its boundary
-    before the main clause.
+  text: Choice A is incorrect. Labeling changes the third infinitive action into a gerund, breaking
+    the parallel sequence after “to calibrate” and “record.”
 - type: paragraph
-  text: Choice B is incorrect. Checks is singular, but its subject assistants is plural.
+  text: Choice B is incorrect. This introduces a finite passive clause where the sentence requires
+    a third action parallel to “calibrate” and “record.”
 - type: paragraph
-  text: Choice C is incorrect. The first clause is dependent and cannot stand before a semicolon
-    as an independent clause.
+  text: Choice C is incorrect. Labels is a finite verb, not an action form parallel to the coordinated
+    infinitives “calibrate” and “record.”
 distractors:
 - option: A
-  error: missing-introductory-comma
-  note: The introductory dependent clause needs a comma to mark its boundary before the main clause.
+  error: nonparallel-gerund
+  note: Labeling changes the third infinitive action into a gerund, breaking the parallel sequence
+    after “to calibrate” and “record.”
 - option: B
-  error: subject-verb-agreement
-  note: Checks is singular, but its subject assistants is plural.
+  error: independent-clause-shift
+  note: This introduces a finite passive clause where the sentence requires a third action parallel
+    to “calibrate” and “record.”
 - option: C
-  error: semicolon-after-dependent-clause
-  note: The first clause is dependent and cannot stand before a semicolon as an independent clause.
+  error: finite-verb-in-list
+  note: Labels is a finite verb, not an action form parallel to the coordinated infinitives “calibrate”
+    and “record.”
