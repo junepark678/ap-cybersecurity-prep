@@ -23,59 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-consequence-from-narrative-details
-  concept: audience-connects-promise-across-performances
-  evidence_kind: performance-change-and-later-response
-  direction: attention-carries-to-earlier-setup
+  task_shape: infer-audience-response-from-narrative-details
+  concept: audience-curiosity-about-unresolved-promise
+  evidence_kind: discussion-of-unresolved-promise
+  direction: interest-in-unresolved-outcome
 passage:
   kind: text
   paragraphs:
   - In a novel about a traveling theater company, a storm damages the scenery before a performance,
     so the actors skip the final scene and end with a brief exchange normally heard earlier. The
     stage manager’s ledger records the change, while the printed program still lists the full play.
-    Afterward, a performer recalls that the sudden ending left the audience discussing a character’s
-    unfinished promise; at the next performance, listeners fell silent during the earlier exchange
-    that introduced that promise. The narrator does not say whether the storm was forecast or whether
-    the company planned to repeat the shortened version.
+    Afterward, a performer recalls that audience members discussed a character’s unfinished promise,
+    wondering how the character would keep it. The narrator gives no account of whether the company
+    later restored the final scene.
 stem:
 - type: paragraph
   text: What is the best-supported inference about the audience’s response to the shortened performance?
 options:
-  A: The printed program was deliberately left unchanged to conceal the storm damage.
-  B: The storm was forecast, so the company had prepared to omit the final scene.
-  C: The audience preferred shortened performances throughout the company’s tour.
-  D: The abrupt ending may have made the earlier promise more salient at the next performance.
+  A: The audience believed the storm damage was part of the company’s planned staging.
+  B: The audience concluded that the character had already fulfilled the promise.
+  C: The audience wanted the company to remove the promise from later performances.
+  D: The audience may have been curious about the promise left unfinished.
 key: D
 support:
   quotes:
-  - the actors skip the final scene
-  - left the audience discussing a character’s unfinished promise
-  - listeners fell silent during the earlier exchange that introduced that promise
+  - audience members discussed a character’s unfinished promise
+  - wondering how the character would keep it
 rationale:
 - type: paragraph
-  text: Choice D is correct. The performer connects discussion of the unfinished promise after the
-    shortened show with the audience’s silence when that promise was introduced at the next show.
-    That sequence supports increased attention to the earlier exchange, though it does not establish
-    a season-long preference.
+  text: Choice D is correct. The performer recalls that audience members discussed how the character
+    would keep the unfinished promise, supporting the inference that they were curious about its
+    outcome.
 - type: paragraph
-  text: Choice A is incorrect. The program lists the full play, but the passage gives no reason
-    for that listing or evidence that anyone intended to conceal the damage.
+  text: Choice A is incorrect. The passage records discussion of the promise but gives no audience
+    claim that the damaged scenery was planned.
 - type: paragraph
-  text: Choice B is incorrect. The narrator explicitly leaves open whether the storm was forecast;
-    the ledger only records the change after the scenery was damaged.
+  text: Choice B is incorrect. The performer describes the promise as unfinished, not fulfilled.
 - type: paragraph
-  text: Choice C is incorrect. The performer recalls audience reactions after one shortened show
-    and at the next performance, not a tour-wide preference.
+  text: Choice C is incorrect. Discussion of the promise gives no evidence that audience members
+    wanted it removed.
 distractors:
 - option: A
   error: infers-intent
-  note: The program lists the full play, but the passage gives no reason for that listing or evidence
-    that anyone intended to conceal the damage.
+  note: The passage records discussion of the promise but gives no audience claim that the damaged
+    scenery was planned.
 - option: B
-  error: infers-planning
-  note: The narrator explicitly leaves open whether the storm was forecast; the ledger only records
-    the change after the scenery was damaged.
+  error: contradicts-detail
+  note: The performer describes the promise as unfinished, not fulfilled.
 - option: C
-  error: generalizes-response
-  note: The performer recalls audience reactions after one shortened show and at the next performance,
-    not a tour-wide preference.
+  error: invented-preference
+  note: Discussion of the promise gives no evidence that audience members wanted it removed.
