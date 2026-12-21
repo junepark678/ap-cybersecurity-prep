@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Wexcombe
+fingerprint:
+  task_shape: choose-sentence-with-modifier
+  concept: survey-and-report
+  evidence_kind: dangling-modifier
+  direction: name-the-doer
+passage:
+  kind: text
+  paragraphs:
+  - In 1923, the town council of Wexcombe, a seaside community, hired a team of engineers to design a new sea wall for its harbor. Having surveyed the shoreline for three weeks, ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: a detailed report was submitted to the council before the autumn storms.
+  B: the engineers submitted a detailed report to the council before the autumn storms.
+  C: a plan for the new sea wall was presented to the council before the autumn storms.
+  D: the condition of the shoreline was described in a detailed report for the council.
+key: B
+support:
+  convention: dangling-modifier
+rationale:
+- type: paragraph
+  text: Choice B is correct. The opening phrase having surveyed the shoreline for three weeks must describe whoever did the surveying, and the people who can have done it are the engineers. Choice B places the engineers directly after the phrase.
+- type: paragraph
+  text: Choice A makes a report the subject, so the phrase seems to say that the report surveyed the shoreline. Choice C makes a plan the subject, so the phrase seems to say that a plan surveyed the shoreline. Choice D makes the condition of the shoreline the subject, which cannot have done any surveying either.
+distractors:
+- option: A
+  error: dangling-report
+  note: The subject is a report, which cannot have surveyed the shoreline, so the opening phrase has no doer.
+- option: C
+  error: dangling-plan
+  note: The subject is a plan, which cannot have surveyed the shoreline, so the opening phrase has no doer.
+- option: D
+  error: dangling-shoreline
+  note: The subject is the condition of the shoreline, which cannot survey anything, so the opening phrase has no doer.
