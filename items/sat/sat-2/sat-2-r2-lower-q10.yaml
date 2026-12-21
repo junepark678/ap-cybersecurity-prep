@@ -24,52 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-selection
-  concept: delayed-treatment-effect-on-paper
+  concept: cumulative-rinse-effect-on-mural-fragments
   evidence_kind: temporal-measurements
   direction: support-delayed-effect
 passage:
   kind: text
   paragraphs:
-  - A conservator tested whether a brief humidification step would make brittle archival paper easier
-    to flatten. She treated one set of folded pages and left a matched set untreated, then measured
-    how far each page opened under the same gentle weight. Treated pages opened no farther immediately
-    than the controls, but they opened wider after resting overnight. The conservator wondered whether
-    the treatment's effect depended on time rather than simply on which pages had been selected.
+  - A conservator tested whether a short rinse would remove salt from fragments of a painted wall.
+    She rinsed one group and kept a matched group dry, measuring salt residue after each group had
+    dried. The groups showed similar residue at first, so she considered whether the rinse's effect
+    might emerge only after repeated cycles.
 stem:
 - type: paragraph
-  text: Which finding, if true, would most directly support the researchers' interpretation of a
-    delayed response to humidity?
+  text: Which finding, if true, would most directly support the conservator’s interpretation that
+    repeated rinsing gradually removes more salt?
 options:
-  A: The treated pages opened farther than the controls after resting overnight.
-  B: The treated pages were already flatter before the humidification step.
-  C: Both sets were placed under the same weight during measurement.
-  D: The control pages came from a different archive collection.
+  A: After three cycles, rinsed fragments had less salt than matched dry controls.
+  B: Before treatment, fragments assigned to both groups had similar salt residue.
+  C: After one cycle, the groups showed equal salt residue.
+  D: Rinsed fragments were measured wet; controls were measured after drying.
 key: A
 support:
   quotes:
-  - they opened wider after resting overnight
+  - The groups showed similar residue at first
+  - might emerge only after repeated cycles
 rationale:
 - type: paragraph
-  text: Choice A is correct. The later difference after treatment supports an effect that emerged
-    with time.
+  text: Choice A is correct. A lower residue after repeated cycles, compared with a matched group
+    over the same period, directly supports a cumulative rinse effect.
 - type: paragraph
-  text: Choice B is incorrect. An initial difference would suggest the groups differed before treatment,
-    not that the treatment caused a delayed change.
+  text: Choice B is incorrect. Similar starting levels establish comparability but do not show that
+    repeated rinsing removes salt.
 - type: paragraph
-  text: Choice C is incorrect. This confirms a controlled measurement but does not itself show a
-    delayed treatment effect.
+  text: Choice C is incorrect. This result says nothing about a difference that might emerge after
+    repeated cycles.
 - type: paragraph
-  text: Choice D is incorrect. Different collections would introduce a possible source difference
-    instead of supporting the treatment interpretation.
+  text: Choice D is incorrect. Different measurement timing would make the residue comparison unreliable.
 distractors:
 - option: B
-  error: baseline-difference
-  note: An initial difference would suggest the groups differed before treatment, not that the treatment
-    caused a delayed change.
+  error: baseline-only
+  note: Similar starting levels establish comparability but do not show that repeated rinsing removes
+    salt.
 - option: C
-  error: method-not-result
-  note: This confirms a controlled measurement but does not itself show a delayed treatment effect.
+  error: single-cycle
+  note: This result says nothing about a difference that might emerge after repeated cycles.
 - option: D
-  error: confound-introduction
-  note: Different collections would introduce a possible source difference instead of supporting
-    the treatment interpretation.
+  error: unequal-measurement
+  note: Different measurement timing would make the residue comparison unreliable.
