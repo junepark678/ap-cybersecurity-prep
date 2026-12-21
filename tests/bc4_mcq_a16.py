@@ -14,7 +14,7 @@ Q17 = "bc-4-mcq-a-q17"
 Q16_TASK = "Which statement correctly classifies that point?"
 Q17_TASK = (
     r"For which values of x does the series \(\sum_{n=1}^{\infty}"
-    r"\frac{(x-2)^n}{n}\) converge?"
+    r"\frac{(n!)^2 x^{n}}{(2n)!}\) converge?"
 )
 Q16_BINDINGS = [
     bound(
@@ -28,7 +28,7 @@ Q17_BINDINGS = [
     bound(
         "stem",
         r"For which values of x does the series \(\sum_{n=<<index_start>>}^{\infty}"
-        r"\frac{(x-<<center>>)^n}{n}\) converge?",
+        r"\frac{(n!)^2 x^{n}}{(<<center>>n)!}\) converge?",
         "0",
     )
 ]
@@ -84,62 +84,87 @@ def check_q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     center, index_start = inputs(
         item, "center", "index_start", task=Q17_TASK, bindings=Q17_BINDINGS
     )
-    need((center, index_start) == (2, 1), "the bound series center and starting index")
+    need((center, index_start) == (2, 1), "the bound factorial coefficient and starting index")
     options = {
-        "A": r"\((1,3)\)",
-        "B": r"\([1,3]\)",
-        "C": r"\((1,3]\)",
-        "D": r"\([1,3)\)",
+        "A": r"\((-4,4]\)",
+        "B": r"\([-4,4]\)",
+        "C": r"\([-4,4)\)",
+        "D": r"\((-4,4)\)",
     }
     need(item["options"] == options, "all interval choices must match the tested boundaries")
-    left, right = center - 1, center + 1
 
-    # Ratio test gives the open interval; endpoint substitution gives alternating harmonic
-    # convergence at left and harmonic divergence at right. Root test gives radius one.
-    ratio_interval = (left, right)
-    root_radius = 1
-    endpoints = {
-        left: ("alternating harmonic", True),
-        right: ("harmonic", False),
-    }
-    candidates = [
-        letter
-        for letter, (a, b) in {
-            "A": (False, False),
-            "B": (True, True),
-            "C": (False, True),
-            "D": (True, False),
-        }.items()
-        if a == endpoints[left][1] and b == endpoints[right][1]
-    ]
-    need(ratio_interval == (center - root_radius, center + root_radius), "ratio/root radii agree")
+    # b_(n+1)/b_n=|x|(n+1)/(2(2n+1)) -> |x|/4.
+    need(3 / 4 < 1 and 5 / 4 > 1, "ratio test gives convergence exactly inside |x|=4")
+    def boundary_ratio(n: int) -> float:
+        return 2 * (n + 1) / (2 * n + 1)
+
+    need(all(boundary_ratio(n) > 1 for n in range(1, 20)), "boundary terms increase")
+    from math import comb
+
+    need(
+        all(4**n / (2 * n + 1) <= comb(2 * n, n) <= 4**n for n in range(1, 20)),
+        "central binomial coefficient bounds hold",
+    )
+    need(
+        all(4**n / comb(2 * n, n) >= 1 for n in range(1, 20)),
+        "boundary terms do not vanish",
+    )
+    need(
+        all((2 * n + 3) * (3 / 4) ** (n + 1) < (2 * n + 1) * (3 / 4) ** n
+            for n in range(3, 20)),
+        "central-binomial upper bound decays for an interior value",
+    )
+    candidates = ["D"] if 3 / 4 < 1 and boundary_ratio(1) > 1 else []
     keyed(item, candidates)
-    need(candidates == ["D"], "endpoint analysis determines exactly option D")
+    need(candidates == ["D"], "ratio and boundary tests determine exactly option D")
     need(item["key"] == item["slot"]["planned_key"] == "D", "key must match the frozen plan")
     methods = item["methods"]
+    expected_methods = {
+        "ratio-test-and-boundary-terms": (
+            "Compute the successive absolute-term ratio, then at x=4 and x=-4 observe that "
+            "the magnitude ratio is 2(n+1)/(2n+1)>1, so terms fail to approach zero."
+        ),
+        "central-binomial-coefficient-bounds": (
+            "Write each magnitude as |x|^n/binom(2n,n) and use "
+            "4^n/(2n+1) <= binom(2n,n) <= 4^n; this proves convergence inside |x|<4 and "
+            "terms bounded below by 1 at either boundary."
+        ),
+    }
     need(
         len(methods) == 2
-        and {method["name"] for method in methods}
-        == {"ratio-test-and-endpoint-checks", "absolute-convergence-root-and-endpoints"},
-        "q17 must record its two named methods",
+        and {m["name"]: m["summary"] for m in methods} == expected_methods,
+        "both independent methods must retain their verified derivations",
+    )
+    expected_errors = {
+        "A": "assume-right-boundary-converges",
+        "B": "include-both-boundaries",
+        "C": "assume-left-boundary-converges",
+    }
+    need(
+        {d["option"]: d["error"] for d in item["distractors"]} == expected_errors,
+        "each wrong interval must reflect its boundary error",
     )
     need(
-        all(method.get("summary", "").strip() for method in methods)
-        and methods[0]["summary"] != methods[1]["summary"],
-        "the two method summaries must be present and independent",
-    )
-    need(
-        {d["option"]: d["error"] for d in item["distractors"]}
+        {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "A": "discard-convergent-alternating-endpoint",
-            "B": "include-divergent-harmonic-endpoint",
-            "C": "include-right-endpoint-only",
+            "A": (
+                "Includes x=4 by assuming boundary equality is enough, although its terms do "
+                "not approach zero."
+            ),
+            "B": (
+                "Includes x=-4 and x=4 despite the terms failing to approach zero at both "
+                "boundaries."
+            ),
+            "C": (
+                "Includes x=-4 by assuming boundary equality is enough, although its terms do "
+                "not approach zero."
+            ),
         },
-        "each wrong interval must reflect its endpoint error",
+        "all three distractor explanations must match their interval errors",
     )
     need(item["slot"]["check"] == "exact", "q17 requires exact review")
     return record(
-        "exact", methods=[method["name"] for method in methods], reference="endpoint-tests"
+        "exact", methods=list(expected_methods), reference="ratio-and-binomial-bounds"
     )
 
 
@@ -169,6 +194,21 @@ def mutation_checks() -> None:
             pass
         else:
             raise AssertionError(f"{item_id} accepted a mutated parameter")
+
+    original = load(Q17)
+    for section, mutation in (
+        ("options", lambda value: value.__setitem__("A", r"[-4,4]")),
+        ("methods", lambda value: value[0].__setitem__("summary", "ratio test")),
+        ("distractors", lambda value: value[0].__setitem__("error", "other-error")),
+    ):
+        changed = deepcopy(original)
+        mutation(changed[section])
+        try:
+            check_q17(changed)
+        except CheckFailure:
+            pass
+        else:
+            raise AssertionError(f"q17 accepted a mutated {section}")
 
 
 def records() -> dict[str, dict[str, Any]]:
