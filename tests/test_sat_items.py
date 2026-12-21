@@ -283,7 +283,7 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
 ) -> None:
     out = I.plan_source(record, items, BASE, tmp_path, complete=False)
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
-    assert [m["id"] for m in plan["modules"]] == ["r1", "m1"]
+    assert [m["id"] for m in plan["modules"]] == ["r1", "m1", "m2-lower"]
     assert [i["id"] for i in plan["modules"][0]["items"]] == PILOT[:4]
     assert (out / "figures" / "sat-1-m1-q14.svg").is_file()
     notes = next(i for i in plan["modules"][0]["items"] if i["id"] == "sat-1-r1-q25")
