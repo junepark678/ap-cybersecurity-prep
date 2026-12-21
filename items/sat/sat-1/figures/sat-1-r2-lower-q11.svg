@@ -59,12 +59,12 @@
 <text class="value-label" x="146" y="245" text-anchor="middle" fill="#111111">4</text>
 <circle class="mark" data-series="shaded" data-category="10am" data-value="8" cx="202" cy="158" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="202" y="149" text-anchor="middle" fill="#111111">8</text>
-<circle class="mark" data-series="shaded" data-category="Noon" data-value="10" cx="258" cy="110" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-series="shaded" data-category="2pm" data-value="8" cx="314" cy="158" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="shaded" data-category="Noon" data-value="10" cx="258" cy="110" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" data-series="shaded" data-category="2pm" data-value="8" cx="314" cy="158" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
 <circle class="mark" data-series="shaded" data-category="4pm" data-value="6" cx="370" cy="206" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="370" y="197" text-anchor="middle" fill="#111111">6</text>
-<circle class="mark" data-series="shaded" data-category="6pm" data-value="2" cx="426" cy="302" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-series="shaded" data-category="8pm" data-value="0" cx="482" cy="350" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="shaded" data-category="6pm" data-value="2" cx="426" cy="302" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" data-series="shaded" data-category="8pm" data-value="0" cx="482" cy="350" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
 <text class="x-title" x="286" y="394" text-anchor="middle" fill="#111111">Time of day</text>
 <text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Bees per 10 seconds</text>
 <line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>
