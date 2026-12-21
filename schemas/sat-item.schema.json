@@ -155,6 +155,7 @@
       "additionalProperties": false,
       "properties": {
         "author": { "$ref": "#/$defs/model" },
+        "editor": { "$ref": "#/$defs/model" },
         "original": { "const": true, "description": "Every passage, data set, table, figure, prompt, option and explanation was composed for this project." },
         "statement": { "type": "string", "minLength": 40, "maxLength": 400 },
         "registered": {

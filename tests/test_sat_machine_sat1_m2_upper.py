@@ -384,8 +384,8 @@ def test_the_m2_upper_survey_item_refuses_a_result_that_is_not_beyond_chance(
 ) -> None:
     edit(
         copy_of_items / "sat-1-m2-upper-q19.yaml",
-        "larger than would be expected from random selection alone",
-        "smaller than would be expected from random selection alone",
+        "sampling variability in the difference would typically explain",
+        "sampling variability in the difference would not typically explain",
     )
     with pytest.raises(machine.CheckFailure, match="has no sentence"):
         machine.check_u19()
@@ -450,23 +450,23 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
         (12, "of the first sample mean", "of the population mean"),
         (
             12,
-            "all moths in the field is likely within 2.8",
-            "all moths in the field is likely within 1.4",
+            "all moths in the field is plausibly within 2.8",
+            "all moths in the field is plausibly within 1.4",
         ),
         (
             12,
-            "all moths in the field is likely within 1.4",
-            "all moths in the barn is likely within 1.4",
+            "all moths in the field is plausibly within 1.4",
+            "all moths in the barn is plausibly within 1.4",
         ),
         (
             12,
-            "is likely within 1.4 millimeters of the sample",
+            "is plausibly within 1.4 millimeters of the sample",
             "is unlikely to be within 1.4 millimeters of the sample",
         ),
         (
             12,
-            "each moth in the field is likely within 2.8",
-            "each moth in the field is likely within 1.4",
+            "each moth in the field is plausibly within 2.8",
+            "each moth in the field is plausibly within 1.4",
         ),
         (
             12,
@@ -478,13 +478,13 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
         (
             19,
             "The teachers who used the app had a lower mean weekly planning time than the teachers "
-            "who did not,",
+            "who did not",
             "The teachers who did not use the app had a lower mean weekly planning time than the "
             "teachers who did,",
         ),
-        (19, "than the teachers who did not, and", "than they had before using it, and"),
-        (19, "the difference was larger than would", "the difference was no larger than would"),
-        (19, "the difference was larger than would", "the difference was not larger than would"),
+        (19, "The teachers who used the app had a lower mean weekly planning time", "The teachers who did not use the app had a lower mean weekly planning time"),
+        (19, "sampling variability in the difference would typically explain", "sampling variability in the difference would not typically explain"),
+        (19, "sampling variability in the difference would typically explain", "sampling variability in the difference would easily explain"),
         (
             19,
             "the survey says nothing about the other teachers in the district",

@@ -20,6 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
+  editor: {model: gpt-6-luna, family: openai}
   statement: The school district, the scheduling app and the survey results are invented for this form; the question is composed from general knowledge of random sampling and association and no published, practice or public-domain question was consulted or adapted.
   registered:
     objects:
@@ -31,7 +32,7 @@ fingerprint:
   direction: choose-the-conclusion
 stem:
 - type: paragraph
-  text: A school district randomly selected 60 of its teachers for a survey about a scheduling app. Of the 60 teachers, 24 had chosen to use the app and 36 had not. The teachers who used the app had a lower mean weekly planning time than the teachers who did not, and the difference was larger than would be expected from random selection alone. Which of the following conclusions is best supported by the survey?
+  text: A school district randomly selected 60 of its teachers for a survey about a scheduling app. Of the 60 teachers, 24 had chosen to use the app and 36 had not. The teachers who used the app had a lower mean weekly planning time than the teachers who did not. The estimated difference is larger than the sampling variability in the difference would typically explain. Which of the following conclusions is best supported by the survey?
 options:
   A: The app probably reduces weekly planning time for teachers in the district, because the surveyed teachers were selected at random.
   B: Teachers in the district who use the app probably have a lower mean weekly planning time than those who do not, but the survey does not show that the app is the reason.
@@ -42,7 +43,7 @@ rationale:
 - type: paragraph
   text: 'Choice B is correct. The teachers were selected at random from the district, so the result can be carried over to the district: the app users probably have a lower mean planning time than the other teachers there. The teachers chose whether to use the app, and nobody assigned them to groups at random, so the survey does not show that the app is the reason for the difference.'
 - type: paragraph
-  text: 'Choice A is incorrect because random selection supports a conclusion about the district, not about cause; the teachers who use the app may differ from the others in other ways. Choice C is incorrect because the random selection is what allows the result to be carried over to the district. Choice D is incorrect because it reverses the result: the observed difference was larger than random selection would explain.'
+  text: 'Choice A is incorrect because random selection supports a conclusion about the district, not about cause; the teachers who use the app may differ from the others in other ways. Choice C is incorrect because the random selection is what allows the result to be carried over to the district. Choice D is incorrect because it reverses the result: the estimated difference is larger than the sampling variability would typically explain.'
 distractors:
 - option: A
   error: random-selection-implies-cause
@@ -52,7 +53,7 @@ distractors:
   note: Limits the lower mean to the teachers who were surveyed, though the teachers were selected at random from the district and the result carries over to the district.
 - option: D
   error: choice-reverses-the-result
-  note: Says the two groups of teachers in the district probably have the same mean, which reverses the result, though the observed difference was larger than random selection would explain.
+  note: Says the two groups of teachers in the district probably have the same mean, which reverses the result, though the estimated difference is larger than the sampling variability would typically explain.
 skeleton: Separate what a random sample supports, a conclusion about the wider population, from what only random assignment would support, a conclusion about cause, and choose the statement that claims the first and withholds the second.
 params:
   n: 60

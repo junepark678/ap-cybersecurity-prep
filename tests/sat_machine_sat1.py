@@ -454,33 +454,35 @@ def check_q14() -> dict[str, Any]:
 
 # -- q16: a composite of linear functions ----------------------------------------------------------
 
-Q16_TASK = r"What is the value of \(g(4)\)?"
+Q16_TASK = r"What is the value of \(g(4)+g(10)\)?"
 Q16_BINDINGS = [
     bound("stem", r"\(f(x) = <<f_slope>>x - <<f_const>>\)"),
     bound("stem", r"\(g(f(x)) = <<h_slope>>x + <<h_const>>\)"),
-    bound("stem", r"\(g(<<input>>)\)"),
+    bound("stem", r"\(g(<<input>>)+g(<<input2>>)\)"),
 ]
 
 
 def check_q16() -> dict[str, Any]:
     item = load("sat-1-m1-q16")
-    f_slope, f_const, h_slope, h_const, target = inputs(
+    f_slope, f_const, h_slope, h_const, target, target2 = inputs(
         item,
         "f_slope",
         "f_const",
         "h_slope",
         "h_const",
         "input",
+        "input2",
         task=Q16_TASK,
         bindings=Q16_BINDINGS,
     )
     # Method 1: find the input x that f sends to the target, then evaluate the composite there.
     x = (target + f_const) / f_slope
-    by_inverse = h_slope * x + h_const
+    x2 = (target2 + f_const) / f_slope
+    by_inverse = h_slope * x + h_const + h_slope * x2 + h_const
     # Method 2: write g(u) = a u + b from g(f(x)) = h_slope x + h_const, then evaluate g(target).
     a = h_slope / f_slope
     b = h_const + a * f_const
-    by_formula = a * target + b
+    by_formula = a * target + b + a * target2 + b
     need(by_inverse == by_formula, f"{by_inverse} and {by_formula} disagree")
     # g is linear, so g(f(x)) = a(f_slope x - f_const) + b must equal the composite for every x.
     need(
@@ -492,20 +494,20 @@ def check_q16() -> dict[str, Any]:
     wrong = named_wrong(item)
     sign_slip = (target - f_const) / f_slope  # 3x = -1 for 3x - 5 = 4 read as 3x = 4 - 5
     need(
-        options[wrong["sign-slip-solving-inner"]] == h_slope * sign_slip + h_const,
+        options[wrong["sign-slip-solving-inner"]] == h_slope * sign_slip + h_const + h_slope * x2 + h_const,
         "sign-slip-solving-inner is not the slipped inverse",
     )
     need(
-        options[wrong["evaluates-f-not-g"]] == f_slope * target - f_const,
+        options[wrong["evaluates-f-not-g"]] == h_slope * x2 + h_const,
         "evaluates-f-not-g is not f at the input",
     )
     need(
-        options[wrong["plugs-into-composite"]] == h_slope * target + h_const,
+        options[wrong["plugs-into-composite"]] == h_slope * target + h_slope * target2 + 2 * h_const,
         "plugs-into-composite is not the composite at the input",
     )
     return record(
         "exact",
-        f"f(x) = {int(target)} at x = {x}, g({int(target)}) = {by_inverse}",
+        f"f(x) = {int(target)} at x = {x}; f(x) = {int(target2)} at x = {x2}; requested sum = {by_inverse}",
         ["invert f then evaluate the composite", "write g(u) = au + b and evaluate"],
     )
 
@@ -1287,13 +1289,14 @@ def check_q20() -> dict[str, Any]:
         need(options[wrong[error]] == line, f"{error} is not {line}")
     calc_reads(item, 0, 0.0, mean_y)
     slope, intercept = by_means
-    step = item["calculator_path"][1]
-    need(
-        step["expr"] == f"{int(slope)}*{float(mean_x):g}+{int(intercept)}",
-        "the second calculator step is not the key evaluated at the mean week",
-    )
-    calc_reads(item, 1, 0.0, mean_y)
-    path_is(item, "evaluate", "evaluate")
+    slope_step, intercept_step, centroid_step = item["calculator_path"][1:]
+    need(slope_step["expr"] == "(8*1044-36*204)/(8*204-36^2)", "the fit slope formula changed")
+    calc_reads(item, 1, 0.0, slope)
+    need(intercept_step["expr"] == "204/8-3*(36/8)", "the intercept formula changed")
+    calc_reads(item, 2, 0.0, intercept)
+    need(centroid_step["expr"] == f"{int(slope)}*{float(mean_x):g}+{int(intercept)}", "centroid check changed")
+    calc_reads(item, 3, 0.0, mean_y)
+    path_is(item, "evaluate", "evaluate", "evaluate", "evaluate")
     return record(
         "exact",
         f"y = {slope}x + {intercept} through the means ({mean_x}, {mean_y})",
@@ -2044,8 +2047,8 @@ def check_l11() -> dict[str, Any]:
 # -- m2-lower q12: what a margin of error supports -------------------------------------------------
 
 L12_TASK = (
-    "Which of the following is the most appropriate conclusion about the mean trip time for all "
-    "riders, using the full margin of error?"
+    "Which of the following is the most appropriate conclusion about the population mean of riders’ "
+    "reported typical trip times, using the full margin of error?"
 )
 L12_BINDINGS = [
     bound("stem", "<<n>> riders"),
@@ -2055,10 +2058,10 @@ L12_BINDINGS = [
     bound("path", "<<mean>>+<<margin>>"),
 ]
 L12_INTERVAL = re.compile(
-    r"The mean trip time for all riders is plausibly between (\d+) minutes and (\d+) minutes\."
+    r"The population mean of riders’ reported typical trip times plausibly lies from (\d+) to (\d+) minutes\."
 )
-L12_EXACT = re.compile(r"The mean trip time for all riders is exactly (\d+) minutes\.")
-L12_EACH = re.compile(r"Every rider's trip took between (\d+) minutes and (\d+) minutes\.")
+L12_EXACT = re.compile(r"The population mean of riders’ reported typical trip times is exactly (\d+) minutes\.")
+L12_EACH = re.compile(r"Every rider's reported typical trip time plausibly lies from (\d+) to (\d+) minutes\.")
 
 
 def reading(text: str) -> tuple[str, Fraction, Fraction]:
@@ -3479,7 +3482,7 @@ U12_BINDINGS = [
     bound("path", "(<<hi>>-<<lo>>)/2"),
 ]
 MARGIN_CLAIM = re.compile(
-    r"The margin of error is (\d+\.\d) millimeters, so (.+) is (likely|certain|unlikely) "
+    r"The margin of error is (\d+\.\d) millimeters, so (.+) is (likely|plausibly|certain|unlikely) "
     r"within (\d+\.\d) millimeters of (.+)\."
 )
 
@@ -3511,7 +3514,7 @@ def check_u12() -> dict[str, Any]:
     shown = bc_items.number_text(margin)
     expected = (
         f"The margin of error is {shown} millimeters, so the mean wing length of all moths in "
-        f"the field is likely within {shown} millimeters of the sample mean."
+        f"the field is plausibly within {shown} millimeters of the sample mean."
     )
     keyed(item, [k for k, t in options.items() if t == expected])
     # Method 2: read the four statements from their own words and keep the one whose margin sits
@@ -3525,7 +3528,7 @@ def check_u12() -> dict[str, Any]:
         and middle - named == lo
         and middle + named == hi
         and subject == "the mean wing length of all moths in the field"
-        and sure == "likely"
+        and sure == "plausibly"
         and origin == "the sample mean"
     ]
     keyed(item, fits)
@@ -3538,9 +3541,9 @@ def check_u12() -> dict[str, Any]:
     second = "the mean wing length of a second random sample of moths from the field"
     each = "the wing length of each moth in the field"
     expected_claims = {
-        "width-as-margin": (width, mean_all, "likely", width, "the sample mean"),
-        "applies-to-a-second-sample": (margin, second, "likely", margin, "the first sample mean"),
-        "width-applied-to-each-moth": (width, each, "likely", width, "the sample mean"),
+        "width-as-margin": (width, mean_all, "plausibly", width, "the sample mean"),
+        "applies-to-a-second-sample": (margin, second, "plausibly", margin, "the first sample mean"),
+        "width-applied-to-each-moth": (width, each, "plausibly", width, "the sample mean"),
     }
     for error, claim in expected_claims.items():
         need(
@@ -3555,7 +3558,7 @@ def check_u12() -> dict[str, Any]:
         [k for k, c in read.items() if c[1] == mean_all and k != item["key"]] != [],
         "no wrong option shares the key's reading of the population",
     )
-    need({r[2] for r in read.values()} == {"likely"}, "every option is hedged the same way")
+    need({r[2] for r in read.values()} == {"plausibly"}, "every option is hedged the same way")
     path_is(item, "evaluate")
     path_exprs(item, f"({bc_items.number_text(hi)}-{bc_items.number_text(lo)})/2")
     calc_reads(item, 0, 0.0, margin)
@@ -3972,7 +3975,7 @@ def design_of(stem: str) -> dict[str, Any]:
         else "higher"
         if "had a higher mean weekly planning time than" in stem
         else None,
-        "beyond_chance": "larger than would be expected from random selection alone" in stem,
+        "beyond_chance": "sampling variability in the difference would typically explain" in stem,
     }
 
 
@@ -4067,8 +4070,9 @@ def check_u19() -> dict[str, Any]:
         f"Of the {int(n)} teachers, {int(users)} had chosen to use the app and {int(others)} had "
         "not.",
         "The teachers who used the app had a lower mean weekly planning time than the teachers who "
-        "did not, and the difference was larger than would be expected from random selection "
-        "alone.",
+        "did not.",
+        "The estimated difference is larger than the sampling variability in the difference would "
+        "typically explain.",
     )
     stem = " ".join(b["text"] for b in item["stem"] if b["type"] == "paragraph")
     design = design_of(stem)
