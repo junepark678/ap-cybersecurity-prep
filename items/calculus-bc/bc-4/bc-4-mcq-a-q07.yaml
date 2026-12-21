@@ -31,19 +31,19 @@ figure:
   long_description: 'The curve y = f(x) is drawn through the points (−3, 1), (−2, 2), (−1, 1), (0, 3), (1, 1), (2, 2) and (3, 1). Between neighbouring points the curve y = f(x) is a line segment: it rises from (−3, 1) to (−2, 2), falls from (−2, 2) to (−1, 1), rises from (−1, 1) to (0, 3), falls from (0, 3) to (1, 1), rises from (1, 1) to (2, 2) and falls from (2, 2) to (3, 1).'
 options:
   A: \(0\)
-  B: \(1/3\)
-  C: \(5/2\)
-  D: \(3\)
+  B: \(1\)
+  C: \(3\)
+  D: \(5\)
 key: D
 solution:
-- {type: paragraph, text: 'The graph has sharp corners at \(x=-2\), \(x=0\), and \(x=2\). It is otherwise locally straight at each point in the interval, so there are three points of nondifferentiability.'}
+- {type: paragraph, text: 'Every interior vertex at \(x=-2,-1,0,1,2\) changes the slope of the adjacent line segments. Thus there are five points of nondifferentiability.'}
 methods:
 - {name: inspect-graph-local-smoothness, summary: 'Count interior corners, cusps, discontinuities, and vertical tangents on the displayed graph.'}
 - {name: compare-one-sided-slopes, summary: Check where the left and right slopes fail to agree or where the function is not continuous.}
 distractors:
-- {option: A, error: count-only-largest-corner, note: Counts only the most visually prominent corner and misses the other changes in slope.}
-- {option: B, error: miss-one-corner, note: Identifies two corners but overlooks the third corner at a different x-coordinate.}
-- {option: C, error: count-smooth-vertices, note: Treats a point where adjacent straight segments have the same slope as nondifferentiable.}
+- {option: A, error: count-no-corners, note: Assumes the connected graph has no nondifferentiable points.}
+- {option: B, error: count-only-largest-corner, note: Counts only one visually prominent corner and misses the other changes in slope.}
+- {option: C, error: count-three-prominent-corners, note: Counts only the three most visually prominent corners and misses two slope changes.}
 skeleton: Count the interior locations on a graph where local smoothness fails.
 params:
   x_left: 3

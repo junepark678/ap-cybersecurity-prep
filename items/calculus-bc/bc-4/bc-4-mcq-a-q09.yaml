@@ -24,10 +24,10 @@ stem:
 - type: paragraph
   text: 'If \(f(x)=\arcsin x\), what is the derivative of \(f\) at \(x=\frac{3}{5}\)?'
 options:
-  A: \(1/3\)
+  A: \(4/5\)
   B: \(5/4\)
-  C: \(3/2\)
-  D: \(2\)
+  C: \(25/16\)
+  D: \(5/3\)
 key: B
 solution:
 - type: paragraph
@@ -36,9 +36,9 @@ methods:
 - {name: inverse-sine-derivative, summary: Apply the derivative formula for arcsin and substitute the given input.}
 - {name: implicit-differentiation, summary: 'Set y=arcsin(x), differentiate sin(y)=x, and solve for dy/dx using cos(y)=sqrt(1-x^2).'}
 distractors:
-- {option: A, error: invert-derivative-ratio, note: Uses the reciprocal of the correct value after evaluating the square root.}
-- {option: C, error: omit-reciprocal, note: Reports the square root sqrt(1-x^2) instead of its reciprocal.}
-- {option: D, error: use-input-reciprocal, note: Takes the reciprocal of the input x rather than evaluating the inverse-trig derivative formula.}
+- {option: A, error: invert-derivative-ratio, note: Uses the square root itself instead of its reciprocal.}
+- {option: C, error: omit-square-root, note: Uses 1/(1-x^2) and omits the square root in the denominator.}
+- {option: D, error: use-input-reciprocal, note: Takes the reciprocal of x instead of evaluating the derivative formula.}
 skeleton: Apply the inverse-sine derivative formula at a rational input and simplify exactly.
 params: {numerator: 3, denominator: 5}
 bindings:
