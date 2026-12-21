@@ -27,3 +27,22 @@ For (k(x)=|x-2|), decide whether it is continuous and differentiable at \(x=2\).
 ## Tangent line equations
 
 Find the tangent line to \(m(x)=x^3-x\) at \(x=1\). Check that it passes through the point of tangency.
+
+**Calculator lab — Read an instantaneous rate**
+
+A cart's position is \(s(t)=t^2+1\) meters, where time \(t\) is in seconds.
+Predict the sign and approximate size of its instantaneous velocity at
+\(t=2\) s from nearby positions, then use the power rule by hand to calculate
+the exact value. The derivative has units of meters per second. Start Calculator
+in **Graphing** mode with an empty workspace; select **Radians**, press **Reset
+view**, and type the row below, pressing **Enter**. Read the numeric result in
+the accessible expression output. Compare it with your prediction, interpret
+the sign as direction of travel, and give the absolute difference from the
+hand value as an error check. Use **Clear all** when finished.
+
+```text
+derivative(t^2+1,2)
+```
+
+**Paper route.** Differentiate \(s(t)\) with the power rule, evaluate at
+\(t=2\), and use the secant from \(t=2\) to \(t=2+h\) to check the limit.

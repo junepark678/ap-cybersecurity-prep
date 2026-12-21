@@ -25,3 +25,12 @@ The outputs \(|x-2|\) approach zero from both sides and (k(2)=0), so the functio
 ## Tangent line equations
 
 Here (m(1)=0) and \(m'(x)=3x^2-1\), so the slope is (2). The line is (y=2(x-1)), which gives (y=0=m(1)) at \(x=1\).
+
+**Calculator lab — Read an instantaneous rate**
+
+By the power rule, \(s'(t)=2t\), so the instantaneous velocity at \(t=2\) s
+is \(4\) m/s, positive in the direction of increasing position. The app row
+`derivative(t^2+1,2)` returns \(4\). The secant slope from \(2\) to \(2+h\)
+is \(((2+h)^2+1-5)/h=4+h\), which tends to \(4\); this supports both the
+size and sign of the result. The calculator error against the exact hand result
+is \(|4-4|=0\) m/s.

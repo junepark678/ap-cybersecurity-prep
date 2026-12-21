@@ -27,3 +27,11 @@ The inverse derivative is \(1/f'(2)=-1/4\). The condition is \(f'(2)\ne0\), alon
 Use quotient and chain rules. The numerator derivative is \(-2x\sin(x^2)\), so
 \[s'(x)=\frac{-2x(x+1)\sin(x^2)-\cos(x^2)}{(x+1)^2}.\]
 At \(x=1\), this is \((-4\sin1-\cos1)/4\). The denominator remains positive near \(1\), and the negative value agrees with both numerator and denominator contributions decreasing the quotient there.
+
+**Calculator lab — Check a nested rate**
+
+Let \(u=2x^2+1\). Then \(q'(x)=3u^2(4x)\), so at \(x=1\), the outer
+derivative factor is \(3(3)^2=27\), the inner derivative factor is \(4\), and
+the product is \(108\). The app row `derivative((2*x^2+1)^3,1)` returns
+approximately \(108\); its absolute error from the exact hand value is
+approximately zero. The positive value means \(q\) is increasing at this input.
