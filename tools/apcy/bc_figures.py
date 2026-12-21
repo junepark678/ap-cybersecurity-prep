@@ -1360,6 +1360,8 @@ def _describe_polar(spec: dict[str, Any]) -> str:
     thetas = [low + (high - low) * i / POLAR_SAMPLES for i in range(POLAR_SAMPLES + 1)]
     values = [r(t) for t in thetas]
     crossings = [t for t, _ in _crossings(r, thetas, values)]
+    if not spec.get("points") and len(crossings) >= 2:
+        return _describe_polar_loops(name, r, low, high, crossings)
     gap = 2 * (high - low) / POLAR_SAMPLES
     touches = []
     for i in range(1, POLAR_SAMPLES):
@@ -1402,6 +1404,49 @@ def _describe_polar(spec: dict[str, Any]) -> str:
         ]
         sentences.append(f"Marked points: {_join(listed)}.")
     return " ".join(sentences)
+
+
+def _describe_polar_loops(
+    name: str, radius: Any, low: float, high: float, crossings: list[float]
+) -> str:
+    """Describe unmarked, pole-crossing petals by visible Cartesian geometry, not θ limits."""
+    boundaries = [*crossings, crossings[0] + (high - low)]
+    loops = []
+    for index, start in enumerate(crossings):
+        end = boundaries[index + 1]
+        # The final arc wraps through the end of the full period.
+        if end <= start:
+            end += high - low
+        count = max(24, int(POLAR_SAMPLES * (end - start) / (high - low)))
+        samples = [start + (end - start) * i / count for i in range(count + 1)]
+        def magnitude(t: float) -> float:
+            return abs(radius(t if t <= high else t - (high - low)))
+
+        magnitudes = [magnitude(t) for t in samples]
+        peak = max(range(1, count), key=lambda i: magnitudes[i])
+        a, b = samples[peak - 1], samples[peak + 1]
+        peak_theta = _refine(magnitude, a, b, True)
+        theta = peak_theta if peak_theta <= high else peak_theta - (high - low)
+        signed_r = radius(theta)
+        x, y = signed_r * math.cos(theta), signed_r * math.sin(theta)
+        distance = math.hypot(x, y)
+        if abs(x) <= 1e-7:
+            position = "upper" if y > 0 else "lower"
+        elif abs(y) <= 1e-7:
+            position = "right" if x > 0 else "left"
+        else:
+            position = ("upper " if y > 0 else "lower ") + ("right" if x > 0 else "left")
+        loops.append((position, x, y, distance))
+    loops.sort(key=lambda loop: (0 if loop[2] > 0 else 1, loop[1]))
+    petals = [
+        f"the {position} loop at {_coords(x, y)}, about {_n(distance)} units from the pole"
+        for position, x, y, distance in loops
+    ]
+    return (
+        f"The polar curve {name} forms {_n(len(loops))} loops meeting at the pole. "
+        f"The farthest point of each loop is {_join(petals)}. Dashed circles mark each whole "
+        "radius, and the polar axis is labelled with the radii."
+    )
 
 
 def check_files(spec_path: Path, svg_path: Path) -> list[str]:
