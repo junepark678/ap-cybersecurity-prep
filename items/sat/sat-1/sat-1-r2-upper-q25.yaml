@@ -36,33 +36,33 @@ passage:
   notes:
   - The rooftop garden at Pinecrest Academy was planted in 2019; it occupies about 400 square meters of a flat roof that is 1,000 square meters in total.
   - Its beds hold sedum and native grasses chosen to survive dry spells.
-  - During one large storm in 2022, the school's flow meter recorded 12,000 liters of runoff from the whole roof and 4,800 liters from the garden section.
+  - During one large storm in 2022, the school's flow meter recorded 12,000 liters of runoff from the whole roof and 3,600 liters from the garden section.
   - On a hot day that summer, the roof under the garden was about 8 degrees Celsius cooler than the bare roof next door.
 stem:
 - type: paragraph
-  text: The student wants to identify the garden, planting year, and area, and calculate the share of the whole roof's runoff that came from the garden during the measured storm. The sentence must also keep the 2019 planting date separate from the 2022 measurement. Which choice best meets the goal?
+  text: The student wants to identify the garden and its planting date, and describe the garden's measured runoff as a share of the whole roof's runoff during one storm. Which choice best meets the goal?
 options:
   A: Pinecrest Academy's rooftop garden, planted in 2019 and occupying 400 of the roof's 1,000 square meters, accounted for 40 percent of the whole roof's runoff in one large storm in 2019.
-  B: Pinecrest Academy's rooftop garden, planted in 2019 and occupying 400 of the roof's 1,000 square meters, accounted for 40 percent of the whole roof's runoff in one large storm in 2022.
-  C: Pinecrest Academy's rooftop garden, planted in 2019 and occupying 400 of the roof's 1,000 square meters, accounted for 60 percent of the whole roof's runoff in one large storm in 2022.
-  D: Pinecrest Academy's rooftop garden, planted in 2019 and occupying 400 of the roof's 1,000 square meters, accounted for 40 percent of the whole roof's runoff in every large storm in 2022.
-key: B
+  B: Pinecrest Academy's rooftop garden, planted in 2019 and occupying 400 of the roof's 1,000 square meters, accounted for 30 percent of the whole roof's runoff in every large storm in 2022.
+  C: Pinecrest Academy's rooftop garden, planted in 2019 and occupying 400 of the roof's 1,000 square meters, accounted for 30 percent of the whole roof's runoff in one large storm in 2019.
+  D: Pinecrest Academy's rooftop garden, planted in 2019 and occupying 400 of the roof's 1,000 square meters, accounted for 30 percent of the whole roof's runoff in one large storm in 2022.
+key: D
 support:
   notes:
   - 1
   - 3
 rationale:
 - type: paragraph
-  text: Choice B is correct. The garden section produced 4,800 of the whole roof's 12,000 liters of runoff, so 4,800 ÷ 12,000 = 40 percent. It identifies the 400-square-meter garden and keeps its 2019 planting date distinct from the single 2022 storm measurement.
+  text: Choice D is correct. The garden section produced 3,600 of the whole roof's 12,000 liters of runoff, so 3,600 ÷ 12,000 = 30 percent. It identifies the 400-square-meter garden, gives its 2019 planting date, and ties the measured share to the single 2022 storm.
 - type: paragraph
-  text: Choice A assigns the measured storm to 2019 rather than 2022. Choice C gives 60 percent, not 4,800 ÷ 12,000. Choice D extends a one-storm result to every large storm. Each error changes a fact or scope given in the notes.
+  text: Choice A assigns the measured storm to 2019 rather than 2022 and gives the area share (40 percent) as the runoff share. Choice B extends a one-storm result to every large storm. Choice C assigns the measured storm to 2019. Each error changes a fact or scope given in the notes.
 distractors:
   - option: A
-    error: date-confusion
-    note: The planting occurred in 2019, but runoff was measured during a 2022 storm.
-  - option: C
-    error: incorrect-calculation
-    note: The garden's 4,800 liters are 40 percent of the whole-roof total of 12,000 liters, not 60 percent.
-  - option: D
+    error: area-runoff-confusion-and-date-confusion
+    note: Forty percent is the garden's share of roof area; the measured runoff share is 3,600 ÷ 12,000 = 30 percent, during a 2022 storm.
+  - option: B
     error: storm-scope-overclaim
     note: The notes report measurements for one large storm and do not establish the same share for every storm.
+  - option: C
+    error: date-confusion
+    note: The planting occurred in 2019, but runoff was measured during a 2022 storm.
