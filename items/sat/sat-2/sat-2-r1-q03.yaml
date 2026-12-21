@@ -24,47 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: sculpture-inventory-locations
-  evidence_kind: catalog-record-and-added-access
-  direction: preserve-entry-add-navigation
+  concept: frequency-selective-echo-reduction
+  evidence_kind: uneven-frequency-response-and-residual-echo
+  direction: reduce-without-eliminating
 passage:
   kind: text
   paragraphs:
-  - A museum registrar is reconciling two inventories of a sculpture collection. The older ledger
-    lists objects by donor; a newer one keeps those donor entries but adds each sculpture's current
-    gallery and case number. The added locations let staff find an object without changing the record
-    of who gave it. In this way, the newer inventory ______ the older one by making the collection
-    easier to navigate.
+  - In a small concert hall, engineers tested wall panels made from two materials. Both reduced
+    the sharpest echoes, but measurements showed that the felt panels cut high-frequency reverberation
+    much more than low-frequency reverberation. The low notes remained audible after the panels
+    were installed, and the room still had a measurable echo. The felt therefore ______ the room's
+    reverberation without eliminating it.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
 options:
-  A: retracts
-  B: extends
-  C: conceals
-  D: duplicates
+  A: amplified
+  B: dampened
+  C: equalized
+  D: masked
 key: B
 support:
   quotes:
-  - keeps those donor entries but adds each sculpture's current gallery and case number
-  - let staff find an object
+  - cut high-frequency reverberation much more than low-frequency reverberation
+  - The low notes remained audible
+  - still had a measurable echo
 rationale:
 - type: paragraph
-  text: Choice B is correct. It preserves the donor record and adds current locations, giving the
-    inventory a further use.
+  text: Choice B is correct. The panels reduced the echo, especially at high frequencies, while
+    leaving some reverberation.
 - type: paragraph
-  text: Choice A is incorrect. Nothing is withdrawn; current locations are added.
+  text: Choice A is incorrect. The measured reverberation decreased rather than grew.
 - type: paragraph
-  text: Choice C is incorrect. The case numbers make objects easier to locate.
+  text: Choice C is incorrect. The reduction was stronger for high frequencies, so the panels did
+    not make the reverberation uniform.
 - type: paragraph
-  text: Choice D is incorrect. The current locations add information absent from the older ledger.
+  text: Choice D is incorrect. Masking would make an echo harder to hear without reducing reverberation;
+    the measurements show an actual reduction.
 distractors:
 - option: A
-  error: reverses-addition
-  note: Nothing is withdrawn; current locations are added.
+  error: reverses-effect
+  note: The measured reverberation decreased rather than grew.
 - option: C
-  error: reverses-access
-  note: The case numbers make objects easier to locate.
+  error: overstates-uniformity
+  note: The reduction was stronger for high frequencies, so the panels did not make the reverberation
+    uniform.
 - option: D
-  error: misses-new-information
-  note: The current locations add information absent from the older ledger.
+  error: changes-effect
+  note: Masking would make an echo harder to hear without reducing reverberation; the measurements
+    show an actual reduction.

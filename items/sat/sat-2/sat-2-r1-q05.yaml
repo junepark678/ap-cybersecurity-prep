@@ -24,48 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: council-record-source-links
-  evidence_kind: index-fields-and-linked-primary-record
-  direction: follow-decision-to-source
+  concept: authorship-evidence-limits
+  evidence_kind: compatible-materials-and-ambiguous-signature-sequence
+  direction: withhold-attribution
 passage:
   kind: text
   paragraphs:
-  - A county archive is indexing handwritten minutes from neighborhood councils. The new catalog
-    records each meeting's date, district, and agenda topics, and links each entry to a scan. Researchers
-    can therefore move from a broad search to the original page. Because some ink has faded, the
-    catalog flags vote totals that cannot be read confidently rather than supplying estimates. Its
-    entries make council decisions more ______ across decades.
+  - A conservator examined a portrait whose signature had been added over a later layer of varnish.
+    The canvas and pigments match the artist's documented materials, but the signature's position
+    and the varnish sequence leave open whether it was added by the artist or by a later owner.
+    The museum's catalog therefore describes the portrait's authorship as ______, while recording
+    the physical findings separately.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
 options:
-  A: legible
-  B: traceable
-  C: definitive
-  D: uniform
+  A: verified
+  B: uncertain
+  C: disputed
+  D: irrelevant
 key: B
 support:
   quotes:
-  - records each meeting's date, district, and agenda topics
-  - links each entry to a scan
-  - flags vote totals that cannot be read confidently
+  - match the artist's documented materials
+  - leave open whether it was added by the artist or by a later owner
+  - recording the physical findings separately
 rationale:
 - type: paragraph
-  text: Choice B is correct. The date and district fields organize searches, and each entry leads
-    to its source scan.
+  text: Choice B is correct. The material evidence is compatible with the artist, but the signature
+    and varnish sequence leave authorship unresolved.
 - type: paragraph
-  text: Choice A is incorrect. A link to a scan does not make faded handwriting easier to read.
+  text: Choice A is incorrect. The findings do not establish who made the portrait.
 - type: paragraph
-  text: Choice C is incorrect. Unclear vote totals are flagged, not resolved.
+  text: Choice C is incorrect. The passage reports unresolved evidence, not disagreement among researchers.
 - type: paragraph
-  text: Choice D is incorrect. The catalog organizes varied records without making them alike.
+  text: Choice D is incorrect. The authorship question remains relevant enough to be recorded in
+    the catalog.
 distractors:
 - option: A
-  error: confuses-access-with-clarity
-  note: A link to a scan does not make faded handwriting easier to read.
+  error: overstates-evidence
+  note: The findings do not establish who made the portrait.
 - option: C
-  error: overstates-certainty
-  note: Unclear vote totals are flagged, not resolved.
+  error: adds-conflict
+  note: The passage reports unresolved evidence, not disagreement among researchers.
 - option: D
-  error: confuses-index-with-standardization
-  note: The catalog organizes varied records without making them alike.
+  error: misstates-significance
+  note: The authorship question remains relevant enough to be recorded in the catalog.
