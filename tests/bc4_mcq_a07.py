@@ -93,20 +93,17 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     slopes = [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(points, points[1:])]
     corners = [points[i][0] for i in range(1, len(points) - 1) if slopes[i - 1] != slopes[i]]
-    # Independent check: each of the five interior vertices has unequal one-sided secants.
-    secants = [
-        (
-            (points[i][1] - points[i - 1][1]) / (points[i][0] - points[i - 1][0]),
-            (points[i + 1][1] - points[i][1]) / (points[i + 1][0] - points[i][0]),
-        )
-        for i in range(1, len(points) - 1)
-    ]
-    by_one_sided_slopes = sum(a != b for a, b in secants)
+    # Every join is a peak or a valley on this zigzag, so neither side can
+    # approach it with the same slope. The segments between joins are smooth.
+    peaks = sum(a[1] < b[1] > c[1] for a, b, c in zip(points, points[1:], points[2:]))
+    valleys = sum(a[1] > b[1] < c[1] for a, b, c in zip(points, points[1:], points[2:]))
     answer = len(corners)
-    need(answer == by_one_sided_slopes == 5, "corner count and one-sided slope count disagree")
+    need(answer == peaks + valleys == len(points) - 2, "all interior turns are corners")
+    segments = list(zip(points, points[1:]))
+    gaps = sum(end != start for (_, end), (start, _) in zip(segments, segments[1:]))
     options = option_values(item)
     need(
-        options == {"A": Fraction(0), "B": Fraction(1), "C": Fraction(3), "D": Fraction(5)},
+        options == {"A": gaps, "B": peaks, "C": sum(x != 0 for x in corners), "D": answer},
         "all four graph-count options",
     )
     keyed(item, [k for k, v in options.items() if v == answer])
@@ -115,13 +112,13 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
             "A": "count-no-corners",
-            "B": "count-only-largest-corner",
-            "C": "count-three-prominent-corners",
+            "B": "count-only-peaks",
+            "C": "omit-corner-on-axis",
         },
         "all distractor errors",
     )
     return record(
-        "exact", str(answer), ["compare-adjacent-segment-slopes", "count-one-sided-slope-failures"]
+        "exact", str(answer), ["compare-adjacent-segment-slopes", "count-peaks-and-valleys"]
     )
 
 
@@ -221,6 +218,15 @@ def check_q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 
 def mutation_checks() -> None:
+    original = load(Q07)
+    original["options"]["C"] = r"\(3\)"
+    try:
+        check_q07(original)
+    except CheckFailure:
+        pass
+    else:
+        raise AssertionError(f"{Q07} accepted an incorrect off-axis corner count")
+
     for item_id, check, field, value in (
         (Q07, check_q07, "x_c1", -1),
         (Q08, check_q08, "scale", 4),

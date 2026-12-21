@@ -1,0 +1,89 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q22
+slot:
+  number: 22
+  module: mcq-a
+  unit: 6
+  strand: u6-substitution
+  skill_group: 1.C-1.D
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: table, concept: substitution-with-tabulated-integrals}
+stem:
+- type: paragraph
+  text: The table gives selected values of an antiderivative \(F\) of the continuous function \(f\).
+- type: table
+  columns: ['\(u\)', '\(F(u)\)']
+  rows:
+  - ['\(2\)', '\(7\)']
+  - ['\(3\)', '\(5\)']
+  - ['\(5\)', '\(11\)']
+  - ['\(10\)', '\(3\)']
+  alt: 'Table of values. u = 2, F(u) = 7; u = 3, F(u) = 5; u = 5, F(u) = 11; u = 10, F(u) = 3.'
+- type: paragraph
+  text: 'What is the value of \(\int_{2}^{3} 6x f(x^{2}+1)\,dx\)?'
+options:
+  A: \(-24\)
+  B: \(-8\)
+  C: \(-6\)
+  D: \(9\)
+key: A
+solution:
+- type: paragraph
+  text: >-
+    With \(u=x^{2}+1\), we have \(du=2x\,dx\), so \(6x\,dx=3\,du\).
+    The new limits are \(5\) and \(10\). The integral is
+    \(3\int_{5}^{10} f(u)\,du=3(F(10)-F(5))=3(3-11)=-24\).
+methods:
+- name: substitution-and-antiderivative-table
+  summary: 'Change to \(u=x^{2}+1\), carrying the scale factor and transforming both bounds, and apply the Fundamental Theorem of Calculus.'
+- name: chain-rule-antiderivative
+  summary: 'Differentiate \(3F(x^{2}+1)\) to verify it is an antiderivative of the original integrand, then evaluate it at the original limits.'
+distractors:
+- option: B
+  error: omit-substitution-scale
+  note: 'Uses the new limits but replaces \(6x\,dx\) with \(du\), giving \(F(10)-F(5)=-8\).'
+- option: C
+  error: keep-original-bounds
+  note: 'Keeps the scale factor but uses the original limits in the transformed integral, giving \(3(F(3)-F(2))=-6\).'
+- option: D
+  error: use-only-upper-endpoint
+  note: 'Evaluates the antiderivative at the upper endpoint only, giving \(3F(10)=9\).'
+skeleton: Rescale the integrand under substitution, transform both bounds, and use the tabulated antiderivative to find the signed change.
+params:
+  lower_x: 2
+  upper_x: 3
+  scale: 6
+  power: 2
+  shift: 1
+  lower_u: 5
+  upper_u: 10
+  f_at_lower_x: 7
+  f_at_upper_x: 5
+  f_at_lower_u: 11
+  f_at_upper_u: 3
+bindings:
+- {in: stem, at: '0', text: 'The table gives selected values of an antiderivative \(F\) of the continuous function \(f\).'}
+- {in: stem, at: '1.columns.0', text: '\(u\)'}
+- {in: stem, at: '1.columns.1', text: '\(F(u)\)'}
+- {in: stem, at: '1.rows.0.0', text: '\(<<lower_x>>\)'}
+- {in: stem, at: '1.rows.0.1', text: '\(<<f_at_lower_x>>\)'}
+- {in: stem, at: '1.rows.1.0', text: '\(<<upper_x>>\)'}
+- {in: stem, at: '1.rows.1.1', text: '\(<<f_at_upper_x>>\)'}
+- {in: stem, at: '1.rows.2.0', text: '\(<<lower_u>>\)'}
+- {in: stem, at: '1.rows.2.1', text: '\(<<f_at_lower_u>>\)'}
+- {in: stem, at: '1.rows.3.0', text: '\(<<upper_u>>\)'}
+- {in: stem, at: '1.rows.3.1', text: '\(<<f_at_upper_u>>\)'}
+- {in: stem, at: '2', text: 'What is the value of \(\int_{<<lower_x>>}^{<<upper_x>>} <<scale>>x f(x^{<<power>>}+<<shift>>)\,dx\)?'}
+task: 'What is the value of \(\int_{2}^{3} 6x f(x^{2}+1)\,dx\)?'
