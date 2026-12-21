@@ -1097,7 +1097,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q02
   response_format: choice-4
-  item_hash: 2c996f4a8d25358334fc1939f40c172f0a86010a16769354be8e07ae13d1a9cf
+  item_hash: 568ef93150dba4678443742c8d1297493b4c82c1856d597c36de2f079a343a55
   slot_hash: 44ac89697673ed9699c3982ef09a1bffacf23322cfbf54eeca3792b78d05448d
   author:
     model: claude-sonnet-5-5
@@ -5227,7 +5227,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q07
   response_format: spr
-  item_hash: 81bdeaa3d5443d2c9326c29f5b09afc9d35bf698081031c8efa76ea7d91e45e5
+  item_hash: 228bf286aa9868a4c589905bddf846b47ec37f7973b97a463ec65b09e5789b34
   slot_hash: 1246652287b899e3eb53f1d6b0103bcecc307e32731f1c09ab86590be6511052
   author:
     model: claude-sonnet-5-5
@@ -5238,9 +5238,10 @@ rows:
     methods:
     - the two cases of the absolute value
     - rational scan of the equation itself
-    reference: '|2x - 11| = x + 2: y = 15 and 5, sum 20'
+    reference: '|2x - 11| = x + 2: intersections x = 13 and 3, midpoint x = 8, vertex x = 11/2, horizontal
+      distance 5/2'
     accepted_forms:
-    - '20'
+    - '2.5'
     distractors: reproduced
     result: pass
   screens:
