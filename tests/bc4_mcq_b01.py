@@ -37,12 +37,17 @@ def check_error_names(item: dict[str, Any], expected: dict[str, str]) -> None:
 def check_q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = load(Q01) if item is None else item
     branch = "<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)"
+    stem = (
+        r"The graph shows the branches of \(f(x)=<<horizontal>>-1/(x-<<vertical>>)\), "
+        "which extend beyond the viewing window. Which asymptote is suggested by the graph?"
+    )
     horizontal, vertical = inputs(
         item,
         "horizontal",
         "vertical",
         task="Which asymptote is suggested by the graph?",
         bindings=[
+            bound("stem", stem, "0"),
             bound("figure", branch, "curves.f-left.expr"),
             bound("figure", "Left branch of f", "curves.f-left.label"),
             bound("figure", branch, "curves.f-right.expr"),

@@ -38,8 +38,9 @@ GRAPH_EXPRESSIONS = {
 Q11_BINDINGS = [
     bound(
         "stem",
-        r"The dashed curve is the graph of \(f\). Consider the second-degree Taylor "
-        r"polynomial for \(f\) centered at \(x=<<center>>\). " + Q11_TASK,
+        r"The dashed curve labeled \(y=f(x)\) represents \(f(x)=\cos x\) (in radians). "
+        r"Consider the second-degree Taylor polynomial for \(f\) centered at "
+        r"\(x=<<center>>\). " + Q11_TASK,
         "0",
     ),
     *[bound("figure", expr, f"curves.{name}.expr") for name, expr in GRAPH_EXPRESSIONS.items()],
@@ -165,7 +166,10 @@ def check_q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
     at = float(center)
     f_value, f_slope, f_curvature = math.cos(at), -math.sin(at), -math.cos(at)
-    need(f_value == height, "common height given by the figure")
+    need(
+        (f_value, f_slope, f_curvature) == (1.0, 0.0, -1.0) and height == 1,
+        "cosine derivatives at zero",
+    )
     coefficients = {}
     for letter in "ABCD":
         curve = curves[letter.lower()]
@@ -177,6 +181,16 @@ def check_q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         coefficients[letter] = ((high - low) / 2, (high + low) / 2 - middle)
         need(middle == f_value, f"curve {letter} shares the reference height")
     correct = (f_slope, f_curvature / math.factorial(int(degree)))
+    need(correct == (0, -0.5), "Taylor polynomial is 1-x²/2")
+    need(
+        abs(math.cos(1) - compile_expr(curves["f"]["expr"])(1)) < 1e-12,
+        "visual comparison at x=1",
+    )
+    need(abs(compile_expr(curves["d"]["expr"])(1) - 0.5) < 1e-12, "curve D is 1-x²/2 at x=1")
+    d_graph = compile_expr(curves["d"]["expr"])
+    b_graph = compile_expr(curves["b"]["expr"])
+    need(abs(d_graph(math.sqrt(2))) < 1e-12, "curve D zero crossings at ±sqrt(2)")
+    need(abs(b_graph(1)) < 1e-12 and math.sqrt(2) < math.pi / 2, "D crosses between B and cosine")
     keyed(item, [letter for letter, pair in coefficients.items() if pair == correct])
     need(item["key"] == item["slot"]["planned_key"] == "D", "frozen key")
     need(item["slot"]["check"] == "editorial", "frozen check kind")
