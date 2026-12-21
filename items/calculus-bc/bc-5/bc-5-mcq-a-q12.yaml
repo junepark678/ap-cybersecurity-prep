@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q12
+slot:
+  number: 12
+  module: mcq-a
+  unit: 6
+  strand: u6-algebraic-prep
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: setup
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: set-up, given: formula, concept: rewrite-by-completing-square}
+stem:
+  - type: paragraph
+    text: 'Which expression is equivalent to (x^2-8x+19) when written in the form ((x-h)^2+k)?'
+options:
+  A: '\((x-4)^2+19\)'
+  B: '\((x-8)^2-45\)'
+  C: '\((x-4)^2+19\)'
+  D: '\((x-4)^2+3\)'
+key: D
+solution:
+  - type: paragraph
+    text: 'Half of the coefficient of x is (-4), and its square is 16. Therefore (x^2-8x+19=(x^2-8x+16)+3=(x-4)^2+3), which is choice D.'
+methods:
+  - name: complete-the-square
+    summary: Add and subtract the square of half the linear coefficient, then group the perfect square.
+  - name: expand-and-compare
+    summary: Expand each proposed squared form and compare its linear and constant terms with the given quadratic.
+distractors:
+  - option: A
+    error: leave-constant-outside-square-unchanged
+    note: 'Uses the correct shift (x-4) but fails to subtract the added 16 from the original constant; expansion gives (x^2-8x+35).'
+  - option: B
+    error: use-linear-coefficient-as-shift
+    note: 'Uses 8 instead of half of 8 as the shift; expansion gives (x^2-16x+19), not the given quadratic.'
+  - option: C
+    error: omit-constant-adjustment
+    note: 'Uses the correct square term but leaves the original constant 19 unchanged; expansion gives x²−8x+35.'
+skeleton: Rewrite a quadratic in completed-square form by using half the linear coefficient and adjusting the constant.
+params: {linear: -8, constant: 19, half_linear: -4, square: 16, remainder: 3}
+bindings:
+  - {in: stem, at: '0', text: 'Which expression is equivalent to \(x^2<<linear>>x+<<constant>>\) when written in the form \((x-h)^2+k\)?'}
+task: 'Which expression is equivalent to (x^2-8x+19) when written in the form \((x-h)^2+k\)?'

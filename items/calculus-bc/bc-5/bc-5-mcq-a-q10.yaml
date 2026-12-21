@@ -1,0 +1,66 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q10
+slot:
+  number: 10
+  module: mcq-a
+  unit: 5
+  strand: u5-concavity
+  skill_group: 3.B-3.D
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: classify, given: sign-table, concept: second-derivative-test-from-table}
+stem:
+  - type: paragraph
+    text: 'The table gives the sign of \\(f''(x)\\) at every point in each listed open interval for a twice-differentiable function \\(f\\). On which interval is the graph of \\(f\\) concave up?'
+  - type: table
+    columns: ['Interval or range', '\(-3 < x < -1\)', '\(-1 < x < 2\)', '\(2 < x < 5\)']
+    rows:
+      - ['Sign of \(f''(x)\) throughout interval', '−', '+', '−']
+    alt: 'Table of values. Interval = −3 < x < −1, −1 < x < 2, 2 < x < 5; Sign of f''(x) throughout interval = negative, positive, negative.'
+options:
+  A: '\((-3,-1)\)'
+  B: '\((2,5)\)'
+  C: '\((-3,-1)\) and \((2,5)\)'
+  D: '\((-1,2)\)'
+key: D
+solution:
+  - type: paragraph
+    text: 'A function is concave up on an interval where its second derivative is positive throughout that interval. The table states that \\(f''(x)>0\\) throughout \\((-1,2)\\), so the graph is concave up there.'
+methods:
+  - name: second-derivative-sign
+    summary: Identify the interval on which the table states that the second derivative is positive throughout.
+  - name: concavity-definition
+    summary: Use that a positive second derivative throughout an interval means the slopes of the tangent lines increase there.
+distractors:
+  - option: A
+    error: select-negative-second-derivative-first
+    note: 'Selects the first interval despite the table stating \\(f''(x)<0\\) throughout it; that sign indicates concave down.'
+  - option: B
+    error: select-negative-second-derivative-last
+    note: 'Selects the last interval despite the table stating \\(f''(x)<0\\) throughout it; that sign indicates concave down.'
+  - option: C
+    error: treat-negative-second-derivative-as-concave-up
+    note: 'Combines both intervals with negative second derivative, reversing the concavity test on each.'
+skeleton: Classify concavity directly from the sign of the second derivative stated throughout each interval.
+params: {left: -3, first: -1, second: 2, right: 5}
+bindings:
+  - {in: stem, at: '0', text: 'The table gives the sign of \(f''(x)\) at every point in each listed open interval for a twice-differentiable function \(f\). On which interval is the graph of \(f\) concave up?'}
+  - {in: stem, at: 1.columns.1, text: '\(<<left>> < x < <<first>>\)'}
+  - {in: stem, at: 1.columns.2, text: '\(<<first>> < x < <<second>>\)'}
+  - {in: stem, at: 1.columns.3, text: '\(<<second>> < x < <<right>>\)'}
+  - {in: stem, at: 1.rows.0.0, text: 'Sign of \(f''(x)\) throughout interval'}
+  - {in: stem, at: 1.rows.0.1, text: '−'}
+  - {in: stem, at: 1.rows.0.2, text: '+'}
+  - {in: stem, at: 1.rows.0.3, text: '−'}
+task: 'On which interval is the graph of \\(f''(x)\\) concave up?'

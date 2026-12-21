@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q11
+slot:
+  number: 11
+  module: mcq-a
+  unit: 3
+  strand: u3-implicit
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: compute, given: implicit, concept: implicit-derivative-expression-trig}
+stem:
+  - type: paragraph
+    text: 'If (x^2+xy+y^2=7), what is \(\frac{dy}{dx}\) at the point \((1,2)\)?'
+options:
+  A: '\(-\frac{5}{4}\)'
+  B: '\(\frac{4}{5}\)'
+  C: '\(-\frac{4}{5}\)'
+  D: '\(\frac{5}{4}\)'
+key: C
+solution:
+  - type: paragraph
+    text: 'Differentiate implicitly: (2x+y+x\frac{dy}{dx}+2y\frac{dy}{dx}=0). Thus ((x+2y)\frac{dy}{dx}=-(2x+y)), so at ((1,2)), \(\frac{dy}{dx}=-\frac{2(1)+2}{1+2(2)}=-\frac45\).'
+methods:
+  - name: implicit-differentiation
+    summary: Differentiate each term with respect to x, treating y as a function of x, and substitute the point.
+  - name: tangent-slope-equation
+    summary: Collect the terms containing dy/dx and solve the resulting linear equation at the specified point.
+distractors:
+  - option: A
+    error: interchange-implicit-numerator-and-denominator
+    note: 'Uses the negative reciprocal of the correct slope, (-5/4), by swapping (2x+y) and (x+2y).'
+  - option: B
+    error: omit-negative-from-implicit-slope
+    note: 'Gets the correct ratio (4/5) but drops the negative sign when solving for dy/dx.'
+  - option: D
+    error: interchange-ratio-and-drop-negative
+    note: 'Swaps the numerator and denominator and also drops the negative sign, giving (5/4).'
+skeleton: Differentiate an implicit algebraic relation involving a product xy and evaluate the slope at a specified point.
+params: {x_value: 1, y_value: 2, constant: 7}
+bindings:
+  - {in: stem, at: '0', text: 'If \(x^2+xy+y^2=<<constant>>\), what is \(\frac{dy}{dx}\) at the point \((<<x_value>>,<<y_value>>)\)?'}
+task: 'If (x^2+xy+y^2=7), what is \(\frac{dy}{dx}\) at the point \((1,2)\)?'
