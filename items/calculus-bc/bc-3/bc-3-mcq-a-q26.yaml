@@ -31,7 +31,7 @@ options:
 key: D
 solution:
 - type: paragraph
-  text: 'For choice D, the ratio of its term to \(1/n^2\) is \(n^2(3n+1)/(n^3+2)\), which approaches 3. Since this limit is positive and finite, the limit comparison test applies, and the series converges with \(\sum 1/n^2\). The other choices have terms asymptotic to a constant multiple of \(1/n\), \(1/n\), and \(1/n^2\) respectively.'
+  text: 'For choice D, the ratio of its term to \(1/n^2\) is \(n^2(3n+1)/(n^3+2)\), which approaches 3. Since this limit is positive and finite, the limit comparison test applies, and the series converges with \(\sum 1/n^2\). Choices A, B, and C are asymptotic to positive multiples of 1/n, so their ratios to 1/n^2 tend to infinity. For D, the ratio tends to 3, so the test establishes convergence.'
 methods:
 - name: limit-comparison
   summary: 'Divide each candidate term by 1/n² and check for a positive finite limit.'
@@ -40,13 +40,13 @@ methods:
 distractors:
 - option: A
   error: compare-leading-powers
-  note: 'Mistake the term’s n⁻¹ behavior for n⁻².'
+  note: 'Mistakes an infinite comparison ratio for a finite one.'
 - option: B
   error: compare-leading-powers
-  note: 'Mistake the term’s n⁻¹ behavior for n⁻².'
+  note: 'Mistakes an infinite comparison ratio for a finite one.'
 - option: C
   error: denominator-degree
-  note: 'This term behaves like 1/n², so the comparison also succeeds.'
+  note: 'Mistakes an infinite comparison ratio for a finite one.'
 skeleton: Compare a rational term with the reference p-series by taking a ratio and evaluating its limit.
 params: {reference_exponent: 2}
 bindings:
