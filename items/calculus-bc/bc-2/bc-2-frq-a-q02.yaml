@@ -73,7 +73,7 @@ parts:
     calculator_path: [{op: evaluate, expr: "(1/2)*((2+cos(x))^2-2^2)*0.4", at: "pi/4", reads: 'area rate in square centimeters per second, 0.6656854 to 7 decimal places'}]
     answer: {text: '\(0.666\) square centimeters per second', value: '0.666'}
     solution:
-      - {type: paragraph, text: 'The solid curve is outside the circle near \(\theta=\frac{\pi}{4}\). Use the rate at which area is swept per radian and the angular speed.'}
+      - {type: paragraph, text: 'The outside-circle area accumulates only while the solid curve is outside the circle, from \(0\) through \(\pi/2\); from \(\pi/2\) to \(\pi\), \(A\) remains constant. Thus the rate formula applies in the interior \(0<\theta<\pi/2\), including the requested evaluation at \(\theta=\pi/4\).'}
       - {type: math-display, tex: '\frac{dA}{dt}=\frac12((2+\cos\theta)^2-2^2)\frac{d\theta}{dt}'}
       - {type: math-display, tex: '\frac12((2+\cos(\pi/4))^2-2^2)(0.4)\approx0.666\text{ cm}^2/\text{s}'}
     methods: [{name: chain-rule-area-rate, summary: Differentiate the area integral with respect to its upper limit and multiply by dθ/dt.}, {name: geometric-rate, summary: Use the polar area swept per radian and multiply by the angular speed.}]
@@ -92,7 +92,7 @@ parts:
     calculator_path: [{op: derivative, expr: "(1/2)*((2+cos(x))^2-2^2)*0.4", at: "pi/3", reads: 'derivative of the area rate with respect to angle, −0.8660254 to 7 decimal places'}]
     answer: {text: 'The area rate is decreasing because its derivative with respect to the angle is negative.', value: '-0.866'}
     solution:
-      - {type: paragraph, text: 'Near the stated angle, the solid curve is outside the circle. Write \(Q(\theta)=\frac{dA}{dt}\) for the area rate.'}
+      - {type: paragraph, text: 'The outside-circle area accumulates only through \(\theta=\pi/2\), then remains constant until \(\pi\). The rate formula applies in the interior \(0<\theta<\pi/2\); the stated angle \(\pi/3\) is in this interval. Write \(Q(\theta)=\frac{dA}{dt}\) for the area rate there.'}
       - {type: math-display, tex: 'Q(\theta)=\frac12((2+\cos\theta)^2-2^2)(0.4),\quad \frac{dQ}{d\theta}=-0.4(2+\cos\theta)\sin\theta'}
       - {type: paragraph, text: 'Since \(\frac{dQ}{d\theta}=-\frac{\sqrt{3}}{2}<0\) at \(\theta=\frac{\pi}{3}\), the area rate is decreasing as the angle increases.'}
     methods: [{name: differentiate-area-rate, summary: Differentiate the area rate with respect to the angle and evaluate at the stated angle.}, {name: calculator-derivative, summary: Evaluate the numerical derivative of the area rate with respect to the angle and use its sign.}]
