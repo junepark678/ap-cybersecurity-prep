@@ -444,6 +444,79 @@
       "notes": [{ "kind": "zero", "ids": ["r1", "r2"], "from": "-10", "to": "10", "fromText": "-10", "toText": "10" }]
     },
     {
+      "name": "a bell curve far out is tiny, not zero (calculator size)",
+      "rows": ["e^(-2x^2)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "e^(-2x^2) is positive for every x and largest at x = 0, where it is 1. Past x = 4.6 it is below 1e-20 (1.9e-22 at x = 5), far above its own rounding, so it is not zero anywhere: no stretch of zeros (review round 4 of #460).",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0", "y": "1", "text": "(0, 1)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a damped sine keeps every root and turn far out, where it is near 1e-77 (calculator size)",
+      "rows": ["e^(-2x^2)*sin(x)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "e^(-2x^2) sin(x) is zero exactly where sin(x) is: at k pi, crossing each time. Its derivative is e^(-2x^2)(cos(x) - 4x sin(x)), zero where tan(x) = 1/(4x): once between each two roots, solved by Newton's method in 80-digit Decimal and written to 40 places; the function is odd. Beyond x = 3 the values are tiny (about 1e-77 next to 3 pi) but far above their rounding, so each sign change is a root (review round 4 of #460).",
+      "points": [
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-9.4512233961082545893432740827867924638512", "y": "6.839891013386084310953520645881e-80" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-6.3227047607941035439461949595611801376858", "y": "-7.472539590186356480877627221499e-37" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3.2190985752780746965547990642067712396534", "y": "7.727940644896802564057457770886e-11" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-0.4800944369573914297131587028920144749239", "y": "-0.2912805349865387057514943951787" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "0.4800944369573914297131587028920144749239", "y": "0.2912805349865387057514943951787" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3.2190985752780746965547990642067712396534", "y": "-7.727940644896802564057457770886e-11" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "6.3227047607941035439461949595611801376858", "y": "7.472539590186356480877627221499e-37" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "9.4512233961082545893432740827867924638512", "y": "-6.839891013386084310953520645881e-80" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a sine and its Taylor polynomial cross once, at the origin, though they agree there to within rounding",
+      "rows": ["sin(x)", "x-x^3/6+x^5/120"],
+      "derivation": "sin(x) - (x - x^3/6 + x^5/120) = -x^7/5040 + x^9/362880 - ..., which is below 0 for every x > 0 and above 0 for every x < 0 (the polynomial is above the sine for x > 0): one crossing, at 0. For about a hundredth either side they differ by less than their rounding, so the crossing can be placed only to within that, not to the twelfth digit (maxXError, maxYError); it is still one crossing, not a stretch where they are equal (review round 4 of #460). sin has roots at k pi and turns at pi/2 + k pi. The polynomial is x(1 - x^2/6 + x^4/120), and x^4 - 20x^2 + 120 has no real roots: one root, at 0. It turns where 1 - x^2/2 + x^4/24 = 0, at x^2 = 6 -/+ sqrt(12); there x^4 = 12x^2 - 24, so its value is x(12 - x^2)/15.",
+      "points": [
+        { "kinds": ["root"], "ids": ["r1"], "x": "-3*pi", "y": "0", "text": "(-9.42477796077, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-5*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-2*pi", "y": "0", "text": "(-6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "-3*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "-pi", "y": "0", "text": "(-3.14159265359, 0)" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "-sqrt(6+sqrt(12))", "y": "-sqrt(6+sqrt(12))*(6-sqrt(12))/15" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "-sqrt(6-sqrt(12))", "y": "-sqrt(6-sqrt(12))*(6+sqrt(12))/15" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "-pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["root"], "ids": ["r2"], "x": "0", "y": "0", "text": "(0, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "0", "y": "0", "maxXError": 0.02, "maxYError": 0.02, "text": "(0, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "pi/2", "y": "1" },
+        { "kinds": ["maximum"], "ids": ["r2"], "x": "sqrt(6-sqrt(12))", "y": "sqrt(6-sqrt(12))*(6+sqrt(12))/15" },
+        { "kinds": ["minimum"], "ids": ["r2"], "x": "sqrt(6+sqrt(12))", "y": "sqrt(6+sqrt(12))*(6-sqrt(12))/15" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "pi", "y": "0", "text": "(3.14159265359, 0)" },
+        { "kinds": ["minimum"], "ids": ["r1"], "x": "3*pi/2", "y": "-1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "2*pi", "y": "0", "text": "(6.28318530718, 0)" },
+        { "kinds": ["maximum"], "ids": ["r1"], "x": "5*pi/2", "y": "1" },
+        { "kinds": ["root"], "ids": ["r1"], "x": "3*pi", "y": "0", "text": "(9.42477796077, 0)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "a step function and a slightly tilted copy cross at 1/2, though each jumps by 1",
+      "rows": ["floor(x)", "floor(x)+0.00001(x-0.5)"],
+      "derivation": "The rows differ by 0.00001(x - 0.5), which changes sign at x = 1/2 only, where floor(x) = 0: one crossing at (1/2, 0). The second row is zero there and nowhere else (beyond [0, 1) floor(x) is a nonzero whole number, which 0.00001(x - 0.5) cannot cancel in this view). floor(x) is 0 for every x in [0, 1). The jumps of 1 at each whole number are not rounding (review round 4 of #460).",
+      "points": [
+        { "kinds": ["root"], "ids": ["r2"], "x": "1/2", "y": "0", "text": "(0.5, 0)" },
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1/2", "y": "0", "text": "(0.5, 0)" }
+      ],
+      "notes": [{ "kind": "zero", "ids": ["r1"], "from": "0", "to": "1", "fromText": "0", "toText": "1" }]
+    },
+    {
       "name": "a malformed row is reported, and only the other row's points are listed",
       "rows": ["2x+", "x^2"],
       "malformed": ["r1"],

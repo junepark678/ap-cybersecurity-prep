@@ -29,6 +29,11 @@ export interface PlottableFunction {
   /** Evaluates at one point at once, with a fresh budget. For readouts, where one point costs microseconds. */
   readonly valueAt: (x: number) => number | Failure;
   /**
+   * The size of the values an evaluation at x works with, which its rounding is relative to, where that can be far larger
+   * than the value: a fitted curve sums terms whose coefficients carry the fit's own rounding. Absent: the value's own size.
+   */
+  readonly sizeAt?: (x: number) => number;
+  /**
    * Why the function cannot be evaluated at any x (a row it names failed), or null. Evaluates the rows it names, once,
    * the first time any function of the set is evaluated.
    */

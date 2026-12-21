@@ -369,3 +369,51 @@ describe('the same curve twice, to within rounding (review round 3 of #460)', ()
     expect(result.notes).toEqual([]);
   });
 });
+
+describe('a small difference that is far above its own rounding is real (review round 4 of #460)', () => {
+  const SIZES = [[321, 199], [800, 400]] as const;
+  const intersections = (result: PointsResult) => result.points.filter(point => point.kinds.includes('intersection'));
+  const zeroNotes = (result: PointsResult) => result.notes.map(note => note.kind === 'zero' ? `${note.ids.join('&')} ${note.fromText}..${note.toText}` : note.kind);
+
+  it.each(SIZES)('says e^(-2x^2) has one maximum and is zero nowhere, though it is below 1e-20 past x = 4.6, at %i by %i', (columns, height) => {
+    // At x = 5 it is 1.9e-22, and its rounding there is about 1e-37: tiny, but nothing like rounding.
+    const result = runSized(['e^(-2x^2)'], columns, height);
+    expect(kinds(result)).toEqual(['maximum:r1@0']);
+    expect(result.notes).toEqual([]);
+    const beside = runSized(['e^(-2x^2)', '0'], columns, height);
+    expect(intersections(beside)).toEqual([]);
+    expect(zeroNotes(beside)).toEqual(['r2 -10..10']);
+  });
+
+  it.each(SIZES)('keeps the roots of e^(-2x^2)sin(x) at every multiple of pi in the view and its eight extrema, at %i by %i', (columns, height) => {
+    // At 3pi the value is near 1e-77 on either side, yet each sign change is a real root.
+    const result = runSized(['e^(-2x^2)*sin(x)'], columns, height);
+    expect(result.points).toHaveLength(15);
+    const found = roots(result);
+    expect(found).toHaveLength(7);
+    found.forEach((x, index) => expect(Math.abs(x - (index - 3) * Math.PI)).toBeLessThanOrEqual(1e-9));
+    expect(result.points.filter(point => point.kinds.includes('maximum') || point.kinds.includes('minimum'))).toHaveLength(8);
+    expect(result.notes).toEqual([]);
+  });
+
+  it.each(SIZES)('lists one crossing of sin(x) and x - x^3/6 + x^5/120, at the origin, not a stretch where they are equal, at %i by %i', (columns, height) => {
+    // They differ by about x^7/5040, under a unit in the last place of x within a few hundredths of 0.
+    const result = runSized(['sin(x)', 'x-x^3/6+x^5/120'], columns, height);
+    const [crossing, ...others] = intersections(result);
+    expect(others).toEqual([]);
+    expect(crossing!.ids).toEqual(['r1', 'r2']);
+    expect(Math.abs(crossing!.x)).toBeLessThanOrEqual(crossing!.xError);
+    expect([crossing!.xText, crossing!.yText]).toEqual(['0', '0']);
+    expect(result.points).toHaveLength(19);
+    expect(result.notes).toEqual([]);
+  });
+
+  it.each(SIZES)('keeps the crossing of floor(x) and floor(x) + 0.00001(x - 0.5) at 1/2, though each jumps by 1, at %i by %i', (columns, height) => {
+    // The jumps of floor make the values beside them wander by 1; samples beside a break are not asked how much they wander.
+    const result = runSized(['floor(x)', 'floor(x)+0.00001(x-0.5)'], columns, height);
+    const [crossing, ...others] = intersections(result);
+    expect(others).toEqual([]);
+    expect([crossing!.xText, crossing!.yText]).toEqual(['0.5', '0']);
+    expect(zeroNotes(result)).toEqual(['r1 0..1']);
+  });
+});

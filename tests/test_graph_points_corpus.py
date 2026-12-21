@@ -72,6 +72,7 @@ def guard(condition):
 DECIMAL = {
     "num": lambda text: D(text),
     "pi": PI,
+    "e": D(1).exp(),
     "sqrt": lambda v: (guard(v >= 0), v.sqrt())[1],
     "ln": lambda v: (guard(v > 0), v.ln())[1],
     "exp": lambda v: v.exp(),
@@ -88,6 +89,7 @@ DECIMAL = {
 FLOAT = {
     "__builtins__": {},
     "pi": math.pi,
+    "e": math.e,
     "sqrt": math.sqrt,
     "ln": math.log,
     "exp": math.exp,
@@ -127,8 +129,8 @@ def evaluate(tree, x, ops):
         if isinstance(node, ast.Name):
             if node.id == "x" and x is not None:
                 return x
-            if node.id == "pi":
-                return ops["pi"]
+            if node.id in ("pi", "e"):
+                return ops[node.id]
             raise ValueError(f"unknown name {node.id}")
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
             value = visit(node.operand)
