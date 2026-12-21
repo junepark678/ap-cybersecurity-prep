@@ -1,0 +1,18 @@
+schema_version: 1
+id: bc-4-mcq-b-q01
+kind: function-graph
+title: Graph of f and its asymptotes
+window:
+  x: [-4, 6]
+  y: [-5, 7]
+grid:
+  step: 1
+scale: 42
+curves:
+- id: f-left
+  expr: '1+(1-2)/(x-2)'
+  domain: [-4, 1.8]
+  label: {text: y = f(x), x: '0', y: '0'}
+- id: f-right
+  expr: '1+(1-2)/(x-2)'
+  domain: [2.2, 6]

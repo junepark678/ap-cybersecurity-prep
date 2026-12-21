@@ -1,0 +1,64 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q11
+slot:
+  number: 11
+  module: mcq-a
+  unit: 1
+  strand: u1-squeeze
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: inequality
+    concept: squeeze-from-inequality-bounds
+stem:
+- type: paragraph
+  text: For x>0, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?
+options:
+  A: \(0.71\)
+  B: \(0.83\)
+  C: \(0.9\)
+  D: \(1\)
+key: D
+solution:
+- type: paragraph
+  text: 'As x approaches 0 from the right, both bounding expressions approach 1: \(\lim_{x\to0^+}\cos x=1\) and \(\lim_{x\to0^+}1=1\).
+    The squeeze theorem therefore gives \(\lim_{x\to0^+}\frac{\sin x}{x}=1\).'
+methods:
+- name: squeeze-theorem
+  summary: Take the limits of the lower and upper bounds and apply the squeeze theorem.
+- name: standard-trigonometric-limit
+  summary: Use the standard limit sin x/x=1, which also holds from the right.
+distractors:
+- option: A
+  error: evaluate-lower-bound-at-pi-fourths
+  note: Evaluates only the lower bound at x=π/4 and reports cos(π/4)≈0.71 as the limit.
+- option: B
+  error: evaluate-quotient-at-pi-thirds
+  note: Evaluates the quotient at x=π/3 instead of taking its limit, obtaining 3√3/(2π)≈0.83.
+- option: C
+  error: evaluate-quotient-at-pi-fourths
+  note: Evaluates the quotient at x=π/4 instead of taking its limit, obtaining 2√2/π≈0.900.
+skeleton: Squeeze a quotient between two expressions with a shared limit.
+params:
+  approach: 0
+  upper: 1
+bindings:
+- in: stem
+  at: '0'
+  text: 'For x>0, \(\cos x\leq\frac{\sin x}{x}\leq <<upper>>\). What is \(\lim_{x\to <<approach>>^+}\frac{\sin x}{x}\)?'
+task: For x>0, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?

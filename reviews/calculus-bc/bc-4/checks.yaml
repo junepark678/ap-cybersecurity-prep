@@ -5,7 +5,7 @@
 # A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
 # "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-4`.
 schema_version: 1
-protocol: bc-checks/2
+protocol: bc-checks/3
 revision: bc-2027-r1
 form: bc-4
 blueprint_sha256: be4f94e2fde918811039e1f1a33435b5b4a1757e3f4fd72fd1e992f59f4581aa
