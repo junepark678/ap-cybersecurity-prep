@@ -43,3 +43,20 @@ The [earlier text scan](sat1-six-module-screen.md) used a narrower rule set.
 Its 32 matches are a different set from the 32 disputed findings here.
 This round records detector review only. The [independent reading requirement](../../../docs/decisions/0009-sat-screening.md)
 also covers the items without a detector flag.
+
+## Review of the first edits on 2026-12-21
+
+At `35621da5` the [four edits](sat1-copyedits.md) changed the inventory to
+`5f8045c465bc97a7d286f00a0236026e3abdac1809594058e11aeec3fa1a7c95`.
+The same detector covered all 10,731 pairs again. Of 501 findings, 460 retained both
+item hashes. An independent GPT-6.2 Sol editor read the 41 changed findings and all ten
+prior objections, including two that no longer triggered the detector. Eight were in
+both groups. The ledger combines the two assessments for each such finding and links
+them to the original objection.
+
+The editor dismissed 35 of the 41 detector findings. Four of these also resolved the
+Mathematics objections. The two revised computations now require independent work.
+Eight distinct findings still require revision in Reading and Writing. The new theater
+distractor can be eliminated by punctuation alone, leaving the two other eliminations
+in the same positions as the weaving item. The moss passage still supports a contrasting
+transition as well as an example. The ledger keeps both clue directions where applicable.
