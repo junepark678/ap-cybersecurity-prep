@@ -1,0 +1,78 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q07
+slot:
+  number: 7
+  module: mcq-a
+  unit: 2
+  strand: u2-differentiability
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: classify, given: graph-f, concept: nondifferentiable-points-from-graph}
+stem:
+- {type: paragraph, text: The graph of \(f\) is shown.}
+- {type: figure}
+- {type: paragraph, text: 'How many values of \(x\) in the interval \(-3 < x < 3\) are points where \(f\) is not differentiable?'}
+figure:
+  spec: figures/bc-4-mcq-a-q07.fig.yaml
+  svg: figures/bc-4-mcq-a-q07.svg
+  alt: 'Graph of the curve y = f(x) on the interval from x = −3 to 3, with no marked points.'
+  long_description: 'The curve y = f(x) is drawn through the points (−3, 1), (−2, 2), (−1, 1), (0, 3), (1, 1), (2, 2) and (3, 1). Between neighbouring points the curve y = f(x) is a line segment: it rises from (−3, 1) to (−2, 2), falls from (−2, 2) to (−1, 1), rises from (−1, 1) to (0, 3), falls from (0, 3) to (1, 1), rises from (1, 1) to (2, 2) and falls from (2, 2) to (3, 1).'
+options:
+  A: \(0\)
+  B: \(1/3\)
+  C: \(5/2\)
+  D: \(3\)
+key: D
+solution:
+- {type: paragraph, text: 'The graph has sharp corners at \(x=-2\), \(x=0\), and \(x=2\). It is otherwise locally straight at each point in the interval, so there are three points of nondifferentiability.'}
+methods:
+- {name: inspect-graph-local-smoothness, summary: 'Count interior corners, cusps, discontinuities, and vertical tangents on the displayed graph.'}
+- {name: compare-one-sided-slopes, summary: Check where the left and right slopes fail to agree or where the function is not continuous.}
+distractors:
+- {option: A, error: count-only-largest-corner, note: Counts only the most visually prominent corner and misses the other changes in slope.}
+- {option: B, error: miss-one-corner, note: Identifies two corners but overlooks the third corner at a different x-coordinate.}
+- {option: C, error: count-smooth-vertices, note: Treats a point where adjacent straight segments have the same slope as nondifferentiable.}
+skeleton: Count the interior locations on a graph where local smoothness fails.
+params:
+  x_left: 3
+  x_c1: -2
+  x_m1: -1
+  x_c2: 0
+  x_p1: 1
+  x_c3: 2
+  x_right: 3
+  y_end: 1
+  y_corner: 2
+  y_mid: 1
+  y_peak: 3
+bindings:
+- {in: stem, at: '0', text: 'The graph of \(f\) is shown.'}
+- {in: stem, at: '2', text: 'How many values of \(x\) in the interval \(-<<x_left>> < x < <<x_right>>\) are points where \(f\) is not differentiable?'}
+- {in: figure, at: curves.f.data.0.0, text: '-<<x_left>>'}
+- {in: figure, at: curves.f.data.0.1, text: '<<y_end>>'}
+- {in: figure, at: curves.f.data.1.0, text: '<<x_c1>>'}
+- {in: figure, at: curves.f.data.1.1, text: '<<y_corner>>'}
+- {in: figure, at: curves.f.data.2.0, text: '<<x_m1>>'}
+- {in: figure, at: curves.f.data.2.1, text: '<<y_mid>>'}
+- {in: figure, at: curves.f.data.3.0, text: '<<x_c2>>'}
+- {in: figure, at: curves.f.data.3.1, text: '<<y_peak>>'}
+- {in: figure, at: curves.f.data.4.0, text: '<<x_p1>>'}
+- {in: figure, at: curves.f.data.4.1, text: '<<y_mid>>'}
+- {in: figure, at: curves.f.data.5.0, text: '<<x_c3>>'}
+- {in: figure, at: curves.f.data.5.1, text: '<<y_corner>>'}
+- {in: figure, at: curves.f.data.6.0, text: '<<x_right>>'}
+- {in: figure, at: curves.f.data.6.1, text: '<<y_end>>'}
+- {in: figure, at: curves.f.label, text: 'y = f(x)'}
+task: How many values of \(x\) in the interval \(-3 < x < 3\) are points where \(f\) is not differentiable?
