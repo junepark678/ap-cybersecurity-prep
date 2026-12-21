@@ -56,7 +56,7 @@ B_START = "Estimate the change in the ladder top's height when the foot moves fr
 C_START = (
     "Is the ladder top's height as a function of foot distance concave up or concave down for "
 )
-D_TASK = "Describe the ladder top's vertical motion at the instant shown"
+D_TASK = "describe how fast and in what direction the route length is changing"
 PARTS: PartConstants = {
     "a": (A_TASK, [bound("stem", A_TASK + ". Show your work and include units.")]),
     "b": (
@@ -84,8 +84,10 @@ PARTS: PartConstants = {
         [
             bound(
                 "stem",
-                D_TASK + ". Explain how the sign of the vertical rate determines the direction "
-                "and state the speed with units.",
+                "The route from the foot to the wall along the floor and then up the wall "
+                "to the top has length \\(x+y\\). At the instant shown, "
+                + D_TASK
+                + ". Justify your answer from the two motions and include units.",
             )
         ],
     ),
@@ -205,7 +207,8 @@ def _check_math(
     second = rf"h''(x)=-\frac{{{length**2}}}{{({radicand})^{{3/2}}}}"
     interval = rf"\({lower}<x<{length}\)"
     sign_argument = rf"\({radicand}>0\)"
-    motion = f"At the instant shown, the ladder top is descending at {num(-rate)} feet per second."
+    route_rate = speed + rate
+    motion = f"The route length is increasing at {num(route_rate)} feet per second."
 
     _check_part(
         parts["a"],
@@ -279,29 +282,37 @@ def _check_math(
         parts["d"],
         {"text": motion},
         (
-            constraint,
-            r"\frac{dy}{dt}=-\frac{x}{y}\frac{dx}{dt}",
-            vertical,
-            "The negative rate means the height is decreasing.",
-            motion,
+            f"The foot moves away from the wall at {num(speed)} feet per second, so the floor part "
+            f"of the route is increasing at {num(speed)} feet per second. From the fixed ladder "
+            f"constraint, the top moves down at {num(-rate)} feet per second, so the wall part is "
+            f"changing at negative {num(-rate)} feet per second.",
+            "Adding the two rates gives",
+            f"={num(route_rate)}\\) feet per second, so the route length is increasing",
         ),
         {
             "d1": (
-                "My rate from part (a) is positive, so the ladder top is rising.",
-                "My rate from part (a) is positive, so the ladder top is descending.",
+                "The floor portion increases at 2 feet per second and the wall portion "
+                "decreases at 2 feet per second, "
+                "so their sum is zero and the route length is momentarily stationary.",
+                "The floor portion increases at 2 feet per second and the wall portion "
+                "decreases at 1.5 feet per second, "
+                "so the route length is decreasing.",
             ),
             "d2": (
-                "Using my rate of \\(-2\\) feet per second from part (a), "
-                "the ladder top speed is 2 feet per second.",
-                "Using my rate of \\(-2\\) feet per second from part (a), "
-                "the ladder top speed is 2 meters per second.",
+                "I calculate a route-length rate of +0.5 feet per second, so the route length "
+                "changes at a speed of 0.5 feet per second.",
+                "I calculate a route-length rate of +0.5 feet per second, so the route length "
+                "changes at a speed of 0.5 feet.",
             ),
         },
         {
-            "d1": "Interprets the sign of the vertical rate from part (a) consistently",
+            "d1": (
+                "Interprets the sign of the route-length rate calculated from the two signed "
+                "component rates consistently"
+            ),
             "d2": (
-                "Gives the magnitude of the vertical rate used from part (a) as the speed "
-                "in feet per second, or gives the correctly converted equivalent speed"
+                "Gives the magnitude of the route-length rate calculated from the two signed "
+                "component rates"
             ),
         },
     )
