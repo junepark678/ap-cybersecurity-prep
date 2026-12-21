@@ -41,15 +41,16 @@ stem:
   text: The student wants to describe where the first reservoir stood and how water reached it. Which
     choice best accomplishes this goal?
 options:
-  A: Residents formed a board to plan a public water system in 1894.
-  B: The system initially supplied 140 homes.
-  C: Bellford replaced its steam pump with an electric pump in 1922.
-  D: Bellford's first reservoir stood east of town, and a steam pump moved water uphill to it.
+  A: Bellford residents formed a planning board for the public water system in 1894.
+  B: At first, the new water system supplied a total of 140 homes in Bellford.
+  C: In 1922, the town replaced the system's original steam pump with an electric pump.
+  D: Bellford's first reservoir stood on a ridge east of town, where a steam pump moved water uphill.
 key: D
 support:
   notes:
   - 1
   - 2
+  - 3
 rationale:
 - type: paragraph
   text: Choice D is correct. Note 2 gives the reservoir's location, and note 3 explains how water was

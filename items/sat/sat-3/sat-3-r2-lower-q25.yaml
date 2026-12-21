@@ -41,11 +41,10 @@ stem:
   text: The student wants to introduce the library by describing its origins and first collection. Which
     choice best accomplishes this goal?
 options:
-  A: Opened in 1938 in a former railway office, the Larkspur Library began with 1,200 books donated by
-    residents.
-  B: A reading room was added in 1956.
-  C: The library began lending recordings in 1984.
-  D: A branch opened in the north district in 2009.
+  A: The library opened in 1938 in a railway office with 1,200 books donated by residents.
+  B: The library added a reading room in 1956, nearly two decades after it opened.
+  C: In 1984, the library began lending recordings to its community members.
+  D: The library opened a branch in the north district in 2009, many years later.
 key: A
 support:
   notes:
