@@ -282,8 +282,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const access = modulePolicy(module, modules, options, position);
     return {
       ...access,
+      // Expiry and a confirmed finish withdraw the part's tools at once, ahead of any save: the calculator (#350) and
+      // the reference sheet (#377) alike. After expiry they stay withdrawn while a failed save waits for Retry; a
+      // finish whose save fails does not take effect, so its tools come back with the part (see `runCommand`).
       tools: calculatorClosed()
-        ? { ...access.tools, calculator: { ...access.tools.calculator, mode: 'off' as const } }
+        ? { ...access.tools, calculator: { ...access.tools.calculator, mode: 'off' as const }, reference: false }
         : access.tools,
       review: access.review?.map(item => ({
         ...item, number: prompts.get(item.module)?.items.find(prompt => prompt.id === item.id)?.number ?? 0

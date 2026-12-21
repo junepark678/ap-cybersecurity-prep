@@ -2,8 +2,7 @@ import { legacySubject, type SubjectPart, type SubjectView } from '../../content
 import type { ContentBlock } from '../../content/types';
 import type { EngineState, QuestionPackage, SectionId } from '../../engine';
 import { listOf, t, text } from '../../text/catalogue';
-import { formatClock, partTitle } from './model';
-import { calculatorMode } from './ToolPanel';
+import { calculatorMode, formatClock, partTitle } from './model';
 
 /**
  * Directions (#81). Each section's directions are blocks in the exam package (the manifest's `directions`, A5), drawn
@@ -25,9 +24,9 @@ export function defaultDirections(section: SectionId, pack: QuestionPackage): Co
 
 /**
  * A plan part's directions (#341): the module's own directions, then what its tool policy permits and which earlier
- * parts it shows to read (ADR 0003 section 5). A permitted tool is named as permitted and as not yet in this build,
- * since the calculator and the reference sheet belong to later issues. The five-minute timer change (DEC-24) is
- * described only when the part is sat with a timer.
+ * parts it shows to read (ADR 0003 section 5). A permitted tool is named with the header control that opens it: the
+ * calculator (#350) and the reference sheet (#377). The five-minute timer change (DEC-24) is described only when the
+ * part is sat with a timer.
  */
 export function planDirections(part: SubjectPart, subject: SubjectView, sitting: { timed: boolean }): ContentBlock[] {
   const lines = [...(part.directions ?? [])];

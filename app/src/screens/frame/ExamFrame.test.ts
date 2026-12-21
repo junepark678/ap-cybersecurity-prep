@@ -185,6 +185,41 @@ describe('the exam frame (#76)', () => {
     expect(buttons(reference).map(label)).toContain(text.toolReference);
   });
 
+  it('draws the Reference from the part\'s tools and its sheet at the band\'s left as a focus region, only where allowed (#377, R16)', () => {
+    const part: FrameModel = { ...at(1), tools: [{ id: 'calculator', mode: 'switchable' }, { id: 'reference' }] };
+    const asked: string[] = [];
+    const controls = { onTool: (id: string) => { asked.push(id); }, referenceOpen: true, referenceRef: () => {} };
+    const tree = draw(part, { controls, referencePanel: h('div', { id: 'sheet' }), calculatorPanel: h('div', { id: 'calc' }), calculatorDocked: true });
+    expect(buttons(tree).map(label).slice(0, 6)).toEqual([text.directions, text.hideTimer, text.toolCalculator, text.toolReference, text.annotate, text.more]);
+    const button = buttons(tree).find(node => label(node) === text.toolReference)!;
+    expect(button.props['aria-haspopup']).toBe('dialog');
+    button.props.onClick(new Event('click'));
+    expect(asked).toEqual(['reference']);
+    // Both panels open: the band narrows from each side, and each panel is its own F6 stop, the sheet first.
+    const body = byClass(tree, 'ExamFrame__body')[0];
+    expect(String(body.props.class).split(' ')).toEqual(['ExamFrame__body', 'ExamFrame__body--tool', 'ExamFrame__body--reference']);
+    const bands = (body.props.children as VNode<Json>[]).filter(Boolean).map(child => child.props.class);
+    expect(bands).toEqual(['ExamFrame__header', 'ExamFrame__content', 'ExamFrame__referenceLayer', 'ExamFrame__toolLayer', 'ExamFrame__footer']);
+    const layer = byClass(tree, 'ExamFrame__referenceLayer')[0];
+    expect(layer.props['data-region']).toBe('reference');
+    expect(nodes(layer.props.children).map(node => node.props?.id)).toEqual(['sheet']);
+    // The Directions panel and a modal take the sheet out of reach, as they do the calculator.
+    for (const props of [{ controls: { ...controls, directionsOpen: true } }, { modalOpen: true }]) {
+      const covered = byClass(draw(part, { referencePanel: h('div', { id: 'sheet' }), ...props }), 'ExamFrame__referenceLayer')[0];
+      expect(covered.props['aria-hidden']).toBe(true);
+      expect(typeof covered.props.onClickCapture).toBe('function');
+    }
+    // R16: where the part allows no sheet (Reading and Writing, a break's frame, every legacy section) a panel a host
+    // passes draws neither a button, nor the layer, nor a narrower band.
+    for (const tools of [[], [{ id: 'calculator', mode: 'graphing' }]] as FrameModel['tools'][]) {
+      const off = draw({ ...at(1), tools }, { controls, referencePanel: h('div', { id: 'sheet' }) });
+      expect(buttons(off).map(label)).not.toContain(text.toolReference);
+      expect(byClass(off, 'ExamFrame__referenceLayer')).toEqual([]);
+      expect(nodes(off).some(node => node.props?.['data-region'] === 'reference')).toBe(false);
+      expect(String(byClass(off, 'ExamFrame__body')[0].props.class)).toBe('ExamFrame__body');
+    }
+  });
+
   it('draws a hostile name as text, never as markup', () => {
     const hostile = '<img src=x onerror=alert(1)>';
     const tree = draw({ ...at(0), studentName: hostile });

@@ -1,15 +1,20 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { artworkDir, artworkModule, iconModule, NOT_UI_ICONS, ownDir, parseSvg, readArtwork, readIcons } from './icons.mjs';
+import {
+  artworkDir, artworkModule, iconModule, NOT_UI_ICONS, ownDir, parseFigure, parseSvg, readArtwork, readIcons, readReferenceFigures, referenceDir,
+  referenceModule,
+} from './icons.mjs';
+import type { FigureNode } from './icons.mjs';
 
 const files = readdirSync(ownDir);
 const readme = readFileSync(resolve(ownDir, 'README.md'), 'utf8');
 
 describe('our own icons (src/assets/own)', () => {
-  it('holds SVG drawings, their README and the artwork folder only: no raster, no other kind of file', () => {
-    expect(files.filter(file => !/\.svg$/.test(file) && file !== 'README.md' && file !== 'artwork')).toEqual([]);
+  it('holds SVG drawings, their README and the artwork and reference folders only: no raster, no other kind of file', () => {
+    expect(files.filter(file => !/\.svg$/.test(file) && !['README.md', 'artwork', 'reference'].includes(file))).toEqual([]);
     expect(readdirSync(artworkDir).filter(file => !/\.svg$/.test(file))).toEqual([]);
+    expect(readdirSync(referenceDir).filter(file => !/\.svg$/.test(file))).toEqual([]);
   });
 
   it('gives every UI icon a one-line function note, a viewBox and only plain vector content', () => {
@@ -82,5 +87,56 @@ describe('our own screen artwork (src/assets/own/artwork, #94)', () => {
 
   it('matches the generated module', () => {
     expect(readFileSync(resolve(ownDir, '..', 'generated', 'artwork.ts'), 'utf8')).toBe(artworkModule(artwork));
+  });
+});
+
+describe('our own reference sheet figures (src/assets/own/reference, #377)', () => {
+  const figures = readReferenceFigures();
+  type Node = FigureNode | string;
+  const texts = (nodes: Node[]): string[] => nodes.flatMap(node => typeof node === 'string' ? [node] : texts(node[2]));
+  const fills = (nodes: Node[]): string[] => nodes.flatMap(node => typeof node === 'string' ? []
+    : [node[1].fill].filter((value): value is string => !!value).concat(fills(node[2])));
+
+  it('lists every figure with what it shows in the README', () => {
+    for (const figure of figures) expect(readme).toContain(`| \`reference/${figure.file}\` | ${figure.title} |`);
+  });
+
+  it('opens each figure with its title and sizes it by its own viewBox', () => {
+    for (const figure of figures) {
+      expect(figure.title.length, figure.file).toBeGreaterThan(10);
+      expect(figure.viewBox).toBe(`0 0 ${figure.width} ${figure.height}`);
+      expect(figure.children.some(node => node[0] === 'title'), figure.file).toBe(false);
+    }
+  });
+
+  it('labels with plain letters, digits and symbols, in a serif face', () => {
+    const labels = figures.flatMap(figure => texts(figure.children));
+    expect(labels.length).toBeGreaterThan(20);
+    for (const label of labels) expect(label).toMatch(/^[a-zA-Zℓ0-9°√ ]+$/);
+    const raw = figures.map(figure => readFileSync(resolve(referenceDir, figure.file), 'utf8')).join('');
+    expect(raw.match(/<text /g)?.length).toBe(raw.match(/<text [^>]*font-family="serif"/g)?.length);
+  });
+
+  it('fills only with the grays the forced-colours rules know (ReferencePanel.css), which take every stroke', () => {
+    const css = readFileSync(resolve(ownDir, '..', '..', 'screens', 'frame', 'ReferencePanel.css'), 'utf8');
+    for (const fill of new Set(figures.flatMap(figure => fills(figure.children)))) if (fill !== 'none') expect(css, fill).toContain(`[fill="${fill}"]`);
+  });
+
+  it('refuses colour, links, script, character references and text outside a text element', () => {
+    for (const bad of [
+      '<svg viewBox="0 0 1 1"><path d="M0 0" fill="#ff0000"/></svg>',
+      '<svg viewBox="0 0 1 1"><path d="M0 0" fill="#123456"/></svg>',
+      '<svg viewBox="0 0 1 1"><path d="M0 0" stroke="currentColor"/></svg>',
+      '<svg viewBox="0 0 1 1"><image href="x.png"/></svg>',
+      '<svg viewBox="0 0 1 1"><script/></svg>',
+      '<svg viewBox="0 0 1 1"><text>a &amp; b</text></svg>',
+      '<svg viewBox="0 0 1 1"><path d="M0 0">r</path></svg>',
+      '<svg viewBox="0 0 1 1">r</svg>',
+    ]) expect(() => parseFigure(bad, 'bad.svg'), bad).toThrow(/bad\.svg/);
+    expect(parseFigure('<svg viewBox="0 0 2 2"><text fill="#111">r</text></svg>')).toEqual(['svg', { viewBox: '0 0 2 2' }, [['text', { fill: '#111' }, ['r']]]]);
+  });
+
+  it('matches the generated module', () => {
+    expect(readFileSync(resolve(ownDir, '..', 'generated', 'reference-figures.ts'), 'utf8')).toBe(referenceModule(figures));
   });
 });

@@ -201,8 +201,8 @@
       "includes": [],
       "tools": {
         "calculator": {
-          "mode": "graphing",
-          "onEnter": "keep"
+          "mode": "switchable",
+          "onEnter": "clear"
         },
         "reference": true
       },
@@ -245,8 +245,8 @@
       "includes": [],
       "tools": {
         "calculator": {
-          "mode": "graphing",
-          "onEnter": "keep"
+          "mode": "switchable",
+          "onEnter": "clear"
         },
         "reference": true
       },
@@ -289,8 +289,8 @@
       "includes": [],
       "tools": {
         "calculator": {
-          "mode": "graphing",
-          "onEnter": "keep"
+          "mode": "switchable",
+          "onEnter": "clear"
         },
         "reference": true
       },

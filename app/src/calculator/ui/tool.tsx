@@ -1,6 +1,6 @@
 import type { ComponentChildren, Ref } from 'preact';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { Icon, IconButton } from '../../components';
+import { Icon, IconButton, Segmented } from '../../components';
 import { calculatorText } from '../../text/calculator';
 import {
   arrowStep, DOCKED, growRect, moveRect, PanelPlacementHolder, resizeRect,
@@ -54,12 +54,16 @@ export interface CalculatorTool {
   readonly buttonRef: Ref<HTMLButtonElement>;
   /** The panel to mount in the frame while open; null otherwise. */
   readonly panel: ComponentChildren;
-  /** The panel is open and docked at the right of the content band, which narrows by its width (`ExamFrame`). */
+  /**
+   * The panel is open and docked at the right of the content band, which narrows by its width (`ExamFrame`). Never
+   * while `crowded`: the panel then floats over the band instead.
+   */
   readonly docked: boolean;
   /**
-   * The modes the policy allows (none when it is off), the one the calculator is in, and a way to change it: the seam a
-   * mode switch drives (#377). A `switchable` policy allows both and opens in scientific mode; `setMode` ignores a mode
-   * the policy does not allow, and the change is kept with the attempt like any other.
+   * The modes the policy allows (none when it is off), the one the calculator is in, and a way to change it: the seam
+   * the mode switch drives (#377). A `switchable` policy allows both and opens in scientific mode; `setMode` ignores a
+   * mode the policy does not allow, and the change is kept with the attempt like any other. The panel's title bar
+   * draws the switch, on this same `setMode`.
    */
   readonly modes: readonly CalculatorMode[];
   readonly mode: CalculatorMode | null;
@@ -81,6 +85,12 @@ export interface CalculatorToolOptions {
    * part). By default it lasts as long as the hook is mounted.
    */
   readonly placement?: PanelPlacementHolder;
+  /**
+   * Another panel takes the room the dock needs (#377: the reference sheet, in a window too narrow for both to dock
+   * beside the question). A docked panel then floats at the band's right, over the question, without changing where
+   * it is kept: it docks again once there is room. Dock is not offered meanwhile.
+   */
+  readonly crowded?: boolean;
 }
 
 /** Re-renders on every change of `store` for which `pick` gives a new value. */
@@ -101,7 +111,7 @@ function useStoreValue<T>(store: CalculatorStore | null, pick: (store: Calculato
  * evaluation still running (ADR 0004 section 5), and it stays closed until the student opens it again. Closing returns
  * focus to the Calculator button. The panel's place survives closing and opening it.
  */
-export function useCalculatorTool({ policy, attempt, blocked = false, stores, graphPanel, placement: holder }: CalculatorToolOptions): CalculatorTool {
+export function useCalculatorTool({ policy, attempt, blocked = false, stores, graphPanel, placement: holder, crowded = false }: CalculatorToolOptions): CalculatorTool {
   const modes = useMemo(() => policyModes(policy), [policy]);
   const available = modes.length > 0 && attempt !== null && !blocked;
   const [open, setOpen] = useState(false);
@@ -116,32 +126,48 @@ export function useCalculatorTool({ policy, attempt, blocked = false, stores, gr
     setOpen(false);
     buttonRef.current?.focus();
   };
+  const setMode = (next: CalculatorMode) => { store?.setMode(next); };
   const place = (next: PanelPlacement) => {
     kept.placement = next;
     setPlacementState(next);
   };
   const shown = available && open && store !== null;
   return {
-    available, open: shown, close, buttonRef, docked: shown && placement.docked,
-    modes: available ? modes : [], mode,
-    setMode: next => { store?.setMode(next); },
+    available, open: shown, close, buttonRef, docked: shown && placement.docked && !crowded,
+    modes: available ? modes : [], mode, setMode,
     toggle: () => { if (available) setOpen(value => !value); },
     panel: shown ? <CalculatorPanel key={attempt} store={store} onClose={close} graphPanel={graphPanel}
-      placement={placement} onPlacement={place} /> : null
+      placement={placement} onPlacement={place} onMode={setMode} crowded={crowded} /> : null
   };
 }
 
-/** The panel's box and the band's size, measured from the page as drawn: the start of every move and resize. */
-function measure(panel: HTMLElement | null): { rect: PanelRect; bounds: PanelBounds } | null {
+/**
+ * The panel's box and the size of the area it may use, measured from the page as drawn: the start of every move and
+ * resize. Both are in the area's own px; `inset` is how far the area starts right of the band's left edge (the open
+ * reference sheet's width, #377, else 0), which `toBand` adds back, so a kept box is always in the band's px.
+ */
+function measure(panel: HTMLElement | null): { rect: PanelRect; bounds: PanelBounds; inset: number } | null {
   const area = panel?.parentElement;
   if (!panel || !area) return null;
   const box = panel.getBoundingClientRect();
   const frame = area.getBoundingClientRect();
   return {
     rect: { x: box.left - frame.left - area.clientLeft, y: box.top - frame.top - area.clientTop, width: box.width, height: box.height },
-    bounds: { width: area.clientWidth, height: area.clientHeight }
+    bounds: { width: area.clientWidth, height: area.clientHeight },
+    inset: area.offsetLeft
   };
 }
+
+/** A box in the area's px (`measure`) as the band's px, which a floating placement keeps. */
+const toBand = (rect: PanelRect, inset: number): PanelRect => ({ ...rect, x: rect.x + inset });
+
+/**
+ * Where a docked panel floats while `crowded`: the dock's own box at the band's right, drawn by the floating rules
+ * (Workspace.css), which keep it inside the area it may use.
+ */
+const CROWDED_BOX = {
+  '--calc-panel-x': '100%', '--calc-panel-y': '0px', '--calc-panel-width': 'var(--tool-panel-width)', '--calc-panel-height': '100%'
+};
 
 /** Scrolls whatever holds `panel` just enough to show the control focused in it, if one is. */
 function revealFocus(panel: HTMLElement | null) {
@@ -151,13 +177,20 @@ function revealFocus(panel: HTMLElement | null) {
   if (typeof focused.scrollIntoView === 'function') focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
+/** The title bar's own controls: its buttons and the mode switch (#377), which a press works and never drags. */
+const BAR_CONTROLS = 'button, .CalcPanel__modes';
+
 /**
- * A press on the title bar or an edge, outside a button, leaves focus where it was (in an expression, say) instead of
+ * A press on the title bar or an edge, outside a control, leaves focus where it was (in an expression, say) instead of
  * dropping it on the page: dragging the panel is not a reason to lose the student's place.
  */
 const keepFocus = (event: MouseEvent) => {
-  if (!(event.target as Element).closest('button')) event.preventDefault();
+  if (!(event.target as Element).closest(BAR_CONTROLS)) event.preventDefault();
 };
+
+/** The bar's mode switch (#377): its radios' shared name, unique on the page, and its size, the workspace toolbar's. */
+const MODE_SWITCH = 'calculator-panel-mode';
+const COMPACT = 'compact';
 
 /** Pointer travel under which a press on the bar or a handle is a click, not a drag. */
 const DRAG_THRESHOLD = 3;
@@ -174,26 +207,50 @@ export interface CalculatorPanelProps {
   /** Docked (the default) or floating at a box; the panel asks for a new one with `onPlacement`. */
   placement?: PanelPlacement;
   onPlacement?: (next: PanelPlacement) => void;
+  /** Changes the mode, from the title bar's switch (#377); by default the store's own `setMode`. */
+  onMode?: (mode: CalculatorMode) => void;
+  /** No room to dock (#377, `CalculatorToolOptions.crowded`): a docked panel floats at the band's right, without Dock. */
+  crowded?: boolean;
 }
 
 /**
  * The frame's calculator panel (#347, #350): a non-modal dialog with a title bar, the workspace, and a resize grip.
- * Opening puts focus in its first expression; Escape anywhere in the panel closes it.
+ * Opening puts focus in its first expression; Escape anywhere in the panel closes it. Under a `switchable` policy the
+ * title bar holds the mode switch (#377), the only one: the workspace below draws none of its own.
  *
  * It opens docked at the right of the content band. Dragging its title bar moves it, and dragging its edges or the grip
  * resizes it; either way it floats over the band from then on, and Dock puts it back. From the keyboard, the arrow keys
  * on Move panel move it and on Resize panel resize it (Shift for larger steps). It always stays inside the band, and
  * after a move from the keyboard, Dock, or a change of the band's size, the focused control is scrolled into view.
  */
-export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED, onPlacement }: CalculatorPanelProps) {
+export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED, onPlacement, onMode, crowded = false }: CalculatorPanelProps) {
   const titleId = 'calculator-panel-title';
   const moveHintId = 'calculator-panel-move-hint';
   const resizeHintId = 'calculator-panel-resize-hint';
   const panel = useRef<HTMLDivElement>(null);
   const mode = useStoreValue(store, current => current.state.mode);
-  const floating = !placement.docked;
+  const switchable = store.modes.length > 1;
+  const floating = !placement.docked || crowded;
   const movable = !!onPlacement;
   const moveHandle = useRef<HTMLButtonElement>(null);
+  // #377: Dock goes while the band has no room to dock, so a window narrowed with focus on Dock would drop focus to
+  // the page. Its ref is let go while it is still in the document, so whether it had focus is known before it goes,
+  // and focus moves to Move calculator, the bar's handle, once the panel is drawn without it. The ref stays one
+  // function, so it is let go only when Dock goes.
+  const dockHadFocus = useRef(false);
+  const dockButton = useRef<HTMLButtonElement | null>(null);
+  const trackDock = useRef((button: HTMLButtonElement | null) => {
+    if (!button && dockButton.current && dockButton.current === document.activeElement) dockHadFocus.current = true;
+    dockButton.current = button;
+  }).current;
+  useLayoutEffect(() => {
+    if (!dockHadFocus.current) return;
+    dockHadFocus.current = false;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    moveHandle.current?.focus({ preventScroll: true });
+    revealFocus(panel.current);
+  });
 
   // Below the frame's 960 x 540 floor (a 320 px window, 200% zoom) the frame scrolls, and a move from the keyboard,
   // Dock, or a band that changes size under the panel can carry the focused control out of the window. So once the
@@ -217,8 +274,9 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
   const drag = (gesture: Gesture) => (event: PointerEvent) => {
     if (!onPlacement || event.button !== 0 || !event.isPrimary) return;
     const target = event.currentTarget as HTMLElement;
-    // Presses on the bar's own buttons (Dock, Close) are theirs; Move panel is the bar's handle.
-    if (gesture === 'move' && (event.target as Element).closest('button:not(.CalcPanel__move)')) return;
+    // Presses on the bar's own controls (the mode switch, Dock, Close) are theirs; Move panel is the bar's handle.
+    const control = (event.target as Element).closest(BAR_CONTROLS);
+    if (gesture === 'move' && control && !control.matches('.CalcPanel__move')) return;
     const start = measure(panel.current);
     if (!start) return;
     const origin = { x: event.clientX, y: event.clientY };
@@ -230,7 +288,8 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
       if (!dragging && Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
       dragging = true;
       next.preventDefault();
-      onPlacement({ docked: false, rect: gesture === 'move' ? moveRect(start.rect, dx, dy, start.bounds) : resizeRect(start.rect, dx, dy, gesture, start.bounds) });
+      const rect = gesture === 'move' ? moveRect(start.rect, dx, dy, start.bounds) : resizeRect(start.rect, dx, dy, gesture, start.bounds);
+      onPlacement({ docked: false, rect: toBand(rect, start.inset) });
     };
     const end = () => {
       target.removeEventListener('pointermove', onMove);
@@ -252,13 +311,11 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
     const start = measure(panel.current);
     if (!start) return;
     reveal.current = true;
-    onPlacement({
-      docked: false,
-      rect: gesture === 'move' ? moveRect(start.rect, step.dx, step.dy, start.bounds) : growRect(start.rect, step.dx, step.dy, start.bounds)
-    });
+    const rect = gesture === 'move' ? moveRect(start.rect, step.dx, step.dy, start.bounds) : growRect(start.rect, step.dx, step.dy, start.bounds);
+    onPlacement({ docked: false, rect: toBand(rect, start.inset) });
   };
 
-  const style = placement.docked ? undefined : {
+  const style = placement.docked ? (crowded ? CROWDED_BOX : undefined) : {
     '--calc-panel-x': `${placement.rect.x}px`, '--calc-panel-y': `${placement.rect.y}px`,
     '--calc-panel-width': `${placement.rect.width}px`, '--calc-panel-height': `${placement.rect.height}px`
   };
@@ -278,10 +335,17 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
         <Icon icon="move" class="CalcPanel__handleIcon" />
       </button> : null}
       <h2 class="CalcPanel__title" id={titleId}>{calculatorText.calculator}</h2>
-      {mode ? <span class="CalcPanel__mode">{mode === 'graphing' ? calculatorText.modeGraphing : calculatorText.modeScientific}</span> : null}
+      {/* #377: under a switchable policy the bar holds the one mode switch, on the tool's seam; otherwise it names the
+          only mode the policy allows. Either way the mode stays in view however the workspace below is scrolled. */}
+      {switchable && mode ? <div class="CalcPanel__modes">
+        <Segmented name={MODE_SWITCH} legend={calculatorText.mode} hideLegend size={COMPACT} value={mode}
+          options={[{ value: 'scientific', label: calculatorText.modeScientific }, { value: 'graphing', label: calculatorText.modeGraphing }]}
+          onChange={next => (onMode ?? (value => store.setMode(value)))(next)} />
+      </div> : mode ? <span class="CalcPanel__mode">{mode === 'graphing' ? calculatorText.modeGraphing : calculatorText.modeScientific}</span> : null}
       <span class="CalcPanel__actions">
-        {/* Dock goes once the panel is docked, so focus stays in the panel, on the handle that floats it again. */}
-        {movable && floating ? <IconButton icon="dock" label={calculatorText.dockPanel} onClick={() => {
+        {/* Dock goes once the panel is docked, so focus stays in the panel, on the handle that floats it again. While
+            the band has no room to dock (#377) it is not offered: the panel docks again by itself once there is. */}
+        {movable && floating && !crowded ? <IconButton icon="dock" label={calculatorText.dockPanel} buttonRef={trackDock} onClick={() => {
           reveal.current = true;
           onPlacement(DOCKED);
           // Shown where it lands, once the panel is docked, not where it was.
@@ -291,7 +355,7 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
       </span>
     </div>
     <div class="CalcPanel__body">
-      <CalculatorWorkspace store={store} id="calculator-panel" graphPanel={graphPanel} autoFocus />
+      <CalculatorWorkspace store={store} id="calculator-panel" graphPanel={graphPanel} autoFocus modeSwitch={!switchable} />
     </div>
     {movable ? <div class="CalcPanel__foot">
       <p class="CalcPanel__hint" id={moveHintId}>{calculatorText.moveHint}</p>

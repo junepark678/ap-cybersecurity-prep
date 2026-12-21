@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="84" viewBox="0 0 120 84" role="img">
+<title>Triangle with interior angles a, b and c degrees</title>
+<polygon points="8,70 112,70 40,12" fill="#eeeeee" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="26" y="65" font-family="serif" font-size="13" fill="#111111"><tspan font-style="italic">a</tspan>°</text>
+<text x="92" y="65" text-anchor="middle" font-family="serif" font-size="13" fill="#111111"><tspan font-style="italic">b</tspan>°</text>
+<text x="42" y="34" text-anchor="middle" font-family="serif" font-size="13" fill="#111111"><tspan font-style="italic">c</tspan>°</text>
+</svg>

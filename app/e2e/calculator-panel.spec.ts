@@ -142,19 +142,22 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   await expect(opener(page)).toBeFocused();
   await endSection(page);
 
-  // Section 2: switchable, keep. The rows come with it; the calculator says its mode, and the workspace's switch (#347,
-  // the seam #377 drives) changes it, kept with the attempt.
+  // Section 2: switchable, keep. The rows come with it; the title bar holds the one mode switch (#377, on the #350
+  // seam), and the mode it picks is kept with the attempt.
   await expect(heading(page, 'Section 2')).toBeFocused();
   await expect(page.locator('.CalcPanel')).toHaveCount(0);
   await startSection(page);
   panel = await openPanel(page);
   await expect(texts(panel)).resolves.toEqual(['2^10', '']);
   await expect(panel).toHaveAttribute('data-mode', 'scientific');
-  await expect(panel.locator('.CalcPanel__mode')).toHaveText(words.modeScientific);
+  const modes = panel.locator('.CalcPanel__bar').getByRole('radio');
+  await expect(modes).toHaveCount(2);
+  await expect(panel.getByRole('radio', { name: words.modeScientific })).toBeChecked();
+  await expect(panel.locator('.Calc__toolbar').getByRole('radio', { name: words.modeGraphing })).toHaveCount(0);
   await shot('switchable-scientific', 'viewport');
-  await panel.locator('.Segmented__option').filter({ hasText: new RegExp(`^${words.modeGraphing}$`) }).click();
+  await panel.locator('.CalcPanel__bar .Segmented__option').filter({ hasText: new RegExp(`^${words.modeGraphing}$`) }).click();
   await expect(panel).toHaveAttribute('data-mode', 'graphing');
-  await expect(panel.locator('.CalcPanel__mode')).toHaveText(words.modeGraphing);
+  await expect(panel.getByRole('radio', { name: words.modeGraphing })).toBeChecked();
   await expect(panel.locator('.Calc')).toHaveAttribute('data-mode', 'graphing');
   await expect.poll(async () => (await stored(page))?.mode).toBe('graphing');
   await shot('switchable-graphing', 'viewport');
