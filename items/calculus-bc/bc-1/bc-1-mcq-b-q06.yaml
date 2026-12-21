@@ -1,0 +1,89 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q06
+slot:
+  number: 35
+  module: mcq-b
+  unit: 4
+  strand: u4-rate-meaning
+  skill_group: 3.E-3.G
+  representation: verbal
+  figure: none
+  family: general
+  context: applied
+  calculator:
+    class: neutral
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: easy
+  seconds: 110
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: interpret
+    given: words
+    concept: interpret-rate-of-rate-with-units
+stem:
+- type: paragraph
+  text: >-
+    Water drains from a hillside reservoir through a spillway gate. Let \(R(t)\) be the rate, in thousands
+    of gallons per hour, at which water drains \(t\) hours after the gate is opened. It is known that
+    \(R'(3) = -2.4\). Which of the following is the best interpretation of this value?
+options:
+  A: >-
+    At 3 hours after the gate is opened, water is draining at a rate of 2.4 thousand gallons per hour.
+  B: >-
+    During the first 3 hours after the gate is opened, 2.4 thousand gallons of water drain from the reservoir.
+  C: >-
+    At 3 hours after the gate is opened, the rate at which water drains is increasing at 2.4 thousand
+    gallons per hour per hour.
+  D: >-
+    At 3 hours after the gate is opened, the rate at which water drains is decreasing at 2.4 thousand
+    gallons per hour per hour.
+key: D
+solution:
+- type: paragraph
+  text: >-
+    The function \(R\) is itself a rate, in thousands of gallons per hour, so its derivative \(R'\) is
+    the rate of change of that rate, in thousands of gallons per hour per hour. Because \(R'(3) = -2.4\)
+    is negative, the drainage rate is decreasing at the moment 3 hours after the gate is opened, by 2.4
+    thousand gallons per hour for each additional hour.
+methods:
+- name: units-and-sign-of-the-derivative
+  summary: >-
+    Read R' as the rate of change of the rate: its units are the units of R per hour, and its sign says
+    whether the rate is increasing or decreasing.
+distractors:
+- option: A
+  error: rate-of-change-read-as-the-rate
+  note: >-
+    Read R'(3) as the rate of drainage at 3 hours, which is R(3), and dropped the sign.
+- option: B
+  error: derivative-read-as-an-accumulated-amount
+  note: >-
+    Read R'(3) as an amount of water that drained over 3 hours, which would need the integral of R.
+- option: C
+  error: sign-of-the-derivative-ignored
+  note: >-
+    Used the correct units for the rate of change of a rate but read the negative value as an increase.
+scenario:
+  setting: hillside reservoir spillway
+  objects:
+  - spillway gate
+  - hillside reservoir
+skeleton: >-
+  Interpret the value of the derivative of a rate in context, with its units and with the meaning of its
+  sign.
+params:
+  time: 3
+  change: '2.4'
+bindings:
+- in: stem
+  text: >-
+    Let \(R(t)\) be the rate, in thousands of gallons per hour, at which water drains \(t\) hours after
+    the gate is opened.
+- in: stem
+  text: It is known that \(R'(<<time>>) = -<<change>>\).
+task: Which of the following is the best interpretation of this value?

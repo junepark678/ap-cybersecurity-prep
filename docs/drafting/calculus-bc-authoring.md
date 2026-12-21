@@ -277,7 +277,13 @@ the stem or the figure from them; it never holds the numbers of the item itself.
 * `exact`: exact rational arithmetic (`fractions.Fraction`) against an independent second method
   (a scan of the antiderivative, a numeric derivative, partial sums and the root test).
 * `structural`: the drawn slope of every segment against each option's equation, then the up, flat
-  or down pattern of the long description against the same equations.
+  or down pattern of the long description against the same equations. For expression and setup
+  answers (batch S of #355, `tests/bc_machine_bc1_s.py`) the substitution helper of
+  `tests/bc_machine_lib.py` reads each option's own text with `tex_function` (numeric only, no
+  symbolic algebra: a TeX subset evaluated at sample points), compares options with
+  `same_function`, `same_up_to_constant` and `matching` at deterministic points, and rebuilds
+  every distractor from its named error; the second method is an independent route (for example
+  the derivative against the integral from zero).
 * `numeric`: two integrals and two root finders that share no code (`tests/bc_machine_lib.py`: adaptive
   Gauss-Kronrod 7-15 with bisection; Romberg with Newton), the reference to 13 significant digits,
   `agreement` as the larger relative gap, `rounded` (half away from zero) and `truncated` at 0.001,
@@ -310,8 +316,8 @@ compares them.
 **Choice.** The `bc-projection` that `bc conform` and `bc keys` read is derived from the item records
 by `bc items projection FORM` (and `bc_items.projection`); it is never committed or hand-written.
 `bc items check` runs `conform` and `keys` on it, so an item that fails to meet its slot fails the
-check. The pilot reports only the expected warnings: `40 of 48 slots have no item` (34 multiple-choice,
-6 free-response) and `8 of 42 keys drafted`.
+check. Each drafted item lowers `48` and raises `42` by one: the warnings read `N of 48 slots have no item`
+(the rest multiple-choice and 6 free-response) and `M of 42 keys drafted`, with `M` the items drafted.
 
 **Reason.** The projection reads what the student sees (the option text, the key) from the same file
 as everything else, so the conformance check and the question cannot disagree.
@@ -624,11 +630,12 @@ the row's `clues` (and `duplicate`) screen: (1) the leak candidates of `apcy dup
 alt text and the long description against the key (a generated text may state what the figure shows, and
 may not state the answer); (3) every number of the answer against the stems and the figure text of the
 other parts and questions; (4) any constant of the stem that the answer makes obvious (a boundary value that
-is the answer without the oscillating term). Form 1 now has 30 multiple-choice items and eight parts: no failing pair,
-no pair at the report limit, and four leak candidates of one kind (the key `2.2` of `bc-1-mcq-a-q23`, read
-as the words `2 2`, against the coordinates `(-2, 2)` in the long description of the free-response
-figure, once for each of its four parts), judged a tokenisation artefact. That adjudication is pinned
-exactly (`ADJUDICATED_LEAKS` in `tests/test_dupes_math.py`: item, field, phrase, target and place), so a
+is the answer without the oscillating term). Form 1 now has 42 multiple-choice items and eight parts: no failing pair,
+no pair at the report limit, and twelve leak candidates: eight between multiple-choice items (read and listed in
+`ADJUDICATED_LEAK_CANDIDATES`) and four of one kind that involve the free-response figure (the key `2.2` of
+`bc-1-mcq-a-q23`, read as the words `2 2`, against the coordinates `(-2, 2)` in its long description, once for
+each of its four parts), judged a tokenisation artefact. The adjudications are pinned
+exactly (`ADJUDICATED_LEAK_CANDIDATES` in `tests/test_dupes_math.py`: item, target, place and phrase), so a
 new candidate, or a changed one, fails the test and no baseline absorbs it. Step (2) is a rule for a
 free-response figure (`frq figure disclosure`); read by hand over the five multiple-choice figures, it
 found one disclosure outside this issue: the generated long description of `bc-1-mcq-a-q05` states
@@ -706,7 +713,7 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
 
 ## Work left under these conventions
 
-The multiple-choice slots of `bc-1` not yet drafted (34 when this was written; batches E and N have drafted 22 of them), and the four free-response questions not yet drafted
+The multiple-choice slots of `bc-1` not yet drafted (34 when this was written; batches E, N and S have drafted all of them: `bc-1` has 42), and the four free-response questions not yet drafted
 (`bc-1-frq-a-q01`, `bc-1-frq-b-q02`, `bc-1-frq-b-q03`, `bc-1-frq-b-q04`; see the end of this section for
 their estimate). By the plan: 15 `exact` (one scripted exact check plus a second numeric method each),
 8 `structural` (equation, expression and setup forms: a symbolic comparison by substitution at many
@@ -716,9 +723,8 @@ only), 4 `applied` (each needs a new setting and objects), 3 with figures (2 `fu
 `region`; the generator is ready, a spec and its render take minutes), 7 calculator-active (each needs
 its `calculator_path`). A rough estimate, from drafting the pilot: 3 to 4 hours for a hard or numeric slot, under 2 hours for
 the rest, so about 70 to 90 hours for the 34 open at the time, most of it in the two-method checks and the distractor
-design rather than the tooling. Two further tooling gaps will show up there: `structural` checks for
-expression and setup answers need a substitution helper (none is built), and the premature-rounding
-check is written per item.
+design rather than the tooling. One tooling gap remains: the premature-rounding check is written per item. (The substitution helper for `structural` expression
+and setup answers is built: see Decision 3.)
 
 ### Free-response work left
 
@@ -730,7 +736,7 @@ expression and an editorial statement) and `bc-1-frq-b-q04` (a series: an expres
 exact value, three parts). From drafting the pilot, a question with a calculator and a numeric check
 for each part takes about five to six hours (the record, the two-method check and its mutation guard, the
 ledger rows and the screens), and a question with structural or editorial parts about the same, so
-roughly 20 to 25 hours for the four. The tooling gaps are the substitution helper for the `expression`
-parts (shared with the multiple-choice `structural` slots) and an editorial answer's `text` check (nothing
-reads it yet), none of the four has a figure, so none needs the figure tools.
+roughly 20 to 25 hours for the four. The tooling gap is an editorial answer's `text` check (nothing reads it yet; the substitution helper
+for `expression` parts is built, see Decision 3); none of the four has a figure, so none needs the figure
+tools.
 After that the blind solves of the protocol apply to all six questions and are not part of this work.

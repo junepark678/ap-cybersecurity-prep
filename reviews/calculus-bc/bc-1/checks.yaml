@@ -1,12 +1,13 @@
 # Plan-phase check ledger of bc-1 (protocol bc-checks/1). It records only checks that
 # happened: the structural validator run (bc-1-E001) and the independent editorial plan review
-# (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Thirty
-# multiple-choice items are `drafted` (issue #355: 8 pilot, 15 in batch E, 7 in batch N): each has
-# an author-side row with its machine record and screens and no solve yet. Two free-response
-# questions (bc-1-frq-a-q02 and bc-1-frq-b-q01, issue #356) are `drafted` the same way, with one
-# row for each of their eight parts: the reference earns every point (`solvers: []`, no self-solve
-# counted as independent), the machine record comes from tests/bc_machine_frq.py and the five
-# screens are filled by the author. The other slots are `planned` and have no row.
+# (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Forty-two
+# multiple-choice items are `drafted` (issue #355: 8 pilot, 15 in batch E, 7 in batch N, 12 in
+# batch S): each has an author-side row with its machine record and screens and no solve yet. Two
+# free-response questions (bc-1-frq-a-q02 and bc-1-frq-b-q01, issue #356) are `drafted` the same
+# way, with one row for each of their eight parts: the reference earns every point (`solvers: []`,
+# no self-solve counted as independent), the machine record comes from tests/bc_machine_frq.py and
+# the five screens are filled by the author. The other free-response questions are `planned` and
+# have no row.
 # A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
 # "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-1`.
 schema_version: 1
@@ -17,7 +18,7 @@ blueprint_sha256: b8e7aa59bca3d186bd1acf814267debcd6095cb54765f2542dbb7211f3d33d
 inventory:
 - id: bc-1-mcq-a-q01
   slot_sha256: 7ba2f7cbd7347a810fa23bb9a02cc7a5d68c102c668e03839a04fb1a0d834160
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q02
   slot_sha256: 544252b20eda51bc909dfe5660eca99d6d4b05192995226a645d738fb635ac0e
   state: drafted
@@ -41,7 +42,7 @@ inventory:
   state: drafted
 - id: bc-1-mcq-a-q09
   slot_sha256: eedb4008acf728bd7e0d15f1c6fcbff12c15bd7272a8da800fe17835cdec151c
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q10
   slot_sha256: cd5271a71a047da1f3bab647ceb12396025821a8db76dcefd1d24f9c03c343c3
   state: drafted
@@ -50,7 +51,7 @@ inventory:
   state: drafted
 - id: bc-1-mcq-a-q12
   slot_sha256: 7bad4272d1baaaabd840e49b217818cbccab5ac9954f526a28e49ea58eb476b7
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q13
   slot_sha256: c2a15005b55144815f828bd6dd4a0943b8edb20888fccfca7eb527414135bd12
   state: drafted
@@ -59,13 +60,13 @@ inventory:
   state: drafted
 - id: bc-1-mcq-a-q15
   slot_sha256: f4977d07f987dcdaaafa59ce5bd812f02811cc2ac505c24bf2112e707800f591
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q16
   slot_sha256: 7568925ef8cb4ded9b949c776df5302f89f6fa2c2bd9b94a935a9a4dea57e522
   state: drafted
 - id: bc-1-mcq-a-q17
   slot_sha256: 4bcc886c7606788d1ceb29dbc346e384511055658d6676917e3d3c05a0287b8d
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q18
   slot_sha256: 88f59216558df3876a12aac72594bd9a1926c44a1451c8f0b9a0b517e85565e4
   state: drafted
@@ -74,31 +75,31 @@ inventory:
   state: drafted
 - id: bc-1-mcq-a-q20
   slot_sha256: 9e2f4720619cc209d68593066006e689bafd9a574f48da3a606f4d00dc843ce6
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q21
   slot_sha256: a5e78409a98d6b28b9a33c03c5f5a02e0d158c8e42cbab2da26539457539ff92
   state: drafted
 - id: bc-1-mcq-a-q22
   slot_sha256: 8083f6349e42765c5dffb3a2bfdb576481d98e80f4bf355230aff77e4d59602a
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q23
   slot_sha256: fd9b5f1202365c1f2dfc4f247fec69b663086cba28901fdf955b7fde72c54fa2
   state: drafted
 - id: bc-1-mcq-a-q24
   slot_sha256: 0a969fc0c71944c14f1e89b280bdd30052f8bbdc1f3d6218e996883611d17860
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q25
   slot_sha256: a92f3b79fb4041d11366378fbdd162585e8a8d682b6e2734695f6c4462d53930
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q26
   slot_sha256: 498be68f1a912098863807ce1cd44a789337e2d63279476b066f77b40d5d66cb
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q27
   slot_sha256: 4b5ecc0282bd2511bab0a3660da2484a023e5f806d591619901762b4a2a7d699
   state: drafted
 - id: bc-1-mcq-a-q28
   slot_sha256: 21dfa67b2649116efa1fff7ad7df90a4d99f7c2592c90670c996ff169c05ea92
-  state: planned
+  state: drafted
 - id: bc-1-mcq-a-q29
   slot_sha256: 0d92aecb19ac4d475415fe9b7d49d0d73cac871a84976b6929090dd0e2def4b1
   state: drafted
@@ -119,7 +120,7 @@ inventory:
   state: drafted
 - id: bc-1-mcq-b-q06
   slot_sha256: acb31c84e69e480fb87da06217d1cfeacffdc63cb571ac8a2fd99356d7208732
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q07
   slot_sha256: ebc9d5adbe12232351caba69cada1191264560cb5cde7018de6e154e11da127e
   state: drafted
@@ -189,6 +190,51 @@ events:
   report: reviews/calculus-bc/batch/plan-review-r1.md
   findings: []
 rows:
+- item: bc-1-mcq-a-q01
+  response_format: choice-4
+  item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: D
+  solves: []
+  machine:
+    kind: structural
+    reference: D
+    methods:
+    - substitution-against-numeric-derivative
+    - substitution-against-integral-from-zero
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Options are four expressions of similar length; the key and one distractor contain both a
+        cosine and a sine term and the other two contain only one of them, so shape alone does not
+        single the key out.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
 - item: bc-1-mcq-a-q02
   response_format: choice-4
   item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
@@ -473,6 +519,51 @@ rows:
       detail: Author-side row. Timing is recorded with the independent solves.
   status: agree
   adjudication: null
+- item: bc-1-mcq-a-q09
+  response_format: choice-4
+  item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: B
+  solves: []
+  machine:
+    kind: structural
+    reference: B
+    methods:
+    - derivative-of-each-option-against-the-integrand
+    - accumulated-integral-on-each-piece
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four logarithms with a coefficient: three share the logarithm of the denominator, one takes the
+        logarithm of 1 - 3x. The key is neither first nor last; two options are multiples of the key by
+        named errors and none is the sum of two others, so only the work separates them.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
 - item: bc-1-mcq-a-q10
   response_format: choice-4
   item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
@@ -550,6 +641,50 @@ rows:
     time:
       result: n/a
       detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q12
+  response_format: choice-4
+  item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: D
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four statements of similar length, each naming a different reason; none repeats the stem's
+        wording more than the others, and the key is not the longest or the only negative claim.
+    figure:
+      result: clear
+      detail: >-
+        The SVG is generated from its spec and read back by the figure checker: every marked point
+        lies on the drawn curve, and the alt text describes the graph without stating the key.
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q13
@@ -632,6 +767,50 @@ rows:
       detail: Author-side row. Timing is recorded with the independent solves.
   status: agree
   adjudication: null
+- item: bc-1-mcq-a-q15
+  response_format: choice-4
+  item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: C
+  solves: []
+  machine:
+    kind: structural
+    reference: C
+    methods:
+    - derivative-of-each-component-and-the-starting-point
+    - starting-point-plus-integral
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four vectors with the same second component shape in three of them; the key differs from
+        each distractor in exactly one component, so no option stands out by form or length.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
 - item: bc-1-mcq-a-q16
   response_format: choice-4
   item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
@@ -670,6 +849,50 @@ rows:
     time:
       result: n/a
       detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q17
+  response_format: choice-4
+  item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: A
+  solves: []
+  machine:
+    kind: structural
+    reference: A
+    methods:
+    - derivative-of-each-option-against-the-integrand
+    - accumulated-integral-from-zero
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four antiderivatives of similar length; three contain a sine term and one shares the leading
+        coefficient with the key, so no feature of the key's form singles it out.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q18
@@ -752,6 +975,49 @@ rows:
       detail: Author-side row. Timing is recorded with the independent solves.
   status: agree
   adjudication: null
+- item: bc-1-mcq-a-q20
+  response_format: choice-4
+  item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: B
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four statements with the same sentence frame; the key and one distractor (a reciprocal
+        slope) use the narrower interval, two options are fractions, the key is not the longest or
+        shortest, and the other two are each a named misreading of the Mean Value Theorem.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
 - item: bc-1-mcq-a-q21
   response_format: choice-4
   item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
@@ -792,6 +1058,50 @@ rows:
       detail: Author-side row. Timing is recorded with the independent solves.
   status: agree
   adjudication: null
+- item: bc-1-mcq-a-q22
+  response_format: choice-4
+  item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: A
+  solves: []
+  machine:
+    kind: structural
+    reference: A
+    methods:
+    - differential-equation-residual-and-start-value
+    - separation-of-variables-integral
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four closed forms of similar length; the key keeps the factor 3 and the exponential like one
+        distractor, so form alone does not identify it.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
 - item: bc-1-mcq-a-q23
   response_format: choice-4
   item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
@@ -822,6 +1132,141 @@ rows:
       result: clear
       detail: Options are plain numbers in ascending order, as the slot requires, so position carries
         no information; none is a number printed in the stem and each distractor comes from a named slip.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q24
+  response_format: choice-4
+  item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: C
+  solves: []
+  machine:
+    kind: structural
+    reference: C
+    methods:
+    - exact-coefficients-of-the-integrated-series
+    - partial-sums-against-the-integral
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four sums with the same shape differing in the power and in the denominator; the key is the
+        only one with the double denominator, but each distractor is a plausible slip, so the odd
+        form does not point to it.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q25
+  response_format: choice-4
+  item_hash: 9ea0b2854db3eddc78417ff70696734510fad36163cc42ed5c55e5de47d9685d
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: A
+  solves: []
+  machine:
+    kind: structural
+    reference: A
+    methods:
+    - limits-and-integrand-of-the-horizontal-slice
+    - value-against-vertical-slices
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four integrals over the same limits with different integrands; the key is neither the
+        shortest nor the longest, and the figure shows both curves, so the picture does not pick an
+        option.
+    figure:
+      result: clear
+      detail: >-
+        The SVG is generated from its spec and read back by the figure checker: the shaded region
+        lies between the two drawn curves, and the alt text does not state the key.
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q26
+  response_format: choice-4
+  item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: C
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four arguments of the same length and wording pattern; two reach 'converges' and two
+        'diverges', and each pairs one test with one comparison series, so the key has no
+        distinguishing feature.
     figure:
       result: n/a
       detail: no figure
@@ -872,6 +1317,50 @@ rows:
     time:
       result: n/a
       detail: Author-side row. Timing is recorded with the independent solves.
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-a-q28
+  response_format: choice-4
+  item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: D
+  solves: []
+  machine:
+    kind: structural
+    reference: D
+    methods:
+    - coefficients-from-the-derivative-pattern
+    - contour-integral-coefficients-and-sums
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four series of one shape; the key shares the (x - 2)^n factor with two distractors and the
+        alternating factor with two others, so no feature of the key's form singles it out.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q29
@@ -1109,6 +1598,49 @@ rows:
       detail: Options are plain numbers in ascending order; the key is not the first or last, none is
         printed in the stem, and each other option is a named error (the displacement, the sum of the
         component speeds, the square of the speed).
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-b-q06
+  response_format: choice-4
+  item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: D
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: >-
+        apcy dupes over the drafted items of bc-1 (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50); the leak candidates
+        it listed are short numeric key texts of pilot items matching incidental digit runs, not key
+        leaks.
+    clues:
+      result: clear
+      detail: >-
+        Four interpretations of similar length with the same opening; two are about a rate of change
+        of the draining rate (one says increasing, one decreasing) and two are about the draining
+        rate or total, so the key is not the odd one out, and the number 2.4 appears in all four.
     figure:
       result: n/a
       detail: no figure
@@ -1443,7 +1975,7 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 30 multiple-choice items and 8 free-response parts of form 1: no pair at
+      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts of form 1: no pair at
         or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
         or figure text.'
     clues:
@@ -1493,7 +2025,7 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 30 multiple-choice items and 8 free-response parts of form 1: no pair at
+      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts of form 1: no pair at
         or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
         or figure text.'
     clues:
@@ -1543,7 +2075,7 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 30 multiple-choice items and 8 free-response parts of form 1: no pair at
+      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts of form 1: no pair at
         or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
         or figure text.'
     clues:
@@ -1595,7 +2127,7 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 30 multiple-choice items and 8 free-response parts of form 1: no pair at
+      detail: 'apcy dupes over the 42 multiple-choice items and 8 free-response parts of form 1: no pair at
         or above 0.50 and no leak candidate for this part. No number of its answer is in any other stem, option
         or figure text.'
     clues:
