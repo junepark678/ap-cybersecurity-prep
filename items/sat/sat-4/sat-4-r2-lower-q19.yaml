@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q19
+slot:
+  number: 19
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: singular-institution-subject
+  evidence_kind: present-tense
+  direction: number
+passage:
+  kind: text
+  paragraphs:
+  - At a community observatory, visitors borrow a small telescope for evening skywatching. Before
+    going outside, each visitor learns how to focus it and avoid pointing it near the Sun. A volunteer
+    helps groups choose a viewing area away from streetlights. The observatory ______ a printed
+    chart showing bright planets and seasonal constellations. Cloud cover sometimes interrupts a
+    session, so an indoor demonstration is also available. Families return the telescope the next
+    day with a note about what they observed. These steps help newcomers explore the night sky safely.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: provide
+  B: provided
+  C: are providing
+  D: provides
+key: D
+support:
+  quotes:
+  - The observatory ______ a printed chart showing bright planets and seasonal constellations.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct. The singular subject ‘The observatory’ takes ‘provides’ in the present
+    tense.
+- type: paragraph
+  text: Choice A is incorrect. The singular subject ‘The observatory’ requires ‘provides,’ not ‘provide.’
+- type: paragraph
+  text: Choice B is incorrect. The passage describes the observatory’s current practice, so present
+    ‘provides’ fits.
+- type: paragraph
+  text: Choice C is incorrect. The singular subject needs ‘is providing’; plural ‘are’ cannot agree
+    with ‘The observatory.’
+distractors:
+- option: A
+  error: agreement-number
+  note: The singular subject ‘The observatory’ requires ‘provides,’ not ‘provide.’
+- option: B
+  error: tense
+  note: The passage describes the observatory’s current practice, so present ‘provides’ fits.
+- option: C
+  error: agreement-and-meaning
+  note: The singular subject needs ‘is providing’; plural ‘are’ cannot agree with ‘The observatory.’

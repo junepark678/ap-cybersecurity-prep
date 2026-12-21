@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: sculpture-inventory-locations
+  evidence_kind: catalog-record-and-added-access
+  direction: preserve-entry-add-navigation
+passage:
+  kind: text
+  paragraphs:
+  - A museum registrar is reconciling two inventories of a sculpture collection. The older ledger
+    lists objects by donor; a newer one keeps those donor entries but adds each sculpture's current
+    gallery and case number. The added locations let staff find an object without changing the record
+    of who gave it. In this way, the newer inventory ______ the older one by making the collection
+    easier to navigate.
+stem:
+- type: paragraph
+  text: Which choice best completes the text?
+options:
+  A: retracts
+  B: extends
+  C: conceals
+  D: duplicates
+key: B
+support:
+  quotes:
+  - keeps those donor entries but adds each sculpture's current gallery and case number
+  - let staff find an object
+rationale:
+- type: paragraph
+  text: Choice B is correct. It preserves the donor record and adds current locations, giving the
+    inventory a further use.
+- type: paragraph
+  text: Choice A is incorrect. Nothing is withdrawn; current locations are added.
+- type: paragraph
+  text: Choice C is incorrect. The case numbers make objects easier to locate.
+- type: paragraph
+  text: Choice D is incorrect. The current locations add information absent from the older ledger.
+distractors:
+- option: A
+  error: reverses-addition
+  note: Nothing is withdrawn; current locations are added.
+- option: C
+  error: reverses-access
+  note: The case numbers make objects easier to locate.
+- option: D
+  error: misses-new-information
+  note: The current locations add information absent from the older ledger.

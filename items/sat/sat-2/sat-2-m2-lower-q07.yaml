@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q07
+slot:
+  number: 7
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: difference-squared-binomial-expansion
+  concept: polynomial-identities
+  evidence_kind: symbolic-expression
+  direction: simplify
+stem:
+- type: paragraph
+  text: Evaluate \((x+5)^2-(x-5)^2\) when \(x=2\).
+rationale:
+- type: paragraph
+  text: Expanding gives 20x; at x = 2 this is 40. Alternatively, use U² − V² = (U − V)(U + V) with U =
+    x + 5 and V = x − 5, yielding 10·2x = 20x = 40.
+distractors:
+- value: '10'
+  error: drops-coefficient
+  note: Evaluates the difference (x + 5) − (x − 5) but omits the second factor from the difference-of-squares
+    identity, reporting 10.
+- value: '20'
+  error: half-linear-term
+  note: Keeps only one of the two equal linear contributions after expansion, then evaluates 10x at x
+    = 2.
+- value: '100'
+  error: squares-constants-only
+  note: Squares only the difference of the constants, (5 − (−5))² = 100, and omits the variable terms.
+skeleton: Simplify a difference of squared binomials by expansion or the difference-of-squares identity.
+params:
+  a: 5
+  xval: 2
+task: Evaluate
+bindings:
+- in: stem
+  text: Evaluate \((x+<<a>>)^2-(x-<<a>>)^2\) when \(x=<<xval>>\).
+key:
+- '40'

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-comparative-method-purpose
+  concept: school-board-election-comparison
+  evidence_kind: matched-election-records-under-different-rules
+  direction: compare-rules-control-timing
+passage:
+  kind: text
+  paragraphs:
+  - In the 1890s, two neighboring towns adopted different rules for electing school boards. One
+    used ward-based seats; the other elected every member citywide. A historian compares newspaper
+    accounts and council minutes from both towns, noting that turnout records are incomplete in
+    several years. The records also show that both towns held elections in the same months, allowing
+    the historian to compare public debate under the two arrangements.
+stem:
+- type: paragraph
+  text: Why did the historian compare records from both towns and focus on elections held in the
+    same months?
+options:
+  A: To compare debate under different rules while matching election timing.
+  B: To prove that ward elections always increased voter turnout.
+  C: To determine which town first created its school system.
+  D: To show that newspaper accounts replaced council minutes in both towns.
+key: A
+support:
+  quotes:
+  - One used ward-based seats; the other elected every member citywide
+  - turnout records are incomplete in several years
+  - both towns held elections in the same months
+rationale:
+- type: paragraph
+  text: Choice A is correct. The towns used different seat-allocation rules, and matching election
+    months makes the comparison more informative.
+- type: paragraph
+  text: Choice B is incorrect. The turnout records are incomplete, and no consistent increase is
+    established.
+- type: paragraph
+  text: Choice C is incorrect. The records concern election rules and public debate, not school-system
+    origins.
+- type: paragraph
+  text: Choice D is incorrect. The historian compares both kinds of records; neither is said to
+    replace the other.
+distractors:
+- option: B
+  error: overstates-evidence
+  note: The turnout records are incomplete, and no consistent increase is established.
+- option: C
+  error: wrong-historical-question
+  note: The records concern election rules and public debate, not school-system origins.
+- option: D
+  error: misreads-sources
+  note: The historian compares both kinds of records; neither is said to replace the other.
