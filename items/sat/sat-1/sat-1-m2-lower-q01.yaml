@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q01
+slot:
+  number: 1
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The exponential function, its graph and the four equations are composed for this form from general knowledge of exponential growth; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-exponential-equation-from-graph
+  concept: initial-value-and-growth-factor
+  evidence_kind: coordinate-graph
+  direction: read-then-write
+stem:
+- type: paragraph
+  text: The graph of the exponential function \(f\) is shown in the \(xy\)-plane.
+- type: figure
+- type: paragraph
+  text: Which of the following equations defines \(f\)?
+figure:
+  spec: figures/sat-1-m2-lower-q01.fig.yaml
+  svg: figures/sat-1-m2-lower-q01.svg
+  alt: Graph of the curve y = f(x) on the interval from x = 0 to 2, with 3 marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (0, 3), rises to (2, 12). The curve y = f(x) has the marked points (0, 3), (1, 6) and (2, 12).
+options:
+  A: \(f(x) = 2(3)^x\)
+  B: \(f(x) = 3x + 3\)
+  C: \(f(x) = 3x^2 + 3\)
+  D: \(f(x) = 3(2)^x\)
+key: D
+rationale:
+- type: paragraph
+  text: Choice D is correct. The graph passes through \((0, 3)\), \((1, 6)\) and \((2, 12)\). Each time \(x\) increases by 1, \(y\) is multiplied by 2, so the function has the form \(f(x) = a(2)^x\). Because \(f(0) = 3\), the starting value is \(a = 3\), and \(f(x) = 3(2)^x\).
+- type: paragraph
+  text: 'Choice A is incorrect because it swaps the starting value and the multiplier, so it gives \(f(0) = 2\) and \(f(2) = 18\). Choice B is incorrect because it describes a line: it passes through \((0, 3)\) and \((1, 6)\) but gives \(f(2) = 9\). Choice C is incorrect because it also passes through \((0, 3)\) and \((1, 6)\) but gives \(f(2) = 15\).'
+distractors:
+- option: A
+  error: swaps-initial-value-and-base
+  note: Reads the multiplier 2 and the starting value 3 correctly but writes the starting value 3 as the base and the multiplier as the coefficient.
+- option: B
+  error: linear-through-first-two-points
+  note: Fits a line through (0, 3) and (1, 6) and does not check the third marked point, (2, 12).
+- option: C
+  error: power-function-for-exponential
+  note: Matches the values at x = 0 and x = 1 with a squared term and never tests the point (2, 12).
+skeleton: Read the starting value and the constant multiplier of an exponential function from three marked points of its graph and choose the equation that places them as the coefficient and the base.
+params:
+  start: 3
+  base: 2
+task: Which of the following equations defines \(f\)?
+bindings:
+- in: figure
+  at: curves.f.expr
+  text: <<start>>*<<base>>^x
+- in: figure
+  at: curves.f.label
+  text: y = f(x)

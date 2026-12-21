@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q07
+slot:
+  number: 7
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: graph
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The absolute value equation, the line and the question are composed for this form from general knowledge of systems of equations; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sum-of-y-values-of-two-solutions
+  concept: absolute-value-meets-a-line
+  evidence_kind: symbolic
+  direction: find-sum
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, the system of equations \(y = \lvert 2x - 7 \rvert\) and \(y = x + 2\) has two solutions. What is the sum of the \(y\)-coordinates of the two solutions?
+key:
+- 44/3
+rationale:
+- type: paragraph
+  text: The two solutions satisfy \(\lvert 2x - 7 \rvert = x + 2\), which splits into two cases. If \(2x - 7 = x + 2\), then \(x = 9\) and \(y = 11\). If \(-(2x - 7) = x + 2\), then \(7 - 2x = x + 2\), so \(x = \frac{5}{3}\) and \(y = \frac{11}{3}\). Both solutions are valid, because each has \(y \ge 0\).
+- type: paragraph
+  text: The sum of the \(y\)-coordinates is \(11 + \frac{11}{3} = \frac{44}{3}\). Graphing both equations shows the same two crossings, at about \((1.667, 3.667)\) and \((9, 11)\). Entering 44/3 is accepted, as is 14.66 or 14.67.
+distractors:
+- value: 32/3
+  error: sums-the-x-coordinates
+  note: Solves both cases, x = 9 and x = 5/3, but adds the x-coordinates, 9 + 5/3 = 32/3, instead of the y-coordinates.
+- value: '11'
+  error: keeps-one-solution
+  note: Solves only the case 2x - 7 = x + 2, so x = 9, and reports its y-coordinate, 9 + 2 = 11.
+- value: '8'
+  error: wrong-sign-in-second-case
+  note: Writes the second case as 2x + 7 = x + 2, so x = -5 and y = -3, then adds 11 + (-3) = 8.
+calculator_path:
+- op: plot
+  expr: abs(2*x-7)
+  reads: a V-shaped curve with its lowest point at (3.5, 0)
+- op: plot
+  expr: x+2
+  reads: with the window set to x from -2 to 12 and y from -2 to 14, the line crosses the V at two points, (1.667, 3.667) and (9, 11)
+skeleton: Split an absolute value equation into its two cases, solve each against the line, check that each solution is valid and add the requested coordinates.
+params:
+  a: 2
+  b: 7
+  c: 2
+task: What is the sum of the \(y\)-coordinates of the two solutions?
+bindings:
+- in: stem
+  text: \(y = \lvert <<a>>x - <<b>> \rvert\)
+- in: stem
+  text: \(y = x + <<c>>\)
+- in: path
+  text: abs(<<a>>*x-<<b>>)
+- in: path
+  text: x+<<c>>

@@ -1,0 +1,98 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q03
+slot:
+  number: 3
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The glass pane and its measurements are invented for this form; the pentagon and the question are composed from general knowledge of area and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    objects:
+    - glass pane
+fingerprint:
+  task_shape: area-of-composite-pentagon-in-context
+  concept: rectangle-plus-triangle-area
+  evidence_kind: geometry-figure
+  direction: find-area
+stem:
+- type: paragraph
+  text: A glass pane is cut in the shape of pentagon \(ABCDE\), shown in the figure. Quadrilateral \(ABCE\) is a rectangle, point \(F\) is the midpoint of \(EC\), and \(DF\) is perpendicular to \(EC\). The lengths are given in inches.
+- type: figure
+- type: paragraph
+  text: What is the area, in square inches, of the pane?
+figure:
+  spec: figures/sat-1-m2-upper-q03.fig.yaml
+  svg: figures/sat-1-m2-upper-q03.svg
+  alt: 'Diagram: Pentagon ABCDE with height DF. It shows 6 labelled points, 8 segments and 3 marked angles.'
+  long_description: The labelled points are A, B, C, D, E and F. Segment AB is labelled 10. Segment BC is labelled 8. Segment CD is labelled 13. Segment DE is labelled 13. Segment EA is labelled 8. Segment EF has no label. Segment FC has no label. Segment DF is labelled 12. Angle BAE is marked as a right angle. Angle ABC is marked as a right angle. Angle DFE is marked as a right angle.
+options:
+  A: \(52\)
+  B: \(80\)
+  C: \(140\)
+  D: \(145\)
+key: C
+rationale:
+- type: paragraph
+  text: Choice C is correct. The pane is the rectangle \(ABCE\) with the triangle \(CDE\) on top. The rectangle is 10 inches by 8 inches, so its area is \(10 \times 8 = 80\) square inches. The triangle has base \(EC = 10\) and height \(DF = 12\), so its area is \(\frac{1}{2}(10)(12) = 60\) square inches. The pane has area \(80 + 60 = 140\) square inches.
+- type: paragraph
+  text: 'Choice A is incorrect because 52 is the perimeter, \(10 + 8 + 13 + 13 + 8\). Choice B is incorrect because 80 is the area of the rectangle alone. Choice D is incorrect because it uses the slanted side 13 as the height of the triangle: \(80 + \frac{1}{2}(10)(13) = 145\).'
+distractors:
+- option: A
+  error: perimeter-for-area
+  note: Adds the five side lengths, 10 + 8 + 13 + 13 + 8 = 52, which is the perimeter and not the area.
+- option: B
+  error: rectangle-only
+  note: Finds the area of the rectangle, 10 x 8 = 80, and leaves out the triangle on top.
+- option: D
+  error: slant-side-as-height
+  note: Uses the slanted side 13 as the height of the triangle, 10 x 8 + (1/2)(10)(13) = 80 + 65 = 145, though the height is DF = 12.
+calculator_path:
+- op: evaluate
+  expr: 10*8+10*12/2
+  reads: '140'
+skeleton: Split a pentagon into a rectangle and a triangle, find the area of each from the labelled lengths, using the labelled height of the triangle and not its slanted side, and add the two areas.
+params:
+  width: 10
+  wall: 8
+  slant: 13
+  rise: 12
+task: What is the area, in square inches, of the pane?
+bindings:
+- in: figure
+  at: segments.ab.label
+  text: <<width>>
+- in: figure
+  at: segments.bc.label
+  text: <<wall>>
+- in: figure
+  at: segments.cd.label
+  text: <<slant>>
+- in: figure
+  at: segments.de.label
+  text: <<slant>>
+- in: figure
+  at: segments.ea.label
+  text: <<wall>>
+- in: figure
+  at: segments.df.label
+  text: <<rise>>
+- in: figure
+  at: title
+  text: Pentagon ABCDE with height DF
+- in: path
+  text: <<width>>*<<wall>>+<<width>>*<<rise>>/2

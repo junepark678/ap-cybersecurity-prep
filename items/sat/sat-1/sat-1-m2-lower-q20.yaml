@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q20
+slot:
+  number: 20
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The circle equation and its four values are composed for this form from general knowledge of circles in the coordinate plane; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: center-and-radius-from-a-general-circle-equation
+  concept: complete-the-square-in-both-variables
+  evidence_kind: symbolic
+  direction: combine-center-and-radius
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, the circle with equation \(x^2 + y^2 - 12x + 4y = -15\) has center \((a, b)\) and radius \(r\). What is the value of \(a + b + r\)?
+options:
+  A: \(1\)
+  B: \(9\)
+  C: \(13\)
+  D: \(29\)
+key: B
+rationale:
+- type: paragraph
+  text: Choice B is correct. Completing the square in both variables gives \((x^2 - 12x + 36) + (y^2 + 4y + 4) = -15 + 36 + 4\), so \((x - 6)^2 + (y + 2)^2 = 25\). The center is \((6, -2)\) and the radius is 5, so \(a + b + r = 6 + (-2) + 5 = 9\).
+- type: paragraph
+  text: Choice A is incorrect because it uses the opposite signs for the center, \((-6, 2)\), so \(-6 + 2 + 5 = 1\). Choice C is incorrect because it reads the center as \((6, 2)\), dropping the sign of \(b\), so \(6 + 2 + 5 = 13\). Choice D is incorrect because it uses \(r^2 = 25\) in place of \(r\), so \(6 + (-2) + 25 = 29\).
+distractors:
+- option: A
+  error: negates-the-center
+  note: Reads the center as (-6, 2) from the signs in the equation, so a + b + r = -6 + 2 + 5 = 1.
+- option: C
+  error: drops-the-sign-of-b
+  note: Reads the center as (6, 2) from (y + 2), so a + b + r = 6 + 2 + 5 = 13.
+- option: D
+  error: radius-squared-for-radius
+  note: Finds the center (6, -2) but adds r^2 = 25 instead of r = 5.
+skeleton: Complete the square in both variables of a circle equation to read off the center and radius, then combine the center coordinates and the radius as asked.
+params:
+  power: 2
+  p: 12
+  q: 4
+  c: 15
+task: What is the value of \(a + b + r\)?
+bindings:
+- in: stem
+  text: \(x^<<power>> + y^<<power>> - <<p>>x + <<q>>y = -<<c>>\)

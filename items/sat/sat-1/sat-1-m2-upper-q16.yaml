@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q16
+slot:
+  number: 16
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: graph
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The absolute value equation and the four products are composed for this form from general knowledge of nonlinear equations and graphing; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: product-of-all-solutions-of-an-absolute-value-equation
+  concept: two-cases-with-irrational-roots
+  evidence_kind: symbolic
+  direction: find-product
+stem:
+- type: paragraph
+  text: Consider the equation \(\lvert x^2 - 6x \rvert = 5\). What is the product of all real solutions to the equation?
+options:
+  A: \(-25\)
+  B: \(-5\)
+  C: \(5\)
+  D: \(25\)
+key: A
+rationale:
+- type: paragraph
+  text: Choice A is correct. The equation splits into \(x^2 - 6x = 5\) and \(x^2 - 6x = -5\). The first, \(x^2 - 6x - 5 = 0\), has two real solutions whose product is \(-5\). The second, \(x^2 - 6x + 5 = 0\), has the solutions 1 and 5, whose product is 5. All four solutions are real and different, so their product is \((-5)(5) = -25\). Graphing \(y = \lvert x^2 - 6x \rvert\) and \(y = 5\) shows four crossings, at about \(x = -0.742\), \(1\), \(5\) and \(6.742\).
+- type: paragraph
+  text: Choice B is incorrect because \(-5\) is the product of the two solutions of the first case only. Choice C is incorrect because 5 is the product of the two solutions of the second case only. Choice D is incorrect because it treats both case products as positive, \(5 \times 5\).
+distractors:
+- option: B
+  error: first-case-only
+  note: Multiplies only the two solutions of x^2 - 6x = 5, whose product is -5, and leaves out the solutions 1 and 5 of x^2 - 6x = -5.
+- option: C
+  error: second-case-only
+  note: Multiplies only the solutions 1 and 5 of x^2 - 6x = -5, 1 x 5 = 5, and leaves out the two solutions of x^2 - 6x = 5.
+- option: D
+  error: both-products-positive
+  note: Takes both case products as positive, 5 x 5 = 25, though the product of the roots of x^2 - 6x - 5 = 0 is -5.
+calculator_path:
+- op: plot
+  expr: abs(x^2-6*x)
+  reads: with the window set to x from -2 to 8 and y from -2 to 12, a W-shaped curve that touches y = 0 at x = 0 and x = 6 and has a peak at (3, 9)
+- op: plot
+  expr: '5'
+  reads: in the same window, the line y = 5 crosses the curve at four points, with x about -0.742, 1, 5 and 6.742; their product is about -25
+skeleton: Split an absolute value equation into its two cases, find the product of the solutions of each case from its constant term and multiply the case products.
+params:
+  power: 2
+  b: 6
+  c: 5
+task: What is the product of all real solutions to the equation?
+bindings:
+- in: stem
+  text: \(\lvert x^<<power>> - <<b>>x \rvert = <<c>>\)
+- in: path
+  text: abs(x^<<power>>-<<b>>*x)
+- in: path
+  text: <<c>>

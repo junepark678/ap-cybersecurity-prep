@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q20
+slot:
+  number: 20
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The circle, the line and the four lengths are composed for this form from general knowledge of the equation of a circle and chords; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: length-of-chord-cut-by-a-horizontal-line
+  concept: complete-the-square-then-right-triangle-in-circle
+  evidence_kind: symbolic
+  direction: find-length
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, a circle has the equation \(x^2 + y^2 - 6x + 4y = 156\). The line \(y = 3\) intersects the circle at two points. What is the distance between these two points?
+options:
+  A: \(8\)
+  B: \(10\)
+  C: \(24\)
+  D: \(26\)
+key: C
+rationale:
+- type: paragraph
+  text: Choice C is correct. Completing the square gives \((x - 3)^2 + (y + 2)^2 = 156 + 9 + 4 = 169\), so the center is \((3, -2)\) and the radius is 13. The line \(y = 3\) is \(3 - (-2) = 5\) units from the center, so half the chord is \(\sqrt{13^2 - 5^2} = 12\) and the distance between the two points is \(2 \times 12 = 24\).
+- type: paragraph
+  text: Choice A is incorrect because 8 is \(13 - 5\), the radius less the distance from the center to the line. Choice B is incorrect because 10 is twice the distance from the center to the line. Choice D is incorrect because 26 is the diameter, the longest possible chord, which the line \(y = 3\) does not pass through the center to give.
+distractors:
+- option: A
+  error: radius-less-distance
+  note: Subtracts the distance from the center to the line from the radius, 13 - 5 = 8, which is not a length in the chord.
+- option: B
+  error: twice-the-distance
+  note: Doubles the distance from the center to the line, 2 x 5 = 10, instead of doubling the half-chord 12.
+- option: D
+  error: diameter-for-chord
+  note: Gives the diameter, 2 x 13 = 26, as though the line passed through the center of the circle.
+skeleton: Complete the square to find the center and radius of a circle, find the distance from the center to the line and use the Pythagorean theorem for half the chord.
+params:
+  power: 2
+  b: 6
+  c: 4
+  rhs: 156
+  line: 3
+task: What is the distance between these two points?
+bindings:
+- in: stem
+  text: \(x^<<power>> + y^<<power>> - <<b>>x + <<c>>y = <<rhs>>\)
+- in: stem
+  text: \(y = <<line>>\)

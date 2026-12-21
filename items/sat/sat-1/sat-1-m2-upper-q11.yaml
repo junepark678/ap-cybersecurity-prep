@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q11
+slot:
+  number: 11
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The garden supply store, the two fertilizers and the masses are invented for this form; the question is composed from general knowledge of mixture problems and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    settings:
+    - garden supply store
+    objects:
+    - fertilizer
+fingerprint:
+  task_shape: mass-of-stronger-blend-in-a-mixture
+  concept: mixture-as-a-system-of-two-equations
+  evidence_kind: verbal-context
+  direction: find-mass
+stem:
+- type: paragraph
+  text: At a garden supply store, an employee mixes a fertilizer that is 20% nitrogen by mass with a fertilizer that is 50% nitrogen by mass to make 12 kilograms of a fertilizer that is 38% nitrogen by mass. How many kilograms of the 50% fertilizer does the employee use?
+key:
+- '7.2'
+rationale:
+- type: paragraph
+  text: Let \(s\) be the kilograms of the 50% fertilizer and \(w\) the kilograms of the 20% fertilizer. The masses satisfy \(s + w = 12\), and the nitrogen in the mixture satisfies \(0.50s + 0.20w = 0.38(12) = 4.56\) kilograms. Substituting \(w = 12 - s\) gives \(0.50s + 2.4 - 0.20s = 4.56\), so \(0.30s = 2.16\) and \(s = 7.2\) kilograms. Either 7.2 or 36/5 is accepted.
+- type: paragraph
+  text: The value 4.8 is the mass of the 20% fertilizer, \(12 - 7.2\). The value 9.12 divides the 4.56 kilograms of nitrogen by 0.50, as if all of the nitrogen came from the 50% fertilizer. The value 6 splits the 12 kilograms equally, which would make a 35% fertilizer.
+distractors:
+- value: '4.8'
+  error: mass-of-the-other-fertilizer
+  note: Solves the system correctly but reports the 12 - 7.2 = 4.8 kilograms of the 20% fertilizer instead of the 7.2 kilograms of the 50% fertilizer.
+- value: '9.12'
+  error: all-nitrogen-from-the-stronger
+  note: 'Divides the 4.56 kilograms of nitrogen in the mixture by 0.50, as if all of it came from the 50% fertilizer: 4.56 / 0.50 = 9.12.'
+- value: '6'
+  error: equal-masses
+  note: Assumes the employee uses equal masses of the two fertilizers, 12 / 2 = 6 kilograms of each.
+skeleton: Write one equation for the total mass and one for the mass of the ingredient, eliminate the other mass and solve for the quantity asked.
+params:
+  low: 20
+  high: 50
+  total: 12
+  target: 38
+task: How many kilograms of the 50% fertilizer does the employee use?
+bindings:
+- in: stem
+  text: mixes a fertilizer that is <<low>>% nitrogen by mass with a fertilizer that is <<high>>% nitrogen by mass to make <<total>> kilograms of a fertilizer that is <<target>>% nitrogen by mass
+- in: stem
+  text: How many kilograms of the <<high>>% fertilizer does the employee use?

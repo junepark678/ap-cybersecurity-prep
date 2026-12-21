@@ -1,0 +1,24 @@
+schema_version: 1
+id: sat-1-m2-lower-q04
+kind: bar-graph
+title: Orchestra members by section
+x_label: Section
+y_label: Number of members
+categories:
+- Strings
+- Woodwinds
+- Brass
+- Percussion
+series:
+- id: members
+  label: Members
+  values:
+  - 20
+  - 14
+  - 10
+  - 6
+y:
+  min: 0
+  max: 20
+  step: 2
+scale: 16

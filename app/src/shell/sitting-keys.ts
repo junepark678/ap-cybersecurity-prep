@@ -47,6 +47,17 @@ const LETTERS = LEGACY_LETTERS as readonly OptionId[];
 const FIELD_ACTIONS = new Set<KeyActionId>(['timer', 'regionNext', 'regionPrevious', 'back', 'next', 'questionMenu']);
 export const actsFromFields = (id: KeyActionId): boolean => FIELD_ACTIONS.has(id);
 
+/**
+ * The region keys (UI-KEY-02): F6 and Shift+F6 and their fallbacks, from a typing field too, cycling the frame's
+ * regions (`regions.ts`) while `framed` holds and a region is on screen. The legacy sitting, the plan sitting (#481)
+ * and the calculator lab all bind these two, so every frame cycles its regions by the same keys and the same rule.
+ */
+export function regionShortcuts(framed: () => boolean): Shortcut[] {
+  return (['regionNext', 'regionPrevious'] as const).map(id => bindAction(id, {
+    inEditable: actsFromFields(id), available: () => framed() && hasRegions(), run: () => { cycleRegion(id === 'regionNext' ? 1 : -1); },
+  }));
+}
+
 /** The shell actions of the keymap, each bound to what it does on the sitting screen. */
 export function sittingShortcuts(keys: SittingKeys): Shortcut[] {
   const { engine, questions } = keys;
@@ -64,8 +75,6 @@ export function sittingShortcuts(keys: SittingKeys): Shortcut[] {
       available: () => footerLive() && !!frame()?.next,
       run: () => { if (frame()?.review) keys.endSection(); else dispatch({ type: 'next' }); },
     },
-    regionNext: { available: () => keys.framed() && hasRegions(), run: () => { cycleRegion(1); } },
-    regionPrevious: { available: () => keys.framed() && hasRegions(), run: () => { cycleRegion(-1); } },
     questionMenu: { available: () => live() && keys.menuAvailable(), run: keys.toggleMenu },
     directions: { available: live, run: keys.toggleDirections },
     timer: {
@@ -121,5 +130,5 @@ export function sittingShortcuts(keys: SittingKeys): Shortcut[] {
     };
   });
   const bound = Object.entries(handlers).map(([id, handler]) => bindAction(id as KeyActionId, { ...handler!, inEditable: actsFromFields(id as KeyActionId) }));
-  return [...bound, lineReaderShortcut(engine, keys.framed)];
+  return [...bound, ...regionShortcuts(keys.framed), lineReaderShortcut(engine, keys.framed)];
 }
