@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word
+  concept: art-interpretation
+  evidence_kind: part-whole-relation
+  direction: assembled
+passage:
+  kind: text
+  paragraphs:
+  - A museum labels a set of woven panels as a single work, although each panel uses a different pattern.
+    The curator's catalogue explains that the panels were made separately over many years, then arranged
+    together by the artist to create a path visitors can follow. Read individually, the panels seem like
+    unrelated experiments; seen in sequence, they form a ______ whole whose meaning depends on their placement.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: coherent whole whose parts share one pattern
+  B: haphazard whole whose parts were placed by chance
+  C: composite whole whose parts work together in sequence
+  D: randomly assembled whole whose parts have no relation
+key: C
+support:
+  quotes:
+  - arranged together by the artist to create a path visitors can follow
+rationale:
+- type: paragraph
+  text: Choice C is correct. The panels were made separately but arranged as one work; composite names
+    a whole assembled from distinct pieces.
+- type: paragraph
+  text: Choice A is incorrect. Different patterns alone do not mean the completed work lacks coherence
+    as an artwork.
+- type: paragraph
+  text: Choice B is incorrect. The placement was deliberate, so chance does not describe how the panels
+    were assembled.
+- type: paragraph
+  text: Choice D is incorrect. The artist arranged the panels to form a path, giving their sequence a
+    clear relation.
+distractors:
+- option: A
+  error: target-error-1
+  note: Different patterns alone do not mean the completed work lacks coherence as an artwork.
+- option: B
+  error: target-error-2
+  note: The placement was deliberate, so chance does not describe how the panels were assembled.
+- option: D
+  error: target-error-3
+  note: The artist arranged the panels to form a path, giving their sequence a clear relation.

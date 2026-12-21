@@ -1,0 +1,26 @@
+schema_version: 1
+id: sat-2-r2-lower-q12
+kind: bar-graph
+title: Monthly bus rides before and during pilot
+x_label: Area
+y_label: Rides per month
+categories:
+- Center
+- Outlying
+series:
+- id: before
+  label: Before pilot
+  values:
+  - 120
+  - 40
+- id: during
+  label: During pilot
+  values:
+  - 140
+  - 120
+y:
+  min: 0
+  max: 160
+  step: 20
+scale: 18
+value_labels: true

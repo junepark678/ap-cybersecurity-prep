@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: modifier-placement
+  concept: participial-phrase-attachment
+  evidence_kind: buoy-as-subject
+  direction: attach-description
+passage:
+  kind: text
+  paragraphs:
+  - On a foggy morning, a crew tested a new acoustic buoy near a rocky inlet. ______, the device transmitted
+    a clear signal to a receiver several kilometers away.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: After anchoring the crew beyond the breakwater
+  B: Securely anchored beyond the rocky breakwater
+  C: While anchoring beyond the breakwater, the crew
+  D: Having anchored the crew beyond the breakwater
+key: B
+support:
+  quotes:
+  - On a foggy morning, a crew tested a new acoustic buoy near a rocky inlet. ______, the device transmitted
+    a clear signal to a receiver several kilometers away.
+  convention: modifier-attachment
+rationale:
+- type: paragraph
+  text: Choice B is correct. The opening phrase describes the buoy, the subject of the main clause.
+- type: paragraph
+  text: Choice A is incorrect. The opening phrase makes the device appear to anchor the crew.
+- type: paragraph
+  text: Choice C is incorrect. The crew is not the subject of the main clause; the sentence needs a phrase
+    describing the device.
+- type: paragraph
+  text: Choice D is incorrect. This phrase makes the device appear to anchor the crew, though the crew
+    anchored the buoy.
+distractors:
+- option: A
+  error: dangling-modifier
+  note: The opening phrase makes the device appear to anchor the crew.
+- option: C
+  error: misattached-clause
+  note: The crew is not the subject of the main clause; the sentence needs a phrase describing the device.
+- option: D
+  error: misplaced-agent
+  note: This phrase makes the device appear to anchor the crew, though the crew anchored the buoy.
