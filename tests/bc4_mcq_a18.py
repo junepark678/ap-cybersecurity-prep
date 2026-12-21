@@ -10,6 +10,10 @@ from bc_machine_forms import bound, inputs, load, need, spec_of
 
 Q18 = "bc-4-mcq-a-q18"
 TASK = r"Which graph could be the graph of \(f\)?"
+COMMON_TANGENCY = (
+    r"Within the displayed interval, all four graph alternatives have a horizontal tangent "
+    r"at \(x=<<stationary>>\)."
+)
 QUARTIC = (
     "(x^<<quartic>>/<<quartic>>-<<bend_coefficient>>*x^<<square>>/<<square>>"
     "-<<linear_coefficient>>*x)/<<scale_divisor>>"
@@ -36,6 +40,7 @@ BINDINGS = [
         r"The table gives the sign of \(f'(x)\) for a differentiable function \(f\). " + TASK,
         "0",
     ),
+    bound("stem", COMMON_TANGENCY, "2"),
     *[bound("stem", text, f"1.columns.{index}") for index, text in enumerate(COLUMNS)],
     *[bound("stem", text, f"1.rows.0.{index}") for index, text in enumerate(ROW)],
     *[bound("figure", text, f"graphs.{letter.lower()}") for letter, text in GRAPHS.items()],
@@ -90,6 +95,10 @@ def check_q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         unscaled
         == {"A": both, "B": [-coefficient for coefficient in repeated], "C": repeated, "D": first},
         "the derivative factors give every stationary point and its multiplicity",
+    )
+    need(
+        all(poly_eval(coefficients, stationary) == 0 for coefficients in unscaled.values()),
+        "all four graph alternatives have a horizontal tangent at the shared location",
     )
     middle = (stationary + minimum) / 2
     probes = (
