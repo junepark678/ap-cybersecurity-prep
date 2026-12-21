@@ -19,9 +19,12 @@ TASK02 = (
     r"At what time in \([0,2]\) does the instantaneous rate of change of \(Q\) equal its "
     r"average rate of change over \([0,2]\)?"
 )
-TASK03 = (r"At the points \(x,f(x)\) for the first five positive integer values of \(x\), "
-          r"where \(f(x)=\frac{3x+\sin x}{\sqrt{7x^2+4}}\), find the mean vertical "
-          r"distance to the horizontal asymptote, to the nearest thousandth. Use radians.")
+TASK03 = (
+    r"At the first five positive integers, find the mean vertical distance "
+    r"from the graph of \(f(x)=\frac{3x+\sin x}{\sqrt{7x^2+4}}\) "
+    r"to its horizontal asymptote as \(x\to+\infty\), "
+    r"to the nearest thousandth. Use radians."
+)
 
 
 def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
@@ -178,10 +181,11 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         bindings=[
             bound(
                 "stem",
-                r"At the points \(x,f(x)\) for the first five positive integer values of \(x\), "
-                r"where \(f(x)=\frac{<<numerator_coefficient>>x+\sin x}"
-                r"{\sqrt{<<denominator_coefficient>>x^<<power>>+<<constant>>}}\), find the mean "
-                r"vertical distance to the horizontal asymptote, to the nearest thousandth. "
+                r"At the first five positive integers, find the mean vertical distance "
+                r"from the graph of \(f(x)=\frac{<<numerator_coefficient>>x+\sin x}"
+                r"{\sqrt{<<denominator_coefficient>>x^<<power>>+<<constant>>}}\) "
+                r"to its horizontal asymptote as \(x\to+\infty\), "
+                r"to the nearest thousandth. "
                 r"Use radians.",
                 "0",
             ),
@@ -210,13 +214,19 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         u = 1.0 / x
         fx = (a + math.sin(x) * u) / math.hypot(math.sqrt(b), math.sqrt(c) * u)
         independent.append(abs(fx - analytic))
-    need(all(math.isclose(v, w, rel_tol=1e-13, abs_tol=1e-15)
-             for v, w in zip(samples, independent, strict=True)),
-         "compiled table agrees with reciprocal/hypot distances")
+    need(
+        all(
+            math.isclose(v, w, rel_tol=1e-13, abs_tol=1e-15)
+            for v, w in zip(samples, independent, strict=True)
+        ),
+        "compiled table agrees with reciprocal/hypot distances",
+    )
     mean = math.fsum(independent) / 5
     displays = ("0.0243537", "0.0875093", "0.0171279", "0.0899887", "0.0844141")
-    need(all(value in path["reads"] and value in item["solution"][0]["text"] for value in displays),
-         "all five table readouts are present")
+    need(
+        all(value in path["reads"] and value in item["solution"][0]["text"] for value in displays),
+        "all five table readouts are present",
+    )
     need(abs(mean - 0.060678751889479535) < 1e-15, "mean distance")
     options = numeric_options(item)
     need(
@@ -229,9 +239,7 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         },
         "signed mean, zeroed excesses, extra zero datum, and correct mean distance",
     )
-    keyed(
-        item, [letter for letter, value in options.items() if abs(float(value) - mean) < 0.0005]
-    )
+    keyed(item, [letter for letter, value in options.items() if abs(float(value) - mean) < 0.0005])
     need(item["key"] == item["slot"]["planned_key"] == "D", "frozen key")
     need(item["slot"]["check"] == "numeric", "numeric check type")
     need(
@@ -245,19 +253,18 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     )
     # Each wrong procedure is checked against its independently computed result.
     signed_mean = abs(
+        math.fsum((3 * x + math.sin(x)) / math.sqrt(7 * x * x + 4) - analytic for x in xs) / 5
+    )
+    deficits_only = (
         math.fsum(
-            (3 * x + math.sin(x)) / math.sqrt(7 * x * x + 4) - analytic for x in xs
+            max(
+                analytic - (a + math.sin(x) / x) / math.hypot(math.sqrt(b), math.sqrt(c) / x),
+                0.0,
+            )
+            for x in xs
         )
         / 5
     )
-    deficits_only = math.fsum(
-        max(
-            analytic
-            - (a + math.sin(x) / x) / math.hypot(math.sqrt(b), math.sqrt(c) / x),
-            0.0,
-        )
-        for x in xs
-    ) / 5
     sixth_mean = mean * 5 / 6
     need(round(signed_mean, 3) == 0.016, "signed-deviation distractor")
     need(round(deficits_only, 3) == 0.038, "zeroed-excess distractor")

@@ -5,13 +5,13 @@ id: bc-5-mcq-b-q03
 slot: {number: 32, module: mcq-b, unit: 1, strand: u1-asymptotes, skill_group: '1.E-1.F', representation: analytic, figure: none, family: trigonometric, context: none, calculator: {class: active, ops: [table]}, answer_form: decimal-3, check: numeric, difficulty: medium, seconds: 160, option_order: natural-numeric, planned_key: D, fingerprint: {task_shape: compute, given: formula, concept: limit-at-infinity-relative-growth}}
 stem:
 - type: paragraph
-  text: 'At the points \(x,f(x)\) for the first five positive integer values of \(x\), where \(f(x)=\frac{3x+\sin x}{\sqrt{7x^2+4}}\), find the mean vertical distance to the horizontal asymptote, to the nearest thousandth. Use radians.'
+  text: 'At the first five positive integers, find the mean vertical distance from the graph of \(f(x)=\frac{3x+\sin x}{\sqrt{7x^2+4}}\) to its horizontal asymptote as \(x\to+\infty\), to the nearest thousandth. Use radians.'
 solution:
 - type: paragraph
   text: >-
     Divide numerator and denominator by positive \(x\):
     \(f(x)=\frac{3+\sin(x)/x}{\sqrt{7+4/x^2}}\). Since \(-1\le\sin x\le1\),
-    \(\sin(x)/x\to0\), and \(4/x^2\to0\). The horizontal asymptote is
+    \(\sin(x)/x\to0\), and \(4/x^2\to0\). As \(x\to+\infty\), the horizontal asymptote is
     \(y=3/\sqrt7\approx1.133893\). Each distance is the absolute difference
     from this value. In table mode set Start x=1 and Step=1. For x=1, 2, 3, 4, 5
     the distances display \(0.0243537, 0.0875093, 0.0171279, 0.0899887, 0.0844141\).
@@ -36,6 +36,6 @@ calculator_path:
 skeleton: Find a horizontal asymptote by relative growth, then average absolute vertical distances at five marked inputs.
 params: {numerator_coefficient: 3, denominator_coefficient: 7, constant: 4, power: 2}
 bindings:
-  - {in: stem, at: '0', text: 'At the points \(x,f(x)\) for the first five positive integer values of \(x\), where \(f(x)=\frac{<<numerator_coefficient>>x+\sin x}{\sqrt{<<denominator_coefficient>>x^<<power>>+<<constant>>}}\), find the mean vertical distance to the horizontal asymptote, to the nearest thousandth. Use radians.'}
+  - {in: stem, at: '0', text: 'At the first five positive integers, find the mean vertical distance from the graph of \(f(x)=\frac{<<numerator_coefficient>>x+\sin x}{\sqrt{<<denominator_coefficient>>x^<<power>>+<<constant>>}}\) to its horizontal asymptote as \(x\to+\infty\), to the nearest thousandth. Use radians.'}
   - {in: path, text: 'abs((3*x+sin(x))/sqrt(7*x^2+4)-3/sqrt(7))'}
-task: At the points \(x,f(x)\) for the first five positive integer values of \(x\), where \(f(x)=\frac{3x+\sin x}{\sqrt{7x^2+4}}\), find the mean vertical distance to the horizontal asymptote, to the nearest thousandth. Use radians.
+task: At the first five positive integers, find the mean vertical distance from the graph of \(f(x)=\frac{3x+\sin x}{\sqrt{7x^2+4}}\) to its horizontal asymptote as \(x\to+\infty\), to the nearest thousandth. Use radians.
