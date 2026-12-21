@@ -202,9 +202,9 @@ Q09_TASK = r"Find the expected net change in the first <<days>> days, to the nea
 Q09_BINDINGS = [
     bound(
         "stem",
-        "Let t be days since the period began. Expected gain rate: "
-        "<<gain_base>>+<<gain_rate>>t accounts/day; expected loss rate: "
-        "<<loss_base>>+<<loss_quadratic>>t^<<power>> accounts/day. "
+        "At time \\(t\\) days after a promotion begins, a service expects to gain "
+        "\\(<<gain_base>>+<<gain_rate>>t\\) and lose "
+        "\\(<<loss_base>>+<<loss_quadratic>>t^<<power>>\\) subscriber accounts per day. "
         + Q09_TASK,
     ),
     bound("path", "(<<gain_base>>+<<gain_rate>>*x)-(<<loss_base>>+<<loss_quadratic>>*x^2)"),

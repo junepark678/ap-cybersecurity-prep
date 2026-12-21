@@ -23,7 +23,7 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      Let t be days since the period began. Expected gain rate: 120+18t accounts/day; expected loss rate: 35+6.01t^2 accounts/day. Find the expected net change in the first 5 days, to the nearest thousandth.
+      At time \(t\) days after a promotion begins, a service expects to gain \(120+18t\) and lose \(35+6.01t^2\) subscriber accounts per day. Find the expected net change in the first 5 days, to the nearest thousandth.
 options:
   A: '\(175.000\)'
   B: '\(399.583\)'
@@ -49,7 +49,7 @@ skeleton: Integrate a described gain-minus-loss rate over a time interval to fin
 params: {gain_base: 120, gain_rate: 18, loss_base: 35, loss_quadratic: 6.01, days: 5, power: 2}
 bindings:
   - in: stem
-    text: 'Let t be days since the period began. Expected gain rate: <<gain_base>>+<<gain_rate>>t accounts/day; expected loss rate: <<loss_base>>+<<loss_quadratic>>t^<<power>> accounts/day. Find the expected net change in the first <<days>> days, to the nearest thousandth.'
+    text: 'At time \(t\) days after a promotion begins, a service expects to gain \(<<gain_base>>+<<gain_rate>>t\) and lose \(<<loss_base>>+<<loss_quadratic>>t^<<power>>\) subscriber accounts per day. Find the expected net change in the first <<days>> days, to the nearest thousandth.'
   - in: path
     text: '(<<gain_base>>+<<gain_rate>>*x)-(<<loss_base>>+<<loss_quadratic>>*x^2)'
 task: Find the expected net change in the first 5 days, to the nearest thousandth.
