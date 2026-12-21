@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) replaced one punctuation distractor and revised its explanation to distinguish the tested error. Rewrite: gpt-6-luna (openai) revised the sentence and options to test colon introduction of an explanatory noun phrase.
+    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edits by gpt-6-luna (openai) revised the distractors, explanation and sentence to test a colon introducing a noun phrase.
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: colon-before-explanation
@@ -30,15 +30,15 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the explanation for the second act's delay became clear ______ the cast's unfamiliarity with the revolving set, which had been installed only the night before opening.
+  - After the premiere, the explanation for the second act's delay became clear ______ cast's unfamiliarity with the revolving set, which had been installed only the night before opening.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
-  B: ';'
-  C: ''
-  D: ':'
+  A: ', the'
+  B: '; the'
+  C: the
+  D: ': the'
 key: D
 support:
   convention: colon-before-explanation
@@ -46,7 +46,7 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The words before the blank form a complete clause, and the words after it are a noun phrase naming the explanation. A colon can introduce that explanatory phrase.
 - type: paragraph
-  text: Choice A incorrectly places a comma between a complete clause and a noun phrase that is not an appositive. Choice B uses a semicolon, which must join independent clauses, and choice C leaves the noun phrase improperly attached without punctuation.
+  text: Choice A incorrectly places a comma between a complete clause and a noun phrase that is not an appositive. Choice B uses a semicolon, which must join independent clauses. Choice C leaves the noun phrase improperly attached without punctuation.
 distractors:
 - option: A
   error: comma-before-nonappositive-explanation
