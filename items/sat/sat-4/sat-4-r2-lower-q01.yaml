@@ -52,8 +52,9 @@ rationale:
   text: Choice D is correct. The handwritten copies continued alongside the printed ledger for several
     years, so the new ledger did not immediately replace the older method.
 - type: paragraph
-  text: Choice A is incorrect. The handwritten copies remained in use during the transition; the
-    change did not immediately keep the older method in use.
+  text: Choice A is incorrect. Because the sentence says the change did not immediately preserve
+    the older method, A would mean that hand copying stopped at once; the following years of parallel
+    checks show the opposite.
 - type: paragraph
   text: Choice B is incorrect. Clerks checked printed totals against handwritten copies; the passage
     does not say that copying became faster.
@@ -63,8 +64,8 @@ rationale:
 distractors:
 - option: A
   error: opposite-effect
-  note: The handwritten copies remained in use during the transition; the change did not immediately
-    keep the older method in use.
+  note: Because the sentence says the change did not immediately preserve the older method, A would
+    mean that hand copying stopped at once; the following years of parallel checks show the opposite.
 - option: B
   error: wrong-effect
   note: Clerks checked printed totals against handwritten copies; the passage does not say that

@@ -23,49 +23,54 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: predict-next-paragraph
-  concept: ritual-signals-changing-grief
-  evidence_kind: narrative-repetition-and-change
-  direction: interpret-character-response
+  task_shape: track-detail-development
+  concept: baker-visible-repair-acceptance
+  evidence_kind: repeated-object-changing-treatment
+  direction: concealment-to-public-display
 passage:
   kind: text
   paragraphs:
-  - In a short story, a child returns each evening to a disused railway platform where her grandmother
-    once waited after work. At first she counts the empty benches; later she begins leaving a paper
-    cup of tea beside the station clock. One night, a delayed train arrives, but no one steps down.
-    She takes the untouched cup home and sets it by the door. The next paragraph will most likely
-    describe ______.
+  - In a story about a night-shift baker, a cracked blue mixing bowl appears in three scenes. Early
+    on, the baker hides the crack beneath a towel before the inspector arrives. Later, she uses
+    the bowl to teach an apprentice how to fold dough without spilling it. Near closing, she sets
+    the bowl on the front counter, where customers can see the repair stitched with copper wire.
+    The sequence most strongly suggests that the baker has begun to ______.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: the railway line’s engineering limits and repairs
-  B: the grandmother’s work schedule and commute
-  C: how the child’s ritual reflects her response to the loss
-  D: the tea recipe and the child’s favorite flavor
+  A: replace the bowl because she considers it unusable
+  B: blame the apprentice for causing the bowl’s damage
+  C: accept the visible repair as part of her craft
+  D: promote copper wire as a baking ingredient
 key: C
 support:
   quotes:
-  - she begins leaving a paper cup of tea
-  - no one steps down
-  - takes the untouched cup home
+  - hides the crack beneath a towel
+  - uses the bowl to teach an apprentice
+  - sets the bowl on the front counter
 rationale:
 - type: paragraph
-  text: Choice C is correct. Her repeated visits and changed handling of the cup suggest a shift
-    in her response to the absence.
+  text: Choice C is correct. She first conceals the cracked bowl, then teaches with it, and finally
+    displays its repair; the changing use shows growing acceptance of the visible flaw as part of
+    her work.
 - type: paragraph
-  text: Choice A is incorrect. The story introduces no engineering issue or repair.
+  text: Choice A is incorrect. She uses the bowl to teach and later puts it on display, actions
+    inconsistent with replacing it as unusable.
 - type: paragraph
-  text: Choice B is incorrect. The story gives no schedule or commute details.
+  text: Choice B is incorrect. Nothing links the apprentice to the crack; the apprentice appears
+    only when being taught.
 - type: paragraph
-  text: Choice D is incorrect. The tea matters as part of the child’s ritual, not as a recipe.
+  text: Choice D is incorrect. The copper wire stitches the bowl’s crack and is not presented as
+    an ingredient.
 distractors:
 - option: A
-  error: unsupported-technical-shift
-  note: The story introduces no engineering issue or repair.
+  error: ignores-continued-use
+  note: She uses the bowl to teach and later puts it on display, actions inconsistent with replacing
+    it as unusable.
 - option: B
-  error: unsupported-biographical-detail
-  note: The story gives no schedule or commute details.
+  error: unsupported-blame
+  note: Nothing links the apprentice to the crack; the apprentice appears only when being taught.
 - option: D
-  error: minor-detail
-  note: The tea matters as part of the child’s ritual, not as a recipe.
+  error: misreads-repair-detail
+  note: The copper wire stitches the bowl’s crack and is not presented as an ingredient.

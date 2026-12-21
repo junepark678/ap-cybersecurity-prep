@@ -23,54 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-with-evaluative-adjective
-  concept: conservation-trial-limits
-  evidence_kind: trial-duration
-  direction: limited-evidence-caution
+  task_shape: complete-with-qualified-evaluation
+  concept: library-locker-sample-limits
+  evidence_kind: successful-pilot-with-unrepresented-users
+  direction: positive-result-limited-generalization
 passage:
   kind: text
   paragraphs:
-  - A conservator tests a new lining on fragments of a painted screen. The lining holds the loose
-    edges flat, and a solvent lifts it without disturbing the paint. Still, the test pieces spent
-    only three weeks in a stable gallery; the full screen would face seasonal shifts in temperature
-    and moisture. The conservator calls the treatment promising but ______.
+  - A city pilots a curbside library locker at two branches. During the first month, nearly every
+    reserved book was collected, and staff spent less time sorting holds. Yet both branches serve
+    neighborhoods where most residents already use the library app; neither trial included a branch
+    with limited internet access. The library director calls the result encouraging but ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: conclusive
-  B: provisional
-  C: irreversible
-  D: irrelevant
+  A: unrelated to the pilot’s measured outcomes
+  B: not yet generalizable across user groups
+  C: conclusive for every neighborhood tested
+  D: proof that demand has fallen
 key: B
 support:
   quotes:
-  - holds the loose edges flat
-  - only three weeks in a stable gallery
-  - seasonal shifts in temperature and moisture
+  - nearly every reserved book was collected
+  - both branches serve neighborhoods where most residents already use the library app
+  - neither trial included a branch with limited internet access
 rationale:
 - type: paragraph
-  text: Choice B is correct. The lining performed well in a brief, stable trial, while the full
-    screen would face conditions the test did not cover. “Provisional” captures an encouraging but
-    not yet final judgment.
+  text: Choice B is correct. The successful collections and reduced sorting support the pilot, but
+    the two app-using branches do not show whether the locker would work equally well where internet
+    access is limited.
 - type: paragraph
-  text: Choice A is incorrect. A short trial under stable conditions cannot settle how the lining
-    will perform through seasonal changes.
+  text: Choice A is incorrect. Collection rates and staff sorting directly measure outcomes of the
+    locker pilot.
 - type: paragraph
-  text: Choice C is incorrect. The solvent lifts the lining without disturbing the paint, so the
-    passage describes a reversible treatment.
+  text: Choice C is incorrect. Both branches serve residents who mostly use the app, leaving the
+    different access conditions untested.
 - type: paragraph
-  text: Choice D is incorrect. The lining held the loose edges flat, making the trial relevant to
-    its possible use.
+  text: Choice D is incorrect. Nearly every reserved book was collected, which indicates use rather
+    than reduced demand.
 distractors:
 - option: A
-  error: overstates-evidence
-  note: A short trial under stable conditions cannot settle how the lining will perform through
-    seasonal changes.
+  error: confuses-limitation-with-relevance
+  note: Collection rates and staff sorting directly measure outcomes of the locker pilot.
 - option: C
-  error: confuses-treatment-with-judgment
-  note: The solvent lifts the lining without disturbing the paint, so the passage describes a reversible
-    treatment.
+  error: overgeneralizes-sample
+  note: Both branches serve residents who mostly use the app, leaving the different access conditions
+    untested.
 - option: D
-  error: contradicts-evidence
-  note: The lining held the loose edges flat, making the trial relevant to its possible use.
+  error: reverses-observed-outcome
+  note: Nearly every reserved book was collected, which indicates use rather than reduced demand.
