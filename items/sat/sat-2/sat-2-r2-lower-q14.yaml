@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: inference-from-process
-  concept: scope-of-trained-document-recognition
+  concept: residual-uncertainty-after-training
   evidence_kind: training-and-review
   direction: infer-qualified-improvement
 passage:
@@ -41,40 +41,39 @@ stem:
   text: What does the archive’s decision to retain human review most reasonably suggest about the
     revised software?
 options:
-  A: Its improved accuracy is limited to some kinds of damaged pages.
-  B: The volunteers’ corrections made the software less accurate on clean pages.
-  C: Human reviewers are mainly needed to add product names absent from the ledgers.
-  D: The archive considers faster transcription more important than faithful wording.
+  A: Its improved accuracy applies only to clean pages.
+  B: The volunteers’ corrections reduced accuracy on clean pages.
+  C: It continues to produce entries whose accuracy needs review.
+  D: The archive values speed more than preserving the merchants’ wording.
 key: C
 support:
   quotes:
-  - On later pages with similar damage, the revised software made fewer mistakes.
+  - On later pages with similar damage, the revised software made fewer mistakes
   - The archive still asks a person to review uncertain entries
 rationale:
 - type: paragraph
-  text: Choice C is correct. The archive wants product-name searching, but reviewers check uncertain
-    transcriptions for fidelity, not to add new names.
+  text: Choice C is correct. The revised software made fewer mistakes on later pages with similar
+    damage, yet the archive continues to send uncertain entries to a person. The software therefore
+    still produces entries that require an accuracy check.
 - type: paragraph
-  text: Choice A is incorrect. The revised software made fewer mistakes on later pages with damage
-    similar to the training examples, while uncertain entries still require review. This suggests
-    the improvement has a defined scope.
+  text: Choice A is incorrect. The passage reports fewer errors on later pages with damage similar
+    to the training examples, not a clean-pages-only improvement.
 - type: paragraph
-  text: Choice B is incorrect. The passage reports improvement on similarly damaged pages and gives
-    no evidence that clean-page performance declined.
+  text: Choice B is incorrect. The passage reports no decline on clean pages; it says only that
+    the revised software made fewer mistakes on similarly damaged pages.
 - type: paragraph
-  text: Choice D is incorrect. The archive explicitly treats preserving the merchant’s wording as
-    necessary for a useful transcription.
+  text: Choice D is incorrect. The archive says a transcription is useful only if it preserves what
+    the merchant wrote, which makes fidelity essential.
 distractors:
 - option: A
-  error: absolute-overclaim
-  note: The revised software made fewer mistakes on later pages with damage similar to the training
-    examples, while uncertain entries still require review. This suggests the improvement has a
-    defined scope.
+  error: unsupported-scope-limit
+  note: The passage reports fewer errors on later pages with damage similar to the training examples,
+    not a clean-pages-only improvement.
 - option: B
   error: unsupported-regression
-  note: The passage reports improvement on similarly damaged pages and gives no evidence that clean-page
-    performance declined.
+  note: The passage reports no decline on clean pages; it says only that the revised software made
+    fewer mistakes on similarly damaged pages.
 - option: D
   error: priority-reversal
-  note: The archive explicitly treats preserving the merchant’s wording as necessary for a useful
-    transcription.
+  note: The archive says a transcription is useful only if it preserves what the merchant wrote,
+    which makes fidelity essential.

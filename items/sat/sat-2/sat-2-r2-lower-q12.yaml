@@ -24,55 +24,57 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: graph-comparison
-  concept: relative-change-from-unequal-baselines
+  concept: proportional-growth-from-unequal-baselines
   evidence_kind: before-after-counts
   direction: compare-change
 passage:
   kind: text
   paragraphs:
-  - A town pilot replaced several fixed-route buses with smaller vehicles that could be requested
-    by phone. Planners compared monthly rides before and after the change in the center and in outlying
-    neighborhoods. The graph shows center rides moving from 120 to 140 and outlying rides from 40
-    to 120. Rides, rather than unique riders, were counted, so the records measure service use and
-    not the number of people who benefited. The pilot ran for the same number of months in both
-    periods.
+  - A town introduced smaller buses that could be requested by phone in several outlying neighborhoods
+    while retaining fixed-route service in the center. Planners recorded monthly rides in both areas
+    before and during the pilot; the bar graph compares those counts. The pilot lasted the same
+    number of months in each period. Because the records count rides rather than unique riders,
+    they show service use, not how many residents benefited.
 stem:
 - type: paragraph
-  text: Based on the graph, which comparison best supports the claim that the pilot produced a larger
-    proportional increase in monthly rides in outlying neighborhoods than in the center?
+  text: Based on the graph, which comparison best supports the claim that monthly rides increased
+    by a larger proportion in outlying neighborhoods than in the center during the pilot?
 options:
-  A: Center rides rose from 120 to 140, about 17%; outlying rides rose from 40 to 120, tripling.
-  B: The center gained 20 rides; the outlying area gained 80 rides over the same period.
-  C: Outlying rides remained below center rides before and during the pilot period.
+  A: The center gained 20 rides; the outlying area gained 80 rides.
+  B: Center rides rose about 17%, while outlying rides tripled.
+  C: Outlying rides remained below center rides in both periods.
   D: The center’s higher starting count means its increase mattered more to the town.
 key: B
 support:
   quotes:
-  - The graph shows center rides moving from 120 to 140 and outlying rides from 40 to 120.
+  - the bar graph compares those counts
 rationale:
 - type: paragraph
-  text: Choice B is correct. This states the absolute increases, not the proportional increases
-    asked for.
+  text: Choice B is correct. The graph shows center rides rising from 120 to 140, an increase of
+    20 on a baseline of 120, or about 17%. Outlying rides rose from 40 to 120, an increase of 80
+    on a baseline of 40, or 200% (three times the starting count). These proportional changes are
+    the comparison the claim requires.
 - type: paragraph
-  text: Choice A is incorrect. Center use rose from 120 to 140, about 17%; outlying use rose from
-    40 to 120, a tripling. The relative increase was larger outside the center.
+  text: Choice A is incorrect. These are the absolute gains, but the claim compares proportional
+    increases, which depend on each area’s starting count.
 - type: paragraph
-  text: Choice C is incorrect. This compares levels and does not establish which area had the larger
-    proportional change.
+  text: Choice C is incorrect. This compares ride totals, not the proportion by which each area
+    changed.
 - type: paragraph
-  text: Choice D is incorrect. A higher starting level does not determine the size of the proportional
-    increase.
+  text: Choice D is incorrect. The graph gives ride counts but does not establish which area’s increase
+    mattered more to the town.
 distractors:
 - option: A
-  error: incomplete-comparison
-  note: Center use rose from 120 to 140, about 17%; outlying use rose from 40 to 120, a tripling.
-    The relative increase was larger outside the center.
+  error: absolute-gain-only
+  note: These are the absolute gains, but the claim compares proportional increases, which depend
+    on each area’s starting count.
 - option: C
   error: level-instead-of-change
-  note: This compares levels and does not establish which area had the larger proportional change.
+  note: This compares ride totals, not the proportion by which each area changed.
 - option: D
-  error: baseline-misinterpretation
-  note: A higher starting level does not determine the size of the proportional increase.
+  error: unsupported-importance-claim
+  note: The graph gives ride counts but does not establish which area’s increase mattered more to
+    the town.
 figure:
   spec: figures/sat-2-r2-lower-q12.fig.yaml
   svg: figures/sat-2-r2-lower-q12.svg
