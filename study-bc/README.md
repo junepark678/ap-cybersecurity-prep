@@ -52,3 +52,25 @@ uv run apcy study-bc render -o "$proof_dir/pdf" --check
 Add `--paper letter` to both commands for Letter and use a separate output
 directory for that size. The checker inspects the generated files for valid
 destinations, text bounds, font embedding and source and page hashes.
+
+## Extend the calculator labs
+
+The Unit 9 garden border in the worksheet and its separate key are a model.
+Keep each lab under an existing matching strand heading, so checklist anchors,
+strand counts and the existing book inventory stay intact. Connect a hand setup,
+a specific offline calculator task and an independent check; give units,
+expected interpretation and a common error in the key. Use exact input syntax
+and control labels, and state angle mode and graph bounds when relevant. Do not
+assume the graph searches polar or parametric paths for intersections: graph an
+appropriate Cartesian equation when a root is needed, and justify its meaning.
+Numerical outputs and sampled graphs do not replace an analytic argument.
+
+For each new lab, extend the targeted test in
+`app/src/calculator/study-bc-labs.test.ts` through the public calculator and
+plot exports. Test the exact student rows and the expected graph, point or
+number against an independently derived result, including relevant mode and
+bounds. For sequence labs verify discrete plotted terms; for derivatives and
+integrals use `derivative(expression,at)` and `integral(expression,lower,upper)`
+with `x` as the sampled variable. These operations are numerical and may fail
+or miss features for other inputs; see [calculator numerics](../docs/app/calculator-numerics.md).
+Run the targeted app test, the complete study check and both print proofs above.

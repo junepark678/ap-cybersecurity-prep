@@ -57,3 +57,28 @@ is farther out between those angles. The area is
 \[\frac12\int_{-\pi/2}^{\pi/2}(2\cos\theta+\cos^2\theta)\,d\theta=2+\frac{\pi}{4}.\]
 The integral before halving is \(4+\pi/2\). The result is positive and less than
 the area of the right half of the radius-\(2\) disk.
+
+**Offline calculator lab: a garden border.** The radius \(2+\cos\theta\)
+remains between 1 and 3 meters, so it is positive; one turn gives exactly one
+boundary point on each ray. Equal radii give \(\cos\theta=0\), hence
+\(\theta=\pm\pi/2\) on \([-\pi,\pi]\). Since cosine is positive between
+these angles, the garden is farther out there. The desired region is the
+right-hand crescent between the two boundaries.
+
+At \(\theta=\pi/2\), the polar trace gives \(r=2\) meters and
+\((x,y)=(0,2)\) meters, a common boundary point. The other is \((0,-2)\).
+The Cartesian graph of `cos(x)` has roots near \(-1.571\) and \(1.571\) in
+the stated view. These are angles, since \((2+\cos\theta)-2=\cos\theta\).
+The algebra, positivity of both radii and the full-turn interval justify the
+intersection count; sampling a graph cannot establish completeness on its own.
+
+Using outer radius squared minus inner radius squared,
+\[A=\frac12\int_{-\pi/2}^{\pi/2}((2+\cos\theta)^2-4)\,d\theta
+=4+\frac{\pi}{4}\approx4.785\text{ square meters}.\]
+Indeed \(\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta=2\) and
+\(\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta=\pi/2\). The calculator's
+numerical integral checks the result; it is not a symbolic proof. The result
+is positive and less than the right half of the radius-3 disk, \(9\pi/2\)
+square meters. Common errors include subtracting radii instead of their
+squares, forgetting the factor \(1/2\), using degrees, and integrating the
+signed difference over a full turn rather than the specified region.

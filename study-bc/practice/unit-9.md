@@ -47,3 +47,31 @@ boundary once and explain your choice.
 
 Find the area inside \(r=1+\cos\theta\) and outside \(r=1\). State the angles
 where the boundaries meet and identify the outer radius between them.
+
+**Offline calculator lab: a garden border.** A garden's outer boundary is
+\(r=2+\cos\theta\) meters, measured from a central stake. A circular path
+of radius 2 meters is centered on the same stake. Find the area inside the
+garden and outside the path. Treat both boundaries as ideal curves.
+
+1. By hand, explain why the outer boundary is traced once on a full turn and
+   find the angles at which its radius equals 2. Identify the interval of rays
+   where the garden boundary is farther from the stake, and sketch the region.
+2. In the offline calculator, select **Graphing** and **Radians**. Enter
+   `r = 2 + cos(theta)` in one expression and
+   `r = 2 + 0*theta` in another (press Enter between rows). Under **Bounds**
+   enter -4, 4, -4, 4 for x min, x max, y min, y max and select **Apply bounds**.
+   Compare the graph with your sketch. The second row includes theta so it is
+   drawn as a polar path. In **Trace a path or sequence**, select the first
+   path and enter `pi/2` for **Value of theta**; record its radius and Cartesian
+   coordinates. Explain how this point relates to the circular path.
+3. Polar paths are not searched for intersections. To check the angle using a
+   Cartesian root instead, hide both polar rows with their **Show expression**
+   controls, enter `cos(x)` in a new row, and choose **Points**, **Show**,
+   **Roots**. Interpret the roots in this view as angles in radians, not as
+   Cartesian coordinates of the garden. Explain why these roots solve the
+   equal-radius equation and why a graph alone does not prove all intersections.
+4. Set up and evaluate the desired area by hand. Then enter
+   `integral(((2+cos(x))^2-4)/2,-pi/2,pi/2)` in a new row. Here `x` is the
+   integration variable representing the angle in radians. Report an exact
+   area and a numerical check in square meters. Give a reasonableness check
+   and identify a mistake that would change the result.
