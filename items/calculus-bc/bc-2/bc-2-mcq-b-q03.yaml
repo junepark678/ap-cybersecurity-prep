@@ -23,51 +23,59 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      Let \(f(x)=\sin(<<frequency>>x)\). On the interval from \(<<lower>>\) to \(\pi/<<half_pi_denominator>>\), at what value of \(x\) is the tangent line to the graph parallel to the secant line through the interval's endpoints?
+      Consider the graph of \(f(x)=\sin x\) on \(0\le x\le \frac{\pi}{2}\).
+      At what value of \(x\) is the tangent line to the graph parallel to the secant line through
+      the two endpoints of the graph?
+      Give your answer to the nearest thousandth.
 options:
-  A: '\(0.300\)'
-  B: '\(0.700\)'
+  A: '\(0.690\)'
+  B: '\(0.785\)'
   C: '\(0.881\)'
-  D: '\(1.200\)'
+  D: '\(1.199\)'
 key: C
 solution:
   - type: paragraph
     text: >-
-      The secant slope is \((f(\pi/2)-f(0))/(\pi/2-0)=2/\pi\). A parallel tangent must have
-      (f'(x)=\cos x=2/\pi). Solve this equation numerically on the interval; its solution is
-      (x=\arccos(2/\pi)\approx0.880689).
+      The secant slope is \(\frac{f(\pi/2)-f(0)}{\pi/2-0}=\frac{2}{\pi}\).
+      A parallel tangent has the same slope, so \(f'(x)=\cos x=\frac{2}{\pi}\).
+      The derivative decreases on the given interval, so there is at most one solution.
+      Since \(f'(0)=1\) and the calculator gives \(f'(1)\approx 0.540302\),
+      the slopes at \(0\) and \(1\) bracket \(\frac{2}{\pi}\).
+      Find the zero of \(\cos x-\frac{2}{\pi}\) between \(0\) and \(1\) to obtain
+      \(x\approx 0.880689\), or \(0.881\) to the nearest thousandth.
 methods:
   - name: derivative-and-root
-    summary: Find the derivative, equate it to the endpoint secant slope, and solve numerically.
-  - name: mean-value-theorem-slope
-    summary: Compute the secant slope and use a numerical root finder on the derivative minus that slope.
+    summary: Compare tangent slopes with the secant slope to bracket the root, then find the zero.
+  - name: inverse-cosine
+    summary: Equate the derivative to the secant slope and evaluate \(\arccos(2/\pi)\) in radians.
 distractors:
   - option: A
-    error: used-midpoint
-    note: Chose the midpoint of the interval without requiring the tangent slope to equal the secant slope.
+    error: equate-function-to-secant-slope
+    note: Solve \(\sin x=2/\pi\) to get \(x\approx 0.690\).
   - option: B
-    error: equated-function-to-secant-slope
-    note: Solved \(\sin x=2/\pi\), using the function value instead of the derivative value.
+    error: use-the-interval-midpoint
+    note: Assume the matching slope occurs halfway between the endpoints, at \(\pi/4\approx 0.785\).
   - option: D
-    error: used-slope-complement
-    note: Solved \(\cos x=1-2/\pi\), subtracting the secant slope from 1 before solving.
+    error: equate-slope-drop-to-secant-slope
+    note: Set the drop from the initial tangent slope equal to the secant slope, \(1-\cos x=2/\pi\), and get \(x\approx 1.199\).
 calculator_path:
   - op: derivative
     expr: "sin(x)"
-    at: "0"
-    reads: the derivative function cos(x)
+    at: "1"
+    reads: The tangent slope at x = 1 is approximately 0.540302, below the secant slope.
   - op: root
     expr: "cos(x)-2/pi"
-    interval: ["0", "pi/2"]
-    reads: the x-value where the tangent slope equals the secant slope, approximately 0.880689
+    interval: ["0", "1"]
+    reads: The tangent and secant slopes match at approximately 0.880689, which rounds to 0.881.
 skeleton: >-
   Compute the secant slope of a trigonometric function, then solve for a point where its derivative
   equals that slope.
-params: {lower: 0, frequency: 1, half_pi_denominator: 2}
+params: {lower: 0, half_pi_denominator: 2}
 bindings:
-  - {in: stem, text: 'Let \(f(x)=\sin(<<frequency>>x)\).'}
-  - {in: stem, text: 'On the interval from \(<<lower>>\) to \(\pi/<<half_pi_denominator>>\),'}
+  - {in: stem, at: '0', text: 'Consider the graph of \(f(x)=\sin x\) on \(<<lower>>\le x\le \frac{\pi}{<<half_pi_denominator>>}\).'}
+  - {in: stem, at: '0', text: 'Give your answer to the nearest thousandth.'}
   - {in: path, text: 'sin(x)'}
-  - {in: path, text: 'cos(x)-2/pi'}
+  - {in: path, text: 'cos(x)-<<half_pi_denominator>>/pi'}
 task: >-
-  at what value of \(x\) is the tangent line to the graph parallel to the secant line through the interval's endpoints?
+  At what value of \(x\) is the tangent line to the graph parallel to the secant line through
+  the two endpoints of the graph?

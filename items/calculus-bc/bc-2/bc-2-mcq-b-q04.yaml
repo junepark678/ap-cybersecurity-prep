@@ -23,46 +23,48 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      A differentiable function \(f\) satisfies \(f(<<lower>>)=<<initial_value>>\) and \(f'(x)=\cos(<<frequency>>x)+x\). What is \(f(\pi/<<half_pi_denominator>>)\), to the nearest thousandth?
+      A differentiable function \(f\) satisfies \(f(0)=2\) and \(f'(x)=\cos(2x)+x\).
+      What is \(f(\pi/2)\), to the nearest thousandth?
 options:
-  A: '\(2.000\)'
-  B: '\(2.500\)'
-  C: '\(2.734\)'
+  A: '\(1.234\)'
+  B: '\(2.234\)'
+  C: '\(2.571\)'
   D: '\(3.234\)'
 key: D
 solution:
   - type: paragraph
     text: >-
-      By the Fundamental Theorem of Calculus, (f(\pi/2)=f(0)+\int_0^{\pi/2}f'(x)\,dx).
-      Integrating the cosine term gives zero over these bounds, while the integral of (x) is
-      \(\pi^2/8\). Thus (f(\pi/2)=2+\pi^2/8\approx3.234).
+      By the Fundamental Theorem of Calculus, add the integral of \(f'\) to the known value \(f(0)\).
+      The calculator gives a net change of approximately \(1.233701\).
+  - type: math-display
+    tex: 'f(\pi/2)=2+\int_0^{\pi/2}(\cos(2x)+x)\,dx\approx 3.234'
 methods:
   - name: ftc-with-initial-value
     summary: Add the definite integral of the derivative to the known initial value.
   - name: antiderivative-evaluation
-    summary: Find an antiderivative of the derivative and use the initial value to evaluate the change.
+    summary: Find \(f(x)=\frac{\sin(2x)}{2}+\frac{x^2}{2}+C\), determine \(C\) from \(f(0)\), and substitute \(x=\pi/2\).
 distractors:
   - option: A
-    error: ignored-accumulated-change
-    note: Returned the initial value without adding the net change in (f) over the interval.
+    error: omit-the-initial-value
+    note: Report only the net change, \(\pi^2/8\approx 1.234\).
   - option: B
-    error: integrated-cosine-as-positive-area
-    note: Added a positive cosine contribution instead of recognizing its signed integral is zero on the interval.
+    error: retain-cosine-in-the-antiderivative
+    note: Use \(\frac{\cos(2x)}{2}\) as the antiderivative of \(\cos(2x)\), giving \(2-1+\pi^2/8\approx 2.234\).
   - option: C
-    error: omitted-initial-value
-    note: Reported only the net change \(\pi^2/8\) and omitted (f(0)=2).
+    error: add-the-final-derivative
+    note: Add \(f'(\pi/2)\) to the initial value and obtain \(2-1+\pi/2\approx 2.571\).
 calculator_path:
   - op: integral
     expr: "cos(2*x)+x"
     from: "0"
     to: "pi/2"
-    reads: the net change in f from 0 to pi/2, approximately 1.233701
+    reads: The net change is approximately 1.233701. Add the initial value 2 to obtain 3.234 after rounding.
 skeleton: >-
   Recover a function value from an initial value by integrating a trigonometric-polynomial derivative
   over the interval.
 params: {initial_value: 2, lower: 0, frequency: 2, half_pi_denominator: 2}
 bindings:
-  - {in: stem, text: 'A differentiable function'}
-  - {in: stem, text: 'What is \(f(\pi/<<half_pi_denominator>>)\), to the nearest thousandth?'}
+  - {in: stem, at: '0', text: 'A differentiable function \(f\) satisfies \(f(<<lower>>)=<<initial_value>>\) and \(f''(x)=\cos(<<frequency>>x)+x\).'}
+  - {in: stem, at: '0', text: 'What is \(f(\pi/<<half_pi_denominator>>)\), to the nearest thousandth?'}
   - {in: path, text: 'cos(<<frequency>>*x)+x'}
-task: 'What is \(f(\pi/<<half_pi_denominator>>)\), to the nearest thousandth?'
+task: 'What is \(f(\pi/2)\), to the nearest thousandth?'

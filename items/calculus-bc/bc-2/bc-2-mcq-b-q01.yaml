@@ -23,48 +23,47 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      The graph of \(y = x^{<<power>>}/<<denominator>>\) is considered for \(<<lower>> \le x \le <<upper>>\).
+      Consider the graph of \(y = \frac{x^{2}}{2}\) for \(0 \le x \le 2\).
       What is the length of this portion of the graph, to the nearest thousandth?
 options:
   A: '\(2.000\)'
-  B: '\(2.500\)'
+  B: '\(2.828\)'
   C: '\(2.958\)'
-  D: '\(3.500\)'
+  D: '\(4.667\)'
 key: C
 solution:
   - type: paragraph
     text: >-
-      Arc length is the integral of the square root of one plus the square of the derivative.
-      Here \(y' = x\), so the length is evaluated with the calculator's definite integral.
+      The derivative is \(y'=x\). Enter the arc-length integrand in the calculator and take the
+      definite integral over the stated interval.
   - type: math-display
-    tex: '\int_0^2 \sqrt{1+x^2}\,dx = \frac{1}{2}\left(2\sqrt{5}+\ln(2+\sqrt{5})\right) \approx 2.957886'
+    tex: '\int_0^2 \sqrt{1+x^2}\,dx \approx 2.957886'
+  - type: paragraph
+    text: The length to the nearest thousandth is \(2.958\).
 methods:
   - name: arc-length-integral
     summary: Set up the arc-length integral from the derivative and evaluate it numerically.
-  - name: antiderivative-and-evaluation
-    summary: Use the antiderivative of the square-root expression and evaluate at the bounds.
 distractors:
   - option: A
-    error: integrated-the-derivative
-    note: Integrated \(y'=x\) over the interval, obtaining the vertical change instead of arc length.
+    error: integrate-the-derivative
+    note: Integrate \(y'=x\) from \(0\) to \(2\) to get the vertical change, \(2.000\).
   - option: B
-    error: used-linear-endpoint-distance
-    note: Used a rough straight-line distance based on the horizontal and vertical changes rather than the curved length.
+    error: measure-the-chord
+    note: Use the distance between the endpoints, \(\sqrt{2^2+2^2}\approx 2.828\).
   - option: D
-    error: added-derivative-before-squaring
-    note: Used an incorrect integrand that overestimates the arc-length integrand across the interval.
+    error: drop-the-square-root
+    note: Integrate \(1+x^2\) from \(0\) to \(2\) to get \(2+\frac{8}{3}\approx 4.667\).
 calculator_path:
   - op: integral
-    expr: "sqrt(1+x^2)"
+    expr: "sqrt(1+(2*x/2)^2)"
     from: "0"
     to: "2"
-    reads: the arc-length integral from x = 0 to x = 2, approximately 2.957886
+    reads: The arc length is approximately 2.957886, which rounds to 2.958.
 skeleton: >-
   Differentiate a quadratic curve, form the square-root arc-length integrand, and numerically
   evaluate the definite integral over the stated interval.
 params: {power: 2, denominator: 2, lower: 0, upper: 2}
 bindings:
-  - {in: stem, text: '\(y = x^{<<power>>}/<<denominator>>\)'}
-  - {in: stem, text: '\(<<lower>> \le x \le <<upper>>\)'}
-  - {in: path, text: 'sqrt(1+x^2)'}
+  - {in: stem, at: '0', text: 'Consider the graph of \(y = \frac{x^{<<power>>}}{<<denominator>>}\) for \(<<lower>> \le x \le <<upper>>\).'}
+  - {in: path, text: 'sqrt(1+(<<power>>*x/<<denominator>>)^2)'}
 task: 'What is the length of this portion of the graph, to the nearest thousandth?'

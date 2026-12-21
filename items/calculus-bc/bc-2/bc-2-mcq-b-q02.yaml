@@ -23,39 +23,44 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      The definite integral of \(f\) from \(<<lower>>\) to \(<<upper>>\) is \(<<integral_f>>\), and the definite integral of \(g\) from \(<<lower>>\) to \(<<upper>>\) is \(<<integral_g>>\). What is the definite integral of \(<<coefficient_f>>f(x)<<coefficient_g>>g(x)\) from \(<<lower>>\) to \(<<upper>>\)?
+      Over the interval from \(1\) to \(4\), the definite integral of \(f(x)\) is \(7\)
+      and the definite integral of \(g(x)\) is \(-3\).
+      What is the definite integral of \(2f(x)-3g(x)\) over the same interval?
 options:
-  A: '\(-5\)'
-  B: '\(8\)'
+  A: '\(-27\)'
+  B: '\(5\)'
   C: '\(14\)'
   D: '\(23\)'
 key: D
 solution:
   - type: paragraph
-    text: >-
-      By linearity, the integral is twice the integral of (f) minus three times the integral of (g).
-      Substituting the given values gives (2(7)-3(−3)=23).
+    text: Apply the sum and constant-multiple properties of definite integrals.
+  - type: math-display
+    tex: '\int_1^4 (2f(x)-3g(x))\,dx=2(7)-3(-3)=23'
 methods:
   - name: linearity-of-definite-integrals
     summary: Apply the constant-multiple and sum properties to the two given definite integrals.
-  - name: integral-of-a-linear-combination
-    summary: Treat the integral as a linear function and substitute the two known integral values.
+  - name: change-in-an-antiderivative
+    summary: Take the change in the antiderivative \(2F-3G\) using the known changes in \(F\) and \(G\).
 distractors:
   - option: A
-    error: subtracted-the-absolute-value
-    note: Treated the integral of (g) as positive 3 and computed (2(7)-3(3)=−5).
+    error: swap-the-coefficients
+    note: Attach each coefficient to the other function and compute \(-3(7)+2(-3)=-27\).
   - option: B
-    error: added-the-coefficients
-    note: Added the coefficients as though the integral values were both 7, yielding (7+1) from a faulty coefficient combination.
+    error: use-the-magnitude-of-the-second-integral
+    note: Substitute \(3\) for the signed integral of \(g\) and compute \(2(7)-3(3)=5\).
   - option: C
-    error: omitted-the-second-term
-    note: Used only (2\int_1^4 f(x)\,dx=14) and omitted the term involving (g).
+    error: omit-the-second-term
+    note: Keep only the \(2f(x)\) term and compute \(2(7)=14\).
 skeleton: >-
   Apply linearity of a definite integral to a linear combination when the integrals of its component
   functions over the same interval are given.
 params: {lower: 1, upper: 4, integral_f: 7, integral_g: -3, coefficient_f: 2, coefficient_g: -3}
 bindings:
-  - {in: stem, text: '\(f\)'}
-  - {in: stem, text: '\(g\)'}
-  - {in: stem, text: '\(<<coefficient_f>>f(x)<<coefficient_g>>g(x)\)'}
-task: 'What is the definite integral of \(2f(x)-3g(x)\) from \(<<lower>>\) to \(<<upper>>\)?'
+  - in: stem
+    at: '0'
+    text: >-
+      Over the interval from \(<<lower>>\) to \(<<upper>>\), the definite integral of
+      \(f(x)\) is \(<<integral_f>>\) and the definite integral of \(g(x)\) is \(<<integral_g>>\).
+  - {in: stem, at: '0', text: 'What is the definite integral of \(<<coefficient_f>>f(x)<<coefficient_g>>g(x)\) over the same interval?'}
+task: 'What is the definite integral of \(2f(x)-3g(x)\) over the same interval?'
