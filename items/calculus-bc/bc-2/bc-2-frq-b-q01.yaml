@@ -1,0 +1,72 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-frq-b-q01
+slot: {number: 3, module: frq-b, scope: ab-common, theme: area-volume, archetype: area-volume-analytic, setting: none, representations: [graphical], figure: region, practice_points: [5, 1, 3, 0]}
+stem:
+  - {type: paragraph, text: 'Let \(R\) be the region enclosed by the line \(y=4\) and the parabola \(y=x^2\), as shown.'}
+  - {type: figure}
+figure:
+  spec: figures/bc-2-frq-b-q01.fig.yaml
+  svg: figures/bc-2-frq-b-q01.svg
+  alt: Graph of y = 4 and y = x² with the region between them shaded from x = −2 to x = 2, and 3 marked points.
+  long_description: Reading from left to right, the curve y = 4 starts at (−2, 4), stays level to (2, 4). Reading from left to right, the curve y = x² starts at (−2, 4), falls to a low point at (0, 0) and rises to (2, 4). The curve y = x² touches the x-axis without crossing it at x = 0. The shaded region is bounded above by the curve y = 4 and below by the curve y = x²; the two curves meet at (−2, 4) on the left and (2, 4) on the right, and the region lies between them. The curve y = 4 has the marked points (−2, 4) and (2, 4). The curve y = x² has the marked points (0, 0).
+params: {line: 4, left: -2, right: 2}
+bindings:
+  - {in: stem, text: 'Let \(R\) be the region enclosed by the line \(y = 4\) and the parabola \(y=x^2\), as shown.'}
+  - {in: figure, at: curves.upper.expr, text: '<<line>>'}
+  - {in: figure, at: region.from, text: '<<left>>'}
+  - {in: figure, at: region.to, text: '<<right>>'}
+  - {in: figure, at: curves.upper.label, text: 'y = <<line>>'}
+parts:
+  - part: a
+    slot: {strand: u8-area, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 8, skill_groups: ['2.A-2.B', '1.C-1.D', '1.E-1.F']}
+    stem: [{type: paragraph, text: 'Find the area of \(R\).'}]
+    task: Find the area of \(R\)
+    skeleton: Integrate top minus bottom between the intersections of a line and a parabola to find enclosed area.
+    params: {}
+    bindings: []
+    answer: {text: 'The area is \(32/3\).', value: '32/3'}
+    solution: [{type: math-display, tex: '\int_{-2}^{2}(4-x^2)\,dx=[4x-x^3/3]_{-2}^{2}=32/3'}]
+    methods: [{name: vertical-slices, summary: Integrate top minus bottom between intersection points.}]
+    space: {pages: 1, fits: The integral and evaluation fit in two lines.}
+    rubric:
+      - {id: a1, skill_group: '2.A-2.B', kind: procedure, earns: 'Uses both intersection bounds and top minus bottom.', not_earned: 'Uses reversed bounds or incorrect difference.', methods: [vertical-slices], examples: {earning: {response: '\(\int_{-2}^{2}(4-x^2)dx\)', verdict: 'Earned: correct bounds and vertical distance.'}, not_earning: {response: '\(\int_{-2}^{2}(x^2-4)dx\)', verdict: 'Not earned: the difference is reversed.'}}}
+      - {id: a2, skill_group: '1.C-1.D', kind: setup, setup: '\(\int_{-2}^{2}(4-x^2)dx\)', earns: 'Sets up area as top minus bottom over the enclosed interval.', not_earned: 'Does not represent the enclosed vertical distance.', methods: [vertical-slices], depends: {rule: follows, point: a1}, examples: {earning: {response: '\(\int_{-2}^{2}(4-x^2)dx\)', verdict: 'Earned: correct area setup.'}, not_earning: {response: '\(\int_{-2}^{2}(4+x^2)dx\)', verdict: 'Not earned: integrand is not vertical distance.'}}}
+      - {id: a3, skill_group: '1.E-1.F', kind: answer, earns: 'Gives exact area \(32/3\).', not_earned: 'Gives another value.', methods: [vertical-slices], depends: {rule: follows, point: a2}, examples: {earning: {response: '\(32/3\)', verdict: 'Earned: exact area.'}, not_earning: {response: '\(16/3\)', verdict: 'Not earned: incorrect area.'}}}
+  - part: b
+    slot: {strand: u8-volume-revolution, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 8, skill_groups: ['1.C-1.D', '1.E-1.F']}
+    stem: [{type: paragraph, text: 'Revolve \(R\) about the \(x\)-axis. Find the volume, giving the coefficient of \(\pi\) as an exact rational number.'}]
+    task: Find the volume
+    skeleton: Integrate the difference of squared washer radii across the enclosed interval.
+    params: {}
+    bindings: []
+    answer: {text: 'Volume is \(576\pi/5\); the coefficient is \(576/5\).', value: '576/5'}
+    solution: [{type: math-display, tex: 'V=\pi\int_{-2}^{2}(4^2-(x^2)^2)dx=\pi\int_{-2}^{2}(16-x^4)dx=576\pi/5'}]
+    methods: [{name: washers, summary: Integrate pi times outer radius squared minus inner radius squared.}]
+    space: {pages: 1, fits: The washer integral and evaluation fit in three lines.}
+    rubric:
+      - {id: b1, skill_group: '1.C-1.D', kind: setup, setup: '\(\pi\int_{-2}^{2}(16-x^4)dx\)', earns: 'Uses washers with radii 4 and \(x^2\).', not_earned: 'Omits a radius or reverses outer and inner.', methods: [washers], examples: {earning: {response: '\(\pi\int_{-2}^{2}(16-x^4)dx\)', verdict: 'Earned: correct washer setup.'}, not_earning: {response: '\(\pi\int_{-2}^{2}x^4dx\)', verdict: 'Not earned: outer radius contribution is omitted.'}}}
+      - {id: b2, skill_group: '1.E-1.F', kind: procedure, earns: 'Evaluates the washer integral to coefficient \(576/5\).', not_earned: 'Evaluation is incorrect.', methods: [washers], depends: {rule: follows, point: b1}, examples: {earning: {response: '\(\int_{-2}^{2}(16-x^4)dx=576/5\)', verdict: 'Earned: correct evaluation.'}, not_earning: {response: '\(\int_{-2}^{2}(16-x^4)dx=128/5\)', verdict: 'Not earned: incorrect evaluation.'}}}
+      - {id: b3, skill_group: '1.E-1.F', kind: answer, earns: 'Gives coefficient of \(\pi\) as \(576/5\).', not_earned: 'Does not state the exact coefficient.', methods: [washers], depends: {rule: follows, point: b2}, examples: {earning: {response: '\(576/5\)', verdict: 'Earned: exact coefficient.'}, not_earning: {response: '\(576\)', verdict: 'Not earned: incorrect coefficient.'}}}
+  - part: c
+    slot: {strand: u1-ivt, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
+    tags: {unit: 1, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem: [{type: paragraph, text: 'Let \(h(x)=<<four>>-x^2\). Explain why there is a number \(c\) in \((<<left>>,<<zero>>)\) such that \(h(c)=<<two>>\).'}]
+    task: 'Explain why there is a number \(c\) in \((-2,0)\) such that \(h(c)=2\)'
+    skeleton: Apply IVT when a continuous polynomial has endpoint values strictly straddling a target value.
+    params: {two: 2}
+    bindings:
+      - {in: stem, text: 'Let \(h(x)=4-x^2\).'}
+      - {in: stem, text: 'there is a number \(c\) in \((-2,0)\) such that \(h(c)=2\).'}
+    answer: {text: 'The IVT guarantees a c in (−2, 0) with h(c) = 2.'}
+    solution:
+      - {type: paragraph, text: 'The polynomial h is continuous on [−2, 0]. Also \(h(-2)=0<2<4=h(0)\). Since 2 lies strictly between the endpoint values, the Intermediate Value Theorem guarantees c in (−2,0) with h(c)=2.'}
+    methods: [{name: intermediate-value-theorem, summary: Establish continuity on the closed interval and strict endpoint inequalities before applying IVT.}]
+    space: {pages: 1, fits: 'Three short statements establish continuity, inequalities, and conclusion.'}
+    rubric:
+      - {id: c1, skill_group: '3.B-3.D', kind: justification, earns: 'States h is continuous on \([-2,0]\) because it is a polynomial.', not_earned: 'Does not establish continuity on the interval.', methods: [intermediate-value-theorem], examples: {earning: {response: 'h is a polynomial, so continuous on \([-2,0]\).', verdict: 'Earned: continuity is established.'}, not_earning: {response: 'h is continuous at 0.', verdict: 'Not earned: this does not establish continuity on the interval.'}}}
+      - {id: c2, skill_group: '3.B-3.D', kind: justification, earns: 'Shows strict inequalities \(h(-2)=0<2<4=h(0)\).', not_earned: 'Does not show the target strictly between endpoint values.', methods: [intermediate-value-theorem], examples: {earning: {response: '\(h(-2)=0<2<4=h(0)\)', verdict: 'Earned: strict endpoint inequalities.'}, not_earning: {response: '\(h(-2)=0\) and \(h(0)=4\).', verdict: 'Not earned: no strict inequality is shown.'}}}
+      - {id: c3, skill_group: '3.E-3.G', kind: justification, earns: 'Applies IVT to conclude some \(c\) in \((-2,0)\) has \(h(c)=2\).', not_earned: 'Claims existence without an IVT conclusion.', methods: [intermediate-value-theorem], depends: {rule: requires, point: c1}, examples: {earning: {response: 'By IVT, h(c)=2 for some c in (−2,0).', verdict: 'Earned: states the IVT conclusion.'}, not_earning: {response: 'The graph appears to cross \(y=2\).', verdict: 'Not earned: no IVT justification is given.'}}}
