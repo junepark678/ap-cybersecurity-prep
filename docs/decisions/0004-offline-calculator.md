@@ -196,7 +196,15 @@ On expiry or loss of calculator access, hide the calculator and cancel active wo
 - **Panel.** The panel opens docked at the right of the content band, which narrows by its width. Dragging its title bar or edges, or the arrow keys on its Move and Resize handles, make it float over the band. Dock puts it back.
 - **Placement.** The panel is clamped inside the band in script while it moves and in CSS whenever the band changes size: a smaller window, or the five-minute notice. Its place and whether it is open are the window's view, never saved, so the reset rule and the panel's visibility stay separate.
 - **Access.** Expiry and a confirmed finish turn the policy off. A pause, leaving and the end of a part take the sitting out of its working screens. Either way the panel unmounts and its work is cancelled at once.
-- **Seam for #377.** The tool exposes `modes`, `mode` and `setMode` for #377's mode switch.
+- **Mode switch (#377).** The tool exposes `modes`, `mode` and `setMode`. Under `switchable` the panel's title bar holds
+  the one Scientific/Graphing switch, on that `setMode`, so the mode stays in view however the workspace is scrolled;
+  the workspace below draws none of its own (`modeSwitch`), and keeps its toolbar switch only on its own, as in the
+  calculator lab. The workspace says a change of mode once, whichever switch made it. The mode is part of the stored
+  state, so it is kept with the attempt, and `onEnter: clear` returns it to scientific with the rows.
+- **Beside the sheet (#377).** While the reference sheet is open the tool layer starts at the sheet's edge, and a floating
+  place is kept in band coordinates, so a box over the sheet moves beside it and comes back when the sheet closes. In a
+  window narrower than 1280 px the open sheet makes a docked panel float at the band's right (`crowded`): it has no
+  Dock, the band keeps its full width, and the docked place is kept for when the sheet closes.
 
 ## 6. Pinned fixtures and ownership
 

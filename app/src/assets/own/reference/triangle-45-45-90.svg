@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="92" viewBox="0 0 120 92" role="img">
+<title>Right triangle with angles of 45, 45 and 90 degrees: both legs are s and the hypotenuse is s times the square root of 2</title>
+<polygon points="24,70 82,70 24,12" fill="#eeeeee" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 62 H32 V70" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="18" y="45" text-anchor="end" font-family="serif" font-style="italic" font-size="14" fill="#111111">s</text>
+<text x="53" y="87" text-anchor="middle" font-family="serif" font-style="italic" font-size="14" fill="#111111">s</text>
+<text x="56" y="36" font-family="serif" font-size="14" fill="#111111"><tspan font-style="italic">s</tspan>√2</text>
+<text x="66" y="66" text-anchor="middle" font-family="serif" font-size="11" fill="#111111">45°</text>
+<text x="28" y="35" font-family="serif" font-size="11" fill="#111111">45°</text>
+</svg>

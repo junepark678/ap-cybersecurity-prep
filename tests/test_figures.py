@@ -52,10 +52,11 @@ PINNED = {
                   "968ee1a9898e4a0ed255de54cf9dac285849c9319ff41e41afdb8f58c6e264ce",
                   "b9b850fd008f1ec4d73dcd46060caab4ea0b13f2044959e2a688f6aa095df1b7"),
     # Re-pinned by #368/#369: the sat/1 profile's calculator policy gained `switchable`, and the
-    # profile is part of the plan hash; the fixture still carries no figure.
-    "fx-sat-routing": ("59edf01c4b930db9ab180fee7c01e9c9cff0a50f382b6da932158f4214798c8e",
-                       "9ca442cd4e511f70ebb1538ffc0d3717549db920db1ad8ec1ec8761c3ddca82d",
-                       "694fafbc4a77c33b334f9e0d9d4f7da443897dc9a2d843a3f342620702cae673"),
+    # profile is part of the plan hash. Re-pinned by #377: the Math modules now carry the
+    # blueprint's tool rule (`switchable`, `onEnter: clear`); the fixture still carries no figure.
+    "fx-sat-routing": ("45cf8553436f9823debc93584cf4f863b21f71462ee1c63e6794f72bf6bda35c",
+                       "3a8287cbc23191ba1b53ad88d549c7a3e12f7e1d577e67143430fb8feccb55b1",
+                       "1ed9485694f18147a9729fdeeb4a39ea2b1831bf4f5ab1cb2103a9e2f3503f80"),
 }
 
 

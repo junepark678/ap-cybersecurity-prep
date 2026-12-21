@@ -14,8 +14,7 @@ import { PlanBlocks, type FigureSource } from '../render';
 import { versionedWithSeparateStops } from '../render/VersionedBlocks';
 import { paragraphs } from '../render/versioned-plan';
 import {
-  BreakScreen, DirectionsPanel, DirectionsScrim, EarlyEndDialog, ExamFrame, formatClock, partTitle, PartIntro, ToolPanel,
-  type FrameTool,
+  BreakScreen, DirectionsPanel, DirectionsScrim, EarlyEndDialog, ExamFrame, formatClock, partTitle, PartIntro, useReferenceTool,
 } from '../screens/frame';
 import { UnscheduledBreakView } from '../screens/more';
 import { NavigatorPopover, ReviewCard, type GridCell } from '../screens/navigator';
@@ -412,7 +411,7 @@ function Confirm({ title, before, acknowledge, confirm, onCancel, onConfirm }: {
   </Dialog>;
 }
 
-type Panel = 'directions' | 'navigator' | 'more' | Exclude<FrameTool['id'], 'calculator'> | null;
+type Panel = 'directions' | 'navigator' | 'more' | null;
 type Dialogs = 'pause' | 'leave' | 'end' | null;
 
 /**
@@ -496,9 +495,15 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
       });
     },
   }), [session]);
+  // #377: the reference sheet the part's policy allows. Like the calculator's panel it stays open from prompt to prompt
+  // and closes with the part, and the same ends of access close it: it is this window's view, never the attempt's. In
+  // a window too narrow for both to dock beside the question, the open sheet floats the calculator.
+  const reference = useReferenceTool({
+    allowed: !!policy?.tools.reference, scope: working && state.active ? `${session.id}/${state.active}` : null,
+  });
   const calculator = useCalculatorTool({
     policy: policy?.tools.calculator.mode ?? 'off', stores: calculatorStores,
-    attempt: working && state.active ? `${session.id}/${state.active}` : null,
+    attempt: working && state.active ? `${session.id}/${state.active}` : null, crowded: reference.crowds,
   });
   useEffect(() => {
     if (panel !== 'more') return undefined;
@@ -654,7 +659,6 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
   const model = planFrameView(session, state, subject, part, policy);
   const reviewGrid = planReviewGrid(subject, part, policy, state);
   const earlyEnd = planEarlyEnd(session, state, part, policy);
-  const open = model.tools.find(tool => tool.id === 'reference' && tool.id === panel) ?? null;
   const go = (id: string) => { setPanel(null); void send({ type: 'go', id }); };
   const onCommand = (command: Command) => {
     switch (command.type) {
@@ -708,13 +712,14 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
       controls={{
         annotateMuted: tool.open, onAnnotate,
         directionsOpen: panel === 'directions', onDirections: () => toggle('directions'),
-        toolOpen: open ? open.id : null,
+        // Each policy tool's panel lies beside the work; opening one closes the header's popups, and leaves the other open.
         onTool: id => {
-          if (id !== 'calculator') return toggle(id);
           setPanel(null);
-          calculator.toggle();
+          if (id === 'calculator') calculator.toggle();
+          else reference.toggle();
         },
         calculatorOpen: calculator.open, calculatorRef: calculator.buttonRef,
+        referenceOpen: reference.open, referenceRef: reference.buttonRef,
         navigatorOpen: panel === 'navigator', onNavigator: () => toggle('navigator'),
         moreOpen: panel === 'more', onMore: () => toggle('more'), moreRef,
         questionButton: button => {
@@ -725,8 +730,7 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
       }}
       directionsPanel={panel === 'directions' ? <DirectionsPanel section={part.id} title={model.title} exam={session.manifest.plan.form} blocks={[]}
         content={directionsContent(planDirectionLines(subject, part, model.timer !== null), `panel-${part.id}`)} onClose={() => setPanel(null)} /> : null}
-      toolPanel={open ? <ToolPanel section={model.title} onClose={() => setPanel(null)} /> : null}
-      calculatorPanel={calculator.panel} calculatorDocked={calculator.docked}
+      calculatorPanel={calculator.panel} calculatorDocked={calculator.docked} referencePanel={reference.panel}
       navigatorPopover={panel === 'navigator' ? <NavigatorPopover model={planNavigatorGrid(subject, part, policy, state)} onClose={() => setPanel(null)}
         onChoose={(cell: GridCell) => go(cell.id!)} onReview={reviewGrid ? () => { setPanel(null); void send({ type: 'review' }); } : undefined} /> : null}
       moreMenu={panel === 'more' ? <div class="MoreMenu">
