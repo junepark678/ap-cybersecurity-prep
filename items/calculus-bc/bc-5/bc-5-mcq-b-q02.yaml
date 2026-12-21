@@ -1,0 +1,36 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q02
+slot: {number: 31, module: mcq-b, unit: 2, strand: u2-average-vs-instant, skill_group: '1.E-1.F', representation: verbal, figure: none, family: exponential, context: applied, calculator: {class: active, ops: [derivative, root]}, answer_form: decimal-3, check: numeric, difficulty: easy, seconds: 110, option_order: natural-numeric, planned_key: B, fingerprint: {task_shape: compute, given: words, concept: average-rate-equals-instant-rate-time}}
+stem:
+- type: paragraph
+  text: >-
+    At a greenhouse monitoring desk, a sensor reports \(Q(t)=e^{t/2}\) milligrams of a nutrient in a test tray
+    \(t\) hours after monitoring begins. At what time in \([0,2]\) does the instantaneous rate of change
+    of \(Q\) equal its average rate of change over \([0,2]\)? Give the time to the nearest thousandth of an hour.
+options: {A: '\(0.500\)', B: '\(1.083\)', C: '\(1.500\)', D: '\(1.718\)'}
+key: B
+solution:
+- type: paragraph
+  text: >-
+    The average rate is \((e-1)/2\), while \(Q'(t)=\frac12e^{t/2}\). Equating them gives
+    \(e^{t/2}=e-1\), so \(t=2\ln(e-1)\approx1.083\) hours.
+methods:
+- {name: equal-rate-equation, summary: Set the derivative equal to the average rate and solve numerically.}
+- {name: mean-value-theorem-rate, summary: Find the input where the derivative equals the secant slope on the interval.}
+distractors:
+- {option: A, error: use-interval-midpoint, note: Assumes the matching instantaneous rate occurs at the midpoint of the time interval.}
+- {option: C, error: confuse-rate-and-time, note: Uses a simple rate-related value as the time without solving the derivative equation.}
+- {option: D, error: derivative-equals-final-value, note: Equates the derivative to the final quantity rather than to the average rate.}
+calculator_path:
+- {op: derivative, expr: 'exp(x/2)', at: '1'}
+- {op: root, expr: '0.5*exp(x/2)-(exp(1)-1)/2', interval: ['0', '2'], reads: 'The unique root is approximately 1.083.'}
+skeleton: Equate an exponential quantity derivative with its secant slope and solve for the input.
+scenario: {setting: greenhouse monitoring desk, objects: [sensor, test tray]}
+params: {time_start: 0, time_end: 2}
+bindings:
+- {in: stem, at: '0', text: 'At a greenhouse monitoring desk, a sensor reports \(Q(t)=e^{t/2}\) milligrams of a nutrient in a test tray \(t\) hours after monitoring begins.'}
+- {in: stem, at: '0', text: 'At what time in \([<<time_start>>,<<time_end>>]\) does the instantaneous rate of change of \(Q\) equal its average rate of change over \([<<time_start>>,<<time_end>>]\)? Give the time to the nearest thousandth of an hour.'}
+- {in: path, text: 'exp(x/2)'}
+task: At what time in \([0,2]\) does the instantaneous rate of change of \(Q\) equal its average rate of change over \([0,2]\)?
