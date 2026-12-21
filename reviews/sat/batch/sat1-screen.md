@@ -165,3 +165,11 @@ six lexical matches. First Reading 19 and upper Reading 18 both use
 a singular subject with a plural noun in an intervening modifier
 to eliminate two alternatives in a theater context. Upper Reading 18
 needs a different second decision.
+
+## Revised pilot at 842a6f9a
+
+Inventory `7aeb664c1247b5548d3aeb06a641e8f2a8bc3af9a76223ccfc007a9ef34a874b`
+covers 147 items and 10,731 pairs. Of 442 hits, 422 retained their
+decisions. GPT-6.2 Sol cleared 19 changed stem matches and one
+answer-phrase match. The theater question now requires colon placement
+and parallel phrasing, resolving the earlier agreement objection.

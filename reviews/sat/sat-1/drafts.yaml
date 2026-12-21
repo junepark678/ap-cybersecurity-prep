@@ -6783,6 +6783,63 @@ editorial:
   findings:
   - sat-1-F107
   - sat-1-F108
+- id: sat-1-E018
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6-luna
+    family: openai
+    line: gpt-luna
+  items:
+  - sat-1-m2-upper-q01
+  - sat-1-m2-upper-q02
+  - sat-1-m2-upper-q03
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q05
+  - sat-1-m2-upper-q06
+  - sat-1-m2-upper-q07
+  - sat-1-m2-upper-q08
+  - sat-1-m2-upper-q09
+  - sat-1-m2-upper-q10
+  - sat-1-m2-upper-q11
+  - sat-1-m2-upper-q12
+  - sat-1-m2-upper-q13
+  - sat-1-m2-upper-q14
+  - sat-1-m2-upper-q15
+  - sat-1-m2-upper-q16
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q18
+  - sat-1-m2-upper-q19
+  - sat-1-m2-upper-q20
+  - sat-1-m2-upper-q21
+  - sat-1-m2-upper-q22
+  source_sha256: 98a956550e31af761f5b01f92e760c9ca6b6a07f0b6585e2fa31a10be40f2b7f
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-round-supplemental.md
+  findings:
+  - sat-1-F109
+  - sat-1-F110
+- id: sat-1-E019
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q26
+  source_sha256: 12561b608e3c74b0fbbedc715e66a1137ad587e6502290f020ac5fb280b37efd
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-thirteen.md
+  findings:
+  - sat-1-F111
+  - sat-1-F112
+  - sat-1-F113
+  - sat-1-F114
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7507,3 +7564,39 @@ findings:
   summary: Every choice already states both comparisons and gives the requested period. The distinguishing
     demands are correcting a double count and comparing counts against the appropriate group sizes, leaving
     no rhetorical synthesis decision.
+- id: sat-1-F109
+  item: sat-1-m2-upper-q12
+  kind: duplicate
+  status: open
+  summary: The interval gives margin of error 1.4 mm, but B12 already tests interpreting a population-mean
+    margin of error; revise to test a distinct M-PDA-06 reasoning task.
+- id: sat-1-F110
+  item: sat-1-m2-upper-q17
+  kind: duplicate
+  status: open
+  summary: "Matching coefficients and constants for infinitely many solutions repeats B17\u2019s core\
+    \ reasoning; revise to use a distinct M-A-01 task structure."
+- id: sat-1-F111
+  item: sat-1-r2-upper-q07
+  kind: scope
+  status: open
+  summary: The fingerprint labels the task as predicting a response across texts. The stem asks students
+    to contrast two explicitly stated positions.
+- id: sat-1-F112
+  item: sat-1-r2-upper-q07
+  kind: provenance
+  status: open
+  summary: The provenance statement names a planning memo that does not appear in either current text.
+- id: sat-1-F113
+  item: sat-1-r2-upper-q26
+  kind: scope
+  status: open
+  summary: The stem and keyed rationale refer to at least one business use without limiting the claim
+    to the two listed uses. The notes establish 198 loans for those uses and leave any additional business
+    uses unaccounted for.
+- id: sat-1-F114
+  item: sat-1-r2-upper-q26
+  kind: scope
+  status: open
+  summary: The fingerprint calls for identifying a minority and a majority within a subgroup. The task
+    instead asks for a count that removes overlap and a sourced description without assigning a motive.
