@@ -4122,26 +4122,43 @@ def check_u19() -> dict[str, Any]:
 U20_TASK = "What is the distance between these two points?"
 U20_BINDINGS = [
     bound("stem", r"\(x^<<power>> + y^<<power>> - <<b>>x + <<c>>y = <<rhs>>\)"),
-    bound("stem", r"\(y = <<line>>\)"),
+    bound("stem", r"\(<<line_a>>x + <<line_b>>y = <<line_c>>\)"),
 ]
 
 
 def check_u20() -> dict[str, Any]:
     item = lu(20)
-    power, b, c, rhs, line = inputs(
-        item, "power", "b", "c", "rhs", "line", task=U20_TASK, bindings=U20_BINDINGS
+    power, b, c, rhs, line_a, line_b, line_c = inputs(
+        item,
+        "power",
+        "b",
+        "c",
+        "rhs",
+        "line_a",
+        "line_b",
+        "line_c",
+        task=U20_TASK,
+        bindings=U20_BINDINGS,
     )
     need(power == 2, "this check reads a circle")
     stem_says(item, "intersects the circle at two points")
     # Method 1: complete the square, then the Pythagorean theorem for half the chord.
     cx, cy = b / 2, -c / 2
     radius = exact_root(rhs + cx * cx + cy * cy)
-    distance = abs(line - cy)
+    distance = abs(line_a * cx + line_b * cy - line_c) / exact_root(
+        line_a * line_a + line_b * line_b
+    )
     by_circle = 2 * exact_root(radius * radius - distance * distance)
-    # Method 2: the two points on the line, found by scanning whole x in the equation itself.
-    hits = [Fraction(x) for x in range(-200, 201) if x * x + line * line - b * x + c * line == rhs]
-    need(len(hits) == 2, f"the scan finds {hits}")
-    by_scan = hits[1] - hits[0]
+    # Method 2: substitute the line equation into the circle and measure the two roots.
+    # Substitute y=(line_c-line_a*x)/line_b into the circle and solve the resulting quadratic.
+    qa = line_b * line_b + line_a * line_a
+    qb = -2 * line_a * line_c - b * line_b * line_b - c * line_a * line_b
+    qc = line_c * line_c + c * line_b * line_c - rhs * line_b * line_b
+    disc = qb * qb - 4 * qa * qc
+    root_disc = exact_root(disc)
+    hits = sorted(((-qb - root_disc) / (2 * qa), (-qb + root_disc) / (2 * qa)))
+    need(len(hits) == 2 and root_disc > 0, f"substitution gives {hits}")
+    by_scan = (hits[1] - hits[0]) * exact_root(line_a * line_a + line_b * line_b) / line_b
     need(by_circle == by_scan, f"{by_circle} and {by_scan} disagree")
     options = numeric_options(item)
     key_letter(item, options, by_circle)
@@ -4152,7 +4169,7 @@ def check_u20() -> dict[str, Any]:
     need(distance != 0, "a line through the center would make the diameter the chord")
     return record(
         "exact",
-        f"center ({cx}, {cy}), radius {radius}, chord at y = {int(line)}: {by_circle}",
+        f"center ({cx}, {cy}), radius {radius}, secant distance {distance}: {by_circle}",
         [
             "complete the square, half chord by Pythagoras",
             "whole x on the line found in the equation",
@@ -4162,18 +4179,19 @@ def check_u20() -> dict[str, Any]:
 
 # -- q21: the greatest value of a linear expression on a region ---------------------------------
 
-U21_TASK = r"what is the greatest possible value of \(3x + y\)?"
+U21_TASK = r"what is the greatest possible value of \(x + 9y\)?"
 U21_BINDINGS = [
     bound("stem", r"\(x + <<a>>y \le <<c>>\)"),
     bound("stem", r"\(x - y \ge <<d>>\)"),
     bound("stem", r"\(y \ge <<z>>\)"),
-    bound("stem", r"\(<<f>>x + y\)"),
+    bound("stem", r"\(x + <<g>>y\)"),
 ]
 
 
 def check_u21() -> dict[str, Any]:
     item = lu(21)
-    a, c, d, z, f = inputs(item, "a", "c", "d", "z", "f", task=U21_TASK, bindings=U21_BINDINGS)
+    a, c, d, z, g = inputs(item, "a", "c", "d", "z", "g", task=U21_TASK, bindings=U21_BINDINGS)
+    f = Fraction(1)
     need(z == 0, "this check reads the region above the x-axis")
 
     def feasible(x: Fraction, y: Fraction) -> bool:
@@ -4191,33 +4209,39 @@ def check_u21() -> dict[str, Any]:
                 if feasible(x, y):
                     corners.append((x, y))
     need(len(corners) == 3, f"the region has {len(corners)} corners")
-    values = {corner: f * corner[0] + corner[1] for corner in corners}
+    values = {corner: f * corner[0] + g * corner[1] for corner in corners}
     by_corners = max(values.values())
     # Method 2, written without `feasible`: row by row. For a whole y at or above the floor,
     # x - y >= d gives x >= d + y and x + a y <= c gives x <= c - a y; a row is empty when the
-    # bounds cross, and on a row the largest value of f x + y is at its largest x, c - a y.
+    # bounds cross, and on a row the largest value of f x + g y is at its largest x, c - a y.
     best = None
     for y in range(int(z), 200):
         x_low, x_high = d + y, c - a * y
         if x_low > x_high:
             continue
-        value = f * x_high + y
+        value = f * x_high + g * y
         best = value if best is None or value > best else best
     need(best is not None and best == by_corners, f"the rows give {best}, the corners {by_corners}")
-    # The bound behind it: f x + y <= f (c - a y) + y = f c - (f a - 1) y <= f c for y >= 0, reached
-    # at (c, 0), which meets each of the three original conditions as they are written.
-    need(f * a >= 1 and z == 0 and f * c == by_corners, "the bound f c is not the greatest value")
-    need(c + a * 0 <= c and c - 0 >= d and 0 >= z, "the point (c, 0) is not on the region")
+    # Independently combine the inequalities: x <= c-a*y and x >= d+y imply
+    # (a+1)y <= c-d. Substitution into the objective gives the sharp bound at the crossing.
+    y_bound = (c - d) / (a + 1)
+    sharp_bound = f * (c - a * y_bound) + g * y_bound
+    need(
+        y_bound == 4 and sharp_bound == 42 and by_corners == sharp_bound,
+        "the combined bound is not sharp",
+    )
+    need(
+        feasible(Fraction(6), Fraction(4)) and f * 6 + g * 4 == sharp_bound,
+        "(6, 4) does not attain the bound",
+    )
     options = numeric_options(item)
     key_letter(item, options, by_corners)
     wrong = named_wrong(item)
-    low_corner = min(values, key=values.get)
-    middle = next(k for k in corners if k[0] > 0 and k[1] > 0)
-    need(options[wrong["smallest-vertex"]] == values[low_corner], "smallest-vertex")
-    need(options[wrong["intersection-of-the-slanted-lines"]] == values[middle], "intersection")
+    need(options[wrong["lower-feasible-value"]] == 6, "small-value distractor")
+    need(options[wrong["x-axis-corner"]] == 14, "x-axis distractor")
     most = (max(k[0] for k in corners), max(k[1] for k in corners))
     need(not feasible(*most), "the largest x and the largest y together must be infeasible")
-    need(options[wrong["combines-largest-x-and-largest-y"]] == f * most[0] + most[1], "combines")
+    need(options[wrong["combines-largest-x-and-largest-y"]] == 46, "combines")
     return record(
         "exact",
         "corners "
