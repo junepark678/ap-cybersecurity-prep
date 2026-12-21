@@ -1,9 +1,9 @@
-// The window, its two hooks and the single-instance guard (ADR 0002 section 3).
-// The page calls no Tauri API; guard.rs checks URLs, export.rs handles downloads
-// and print.rs stages and publishes the PDF that "Print summary" saves by default.
+// The window and its native hooks (ADR 0002 section 3).
 
 mod export;
 mod guard;
+#[cfg(target_os = "linux")]
+mod marking_status;
 mod platform;
 mod print;
 
@@ -42,6 +42,8 @@ fn main() {
                 .build()?;
             platform::refuse_blob_documents(&window);
             platform::print_to_downloads(&window);
+            #[cfg(target_os = "linux")]
+            marking_status::install(&window);
             Ok(())
         })
         .run(tauri::generate_context!())
