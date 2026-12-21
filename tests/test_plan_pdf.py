@@ -809,7 +809,7 @@ def test_committed_plans_print_no_withheld_text():
 
 def test_sat_math_reference_requires_sat1_math_permission_and_is_in_inventory():
     from apcy.pdf import _plan_inventory, plan
-    from apcy.sat_reference import REFERENCE, ROWS
+    from apcy.sat_reference import SECTIONS, markdown
 
     manifest = {
         "profile": {"id": "sat/1"},
@@ -823,18 +823,22 @@ def test_sat_math_reference_requires_sat1_math_permission_and_is_in_inventory():
     assets = {"questions": {"m1": {"items": []}}, "answers": {"m1": {"items": {}}},
               "route-keys": {}}
     books = plan.documents(manifest, assets)
-    assert len(ROWS) == 14
+    assert sum(len(rows) for _, rows in SECTIONS) == 14
     assert "math-reference" in books
     assert "math-reference.pdf" in _plan_inventory(books)
     doc = books["math-reference"]
-    assert len(doc.sources) == 29
-    for title, fact in ROWS:
-        assert title in REFERENCE
-        assert fact in REFERENCE
+    for heading, rows in SECTIONS:
+        assert heading in doc.sources
+        for row in rows:
+            for value in row:
+                assert value in markdown() and value in doc.sources
+    for form in ("sat-2", "sat-3", "sat-4", "sat-5"):
+        other = {**manifest, "plan": {**manifest["plan"], "form": form}}
+        assert "math-reference" in plan.documents(other, assets)
 
     for changed in (
         {**manifest, "profile": {"id": "sat/2"}},
-        {**manifest, "plan": {**manifest["plan"], "form": "sat-2"}},
+        {**manifest, "plan": {**manifest["plan"], "form": "fx-sat-routing"}},
         {**manifest, "plan": {**manifest["plan"], "modules": [
             {
                 "id": "m1", "minutes": 35, "directions": [], "includes": [],

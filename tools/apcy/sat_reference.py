@@ -1,32 +1,74 @@
-"""Student-facing SAT Math reference rows, reusable by the separate solve packet."""
+"""Original Math reference facts shared by the print set and student solve packets."""
 
-# ruff: noqa: E501 -- the generated Markdown table keeps each fact on one row.
-
-ROWS = (
-    ("Rectangle area", r"\(A = \ell w\); \(\ell\) is length and \(w\) is width."),
-    ("Triangle area", r"\(A = \frac{1}{2}bh\); \(b\) is base and \(h\) is perpendicular height."),
-    ("Circle area", r"\(A = \pi r^2\); \(r\) is radius."),
-    ("Circle circumference", r"\(C = 2\pi r\); \(r\) is radius."),
-    ("Right triangle", r"\(a^2 + b^2 = c^2\); \(a,b\) are legs and \(c\) is the hypotenuse."),
-    ("30°, 60°, 90° triangle", r"Opposite 30°, 60°, 90°: \(x, x\sqrt{3}, 2x\)."),
-    ("45°, 45°, 90° triangle", r"Legs opposite 45°: \(s,s\); hypotenuse: \(s\sqrt{2}\)."),
-    ("Rectangular prism volume", r"\(V = \ell wh\); \(\ell,w,h\) are length, width and height."),
-    ("Cylinder volume", r"\(V = \pi r^2h\); \(r\) is base radius and \(h\) is height."),
-    ("Sphere volume", r"\(V = \frac{4}{3}\pi r^3\); \(r\) is radius."),
-    ("Cone volume", r"\(V = \frac{1}{3}\pi r^2h\); \(r\) is base radius and \(h\) is height."),
+SECTIONS = (
     (
-        "Rectangular pyramid volume",
-        r"\(V = \frac{1}{3}\ell wh\); \(\ell,w\) are base dimensions and \(h\) is height.",
+        "Plane figures",
+        (
+            ("Rectangle area", r"\(A = \ell w\)", r"\(\ell\) is length and \(w\) is width."),
+            (
+                "Triangle area",
+                r"\(A = \frac{1}{2}bh\)",
+                r"\(b\) is base and \(h\) is perpendicular height.",
+            ),
+            ("Circle area", r"\(A = \pi r^2\)", r"\(r\) is the radius."),
+            ("Circle circumference", r"\(C = 2\pi r\)", r"\(r\) is the radius."),
+        ),
     ),
-    ("Full turn", r"360° or \(2\pi\) radians."),
-    ("Interior angles of a triangle", "The three interior angles sum to 180°."),
+    (
+        "Right triangles",
+        (
+            (
+                "Pythagorean theorem",
+                r"\(a^2 + b^2 = c^2\)",
+                r"\(a,b\) are legs and \(c\) is the hypotenuse.",
+            ),
+            (
+                "30°, 60°, 90°",
+                r"\(x, x\sqrt{3}, 2x\)",
+                "The side lengths are opposite the angles in the order shown.",
+            ),
+            (
+                "45°, 45°, 90°",
+                r"\(s, s, s\sqrt{2}\)",
+                r"Both legs have length \(s\). The hypotenuse is \(s\sqrt{2}\).",
+            ),
+        ),
+    ),
+    (
+        "Volumes",
+        (
+            (
+                "Rectangular prism",
+                r"\(V = \ell wh\)",
+                r"\(\ell,w,h\) are length, width and height.",
+            ),
+            ("Cylinder", r"\(V = \pi r^2h\)", r"\(r\) is the base radius and \(h\) is height."),
+            ("Sphere", r"\(V = \frac{4}{3}\pi r^3\)", r"\(r\) is the radius."),
+            (
+                "Cone",
+                r"\(V = \frac{1}{3}\pi r^2h\)",
+                r"\(r\) is the base radius and \(h\) is height.",
+            ),
+            (
+                "Rectangular pyramid",
+                r"\(V = \frac{1}{3}\ell wh\)",
+                r"The base measures \(\ell\) by \(w\). The height is \(h\).",
+            ),
+        ),
+    ),
+    (
+        "Angles",
+        (
+            ("Full turn", r"360° or \(2\pi\) radians", "One revolution around a point."),
+            ("Triangle", "180°", "Sum of the three interior angles."),
+        ),
+    ),
 )
 
-REFERENCE = "\n".join((
-    "# Math reference sheet",
-    "",
-    "| Quantity | Formula or fact |",
-    "|---|---|",
-    *(f"| {title} | {fact} |" for title, fact in ROWS),
-    "",
-))
+
+def markdown() -> str:
+    lines = ["# Math reference sheet"]
+    for heading, rows in SECTIONS:
+        lines.extend(("", f"| {heading} | Formula or fact | Notation |", "|---|---|---|"))
+        lines.extend(f"| {label} | {fact} | {note} |" for label, fact, note in rows)
+    return "\n".join(lines) + "\n"

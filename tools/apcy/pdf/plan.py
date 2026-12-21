@@ -6,11 +6,12 @@ import re
 import string
 from itertools import batched
 
+from apcy import sat_blueprint_constants as sat
 from apcy.mathprint import print_math
 from apcy.mathtex import MathProblem, split_math
 from apcy.pdf.blocks import Document, Record, text
 from apcy.pdf.math import literal_math_text
-from apcy.sat_reference import ROWS as SAT_REFERENCE
+from apcy.sat_reference import SECTIONS as SAT_REFERENCE
 
 
 def formula(tex: str, display: bool = False, *, owner: str = "unlabelled formula") -> list[Record]:
@@ -370,31 +371,34 @@ def documents(
     plan = manifest["plan"]
     questions = assets["questions"]
     output = {}
-    math_modules = [module for module in plan["modules"] if module.get("id", "").startswith("m")]
-    if (
-        plan.get("program") == "sat"
-        and plan.get("form") == "sat-1"
-        and manifest.get("profile", {}).get("id") == "sat/1"
-        and any(module.get("tools", {}).get("reference") is True for module in math_modules)
-    ):
-        reference = PlanDocument(plan["title"], f"{plan['form']} / Math", "Math reference sheet")
-        reference.paragraph(
-            "Formulas and facts for this section. Letters name the quantities shown."
-        )
-        reference.sources.extend(value for row in SAT_REFERENCE for value in row)
-        reference.grid_rows(
-            [1, 2],
-            ([runs(label), runs(value, in_cell=True)] for label, value in SAT_REFERENCE),
-        )
-        output["math-reference"] = reference
     denominators = {}
     withheld = _withheld({
         iid: answer
         for asset in assets["answers"].values()
         for iid, answer in asset["items"].items()
     })
-    if "math-reference" in output:
-        output["math-reference"].withheld = withheld
+    if (
+        plan.get("program") == sat.PROGRAM
+        and re.fullmatch(sat.FORM_ID_PATTERN, plan["form"])
+        and manifest.get("profile", {}).get("id") == "sat/1"
+        and any(
+            sat.MODULE_SECTION.get(module["id"]) == "math" and module["tools"]["reference"]
+            for module in plan["modules"]
+        )
+    ):
+        reference = PlanDocument(plan["title"], f"{plan['form']} / Math", "Math reference sheet")
+        reference.withheld = withheld
+        reference.paragraph("Use this sheet during either Math module.")
+        reference.line(r"\renewcommand{\gridfont}{\normalsize\renewcommand{\arraystretch}{1.65}}")
+        for heading, rows in SAT_REFERENCE:
+            table = ((heading, "Formula or fact", "Notation"), *rows)
+            reference.sources.extend(cell for row in table for cell in row)
+            reference.line(r"\medskip")
+            reference.grid_rows(
+                [3, 3, 5],
+                ([runs(cell, in_cell=True) for cell in row] for row in table),
+            )
+        output["math-reference"] = reference
     for module in plan["modules"]:
         mid = module["id"]
         items = questions[mid]["items"]
