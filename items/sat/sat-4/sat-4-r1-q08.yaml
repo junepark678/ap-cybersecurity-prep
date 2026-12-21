@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q08
+slot:
+  number: 8
+  module: r1
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-response
+  concept: object-interpretation
+  evidence_kind: rival-curatorial-priorities
+  direction: qualify-and-extend
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - 'Text 1: Some curators argue that a museum label should foreground the object’s original use. Visitors
+      can then connect an unfamiliar tool or garment to the ordinary tasks it once served. A short account
+      of later ownership may add context, but too much attention to collecting history can obscure why
+      the object mattered in daily life.'
+  - label: Text 2
+    paragraphs:
+    - 'Text 2: Other curators favor foregrounding an object’s changing ownership. A tool’s path through
+      households, markets, and collections can show how value and status shifted over time. Original use
+      remains relevant, but presenting it as the main story may imply that an object’s meaning stopped
+      changing once its practical role ended.'
+stem:
+- type: paragraph
+  text: Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1
+    that labels should foreground original use?
+options:
+  A: The author would favor ownership because it can shape an object's meaning after its practical use.
+  B: The author would favor original use because it can explain an object's ordinary purpose to visitors.
+  C: The author would favor ownership because it can reveal changing value and status across time.
+  D: The author would acknowledge original use while warning that ownership can give an object new meanings.
+key: D
+support:
+  quotes:
+  - presenting it as the main story may imply that an object’s meaning stopped changing
+rationale:
+- type: paragraph
+  text: Choice D is correct. Text 2 explicitly treats original use as relevant, yet warns that making
+    it the main story can imply an object's meaning stopped changing. The response acknowledges the value
+    identified in Text 1 and states Text 2's distinct concern.
+- type: paragraph
+  text: Choice A is incorrect. Text 2 calls original use relevant, so it does not exclude it entirely.
+- type: paragraph
+  text: Choice B is incorrect. Text 2 centers changing ownership as a way to understand shifting value
+    and status.
+- type: paragraph
+  text: Choice C is incorrect. Text 2 discusses changing value and status, not a required sequence or
+    exhaustive list of owners.
+distractors:
+- option: A
+  error: overstates-disagreement
+  note: Text 2 calls original use relevant, so it does not exclude it entirely.
+- option: B
+  error: reverses-priority
+  note: Text 2 centers changing ownership as a way to understand shifting value and status.
+- option: C
+  error: unsupported-specificity
+  note: Text 2 discusses changing value and status, not a required sequence or exhaustive list of owners.

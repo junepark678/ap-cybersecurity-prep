@@ -1,0 +1,92 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q26
+slot:
+  number: 26
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: synthesis
+  concept: introduce-and-explain-function
+  evidence_kind: setting-and-mechanism
+  direction: audience-orientation
+passage:
+  kind: notes
+  lead: 'A student is preparing a short introduction to a public talk about a historic
+    lighthouse:'
+  notes:
+  - The Bell Shoal Lighthouse was completed in 1884 on a low island at the mouth of
+    a busy bay.
+  - Its masonry tower rises 31 meters above the island.
+  - A rotating Fresnel lens sends a beam visible as far as 27 kilometers on a clear
+    night.
+  - The lighthouse was automated in 1972, and its light is still active.
+  - A small visitor center opened nearby in 1998.
+stem:
+- type: paragraph
+  text: The student wants to introduce the lighthouse and explain how it served ships.
+    Which choice most effectively uses relevant information from the notes to accomplish
+    this goal?
+options:
+  A: The Bell Shoal Lighthouse was automated in 1972, and its light remains active
+    today; a visitor center opened nearby in 1998, helping visitors learn about its
+    place in the bay's history.
+  B: Completed in 1884 on a low island at a busy bay's entrance, the Bell Shoal Lighthouse
+    has a 31-meter tower whose rotating lens sends a beam up to 27 kilometers on clear
+    nights.
+  C: A rotating Fresnel lens at the Bell Shoal Lighthouse sends a beam as far as 27
+    kilometers on a clear night, a feature that helped crews spot the island while
+    approaching the bay.
+  D: The Bell Shoal Lighthouse stands on a low island at the mouth of a busy bay,
+    where its visitor center opened in 1998 to share the story of the structure with
+    the public.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice B is correct. This identifies the lighthouse and its location, then
+    explains the tower and lens feature that helped ships see its light from a distance.
+- type: paragraph
+  text: Choice A is incorrect. Gives later history and a nearby attraction but does
+    not explain the lighthouse's function for ships.
+- type: paragraph
+  text: Choice C is incorrect. Explains the beam's reach but does not introduce where
+    or when the lighthouse was established.
+- type: paragraph
+  text: Choice D is incorrect. Introduces the location but says nothing about how
+    the light served ships; the visitor center does not meet that goal.
+distractors:
+- option: A
+  error: dates-and-center
+  note: Gives later history and a nearby attraction but does not explain the lighthouse's
+    function for ships.
+- option: C
+  error: function-without-introduction
+  note: Explains the beam's reach but does not introduce where or when the lighthouse
+    was established.
+- option: D
+  error: location-with-irrelevant-detail
+  note: Introduces the location but says nothing about how the light served ships;
+    the visitor center does not meet that goal.

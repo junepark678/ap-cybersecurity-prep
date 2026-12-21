@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q22
+slot:
+  number: 22
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: dependent-linear-system
+  concept: proportional-equations
+  evidence_kind: symbolic
+  direction: determine-constant-sum
+stem:
+- type: paragraph
+  text: The system \(7x−4y=12\) and \(kx+12y=c\) has infinitely many solutions, where \(k\) and \(c\)
+    are constants. What is the value of \(k+c\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Multiplying the first equation by −3 matches the y-coefficient 12, giving
+    \(k=−21\) and \(c=−36\). Thus \(k+c=−57\).
+- type: paragraph
+  text: Choice B is incorrect. After finding the correct sum, subtracts the scale factor 3 once more.
+- type: paragraph
+  text: Choice C is incorrect. Uses \(k=−21\) with \(c=−36\), reversing the sign of k.
+- type: paragraph
+  text: Choice D is incorrect. Uses multiplier 3 instead of −3 and obtains positive constants.
+distractors:
+- option: B
+  error: arithmetic-in-sum
+  note: After finding the correct sum, subtracts the scale factor 3 once more.
+- option: C
+  error: sign-error-x-coefficient
+  note: Uses \(k=−21\) with \(c=−36\), reversing the sign of k.
+- option: D
+  error: positive-scale
+  note: Uses multiplier 3 instead of −3 and obtains positive constants.
+skeleton: For infinitely many solutions, scale one equation completely to match the other.
+params:
+  a: 7
+  b: 4
+  c1: 12
+  d: 12
+task: What is the value of \(k+c\)?
+bindings:
+- in: stem
+  text: The system \(<<a>>x−<<b>>y=<<c1>>\) and \(kx+<<d>>y=c\) has infinitely many solutions, where \(k\)
+    and \(c\) are constants. What is the value of \(k+c\)?
+options:
+  A: '-57'
+  B: '-54'
+  C: '-24'
+  D: '57'
+key: A

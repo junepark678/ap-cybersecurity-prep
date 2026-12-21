@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: volcanic-soil-seedlings
+  evidence_kind: sentence-structure
+  direction: neither-nor-nearest-subject-agreement
+passage:
+  kind: text
+  paragraphs:
+  - A botanist studying plants on a volcanic slope compares seedlings growing in ash with others planted
+    in nearby soil. Ash holds little water but contains minerals released as rock breaks down. To separate
+    the effects of moisture and minerals, the botanist grows another group in a controlled mixture and
+    records each plant's height at regular intervals. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Neither the ash nor the mineral-rich mixture retain moisture for long.
+  B: Neither the ash nor the mineral-rich mixture retaining moisture for long.
+  C: Neither the ash nor the mineral-rich mixture have retained moisture for long.
+  D: Neither the ash nor the mineral-rich mixture retains moisture for long.
+key: D
+support:
+  quotes:
+  - A botanist studying plants on a volcanic slope compares seed
+  convention: neither-nor-nearest-subject-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct. The correct answer applies neither nor nearest subject agreement.
+- type: paragraph
+  text: 'Choice A is incorrect. With neither...nor, the verb agrees with the nearer singular subject mixture:
+    retains.'
+- type: paragraph
+  text: Choice B is incorrect. The sentence needs a finite verb; retaining alone cannot serve as one here.
+- type: paragraph
+  text: Choice C is incorrect. The auxiliary have does not agree with the nearer singular subject mixture.
+distractors:
+- option: A
+  error: neither-nor-agreement
+  note: 'With neither...nor, the verb agrees with the nearer singular subject mixture: retains.'
+- option: B
+  error: sentence-fragment
+  note: The sentence needs a finite verb; retaining alone cannot serve as one here.
+- option: C
+  error: subject-verb-agreement
+  note: The auxiliary have does not agree with the nearer singular subject mixture.

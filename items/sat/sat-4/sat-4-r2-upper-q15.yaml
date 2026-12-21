@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: independent-clause-boundary
+  evidence_kind: parallel-clause-structure
+  direction: semicolon-join
+passage:
+  kind: text
+  paragraphs:
+  - During a survey of a restored ferry terminal, the archivist found a brass timetable frame above the
+    ticket window ______ beside it, a narrow shelf still held the chalk used to mark delayed departures.
+    The terminal's ledger records that staff updated the board by hand until the ferry service ended.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: intact,
+  B: intact
+  C: intact;
+  D: intact; although
+key: C
+support:
+  convention: semicolon-between-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice C is correct. The phrase before the blank forms an independent clause, as does the phrase
+    beginning “beside it”; a semicolon correctly joins them.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. Without punctuation, the two independent clauses run together.
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot precede although here because “although beside it, a
+    narrow shelf still held the chalk” is a dependent clause and cannot stand alone.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: B
+  error: run-on
+  note: Without punctuation, the two independent clauses run together.
+- option: D
+  error: semicolon-before-dependent-clause
+  note: The words after the semicolon begin with although and form a dependent clause, which cannot stand
+    alone.

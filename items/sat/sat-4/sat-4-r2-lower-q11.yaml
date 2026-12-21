@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q11
+slot:
+  number: 11
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: trace-design-revision
+  concept: community-planning
+  evidence_kind: mapped-observation
+  direction: evidence-shapes-response
+passage:
+  kind: text
+  paragraphs:
+  - When a neighborhood association proposed replacing a vacant lot with a paved market, architect Imani
+    Chen asked residents to map where rainwater pooled after storms. Their maps revealed that the lot
+    drained toward a nearby creek, while the proposed paving would send runoff toward several basements.
+    Chen revised her design to include a planted basin and narrow paths. Residents later used the maps
+    to explain why the revised plan addressed a concern that had not appeared in the original proposal.
+stem:
+- type: paragraph
+  text: Which statement best describes the role of the residents' maps in the passage?
+options:
+  A: They proved the vacant lot could not be used for any public purpose.
+  B: They identified a drainage concern that shaped the architect's revised design.
+  C: They persuaded residents to abandon their interest in having a market.
+  D: They documented the effects of the planted basin after it was built.
+key: B
+support:
+  quotes:
+  - maps revealed that the lot drained toward a nearby creek
+rationale:
+- type: paragraph
+  text: Choice B is correct. The maps showed where water flowed, prompting Chen to include a planted basin
+    and paths in her revision.
+- type: paragraph
+  text: Choice A is incorrect. The maps inform a redesign; they do not rule out all uses of the lot.
+- type: paragraph
+  text: Choice C is incorrect. The passage says residents later explained the revised plan, not that they
+    abandoned the market.
+- type: paragraph
+  text: Choice D is incorrect. The maps preceded and informed the design revision; no post-construction
+    effects are reported.
+distractors:
+- option: A
+  error: overstates-conclusion
+  note: The maps inform a redesign; they do not rule out all uses of the lot.
+- option: C
+  error: unsupported-outcome
+  note: The passage says residents later explained the revised plan, not that they abandoned the market.
+- option: D
+  error: sequence-reversal
+  note: The maps preceded and informed the design revision; no post-construction effects are reported.
