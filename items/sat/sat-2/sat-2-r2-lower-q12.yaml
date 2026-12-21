@@ -20,62 +20,64 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: graph-comparison
-  concept: transit-access
+  concept: relative-change-from-unequal-baselines
   evidence_kind: before-after-counts
   direction: compare-change
 passage:
   kind: text
   paragraphs:
-  - A town pilot replaced several fixed-route buses with smaller vehicles that could be requested by phone.
-    To decide whether the pilot particularly improved access for residents outside the central district,
-    planners compared monthly rides before and after the change in the center and in outlying neighborhoods.
-    They counted rides rather than unique riders, so the records measure use of the service, not the number
-    of people who benefited. The pilot ran for the same number of months in both periods.
+  - A town pilot replaced several fixed-route buses with smaller vehicles that could be requested
+    by phone. Planners compared monthly rides before and after the change in the center and in outlying
+    neighborhoods. The graph shows center rides moving from 120 to 140 and outlying rides from 40
+    to 120. Rides, rather than unique riders, were counted, so the records measure service use and
+    not the number of people who benefited. The pilot ran for the same number of months in both
+    periods.
 stem:
 - type: paragraph
-  text: Which finding from the graph most directly supports the claim that the pilot increased service
-    use more in outlying neighborhoods than in the center?
+  text: Based on the graph, which comparison best supports the claim that the pilot produced a larger
+    proportional increase in monthly rides in outlying neighborhoods than in the center?
 options:
-  A: Monthly rides increased in the center after the pilot began.
-  B: Monthly rides rose by 80 in outlying neighborhoods and by 20 in the center.
-  C: Before the pilot, the center had more monthly rides than outlying neighborhoods.
-  D: After the pilot, monthly rides in outlying neighborhoods exceeded the earlier central total.
+  A: Center rides rose from 120 to 140, about 17%; outlying rides rose from 40 to 120, tripling.
+  B: The center gained 20 rides; the outlying area gained 80 rides over the same period.
+  C: Outlying rides remained below center rides before and during the pilot period.
+  D: The center’s higher starting count means its increase mattered more to the town.
 key: B
 support:
   quotes:
-  - They counted rides rather than unique riders
+  - The graph shows center rides moving from 120 to 140 and outlying rides from 40 to 120.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The two before-and-after increases show the outlying neighborhoods gained
-    60 more monthly rides than the center.
+  text: Choice B is correct. This states the absolute increases, not the proportional increases
+    asked for.
 - type: paragraph
-  text: Choice A is incorrect. An increase in the center alone does not show that the outlying increase
-    was larger.
+  text: Choice A is incorrect. Center use rose from 120 to 140, about 17%; outlying use rose from
+    40 to 120, a tripling. The relative increase was larger outside the center.
 - type: paragraph
-  text: Choice C is incorrect. A difference before the pilot does not compare the changes after it.
+  text: Choice C is incorrect. This compares levels and does not establish which area had the larger
+    proportional change.
 - type: paragraph
-  text: Choice D is incorrect. Comparing a post-pilot level in one area with a pre-pilot level in another
-    does not measure relative increases.
+  text: Choice D is incorrect. A higher starting level does not determine the size of the proportional
+    increase.
 distractors:
 - option: A
   error: incomplete-comparison
-  note: An increase in the center alone does not show that the outlying increase was larger.
+  note: Center use rose from 120 to 140, about 17%; outlying use rose from 40 to 120, a tripling.
+    The relative increase was larger outside the center.
 - option: C
-  error: baseline-not-change
-  note: A difference before the pilot does not compare the changes after it.
+  error: level-instead-of-change
+  note: This compares levels and does not establish which area had the larger proportional change.
 - option: D
-  error: cross-group-level
-  note: Comparing a post-pilot level in one area with a pre-pilot level in another does not measure relative
-    increases.
+  error: baseline-misinterpretation
+  note: A higher starting level does not determine the size of the proportional increase.
 figure:
   spec: figures/sat-2-r2-lower-q12.fig.yaml
   svg: figures/sat-2-r2-lower-q12.svg
-  alt: 'Bar graph: Monthly bus rides before and during pilot. The horizontal axis shows Area, with the
-    categories Center and Outlying; the vertical axis shows Rides per month from 0 to 160. It shows Before
-    pilot and During pilot.'
-  long_description: 'Before pilot by area: Center: 120; Outlying: 40. During pilot by area: Center: 140;
-    Outlying: 120.'
+  alt: 'Bar graph: Monthly bus rides before and during pilot. The horizontal axis shows Area, with
+    the categories Center and Outlying; the vertical axis shows Monthly rides (tens) from 0 to 16.
+    It shows Before pilot and During pilot.'
+  long_description: 'Before pilot by area: Center: 12; Outlying: 4. During pilot by area: Center:
+    14; Outlying: 12.'

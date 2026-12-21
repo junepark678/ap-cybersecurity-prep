@@ -40,10 +40,10 @@ stem:
 - type: paragraph
   text: Which choice best describes how the text is organized?
 options:
-  A: It proposes a restoration, then explains why officials rejected it.
-  B: It contrasts two accounts of the building and favors the newer one.
-  C: It catalogs the hall’s features without connecting them to its use.
-  D: It poses a question, presents records of the hall’s uses, then interprets the doors.
+  A: It proposes a restoration, then explains its rejection.
+  B: It contrasts two accounts and favors the newer one.
+  C: It lists features without connecting them to the hall’s use.
+  D: It poses a question, cites records, then interprets the doors.
 key: D
 support:
   quotes:
