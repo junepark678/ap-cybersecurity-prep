@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-verb-form
-  concept: future-inversion-after-report
+  concept: future-inversion-outdoor-phase
   evidence_kind: time-cue-and-subject
   direction: match-number-and-time
 passage:
@@ -45,27 +45,27 @@ key: B
 support:
   convention: verb-tense
   quotes:
-  - only then ______ the researchers evaluate the coating under wind and cloud conditions.
+  - The outdoor phase begins next spring
+  - only then
+  - the researchers evaluate the coating
 rationale:
 - type: paragraph
-  text: Choice B is correct. After the fronted restrictive phrase “only then,” English places the
-    auxiliary before the subject; “will” also matches the future outdoor phase.
+  text: Choice B is correct. Will forms the future-tense inversion required after the fronted phrase
+    only then.
 - type: paragraph
-  text: Choice A is incorrect. This inverted past auxiliary places the outdoor evaluation in the
-    past.
+  text: Choice A is incorrect. Did places the evaluation in the past, though the outdoor phase begins
+    next spring.
 - type: paragraph
-  text: Choice C is incorrect. This perfect auxiliary would describe an evaluation already completed
-    by that future point.
+  text: Choice C is incorrect. Have requires a past participle, not the base verb evaluate.
 - type: paragraph
-  text: Choice D is incorrect. This past-perfect auxiliary requires a past reference point that
-    the sentence does not provide.
+  text: Choice D is incorrect. Had requires a past participle, not the base verb evaluate.
 distractors:
 - option: A
-  error: past-inversion
-  note: This inverted past auxiliary places the outdoor evaluation in the past.
+  error: tense-mismatch
+  note: Did places the evaluation in the past, though the outdoor phase begins next spring.
 - option: C
-  error: perfect-inversion
-  note: This perfect auxiliary would describe an evaluation already completed by that future point.
+  error: present-perfect-form
+  note: Have requires a past participle, not the base verb evaluate.
 - option: D
-  error: past-perfect-inversion
-  note: This past-perfect auxiliary requires a past reference point that the sentence does not provide.
+  error: past-perfect-form
+  note: Had requires a past participle, not the base verb evaluate.

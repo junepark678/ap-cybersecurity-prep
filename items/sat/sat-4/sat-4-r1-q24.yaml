@@ -24,49 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-choice
-  concept: gripper-pad-tradeoff-summary
+  concept: route-and-housing-market-survey
   evidence_kind: paired-benefit-and-limit
   direction: restatement
 passage:
   kind: text
   paragraphs:
-  - An engineering class tested two rubber pads on a small gripper. Each pad lifted the same set
-    of smooth blocks ten times, and students recorded whether a block slipped at least once during
-    its lifts. Pad A had slips on three blocks; Pad B had slips on seven. Pad B completed each lift
-    faster, however. ______, Pad A slipped on fewer tested blocks, while Pad B kept its speed advantage.
+  - A city historian compared two neighborhood surveys conducted before and after a bus route was
+    added. In the blocks nearest the route, reported visits to the weekly market rose from 28 percent
+    to 41 percent; in blocks farther away, the share stayed near 30 percent. The surveys also show
+    that the nearer blocks had more new housing during the same period. ______, the records show
+    a larger increase in reported market visits near the route, but they do not isolate the route’s
+    effect from neighborhood change.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
   A: For instance
-  B: Meanwhile
-  C: Instead
+  B: Instead
+  C: Likewise
   D: Overall
 key: D
 support:
   quotes:
-  - Pad A had slips on three blocks; Pad B had slips on seven.
-  - Pad B completed each lift faster, however.
+  - reported visits to the weekly market rose from 28 percent to 41 percent
+  - the share stayed near 30 percent
+  - more new housing during the same period
+  - do not isolate the route’s effect
 rationale:
 - type: paragraph
-  text: Choice D is correct. The final sentence draws together the trial’s comparison and its stated
-    qualification about faster lifts.
+  text: Choice D is correct. Overall introduces a conclusion that combines the visit figures with
+    the limitation from concurrent housing growth.
 - type: paragraph
-  text: Choice A is incorrect. The conclusion summarizes the full trial instead of introducing one
-    example.
+  text: Choice A is incorrect. The sentence summarizes the comparison and its limitation rather
+    than giving one example.
 - type: paragraph
-  text: Choice B is incorrect. The final statement summarizes outcomes rather than describing concurrent
-    events.
+  text: Choice B is incorrect. The sentence retains both findings; it does not replace one result
+    with another.
 - type: paragraph
-  text: Choice C is incorrect. The conclusion does not replace the trial’s findings with a different
-    result.
+  text: Choice C is incorrect. The surveys report different patterns for nearer and farther blocks,
+    not parallel results.
 distractors:
 - option: A
-  error: example
-  note: The conclusion summarizes the full trial instead of introducing one example.
+  error: example-transition
+  note: The sentence summarizes the comparison and its limitation rather than giving one example.
 - option: B
-  error: simultaneity
-  note: The final statement summarizes outcomes rather than describing concurrent events.
+  error: replacement-transition
+  note: The sentence retains both findings; it does not replace one result with another.
 - option: C
-  error: replacement
-  note: The conclusion does not replace the trial’s findings with a different result.
+  error: similarity-transition
+  note: The surveys report different patterns for nearer and farther blocks, not parallel results.

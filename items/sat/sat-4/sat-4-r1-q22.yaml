@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-prepositional-complement
-  concept: gerund-complement-translation-constraint
+  concept: poem-revision-preserves-uncertainty
   evidence_kind: verb-form-and-context
   direction: preserve-uncertainty
 passage:
@@ -37,33 +37,36 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: without erase
-  B: without erased
+  A: without to erase
+  B: without having erased
   C: without erasing
-  D: without erases
+  D: without being erased
 key: C
 support:
   convention: gerund-after-preposition
   quotes:
-  - The new versions clarified the speakers’ shifting viewpoints ______ the uncertainty that gives
-    the cycle its meaning.
+  - The new versions clarified the speakers’ shifting viewpoints
+  - the uncertainty that gives the cycle its meaning
 rationale:
 - type: paragraph
-  text: Choice C is correct. After the preposition “without,” the sentence requires a gerund; the
-    resulting phrase also states the translator’s constraint.
+  text: Choice C is correct. Without takes a gerund, and erasing states what the revisions avoided
+    while preserving the uncertainty.
 - type: paragraph
-  text: Choice A is incorrect. A bare verb cannot serve as the complement of “without.”
+  text: Choice A is incorrect. A preposition takes a gerund here, not an infinitive.
 - type: paragraph
-  text: Choice B is incorrect. A past-tense form cannot serve as the complement of “without.”
+  text: Choice B is incorrect. The perfect gerund presents erasure as a completed action and conflicts
+    with the claim that the uncertainty remains.
 - type: paragraph
-  text: Choice D is incorrect. A finite verb cannot serve as the complement of “without.”
+  text: Choice D is incorrect. The passive makes the uncertainty the thing erased, reversing the
+    intended meaning.
 distractors:
 - option: A
-  error: bare-form
-  note: A bare verb cannot serve as the complement of “without.”
+  error: infinitive-after-preposition
+  note: A preposition takes a gerund here, not an infinitive.
 - option: B
-  error: past-form
-  note: A past-tense form cannot serve as the complement of “without.”
+  error: completed-action
+  note: The perfect gerund presents erasure as a completed action and conflicts with the claim that
+    the uncertainty remains.
 - option: D
-  error: finite-form
-  note: A finite verb cannot serve as the complement of “without.”
+  error: passive-voice
+  note: The passive makes the uncertainty the thing erased, reversing the intended meaning.
