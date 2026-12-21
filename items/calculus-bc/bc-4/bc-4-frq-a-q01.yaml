@@ -130,8 +130,8 @@ parts:
   - part: c
     slot: {strand: u8-volume-cross-section, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
     tags: {unit: 8, skill_groups: ['2.C-2.E', '1.E-1.F', '3.E-3.G']}
-    stem: [{type: paragraph, text: 'A solid has base \(R\). Each cross section perpendicular to the \(x\)-axis is an isosceles right triangle whose hypotenuse is the vertical distance between the curves. Find the volume of the solid, in cubic units. Show your integral and give the volume to three decimal places.'}]
-    task: A solid has base \(R\). Each cross section perpendicular to the \(x\)-axis is an isosceles right triangle whose hypotenuse is the vertical distance between the curves. Find the volume of the solid, in cubic units. Show your integral and give the volume to three decimal places.
+    stem: [{type: paragraph, text: 'A solid has base \(R\). Cross sections perpendicular to the \(x\)-axis are isosceles right triangles with hypotenuse equal to the vertical distance between the curves. Explain how the hypotenuse determines each area, then find the volume. Show the integral and give the answer to three decimals.'}]
+    task: A solid has base \(R\). Cross sections perpendicular to the \(x\)-axis are isosceles right triangles with hypotenuse equal to the vertical distance between the curves. Explain how the hypotenuse determines each area, then find the volume. Show the integral and give the answer to three decimals.
     skeleton: Integrate one fourth the square of the vertical distance between the curves over the base interval.
     params: {}
     bindings:
@@ -166,7 +166,7 @@ parts:
         rounding: {accepted: ['0.035', '0.034'], premature: null}
         methods: [isosceles-right-triangle-cross-sections, calculator-cross-sections]
         examples:
-          earning: {response: '\(\int_0^1\frac{(x-x^5)^2}{4}\,dx=\frac{8}{231}\approx0.035\)', verdict: 'Earned: the exact value rounds and truncates to 0.035 at three decimal places.'}
+          earning: {response: '\(\int_0^1\frac{(x-x^5)^2}{4}\,dx=\frac{8}{231}=0.034632\ldots\), so the volume is 0.035 rounded or 0.034 truncated to three decimal places.', verdict: 'Earned: 0.035 is correctly rounded and 0.034 is correctly truncated.'}
           not_earning: {response: '\(\int_0^1\frac{(x-x^5)^2}{4}\,dx=0.040\)', verdict: 'Not earned: the exact value is not correctly rounded.'}
       - id: c3
         skill_group: '3.E-3.G'
@@ -177,4 +177,4 @@ parts:
         methods: [isosceles-right-triangle-cross-sections, calculator-cross-sections]
         examples:
           earning: {response: 'At each \(x\), the triangle hypotenuse is \(h=x-x^{5}\) units, so each leg is \(h/\sqrt2\) and its area is \(h^2/4=(x-x^{5})^{2}/4\) square units; integrating this area over \(0\le x\le1\) gives volume in cubic units.', verdict: 'Earned: connects the side to triangular cross-sectional area and integrates that area to obtain volume with appropriate units.'}
-          not_earning: {response: 'The cross sections are squares with side \(x-x^5\).', verdict: 'Not earned: the prompt specifies square cross sections.'}
+          not_earning: {response: 'The cross sections are squares with side \(x-x^5\).', verdict: 'Not earned: the prompt specifies isosceles right triangles, not squares.'}
