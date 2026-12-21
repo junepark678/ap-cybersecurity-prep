@@ -174,24 +174,23 @@ parts:
     slot: {strand: u1-asymptotes, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 90}
     tags: {unit: 1, skill_groups: ["3.E-3.G"]}
     stem:
-      - {type: paragraph, text: 'What temperature does the model predict the tank approaches as t increases without bound? Support your conclusion with a limit, use the differential equation to explain the direction of change when T is above the displayed temperature range, and use nearby slope-field directions as local evidence near the equilibrium.'}
-    task: 'What temperature does the model predict the tank approaches as t increases without bound'
-    skeleton: Interpret the horizontal asymptote of an exponential solution as its long-term equilibrium value.
-    bindings:
-      - {in: stem, text: 'when T is above the displayed temperature range,'}
-    answer: {text: '\(\lim_{t\to\infty}T(t)=20+60\lim_{t\to\infty}e^{-t/10}=20\) degrees Celsius. For T > 22, the equation gives dT/dt = −(T−20)/10 < 0, so the temperature decreases; near 20, the field slopes point toward the equilibrium from both sides.'}
+      - {type: paragraph, text: 'Let D(t) be the cumulative temperature drop in degrees Celsius since shutdown, equal to the temperature at shutdown minus the temperature at time t. Find the horizontal asymptote of the cumulative temperature drop D(t) as t increases without bound. Use a limit of the solution and interpret the value in context.'}
+    task: 'Find the horizontal asymptote of the cumulative temperature drop D(t) as t increases without bound'
+    skeleton: Use the solution for T to form the temperature drop since shutdown, evaluate its limit, and interpret the limiting drop.
+    bindings: []
+    answer: {text: '\(D(t)=60(1-e^{-t/10}),\quad \lim_{t\to\infty}D(t)=60(1-0)=60\) degrees Celsius. The cumulative temperature drop approaches 60 degrees Celsius.'}
     solution:
-      - {type: paragraph, text: 'For \(T(t)=20+60e^{-t/10}\), \(\lim_{t\to\infty}T(t)=20+60\cdot0=20\) degrees Celsius. For \(T>22\), the differential equation gives \(dT/dt=-(T-20)/10<0\); near 20 the field slopes point toward 20 from above and below, supporting this long-run conclusion.'}
+      - {type: paragraph, text: 'From \(T(t)=20+60e^{-t/10}\) and \(T(0)=80\), \(D(t)=T(0)-T(t)=80-(20+60e^{-t/10})=60(1-e^{-t/10})\). Therefore \(\lim_{t\to\infty}D(t)=60(1-0)=60\) degrees Celsius. The tank loses a total of 60 degrees Celsius from its initial temperature as it cools.'}
     methods:
-      - {name: exponential-limit, summary: Evaluate the limiting behavior of the exponential term in the solution from part (c).}
-    space: {pages: 1, fits: 'One limit statement and its temperature interpretation.'}
+      - {name: exponential-limit, summary: 'Express the cumulative temperature drop using the solution from part (c), then evaluate its limit.'}
+    space: {pages: 1, fits: 'One limit statement and its interpretation as a temperature drop.'}
     rubric:
       - id: d1
         skill_group: "3.E-3.G"
         kind: interpretation
-        earns: 'Uses a limit of the solution to conclude \(T\to20\) degrees Celsius, and supports the conclusion with \(dT/dt<0\) for \(T>22\) from the equation and field directions toward 20 near equilibrium.'
-        not_earned: 'Only guesses the equilibrium or a constant temperature, gives no limiting argument, or gives an inconsistent long-run value.'
+        earns: 'Uses the solution to form \(D(t)=T(0)-T(t)\), evaluates a limit to obtain a horizontal asymptote of 60 degrees Celsius, and interprets this as the total temperature drop from shutdown.'
+        not_earned: 'Gives no limit from the solution, confuses the limiting drop with the 20-degree room temperature, or omits the interpretation of 60 degrees Celsius as a temperature drop.'
         methods: [exponential-limit]
         examples:
-          earning: {response: '\(\lim_{t\to\infty}T(t)=20+60\lim_{t\to\infty}e^{-t/10}=20\). For \(T>22\), \(dT/dt=-(T-20)/10<0\); the field points toward 20 near equilibrium.', verdict: 'Earned: gives a limit and supports it with equation and local field evidence.'}
-          not_earning: {response: 'The tank approaches 20 degrees Celsius because 20 is the equilibrium.', verdict: 'Not earned: a constant guess gives no limit or requested supporting evidence.'}
+          earning: {response: '\(D(t)=80-T(t)=60(1-e^{-t/10})\), so \(\lim_{t\to\infty}D(t)=60\) degrees Celsius. The tank drops 60 degrees Celsius from shutdown.', verdict: 'Earned: evaluates the solution’s limit and interprets the asymptote as the total temperature drop.'}
+          not_earning: {response: 'The horizontal asymptote is 20 degrees Celsius because that is the room temperature.', verdict: 'Not earned: identifies the equilibrium temperature instead of finding and interpreting the cumulative temperature drop.'}

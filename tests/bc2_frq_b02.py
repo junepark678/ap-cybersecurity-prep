@@ -40,8 +40,9 @@ PARTS: PartConstants = {
         [],
     ),
     "d": (
-        "What temperature does the model predict the tank approaches as t increases without bound",
-        [bound("stem", "when T is above the displayed temperature range,")],
+        "Find the horizontal asymptote of the cumulative temperature drop D(t) as t increases "
+        "without bound",
+        [],
     ),
 }
 
@@ -130,15 +131,24 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
     d = item["parts"][3]
     need(math.exp(-1000 / float(tau)) < 1e-12, "d: exponential term tends to zero")
+    drop_limit = float(initial) - float(ambient)
+    need(drop_limit == 60, "d: cumulative cooling has the expected 60-degree limit")
     need(
-        "\\lim_{t\\to\\infty}T(t)" in d["answer"]["text"] and "=20" in d["answer"]["text"],
-        "d: limiting temperature",
+        "D(t)=60(1-e^{-t/10})" in d["answer"]["text"]
+        and "\\lim_{t\\to\\infty}D(t)" in d["answer"]["text"]
+        and "=60" in d["answer"]["text"]
+        and "degrees Celsius" in d["answer"]["text"],
+        "d: cumulative temperature-drop limit and units",
     )
     need(
-        "limit" in d["rubric"][0]["earns"]
-        and "T>22" in d["rubric"][0]["earns"]
-        and "constant temperature" in d["rubric"][0]["not_earned"],
-        "d: rubric distinguishes tank temperature from temperature difference",
+        len(d["rubric"]) == 1
+        and "solution" in d["rubric"][0]["earns"]
+        and "60 degrees Celsius" in d["rubric"][0]["earns"]
+        and "total temperature drop" in d["rubric"][0]["earns"]
+        and "20-degree room temperature" in d["rubric"][0]["not_earned"]
+        and "total temperature drop" in d["rubric"][0]["examples"]["earning"]["verdict"]
+        and "equilibrium temperature" in d["rubric"][0]["examples"]["not_earning"]["verdict"],
+        "d: one-point rubric and examples target cumulative cooling",
     )
     return {
         f"{ID}/a": record("none"),
