@@ -1,4 +1,4 @@
-import type { Ref } from 'preact';
+import type { ComponentChildren, Ref } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import { Pill } from '../../components';
 import { text } from '../../text/catalogue';
@@ -19,19 +19,23 @@ const TIPS = [text.breakTip1, text.breakTip2, text.breakTip3, text.breakTip4, te
  * part A at once (UI-BRK-08). The heading takes focus when the screen opens so the change of screen is announced; one
  * Tab then reaches the control.
  */
-export function BreakScreen({ model, onContinue }: BreakViewProps) {
+export function BreakScreen({ model, onContinue, actions }: BreakViewProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
-  return <BreakView model={model} onContinue={onContinue} headingRef={heading} />;
+  return <BreakView model={model} onContinue={onContinue} headingRef={heading} actions={actions} />;
 }
 
-type BreakViewProps = { model: BreakModel; onContinue: () => void };
+type BreakViewProps = {
+  model: BreakModel; onContinue: () => void;
+  /** Further actions after Skip Break, which stays the first: a plan sitting's Export and Leave Attempt (#435). */
+  actions?: ComponentChildren;
+};
 // Only one break screen is ever drawn, so its ids can be fixed.
 const HEADING_ID = 'break-heading';
 const CAPTION_ID = 'break-caption';
 
 /** The break screen drawn from its model alone, with no state or effects of its own. */
-export function BreakView({ model, onContinue, headingRef }: BreakViewProps & { headingRef?: Ref<HTMLHeadingElement> }) {
+export function BreakView({ model, onContinue, headingRef, actions }: BreakViewProps & { headingRef?: Ref<HTMLHeadingElement> }) {
   return <main class="BreakScreen" aria-labelledby={HEADING_ID} data-ended={model.ended || undefined}>
     <div class="BreakScreen__stage">
       <div class="BreakScreen__box" role="timer" aria-labelledby={CAPTION_ID}>
@@ -40,16 +44,17 @@ export function BreakView({ model, onContinue, headingRef }: BreakViewProps & { 
       </div>
       <section class="BreakScreen__group">
         <h1 class="BreakScreen__heading" id={HEADING_ID} ref={headingRef} tabIndex={-1}>
-          <span class="BreakScreen__line">{text.breakHeadingFirst}</span>
+          <span class="BreakScreen__line">{model.over ?? text.breakHeadingFirst}</span>
           <span class="BreakScreen__line">{text.breakHeadingSecond}</span>
         </h1>
-        <p class="BreakScreen__note">{text.breakResumeNote}</p>
+        <p class="BreakScreen__note">{model.note ?? text.breakResumeNote}</p>
         <p class="BreakScreen__lead">{text.breakLeadIn}</p>
-        <ol class="BreakScreen__tips">{TIPS.map(tip => <li key={tip}>{tip}</li>)}</ol>
+        <ol class="BreakScreen__tips">{(model.tips ?? TIPS).map(tip => <li key={tip}>{tip}</li>)}</ol>
         <div class="BreakScreen__actions">
           <Pill variant={model.ended ? 'attention' : 'on-dark'} size={model.ended ? 'resume' : 'break'} onClick={onContinue}>
             {model.ended ? text.resumeTestingNow : text.skipBreak}
           </Pill>
+          {actions}
         </div>
       </section>
     </div>

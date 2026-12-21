@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { readDistCatalogue } from './support/dist.ts';
+import { choosePlan, planCard, planEntry, planFixtures, type PlanEntry } from './support/plan-flow.ts';
 import { attemptRow, finishedRecord, questionPackage, seedRecords, sittingRecord } from './support/sitting.ts';
 import type { Snapshot } from '../src/engine/index.ts';
 import { t, text } from '../src/text/catalogue.ts';
@@ -27,7 +29,7 @@ const SECOND_1 = t('qualifiedForm', { program: SECOND, form: exam1 });
 
 /**
  * Serves the two-program catalogue in place of the built one: the built rows with a program and a display number. Given
- * plan rows, it also registers them as the separate versioned plan list (#339) the shell reads beside the catalogue.
+ * plan rows, it also registers them as the build's plan catalogue (#435), whose forms Home lists beside the legacy ones.
  */
 async function serveTwoPrograms(page: Page, plans?: readonly object[]) {
   const built = readDistCatalogue();
@@ -311,31 +313,44 @@ test('importing a finished attempt of the other edition lists that edition and f
   await expect(editionRadio(page, EDITION_1)).toBeFocused();
 });
 
-/** A well-formed row of the plan list. It is never opened here, so its digests are placeholders. */
-const PLAN_ROW = {
-  id: 'cyber/1/fx-branch', title: 'Synthetic Branching Plan', directory: 'exams/fx-branch', hash: 'a'.repeat(64), manifestHash: 'b'.repeat(64),
-};
+/** The compiled branching fixture as a row of the build's plan catalogue, with its assets served from e2e/fixtures. */
+let planRow: PlanEntry;
+test.beforeAll(async () => { planRow = await planEntry('fx-branch'); });
 
-test('the versioned plan list opens beside the program choice and returns to it unchanged', async ({ page, appUrl, shot }) => {
-  await serveTwoPrograms(page, [PLAN_ROW]);
+async function servePlanAssets(page: Page) {
+  await page.route(/\/exams\/fx-branch\/.+\.js$/, route => {
+    const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
+    return route.fulfill({ contentType: 'application/javascript', path: join(planFixtures, pathname.slice(pathname.lastIndexOf('/exams/') + '/exams/'.length)) });
+  });
+}
+
+test('a versioned form is listed after its program\'s forms, and its setup returns to Home unchanged', async ({ page, appUrl, shot }) => {
+  await serveTwoPrograms(page, [planRow]);
+  await servePlanAssets(page);
   await seed(page);
   await openHome(page, appUrl);
   const before = await storedText(page);
-  await programRadio(page, SECOND).check();
-  const plans = page.getByRole('button', { name: text.planHeading, exact: true });
-  await expect(plans).toBeVisible();
-  await expect(chooseButton(page, SECOND_1)).toBeVisible();
+  await programRadio(page, CYBER).check();
+  const qualified = t('qualifiedForm', { program: CYBER, form: planRow.title });
+  // The plan's card follows the legacy form of its program, named with the program as the legacy cards are (#341).
+  await expect(formList(page, CYBER).locator(':scope > li')).toHaveCount(2);
+  await expect(formList(page, CYBER).locator(':scope > li').nth(1)).toHaveAttribute('data-exam', planRow.id);
+  await expect(chooseButton(page, CYBER_1)).toBeVisible();
+  await expect(chooseButton(page, qualified)).toBeVisible();
+  await expect(planCard(page, planRow.title)).toContainText(t('planCardMeta', { count: planRow.sections }));
   await expectNoHorizontalOverflow(page);
-  await shot('catalogue-two-programs-with-plan-list');
-
-  await plans.click();
-  await expect(page.getByRole('heading', { level: 1, name: text.planHeading })).toBeVisible();
-  await expect(page.getByRole('button', { name: t('planStart', { title: PLAN_ROW.title }), exact: true })).toBeVisible();
-  await expect(programRadio(page, SECOND)).toHaveCount(0);
-  await page.getByRole('button', { name: text.home, exact: true }).click();
-
-  await expect(programRadio(page, SECOND)).toBeChecked();
+  await shot('catalogue-two-programs-with-plan-form');
+  await programRadio(page, SECOND).check();
+  await expect(chooseButton(page, qualified)).toHaveCount(0);
   await expect(chooseButton(page, SECOND_1)).toBeVisible();
+
+  await programRadio(page, CYBER).check();
+  await choosePlan(page, planRow.title);
+  await expect(programRadio(page, SECOND)).toHaveCount(0);
+  await page.getByRole('button', { name: text.setupBack, exact: true }).click();
+
+  await expect(programRadio(page, CYBER)).toBeChecked();
+  await expect(chooseButton(page, qualified)).toBeFocused();
   expect(await storedText(page)).toEqual(before);
 });
 

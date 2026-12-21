@@ -1,0 +1,27 @@
+[
+  {
+    "tex": "\\forall x\\exists y",
+    "fallback": "forall x exists y",
+    "print": "∀x∃y"
+  },
+  {
+    "tex": "\\nabla f",
+    "fallback": "grad f",
+    "print": "∇f"
+  },
+  {
+    "tex": "(a,b,c)",
+    "fallback": "(a, b, c)",
+    "print": "(a,b,c)"
+  },
+  {
+    "tex": "x\\in A\\subseteq B",
+    "fallback": "x ∈ A ⊆ B",
+    "print": "x∈A⊆B"
+  },
+  {
+    "tex": "a\\le b\\ne c",
+    "fallback": "a <= b != c",
+    "print": "a≤b≠c"
+  }
+]

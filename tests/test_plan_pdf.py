@@ -1,0 +1,520 @@
+"""Proofs for the v2 print path and its shared formula corpus."""
+
+import json
+import os
+import re
+import subprocess
+from itertools import groupby
+from pathlib import Path
+
+import pytest
+from apcy.pdf import prepare, typeset
+from apcy.pdf.checks import inspect
+from apcy.pdf.plan import PlanDocument, _key, _points, formula
+from apcy.pdf.report import Report
+from apcy.pdf.study import StudyDocument
+from study_math_matrix import cases as study_matrix_cases
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_print_math_checks_the_subset_and_escapes_literal_text():
+    with pytest.raises(ValueError, match="math.unsupported"):
+        formula(r"\input{sample}")
+    rendered = formula(r"\text{80% #1 & a_b ^~}")
+    assert rendered[0]["c"][1] == r"\text{80\% \#1 \& a\_b \textasciicircum{}\textasciitilde{}}"
+
+
+def test_print_panels_and_shared_math_corpus(tmp_path, monkeypatch):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    monkeypatch.chdir(ROOT)
+    fixture = ROOT / "tests/fixtures/print-343"
+    source = Path("proof.md")
+    study = StudyDocument("proof", (source,), {source: "proof"})
+    study.append(source, (fixture / source).read_text())
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(fixture, study.figures, work)
+    report = Report()
+
+    corpus = json.loads((ROOT / "app/src/content/math-print-corpus.json").read_text())
+    doc = PlanDocument("Practice", "Math corpus", "Spacing and relations")
+    for row in corpus:
+        doc.line(formula(row["tex"], display=True))
+
+    for name, book in (("panels", study), ("corpus", doc)):
+        typeset(name, book, work, tmp_path, "a4", version)
+        inspect(tmp_path / f"{name}.pdf", "a4", book, report)
+    assert not report.failures, report.json()
+    extracted = subprocess.check_output(["pdftotext", tmp_path / "corpus.pdf", "-"], text=True)
+    normal = re.sub(r"\s", "", extracted).translate(str.maketrans("𝑥𝑦𝑓𝑎𝑏𝑐𝐴𝐵", "xyfabcAB"))
+    for row in corpus:
+        assert row["print"] in normal
+    assert "Worked comparison of x^2 and 4 - x" in subprocess.check_output(
+        ["pdftotext", tmp_path / "panels.pdf", "-"], text=True
+    )
+
+
+@pytest.mark.parametrize(
+    "case", json.loads((ROOT / "tests/fixtures/rubric-eligibility.json").read_text())
+)
+def test_rubric_eligibility_in_key_and_tally(case):
+    item = {"id": "practice-q01", "number": 1, **case["item"]}
+    answer = case["answer"]
+    doc = PlanDocument("Practice", "Review", "Rubrics")
+    _key(doc, [item], {item["id"]: answer}, worked=True)
+    assert ("Points available:" in str(doc.inlines)) == case["rubric"]
+    assert _points(item, answer) == case["total"]
+
+
+def test_entire_notation_corpus_prints(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from apcy.mathtex import MathProblem, split_math
+
+    shared = ROOT / "app/src/content"
+    corpus = json.loads((shared / "math-corpus.json").read_text())
+    doc = PlanDocument("Practice", "Notation corpus", "Accepted and rejected notation")
+    for group in corpus.values():
+        if not isinstance(group, list):
+            continue
+        for row in group:
+            if "text" in row:
+                parts = split_math(row["text"])
+                if row.get("code") and isinstance(parts, MathProblem):
+                    continue
+                expressions = [tex for _, tex, _ in parts]
+            else:
+                expressions = [row["tex"]]
+            for tex in expressions:
+                if row.get("code"):
+                    with pytest.raises(ValueError, match=r"math\."):
+                        formula(tex)
+                else:
+                    if "😊" in tex:
+                        with pytest.raises(ValueError, match=r"U\+1F60A"):
+                            formula(tex)
+                    else:
+                        doc.line(formula(tex, display=True))
+    for row in json.loads((shared / "math-print-corpus.json").read_text()):
+        doc.line(formula(row["tex"], display=True))
+    for tex in (r"A\setminus B", "y'_1^2", "x +\n\n y"):
+        doc.line(formula(tex, display=True))
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    typeset("all-notation", doc, work, tmp_path, "a4", version)
+    assert "Missing character" not in (tmp_path / "all-notation.log").read_text()
+    report = Report()
+    inspect(tmp_path / "all-notation.pdf", "a4", doc, report)
+    assert not report.failures, report.json()
+
+
+def test_long_prompt_keeps_eight_response_rules(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    manifest, assets = package_from_plan(ROOT / "exams/fixtures/fx-math")
+    assets["questions"]["m2"]["items"][0]["stem"] = [
+        {"type": "paragraph", "text": "Explain the next step."}
+    ] * 39
+    doc = documents(manifest, assets)["booklet-m2"]
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    typeset("response", doc, work, tmp_path, "a4", version)
+    pdf = tmp_path / "response.pdf"
+    body = subprocess.check_output(["pdftotext", pdf, "-"], text=True)
+    pages = [page for page, words in enumerate(body.split("\f"), 1) if "RESPONSE" in words]
+    assert len(pages) == 1
+    raster = subprocess.check_output(
+        ["pdftoppm", "-gray", "-r", "144", "-f", str(pages[0]), "-singlefile", pdf]
+    )
+    _, size, _, pixels = raster.split(b"\n", 3)
+    width, height = map(int, size.split())
+    center = width // 3
+    bbox = subprocess.check_output(
+        ["pdftotext", "-bbox", "-f", str(pages[0]), "-l", str(pages[0]), pdf, "-"], text=True
+    )
+    heading = re.search(r'yMax="([^"]+)">RESPONSE</word>', bbox)
+    assert heading
+    start = int(2 * float(heading[1]))
+    dark_rows = (
+        max(pixels[y * width + center : y * width + center * 2]) < 245
+        for y in range(start, height * 93 // 100)
+    )
+    assert sum(dark for dark, _ in groupby(dark_rows)) >= 8
+
+
+def test_study_heading_validates_math_and_uses_linear_destination():
+    from apcy.pdf.study import destination
+
+    source = Path("proof.md")
+    study = StudyDocument("proof", (source,), {source: "proof"})
+    study.append(source, "# Comparing \\(x^2\\) and \\(x^3\\)\n\nA comparison.")
+    assert study.titles[destination(source)] == "Comparing x^2 and x^3"
+    assert destination(source, "comparing-x2-and-x3") in study.anchors
+    assert [node["c"][1] for node in study.inlines if node["t"] == "Math"] == ["x^{2}", "x^{3}"]
+    with pytest.raises(ValueError, match="math.unsupported"):
+        study.append(source, r"# Unsupported \(\color{red}{x}\)")
+
+
+@pytest.mark.parametrize("renderer_input", ["template", "lua", "font", "math_font"])
+def test_check_rejects_changed_renderer_inputs(tmp_path, monkeypatch, renderer_input):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    import shutil
+
+    import apcy.pdf as pdf
+
+    source = ROOT / "exams/fixtures/fx-math"
+    # Copy the qualified build so the regression test only changes one renderer input.
+    proof = tmp_path / "proof"
+    shutil.copytree(Path(os.environ["APCY_PDF_PROOFS"]) / "fx-math/pdf", proof)
+    inputs = tmp_path / "renderer"
+    shutil.copytree(pdf.TEMPLATE.parent, inputs)
+    monkeypatch.setattr(pdf, "TEMPLATE", inputs / pdf.TEMPLATE.name)
+    monkeypatch.setattr(pdf, "FONTS", inputs / "fonts")
+    path = {
+        "template": inputs / pdf.TEMPLATE.name,
+        "lua": inputs / "links.lua",
+        "font": inputs / "fonts/SourceSerif4-Regular.otf",
+        "math_font": inputs / "latinmodern-math.otf",
+    }[renderer_input]
+    if renderer_input == "math_font":
+        real = subprocess.check_output(["kpsewhich", path.name], text=True).strip()
+        shutil.copyfile(real, path)
+        monkeypatch.setenv("OPENTYPEFONTS", str(inputs) + os.pathsep)
+    assert pdf.render(source, proof, "a4", check=True) == 0
+    with path.open("ab") as handle:
+        handle.write(b"\nchanged\n")
+    assert pdf.render(source, proof, "a4", check=True) == 1
+
+
+@pytest.mark.parametrize("fault", ["extra-pdf", "missing-report", "qualification-images"])
+def test_plan_check_verifies_published_inventory(tmp_path, fault):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    import shutil
+
+    from apcy.pdf import render
+
+    proof = tmp_path / "proof"
+    shutil.copytree(Path(os.environ["APCY_PDF_PROOFS"]) / "fx-math/pdf", proof)
+    if fault == "extra-pdf":
+        (proof / "booklet-stale.pdf").touch()
+    elif fault == "missing-report":
+        (proof / "render-check.json").unlink()
+    else:
+        (proof / "images").mkdir(exist_ok=True)
+        (proof / "images/page.png").touch()
+    result = render(ROOT / "exams/fixtures/fx-math", proof, "a4", check=True)
+    assert result == (0 if fault == "qualification-images" else 1)
+
+
+@pytest.mark.parametrize("breakable", [True, False])
+def test_display_minimum_scale(tmp_path, breakable):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    expression = "+".join(["x"] * 120) if breakable else r"\left(" + "x" * 120 + r"\right)"
+    doc = PlanDocument("Practice", "Width", "Wide formula")
+    doc.line(r"\def\formulaowner{practice-q07}", formula(expression, display=True))
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    if not breakable:
+        with pytest.raises(ValueError, match="Display overflow for practice-q07"):
+            typeset("wide", doc, work, tmp_path, "a4", version)
+        return
+    typeset("wide", doc, work, tmp_path, "a4", version)
+    pdf = tmp_path / "wide.pdf"
+    report = Report()
+    inspect(pdf, "a4", doc, report)
+    assert not report.failures, report.json()
+    body = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
+    lines = [line for line in body.splitlines() if "𝑥" in line]
+    assert len(lines) > 1
+    assert sum(line.count("𝑥") for line in lines) == 120
+    assert sum(line.count("+") for line in lines) == 119
+    bbox = subprocess.check_output(["pdftotext", "-bbox", pdf, "-"], text=True)
+    heights = [
+        float(end) - float(start)
+        for start, end in re.findall(r'yMin="([^"]+)" xMax="[^"]+" yMax="([^"]+)">[^<]*𝑥', bbox)
+    ]
+    assert heights and min(heights) >= 7
+
+
+def test_included_choice_prompts_keep_options_without_response_controls():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    manifest, assets = package_from_plan(ROOT / "exams/fixtures/fx-math")
+    manifest["plan"]["modules"][1]["includes"] = ["m1"]
+    doc = documents(manifest, assets)["booklet-m2"]
+    start = next(i for i, part in enumerate(doc.inlines)
+                 if part["t"] == "RawInline" and "Earlier prompts" in part["c"][1])
+    included = doc.inlines[start:]
+    choices = [node["c"][1] for node in included
+               if node["t"] == "RawInline" and node["c"][1].startswith(r"\choice")]
+    assert choices == [r"\choice{A}", r"\choice{B}", r"\choice{C}", r"\choice{D}"] * 9
+    assert r"\planresponse" not in [part["c"][1] for part in included if part["t"] == "RawInline"]
+
+
+def test_print_production_inventory(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from print_productions import productions
+
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    doc = PlanDocument("Practice", "Production inventory", "Canonical math")
+    for name, tex in productions().items():
+        doc.paragraph(name + ":")
+        doc.line(formula(tex, display=True))
+    typeset("productions", doc, work, tmp_path, "a4", version)
+    report = Report()
+    inspect(tmp_path / "productions.pdf", "a4", doc, report)
+    assert not report.failures, report.json()
+    assert "Missing character" not in (tmp_path / "productions.log").read_text()
+    extracted = subprocess.check_output(
+        ["pdftotext", tmp_path / "productions.pdf", "-"], text=True
+    )
+    for literal in ("20°C", "μm", "ℝ", "50% off"):
+        assert literal in extracted
+    assert "[U+" not in extracted
+
+
+def test_long_grouped_productions_have_no_breaks():
+    from print_productions import unbreakable
+
+    for tex in unbreakable().values():
+        rendered = formula(tex, display=True)
+        assert r"\formulaatom" not in rendered[-1]["c"][1], tex
+
+
+def test_nested_heading_productions():
+    from apcy.pdf.study import destination
+
+    source = Path("proof.md")
+    for heading, expected in [
+        (r"Comparing **\(x^2\)**", "Comparing x^2"),
+        (r"Comparing **\(x^2\)** and \(x^3\)", "Comparing x^2 and x^3"),
+    ]:
+        study = StudyDocument("proof", (source,), {source: "proof"})
+        study.append(source, "# " + heading)
+        assert study.titles[destination(source)] == expected
+        assert any(part["t"] in {"Math", "Strong"} for part in study.inlines)
+    linked = StudyDocument("proof", (source,), {source: "proof"})
+    linked.append(source, r"# Comparing [**\(x^2\)**](#comparing-x2)")
+    assert linked.titles[destination(source)] == "Comparing x^2"
+    assert linked.links == [("proof", destination(source, "comparing-x2"))]
+    with pytest.raises(ValueError, match="math.unsupported"):
+        StudyDocument("proof", (source,), {source: "proof"}).append(
+            source, r"# Comparing **\(\color{red}{x}\)**"
+        )
+
+
+def test_uncovered_text_glyph_refuses_print():
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    with pytest.raises(ValueError, match=r"U\+901F"):
+        formula(r"\text{速度}")
+
+
+def test_check_rejects_changed_pandoc_projection(tmp_path, monkeypatch):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    import apcy.pdf as pdf
+
+    def altered(doc, slots, denominators):
+        worksheet(doc, slots, {**denominators, "m2": 4})
+
+    source = ROOT / "exams/fixtures/fx-math"
+    proof = tmp_path / "projection"
+    worksheet = pdf.plan._worksheet
+    with monkeypatch.context() as patch:
+        patch.setattr(pdf.plan, "_worksheet", altered)
+        assert pdf.render(source, proof, "a4", check=False) == 0
+    assert pdf.render(source, proof, "a4", check=True) == 1
+
+
+@pytest.mark.parametrize("left", [r"\lfloor", r"\lVert", "|"])
+def test_grouped_overflow_names_item(tmp_path, left):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from print_productions import unbreakable
+
+    doc = PlanDocument("Practice", "Width", "Grouped display")
+    doc.line(r"\def\formulaowner{practice-q07}", formula(unbreakable()[left], display=True))
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    with pytest.raises(ValueError, match="Display overflow for practice-q07"):
+        typeset("grouped", doc, work, tmp_path, "a4", version)
+    assert not (tmp_path / "grouped.pdf").exists()
+
+
+def _study_document(body):
+    source = Path("inventory.md")
+    study = StudyDocument("inventory", (source,), {source: "inventory"})
+    study.append(source, body)
+    return study
+
+
+def _math_records(doc):
+    return [record for record in doc.inlines if record["t"] == "Math"]
+
+
+def _paper_math(markdown):
+    from apcy.mathtex import split_math
+
+    return [
+        record
+        for display, tex, _ in split_math(markdown)
+        for record in formula(tex, display=display)
+        if record["t"] == "Math"
+    ]
+
+
+@pytest.mark.parametrize("display", [False, True], ids=["inline", "display"])
+def test_study_append_matches_paper_corpus(display):
+    from print_productions import productions
+
+    opener, closer = (r"\[", r"\]") if display else (r"\(", r"\)")
+    mismatches = []
+    for name, tex in productions().items():
+        markdown = f"# Study\n\nCompare {opener}{tex}{closer} here."
+        if _math_records(_study_document(markdown)) != _paper_math(markdown):
+            mismatches.append(name)
+    assert not mismatches
+
+
+@pytest.mark.parametrize("display", [False, True], ids=["inline", "display"])
+@pytest.mark.parametrize("breaks", ["\n", "\n\n"], ids=["newline", "blank-line"])
+def test_study_append_preserves_multiline_corpus(display, breaks):
+    from print_productions import productions
+
+    opener, closer = (r"\[", r"\]") if display else (r"\(", r"\)")
+    cases = [tex for tex in productions().values() if "\n" in tex]
+    assert cases
+    for tex in [*cases, "a\n+x"]:
+        # Remove any indentation after the break so a leading + can introduce a list.
+        variant = tex.replace("\n\n", "\n").replace("\n ", "\n").replace("\n", breaks)
+        markdown = f"# Study\n\n{opener}{variant}{closer}"
+        assert _math_records(_study_document(markdown)) == _paper_math(markdown)
+
+
+@pytest.mark.parametrize("context", ["{}", "- {}", "## {}", "| Given |\n| --- |\n| {} |"],
+                         ids=["paragraph", "list", "heading", "table"])
+@pytest.mark.parametrize(
+    "bad", [r"\[x\)y\]", r"\(x\[y\]z\)", r"\[x", r"\(x", r"\]", r"\[x\(y\)z\]"]
+)
+def test_study_append_rejects_paper_delimiter_errors(bad, context):
+    from apcy.mathtex import MathProblem, split_math
+
+    markdown = "# Study\n\n" + context.format(bad)
+    problem = split_math(markdown)
+    assert isinstance(problem, MathProblem)
+    assert problem.code == "math.delimiter"
+    with pytest.raises(ValueError) as error:
+        _study_document(markdown)
+    assert str(error.value).endswith(f"{problem.code}: {problem.detail}")
+
+
+@pytest.mark.parametrize("body", [r"- Given \(x+1\).", r"> Given \[x+1\].",
+                                  "| Given |\n| --- |\n" + r"| \(x\mid A\) |"],
+                         ids=["list", "quote", "table"])
+def test_study_append_preserves_math_in_container(body):
+    markdown = "# Study\n\n" + body
+    assert _math_records(_study_document(markdown)) == _paper_math(markdown)
+
+
+def test_study_append_keeps_literal_code():
+    literal = r"\[x\)y\]"
+    study = _study_document(
+        f"# Study\n\nCode `{literal}`.\n\n~~~text\n{literal}\n\n+x\n~~~\n\n"
+        + r"Then \(x\)."
+    )
+    assert study.literals == [literal, "", "+x"]
+    assert [record["c"][1] for record in study.inlines if record["t"] == "Code"] == [literal]
+    assert _math_records(study) == [{"t": "Math", "c": [{"t": "InlineMath"}, "x"]}]
+
+
+def test_study_print_production_inventory(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from print_productions import productions
+
+    markdown = "# Study math production inventory\n\n" + "\n\n".join(
+        f"{opener}{tex}{closer}"
+        for opener, closer in ((r"\(", r"\)"), (r"\[", r"\]"))
+        for tex in productions().values()
+    )
+    study = _study_document(markdown)
+    assert _math_records(study) == _paper_math(markdown)
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    typeset("study-productions", study, work, tmp_path, "a4", version)
+    report = Report()
+    inspect(tmp_path / "study-productions.pdf", "a4", study, report)
+    assert not report.failures, report.json()
+    assert "Missing character" not in (tmp_path / "study-productions.log").read_text()
+
+
+def _study_block_shape(body):
+    from apcy.pdf.study import MARKDOWN
+
+    return [(token.type, token.tag, token.level, token.attrs) for token in MARKDOWN.parse(body)]
+
+
+@pytest.mark.parametrize("context,body,control,span,display", study_matrix_cases())
+def test_study_math_context_matrix(context, body, control, span, display):
+    if context in {"quote", "unordered"} and "\n" in span:
+        with pytest.raises(ValueError, match="math.delimiter: keep math on one line"):
+            _study_document(body)
+        return
+    study = _study_document(body)
+    neutral = _study_document(control)
+    assert _study_block_shape(body) == _study_block_shape(control)
+    assert study.links == neutral.links
+    # Heading and table cells typeset their math inline.
+    inline_box = context in {"heading", "table"}
+    if inline_box and display:
+        span = r"\(" + span[2:-2] + r"\)"
+    assert _math_records(study) == _paper_math(span)
+
+
+@pytest.mark.parametrize(
+    "suffix", ["", "[]", r"[See \(x\)]"], ids=["shortcut", "collapsed", "full"]
+)
+def test_study_reference_link_with_identical_math_label(suffix):
+    from apcy.pdf.study import destination
+
+    study = _study_document(
+        r"# Study" + "\n\n" + rf"[See \(x\)]{suffix}" + "\n\n"
+        + r"[See \(x\)]: #review" + "\n\n## Review"
+    )
+    assert study.links == [("inventory", destination(Path("inventory.md"), "review"))]
+    assert _math_records(study) == _paper_math(r"\(x\)")
+
+
+def test_study_math_reference_annotations(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    study = _study_document(
+        "# Study\n\n" + r"[See \(x\)]" + "\n\n"
+        + r"[See \(x\)]: #review" + "\n\n## Review"
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    typeset("reference", study, work, tmp_path, "a4", version)
+    report = Report()
+    inspect(tmp_path / "reference.pdf", "a4", study, report)
+    assert study.links
+    assert not report.failures, report.json()

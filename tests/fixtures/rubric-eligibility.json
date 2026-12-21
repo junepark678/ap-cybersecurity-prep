@@ -1,0 +1,7 @@
+[
+  {"name":"written", "item":{"kind":"paper"}, "answer":{"scoring":{"points":1,"criteria":[{"id":"first","text":"First step","points":1}]}}, "total":1,"rubric":true},
+  {"name":"missing criteria", "item":{"kind":"typed"}, "answer":{"scoring":{"points":4}}, "total":0,"rubric":false},
+  {"name":"mismatched total", "item":{"kind":"typed"}, "answer":{"scoring":{"points":4,"criteria":[{"id":"first","text":"First step","points":1}]}}, "total":0,"rubric":false},
+  {"name":"keyed scoring metadata", "item":{"kind":"choice"}, "answer":{"key":"A","scoring":{"points":4,"criteria":[{"id":"first","text":"First step","points":4}]}}, "total":1,"rubric":false},
+  {"name":"pretest", "item":{"kind":"paper","pretest":true}, "answer":{"scoring":{"points":1,"criteria":[{"id":"first","text":"First step","points":1}]}}, "total":0,"rubric":false}
+]

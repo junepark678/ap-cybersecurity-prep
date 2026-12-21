@@ -365,3 +365,49 @@ it('locks a recreated source before recovering pending responses and reuses the 
   expect(await committed.dispatch({ type: 'respond', id, value: 'D' })).toBe(false);
   expect(exam.routeKeys).not.toHaveBeenCalled();
 });
+
+describe('the section timer the frame draws (#435)', () => {
+  it('hides and shows for the part on the clock, cannot hide from 5:00, and opens each part shown', async () => {
+    const { start, setTime } = fixture('fx-paper4', { timing: 'standard' });
+    const session = start();
+    await session.ready;
+    // No part clock runs on the intro.
+    expect(session.timer()).toBeNull();
+    expect(session.setTimerHidden(true)).toBe(false);
+    await session.dispatch({ type: 'begin' });
+    expect(session.timer()).toEqual({ remainingSeconds: 62 * 60, hidden: false, warning: false, noticeOpen: false });
+    const published = vi.fn();
+    session.subscribe(published);
+    expect(session.setTimerHidden(true)).toBe(true);
+    expect(published).toHaveBeenCalled();
+    expect(session.timer()).toMatchObject({ hidden: true, warning: false });
+    expect(session.dismissFiveMinuteNotice()).toBe(false);
+
+    // At 5:00 the digits show in red with the notice, and hiding is refused.
+    setTime((62 - 5) * minute);
+    await session.dispatch({ type: 'tick' });
+    expect(session.timer()).toEqual({ remainingSeconds: 300, hidden: false, warning: true, noticeOpen: true });
+    expect(session.setTimerHidden(true)).toBe(false);
+    expect(session.dismissFiveMinuteNotice()).toBe(true);
+    expect(session.timer()).toEqual({ remainingSeconds: 300, hidden: false, warning: true, noticeOpen: false });
+    expect(session.dismissFiveMinuteNotice()).toBe(false);
+
+    // The view is this window's, not the attempt's: the saved state carries none of it.
+    expect(JSON.stringify(session.getState())).not.toMatch(/hidden|dismissed|notice/);
+
+    // The next part opens shown, with its own notice still to come.
+    await session.dispatch({ type: 'review' });
+    await session.dispatch({ type: 'finish', confirmed: true });
+    await session.dispatch({ type: 'begin' });
+    expect(session.timer()).toMatchObject({ hidden: false, warning: false, noticeOpen: false });
+  });
+
+  it('draws no timer for an untimed sitting', async () => {
+    const { start } = fixture('fx-paper4', { timing: 'untimed' });
+    const session = start();
+    await session.ready;
+    await session.dispatch({ type: 'begin' });
+    expect(session.timer()).toBeNull();
+    expect(session.setTimerHidden(true)).toBe(false);
+  });
+});

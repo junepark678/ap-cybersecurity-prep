@@ -28,6 +28,7 @@ During drafting, pass one or more exam directories to `apcy validate --partial`.
 
 - Every record carries `schema_version: 1`. Any other value is rejected with the message `unknown schema_version`.
 - YAML is read by a strict loader: a repeated mapping key is an error, only lowercase `true` and `false` are booleans, integers are plain decimals, and there are no floats, so a topic code such as `2.10`, a date or a time stays the string it was written as. JSON files are read with the same repeated-key rule.
+- YAML alias expansion is checked before construction. The fully expanded node walk is limited to 1,000,000 nodes and alias nesting is limited to 100 levels; exceeding either limit is a located file diagnostic.
 - Every object in every schema is closed: an unknown field is an error.
 - Errors print as `<file>: <field path>: <message>` (a YAML or JSON syntax error prints `<file>:<line>: (file): <message>`).
 - `package.json` is serialized with sorted keys, two-space indent, UTF-8 without escapes and one final newline (`apcy.package.dumps_package`).
@@ -771,12 +772,32 @@ v1 packages, the plan and resolved profile for v2. Its parts, tools, review grid
 breakdown come from that view, never from fixed Cybersecurity counts. A v2 item's display number comes from
 its loaded question asset, as authored; items are told apart by their semantic ids. A score provider refuses
 a result map that lacks an item on the path, and a profile scoring with no plan provider yet (`cyber-70-30`)
-is reported as unsupported rather than drawn as another method's counts. The plan sitting's questions (#339) do not draw
-through these components yet, so the development build's plan lab (`dist/gallery-plan.html`, never in a release)
-draws the v2 fixtures through the same frame, review grid, response placeholders and score providers, with
-review, movement and read-only access from #339's `modulePolicy`.
+is reported as unsupported rather than drawn as another method's counts. A plan sitting (#339) is sat through these
+components (#435): the frame, the navigator and review card, the tool panel and the response components, with review,
+movement by item id and read-only access from #339's `modulePolicy`. "Question N of M" counts the section's own items;
+a read-only included prompt is named by its own section ("Earlier prompt 1 from Section 3"). Its intro, break,
+unscheduled break, routing and loading, load error with Retry, leave and resume, and finished pages are drawn from the
+subject view, and its stems, choices and directions through the #342 renderer. The session keeps the timer's Hide state
+and the five-minute notice for the open section in memory only. Each prompt and the review page open at the top of the
+content band; a redraw of the same one, such as a timer tick, keeps the scroll. A section's intro, the scheduled break
+and the unscheduled break offer Export and Leave Attempt after their own Start, Skip Break or Resume Testing, which
+stay first; a section still loading or being routed offers Export only. Leave Attempt from the frame or the
+unscheduled break asks first, worded by the attempt's own clock policy as saved with it: a timed clock that keeps
+running, one that stops until Resume (`clockOnExit: 'freezes'`, as an imported attempt may carry), or an untimed
+section. While a save is failing, every way out (Leave Attempt, and Back to Home from the results) waits for Retry,
+and Export stays offered, so no accepted edit or judgment is closed unsaved. The sitting's warnings stack in one
+column, each in full view with its action. Where the plan store keeps attempts in this window only, the left page and
+Home's card say so and point to Export, never to this device. Home opens one form at a time: while a legacy form's
+questions load, no other launch is offered, and a plan launch supersedes a load still outstanding. A plan's request
+to focus its Choose or Resume on return Home is used once. Highlights in a plan sitting are deferred to #452,
+which decides their anchor and storage format: until then the frame draws no Annotate control for a plan sitting, its
+More menu has no annotate row and the annotate shortcut does nothing there. A legacy sitting keeps Annotate. The
+development build's plan lab (`dist/gallery-plan.html`, never in a release) still draws the v2 fixtures through the
+same components.
 
-A finished plan sitting shows its results through the same summary and score provider (#361). For
+A finished plan sitting shows its results through the same summary and score provider (#361). Its rubric criteria
+and worked answers are drawn through the #342 renderer, so their formulas read as MathML (ADR 0005). A worked answer
+keeps its authored line breaks and indentation. The student's own response stays plain text. For
 `weighted-rubric`, a written question's rubric is the `scoring.criteria` of its answers record: its points must add up to
 `scoring.points`, or the question reads as having no rubric and is left out of every total, never counted as zero. Each
 criterion is judged Earned (all of its points), Not earned or, until judged, Unjudged, and an unjudged criterion is not
@@ -800,11 +821,21 @@ known false positive; plain comparisons against an id remain valid. The check ap
 Vitest leaves the flag undefined and development builds define it as false, retaining the full map for fixture plans
 and labs.
 
-To expose compiled plans in the browser shell, the catalogue script may register
-`APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
-and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
-`exams/`, `plan_hash` for `hash`, and `manifest_hash` for `manifestHash`. The shell
-opens plans with their own start and resume controls. Each sitting has a v2 snapshot
+The build generates `exams/catalog.js` (`app/scripts/plan-catalogue.mjs`). Beside the legacy catalogue it registers
+`APCY_DATA.planCatalogue`, a list of entries with `id`, `title`, `directory`, `hash`,
+and `manifestHash`, and optionally `profile`, `sections`, `program_title`, `edition_title` and `number`. Use the tuple
+identity for `id`, an app-relative directory under `exams/`, `plan_hash` for `hash`, and `manifest_hash` for
+`manifestHash`. The display names come from the build's display input for its plans, which `planDisplay` checks: each
+program's `title` and its editions' titles by edition id, and a form's `number`; a blank title, a number that is not a
+whole number from 1, or two listed forms of one program and edition with the same number fail the build. Home names
+what the input leaves out by its fallback: the program or edition id, and the form's own plan title where it has no
+number. The development fixtures' input (`app/e2e/fixtures/plans/catalogue.json`) titles every program and edition and
+numbers no fixture, so each fixture is listed by its plan title. A development build installs and lists the
+compiled fixture plans; a release lists only plans whose profile is release-allowlisted, reports each one it leaves
+out, and with no plan to list writes the legacy file byte for byte, with no `planCatalogue`. The app also drops an entry
+whose profile the build does not carry. Home lists each plan as a card after the legacy forms of its program and edition
+(a new program or edition goes last). Choose opens the plan's setup (timing, and whether a section may end early), and
+each saved attempt has its own Resume control on the card. Each sitting has a v2 snapshot
 under `apcy:v2:attempt:<id>` with its exact tuple identity and plan hash. A pending route's
 lock and responses are saved in that snapshot before the route keys load. The decision is
 saved there before opening branch questions. A pending route can finish from its immutable
@@ -818,7 +849,9 @@ save its clock high-water mark under `apcy:v2:clock:<id>:<owner>` so the next cl
 reconcile it even if the page closes before the full snapshot write completes.
 Version 2 `apcy-attempt` JSON files contain
 the snapshot and the same identity and hash. Import requires an unused attempt ID and
-the exact installed form. The v2 importer checks the 2 MiB file limit before reading.
+the exact installed form. Home checks a chosen file's size before reading it: a file over the 2 MiB limit is refused
+unread, except that its first 64 bytes are read to tell a legacy (version 1) file, which has no limit and is imported
+as before, from any other. A file within the limit is read once and imported by the store its version names.
 V2 snapshots allow at most 24 levels below the root and 60,000 JSON values, including
 array entries and object member values. Strings and object keys are capped at 64,000
 UTF-16 code units each. Numeric responses use the same limit and typed responses
@@ -869,3 +902,38 @@ Status, next and bundle read `build/<exam>/hashes.json` from `apcy compile`. The
 The renderer writes an independent copy of the compiler's `key.csv` under `build/<exam>/pdf/`. Each row identifies the exam, exam hash and question number. If PDFs or a page inventory exist, the two copies must agree and identify the current build. On a mismatch or missing key, `status` reports `render_error` alongside current item coverage and withholds clearance. Both `next` and `bundle` refuse the obsolete render. Run `apcy render` again after recompiling changed content.
 
 The renderer writes `pdf/pages.json` with a `pages` list after checking the PDFs. Without that inventory, `next` scopes all pages when presentation is due and `bundle` refuses to publish. Bundling checks PDF headers and separates files by name. Reviewers still need to verify the rendered contents.
+
+Study render output directories are renderer-owned, and cleanup may remove hand-placed files.
+
+## Versioned print materials
+
+`apcy render PLAN_DIR -o OUTPUT` uses the validated output of the same compiler
+as `apcy compile-plan`. Use a fresh, external proof directory per form and paper
+size. `print-plan.json` records the compiler manifest and asset hashes.
+`apcy render PLAN_DIR -o OUTPUT --check` checks existing proofs against the
+current canonical inputs.
+
+Per decision log #336, each module has a student question booklet, an answer
+sheet, and a separate worked key and scoring guide. Each of these identifies the
+form, module and items by their source IDs. Included earlier prompts are marked
+read-only. Paper and typed prompts have ruled response space in the booklet.
+For non-adaptive forms each module represents its section or part.
+
+In an adaptive form, each routing module and each second-stage module has its own
+booklet. After a routing module is completed, use its separate routing page to
+check its answers and follow the package's rule for opening the next booklet.
+The local practice tally records the branch taken in each section and counts
+only the modules on that path. Available points exclude pretest items. Report
+the earned and available points without conversion to a scaled score.
+
+The print renderer uses ADR 0005's math subset, the existing LuaLaTeX pipeline
+and TeX Live's Latin Modern Math. It handles text, math, tables and flow diagrams
+from v2. Plots and multi-panel artwork use the existing local SVG rendering for
+legacy exam and study records. Versioned figure blocks come with #448.
+
+Versioned `print-plan.json` also records the renderer inputs and expected proof
+inventory. `--check` verifies both. The qualification image's `images/`
+directory is reserved for raster inspection and is exempt from the inventory.
+
+Without MathML layout, the visible linear fallback retains `∈` and inserts a
+space after commas, following ADR 0005.

@@ -5,23 +5,163 @@ from __future__ import annotations
 import hashlib
 import posixpath
 import re
+from bisect import bisect_right
 from pathlib import Path
+from string import punctuation
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
 from markdown_it import MarkdownIt
+from markdown_it.rules_core import StateCore
+from markdown_it.rules_inline import StateInline, backtick
 from markdown_it.tree import SyntaxTreeNode as Node
 
 from apcy.drill_bank import SHEETS
 from apcy.drills import collection
 from apcy.framework_constants import TOPICS_PER_UNIT
-from apcy.pdf.blocks import Document, Record, text
-from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_files
+from apcy.mathtex import MathProblem, scan_math_span
+from apcy.pdf.blocks import Document, Record, svg_graphic, text
+from apcy.pdf.heading_math import heading_linear
+from apcy.pdf.plan import formula
+from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_candidates, guide_files
+from apcy.yamlio import LoadError, read_guide_text
+
+_INLINE_WRAPPERS = {
+    "em": "Emph", "strong": "Strong", "s": "Strikeout", "strikeout": "Strikeout",
+    "sup": "Superscript", "sub": "Subscript", "span": "Span",
+    "superscript": "Superscript", "subscript": "Subscript",
+}
+
+
+_MATH_CANDIDATE = re.compile(r"[\\`]")
+_MATH_MARKER = re.compile(r"\\\((APCYPRINTMATHX*[0-9]+)\\\)")
+_LITERAL_BLOCK_TYPES = {"fence", "code_block", "html_block"}
+
+
+def _protect_math(state: StateCore) -> None:
+    """Hide formula contents from the real block pass using opaque inline markers."""
+    source = state.src
+    if not any(marker in source for marker in (r"\(", r"\[", r"\)", r"\]")):
+        return
+
+    # Discover literal blocks and the ranges in which a code span can close.
+    # Use a separate environment so this pass cannot register reference links.
+    preliminary = []
+    state.md.block.parse(source, state.md, {}, preliminary)
+    offsets = [0, *(i + 1 for i, char in enumerate(source) if char == "\n"), len(source)]
+    line_ends = offsets[1:]
+    literal_blocks = {}
+    container_lines = set()
+    for token in preliminary:
+        if token.map is None:
+            continue
+        first, last = token.map
+        if token.type in _LITERAL_BLOCK_TYPES:
+            bounds = (offsets[first], offsets[last])
+            literal_blocks.update(dict.fromkeys(range(first, last), bounds))
+        elif token.type in {"blockquote_open", "list_item_open"}:
+            container_lines.update(range(first, last))
+        elif token.type == "inline":
+            line_ends[first:last] = [offsets[last]] * (last - first)
+
+    code_state = StateInline(source, state.md, {}, [])
+    prefix = "APCYPRINTMATH"
+    while prefix in source:
+        prefix += "X"
+    spans = {}
+    span_keys = {}
+    parts = []
+    at = copied = 0
+    while candidate := _MATH_CANDIDATE.search(source, at):
+        at = candidate.start()
+        line = bisect_right(offsets, at) - 1
+        literal = literal_blocks.get(line)
+        # A literal-looking block whose opener was inside a protected formula
+        # disappears when the real block pass sees that formula's marker.
+        if literal and literal[0] >= copied:
+            at = literal[1]
+            continue
+        if candidate[0] == "`":
+            code_state.pos = at
+            code_state.posMax = line_ends[line]
+            backtick(code_state, silent=True)
+            at = code_state.pos
+            continue
+
+        span = scan_math_span(source, at, len(source))
+        if span is None:
+            escaped = at + 1 < len(source) and source[at + 1] in punctuation
+            at += 2 if escaped else 1
+            continue
+        key = None
+        if not isinstance(span, MathProblem):
+            display, tex, _ = span
+            if line in container_lines and "\n" in tex:
+                raise ValueError("math.delimiter: keep math on one line in quotes and lists")
+            # Markdown compares the source of reference labels and definitions.
+            # Identical formulas must leave identical text on both sides.
+            key = span_keys.get((display, tex))
+        if key is None:
+            key = f"{prefix}{len(spans)}"
+            spans[key] = span
+            if not isinstance(span, MathProblem):
+                span_keys[(display, tex)] = key
+        parts.extend((source[copied:at], rf"\({key}\)"))
+        at = copied = at + 2 if isinstance(span, MathProblem) else span[2]
+
+    if spans:
+        state.src = "".join([*parts, source[copied:]])
+        state.env["print_math_spans"] = spans
+
+
+def _math_inline(state: StateInline, silent: bool) -> bool:
+    span = scan_math_span(state.src, state.pos, state.posMax)
+    if span is None:
+        return False
+    if isinstance(span, MathProblem):
+        raise ValueError(f"{span.code}: {span.detail}")
+    display, tex, end = span
+    protected = state.env.get("print_math_spans", {}).get(tex)
+    if isinstance(protected, MathProblem):
+        raise ValueError(f"{protected.code}: {protected.detail}")
+    if protected is not None:
+        display, tex, _ = protected
+    if not silent:
+        token = state.push("print_math", "", 0)
+        token.content = tex
+        token.meta["display"] = display
+    state.pos = end
+    return True
+
+
+def _restore_math_sources(state: StateCore) -> None:
+    spans = state.env.get("print_math_spans")
+    if not spans:
+        return
+
+    def original(match: re.Match[str]) -> str:
+        span = spans.get(match[1])
+        if span is None or isinstance(span, MathProblem):
+            return match[0]
+        display, tex, _ = span
+        return rf"\[{tex}\]" if display else rf"\({tex}\)"
+
+    # Study table widths use the inline token's source length. Keep that
+    # measurement independent of the placeholder used by the block parser.
+    for token in state.tokens:
+        if token.type == "inline":
+            token.content = _MATH_MARKER.sub(original, token.content)
+
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
+MARKDOWN.core.ruler.before("block", "protect_print_math", _protect_math)
+MARKDOWN.core.ruler.after("inline", "restore_math_sources", _restore_math_sources)
+MARKDOWN.inline.ruler.before("escape", "print_math", _math_inline)
 
 
-def inventory(root: Path) -> dict[str, tuple[Path, ...]]:
+def inventory(
+    root: Path, *, errors: list[LoadError | OSError] | None = None
+) -> dict[str, tuple[Path, ...]]:
     """Map each output stem to its source pages in print order, including skipped seeds."""
     books = {name: (Path(name + ".md"),) for name in ("plan", "checklist", "glossary")}
     for unit, count in enumerate(TOPICS_PER_UNIT, 1):
@@ -30,7 +170,15 @@ def inventory(root: Path) -> dict[str, tuple[Path, ...]]:
             topic = f"topic-{unit}.{number}"
             folder = Path(f"drills/unit-{unit}") / topic
             books[topic] = tuple(folder / sheet for sheet in SHEETS)
-    for source in guide_files(root / "reference"):
+    try:
+        references = guide_candidates(root / "reference", missing_ok=True)
+    except (LoadError, OSError) as error:
+        if errors is None:
+            raise
+        errors.append(error)
+        references = []
+    # Preserve names of unreadable entries so their previous proofs are invalidated.
+    for source in references:
         # Only allow safe, distinct names into the output cleanup list. The inventory
         # comparison after cleanup rejects any source we cannot map to a booklet.
         if re.fullmatch(r"[a-z0-9-]+", source.stem) and source.stem not in books:
@@ -81,6 +229,7 @@ class StudyDocument(Document):
         self.links: list[tuple[str, str]] = []
         self.anchors: set[str] = set()
         self.figures: set[str] = set()
+        self.has_math = False
         self.literals: list[str] = []
         self.titles: dict[str, str] = {}
         label = "Reference" if self.reference else "Study guide"
@@ -100,6 +249,8 @@ class StudyDocument(Document):
             "dense": {"t": "MetaBool", "c": self.name == "log-indicators"},
             "procedural": {"t": "MetaBool", "c": self.procedural},
         }
+        if self.has_math:
+            document["meta"]["planmath"] = {"t": "MetaBool", "c": True}
         return document
 
     def link(self, href: str, label: list[Record]) -> list[Record]:
@@ -113,34 +264,75 @@ class StudyDocument(Document):
         action = "/S /GoTo" if name == self.name else f"/S /GoToR /F ({name}.pdf)"
         return [raw(r"\studylink{" + action + f" /D ({anchor})" + "}{"), *label, raw("}")]
 
-    def inlines_for(self, node: Node) -> list[Record]:
+    def inlines_for(
+        self, node: Node, *, in_cell: bool = False, heading: bool = False
+    ) -> list[Record]:
         result = []
         for child in node.children:
             if child.type == "text":
-                result.extend(text(child.content))
+                result.extend(text(TAG.sub("", child.content) if heading else child.content))
+            elif child.type == "print_math":
+                self.has_math = True
+                result.extend(formula(
+                    child.content, child.meta["display"] and not in_cell, owner=str(self.source)
+                ))
             elif child.type == "code_inline":
                 result.extend(text([{"code": child.content}]))
             elif child.type in {"softbreak", "hardbreak"}:
                 result.append({"t": "Space" if child.type == "softbreak" else "LineBreak"})
-            elif child.type in {"em", "strong"}:
-                kind = "Emph" if child.type == "em" else "Strong"
-                result.append({"t": kind, "c": self.inlines_for(child)})
+            elif child.type in _INLINE_WRAPPERS:
+                kind = _INLINE_WRAPPERS[child.type]
+                children = self.inlines_for(child, in_cell=in_cell, heading=heading)
+                content = [["", [], []], children] if kind == "Span" else children
+                result.append({"t": kind, "c": content})
             elif child.type == "link":
-                result.extend(self.link(child.attrs["href"], self.inlines_for(child)))
+                label = self.inlines_for(child, in_cell=in_cell, heading=heading)
+                result.extend(self.link(child.attrs["href"], label))
             elif child.type == "image":
                 image = posixpath.normpath(self.source.parent / child.attrs["src"])
                 if not re.fullmatch(r"assets/(?:[\w-]+/)*[\w-]+\.svg", image):
                     raise ValueError(f"invalid study figure {image}")
                 self.figures.add(image)
-                result.append(
-                    raw(
-                        r"\centerline{\includegraphics[width=.97\linewidth,height=72mm,"
-                        "keepaspectratio]{" + image + ".pdf}}"
-                    )
-                )
+                result.append(raw(svg_graphic(image, width=".97", height=72)))
             else:
                 raise ValueError(f"{self.source}: unsupported inline {child.type}")
         return result
+
+    def heading_label(self, node: Node) -> tuple[str, list[Record]]:
+        terminal = {"print_math", "text", "code_inline", "image", "softbreak", "hardbreak"}
+
+        def leaves(parent: Node):
+            for child in parent.children:
+                if child.type in terminal:
+                    yield child
+                else:
+                    yield from leaves(child)
+
+        pieces = list(leaves(node))
+        if not any(child.type == "print_math" for child in pieces):
+            plain = _plain_text(node.token)
+            return plain, text(TAG.sub("", plain).strip())
+        parts = []
+        for child in pieces:
+            if child.type == "print_math":
+                try:
+                    parts.append(heading_linear(child.content))
+                except ValueError as error:
+                    raise ValueError(f"{self.source}: {error}") from None
+            elif child.type in {"text", "code_inline", "image"}:
+                parts.append(child.content)
+            else:
+                parts.append(" ")
+        plain = "".join(parts)
+        label = TAG.sub("", plain).strip()
+        encoded = "FEFF" + label.encode("utf-16-be").hex().upper()
+        rendered = self.inlines_for(node, in_cell=True, heading=True)
+        # ActualText keeps the extracted heading identical to its anchor label.
+        return plain, [
+            raw(rf"\pdfextension literal direct {{/Span <</ActualText <{encoded}>>> BDC}}"),
+            *rendered,
+            raw(r"\pdfextension literal direct {EMC}"),
+        ]
 
     def table(self, rows: list[list[tuple[str, list[Record]]]]) -> None:
         # Leave room for short headers and IDs while sharing the rest among prose columns.
@@ -178,7 +370,7 @@ class StudyDocument(Document):
             self.table(
                 [
                     [
-                        (c.content, self.inlines_for(c))
+                        (c.content, self.inlines_for(c, in_cell=True))
                         for cell in row.children
                         for c in cell.children
                     ]
@@ -217,7 +409,8 @@ class StudyDocument(Document):
             self.line(r"\newpage")
         anchor = destination(source)
         self.anchors.add(anchor)
-        self.titles[anchor] = _plain_text(nodes[0].children[0].token)
+        title_heading = self.heading_label(nodes[0].children[0])
+        self.titles[anchor] = title_heading[0]
         self.line(rf"\studyanchor{{{anchor}}}")
         slugs = {}
         in_unit = False
@@ -230,7 +423,9 @@ class StudyDocument(Document):
             in_unit = self.drill and node.tag == "h2"
             if in_unit:
                 self.line(r"\begin{unit}")
-            heading = _plain_text(node.children[0].token)
+            heading, label = (
+                title_heading if node is nodes[0] else self.heading_label(node.children[0])
+            )
             slug = _unique_slug(_slug(heading), slugs)
             anchor = destination(source, slug)
             self.anchors.add(anchor)
@@ -240,7 +435,7 @@ class StudyDocument(Document):
             tag = TAG.search(heading)
             self.line(
                 rf"\studyhead{{{anchor}}}{{\study{style}}}{{",
-                text(TAG.sub("", heading).strip()),
+                label,
                 "}{",
                 text(tag[0] if tag else ""),
                 "}",
@@ -253,15 +448,15 @@ class StudyDocument(Document):
 
 def documents(root: Path, books: dict[str, tuple[Path, ...]]) -> dict[str, StudyDocument]:
     names = {source: name for name, paths in books.items() for source in paths}
-    files = {path.relative_to(root) for path in guide_files(root)}
-    if files != names.keys():
-        raise ValueError(f"missing or unpaired study pages: {sorted(files ^ names.keys())}")
     result = {}
     for name, paths in books.items():
         doc = StudyDocument(name, paths, names)
         for path in paths:
-            doc.append(path, (root / path).read_text(encoding="utf-8"))
+            doc.append(path, read_guide_text(root / path))
         result[name] = doc
+    files = {path.relative_to(root) for path in guide_files(root)}
+    if files != names.keys():
+        raise ValueError(f"missing or unpaired study pages: {sorted(files ^ names.keys())}")
     for name, doc in result.items():
         for target, anchor in doc.links:
             if anchor not in result[target].anchors:

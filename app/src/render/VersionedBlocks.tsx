@@ -14,7 +14,7 @@ import {
 import { markClass, paintRuns, runProps, stopProps } from './highlights';
 import { mathElement, mathLayout } from './math';
 import type { HighlightStop, Run } from './plan';
-import { planVersioned, visitVersionedRuns, type PlannedVBlock } from './versioned-plan';
+import { planVersioned, TRAILING_PUNCTUATION, visitVersionedRuns, type PlannedVBlock } from './versioned-plan';
 import './Blocks.css';
 import './Math.css';
 
@@ -118,7 +118,9 @@ function widerThanLine(wrapper: HTMLElement): boolean {
   if (!drawn || !line) return false;
   const style = getComputedStyle(line);
   if (style.display === 'table-cell') return false;
-  const room = line.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  // Punctuation kept on the formula's line (#435) takes its own room from the line.
+  const attached = wrapper.parentElement?.classList.contains('Math__attach') ? wrapper.nextElementSibling?.getBoundingClientRect().width ?? 0 : 0;
+  const room = line.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - attached;
   return drawn.getBoundingClientRect().width > room + 1;
 }
 
@@ -161,10 +163,28 @@ function MathRun({ run }: { run: Run }) {
   return atom.display ? <FormulaScroll>{element}</FormulaScroll> : <InlineFormula>{element}</InlineFormula>;
 }
 
+/** Punctuation planned as its own run straight after an inline formula (versioned-plan.ts). */
+const attaches = (run: Run, next: Run | undefined): next is Run =>
+  run.kind === 'math' && !run.math?.display && next?.kind === 'text' && TRAILING_PUNCTUATION.exec(next.text)?.[0] === next.text;
+
+/**
+ * Prose and formula runs. Closing punctuation right after an inline formula goes with it in one box that does not
+ * break (#435), so a sentence's full stop never starts a line of its own; a formula too wide for the line scrolls in
+ * its own box and leaves the punctuation room beside it.
+ */
 function Runs({ runs }: { runs: Run[] }) {
-  return <>{runs.map(run => run.kind === 'math'
-    ? <MathRun key={run.start} run={run} />
-    : <span class="Blocks__text" key={run.start} {...runProps(run)} />)}</>;
+  const drawn: JSX.Element[] = [];
+  for (let index = 0; index < runs.length; index++) {
+    const run = runs[index];
+    const next = runs[index + 1];
+    if (attaches(run, next)) {
+      drawn.push(<span class="Math__attach" key={run.start}>
+        <MathRun run={run} /><span class="Blocks__text" {...runProps(next)} />
+      </span>);
+      index++;
+    } else drawn.push(run.kind === 'math' ? <MathRun key={run.start} run={run} /> : <span class="Blocks__text" key={run.start} {...runProps(run)} />);
+  }
+  return <>{drawn}</>;
 }
 
 const blockAttributes = (block: PlannedVBlock) => ({ [BLOCK_ATTRIBUTE]: block.path });

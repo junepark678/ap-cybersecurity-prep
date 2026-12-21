@@ -18,7 +18,7 @@ from tempfile import NamedTemporaryFile
 from apcy import council, release, release_candidate_files, release_desktop
 from apcy import release_archive as archive
 from apcy.release_final import _candidates, _file
-from apcy.yamlio import LoadError, load_json, load_json_text, load_yaml_text
+from apcy.yamlio import LoadError, decode_utf8_bytes, load_json, load_json_text, load_yaml_text
 
 RECORD = "release/CANDIDATE.md"
 LEDGER = "reviews/batch/ledger.yaml"
@@ -415,7 +415,7 @@ def _check(root: Path, head: str, args: argparse.Namespace) -> None:
     data = _ledger_bytes(root, details["Commit"])
     if hashlib.sha256(data).hexdigest() != details["Batch ledger SHA-256"]:
         raise ValueError("recorded batch ledger SHA-256 differs from the candidate commit")
-    rounds = load_yaml_text(data.decode("utf-8"), LEDGER)["rounds"]
+    rounds = load_yaml_text(decode_utf8_bytes(data, LEDGER), LEDGER)["rounds"]
     if (
         not rounds
         or rounds[-1]["stage"] != details["Batch ledger stage"]

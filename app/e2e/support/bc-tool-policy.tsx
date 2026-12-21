@@ -3,7 +3,7 @@ import { CalculatorSession, type SessionUpdate } from '../../src/calculator/sess
 import { createVersionedDataLoader, type VersionedCatalogueEntry } from '../../src/content/versioned';
 import { fitsPlanSnapshot, inspectPlanSnapshot } from '../../src/engine/plan-snapshot';
 import { createPlanSession } from '../../src/engine/plan-session';
-import { PlanSitting } from '../../src/screens/plan/PlanSitting';
+import { PlanSittingScreen } from '../../src/shell/plan-sitting';
 import { createLocalStorage } from '../../src/storage';
 import { createPlanAttempts } from '../../src/storage/plan-attempts';
 
@@ -27,7 +27,7 @@ void createVersionedDataLoader().open(entry).then(exam => {
     calculator.request([{ id: 'first', text: '7*7' }]);
     window.bcBoundary = { session, calculator, updates, setTime(value) { now = value; } };
   }
-  render(<PlanSitting session={session} onLeave={() => {}} tools={({ calculator, reference }) => <>
+  render(<PlanSittingScreen session={session} title={exam.manifest.plan.title} onLeave={() => {}} tools={({ calculator, reference }) => <>
     {calculator && <output aria-label="Calculator policy">{calculator.mode} / {calculator.onEnter}</output>}
     {reference && <output aria-label="Reference policy">Available</output>}
   </>} />, document.getElementById('app')!);
