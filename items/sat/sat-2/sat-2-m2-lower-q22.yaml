@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q22
+slot:
+  number: 22
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: scaled-quadratic-vertex-from-roots
+  concept: midpoint-axis-and-point-substitution
+  evidence_kind: symbolic
+  direction: find-minimum-value
+stem:
+- type: paragraph
+  text: The function \(f\) is defined by \(f(x)=a(x-1)(x-7)\), where a is a constant. The graph passes
+    through \((0,7)\). What is the minimum value of f?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Using \((0,7)\) gives \(7=a(-1)(-7)=7a\), so \(a=1\). The zeros are 1 and
+    7, so the axis of symmetry is their midpoint, \(x=4\). Then \(f(4)=(4-1)(4-7)=3(-3)=-9\). In vertex
+    form, \(f(x)=(x-4)^2-9\), which confirms the minimum is \(-9\).
+- type: paragraph
+  text: Choice B is incorrect. Reports the value at a zero, where the function equals 0, rather than its
+    minimum at the vertex.
+- type: paragraph
+  text: Choice C is incorrect. Reports the distance between the roots, 7-1=6, as the minimum function
+    value.
+- type: paragraph
+  text: Choice D is incorrect. Reports the given output at x=0 instead of evaluating at the axis of symmetry.
+distractors:
+- option: B
+  error: reports-root-value
+  note: Reports the value at a zero, where the function equals 0, rather than its minimum at the vertex.
+- option: C
+  error: reports-root-separation
+  note: Reports the distance between the roots, 7-1=6, as the minimum function value.
+- option: D
+  error: reports-given-output
+  note: Reports the given output at x=0 instead of evaluating at the axis of symmetry.
+skeleton: Use a known point to find the scale factor of a factored quadratic, then evaluate at the midpoint
+  of its zeros to find the minimum.
+params:
+  r: 1
+  s: 7
+  px: 0
+  py: 7
+task: What is the minimum value of f?
+bindings:
+- in: stem
+  text: The function \(f\) is defined by \(f(x)=a(x-<<r>>)(x-<<s>>)\), where a is a constant. The graph
+    passes through \((<<px>>,<<py>>)\). What is the minimum value of f?
+options:
+  A: '-9'
+  B: '0'
+  C: '6'
+  D: '7'
+key: A

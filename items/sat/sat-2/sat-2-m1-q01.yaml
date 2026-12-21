@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q01
+slot:
+  number: 1
+  module: m1
+  domain: M-A
+  skill: M-A-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-y-intercept
+  concept: linear-function
+  evidence_kind: coordinate-graph
+  direction: identify-intercept
+stem:
+- type: paragraph
+  text: Which value is the y-intercept of the line shown in the graph?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice A is correct. The line crosses the y-axis at y = 3. In y = 2x + 3, the slope is 2 and
+    the y-intercept is 3, so the graph crosses the y-axis at 3.
+- type: paragraph
+  text: A second way to see this is to use two points on the line, such as (0, 3) and (1, 5). The
+    slope is (5 − 3)/(1 − 0) = 2, and the point with x = 0 has y-coordinate 3.
+- type: paragraph
+  text: Choice B is incorrect. Uses the point at x = 1 instead of the y-axis crossing.
+- type: paragraph
+  text: Choice C is incorrect. Uses the point at x = 2 instead of the y-axis crossing.
+- type: paragraph
+  text: Choice D is incorrect. Uses the point at x = 4 instead of the y-axis crossing.
+distractors:
+- option: B
+  error: uses-nearby-point
+  note: Reads the y-value of the line at x = 1 instead of at the y-axis crossing.
+- option: C
+  error: uses-distant-point
+  note: Reads the y-value of the line at x = 2 instead of at the y-axis crossing.
+- option: D
+  error: uses-endpoint
+  note: Uses the endpoint at x = 4 instead of the y-axis crossing.
+skeleton: Read the vertical-axis crossing of a graphed linear function.
+params:
+  intercept: 3
+  slope: 2
+task: Which value is the y-intercept of the line shown in the graph?
+bindings:
+- in: figure
+  at: curves.line.expr
+  text: <<slope>>*x+<<intercept>>
+options:
+  A: '3'
+  B: '5'
+  C: '7'
+  D: '11'
+key: A
+figure:
+  spec: figures/sat-2-m1-q01.fig.yaml
+  svg: figures/sat-2-m1-q01.svg
+  alt: Graph of the curve line on the interval from x = −2 to 4, with no marked points.
+  long_description: Reading from left to right, the curve line starts at (−2, −1), rises to (4, 11). The curve line crosses the x-axis from below to above at x = −1.5.

@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q20
+slot:
+  number: 20
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: subtract-circle-area-from-rectangle
+  concept: composite-area
+  evidence_kind: contextual-numeric
+  direction: find-remaining-area
+stem:
+- type: paragraph
+  text: A rectangular metal panel is 18 inches long and 11 inches wide. A circular opening of radius 3
+    inches is cut from its center. Using 3 for π, what is the area of the remaining panel, in square inches?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The panel area is 18 × 11 = 198 square inches. The opening area is 3 × 3²
+    = 27 square inches, so the remaining area is 198 − 27 = 171. This also follows by subtracting the
+    circle's area directly from the rectangle's area.
+- type: paragraph
+  text: Choice A is incorrect. Calculates the area of the circular opening, 3 × 3², but reports it instead
+    of subtracting it from the panel.
+- type: paragraph
+  text: Choice C is incorrect. Uses the rectangle's full area and does not account for the circular opening.
+- type: paragraph
+  text: Choice D is incorrect. Adds the circular opening area, 27, to the panel area, 198, rather than
+    removing it.
+distractors:
+- option: A
+  error: reports-opening-area
+  note: Calculates the area of the circular opening, 3 × 3², but reports it instead of subtracting it
+    from the panel.
+- option: C
+  error: ignores-opening
+  note: Uses the rectangle's full area and does not account for the circular opening.
+- option: D
+  error: adds-opening-area
+  note: Adds the circular opening area, 27, to the panel area, 198, rather than removing it.
+skeleton: Find the rectangle's area and subtract the area of the circular opening, using the supplied
+  value of pi.
+params:
+  length: 18
+  width: 11
+  radius: 3
+  pi: 3
+task: what is the area of the remaining panel, in square inches?
+bindings:
+- in: stem
+  text: A rectangular metal panel is <<length>> inches long and <<width>> inches wide. A circular opening
+    of radius <<radius>> inches is cut from its center. Using <<pi>> for π, what is the area of the remaining
+    panel, in square inches?
+- in: path
+  text: <<length>>*<<width>>-<<pi>>*<<radius>>^2
+options:
+  A: '35'
+  B: '171'
+  C: '205'
+  D: '244'
+key: B
+calculator_path:
+- op: evaluate
+  expr: 18*11-3*3^2
+  reads: '171'

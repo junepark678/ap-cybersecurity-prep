@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q14
+slot:
+  number: 14
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: center-to-chord-distance
+  concept: circle-chord-bisector-and-pythagorean-theorem
+  evidence_kind: geometric-figure
+  direction: find-perpendicular-distance
+stem:
+- type: paragraph
+  text: The figure shows a circle centered at \(O\), chord \(AB\), and the segment from \(O\) to \(M\) is perpendicular to \(AB\). Point \(M\) lies on \(AB\).
+- type: figure
+- type: paragraph
+  text: If \(OA=13\) and \(AB=10\), what is the length of \(OM\)?
+rationale:
+- type: paragraph
+  text: Since a perpendicular from a circle’s center to a chord bisects the chord, \(AM=AB/2=5\). In right
+    triangle \(OMA\), \(OA=13\), so \(OM^2=13^2−5^2=169−25=144\), and the positive length is 12.
+distractors:
+- value: '8'
+  error: subtracts-half-chord
+  note: 'Subtracts \(AB/2=5\) directly from the radius: \(13−5=8\).'
+- value: '11.5'
+  error: uses-chord-as-leg
+  note: Uses the whole chord as a leg, giving √(13²−10²)=√69, then incorrectly reports 11.5.
+- value: '14'
+  error: adds-squares
+  note: 'Adds the squared radius and half-chord instead of subtracting: √(169+25)=√194, then incorrectly
+    reports 14.'
+skeleton: Use the perpendicular from a circle’s center to a chord to bisect the chord, then apply the
+  Pythagorean theorem.
+params:
+  radius: 13
+  chord: 10
+task: what is the length of
+bindings:
+- in: stem
+  text: If \(OA=<<radius>>\) and \(AB=<<chord>>\), what is the length of \(OM\)?
+- in: figure
+  at: title
+  text: Circle chord and perpendicular radius
+- in: figure
+  at: segments.ab.label
+  text: <<chord>>
+- in: figure
+  at: segments.oa.label
+  text: <<radius>>
+key:
+- '12'
+figure:
+  spec: figures/sat-2-m2-upper-q14.fig.yaml
+  svg: figures/sat-2-m2-upper-q14.svg
+  alt: 'Diagram: Circle chord and perpendicular radius. It shows 2 labelled points, 3 segments, 1 marked
+    angle and 1 circle. It is not drawn to scale.'
+  long_description: The labelled points are A and B. Segment AB is labelled 10. Segment oA is labelled
+    13. Segment om has no label. Angle omA is marked as a right angle. A circle has its center at o. The
+    figure is not drawn to scale.

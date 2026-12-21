@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q18
+slot:
+  number: 18
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-shifted-quadratic
+  concept: nonlinear-functions
+  evidence_kind: symbolic
+  direction: evaluate-function
+stem:
+- type: paragraph
+  text: A function is defined by \(g(x)=(x+2)^{2}-3(x+2)\). What is the value of \(g(4)\)?
+rationale:
+- type: paragraph
+  text: At \(x=4\), the repeated quantity is \(4+2=6\), so \(g(4)=6^2-3(6)=36-18=18\). Independently,
+    expanding gives \(g(x)=x^2+x-2\), and \(g(4)=16+4-2=18\). The exact response is 18.
+distractors:
+- value: '36'
+  error: omits-linear-term
+  note: Evaluates the square of the shifted quantity but omits the subtracted term.
+- value: '24'
+  error: subtracts-unshifted-input
+  note: Evaluates the square of the shifted quantity as 36 but subtracts 3(4) instead of 3(6), producing 24.
+- value: '0'
+  error: squares-input-before-shifting
+  note: Uses 4^2+2=18 for the squared term and subtracts 3(6)=18, obtaining 0.
+skeleton: Evaluate a nonlinear function by substituting the input into a repeated shifted expression and
+  simplifying both terms.
+params:
+  shift: 2
+  factor: 3
+  input: 4
+task: What is the value of \(g(4)\)?
+bindings:
+- in: stem
+  text: A function is defined by \(g(x)=(x+<<shift>>)^{2}-<<factor>>(x+<<shift>>)\). What is the value
+    of \(g(<<input>>)\)?
+key:
+- '18'

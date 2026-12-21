@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: combine-total-and-gap
+  concept: public-session-access
+  evidence_kind: two-year-bar-counts
+  direction: describe-change-without-causal-claim
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian examined attendance at two public sessions held in each of two years. The council
+    had moved one session from daytime to evening before Year 2, hoping to make participation easier for
+    residents with daytime work. The historian noted that attendance alone cannot reveal who attended
+    or why, but the counts can show whether total turnout and the balance between session times changed.
+    The display gives the number of residents at each session.
+stem:
+- type: paragraph
+  text: Which choice best uses the data to assess whether the schedule change coincided with broader attendance
+    and a more even split between sessions?
+options:
+  A: Total attendance fell from 104 to 80, while the gap narrowed to 4; these totals assign the years
+    in reverse.
+  B: Total attendance rose from 80 to 104, and the evening session moved closer to the day session, with
+    a 4-person gap in Year 2.
+  C: Attendance rose, but the two sessions became less balanced because the Year 2 gap was 22; subtracting
+    50 from 54 gives 4.
+  D: The evening schedule caused residents to attend in greater numbers; the display shows a coincident
+    change, not residents' reasons or a controlled comparison.
+key: B
+support:
+  quotes:
+  - attendance alone cannot reveal who attended or why
+  - the counts can show whether total turnout and the balance between session times changed
+rationale:
+- type: paragraph
+  text: Choice B is correct. Adding both bars gives 80 in Year 1 and 104 in Year 2; the session gap shrinks
+    from 16 to 4, showing higher turnout and a more even split, though not why they changed.
+- type: paragraph
+  text: Choice A is incorrect. Total attendance fell from 104 to 80, while the gap narrowed to 4; these
+    totals assign the years in reverse.
+- type: paragraph
+  text: Choice C is incorrect. Attendance rose, but the two sessions became less balanced because the
+    Year 2 gap was 22; subtracting 50 from 54 gives 4.
+- type: paragraph
+  text: Choice D is incorrect. The evening schedule caused residents to attend in greater numbers; the
+    display shows a coincident change, not residents' reasons or a controlled comparison.
+distractors:
+- option: A
+  error: totals-swap-years
+  note: Total attendance fell from 104 to 80, while the gap narrowed to 4; these totals assign the years
+    in reverse.
+- option: C
+  error: gap-widens
+  note: Attendance rose, but the two sessions became less balanced because the Year 2 gap was 22; subtracting
+    50 from 54 gives 4.
+- option: D
+  error: causal-overclaim
+  note: The evening schedule caused residents to attend in greater numbers; the display shows a coincident
+    change, not residents' reasons or a controlled comparison.
+figure:
+  spec: figures/sat-5-r2-upper-q12.fig.yaml
+  svg: figures/sat-5-r2-upper-q12.svg
+  alt: 'Bar graph: Residents attending council sessions. The horizontal axis shows Year, with the categories
+    Y1 and Y2; the vertical axis shows Residents from 0 to 60. It shows Day session and Evening session.'
+  long_description: 'Day session by year: Y1: 48; Y2: 54. Evening session by year: Y1: 32; Y2: 50.'

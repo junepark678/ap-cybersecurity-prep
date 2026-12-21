@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-relationship-adjective
+  concept: marsh-water-monitoring
+  evidence_kind: sampling-scale
+  direction: local-temporal-plus-wide-spatial
+passage:
+  kind: text
+  paragraphs:
+  - 'A research team compared two ways to estimate how much water a restored marsh stores. A sensor buried
+    in the soil records moisture at one point every hour; a drone maps surface wetness across the whole
+    marsh once each week. During a dry spell, the sensor showed a sharp drop, but the next drone map still
+    showed several wet channels. The team says these results are ______: the sensor tracks local change
+    continuously, while the drone captures broader spatial variation.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: identical
+  B: contradictory
+  C: inconclusive
+  D: complementary
+key: D
+support:
+  quotes:
+  - records moisture at one point every hour
+  - maps surface wetness across the whole marsh once each week
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The methods reveal different dimensions: frequent change at one location
+    and less frequent conditions across the marsh. Together they add information rather than simply agree
+    or conflict.'
+- type: paragraph
+  text: Choice A is incorrect. They sample different locations and time scales, so they do not provide
+    identical measurements.
+- type: paragraph
+  text: Choice B is incorrect. A local hourly drop can coexist with wet channels elsewhere; findings concern
+    different scales.
+- type: paragraph
+  text: Choice C is incorrect. Each method provides interpretable evidence about its sampling scale, though
+    neither captures both.
+distractors:
+- option: A
+  error: erases-method-difference
+  note: They sample different locations and time scales, so they do not provide identical measurements.
+- option: B
+  error: mistakes-scales-for-conflict
+  note: A local hourly drop can coexist with wet channels elsewhere; findings concern different scales.
+- option: C
+  error: ignores-distinct-evidence
+  note: Each method provides interpretable evidence about its sampling scale, though neither captures
+    both.

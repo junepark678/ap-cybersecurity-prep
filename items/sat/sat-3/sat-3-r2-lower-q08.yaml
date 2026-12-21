@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q08
+slot:
+  number: 8
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: unstated-motive
+  concept: timing-inference-from-outcome
+  evidence_kind: temporal-clue
+  direction: signal-safety
+passage:
+  kind: text
+  paragraphs:
+  - In the hill town of Merrow, a bell keeper was asked each morning to ring the market bell during
+    a week of heavy rain. The keeper watched the covered stalls from the tower and left the bell
+    silent. On the final morning, the keeper rang once. Below, vendors came out carrying bundles
+    wrapped in dry cloth; rain still stippled the square.
+stem:
+- type: paragraph
+  text: Which choice best states an inference supported by the text?
+options:
+  A: The keeper likely rang when the market goods were safe from the rain.
+  B: The keeper wanted to prevent the villagers from shopping.
+  C: The market master had ordered the keeper to ring every morning.
+  D: The villagers had left the village before the rain began.
+key: A
+support:
+  quotes:
+  - vendors came out carrying bundles wrapped in dry cloth
+rationale:
+- type: paragraph
+  text: Choice A is correct. Vendors emerge with bundles wrapped in dry cloth while rain is still
+    falling, supporting the inference that the covered goods could now be brought out.
+- type: paragraph
+  text: Choice B is incorrect. The vendors come out with goods after the bell rings, and nothing
+    suggests the keeper meant to stop trade.
+- type: paragraph
+  text: Choice C is incorrect. The text says only that the keeper “was asked”; it never identifies
+    a market master or says an order required a daily ring.
+- type: paragraph
+  text: Choice D is incorrect. Vendors are in the square on the final morning, so the text does
+    not support that they had left town.
+distractors:
+- option: B
+  error: unsupported-motive
+  note: The vendors come out with goods after the bell rings, and nothing suggests the keeper meant
+    to stop trade.
+- option: C
+  error: unsupported-requester
+  note: The text says only that the keeper “was asked”; it never identifies a market master or says
+    an order required a daily ring.
+- option: D
+  error: contradicted-event
+  note: Vendors are in the square on the final morning, so the text does not support that they had
+    left town.
