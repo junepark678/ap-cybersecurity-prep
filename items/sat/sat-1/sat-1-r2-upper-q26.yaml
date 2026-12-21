@@ -29,9 +29,9 @@ provenance:
     - Daleford Women's Savings Bank
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: minority-of-loans-fund-business-uses
+  concept: count-distinct-loans-and-attribute-report
   evidence_kind: notes
-  direction: identify-minority-and-majority-within-subgroup
+  direction: remove-overlap-without-implying-motive
 passage:
   kind: notes
   lead: 'A student is writing about the Daleford Women''s Savings Bank, an invented bank from a classroom case study, and has taken the following notes:'
@@ -44,7 +44,7 @@ passage:
   - A local newspaper in 1905 called the bank “a worthy charity.”
 stem:
 - type: paragraph
-  text: Which choice gives one sentence reporting the period and the share of all loans that served at least one business use as a count, while explaining how overlap affects that count and reporting the newspaper's description without speculating about its motive?
+  text: Which choice gives one sentence reporting the period and the share of all loans that served at least one of the two listed business uses as a count, while explaining how overlap affects that count and reporting the newspaper's description without speculating about its motive?
 options:
   A: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted once in 198, and this count explains why the 1905 newspaper called the bank “a worthy charity.”
   B: Between 1890 and 1910, 250 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted in both categories, and in 1905 a local newspaper called the bank “a worthy charity.”
@@ -59,7 +59,7 @@ support:
   - 6
 rationale:
 - type: paragraph
-  text: Choice D is correct. The 166 shop-or-dairy loans and 84 sewing-business loans total 250 category entries, but the 52 loans serving both uses appear in both counts, so subtracting that overlap gives 198 distinct loans serving at least one business use out of 412. The newspaper called the bank “a worthy charity,” but the notes do not establish a motive for that description.
+  text: Choice D is correct. The 166 shop-or-dairy loans and 84 sewing-business loans total 250 category entries, but the 52 loans serving both uses appear in both counts, so subtracting that overlap gives 198 distinct loans serving at least one of the two listed business uses out of 412. The newspaper called the bank “a worthy charity,” but the notes do not establish a motive for that description.
 - type: paragraph
   text: >-
     Choice A gives the correct count and overlap explanation but infers that the count explains the newspaper's label, a link the notes do not establish. Choices B and C fail to subtract the 52 loans counted in both categories, giving 250 rather than 198 distinct loans; C also makes the unsupported newspaper inference. Only D reports the correct count, explains the overlap, and reports the newspaper's description without speculating about its motive.
