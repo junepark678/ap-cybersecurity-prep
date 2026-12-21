@@ -1,0 +1,73 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q13
+slot:
+  number: 13
+  module: mcq-a
+  unit: 8
+  strand: u8-average-value
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: average-value-trig
+stem:
+- type: paragraph
+  text: Find the average value on the given interval. \(f(x)=9+14\cos^{2}(3\pi x)+22\sin^{2}(3\pi x)\) on
+    \([0,1]\).
+options:
+  A: \(9\)
+  B: \(16\)
+  C: \(20\)
+  D: \(27\)
+key: D
+solution:
+- type: paragraph
+  text: 'On \([0,1]\), the squared sine and cosine each average \(\frac12\): their double-angle forms are
+    \(\frac{1-\cos(6\pi x)}{2}\) and \(\frac{1+\cos(6\pi x)}{2}\), and the integral of \(\cos(6\pi x)\) is
+    zero over the interval. Thus the average is \(9+\frac{14}{2}+\frac{22}{2}=27\).'
+methods:
+- name: double-angle-identities
+  summary: Write both squares as a constant plus an oscillatory term with zero integral.
+- name: pythagorean-identity-and-symmetry
+  summary: The squared functions have equal integrals over each common period and their sum is one.
+distractors:
+- option: A
+  error: assume-both-squares-cancel
+  note: Treat both squared trigonometric terms as oscillations with zero average.
+- option: B
+  error: assume-sine-square-cancels
+  note: Treat the squared sine as having zero average and retain the squared cosine contribution.
+- option: C
+  error: assume-cosine-square-cancels
+  note: Treat the squared cosine as having zero average and retain the squared sine contribution.
+skeleton: Use full periods and double-angle identities to average a constant plus weighted squared trigonometric
+  terms.
+params:
+  offset: 9
+  a: 14
+  b: 22
+  power: 2
+  frequency: 3
+  lo: 0
+  hi: 1
+bindings:
+- in: stem
+  at: '0'
+  text: Find the average value on the given interval. \(f(x)=<<offset>>+<<a>>\cos^{<<power>>}(<<frequency>>\pi
+    x)+<<b>>\sin^{<<power>>}(<<frequency>>\pi x)\) on \([<<lo>>,<<hi>>]\).
+task: Find the average value on the given interval.

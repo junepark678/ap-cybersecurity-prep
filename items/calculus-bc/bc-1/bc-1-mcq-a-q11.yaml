@@ -1,0 +1,68 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q11
+slot:
+  number: 11
+  module: mcq-a
+  unit: 4
+  strand: u4-lhospital
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: lhospital-exponential-over-polynomial
+stem:
+- type: paragraph
+  text: Evaluate the limit. \(\lim_{x\to 0}\frac{e^{10x}-1-10x}{5x^{2}}\).
+options:
+  A: \(0.00\)
+  B: \(0.10\)
+  C: \(10.00\)
+  D: \(50.00\)
+key: C
+solution:
+- type: paragraph
+  text: The original ratio is of the form \(0/0\), so apply L'Hôpital's rule to get the limit of \(\frac{10e^{10x}-10}{10x}\).
+    This ratio is also of the form \(0/0\), so a second application gives the limit of \(\frac{100e^{10x}}{10}\),
+    which is \(10\).
+methods:
+- name: two-applications-of-lhopital
+  summary: Differentiate numerator and denominator separately until direct substitution is valid.
+- name: exponential-series
+  summary: The constant and linear terms cancel, so compare the quadratic terms.
+distractors:
+- option: A
+  error: truncate-exponential-at-linear-term
+  note: Use only the constant and linear terms of the exponential, leaving a numerator of zero.
+- option: B
+  error: reverse-final-quotient
+  note: Put the second derivative of the denominator above that of the numerator.
+- option: D
+  error: drop-denominator-coefficient
+  note: Omit the original coefficient of the squared term when differentiating the denominator.
+skeleton: Apply L'Hôpital's rule twice after subtracting the constant and linear terms of an exponential.
+params:
+  at: 0
+  rate: 10
+  constant: 1
+  scale: 5
+  power: 2
+bindings:
+- in: stem
+  at: '0'
+  text: Evaluate the limit. \(\lim_{x\to <<at>>}\frac{e^{<<rate>>x}-<<constant>>-<<rate>>x}{<<scale>>x^{<<power>>}}\).
+task: Evaluate the limit.

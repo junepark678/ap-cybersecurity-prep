@@ -69,6 +69,8 @@ def set_figure_input(spec: dict[str, Any], label: str, text: str) -> None:
         curve = next(c for c in spec["curves"] if c["id"] == rest[0])
         if rest[1] == "label":
             curve["label"]["text"] = text
+        elif rest[1] == "data":
+            curve["data"][int(rest[2])][int(rest[3])] = text
         else:
             curve["expr"] = text
     elif part == "polar" and rest[0] == "theta":

@@ -23,6 +23,7 @@ Two methods per item share no code:
 
 from __future__ import annotations
 
+import importlib
 import math
 import re
 import sys
@@ -969,7 +970,7 @@ def check_b_q04() -> dict[str, Any]:
     return record("none")
 
 
-CHECKS = {
+PILOT_CHECKS = {
     "bc-1-mcq-a-q05": check_q05,
     "bc-1-mcq-a-q07": check_q07,
     "bc-1-mcq-a-q10": check_q10,
@@ -981,9 +982,53 @@ CHECKS = {
 }
 
 
+# -- the checks of the drafting batches (issue #355) ----------------------------------------------
+# A batch lives in `tests/bc_machine_bc1_<batch>.py`, imports this module for its helpers and holds
+# its own `CHECKS`. This module never imports a batch while it is being imported, so the import
+# order of the two does not matter: the batches are found the first time `CHECKS` (or the name of
+# a batch's check) is read.
+
+
+def batch_modules() -> dict[str, Any]:
+    """Every batch module by name, imported on demand."""
+    found = sorted(Path(__file__).parent.glob("bc_machine_bc1_*.py"))
+    return {path.stem: importlib.import_module(path.stem) for path in found}
+
+
+def registries() -> dict[str, dict[str, Any]]:
+    """The check registry of the pilot and of each batch, by name."""
+    found = {"pilot": dict(PILOT_CHECKS)}
+    found.update({name: dict(module.CHECKS) for name, module in batch_modules().items()})
+    return found
+
+
+def fold_in_batches() -> dict[str, Any]:
+    """The checks of the pilot and of every batch as one map of item id to check. An item id in
+    two registries is a conflict, not a choice."""
+    merged: dict[str, Any] = {}
+    for name, registry in registries().items():
+        repeated = sorted(set(merged) & set(registry))
+        if repeated:
+            raise CheckFailure(f"{name} registers {', '.join(repeated)} again")
+        merged.update(registry)
+    return merged
+
+
+def __getattr__(name: str) -> Any:
+    """`CHECKS`, and the check functions of the batches, as names of this module (the guards read
+    `machine.CHECKS` and call `getattr(machine, check.__name__)`)."""
+    if name == "CHECKS":
+        return fold_in_batches()
+    if not name.startswith("_"):
+        for module in batch_modules().values():
+            if name in vars(module):
+                return vars(module)[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 def records() -> dict[str, dict[str, Any]]:
-    """Run every check; the result is the `machine` record of each pilot item."""
-    return {item: check() for item, check in CHECKS.items()}
+    """Run every check; the result is the `machine` record of each drafted item."""
+    return {item: check() for item, check in fold_in_batches().items()}
 
 
 def main() -> int:
