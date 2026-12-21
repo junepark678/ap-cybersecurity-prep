@@ -106,11 +106,16 @@ namespaces:
     people: []
   bc-4:
     settings:
+    - water tank filling station
+    - local commuter card adoption
     - narrow inspection corridor
     - restoration nursery
     - rotating beacon shoreline
     - subscription renewal desk
     objects:
+    - storage tank
+    - commuter card
+    - passenger count
     - small inspection cart
     - corridor floor
     - young trees
