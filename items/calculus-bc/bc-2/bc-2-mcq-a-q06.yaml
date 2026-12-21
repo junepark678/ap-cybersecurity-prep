@@ -38,10 +38,10 @@ figure:
     point at (0, 5) and falls to (4, 2). Reading from left to right, the curve y = h(x) starts at (−4,
     14), falls to a low point at (0, 5) and rises to (4, 14).
 options:
-  A: \(2\)
+  A: \(0\)
   B: \(3\)
   C: \(5\)
-  D: \(11\)
+  D: \(9\)
 key: B
 solution:
 - type: paragraph
@@ -54,14 +54,14 @@ methods:
   summary: Squeeze the transformed expression between the graphed bounds, then solve for the limit of f.
 distractors:
 - option: A
-  error: wrong-inversion-sign
-  note: Use (1 − 5)/2 instead of solving 2L − 1 = 5.
+  error: report-approach-input
+  note: Report the input value x = 0 instead of the squeezed output value.
 - option: C
   error: omit-inversion
   note: Report the squeezed limit of 2f(x) − 1 without solving for the limit of f(x).
 - option: D
   error: apply-transformation-forward
-  note: Apply 2x − 1 to the squeezed height instead of undoing the transformation.
+  note: Apply 2x − 1 to the squeezed height 5, giving 9, instead of undoing the transformation.
 skeleton: Squeeze the transformed expression between two bounds with a common limit, then invert the
   transformation to find the limit of f.
 params:
