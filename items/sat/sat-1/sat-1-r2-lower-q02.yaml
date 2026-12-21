@@ -35,7 +35,7 @@ stem:
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: determination
-  B: reluctance
+  B: embarrassment
   C: amusement
   D: arrogance
 key: A
@@ -46,11 +46,11 @@ rationale:
 - type: paragraph
   text: Choice A is correct. The player lost twelve games in a row yet came back every Saturday, and the older members were moved to give her a seat and lessons. Her repeated returns despite defeat support determination, a firm purpose to keep going despite setbacks.
 - type: paragraph
-  text: Choice B is not supported, since her repeated returns show no sign of reluctance. Choice C names a feeling that the text never attributes to her and that would not explain why the members began to help. Choice D names a trait that nothing in the text shows; the evidence is that she persists by returning after losses.
+  text: "Choice B is not supported: the text says she returned every Saturday, studied each game, and came back the next week, but gives no evidence that she felt embarrassment. Choice C names a feeling that the text never attributes to her and that would not explain why the members began to help. Choice D names a trait that nothing in the text shows; the evidence is that she persists by returning after losses."
 distractors:
 - option: B
   error: unsupported-feeling
-  note: Her repeated returns after every loss give no sign of reluctance, and the members' welcome suggests the opposite attitude.
+  note: The text describes her continued effort and the club's support, but does not say she felt embarrassed about losing.
 - option: C
   error: unsupported-emotion
   note: Nothing in the text says she enjoyed losing, and amusement would not explain why the older members began to help her.
