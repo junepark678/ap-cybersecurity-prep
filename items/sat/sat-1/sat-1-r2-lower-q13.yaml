@@ -47,16 +47,16 @@ support:
   - a paper cup of cider beside it, still steaming
 rationale:
 - type: paragraph
-  text: Choice A is correct. Her scarf is folded on the rim of the fountain and her cider is still steaming, so she most likely set them down only minutes earlier and intends to come back.
+  text: Choice A is correct. Her scarf is folded at the agreed meeting place and her cider is still steaming, which together make it most likely that she set them down only minutes earlier and meant to come back.
 - type: paragraph
-  text: Choice B conflicts with the evidence, since she left her scarf and her drink behind and had promised to meet him. Choice C conflicts with the steaming cider, which was poured recently. Choice D contradicts the text, which says she promised to meet him by the fountain.
+  text: Choice B fits the clues poorly, since someone who went home would be unlikely to leave her scarf and her drink at the fountain. Choice C fits poorly with the steaming cider, which was poured recently. Choice D fits poorly with her promise to meet him there and with the belongings left at the spot.
 distractors:
 - option: B
-  error: ignores-belongings
-  note: She promised to meet him, and her scarf and warm cider are still at the fountain, so she has not gone home.
+  error: against-the-clues
+  note: Her scarf and her drink are still at the fountain, which fits a short absence far better than going home.
 - option: C
-  error: contradicts-timing
-  note: Cider that is still steaming was poured only minutes ago, so she cannot have left hours earlier.
+  error: against-the-timing
+  note: Cider that is still steaming was poured recently, so a departure hours earlier fits the clues poorly.
 - option: D
-  error: contradicts-text
-  note: The text says she promised to meet him by the fountain, so her intention is not in doubt.
+  error: against-the-promise
+  note: She promised to meet him there and her belongings are at the spot, so this fits the clues far less well than a brief absence.

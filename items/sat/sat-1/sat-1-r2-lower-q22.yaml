@@ -29,7 +29,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Many people believe that bats cannot see. ______ nearly all bat species have eyes that work well, and some of them can pick out shapes in dim light that a human eye would miss. Bats rely on sound to find their way through total darkness, but sight remains useful to them at dusk.
+  - Many people believe that bats cannot see. ______ bats can see, and some species can pick out shapes in dim light that a human eye would miss. Many bats also use echolocation to find their way in the dark, but sight remains useful to them at dusk.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -44,7 +44,7 @@ support:
   - Many people believe that bats cannot see.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The first sentence reports a common belief, that bats cannot see, and the second corrects it by saying that nearly all bats see well. In fact introduces a statement of what is actually true.
+  text: Choice B is correct. The first sentence reports a common belief, that bats cannot see, and the second corrects it by saying that bats can see. In fact introduces a statement of what is actually true.
 - type: paragraph
   text: Choice A would introduce an example of the belief, but the second sentence disproves it. Choice C would suggest that the two statements are simultaneous, though the second corrects the first. Choice D would present the second sentence as a result of the belief, which it is not.
 distractors:

@@ -44,16 +44,16 @@ support:
   - returned every Saturday
 rationale:
 - type: paragraph
-  text: Choice A is correct. The player lost twelve games in a row yet came back every Saturday, and the older members were moved to give her a seat and lessons. Determination means a firm purpose to keep going despite setbacks, which is what her returning shows.
+  text: Choice A is correct. The player lost twelve games in a row yet came back every Saturday, and the older members were moved to give her a seat and lessons. Her repeated returns despite defeat support determination, a firm purpose to keep going despite setbacks.
 - type: paragraph
-  text: Choice B has the opposite meaning, because a reluctant player would have stayed away. Choice C names a feeling that the text never attributes to her and that would not explain why the members began to help. Choice D does not fit a player who keeps losing and then learns from others.
+  text: Choice B is not supported, since her repeated returns show no sign of reluctance. Choice C names a feeling that the text never attributes to her and that would not explain why the members began to help. Choice D names a trait that nothing in the text shows, since she keeps losing and then accepts the members' lessons.
 distractors:
 - option: B
-  error: opposite-meaning
-  note: A reluctant player would not return every Saturday after twelve losses, so the word reverses what her behavior shows.
+  error: unsupported-feeling
+  note: Her repeated returns after every loss give no sign of reluctance, and the members' welcome suggests the opposite attitude.
 - option: C
   error: unsupported-emotion
   note: Nothing in the text says she enjoyed losing, and amusement would not explain why the older members began to help her.
 - option: D
-  error: contradicted-by-context
-  note: A player who loses twelve games and then accepts lessons is not shown as arrogant; the context points the other way.
+  error: unsupported-trait
+  note: Nothing shows her as boastful; a player who keeps losing and then accepts lessons is not described as arrogant.

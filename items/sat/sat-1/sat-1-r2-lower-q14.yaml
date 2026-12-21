@@ -33,31 +33,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Demographers comparing the census returns of two neighboring river towns, Harrow Bend and Wick Crossing, found that between 1880 and 1900 the number of households recorded in each town rose by about half. During the same years, the number of births recorded in each town stayed almost exactly the same. These figures suggest that the growth of the towns in that period came mainly from ______
+  - Demographers comparing the census returns of two neighboring river towns, Harrow Bend and Wick Crossing, found that between 1880 and 1900 the number of households recorded in each town rose by about half. During the same years, the number of births recorded in each town stayed almost exactly the same. The returns also show that most of the heads of the added households gave a birthplace outside the county. These findings suggest that most of the growth of the towns in that period came from ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: couples in the towns having more children than they had in earlier years.
-  B: families moving in from elsewhere, not from a rise in the number of births.
-  C: a drop in the number of families who made their homes in the towns.
-  D: census takers counting births more carefully than they counted households.
+  A: a rise in the number of children born in the towns each year.
+  B: settlers arriving from outside the county, not from a rise in births.
+  C: a drop in the number of households that made their homes in the towns.
+  D: census takers recording households more fully than they recorded births.
 key: B
 support:
   quotes:
-  - the number of births recorded in each town stayed almost exactly the same
+  - most of the heads of the added households gave a birthplace outside the county
 rationale:
 - type: paragraph
-  text: Choice B is correct. Households rose by about half while births stayed almost the same, so the new households did not come from more children being born. The most logical explanation is that families arrived from elsewhere.
+  text: Choice B is correct. Households rose by about half while births stayed almost the same, and most of the heads of the added households were born outside the county. Together these facts point to settlers arriving from elsewhere as the main source of growth.
 - type: paragraph
-  text: Choice A conflicts with the flat birth figures, since more children per couple would have raised the number of births. Choice C conflicts with the rise in households. Choice D offers a reason about how the counting was done, which nothing in the text supports.
+  text: Choice A conflicts with the birth figures, which stayed almost the same. Choice C conflicts with the rise in households. Choice D offers a reason about how the counting was done, which nothing in the text supports.
 distractors:
 - option: A
   error: contradicts-birth-figures
-  note: More children per couple would have raised the number of births, which stayed almost the same.
+  note: The number of births recorded each year stayed almost the same, so a rise in births cannot explain the growth.
 - option: C
   error: contradicts-household-figures
-  note: The number of households rose by about half, so the number of families did not drop.
+  note: The number of households rose by about half, so it did not drop.
 - option: D
   error: unsupported-speculation
-  note: Offers a reason about the counting itself, which nothing in the text suggests or supports.
+  note: Offers a reason about how the counting was done, which nothing in the text suggests or supports.

@@ -1097,7 +1097,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q02
   response_format: choice-4
-  item_hash: 0403bca383d7c007e6106079fd0b69d22e647eeedcc5971cae6287c01aade6dc
+  item_hash: 8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393
   slot_hash: 44ac89697673ed9699c3982ef09a1bffacf23322cfbf54eeca3792b78d05448d
   author:
     model: claude-sonnet-5-5
@@ -1175,7 +1175,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q04
   response_format: choice-4
-  item_hash: 9db80b94676b193a6e6e2843d8539dd18e12fc7a000a6c6779b9f2dec8362dca
+  item_hash: b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
   slot_hash: 4765e6074c2e64ee1623a7756d996a644f4ac77742cc3ea7bfbc03730e18341b
   author:
     model: claude-sonnet-5-5
@@ -1253,7 +1253,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q06
   response_format: choice-4
-  item_hash: b0516e234167330c2b979c655507a1dfb58a02c2db422edd684d1854b0b30c48
+  item_hash: 298bae6dcea73cd6074535775fa2e86bdfd9709199849e7b4611f0bcd8c43382
   slot_hash: 8689f001447fe8a69f6eeef4fc8ca760418eccf57aec50cde313c8d3734a7eb0
   author:
     model: claude-sonnet-5-5
@@ -1370,7 +1370,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q09
   response_format: choice-4
-  item_hash: b52d447081c4676df315772184f7c1764627b06244974a19bfbf5be041eec2cf
+  item_hash: 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
   slot_hash: ab7711c5f747fb9c5b360945c1bc162c0ff21b90a504fd877d285b45081de09a
   author:
     model: claude-sonnet-5-5
@@ -1448,7 +1448,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q11
   response_format: choice-4
-  item_hash: 5256a7786ca0d7fe32e68a24c1c6aef4beffecfe8d3e4830b4a522cbe38c1be2
+  item_hash: 2193cb96c4bebe71c3ceea1415f3c8e93b592cf0a8d35d45a376b40a77f50bb3
   slot_hash: 877ae645cdf88eb93a753a1b9adf23f41b559082501f00fa08d7290d4d5260c6
   author:
     model: claude-sonnet-5-5
@@ -1487,7 +1487,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q12
   response_format: choice-4
-  item_hash: be3eca655370df6280462658417140746f82fcef77f9b6caa2949f1efc6d41ff
+  item_hash: 618f40dabd4d243cc42bdbb02f0ff1429d37416cc5134f6bcea0077b3bfbec1a
   slot_hash: ab752533d775e9e81ccd4049521f10fc13e1ece9077fe46801e5397ccccc3ec3
   author:
     model: claude-sonnet-5-5
@@ -1526,7 +1526,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q13
   response_format: choice-4
-  item_hash: 882876d95ac3e02641019606dd59d841d67f0ec30924dec0ce8c5c3c6016a86e
+  item_hash: 81a094d1270b1081296f9526e68c4577cca84ca3d5f6f91989fc3b3e20cdaa2d
   slot_hash: 15614d5f69ccb72124133bdcd6968c04945e5cfb52d595eae9f0980ef28882f4
   author:
     model: claude-sonnet-5-5
@@ -1565,7 +1565,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q14
   response_format: choice-4
-  item_hash: 7ad17396128545b364d7561f0e6b2adf64508d6b41c559a28799d6e37106ef5e
+  item_hash: 01fc4b31ec7c50999c3ff229aa07edfcf1719f8ce5eb5ac7d9216d899c7efd4b
   slot_hash: 8c3dd09aa511522bb3ab7b89e1df33b1d978c43891f2cade8db730abed0c284c
   author:
     model: claude-sonnet-5-5
@@ -1604,7 +1604,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q15
   response_format: choice-4
-  item_hash: e4b194d9c7486239df6f8d824d9fd2b643f2ed2da00c250efb4934571adacfbe
+  item_hash: 6c4532d9dca40982e2487909106c15f00d22e12334e36f05a54836d7b9e714ed
   slot_hash: 617581c9d78a3ed45738bc9e0e7a1caa3e37ff88f164bf171f8ab61bccfcfc47
   author:
     model: claude-sonnet-5-5
@@ -1721,7 +1721,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q18
   response_format: choice-4
-  item_hash: 5271196c662618f8702e471fe91e1057f858f26ad2a647fcf7252ae30e59f0d1
+  item_hash: c55d3d39abaaea6cb5da74a3bf356df34d621fd8b73ed73e9e4b4dad2f874cd4
   slot_hash: a3a2e3be412b048a3bbf09992e29345af8a876ad52ade190bad900d211253e97
   author:
     model: claude-sonnet-5-5
@@ -1799,7 +1799,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q20
   response_format: choice-4
-  item_hash: 512f9fa898e27a0a6a3744d9444c0b426074a6d30f623c85f06cf4645c77b64e
+  item_hash: 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
   slot_hash: 76885aa2ee4ac7ca048eb38b95d35051e3da9d5d35843d5875b920365f0eef7c
   author:
     model: claude-sonnet-5-5
@@ -1838,7 +1838,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q21
   response_format: choice-4
-  item_hash: 82fce45ee858b4305b310848dfef7eb9cfd14896589efe91a7509fb732ca5b39
+  item_hash: bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
   slot_hash: d9457f5cd7f6cbc0af4c32aa7ffad81ac34fd533efd4dd8b980e273afde60747
   author:
     model: claude-sonnet-5-5
@@ -1877,7 +1877,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q22
   response_format: choice-4
-  item_hash: dc97ead4b006ad71f48f730e119acb959187d930c81d91968aed067d9f408e31
+  item_hash: de4330488e6d815341dae9d6f6ccfb8bbc5086d5f13abac05386c84826f5395a
   slot_hash: d0c5ecd42833407998bb296198cbbfe535dbb8ad33b89e360ef9d61cebe8468f
   author:
     model: claude-sonnet-5-5
@@ -1916,7 +1916,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q23
   response_format: choice-4
-  item_hash: 55155febb03ff549bf97c6b4b9ac5bc0f37351bffd2e45289bc72f79d82f184b
+  item_hash: 6a1916b784cd63eaebcd74935b90cdf0a1a769c4e4e6a29a9c0753ecfa2a3050
   slot_hash: 73bd18cc4452f41230464593fe657d2be94fc114d465a65065fb7565d6c05d54
   author:
     model: claude-sonnet-5-5
@@ -1994,7 +1994,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q25
   response_format: choice-4
-  item_hash: 71dd9f2d132ef5ce588b5738b87fafbb6fd469b8ee0b72048fd7431d594670b7
+  item_hash: a6ded1ac805503fb3383505fb4ce3b5f80eccf3bdf0e6bf7d66b089ff3d0ff13
   slot_hash: 77f0521f23a223dff24346be6d8d600f3c69ea61d7113b9ff3c394fe3ec6fc19
   author:
     model: claude-sonnet-5-5
@@ -2072,7 +2072,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q27
   response_format: choice-4
-  item_hash: 61e6dd111df0836510fd5ebffabebabeaa2c94a0ac38b08e3e45d783acbab546
+  item_hash: 3083d6bd427ed2d8489b105fced618856e7a5c7127d6e7020536f09276d39771
   slot_hash: ec6777961158f4658316b2aec053427f9bdea6accff81ba843f138b3211c35d0
   author:
     model: claude-sonnet-5-5

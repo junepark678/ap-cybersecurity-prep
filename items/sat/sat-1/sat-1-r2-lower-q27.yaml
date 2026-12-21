@@ -30,24 +30,25 @@ fingerprint:
   task_shape: synthesize-notes-for-goal
   concept: novel-reception-reversal
   evidence_kind: notes
-  direction: contrast-then-and-now
+  direction: reassessed-same-feature
 passage:
   kind: notes
   lead: 'A student is writing about the reception of a novel and has taken the following notes:'
   notes:
   - Edda Lund's novel The Salt Road was published in 1952.
-  - Reviewers in 1952 called the book "slow" and "shapeless."
+  - Reviewers in 1952 called its pacing "slow" and its structure "shapeless."
   - The novel went out of print in 1958.
-  - A new edition appeared in 1991, after a literature teacher campaigned to bring the book back.
+  - A new edition appeared in 1991 after a literature teacher campaigned for it.
+  - Critics who reviewed the 1991 edition praised the same pacing as "patient" and the same structure as "deliberate."
   - Since 1991, the novel has been assigned in more than forty high school courses.
 stem:
 - type: paragraph
-  text: The student wants to emphasize how opinion of the novel has changed since its first reviews. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to emphasize how critics' judgment of the novel's pacing and structure changed between 1952 and 1991. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Published in 1952, Edda Lund's The Salt Road went out of print in 1958 and returned in a new edition in 1991, after a teacher campaigned for it.
-  B: Reviewers in 1952 called Edda Lund's The Salt Road "slow" and "shapeless," yet since 1991 it has been assigned in more than forty high school courses.
-  C: Reviewers in 1952 called Edda Lund's The Salt Road "slow" and "shapeless," and the book went out of print six years later.
-  D: Edda Lund's The Salt Road, published in 1952, has been assigned in more than forty high school courses since 1991.
+  A: Although reviewers in 1952 faulted Edda Lund's The Salt Road for its "slow" pacing and "shapeless" structure, a new edition appeared in 1991 after a literature teacher campaigned for it.
+  B: Although reviewers in 1952 faulted Edda Lund's The Salt Road for its "slow" pacing and "shapeless" structure, critics of the 1991 edition described the same qualities as "patient" and "deliberate" in print.
+  C: Although reviewers in 1952 faulted Edda Lund's The Salt Road for its "slow" pacing and "shapeless" structure, it has been assigned in more than forty high school courses since 1991.
+  D: Critics who reviewed the 1991 edition of Edda Lund's The Salt Road described its pacing as "patient" and its structure as "deliberate" in their reviews.
 key: B
 support:
   notes:
@@ -55,16 +56,16 @@ support:
   - 5
 rationale:
 - type: paragraph
-  text: Choice B is correct. It joins note 2, which gives the critical verdict of 1952, with note 5, which reports the novel's use in more than forty courses since 1991, so it sets the early opinion against the later one and shows the change.
+  text: Choice B is correct. It joins note 2, in which the 1952 reviewers judged the pacing slow and the structure shapeless, with note 5, in which critics of the 1991 edition praised the same pacing and structure, so it shows how critics' judgment of the same qualities changed.
 - type: paragraph
-  text: Choice A draws on notes 1, 3 and 4 and traces printing history without mentioning opinion. Choice C draws on notes 2 and 3 and stops at the early criticism. Choice D draws on notes 1 and 5 and gives only the later success.
+  text: Choice A draws on notes 2 and 4 and contrasts the early criticism with the novel's return to print, which says nothing about how critics judged it later. Choice C draws on notes 2 and 6 and contrasts the early criticism with classroom use, but a book can be taught without any change in critics' judgment. Choice D draws on note 5 alone and gives only the later praise, so it does not show a change.
 distractors:
 - option: A
-  error: publication-history-only
-  note: Traces when the book was printed and reprinted but says nothing about how readers' opinion of it changed.
+  error: availability-not-judgment
+  note: Sets the early criticism against the return to print, which shows that the book became available again but not how critics judged it.
 - option: C
-  error: negative-side-only
-  note: Gives only the early criticism and what followed it, so it never shows that opinion changed later.
+  error: classroom-use-not-judgment
+  note: Sets the early criticism against classroom use, which shows that the book is taught but not that critics changed their judgment.
 - option: D
-  error: positive-side-only
-  note: Gives only the later success, so it leaves out the early reviews that the change is measured against.
+  error: later-judgment-only
+  note: Gives only the later praise, so it does not show how the judgment changed from the early reviews.

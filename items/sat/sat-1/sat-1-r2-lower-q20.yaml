@@ -26,13 +26,13 @@ provenance:
     - Haldane
 fingerprint:
   task_shape: choose-word-form
-  concept: comparative-for-two
+  concept: irregular-comparative
   evidence_kind: comparison-form
-  direction: two-things
+  direction: than-comparison
 passage:
   kind: text
   paragraphs:
-  - Travelers bound for the market town of Haldane in the 1800s could choose between two roads. The ridge road was steep and often icy in winter, while the river road ran level along the water, so most carters judged the river road to be the ______ of the two.
+  - Travelers bound for the market town of Haldane in the 1800s could choose between two roads. The ridge road was steep and often icy in winter, while the river road ran level along the water, so most carters judged the river road to be ______ than the ridge road.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -43,19 +43,19 @@ options:
   D: more good
 key: C
 support:
-  convention: comparative-for-two
+  convention: irregular-comparative
 rationale:
 - type: paragraph
-  text: Choice C is correct. The sentence compares two roads, the ridge road and the river road, and the comparative form of good is better.
+  text: Choice C is correct. The sentence compares the river road with the ridge road using than, and the comparative form of good is better.
 - type: paragraph
-  text: Choice A is the plain form and makes no comparison. Choice B is the superlative, which is used for three or more things. Choice D makes the comparative with more, but good has its own comparative form.
+  text: Choice A is the plain form and cannot be followed by than in a comparison. Choice B is the superlative, which does not take than to compare two things. Choice D makes the comparative with more, but good has its own comparative form.
 distractors:
 - option: A
   error: positive-form-in-comparison
-  note: The plain form does not compare, but the sentence sets one road against the other.
+  note: The plain form does not compare, and it cannot be followed by than.
 - option: B
-  error: superlative-for-two
-  note: The superlative is used for three or more things, but only two roads are compared.
+  error: superlative-before-than
+  note: The superlative names the top of a group and is not followed by than to compare two things.
 - option: D
   error: nonstandard-comparative
   note: Good has its own comparative form, better, and more good is not Standard English.
