@@ -20,53 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: possessive-apostrophe
-  concept: singular-institution-possession
+  concept: colon-introduces-detail
   evidence_kind: apostrophe-placement
   direction: attribute-ownership
 passage:
   kind: text
   paragraphs:
-  - At a regional archive, conservators compared two batches of paper exposed to the same light. The first
-    batch yellowed rapidly, while the second remained nearly unchanged. Notes on the cabinet showed that
-    the second batch had been treated with a starch coating developed by the ______ predecessor. The conservators
-    plan to test whether the coating, rather than a difference in paper pulp, accounts for the contrast.
-    Their next experiment will use samples from the same sheet.
+  - At a regional archive, conservators compared two batches of paper exposed to the same light.
+    The first batch yellowed rapidly, while the second remained nearly unchanged. Notes on the cabinet
+    documented an unexpected ______ the coating on the second batch had been developed decades earlier.
+    The conservators plan to test whether the coating, rather than a difference in paper pulp, accounts
+    for the contrast. Their next experiment will use samples from the same sheet.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: archives predecessor
-  B: archives' predecessor
-  C: archive's predecessor
-  D: archive predecessor's
+  A: detail, the coating on the second batch had been developed decades earlier
+  B: 'detail: the coating on the second batch had been developed decades earlier'
+  C: detail; and the coating on the second batch had been developed decades earlier
+  D: detail, which the coating on the second batch had been developed decades earlier
 key: C
 support:
   quotes:
-  - the second batch had been treated with a starch coating developed by the archive's predecessor
+  - documented an unexpected detail
+  - the coating on the second batch had been developed decades earlier
   convention: singular-possessive-noun
 rationale:
 - type: paragraph
-  text: Choice C is correct. The singular noun ‘archive’ takes the possessive apostrophe before the singular
-    noun ‘predecessor.’
+  text: Choice C is correct. A semicolon should not be followed by the coordinating conjunction
+    “and.”
 - type: paragraph
-  text: Choice A is incorrect. The phrase needs a possessive marker to show that the predecessor belonged
-    to the archive.
+  text: Choice A is incorrect. The comma creates a splice between two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. ‘Archives’ would be plural, but the text refers to one archive.
+  text: Choice B is incorrect. The colon follows a complete clause and introduces the specific detail.
 - type: paragraph
-  text: Choice D is incorrect. This marks ‘predecessor’ as possessive, although it is the archive that
-    had a predecessor.
+  text: Choice D is incorrect. “Which” cannot connect the independent clause to the following complete
+    clause in this construction.
 distractors:
 - option: A
-  error: missing-possessive-marker
-  note: The phrase needs a possessive marker to show that the predecessor belonged to the archive.
+  error: comma-splice
+  note: The comma creates a splice between two independent clauses.
 - option: B
   error: plural-possessive
-  note: ‘Archives’ would be plural, but the text refers to one archive.
+  note: The colon follows a complete clause and introduces the specific detail.
 - option: D
-  error: possessive-on-wrong-noun
-  note: This marks ‘predecessor’ as possessive, although it is the archive that had a predecessor.
+  error: misused-relative-pronoun
+  note: “Which” cannot connect the independent clause to the following complete clause in this construction.

@@ -20,54 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: introductory-modifier
-  concept: modifier-subject-alignment
+  concept: colon-introduces-description
   evidence_kind: syntax-cue
   direction: attach-action-to-artist
 passage:
   kind: text
   paragraphs:
-  - In a series of charcoal studies, an artist depicted the same harbor at dawn, noon, and dusk. The works
-    differ in tone, but each preserves the angular silhouette of the breakwater. ______ a narrow band
-    of unmarked paper to represent the reflection of light on the water. The technique makes the otherwise
-    dense scenes feel open without softening their sharp outlines.
+  - In a series of charcoal studies, an artist depicted the same harbor at dawn, noon, and dusk.
+    The works differ in tone, but each preserves the angular silhouette of the breakwater. One feature
+    links the ______ a narrow band of unmarked paper represents reflected light on the water. The
+    technique makes the otherwise dense scenes feel open without softening their sharp outlines.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: To suggest the glare of the rising sun, the paper was left
-  B: The artist, to suggest the glare of the rising sun, leaving
-  C: To suggest the glare of the rising sun, the artist used
-  D: The rising sun was suggested by the artist, leaving
+  A: scenes, a narrow band of unmarked paper represents reflected light on the water
+  B: 'scenes: a narrow band of unmarked paper represents reflected light on the water'
+  C: scenes; and a narrow band of unmarked paper represents reflected light on the water
+  D: scenes, which a narrow band of unmarked paper represents reflected light on the water
 key: C
 support:
   quotes:
-  - Voss used a narrow band of unmarked paper to represent the reflection of light on the water
+  - One feature links the scenes
+  - a narrow band of unmarked paper represents reflected light on the water
   convention: introductory-modifier
 rationale:
 - type: paragraph
-  text: Choice C is correct. The introductory infinitive phrase describes the artist, the subject of the
-    main clause.
+  text: Choice C is correct. The semicolon is incorrectly followed by “and.”
 - type: paragraph
-  text: Choice A is incorrect. This construction says the paper intended to suggest the glare; only the
-    artist can perform that action.
+  text: Choice A is incorrect. The comma joins two independent clauses without a conjunction.
 - type: paragraph
-  text: Choice B is incorrect. The phrase supplies no finite verb to complete a sentence about the artist.
+  text: Choice B is incorrect. The colon introduces the specific feature described by the following
+    independent clause.
 - type: paragraph
-  text: Choice D is incorrect. The participial phrase ‘leaving a narrow band’ grammatically modifies ‘the
-    rising sun,’ implying that the sun left the paper; the artist must be the actor.
+  text: Choice D is incorrect. The relative pronoun “which” does not form a grammatical connection
+    between these clauses.
 distractors:
 - option: A
-  error: dangling-modifier
-  note: This construction says the paper intended to suggest the glare; only the artist can perform that
-    action.
+  error: comma-splice
+  note: The comma joins two independent clauses without a conjunction.
 - option: B
   error: sentence-fragment
-  note: The phrase supplies no finite verb to complete a sentence about the artist.
+  note: The colon introduces the specific feature described by the following independent clause.
 - option: D
-  error: misattached-modifier
-  note: The participial phrase ‘leaving a narrow band’ grammatically modifies ‘the rising sun,’ implying
-    that the sun left the paper; the artist must be the actor.
+  error: misused-relative-pronoun
+  note: The relative pronoun “which” does not form a grammatical connection between these clauses.

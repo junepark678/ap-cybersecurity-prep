@@ -20,58 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-clause-colon
-  concept: colon-introduces-specific-result
+  concept: colon-introduces-result
   evidence_kind: punctuation-structure
   direction: general-to-specific
 passage:
   kind: text
   paragraphs:
-  - During a survey of tidal marshes, an ecologist recorded an unexpected ______ the plots nearest the
-    inlet contained the most juvenile crabs. The team had assumed that sheltered interior pools would
-    be safer, but those pools held fewer young crabs despite having similar water temperatures. The ecologist
-    proposed that incoming tides deliver plankton to inlet-side grasses, where juveniles feed. A second
-    season of sampling will test whether the pattern persists.
+  - During a survey of tidal marshes, an ecologist recorded one unexpected ______ plots nearest
+    the inlet contained the most juvenile crabs. The team had assumed that sheltered interior pools
+    would be safer, but those pools held fewer young crabs despite having similar water temperatures.
+    The ecologist proposed that incoming tides deliver plankton to inlet-side grasses, where juveniles
+    feed. A second season of sampling will test whether the pattern persists.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: pattern; the plots nearest the inlet contained the most juvenile crabs
-  B: 'pattern: the plots nearest the inlet contained the most juvenile crabs'
-  C: pattern, the plots nearest the inlet contained the most juvenile crabs
-  D: pattern, which the plots nearest the inlet contained the most juvenile crabs
+  A: result, the plots nearest the inlet contained the most juvenile crabs
+  B: 'result: the plots nearest the inlet contained the most juvenile crabs'
+  C: result because the plots nearest the inlet contained the most juvenile crabs
+  D: result; which plots nearest the inlet contained the most juvenile crabs
 key: B
 support:
   quotes:
-  - recorded an unexpected
-  - the plots nearest the inlet contained the most juvenile crabs
+  - recorded one unexpected result
+  - plots nearest the inlet contained the most juvenile crabs
   convention: colon-after-independent-clause
 rationale:
 - type: paragraph
-  text: Choice B is correct. The clause before the colon introduces the specific pattern stated after
-    it.
+  text: Choice B is correct. The colon introduces the specific result that follows the complete
+    clause.
 - type: paragraph
-  text: 'Choice A is incorrect. The words before the semicolon do not form an independent clause: ‘recorded
-    an unexpected pattern’ requires an object.'
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. The comma joins the independent clause about what the ecologist recorded
-    to another independent clause without a conjunction.
+  text: Choice C is incorrect. “Because” makes the plot location a cause, but the sentence needs
+    punctuation to introduce the reported result.
 - type: paragraph
-  text: Choice D is incorrect. The relative clause does not grammatically complete the sentence after
-    ‘pattern’; the intended explanation needs a colon.
+  text: Choice D is incorrect. A semicolon cannot be followed by the dependent relative clause beginning
+    with “which.”
 distractors:
 - option: A
-  error: semicolon-misuse
-  note: 'The words before the semicolon do not form an independent clause: ‘recorded an unexpected pattern’
-    requires an object.'
-- option: C
   error: comma-splice
-  note: The comma joins the independent clause about what the ecologist recorded to another independent
-    clause without a conjunction.
+  note: A comma alone cannot join the two independent clauses.
+- option: C
+  error: misused-subordinator
+  note: “Because” makes the plot location a cause, but the sentence needs punctuation to introduce
+    the reported result.
 - option: D
-  error: faulty-relative-clause
-  note: The relative clause does not grammatically complete the sentence after ‘pattern’; the intended
-    explanation needs a colon.
+  error: semicolon-before-dependent-clause
+  note: A semicolon cannot be followed by the dependent relative clause beginning with “which.”
