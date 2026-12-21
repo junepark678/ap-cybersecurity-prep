@@ -1,0 +1,29 @@
+schema_version: 1
+id: sat-2-r1-q11
+kind: bar-graph
+title: Minutes to map shoreline sections
+x_label: Survey site
+y_label: Minutes
+categories:
+- North_Cove
+- Reed_Point
+- South_Inlet
+series:
+- id: fixed
+  label: Fixed baseline
+  values:
+  - 42
+  - 55
+  - 48
+- id: shoreline
+  label: Shoreline-following
+  values:
+  - 30
+  - 38
+  - 40
+y:
+  min: 0
+  max: 60
+  step: 10
+scale: 5
+value_labels: true

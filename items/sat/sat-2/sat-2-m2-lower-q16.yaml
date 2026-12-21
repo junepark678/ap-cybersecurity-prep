@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q16
+slot:
+  number: 16
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distribute-and-combine
+  concept: equivalent-expressions
+  evidence_kind: symbolic
+  direction: select-equivalent-form
+stem:
+- type: paragraph
+  text: Which expression is equivalent to \(4\left(3x-2\right)+5x-6\left(x-1\right)\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Distributing gives 12x − 8 + 5x − 6x + 6. Combining like terms gives (12
+    + 5 − 6)x + (−8 + 6) = 11x − 2. As a second method, evaluate the original expression at x = 0 to get
+    −2 and at x = 1 to get 9. The expression 11x − 2 gives the same two values; since both the original
+    expression and each choice are linear, agreement at two distinct inputs establishes equivalence. At
+    x = 0, the other choices do not give −2, so they are ruled out.
+- type: paragraph
+  text: Choice A is incorrect. Distributes correctly but omits the −6x contribution, combining 12x + 5x
+    and the constants to get 17x − 2.
+- type: paragraph
+  text: Choice C is incorrect. Combines the variable terms correctly but reverses the sign of the combined
+    constant −8 + 6, producing 11x + 2.
+- type: paragraph
+  text: Choice D is incorrect. Distributes −6(x − 1) as +6x − 6, failing to distribute the leading negative
+    to the constant, and combines 12x + 5x + 6x − 8 − 6 to get 23x − 14.
+distractors:
+- option: A
+  error: fail-to-subtract-variable-term
+  note: Distributes correctly but omits the −6x contribution, combining 12x + 5x and the constants to
+    get 17x − 2.
+- option: C
+  error: constant-sign-reversal
+  note: Combines the variable terms correctly but reverses the sign of the combined constant −8 + 6, producing
+    11x + 2.
+- option: D
+  error: add-distributed-coefficients
+  note: Distributes −6(x − 1) as +6x − 6, failing to distribute the leading negative to the constant,
+    and combines 12x + 5x + 6x − 8 − 6 to get 23x − 14.
+skeleton: Distribute factors across grouped linear expressions, then combine like terms.
+params:
+  outside: 4
+  inner_a: 3
+  inner_b: 2
+  addx: 5
+  subtract: 6
+  last: 1
+task: Which expression is equivalent to
+bindings:
+- in: stem
+  text: Which expression is equivalent to \(<<outside>>\left(<<inner_a>>x-<<inner_b>>\right)+<<addx>>x-<<subtract>>\left(x-<<last>>\right)\)?
+options:
+  A: 17x-2
+  B: 11x-2
+  C: 11x+2
+  D: 23x-14
+key: B

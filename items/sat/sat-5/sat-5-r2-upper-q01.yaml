@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q01
+slot:
+  number: 1
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-context
+  concept: age-estimation-bias
+  evidence_kind: buried-layer-evidence
+  direction: younger-appearance-to-lower-age
+passage:
+  kind: text
+  paragraphs:
+  - A field team compared two ways of estimating the age of a dune ridge. The ridge's outer face was partly
+    buried by a later deposit, so its visible edge looked younger than the layers beneath it. A method
+    based only on the exposed face would therefore ______ the ridge's age, while measurements from several
+    buried layers could recover a more reliable estimate.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: overstate
+  B: verify
+  C: calculate
+  D: understate
+key: D
+support:
+  quotes:
+  - A field team compared two ways of estimating the age of a dune ridge.
+rationale:
+- type: paragraph
+  text: Choice D is correct. Because a later deposit concealed part of the ridge, the exposed face would
+    make the ridge appear younger and thus understate its age.
+- type: paragraph
+  text: Choice A is incorrect. That would make the ridge seem older, while concealment makes its exposed
+    face seem younger.
+- type: paragraph
+  text: Choice B is incorrect. The exposed edge is specifically described as a misleading basis, not a
+    confirmation.
+- type: paragraph
+  text: Choice C is incorrect. The team is estimating age; the issue is a systematic downward bias, not
+    merely performing a calculation.
+distractors:
+- option: A
+  error: reverses-direction
+  note: That would make the ridge seem older, while concealment makes its exposed face seem younger.
+- option: B
+  error: confuses-estimation-with-confirmation
+  note: The exposed edge is specifically described as a misleading basis, not a confirmation.
+- option: C
+  error: imprecise-action
+  note: The team is estimating age; the issue is a systematic downward bias, not merely performing a calculation.

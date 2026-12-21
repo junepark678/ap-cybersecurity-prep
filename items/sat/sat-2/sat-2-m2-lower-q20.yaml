@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q20
+slot:
+  number: 20
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: rectangular-prism-surface-area
+  concept: sum-of-three-face-pairs
+  evidence_kind: symbolic-measurement
+  direction: find-total-face-area
+stem:
+- type: paragraph
+  text: A rectangular storage container has interior dimensions of 4 centimeters by 7 centimeters by 9
+    centimeters. What is the total area, in square centimeters, of its six interior rectangular faces?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The three distinct face areas are \(4(7)=28\), \(4(9)=36\), and \(7(9)=63\)
+    square centimeters. Each occurs twice, so the total is \(2(28+36+63)=2(127)=254\). Independently,
+    the two faces of each type have areas 56, 72, and 126, whose sum is 254.
+- type: paragraph
+  text: 'Choice A is incorrect. Uses only the 4-by-7 and 7-by-9 pairs, doubling their areas but omitting
+    the two 4-by-9 faces: 2(28+63)=182.'
+- type: paragraph
+  text: Choice C is incorrect. Doubles the three face areas but calculates 7 times 9 as 69, giving 266.
+- type: paragraph
+  text: Choice D is incorrect. Doubles the three face areas but calculates 4 times 9 as 48, giving 2(28+48+63)=278.
+distractors:
+- option: A
+  error: omits-one-face-pair
+  note: 'Uses only the 4-by-7 and 7-by-9 pairs, doubling their areas but omitting the two 4-by-9 faces:
+    2(28+63)=182.'
+- option: C
+  error: miscomputes-face-product
+  note: Doubles the three face areas but calculates 7 times 9 as 69, giving 266.
+- option: D
+  error: miscomputes-other-face-product
+  note: Doubles the three face areas but calculates 4 times 9 as 48, giving 2(28+48+63)=278.
+skeleton: Calculate the areas of the three different pairs of opposite rectangular faces and add all six
+  face areas.
+params:
+  l: 4
+  w: 7
+  h: 9
+task: What is the total area, in square centimeters, of its six interior rectangular faces?
+bindings:
+- in: stem
+  text: A rectangular storage container has interior dimensions of <<l>> centimeters by <<w>> centimeters
+    by <<h>> centimeters. What is the total area, in square centimeters, of its six interior rectangular
+    faces?
+- in: path
+  text: 2*(<<l>>*<<w>>+<<l>>*<<h>>+<<w>>*<<h>>)
+options:
+  A: '182'
+  B: '254'
+  C: '266'
+  D: '278'
+key: B
+calculator_path:
+- op: evaluate
+  expr: 2*(4*7+4*9+7*9)
+  reads: '254'
