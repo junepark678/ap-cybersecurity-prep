@@ -30,31 +30,32 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth still does not receive a steady stream of energy from it. The beam sweeps across our planet only once per turn, so the signal that arrives is ______ even though its source is among the steadiest clocks known.
+  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth still does not receive a steady stream of energy from it. The beam sweeps across our planet only once per turn, so the signal that arrives is ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: sporadic
-  B: tenuous
-  C: uniform
-  D: periodic
+  A: continuous
+  B: predictable
+  C: steady
+  D: intermittent
 key: D
 support:
   quotes:
+  - An observer on Earth still does not receive a steady stream of energy from it.
   - The beam sweeps across our planet only once per turn
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The beam reaches Earth once per turn, so its pulses recur at regular intervals: the signal is periodic. Choice A is close because the signal does not arrive continuously, but sporadic suggests irregular or occasional occurrence, whereas the steady spin makes the pulse timing predictable.'
+  text: 'Choice D is correct. The observer receives energy only when the beam sweeps across Earth once per turn, so the signal arrives at intervals rather than continuously: it is intermittent. The steady spin makes those intervals predictable, but it does not make reception continuous.'
 - type: paragraph
-  text: Choice B describes signal strength, which the passage does not report. Choice C describes an even stream and conflicts with the stated gaps. Periodic is more precise than merely sporadic because the passage establishes a regular pulse cycle.
+  text: Choice A confuses the star's steady rotation with continuous reception; the observer receives the beam only once per turn. Choice B describes the predictable timing of arrivals, not whether energy arrives without interruption. Choice C likewise transfers the steady rotation to the received signal, despite the gaps between beam sweeps.
 distractors:
 - option: A
-  error: implies-irregularity
-  note: Sporadic suggests irregular or occasional occurrence, but the steady spin makes the pulses recur predictably once per turn.
+  error: assumes-continuous-reception
+  note: Continuous could describe uninterrupted emission from a steady source, but the text says the observer receives the beam only once per turn.
 - option: B
-  error: unsupported-strength
-  note: Tenuous describes a thin or weak signal, but the text says nothing about how strong the pulses are.
+  error: confuses-timing-and-continuity
+  note: Predictable fits the forecastable pulse arrivals, but it describes their timing rather than the interrupted reception the blank asks about.
 - option: C
-  error: opposite-meaning
-  note: Uniform means even and steady, the opposite of a signal that arrives only when the beam sweeps past once per turn.
+  error: misapplies-source-steady-state
+  note: Steady fits the star's rotation, but the received signal has gaps because the beam sweeps across Earth only once per turn.
