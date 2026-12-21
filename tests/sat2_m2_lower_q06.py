@@ -167,7 +167,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     left, right = (Fraction(p["x"]) for p in spec["points"])
     checks.need([left, right] == [8, 15], "marked zero source data differs")
     checks.need(
-        spec["window"]["x"][1] >= 19 and spec["window"]["y"][1] - spec["window"]["y"][0] <= 44
+        spec["window"]["x"] == [6, 17] and spec["window"]["y"] == [-16, 20]
         and int(svg.split('height="')[1].split('"')[0]) <= 520
         and int(svg.split('width="')[1].split('"')[0]) <= 520,
         "graph exceeds compact dimensions",
@@ -183,7 +183,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == min(left, right)])
     wrong = {
-        "misreads-intercept": Fraction(5),
+        "misreads-intercept": Fraction(3),
         "confuses-window-bound-with-zero": Fraction(6),
         "chooses-larger-zero": max(left, right),
     }
@@ -207,9 +207,9 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem",
                 (
-                    "A school randomly assigns <<students>> volunteers to either a new study "
-                    "routine or the usual routine. After <<weeks>> weeks, the first group "
-                    "has a higher average quiz score. "
+                    "A recreation center randomly assigns <<students>> adult volunteers to either a "
+                    "coached balance class or a self-guided class. After <<weeks>> weeks, the coached "
+                    "group has a higher average balance-test score. "
                     "Which conclusion is best supported?"
                 ),
             )
@@ -218,15 +218,16 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(students > 0 and weeks > 0, "study counts must be positive")
     checks.need(
         item["key"] == "B",
-        "random assignment supports causation for participants, not schoolwide generalization",
+        "random assignment supports causation for the volunteers, not centerwide generalization",
     )
     checks.need(
         "causal effect" in item["options"]["B"] and "volunteers" in item["options"]["B"],
         "key overstates or understates the inference",
     )
     checks.need(
-        "all students" in item["options"]["A"]
-        and "every student" in item["options"]["C"]
+        "all students" not in item["options"]["A"]
+        and "everyone at the recreation center" in item["rationale"][1]["text"]
+        and "every volunteer" in item["options"]["C"]
         and "cannot provide evidence" in item["options"]["D"],
         "distractors do not express the stated inference errors",
     )

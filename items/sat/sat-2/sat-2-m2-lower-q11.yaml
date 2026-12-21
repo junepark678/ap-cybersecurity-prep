@@ -34,29 +34,30 @@ stem:
     class. After 5 weeks, the coached group has a higher average balance-test score. Which conclusion is best supported?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Random assignment to the two routines makes this a controlled experiment.
-    A difference in average outcomes therefore supports a causal effect for the participants under the
-    study conditions. Since the participants were volunteers rather than a random sample of the whole
-    school, the result alone does not establish that the effect generalizes to all students.
+  text: Choice B is correct. Random assignment to the two classes makes this a controlled experiment.
+    A difference in average outcomes therefore supports a causal effect for the adult volunteers under
+    the study conditions. Since the participants volunteered rather than being sampled randomly from
+    the recreation center's members, the result alone does not establish that the effect generalizes to
+    all members.
 - type: paragraph
-  text: Choice A is incorrect. Treats volunteers as a representative random sample, so it extends the
-    result to all students.
+  text: Choice A is incorrect. Treats the adult volunteers as a representative random sample, so it
+    extends the result to everyone at the recreation center.
 - type: paragraph
   text: Choice C is incorrect. Confuses a difference in group averages with higher outcomes for every
     individual.
 - type: paragraph
-  text: 'Choice D is incorrect. Confuses volunteer sampling with assignment: the students were randomly
-    assigned to routines.'
+  text: 'Choice D is incorrect. Confuses volunteer sampling with assignment: the adults who volunteered
+    were randomly assigned to routines.'
 distractors:
 - option: A
   error: generalizes-volunteer-sample
-  note: Treats volunteers as a representative random sample, so it extends the result to all students.
+  note: Treats adult volunteers as a representative random sample, so it extends the result to everyone at the recreation center.
 - option: C
   error: infers-every-individual
   note: Confuses a difference in group averages with higher outcomes for every individual.
 - option: D
   error: confuses-sampling-assignment
-  note: 'Confuses volunteer sampling with assignment: the students were randomly assigned to routines.'
+  note: 'Confuses volunteer sampling with assignment: the adults who volunteered were randomly assigned to routines.'
 skeleton: Evaluate whether random assignment supports a causal conclusion from a comparison of group outcomes.
 params:
   students: 48
@@ -64,11 +65,11 @@ params:
 task: Which conclusion is best supported?
 bindings:
 - in: stem
-  text: A school randomly assigns <<students>> adult volunteers to either a coached balance class or a self-guided class.
+  text: A recreation center randomly assigns <<students>> adult volunteers to either a coached balance class or a self-guided class.
     After <<weeks>> weeks, the coached group has a higher average balance-test score. Which conclusion is best supported?
 options:
-  A: The coached class caused higher scores for all students at the school.
+  A: The coached class caused higher scores for all members of the recreation center.
   B: The results support a causal effect of the coached class for the volunteers studied.
-  C: The higher average proves that every student using the coached class scored higher.
+  C: The higher average proves that every volunteer using the coached class scored higher.
   D: The comparison cannot provide evidence about cause because the students chose to volunteer.
 key: B
