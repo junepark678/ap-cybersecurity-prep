@@ -24,53 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: chronological-sequence-after-review
-  evidence_kind: process-sequence
-  direction: earlier-review-to-later-return
+  concept: dated-sequence-after-fabrication
+  evidence_kind: dated-process-sequence
+  direction: earlier-fabrication-to-later-installation
 passage:
   kind: text
   paragraphs:
-  - The neighborhood council received a draft plan for converting an unused rail depot into a weekend
-    market. Members first reviewed the proposal’s site map and vendor-access notes; the planning
-    office then checked the draft against fire-lane and accessibility rules. ______, the office
-    sent the council a marked-up version for its next meeting.
+  - At a 2024 exhibition, visitors saw a wooden tide gauge that had once stood in a coastal marsh.
+    The exhibit label dates its first public display to 2024. In 2022, volunteers shaped the gauge
+    from salvaged cedar and coated it with a weather sealant. ______, after the sealant had cured
+    through the winter, the volunteers installed the gauge at the marsh in 2023.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Afterward
-  B: Nevertheless
-  C: For instance
-  D: Similarly
+  A: The following spring
+  B: Meanwhile
+  C: Even so
+  D: As a result
 key: A
 support:
   quotes:
-  - the planning office then checked the draft against fire-lane and accessibility rules
-  - the office sent the council a marked-up version for its next meeting
+  - In 2022, volunteers shaped the gauge from salvaged cedar and coated it with a weather sealant.
+  - after the sealant had cured through the winter
+  - the volunteers installed the gauge at the marsh in 2023
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. “Afterward” signals the next event in the sequence: the planning office
-    checked the draft, then sent the council a marked-up version.'
+  text: Choice A is correct. The 2022 fabrication and winter curing precede the explicitly dated
+    2023 installation, which itself precedes the 2024 exhibition; “The following spring” marks that
+    next stage.
 - type: paragraph
-  text: Choice B is incorrect. The marked-up version follows the office’s review; the passage gives
-    no obstacle or contrary circumstance.
+  text: Choice B is incorrect. “Meanwhile” signals events occurring at the same time, but the sealant
+    cured through the winter before installation in spring 2023.
 - type: paragraph
-  text: Choice C is incorrect. The marked-up version is the next step after review, not an example
-    of the access notes or safety rules.
+  text: Choice C is incorrect. The installation follows the curing process as the next stage; the
+    passage gives no obstacle or contrary circumstance.
 - type: paragraph
-  text: Choice D is incorrect. The office’s review and its later return of the draft are successive
-    actions, not parallel ones.
+  text: Choice D is incorrect. The installation is reported as a later step in the timeline, not
+    as an outcome caused by the sealant curing.
 distractors:
 - option: B
-  error: concession
-  note: The marked-up version follows the office’s review; the passage gives no obstacle or contrary
-    circumstance.
+  error: overlap
+  note: “Meanwhile” signals events occurring at the same time, but the sealant cured through the
+    winter before installation in spring 2023.
 - option: C
-  error: illustration
-  note: The marked-up version is the next step after review, not an example of the access notes
-    or safety rules.
+  error: concession
+  note: The installation follows the curing process as the next stage; the passage gives no obstacle
+    or contrary circumstance.
 - option: D
-  error: comparison
-  note: The office’s review and its later return of the draft are successive actions, not parallel
-    ones.
+  error: consequence
+  note: The installation is reported as a later step in the timeline, not as an outcome caused by
+    the sealant curing.

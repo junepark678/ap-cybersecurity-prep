@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: semicolon-with-conjunctive-adverb
+  concept: semicolon-with-conjunctive-adverb-still
   evidence_kind: syntax-and-connector-sense
   direction: contrast
 passage:
@@ -33,44 +33,45 @@ passage:
   - A municipal archive is digitizing council minutes about street lighting, market hours, and fountain
     repairs. The original volumes are too fragile for general circulation, but searchable scans
     can still help local researchers locate debates in the first decade of records. The archive
-    has indexed that decade______ staff have not yet scanned the remaining volumes.
+    has indexed that decade______ many volumes remain too fragile for researchers to consult in
+    person.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ; however,
-  B: ', however,'
-  C: ': however,'
-  D: . However,
+  A: ; still,
+  B: ', still,'
+  C: ': still,'
+  D: ; still
 key: A
 support:
   quotes:
   - The archive has indexed that decade
-  - staff have not yet scanned the remaining volumes
+  - many volumes remain too fragile for researchers to consult in person
   convention: semicolon-with-conjunctive-adverb
 rationale:
 - type: paragraph
-  text: Choice A is correct. A semicolon joins the two independent clauses, and the commas set off
-    the conjunctive adverb “however.” The remaining volumes have not yet been scanned.
+  text: Choice A is correct. The semicolon joins the independent clauses, and the comma after “still”
+    sets off the conjunctive adverb introducing the contrast.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join these two independent clauses; “however”
-    does not make it a coordinating conjunction.
+  text: Choice B is incorrect. The comma before “still” cannot join the two independent clauses;
+    the adverb does not make the comma sufficient.
 - type: paragraph
-  text: Choice C is incorrect. A colon does not introduce an explanation here; the second clause
-    is a contrasting independent clause.
+  text: Choice C is incorrect. The second clause gives a contrasting limitation, not an explanation
+    or elaboration introduced by a colon.
 - type: paragraph
-  text: Choice D is incorrect. A period could end the first clause, but “staff” would need a capital
-    letter to begin the next sentence.
+  text: Choice D is incorrect. The semicolon joins the clauses, but the conjunctive adverb “still”
+    needs a comma after it in this construction.
 distractors:
 - option: B
-  error: comma-splice-with-conjunctive-adverb
-  note: A comma alone cannot join these two independent clauses; “however” does not make it a coordinating
-    conjunction.
+  error: comma-splice-with-adverb
+  note: The comma before “still” cannot join the two independent clauses; the adverb does not make
+    the comma sufficient.
 - option: C
-  error: colon-before-conjunctive-adverb
-  note: A colon does not introduce an explanation here; the second clause is a contrasting independent
-    clause.
+  error: colon-with-contrast
+  note: The second clause gives a contrasting limitation, not an explanation or elaboration introduced
+    by a colon.
 - option: D
-  error: lowercase-after-period
-  note: A period could end the first clause, but “staff” would need a capital letter to begin the
-    next sentence.
+  error: missing-conjunctive-adverb-comma
+  note: The semicolon joins the clauses, but the conjunctive adverb “still” needs a comma after
+    it in this construction.
