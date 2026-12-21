@@ -2,6 +2,7 @@ import { appendFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import type { ExamPackage } from '../../src/content/types.ts';
+import { criterionId } from '../../src/engine/criterion.ts';
 import { t, text } from '../../src/text/catalogue.ts';
 import { expect, test } from '../fixtures.ts';
 import { checkRequirement, expectNoHorizontalOverflow } from '../harness.ts';
@@ -188,6 +189,40 @@ for (const slot of SLOTS) {
       row.score = Number.parseInt(await summary.innerText(), 10);
       await expect(summary).toHaveText(t('summaryCorrect', { correct: correct(slot, pack), total: 60 }));
       await expect(page.locator('[data-figure="mcq-blank"]')).toHaveText(t('summaryBlank', { count: 0 }));
+      if (process.env.APCY_SWEEP_QUALIFICATION) {
+        const ids = pack.answers.scoring.parts.flatMap(part => part.earn_rules
+          .filter(rule => rule.points === 1).map(rule => criterionId(part, rule.id)));
+        expect(new Set(ids).size).toBe(14);
+        const scoring = page.getByRole('tab', { name: text.resultsTabScoring });
+        const composite = page.locator('[data-figure="composite"]');
+        await expect(composite).toHaveCount(0);
+        await scoring.click();
+        for (const [index, criterion] of ids.entries()) {
+          await page.getByRole('tab', { name: new RegExp(`^Part ${criterion.split('.')[0]},`) }).click();
+          await page.locator(`[data-criterion="${criterion}"]`).getByRole('radio', {
+            name: index < 9 ? text.scoringEarned : text.scoringNotEarned, exact: true,
+          }).check();
+        }
+        await page.getByRole('tab', { name: text.resultsTabSummary }).click();
+        const expected = (Math.round(100 * (70 * correct(slot, pack) / 60 + 30 * 9 / 14)) / 100).toFixed(2);
+        await expect(composite).toHaveText(expected + '%');
+        await expect(page.locator('[data-figure="frq-points"]')).toHaveText('9/14 points');
+        const judgments = Object.fromEntries(ids.map((criterion, index) => [criterion, index < 9 ? 1 : 0]));
+        await expect.poll(async () => (await storedRecord(page, id!))?.attempt?.decisions).toEqual(judgments);
+        const judged = await storedRecord(page, id!);
+        await page.reload();
+        await attempt.getByRole('button', { name: /^Results,/ }).click();
+        await expect(composite).toHaveText(expected + '%');
+        await page.reload();
+        await attempt.getByRole('button', { name: /^Export,/ }).click();
+        const downloaded = page.waitForEvent('download');
+        await page.getByRole('dialog', { name: text.exportTitle })
+          .getByRole('button', { name: text.exportAttempt, exact: true }).click();
+        const exported = JSON.parse(readFileSync(await (await downloaded).path(), 'utf8'));
+        expect(exported).toMatchObject({ format: 'apcy-attempt', version: 1, examId: pack.exam, examHash: pack.exam_hash });
+        expect(exported.snapshot).toEqual(judged);
+      }
+
     });
     rows.finish();
   });
