@@ -25,73 +25,73 @@ parts:
   tags: {unit: 9, skill_groups: [1.E-1.F]}
   stem:
   - type: paragraph
-    text: 'Find \(dy/dx\) at the point corresponding to \(t=1\).'
-  task: 'Find \(dy/dx\) at the point corresponding to \(t=1\).'
-  skeleton: 'Use (dy/dt)/(dx/dt) and evaluate at the stated parameter.'
-  params: {a_t: 1}
+    text: 'At what parameter value does the curve have slope \(dy/dx=-5/4\)? Prove that this is the only valid parameter value on the given interval.'
+  task: 'At what parameter value does the curve have slope \(dy/dx=-5/4\)? Prove that this is the only valid parameter value on the given interval.'
+  skeleton: 'Form dy/dx, solve the resulting equation, and check all roots against the parameter interval and derivative domain.'
+  params: {a_slope_num: -5, a_slope_den: 4}
   bindings:
-  - {in: stem, text: 'Find \(dy/dx\) at the point corresponding to \(t=<<a_t>>\).'}
-  answer: {text: '\(1/2\).', value: '1/2'}
+  - {in: stem, text: 'At what parameter value does the curve have slope \(dy/dx=<<a_slope_num>>/<<a_slope_den>>\)? Prove that this is the only valid parameter value on the given interval.'}
+  answer: {text: '\(t=1/2\).', value: '1/2'}
   solution:
-  - {type: paragraph, text: '\(dx/dt=2t\) and \(dy/dt=3t^2-2\), so \(dy/dx=(3t^2-2)/(2t)\). At \(t=1\), this is \(1/2\).'}
-  methods: [{name: parametric-first-derivative, summary: 'Divide the derivative of y by the derivative of x and evaluate at the parameter.'}]
-  space: {pages: 1, fits: The two derivatives and substitution fit in a few lines.}
+  - {type: paragraph, text: 'Since \(dx/dt=2t\), the slope is \(dy/dx=(3t^2-2)/(2t)\), for \(t>0\). Setting it equal to \(-5/4\) gives \(6t^2+5t-4=0=(2t-1)(3t+4)\), whose roots by the quadratic formula are \(t=1/2\) and \(t=-4/3\). Only \(1/2\) lies in \(0\le t\le1\); hence it is the unique valid parameter.'}
+  methods: [{name: parametric-first-derivative, summary: 'Set the parametric slope equal to the target, solve, and check the parameter domain.'}]
+  space: {pages: 1, fits: The slope equation and root check fit in a few lines.}
   rubric:
   - id: a1
     skill_group: 1.E-1.F
     kind: procedure
-    earns: 'Forms \(dy/dt\)/\(dx/dt\) or an equivalent quotient with the derivatives correctly identified.'
-    not_earned: Uses the wrong quotient, omits a derivative, or gives only a value without a valid derivative setup.
+    earns: 'Forms \(dy/dx=(3t^2-2)/(2t)\), sets it equal to \(-5/4\), and obtains the equivalent equation \(6t^2+5t-4=0\).'
+    not_earned: Uses an incorrect parametric derivative, omits the target-slope equation, or forms a nonequivalent equation.
     methods: [parametric-first-derivative]
     examples:
-      earning: {response: '\((3t^2-2)/(2t)\).', verdict: 'Earned: the quotient is \(dy/dt\) divided by \(dx/dt\).'}
-      not_earning: {response: '\((2t)/(3t^2-2)\).', verdict: 'Not earned: the quotient is \(dx/dt\) divided by \(dy/dt\).'}
+      earning: {response: '\((3t^2-2)/(2t)=-5/4\), so \(6t^2+5t-4=0\).', verdict: 'Earned: the derivative and target are equated correctly.'}
+      not_earning: {response: '\((2t)/(3t^2-2)=-5/4\).', verdict: 'Not earned: \(dx/dt\) and \(dy/dt\) are reversed.'}
   - id: a2
     skill_group: 1.E-1.F
     kind: answer
-    earns: 'Evaluates the derivative at \(t=1\) as \(1/2\).'
-    not_earned: Gives an incorrect value or leaves the derivative unevaluated at the requested parameter.
+    earns: 'Solves the quadratic, identifies the roots \(1/2\) and \(-4/3\), excludes \(-4/3\) from the stated parameter interval, and concludes \(t=1/2\) is the only valid value.'
+    not_earned: Gives only \(t=1/2\) without establishing uniqueness, includes an out-of-domain root, or solves the equation incorrectly.
     depends: {rule: follows, point: a1}
     methods: [parametric-first-derivative]
     examples:
-      earning: {response: '\((3-2)/2=1/2\).', verdict: 'Earned: substitution gives the exact requested slope.'}
-      not_earning: {response: '\((3-2)/2=2\).', verdict: 'Not earned: the quotient is evaluated incorrectly.'}
+      earning: {response: '\(t=(-5\pm11)/12\), so \(t=1/2,-4/3\); only \(1/2\) is in \([0,1]\).', verdict: 'Earned: both algebraic roots are checked against the domain.'}
+      not_earning: {response: '\(t=1/2\), because it gives slope \(-5/4\).', verdict: 'Not earned: this verifies one solution but does not prove it is the only one.'}
 - part: b
   slot: {strand: u9-parametric-second, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
   tags: {unit: 9, skill_groups: [1.E-1.F, 2.C-2.E]}
   stem:
   - type: paragraph
-    text: 'Find \(d^2y/dx^2\) at the point corresponding to \(t=1\).'
-  task: 'Find \(d^2y/dx^2\) at the point corresponding to \(t=1\).'
-  skeleton: 'Differentiate dy/dx with respect to t and divide by dx/dt.'
-  params: {b_t: 1}
+    text: 'Find \(d^2y/dx^2\) at the point where \(x=13/9\).'
+  task: 'Find \(d^2y/dx^2\) at the point where \(x=13/9\).'
+  skeleton: 'Find the corresponding parameter from x=t^2+1, then differentiate dy/dx with respect to t and divide by dx/dt.'
+  params: {b_x_num: 13, b_x_den: 9}
   bindings:
-  - {in: stem, text: 'Find \(d^2y/dx^2\) at the point corresponding to \(t=<<b_t>>\).'}
-  answer: {text: '\(5/4\).', value: '5/4'}
+  - {in: stem, text: 'Find \(d^2y/dx^2\) at the point where \(x=<<b_x_num>>/<<b_x_den>>\).'}
+  answer: {text: '\(9/4\).', value: '9/4'}
   solution:
-  - {type: paragraph, text: '\(dy/dx=(3t^2-2)/(2t)=3t/2-1/t\). Thus \(d^2y/dx^2=(3/2+1/t^2)/(2t)\), which at \(t=1\) is \(5/4\).'}
-  methods: [{name: parametric-second-derivative, summary: 'Differentiate dy/dx with respect to t, then divide by dx/dt.'}]
-  space: {pages: 1, fits: The first derivative and one further derivative fit in a few lines.}
+  - {type: paragraph, text: 'From \(x=t^2+1=13/9\) and \(0\le t\le1\), \(t=2/3\). Also \(dy/dx=(3t^2-2)/(2t)=3t/2-1/t\), so \(d^2y/dx^2=(d/dt)(dy/dx)/(dx/dt)=(3/2+1/t^2)/(2t)\). At \(t=2/3\), this is \((3/2+9/4)/(4/3)=9/4\).'}
+  methods: [{name: parametric-second-derivative, summary: 'Use x to find the parameter, then differentiate dy/dx with respect to t and divide by dx/dt.'}]
+  space: {pages: 1, fits: The parameter conversion and second derivative fit in a few lines.}
   rubric:
   - id: b1
     skill_group: 1.E-1.F
     kind: procedure
-    earns: 'Uses \(d/dx=(1/(dx/dt))d/dt\) on \(dy/dx\), or an equivalent correct parametric second derivative formula.'
-    not_earned: Differentiates with respect to x without the parameter chain rule or uses an incorrect formula.
+    earns: 'Uses \(x=t^2+1\) and the given parameter interval to identify \(t=2/3\), and uses \(d/dx=(1/(dx/dt))d/dt\) on \(dy/dx\) or an equivalent correct second derivative formula.'
+    not_earned: Uses a wrong parameter, omits the parameter chain rule, or uses an incorrect derivative formula.
     methods: [parametric-second-derivative]
     examples:
-      earning: {response: '\(d^2y/dx^2=(d/dt[(3t^2-2)/(2t)])/(2t)\).', verdict: 'Earned: the second derivative uses the parameter chain rule.'}
-      not_earning: {response: '\(d^2y/dx^2=d^2y/dt^2=6t\).', verdict: 'Not earned: the derivative is taken with respect to t only.'}
+      earning: {response: '\(t=\sqrt{13/9-1}=2/3\), \(d^2y/dx^2=(d/dt[(3t^2-2)/(2t)])/(2t)\).', verdict: 'Earned: the point is converted to its parameter and the chain rule is applied.'}
+      not_earning: {response: '\(t=13/9-1=4/9\), then differentiate with respect to t only.', verdict: 'Not earned: the parameter conversion and x-chain rule are both incorrect.'}
   - id: b2
     skill_group: 2.C-2.E
     kind: procedure
-    earns: 'Correctly differentiates and evaluates the second derivative at \(t=1\) as \(5/4\).'
-    not_earned: Makes an algebra or substitution error, or leaves the result unevaluated.
+    earns: 'Evaluates the second derivative at \(t=2/3\) as \(9/4\). Award follow-through when a coherent earlier parameter or derivative error is carried through correctly; this point assesses the resulting evaluation.'
+    not_earned: Makes an algebra or arithmetic error in evaluating the carried second derivative, or leaves it unevaluated.
     depends: {rule: follows, point: b1}
     methods: [parametric-second-derivative]
     examples:
-      earning: {response: '\((3/2+1)/2=5/4\).', verdict: 'Earned: differentiation and evaluation are correct.'}
-      not_earning: {response: '\((3/2+1)/2=3/4\).', verdict: 'Not earned: the arithmetic is incorrect.'}
+      earning: {response: '\((3/2+9/4)/(4/3)=9/4\).', verdict: 'Earned: substitution and simplification are correct.'}
+      not_earning: {response: '\((3/2+9/4)/(4/3)=45/16\).', verdict: 'Not earned: the final division is incorrect.'}
 - part: c
   slot: {strand: u6-parts, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
   tags: {unit: 6, skill_groups: [1.C-1.D, 1.E-1.F, 4.A-4.E]}
@@ -143,34 +143,34 @@ parts:
   tags: {unit: 9, skill_groups: [3.B-3.D, 3.E-3.G]}
   stem:
   - type: paragraph
-    text: 'Write, but do not evaluate, an integral for the length of the curve from t=0 to t=1. Explain why the integrand is the speed.'
-  task: 'Write, but do not evaluate, an integral for the length of the curve from t=0 to t=1. Explain why the integrand is the speed.'
-  skeleton: 'Use the arc length formula for a parametric curve and identify the magnitude of its velocity vector.'
-  params: {d_lower: 0, d_upper: 1}
+    text: 'Write, but do not evaluate, an integral with respect to x for the length of the curve over \(3/2\le x\le2\). Use \(t=\sqrt{x-1}\) to justify the new limits and the integrand, and explain why the integrand gives length.'
+  task: 'Write, but do not evaluate, an integral with respect to x for the length of the curve over \(3/2\le x\le2\). Use \(t=\sqrt{x-1}\) to justify the new limits and the integrand, and explain why the integrand gives length.'
+  skeleton: 'Convert the x endpoints to t, use ds/dx=sqrt(1+(dy/dx)^2), and substitute t=sqrt(x-1).'
+  params: {d_x_lower_num: 3, d_x_lower_den: 2, d_x_upper: 2, d_offset: 1}
   bindings:
-  - {in: stem, text: 'Write, but do not evaluate, an integral for the length of the curve from t=<<d_lower>> to t=<<d_upper>>. Explain why the integrand is the speed.'}
-  answer: {text: '\(L=\int_0^1\sqrt{(2t)^2+(3t^2-2)^2}\,dt\). The integrand is the magnitude of the velocity vector \((dx/dt,dy/dt)\).'}
+  - {in: stem, text: 'Write, but do not evaluate, an integral with respect to x for the length of the curve over \((<<d_x_lower_num>>/<<d_x_lower_den>>)\le x\le(<<d_x_upper>>)\). Use \(t=\sqrt{x-<<d_offset>>}\) to justify the new limits and the integrand, and explain why the integrand gives length.'}
+  answer: {text: '\(L=\int_{3/2}^{2}\sqrt{1+\left(\frac{3(x-1)-2}{2\sqrt{x-1}}\right)^2}\,dx\). Since \(t=\sqrt{x-1}\) increases on the given interval, x=3/2 and x=2 correspond to t=1/\sqrt2 and t=1. The integrand is \(\sqrt{1+(dy/dx)^2}\), the arc length factor per unit x.'}
   solution:
-  - {type: paragraph, text: 'For a parametric curve, speed is \(\sqrt{(dx/dt)^2+(dy/dt)^2}\). Here the derivatives are \(2t\) and \(3t^2-2\), so integrating speed over the parameter interval gives the stated arc length.'}
-  methods: [{name: parametric-arc-length, summary: 'Integrate the magnitude of the velocity vector over the parameter interval.'}]
-  space: {pages: 1, fits: The arc length setup and speed explanation fit in a few lines.}
+  - {type: paragraph, text: 'The relation x=t^2+1 gives t=\sqrt{x-1}; as x increases from 3/2 to 2, t increases from 1/\sqrt2 to 1. For a graph y(x), ds=\sqrt{1+(dy/dx)^2}\,dx, and dy/dx=(3t^2-2)/(2t). Substituting t=\sqrt{x-1} gives the displayed integrand; integrating this positive arc length factor over increasing x gives curve length.'}
+  methods: [{name: parametric-arc-length, summary: 'Convert parameter limits to x limits and integrate sqrt(1+(dy/dx)^2) with respect to x.'}]
+  space: {pages: 1, fits: The limit conversion and arc length setup with justification fit in a few lines.}
   rubric:
   - id: d1
     skill_group: 3.B-3.D
     kind: justification
-    earns: 'Sets up the arc length as the integral of \(sqrt((dx/dt)^2+(dy/dt)^2)\) over 0 to 1, with the correct derivatives.'
-    not_earned: Uses an incorrect interval, omits a derivative, or gives an incorrect speed expression.
+    earns: 'Gives the x-based arc length setup with integrand sqrt(1+((3(x-1)-2)/(2sqrt(x-1)))^2) and limits 3/2 to 2, derived from dy/dx and t=sqrt(x-1).'
+    not_earned: Integrates with respect to t, uses incorrect x limits, omits the chain-rule factor in \(dy/dx\), or gives an incorrect integrand.
     methods: [parametric-arc-length]
     examples:
-      earning: {response: '\(\int_0^1\sqrt{(2t)^2+(3t^2-2)^2}\,dt\).', verdict: 'Earned: the correct speed is integrated over the stated interval.'}
-      not_earning: {response: '\(\int_0^1(2t+3t^2-2)\,dt\).', verdict: 'Not earned: speed is the magnitude of the velocity vector, not the sum of components.'}
+      earning: {response: '\(\int_{3/2}^{2}\sqrt{1+((3(x-1)-2)/(2\sqrt{x-1}))^2}\,dx\).', verdict: 'Earned: this is the arc length integral in x after substituting \(t=\sqrt{x-1}\).'}
+      not_earning: {response: '\(\int_{1/\sqrt2}^{1}\sqrt{(2t)^2+(3t^2-2)^2}\,dt\).', verdict: 'Not earned: this is a parameter integral, not the requested x integral.'}
   - id: d2
     skill_group: 3.E-3.G
     kind: justification
-    earns: 'Explains that the integrand is speed, the magnitude of the velocity vector \((dx/dt,dy/dt)\), so its integral over the parameter interval gives distance traveled.'
-    not_earned: Calls the integrand speed without connecting it to the velocity magnitude, or describes signed displacement instead of length.
+    earns: 'Explains that \(t=\sqrt{x-1}\) is increasing on the interval and maps \(x=3/2,2\) to \(t=1/\sqrt2,1\), and that \(\sqrt{1+(dy/dx)^2}\) is \(ds/dx\), so integrating over increasing x gives length.'
+    not_earned: Does not justify both the limits and the x-based integrand, uses reversed limits without a corresponding sign correction, or treats signed change in y as length.
     depends: {rule: follows, point: d1}
     methods: [parametric-arc-length]
     examples:
-      earning: {response: 'The velocity is \((2t,3t^2-2)\), and its magnitude is the integrand, so integrating it gives curve length.', verdict: 'Earned: the speed interpretation is explicit.'}
-      not_earning: {response: 'The integrand is speed because it is under a square root.', verdict: 'Not earned: the velocity magnitude is not identified.'}
+      earning: {response: 'Because \(t=\sqrt{x-1}\) increases, the endpoints map to \(t=1/\sqrt2\) and \(1\). Also \(ds/dx=\sqrt{1+(dy/dx)^2}\), so this integral accumulates length.', verdict: 'Earned: monotonicity justifies the limits and the arc length differential justifies the integrand.'}
+      not_earning: {response: 'The limits are \(3/2\) and \(2\) because those numbers appear in the question; the integrand is speed.', verdict: 'Not earned: this does not derive the change of variable limits or identify \(ds/dx\).'}

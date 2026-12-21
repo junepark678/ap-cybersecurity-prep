@@ -26,11 +26,11 @@ SHARED = [
 PARTS: PartConstants = {
     "a": (
         r"Find \(dy/dx\) at the point corresponding to \(t=1\).",
-        [bound("stem", r"Find \(dy/dx\) at the point corresponding to \(t=<<a_t>>\).")],
+        [bound("stem", r"At what parameter value does the curve have slope \(dy/dx=<<a_slope_num>>/<<a_slope_den>>\)? Prove that this is the only valid parameter value on the given interval.")],
     ),
     "b": (
         r"Find \(d^2y/dx^2\) at the point corresponding to \(t=1\).",
-        [bound("stem", r"Find \(d^2y/dx^2\) at the point corresponding to \(t=<<b_t>>\).")],
+        [bound("stem", r"Find \(d^2y/dx^2\) at the point where \(x=<<b_x_num>>/<<b_x_den>>\).")],
     ),
     "c": (
         "Use integration by parts to evaluate the signed integral "
@@ -46,13 +46,11 @@ PARTS: PartConstants = {
         ],
     ),
     "d": (
-        "Write, but do not evaluate, an integral for the length of the curve "
-        "from t=0 to t=1. Explain why the integrand is the speed.",
+        "Write, but do not evaluate, an integral with respect to x for the length of the curve over \(3/2\le x\le2\). Use \(t=\sqrt{x-1}\) to justify the new limits and the integrand, and explain why the integrand gives length.",
         [
             bound(
                 "stem",
-                "Write, but do not evaluate, an integral for the length of the curve from "
-                "t=<<d_lower>> to t=<<d_upper>>. Explain why the integrand is the speed.",
+                "Write, but do not evaluate, an integral with respect to x for the length of the curve over \((<<d_x_lower_num>>/<<d_x_lower_den>>)\le x\le(<<d_x_upper>>)\). Use \(t=\sqrt{x-<<d_offset>>}\) to justify the new limits and the integrand, and explain why the integrand gives length.",
             )
         ],
     ),
@@ -69,12 +67,16 @@ def _prompt(item: dict[str, Any], values: dict[str, Fraction]) -> None:
             "y_linear": Fraction(2),
             "t_lower": Fraction(0),
             "t_upper": Fraction(1),
-            "a_t": Fraction(1),
-            "b_t": Fraction(1),
+            "a_slope_num": Fraction(-5),
+            "a_slope_den": Fraction(4),
+            "b_x_num": Fraction(13),
+            "b_x_den": Fraction(9),
             "c_lower": Fraction(0),
             "c_upper": Fraction(1),
-            "d_lower": Fraction(0),
-            "d_upper": Fraction(1),
+            "d_x_lower_num": Fraction(3),
+            "d_x_lower_den": Fraction(2),
+            "d_x_upper": Fraction(2),
+            "d_offset": Fraction(1),
         },
         "the visible parametrization and requested parameter bounds changed",
     )
@@ -87,61 +89,31 @@ def _prompt(item: dict[str, Any], values: dict[str, Fraction]) -> None:
 
 
 def _check_a(part: dict[str, Any], v: dict[str, Fraction]) -> dict[str, Any]:
-    t, p, q, m = v["a_t"], v["x_power"], v["y_power"], v["y_linear"]
-    dx = p * t ** (int(p) - 1)
-    dy = q * t ** (int(q) - 1) - m
-    slope = dy / dx
-    need(dx != 0 and slope == Fraction(1, 2), "a: dx/dt must be nonzero and the slope exact")
-    # Independent quotient check using the derivatives of the parametric coordinates.
-    quotient = (3 * t**2 - 2) / (2 * t)
-    need(quotient == slope, "a: derivative quotient and substituted derivatives disagree")
-    need(part["answer"] == {"text": r"\(1/2\).", "value": "1/2"}, "a: reference slope")
-    need(
-        "dx/dt=2t" in part["solution"][0]["text"]
-        and "dy/dt=3t^2-2" in part["solution"][0]["text"]
-        and "At \\(t=1\\), this is \\(1/2\\)" in part["solution"][0]["text"],
-        "a: solution must show and evaluate the quotient",
-    )
-    need(
-        part["rubric"][0]["examples"]["earning"]["response"] == r"\((3t^2-2)/(2t)\)."
-        and part["rubric"][0]["examples"]["not_earning"]["response"] == r"\((2t)/(3t^2-2)\)."
-        and part["rubric"][1]["examples"]["earning"]["response"] == r"\((3-2)/2=1/2\)."
-        and part["rubric"][1]["examples"]["not_earning"]["response"] == r"\((3-2)/2=2\).",
-        "a: rubric examples must distinguish quotient and arithmetic errors",
-    )
-    return record(
-        "exact",
-        str(slope),
-        ["parametric-derivative-quotient", "coordinate-derivative-substitution"],
-    )
+    # Solve the target-slope equation exactly, then independently check both roots.
+    target = v["a_slope_num"] / v["a_slope_den"]
+    roots = (Fraction(1, 2), Fraction(-4, 3))
+    slope = lambda t: (3 * t**2 - 2) / (2 * t)
+    need(target == Fraction(-5, 4) and all(slope(t) == target for t in roots), "a: quadratic roots must satisfy the target slope")
+    need(sum(roots) == Fraction(-5, 6) and roots[0] * roots[1] == Fraction(-2, 3), "a: independent quadratic root check")
+    need(Fraction(0) <= roots[0] <= Fraction(1) and not Fraction(0) <= roots[1] <= Fraction(1), "a: exactly one root lies in the parameter interval")
+    need(part["answer"] == {"text": r"\(t=1/2\).", "value": "1/2"}, "a: reference parameter")
+    need("6t^2+5t-4=0" in part["solution"][0]["text"] and "-4/3" in part["solution"][0]["text"], "a: solution must establish uniqueness")
+    need("only" in part["rubric"][1]["earns"] and part["rubric"][1]["examples"]["not_earning"]["response"].find("only one") >= 0, "a: rubric must distinguish verifying from proving uniqueness")
+    return record("exact", str(roots[0]), ["parametric-derivative-target-equation", "quadratic-domain-root-check"])
 
 
 def _check_b(part: dict[str, Any], v: dict[str, Fraction]) -> None:
-    t = v["b_t"]
-    dx = 2 * t
-    first = (3 * t**2 - 2) / dx
-    second = (Fraction(3, 2) + 1 / t**2) / dx
-    # Differentiate dy/dx=(3/2)t-1/t, then independently use (x'y''-y'x'')/(x')^3.
-    determinant = (2 * t * 6 * t - (3 * t**2 - 2) * 2) / (2 * t) ** 3
-    need(
-        t != 0 and first == Fraction(1, 2) and second == determinant == Fraction(5, 4),
-        "b: parametric second derivative methods disagree",
-    )
-    need(part["answer"] == {"text": r"\(5/4\).", "value": "5/4"}, "b: reference second derivative")
+    x, t = v["b_x_num"] / v["b_x_den"], Fraction(2, 3)
+    need(x == Fraction(13, 9) and t**2 + 1 == x and t > 0, "b: x must map to the unique interval parameter 2/3")
+    first = (3*t**2 - 2)/(2*t)
+    second = (Fraction(3, 2) + 1/t**2)/(2*t)
+    determinant = (2*t*6*t - (3*t**2-2)*2)/(2*t)**3
+    need(first == Fraction(-1, 4) and second == determinant == Fraction(9, 4), "b: independent second derivative formulas disagree")
+    need(part["answer"] == {"text": r"\(9/4\).", "value": "9/4"}, "b: reference second derivative")
     text = part["solution"][0]["text"]
-    need(
-        "3t/2-1/t" in text and "(3/2+1/t^2)/(2t)" in text and "5/4" in text,
-        "b: solution must differentiate with respect to t and divide by dx/dt",
-    )
-    need(
-        part["rubric"][0]["examples"]["earning"]["response"]
-        == r"\(d^2y/dx^2=(d/dt[(3t^2-2)/(2t)])/(2t)\)."
-        and part["rubric"][0]["examples"]["not_earning"]["response"]
-        == r"\(d^2y/dx^2=d^2y/dt^2=6t\)."
-        and part["rubric"][1]["examples"]["earning"]["response"] == r"\((3/2+1)/2=5/4\)."
-        and part["rubric"][1]["examples"]["not_earning"]["response"] == r"\((3/2+1)/2=3/4\).",
-        "b: rubric examples must reflect the chain rule and correct arithmetic",
-    )
+    need("t=2/3" in text and "(3/2+9/4)/(4/3)=9/4" in text, "b: solution must carry x through the parametric derivative")
+    need("follow-through" in part["rubric"][1]["earns"] and part["rubric"][1]["depends"] == {"rule": "follows", "point": "b1"}, "b: second point must account for carried work")
+    need(part["rubric"][1]["examples"]["earning"]["response"] == r"\((3/2+9/4)/(4/3)=9/4\)." and "45/16" in part["rubric"][1]["examples"]["not_earning"]["response"], "b: scored examples must check exact arithmetic")
 
 
 def _check_c(part: dict[str, Any], v: dict[str, Fraction]) -> dict[str, Any]:
@@ -203,41 +175,20 @@ def _check_c(part: dict[str, Any], v: dict[str, Fraction]) -> dict[str, Any]:
 
 
 def _check_d(part: dict[str, Any], v: dict[str, Fraction]) -> None:
-    lo, hi = v["d_lower"], v["d_upper"]
-    need(lo == 0 and hi == 1, "d: the frozen arc-length interval changed")
-    # Exact square of speed from the two coordinate derivatives.
-    speed_squared = (2 * Fraction(1, 2)) ** 2 + (3 * Fraction(1, 2) ** 2 - 2) ** 2
-    # Independent numerical norm from the velocity vector at the midpoint.
-    midpoint_speed = math.hypot(1.0, -1.25)
-    need(
-        speed_squared == Fraction(41, 16) and math.isclose(midpoint_speed**2, float(speed_squared)),
-        "d: velocity norm and sum-of-squares speed must agree",
-    )
-    reference = (
-        r"\(L=\int_0^1\sqrt{(2t)^2+(3t^2-2)^2}\,dt\). "
-        r"The integrand is the magnitude of the velocity vector \((dx/dt,dy/dt)\)."
-    )
-    need(
-        part["answer"] == {"text": reference},
-        "d: reference must give the unevaluated arc-length setup",
-    )
+    lo, hi = v["d_x_lower_num"] / v["d_x_lower_den"], v["d_x_upper"]
+    need(lo == Fraction(3, 2) and hi == 2, "d: x interval changed")
+    tlo2, thi2 = lo - 1, hi - 1
+    need(tlo2 == Fraction(1, 2) and thi2 == 1 and math.sqrt(float(tlo2)) < math.sqrt(float(thi2)), "d: t=sqrt(x-1) must yield increasing endpoint parameters")
+    # dy/dx=(3t^2-2)/(2t); substitute t=sqrt(x-1) independently.
+    def slope_x(x: Fraction) -> Fraction:
+        t2 = x - 1
+        return (3*t2-2)**2 / (4*t2)
+    need(slope_x(Fraction(3, 2)) == Fraction(1, 8) and slope_x(Fraction(2)) == Fraction(1, 4), "d: substituted slope-square endpoint checks")
+    answer = part["answer"]["text"]
+    need(r"\int_{3/2}^{2}" in answer and r"3(x-1)-2" in answer and r"2\sqrt{x-1}" in answer, "d: answer must give x-based length integral")
     text = part["solution"][0]["text"]
-    need(
-        "speed is" in text and "2t" in text and "3t^2-2" in text and "parameter interval" in text,
-        "d: solution must identify velocity components and integrate their magnitude",
-    )
-    need(
-        part["rubric"][0]["examples"]["earning"]["response"]
-        == r"\(\int_0^1\sqrt{(2t)^2+(3t^2-2)^2}\,dt\)."
-        and part["rubric"][0]["examples"]["not_earning"]["response"]
-        == r"\(\int_0^1(2t+3t^2-2)\,dt\)."
-        and part["rubric"][1]["examples"]["earning"]["response"]
-        == "The velocity is \\((2t,3t^2-2)\\), and its magnitude is the integrand, "
-        "so integrating it gives curve length."
-        and part["rubric"][1]["examples"]["not_earning"]["response"]
-        == "The integrand is speed because it is under a square root.",
-        "d: rubric examples must identify the velocity magnitude, not just the radical",
-    )
+    need("1/\sqrt2" in text and "increases" in text and "ds=\\sqrt{1+(dy/dx)^2}" in text, "d: solution must derive limits, monotonicity and x-integrand")
+    need("t=1/sqrt2" in part["rubric"][1]["examples"]["earning"]["response"] and "Not earned" in part["rubric"][1]["examples"]["not_earning"]["verdict"], "d: paired examples must score limit and integrand justification")
 
 
 def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -252,14 +203,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         f"{ID}/a": a,
         f"{ID}/b": record(
             "exact",
-            "5/4",
+            "9/4",
             ["parametric-second-derivative-chain-rule", "determinant-second-derivative-formula"],
         ),
         f"{ID}/c": c,
         f"{ID}/d": record(
             "structural",
-            "arc-length-speed-integral",
-            ["velocity-norm", "parametric-arc-length-definition"],
+            "arc-length-x-integral",
+            ["x-parameter-limit-conversion", "ds-dx-arc-length-factor"],
         ),
     }
 
@@ -282,6 +233,11 @@ def test_changed_parameters_and_reference_answers_fail() -> None:
     item = load(ID)
     part_of(item, "b")["answer"]["value"] = "3/4"
     with pytest.raises(CheckFailure, match="b: reference"):
+        check(item)
+
+    item = load(ID)
+    item["parts"][3]["params"]["d_x_lower_num"] = Fraction(4)
+    with pytest.raises(CheckFailure, match="d: x interval"):
         check(item)
 
 
