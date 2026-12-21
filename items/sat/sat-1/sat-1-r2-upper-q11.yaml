@@ -20,48 +20,59 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the Kinnet River, the hydrologist and every reading in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted.
+  statement: 'The passage, the Kinnet River, the hydrologist and every reading in the graph are invented
+    for this form; no field study, data set or published text was consulted, quoted or adapted. Copy edit:
+    gpt-6-luna (openai) revised the item following independent editorial review.'
   registered:
     settings:
     - Kinnet River
 fingerprint:
-  task_shape: choose-data-to-support-hypothesis
+  task_shape: evaluate-two-threshold-claim
   concept: wetland-lowers-and-delays-peak
   evidence_kind: line-graph
-  direction: support-claim
+  direction: evaluate-both-thresholds
 passage:
   kind: text
   paragraphs:
-  - A hydrologist studying the invented Kinnet River wondered whether a restored wetland softens the surge that a heavy storm sends downstream. She read one gauge upstream of the wetland (solid line, filled dots) and one downstream of it (dashed line, open dots) every two hours after a storm began. She hypothesized that the downstream gauge would record a lower peak than the upstream gauge and that its peak would come later.
+  - A hydrologist studying the invented Kinnet River wondered whether a restored wetland softens the surge
+    that a heavy storm sends downstream. She read one gauge upstream of the wetland (solid line, filled
+    dots) and one downstream of it (dashed line, open dots) every two hours after a storm began. She hypothesized
+    that the downstream gauge would record a lower peak than the upstream gauge and that its peak would
+    come later.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses data from the graph to support the hydrologist's hypothesis?
+  text: Which choice most effectively uses data from the graph to determine whether the downstream peak was at least one-fifth lower than the upstream peak and occurred at least 2 hours later?
 figure:
   spec: figures/sat-1-r2-upper-q11.fig.yaml
   svg: figures/sat-1-r2-upper-q11.svg
-  alt: 'Line graph: River height after a storm. The horizontal axis shows Hours after the storm began, with the categories 0, 2, 4, 6, 8, 10 and 12; the vertical axis shows River height (feet) from 0 to 14. It shows Upstream gauge and Downstream gauge.'
-  long_description: 'Upstream gauge by hours after the storm began: 0: 2; 2: 7; 4: 12; 6: 9; 8: 6; 10: 4; 12: 3. Downstream gauge by hours after the storm began: 0: 3; 2: 4; 4: 8; 6: 10; 8: 7; 10: 5; 12: 4.'
+  alt: 'Line graph: River height after a storm. The horizontal axis shows Hours after the storm began,
+    with the categories 0, 2, 4, 6, 8, 10 and 12; the vertical axis shows River height (feet) from 0 to
+    14. It shows Upstream gauge and Downstream gauge.'
+  long_description: 'Upstream gauge by hours after the storm began: 0: 2; 2: 7; 4: 12; 6: 9; 8: 6; 10:
+    4; 12: 3. Downstream gauge by hours after the storm began: 0: 3; 2: 4; 4: 8; 6: 10; 8: 7; 10: 5; 12:
+    4.'
 options:
-  A: The upstream gauge peaked at 12 feet after 4 hours, while the downstream gauge peaked lower, at 9 feet, after 8 hours.
-  B: At the first reading, before the storm's surge arrived, the downstream gauge stood at 3 feet, higher than the upstream gauge's 2 feet.
-  C: The upstream gauge peaked at 12 feet after 4 hours, while the downstream gauge peaked lower, at 10 feet, after 6 hours.
-  D: Both gauges rose to a peak and then fell, and the peak at the downstream gauge was lower than the peak at the upstream gauge.
-key: C
+  A: The drop was one-sixth and the delay was 2 hours, so only the delay met its target.
+  B: The drop was one-fifth and the delay was 2 hours, so both targets were met.
+  C: The drop was one-sixth and the delay was zero hours, so neither target was met.
+  D: The drop was one-fifth and the delay was zero hours, so only the drop target was met.
+key: A
 support:
   quotes:
-  - the downstream gauge would record a lower peak than the upstream gauge and that its peak would come later
+  - the downstream gauge would record a lower peak than the upstream gauge and that its peak would come
+    later
 rationale:
 - type: paragraph
-  text: Choice C is correct. The hypothesis is that the downstream peak is lower and later than the upstream peak. The graph shows the upstream gauge peaking at 12 feet after 4 hours and the downstream gauge peaking at 10 feet after 6 hours, so this choice supports both parts.
+  text: Choice A is correct. The upstream peak is 12 feet at 4 hours and the downstream peak is 10 feet at 6 hours. The drop is 12−10=2 feet, or 2/12=one-sixth of the upstream peak, below the one-fifth minimum. The delay is 6−4=2 hours, meeting the minimum, so only the delay target is met.
 - type: paragraph
-  text: Choice A has the predicted pattern but reports a downstream peak of 9 feet after 8 hours; on the graph the downstream gauge reads 10 feet at 6 hours and 7 feet at 8 hours. Choice B gives true readings at the first reading, but they compare the gauges at one early time and say nothing about either peak. Choice D is accurate about the heights of the peaks but says nothing about when they came, so it supports only half of the hypothesis.
+  text: Choice B uses 10, the downstream peak, as the denominator instead of the upstream peak of 12, making the drop appear to be one-fifth. Choice C treats both peaks as occurring at the same time, giving zero delay, though the graph shows the downstream peak 2 hours later. Choice D combines both errors by using 10 as the denominator and reporting zero delay.
 distractors:
-- option: A
-  error: misread-peak
-  note: Gives the predicted pattern, but the downstream peak it reports does not match the graph in height or in time.
 - option: B
-  error: single-time-comparison
-  note: Accurate readings, but a comparison at one early time that makes the downstream gauge higher, which says nothing about either peak.
+  error: wrong-drop-denominator
+  note: Uses the downstream peak as the denominator; the drop must be compared with the upstream peak.
+- option: C
+  error: same-time-peaks
+  note: Treats the peaks as simultaneous, though the downstream peak comes 2 hours later.
 - option: D
-  error: height-only
-  note: Accurate, but it says nothing about when the peaks came, so it supports only the half of the hypothesis about a lower peak.
+  error: combines-denominator-and-delay-errors
+  note: Uses the downstream peak as the denominator and treats the peaks as simultaneous.

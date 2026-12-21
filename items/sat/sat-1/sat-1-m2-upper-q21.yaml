@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The three inequalities and the objective are composed for this form from general knowledge of systems of linear inequalities in two variables; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: The three inequalities and the objective are composed for this form from general knowledge of systems of linear inequalities in two variables; no published, practice or public-domain question was consulted, quoted or adapted. Edited by gpt-6-luna (openai) after independent review.
 fingerprint:
   task_shape: greatest-value-of-a-linear-expression-on-a-feasible-region
   concept: extreme-value-at-a-vertex
@@ -28,36 +28,36 @@ fingerprint:
   direction: find-maximum
 stem:
 - type: paragraph
-  text: If \(x + 2y \le 14\), \(x - y \ge 2\) and \(y \ge 0\), what is the greatest possible value of \(3x + y\)?
+  text: If \(x + 2y \le 14\), \(x - y \ge 2\) and \(y \ge 0\), what is the greatest possible value of \(x + 9y\)?
 options:
   A: \(6\)
-  B: \(22\)
+  B: \(14\)
   C: \(42\)
-  D: \(46\)
+  D: \(50\)
 key: C
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. The three inequalities bound a triangle whose vertices are the points where pairs of boundary lines meet: \(x - y = 2\) and \(y = 0\) meet at \((2, 0)\), \(x + 2y = 14\) and \(y = 0\) meet at \((14, 0)\), and \(x + 2y = 14\) and \(x - y = 2\) meet at \((6, 4)\). Because \(3x + y\) is linear, its greatest value on the triangle is at a vertex: \(3(2) + 0 = 6\), \(3(14) + 0 = 42\) and \(3(6) + 4 = 22\). The greatest is 42.'
+  text: 'Choice C is correct. The inequalities give \(x\le14-2y\) and \(x\ge y+2\), so \(3y+2\le14\) and \(y\le4\). Therefore \(x+9y\le14+7y\le42\). The point \((6,4)\) satisfies all three constraints and gives \(6+9(4)=42\), so the bound is attained and is greatest.'
 - type: paragraph
-  text: Choice A is incorrect because 6 is the value at \((2, 0)\), the smallest of the three vertices. Choice B is incorrect because 22 is the value at \((6, 4)\), where the two slanted boundary lines cross, which is not the greatest. Choice D is incorrect because 46 is the value at \((14, 4)\), a point that does not satisfy \(x + 2y \le 14\).
+  text: Choice A is incorrect because 6 is the value at the feasible point \((6,0)\), below the maximum. Choice B is incorrect because 14 is the value at \((14,0)\), which ignores the gain from increasing y. Choice D is incorrect because pairing the largest possible x-coordinate, 14, with the largest possible y-coordinate, 4, gives the infeasible point \((14,4)\); evaluating the stated expression there gives \(14+9(4)=50\).
 distractors:
 - option: A
-  error: smallest-vertex
-  note: Evaluates 3x + y at the vertex (2, 0), 3(2) + 0 = 6, which is the smallest of the three vertex values.
+  error: lower-feasible-value
+  note: Evaluates x + 9y at the feasible point (6, 0), 6 + 9(0) = 6, below the maximum.
 - option: B
-  error: intersection-of-the-slanted-lines
-  note: Evaluates 3x + y at (6, 4), 3(6) + 4 = 22, where the two slanted boundary lines cross, as if the greatest value had to be there.
+  error: x-axis-corner
+  note: Evaluates x + 9y at the feasible corner (14, 0), 14 + 9(0) = 14, ignoring the larger contribution available from y.
 - option: D
   error: combines-largest-x-and-largest-y
-  note: Pairs the largest x, 14, with the largest y, 4, 3(14) + 4 = 46, a point that violates x + 2y <= 14.
-skeleton: Find the corner points of the region the inequalities describe, evaluate the linear expression at each corner and pick the greatest.
+  note: Pairs the largest possible x-coordinate, 14, with the largest possible y-coordinate, 4, to get the infeasible point (14, 4), then evaluates the stated expression as 14 + 9(4) = 50.
+skeleton: Combine the inequalities to bound y, use the first inequality to bound the objective, then check that the intersection point attains the bound.
 params:
   a: 2
   c: 14
   d: 2
   z: 0
-  f: 3
-task: what is the greatest possible value of \(3x + y\)?
+  g: 9
+task: what is the greatest possible value of \(x + 9y\)?
 bindings:
 - in: stem
   text: \(x + <<a>>y \le <<c>>\)
@@ -66,4 +66,4 @@ bindings:
 - in: stem
   text: \(y \ge <<z>>\)
 - in: stem
-  text: \(<<f>>x + y\)
+  text: \(x + <<g>>y\)

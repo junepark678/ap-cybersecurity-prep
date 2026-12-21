@@ -28,7 +28,9 @@ points:
   x: 0
   y: 15
   mark: filled
+  label: {text: "(0, 15)"}
 - curve: f
   x: 2
   y: 7
   mark: filled
+  label: {text: "(2, 7)"}

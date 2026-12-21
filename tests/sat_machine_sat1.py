@@ -454,33 +454,35 @@ def check_q14() -> dict[str, Any]:
 
 # -- q16: a composite of linear functions ----------------------------------------------------------
 
-Q16_TASK = r"What is the value of \(g(4)\)?"
+Q16_TASK = r"What is the value of \(g(4)+g(10)\)?"
 Q16_BINDINGS = [
     bound("stem", r"\(f(x) = <<f_slope>>x - <<f_const>>\)"),
     bound("stem", r"\(g(f(x)) = <<h_slope>>x + <<h_const>>\)"),
-    bound("stem", r"\(g(<<input>>)\)"),
+    bound("stem", r"\(g(<<input>>)+g(<<input2>>)\)"),
 ]
 
 
 def check_q16() -> dict[str, Any]:
     item = load("sat-1-m1-q16")
-    f_slope, f_const, h_slope, h_const, target = inputs(
+    f_slope, f_const, h_slope, h_const, target, target2 = inputs(
         item,
         "f_slope",
         "f_const",
         "h_slope",
         "h_const",
         "input",
+        "input2",
         task=Q16_TASK,
         bindings=Q16_BINDINGS,
     )
     # Method 1: find the input x that f sends to the target, then evaluate the composite there.
     x = (target + f_const) / f_slope
-    by_inverse = h_slope * x + h_const
+    x2 = (target2 + f_const) / f_slope
+    by_inverse = h_slope * x + h_const + h_slope * x2 + h_const
     # Method 2: write g(u) = a u + b from g(f(x)) = h_slope x + h_const, then evaluate g(target).
     a = h_slope / f_slope
     b = h_const + a * f_const
-    by_formula = a * target + b
+    by_formula = a * target + b + a * target2 + b
     need(by_inverse == by_formula, f"{by_inverse} and {by_formula} disagree")
     # g is linear, so g(f(x)) = a(f_slope x - f_const) + b must equal the composite for every x.
     need(
@@ -492,20 +494,23 @@ def check_q16() -> dict[str, Any]:
     wrong = named_wrong(item)
     sign_slip = (target - f_const) / f_slope  # 3x = -1 for 3x - 5 = 4 read as 3x = 4 - 5
     need(
-        options[wrong["sign-slip-solving-inner"]] == h_slope * sign_slip + h_const,
+        options[wrong["sign-slip-solving-inner"]]
+        == h_slope * sign_slip + h_const + h_slope * x2 + h_const,
         "sign-slip-solving-inner is not the slipped inverse",
     )
     need(
-        options[wrong["evaluates-f-not-g"]] == f_slope * target - f_const,
-        "evaluates-f-not-g is not f at the input",
+        options[wrong["omits-first-addend"]] == h_slope * x2 + h_const,
+        "omits-first-addend does not report only the second addend",
     )
     need(
-        options[wrong["plugs-into-composite"]] == h_slope * target + h_const,
+        options[wrong["plugs-into-composite"]]
+        == h_slope * target + h_slope * target2 + 2 * h_const,
         "plugs-into-composite is not the composite at the input",
     )
     return record(
         "exact",
-        f"f(x) = {int(target)} at x = {x}, g({int(target)}) = {by_inverse}",
+        f"f(x) = {int(target)} at x = {x}; f(x) = {int(target2)} at x = {x2}; "
+        f"requested sum = {by_inverse}",
         ["invert f then evaluate the composite", "write g(u) = au + b and evaluate"],
     )
 
@@ -1287,13 +1292,17 @@ def check_q20() -> dict[str, Any]:
         need(options[wrong[error]] == line, f"{error} is not {line}")
     calc_reads(item, 0, 0.0, mean_y)
     slope, intercept = by_means
-    step = item["calculator_path"][1]
+    slope_step, intercept_step, centroid_step = item["calculator_path"][1:]
+    need(slope_step["expr"] == "(8*1044-36*204)/(8*204-36^2)", "the fit slope formula changed")
+    calc_reads(item, 1, 0.0, slope)
+    need(intercept_step["expr"] == "204/8-3*(36/8)", "the intercept formula changed")
+    calc_reads(item, 2, 0.0, intercept)
     need(
-        step["expr"] == f"{int(slope)}*{float(mean_x):g}+{int(intercept)}",
-        "the second calculator step is not the key evaluated at the mean week",
+        centroid_step["expr"] == f"{int(slope)}*{float(mean_x):g}+{int(intercept)}",
+        "centroid check changed",
     )
-    calc_reads(item, 1, 0.0, mean_y)
-    path_is(item, "evaluate", "evaluate")
+    calc_reads(item, 3, 0.0, mean_y)
+    path_is(item, "evaluate", "evaluate", "evaluate", "evaluate")
     return record(
         "exact",
         f"y = {slope}x + {intercept} through the means ({mean_x}, {mean_y})",
@@ -2044,8 +2053,9 @@ def check_l11() -> dict[str, Any]:
 # -- m2-lower q12: what a margin of error supports -------------------------------------------------
 
 L12_TASK = (
-    "Which of the following is the most appropriate conclusion about the mean trip time for all "
-    "riders, using the full margin of error?"
+    "Which of the following is the most appropriate conclusion about the population mean of "
+    "riders’ "
+    "reported typical trip times, using the full margin of error?"
 )
 L12_BINDINGS = [
     bound("stem", "<<n>> riders"),
@@ -2055,10 +2065,15 @@ L12_BINDINGS = [
     bound("path", "<<mean>>+<<margin>>"),
 ]
 L12_INTERVAL = re.compile(
-    r"The mean trip time for all riders is plausibly between (\d+) minutes and (\d+) minutes\."
+    r"The population mean of riders’ reported typical trip times plausibly lies from "
+    r"(\d+) to (\d+) minutes\."
 )
-L12_EXACT = re.compile(r"The mean trip time for all riders is exactly (\d+) minutes\.")
-L12_EACH = re.compile(r"Every rider's trip took between (\d+) minutes and (\d+) minutes\.")
+L12_EXACT = re.compile(
+    r"The population mean of riders’ reported typical trip times is exactly (\d+) minutes\."
+)
+L12_EACH = re.compile(
+    r"Every rider's reported typical trip time plausibly lies from (\d+) to (\d+) minutes\."
+)
 
 
 def reading(text: str) -> tuple[str, Fraction, Fraction]:
@@ -2163,7 +2178,7 @@ L14_TASK = r"What is the value of \(\tan A\)?"
 L14_BINDINGS = [
     bound("figure", "<<hyp>>", "segments.ab.label"),
     bound("figure", "<<leg>>", "segments.bc.label"),
-    bound("figure", "Right triangle ABC with two labelled sides", "title"),
+    bound("figure", "Right triangle ABC", "title"),
 ]
 
 
@@ -3052,6 +3067,17 @@ def check_u04() -> dict[str, Any]:
     grid = [[values[1 + 3 * r + c] for c in range(3)] for r in range(3)]
     table = item["stem"][1]
     need(
+        table["columns"] == U04_COLUMNS,
+        "the table headers do not identify commuter types and modes",
+    )
+    alt_rows = [
+        f"{table['columns'][0]} {row[0]}, "
+        + ", ".join(f"{name} {value}" for name, value in zip(table["columns"][1:], row[1:]))
+        for row in table["rows"]
+    ]
+    expected_alt = ". ".join(alt_rows) + "."
+    need(table["alt"] == expected_alt, "the table accessibility text does not match its cells")
+    need(
         [[Fraction(cell) for cell in row[1:]] for row in table["rows"]] == grid,
         "the table of the stem is not the params",
     )
@@ -3252,8 +3278,8 @@ def check_u07() -> dict[str, Any]:
 
 # -- q08: a line from its two intercepts --------------------------------------------------------
 
-U08_TASK = "Which of the following is an equation of the line?"
-U08_BINDINGS = [bound("stem", r"\(x = <<xi>>\)"), bound("stem", r"\(y = -<<yi>>\)")]
+U08_TASK = "which of the following is an equation of the line?"
+U08_BINDINGS = [bound("stem", r"\(a+b=<<a_sum>>\)"), bound("stem", r"\(a-b=<<a_difference>>\)")]
 STANDARD = re.compile(r"\\\((-?)(\d*)x ([+-]) (\d*)y = (-?\d+)\\\)")
 
 
@@ -3269,18 +3295,22 @@ def standard_form(text: str) -> tuple[Fraction, Fraction, Fraction]:
 
 def check_u08() -> dict[str, Any]:
     item = lu(8)
-    xi, yi = inputs(item, "xi", "yi", task=U08_TASK, bindings=U08_BINDINGS)
+    total, difference = inputs(item, "a_sum", "a_difference", task=U08_TASK, bindings=U08_BINDINGS)
+    xi, yi = (total + difference) / 2, (difference - total) / 2
     stem_says(
         item,
-        rf"a line crosses the \(x\)-axis at \(x = {int(xi)}\) and the \(y\)-axis at "
-        rf"\(y = -{int(yi)}\)",
+        r"a line crosses the \(x\)-axis at a positive value \(a\) "
+        r"and the \(y\)-axis at a negative value \(b\)",
     )
+    stem_says(item, rf"\(a+b={int(total)}\) and \(a-b={int(difference)}\)")
     forms = {letter: standard_form(text) for letter, text in item["options"].items()}
     # Method 1: the intercepts each option makes, C/A and C/B.
     cross = {k: (c / a, c / b) for k, (a, b, c) in forms.items()}
-    by_intercepts = [k for k, pair in cross.items() if pair == (xi, -yi)]
+    by_intercepts = [
+        k for k, (u, v) in cross.items() if u > 0 > v and u + v == total and u - v == difference
+    ]
     keyed(item, by_intercepts)
-    # Method 2: substitute the two points the stem names into each equation.
+    # Method 2: solve the system and substitute the two intercepts into each equation.
     by_points = [
         k for k, (a, b, c) in forms.items() if a * xi + b * 0 == c and a * 0 + b * -yi == c
     ]
@@ -3301,7 +3331,10 @@ def check_u08() -> dict[str, Any]:
         f"x-intercept {int(xi)}, y-intercept -{int(yi)}: "
         f"{int(forms[item['key']][0])}x - {int(-forms[item['key']][1])}y = "
         f"{int(forms[item['key']][2])}",
-        ["intercepts of each option, C/A and C/B", "the two named points substituted in each"],
+        [
+            "intercepts of each option, C/A and C/B",
+            "the two derived intercepts substituted in each",
+        ],
     )
 
 
@@ -3309,15 +3342,18 @@ def check_u08() -> dict[str, Any]:
 
 U09_TASK = r"What is the area of triangle \(DEF\)?"
 U09_BINDINGS = [
-    bound("stem", r"length of \(AB\) is <<ab>>"),
-    bound("stem", r"the length of \(DE\) is <<de>>"),
-    bound("stem", r"the area of triangle \(ABC\) is <<area>>"),
+    bound("stem", r"The lengths of \(AB\) and \(DE\) sum to <<side_sum>>"),
+    bound("stem", r"and \(DE\) is <<side_difference>> units longer than \(AB\)"),
+    bound("stem", r"The area of triangle \(ABC\) is <<area>>"),
 ]
 
 
 def check_u09() -> dict[str, Any]:
     item = lu(9)
-    ab, de, area = inputs(item, "ab", "de", "area", task=U09_TASK, bindings=U09_BINDINGS)
+    side_sum, side_difference, area = inputs(
+        item, "side_sum", "side_difference", "area", task=U09_TASK, bindings=U09_BINDINGS
+    )
+    ab, de = (side_sum - side_difference) / 2, (side_sum + side_difference) / 2
     stem_says(
         item,
         r"Triangle \(ABC\) is similar to triangle \(DEF\), where \(A\), \(B\) and \(C\) "
@@ -3328,8 +3364,15 @@ def check_u09() -> dict[str, Any]:
     # Method 2: no ratio of the two sides is formed. A right triangle with leg AB and the area given
     # has the other leg 2 area / AB and so a tangent (the ratio of its own legs); the similar
     # triangle with leg DE has the leg DE x tangent, and its area is read by the shoelace formula.
-    tangent = (2 * area / ab) / ab
-    by_legs = shoelace([(Fraction(0), Fraction(0)), (de, Fraction(0)), (Fraction(0), de * tangent)])
+    sides = [
+        (a, side_sum - a) for a in range(1, int(side_sum)) if side_sum - 2 * a == side_difference
+    ]
+    need(len(sides) == 1, "expected one pair of positive integer sides")
+    short, long = sides[0]
+    tangent = (2 * area / short) / short
+    by_legs = shoelace(
+        [(Fraction(0), Fraction(0)), (long, Fraction(0)), (Fraction(0), long * tangent)]
+    )
     need(by_ratio == by_legs, f"{by_ratio} and {by_legs} disagree")
     options = numeric_options(item)
     key_letter(item, options, by_ratio)
@@ -3350,7 +3393,9 @@ def check_u09() -> dict[str, Any]:
 # -- q10: a quotient of powers ------------------------------------------------------------------
 
 U10_TASK = "is equivalent to which of the following?"
-U10_BINDINGS = [bound("stem", r"\(\frac{(<<a>>x^<<b>>y)^<<c>>}{<<d>>xy^<<e>>}\)")]
+U10_BINDINGS = [
+    bound("stem", r"\(\frac{\left((x^<<b>>/y)(<<a>>y^<<e>>/x)\right)^<<c>>}{<<d>>xy^<<e>>}\)")
+]
 MONOMIAL = re.compile(r"\\\((\d*)x\^(\d+)y(?:\^(\d+))?\\\)")
 
 
@@ -3382,13 +3427,13 @@ def check_u10() -> dict[str, Any]:
     item = lu(10)
     a, b, c, d, e = inputs(item, "a", "b", "c", "d", "e", task=U10_TASK, bindings=U10_BINDINGS)
     # Method 1: the laws of exponents, factor by factor.
-    by_laws = (a**c / d, int(b * c - 1), int(c - e))
+    by_laws = (a**c / d, int((b - 1) * c - 1), int((e - 1) * c - e))
     options = {letter: monomial(text) for letter, text in item["options"].items()}
     keyed(item, [k for k, m in options.items() if m == by_laws])
 
     # Method 2: evaluate the expression and each option at several exact points.
     def value(x: Fraction, y: Fraction) -> Fraction:
-        return (a * x**b * y) ** int(c) / (d * x * y**e)
+        return ((x**b / y) * (a * y**e / x)) ** int(c) / (d * x * y**e)
 
     points = [
         (Fraction(2), Fraction(3)),
@@ -3405,10 +3450,14 @@ def check_u10() -> dict[str, Any]:
     co, mx, my = by_laws
     need(options[wrong["coefficient-not-divided"]] == (a**c, mx, my), "coefficient-not-divided")
     need(
-        options[wrong["exponents-added-when-dividing"]] == (co, int(b * c + 1), int(c + e)),
+        options[wrong["exponents-added-when-dividing"]]
+        == (co, int((b - 1) * c + 1), int((e - 1) * c + e)),
         "exponents-added-when-dividing",
     )
-    need(options[wrong["numerator-only"]] == (a**c, int(b * c), int(c)), "numerator-only")
+    need(
+        options[wrong["numerator-only"]] == (a**c, int((b - 1) * c), int((e - 1) * c)),
+        "numerator-only",
+    )
 
     need(
         not key_alone_agrees_most(options, item["key"]),
@@ -3416,7 +3465,8 @@ def check_u10() -> dict[str, Any]:
     )
     return record(
         "exact",
-        f"({int(a)}x^{int(b)}y)^{int(c)} / ({int(d)}xy^{int(e)}) = {co}x^{mx}y",
+        f"(({int(a)}x^{int(b - 1)}y^{int(e - 1)})^{int(c)}) "
+        f"/ ({int(d)}xy^{int(e)}) = {co}x^{mx}y^{my}",
         ["laws of exponents factor by factor", "evaluation at three exact points"],
     )
 
@@ -3479,7 +3529,7 @@ U12_BINDINGS = [
     bound("path", "(<<hi>>-<<lo>>)/2"),
 ]
 MARGIN_CLAIM = re.compile(
-    r"The margin of error is (\d+\.\d) millimeters, so (.+) is (likely|certain|unlikely) "
+    r"The margin of error is (\d+\.\d) millimeters, so (.+) is (likely|plausibly|certain|unlikely) "
     r"within (\d+\.\d) millimeters of (.+)\."
 )
 
@@ -3511,7 +3561,7 @@ def check_u12() -> dict[str, Any]:
     shown = bc_items.number_text(margin)
     expected = (
         f"The margin of error is {shown} millimeters, so the mean wing length of all moths in "
-        f"the field is likely within {shown} millimeters of the sample mean."
+        f"the field is plausibly within {shown} millimeters of the sample mean."
     )
     keyed(item, [k for k, t in options.items() if t == expected])
     # Method 2: read the four statements from their own words and keep the one whose margin sits
@@ -3525,7 +3575,7 @@ def check_u12() -> dict[str, Any]:
         and middle - named == lo
         and middle + named == hi
         and subject == "the mean wing length of all moths in the field"
-        and sure == "likely"
+        and sure == "plausibly"
         and origin == "the sample mean"
     ]
     keyed(item, fits)
@@ -3538,9 +3588,15 @@ def check_u12() -> dict[str, Any]:
     second = "the mean wing length of a second random sample of moths from the field"
     each = "the wing length of each moth in the field"
     expected_claims = {
-        "width-as-margin": (width, mean_all, "likely", width, "the sample mean"),
-        "applies-to-a-second-sample": (margin, second, "likely", margin, "the first sample mean"),
-        "width-applied-to-each-moth": (width, each, "likely", width, "the sample mean"),
+        "width-as-margin": (width, mean_all, "plausibly", width, "the sample mean"),
+        "applies-to-a-second-sample": (
+            margin,
+            second,
+            "plausibly",
+            margin,
+            "the first sample mean",
+        ),
+        "width-applied-to-each-moth": (width, each, "plausibly", width, "the sample mean"),
     }
     for error, claim in expected_claims.items():
         need(
@@ -3555,7 +3611,7 @@ def check_u12() -> dict[str, Any]:
         [k for k, c in read.items() if c[1] == mean_all and k != item["key"]] != [],
         "no wrong option shares the key's reading of the population",
     )
-    need({r[2] for r in read.values()} == {"likely"}, "every option is hedged the same way")
+    need({r[2] for r in read.values()} == {"plausibly"}, "every option is hedged the same way")
     path_is(item, "evaluate")
     path_exprs(item, f"({bc_items.number_text(hi)}-{bc_items.number_text(lo)})/2")
     calc_reads(item, 0, 0.0, margin)
@@ -3831,16 +3887,17 @@ def check_u16() -> dict[str, Any]:
 # -- q17: infinitely many solutions ---------------------------------------------------------------
 
 U17_TASK = r"what is the value of \(b - a\)?"
-U17_BINDINGS = [bound("stem", r"\(a(<<p>>x - <<q>>) + <<r>> = <<s>>x + b\)")]
+U17_BINDINGS = [bound("stem", r"\(a(<<p>>x - <<q>>) + <<r>> = (b + <<t>>)x + b\)")]
 
 
 def check_u17() -> dict[str, Any]:
     item = lu(17)
-    p, q, r, s = inputs(item, "p", "q", "r", "s", task=U17_TASK, bindings=U17_BINDINGS)
+    p, q, r, t = inputs(item, "p", "q", "r", "t", task=U17_TASK, bindings=U17_BINDINGS)
     stem_says(item, "If the equation has infinitely many solutions")
     # Method 1: equal coefficients of x and equal constants.
-    a_value = s / p
+    a_value = (r + t) / (p + q)
     b_value = -q * a_value + r
+    need(p * a_value == b_value + t, "coefficient constraint")
     by_coefficients = b_value - a_value
     # Method 2: scan whole constants and keep the pairs for which the two sides agree at three
     # different values of x (a line that agrees at two points is the same line).
@@ -3848,7 +3905,7 @@ def check_u17() -> dict[str, Any]:
         (Fraction(a), Fraction(b))
         for a in range(-60, 61)
         for b in range(-200, 201)
-        if all(a * (p * x - q) + r == s * x + b for x in (0, 1, 2))
+        if all(a * (p * x - q) + r == (b + t) * x + b for x in (0, 1, 2))
     ]
     need(pairs == [(a_value, b_value)], f"the scan finds {pairs}")
     options = numeric_options(item)
@@ -3863,7 +3920,7 @@ def check_u17() -> dict[str, Any]:
     need(options[wrong["subtracts-in-the-wrong-order"]] == a_value - b_value, "wrong-order")
     return record(
         "exact",
-        f"a = {a_value}, b = {b_value}, b - a = {by_coefficients}",
+        f"3a = b + {t}, -{q}a + {r} = b: a = {a_value}, b = {b_value}, b - a = {by_coefficients}",
         ["coefficient and constant matching", "scan of pairs of constants, three points tested"],
     )
 
@@ -3874,7 +3931,7 @@ U18_TASK = "What is the value of \\(k\\)?"
 U18_BINDINGS = [
     bound(
         "stem",
-        r"\(\frac{\sqrt[<<index>>]{x^k}\,\sqrt[<<inner>>]{x^<<inner_power>>}}{\sqrt{x}}\)",
+        r"\(\frac{\sqrt[<<index>>]{x^k}\,\sqrt[<<inner>>]{x^{<<inner_power>>k-<<inner_offset>>}}}{\sqrt{x}}\)",
     ),
     bound("stem", r"\(\sqrt[<<root>>]{x^<<root_power>>}\)"),
 ]
@@ -3882,11 +3939,12 @@ U18_BINDINGS = [
 
 def check_u18() -> dict[str, Any]:
     item = lu(18)
-    index, inner, inner_power, root, root_power = inputs(
+    index, inner, inner_power, inner_offset, root, root_power = inputs(
         item,
         "index",
         "inner",
         "inner_power",
+        "inner_offset",
         "root",
         "root_power",
         task=U18_TASK,
@@ -3898,14 +3956,16 @@ def check_u18() -> dict[str, Any]:
         rf") is equivalent to \(\sqrt[{int(root)}]{{x^{int(root_power)}}}\). What is the value",
     )
     # Method 1: every radical as a rational power; equal exponents give a linear equation in k.
-    by_exponents = index * (root_power / root - inner_power / inner + Fraction(1, 2))
+    by_exponents = (root_power / root + inner_offset / inner + Fraction(1, 2)) / (
+        Fraction(1, index) + inner_power / inner
+    )
 
     # Method 2: the radicals themselves, in floating point at two different positive values of x;
     # the k that makes both sides agree is found by bisection (the left side grows with k).
     def left(x: float, k: float) -> float:
         return (
             (x**k) ** (1 / float(index))
-            * (x ** float(inner_power)) ** (1 / float(inner))
+            * (x ** (float(inner_power) * k - float(inner_offset))) ** (1 / float(inner))
             / (x**0.5)
         )
 
@@ -3930,7 +3990,8 @@ def check_u18() -> dict[str, Any]:
     half = Fraction(1, 2)
     need(
         lib.parse(wrong["multiplies-by-the-denominator"])
-        == index * (root_power / root - inner_power / inner - half),
+        == (root_power / root + inner_offset / inner - half)
+        / (Fraction(1, index) + inner_power / inner),
         "multiplies-by-the-denominator",
     )
     need(
@@ -3939,12 +4000,14 @@ def check_u18() -> dict[str, Any]:
     )
     need(
         lib.parse(wrong["inverts-the-right-exponent"])
-        == index * (root / root_power - inner_power / inner + half),
+        == (root / root_power + inner_offset / inner + half)
+        / (Fraction(1, index) + inner_power / inner),
         "inverts-the-right-exponent",
     )
     return record(
         "exact",
-        f"k/{int(index)} + {inner_power}/{inner} - 1/2 = {root_power}/{root}: k = {by_exponents}",
+        f"k/{int(index)} + ({inner_power}k - {inner_offset})/{inner} - 1/2 "
+        f"= {root_power}/{root}: k = {by_exponents}",
         ["rational exponents equated", "the radicals evaluated at two values of x"],
         key,
     )
@@ -3972,7 +4035,7 @@ def design_of(stem: str) -> dict[str, Any]:
         else "higher"
         if "had a higher mean weekly planning time than" in stem
         else None,
-        "beyond_chance": "larger than would be expected from random selection alone" in stem,
+        "beyond_chance": "sampling variability in the difference would typically explain" in stem,
     }
 
 
@@ -4067,8 +4130,9 @@ def check_u19() -> dict[str, Any]:
         f"Of the {int(n)} teachers, {int(users)} had chosen to use the app and {int(others)} had "
         "not.",
         "The teachers who used the app had a lower mean weekly planning time than the teachers who "
-        "did not, and the difference was larger than would be expected from random selection "
-        "alone.",
+        "did not.",
+        "The estimated difference is larger than the sampling variability in the difference would "
+        "typically explain.",
     )
     stem = " ".join(b["text"] for b in item["stem"] if b["type"] == "paragraph")
     design = design_of(stem)
@@ -4118,26 +4182,43 @@ def check_u19() -> dict[str, Any]:
 U20_TASK = "What is the distance between these two points?"
 U20_BINDINGS = [
     bound("stem", r"\(x^<<power>> + y^<<power>> - <<b>>x + <<c>>y = <<rhs>>\)"),
-    bound("stem", r"\(y = <<line>>\)"),
+    bound("stem", r"\(<<line_a>>x + <<line_b>>y = <<line_c>>\)"),
 ]
 
 
 def check_u20() -> dict[str, Any]:
     item = lu(20)
-    power, b, c, rhs, line = inputs(
-        item, "power", "b", "c", "rhs", "line", task=U20_TASK, bindings=U20_BINDINGS
+    power, b, c, rhs, line_a, line_b, line_c = inputs(
+        item,
+        "power",
+        "b",
+        "c",
+        "rhs",
+        "line_a",
+        "line_b",
+        "line_c",
+        task=U20_TASK,
+        bindings=U20_BINDINGS,
     )
     need(power == 2, "this check reads a circle")
     stem_says(item, "intersects the circle at two points")
     # Method 1: complete the square, then the Pythagorean theorem for half the chord.
     cx, cy = b / 2, -c / 2
     radius = exact_root(rhs + cx * cx + cy * cy)
-    distance = abs(line - cy)
+    distance = abs(line_a * cx + line_b * cy - line_c) / exact_root(
+        line_a * line_a + line_b * line_b
+    )
     by_circle = 2 * exact_root(radius * radius - distance * distance)
-    # Method 2: the two points on the line, found by scanning whole x in the equation itself.
-    hits = [Fraction(x) for x in range(-200, 201) if x * x + line * line - b * x + c * line == rhs]
-    need(len(hits) == 2, f"the scan finds {hits}")
-    by_scan = hits[1] - hits[0]
+    # Method 2: substitute the line equation into the circle and measure the two roots.
+    # Substitute y=(line_c-line_a*x)/line_b into the circle and solve the resulting quadratic.
+    qa = line_b * line_b + line_a * line_a
+    qb = -2 * line_a * line_c - b * line_b * line_b - c * line_a * line_b
+    qc = line_c * line_c + c * line_b * line_c - rhs * line_b * line_b
+    disc = qb * qb - 4 * qa * qc
+    root_disc = exact_root(disc)
+    hits = sorted(((-qb - root_disc) / (2 * qa), (-qb + root_disc) / (2 * qa)))
+    need(len(hits) == 2 and root_disc > 0, f"substitution gives {hits}")
+    by_scan = (hits[1] - hits[0]) * exact_root(line_a * line_a + line_b * line_b) / line_b
     need(by_circle == by_scan, f"{by_circle} and {by_scan} disagree")
     options = numeric_options(item)
     key_letter(item, options, by_circle)
@@ -4148,7 +4229,7 @@ def check_u20() -> dict[str, Any]:
     need(distance != 0, "a line through the center would make the diameter the chord")
     return record(
         "exact",
-        f"center ({cx}, {cy}), radius {radius}, chord at y = {int(line)}: {by_circle}",
+        f"center ({cx}, {cy}), radius {radius}, secant distance {distance}: {by_circle}",
         [
             "complete the square, half chord by Pythagoras",
             "whole x on the line found in the equation",
@@ -4158,18 +4239,19 @@ def check_u20() -> dict[str, Any]:
 
 # -- q21: the greatest value of a linear expression on a region ---------------------------------
 
-U21_TASK = r"what is the greatest possible value of \(3x + y\)?"
+U21_TASK = r"what is the greatest possible value of \(x + 9y\)?"
 U21_BINDINGS = [
     bound("stem", r"\(x + <<a>>y \le <<c>>\)"),
     bound("stem", r"\(x - y \ge <<d>>\)"),
     bound("stem", r"\(y \ge <<z>>\)"),
-    bound("stem", r"\(<<f>>x + y\)"),
+    bound("stem", r"\(x + <<g>>y\)"),
 ]
 
 
 def check_u21() -> dict[str, Any]:
     item = lu(21)
-    a, c, d, z, f = inputs(item, "a", "c", "d", "z", "f", task=U21_TASK, bindings=U21_BINDINGS)
+    a, c, d, z, g = inputs(item, "a", "c", "d", "z", "g", task=U21_TASK, bindings=U21_BINDINGS)
+    f = Fraction(1)
     need(z == 0, "this check reads the region above the x-axis")
 
     def feasible(x: Fraction, y: Fraction) -> bool:
@@ -4187,33 +4269,39 @@ def check_u21() -> dict[str, Any]:
                 if feasible(x, y):
                     corners.append((x, y))
     need(len(corners) == 3, f"the region has {len(corners)} corners")
-    values = {corner: f * corner[0] + corner[1] for corner in corners}
+    values = {corner: f * corner[0] + g * corner[1] for corner in corners}
     by_corners = max(values.values())
     # Method 2, written without `feasible`: row by row. For a whole y at or above the floor,
     # x - y >= d gives x >= d + y and x + a y <= c gives x <= c - a y; a row is empty when the
-    # bounds cross, and on a row the largest value of f x + y is at its largest x, c - a y.
+    # bounds cross, and on a row the largest value of f x + g y is at its largest x, c - a y.
     best = None
     for y in range(int(z), 200):
         x_low, x_high = d + y, c - a * y
         if x_low > x_high:
             continue
-        value = f * x_high + y
+        value = f * x_high + g * y
         best = value if best is None or value > best else best
     need(best is not None and best == by_corners, f"the rows give {best}, the corners {by_corners}")
-    # The bound behind it: f x + y <= f (c - a y) + y = f c - (f a - 1) y <= f c for y >= 0, reached
-    # at (c, 0), which meets each of the three original conditions as they are written.
-    need(f * a >= 1 and z == 0 and f * c == by_corners, "the bound f c is not the greatest value")
-    need(c + a * 0 <= c and c - 0 >= d and 0 >= z, "the point (c, 0) is not on the region")
+    # Independently combine the inequalities: x <= c-a*y and x >= d+y imply
+    # (a+1)y <= c-d. Substitution into the objective gives the sharp bound at the crossing.
+    y_bound = (c - d) / (a + 1)
+    sharp_bound = f * (c - a * y_bound) + g * y_bound
+    need(
+        y_bound == 4 and sharp_bound == 42 and by_corners == sharp_bound,
+        "the combined bound is not sharp",
+    )
+    need(
+        feasible(Fraction(6), Fraction(4)) and f * 6 + g * 4 == sharp_bound,
+        "(6, 4) does not attain the bound",
+    )
     options = numeric_options(item)
     key_letter(item, options, by_corners)
     wrong = named_wrong(item)
-    low_corner = min(values, key=values.get)
-    middle = next(k for k in corners if k[0] > 0 and k[1] > 0)
-    need(options[wrong["smallest-vertex"]] == values[low_corner], "smallest-vertex")
-    need(options[wrong["intersection-of-the-slanted-lines"]] == values[middle], "intersection")
+    need(options[wrong["lower-feasible-value"]] == 6, "small-value distractor")
+    need(options[wrong["x-axis-corner"]] == 14, "x-axis distractor")
     most = (max(k[0] for k in corners), max(k[1] for k in corners))
     need(not feasible(*most), "the largest x and the largest y together must be infeasible")
-    need(options[wrong["combines-largest-x-and-largest-y"]] == f * most[0] + most[1], "combines")
+    need(options[wrong["combines-largest-x-and-largest-y"]] == 50, "combines")
     return record(
         "exact",
         "corners "

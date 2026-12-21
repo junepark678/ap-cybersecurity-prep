@@ -1,0 +1,32 @@
+[
+  {
+    "id": "C04",
+    "item": "sat-1-m2-upper-q04",
+    "item_hash": "21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3",
+    "slot_hash": "e7cff123b07eb94fbf8385d821ed638ba1fe4cdd24dfb9088429f466ff368cc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The bicycle column contains 60 commuters, including 27 students, giving 9/20 (0.45). The text alternative preserves every table entry.",
+    "findings": []
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-m2-upper-q17",
+    "item_hash": "db3d9d1d55910381b8608f6102ec72179dd5f9965c323ca606f1e9e62df5688c",
+    "slot_hash": "c62d8ac35e7fe4d07f226520156f28f229406106c0d87ab4ccb40cf2666530d7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Matching both coefficients and constants gives a = 4 and b = −11, so b − a = −15. The three alternatives match distinct reporting or arithmetic errors.",
+    "findings": []
+  },
+  {
+    "id": "C21",
+    "item": "sat-1-m2-upper-q21",
+    "item_hash": "fbdf80174cb2eda2d5a2050c2116464931cc85ec6edc13dd63756a1e07d3dc69",
+    "slot_hash": "c94fe1d48ee9a0e5014fc7433bbb550986da25cf78484f6f2e8deac42ac170cf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The constraints give y ≤ 4 and x + 9y ≤ 42. The feasible point (6, 4) attains 42, and the alternative explanations are numerically correct.",
+    "findings": []
+  }
+]

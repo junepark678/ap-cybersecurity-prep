@@ -1,0 +1,687 @@
+[
+  {
+    "id": "A01",
+    "item": "sat-1-m1-q01",
+    "item_hash": "12f7c2c8785efac4bbb87817ab0461fd41ed750fae74e693e8d74f75d2d7bd5f",
+    "slot_hash": "8663444ce288354f5883711b15480f9e6e6c0853a2a472cb1115e751d08e2eb6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D. Distribution gives 2x = 22. Each alternative follows its stated constant or distribution error.",
+    "findings": []
+  },
+  {
+    "id": "A02",
+    "item": "sat-1-m1-q02",
+    "item_hash": "ff3a8f98d2e7472c844d3bd806d00b8e7341eca21df15ec42d9f724e105ab1d5",
+    "slot_hash": "81c4fe5a252487acec6857ff33c3e89e6abb9b77bfbe69530ea3d2a2a91407df",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "B fits the vertex, opening and marked points. The rendered parabola strikes through its function label.",
+    "findings": [
+      {
+        "kind": "legibility",
+        "summary": "Move the y = f(x) label off the right branch. The branch crosses the label near SVG coordinates (312, 106)."
+      }
+    ]
+  },
+  {
+    "id": "A03",
+    "item": "sat-1-m1-q03",
+    "item_hash": "9ea2d5df9d1abe43c28530d4761bfd9e8a481dffb8f9bb90e39f16c67b357ad3",
+    "slot_hash": "30e55fe21ef87908a5bf44055712619ed143f95f1ceb5708d6de2ea515b1de27",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. The rate is 8 liters per minute over 120 minutes. Each distractor models a different unit error.",
+    "findings": []
+  },
+  {
+    "id": "A04",
+    "item": "sat-1-m1-q04",
+    "item_hash": "f65c5ad9a6e0c308c11e71d8312fed805153e2fab459f1723807427c769478cb",
+    "slot_hash": "44fed213ba8540d8effd37aec38bf5c0b60e4e25329de7bc0ba2089545e053bd",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. The two rectangles give 58. The complementary cutout calculation and all three distractors agree.",
+    "findings": []
+  },
+  {
+    "id": "A05",
+    "item": "sat-1-m1-q05",
+    "item_hash": "9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48",
+    "slot_hash": "0949805b4d318c4120aa077b1195edbc4d38780e0ca74447155cb0d5a9d64293",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "26. The shown points give a starting amount of 4 and rate of 2. The linear stem licenses extrapolation to hour 11.",
+    "findings": []
+  },
+  {
+    "id": "A06",
+    "item": "sat-1-m1-q06",
+    "item_hash": "19442ef670ed81d44585fdffec7b0a83642a5b23ee8bcc67a995b0b88faa0449",
+    "slot_hash": "2541585956e3c572c069837380db9fbe4c0a9e1971a9d9418893c3166d14e3c1",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "8. The two roots are 8 and −15 and only 8 can be a width. The length of 15 is a plausible numeric error.",
+    "findings": []
+  },
+  {
+    "id": "A07",
+    "item": "sat-1-m1-q07",
+    "item_hash": "7d4a65a73c6997ddd7060ca96991161ee0a8685b3feee6162431d86e45a3579e",
+    "slot_hash": "d98e98adbf72e27cb674674c72bcaa5ec2df876cebe046ff379e93d81a690d54",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. Substitution fixes the intercept at 11. The three distractors preserve recognizable slope or point errors.",
+    "findings": []
+  },
+  {
+    "id": "A08",
+    "item": "sat-1-m1-q08",
+    "item_hash": "321689bb14428d72678bdc0d1ff1c329d374b50f71b67ac3022d39d00f40c22d",
+    "slot_hash": "76eedaac00740ebbc52070eea8173d07912878ec157d53474a820e22190c8d5f",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D. The positive-x intersection is (5, 20). All distractors extract another coordinate and the graph path agrees.",
+    "findings": []
+  },
+  {
+    "id": "A09",
+    "item": "sat-1-m1-q09",
+    "item_hash": "092ad6f59d26ace6059d4754e99e5718d7605dd45404f2b93a411d9d1f5f312d",
+    "slot_hash": "ea8b8fe4a0a44cf04a0f6b6879500cb76fc0a4cfe4e3b9d9aaf7c7c50a5fbf0e",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "312.5. The two price multipliers combine to 0.9. The exact result fits the entry limit and the reverse-operation distractors check out.",
+    "findings": []
+  },
+  {
+    "id": "A10",
+    "item": "sat-1-m1-q10",
+    "item_hash": "8229fd2642668982495730f4136185de2071f0565085854b2f5019a2e29dc89a",
+    "slot_hash": "71c5b73048348ec134d4bef2cd16b659073eead0553c155eb2104ecd26b11c78",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. The totals give 40 student and 30 adult tickets. All other options match their stated wrong counts or arithmetic.",
+    "findings": []
+  },
+  {
+    "id": "A11",
+    "item": "sat-1-m1-q11",
+    "item_hash": "172a61f8d121654c2ea667bf2e27edeb292a76a90fe532a24ca725b93d8dab2a",
+    "slot_hash": "814346e133e434265dfc3a0eb11dfdf4276e551ed2ed0a36f831f08ec91dd2e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D. The product has middle coefficient 5, and subtracting the second expression leaves constant −7. The three sign-error paths match.",
+    "findings": []
+  },
+  {
+    "id": "A12",
+    "item": "sat-1-m1-q12",
+    "item_hash": "d93ae7989712b6fc89a4a4bc2327fff3c9bf2b0b57c3b96c25ef0dc964732cfc",
+    "slot_hash": "180ffbd60254155c1b736d30d17f4e85fe4c4dc800ddd4b317d6cf28868cf4c9",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "42. The two base angles are equal and the angle sum fixes x at 16. All three numeric distractors report other quantities.",
+    "findings": []
+  },
+  {
+    "id": "A13",
+    "item": "sat-1-m1-q13",
+    "item_hash": "5c6eb09f15888acfdb20d6a6c8a62cbb5e955ce52aff77a1b15b14ec79644fdb",
+    "slot_hash": "d54cb2d34d4d90db583812ee64ad21935a033b0826056207dc7808b0e7848a65",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C is the unique pair satisfying both inequalities. B tests the strict boundary and D tests the inclusive boundary.",
+    "findings": []
+  },
+  {
+    "id": "A14",
+    "item": "sat-1-m1-q14",
+    "item_hash": "192eacbeb6cad26ba9de8b5bcac413ae01f8f596022f429bd5ba738ed420571b",
+    "slot_hash": "9bd7ce801750df099683c7f74c62aed2fed721dc13c7b637587e23f6f8e8fff7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. The bar counts give mean 2.65 and median 2.5. All three alternative differences reproduce their stated errors.",
+    "findings": []
+  },
+  {
+    "id": "A15",
+    "item": "sat-1-m1-q15",
+    "item_hash": "0cc793f320989b2eae9342c09597bad0507fed51e97ac896545b9f09b51d0d48",
+    "slot_hash": "89485dbffeb1bad6337a0d05056f2719f7741ee6a81a6dc579316c67ff0f0f07",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. The quadratic opens up and has its vertex at (3, −11). The options include the input and initial value as plausible confusions.",
+    "findings": []
+  },
+  {
+    "id": "A16",
+    "item": "sat-1-m1-q16",
+    "item_hash": "879d4039973e8ccb618fc355311ed475047c1ce71e67609f689960056d24d406",
+    "slot_hash": "2b621ce51a0f0948d65173700809a3fe5cc98f4b9001172195a2d7b5fbb27e3d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C. The correct sum is 50. The distractor D rationale reaches 86, but its metadata describes only the first evaluation.",
+    "findings": [
+      {
+        "kind": "distractor",
+        "summary": "The D metadata stops after substituting 4 into 6x + 1, which yields 25. Include substituting 10 and adding 25 + 61 to reproduce choice D."
+      }
+    ]
+  },
+  {
+    "id": "A17",
+    "item": "sat-1-m1-q17",
+    "item_hash": "6239deed285d5d90f1035e306942ab680eed51381416e119f5dc16f10c1cbb7b",
+    "slot_hash": "58cdd14bb0f42a72b0d0b7a512f0a084468f1ec93fb43699dca5f1481af11c55",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "9. Squaring yields candidates 6 and 9. The original equation rejects 6, and the displayed graphing route also isolates 9.",
+    "findings": []
+  },
+  {
+    "id": "A18",
+    "item": "sat-1-m1-q18",
+    "item_hash": "7ddb9e27467edb39c5eeb5db6951caeae46a064aef2f7ae6de2c1a2a6b6e03d0",
+    "slot_hash": "bc0b939c5781796c63f05981b660143e4ddf586f151b2dd68cae892408dc7796",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "5.4 equals 27/5. The perpendicular slope is 5/3 and setting y to zero gives the keyed intercept. The three wrong values check.",
+    "findings": []
+  },
+  {
+    "id": "A19",
+    "item": "sat-1-m1-q19",
+    "item_hash": "2a56c5537871b95ca38192d610da6b10a5e98f5457477c73e5a9e033bb9ac02a",
+    "slot_hash": "961a78bea6a6086eaaf217b09e5f97bdfb6578438ad2e953219ddc191e00d21e",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. Similar right triangles give AB = 15 and BD = 12. The remaining choices are the tangent, cosine and reciprocal tangent.",
+    "findings": []
+  },
+  {
+    "id": "A20",
+    "item": "sat-1-m1-q20",
+    "item_hash": "b0a3088461ec4e349c9d1deac9a8a4df69280f06155e1822fe7f9331ad9b5fff",
+    "slot_hash": "0bec3364ccf3b6eb0803db38aca0b95a61ad917f3693e911b5ec9e2f62f45225",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D is the exact fit. Centered sums 126 and 42 give slope 3, and the intercept is 12. The other options are secants to the stated point pairs.",
+    "findings": []
+  },
+  {
+    "id": "A21",
+    "item": "sat-1-m1-q21",
+    "item_hash": "81d2b0e6617d3815d0c7e9c3f7516483209eb814285888c856399403d7d3089a",
+    "slot_hash": "e5b67262ffae686bd5d10d25dccf81ba2d2ee76cff0a2bbf69602df55f0ba75c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. Cross-multiplying numerators gives x + 7. Each same-denominator distractor matches the stated simplification error.",
+    "findings": []
+  },
+  {
+    "id": "A22",
+    "item": "sat-1-m1-q22",
+    "item_hash": "3de3e15ca0214cd2fda45bfb4767ac5bb805451729fee1d2b9f5ebaf07ad08d4",
+    "slot_hash": "4140544ccbe1133a2293666c9bf4108766f4a80930e0ee68db5919cd0a3b4dad",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. The y coefficient fixes the scale at −3, yielding k + c = −42. The alternatives track one or two sign errors.",
+    "findings": []
+  },
+  {
+    "id": "B01",
+    "item": "sat-1-m2-lower-q01",
+    "item_hash": "cf3165e48efd60734935acbdb3c8766d97e71dc0d5981b5c693ed988712db10c",
+    "slot_hash": "d6af140bc02c40dbdf2e43814140e811e2cf349cd6d06c55f7315ee004937bc3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D. All three marked points check and each other option fails at a marked point. The graph and text give equivalent evidence.",
+    "findings": []
+  },
+  {
+    "id": "B02",
+    "item": "sat-1-m2-lower-q02",
+    "item_hash": "37bd5765e78702f7988488cd529749e30f21f56435dde83d54d4bfe5d0b4fa90",
+    "slot_hash": "f91aea6bfe7f90cbf60c3ca19ece218ee42b0be20651e3c9866c391a690176fb",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. The remaining factor is 3/5 after subtracting 4. All distractors stop early or mishandle that factor.",
+    "findings": []
+  },
+  {
+    "id": "B03",
+    "item": "sat-1-m2-lower-q03",
+    "item_hash": "73b7d86827133389be251bd4324b74909a381eecf334693393563d09b94901a4",
+    "slot_hash": "ea957b64e5a109ccaa342799cdb3d4dc1b93ccc846601e0d3d8302d5b0cc3196",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. Average-base area and rectangle-plus-triangle decomposition both give 153. The reference supplies the component area formulas.",
+    "findings": []
+  },
+  {
+    "id": "B04",
+    "item": "sat-1-m2-lower-q04",
+    "item_hash": "6748d88c1dcaf84f9350141d43b9c68a18a279f54cb125daa28fa0f0d2873f11",
+    "slot_hash": "57478ff8ca8d9a6ceb7edcf2523c7a3eaf9f1f91a9137c3003c5ab4999f87fec",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "0.32 equals 8/25. The mutually exclusive groups contribute 16 of 50, and the chart matches its prose alternative.",
+    "findings": []
+  },
+  {
+    "id": "B05",
+    "item": "sat-1-m2-lower-q05",
+    "item_hash": "ee210a2ae1fdefdada3e126558156ea34c1005962d49060fe4035f8bc6e80b75",
+    "slot_hash": "6cccfae6f8c9d5ffd1940f94263c5886b4c7df30c646e2b45863b977ecbf8edf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. The height equation gives t² = 16 and only the positive time is relevant. The other choices are quantities from incomplete calculations.",
+    "findings": []
+  },
+  {
+    "id": "B06",
+    "item": "sat-1-m2-lower-q06",
+    "item_hash": "987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd",
+    "slot_hash": "f23a174edd3dfce143d4d29ea1c493bf64d32bab9831d5f810f173e57acc2f8d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "3.75 equals 15/4. The line falls 4 km per hour. Native-size rendering confirms the label is below the segment and the coordinates are legible.",
+    "findings": []
+  },
+  {
+    "id": "B07",
+    "item": "sat-1-m2-lower-q07",
+    "item_hash": "326024b74bcfb5848ba7d7e7697123281670068034ae236b588e06eb2bc6f180",
+    "slot_hash": "20077acb4c323da644684e6fa50f31abb56b301d6289a54fb564b3636680f951",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "3. The x-coordinates are −2 and 5, also recoverable from their quadratic coefficient. The graph and numeric distractors agree.",
+    "findings": []
+  },
+  {
+    "id": "B08",
+    "item": "sat-1-m2-lower-q08",
+    "item_hash": "a9cd3ed35afdedc77020eb111fc97958ae9617c253193b6b1f227d55864dbba7",
+    "slot_hash": "d91f5ce020cdd64acfaded075648e7a7fc19d1383fcabacf9b5235ff8c1c391a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. Setting x = 0 gives 12. The x-intercept and the two coefficients or constants cited by the explanations are distinguishable.",
+    "findings": []
+  },
+  {
+    "id": "B09",
+    "item": "sat-1-m2-lower-q09",
+    "item_hash": "165172060146fc4efc2d4a15a49609ffdfd2dceced567a99bcbc85d5502a937a",
+    "slot_hash": "19b7373c2e59c700ecfcf91c29b07d9701f78710a5da9ba9e15b02f40478a883",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. Corresponding angles are equal, giving x = 16 and 88°. The other choices match the intermediate, omitted-addend and supplementary-angle errors.",
+    "findings": []
+  },
+  {
+    "id": "B10",
+    "item": "sat-1-m2-lower-q10",
+    "item_hash": "44ab59a8d35ea1c53019ec4edffc6fcf709462b4a77c031d3cff0c0c46640c05",
+    "slot_hash": "21184c5f7a0d750239225fc9961a1dc39c52831ad3cc7cf8a0e8d7d524360568",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D. The two factor constants sum to −5 and multiply to −24. Expanding the alternatives verifies the distractor explanations.",
+    "findings": []
+  },
+  {
+    "id": "B11",
+    "item": "sat-1-m2-lower-q11",
+    "item_hash": "cdb94ea2d7263adbd95ae9b126c9ea83b780ae02ce22b72538cb9afc50f8a4dc",
+    "slot_hash": "2109835debe28ca7eed4b7cc736c2061f2a4cce6efbfdaad72d2afca7998bcf6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "2.25 equals 9/4. The two purchases give a scone price of 2.50 and a muffin price of 2.25. The numeric alternatives are explained.",
+    "findings": []
+  },
+  {
+    "id": "B12",
+    "item": "sat-1-m2-lower-q12",
+    "item_hash": "6d65ab3b1fedccde59a033628f448fb709ff3e8b42de6687f7a583f19a17be1f",
+    "slot_hash": "cd312eec2fbe2f347dac0a6d1b9b0678f7a3566ac09751f8e1521d24b085cc81",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. The 3-minute margin gives 29–35, for the population mean of reported typical trip times. The other statements misstate scope, certainty or width.",
+    "findings": []
+  },
+  {
+    "id": "B13",
+    "item": "sat-1-m2-lower-q13",
+    "item_hash": "7b75b854bd67b4f99b333c42c3ffa98802ba0c8111c4c7797c30e53cfb1c619d",
+    "slot_hash": "18f5fc63dfcc81bf02c104584d1a8b248ff7da23918f92c6496b0d39c4754797",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D. A factor of 0.85 retains 85% each unit and removes 15%. The 1,800 drop applies only from the starting value.",
+    "findings": []
+  },
+  {
+    "id": "B14",
+    "item": "sat-1-m2-lower-q14",
+    "item_hash": "62bec81f391746e6218fb17ac0f8572a73848869e38658cf07a23be85313dd7b",
+    "slot_hash": "58fe73c1bcd621c57a3adb254942ee2bb440a54c43f1e1fdb00143a44bc03e8b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "B. The missing leg is 12 and tangent is 5/12. Native-size rendering clips the SVG title at its right edge.",
+    "findings": [
+      {
+        "kind": "legibility",
+        "summary": "The bold title ends off the 280-unit viewport. Shorten it or widen the SVG. The side and right-angle labels are fully visible."
+      }
+    ]
+  },
+  {
+    "id": "B15",
+    "item": "sat-1-m2-lower-q15",
+    "item_hash": "6aa8b5510812a3f22d16c14f138f369c47f5daa83c26d3e3322585a8639ce1d3",
+    "slot_hash": "78950ec42389cacaf026437a251c351ffbc90bf85f6463dccbbd66fe27e53ad9",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. Dividing by −6 reverses the inequality at −1. The alternatives reflect exactly the indicated sign and distribution errors.",
+    "findings": []
+  },
+  {
+    "id": "B16",
+    "item": "sat-1-m2-lower-q16",
+    "item_hash": "c4211daf40f3fe499418e40a83c036fc77214bd15084c76b514ed0b5fb281d0d",
+    "slot_hash": "36f715fe52c562eb341ebaed080ee16f82482a5dc81c473aee74ca480741774b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D. Factoring gives 4 and −3/2 and only 4 is offered. The root product, sign-swapped root and vertex distractors are distinct.",
+    "findings": []
+  },
+  {
+    "id": "B17",
+    "item": "sat-1-m2-lower-q17",
+    "item_hash": "5a862450d76a7f7d721840ea6ad5fe8435677eda7a6ca2023d4219c603e142a5",
+    "slot_hash": "1ae6529e83a9d5ed03e515196170f8f57f7d8674f8cd42fe8d625af9a780ef7b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. The left side reduces to 3x − 9, so the identity requires c = −9. All distractors track the stated sign or addition errors.",
+    "findings": []
+  },
+  {
+    "id": "B18",
+    "item": "sat-1-m2-lower-q18",
+    "item_hash": "f43e7b49704336f9f3b85b9a8a9a8361a11a4924df82fc8b851a13911030bb0e",
+    "slot_hash": "38d9008c257ad331868983485666e11581a137b2015d50c218c449657e0058b6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "11. Completing the square gives h = 5 and k = 6. The numeric alternatives reflect wrong sign, missing sum or incomplete rearrangement.",
+    "findings": []
+  },
+  {
+    "id": "B19",
+    "item": "sat-1-m2-lower-q19",
+    "item_hash": "c3c5471487b6ca1f53efff8678f0ca6884306891213f8fb57d0614c798af1db7",
+    "slot_hash": "14f3a05c4ac32c267d7e0a657152ab37208b94896ed0bc1cc1ba81d36ff3e302",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. Random assignment supports an effect on reported fatigue among the volunteers. Their recruitment limits the conclusion to the study group.",
+    "findings": []
+  },
+  {
+    "id": "B20",
+    "item": "sat-1-m2-lower-q20",
+    "item_hash": "ea928894e04521bb1eaf28ac07d9c47da6339d08df4363eb797f0e0617122adf",
+    "slot_hash": "4fcd1878704ad273eab958cfdd2a8d8b6782317e7111e52aabeb16b9d04ad5e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. The center is (6, −2) and radius 5. Wrong center signs and using the squared radius reproduce the three distractors.",
+    "findings": []
+  },
+  {
+    "id": "B21",
+    "item": "sat-1-m2-lower-q21",
+    "item_hash": "9628e6e76d3ad9529b05bceba9447575e322a9f35a290b9e42f7d0840fa65e70",
+    "slot_hash": "799142056d944586a96fc12dc6c84164c0153d55e6824c17d1738f7cfd750949",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. Subtracting the common 4x leaves a nonempty open interval precisely for k > 3. Equality and reversed-order distractors are invalid.",
+    "findings": []
+  },
+  {
+    "id": "B22",
+    "item": "sat-1-m2-lower-q22",
+    "item_hash": "2cb761fcfcf92e24a3b9a8638cadf90c6b2a1f7a739d5beb787c2c1b98933b3d",
+    "slot_hash": "3675d2cc1fcee4b602e6e4c3f572b04956cb69aa44eef540012b50efd0159f2e",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. The point fixes a = 3 and the midpoint of the zeros is −2, giving −48. The other values track the stated scale or location errors.",
+    "findings": []
+  },
+  {
+    "id": "C01",
+    "item": "sat-1-m2-upper-q01",
+    "item_hash": "0670455ec051913be215a035df546f6d914dad7c489c32d5c97e08ddca053bb8",
+    "slot_hash": "3a00f33c07ccfb8072e71b69c7b66a64d6b53c53d20a7fdb5ef5bb31a9f0812e",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. The intercepts are at −1 and 5, evident in the graph and text. The other values measure an endpoint or the vertex.",
+    "findings": []
+  },
+  {
+    "id": "C02",
+    "item": "sat-1-m2-upper-q02",
+    "item_hash": "424db4c584a508735d0851c689a13b58465aba4a537fc4b4a6d8e09811a6d033",
+    "slot_hash": "62781eaa2ab9d1a76687265ad95523fe4d54e137c96679384a015ec8e840c96f",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D. Undoing the coefficient gives x − 8 = 20. The alternatives model sign reversal, a stopped calculation or a skipped operation.",
+    "findings": []
+  },
+  {
+    "id": "C03",
+    "item": "sat-1-m2-upper-q03",
+    "item_hash": "40ef98d23b0920805383d699516e32fe2d166acc92ba8a9a25ddb871aeb7bf24",
+    "slot_hash": "3767844400b2b5cc436b90a03ac9f3d049b06c8e3ac55bcc18c44d1e1c1c3c56",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. The rectangle contributes 80 and the triangle 60. The perimeter, rectangle-only and slanted-height distractors reproduce exactly.",
+    "findings": []
+  },
+  {
+    "id": "C04",
+    "item": "sat-1-m2-upper-q04",
+    "item_hash": "e313bc73f53a0f2d253ab17bb9bc1c2e38d58ca3c44a83a9266e3ed464cf6785",
+    "slot_hash": "e7cff123b07eb94fbf8385d821ed638ba1fe4cdd24dfb9088429f466ff368cc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "9/20 equals 0.45. The bicycle subgroup gives 27 of 60. The redundant text labels commute modes as commuter types.",
+    "findings": [
+      {
+        "kind": "accessibility",
+        "summary": "Replace the fallback opener “Commuter type = Bus, Bicycle, Car” with “Commute modes, in column order: bus, bicycle, car.” Commuter types label the rows."
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "item": "sat-1-m2-upper-q05",
+    "item_hash": "15247fd34b47befd5dfc53a69ef0c37879231684fa4be1e47bcf8c1279825ee2",
+    "slot_hash": "e637afbd4df9a29bcb0195319d3849e51b625e00e8559f54928e9981fa1f9da8",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. Water level gives roots 8 and −2, with only 8 after firing. The wrong sign, vertex time and initial height explanations check.",
+    "findings": []
+  },
+  {
+    "id": "C06",
+    "item": "sat-1-m2-upper-q06",
+    "item_hash": "c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd",
+    "slot_hash": "930b2c8f5494a29f03d1bd0200b671cfa7627377e5949e7cf95f481dde5b419c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "6. The two marked costs separated by two hours give a slope of 3. The initial fee lies before the displayed segment.",
+    "findings": []
+  },
+  {
+    "id": "C07",
+    "item": "sat-1-m2-upper-q07",
+    "item_hash": "381c84df4e7c23e77799abd947e413b802d0126de0945f247fe52eb503891e04",
+    "slot_hash": "1246652287b899e3eb53f1d6b0103bcecc307e32731f1c09ab86590be6511052",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "44/3. The valid intersection heights are 11 and 11/3. The graph paths and both allowed five-character decimal entries agree.",
+    "findings": []
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-m2-upper-q08",
+    "item_hash": "0f5345c5caab07cdcce4c55d4ee852711fcff852cf6cf91aa89b27965457a611",
+    "slot_hash": "68a39714272488295ba1529a035c043d2a1536cbc2a663e9d82fdcfd43ccced7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. The stated intercepts uniquely determine the equation. Substitution verifies both, and each distractor changes at least one crossing.",
+    "findings": []
+  },
+  {
+    "id": "C09",
+    "item": "sat-1-m2-upper-q09",
+    "item_hash": "1639d50e482f3a2e3ad9da3ac60bea788b03559a523ae7f0d229942072ce795e",
+    "slot_hash": "7914c3f44dc46ab06d1702cf9ade250fdf7ff748c941f62842cf7381c4fcc7b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. The area scale is (10/6)², giving 75. Additive, linear and cubic scaling reproduce the three alternatives.",
+    "findings": []
+  },
+  {
+    "id": "C10",
+    "item": "sat-1-m2-upper-q10",
+    "item_hash": "eef2052247cab9b9a9fdbca5f178d72593e4b8bd1430e777756c1d7ff41bb015",
+    "slot_hash": "b911a43347c0cc3cc99050fda155b17c416f5288f9cccc53c9c37d3cbc3c48ac",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. Cubing then dividing gives coefficient 3 and exponents 5 and 1. The alternatives capture skipped division or exponent addition.",
+    "findings": []
+  },
+  {
+    "id": "C11",
+    "item": "sat-1-m2-upper-q11",
+    "item_hash": "25742673c7dd4af6c7fbaece987d9155e7c34c9c5a432055b0570d7030bd8eb4",
+    "slot_hash": "ffa31262a6d4bb8cc4683b359a3bc4fae021cb300fa9671c046003a7fdcb0167",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "7.2 equals 36/5. Mass and nitrogen balance agree. The complement, all-nitrogen-from-one-source and equal-split distractors check.",
+    "findings": []
+  },
+  {
+    "id": "C12",
+    "item": "sat-1-m2-upper-q12",
+    "item_hash": "85c2224e2d54fd9b72a5ba966fe8aaa28002f32d1435c6ec07504b0bc97d0e8e",
+    "slot_hash": "78d410c1659ae1905a0376484d18091473d5038925c50f16cea6b226400968b4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D. The margin is half of 2.8 mm and describes the population mean relative to the sample mean. Wrong width and scope explanations agree.",
+    "findings": []
+  },
+  {
+    "id": "C13",
+    "item": "sat-1-m2-upper-q13",
+    "item_hash": "d724c4be14a9fb3a2f8ea546c59a19ee67f89e423d72a4d2c7e84f2981f32bb4",
+    "slot_hash": "bb57e6d2469f765e587156d0c1f46f9772050136c248775a877947e68c8d0d7c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. The composition gives inputs 5 and −2, with sum 3. Reversing the order gives opposite roots and explains the zero distractor.",
+    "findings": []
+  },
+  {
+    "id": "C14",
+    "item": "sat-1-m2-upper-q14",
+    "item_hash": "1e022c8e47a301117b7aa4b649080e2b299b77599e044f97676b9ef0b1703939",
+    "slot_hash": "baad52d221e71bc202ea2f65621e74c43c0240b9ea1281a9e4bb58561419ea1d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. Using the triangle area and the sides AD = 17 and AC = 25 gives sine 36/85. The ratio and angle-confusion distractors check.",
+    "findings": []
+  },
+  {
+    "id": "C15",
+    "item": "sat-1-m2-upper-q15",
+    "item_hash": "5549a059f5a8129486c228fa01936383d3b4df4752223cd0fe4234ac727d0be2",
+    "slot_hash": "27ba7e3a15af38c297b5edf22db107413c0b2d4b2e823ac68b1c113de493b3bf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. Inclusion of 5 and exclusion of 3 give −5 ≤ k < −3. Only one listed value satisfies the resulting interval.",
+    "findings": []
+  },
+  {
+    "id": "C16",
+    "item": "sat-1-m2-upper-q16",
+    "item_hash": "f89d37635990da0d1022af42c364adbdc2a435ac2db9200727dd92c789c07dcc",
+    "slot_hash": "c2ab0d4fc6933cf8ee2c84581fa55dcbd53ef0727369d54f75c9a3651a5819ae",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. The two quadratic cases produce distinct real roots and products −5 and 5. The stated graph window contains all four intersections.",
+    "findings": []
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-m2-upper-q17",
+    "item_hash": "3df3ca19be3a0640046738a3be11d3c61451e3f637413ffc81f7a3fc1d336f60",
+    "slot_hash": "c62d8ac35e7fe4d07f226520156f28f229406106c0d87ab4ccb40cf2666530d7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A. Matching coefficients and constants gives a = 4 and b = −11. The requested difference and three distractor computations agree.",
+    "findings": []
+  },
+  {
+    "id": "C18",
+    "item": "sat-1-m2-upper-q18",
+    "item_hash": "9471300eaf35806460c0681d7ad7c2912092b54b20c11933b30c86a1c1cd0569",
+    "slot_hash": "b362531311e43f0bd9ef1317e15002f6fbd1164d8300b97b8cb196b16a7e88c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "8/3. Matching rational exponents yields the exact key, and the stated five-character decimal entries and numeric distractors check.",
+    "findings": []
+  },
+  {
+    "id": "C19",
+    "item": "sat-1-m2-upper-q19",
+    "item_hash": "ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31",
+    "slot_hash": "4acfe324322e0b270ff6f658e0e393cb7b0889ee5d4ada5585cf2f700fbf31ae",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B. Random selection supports a district-level association and self-selection into app use leaves causality unresolved. Alternatives mix these roles.",
+    "findings": []
+  },
+  {
+    "id": "C20",
+    "item": "sat-1-m2-upper-q20",
+    "item_hash": "6c3684a7c9e79e544ce7b86539d02aecd2bb81b8865d693bc705c09d22b87087",
+    "slot_hash": "293514dfc4172401900a143ab8db510c048f039fd6bf123f55a4d49b961fdeb6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. The chord is 24 by either circle-center geometry or substitution of y = 3. All three alternatives reflect the stated length confusions.",
+    "findings": []
+  },
+  {
+    "id": "C21",
+    "item": "sat-1-m2-upper-q21",
+    "item_hash": "e6b4386e72b0bf4bc6df1274a86aaa22da5854a7bd8e9bd214e29a74d41b4d5d",
+    "slot_hash": "c94fe1d48ee9a0e5014fc7433bbb550986da25cf78484f6f2e8deac42ac170cf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C. The objective is bounded by 42 and (14, 0) attains it. Vertex comparison gives the same result and verifies the feasible-vertex distractors.",
+    "findings": []
+  },
+  {
+    "id": "C22",
+    "item": "sat-1-m2-upper-q22",
+    "item_hash": "83b208c7146621dc909f9ccd82da0316acb5755bff02339b315157f898a065c9",
+    "slot_hash": "7f1652615b1f6b73e1503e78e081b08151886928543766e135c7adecbdbd28db",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "D. The two-step multiplier is 1/9, giving f(−1) = 162. The rationale for B makes a false claim about function symmetry.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The B explanation says f(−1) = f(1) can occur only for a y-axis-symmetric function. Equality at one pair does not imply evenness. Use the non-unit multiplier to rule out equality for this item."
+      }
+    ]
+  }
+]
