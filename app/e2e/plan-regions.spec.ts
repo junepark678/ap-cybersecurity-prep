@@ -140,6 +140,16 @@ async function expectSeen(page: Page, region: string) {
   }
 }
 
+/** The content band's right edge, where its ring is drawn (DEC-10), is in the window and under nothing. */
+async function expectBandEdgeShows(page: Page) {
+  const edge = await band(page).evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.right - 1.5, Math.max(rect.top, 0) + 40);
+    return !!hit && element.contains(hit);
+  });
+  expect(edge, 'the band\'s right edge shows').toBe(true);
+}
+
 /** Presses F6 (or Shift+F6) once per region named, checking where each arrives; `name` screenshots each arrival. */
 async function walk(page: Page, regions: readonly string[], options: { back?: boolean; shoot?: (region: string) => Promise<unknown> } = {}) {
   for (const region of regions) {
@@ -668,15 +678,38 @@ for (const [name, viewport, scale, width] of [
         expect(over.x + over.width, 'the window shows only the band under the panel').toBeGreaterThanOrEqual(shown);
         await walk(page, ['content'], { back, shoot: () => shot(`left-${name}-content${back ? '-back' : ''}`, 'viewport') });
         // The band's own right edge is in the window, its ring drawn along it.
-        const edge = await band(page).evaluate(element => {
-          const rect = element.getBoundingClientRect();
-          const hit = document.elementFromPoint(rect.right - 1.5, Math.max(rect.top, 0) + 40);
-          return !!hit && element.contains(hit);
-        });
-        expect(edge, 'the band\'s right edge shows').toBe(true);
+        await expectBandEdgeShows(page);
+        // The window made taller and back, the width kept: the frame brings focus into view again as it changes size,
+        // and still shows the part of the band the panel leaves, not the band's start under the panel.
+        for (const height of [viewport.height + 36, viewport.height]) {
+          await page.setViewportSize({ width: viewport.width, height });
+          await expect.poll(async () => (await sight(page)).edges, `at ${viewport.width} × ${height}, part of the ring is uncovered`).toBeGreaterThan(0.1);
+          await expect(band(page)).toBeFocused();
+          await expectSeen(page, 'content');
+          await expectBandEdgeShows(page);
+        }
         await walk(page, back ? ['header', 'footer', 'calculator'] : ['calculator', 'footer', 'header'], { back });
         await frame.evaluate(element => { element.scrollLeft = 0; });
       }
+
+      // Scrolling the workspace past its end stops in the panel: the frame behind it, which scrolls below the floor,
+      // stays where it was.
+      const workspace = calculatorOf(page).locator('.CalcPanel__body');
+      await workspace.evaluate(element => { element.scrollTop = 0; });
+      const point = await workspace.evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        return { x: rect.left + rect.width / 2, y: Math.min(rect.top + rect.height / 2, innerHeight - 24) };
+      });
+      expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('.CalcPanel__body'), point)).toBe(true);
+      const behind = await page.locator('.ExamFrame').evaluate(element => [element.scrollLeft, element.scrollTop]);
+      await page.mouse.move(point.x, point.y);
+      await expect.poll(async () => {
+        await page.mouse.wheel(0, 240);
+        return workspace.evaluate(element => element.scrollHeight - element.clientHeight - element.scrollTop);
+      }, { intervals: [100], timeout: 10_000 }).toBeLessThan(1);
+      for (let turn = 0; turn < 6; turn += 1) await page.mouse.wheel(0, 240);
+      await expect.poll(() => page.locator('.ExamFrame').evaluate(element => [element.scrollLeft, element.scrollTop])).toEqual(behind);
+      expect(await band(page).evaluate(element => element.scrollTop)).toBe(0);
     });
   });
 }
@@ -717,21 +750,52 @@ test.describe('a 960 × 540 window, with the annotation sheet and the five-minut
     // inside the panel and over nothing.
     const scroll = calculatorOf(page).locator('.CalcPanel__scroll');
     expect(await scroll.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
-    for (const control of [button(calculatorOf(page), words.movePanel), expression(page, 1), button(calculatorOf(page), words.resizePanel)]) {
-      await control.focus();
+    /** Whether `control` lies inside the panel and nothing is over its centre. */
+    const inReach = async (control: Locator) => {
       const [where, frame] = [await box(control), await box(calculatorOf(page))];
-      expect(where.y).toBeGreaterThanOrEqual(frame.y - 0.5);
-      expect(where.y + where.height).toBeLessThanOrEqual(frame.y + frame.height + 0.5);
-      expect(await control.evaluate(element => {
+      return where.y >= frame.y - 0.5 && where.y + where.height <= frame.y + frame.height + 0.5 && await control.evaluate(element => {
         const rect = element.getBoundingClientRect();
         const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
         return !!hit && element.contains(hit);
-      })).toBe(true);
+      });
+    };
+    const [move, resize] = [button(calculatorOf(page), words.movePanel), button(calculatorOf(page), words.resizePanel)];
+    for (const control of [move, expression(page, 1), resize]) {
+      await control.focus();
+      expect(await inReach(control)).toBe(true);
     }
     await expression(page, 1).focus();
     await page.keyboard.type('6*7');
     await expect(expression(page, 1)).toHaveValue('6*7');
     await shot('short-calculator-scrolls', 'viewport');
+
+    // By wheel as well as by keyboard: with the column scrolled 80 px down, the workspace fills the panel. Scrolling up
+    // past the workspace's top goes on in the column, back to the bar; down past its end, on to the grip. Nothing
+    // behind the panel scrolls.
+    const workspace = calculatorOf(page).locator('.CalcPanel__body');
+    await scroll.evaluate(element => { element.scrollTop = 80; });
+    await workspace.evaluate(element => { element.scrollTop = 0; });
+    const filled = await box(calculatorOf(page));
+    const [inside, workArea] = [filled, await box(workspace)];
+    expect(workArea.y).toBeLessThanOrEqual(inside.y + 1);
+    expect(workArea.y + workArea.height).toBeGreaterThanOrEqual(inside.y + inside.height - 1);
+    expect(await inReach(move)).toBe(false);
+    expect(await inReach(resize)).toBe(false);
+    const behind = () => page.evaluate(() => ['.ExamFrame', '.ExamFrame__content'].map(selector => document.querySelector(selector)!.scrollTop));
+    const before = await behind();
+    await page.mouse.move(filled.x + filled.width / 2, filled.y + filled.height / 2);
+    await expect.poll(async () => {
+      await page.mouse.wheel(0, -60);
+      return scroll.evaluate(element => element.scrollTop);
+    }, { message: 'wheel up reaches the column\'s top', intervals: [100], timeout: 10_000 }).toBe(0);
+    expect(await inReach(move)).toBe(true);
+    await expect.poll(async () => {
+      await page.mouse.wheel(0, 240);
+      return scroll.evaluate(element => element.scrollHeight - element.clientHeight - element.scrollTop);
+    }, { message: 'wheel down reaches the column\'s foot', intervals: [100], timeout: 15_000 }).toBeLessThan(1);
+    expect(await inReach(resize)).toBe(true);
+    expect(await behind()).toEqual(before);
+    await shot('short-calculator-wheeled-to-grip', 'viewport');
 
     // The notice and the sheet closed, and the window made larger: the panel is drawn at the dock's height again, the
     // band's whole height at 960 × 540, its workspace with room to use.

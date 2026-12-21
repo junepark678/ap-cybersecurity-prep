@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
+import { revealUncovered } from '../components/reveal';
 import { cycleRegion, hasRegions } from './regions';
 
 /** Left, top, width and height, in CSS px. */
@@ -164,6 +165,20 @@ describe('a band the window shows only under the panel, below the frame\'s floor
       expect(presses(direction === 1 ? 'directions' : 'move', [direction])).toEqual(['band']);
       expect(scrolled).toEqual({ left: 960 - 308, top: 0 });
     }
+  });
+
+  it('brings the uncovered part back when the frame shows the band\'s start again, as its own reveal does on a resize', () => {
+    const scrolled = scrolling([0, 0, 640, 384], { width: 628, height: 372 }, { ...FLOOR, panel: [0, 86, 656, 379] });
+    expect(presses('directions', [1])).toEqual(['band']);
+    // The frame's reveal of a box too large for the window shows its start: back under the panel.
+    scrolled.left = 0;
+    revealUncovered(document.getElementById('band')!);
+    expect(scrolled).toEqual({ left: 960 - 628, top: 0 });
+    // A control in the panel itself, or one no panel lies over, is left to the frame.
+    scrolled.left = 0;
+    revealUncovered(document.getElementById('move')!);
+    revealUncovered(document.getElementById('directions')!);
+    expect(scrolled).toEqual({ left: 0, top: 0 });
   });
 
   it('leaves the frame where it is when an uncovered part of the band already shows, and still passes over a buried band', () => {

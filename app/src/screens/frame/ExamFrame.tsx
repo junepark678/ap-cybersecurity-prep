@@ -1,6 +1,6 @@
 import type { ComponentChildren, Ref } from 'preact';
 import type { Command } from '../../engine';
-import { Pill, PopoverAnchor, revealIn, revealWithRing, Separator, TextButton, ToolButton } from '../../components';
+import { Pill, PopoverAnchor, revealIn, revealUncovered, revealWithRing, Separator, TextButton, ToolButton } from '../../components';
 import { region } from '../../components/focus';
 import { text } from '../../text/catalogue';
 import type { FrameTool, FrameView } from './model';
@@ -18,12 +18,14 @@ function ringShown(element: Element): boolean {
  * scrolling stops once any part of it shows. A control that takes keyboard focus is brought into view with the whole
  * of its outward ring, in its pane or the content band as well as in the frame, so no scroll edge cuts the ring off.
  * A pointer focus moves only the frame, and leaves a pane alone under the pointer. Above the floor the frame does not
- * scroll.
+ * scroll. Either way, where the window then shows only the part of the focused element that a floating calculator
+ * lies over (a band wider than the window, showing its start), the frame scrolls on to a part it leaves (#481), so a
+ * window that changes size never hides the band or the ring that F6 put focus on.
  */
 function revealFocus(frame: HTMLElement, target: Element) {
-  if (ringShown(target)) { revealWithRing(target, frame); return; }
-  if (frame.scrollWidth <= frame.clientWidth && frame.scrollHeight <= frame.clientHeight) return;
-  revealIn(frame, target.getBoundingClientRect());
+  if (ringShown(target)) revealWithRing(target, frame);
+  else if (frame.scrollWidth > frame.clientWidth || frame.scrollHeight > frame.clientHeight) revealIn(frame, target.getBoundingClientRect());
+  if (target instanceof HTMLElement) revealUncovered(target);
 }
 
 function onFocusIn(event: FocusEvent) {

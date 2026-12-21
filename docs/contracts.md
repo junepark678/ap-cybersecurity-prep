@@ -879,11 +879,12 @@ behind a modal dialog, and are not bound on an intro, a break, the unscheduled b
 section's clock reaches 0 while a failed save waits for Retry. A control that a floating calculator lies over whole,
 or all but a sliver thinner than its ring, is passed over. Below the 960 × 540 floor, where the frame scrolls, a band
 whose part in the window lies all under the panel is scrolled on to the nearest part the panel leaves, from the band's
-own edge, so its ring shows. The calculator and the reference sheet end, as the content band does, at the top of an
+own edge, so its ring shows, on arrival and again whenever the window changes size. The calculator and the reference sheet end, as the content band does, at the top of an
 open annotation sheet. A floating calculator keeps the size the student chose, and one moved from the dock the dock's
 height, the band's whole height: a band shortened for a while (the annotation sheet, the five-minute notice) or a
 smaller window only draws it smaller, and only a resize along that axis changes it. A panel too short for its bar, its
-workspace and its grip scrolls, so each stays in reach. A section's intro, the scheduled break
+workspace and its grip scrolls, so each stays in reach by wheel or touch as well as by keyboard: scrolling past either
+end of the workspace goes on in the panel, and stops there, never moving the page behind it. A section's intro, the scheduled break
 and the unscheduled break offer Export and Leave Attempt after their own Start, Skip Break or Resume Testing, which
 stay first; a section still loading or being routed offers Export only. Leave Attempt from the frame or the
 unscheduled break asks first, worded by the attempt's own clock policy as saved with it: a timed clock that keeps

@@ -146,7 +146,8 @@
   /* #481: the bar, the workspace and the foot lie in one column that scrolls once the panel is too short for all three
      (the annotation sheet and the five-minute notice open in a small window), so none of them is ever squeezed out of
      reach: the workspace keeps room for its toolbar and its first expression, and scrolls inside that as before. The
-     edge handles lie outside it, on the panel's own edges. */
+     edge handles lie outside it, on the panel's own edges. Scrolling stops at the column: the page behind never
+     moves, whether or not the column has anything to scroll. */
   .CalcPanel__scroll { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
   /* The bar wraps when a floating panel is too narrow for it: the mode switch and the actions go to a second line, in
      the order focus visits them. */
@@ -168,7 +169,10 @@
   .CalcPanel__move:hover, .CalcPanel__resize:hover { background: var(--colour-hover); }
   .CalcPanel__move:active, .CalcPanel__resize:active { background: var(--colour-pressed); }
   .CalcPanel__handleIcon { width: 18px; height: 18px; }
-  .CalcPanel__body { flex: 1 1 auto; min-height: var(--calc-panel-body-min); overflow: auto; overscroll-behavior: contain; }
+  /* Scrolling past either end of the workspace goes on in the column that holds it, which scrolls too once the panel
+     is short, so the bar and the grip come back into view by wheel or touch as well as by keyboard; the column keeps
+     it from going on to the band or the frame behind the panel (#481). */
+  .CalcPanel__body { flex: 1 1 auto; min-height: var(--calc-panel-body-min); overflow: auto; overscroll-behavior: auto; }
   /* The grip's ring stays inside the scrolling column, which clips at its edges. */
   .CalcPanel__foot { display: flex; justify-content: flex-end; flex: none; padding: 0 3px 3px; border-top: 1px solid var(--colour-divider); }
   /* Read as the handles' descriptions; not shown. */
