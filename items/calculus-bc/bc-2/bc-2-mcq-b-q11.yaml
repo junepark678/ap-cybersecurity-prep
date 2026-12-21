@@ -1,0 +1,47 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q11
+slot:
+  number: 40
+  module: mcq-b
+  unit: 6
+  strand: u6-accumulation-function
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: neutral, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 160
+  option_order: free
+  planned_key: B
+  fingerprint: {task_shape: compute, given: integral-fn, concept: accumulation-derivative-chain-rule}
+stem:
+  - type: paragraph
+    text: 'Let \(G(x)=\int_{1}^{x^2+3} e^{t}\,dt\). Which expression gives \(G\''(x)\)?'
+options:
+  A: '\(e^{x^2+3}\)'
+  B: '\(2x e^{x^2+3}\)'
+  C: '\(2x e^{x^2+3}-e\)'
+  D: '\(e^{x^2+3}/(2x)\)'
+key: B
+solution:
+  - type: paragraph
+    text: 'By the Fundamental Theorem of Calculus and the chain rule, \(G\''(x)=e^{x^2+3}(2x)=2xe^{x^2+3}\). The constant lower limit contributes no term because it does not depend on \(x\).'
+methods:
+  - {name: ftc-chain-rule, summary: Evaluate the integrand at the variable upper limit and multiply by the derivative of that limit.}
+  - {name: antiderivative-chain-rule, summary: Differentiate an antiderivative evaluated at the upper limit; the lower-limit value is constant.}
+distractors:
+  - {option: A, error: omit-upper-limit-derivative, note: Evaluate the integrand at the upper limit but omit the factor (2x).}
+  - {option: C, error: differentiate-constant-lower-limit, note: Subtract the integrand at the fixed lower limit as though it were a variable endpoint.}
+  - {option: D, error: divide-by-inner-derivative, note: Divide by (2x) instead of multiplying by the derivative of the upper limit.}
+skeleton: Evaluate the integrand at the variable endpoint and multiply by the endpoint derivative.
+params: {lower: 1, shift: 3}
+bindings:
+  - {in: stem, text: 'Let \(G(x)=\int_{1}^{x^2+3} e^{t}\,dt\).'}
+  - {in: stem, text: 'Which expression gives \(G\''(x)\)?'}
+task: Which expression gives \(G'(x)?
