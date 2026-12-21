@@ -20,7 +20,10 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: Both texts, the planning memo, the muralist and the two people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'Both texts, the planning memo, the muralist and the two people are invented for this form
+    and written from the author''s own ideas; no published, practice or public-domain text was consulted,
+    quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial
+    review.'
   registered:
     people:
     - Odalys Brandt
@@ -35,35 +38,53 @@ passage:
   texts:
   - label: Text 1
     paragraphs:
-    - Municipal arts officer Odalys Brandt argues that every public mural should be chosen by neighborhood vote. Residents will pass the painting every day for years, she writes, and a vote gives them a stake in the wall that no consultation can match.
+    - Municipal arts officer Odalys Brandt argues that every public mural should be chosen by neighborhood
+      vote. Residents will pass the painting every day for years, she writes, and a vote gives them a
+      stake in the wall that no consultation can match.
   - label: Text 2
     paragraphs:
-    - The muralist Tove Ekwueme has found that neighborhood ballots on murals favor the familiar, such as a view of the old canal. She prefers a rotating panel of residents who meet each artist and advise, while the artist keeps the final decision. A mural should still, she says, feel as if it belongs to those who pass it daily.
+    - The muralist Tove Ekwueme has found that neighborhood ballots on murals favor the familiar, such
+      as a view of the old canal. She prefers a rotating panel of residents who meet each artist and advise,
+      while the artist keeps the final decision. A mural should still, she says, feel as if it belongs
+      to those who pass it daily.
 stem:
 - type: paragraph
-  text: Based on the texts, how would Tove Ekwueme most likely respond to Odalys Brandt's claim that a vote gives residents a stake in a mural?
+  text: Based on the texts, how would Tove Ekwueme most likely respond to Odalys Brandt's claim that a
+    vote gives residents a stake in a mural?
 options:
-  A: She would accept the aim and propose that a panel of residents, not the artist, make the final choice of image.
-  B: She would agree that a vote is the best method and add that artists should follow its results without objection.
-  C: She would share the aim of giving residents a stake but favor a panel that advises the artist over a binding neighborhood vote.
-  D: She would reject any role for residents in choosing murals and leave the choice to artists alone.
-key: C
+  A: She would share Brandt’s aim but favor a resident panel that gives advice while the artist retains
+    the final decision.
+  B: She would share Brandt’s aim and favor a resident panel whose vote binds the artist to the selected
+    image.
+  C: She would share Brandt’s aim but favor consultation only after the artist has made an unchangeable
+    choice.
+  D: She would share Brandt’s aim but favor giving the artist the choice without residents’ advice or
+    participation.
+key: A
 support:
   quotes:
   - a vote gives them a stake in the wall that no consultation can match
   - feel as if it belongs to those who pass it daily
 rationale:
 - type: paragraph
-  text: Choice C is correct. Text 1 says that a vote gives residents a stake in the wall. Text 2 reports that ballots favor the familiar, prefers a panel of residents who advise, and wants the mural to feel as if it belongs to those who pass it, so Ekwueme shares the aim of a stake for residents but favors the advisory panel over the vote as the method.
+  text: Choice A is correct. Brandt values a resident stake and sees voting as the strongest way to create
+    it. Ekwueme also wants murals to feel as if they belong to residents, but she prefers a panel that
+    advises the artist and leaves the final decision with the artist.
 - type: paragraph
-  text: Choice A keeps the panel but gives it the final choice, though in Text 2 the artist keeps the final decision. Choice B praises the vote and binds the artist to it, the reverse of Text 2. Choice D removes residents from the process, but in Text 2 they meet each artist and advise.
+  text: Choice B retains the panel and shared goal but makes its vote binding, contrary to Ekwueme’s allocation
+    of the final decision. Choice C places consultation after an irreversible choice, unlike the panel
+    that meets each artist and advises. Choice D removes residents from the process, though Ekwueme’s
+    panel includes them.
 distractors:
-- option: A
-  error: misstated-authority
-  note: Keeps the panel but gives it the final decision, though Text 2 says the artist keeps the final decision.
 - option: B
-  error: reverses-position
-  note: Endorses the vote and binds the artist to it, while Text 2 finds that ballots favor the familiar and prefers an advisory panel.
+  error: changes-advice-to-authority
+  note: Keeps the residents’ panel and shared aim but gives its vote final authority, which Ekwueme reserves
+    for the artist.
+- option: C
+  error: moves-consultation-too-late
+  note: Keeps consultation but places it after an unchangeable choice, unlike the panel that meets each
+    artist and advises.
 - option: D
-  error: contradicts-text-2
-  note: Denies residents any role, but Text 2 has residents meet each artist and advise, and wants the mural to belong to those who pass it.
+  error: removes-resident-participation
+  note: Keeps the artist’s final choice but removes residents’ advice, though Ekwueme proposes that residents
+    meet each artist.

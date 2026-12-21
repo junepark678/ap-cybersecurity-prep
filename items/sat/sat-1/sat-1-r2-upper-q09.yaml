@@ -20,7 +20,10 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The experiment, the Maddox Memory Laboratory and every figure in the passage are invented for this form and written from the author's own ideas; no published study, data set or text was consulted, quoted or adapted.
+  statement: 'The experiment, the Maddox Memory Laboratory and every figure in the passage are invented
+    for this form and written from the author''s own ideas; no published study, data set or text was consulted,
+    quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial
+    review.'
   registered:
     objects:
     - Maddox Memory Laboratory
@@ -32,15 +35,23 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At the invented Maddox Memory Laboratory, psychologists had volunteers learn forty pairs of unrelated words. Right after learning, each volunteer marked the pairs they could already recall with confidence. Half then slept for eight hours; half stayed awake. The next day, the sleepers recalled a larger share of pairs overall. Among pairs marked as confidently recalled, the two groups' shares were nearly equal; among the rest, the sleepers recalled about three quarters and the others about half.
+  - At the invented Maddox Memory Laboratory, psychologists had volunteers learn forty pairs of unrelated
+    words. Right after learning, each volunteer marked the pairs they could already recall with confidence.
+    Half then slept for eight hours; half stayed awake. The next day, the sleepers recalled a larger share
+    of pairs overall. Among pairs marked as confidently recalled, the two groups' shares were nearly equal;
+    among the rest, the sleepers recalled about three quarters and the others about half.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
-  A: The sleepers' higher recall overall shows that sleep improves memory for any pair that was learned earlier in the day.
-  B: In this experiment, the sleepers' clear advantage came from the pairs they had been confident of, not the pairs they had not been confident of.
-  C: The volunteers who stayed awake forgot most of the pairs they had not been confident of right after learning.
-  D: In this experiment, the sleepers' clear advantage came from the pairs they had not been confident of, not the pairs they had been confident of.
+  A: The overall advantage shows that sleep improved recall equally for pairs volunteers had and had not
+    marked confidently.
+  B: The sleepers’ advantage was concentrated among pairs volunteers had marked confidently; the groups
+    were nearly even on the others.
+  C: The awake group recalled about half of the initially unconfident pairs, while sleepers recalled about
+    three quarters of those pairs.
+  D: The sleepers’ advantage was concentrated among pairs volunteers had not marked confidently; the groups
+    were nearly even on the others.
 key: D
 support:
   quotes:
@@ -48,16 +59,25 @@ support:
   - among the rest, the sleepers recalled about three quarters and the others about half
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sleepers recalled a larger share overall, but the text says that the two groups' shares were nearly equal for the pairs marked as confidently recalled and that the clear difference appeared among the pairs not so marked, where the sleepers recalled about three quarters and the others about half.
+  text: 'Choice D is correct. The overall result favors sleepers, but the subgroup comparison locates
+    that advantage: the groups recalled nearly equal shares of pairs volunteers had marked confidently,
+    while sleepers recalled about three quarters of the remaining pairs compared with about half for those
+    who stayed awake.'
 - type: paragraph
-  text: Choice A rests on the overall difference and overlooks that the shares for the confidently recalled pairs were nearly equal. Choice B reverses which pairs showed a difference. Choice C says that most of the unsure pairs were forgotten, but the text reports that about half were recalled, and failing to recall a pair at the test does not show that it had been recalled before.
+  text: Choice A infers equal improvement from an overall difference, though one subgroup was nearly equal
+    and the other showed the gap. Choice B assigns the gap to the confident pairs, where the shares were
+    nearly equal. Choice C accurately reports the uncertain-pair figures but leaves out the contrast with
+    the nearly equal confident-pair results that explains the overall pattern.
 distractors:
 - option: A
-  error: aggregate-overgeneralized
-  note: Rests on the overall difference alone and ignores that the two groups' shares were nearly equal for the confidently recalled pairs.
+  error: generalizes-overall-effect
+  note: Extends the overall advantage to both subgroups, although the confident-pair shares were nearly
+    equal.
 - option: B
-  error: reverses-groups
-  note: Reverses which pairs showed the difference, since the confidently recalled pairs were recalled in nearly equal shares.
+  error: assigns-gap-to-confident-pairs
+  note: Places the advantage among the confident pairs, although those shares were nearly equal and the
+    larger gap was among the rest.
 - option: C
-  error: unsupported-forgetting
-  note: Says that most of these pairs were lost, but the text reports that about half were recalled, and not recalling a pair does not show it had been recalled before.
+  error: reports-one-subgroup-only
+  note: Accurately reports the uncertain-pair shares but omits the nearly equal confident-pair comparison
+    needed to summarize the pattern.
