@@ -33,24 +33,24 @@ stem:
   text: A linear function \(f\) has the values \(f(-3)=-8\) and \(f(2)=17\). What is the value of \(f(5)\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The slope is \((1-(-11))/(4-(-2))=12/6=2\). Using \(f(x)=2x+b\) and \(f(2)=17\)
-    gives \(b=-7\), so \(f(5)=2-7=-5\). Checking with the other pair, \(2(-2)-7=-11\).
+  text: Choice D is correct. The slope is \((17-(-8))/(2-(-3))=25/5=5\). Starting from \(f(2)=17\),
+    \(f(5)=17+5(5-2)=32\). The function is \(f(x)=5x+7\), which verifies both given values and gives \(f(5)=32\).
 - type: paragraph
-  text: Choice B is incorrect. Uses input 2 as the run from the first known point, calculating \(-8+5(2)=2\).
+  text: Choice A is incorrect. Reports the known input 2 instead of finding the output at input 5.
 - type: paragraph
-  text: Choice C is incorrect. Copies the given output at input 2 instead of evaluating at input 5.
+  text: Choice B is incorrect. Copies the given output at input 2 instead of evaluating at input 5, giving 17.
 - type: paragraph
-  text: Choice D is incorrect. Multiplies the slope by the target input, \(5(5)=25\), without adjusting from the known point.
+  text: Choice C is incorrect. Multiplies the slope by the target input, \(5(5)=25\), without adding the intercept 7.
 distractors:
+- option: A
+  error: copies-known-input
+  note: Reports the known input 2 instead of finding the output at input 5.
 - option: B
-  error: uses-input-difference
-  note: Uses input 2 as the run from the first known point, calculating \(-8+5(2)=2\).
+  error: copies-known-output
+  note: Copies the given output at input 2 instead of evaluating at input 5, giving 17.
 - option: C
-  error: uses-one-pair-as-slope
-  note: Copies the given output at input 2 instead of evaluating at input 5.
-- option: D
   error: slope-intercept-confusion
-  note: Multiplies the slope by the target input, \(5(5)=25\), without adjusting from the known point.
+  note: Multiplies the slope by the target input, \(5(5)=25\), without adding the intercept 7.
 skeleton: Infer the constant rate of change from two input-output pairs, then extend the linear function to a
   separate input.
 params:

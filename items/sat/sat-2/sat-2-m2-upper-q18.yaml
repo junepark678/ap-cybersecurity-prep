@@ -33,7 +33,7 @@ stem:
   text: A function is defined by \(g(x)=(x+3)^{2}-k(x+3)\), where \(g(1)=12\). What is the value of \(g(4)\)?
 rationale:
 - type: paragraph
-  text: Since \(g(<<knowninput>>)=<<knownoutput>>\), substitution gives \(16-4k=12\), so \(k=1\). Then \(g(<<input>>)=7^2-1(7)=42\). Expanding with this inferred coefficient gives \(g(x)=x^2+5x+6\), and \(g(<<input>>)=16+20+6=42\).
+  text: Since \(g(1)=12\), substitution gives \(16-4k=12\), so \(k=1\). Then \(g(4)=7^2-1(7)=42\). Expanding with this inferred coefficient gives \(g(x)=x^2+5x+6\), and \(g(4)=16+20+6=42\).
 distractors:
 - value: '49'
   error: omits-linear-term
