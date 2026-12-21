@@ -24,42 +24,43 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: read-nonlinear-minimum
-  concept: vertex-form
+  task_shape: read-quadratic-intercepts
+  concept: vieta-product-of-roots
   evidence_kind: coordinate-graph
-  direction: identify-extreme-value
+  direction: interpret-graph-roots
 stem:
 - type: paragraph
   text: The graph shows the function \(g(x)=x^{2}-6x+4\).
 - type: figure
 - type: paragraph
-  text: What is the minimum value of the function?
+  text: What is the product of the x-coordinates of the x-intercepts?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Completing the square gives \(g(x)=(x−3)^2−5\). Since a square is nonnegative,
-    the minimum is −5, reached at x=3. The graph’s lowest point confirms this value.
+  text: Choice B is correct. The x-intercepts are the roots of \(x^2−6x+4=0\). By Vieta’s
+    relationship, their product is the constant term divided by the leading coefficient, or 4. The graph
+    shows two intercepts, consistent with the positive discriminant \(36−16=20\).
 - type: paragraph
-  text: Choice A is incorrect. Substitutes x=3 but omits the constant term, calculating \(3^2−6(3)=−9\).
+  text: Choice A is incorrect. Reverses the sign in the product-of-roots relationship and reports −4.
 - type: paragraph
-  text: Choice C is incorrect. Reports the vertex’s x-coordinate, 3, instead of its y-coordinate.
+  text: Choice C is incorrect. Adds the roots using their sum, 6, instead of multiplying them.
 - type: paragraph
-  text: Choice D is incorrect. Reports the left endpoint’s y-value, 11, as the minimum.
+  text: Choice D is incorrect. Reports the discriminant, \(36−16=20\), as the product of the roots.
 distractors:
 - option: A
-  error: arithmetic-at-vertex
-  note: Substitutes x=3 into the expanded function and evaluates the terms incorrectly to get −9.
+  error: reverses-product-sign
+  note: Reverses the sign in the product-of-roots relationship and reports −4.
 - option: C
-  error: reports-vertex-x
-  note: Reports the vertex’s x-coordinate, 3, instead of its y-coordinate.
+  error: reports-root-sum
+  note: Adds the roots using their sum, 6, instead of multiplying them.
 - option: D
-  error: reports-left-endpoint
-  note: Reports g(−1)=11, the left endpoint’s y-value, as the minimum.
-skeleton: Complete the square in an expanded quadratic and interpret its minimum on a graph.
+  error: reports-discriminant
+  note: Reports the discriminant, 36−16=20, as the product of the roots.
+skeleton: Interpret graph intersections as roots, then use the quadratic coefficients to find their product.
 params:
   linear: 6
   power: 2
   depth: 4
-task: What is the minimum value of the function?
+task: What is the product of the x-coordinates of the x-intercepts?
 bindings:
 - in: stem
   text: The graph shows the function \(g(x)=x^{<<power>>}−<<linear>>x+<<depth>>\).
@@ -70,14 +71,15 @@ bindings:
   at: curves.g.label
   text: g
 options:
-  A: −9
-  B: −5
-  C: '3'
-  D: '11'
+  A: −4
+  B: '4'
+  C: '6'
+  D: '20'
 key: B
 figure:
   spec: figures/sat-2-m2-upper-q10.fig.yaml
   svg: figures/sat-2-m2-upper-q10.svg
-  alt: Graph of the curve g on the interval from x = −1 to 5, with no marked points.
+  alt: Graph of the curve g on the interval from x = −1 to 7, with no marked points.
   long_description: Reading from left to right, the curve g starts at (−1, 11), falls to a low point at
-    (3, −5) and rises to (5, −1). The curve g crosses the x-axis from above to below at x = about 0.76.
+    (3, −5) and rises to (7, 11). The curve g crosses the x-axis from above to below at x = about 0.76
+    and crosses the x-axis from below to above at x = about 5.24.

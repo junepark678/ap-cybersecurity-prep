@@ -34,7 +34,7 @@ segments:
   to: m
 angles:
 - at: m
-  from: o
-  to: a
+  from: a
+  to: o
   right: true
 to_scale: false

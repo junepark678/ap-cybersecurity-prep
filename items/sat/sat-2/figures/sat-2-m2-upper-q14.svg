@@ -8,7 +8,7 @@
 <line class="segment" data-from="a" data-to="b" x1="92" y1="264" x2="236" y2="264"/>
 <line class="segment" data-from="o" data-to="a" x1="164" y1="168" x2="92" y2="264"/>
 <line class="segment" data-from="o" data-to="m" x1="164" y1="168" x2="164" y2="264"/>
-<polyline class="right-angle" data-at="m" data-from="o" data-to="a" points="164,253 153,253 153,264"/>
+<polyline class="right-angle" data-at="m" data-from="a" data-to="o" points="153,264 153,253 164,253"/>
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
 <circle class="vertex" data-id="o" cx="164" cy="168" r="3"/>

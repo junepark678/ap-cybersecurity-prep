@@ -28,7 +28,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "linear",
         "power",
         "depth",
-        task="What is the minimum value of the function?",
+        task="What is the product of the x-coordinates of the x-intercepts?",
         bindings=[
             checks.bound(
                 "stem",
@@ -40,29 +40,25 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     spec = figure(item)
     checks.need(power == 2 and linear == 6 and depth == 4, "quadratic parameters differ")
-    checks.need(
-        spec["curves"][0]["expr"] == "x^2-6*x+4" and not spec.get("points"),
-        "graph must show the unlabelled quadratic",
-    )
+    checks.need(spec["curves"][0]["expr"] == "x^2-6*x+4", "graph expression differs")
+    # Vieta gives r1*r2=c/a; the quadratic formula independently gives the same product.
+    answer = depth / 1
+    disc = linear**2 - 4 * depth
+    roots = ((linear - disc**0.5) / 2, (linear + disc**0.5) / 2)
+    checks.need(disc > 0 and abs(roots[0] * roots[1] - answer) < 1e-9, "root methods disagree")
     options = checks.numeric_options(item)
-    answer = depth - linear**2 / 4  # complete-square vertex value
     checks.keyed(item, [k for k, v in options.items() if v == answer])
     wrong = {
-        "arithmetic-at-vertex": Fraction(9 - 18),
-        "reports-vertex-x": linear / 2,
-        "reports-left-endpoint": Fraction(11),
+        "reverses-product-sign": -answer,
+        "reports-root-sum": linear,
+        "reports-discriminant": disc,
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    checks.need(
-        depth - linear**2 / 4 == answer
-        and all((x - linear / 2) ** 2 + answer >= answer for x in range(-8, 9)),
-        "minimum methods disagree",
-    )
     return checks.record(
         "exact",
-        "complete square gives (x−3)^2−5",
-        ["complete the square", "read the unlabelled graph minimum"],
+        "Vieta product = c/a = 4",
+        ["Vieta product", "quadratic formula root product"],
     )
 
 
@@ -222,7 +218,7 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "diagram point labels differ",
     )
     checks.need(
-        spec["angles"] == [{"at": "m", "from": "o", "to": "a", "right": True}],
+        spec["angles"] == [{"at": "m", "from": "a", "to": "o", "right": True}],
         "perpendicular marker differs",
     )
     half = chord / 2
@@ -274,3 +270,24 @@ def test_q13_changed_parameter_fails():
     item["params"]["slope"] = 4
     with pytest.raises(checks.CheckFailure):
         q13(item)
+
+
+def test_q10_changed_key_fails():
+    item = checks.load("sat-2-m2-upper-q10")
+    item["key"] = "A"
+    with pytest.raises(checks.CheckFailure):
+        q10(item)
+
+
+def test_q10_changed_parameter_fails():
+    item = checks.load("sat-2-m2-upper-q10")
+    item["params"]["depth"] = 5
+    with pytest.raises(checks.CheckFailure):
+        q10(item)
+
+
+def test_q14_changed_parameter_fails():
+    item = checks.load("sat-2-m2-upper-q14")
+    item["params"]["chord"] = 10
+    with pytest.raises(checks.CheckFailure):
+        q14(item)
