@@ -40,7 +40,7 @@ stem:
 - type: paragraph
   text: Which conclusion is best supported?
 options:
-  A: The sample had fewer new stains with folders, though cause is uncertain.
+  A: The folder sample had fewer newly observed stains; cause remains uncertain.
   B: The folders eliminated every stain from all the archive’s letters.
   C: Original sleeves produced fewer new stains than the folders.
   D: One shift handled letters more carefully than the other.
@@ -52,8 +52,8 @@ support:
   - handled the folders during different shifts
 rationale:
 - type: paragraph
-  text: Choice A is correct. The reports show fewer new stains in that group; different shifts and
-    a limited sample leave cause uncertain.
+  text: Choice A is correct. The sampled letters in new folders had fewer newly observed stains;
+    different handling shifts prevent attributing the difference to folders alone.
 - type: paragraph
   text: Choice B is incorrect. Older marks remained, and the reports cover only a sample.
 - type: paragraph
