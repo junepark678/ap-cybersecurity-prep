@@ -14,7 +14,7 @@ export function fitCurve(id: string, fit: FittedModel): PlottableFunction {
     return Number.isFinite(value) ? value : { code: 'overflow', span: SPAN, message: fitText.outsideRange };
   };
   return {
-    ok: true, id, label: fitText.curve, text: fitText[fit.model], valueAt,
+    ok: true, fitted: true, id, label: fitText.curve, text: fitText[fit.model], valueAt,
     *evaluate(x, budget) {
       if (budget.remaining <= 0) return { code: 'budgetExceeded', span: SPAN, message: 'The calculation is too long to finish.' };
       budget.remaining -= 1;

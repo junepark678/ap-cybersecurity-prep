@@ -368,3 +368,36 @@ it.each([321, 800])('finds steep absolute-value roots at %i columns', columns =>
   expect(curve.roots[0]).toBeCloseTo(-Math.SQRT2, 6);
   expect(curve.roots[1]).toBeCloseTo(Math.SQRT2, 6);
 });
+
+it.each([175, 399, 601, 800])('keeps the verified seventh-root segment connected at %i columns', columns => {
+  const { curve } = sample('10*nthroot(x-2,7)', DEFAULT, columns);
+  expect(curve.breaks).toEqual([]);
+  expect(curve.roots).toEqual([2]);
+  const sides = curve.segments.find(segment => segment[0]! < 2 && segment[segment.length - 2]! > 2);
+  expect(sides, 'the same drawn segment reaches both sides of the tangent').toBeDefined();
+});
+
+it.each([
+  ['x^3-3*x^2+3*x-1', 0.99, 1.01],
+  ['x^5-5*x^4+10*x^3-10*x^2+5*x-1', 0.5, 1.5],
+])('contains the unique root of %s across the width sweep', (text, xMin, xMax) => {
+  // In exact arithmetic these are (x−1)^3 and (x−1)^5: x=1 is the sole zero.
+  const fn = compileFunction({ id: 'f', text }, 0, 'radians');
+  if (!fn.ok) throw new Error('compile');
+  const problems: string[] = [];
+  for (const columns of [...new Set([...range(160, 1300, 13), 261, 505, 537])].sort((a, b) => a - b)) {
+    const spec = { view: { ...DEFAULT, xMin, xMax }, columns, height: 400 };
+    const curve = finish(sampleFunction(fn, spec));
+    const result = finish(pointsJob([fn], [{
+      id: fn.id, label: fn.label, text, curve, relation: null, failure: null, reason: 'plotted',
+    }], spec));
+    const roots = result.points.filter(point => point.kinds.includes('root'));
+    const zeroStretch = result.notes.some(note => note.kind === 'zero');
+    const uncertain = result.notes.some(note => note.kind === 'unresolved' || note.kind === 'unfinished');
+    if (roots.length > 1 || roots.some(root => Math.abs(root.x - 1) > root.xError + 1e-12) ||
+      zeroStretch || (!roots.length && !uncertain)) {
+      problems.push(`${columns}: ${JSON.stringify({ roots, notes: result.notes })}`);
+    }
+  }
+  expect(problems.slice(0, 8)).toEqual([]);
+}, 120_000);

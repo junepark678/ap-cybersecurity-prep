@@ -145,7 +145,7 @@ class Starved extends Error {}
 interface Point { readonly x: number; readonly y: number }
 interface Interval { readonly xa: number; readonly ya: number; readonly xb: number; readonly yb: number }
 /** `gap` is the undefined stretch between two defined sides (`xa`..`xb` are its two edges); `weak` is left unresolved. */
-type Leaf = Interval & { readonly tag: 'ok' | 'weak' | 'jump' | 'gap'; /** Accepted with its allowance spent: its midpoint is near its chord, but it was never halved. */ readonly loose?: boolean; readonly numerical?: boolean };
+type Leaf = Interval & { readonly tag: 'ok' | 'weak' | 'jump' | 'gap'; /** Accepted with its allowance spent: its midpoint is near its chord, but it was never halved. */ readonly loose?: boolean; readonly numerical?: boolean; readonly steep?: readonly Point[] };
 interface Open { readonly interval: Interval; readonly depth: number; readonly error: number; readonly middle: number; readonly ym: number; readonly fresh: boolean }
 
 type Crossing =
@@ -276,7 +276,9 @@ export function* sampleFunction(
         const rest = right === undefined ? NaN : (right - ya) / step;
         // An odd root can still be steep at the depth limit. A real step cannot account for
         // a significant part of the change in each of three disjoint subintervals.
-        if (Math.min(part, rest - part, 1 - rest) > 1 / 256) return { ...interval, tag: 'ok' };
+        if (left !== undefined && right !== undefined && Math.min(part, rest - part, 1 - rest) > 1 / 256) {
+          return { ...interval, tag: 'ok', steep: [{ x: a, y: left }, { x: b, y: right }] };
+        }
       }
     }
     return { ...interval, tag: 'jump' };
@@ -395,6 +397,7 @@ export function* sampleFunction(
       const checked: Leaf[] = [];
       for (const leaf of leaves) {
         let tag = leaf.tag;
+        const steep = leaf.steep?.slice();
         if (tag === 'ok' && (verify || holed || leaf.loose)) {
           // Next to an undefined or ill-conditioned point (a column that ends in one, or an interval that held one) a leaf is
           // also looked at where neither the halving nor the first look went: a fast oscillation can match its chord at those.
@@ -403,7 +406,22 @@ export function* sampleFunction(
             const x = leaf.xa + (leaf.xb - leaf.xa) * t;
             if (!(x > leaf.xa && x < leaf.xb)) continue;
             const y = yield* evaluate(x);
-            if (y === undefined || errorAt(leaf, y, t) > SAMPLING.verifyPx) {
+            let error = y === undefined ? Infinity : errorAt(leaf, y, t);
+            if (y !== undefined && steep) {
+              // Audit the split chord, then keep each additional sample as a vertex. Accept
+              // only a small deviation inside its two enclosing ordinates.
+              const next = steep.findIndex(point => point.x >= x);
+              const index = next === -1 ? steep.length : next;
+              const lo = steep[index - 1] ?? { x: leaf.xa, y: leaf.ya };
+              const hi = steep[index] ?? { x: leaf.xb, y: leaf.yb };
+              if (y >= Math.min(lo.y, hi.y) && y <= Math.max(lo.y, hi.y)) {
+                error = errorAt({ xa: lo.x, ya: lo.y, xb: hi.x, yb: hi.y }, y, (x - lo.x) / (hi.x - lo.x));
+                if (x !== hi.x && error <= 2 * SAMPLING.unresolvedPx) steep.splice(index, 0, { x, y });
+              } else {
+                error = Infinity;
+              }
+            }
+            if (error > (steep ? 2 * SAMPLING.unresolvedPx : SAMPLING.verifyPx)) {
               if (retry && fn.rounding && y !== undefined && (leaf.ya < 0) !== (leaf.yb < 0) && leaf.ya !== 0 && leaf.yb !== 0) {
                 retryCrossings.add(leaf.xa);
               }
@@ -412,7 +430,7 @@ export function* sampleFunction(
             }
           }
         }
-        checked.push({ ...leaf, tag });
+        checked.push({ ...leaf, tag, steep });
       }
       leaves = checked;
     }
@@ -451,6 +469,7 @@ export function* sampleFunction(
         current = null;
         unsure(leaf.xa + (leaf.xb - leaf.xa) / 2);
       }
+      if (leaf.tag === 'ok' && leaf.steep) for (const point of leaf.steep) emit(point.x, point.y);
       emit(leaf.xb, leaf.yb);
     }
     // A column that ends in a jump, or in a place it could not settle, is one the sampling cannot follow.
