@@ -28,6 +28,17 @@ from apcy.blueprint import schema_violations
 from apcy.yamlio import LoadError, load_yaml
 
 KINDS = ("function-graph", "derivative-graph", "slope-field", "region", "polar-curve")
+# The inputs each kind takes besides the common ones: an input of another kind is refused (a
+# `field` on a graph, a `polar` on a region), so a figure carries only what its kind draws.
+COMMON_KEYS = frozenset({"schema_version", "id", "kind", "title", "window", "grid", "label_every"})
+COMMON_KEYS |= {"scale"}
+KIND_KEYS = {
+    "function-graph": frozenset({"curves", "points"}),
+    "derivative-graph": frozenset({"curves", "points"}),
+    "region": frozenset({"curves", "points", "region", "axis"}),
+    "slope-field": frozenset({"field"}),
+    "polar-curve": frozenset({"polar", "points"}),
+}
 SAMPLES = 400
 POLAR_SAMPLES = 720
 MARGIN = {"left": 46, "right": 20, "top": 30, "bottom": 40}
@@ -172,6 +183,9 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
             found.append(f"curves.{name}: give exactly one of `expr` and `data`")
         if "data" in curve and sorted(p[0] for p in curve["data"]) != [p[0] for p in curve["data"]]:
             found.append(f"curves.{name}.data: x values must increase")
+    extra = sorted(set(spec) - COMMON_KEYS - KIND_KEYS[kind])
+    if extra:
+        found.append(f"a {kind} has no `{'`, `'.join(extra)}`")
     if kind == "slope-field":
         for problem in expr.problems(spec["field"]["expr"], ("x", "y")):
             found.append(f"field.expr: {problem}")
@@ -193,8 +207,17 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
         if kind == "polar-curve":
             if "r" not in point or "theta" not in point:
                 found.append(f"points[{index}]: a polar point has `theta` and `r`")
+                continue
         elif point.get("curve") not in curves:
             found.append(f"points[{index}]: no curve {point.get('curve')!r}")
+            continue
+        # A point label is the point's own coordinates, generated and not typed, so it cannot
+        # disagree with the geometry (P10 of the third review of #355).
+        if "label" in point and point["label"]["text"] != point_label(point):
+            found.append(
+                f"points[{index}].label.text: {point['label']['text']!r} is not the point's own "
+                f"coordinates {point_label(point)!r}"
+            )
     if found:
         return found
     found += _range_problems(spec, curves)
@@ -781,6 +804,250 @@ def describe_slope_field(spec: dict[str, Any]) -> str:
         f"segments are listed from x = {_label(xs[0])} to x = {_label(xs[-1])}; up means rising "
         "to the right and down means falling to the right. " + " ".join(rows)
     )
+
+
+def _n(value: float) -> str:
+    """A number in a description: two decimals at most, U+2212 for a minus."""
+    return _label(round(value, 2) + 0.0)
+
+
+def _angle(text: str) -> str:
+    return str(text).replace("*pi", "\u03c0").replace("pi", "\u03c0")
+
+
+def point_label(point: dict[str, Any]) -> str:
+    """The only text a point label may carry: the point's own coordinates."""
+    if "theta" in point:
+        return f"(r = {_n(float(point['r']))}, \u03b8 = {_angle(point['theta'])})"
+    return f"({_n(float(point['x']))}, {_n(float(point['y']))})"
+
+
+def _join(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def _refine(f: Any, low: float, high: float, high_point: bool) -> float:
+    """The x of the extreme of f between low and high (golden section)."""
+    sign = -1.0 if high_point else 1.0
+    ratio = (math.sqrt(5) - 1) / 2
+    for _ in range(80):
+        a, b = high - ratio * (high - low), low + ratio * (high - low)
+        if sign * f(a) < sign * f(b):
+            high = b
+        else:
+            low = a
+    return (low + high) / 2
+
+
+def _bisect(f: Any, low: float, high: float) -> float:
+    for _ in range(80):
+        mid = (low + high) / 2
+        if f(low) * f(mid) <= 0:
+            high = mid
+        else:
+            low = mid
+    return (low + high) / 2
+
+
+def _curve_name(curve: dict[str, Any]) -> str:
+    label = curve.get("label")
+    return f"curve {label['text']}" if label else f"curve {curve['id']}"
+
+
+def _describe_curve(curve: dict[str, Any]) -> list[str]:
+    name = _curve_name(curve)
+    if "data" in curve:
+        points = ", ".join(f"({_n(x)}, {_n(y)})" for x, y in curve["data"])
+        return [f"The {name} is drawn through the points {points}."]
+    low, high = curve["domain"]
+    f = _fn(curve["expr"])
+    xs = [low + (high - low) * i / SAMPLES for i in range(SAMPLES + 1)]
+    ys = [f(x) for x in xs]
+    turns: list[tuple[float, float, bool]] = []
+    for i in range(1, SAMPLES):
+        before, after = ys[i] - ys[i - 1], ys[i + 1] - ys[i]
+        if before * after < 0:
+            x = _refine(f, xs[i - 1], xs[i + 1], before > 0)
+            turns.append((x, f(x), before > 0))
+    rising = turns[0][2] if turns else ys[-1] > ys[0]
+    steps = []
+    for x, y, _ in turns:
+        way = "rises" if rising else "falls"
+        steps.append(f"{way} to a {'high' if rising else 'low'} point at ({_n(x)}, {_n(y)})")
+        rising = not rising
+    steps.append(f"{'rises' if rising else 'falls'} to ({_n(high)}, {_n(ys[-1])})")
+    sentences = [
+        f"Reading from left to right, the {name} starts at ({_n(low)}, {_n(ys[0])}), "
+        + _join(steps)
+        + "."
+    ]
+    meets = []
+    for i in range(1, SAMPLES + 1):
+        if ys[i - 1] * ys[i] < 0:
+            x = _bisect(f, xs[i - 1], xs[i])
+            way = "from below to above" if ys[i] > 0 else "from above to below"
+            meets.append(f"crosses the x-axis {way} at x = {_n(x)}")
+    meets += [
+        f"touches the x-axis without crossing it at x = {_n(x)}"
+        for x, y, _ in turns
+        if abs(y) < 1e-6
+    ]
+    if meets:
+        sentences.append(f"The {name} {_join(meets)}.")
+    return sentences
+
+
+def _describe_marks(spec: dict[str, Any]) -> list[str]:
+    curves = {c["id"]: c for c in spec.get("curves", [])}
+    out = []
+    for cid, curve in curves.items():
+        marks = sorted(
+            (p for p in spec.get("points", []) if p["curve"] == cid),
+            key=lambda p: (p["x"], p["y"]),
+        )
+        if marks:
+            listed = [
+                f"({_n(p['x'])}, {_n(p['y'])})"
+                + (" (hollow)" if p.get("mark") == "hollow" else "")
+                + (" (labelled)" if "label" in p else "")
+                for p in marks
+            ]
+            out.append(f"Marked points on the {_curve_name(curve)}: {_join(listed)}.")
+    return out
+
+
+def describe_alt(spec: dict[str, Any]) -> str:
+    """The alt text of a figure, read from its spec (what the figure is, never the answer)."""
+    kind, window = spec["kind"], spec["window"]
+    marks = len(spec.get("points", []))
+    count = f"{marks} marked point{'s' if marks != 1 else ''}" if marks else "no marked points"
+    if kind == "slope-field":
+        lattice = spec["field"]["lattice"]
+        x0, x1 = lattice["x"]
+        y0, y1 = lattice["y"]
+        span = (
+            f"from {_label(x0)} to {_label(x1)} in both directions"
+            if (x0, x1) == (y0, y1)
+            else f"from x = {_label(x0)} to {_label(x1)} and y = {_label(y0)} to {_label(y1)}"
+        )
+        return (
+            f"A slope field on a grid from x = {_label(window['x'][0])} to "
+            f"{_label(window['x'][1])} and y = {_label(window['y'][0])} to "
+            f"{_label(window['y'][1])}, with a short segment of equal length at each integer "
+            f"point {span}."
+        )
+    if kind == "polar-curve":
+        polar = spec["polar"]
+        name = polar["label"]["text"] if "label" in polar else polar["expr"]
+        t0, t1 = (_angle(t) for t in polar["theta"])
+        return (
+            f"Graph of the polar curve {name} for \u03b8 from {t0} to {t1}, drawn over dashed "
+            f"circles about the pole, with {count}."
+        )
+    curves = spec["curves"]
+    names = _join([_curve_name(c).removeprefix("curve ") for c in curves])
+    low, high = (
+        min(c["domain"][0] for c in curves if "domain" in c),
+        max(c["domain"][1] for c in curves if "domain" in c),
+    )
+    if kind == "region":
+        region, axis = spec["region"], spec.get("axis")
+        end = (
+            "the point where the curves meet"
+            if region["to"] == "intersection"
+            else (f"x = {_label(region['to'])}")
+        )
+        line = f", with a dashed {axis['label']}" if axis and "label" in axis else ""
+        return (
+            f"Graph of {names} with the region between them shaded from x = "
+            f"{_label(region['from'])} to {end}{line}, and {count}."
+        )
+    return (
+        f"Graph of {'the curve' if len(curves) == 1 else 'the curves'} {names} on the interval "
+        f"from x = {_label(low)} to {_label(high)}, with {count}."
+    )
+
+
+def describe_long(spec: dict[str, Any]) -> str:
+    """The long description of a figure, read from its spec; an item's text must equal it, so it
+    cannot disagree with the drawing (a slope field lists every segment; a graph lists the
+    turning points, the meetings with the x-axis and the marked points; a polar curve lists the
+    signs of r and the marked points)."""
+    kind = spec["kind"]
+    if kind == "slope-field":
+        return describe_slope_field(spec)
+    if kind == "polar-curve":
+        return _describe_polar(spec)
+    sentences: list[str] = []
+    for curve in spec["curves"]:
+        sentences += _describe_curve(curve)
+    if kind == "region":
+        curves = {c["id"]: c for c in spec["curves"]}
+        region = spec["region"]
+        end = region["to"]
+        if end == "intersection":
+            end = _intersection(
+                curves[region["upper"]],
+                curves[region["lower"]],
+                region["from"],
+                spec["window"]["x"][1],
+            )
+        meeting = " where the two curves meet" if region["to"] == "intersection" else ""
+        sentences.append(
+            f"The shaded region is bounded above by the {_curve_name(curves[region['upper']])}, "
+            f"below by the {_curve_name(curves[region['lower']])}, on the left by the vertical "
+            f"line x = {_n(region['from'])} and on the right by x = {_n(end)}{meeting}."
+        )
+        axis = spec.get("axis")
+        if axis:
+            where = f"y = {_n(axis['y'])}" if "y" in axis else f"x = {_n(axis['x'])}"
+            shape = "horizontal" if "y" in axis else "vertical"
+            sentences.append(
+                f"A dashed {shape} line is drawn, labelled {axis['label']}."
+                if "label" in axis
+                else f"A dashed {shape} line {where} is drawn."
+            )
+    sentences += _describe_marks(spec)
+    return " ".join(sentences)
+
+
+def _describe_polar(spec: dict[str, Any]) -> str:
+    polar = spec["polar"]
+    name = polar["label"]["text"] if "label" in polar else polar["expr"]
+    low, high = (_const(t) for t in polar["theta"])
+    t0, t1 = (_angle(t) for t in polar["theta"])
+    r = _fn(polar["expr"])
+    thetas = [low + (high - low) * i / POLAR_SAMPLES for i in range(POLAR_SAMPLES + 1)]
+    values = [r(t) for t in thetas]
+    zeros = [
+        _bisect(r, thetas[i - 1], thetas[i])
+        for i in range(1, len(thetas))
+        if values[i - 1] * values[i] < 0
+    ]
+    cuts = [low, *zeros, high]
+    runs = []
+    for a, b in zip(cuts, cuts[1:], strict=False):
+        sign = "positive" if r((a + b) / 2) > 0 else "negative"
+        runs.append(f"{sign} from \u03b8 = {_n(a)} to {_n(b)}")
+    sentences = [
+        f"The polar curve {name} is drawn for \u03b8 from {t0} to {t1}, with r {_join(runs)}.",
+        "Dashed circles about the pole mark each whole radius, and the polar axis is labelled "
+        "with the radii.",
+    ]
+    if zeros:
+        sentences.insert(
+            1, f"The curve passes through the pole at \u03b8 = {_join([_n(z) for z in zeros])}."
+        )
+    marks = sorted(spec.get("points", []), key=lambda p: _const(str(p["theta"])))
+    if marks:
+        listed = [
+            f"(r = {_n(float(p['r']))}, \u03b8 = {_angle(p['theta'])})"
+            + (" (hollow)" if p.get("mark") == "hollow" else "")
+            + (" (labelled)" if "label" in p else "")
+            for p in marks
+        ]
+        sentences.append(f"Marked points: {_join(listed)}.")
+    return " ".join(sentences)
 
 
 def check_files(spec_path: Path, svg_path: Path) -> list[str]:

@@ -34,7 +34,7 @@ stem:
     columns: ['\(x\)', '\(0\)', '\(2\)', '\(4\)', '\(6\)', '\(8\)']
     rows:
       - ['\(f(x)\)', '\(-3\)', '\(5\)', '\(1\)', '\(-2\)', '\(4\)']
-    alt: Values of f at x = 0, 2, 4, 6 and 8.
+    alt: 'Table of values. x = 0, 2, 4, 6, 8; f(x) = −3, 5, 1, −2, 4.'
 options:
   A: There are at least three distinct solutions.
   B: There are exactly three distinct solutions.

@@ -34,16 +34,14 @@ figure:
   spec: figures/bc-1-mcq-b-q11.fig.yaml
   svg: figures/bc-1-mcq-b-q11.svg
   alt: >-
-    Graph of the polar curve r = 2 + 3 cos θ, a large loop with a small loop inside it, drawn
-    over dashed circles about the pole.
+    Graph of the polar curve r = 2 + 3 cos θ for θ from 0 to 2π, drawn over dashed circles about the
+    pole, with 4 marked points.
   long_description: >-
-    A dashed circle is drawn about the pole for each whole radius, and the polar axis is
-    labelled 1 to 6. The curve starts at the marked point 5 on the polar axis (θ = 0), goes
-    counterclockwise through the marked point (0, 2) on the vertical axis (θ = π/2) and reaches
-    the pole. It then makes a small loop to the right of the pole, crossing the polar axis at
-    the marked point 1, and returns to the pole. From the pole it goes around the bottom through
-    the marked point (0, −2) (θ = 3π/2) and returns to the marked point 5. The small loop lies
-    inside the large loop.
+    The polar curve r = 2 + 3 cos θ is drawn for θ from 0 to 2π, with r positive from θ = 0 to 2.3,
+    negative from θ = 2.3 to 3.98 and positive from θ = 3.98 to 6.28. The curve passes through the
+    pole at θ = 2.3 and 3.98. Dashed circles about the pole mark each whole radius, and the polar
+    axis is labelled with the radii. Marked points: (r = 5, θ = 0), (r = 2, θ = π/2), (r = −1, θ =
+    π) and (r = 2, θ = 3π/2).
 options:
   A: '\(6.837\)'
   B: '\(13.352\)'

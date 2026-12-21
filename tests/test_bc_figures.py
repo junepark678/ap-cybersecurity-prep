@@ -243,3 +243,69 @@ def test_the_region_figure_marks_the_intersection_it_solves() -> None:
     svg = figures.render(spec)
     assert 'class="region"' in svg or "region" in svg
     assert figures.check_svg(spec, svg) == []
+
+
+# -- the third review of #355 (P10, P15): labels, inputs of another kind, generated texts -------
+
+
+def _pilot(name: str) -> dict[str, Any]:
+    return figures.load_spec(ITEMS / f"{name}.fig.yaml")
+
+
+def test_a_point_label_is_the_points_own_coordinates() -> None:
+    spec = _pilot("bc-1-mcq-a-q05")
+    spec["points"][2]["label"] = {"text": "(3, 0)"}
+    assert figures.spec_problems(spec) == []
+    spec["points"][2]["label"] = {"text": "(4, 0)"}
+    (problem,) = figures.spec_problems(spec)
+    assert "(4, 0)" in problem and "(3, 0)" in problem
+    polar = _pilot("bc-1-mcq-b-q11")
+    polar["points"][2]["label"] = {"text": "r = 1"}
+    assert "is not the point's own coordinates" in figures.spec_problems(polar)[0]
+    polar["points"][2]["label"] = {"text": "(r = -1, θ = π)".replace("-", "−")}
+    assert figures.spec_problems(polar) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "extra"),
+    [
+        ("bc-1-mcq-a-q05", {"field": {"expr": "x", "lattice": {"x": [-1, 1], "y": [-1, 1]}}}),
+        ("bc-1-mcq-a-q05", {"polar": {"expr": "1", "theta": ["0", "pi"]}}),
+        ("bc-1-mcq-a-q07", {"curves": [{"id": "c", "expr": "x", "domain": [-1, 1]}]}),
+        ("bc-1-mcq-b-q11", {"axis": {"y": -1}}),
+    ],
+)
+def test_an_input_of_another_kind_is_refused(name: str, extra: dict[str, Any]) -> None:
+    spec = {**_pilot(name), **extra}
+    assert any("has no" in p for p in figures.spec_problems(spec))
+
+
+def test_the_description_of_a_graph_is_read_from_its_curve() -> None:
+    spec = _pilot("bc-1-mcq-a-q05")
+    text = figures.describe_long(spec)
+    assert "crosses the x-axis from below to above at x = 0" in text
+    assert "crosses the x-axis from above to below at x = 3" in text
+    assert "touches the x-axis without crossing it at x = 5" in text
+    assert "starts at (−1, −6)" in text and "falls to (6, −0.75)" in text
+    # an extra curve, a moved mark or another expression changes the text
+    for edit in (
+        lambda s: s["curves"].append({"id": "b", "data": [[-1, 2], [6, -5]]}),
+        lambda s: s["points"][2].update(x=4),
+        lambda s: s["curves"][0].update(expr="-x*(x-3)*(x-5)^2/30"),
+        lambda s: s["points"].pop(),
+    ):
+        other = copy.deepcopy(spec)
+        edit(other)
+        assert figures.describe_long(other) != text or figures.describe_alt(other) != (
+            figures.describe_alt(spec)
+        )
+
+
+def test_the_description_of_a_region_and_a_polar_curve_state_the_geometry() -> None:
+    region = figures.describe_long(_pilot("bc-1-mcq-b-q09"))
+    assert "on the left by the vertical line x = 0" in region
+    assert "where the two curves meet" in region and "labelled line y = −2" in region
+    polar = figures.describe_long(_pilot("bc-1-mcq-b-q11"))
+    assert "r positive from θ = 0 to 2.3, negative from θ = 2.3 to 3.98" in polar
+    assert "(r = −1, θ = π)" in polar
+    assert "2 + 3 cos θ" in figures.describe_alt(_pilot("bc-1-mcq-b-q11"))

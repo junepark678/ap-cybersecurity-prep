@@ -175,10 +175,21 @@ write, and the machine check of the item reads its inputs from it, not from a co
   dropped `absolutely` and a changed sign each fail. Numeric options are plain numbers with one count
   of decimal places.
 * **The boundary of the mechanical checks** is in `docs/contracts.md` ("What the checks guard"):
-  numbers, the roles of expressions, units, directions, answer-critical figure geometry and labels,
-  the option text a check reads and one bound task phrase are guarded by bindings and machine checks;
-  all other natural-language wording is guarded by the independent blind solve and the editorial
+  numbers, the roles of expressions, units, directions, the option text a check reads and one bound
+  task phrase are guarded by bindings and machine checks; everything a figure or a table says about
+  itself is generated; hand-written prose is guarded by the independent blind solve and the editorial
   check. `tests/bc_hand_mutations.py` holds the hand-made edits (with the gate that must refuse each).
+* **Generated accessible texts** (third review of #355). Do not type the `alt` of a figure, its
+  `long_description` or the `alt` of a table: `bc items check` prints the text it expects, from the
+  spec (`bc_figures.describe_alt`, `describe_long`) or the cells (`bc_items.table_alt`), and requires
+  the record to equal it. The texts name the curves, their turning points and meetings with the
+  x-axis, the region, the signs of r and the marked points with their coordinates, so a description
+  cannot disagree with the drawing. A point label is the point's own coordinates (`(3, 0)`), and a
+  figure carries only the inputs of its kind. Change the spec, then paste the expected text.
+* **Blind-solve checklist.** In the blind solve, the solver confirms that the clause that introduces
+  each bound expression says what the machine check assumes: what a series is a series *of* ("of the
+  absolute values of ..."), what is substituted for what, which way a quantity moves. The bindings
+  fix the formula and the words around its number; they do not read every other word of the stem.
 * **The generic guard** (`tests/bc_mutations.py`, run for every check in `machine.CHECKS`, and for
   every pilot item against the validator in `tests/test_bc_items.py`): each number of the stem, the
   options and the figure's mathematics is replaced, one occurrence at a time, by a number that is no

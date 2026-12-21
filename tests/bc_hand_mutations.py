@@ -9,6 +9,9 @@ edit, written as a function of the item record and the figure spec, and says who
   machine check of the item refuses it too.
 * `machine`: the machine check refuses it (the validator cannot know what the answer is: a
   consistent edit of a stem and its template, a figure point, a range, an option's statement).
+* `validator`: only `bc items check` can refuse it, because the text it changes (an alt text, a
+  long description) is generated from the checked inputs and compared whole; the machine check of
+  the item does not read it.
 * `blind`: no mechanical check reads the wording; the independent blind solve and the editorial
   check that #355 requires of every item do (docs/contracts.md, "What the checks guard").
 """
@@ -26,7 +29,7 @@ Edit = Callable[[dict[str, Any], "dict[str, Any] | None"], None]
 class Case:
     question: str
     label: str
-    gate: str  # "both", "machine" or "blind"
+    gate: str  # "both", "machine", "validator" or "blind"
     edits: tuple[Edit, ...]
 
 
@@ -93,6 +96,67 @@ def cases() -> list[Case]:
             "curve label rewritten",
             "both",
             (spec_edit(lambda s: s["curves"][0]["label"].update(text="y = f(x)")),),
+        ),
+        # third review of #355: labels, plotted data, and the accessible texts come from the spec
+        c(
+            "05",
+            "point label contradicts the point",
+            "both",
+            (spec_edit(lambda s: s["points"][2].update(label={"text": "(4, 0)"})),),
+        ),
+        c(
+            "05",
+            "extra plotted data",
+            "validator",
+            (
+                spec_edit(
+                    lambda s: s["curves"].append({"id": "second", "data": [[-1, 2], [6, -5]]})
+                ),
+            ),
+        ),
+        c(
+            "05",
+            "a field on a graph",
+            "both",
+            (
+                spec_edit(
+                    lambda s: s.update(field={"expr": "x", "lattice": {"x": [-1, 1], "y": [-1, 1]}})
+                ),
+            ),
+        ),
+        c(
+            "05",
+            "described zero",
+            "validator",
+            (replace("i.figure.long_description", "(3, 0)", "(4, 0)"),),
+        ),
+        c("05", "alt text", "validator", (replace("i.figure.alt", "from x = −1", "from x = −2"),)),
+        c("04", "table alt text", "validator", (replace("i.stem.1.alt", "6, 8;", "6, 9;"),)),
+        c(
+            "09",
+            "point label contradicts the point",
+            "both",
+            (spec_edit(lambda s: s["points"][0].update(label={"text": "(0, 5)"})),),
+        ),
+        c(
+            "09",
+            "described axis",
+            "validator",
+            (replace("i.figure.long_description", "line y = −2", "line y = 2"),),
+        ),
+        c(
+            "11",
+            "point label contradicts the point",
+            "both",
+            (spec_edit(lambda s: s["points"][2].update(label={"text": "r = 1"})),),
+        ),
+        c("11", "alt text equation", "validator", (replace("i.figure.alt", "2 + 3", "2 − 3"),)),
+        c("05", "blank task", "both", (lambda item, spec: item.update(task="   "),)),
+        c(
+            "05",
+            "blank binding",
+            "both",
+            (lambda item, spec: item["bindings"].append({"in": "stem", "text": "  "}),),
         ),
         # q07: the equation is dy/dx, the signs of the options
         c("07", "inverse derivative", "both", (stem("{dy}{dx}", "{dx}{dy}"),)),

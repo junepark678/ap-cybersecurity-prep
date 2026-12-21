@@ -394,6 +394,8 @@ def test_a_hand_made_mutation_is_refused_where_the_boundary_says(case: Any, work
         # The wording no mechanical check reads: this is the boundary, written down in
         # docs/contracts.md. The independent blind solve and the editorial check catch it.
         assert not gate and not refused
+    elif case.gate == "validator":
+        assert gate, "`bc items check` accepts it"
     else:
         assert refused, "the machine check accepts it"
         assert gate or case.gate == "machine", "`bc items check` accepts it"

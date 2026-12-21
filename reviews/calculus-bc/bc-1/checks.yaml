@@ -187,7 +187,7 @@ events:
 rows:
 - item: bc-1-mcq-a-q05
   response_format: choice-4
-  item_hash: dbffb563fd7d200a146fa7de658c8b50adafe0c3cb7045b4ae2ae88eda5132f4
+  item_hash: 3d53b54335b7595919b086d0cf0727d4b65eb69ff25b37e8f70cc75b8b91e8c1
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -391,7 +391,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q04
   response_format: choice-4
-  item_hash: efa7910f83f62b6fbf48fb4bad8f47e9372333748dc79d0f3c558b3b556ed093
+  item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -430,7 +430,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q09
   response_format: choice-4
-  item_hash: dc8817a2f34967425efca01d7a6d3931e3e3d784c6668bdd21fc9e087fd1eafb
+  item_hash: 6d47910ce53c60fee6e69e0ca869a97ca4e0b75ca816ad3cd0723fdfca798ea5
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -472,7 +472,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q11
   response_format: choice-4
-  item_hash: d89b51227bb86c369fbdd984578fa39b0b10e1936eb4af57d2c882163696afca
+  item_hash: 4b32452af26a605c7b13a7b72080bc726f81827fa1cd7d8178721d5b04628c8f
   author:
     model: claude-sonnet-5-5
     family: claude

@@ -263,6 +263,7 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += _minus_rules(item)
     found += param_problems(item, base)
     found += _figure_rules(item, slot, base)
+    found += _table_rules(item)
     found += _calculator_rules(item, slot)
     found += _scenario_rules(item, slot)
     return found
@@ -558,6 +559,8 @@ def _matches(unit: str, wanted: str) -> list[tuple[int, int]]:
     begins at the start of the unit, after a space or after `(`, and ends at the end of the unit
     or before one of `.,;:?!)` (before a space too, when the template itself ends in one of
     those), so `7 feet per second.` is not found in `7 feet per second squared.`."""
+    if not wanted:
+        return []
     if wanted.startswith(("\\(", "\\[")):
         return [(m.start(), m.end()) for m in FORMULA_SPAN.finditer(unit) if m.group(0) == wanted]
     closers = ".,;:?!)" + (" " if wanted[-1] in ".,;:?!)" else "")
@@ -608,6 +611,11 @@ def binding_problems(
             wanted = _unit(render_binding(binding["text"], values))
         except ValueError as error:
             found.append(Violation("item binding", label, str(error), "a finite decimal"))
+            continue
+        if not wanted:
+            found.append(
+                Violation("item binding", label, "a blank template", "text to match whole")
+            )
             continue
         kind = binding["in"]
         if kind == "stem":
@@ -696,6 +704,8 @@ def task_problems(item: dict[str, Any]) -> list[Violation]:
     "dx/dy", "converge" to "converge absolutely") fails here; the machine check of the item
     asserts the same phrase as a constant, so a change of both fails there."""
     task = _unit(item["task"])
+    if not task:
+        return [Violation("item task", item["id"], "a blank task", "the task phrase of the stem")]
     if any(_matches(unit, task) for _, unit in stem_units(item)):
         return []
     return [
@@ -868,17 +878,47 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
         Violation("item figure", f"{where} {svg_path.name}", line, "a figure drawn to its spec")
         for line in bc_figures.check_files(spec_path, svg_path)
     ]
-    if spec["kind"] == "slope-field" and figure["long_description"] != (
-        bc_figures.describe_slope_field(spec)
+    for field, text in (
+        ("alt", bc_figures.describe_alt(spec)),
+        ("long_description", bc_figures.describe_long(spec)),
     ):
-        found.append(
-            Violation(
-                "item figure",
-                f"{where} long_description",
-                "text that differs from the field",
-                "the text `bc_figures.describe_slope_field` generates from the spec",
+        if figure[field] != text:
+            found.append(
+                Violation(
+                    "item figure",
+                    f"{where} {field}",
+                    f"text that differs from the figure spec: {figure[field][:60]!r}",
+                    f"the text `bc_figures` generates from the spec: {text}",
+                )
             )
-        )
+    return found
+
+
+def table_alt(block: dict[str, Any]) -> str:
+    """The alt text of a table, read from its cells: every row, headers first."""
+
+    def cell(text: str) -> str:
+        plain = plain_option(text)
+        return "\u2212" + plain[1:] if plain.startswith("-") else plain
+
+    head = [cell(c) for c in block["columns"]]
+    rows = [[cell(c) for c in row] for row in block["rows"]]
+    lines = [f"{line[0]} = {', '.join(line[1:])}" for line in [head, *rows]]
+    return "Table of values. " + "; ".join(lines) + "."
+
+
+def _table_rules(item: dict[str, Any]) -> list[Violation]:
+    found = []
+    for index, block in enumerate(item["stem"]):
+        if block["type"] == "table" and block["alt"] != table_alt(block):
+            found.append(
+                Violation(
+                    "item figure",
+                    f"{item['id']} stem[{index}].alt",
+                    f"text that differs from the table: {block['alt'][:60]!r}",
+                    f"the text generated from the cells: {table_alt(block)}",
+                )
+            )
     return found
 
 

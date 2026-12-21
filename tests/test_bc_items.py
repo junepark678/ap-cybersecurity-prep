@@ -762,3 +762,42 @@ def test_the_plan_source_compiles_with_the_v2_tooling(
 
 def test_no_calculus_constant_is_edited_by_the_item_tooling() -> None:
     assert K.REVISION == "bc-2027-r1"
+
+
+# -- the third review of #355 (P15, P16) -----------------------------------------------------
+
+
+@pytest.mark.parametrize("blank", ["", " ", "   ", " \n"])
+def test_a_blank_task_or_binding_is_a_rule_violation_and_not_a_crash(
+    form: bp.Form, items: dict[str, dict[str, Any]], blank: str
+) -> None:
+    """P16: a task or a binding text that is blank after whitespace is normalised crashed
+    `_matches` (an index into an empty string)."""
+    found = check(form, mutated(items, "bc-1-mcq-a-q05", task=blank))
+    assert "item task" in rules(found)
+    item = mutated(items, "bc-1-mcq-a-q05")
+    item["bindings"].append({"in": "stem", "text": blank})
+    assert "item binding" in rules(check(form, item))
+
+
+def test_the_accessible_texts_are_generated_from_the_inputs(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    """P15: the alt text and the long description of a figure, and the alt text of a table, equal
+    the text generated from the spec or the cells, so a hand edit that drifts is refused."""
+    for name in items:
+        assert not [v for v in check(form, items[name]) if v.rule == "item figure"], name
+    for name, field, old, new in (
+        ("bc-1-mcq-a-q05", "long_description", "(3, 0)", "(4, 0)"),
+        ("bc-1-mcq-b-q09", "long_description", "line y = −2", "line y = 2"),
+        ("bc-1-mcq-b-q11", "alt", "2 + 3", "2 − 3"),
+        ("bc-1-mcq-a-q05", "alt", "−1 to 6", "−1 to 7"),
+    ):
+        text = items[name]["figure"][field].replace(old, new)
+        assert text != items[name]["figure"][field]
+        found = check(form, mutated(items, name, **{f"figure__{field}": text}))
+        assert any(v.rule == "item figure" and field in v.where for v in found), (name, field)
+    table = items["bc-1-mcq-b-q04"]["stem"][1]
+    assert table["alt"] == bc_items.table_alt(table)
+    found = check(form, mutated(items, "bc-1-mcq-b-q04", stem__1__alt=table["alt"] + " "))
+    assert any(v.rule == "item figure" and "alt" in v.where for v in found)

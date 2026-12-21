@@ -33,17 +33,17 @@ figure:
   spec: figures/bc-1-mcq-a-q07.fig.yaml
   svg: figures/bc-1-mcq-a-q07.svg
   alt: >-
-    A slope field on a grid from x = −4 to 4 and y = −4 to 4, with a short segment of equal
-    length at each integer point from −3 to 3 in both directions.
+    A slope field on a grid from x = −4 to 4 and y = −4 to 4, with a short segment of equal length
+    at each integer point from −3 to 3 in both directions.
   long_description: >-
-    A segment of equal length is drawn at each integer point from x = −3 to 3 and y = −3 to 3.
-    In each row below the segments are listed from x = −3 to x = 3; up means rising to the right
-    and down means falling to the right. y = 3: down steeply, down steeply, down, flat, up, up
-    steeply, up steeply. y = 2: down, down, down, flat, up, up, up. y = 1: flat, flat, flat,
-    flat, flat, flat, flat. y = 0: up, up, up, flat, down, down, down. y = −1: up steeply, up
-    steeply, up, flat, down, down steeply, down steeply. y = −2: up steeply, up steeply, up,
-    flat, down, down steeply, down steeply. y = −3: up steeply, up steeply, up steeply, flat,
-    down steeply, down steeply, down steeply.
+    A segment of equal length is drawn at each integer point from x = −3 to 3 and y = −3 to 3. In
+    each row below the segments are listed from x = −3 to x = 3; up means rising to the right and
+    down means falling to the right. y = 3: down steeply, down steeply, down, flat, up, up steeply,
+    up steeply. y = 2: down, down, down, flat, up, up, up. y = 1: flat, flat, flat, flat, flat,
+    flat, flat. y = 0: up, up, up, flat, down, down, down. y = −1: up steeply, up steeply, up, flat,
+    down, down steeply, down steeply. y = −2: up steeply, up steeply, up, flat, down, down steeply,
+    down steeply. y = −3: up steeply, up steeply, up steeply, flat, down steeply, down steeply, down
+    steeply.
 options:
   A: '\(\frac{dy}{dx} = x(y + 1)\)'
   B: '\(\frac{dy}{dx} = x(y - 1)\)'
