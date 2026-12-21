@@ -3255,8 +3255,8 @@ def check_u07() -> dict[str, Any]:
 
 # -- q08: a line from its two intercepts --------------------------------------------------------
 
-U08_TASK = "Which of the following is an equation of the line?"
-U08_BINDINGS = [bound("stem", r"\(x = <<xi>>\)"), bound("stem", r"\(y = -<<yi>>\)")]
+U08_TASK = "which of the following is an equation of the line?"
+U08_BINDINGS = [bound("stem", r"\(a+b=<<a_sum>>\)"), bound("stem", r"\(a-b=<<a_difference>>\)")]
 STANDARD = re.compile(r"\\\((-?)(\d*)x ([+-]) (\d*)y = (-?\d+)\\\)")
 
 
@@ -3272,18 +3272,22 @@ def standard_form(text: str) -> tuple[Fraction, Fraction, Fraction]:
 
 def check_u08() -> dict[str, Any]:
     item = lu(8)
-    xi, yi = inputs(item, "xi", "yi", task=U08_TASK, bindings=U08_BINDINGS)
+    total, difference = inputs(item, "a_sum", "a_difference", task=U08_TASK, bindings=U08_BINDINGS)
+    xi, yi = (total + difference) / 2, (difference - total) / 2
     stem_says(
         item,
-        rf"a line crosses the \(x\)-axis at \(x = {int(xi)}\) and the \(y\)-axis at "
-        rf"\(y = -{int(yi)}\)",
+        r"a line crosses the \(x\)-axis at a positive value \(a\) "
+        r"and the \(y\)-axis at a negative value \(b\)",
     )
+    stem_says(item, rf"\(a+b={int(total)}\) and \(a-b={int(difference)}\)")
     forms = {letter: standard_form(text) for letter, text in item["options"].items()}
     # Method 1: the intercepts each option makes, C/A and C/B.
     cross = {k: (c / a, c / b) for k, (a, b, c) in forms.items()}
-    by_intercepts = [k for k, pair in cross.items() if pair == (xi, -yi)]
+    by_intercepts = [
+        k for k, (u, v) in cross.items() if u > 0 > v and u + v == total and u - v == difference
+    ]
     keyed(item, by_intercepts)
-    # Method 2: substitute the two points the stem names into each equation.
+    # Method 2: solve the system and substitute the two intercepts into each equation.
     by_points = [
         k for k, (a, b, c) in forms.items() if a * xi + b * 0 == c and a * 0 + b * -yi == c
     ]
@@ -3304,7 +3308,7 @@ def check_u08() -> dict[str, Any]:
         f"x-intercept {int(xi)}, y-intercept -{int(yi)}: "
         f"{int(forms[item['key']][0])}x - {int(-forms[item['key']][1])}y = "
         f"{int(forms[item['key']][2])}",
-        ["intercepts of each option, C/A and C/B", "the two named points substituted in each"],
+        ["intercepts of each option, C/A and C/B", "the two derived intercepts substituted in each"],
     )
 
 
@@ -3312,15 +3316,18 @@ def check_u08() -> dict[str, Any]:
 
 U09_TASK = r"What is the area of triangle \(DEF\)?"
 U09_BINDINGS = [
-    bound("stem", r"length of \(AB\) is <<ab>>"),
-    bound("stem", r"the length of \(DE\) is <<de>>"),
-    bound("stem", r"the area of triangle \(ABC\) is <<area>>"),
+    bound("stem", r"The lengths of \(AB\) and \(DE\) sum to <<side_sum>>"),
+    bound("stem", r"and \(DE\) is <<side_difference>> units longer than \(AB\)"),
+    bound("stem", r"The area of triangle \(ABC\) is <<area>>"),
 ]
 
 
 def check_u09() -> dict[str, Any]:
     item = lu(9)
-    ab, de, area = inputs(item, "ab", "de", "area", task=U09_TASK, bindings=U09_BINDINGS)
+    side_sum, side_difference, area = inputs(
+        item, "side_sum", "side_difference", "area", task=U09_TASK, bindings=U09_BINDINGS
+    )
+    ab, de = (side_sum - side_difference) / 2, (side_sum + side_difference) / 2
     stem_says(
         item,
         r"Triangle \(ABC\) is similar to triangle \(DEF\), where \(A\), \(B\) and \(C\) "
@@ -3331,8 +3338,15 @@ def check_u09() -> dict[str, Any]:
     # Method 2: no ratio of the two sides is formed. A right triangle with leg AB and the area given
     # has the other leg 2 area / AB and so a tangent (the ratio of its own legs); the similar
     # triangle with leg DE has the leg DE x tangent, and its area is read by the shoelace formula.
-    tangent = (2 * area / ab) / ab
-    by_legs = shoelace([(Fraction(0), Fraction(0)), (de, Fraction(0)), (Fraction(0), de * tangent)])
+    sides = [
+        (a, side_sum - a) for a in range(1, int(side_sum)) if side_sum - 2 * a == side_difference
+    ]
+    need(len(sides) == 1, "expected one pair of positive integer sides")
+    short, long = sides[0]
+    tangent = (2 * area / short) / short
+    by_legs = shoelace(
+        [(Fraction(0), Fraction(0)), (long, Fraction(0)), (Fraction(0), long * tangent)]
+    )
     need(by_ratio == by_legs, f"{by_ratio} and {by_legs} disagree")
     options = numeric_options(item)
     key_letter(item, options, by_ratio)
@@ -3353,7 +3367,9 @@ def check_u09() -> dict[str, Any]:
 # -- q10: a quotient of powers ------------------------------------------------------------------
 
 U10_TASK = "is equivalent to which of the following?"
-U10_BINDINGS = [bound("stem", r"\(\frac{(<<a>>x^<<b>>y)^<<c>>}{<<d>>xy^<<e>>}\)")]
+U10_BINDINGS = [
+    bound("stem", r"\(\frac{\left((x^<<b>>/y)(<<a>>y^<<e>>/x)\right)^<<c>>}{<<d>>xy^<<e>>}\)")
+]
 MONOMIAL = re.compile(r"\\\((\d*)x\^(\d+)y(?:\^(\d+))?\\\)")
 
 
@@ -3385,13 +3401,13 @@ def check_u10() -> dict[str, Any]:
     item = lu(10)
     a, b, c, d, e = inputs(item, "a", "b", "c", "d", "e", task=U10_TASK, bindings=U10_BINDINGS)
     # Method 1: the laws of exponents, factor by factor.
-    by_laws = (a**c / d, int(b * c - 1), int(c - e))
+    by_laws = (a**c / d, int((b - 1) * c - 1), int((e - 1) * c - e))
     options = {letter: monomial(text) for letter, text in item["options"].items()}
     keyed(item, [k for k, m in options.items() if m == by_laws])
 
     # Method 2: evaluate the expression and each option at several exact points.
     def value(x: Fraction, y: Fraction) -> Fraction:
-        return (a * x**b * y) ** int(c) / (d * x * y**e)
+        return ((x**b / y) * (a * y**e / x)) ** int(c) / (d * x * y**e)
 
     points = [
         (Fraction(2), Fraction(3)),
@@ -3408,10 +3424,14 @@ def check_u10() -> dict[str, Any]:
     co, mx, my = by_laws
     need(options[wrong["coefficient-not-divided"]] == (a**c, mx, my), "coefficient-not-divided")
     need(
-        options[wrong["exponents-added-when-dividing"]] == (co, int(b * c + 1), int(c + e)),
+        options[wrong["exponents-added-when-dividing"]]
+        == (co, int((b - 1) * c + 1), int((e - 1) * c + e)),
         "exponents-added-when-dividing",
     )
-    need(options[wrong["numerator-only"]] == (a**c, int(b * c), int(c)), "numerator-only")
+    need(
+        options[wrong["numerator-only"]] == (a**c, int((b - 1) * c), int((e - 1) * c)),
+        "numerator-only",
+    )
 
     need(
         not key_alone_agrees_most(options, item["key"]),
@@ -3419,7 +3439,8 @@ def check_u10() -> dict[str, Any]:
     )
     return record(
         "exact",
-        f"({int(a)}x^{int(b)}y)^{int(c)} / ({int(d)}xy^{int(e)}) = {co}x^{mx}y",
+        f"(({int(a)}x^{int(b - 1)}y^{int(e - 1)})^{int(c)}) "
+        f"/ ({int(d)}xy^{int(e)}) = {co}x^{mx}y^{my}",
         ["laws of exponents factor by factor", "evaluation at three exact points"],
     )
 
