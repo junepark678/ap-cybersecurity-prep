@@ -50,7 +50,11 @@ SHARED = [
     ),
 ]
 PARTS = {
-    "a": ("Estimate the net change in the kiln temperature over the entire trial.", []),
+    "a": (
+        "By how much does the left-endpoint estimate exceed the right-endpoint estimate of the net "
+        "change in kiln temperature over the entire trial?",
+        [],
+    ),
     "b": (
         r"Use the model to find the kiln temperature at \(t = 10\).",
         [
@@ -59,8 +63,8 @@ PARTS = {
         ],
     ),
     "c": (
-        "Use the model to find the greatest kiln temperature during the trial "
-        "and the time at which it occurs.",
+        "Use the model to find the greatest absolute deviation of the kiln temperature from its "
+        "initial temperature during the trial, and when it occurs.",
         [bound("path", MODEL)],
     ),
     "d": (
@@ -92,27 +96,35 @@ def check_table(part: dict[str, Any], values: dict[str, Fraction]) -> dict[str, 
         integrated += m * (right**2 - left**2) / 2 + k * (right - left)
     need(trapezoids == integrated, "the exact linear-rate calculations disagree")
 
-    reference = num(integrated)
+    left_sum = sum((right - left) * a for left, right, a, _ in segments)
+    right_sum = sum((right - left) * b for left, right, _, b in segments)
+    reference = num(left_sum - right_sum)
     need(
         part["answer"]
         == {
             "value": reference,
-            "text": rf"The estimated net change is \({reference}\) degrees Celsius.",
+            "text": (
+                "The left-endpoint estimate exceeds the right-endpoint estimate by "
+                rf"\({reference}\) degrees Celsius."
+            ),
         },
-        "a: incorrect signed temperature change",
+        "a: incorrect exact difference of endpoint estimates",
     )
     procedure, answer = part["rubric"]
     left_sum = sum((right - left) * a for left, right, a, _ in segments)
     need(
-        left_sum != integrated
+        left_sum != right_sum
+        and right_sum != integrated
+        and f"={num(left_sum)}" in procedure["examples"]["earning"]["response"]
+        and f"={num(right_sum)}" in procedure["examples"]["earning"]["response"]
+        and f"={reference}" in procedure["examples"]["earning"]["response"]
         and f"={num(left_sum)}" in procedure["examples"]["not_earning"]["response"]
-        and rf"\({num(abs(integrated))}\)" in answer["examples"]["not_earning"]["response"]
-        and "increased" in answer["examples"]["not_earning"]["response"]
-        and f"={reference}" in answer["examples"]["earning"]["response"]
-        and integrated < 0,
-        "a: rubric examples must distinguish the left sum and a reversed sign",
+        and num(right_sum) in answer["examples"]["earning"]["response"]
+        and "53.4" in answer["examples"]["earning"]["response"]
+        and "-53.4" in answer["examples"]["not_earning"]["response"],
+        "a: rubric examples must distinguish both endpoint sums and subtraction order",
     )
-    return record("exact", reference, ["trapezoids", "affine-antiderivatives"], "0")
+    return record("exact", reference, ["left-and-right-endpoint-sums", "exact-difference"], "0")
 
 
 def check_decimal(
@@ -240,8 +252,9 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(
         all(abs(x - y) < 1e-9 for x, y in zip(analytic, numeric, strict=True))
         and all(rounds_stably(t) for t in analytic[1:])
-        and analytic[1] < analytic[0] < analytic[2]
-        and analytic[3] < analytic[2],
+        and analytic[1] < initial < analytic[2]
+        and analytic[3] < analytic[0]
+        and max(initial - analytic[1], analytic[2] - initial) < initial - analytic[3],
         "c: the full candidate comparison differs or rounds unstably",
     )
     need(
@@ -252,29 +265,24 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     result_c = numeric_record(
         analytic[2], numeric[2], ["newton-and-antiderivative", "bisection-and-romberg"]
     )
-    # The winning temperature exceeds even the highest competing candidate.
-    runner_up = max(analytic[0], analytic[1], analytic[3])
+    # Compare absolute deviations from the initial temperature at all four candidates.
+    deviations = [abs(t - initial) for t in analytic]
+    best_deviation = max(deviations)
+    result_c = numeric_record(
+        best_deviation,
+        abs(numeric[3] - initial),
+        ["critical-points-and-endpoints", "absolute-integral-deviation"],
+    )
+    runner_up = max(deviations[:3])
     result_c["claim"] = {"kind": "threshold", "direction": "above", "value": str(runner_up)}
-    best_temp, best_time = result_c["rounded"], rounded_text(second)
+    best_value, best_time = result_c["rounded"], num(values["end"])
     need(
-        c["answer"]
-        == {
-            "value": best_temp,
-            "text": rf"The greatest temperature is \({best_temp}\) degrees Celsius "
-            rf"at \(t\approx{best_time}\) minutes.",
-        }
-        and all(
-            rounded_text(t) in c["rubric"][1]["examples"]["earning"]["response"]
-            for t in (first, second)
-        )
-        and all(
-            x in c["rubric"][2]["examples"]["earning"]["response"] for x in (best_temp, best_time)
-        )
-        and "738.466>720" in c["rubric"][2]["examples"]["earning"]["response"].replace(" ", "")
-        and "18.466" in c["rubric"][2]["examples"]["not_earning"]["response"]
-        and f"{rounded_text(changes[1])}\\)"
-        in c["rubric"][2]["examples"]["not_earning"]["response"],
-        "c: wrong maximum temperature, time or candidate times in the rubric",
+        c["answer"]["value"] == best_value
+        and best_value in c["answer"]["text"]
+        and best_time in c["answer"]["text"]
+        and "absolute deviation" in c["answer"]["text"]
+        and "absolute deviation" in c["rubric"][2]["earns"],
+        "c: wrong absolute deviation, time or candidate comparisons in the rubric",
     )
 
     # Part (d): compare analytic slopes against a numerical derivative and its average integral.

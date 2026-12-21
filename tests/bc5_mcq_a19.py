@@ -216,12 +216,17 @@ def check_q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     crossing_squared = Fraction(4)  # e^(2x)=4, hence x=ln(2)
     first_area = Fraction(1)  # [-4e^(-x)-e^x]_0^ln(2) = -4 - (-5)
     second_area = Fraction(9, 2)  # [e^x+4e^(-x)]_ln(2)^ln(8) = 17/2 - 4
+    pointwise_gap_at_left = Fraction(coefficient) - Fraction(1)
     need(
         (crossing_squared, first_area, second_area, first_area + second_area)
         == (4, 1, Fraction(9, 2), Fraction(11, 2)),
         "intersection and both exact lobe areas",
     )
-    expected = {"A": r"\(1\)", "B": r"\(3.5\)", "C": r"\(4.5\)", "D": r"\(5.5\)"}
+    need(
+        pointwise_gap_at_left == 3 and pointwise_gap_at_left != first_area,
+        "A uses the x=0 gap 4-1 as area instead of integrating",
+    )
+    expected = {"A": r"\(3\)", "B": r"\(3.5\)", "C": r"\(4.5\)", "D": r"\(5.5\)"}
     need(item["options"] == expected, "all four ordered choices")
     keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == Fraction(11, 2)])
     need(item["key"] == item["slot"]["planned_key"] == "D", "key and frozen plan")
@@ -245,13 +250,13 @@ def check_q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
-        == {"A": "first-lobe-only", "B": "subtract-lobes", "C": "omit-first-lobe"},
+        == {"A": "pointwise-gap-as-area", "B": "subtract-lobes", "C": "omit-first-lobe"},
         "distinct area errors",
     )
     need(
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "A": r"Integrates only the first interval \([0,\ln 2]\), whose area is 1, and omits the second lobe.",  # noqa: E501
+            "A": r"Uses the vertical gap at x=0, \(4-1=3\), as the area instead of integrating across the interval.",  # noqa: E501
             "B": r"Subtracts the smaller lobe from the larger, \(4.5-1=3.5\), instead of adding disjoint areas.",  # noqa: E501
             "C": r"Counts only the second interval \([\ln 2,\ln 8]\), whose area is 4.5.",
         },
