@@ -32,28 +32,26 @@ parts:
     slot: {strand: u9-polar-derivative, calculator: {class: active, ops: [evaluate]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
     tags: {unit: 9, skill_groups: ['1.E-1.F']}
     stem:
-      - {type: paragraph, text: 'Find the slope of the tangent line at \(t=0.66\). Show your setup and give your answer to three decimal places.'}
-    task: 'Find the slope of the tangent line at \(t=0.66\)'
-    skeleton: Differentiate both polar coordinate conversions with respect to time and evaluate their derivative ratio at the specified time.
+      - {type: paragraph, text: 'Find the y-intercept of the tangent line at \(t=0.66\), in meters. Show your setup and give your answer to three decimal places.'}
+    task: 'Find the y-intercept of the tangent line at \(t=0.66\), in meters'
+    skeleton: Find the polar-coordinate slope and point at the specified time, then use the tangent-line equation to calculate its y-intercept.
     params: {a_time: '0.66'}
     bindings:
-      - {in: stem, text: 'Find the slope of the tangent line at \(t=<<a_time>>\). Show your setup and give your answer to three decimal places.'}
+      - {in: stem, text: 'Find the y-intercept of the tangent line at \(t=<<a_time>>\), in meters. Show your setup and give your answer to three decimal places.'}
       - in: path
         text: '(-<<power>>*<<phase>>*x*sin(<<phase>>*x^<<power>>)*sin(x)+(<<r_base>>+cos(<<phase>>*x^<<power>>))*cos(x))/(-<<power>>*<<phase>>*x*sin(<<phase>>*x^<<power>>)*cos(x)-(<<r_base>>+cos(<<phase>>*x^<<power>>))*sin(x))'
     calculator_path:
       - op: evaluate
         expr: '(-2*2*x*sin(2*x^2)*sin(x)+(2+cos(2*x^2))*cos(x))/(-2*2*x*sin(2*x^2)*cos(x)-(2+cos(2*x^2))*sin(x))'
         at: '0.66'
-        reads: The slope is approximately -0.264323555.
-    answer: {text: 'The slope is approximately \(-0.264\).', value: '-0.264'}
+        reads: The slope is approximately -0.264323555. Using the point at t = 0.66 gives a y-intercept of 2.173109109 meters.
+    answer: {text: 'The y-intercept is approximately \(2.173\) meters.', value: '2.173'}
     solution:
       - {type: paragraph, text: 'Use \(x(t)=r(t)\cos t\) and \(y(t)=r(t)\sin t\). Since \(r''(t)=-4t\sin(2t^2)\), the product rule gives the following slope.'}
       - {type: math-display, tex: '\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{r''(t)\sin t+r(t)\cos t}{r''(t)\cos t-r(t)\sin t}'}
       - type: paragraph
         text: >-
-          At \(t=0.66\), \(dx/dt\approx -3.216706506\) and \(dy/dt\approx 0.850251300\).
-          The horizontal derivative is nonzero. Using the unrounded derivatives gives
-          \(dy/dx\approx -0.264\). The two coordinate rates have the same units, so their ratio is unitless.
+          At \(t=0.66\), \(dx/dt\approx -3.216706506\) and \(dy/dt\approx 0.850251300\), so the slope is \(dy/dx\approx -0.264323555\). The point is \((x,y)\approx(-2.115081,1.622)\). Thus the tangent-line y-intercept is \(y-(dy/dx)x\approx 2.173109109\) meters, or \(2.173\) meters to three places.
     methods:
       - {name: polar-slope, summary: 'Divide the vertical coordinate derivative by the horizontal coordinate derivative using the product rule or equivalent differentiation of the Cartesian coordinates.'}
     space: {pages: 1, fits: 'The coordinate conversions, slope formula and evaluation fit in a few lines.'}
@@ -83,18 +81,18 @@ parts:
       - id: a3
         skill_group: 1.E-1.F
         kind: answer
-        earns: 'Uses the correct derivative setup and evaluates the slope as \(-0.264\), a longer decimal beginning with \(-0.264\), or an equivalent exact evaluated trigonometric quotient at \(t=0.66\).'
-        not_earned: 'Gives an incorrect quotient, gives fewer than three decimal places without an equivalent exact evaluated value, or stops at the derivative setup.'
+        earns: 'Uses the correct tangent slope and point, then evaluates the y-intercept as \(2.173\) meters, a longer decimal beginning with \(2.173\), or an equivalent exact evaluated expression at \(t=0.66\).'
+        not_earned: 'Gives an incorrect y-intercept, omits the line calculation, gives fewer than three decimal places without an equivalent exact evaluated value, or stops at the derivative setup.'
         methods: [polar-slope]
         depends: {rule: requires, point: a2}
-        rounding: {accepted: ['-0.264'], premature: '-0.265'}
+        rounding: {accepted: ['2.173'], premature: '2.175'}
         examples:
           earning:
-            response: 'At \(t=0.66\), \(r''(t)=-4t\sin(2t^2)\) gives \(dx/dt\approx -3.216707\) and \(dy/dt\approx 0.850251\). Dividing the vertical rate by the horizontal rate using full precision gives \(dy/dx\approx -0.264\).'
-            verdict: 'Earned: The quotient and its three-place value are correct.'
+            response: 'At \(t=0.66\), \(r''(t)=-4t\sin(2t^2)\) gives \(dx/dt\approx -3.216707\) and \(dy/dt\approx 0.850251\). The slope is \(dy/dx\approx -0.264323555\), and the point is \((x,y)\approx(-2.115081,1.622)\). Thus the y-intercept is \(y-(dy/dx)x\approx 2.173109109\), or \(2.173\) meters.'
+            verdict: 'Earned: The correct slope and point are used in the tangent-line intercept calculation.'
           not_earning:
-            response: 'I round the radius, radial derivative, sine and cosine first. The resulting rates give \(dy/dx\approx 0.851/(-3.217)\approx -0.265\).'
-            verdict: 'Not earned: Rounding the intermediate quantities changes the three-place result.'
+            response: 'This gives the slope, not the y-intercept: the slope is about \(-0.264\), so I report \(-0.264\) meters.'
+            verdict: 'Not earned: This reports the slope, not the y-intercept; the tangent line must be evaluated at the point.'
   - part: b
     slot: {strand: u9-polar-area, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 9, skill_groups: ['1.C-1.D', '1.E-1.F']}
@@ -153,31 +151,31 @@ parts:
     slot: {strand: u9-planar-motion, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 9, skill_groups: ['2.A-2.B', '4.A-4.E']}
     stem:
-      - {type: paragraph, text: 'Find the speed of the particle at \(t=0.91\). Show your setup, include units, and give your answer to three decimal places.'}
-    task: 'Find the speed of the particle at \(t=0.91\)'
-    skeleton: Compute the magnitude of the velocity using the radial and angular rates or the two Cartesian rates.
+      - {type: paragraph, text: 'Find by how much the particle’s speed exceeds the magnitude of its radial rate at \(t=0.91\), in meters per second. Show your method, include units, and give your answer to three decimal places.'}
+    task: 'Find by how much the particle’s speed exceeds the magnitude of its radial rate at \(t=0.91\), in meters per second'
+    skeleton: Compute the velocity magnitude from the radial and tangential rates, then subtract the magnitude of the radial rate.
     params: {c_time: '0.91'}
     bindings:
-      - {in: stem, text: 'Find the speed of the particle at \(t=<<c_time>>\). Show your setup, include units, and give your answer to three decimal places.'}
+      - {in: stem, text: 'Find by how much the particle’s speed exceeds the magnitude of its radial rate at \(t=<<c_time>>\), in meters per second. Show your method, include units, and give your answer to three decimal places.'}
       - {in: path, text: '<<r_base>>+cos(<<phase>>*x^<<power>>)'}
     calculator_path:
       - op: derivative
         expr: '2+cos(2*x^2)'
         at: '0.91'
-        reads: The radial derivative is approximately -3.626733374. Combine the full derivative and radius values with the angular rate of one radian per second to get a speed of 4.101 meters per second.
-    answer: {text: 'The speed is approximately \(4.101\) meters per second.', value: '4.101'}
+        reads: The radial derivative is approximately -3.626733374 meters per second and the speed is 4.101130511 meters per second. Their difference in magnitudes is 0.474397137 meters per second.
+    answer: {text: 'The speed exceeds the magnitude of the radial rate by approximately \(0.474\) meters per second.', value: '0.474'}
     solution:
       - type: paragraph
         text: >-
           The radial and tangential velocity components are perpendicular. Their signed rates
           are \(r'(t)\) and \(r(t)\theta'(t)=r(t)\) because \(\theta'(t)=1\).
       - type: math-display
-        tex: '\text{Speed}=\sqrt{(r''(0.91))^2+(2+\cos(2(0.91)^2))^2}'
+        tex: '\text{Speed}-|r''(0.91)|=\sqrt{(r''(0.91))^2+(2+\cos(2(0.91)^2))^2}-|r''(0.91)|'
       - type: paragraph
         text: >-
           The radial derivative at \(t=0.91\) is approximately \(-3.626733374\) meters per second
           and the tangential component is approximately \(1.914700108\) meters per second.
-          Using the unrounded components gives \(4.101\) meters per second.
+          Using the unrounded components, speed minus the magnitude of the radial rate is \(0.474397137\) meters per second, or \(0.474\) meters per second to three places.
     methods:
       - name: polar-speed
         summary: Form the magnitude of the perpendicular radial and tangential velocity components using a numerical or analytic radial derivative.
@@ -188,12 +186,12 @@ parts:
       - id: c1
         skill_group: 2.A-2.B
         kind: procedure
-        earns: 'Sets up the magnitude of the correct velocity at \(t=0.91\), using the radial and tangential rates or both Cartesian rates. The derivatives may be evaluated numerically or analytically.'
-        not_earned: 'Uses the radial rate alone, omits one Cartesian rate, or uses the wrong time.'
+        earns: 'Sets up the speed minus the magnitude of the radial rate at \(t=0.91\), using the radial and tangential rates or both Cartesian rates. The derivatives may be evaluated numerically or analytically.'
+        not_earned: 'Reports only the speed or radial-rate magnitude, omits a velocity component, or uses the wrong time.'
         methods: [polar-speed, cartesian-speed]
         examples:
           earning:
-            response: '\(\sqrt{(r''(0.91))^2+(2+\cos(2(0.91)^2))^2}\), using \(\theta''(t)=1\).'
+            response: '\(\sqrt{(r''(0.91))^2+(2+\cos(2(0.91)^2))^2}-|r''(0.91)|\), using \(\theta''(t)=1\).'
             verdict: 'Earned: The magnitude uses both perpendicular rates at the requested time.'
           not_earning:
             response: 'The speed is \(\lvert r''(0.91)\rvert\).'
@@ -201,19 +199,21 @@ parts:
       - id: c2
         skill_group: 4.A-4.E
         kind: units
-        earns: 'Evaluates the correct setup and reports \(4.101\) meters per second or the equivalent unit \(\mathrm{m}/\mathrm{s}\), a longer decimal beginning with \(4.101\) with the same units, or an equivalent exact evaluated radical with the trigonometric values substituted at \(t=0.91\) and the same units.'
+        earns: 'Evaluates speed minus the magnitude of the radial rate as \(0.474\) meters per second, a longer decimal beginning with \(0.474\), or an equivalent exact evaluated expression with the trigonometric values substituted at \(t=0.91\) and units.'
         not_earned: 'Gives an incorrect value, gives fewer than three decimal places without an equivalent exact evaluated value, leaves the derivative setup unevaluated, or omits or misstates the units.'
         methods: [polar-speed, cartesian-speed]
         depends: {rule: requires, point: c1}
         units: meters per second
-        rounding: {accepted: ['4.101'], premature: '4.102'}
+        rounding: {accepted: ['0.474'], premature: '0.475'}
         examples:
           earning:
-            response: 'Evaluating \(\sqrt{(r''(0.91))^2+(2+\cos(2(0.91)^2))^2}\) gives approximately \(4.101\) meters per second.'
-            verdict: 'Earned: The velocity magnitude is correct and the units are length per unit time.'
+            response: >-
+              The speed \(\sqrt{(r''(0.91))^2+(2+\cos(2(0.91)^2))^2}\approx4.101130511\) minus
+              \(|r''(0.91)|\approx3.626733374\) is \(0.474397137\), or \(0.474\) meters per second.
+            verdict: 'Earned: The speed and radial-rate magnitudes are compared correctly and the difference has units of meters per second.'
           not_earning:
             response: 'Using components of \(-3.627\) and \(1.915\) meters per second, I get \(\sqrt{(-3.627)^2+(1.915)^2}\approx 4.102\) meters per second.'
-            verdict: 'Not earned: The units are correct. Rounding the velocity components first changes the result.'
+            verdict: 'Not earned: The requested difference is not the full speed, and rounding intermediate components changes the reported result.'
   - part: d
     slot: {strand: u9-polar-derivative, calculator: {class: neutral, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
     tags: {unit: 9, skill_groups: ['3.B-3.D', '3.E-3.G']}

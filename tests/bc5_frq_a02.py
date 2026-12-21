@@ -37,18 +37,19 @@ SHARED = [
     bound("figure", "r = <<r_base>> + cos(<<phase>>θ²)", "polar.label"),
 ]
 TASKS = {
-    "a": r"Find the slope of the tangent line at \(t=<<a_time>>\)",
+    "a": r"Find the y-intercept of the tangent line at \(t=<<a_time>>\), in meters",
     "b": "Find the area in square meters of the region bounded by the plotted arc and the radii "
     "to its endpoints",
-    "c": r"Find the speed of the particle at \(t=<<c_time>>\)",
+    "c": r"Find by how much the particle’s speed exceeds the magnitude "
+    r"of its radial rate at \(t=<<c_time>>\), in meters per second",
     "d": "Does the curve have a vertical tangent at any interior point of the path?",
 }
 SETUP_3 = ". Show your setup and give your answer to three decimal places."
 PROMPTS = {
-    "a": TASKS["a"] + SETUP_3,
+    "a": TASKS["a"] + ". Show your setup and give your answer to three decimal places.",
     "b": TASKS["b"] + SETUP_3,
     "c": TASKS["c"]
-    + ". Show your setup, include units, and give your answer to three decimal places.",
+    + ". Show your method, include units, and give your answer to three decimal places.",
     "d": TASKS["d"] + " Justify your answer.",
 }
 PATHS = {"a": SLOPE, "b": AREA_DENSITY, "c": RADIUS}
@@ -140,21 +141,33 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     dx, dy = rpa * ca - ra * sa, rpa * sa + ra * ca
     need(dx != 0, "a: nonzero horizontal derivative")
     slope = dy / dx
-    finite_difference_slope = derivative(y, ta) / derivative(x, ta)
+    intercept = y(ta) - slope * x(ta)
+    finite_difference_intercept = y(ta) - derivative(y, ta) / derivative(x, ta) * x(ta)
     ca3, sa3, ra3, rpa3 = map(round_half, (ca, sa, ra, rpa))
     dx3 = round_half(rpa3 * ca3 - ra3 * sa3)
     dy3 = round_half(rpa3 * sa3 + ra3 * ca3)
-    premature_slope = round_half(dy3 / dx3)
+    premature_slope = round_half(round_half(ra * sa) - round_half(dy3 / dx3) * round_half(ra * ca))
     a_record = decimal_part(
         a,
-        slope,
-        finite_difference_slope,
-        ["polar-product-rule-quotient", "cartesian-position-difference-quotient"],
+        intercept,
+        finite_difference_intercept,
+        ["polar-slope-and-line-intercept", "cartesian-position-difference-quotient-and-line"],
         premature_slope,
     )
     evaluate, reads = path("a", "evaluate", at=num(inputs["a_time"]))
-    need(math.isclose(evaluate(ta), slope, abs_tol=1e-12), "a: evaluated calculator expression")
-    need(reads == f"The slope is approximately {slope:.9f}.", "a: calculator readout")
+    need(math.isclose(evaluate(ta), slope, abs_tol=1e-12), "a: evaluated polar slope")
+    need(
+        math.isclose(ra * sa - evaluate(ta) * ra * ca, intercept, abs_tol=1e-12),
+        "a: tangent line intercept",
+    )
+    need(
+        reads
+        == (
+            f"The slope is approximately {slope:.9f}. Using the point at t = 0.66 "
+            f"gives a y-intercept of {intercept:.9f} meters."
+        ),
+        "a: calculator readout",
+    )
 
     def polygon_area(cells: int) -> float:
         # The closing edges go to the pole, so their contributions to the shoelace sum are zero.
@@ -187,12 +200,17 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
     rc, rpc = radius(tc), radial_rate(tc)
     speed = math.hypot(rpc, rc)
-    difference_speed = math.hypot(derivative(x, tc), derivative(y, tc))
-    premature_speed = round_half(math.hypot(round_half(rpc), round_half(rc)))
+    difference_speed = speed - abs(rpc)
+    cartesian_difference_speed = math.hypot(derivative(x, tc), derivative(y, tc)) - abs(
+        derivative(radius, tc)
+    )
+    premature_speed = round_half(
+        round_half(math.hypot(round_half(rpc), round_half(rc))) - abs(round_half(rpc))
+    )
     c_record = decimal_part(
         c,
-        speed,
         difference_speed,
+        cartesian_difference_speed,
         ["orthogonal-polar-components", "cartesian-position-difference-magnitude"],
         premature_speed,
     )
@@ -200,13 +218,20 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     path_rate = derivative(radius_entry, tc, h=0.002)
     need(
         math.isclose(path_rate, rpc, abs_tol=1e-10)
-        and math.isclose(math.hypot(path_rate, radius_entry(tc)), speed, abs_tol=1e-10),
-        "c: calculator derivative and velocity magnitude",
+        and math.isclose(
+            math.hypot(path_rate, radius_entry(tc)) - abs(path_rate),
+            difference_speed,
+            abs_tol=1e-10,
+        ),
+        "c: calculator derivative and speed excess",
     )
     need(
-        reads == f"The radial derivative is approximately {rpc:.9f}. Combine the full derivative "
-        "and radius values with the angular rate of one radian per second to get a speed of "
-        f"{c_record['rounded']} meters per second.",
+        reads
+        == (
+            f"The radial derivative is approximately {rpc:.9f} meters per second and "
+            f"the speed is {speed:.9f} meters per second. Their difference in "
+            f"magnitudes is {difference_speed:.9f} meters per second."
+        ),
         "c: calculator readout and units",
     )
 
@@ -222,9 +247,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
     slope_key, area_key, speed_key = (row["rounded"] for row in (a_record, b_record, c_record))
     for part, answer, setup in (
-        (a, rf"The slope is approximately \({slope_key}\).", "a2"),
+        (a, rf"The y-intercept is approximately \({slope_key}\) meters.", "a2"),
         (b, rf"The area is approximately \({area_key}\) square meters.", "b1"),
-        (c, rf"The speed is approximately \({speed_key}\) meters per second.", "c1"),
+        (
+            c,
+            rf"The speed exceeds the magnitude of the radial rate by approximately "
+            rf"\({speed_key}\) meters per second.",
+            "c1",
+        ),
     ):
         need(part["answer"]["text"] == answer, f"{part['part']}: displayed key")
         need(
@@ -238,14 +268,22 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     quotient = r"\frac{r'(t)\sin t+r(t)\cos t}{r'(t)\cos t-r(t)\sin t}"
     area_tex = rf"\int_{{{num(inputs['t_start'])}}}^{{{num(inputs['t_end'])}}}({radius_tex})^2"
     at = num(inputs["c_time"])
-    speed_tex = rf"\sqrt{{(r'({at}))^2+({offset}+\cos({k}({at})^{n}))^2}}"
+    speed_tex = rf"\sqrt{{(r'({at}))^2+({offset}+\cos({k}({at})^{n}))^2}}-|r'({at})|"
     radial_sign = rf"0<{k}t^{n}<{num(end_phase)}<\pi"
     angle_sign = rf"0<t<{num(inputs['t_end'])}<\pi/2"
     horizontal = r"r'(t)\cos t-r(t)\sin t<0"
 
-    _work(a, radial_tex, quotient, f"{dx:.9f}", f"{dy:.9f}", slope_key)
+    _work(a, radial_tex, quotient, f"{dx:.9f}", f"{dy:.9f}", f"{intercept:.9f}", slope_key)
     _work(b, r"\frac12" + area_tex, f"{area:.9f}", area_key, "square meters")
-    _work(c, speed_tex, f"{rpc:.9f}", f"{rc:.9f}", speed_key, "meters per second")
+    _work(
+        c,
+        speed_tex,
+        f"{rpc:.9f}",
+        f"{rc:.9f}",
+        f"{difference_speed:.9f}",
+        speed_key,
+        "meters per second",
+    )
     _work(
         d,
         radial_sign,
@@ -265,9 +303,9 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     rates = (radial_tex, f"{dx:.6f}", f"{dy:.6f}")
     _examples(a1, (quotient,), (r"y(t)/x(t)=\tan t",))
     _examples(a2, rates, (rf"r'(t)=-{k}\sin({k}t^{n})",))
-    _examples(a3, rates + (slope_key,), (f"{dy3:.3f}/({dx3:.3f})", f"{premature_slope:.3f}"))
+    _examples(a3, rates + (slope_key,), ("slope, not the y-intercept",))
     need(
-        "equivalent exact evaluated trigonometric quotient" in a3["earns"]
+        "equivalent exact evaluated expression" in a3["earns"]
         and "stops at the derivative setup" in a3["not_earned"],
         "a3: distinguish an evaluated equivalent from setup alone",
     )
@@ -281,11 +319,11 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     _examples(c1, (speed_tex, r"\theta'(t)=1"), (rf"\lvert r'({at})\rvert",))
     _examples(
         c2,
-        (speed_tex, speed_key, "meters per second"),
-        (f"{rpc:.3f}", f"{rc:.3f}", f"{premature_speed:.3f}", "meters per second"),
+        (f"{speed:.9f}", f"{difference_speed:.9f}", speed_key, "meters per second"),
+        (f"{rpc:.3f}", f"{rc:.3f}", "4.102", "meters per second"),
     )
     need(
-        "equivalent exact evaluated radical" in c2["earns"]
+        "equivalent exact evaluated expression" in c2["earns"]
         and "leaves the derivative setup unevaluated" in c2["not_earned"],
         "c2: distinguish an evaluated equivalent from setup alone",
     )
@@ -338,7 +376,7 @@ def test_rejects_changed_speed_time_with_old_key() -> None:
         check(item)
 
 
-@pytest.mark.parametrize(("letter", "wrong"), [("a", "-0.246"), ("b", "3.578"), ("c", "4.011")])
+@pytest.mark.parametrize(("letter", "wrong"), [("a", "2.246"), ("b", "3.578"), ("c", "0.411")])
 def test_rejects_coordinated_wrong_key_and_rubric(letter: str, wrong: str) -> None:
     item = load(ID)
     part = part_of(item, letter)
