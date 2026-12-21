@@ -41,7 +41,7 @@ STRUCTURAL = {U.format(1), U.format(6), U.format(19)}
 SPR_M2_UPPER = {
     U.format(4): [".45"],
     U.format(6): ["6"],
-    U.format(7): ["14.66", "14.67", "44/3"],
+    U.format(7): ["17.33", "52/3"],
     U.format(11): ["7.2"],
     U.format(18): ["2.666", "2.667", "8/3"],
 }
@@ -96,6 +96,9 @@ def test_m2_upper_spr_wrong_values_are_refused_and_equivalent_spellings_accepted
         assert lib.accepts(spelling, nine_twentieths, cut), spelling
     for spelling in ("27/200", "27/58", "29/100", ".46", ".44"):
         assert not lib.accepts(spelling, nine_twentieths, cut), spelling
+    current = lib.parse("52/3")
+    cut = lib.values_by_digit_cut(current)
+    assert lib.accepts("17.33", current, cut) and not lib.accepts("17.34", current, cut)
     fraction = lib.parse("44/3")
     cut = lib.values_by_digit_cut(fraction)
     assert lib.accepts("44/3", fraction, cut) and lib.accepts("14.67", fraction, cut)
@@ -129,8 +132,8 @@ M2_UPPER_PARAMS = [
     (4, "n02: 27", "n02: 28"),
     (5, "b: 30", "b: 31"),
     (6, "rate: 3", "rate: 4"),
-    (7, "b: 7", "b: 8"),
-    (8, "a_sum: 2", "a_sum: 3"),
+    (7, "b: 9", "b: 8"),
+    (8, "a_sum: 4", "a_sum: 3"),
     (9, "side_sum: 16", "side_sum: 17"),
     (10, "c: 3", "c: 4"),
     (11, "total: 12", "total: 13"),
@@ -187,13 +190,13 @@ def test_a_changed_m2_upper_key_fails_its_check(copy_of_items: Path, number: int
         (3, "reads: '140'", "reads: '141'"),
         (3, "expr: 10*8+10*12/2", "expr: 10*8+10*13/2"),
         (3, "op: evaluate", "op: plot"),
-        (7, "lowest point at (3.5, 0)", "lowest point at (3.4, 0)"),
-        (7, "lowest point at (3.5, 0)", "highest point at (3.5, 0)"),
-        (7, "two points, (1.667, 3.667)", "two points, (1.667, 3.766)"),
-        (7, "two points, (1.667, 3.667) and (9, 11)", "two points, (3.667, 1.667) and (11, 9)"),
+        (7, "lowest point at (4.5, 0)", "lowest point at (3.4, 0)"),
+        (7, "lowest point at (4.5, 0)", "highest point at (4.5, 0)"),
+        (7, "two points, (2.333, 4.333)", "two points, (2.333, 4.433)"),
+        (7, "two points, (2.333, 4.333) and (11, 13)", "two points, (4.333, 2.333) and (13, 11)"),
         (7, "the line crosses the V", "the line is tangent to the V"),
-        (7, "y from -2 to 14", "y from -2 to 10"),
-        (7, "and (9, 11)", "and (9, 12)"),
+        (7, "y from -2 to 16", "y from -2 to 10"),
+        (7, "and (11, 13)", "and (11, 14)"),
         (7, "expr: x+2", "expr: x+3"),
         (7, "a V-shaped curve with", "a V-shaped curve that the line meets at two points, with"),
         (12, "reads: '1.4'", "reads: '1.5'"),
@@ -225,7 +228,7 @@ def test_the_m2_upper_calculator_paths_are_checked_for_what_they_read(
 
 @pytest.mark.parametrize(
     ("number", "first", "second"),
-    [(7, "abs(2*x-7)", "x+2"), (16, "abs(x^2-6*x)", "'5'")],
+    [(7, "abs(2*x-9)", "x+2"), (16, "abs(x^2-6*x)", "'5'")],
 )
 def test_two_m2_upper_plots_swapped_fail(
     copy_of_items: Path, number: int, first: str, second: str
@@ -426,7 +429,7 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
             r"correspond to \(E\), \(D\) and \(F\)",
         ),
         (7, r"sum of the \(y\)-coordinates", r"sum of the \(x\)-coordinates"),
-        (8, r"a+b=2", r"a+b=3"),
+        (8, r"a+b=4", r"a+b=3"),
         (5, "reach the water", "reach its greatest height"),
         (16, r"\lvert x^2 - 6x \rvert = 5", r"x^2 - 6x = 5"),
         (18, r"\sqrt[4]{x^k}", r"\sqrt[4]{x^{-k}}"),

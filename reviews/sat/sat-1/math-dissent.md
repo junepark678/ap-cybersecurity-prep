@@ -1,5 +1,7 @@
 # Upper Math disagreement record
 
+Historical record at `dbc4a584`. Both items have been replaced. The supplemental session is ineligible for blind credit because its model line already saw keys. None of its answers, timings or ratings counts toward qualification. The decisions below describe the superseded assessment.
+
 Two disagreements involved unchanged items on different packet histories. The pilot ledger preserves both current primary results and the supplemental line for these two items. The earlier Terra response is retained in [round four](editorial/timed-four.md) and below. Later agreement by a dissenting line cannot count toward resolving its dissent. The original author is Claude Sonnet 5.5. Each counted solver uses another provider than the author, but the solving lines share OpenAI. Each solve used a separate student-only session. Prior model-line involvement in editorial work, including Astra on a previous draft, limits what blind attestations can establish.
 
 ## Question 7
