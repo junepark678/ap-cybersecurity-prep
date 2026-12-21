@@ -111,6 +111,8 @@ test('simulated clock proves all four BC-1 limits, break, sleep/resume and retur
   await chooseProgram(page, 'Calculus BC');
   await beginPlan(page, TITLE, 'Standard');
   await startSection(page);
+  const timer = page.getByRole('timer', { name: 'Time remaining' });
+  await expect(timer).toHaveText('62:00');
   await page.clock.runFor(62 * 60_000);
   await expect(page.getByRole('heading', { name: 'Section 2', exact: true })).toBeFocused();
   await startSection(page);
@@ -123,7 +125,9 @@ test('simulated clock proves all four BC-1 limits, break, sleep/resume and retur
   await page.clock.runFor(37 * 60_000);
   await expect(page.getByRole('heading', { name: 'Section 2 is over. Take a short break.' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Skip Break' })).toBeVisible();
-  await page.clock.runFor(10 * 60_000);
+  await page.clock.runFor(10 * 60_000 - 1_000);
+  await expect(page.getByRole('button', { name: 'Skip Break' })).toBeVisible();
+  await page.clock.runFor(1_000);
   await expect(page.getByRole('button', { name: 'Resume Testing' })).toBeVisible();
   await page.reload();
   await chooseProgram(page, 'Calculus BC');
@@ -146,6 +150,7 @@ test('simulated clock proves all four BC-1 limits, break, sleep/resume and retur
   await expect(page.getByRole('dialog', { name: 'Calculator' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Calculator', exact: true })).toHaveCount(0);
   await startSection(page);
+  await expect(timer).toHaveText('60:00');
   await page.clock.runFor(60 * 60_000);
   await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeFocused();
 });

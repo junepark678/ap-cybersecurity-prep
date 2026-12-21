@@ -673,7 +673,20 @@ def test_existing_fixtures_compile_byte_identical_and_without_figures(
     tmp_path: Path, form: str
 ) -> None:
     output = tmp_path / form
-    plan_hash = compile_plan(ROOT / "exams/fixtures" / form, output)
+    source = ROOT / "exams/fixtures" / form
+    if form == "fx-bc-frq":
+        # #495 added optional scoring examples to one answer. Compare today's complete
+        # package with the browser fixture, then reproduce the original no-feedback pin.
+        compile_plan(source, output)
+        assert tree_digest(output) == tree_digest(ROOT / "app/e2e/fixtures/plans" / form)
+        source = shutil.copytree(source, tmp_path / "legacy")
+        key = source / "keys/frq-a.json"
+        answers = json.loads(key.read_text(encoding="utf-8"))
+        feedback = answers["fx-bc-frq-frq-a-q01"]["scoring"].pop("feedback")
+        assert feedback["version"] == 1
+        key.write_text(json.dumps(answers), encoding="utf-8")
+        output = tmp_path / "original"
+    plan_hash = compile_plan(source, output)
     manifest = read_script(output / "plan.js")["payload"]
     assert (plan_hash, manifest["manifest_hash"], tree_digest(output)) == PINNED[form]
     assert "figures" not in manifest and not (output / "figures").exists()

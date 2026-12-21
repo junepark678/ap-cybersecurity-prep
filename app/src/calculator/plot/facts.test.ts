@@ -77,7 +77,7 @@ describe('what the legend claims about a curve', () => {
 
   it('mentions checked root intervals without claiming there are no roots', () => {
     const { curve } = facts('x^2+1');
-    const text = factsOf(curve, VIEW, 800, { roots: [], zeroSpans: [], complete: false }, true);
+    const text = factsOf(curve, VIEW, 800, { roots: [], zeroSpans: [], complete: false, hasRootBands: true });
     expect(text).toContain('Root intervals are listed below.');
     expect(text).not.toContain('No roots found');
     expect(text).not.toContain('No sign change or touch of zero found');

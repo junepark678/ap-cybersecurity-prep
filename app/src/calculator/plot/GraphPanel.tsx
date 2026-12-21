@@ -244,11 +244,11 @@ export function GraphPanel(props: GraphPanelProps) {
     const own = (note: PointNote): boolean => 'ids' in note && note.ids.length === 1 && note.ids[0] === functionId;
     return {
       roots: roots.map(point => point.x),
+      hasRootBands: found.notes.some(note => note.kind === 'rootBand' && own(note)),
       zeroSpans: found.notes.flatMap(note => (note.kind === 'zero' && own(note) ? [[note.fromText, note.toText] as const] : [])),
       complete: !found.notes.some(note => (note.kind === 'unfinished' || note.kind === 'unresolved' || note.kind === 'rootBand') && own(note))
     };
   };
-  const hasRootBandsOf = (functionId: string): boolean => Boolean(found?.notes.some(note => note.kind === 'rootBand' && 'ids' in note && note.ids.length === 1 && note.ids[0] === functionId));
   const anyGraph = plottable.length > 0 || relations.length > 0;
   const pointsPending = active && found === null && anyGraph;
   const [pointFilter, setPointFilter] = useState<PointFilter>('all');
@@ -627,7 +627,7 @@ export function GraphPanel(props: GraphPanelProps) {
         const region = fn.ok ? fn.region ?? null : fn.relation?.region ?? null;
         let facts: string;
         if (curve) {
-          facts = factsOf(curve, view, columns, checkedOf(fn.id), hasRootBandsOf(fn.id));
+          facts = factsOf(curve, view, columns, checkedOf(fn.id));
           if (shape) facts = [facts, regionFacts(shape, styleIndex)].filter(Boolean).join(' ');
           if (entry?.marks) facts = [facts, marksFacts(entry.marks, view)].filter(Boolean).join(' ');
         } else if (shape) facts = relationFacts(shape, styleIndex, view, rect.height);

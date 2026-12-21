@@ -747,7 +747,7 @@ item IDs to answer records. These records can carry a key, a `rationale`, and sc
 and `criteria`. Scored choice and numeric items require keys.
 Typed and paper rubrics may carry scoring criteria and rationales.
 
-Calculus BC answer records can carry `scoring.feedback` with `version: 1` and `parts` in prompt
+Calculus BC answer records can carry `feedback` inside `scoring`, with `version` set to 1 and `parts` in prompt
 order. Each part holds its `part` letter, `unit` (1–10), `skill_groups` and `criteria`. Each feedback
 criterion names the scoring criterion by `id` in rubric order, gives its `skill_group`, and carries
 `examples` with one `earning` and one `not_earning` record. Both hold a `response` and a `verdict`

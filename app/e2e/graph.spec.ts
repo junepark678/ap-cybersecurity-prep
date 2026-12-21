@@ -877,6 +877,27 @@ async function fitColumns(page: Page, columns: number): Promise<void> {
   await settled(page);
 }
 
+// A shared decimal prefix cannot establish that an announced interval contains the root.
+async function expectRootIntervals(page: Page, targets: number[]): Promise<void> {
+  const notes = page.locator('.Graph__notes li').filter({ hasText: /^y1 has a .*root between/ });
+  await expect(notes).toHaveCount(targets.length);
+  const status = page.locator('.Graph__pointsStatus');
+  const intervals = [];
+  for (const note of await notes.allTextContents()) {
+    await expect(status).toContainText(note);
+    const match = /^y1 has a possible root between (-?[\d.]+) and (-?[\d.]+)\.$/.exec(note);
+    expect(match, note).not.toBeNull();
+    intervals.push({ from: Number(match![1]), to: Number(match![2]) });
+  }
+  intervals.sort((a, b) => a.from - b.from);
+  for (const [i, root] of targets.entries()) {
+    const { from, to } = intervals[i]!;
+    expect(from).toBeLessThanOrEqual(root);
+    expect(to).toBeGreaterThanOrEqual(root);
+    expect(to - from).toBeLessThan(1e-6);
+  }
+}
+
 test.describe('graph panel: nothing is claimed that was not settled (round 3 of #348)', () => {
   test('says where sin(1/x) and tan(x) over a hundred million units could not be resolved, at several widths (M6, F-J1, A-J6)', async ({ page, appUrl }) => {
     await openLab(page, appUrl);
@@ -921,9 +942,8 @@ test.describe('graph panel: nothing is claimed that was not settled (round 3 of 
         await fitColumns(page, columns);
         if (text === '(x-pi)^2') {
           await expect(facts).toContainText('Root intervals are listed below.');
-          await expect(page.locator('.Graph__pointsStatus')).toContainText(/possible root between 3\.1[0-9]* and 3\.1[0-9]*\./);
-          await expect(facts).not.toContainText('Roots at x = 3.14159.');
-          await expect(facts).not.toContainText('No roots found');
+          await expectRootIntervals(page, [Math.PI]);
+          await expect(facts).toHaveText('Appears as one piece at this zoom. Root intervals are listed below.');
         } else await expect(facts).toHaveText(`Appears as one piece at this zoom. Roots at x = ${root}.`);
       }
     }
@@ -1065,10 +1085,8 @@ test.describe('graph panel: the sampler paths that passed by chance (round 4 of 
     for (const columns of [618, 646, 850]) {
       await fitColumns(page, columns);
       await expect(facts).toContainText('Root intervals are listed below.');
-      await expect(page.locator('.Graph__pointsStatus')).toContainText(/possible root between -6\.28318[0-9]* and -6\.28318[0-9]*\./);
-      await expect(page.locator('.Graph__pointsStatus')).toContainText(/possible root between 6\.28318[0-9]* and 6\.28318[0-9]*\./);
-      await expect(facts).not.toContainText('Roots at x = -6.28319, 0, 6.28319.');
-      await expect(facts).not.toContainText('No roots found');
+      await expectRootIntervals(page, [-2 * Math.PI, 2 * Math.PI]);
+      await expect(facts).toHaveText('Appears as one piece at this zoom. Root intervals are listed below. Roots found at x = 0; there may be others where the curve is too fine to resolve.');
     }
     await snap(page, 'one-minus-cos');
   });
