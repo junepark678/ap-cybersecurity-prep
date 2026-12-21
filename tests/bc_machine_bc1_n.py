@@ -438,11 +438,12 @@ def check_b_q07() -> dict[str, Any]:
         "the path plus the initial value gives another key",
     )
 
-    # The distractors reproduce their named errors: the value at the right end, the value at the
-    # last zero where g falls, and the integral of only the cosine term, plus the initial value.
+    # The distractors reproduce their named errors: the value at the right end, the place of the
+    # maximum instead of its value, and the integral of only the cosine term, plus the initial
+    # value.
     named = {
         "A": values["right end"],
-        "B": values[f"zero {len(tops) - 1}"],
+        "B": first,
         "D": kf + af * math.sin(first),
     }
     named_options(item, named)

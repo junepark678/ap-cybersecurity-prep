@@ -31,7 +31,7 @@ stem:
       interval?
 options:
   A: '\(-24.176\)'
-  B: '\(-6.582\)'
+  B: '\(1.395\)'
   C: '\(6.452\)'
   D: '\(6.939\)'
 key: C
@@ -39,7 +39,7 @@ solution:
   - type: paragraph
     text: >-
       By the Fundamental Theorem of Calculus, \(F'(x) = 4\cos x - \frac{x}{2}\). On \(0 \le x \le
-      10\) the equation \(F'(x) = 0\) has three solutions, \(r_1 \approx 1.3955\), \(r_2 \approx
+      10\) the equation \(F'(x) = 0\) has three solutions, \(r_1 \approx 1.39547\), \(r_2 \approx
       5.4643\) and \(r_3 \approx 6.8307\), found with the calculator's root. \(F'\) changes from
       positive to negative at \(r_1\) and \(r_3\), so these are the relative maxima, and the
       maximum value of \(F\) on the closed interval is the greatest of \(F(0)\), \(F(r_1)\),
@@ -50,8 +50,9 @@ solution:
       is still written with an approximation sign: \(F(r_1) = 3 + \int_0^{r_1} \left(4\cos t -
       \frac{t}{2}\right) dt \approx 3 + 3.4518 \approx 6.452\). The calculator's integral from 0 to
       the displayed zero gives \(3.4518\); the same two steps at \(r_3\) (root interval from 6 to
-      7.5) give \(F(r_3) \approx -6.582\). The other candidates are \(F(0) = 3\) and \(F(10) \approx
-      -24.176\), so the maximum value is \(F(r_1) \approx 6.452\).
+      7.5) give \(F(r_3) \approx -6.582\), so the maximum is not at the last relative maximum. The
+      other candidates are \(F(0) = 3\) and \(F(10) \approx -24.176\), so the maximum value is
+      \(F(r_1) \approx 6.452\).
   - type: math-display
     tex: 'F(x) = 3 + 4\sin x - \frac{x^2}{4}, \quad F(r_1) = 3 + 4\sin r_1 - \frac{r_1^2}{4} \approx 6.452'
 methods:
@@ -71,10 +72,10 @@ distractors:
       Evaluated \(F(10)\), the value at the right endpoint, instead of the value where \(F'\)
       changes from positive to negative.
   - option: B
-    error: used-the-last-relative-maximum
+    error: gave-the-place-of-the-maximum-instead-of-its-value
     note: >-
-      Took the last zero where \(F'\) changes from positive to negative, \(r_3 \approx 6.8307\),
-      as the place of the maximum and gave \(F(r_3)\), without comparing it with \(F(r_1)\).
+      Found the zero where \(F'\) changes from positive to negative, \(r_1 \approx 1.39547\), and
+      gave that \(x\)-value instead of the value \(F(r_1)\) asked for.
   - option: D
     error: integrated-only-the-cosine-term
     note: >-

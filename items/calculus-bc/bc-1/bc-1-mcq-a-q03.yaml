@@ -1,0 +1,67 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q03
+slot:
+  number: 3
+  module: mcq-a
+  unit: 6
+  strand: u6-ftc-evaluate
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: definite-integral-exponential
+stem:
+- type: paragraph
+  text: Evaluate the integral. \(\int_{0}^{\ln 4}6e^{3x}\,dx\).
+options:
+  A: \(6\)
+  B: \(126\)
+  C: \(130\)
+  D: \(378\)
+key: B
+solution:
+- type: paragraph
+  text: An antiderivative is \(2e^{3x}\). The exponential evaluates to \(64\) at \(\ln 4\) and \(1\) at \(0\),
+    so the integral is \(2(64-1)=126\).
+methods:
+- name: fundamental-theorem
+  summary: Divide the exponential by its exponent coefficient and take the upper value minus the lower value.
+- name: exponential-substitution
+  summary: Substitute u=e^x to integrate a linear function of u between the transformed bounds.
+distractors:
+- option: A
+  error: drop-exponent-coefficient-at-bound
+  note: Use e raised to the upper bound instead of three times that bound.
+- option: C
+  error: add-endpoint-values
+  note: Add the upper and lower antiderivative values.
+- option: D
+  error: drop-chain-rule-divisor
+  note: Keep the original exponential coefficient in the antiderivative.
+skeleton: Find an exponential antiderivative and evaluate it at a logarithmic upper bound and a finite lower
+  bound.
+params:
+  lo: 0
+  base: 4
+  amplitude: 6
+  rate: 3
+bindings:
+- in: stem
+  at: '0'
+  text: Evaluate the integral. \(\int_{<<lo>>}^{\ln <<base>>}<<amplitude>>e^{<<rate>>x}\,dx\).
+task: Evaluate the integral.

@@ -17,6 +17,7 @@ from apcy import bc_conform, bc_items
 from apcy.blueprint import schema_violations
 from apcy.blueprint_cli import blueprint_main
 from apcy.versioned import compile_plan
+from apcy.yamlio import load_yaml
 
 BC = Path("blueprints/calculus-bc")
 ITEMS = Path("items/calculus-bc")
@@ -71,9 +72,13 @@ def check(form: bp.Form, item: dict[str, Any]) -> list[Any]:
 # -- the committed pilot ----------------------------------------------------------------------
 
 
-def test_the_pilot_is_exactly_the_eight_planned_slots(items: dict[str, dict[str, Any]]) -> None:
-    # The pilot is the first drafted set; the batches of #355 add records beside it.
-    assert set(PILOT) <= set(items)
+def test_item_sources_match_drafted_and_reviewed_inventory(
+    items: dict[str, dict[str, Any]],
+) -> None:
+    ledger = load_yaml(Path("reviews/calculus-bc/bc-1/checks.yaml"))
+    assert sorted(items) == sorted(
+        entry["id"] for entry in ledger["inventory"] if entry["state"] != "planned"
+    )
 
 
 def test_the_committed_pilot_passes_every_rule(
@@ -450,7 +455,7 @@ def test_a_region_bound_changed_in_the_figure_fails_the_gate(
 # -- solution skeletons (candidate A's convention) ----------------------------------------------
 
 
-def test_the_pilot_skeletons_are_all_different() -> None:
+def test_the_item_skeletons_are_all_different() -> None:
     loaded, _ = bc_items.load_form_items(ITEMS, "bc-1")
     assert bc_items.skeleton_rules(list(loaded.values())) == []
     assert len({" ".join(i["skeleton"].split()) for i in loaded.values()}) == len(loaded)
@@ -703,7 +708,8 @@ def test_the_projection_conforms_with_only_the_missing_slot_warning(
     assert f"{48 - len(items)} of 48 slots have no item" in out + err
     code, out, err = run(capsys, "keys", str(path))
     assert code == 0, err
-    assert f"{len(items)} of 42 keys drafted" in out + err
+    if len(items) < len(form["slots"]):
+        assert f"{len(items)} of 42 keys drafted" in out + err
 
 
 def test_the_projection_keys_are_the_planned_keys(
@@ -711,7 +717,9 @@ def test_the_projection_keys_are_the_planned_keys(
 ) -> None:
     planned = {s["id"]: s["planned_key"] for s in form["slots"]}
     projected = bc_items.projection(form, items)
-    assert {i["id"]: i["key"] for i in projected["items"]} == {n: planned[n] for n in items}
+    assert {i["id"]: i["key"] for i in projected["items"]} == {
+        name: planned[name] for name in items
+    }
 
 
 def test_a_projection_with_a_wrong_option_order_is_caught_by_keys(
@@ -727,7 +735,7 @@ def test_a_projection_with_a_wrong_option_order_is_caught_by_keys(
 # -- the command and the package source ---------------------------------------------------------
 
 
-def test_the_check_command_passes_on_the_pilot(
+def test_the_check_command_passes_on_drafted_items(
     capsys: pytest.CaptureFixture[str], items: dict[str, dict[str, Any]]
 ) -> None:
     code, out, err = run(capsys, "items", "check", "bc-1")
@@ -756,8 +764,7 @@ def test_the_plan_source_compiles_with_the_v2_tooling(
     ]
     counts = {m["id"]: len(m["items"]) for m in plan["modules"]}
     assert counts == {
-        module: sum(1 for i in items.values() if i["slot"]["module"] == module)
-        for module in ("mcq-a", "mcq-b")
+        module: sum(i["slot"]["module"] == module for i in items.values()) for module in counts
     }
     keys = json.loads((source / "keys/mcq-b.json").read_text(encoding="utf-8"))
     assert keys["bc-1-mcq-b-q09"]["key"] == "C"
