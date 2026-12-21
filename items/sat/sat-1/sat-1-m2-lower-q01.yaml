@@ -20,15 +20,15 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The exponential function, its graph and the four equations are composed for this form from general knowledge of exponential growth; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: The exponential function, its graph and the four equations are composed for this form from general knowledge of exponential growth; no published, practice or public-domain question was consulted, quoted or adapted. Edited by gpt-6-luna (openai) after independent review.
 fingerprint:
-  task_shape: choose-exponential-equation-from-graph
+  task_shape: identify-exponential-equation-from-graph
   concept: initial-value-and-growth-factor
   evidence_kind: coordinate-graph
   direction: read-then-write
 stem:
 - type: paragraph
-  text: The graph of the exponential function \(f\) is shown in the \(xy\)-plane.
+  text: The graph of the function \(f\) is shown in the \(xy\)-plane.
 - type: figure
 - type: paragraph
   text: Which of the following equations defines \(f\)?

@@ -161,7 +161,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q05
   response_format: choice-4
-  item_hash: f4511bb3284367a7eaed1664e121afa0aae47ea9c4187616a1fc5d373e97fed3
+  item_hash: f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0
   slot_hash: 32dbbd01ec0bfb2e41b6464583bdb60c40c1932e49114450bc132c3fe27bc30d
   author:
     model: claude-sonnet-5-5
@@ -239,7 +239,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q07
   response_format: choice-4
-  item_hash: 1fa912dc8af3d801a6ec720633586a2783155c763cbcf3e50c8202ab22b97723
+  item_hash: 838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750
   slot_hash: b871d2ab32637acddd794d8ac8bcdd79ea57067797be473d437cf72ea0185731
   author:
     model: claude-sonnet-5-5
@@ -356,7 +356,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q10
   response_format: choice-4
-  item_hash: a0a7590b6208f0540c7a05997c2a88b9908b0e6fc4224fc71f536eea76ee452f
+  item_hash: 91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e
   slot_hash: 467a6d92e3af3c6356cc15634138803911700578f6bf7108f8a35c38ba608463
   author:
     model: claude-sonnet-5-5
@@ -473,7 +473,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q13
   response_format: choice-4
-  item_hash: 9e761557f8aae42cb50d9d8ff8abe6ca6f1397ab97b3620f30ee0bf7b19a8929
+  item_hash: f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56
   slot_hash: 8115ea41ecdd633cb4de6d0a8c38734cd2401f20b2c7edac77c62f2dd25bd9f3
   author:
     model: claude-sonnet-5-5
@@ -551,7 +551,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q15
   response_format: choice-4
-  item_hash: 2cc412590e5d8ac7bdeb9dd7ba0d139277702f78b945980b333e377d76b81bde
+  item_hash: 4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59
   slot_hash: ea18db6caa23660414877b4178de5900dfb70d199c7c47c714449002a47eb6de
   author:
     model: claude-sonnet-5-5
@@ -590,7 +590,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q16
   response_format: choice-4
-  item_hash: b746c78efa5daeb6130290da9c713c5179e39f193c358030e2f0664539628b5d
+  item_hash: 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
   slot_hash: 985a1e656f96562100778ef6a3bac366ee50fca38282d5e2e649d013a24b129d
   author:
     model: claude-sonnet-5-5
@@ -902,7 +902,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q24
   response_format: choice-4
-  item_hash: b49f9d35c999af28834716270fe812e9fe80b6a0eecd521944db6f259d77db6d
+  item_hash: 10f26b04caa16da0ef58261635b7a0a88b71374e1edcf3be03742b7634626a5b
   slot_hash: 8e66bad1199d25e1f97a61271bece07152abcd714aeb16904a00807269fdcbe1
   author:
     model: claude-sonnet-5-5
@@ -941,7 +941,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q25
   response_format: choice-4
-  item_hash: bd8e5d50f456900e93bb741919c21cce36ba42304808093587626fad0b894e1e
+  item_hash: 1357d6e236707c63c503bd83fbb5562b693f333eba5537ac8a29b0196b60fae7
   slot_hash: a899d2e692c6a6a06f3db25766d20cb3edbf4c2203c9343d9e935dee17a4473e
   author:
     model: claude-sonnet-5-5
@@ -980,7 +980,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q26
   response_format: choice-4
-  item_hash: 94fe405c48afefa22e117d9e355da064738268946c492a44c1729315593943f5
+  item_hash: b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
   slot_hash: 29b069bcd9e73cba52d7560c0524dcd2bd8e8738baa50aeb4e7220b2673ce52e
   author:
     model: claude-sonnet-5-5
@@ -1019,7 +1019,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q27
   response_format: choice-4
-  item_hash: 2adef336bcb778733f017ca90ff706d7d774d1bf4e9441aa0a2e738823ccc766
+  item_hash: 804128ec59926937b304c45c3aa27aca4125066f46e9a1ed3f36dd75186e4c7b
   slot_hash: 54f851903a766360fca17155275ae3b3ee4ef0f8ecb0a41a2f5f468df757f274
   author:
     model: claude-sonnet-5-5
@@ -1448,7 +1448,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q11
   response_format: choice-4
-  item_hash: 2193cb96c4bebe71c3ceea1415f3c8e93b592cf0a8d35d45a376b40a77f50bb3
+  item_hash: 790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4
   slot_hash: 877ae645cdf88eb93a753a1b9adf23f41b559082501f00fa08d7290d4d5260c6
   author:
     model: claude-sonnet-5-5
@@ -1565,7 +1565,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q14
   response_format: choice-4
-  item_hash: 9f4703a19e08a5d4fcb8a24684a3dd100523f797b4628bcf393f89ec1efaf63c
+  item_hash: 00515fa6145a13a15e39b9374bc142b54ba9188b6811db008aa24158d3ce178b
   slot_hash: 8c3dd09aa511522bb3ab7b89e1df33b1d978c43891f2cade8db730abed0c284c
   author:
     model: claude-sonnet-5-5
@@ -1682,7 +1682,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q17
   response_format: choice-4
-  item_hash: ea6af387c75e4dfd9ec7c25c3e884aea425a10ba0ab9c830289d413466fba0ee
+  item_hash: fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
   slot_hash: 25c90a825e2266300351389b1189cb20cf37c9d2fa8db8d188f558658126ee5d
   author:
     model: claude-sonnet-5-5
@@ -1721,7 +1721,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q18
   response_format: choice-4
-  item_hash: 66f7168499b8997f25d2e7f6c6b5866fb9dca2dabfa7f979e6134e0dcc0f3e50
+  item_hash: 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
   slot_hash: a3a2e3be412b048a3bbf09992e29345af8a876ad52ade190bad900d211253e97
   author:
     model: claude-sonnet-5-5
@@ -2150,7 +2150,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q02
   response_format: choice-4
-  item_hash: 71045816792f1773dd1d4953839e4f70ed396b4e0e26c816bd3a763f11a92dbb
+  item_hash: 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
   slot_hash: 94656cf3d5182af0a8f6b1f9a37c67038799b05a42bb01a1982f1dcabdf105e3
   author:
     model: claude-sonnet-5-5
@@ -2189,7 +2189,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q03
   response_format: choice-4
-  item_hash: 871dcf7a029591b9540538d58c65b3f73f04130c9caf50db847fb4fbff2346a5
+  item_hash: 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
   slot_hash: 914a2e2037361c54569315be07cc9faa1173f88729a4535186496bc62eeeb0d4
   author:
     model: claude-sonnet-5-5
@@ -2228,7 +2228,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q04
   response_format: choice-4
-  item_hash: c3a5235a7259c6c59ea78710ce2a06368c1f6d5273dd8583b1541cd8ca199ab3
+  item_hash: 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
   slot_hash: 9b2d509d247b4bdbd03803e5e23e060271a22ac74369b86216982d6d44271bef
   author:
     model: claude-sonnet-5-5
@@ -2267,7 +2267,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q05
   response_format: choice-4
-  item_hash: 7919b2c171f2e28c4ec9fd18c1e6ffd2e567770dd013bdf239f3b3f8f3d9d8cf
+  item_hash: ad50a2997ac07e12011190081c90c33e7ff39ce38e2cf165bd13e22626cdaab0
   slot_hash: fdecf7f39acb9d8f7118473d2e392e326a8ef91578519428417a3f54ee561daf
   author:
     model: claude-sonnet-5-5
@@ -2306,7 +2306,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q06
   response_format: choice-4
-  item_hash: 049b2ba2458b956a917123bc373aabb38b00342f33a7da1e081d9fcbe93af03f
+  item_hash: 7e10b4a5de7209e5ed4b65d2b221dd9477779e85496ef50c076270f225908479
   slot_hash: 661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c
   author:
     model: claude-sonnet-5-5
@@ -2345,7 +2345,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q07
   response_format: choice-4
-  item_hash: 29e5ba8792843eab37ca73aaa5f53c31c7692649bdd397b82c50c9fcf5b31616
+  item_hash: 98f71eef5071332b219d4384ba5b9a6fad639383c16ae6b69940a50f86e96c90
   slot_hash: dacd87d67ede93bd9d1876d16ccd9e35ee7c88f51b61e738642d2e96e2e6323a
   author:
     model: claude-sonnet-5-5
@@ -2384,7 +2384,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q08
   response_format: choice-4
-  item_hash: 1e214ff51a3a9c8668d06d172b97540e67f47d6d3b5cb137600410c351fdbd38
+  item_hash: 0071ffb447b3a2e793d5ee3b5210415d66d1cf73844faa09482eeaea0768b55f
   slot_hash: fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527
   author:
     model: claude-sonnet-5-5
@@ -2423,7 +2423,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q09
   response_format: choice-4
-  item_hash: cb0f30cafed507cb30288287a36ee123698fca1195e5b9a795946d203d5ceddb
+  item_hash: 0d1c18191daf46241d97bab5b9bf69011ab4570232a55f6304f7bbc519a8474a
   slot_hash: d32ca4bdec478a371546e9d240090b06736d36363b0dfdb8769c61db3077bc12
   author:
     model: claude-sonnet-5-5
@@ -2462,7 +2462,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q10
   response_format: choice-4
-  item_hash: 9fd6f3b3d944ec649050407f9c834508f2d4f39bf1ae40b5db5f35a771684746
+  item_hash: 16ece46d7701f9f7cbad866175a5fa8d9866fcdc1db938cff713c6e71e386838
   slot_hash: 9c8903aabd1c6bb626820d697c4853ff5d685478e324ccd860dc3b8720cb3269
   author:
     model: claude-sonnet-5-5
@@ -2501,7 +2501,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q11
   response_format: choice-4
-  item_hash: bae39f7ac7e6bf6618b162d47e2fc85ca6492c4e6a486a151c40aa0f2fa32727
+  item_hash: 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
   slot_hash: b36a8e12ab0b7ac67cc2a647fdeb47e7cb6aa0f950377c2116066e21b6f2ddd1
   author:
     model: claude-sonnet-5-5
@@ -2540,7 +2540,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q12
   response_format: choice-4
-  item_hash: be3ea1b4f07a099cebe4361495b5bd46af48eb551c942e02e0c09ba9a8c493c6
+  item_hash: cdce17fd231c54c0424ad1633467fbd24589cb5fc38d7bdd998ac9eb5761caaf
   slot_hash: 39e00ce0eafb1be7f560a1b0a0dceff203c912d898ee21104af19c0b88b40de7
   author:
     model: claude-sonnet-5-5
@@ -2579,7 +2579,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q13
   response_format: choice-4
-  item_hash: c3c9a83a34225ef603109f4aa6a0356c3e2641d9d75e1bd2d97cf7b02991ecfc
+  item_hash: da58b5fa25fad74582f06575333cb896eb07d6bd22568bda4b86ebfdc0fee4b6
   slot_hash: 6b35f8b1fb647c7a0d561914952ffbddf9b2448b0d4e74888e6bc85dd7f0eadc
   author:
     model: claude-sonnet-5-5
@@ -2618,7 +2618,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q14
   response_format: choice-4
-  item_hash: 615cb5628dc125353ef70ac5f083c77a8c7944abe9aebdd239893b01904afbda
+  item_hash: 58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002
   slot_hash: 14c54526bf1e7cb2b1b7a57544f74ec7a35557b75e31d990ea56ec34205b47cc
   author:
     model: claude-sonnet-5-5
@@ -2774,7 +2774,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q18
   response_format: choice-4
-  item_hash: 5038dd774acf9d758d6763618fd3be2ed085ab8fda8f4214d55f4cbfaa622fe3
+  item_hash: 3eb6eb8c2bdf219cdc74e1a818cfca3e4503f5ad4be67066ed4af18f6738b42f
   slot_hash: 585e4ebcc0b14aad6a4e78312b05edceb693aa03a5ad311d1c4a0f1b9e3f4e9a
   author:
     model: claude-sonnet-5-5
@@ -2813,7 +2813,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q19
   response_format: choice-4
-  item_hash: 08ce6967996144fd5cd348014898289c168824764f952ff60a10a8fdb604c11d
+  item_hash: e28751f82c93cc77116c6e89d4f6500897d31a6fb9356b26fe951381b1804a5e
   slot_hash: a8d6b502aacdadb805d782d6455fff1d33e7d512fd8768fa8f24d44e087247be
   author:
     model: claude-sonnet-5-5
@@ -2852,7 +2852,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q20
   response_format: choice-4
-  item_hash: 4bf11725a26688a3f24d0c12a62cd950214a0d8adfe10b8a0c0003580cec177e
+  item_hash: 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
   slot_hash: 69195c8a1f107dca73e57dfe653e564e0d2e0715417d3b15de80f2837d2a8db7
   author:
     model: claude-sonnet-5-5
@@ -2891,7 +2891,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q21
   response_format: choice-4
-  item_hash: e3d366f4942fb8dc3592c0f21137dcac1b0114b04e109ca7911d5f28da61b5d1
+  item_hash: a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592
   slot_hash: aab3b9bf59ad3fe6de6131c83f6952bd442ceffff8a4a63cc55925d174bdeabc
   author:
     model: claude-sonnet-5-5
@@ -2930,7 +2930,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q22
   response_format: choice-4
-  item_hash: 2c0a108468a657cfe768286e3c3df3b6b0dd8e4c04559781a1cfeee7fe64f739
+  item_hash: a062b7c91e253a24836269cb76c4f27770a95c576c40bff45ee0d8376e435384
   slot_hash: 23325aaf2ed1fb301d11b396c7f67963f7a92a7ecd932c4d52181546e8a2daf6
   author:
     model: claude-sonnet-5-5
@@ -2969,7 +2969,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q23
   response_format: choice-4
-  item_hash: b3696a9e45d3d33f37cf49336a2c4779d0a84714840c8d00d99235f78343e654
+  item_hash: 9ac37d4ded320acfee26f34e3e0d597c6cd65d0865078d79be702be6522a8f18
   slot_hash: 0497c3ae724917acab304a10165a6b3675f9674b3d53004aaa55ffc3de3c54c4
   author:
     model: claude-sonnet-5-5
@@ -3008,7 +3008,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q24
   response_format: choice-4
-  item_hash: db53042c3873f1c9980e82a7ab87bcc516ca738db83d105cc6d31e6ade5e2174
+  item_hash: 9ae1d9f2429351313cadec095b77a93413cf4da24485940329f6269fa8ff2865
   slot_hash: e5e28b2715a3f77a1471763e8de8e05a6b102f956f0b0453e830f527c54b8f73
   author:
     model: claude-sonnet-5-5
@@ -3047,7 +3047,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q25
   response_format: choice-4
-  item_hash: c371114154facb85f0dcaa658bca254c62ce2b94466777e3f42f42ca4798aa62
+  item_hash: d0fb6a1d9f534086258c3030cdc24c6b63c2d6c2dbfa506d1d2a38c4a5bc0fc0
   slot_hash: 5d7d9e9156ff7690476bfd4a5a4291d63add5cf84bba4f2ba9f98542e91d3cb8
   author:
     model: claude-sonnet-5-5
@@ -3086,7 +3086,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q26
   response_format: choice-4
-  item_hash: 800169a5cca7ba436e6bc84678ed7cb4fc422f5ea3e7851bf4236f0b2b94b9ca
+  item_hash: da57678693198cbdac13ce0d7f9794cd0d514339b2a36021e21eb4ed4cdb85eb
   slot_hash: 7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273
   author:
     model: claude-sonnet-5-5
@@ -3125,7 +3125,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q27
   response_format: choice-4
-  item_hash: 1636f781e68d09bda2a881b2debf790121c2a3e0f3286bc3d421b0b808e138e0
+  item_hash: eb4b026246f24088b23a9bfe578489310703dffbc75fd0fb118cbc0d178221b2
   slot_hash: 28209e01afac64b3574b0f628c01c324ec5a508705f7bde000228536da03e84b
   author:
     model: claude-sonnet-5-5
@@ -3205,7 +3205,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q02
   response_format: choice-4
-  item_hash: ff3a8f98d2e7472c844d3bd806d00b8e7341eca21df15ec42d9f724e105ab1d5
+  item_hash: dfccbfc19d97141cb5d8dcff91bf0c0cfdd6207043fbe1ebe1021c4222ca986c
   slot_hash: 81c4fe5a252487acec6857ff33c3e89e6abb9b77bfbe69530ea3d2a2a91407df
   author:
     model: claude-sonnet-5-5
@@ -3783,7 +3783,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q16
   response_format: choice-4
-  item_hash: c4e84639def34d26cd839dbb868eca64e5d856bbbe4fbaab67785884a48e5427
+  item_hash: 879d4039973e8ccb618fc355311ed475047c1ce71e67609f689960056d24d406
   slot_hash: 2b621ce51a0f0948d65173700809a3fe5cc98f4b9001172195a2d7b5fbb27e3d
   author:
     model: claude-sonnet-5-5
@@ -3794,7 +3794,7 @@ rows:
     methods:
     - invert f then evaluate the composite
     - write g(u) = au + b and evaluate
-    reference: f(x) = 4 at x = 3, g(4) = 19
+    reference: f(x) = 4 at x = 3; f(x) = 10 at x = 5; requested sum = 50
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -3949,7 +3949,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q20
   response_format: choice-4
-  item_hash: 52cd25dfc5e59ef7212fa9cb8187a3183ca4b5638987977f66e591d69d67b3ec
+  item_hash: b0a3088461ec4e349c9d1deac9a8a4df69280f06155e1822fe7f9331ad9b5fff
   slot_hash: 0bec3364ccf3b6eb0803db38aca0b95a61ad917f3693e911b5ec9e2f62f45225
   author:
     model: claude-sonnet-5-5
@@ -4072,7 +4072,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q01
   response_format: choice-4
-  item_hash: d84d9ee642f7a56ddb1f3542b47d375bf442b771efc3998a1ed850152c209867
+  item_hash: cf3165e48efd60734935acbdb3c8766d97e71dc0d5981b5c693ed988712db10c
   slot_hash: d6af140bc02c40dbdf2e43814140e811e2cf349cd6d06c55f7315ee004937bc3
   author:
     model: claude-sonnet-5-5
@@ -4278,7 +4278,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q06
   response_format: spr
-  item_hash: dce915af488901b9865a9df541a2dc04774225103b1734c5bf0757b683c707cc
+  item_hash: 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
   slot_hash: f23a174edd3dfce143d4d29ea1c493bf64d32bab9831d5f810f173e57acc2f8d
   author:
     model: claude-sonnet-5-5
@@ -4527,7 +4527,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q12
   response_format: choice-4
-  item_hash: 1ec4f215144a10cfd335947012d7445900e5e65fdc917125e9b115763fae4c50
+  item_hash: 6d65ab3b1fedccde59a033628f448fb709ff3e8b42de6687f7a583f19a17be1f
   slot_hash: cd312eec2fbe2f347dac0a6d1b9b0678f7a3566ac09751f8e1521d24b085cc81
   author:
     model: claude-sonnet-5-5
@@ -4609,7 +4609,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q14
   response_format: choice-4
-  item_hash: 898e1db114993f00fa4e6fe5bfe94a5cfa45b9346dfff6e19a9053a7161527b7
+  item_hash: c792102c73a48993e6216066b076ff4b8dc7fba2f8e81607575a24294b35a5ad
   slot_hash: 58fe73c1bcd621c57a3adb254942ee2bb440a54c43f1e1fdb00143a44bc03e8b
   author:
     model: claude-sonnet-5-5
@@ -4620,7 +4620,7 @@ rows:
     methods:
     - Pythagorean theorem and opposite over adjacent
     - cross over dot product at A on the drawn points
-    reference: AC = 15, tan A = 8/15
+    reference: AC = 12, tan A = 5/12
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -4732,7 +4732,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q17
   response_format: choice-4
-  item_hash: c6f1232fe315b6c7299315fa29a6d328fb9065bfcf94c01f63ac77b911109a83
+  item_hash: 5a862450d76a7f7d721840ea6ad5fe8435677eda7a6ca2023d4219c603e142a5
   slot_hash: 1ae6529e83a9d5ed03e515196170f8f57f7d8674f8cd42fe8d625af9a780ef7b
   author:
     model: claude-sonnet-5-5
@@ -4743,7 +4743,7 @@ rows:
     methods:
     - constants matched after simplifying
     - each option tested at eleven values of x
-    reference: 3x - 11 = 3x + c, c = -11
+    reference: 3x - 9 = 3x + c, c = -9
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -5102,7 +5102,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q04
   response_format: spr
-  item_hash: e313bc73f53a0f2d253ab17bb9bc1c2e38d58ca3c44a83a9266e3ed464cf6785
+  item_hash: 21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3
   slot_hash: e7cff123b07eb94fbf8385d821ed638ba1fe4cdd24dfb9088429f466ff368cc5
   author:
     model: claude-sonnet-5-5
@@ -5185,7 +5185,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q06
   response_format: spr
-  item_hash: dea8262b360dc6493b290536998545201d6beed73544061e991c6982506b4555
+  item_hash: c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
   slot_hash: 930b2c8f5494a29f03d1bd0200b671cfa7627377e5949e7cf95f481dde5b419c
   author:
     model: claude-sonnet-5-5
@@ -5271,7 +5271,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q08
   response_format: choice-4
-  item_hash: 0f5345c5caab07cdcce4c55d4ee852711fcff852cf6cf91aa89b27965457a611
+  item_hash: ddd7ecbc85e0f0530accc62c0d07d81f2bf1a0faf9d48b8f82024ba4d15d292b
   slot_hash: 68a39714272488295ba1529a035c043d2a1536cbc2a663e9d82fdcfd43ccced7
   author:
     model: claude-sonnet-5-5
@@ -5281,7 +5281,7 @@ rows:
     kind: exact
     methods:
     - intercepts of each option, C/A and C/B
-    - the two named points substituted in each
+    - the two derived intercepts substituted in each
     reference: 'x-intercept 8, y-intercept -6: 3x - 4y = 24'
     accepted_forms: []
     distractors: reproduced
@@ -5312,7 +5312,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q09
   response_format: choice-4
-  item_hash: 1639d50e482f3a2e3ad9da3ac60bea788b03559a523ae7f0d229942072ce795e
+  item_hash: 3583d54d315154f1f16761a8648e7595b0325f6205252c19f2db3a6de122d57d
   slot_hash: 7914c3f44dc46ab06d1702cf9ade250fdf7ff748c941f62842cf7381c4fcc7b7
   author:
     model: claude-sonnet-5-5
@@ -5353,7 +5353,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q10
   response_format: choice-4
-  item_hash: eef2052247cab9b9a9fdbca5f178d72593e4b8bd1430e777756c1d7ff41bb015
+  item_hash: cea644a689a80be0832eab04113f32c94f80966b0afefa62ef528e60ae6c6b48
   slot_hash: b911a43347c0cc3cc99050fda155b17c416f5288f9cccc53c9c37d3cbc3c48ac
   author:
     model: claude-sonnet-5-5
@@ -5364,7 +5364,7 @@ rows:
     methods:
     - laws of exponents factor by factor
     - evaluation at three exact points
-    reference: (3x^2y)^3 / (9xy^2) = 3x^5y
+    reference: ((3x^2y^1)^3) / (9xy^2) = 3x^5y^1
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -5436,7 +5436,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q12
   response_format: choice-4
-  item_hash: 87a85c822d7f2c03ec6950ff2f9b4203a737f2f81ec8954ad3ac056fdc6d1661
+  item_hash: 85c2224e2d54fd9b72a5ba966fe8aaa28002f32d1435c6ec07504b0bc97d0e8e
   slot_hash: 78d410c1659ae1905a0376484d18091473d5038925c50f16cea6b226400968b4
   author:
     model: claude-sonnet-5-5
@@ -5518,7 +5518,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q14
   response_format: choice-4
-  item_hash: 8c2f4be593b212ac18b4710dc01d453c69b926534014ce93c3f63555ca0784ec
+  item_hash: 1e022c8e47a301117b7aa4b649080e2b299b77599e044f97676b9ef0b1703939
   slot_hash: baad52d221e71bc202ea2f65621e74c43c0240b9ea1281a9e4bb58561419ea1d
   author:
     model: claude-sonnet-5-5
@@ -5641,7 +5641,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q17
   response_format: choice-4
-  item_hash: 3df3ca19be3a0640046738a3be11d3c61451e3f637413ffc81f7a3fc1d336f60
+  item_hash: db3d9d1d55910381b8608f6102ec72179dd5f9965c323ca606f1e9e62df5688c
   slot_hash: c62d8ac35e7fe4d07f226520156f28f229406106c0d87ab4ccb40cf2666530d7
   author:
     model: claude-sonnet-5-5
@@ -5652,7 +5652,7 @@ rows:
     methods:
     - coefficient and constant matching
     - scan of pairs of constants, three points tested
-    reference: a = 4, b = -11, b - a = -15
+    reference: '3a = b + 23, -4a + 5 = b: a = 4, b = -11, b - a = -15'
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -5682,7 +5682,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q18
   response_format: spr
-  item_hash: 9471300eaf35806460c0681d7ad7c2912092b54b20c11933b30c86a1c1cd0569
+  item_hash: 39048a2699a1aabfc2176e150894e974a068f3f2e4a66377f52e3bda022702ff
   slot_hash: b362531311e43f0bd9ef1317e15002f6fbd1164d8300b97b8cb196b16a7e88c6
   author:
     model: claude-sonnet-5-5
@@ -5693,7 +5693,7 @@ rows:
     methods:
     - rational exponents equated
     - the radicals evaluated at two values of x
-    reference: 'k/4 + 2/3 - 1/2 = 5/6: k = 8/3'
+    reference: 'k/4 + (3k - 6)/3 - 1/2 = 5/6: k = 8/3'
     accepted_forms:
     - '2.666'
     - '2.667'
@@ -5726,7 +5726,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q19
   response_format: choice-4
-  item_hash: d6bfc12f81bf6b00db63f101f6173fcca5f3081e42ec1edcf582d50162f7ca4f
+  item_hash: ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31
   slot_hash: 4acfe324322e0b270ff6f658e0e393cb7b0889ee5d4ada5585cf2f700fbf31ae
   author:
     model: claude-sonnet-5-5
@@ -5767,7 +5767,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q20
   response_format: choice-4
-  item_hash: 6c3684a7c9e79e544ce7b86539d02aecd2bb81b8865d693bc705c09d22b87087
+  item_hash: c5c331a0cfd26cd2de4a6d4c9c8ec62647a9a7713608d4faed7d885fe9e014f0
   slot_hash: 293514dfc4172401900a143ab8db510c048f039fd6bf123f55a4d49b961fdeb6
   author:
     model: claude-sonnet-5-5
@@ -5778,7 +5778,7 @@ rows:
     methods:
     - complete the square, half chord by Pythagoras
     - whole x on the line found in the equation
-    reference: 'center (3, -2), radius 13, chord at y = 3: 24'
+    reference: 'center (3, -2), radius 13, secant distance 5: 24'
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -5808,7 +5808,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q21
   response_format: choice-4
-  item_hash: baff88ec56211d808cf117f628467dc07535b218eaf89a89191d8ea9ba10b6da
+  item_hash: fbdf80174cb2eda2d5a2050c2116464931cc85ec6edc13dd63756a1e07d3dc69
   slot_hash: c94fe1d48ee9a0e5014fc7433bbb550986da25cf78484f6f2e8deac42ac170cf
   author:
     model: claude-sonnet-5-5
@@ -5849,7 +5849,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q22
   response_format: choice-4
-  item_hash: 83b208c7146621dc909f9ccd82da0316acb5755bff02339b315157f898a065c9
+  item_hash: c0d6a4e2ef34029d9c5e076af804984a02d97675d85508cdea248b44c1329982
   slot_hash: 7f1652615b1f6b73e1503e78e081b08151886928543766e135c7adecbdbd28db
   author:
     model: claude-sonnet-5-5
@@ -5888,5 +5888,1032 @@ rows:
       detail: 'sealed blind solves belong to #370'
   solves: []
   status: drafted
-editorial: []
-findings: []
+editorial:
+- id: sat-1-E001
+  date: '2026-12-21'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q01
+  - sat-1-r1-q02
+  - sat-1-r1-q03
+  - sat-1-r1-q04
+  - sat-1-r1-q05
+  - sat-1-r1-q06
+  - sat-1-r1-q07
+  - sat-1-r1-q08
+  - sat-1-r1-q09
+  - sat-1-r1-q10
+  - sat-1-r1-q11
+  - sat-1-r1-q12
+  - sat-1-r1-q13
+  - sat-1-r1-q14
+  - sat-1-r1-q15
+  - sat-1-r1-q16
+  - sat-1-r1-q17
+  - sat-1-r1-q18
+  - sat-1-r1-q19
+  - sat-1-r1-q20
+  - sat-1-r1-q21
+  - sat-1-r1-q22
+  - sat-1-r1-q23
+  - sat-1-r1-q24
+  - sat-1-r1-q25
+  - sat-1-r1-q26
+  - sat-1-r1-q27
+  - sat-1-r2-lower-q01
+  - sat-1-r2-lower-q02
+  - sat-1-r2-lower-q03
+  - sat-1-r2-lower-q04
+  - sat-1-r2-lower-q05
+  - sat-1-r2-lower-q06
+  - sat-1-r2-lower-q07
+  - sat-1-r2-lower-q08
+  - sat-1-r2-lower-q09
+  - sat-1-r2-lower-q10
+  - sat-1-r2-lower-q11
+  - sat-1-r2-lower-q12
+  - sat-1-r2-lower-q13
+  - sat-1-r2-lower-q14
+  - sat-1-r2-lower-q15
+  - sat-1-r2-lower-q16
+  - sat-1-r2-lower-q17
+  - sat-1-r2-lower-q18
+  - sat-1-r2-lower-q19
+  - sat-1-r2-lower-q20
+  - sat-1-r2-lower-q21
+  - sat-1-r2-lower-q22
+  - sat-1-r2-lower-q23
+  - sat-1-r2-lower-q24
+  - sat-1-r2-lower-q25
+  - sat-1-r2-lower-q26
+  - sat-1-r2-lower-q27
+  - sat-1-r2-upper-q01
+  - sat-1-r2-upper-q02
+  - sat-1-r2-upper-q03
+  - sat-1-r2-upper-q04
+  - sat-1-r2-upper-q05
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q10
+  - sat-1-r2-upper-q11
+  - sat-1-r2-upper-q12
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q15
+  - sat-1-r2-upper-q16
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q19
+  - sat-1-r2-upper-q20
+  - sat-1-r2-upper-q21
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q23
+  - sat-1-r2-upper-q24
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  - sat-1-r2-upper-q27
+  source_sha256: af20c1a28d475b94499908795f44fe2461241cdbdc38ffb806e4f8420dd2adf7
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-first-round.md
+  findings:
+  - sat-1-F001
+  - sat-1-F002
+  - sat-1-F003
+  - sat-1-F004
+  - sat-1-F005
+  - sat-1-F006
+  - sat-1-F007
+  - sat-1-F008
+  - sat-1-F009
+- id: sat-1-E002
+  date: '2026-12-21'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m1-q01
+  - sat-1-m1-q02
+  - sat-1-m1-q03
+  - sat-1-m1-q04
+  - sat-1-m1-q05
+  - sat-1-m1-q06
+  - sat-1-m1-q07
+  - sat-1-m1-q08
+  - sat-1-m1-q09
+  - sat-1-m1-q10
+  - sat-1-m1-q11
+  - sat-1-m1-q12
+  - sat-1-m1-q13
+  - sat-1-m1-q14
+  - sat-1-m1-q15
+  - sat-1-m1-q16
+  - sat-1-m1-q17
+  - sat-1-m1-q18
+  - sat-1-m1-q19
+  - sat-1-m1-q20
+  - sat-1-m1-q21
+  - sat-1-m1-q22
+  - sat-1-m2-lower-q01
+  - sat-1-m2-lower-q02
+  - sat-1-m2-lower-q03
+  - sat-1-m2-lower-q04
+  - sat-1-m2-lower-q05
+  - sat-1-m2-lower-q06
+  - sat-1-m2-lower-q07
+  - sat-1-m2-lower-q08
+  - sat-1-m2-lower-q09
+  - sat-1-m2-lower-q10
+  - sat-1-m2-lower-q11
+  - sat-1-m2-lower-q12
+  - sat-1-m2-lower-q13
+  - sat-1-m2-lower-q14
+  - sat-1-m2-lower-q15
+  - sat-1-m2-lower-q16
+  - sat-1-m2-lower-q17
+  - sat-1-m2-lower-q18
+  - sat-1-m2-lower-q19
+  - sat-1-m2-lower-q20
+  - sat-1-m2-lower-q21
+  - sat-1-m2-lower-q22
+  - sat-1-m2-upper-q01
+  - sat-1-m2-upper-q02
+  - sat-1-m2-upper-q03
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q05
+  - sat-1-m2-upper-q06
+  - sat-1-m2-upper-q07
+  - sat-1-m2-upper-q08
+  - sat-1-m2-upper-q09
+  - sat-1-m2-upper-q10
+  - sat-1-m2-upper-q11
+  - sat-1-m2-upper-q12
+  - sat-1-m2-upper-q13
+  - sat-1-m2-upper-q14
+  - sat-1-m2-upper-q15
+  - sat-1-m2-upper-q16
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q18
+  - sat-1-m2-upper-q19
+  - sat-1-m2-upper-q20
+  - sat-1-m2-upper-q21
+  - sat-1-m2-upper-q22
+  source_sha256: cae30c97af6833ee094e6e097e5074a7b8452fc772a7b9bc4ec7ce0ad381045f
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-first-round.md
+  findings:
+  - sat-1-F010
+  - sat-1-F011
+  - sat-1-F012
+  - sat-1-F013
+  - sat-1-F014
+  - sat-1-F015
+  - sat-1-F016
+  - sat-1-F017
+  - sat-1-F018
+  - sat-1-F019
+  - sat-1-F020
+- id: sat-1-E003
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q01
+  - sat-1-r1-q02
+  - sat-1-r1-q03
+  - sat-1-r1-q04
+  - sat-1-r1-q05
+  - sat-1-r1-q06
+  - sat-1-r1-q07
+  - sat-1-r1-q08
+  - sat-1-r1-q09
+  - sat-1-r1-q10
+  - sat-1-r1-q11
+  - sat-1-r1-q12
+  - sat-1-r1-q13
+  - sat-1-r1-q14
+  - sat-1-r1-q15
+  - sat-1-r1-q16
+  - sat-1-r1-q17
+  - sat-1-r1-q18
+  - sat-1-r1-q19
+  - sat-1-r1-q20
+  - sat-1-r1-q21
+  - sat-1-r1-q22
+  - sat-1-r1-q23
+  - sat-1-r1-q24
+  - sat-1-r1-q25
+  - sat-1-r1-q26
+  - sat-1-r1-q27
+  - sat-1-r2-lower-q01
+  - sat-1-r2-lower-q02
+  - sat-1-r2-lower-q03
+  - sat-1-r2-lower-q04
+  - sat-1-r2-lower-q05
+  - sat-1-r2-lower-q06
+  - sat-1-r2-lower-q07
+  - sat-1-r2-lower-q08
+  - sat-1-r2-lower-q09
+  - sat-1-r2-lower-q10
+  - sat-1-r2-lower-q11
+  - sat-1-r2-lower-q12
+  - sat-1-r2-lower-q13
+  - sat-1-r2-lower-q14
+  - sat-1-r2-lower-q15
+  - sat-1-r2-lower-q16
+  - sat-1-r2-lower-q17
+  - sat-1-r2-lower-q18
+  - sat-1-r2-lower-q19
+  - sat-1-r2-lower-q20
+  - sat-1-r2-lower-q21
+  - sat-1-r2-lower-q22
+  - sat-1-r2-lower-q23
+  - sat-1-r2-lower-q24
+  - sat-1-r2-lower-q25
+  - sat-1-r2-lower-q26
+  - sat-1-r2-lower-q27
+  - sat-1-r2-upper-q01
+  - sat-1-r2-upper-q02
+  - sat-1-r2-upper-q03
+  - sat-1-r2-upper-q04
+  - sat-1-r2-upper-q05
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q10
+  - sat-1-r2-upper-q11
+  - sat-1-r2-upper-q12
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q15
+  - sat-1-r2-upper-q16
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q19
+  - sat-1-r2-upper-q20
+  - sat-1-r2-upper-q21
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q23
+  - sat-1-r2-upper-q24
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  - sat-1-r2-upper-q27
+  source_sha256: 0cec7b3c602821c2a5e47ddb24f0eba3598bc895552ee01e86747fe5711d7c89
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-two.md
+  findings:
+  - sat-1-F026
+  - sat-1-F027
+  - sat-1-F028
+  - sat-1-F029
+  - sat-1-F030
+  - sat-1-F031
+  - sat-1-F032
+- id: sat-1-E004
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m1-q01
+  - sat-1-m1-q02
+  - sat-1-m1-q03
+  - sat-1-m1-q04
+  - sat-1-m1-q05
+  - sat-1-m1-q06
+  - sat-1-m1-q07
+  - sat-1-m1-q08
+  - sat-1-m1-q09
+  - sat-1-m1-q10
+  - sat-1-m1-q11
+  - sat-1-m1-q12
+  - sat-1-m1-q13
+  - sat-1-m1-q14
+  - sat-1-m1-q15
+  - sat-1-m1-q16
+  - sat-1-m1-q17
+  - sat-1-m1-q18
+  - sat-1-m1-q19
+  - sat-1-m1-q20
+  - sat-1-m1-q21
+  - sat-1-m1-q22
+  - sat-1-m2-lower-q01
+  - sat-1-m2-lower-q02
+  - sat-1-m2-lower-q03
+  - sat-1-m2-lower-q04
+  - sat-1-m2-lower-q05
+  - sat-1-m2-lower-q06
+  - sat-1-m2-lower-q07
+  - sat-1-m2-lower-q08
+  - sat-1-m2-lower-q09
+  - sat-1-m2-lower-q10
+  - sat-1-m2-lower-q11
+  - sat-1-m2-lower-q12
+  - sat-1-m2-lower-q13
+  - sat-1-m2-lower-q14
+  - sat-1-m2-lower-q15
+  - sat-1-m2-lower-q16
+  - sat-1-m2-lower-q17
+  - sat-1-m2-lower-q18
+  - sat-1-m2-lower-q19
+  - sat-1-m2-lower-q20
+  - sat-1-m2-lower-q21
+  - sat-1-m2-lower-q22
+  - sat-1-m2-upper-q01
+  - sat-1-m2-upper-q02
+  - sat-1-m2-upper-q03
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q05
+  - sat-1-m2-upper-q06
+  - sat-1-m2-upper-q07
+  - sat-1-m2-upper-q08
+  - sat-1-m2-upper-q09
+  - sat-1-m2-upper-q10
+  - sat-1-m2-upper-q11
+  - sat-1-m2-upper-q12
+  - sat-1-m2-upper-q13
+  - sat-1-m2-upper-q14
+  - sat-1-m2-upper-q15
+  - sat-1-m2-upper-q16
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q18
+  - sat-1-m2-upper-q19
+  - sat-1-m2-upper-q20
+  - sat-1-m2-upper-q21
+  - sat-1-m2-upper-q22
+  source_sha256: f75318a1a9ea648698c4996cb050a1ae61fddf6493fb023f9f22120cd9a4cff1
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-round-two.md
+  findings:
+  - sat-1-F021
+  - sat-1-F022
+  - sat-1-F023
+  - sat-1-F024
+  - sat-1-F025
+- id: sat-1-E005
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q01
+  - sat-1-r1-q02
+  - sat-1-r1-q03
+  - sat-1-r1-q04
+  - sat-1-r1-q05
+  - sat-1-r1-q06
+  - sat-1-r1-q07
+  - sat-1-r1-q08
+  - sat-1-r1-q09
+  - sat-1-r1-q10
+  - sat-1-r1-q11
+  - sat-1-r1-q12
+  - sat-1-r1-q13
+  - sat-1-r1-q14
+  - sat-1-r1-q15
+  - sat-1-r1-q16
+  - sat-1-r1-q17
+  - sat-1-r1-q18
+  - sat-1-r1-q19
+  - sat-1-r1-q20
+  - sat-1-r1-q21
+  - sat-1-r1-q22
+  - sat-1-r1-q23
+  - sat-1-r1-q24
+  - sat-1-r1-q25
+  - sat-1-r1-q26
+  - sat-1-r1-q27
+  - sat-1-r2-lower-q01
+  - sat-1-r2-lower-q02
+  - sat-1-r2-lower-q03
+  - sat-1-r2-lower-q04
+  - sat-1-r2-lower-q05
+  - sat-1-r2-lower-q06
+  - sat-1-r2-lower-q07
+  - sat-1-r2-lower-q08
+  - sat-1-r2-lower-q09
+  - sat-1-r2-lower-q10
+  - sat-1-r2-lower-q11
+  - sat-1-r2-lower-q12
+  - sat-1-r2-lower-q13
+  - sat-1-r2-lower-q14
+  - sat-1-r2-lower-q15
+  - sat-1-r2-lower-q16
+  - sat-1-r2-lower-q17
+  - sat-1-r2-lower-q18
+  - sat-1-r2-lower-q19
+  - sat-1-r2-lower-q20
+  - sat-1-r2-lower-q21
+  - sat-1-r2-lower-q22
+  - sat-1-r2-lower-q23
+  - sat-1-r2-lower-q24
+  - sat-1-r2-lower-q25
+  - sat-1-r2-lower-q26
+  - sat-1-r2-lower-q27
+  - sat-1-r2-upper-q01
+  - sat-1-r2-upper-q02
+  - sat-1-r2-upper-q03
+  - sat-1-r2-upper-q04
+  - sat-1-r2-upper-q05
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q10
+  - sat-1-r2-upper-q11
+  - sat-1-r2-upper-q12
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q15
+  - sat-1-r2-upper-q16
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q19
+  - sat-1-r2-upper-q20
+  - sat-1-r2-upper-q21
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q23
+  - sat-1-r2-upper-q24
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  - sat-1-r2-upper-q27
+  source_sha256: 8334e67d3c1421eef978e10c2eba84a7d3067ccf1597710cdd901903f3e30eab
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-three.md
+  findings:
+  - sat-1-F033
+  - sat-1-F034
+  - sat-1-F035
+  - sat-1-F036
+  - sat-1-F037
+  - sat-1-F038
+  - sat-1-F039
+  - sat-1-F040
+  - sat-1-F041
+  - sat-1-F042
+- id: sat-1-E006
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m1-q01
+  - sat-1-m1-q02
+  - sat-1-m1-q03
+  - sat-1-m1-q04
+  - sat-1-m1-q05
+  - sat-1-m1-q06
+  - sat-1-m1-q07
+  - sat-1-m1-q08
+  - sat-1-m1-q09
+  - sat-1-m1-q10
+  - sat-1-m1-q11
+  - sat-1-m1-q12
+  - sat-1-m1-q13
+  - sat-1-m1-q14
+  - sat-1-m1-q15
+  - sat-1-m1-q16
+  - sat-1-m1-q17
+  - sat-1-m1-q18
+  - sat-1-m1-q19
+  - sat-1-m1-q20
+  - sat-1-m1-q21
+  - sat-1-m1-q22
+  - sat-1-m2-lower-q01
+  - sat-1-m2-lower-q02
+  - sat-1-m2-lower-q03
+  - sat-1-m2-lower-q04
+  - sat-1-m2-lower-q05
+  - sat-1-m2-lower-q06
+  - sat-1-m2-lower-q07
+  - sat-1-m2-lower-q08
+  - sat-1-m2-lower-q09
+  - sat-1-m2-lower-q10
+  - sat-1-m2-lower-q11
+  - sat-1-m2-lower-q12
+  - sat-1-m2-lower-q13
+  - sat-1-m2-lower-q14
+  - sat-1-m2-lower-q15
+  - sat-1-m2-lower-q16
+  - sat-1-m2-lower-q17
+  - sat-1-m2-lower-q18
+  - sat-1-m2-lower-q19
+  - sat-1-m2-lower-q20
+  - sat-1-m2-lower-q21
+  - sat-1-m2-lower-q22
+  - sat-1-m2-upper-q01
+  - sat-1-m2-upper-q02
+  - sat-1-m2-upper-q03
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q05
+  - sat-1-m2-upper-q06
+  - sat-1-m2-upper-q07
+  - sat-1-m2-upper-q08
+  - sat-1-m2-upper-q09
+  - sat-1-m2-upper-q10
+  - sat-1-m2-upper-q11
+  - sat-1-m2-upper-q12
+  - sat-1-m2-upper-q13
+  - sat-1-m2-upper-q14
+  - sat-1-m2-upper-q15
+  - sat-1-m2-upper-q16
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q18
+  - sat-1-m2-upper-q19
+  - sat-1-m2-upper-q20
+  - sat-1-m2-upper-q21
+  - sat-1-m2-upper-q22
+  source_sha256: 1289f2ce3eb2e96620b9c88f5878e6cc0748d9b418b08752e06f54f043a836a0
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-round-three.md
+  findings:
+  - sat-1-F043
+  - sat-1-F044
+  - sat-1-F045
+  - sat-1-F046
+- id: sat-1-E007
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q05
+  - sat-1-r1-q10
+  - sat-1-r1-q13
+  - sat-1-r1-q27
+  - sat-1-r2-upper-q05
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q11
+  - sat-1-r2-upper-q12
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q16
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  - sat-1-r2-upper-q27
+  source_sha256: 493c045befa363b89a8917ab9afc752c2b8b6dd3295d9a23794701ae02cf0304
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-four.md
+  findings:
+  - sat-1-F047
+  - sat-1-F048
+  - sat-1-F049
+  - sat-1-F050
+  - sat-1-F051
+  - sat-1-F052
+  - sat-1-F053
+  - sat-1-F054
+  - sat-1-F055
+  - sat-1-F056
+- id: sat-1-E008
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m1-q16
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q09
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q21
+  source_sha256: 0ca3641153856303c16f71a5baca6536e39fec0497c85b9f733c8dd9e945f837
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-round-four.md
+  findings:
+  - sat-1-F057
+- id: sat-1-E009
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q21
+  source_sha256: aab1c0ba8efb13c3aa4cdf5c7f8224b0d34e49ee946bde405e372cbcc22b07cf
+  verdict: pass
+  report: reviews/sat/sat-1/editorial/math-round-five.md
+  findings: []
+findings:
+- id: sat-1-F001
+  item: sat-1-r1-q24
+  kind: ambiguity
+  status: fixed
+  summary: "\u2018Accordingly\u2019 can reasonably connect the price listings in sentence two to the combined\
+    \ record in sentence three. Replace A with a transition that cannot express this result, or revise\
+    \ the bridge and rationale to establish a single relationship."
+- id: sat-1-F002
+  item: sat-1-r1-q25
+  kind: rationale
+  status: fixed
+  summary: D says the reading room now shares the building with the archive, but the notes only say the
+    building now holds an archive. Keep D faithful to the notes if its intended flaw is relevance, or
+    explain its unsupported coexistence claim.
+- id: sat-1-F003
+  item: sat-1-r2-lower-q11
+  kind: figure
+  status: fixed
+  summary: Replace the gray square legend swatches with the actual solid/filled and dashed/open line symbols.
+    Where equal-value markers coincide, preserve visibility of both series with an overlay treatment and
+    a single shared value label.
+- id: sat-1-F004
+  item: sat-1-r2-lower-q14
+  kind: scope
+  status: fixed
+  summary: "Replace \u2018families that had moved in\u2019 with a formulation about households headed\
+    \ by people who moved in from outside the county. Align the rationale with the residence measure in\
+    \ the census returns."
+- id: sat-1-F005
+  item: sat-1-r2-upper-q02
+  kind: rationale
+  status: fixed
+  summary: "Revise the explanation for B. Fanciful detail can be abundant and specific. Explain that the\
+    \ blank describes the apparent precision responsible for the reviewers\u2019 praise, while the reconstruction\
+    \ is disclosed afterward."
+- id: sat-1-F006
+  item: sat-1-r2-upper-q10
+  kind: scope
+  status: fixed
+  summary: Give the stationmaster a comparison showing dairy dominated shipments or narrow the claim to
+    frequent dairy shipping. As written, the lone cargo option can be chosen by topic and cannot substantiate
+    the stated predominance.
+- id: sat-1-F007
+  item: sat-1-r2-upper-q11
+  kind: figure
+  status: fixed
+  summary: Replace the gray square legend keys with the actual solid/filled and dashed/open line samples.
+    The current legend encodes series by a grayscale difference the plotted lines do not use.
+- id: sat-1-F008
+  item: sat-1-r2-upper-q11
+  kind: rationale
+  status: fixed
+  summary: "B\u2019s initial readings are accurate, but the graph does not establish that the storm surge\
+    \ had yet to arrive. Remove that timing claim from B or acknowledge its lack of support in the explanation."
+- id: sat-1-F009
+  item: sat-1-r2-upper-q22
+  kind: ambiguity
+  status: fixed
+  summary: "Both \u2018For instance\u2019 and \u2018Nevertheless\u2019 have clear antecedents. Replace\
+    \ B with a distractor that cannot express contrast, or rewrite the opening so the example does not\
+    \ also rebut an earlier assertion."
+- id: sat-1-F010
+  item: sat-1-m1-q03
+  kind: provenance
+  status: fixed
+  summary: "Correct the provenance statement from \u201Corchard project\u201D to \u201Cvineyard watering\
+    \ project\u201D so it matches the student stem and registered setting."
+- id: sat-1-F011
+  item: sat-1-m1-q16
+  kind: time
+  status: fixed
+  summary: The shortest route is one two-step linear equation and one substitution. Recalibrate the hard
+    105-second estimate or add reasoning demand within linear-function composition.
+- id: sat-1-F012
+  item: sat-1-m1-q20
+  kind: rationale
+  status: fixed
+  summary: The slot specifies a fit, but its calculator path records two arithmetic checks. Add a regression
+    result with slope 3 and intercept 12, and retain the centroid test as a second way to select the correct
+    option.
+- id: sat-1-F013
+  item: sat-1-m2-lower-q01
+  kind: clue
+  status: fixed
+  summary: "Delete \u201Cexponential\u201D from the stem to make the linear and quadratic alternatives\
+    \ competitive, or use four exponential alternatives and make at least two share the initial value."
+- id: sat-1-F014
+  item: sat-1-m2-lower-q06
+  kind: figure
+  status: fixed
+  summary: Both stated marked heights, 15 and 7, fall between horizontal grid lines. Label the marked
+    coordinates or use one-kilometer grid subdivisions so the visual route supports exact extrapolation.
+- id: sat-1-F015
+  item: sat-1-m2-lower-q12
+  kind: ambiguity
+  status: fixed
+  summary: "Specify the population mean of riders\u2019 reported typical trip times in the stem, options\
+    \ and rationale. This survey gives each rider equal weight through one self-reported value per rider."
+- id: sat-1-F016
+  item: sat-1-m2-upper-q06
+  kind: figure
+  status: fixed
+  summary: Label (3, 15) and (5, 21) or adjust the grid to show them at intersections. Both points fall
+    between labelled tick values and minor grid lines on both dimensions, weakening the visual route to
+    an exact fee.
+- id: sat-1-F017
+  item: sat-1-m2-upper-q12
+  kind: rationale
+  status: fixed
+  summary: "Use \u201Cplausibly within\u201D or \u201Cwithin the reported confidence interval\u201D in\
+    \ the choices and rationale. Explain that 95% refers to repeated-sampling coverage, and remove the\
+    \ unsupported comparison of individual variability in the distractor explanation."
+- id: sat-1-F018
+  item: sat-1-m2-upper-q14
+  kind: scope
+  status: fixed
+  summary: Derive the area step from the reference-sheet formula and right-triangle sine. Drop a perpendicular
+    from D to AC, equate 90 to half of AC times that height, then divide the height by AD.
+- id: sat-1-F019
+  item: sat-1-m2-upper-q19
+  kind: ambiguity
+  status: fixed
+  summary: "Replace \u201Clarger than would be expected from random selection alone\u201D with wording\
+    \ about sampling variability in the estimated difference. Retain the distinction between district-level\
+    \ association and causal inference."
+- id: sat-1-F020
+  item: sat-1-m2-upper-q21
+  kind: rationale
+  status: fixed
+  summary: "Give the direct bound 3x + y = 3(x + 2y) \u2212 5y \u2264 42 and show (14, 0) satisfies all\
+    \ three constraints. The existing vertex argument invokes an optimization rule without explaining\
+    \ it."
+- id: sat-1-F021
+  item: sat-1-m1-q02
+  kind: figure
+  status: fixed
+  summary: 'Independent round-two evidence: Move the y = f(x) label off the right branch. The branch crosses
+    the label near SVG coordinates (312, 106).'
+- id: sat-1-F022
+  item: sat-1-m1-q16
+  kind: clue
+  status: fixed
+  summary: 'Independent round-two evidence: The D metadata stops after substituting 4 into 6x + 1, which
+    yields 25. Include substituting 10 and adding 25 + 61 to reproduce choice D.'
+- id: sat-1-F023
+  item: sat-1-m2-lower-q14
+  kind: figure
+  status: fixed
+  summary: 'Independent round-two evidence: The bold title ends off the 280-unit viewport. Shorten it
+    or widen the SVG. The side and right-angle labels are fully visible.'
+- id: sat-1-F024
+  item: sat-1-m2-upper-q04
+  kind: clue
+  status: fixed
+  summary: "Independent round-two evidence: Replace the fallback opener \u201CCommuter type = Bus, Bicycle,\
+    \ Car\u201D with \u201CCommute modes, in column order: bus, bicycle, car.\u201D Commuter types label\
+    \ the rows."
+- id: sat-1-F025
+  item: sat-1-m2-upper-q22
+  kind: rationale
+  status: fixed
+  summary: "Independent round-two evidence: The B explanation says f(\u22121) = f(1) can occur only for\
+    \ a y-axis-symmetric function. Equality at one pair does not imply evenness. Use the non-unit multiplier\
+    \ to rule out equality for this item."
+- id: sat-1-F026
+  item: sat-1-r1-q16
+  kind: ambiguity
+  status: fixed
+  summary: 'Independent round-two evidence: Replace the colon distractor with an unambiguously faulty
+    boundary or adjust the second clause so it cannot plausibly qualify the first. The rationale also
+    treats contrast and elaboration as mutually exclusive.'
+- id: sat-1-F027
+  item: sat-1-r2-lower-q11
+  kind: clue
+  status: fixed
+  summary: 'Independent round-two evidence: Use a larger open marker or another tie convention at noon,
+    2pm, 6pm and 8pm. The dashed and solid lines overlap at shared values, and the open markers disappear
+    over the solid markers. The complete text description currently preserves the data.'
+- id: sat-1-F028
+  item: sat-1-r2-lower-q17
+  kind: rationale
+  status: fixed
+  summary: 'Independent round-two evidence: The explanation says punctuation may never separate a subject
+    and verb. Limit that rule to an unpaired mark in this construction. Paired punctuation can enclose
+    a parenthetical between subject and verb.'
+- id: sat-1-F029
+  item: sat-1-r2-lower-q18
+  kind: ambiguity
+  status: fixed
+  summary: 'Independent round-two evidence: Make the comma-only choice unambiguously faulty or change
+    the item to ask which punctuation most clearly marks the list. Semicolons are clearer here, but repeated
+    stage names make the all-comma reading intelligible, and the rationale overstates the rule.'
+- id: sat-1-F030
+  item: sat-1-r2-upper-q02
+  kind: ambiguity
+  status: fixed
+  summary: 'Independent round-two evidence: Separate apparent precision from whether some details were
+    invented. Fanciful details can be highly specific, so reviewers'' praise for apparent memory does
+    not exclude the distractor once reconstruction is revealed. Consider a more direct key such as meticulous
+    and revise the explanation.'
+- id: sat-1-F031
+  item: sat-1-r2-upper-q08
+  kind: ambiguity
+  status: fixed
+  summary: 'Independent round-two evidence: Ask why Teodor is unlikely to accept, or explicitly state
+    that he ultimately refuses. His spoken answer in the current text is that he will think about it.'
+- id: sat-1-F032
+  item: sat-1-r2-upper-q12
+  kind: ambiguity
+  status: fixed
+  summary: 'Independent round-two evidence: Describe the improvement as greatest at a moderate glass share
+    and smaller at a high share. This makes the hypothesis compatible with the 30 percent result retaining
+    part of the improvement over zero glass.'
+- id: sat-1-F033
+  item: sat-1-r1-q10
+  kind: rationale
+  status: fixed
+  summary: D asserts that the inherited pattern stayed unchanged. The passage does not establish whether
+    that underlying pattern changed when birds added phrases. The distractor note also says D compares
+    singing accuracy, which it never does.
+- id: sat-1-F034
+  item: sat-1-r1-q13
+  kind: rationale
+  status: open
+  summary: A provides matched protected/open-water counts at the smallest and largest sizes, which imply
+    gains of 1 and 12 and do support the hypothesis. D is stronger because it explicitly compares all
+    three gaps, including the medium reefs.
+- id: sat-1-F035
+  item: sat-1-r1-q27
+  kind: rationale
+  status: open
+  summary: The D distractor note says D gives the market's founding and omits the bridge. D explicitly
+    mentions the bridge and gives only the ferry's former capacity and frequency. Its actual omission
+    is the later growth in shipments.
+- id: sat-1-F036
+  item: sat-1-r2-upper-q06
+  kind: ambiguity
+  status: open
+  summary: Choice A says the passage then dates the familiar account's evidence. The city accounts instead
+    date construction before the raids, supplying the chronological evidence for the revised explanation.
+    State the pre-raid construction date or sequence in the option.
+- id: sat-1-F037
+  item: sat-1-r2-upper-q11
+  kind: clue
+  status: fixed
+  summary: Three choices repeat the actual downstream height and time. The only choice that changes the
+    time otherwise copies the key, while the remaining two contradict their own stated numbers. This makes
+    the keyed time recoverable from the options alone.
+- id: sat-1-F038
+  item: sat-1-r2-upper-q11
+  kind: rationale
+  status: fixed
+  summary: B claims 10 feet at 8 hours, when the plotted value is 7 feet. C gives the correct heights
+    and times but calls the peaks simultaneous. The rationale misdescribes both options, and the distractor
+    notes also miss those distinctions.
+- id: sat-1-F039
+  item: sat-1-r2-upper-q12
+  kind: rationale
+  status: fixed
+  summary: The C distractor note says it fails to show the benefit being erased. The tested hypothesis
+    and data retain a benefit of 2 fewer cracks per kilometer at 30 percent glass. C omits the high-share
+    comparison.
+- id: sat-1-F040
+  item: sat-1-r2-upper-q14
+  kind: rationale
+  status: open
+  summary: Both explanations for B turn 'had little bearing' into 'could never affect price.' B draws
+    a broader inference than the observation supports. The later fall leaves the repeal's possible contribution
+    unresolved.
+- id: sat-1-F041
+  item: sat-1-r2-upper-q16
+  kind: ambiguity
+  status: fixed
+  summary: The passage already contains across, the closing dash and sharply. The keyed insertion repeats
+    across and sharply, and every other insertion also repeats those words. Align the blank and choices
+    so the keyed answer completes the sentence actually shown.
+- id: sat-1-F042
+  item: sat-1-r2-upper-q17
+  kind: ambiguity
+  status: fixed
+  summary: Odile already identifies which sister is meant, so the following description of her journal
+    calls for paired commas. No choice supplies the closing comma after letters. Supply that comma and
+    align the key and explanation with the resulting sentence.
+- id: sat-1-F043
+  item: sat-1-m1-q16
+  kind: rationale
+  status: fixed
+  summary: Option B is tagged evaluates-f-not-g, but its note and rationale both describe reporting only
+    g(10) = 31. Use an error tag for omitting the first addend.
+- id: sat-1-F044
+  item: sat-1-m2-upper-q01
+  kind: figure
+  status: withdrawn
+  summary: "The alternative text explicitly identifies the x-axis crossings as \u22121 and 5, so it supplies\
+    \ the graph feature that a sighted student must extract. Provide equivalent coordinate data that still\
+    \ requires locating the entries with y = 0."
+- id: sat-1-F045
+  item: sat-1-m2-upper-q04
+  kind: figure
+  status: fixed
+  summary: The header Commute mode labels the column containing Student, Employee and Retiree. Use a resident-group
+    label for that column so printed and announced headers describe their entries.
+- id: sat-1-F046
+  item: sat-1-m2-upper-q21
+  kind: rationale
+  status: fixed
+  summary: The rationale says option D (46) is obtained at (14, 4), where x + 9y is 50. The distractor
+    metadata obtains 46 by using 8y. Align the choice and explanation with a single stated error.
+- id: sat-1-F047
+  item: sat-1-r1-q13
+  kind: rationale
+  status: open
+  summary: The distractor note says A does not compare matched sizes, but A gives matched counts at both
+    the small and large endpoints. Its implied gaps of 1 and 12 already support the hypothesis. D is stronger
+    because it also gives the medium result and states all three gaps explicitly.
+- id: sat-1-F048
+  item: sat-1-r1-q27
+  kind: rationale
+  status: open
+  summary: B invents a motive for building the bridge. The 1893 and 1900 shipment rates do not establish
+    when growth began, so the rationale and distractor note cannot rule out growth before the bridge opened
+    simply by calling growth the later event.
+- id: sat-1-F049
+  item: sat-1-r2-upper-q06
+  kind: rationale
+  status: open
+  summary: C says gate control continued after the raids began. It does not explicitly rule out a defensive
+    use, as the rationale and distractor note claim. The passage explicitly introduces a later defensive
+    purpose and does not establish continued gate control.
+- id: sat-1-F050
+  item: sat-1-r2-upper-q08
+  kind: ambiguity
+  status: open
+  summary: "The worn treadle suggests attachment to his mother\u2019s loom. The open-ended stem accepts\
+    \ a possible reason, and neither the stem nor the text requires that reason to account for the village\u2019\
+    s orders. Asking about fulfilling current orders would distinguish C."
+- id: sat-1-F051
+  item: sat-1-r2-upper-q09
+  kind: key
+  status: open
+  summary: D does not identify which condition had higher recall for initially unconfident pairs. The
+    passage supplies no absolute rates for confident pairs, so it cannot show that initially unconfident
+    pairs had higher recall overall.
+- id: sat-1-F052
+  item: sat-1-r2-upper-q09
+  kind: ambiguity
+  status: open
+  summary: "The stem does not require a comparison across both sets of pairs. A accurately describes the\
+    \ similarity for confident pairs without a causal claim. B\u2019s phrase \u201Csleep-related difference\u201D\
+    \ can also be read as a difference between the two groups."
+- id: sat-1-F053
+  item: sat-1-r2-upper-q09
+  kind: ambiguity
+  status: open
+  summary: The final sentence says volunteers were assigned to subgroups using confidence, but confidence
+    was recorded for each word pair. The two sleep conditions group volunteers and the confidence marks
+    classify their pairs.
+- id: sat-1-F054
+  item: sat-1-r2-upper-q14
+  kind: rationale
+  status: open
+  summary: "Completing the sentence with D says the tax change enabled the guild to keep prices high.\
+    \ The rationale and distractor note instead discuss whether the tax itself enabled high prices. The\
+    \ evidence does not connect the repeal to the guild\u2019s ability to maintain its posted price."
+- id: sat-1-F055
+  item: sat-1-r2-upper-q25
+  kind: rationale
+  status: open
+  summary: The rationale and distractor note reject C for omitting the planting year, which D also omits.
+    C gives the storm year and measurement but does not explicitly identify the garden as rooftop, specify
+    that the area is roof area, or identify roof rainfall as the denominator.
+- id: sat-1-F056
+  item: sat-1-r2-upper-q27
+  kind: ambiguity
+  status: open
+  summary: The stem explicitly requires attribution to the report. C attributes the belief to the restorers
+    without mentioning the report, contrary to its rationale. D says the report established what the notes
+    present as a belief. A changes the belief to a claim about construction, and B substitutes the fire
+    as the cause.
+- id: sat-1-F057
+  item: sat-1-m2-upper-q04
+  kind: figure
+  status: fixed
+  summary: The text fallback presents Bus, Bicycle, and Car as values of Commuter type, then lists three
+    unlabeled counts per group. Identify the modes as column headers and pair each count with its mode.
