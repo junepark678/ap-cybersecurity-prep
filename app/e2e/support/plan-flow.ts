@@ -48,7 +48,7 @@ export async function chooseProgram(page: Page, program: string) {
   await page.getByRole('group', { name: 'Program' }).getByRole('radio', { name: program, exact: true }).check();
 }
 
-export type PlanTiming = 'Standard' | 'Extended' | 'Untimed';
+export type PlanTiming = 'Standard' | 'Time and a half' | 'Untimed';
 
 /** Choose on a form's card: its setup opens with the title focused. */
 export async function choosePlan(page: Page, title: string) {
