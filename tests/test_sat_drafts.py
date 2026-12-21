@@ -248,3 +248,36 @@ def test_a_later_valid_review_supersedes_a_stale_revision_request(world: Any) ->
         if v.rule == "drafts editorial" and "source_sha256" in v.measured
     ]
     assert left and "sat-1-m1-q16" in left[0].measured
+
+
+def test_only_an_independent_review_supersedes_a_stale_event(world: Any) -> None:
+    """A current-hash re-read by the author's own line, or by the author's family, leaves the
+    stale event reported: superseding needs an event that passes the independence rules."""
+    record, items, committed, expected = world
+    old = copy.deepcopy(committed)
+    ids = [r["item"] for r in old["rows"]]
+    first = event(world, old, GPT, ids)
+    first["verdict"] = "revise"
+    old["editorial"] = [first]
+    changed = copy.deepcopy(items)
+    changed["sat-1-m1-q16"]["rationale"][0]["text"] += " Check: g(4) = 19."
+    rows = D.ledger_rows(record, changed, BASE, {}, dict(committed["rows"][0]["author"]), {})
+    for row in rows:
+        row["machine"] = next(r for r in committed["rows"] if r["item"] == row["item"])["machine"]
+    refreshed = D.refresh_ledger(record, rows, old)
+
+    def stale_after(reviewer: dict[str, str]) -> list[Any]:
+        later = event(world, refreshed, reviewer, ids)
+        later["id"] = "sat-1-E002"
+        later["source_sha256"] = D.source_hash(I.hashes(changed, BASE), ids)
+        ledger = copy.deepcopy(refreshed)
+        ledger["editorial"] = [first, later]
+        return [
+            v
+            for v in D.check_drafts(record, ledger, changed, BASE, rows)
+            if v.rule == "drafts editorial" and v.where == "sat-1-E001"
+        ]
+
+    assert stale_after(SONNET) != [], "the author's own line"
+    assert stale_after(OPUS) != [], "another line of the author's family"
+    assert stale_after(GPT) == [], "an independent review does supersede"

@@ -788,24 +788,14 @@ def _numbers(text: str) -> set[str]:
     return set(re.findall(r"(?<![\d.])-?\d+(?:\.\d+)?", text.replace("\u2212", "-")))
 
 
-def _drawn_numbers(spec: dict[str, Any]) -> set[str]:
-    """The numbers a figure visibly supplies: its axes, labels and plotted values, and the two
-    points its description places a fitted line through. The slope and intercept of a fitted line
-    are worked out from the figure, not drawn on it, so they are not among them."""
-    shown = {k: v for k, v in spec.items() if k != "line"}
-    numbers = _numbers(json.dumps(shown, sort_keys=True))
-    for x, y in sat_figures.fit_points(spec):
-        numbers |= _numbers(f"{sat_figures.label(x)} {sat_figures.label(y)}")
-    return numbers
-
-
 def _disclosure_rules(item: dict[str, Any], spec: dict[str, Any]) -> list[Violation]:
     """The accessible text of a figure says what the figure shows, never the answer: it must not
     contain the keyed expression, and a keyed number it contains must be one the spec itself
-    draws (a value read off the figure, not one worked out from it)."""
+    displays (a value read off the figure, not one worked out from it or taken from the spec's
+    metadata)."""
     figure = item["figure"]
     text = f"{figure['alt']} {figure['long_description']}"
-    drawn = _drawn_numbers(spec)
+    drawn = sat_figures.visible_numbers(spec)
     found: list[Violation] = []
     for key in key_texts(item):
         shown = _squash(key)

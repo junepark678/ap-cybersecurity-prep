@@ -519,9 +519,30 @@ def test_a_fitted_slope_is_never_described_and_never_exempt() -> None:
     assert [v.rule for v in I._disclosure_rules(item, spec)] == ["item figure"]
     # a keyed intercept is not stated either
     item, spec = scatter_item(7, 20)
-    item["key"] = ["20"]
-    item["figure"]["long_description"] += " It starts at 20."
+    item["key"] = ["24"]
+    item["figure"]["long_description"] += " It starts near 24."
     assert [v.rule for v in I._disclosure_rules(item, spec)] == ["item figure"]
+
+
+def test_metadata_of_a_spec_is_not_displayed_and_never_exempt() -> None:
+    """`schema_version: 1` and `scale: 24` are in the spec and nowhere on the figure."""
+    item, spec = scatter_item(1, 24)
+    assert spec["schema_version"] == 1 and spec["scale"] == 24
+    for key, leak in (("1", "The slope is 1."), ("24", "The intercept is 24.")):
+        probe = copy.deepcopy(item)
+        probe["key"] = [key]
+        assert I._disclosure_rules(probe, spec) == [], "the generated text states neither"
+        probe["figure"]["long_description"] += " " + leak
+        assert [v.rule for v in I._disclosure_rules(probe, spec)] == ["item figure"], key
+    # what is displayed is exempt: a tick label, a labelled point, a point of the fitted line
+    shown = sat_figures.visible_numbers(spec)
+    assert {"0", "10", "100", "2", "40"} <= shown
+    assert "1" not in shown and "24" not in shown
+    labelled = {**spec, "point_labels": True}
+    assert {"2", "40"} <= sat_figures.visible_numbers(labelled)
+    unlabelled = {**spec, "points": [{"x": 2, "y": 45}]}
+    assert "45" not in sat_figures.visible_numbers(unlabelled)
+    assert "45" in sat_figures.visible_numbers({**unlabelled, "point_labels": True})
 
 
 def test_the_complete_form_compiles_with_its_figures_listed(

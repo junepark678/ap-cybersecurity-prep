@@ -87,6 +87,21 @@ def test_a_figure_the_compile_time_check_refuses_is_refused_here() -> None:
     assert sat_figures.safety_problems(lowered) != []
 
 
+@pytest.mark.parametrize("step", [0, -2])
+@pytest.mark.parametrize("axis", ["x", "y"])
+def test_an_invalid_axis_step_is_reported_and_never_loops(axis: str, step: int) -> None:
+    for labels in (False, True):
+        spec = scatter()
+        spec[axis]["step"] = step
+        spec["point_labels"] = labels
+        problems = sat_figures.spec_problems(spec)
+        assert problems and problems[0].startswith(f"{axis}:")
+        assert sat_figures.fit_points(spec) == []
+    bars = bar()
+    bars["y"]["step"] = step
+    assert sat_figures.spec_problems(bars)[0].startswith("y:")
+
+
 def test_a_moved_bar_is_found_from_the_pixels() -> None:
     spec = bar()
     svg = sat_figures.render(spec)

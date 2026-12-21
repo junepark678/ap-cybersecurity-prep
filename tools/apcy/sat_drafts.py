@@ -306,6 +306,7 @@ def _editorial_rules(
     hashes = I.hashes(items, base)
     last_id = ""
     stale: list[tuple[str, set[str]]] = []
+    valid: list[tuple[str, set[str]]] = []  # events that read the current hash and are independent
     for event in ledger["editorial"]:
         name = event["id"]
         if name <= last_id:
@@ -348,17 +349,21 @@ def _editorial_rules(
                     "line, and another family wherever an author is of the reviewer's (#357)",
                 )
             )
+        independent = (
+            event["reviewer"]["line"] not in lines and event["reviewer"]["family"] not in families
+        )
         if event["source_sha256"] != source_hash(hashes, covered):
             stale.append((name, set(covered)))
+        elif independent:
+            valid.append((name, set(covered)))
     # An event whose reviewed hash is not the current one stays in the history; it is a finding
-    # only while an item it covered has no later event that read the current version.
+    # only while an item it covered has no later event that read the current version and passes the
+    # independence rules (a re-read by an author's own line or family does not count).
     for name, covered_items in stale:
-        covered_later = set()
-        for event in ledger["editorial"]:
-            if event["id"] > name and event["source_sha256"] == source_hash(
-                hashes, [i for i in event["items"] if i in authors]
-            ):
-                covered_later |= set(event["items"])
+        covered_later: set[str] = set()
+        for later, later_items in valid:
+            if later > name:
+                covered_later |= later_items
         open_items = sorted(covered_items - covered_later)
         if open_items:
             found.append(

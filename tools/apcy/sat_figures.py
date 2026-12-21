@@ -102,13 +102,15 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
     y = spec["y"]
     low, high, step = _number(y["min"]), _number(y["max"]), _number(y["step"])
     if not low < high or step <= 0 or (high - low) / step > 40 or (high - low) % step:
-        found.append("y: needs min < max, a positive step and a range of whole steps (at most 40)")
+        # nothing below can be read against an axis that is not one (a step of 0 or less would
+        # divide by it and loop over it)
+        return ["y: needs min < max, a positive step and a range of whole steps (at most 40)"]
     labelled = bool(spec.get("value_labels") or spec.get("point_labels"))
     if kind == "scatterplot":
         x = spec["x"]
         xlow, xhigh, xstep = _number(x["min"]), _number(x["max"]), _number(x["step"])
         if not xlow < xhigh or xstep <= 0 or (xhigh - xlow) / xstep > 40 or (xhigh - xlow) % xstep:
-            found.append("x: needs min < max, a positive step and a range of whole steps")
+            return ["x: needs min < max, a positive step and a range of whole steps"]
         for index, point in enumerate(spec["points"]):
             px, py = _number(point["x"]), _number(point["y"])
             if not (xlow <= px <= xhigh and low <= py <= high):
@@ -609,6 +611,8 @@ def fit_points(spec: dict[str, Any]) -> list[tuple[Fraction, Fraction]]:
     xs, ys = spec["x"], spec["y"]
     xlow, xstep = _number(xs["min"]), _number(xs["step"])
     xhigh, ystep = _number(xs["max"]), _number(ys["step"])
+    if xstep <= 0 or ystep <= 0 or not xlow < xhigh or (xhigh - xlow) / xstep > 40:
+        return []  # an axis that is not one has no ticks to describe
     ticks: list[tuple[Fraction, Fraction]] = []
     x = xlow
     while x <= xhigh:
@@ -625,6 +629,59 @@ def fit_points(spec: dict[str, Any]) -> list[tuple[Fraction, Fraction]]:
     if len(chosen) < 2:
         chosen = sorted(ticks, key=lambda p: (rank(p), p[0]))[:2]
     return sorted(chosen[:1] + chosen[-1:]) if len(chosen) >= 2 else []
+
+
+def _ticks(low: Fraction, high: Fraction, step: Fraction) -> list[Fraction]:
+    ticks: list[Fraction] = []
+    if step <= 0 or (high - low) / step > 400:
+        return ticks
+    value = low
+    while value <= high:
+        ticks.append(value)
+        value += step
+    return ticks
+
+
+def visible_numbers(spec: dict[str, Any]) -> set[str]:
+    """The numbers a figure displays, as text: the numbers in its title, axis texts and categories,
+    its tick labels, the coordinates of a point that is labelled, the values of a series that is
+    labelled and the two points its description places a fitted line through. Metadata of the spec
+    (`schema_version`, `scale`, the slope and intercept of a fitted line, a curve's expression) is
+    not on the figure, so it is not among them."""
+    texts: list[str] = [str(spec.get(k, "")) for k in ("title", "x_label", "y_label")]
+    kind = spec["kind"]
+    if kind == "function-graph":
+        window, step = spec["window"], _number(spec["grid"]["step"])
+        every = int(spec.get("label_every", 1))
+        for axis in ("x", "y"):
+            ticks = _ticks(_number(window[axis][0]), _number(window[axis][1]), step)
+            texts += [label(t) for index, t in enumerate(ticks) if index % every == 0]
+        texts += [c["label"]["text"] for c in spec.get("curves", []) if "label" in c]
+        for point in spec.get("points", []):
+            if "label" in point:
+                texts.append(point["label"]["text"])
+        if "axis" in spec and "label" in spec["axis"]:
+            texts.append(str(spec["axis"]["label"]))
+    else:
+        y = spec["y"]
+        low, high, step = _number(y["min"]), _number(y["max"]), _number(y["step"])
+        texts += [label(t) for t in _ticks(low, high, step)]
+        if kind == "scatterplot":
+            x = spec["x"]
+            texts += [
+                label(t) for t in _ticks(_number(x["min"]), _number(x["max"]), _number(x["step"]))
+            ]
+            if spec.get("point_labels"):
+                texts += [
+                    f"({label(_number(p['x']))}, {label(_number(p['y']))})" for p in spec["points"]
+                ]
+            texts += [f"{label(px)} {label(py)}" for px, py in fit_points(spec)]
+        else:
+            texts += [str(c) for c in spec["categories"]]
+            texts += [str(s.get("label", "")) for s in spec["series"]]
+            if spec.get("value_labels"):
+                texts += [label(_number(v)) for s in spec["series"] for v in s["values"]]
+    return set(re.findall(r"(?<![\d.])-?\d+(?:\.\d+)?", " ".join(texts).replace("\u2212", "-")))
 
 
 def describe_long(spec: dict[str, Any]) -> str:
