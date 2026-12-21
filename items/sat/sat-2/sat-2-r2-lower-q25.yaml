@@ -24,17 +24,17 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: gauge-fabrication-to-installation-year
+  concept: infer-installation-year-from-use-duration-and-site-access
   evidence_kind: dated-process-sequence
   direction: earlier-fabrication-to-later-installation
 passage:
   kind: text
   paragraphs:
-  - At a 2024 exhibition, visitors saw a wooden tide gauge that had once stood in a coastal marsh.
-    The exhibit label dates the gauge’s installation to 2023 and its first public display to 2024.
-    In 2022, volunteers shaped the gauge from salvaged cedar and coated it with a weather sealant.
-    ______, after the sealant had cured through the winter, the volunteers placed the gauge in the
-    marsh.
+  - At a summer 2024 exhibition, a wooden tide gauge was displayed with a record noting that it
+    had been installed one year earlier. Volunteers had shaped the gauge from salvaged cedar in
+    late 2022, then stored it while the marsh access path remained flooded. The path reopened only
+    after the spring thaw. ______, the volunteers carried the gauge out and secured it beside the
+    marsh channel.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -42,35 +42,39 @@ options:
   A: The following year
   B: Meanwhile
   C: Even so
-  D: In 2025
+  D: Later that year
 key: A
 support:
   quotes:
-  - The exhibit label dates the gauge’s installation to 2023
-  - In 2022, volunteers shaped the gauge from salvaged cedar and coated it with a weather sealant
-  - after the sealant had cured through the winter
+  - At a summer 2024 exhibition
+  - a record noting that it had been installed one year earlier
+  - shaped the gauge from salvaged cedar in late 2022
+  - The path reopened only after the spring thaw
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The label dates installation to 2023, one year after the volunteers
-    shaped and sealed the gauge in 2022; the winter curing places installation after that process.
+  text: Choice A is correct. The volunteers made the gauge in late 2022, and the exhibit record
+    places installation one year before summer 2024. The spring thaw after late-2022 fabrication
+    fell in the year before the exhibition, making the first transition fit.
 - type: paragraph
-  text: 'Choice B is incorrect. The events are sequential: the sealant cured through the winter
-    before the gauge was placed in the marsh.'
+  text: Choice B is incorrect. The volunteers could not reach the site until after the thaw, so
+    placement followed the fabrication period rather than occurring alongside it.
 - type: paragraph
-  text: Choice C is incorrect. The text describes a later step in the process and gives no obstacle
-    or opposing circumstance.
+  text: Choice C is incorrect. The text presents site access and the later placement as steps in
+    a timeline, with no obstacle or opposing claim for this concession to signal.
 - type: paragraph
-  text: Choice D is incorrect. The label dates installation to 2023, so 2025 conflicts with the
-    stated timeline.
+  text: Choice D is incorrect. This places installation later in the exhibition year, but the exhibit
+    record says the gauge had already been installed one year before the summer 2024 exhibition.
 distractors:
 - option: B
-  error: overlap
-  note: 'The events are sequential: the sealant cured through the winter before the gauge was placed
-    in the marsh.'
+  error: overlap-not-sequence
+  note: The volunteers could not reach the site until after the thaw, so placement followed the
+    fabrication period rather than occurring alongside it.
 - option: C
-  error: concession
-  note: The text describes a later step in the process and gives no obstacle or opposing circumstance.
+  error: unsupported-concession
+  note: The text presents site access and the later placement as steps in a timeline, with no obstacle
+    or opposing claim for this concession to signal.
 - option: D
-  error: incompatible-date
-  note: The label dates installation to 2023, so 2025 conflicts with the stated timeline.
+  error: wrong-anchor-year
+  note: This places installation later in the exhibition year, but the exhibit record says the gauge
+    had already been installed one year before the summer 2024 exhibition.
