@@ -22,7 +22,7 @@ provenance:
   original: true
   statement: 'The teaching case, the city of Torvale, its bishop and every date are invented for this
     form; no published text or historical account was consulted, quoted or adapted. Copy edit: gpt-6-luna
-    (openai) revised the item following independent editorial review.'
+    (openai) clarified the distinction between the recorded construction date and the date of the first raid.'
   registered:
     settings:
     - Torvale
@@ -35,7 +35,7 @@ passage:
   kind: text
   paragraphs:
   - In a teaching case about the invented city of Torvale, historians have long explained its walls as
-    a defense against the raiders of the 1420s. But the city's accounts show that work began in 1409,
+    a defense against the raiders of the 1420s. But the city's records date the start of construction to 1409,
     more than a decade before the first recorded raid, when the city and its bishop began a dispute over
     who could collect tolls at the gates. On this reading, the walls first asserted control of the gates,
     and the raiders later gave them a defensive purpose that earlier historians took for the original
@@ -44,10 +44,10 @@ stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It presents the familiar defense account, then dates that account’s evidence and offers an earlier
-    gate-control purpose followed by later defense.
-  B: It presents the familiar defense account, then dates that account’s evidence and offers an earlier
-    defensive purpose followed by later gate control.
+  A: It presents the familiar defense account, notes that the city's records date construction to 1409
+    before the first recorded raid, and offers an earlier gate-control purpose followed by later defense.
+  B: It presents the familiar defense account, notes that the city's records date construction to 1409
+    before the first recorded raid, and offers an earlier defensive purpose followed by later gate control.
   C: It presents the familiar defense account, then dates construction before the raids and treats gate
     control as the walls’ continuing purpose after the raids began.
   D: It presents the familiar defense account, then uses the toll dispute to confirm that defense against
@@ -55,7 +55,7 @@ options:
 key: A
 support:
   quotes:
-  - work began in 1409, more than a decade before the first recorded raid
+  - the city's records date the start of construction to 1409, more than a decade before the first recorded raid
   - the raiders later gave them a defensive purpose
 rationale:
 - type: paragraph
