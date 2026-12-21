@@ -16,8 +16,8 @@ from typing import Any
 
 import pytest
 import yaml
+from apcy import sat_figures, svg_safe
 from apcy import sat_items as I  # noqa: E741
-from apcy import svg_safe
 from apcy.blueprint import schema_violations
 from apcy.sat_cli import sat_main
 from apcy.sat_conform import conform
@@ -448,6 +448,80 @@ def test_the_figure_text_does_not_state_the_key(
     q14 = copy.deepcopy(items["sat-1-m1-q14"])
     q14["figure"]["alt"] += " The mean is 2.65 books."
     assert "item figure" in rules(check(record, q14))
+
+
+def test_an_option_that_repeats_the_word_before_the_blank_is_refused(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    q16 = copy.deepcopy(items["sat-1-r1-q16"])
+    assert "item blank" not in rules(check(record, q16))
+    q16["passage"]["paragraphs"][0] = q16["passage"]["paragraphs"][0].replace(
+        "period's ______", "period's cloth ______"
+    )
+    found = [v for v in check(record, q16) if v.rule == "item blank"]
+    assert len(found) == 4 and "cloth" in found[0].measured
+    # an option that does not start with that word is fine, whatever its other words
+    q16["options"]["A"] = "weave, however,"
+    assert len([v for v in check(record, q16) if v.rule == "item blank"]) == 3
+    # every committed record passes the rule
+    assert all("item blank" not in rules(check(record, item)) for item in items.values())
+
+
+def test_the_disclosure_rule_refuses_a_keyed_value_and_expression_directly(
+    items: dict[str, dict[str, Any]],
+) -> None:
+    """`_disclosure_rules` itself, not the older text-equals-generated rule, with a keyed value."""
+    for name, leak in (
+        ("sat-1-m1-q14", " The mean is 0.15 books."),
+        ("sat-1-m1-q02", " So f(x) = (x - 1)^2 - 4."),
+    ):
+        item = copy.deepcopy(items[name])
+        spec = sat_figures.load_spec(BASE / item["figure"]["spec"])
+        assert I._disclosure_rules(item, spec) == [], name
+        item["figure"]["long_description"] += leak
+        assert [v.rule for v in I._disclosure_rules(item, spec)] == ["item figure"], name
+
+
+def scatter_item(slope: int, intercept: int) -> tuple[dict[str, Any], dict[str, Any]]:
+    spec = {
+        "schema_version": 1,
+        "id": "s",
+        "kind": "scatterplot",
+        "title": "Height against age",
+        "x_label": "Age (years)",
+        "y_label": "Height (cm)",
+        "x": {"min": 0, "max": 10, "step": 2},
+        "y": {"min": 0, "max": 100, "step": 10},
+        "scale": 24,
+        "points": [{"x": 2, "y": 40}, {"x": 4, "y": 60}, {"x": 6, "y": 80}],
+        "line": {"slope": slope, "intercept": intercept},
+    }
+    assert sat_figures.spec_problems(spec) == []
+    item = {
+        "id": "s",
+        "key": [str(slope)],
+        "figure": {
+            "alt": sat_figures.describe_alt(spec),
+            "long_description": sat_figures.describe_long(spec),
+        },
+    }
+    return item, spec
+
+
+def test_a_fitted_slope_is_never_described_and_never_exempt() -> None:
+    item, spec = scatter_item(7, 20)
+    text = item["figure"]["long_description"]
+    assert "slope" not in text and "passes through (2, 34) and (10, 90)" in text
+    assert I._disclosure_rules(item, spec) == []
+    # the generated text names two points; a text that states the slope is a leak, although the
+    # spec holds the slope (it is worked out from the figure, not drawn on it)
+    item["figure"]["long_description"] += " The dashed line has slope 7."
+    assert [v.rule for v in I._disclosure_rules(item, spec)] == ["item figure"]
+    # a keyed intercept is not stated either
+    item, spec = scatter_item(7, 20)
+    item["key"] = ["20"]
+    item["figure"]["long_description"] += " It starts at 20."
+    assert [v.rule for v in I._disclosure_rules(item, spec)] == ["item figure"]
 
 
 def test_the_complete_form_compiles_with_its_figures_listed(

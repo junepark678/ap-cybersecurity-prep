@@ -305,6 +305,7 @@ def _editorial_rules(
     authors = {r["item"]: r["author"] for r in ledger["rows"]}
     hashes = I.hashes(items, base)
     last_id = ""
+    stale: list[tuple[str, set[str]]] = []
     for event in ledger["editorial"]:
         name = event["id"]
         if name <= last_id:
@@ -348,12 +349,24 @@ def _editorial_rules(
                 )
             )
         if event["source_sha256"] != source_hash(hashes, covered):
+            stale.append((name, set(covered)))
+    # An event whose reviewed hash is not the current one stays in the history; it is a finding
+    # only while an item it covered has no later event that read the current version.
+    for name, covered_items in stale:
+        covered_later = set()
+        for event in ledger["editorial"]:
+            if event["id"] > name and event["source_sha256"] == source_hash(
+                hashes, [i for i in event["items"] if i in authors]
+            ):
+                covered_later |= set(event["items"])
+        open_items = sorted(covered_items - covered_later)
+        if open_items:
             found.append(
                 Violation(
                     "drafts editorial",
                     name,
-                    "source_sha256 differs",
-                    "the hash of the item hashes now",
+                    f"source_sha256 differs ({', '.join(open_items)} changed since it)",
+                    "the hash of the item hashes now, or a later event that read the new version",
                 )
             )
     return found

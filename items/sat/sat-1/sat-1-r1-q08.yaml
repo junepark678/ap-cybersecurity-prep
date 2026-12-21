@@ -42,7 +42,7 @@ options:
   A: He would agree that choirs deserve first consideration and add that old spellings should be modernised in modern editions.
   B: He would deny that choirs ever stumble over unfamiliar spellings and say that the new edition solves a problem that does not exist.
   C: He would allow that standard spellings help singers but hold that this benefit ranks below preserving how the original singers spoke.
-  D: He would propose that future editions print both spellings so that choirs and historians can each use the version that suits them.
+  D: He would agree that preserving how the original singers spoke comes first and charge Voss with replacing the spellings only to make the new edition cheaper to print.
 key: C
 support:
   quotes:
@@ -52,7 +52,7 @@ rationale:
   - type: paragraph
     text: "Choice C is correct. Text 1 gives Voss's reason: a choir reading at sight stumbles over unfamiliar spellings, so standard ones help singers. Text 2 does not answer that reason directly; it says an edition's first duty is to the people who sang the songs rather than to those who will sing them next, and that replacing Calloway's spellings loses the only trace of how those people spoke. Putting the two together, Aldous would count the benefit to singers as real but rank it below preserving that record."
   - type: paragraph
-    text: "Choice A reverses the ranking in Text 2, which puts the original singers before the singers of the future. Choice B denies Voss's observation about choirs, which Text 2 never disputes. Choice D proposes printing both spellings, a remedy that neither text mentions."
+    text: "Choice A reverses the ranking in Text 2, which puts the original singers before the singers of the future. Choice B denies Voss's observation about choirs, which Text 2 never disputes. Choice D shares Aldous's priority but misstates Voss's reason: Text 1 says she replaced the spellings because choirs stumble over them, and neither text mentions the cost of printing."
 distractors:
   - option: A
     error: reverses-priority
@@ -61,5 +61,5 @@ distractors:
     error: denies-uncontested-claim
     note: Has Aldous dispute Voss's point about choirs stumbling, which Text 2 does not address, so the claim goes beyond the evidence.
   - option: D
-    error: invented-proposal
-    note: Credits Aldous with a compromise, printing both spellings, that neither text proposes.
+    error: misstated-motive
+    note: Keeps Aldous's priority but gives Voss a motive, cheaper printing, that Text 1 does not; only Text 1 shows her reason is the choirs.

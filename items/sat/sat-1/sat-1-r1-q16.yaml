@@ -27,30 +27,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-    - "In the spring, the Larkspur Museum of Textiles opened an exhibit of wedding garments from three centuries. A hands-on table lets visitors handle sample swatches of each period's cloth ______ the garments themselves stay safely behind glass."
+    - "In the spring, the Larkspur Museum of Textiles opened an exhibit of wedding garments from three centuries. A hands-on table lets visitors handle sample swatches of each period's ______ the garments themselves stay safely behind glass."
 stem:
   - type: paragraph
     text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: cloth, however,
+  A: "cloth: however,"
   B: cloth; however,
   C: cloth however,
-  D: cloth, however;
+  D: cloth, however
 key: B
 support:
   convention: semicolon-before-conjunctive-adverb
 rationale:
   - type: paragraph
-    text: "Choice B is correct. The words before the blank and the words after it are each a complete sentence, and however is a conjunctive adverb, not a conjunction. A semicolon joins the two sentences, and a comma sets however off from the clause it introduces."
+    text: "Choice B is correct. The words before however and the words after it are each a complete sentence, and however is a conjunctive adverb, not a conjunction. A semicolon joins the two sentences, and a comma sets however off from the clause it introduces."
   - type: paragraph
-    text: "Choice A joins the two sentences with a comma alone, a comma splice: however does not make a comma enough. Choice C puts no punctuation before however, so the two sentences run together and the adverb is not set off. Choice D puts the comma before the adverb and the semicolon after it, which cuts however from the clause it introduces and leaves the break between the sentences in the wrong place."
+    text: "Choice A puts a colon after the first sentence, but a colon introduces an explanation or an example of what came before, and the second sentence contrasts with the first instead. Choice C puts no punctuation before however, so the two sentences run together and the adverb is not set off. Choice D joins the two sentences with a comma, a comma splice: however is not a conjunction, so a comma cannot join the sentences."
 distractors:
   - option: A
-    error: comma-splice-with-adverb
-    note: Two independent clauses joined by a comma and a conjunctive adverb, which is still a comma splice.
+    error: colon-for-contrast
+    note: A colon after an independent clause must introduce an explanation or an example, and the second sentence contrasts with the first.
   - option: C
     error: no-punctuation-before-adverb
     note: No punctuation before the conjunctive adverb, so the two independent clauses run together.
   - option: D
-    error: semicolon-after-adverb
-    note: The comma and the semicolon are swapped, so the semicolon separates the adverb from the clause it introduces.
+    error: comma-splice-with-adverb
+    note: Two independent clauses joined by a comma, with however used as a conjunction, which a comma cannot do.

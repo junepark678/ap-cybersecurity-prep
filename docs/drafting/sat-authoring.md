@@ -129,7 +129,9 @@ bytes, `alt` and `long_description`), in place of the record's marker or after t
 is no paragraph fallback, and compile copies the SVG to `figures/` and lists it in the manifest.
 The accessible text says what the figure shows and never the answer: rule `item figure`
 refuses an alt text or description that contains the keyed expression, or a keyed number the spec
-does not itself draw. `--scaffold` (with `--complete`) fills each undrafted slot with a labelled placeholder so a
+does not itself draw (the axes, labels and plotted values; never the slope or intercept of a fitted
+line: a scatterplot's description places the line by two points on it, and a test pins a keyed slope).
+`--scaffold` (with `--complete`) fills each undrafted slot with a labelled placeholder so a
 partly drafted form can still be compiled as a whole; it is a build check and is never committed
 or shipped.
 
@@ -165,7 +167,9 @@ student could complete); hand-editing `plan.json`.
   of an spr item is shown not to earn the key.
 * *Reading and Writing, mechanical.* The rules `item passage` (kind equals the slot; length band;
   both texts and both labels; a notes lead ending in a colon and at least two notes; exactly one
-  blank where the stem needs one; a single-paragraph stem of at most 300 characters), `item support`
+  blank where the stem needs one; rule `item blank`: no option starts with the word before the
+  blank, so the compiled sentence never repeats it; a single-paragraph stem of at most 300
+  characters), `item support`
   (every quote occurs verbatim in the passage or the table; a Standard English Conventions item names
   its `convention`; a notes item names at least two distinct notes), `item rationale` (it opens with
   "Choice K" and names all four letters, so the keyed answer's unique support and every wrong
@@ -219,8 +223,10 @@ time), `solves: []` and `status: drafted`. A refresh (`tests/sat_machine_sat1.py
 `sat_drafts.refresh_ledger`) recomputes the derived fields and keeps every editorial event, every
 finding and the author, solves and status of each item whose hash did not change; an event whose
 reviewed hash no longer matches is kept and reported by `check_drafts` (`source_sha256 differs`)
-until a reviewer reads the new version. The screens are recomputed from the records and the file
-must equal them; the machine record is the row's own claim and `tests/test_sat_machine_sat1.py`
+until a reviewer reads the new version. A later valid event that read the current version of every
+item the stale event covered supersedes it: the stale event stays in the history and is no longer
+reported (a revision request, the revision, then a new review passes). The screens are
+recomputed from the records and the file must equal them; the machine record is the row's own claim and `tests/test_sat_machine_sat1.py`
 holds it equal to what the checks regenerate. Scope and time are `n/a` with the reason "belongs to
 #370". An `editorial` event is the independent check of one batch by a reviewer of another model
 line, and independent of **every** author the batch covers (another family wherever any covered

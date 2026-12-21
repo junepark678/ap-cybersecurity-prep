@@ -121,6 +121,11 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
             ends = [slope * xlow + intercept, slope * xhigh + intercept]
             if not all(low <= v <= high for v in ends):
                 found.append("line: leaves the window within the x range; shorten the range")
+            elif len(fit_points(spec)) < 2:
+                found.append(
+                    "line: needs two x ticks, apart from 0 where possible, whose fitted y has at "
+                    "most two decimals, to be described by points"
+                )
         return found
     categories = spec["categories"]
     if len(set(categories)) != len(categories):
@@ -590,6 +595,38 @@ def describe_alt(spec: dict[str, Any]) -> str:
     )
 
 
+label = _label
+
+
+def fit_points(spec: dict[str, Any]) -> list[tuple[Fraction, Fraction]]:
+    """Two points that lie on the fitted line of a scatterplot, at x ticks, for its description: the
+    description names where the line is, never its slope or intercept (which a question may ask
+    for). Ticks off 0 and on a y tick are preferred, then the widest apart."""
+    line = spec.get("line")
+    if line is None:
+        return []
+    slope, intercept = _number(line["slope"]), _number(line["intercept"])
+    xs, ys = spec["x"], spec["y"]
+    xlow, xstep = _number(xs["min"]), _number(xs["step"])
+    xhigh, ystep = _number(xs["max"]), _number(ys["step"])
+    ticks: list[tuple[Fraction, Fraction]] = []
+    x = xlow
+    while x <= xhigh:
+        y = slope * x + intercept
+        if (y * 100).denominator == 1:
+            ticks.append((x, y))
+        x += xstep
+
+    def rank(point: tuple[Fraction, Fraction]) -> tuple[bool, bool]:
+        return (point[0] == 0, bool(point[1] % ystep))
+
+    best = min((rank(p) for p in ticks), default=None)
+    chosen = [p for p in ticks if rank(p) == best] if best else []
+    if len(chosen) < 2:
+        chosen = sorted(ticks, key=lambda p: (rank(p), p[0]))[:2]
+    return sorted(chosen[:1] + chosen[-1:]) if len(chosen) >= 2 else []
+
+
 def describe_long(spec: dict[str, Any]) -> str:
     """What a solver needs to read the figure: every plotted value."""
     if spec["kind"] == "function-graph":
@@ -598,11 +635,8 @@ def describe_long(spec: dict[str, Any]) -> str:
         points = [f"({_label(_number(p['x']))}, {_label(_number(p['y']))})" for p in spec["points"]]
         text = f"The points are {_join(points)}."
         if "line" in spec:
-            slope, intercept = _number(spec["line"]["slope"]), _number(spec["line"]["intercept"])
-            text += (
-                f" The dashed line passes through (0, {_label(intercept)}) "
-                f"with slope {_label(slope)}."
-            )
+            first, second = (f"({_label(x)}, {_label(y)})" for x, y in fit_points(spec))
+            text += f" The dashed line passes through {first} and {second}."
         return text
     lines = []
     for series in spec["series"]:

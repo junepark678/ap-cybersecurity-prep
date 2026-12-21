@@ -204,3 +204,47 @@ def test_a_refresh_after_an_edit_keeps_the_event_and_the_check_flags_it(world: A
     assert refreshed["editorial"] == old["editorial"], "an event is not erased by a refresh"
     found = D.check_drafts(record, refreshed, changed, BASE, rows)
     assert any(v.rule == "drafts editorial" and "source_sha256" in v.measured for v in found)
+
+
+def test_a_later_valid_review_supersedes_a_stale_revision_request(world: Any) -> None:
+    """E001 asks for a revision; the author revises; a valid E002 that read the new version
+    clears the stale coverage while E001 stays in the history."""
+    record, items, committed, expected = world
+    old = copy.deepcopy(committed)
+    ids = [r["item"] for r in old["rows"]]
+    first = event(world, old, GPT, ids)
+    first["verdict"] = "revise"
+    old["editorial"] = [first]
+    assert editorial(world, old) == []
+    changed = copy.deepcopy(items)
+    changed["sat-1-m1-q16"]["rationale"][0]["text"] += " Check: g(4) = 19."
+    rows = D.ledger_rows(record, changed, BASE, {}, dict(committed["rows"][0]["author"]), {})
+    for row in rows:
+        row["machine"] = next(r for r in committed["rows"] if r["item"] == row["item"])["machine"]
+    refreshed = D.refresh_ledger(record, rows, old)
+    stale = [
+        v
+        for v in D.check_drafts(record, refreshed, changed, BASE, rows)
+        if v.rule == "drafts editorial"
+    ]
+    assert stale and "sat-1-m1-q16" in stale[0].measured
+    second = event(world, refreshed, GPT, ids)
+    second["id"] = "sat-1-E002"
+    second["source_sha256"] = D.source_hash(I.hashes(changed, BASE), ids)
+    refreshed["editorial"] = [first, second]
+    again = D.check_drafts(record, refreshed, changed, BASE, rows)
+    assert [v for v in again if v.rule == "drafts editorial"] == []
+    assert refreshed["editorial"][0] == first, "E001 stays in the history"
+    # a re-review that covers only some of the stale items leaves the rest open
+    partial = copy.deepcopy(refreshed)
+    partial["editorial"][1]["items"] = ["sat-1-r1-q08"]
+    partial["editorial"][1]["author_lines"] = sorted({r["author"]["line"] for r in rows})[:1]
+    partial["editorial"][1]["source_sha256"] = D.source_hash(
+        I.hashes(changed, BASE), ["sat-1-r1-q08"]
+    )
+    left = [
+        v
+        for v in D.check_drafts(record, partial, changed, BASE, rows)
+        if v.rule == "drafts editorial" and "source_sha256" in v.measured
+    ]
+    assert left and "sat-1-m1-q16" in left[0].measured

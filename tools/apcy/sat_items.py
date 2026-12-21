@@ -531,6 +531,7 @@ def _passage_rules(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation
                 "text, otherwise none",
             )
         )
+    found += _blank_rules(item)
     if len(item["stem"]) != 1 or item["stem"][0]["type"] != "paragraph":
         found.append(
             Violation(
@@ -539,6 +540,36 @@ def _passage_rules(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation
         )
     elif len(text) > 300:
         found.append(Violation("item stem", where, f"{len(text)} code points", "at most 300"))
+    return found
+
+
+def _word(text: str, last: bool) -> str:
+    words = re.findall(r"[\w'\u2019]+", text.lower())
+    return (words[-1] if last else words[0]) if words else ""
+
+
+def _blank_rules(item: dict[str, Any]) -> list[Violation]:
+    """The words of the options follow the blank: when the word before the blank is the word an
+    option starts with, the compiled sentence repeats it ("cloth cloth; however")."""
+    options = item.get("options")
+    if not options:
+        return []
+    found: list[Violation] = []
+    for line in passage_lines(item):
+        if BLANK not in line:
+            continue
+        before = _word(line.split(BLANK, 1)[0], last=True)
+        for letter, option in sorted(options.items()):
+            if before and before == _word(bc.plain_option(option), last=False):
+                found.append(
+                    Violation(
+                        "item blank",
+                        f"{item['id']} option {letter}",
+                        f"an option that starts with {before!r}, the word before the blank",
+                        "options that continue the sentence without repeating the word before "
+                        "the blank",
+                    )
+                )
     return found
 
 
@@ -757,13 +788,24 @@ def _numbers(text: str) -> set[str]:
     return set(re.findall(r"(?<![\d.])-?\d+(?:\.\d+)?", text.replace("\u2212", "-")))
 
 
+def _drawn_numbers(spec: dict[str, Any]) -> set[str]:
+    """The numbers a figure visibly supplies: its axes, labels and plotted values, and the two
+    points its description places a fitted line through. The slope and intercept of a fitted line
+    are worked out from the figure, not drawn on it, so they are not among them."""
+    shown = {k: v for k, v in spec.items() if k != "line"}
+    numbers = _numbers(json.dumps(shown, sort_keys=True))
+    for x, y in sat_figures.fit_points(spec):
+        numbers |= _numbers(f"{sat_figures.label(x)} {sat_figures.label(y)}")
+    return numbers
+
+
 def _disclosure_rules(item: dict[str, Any], spec: dict[str, Any]) -> list[Violation]:
     """The accessible text of a figure says what the figure shows, never the answer: it must not
     contain the keyed expression, and a keyed number it contains must be one the spec itself
     draws (a value read off the figure, not one worked out from it)."""
     figure = item["figure"]
     text = f"{figure['alt']} {figure['long_description']}"
-    drawn = _numbers(json.dumps(spec, sort_keys=True))
+    drawn = _drawn_numbers(spec)
     found: list[Violation] = []
     for key in key_texts(item):
         shown = _squash(key)
@@ -1211,7 +1253,9 @@ def plan_source(
     `complete=True` writes the whole form the blueprint plans: six modules, the two routes and the
     break, with the route thresholds read from the profile; it needs every slot drafted. Otherwise
     only the modules that hold a drafted item are written, in blueprint order, as plain module
-    slots (a route needs both its alternatives and every item), which is what the pilot compiles.
+    slots; that partial source is for inspection and does not compile alone, because the profile
+    requires the routes (a route needs both its alternatives and every item). Only
+    `complete=True, scaffold=True` yields a source that compiles while slots are undrafted.
     A figure is carried as the v2 figure block (ADR 0008), as `bc items plan` writes it: the SVG
     is copied to `figures/` and the block holds its digest, alt text and long description.
     """
