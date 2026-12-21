@@ -1,0 +1,76 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q25
+slot:
+  number: 25
+  module: mcq-a
+  unit: 6
+  strand: u6-parts
+  skill_group: 1.E-1.F
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: table, concept: parts-with-tabulated-function-values}
+stem:
+  - type: paragraph
+    text: >-
+      The function \(f\) has a continuous second derivative. The table gives values of
+      \(f\) and \(f'\). What is the value of \(\int_{1}^{4} x f''(x)\,dx\)?
+  - type: table
+    columns: ['\(x\)', '\(1\)', '\(4\)']
+    rows:
+      - ["\\(f(x)\\)", '\(2\)', '\(8\)']
+      - ["\\(f'(x)\\)", '\(5\)', '\(7\)']
+    alt: 'Table of values. x = 1, 4; f(x) = 2, 8; f''(x) = 5, 7.'
+options:
+  A: \(17\)
+  B: \(20\)
+  C: \(23\)
+  D: \(29\)
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      With \(u=x\) and \(dv=f''(x)\,dx\), integration by parts gives
+      \(\int_{1}^{4} x f''(x)\,dx=[x f'(x)]_1^4-\int_{1}^{4} f'(x)\,dx\).
+      Using the table and the Fundamental Theorem of Calculus, this equals
+      \((4\cdot7-1\cdot5)-(8-2)=17\).
+methods:
+  - name: integration-by-parts
+    summary: Evaluate the product at the endpoints and subtract the change in the function.
+  - name: product-rule-antiderivative
+    summary: Differentiate x f'(x)−f(x) to obtain the integrand, then evaluate the antiderivative at both endpoints.
+distractors:
+  - option: B
+    error: omit-lower-antiderivative-value
+    note: Evaluates x f'(x)−f(x) only at the upper endpoint.
+  - option: C
+    error: omit-integral-remainder
+    note: Keeps only the change in x f'(x) from integration by parts.
+  - option: D
+    error: add-integral-remainder
+    note: Adds the change in f to the boundary term.
+skeleton: Use integration by parts to express the integral of a linear factor times a second derivative using table values of the function and its derivative.
+params: {lower: 1, upper: 4, f_lower: 2, f_upper: 8, derivative_lower: 5, derivative_upper: 7}
+bindings:
+  - {in: stem, at: '0', text: "The function \\(f\\) has a continuous second derivative. The table gives values of \\(f\\) and \\(f'\\)."}
+  - {in: stem, at: '0', text: "What is the value of \\(\\int_{<<lower>>}^{<<upper>>} x f''(x)\\,dx\\)?"}
+  - {in: stem, at: 1.columns.0, text: '\(x\)'}
+  - {in: stem, at: 1.columns.1, text: '\(<<lower>>\)'}
+  - {in: stem, at: 1.columns.2, text: '\(<<upper>>\)'}
+  - {in: stem, at: 1.rows.0.0, text: '\(f(x)\)'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<f_lower>>\)'}
+  - {in: stem, at: 1.rows.0.2, text: '\(<<f_upper>>\)'}
+  - {in: stem, at: 1.rows.1.0, text: "\\(f'(x)\\)"}
+  - {in: stem, at: 1.rows.1.1, text: '\(<<derivative_lower>>\)'}
+  - {in: stem, at: 1.rows.1.2, text: '\(<<derivative_upper>>\)'}
+task: "What is the value of \\(\\int_{1}^{4} x f''(x)\\,dx\\)?"

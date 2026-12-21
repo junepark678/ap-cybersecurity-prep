@@ -1,0 +1,19 @@
+schema_version: 1
+id: bc-3-mcq-a-q29
+kind: polar-curve
+title: Polar curve r = 1 + 4 cos(θ)
+window:
+  x: [-6, 6]
+  y: [-4, 4]
+grid:
+  step: 1
+scale: 44
+polar:
+  expr: 1+4*cos(x)
+  theta: ["0", "2*pi"]
+  label:
+    text: r = 1 + 4 cos(θ)
+    x: "-4.8"
+    y: "2.5"
+points:
+  - {theta: "2*pi/3", r: -1, mark: filled}

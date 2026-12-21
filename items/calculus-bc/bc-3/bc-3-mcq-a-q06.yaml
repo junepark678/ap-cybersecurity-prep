@@ -1,0 +1,78 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q06
+slot:
+  number: 6
+  module: mcq-a
+  unit: 9
+  strand: u9-vector-calculus
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: analyze
+    given: vector
+    concept: time-when-velocity-is-horizontal
+stem:
+- type: paragraph
+  text: A particle moves in the \(xy\)-plane. For \(4<t<16\), its position vector is given by
+- type: math-display
+  tex: r(t)=\left\langle \sin\left(\frac{\pi t}{30}\right),\,\sin\left(\frac{\pi(t-5)}{12}\right)\right\rangle.
+- type: paragraph
+  text: At what time is the particle's velocity vector horizontal and nonzero?
+options:
+  A: \(5\)
+  B: \(8\)
+  C: \(11\)
+  D: \(15\)
+key: C
+solution:
+- type: paragraph
+  text: >-
+    The vertical component of velocity is
+    \(y'(t)=\frac{\pi}{12}\cos\left(\frac{\pi(t-5)}{12}\right)\). The only zero on the given
+    interval occurs when \(\frac{\pi(t-5)}{12}=\frac{\pi}{2}\), so \(t=11\).
+    The horizontal component \(x'(11)=\frac{\pi}{30}\cos\left(\frac{11\pi}{30}\right)\)
+    is positive, so the velocity there is horizontal and nonzero.
+methods:
+- name: zero-vertical-velocity
+  summary: Differentiate both position coordinates and find where the vertical component alone vanishes.
+- name: height-maximum
+  summary: Locate the crest of the vertical sine coordinate and verify that the horizontal coordinate has nonzero derivative there.
+distractors:
+- option: A
+  error: zero-vertical-position
+  note: Sets \(y(t)=0\) instead of \(y'(t)=0\).
+- option: B
+  error: halve-vertical-period
+  note: Treats \(12\) as the full period of the vertical coordinate and shifts a quarter of that amount from \(t=5\).
+- option: D
+  error: zero-horizontal-velocity
+  note: Sets \(x'(t)=0\), giving a vertical velocity vector.
+skeleton: Find a zero of the vertical velocity from a trigonometric position vector and verify the horizontal component is nonzero.
+params:
+  lo: 4
+  hi: 16
+  x_scale: 30
+  phase: 5
+  y_scale: 12
+bindings:
+- {in: stem, at: '0', text: 'A particle moves in the \(xy\)-plane.'}
+- {in: stem, at: '0', text: 'For \(<<lo>><t<<<hi>>\), its position vector is given by'}
+- in: stem
+  at: '1'
+  text: '\[r(t)=\left\langle \sin\left(\frac{\pi t}{<<x_scale>>}\right),\,\sin\left(\frac{\pi(t-<<phase>>)}{<<y_scale>>}\right)\right\rangle.\]'
+- {in: stem, at: '2', text: "At what time is the particle's velocity vector horizontal and nonzero?"}
+task: At what time is the particle's velocity vector horizontal and nonzero?
