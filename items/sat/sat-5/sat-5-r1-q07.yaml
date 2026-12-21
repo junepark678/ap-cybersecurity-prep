@@ -23,53 +23,48 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: structure-sequence
-  concept: pilot-policy-evaluation
-  evidence_kind: motivation-limited-evidence-next-test
-  direction: change-to-decision
+  task_shape: purpose-structure
+  concept: problem-response
+  evidence_kind: supporting-detail
+  direction: recommendation
 passage:
   kind: text
   paragraphs:
-  - A small city replaced several fixed bus timetables with signs showing when the next bus was expected.
-    The transit office had noticed that roadwork made printed times unreliable, especially on two routes
-    that crossed the construction zone. A pilot survey found that riders on those routes checked the signs
-    more often, but it did not ask whether they preferred the new system. The office plans to compare
-    missed connections over a longer trial before deciding whether to expand it.
+  - 'A field report opens with an observation: after a footbridge was installed, more visitors reached
+    a wetland overlook. The author next notes that the bridge also concentrated foot traffic on a narrow
+    strip of boardwalk, where several rare plants had been growing. The report closes by recommending
+    seasonal closures of that strip while botanists monitor the plants. The opening observation establishes
+    the access change; the middle detail introduces a possible cost; the recommendation responds to that
+    concern.'
 stem:
 - type: paragraph
-  text: Which choice best describes the overall structure of the text?
+  text: Which choice best describes the function of the middle detail in the report?
 options:
-  A: It presents a general complaint, lists riders' preferred remedies, and rejects each one.
-  B: It describes a policy change, gives a reason for trying it, and identifies evidence still needed
-    before expanding it.
-  C: It explains why roadwork ended, then argues that fixed schedules should be restored.
-  D: It compares two cities' transit systems and concludes that both require the same change.
+  A: It introduces a possible cost that motivates the later recommendation.
+  B: It demonstrates that the bridge failed to increase access to the overlook.
+  C: It provides evidence that the rare plants have already disappeared.
+  D: It shifts the report to an unrelated history of wetland construction.
 key: A
 support:
   quotes:
-  - roadwork made printed times unreliable
-  - compare missed connections over a longer trial
+  - seasonal closures of that strip
 rationale:
 - type: paragraph
-  text: Choice A is correct. The passage moves from the shift to predicted-arrival signs, to the timetable
-    problem that motivated the pilot, to limited survey results and a planned longer comparison before
-    expansion.
+  text: Choice A is correct. The boardwalk detail introduces possible harm to rare plants, giving a reason
+    for the proposed seasonal closures.
 - type: paragraph
-  text: Choice B is incorrect. The survey measured sign checking, not riders' preferred remedies, and
-    no remedies are rejected.
+  text: Choice B is incorrect. The opening states that more visitors reached the overlook.
 - type: paragraph
-  text: Choice C is incorrect. Roadwork is ongoing in the described trial, and the office has not decided
-    to restore fixed schedules.
+  text: Choice C is incorrect. The report says the plants were growing there, not that they vanished.
 - type: paragraph
-  text: Choice D is incorrect. Only one city is discussed; there is no comparison with another transit
-    system.
+  text: Choice D is incorrect. The detail connects directly to the later monitoring and closure proposal.
 distractors:
 - option: B
-  error: unsupported-preference
-  note: The survey measured sign checking, not riders' preferred remedies, and no remedies are rejected.
+  error: contradiction
+  note: The opening states that more visitors reached the overlook.
 - option: C
-  error: false-ending
-  note: Roadwork is ongoing in the described trial, and the office has not decided to restore fixed schedules.
+  error: unsupported
+  note: The report says the plants were growing there, not that they vanished.
 - option: D
-  error: invented-comparison
-  note: Only one city is discussed; there is no comparison with another transit system.
+  error: wrong-function
+  note: The detail connects directly to the later monitoring and closure proposal.

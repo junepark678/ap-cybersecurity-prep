@@ -23,51 +23,48 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: function-of-closing-step
-  concept: observation-before-explanation
-  evidence_kind: instructional-sequence
-  direction: demonstration-to-sketch
+  task_shape: purpose-structure
+  concept: example-to-claim
+  evidence_kind: sequence
+  direction: interpretive-conclusion
 passage:
   kind: text
   paragraphs:
-  - In a workshop demonstration, a teacher first places iron filings near a bar magnet. The filings gather
-    most densely at its ends, where the magnetic field is strongest. She then turns the magnet and repeats
-    the demonstration with a sheet of paper between it and the filings; the pattern remains, though fewer
-    filings move. She asks students to sketch what they observe before naming the forces involved.
+  - The first section of Mira Sen's essay recounts how a neighborhood's evening market moved indoors after
+    repeated storms. She then describes vendors rearranging their stalls so customers could still move
+    easily through the narrower aisles. In the final section, Sen argues that the market's success depended
+    less on preserving its old layout than on preserving the relationships among vendors and shoppers.
+    The sequence moves from a change in setting to an example of adaptation and then to a broader claim.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the final sentence in the text?
+  text: Which choice best describes the overall structure of the text?
 options:
-  A: It reports a result that disproves the first demonstration.
-  B: It introduces a new material that replaces the magnet in the activity.
-  C: It explains why the filings gather at the magnet's ends.
-  D: It describes the next instructional step after the observations.
+  A: It introduces a broad claim, lists evidence against it, and ends by rejecting the claim.
+  B: It describes a change, gives an example of adaptation, and states a broader conclusion.
+  C: It compares two markets and explains why one attracted more customers.
+  D: It describes a sequence of events without offering an interpretation of them.
 key: B
 support:
   quotes:
-  - She asks students to sketch what they observe before naming the forces involved
+  - from a change in setting to an example of adaptation
 rationale:
 - type: paragraph
-  text: Choice B is correct. After describing two demonstrations, the passage says students should sketch
-    their observations before the teacher names the forces, so the final sentence gives the next step
-    in the lesson.
+  text: Choice B is correct. The passage first gives the move indoors, then a specific response to the
+    new constraints, and finally Sen's broader argument about what made the market successful.
 - type: paragraph
-  text: Choice A is incorrect. The paper reduces the number of moving filings but the pattern remains,
-    so it does not disprove the first demonstration.
+  text: Choice A is incorrect. The broad claim comes at the end and is supported by the preceding example.
 - type: paragraph
-  text: Choice C is incorrect. The sentence concerns what students do next; it does not introduce a replacement
-    material.
+  text: Choice C is incorrect. Only one market is discussed, and no attendance comparison appears.
 - type: paragraph
-  text: Choice D is incorrect. The reason filings gather at the ends is stated earlier, not in the final
-    sentence.
+  text: Choice D is incorrect. The final sentence reports Sen's interpretation, so the essay goes beyond
+    chronology.
 distractors:
 - option: A
-  error: contradiction
-  note: The paper reduces the number of moving filings but the pattern remains, so it does not disprove
-    the first demonstration.
+  error: reversed-structure
+  note: The broad claim comes at the end and is supported by the preceding example.
 - option: C
-  error: sequence-error
-  note: The sentence concerns what students do next; it does not introduce a replacement material.
+  error: wrong-task
+  note: Only one market is discussed, and no attendance comparison appears.
 - option: D
-  error: misplaced-function
-  note: The reason filings gather at the ends is stated earlier, not in the final sentence.
+  error: missed-purpose
+  note: The final sentence reports Sen's interpretation, so the essay goes beyond chronology.

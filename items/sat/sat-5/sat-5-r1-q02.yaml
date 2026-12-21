@@ -23,47 +23,46 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: contextual-word-fit
-  concept: repeated-interruption
-  evidence_kind: mechanism-description
-  direction: uneven-to-intermittent
+  task_shape: contextual-word-choice
+  concept: connotation
+  evidence_kind: draft-revision
+  direction: nuance
 passage:
   kind: text
   paragraphs:
-  - 'A restorer examining an old clock found that its minute hand paused briefly at the same point each
-    hour. The pause did not mean that the mechanism had stopped: a small gear caught, then released, as
-    the hand advanced. In a report for the museum, the restorer described the hand''s motion as ______,
-    since it proceeded in short starts rather than at an even pace.'
+  - 'A novelist''s notebook records that she first described a character as “silent.” In a later draft,
+    she replaced that word with “reticent.” The character still speaks rarely, but the revised adjective
+    suggests a deliberate reserve rather than an inability to speak. The change therefore ______ the portrait:
+    it gives the character''s quietness a more intentional quality.'
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Which choice completes the text with the most logical and precise word?
 options:
-  A: uniform
-  B: intermittent
-  C: delicate
-  D: decorative
+  A: erases
+  B: contradicts
+  C: refines
+  D: repeats
 key: C
 support:
   quotes:
-  - a small gear caught, then released
+  - a deliberate reserve
 rationale:
 - type: paragraph
-  text: Choice C is correct. The gear repeatedly catches and releases, making the hand's motion occur
-    in separated starts; intermittent captures that pattern.
+  text: Choice C is correct. “Refines” fits because the replacement preserves the basic idea while adding
+    a more deliberate quality.
 - type: paragraph
-  text: Choice A is incorrect. Uniform would mean even or consistent, contrary to the repeated pauses.
+  text: Choice A is incorrect. The character remains quiet; the revision does not remove that trait.
 - type: paragraph
-  text: Choice B is incorrect. Delicate could describe fragility but says nothing about the described
-    timing.
+  text: Choice B is incorrect. The revision sharpens the portrayal rather than opposing it.
 - type: paragraph
-  text: Choice D is incorrect. Decorative concerns visual purpose, not the hand's movement.
+  text: Choice D is incorrect. The new adjective adds a nuance beyond simply restating “silent.”
 distractors:
 - option: A
-  error: opposite-pattern
-  note: Uniform would mean even or consistent, contrary to the repeated pauses.
+  error: overstatement
+  note: The character remains quiet; the revision does not remove that trait.
 - option: B
-  error: material-confusion
-  note: Delicate could describe fragility but says nothing about the described timing.
+  error: reversal
+  note: The revision sharpens the portrayal rather than opposing it.
 - option: D
-  error: appearance-confusion
-  note: Decorative concerns visual purpose, not the hand's movement.
+  error: imprecision
+  note: The new adjective adds a nuance beyond simply restating “silent.”

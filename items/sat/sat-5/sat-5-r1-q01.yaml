@@ -23,49 +23,47 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: contextual-word-fit
-  concept: reach-across-distance
+  task_shape: contextual-word-choice
+  concept: institutional-transparency
   evidence_kind: explicit-contrast
-  direction: sound-to-audibility
+  direction: precision
 passage:
   kind: text
   paragraphs:
-  - 'At the harbor, dockworkers once relied on a bell to mark the start and end of each shift. A written
-    schedule might have seemed more precise, but fog often hid the clock face in the watch office, and
-    the bell''s sound carried across the water. The signal was therefore ______: workers on several piers
-    could hear it even when they could not see one another.'
+  - In a 1912 campaign pamphlet, a city reformer praised a proposed public market. Unlike private stalls,
+    the market would publish its fees and reserve space for small farmers. The plan was intended to make
+    food prices easier to compare, not to guarantee that every vendor charged the same amount. The reformer
+    called the market ______ because its rules and costs would be visible to shoppers.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Which choice completes the text with the most logical and precise word?
 options:
-  A: A local archive recently displayed the bell beside a faded shift roster.
-  B: The bell was ______, reaching workers across the harbor even through fog.
-  C: Why did the dockworkers prefer a shared signal to a clock face?
-  D: The bell's sound carried across the water, while fog hid the clock face.
+  A: uniform
+  B: temporary
+  C: profitable
+  D: transparent
 key: D
 support:
   quotes:
-  - the bell's sound carried across the water
+  - The plan was intended to make food prices easier to compare
 rationale:
 - type: paragraph
-  text: Choice D is correct. The final sentence explicitly says the sound reached workers on several piers,
-    so 'audible' precisely describes a signal they could hear.
+  text: Choice D is correct. Because the rules and costs are visible, “transparent” precisely describes
+    the institution. “Uniform” would mean vendors charge alike, which the passage explicitly disclaims.
 - type: paragraph
-  text: Choice A is incorrect. Visible concerns sight, which fog obstructed; it does not describe the
-    sound.
+  text: Choice A is incorrect. Uniform suggests identical prices, which the passage says the plan does
+    not guarantee.
 - type: paragraph
-  text: Choice B is incorrect. Accurate details about the archive do not complete the claim about how
-    the signal worked.
+  text: Choice B is incorrect. Nothing indicates that the market would operate only briefly.
 - type: paragraph
-  text: Choice C is incorrect. The sentence requires an adjective describing the signal, not a question
-    about the workers' choice.
+  text: Choice C is incorrect. The passage gives no evidence about whether the market would earn a profit.
 distractors:
 - option: A
-  error: wrong-sense
-  note: Visible concerns sight, which fog obstructed; it does not describe the sound.
+  error: scope
+  note: Uniform suggests identical prices, which the passage says the plan does not guarantee.
 - option: B
-  error: unsupported-detail
-  note: Accurate details about the archive do not complete the claim about how the signal worked.
+  error: unsupported
+  note: Nothing indicates that the market would operate only briefly.
 - option: C
-  error: question-form
-  note: The sentence requires an adjective describing the signal, not a question about the workers' choice.
+  error: irrelevant
+  note: The passage gives no evidence about whether the market would earn a profit.
