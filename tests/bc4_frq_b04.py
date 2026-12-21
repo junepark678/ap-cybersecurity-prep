@@ -134,6 +134,22 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and a["solution"][-1]["tex"].split("=")[-1] == polynomial.split("=")[-1],
         "a: worked derivative and Taylor polynomial",
     )
+    a2 = a["rubric"][1]
+    need(
+        "general derivative formula evaluated at the center" in a2["earns"]
+        and "orders 1, 2, and 3" in a2["earns"]
+        and "need not be listed" in a2["earns"],
+        "a: a2 accepts general formula evaluated at center",
+    )
+    coefficient_evidence = a2["examples"]["earning"]["response"]
+    need(
+        r"f^{(n)}(0)/n!" in coefficient_evidence
+        and r"(-1)^{n-1}/n" in coefficient_evidence
+        and r"1,-1/2,1/3" in coefficient_evidence
+        and "Taylor coefficient formula" in coefficient_evidence
+        and "without listing the values separately" in a2["examples"]["earning"]["verdict"],
+        "a: a2 example requires formula evidence rather than a polynomial alone",
+    )
 
     # The open radius for 1/(n*s^n) is s by the ratio test. Substitution at
     # either endpoint gives exact harmonic magnitudes, with only the right alternating.
