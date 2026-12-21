@@ -1,0 +1,44 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q06
+slot:
+  number: 6
+  module: mcq-a
+  unit: 2
+  strand: u2-product-quotient
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: formula, concept: quotient-rule-at-point-exponential}
+stem:
+- {type: paragraph, text: 'If \(g(x)=\frac{e^x}{(x+1)^{2}}\), what is the derivative of \(g\) at \(x=0\)?'}
+options:
+  A: \(-1\)
+  B: \(1\)
+  C: \(3\)
+  D: \(5\)
+key: A
+solution:
+- {type: paragraph, text: 'The quotient rule gives the first derivative as \(\frac{e^x(x-1)}{(x+1)^3}\), which has value −1 at x = 0.'}
+methods:
+- {name: quotient-rule, summary: 'Differentiate the numerator and denominator using the quotient rule, then substitute x = 0.'}
+- {name: logarithmic-rewrite, summary: 'Rewrite the function locally as eˣ(x + 1)⁻² and use the product and chain rules.'}
+distractors:
+- {option: B, error: omit-denominator-derivative-subtraction, note: "Drops the subtraction term in [u'v − uv']/v², leaving u'v/v² = 1·1/1² = 1."}
+- {option: C, error: add-quotient-rule-terms, note: "Adds instead of subtracting the quotient-rule terms: (u'v + uv')/v² = (1·1 + 1·2)/1² = 3."}
+- {option: D, error: add-denominator-derivative-again, note: "First gets (u'v + uv')/v² = 3 by using plus, then adds v' = 2 once more, obtaining 5."}
+skeleton: Apply the quotient rule to an exponential quotient at a specified point.
+params: {point: 0, offset: 1, power: 2}
+bindings:
+- {in: stem, at: '0', text: 'If \(g(x)=\frac{e^x}{(x+<<offset>>)^{<<power>>}}\), what is the derivative of \(g\) at \(x=<<point>>\)?'}
+task: 'what is the derivative of \(g\) at \(x=0\)?'

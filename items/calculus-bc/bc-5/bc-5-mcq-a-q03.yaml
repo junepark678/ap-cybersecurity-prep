@@ -1,0 +1,63 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q03
+slot:
+  number: 3
+  module: mcq-a
+  unit: 1
+  strand: u1-limit-algebraic
+  skill_group: '1.C-1.D'
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: classify
+    given: formula
+    concept: limit-existence-comparison
+stem:
+  - type: paragraph
+    text: 'Consider the function \(g(x)=\frac{\ln(1+2x)}{x}\), defined for x near 0 with x≠0. Which statement correctly describes the limit of g(x) as x approaches 0?'
+options:
+  A: The limit exists and equals 2.
+  B: The limit exists and equals 0.
+  C: The limit does not exist because the numerator and denominator both approach 0.
+  D: The limit is infinite because the denominator approaches 0.
+key: A
+solution:
+  - type: paragraph
+    text: 'As x approaches 0, ln(1+2x) approaches 0, so the expression has the indeterminate form 0/0. Using the standard limit ln(1+u)/u → 1 with u=2x gives ln(1+2x)/x → 2.'
+methods:
+  - name: standard-log-limit
+    summary: Rewrite the expression as 2·ln(1+2x)/(2x) and apply the standard logarithmic limit.
+  - name: lhopital-rule
+    summary: Differentiate numerator and denominator to obtain 2/(1+2x), whose limit is 2.
+distractors:
+  - option: B
+    error: substitute-zero-after-cancellation
+    note: Incorrectly substitutes x = 0 into the 0/0 form and reports the numerator's limiting value, 0, as the quotient limit.
+  - option: C
+    error: stop-at-indeterminate-form
+    note: Concludes that a 0/0 form means the limit fails to exist without evaluating it.
+  - option: D
+    error: denominator-only-reasoning
+    note: Considers the denominator approaching zero but ignores that the numerator also approaches zero at a related rate.
+skeleton: Compare a logarithmic numerator with its linear input using a standard limit or L’Hôpital’s Rule.
+params:
+  coefficient: 2
+  base_offset: 1
+  excluded: 0
+bindings:
+  - {in: stem, at: '0', text: 'Consider the function \(g(x)=\frac{\ln(<<base_offset>>+<<coefficient>>x)}{x}\), defined for x near <<excluded>> with x≠<<excluded>>.'}
+  - {in: stem, at: '0', text: 'Which statement correctly describes the limit of g(x) as x approaches <<excluded>>?'}
+task: Which statement correctly describes the limit of g(x) as x approaches 0?
