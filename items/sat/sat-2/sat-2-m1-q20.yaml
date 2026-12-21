@@ -24,50 +24,51 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: reversing-multiplicative-percent-changes
-  concept: reverse-percent-changes
+  task_shape: solve-weighted-average-percentage
+  concept: weighted-returns
   evidence_kind: contextual-quantity
-  direction: find-original-price-from-final-price
+  direction: find-unknown-component-rate
 stem:
 - type: paragraph
-  text: A jacket's price is reduced by 15% and then increased by 8% tax. The final price is 9180 cents. What was the price in cents before the discount?
+  text: An investor places 12000 dollars in one account earning 5% and 18000 dollars in another account earning an unknown rate. If the combined investment earns 8%, what is the rate of return, in percent, for the second account?
 rationale:
 - type: paragraph
-  text: Choice C is correct. If the original price is P cents, the two changes give P × 0.85 × 1.08 = 9180. Thus P = 9180 ÷ (0.85 × 1.08) = 10000 cents.
+  text: Choice C is correct. The total investment is 30,000 dollars, so an 8% combined return is 2,400 dollars. The first account earns 600 dollars (5% of 12,000), leaving 1,800 dollars earned by the second account. Dividing 1,800 by its 18,000-dollar principal gives 10%.
 - type: paragraph
-  text: "Choice A reverses the tax but leaves the discount in place: 9180 ÷ 1.08 = 8500."
+  text: "Choice A adjusts the 8% combined rate in the wrong direction: 8 − (8 − 5)(12,000/18,000) = 6%."
 - type: paragraph
-  text: "Choice B reports the given final price without reversing either change."
+  text: Choice B reports the combined rate as the second account's rate, without accounting for the first account.
 - type: paragraph
-  text: "Choice D reverses the discount only: 9180 ÷ 0.85 = 10800."
+  text: Choice D treats the two account rates as equally weighted, so (5 + r)/2 = 8 and r = 11; the account balances are unequal.
 distractors:
 - option: A
-  error: undo-tax-only
-  note: Divides by the tax multiplier but does not undo the discount.
+  error: reverses-weight-adjustment
+  note: "Subtracts the weighted adjustment instead of adding it: 8 − (8 − 5)(12,000/18,000) = 6%."
 - option: B
-  error: reports-final-price
-  note: Reports the final price as the original price.
+  error: copies-overall-rate
+  note: Reports the combined 8% rate as the second account's rate.
 - option: D
-  error: undo-discount-only
-  note: Divides by the discount multiplier but does not undo tax.
-skeleton: Reverse each multiplicative percent change by dividing by its multiplier.
+  error: equal-weight-average
+  note: Treats the two accounts as equally weighted and solves (5 + r)/2 = 8, giving 11%.
+skeleton: Find the combined dollar gain, subtract the known account's gain, then divide by the other account's principal.
 params:
-  final: 9180
-  discount: 15
-  tax: 8
-task: What was the price in cents before the discount?
+  first_amount: 12000
+  first_rate: 5
+  second_amount: 18000
+  overall_rate: 8
+task: what is the rate of return, in percent, for the second account?
 bindings:
 - in: stem
-  text: A jacket's price is reduced by <<discount>>% and then increased by <<tax>>% tax. The final price is <<final>> cents. What was the price in cents before the discount?
+  text: An investor places <<first_amount>> dollars in one account earning <<first_rate>>% and <<second_amount>> dollars in another account earning an unknown rate. If the combined investment earns <<overall_rate>>%, what is the rate of return, in percent, for the second account?
 - in: path
-  text: <<final>>/((1-<<discount>>/100)*(1+<<tax>>/100))
+  text: (<<overall_rate>>*(<<first_amount>>+<<second_amount>>)/100-<<first_rate>>*<<first_amount>>/100)/<<second_amount>>*100
 options:
-  A: '8500'
-  B: '9180'
-  C: '10000'
-  D: '10800'
+  A: '6.0'
+  B: '8.0'
+  C: '10.0'
+  D: '11.0'
 key: C
 calculator_path:
 - op: evaluate
-  expr: 9180/((1-15/100)*(1+8/100))
-  reads: '10000'
+  expr: (8*(12000+18000)/100-5*12000/100)/18000*100
+  reads: '10'

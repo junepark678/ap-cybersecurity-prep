@@ -63,40 +63,53 @@ def q19(item=None):
 
 def q20(item=None):
     item = load("sat-2-m1-q20") if item is None else item
-    final, discount, tax = inputs(
+    first_amount, first_rate, second_amount, overall_rate = inputs(
         item,
-        "final",
-        "discount",
-        "tax",
-        task="What was the price in cents before the discount?",
+        "first_amount",
+        "first_rate",
+        "second_amount",
+        "overall_rate",
+        task="what is the rate of return, in percent, for the second account?",
         bindings=[
             bound(
                 "stem",
-                "A jacket's price is reduced by <<discount>>% and then increased "
-                "by <<tax>>% tax. The final price is <<final>> cents. What was the price "
-                "in cents before the discount?",
+                "An investor places <<first_amount>> dollars in one account earning "
+                "<<first_rate>>% and <<second_amount>> dollars in another account "
+                "earning an unknown rate. If the combined investment earns "
+                "<<overall_rate>>%, what is the rate of return, in percent, for the "
+                "second account?",
             ),
-            bound("path", "<<final>>/((1-<<discount>>/100)*(1+<<tax>>/100))"),
+            bound(
+                "path",
+                "(<<overall_rate>>*(<<first_amount>>+<<second_amount>>)/100-"
+                "<<first_rate>>*<<first_amount>>/100)/<<second_amount>>*100",
+            ),
         ],
     )
-    original = final / ((1 - discount / 100) * (1 + tax / 100))
-    need(original == 10000, "q20 substituted price is not 10000 cents")
+    total_gain = overall_rate / 100 * (first_amount + second_amount)
+    first_gain = first_rate / 100 * first_amount
+    second_rate = (total_gain - first_gain) / second_amount * 100
+    weighted_check = (
+        first_amount * first_rate + second_amount * second_rate
+    ) / (first_amount + second_amount)
+    need(second_rate == 10, "q20 weighted rate is not 10 percent")
     need(
-        (original * (1 - discount / 100) * (1 + tax / 100)) == final, "q20 forward changes disagree"
+        weighted_check == overall_rate, "q20 weighted average does not recover the combined rate"
     )
     opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == original])
+    keyed(item, [k for k, v in opts.items() if v == second_rate])
     need(
-        opts["A"] == final / (1 + tax / 100)
-        and opts["B"] == final
-        and opts["D"] == final / (1 - discount / 100),
+        opts["A"] == overall_rate
+        - (overall_rate - first_rate) * first_amount / second_amount
+        and opts["B"] == overall_rate
+        and opts["D"] == 2 * overall_rate - first_rate,
         "q20 distractors do not reproduce",
     )
     return record(
         "exact",
-        f"{final}/((1-{discount}/100)*(1+{tax}/100)) = {original}",
-        ["reverse discount and tax multipliers", "verify by applying both changes"],
-        [original],
+        f"combined gain {total_gain}, known gain {first_gain}, second rate {second_rate}%",
+        ["subtract known account gain from total gain", "solve the weighted-average equation"],
+        [second_rate],
     )
 
 
@@ -207,7 +220,7 @@ def test_q19_changed_key_is_rejected():
         q19(item)
 
 
-@pytest.mark.parametrize(("checker", "param"), [(q20, "tax"), (q22, "a")])
+@pytest.mark.parametrize(("checker", "param"), [(q20, "overall_rate"), (q22, "a")])
 def test_changed_parameter_is_rejected(checker, param):
     item = load(f"sat-2-m1-{checker.__name__}")
     item["params"][param] += 1
