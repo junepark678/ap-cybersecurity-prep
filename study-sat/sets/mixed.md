@@ -1,9 +1,10 @@
 # Timed mixed set
 
-Set a timer for **2 minutes 30 seconds** for Reading and Writing. Then set a
-fresh timer for **3 minutes 15 seconds** for Math. Use scratch paper and mark
-any answer you want to revisit before the timer for that section ends. A
-calculator is allowed during Math. Print this sheet on its own.
+Set a timer for **2 minutes 30 seconds** for Reading and Writing. Use scratch
+paper and mark any answer you want to revisit before the timer ends. Then do
+Math as untimed SAT practice. A calculator is allowed for Math. Record every
+answer on this sheet or on paper; do not enter practice responses in an app
+field. Print this sheet on its own.
 
 ## Reading and Writing
 
@@ -37,7 +38,7 @@ What role does the bold sentence play in the text?
 - C. It reports a finding that confirmed the paths' final ranking.
 - D. It describes the procedure the volunteers used to tally each path's total traffic.
 
-Record one letter per question.
+Record one letter per question on this sheet or on paper.
 
 R1 ________ R2 ________
 
@@ -62,9 +63,10 @@ A rectangular label is 4.2 centimeters long and 3 centimeters wide. A
 circular hole with a diameter of 2.2 centimeters is cut entirely inside the
 label. What is the area, in square centimeters, of the remaining label?
 
-Enter one number without units. Use up to five characters, or six with a
-leading minus sign. Count the decimal point and fraction slash. If a decimal
-is too long, round it or cut it off at the last place that fits.
+Record one number without units on this sheet or on paper. Use up to five
+characters, or six with a leading minus sign. Count the decimal point and
+fraction slash. If a decimal is too long, round it or cut it off at the last
+place that fits.
 
 M1 (letter) ________ M2 (numeric entry) __________
 

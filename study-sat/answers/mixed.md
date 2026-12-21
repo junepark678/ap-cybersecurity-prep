@@ -13,7 +13,7 @@ when visitors could read about the hook supports the tentative conclusion in C.
 - **B** shifts the outcome from looking at the hook to reading the rest of the booklet. The passage gives no evidence about that later reading.
 - **D** attributes the outcome to the amount of detail. The curator moved the explanation, and the text gives no indication that its contents changed.
 
-Review [RW-I-02 Inferences](../guides/rw-i.md#rw-i-02-inferences).
+Skill: **RW-I-02 Inferences**. Review [the guide](../guides/rw-i.md#rw-i-02-inferences).
 
 ## R2. Mapping shortcuts
 
@@ -25,7 +25,7 @@ its use. That example motivates the broader count described next.
 - **C** treats the final ranking as known. The text describes what the volunteers did before ranking the paths.
 - **D** confuses an example of when people used a path with the tallying procedure. The last sentence gives the added counting times.
 
-Review [RW-C-02 Text Structure and Purpose](../guides/rw-c.md#rw-c-02-text-structure-and-purpose).
+Skill: **RW-C-02 Text Structure and Purpose**. Review [the guide](../guides/rw-c.md#rw-c-02-text-structure-and-purpose).
 
 ## M1. Hanging display
 
@@ -39,7 +39,7 @@ satisfy \(17 + 4.5n \le 68\), so \(4.5n \le 51\) and
 - **C** rounds up to the next even count and exceeds the weight limit.
 - **D** can result from giving the panels all 68 kg of capacity and forgetting the 17 kg frame. Its actual load is 80 kg.
 
-Review [M-A-05 Linear inequalities](../guides/m-a.md#m-a-05-linear-inequalities).
+Skill: **M-A-05 Linear inequalities in one or two variables**. Review [the guide](../guides/m-a.md#m-a-05-linear-inequalities).
 
 ## M2. Label with a cutout
 
@@ -54,5 +54,5 @@ Keep \(\pi\) at full calculator precision until the last step. Using the
 diameter as the radius would make the computed hole larger than the whole
 label. Adding the areas would give more area than the intact label had.
 
-In the app, **Reference** lists both formulas under **Area and circumference**.
-Review [M-GT-01 Area and volume](../guides/m-gt.md#m-gt-01-area-and-volume).
+The **Reference** lists both formulas under **Area and circumference**.
+Skill: **M-GT-01 Area and volume**. Review [the guide](../guides/m-gt.md#m-gt-01-area-and-volume).
