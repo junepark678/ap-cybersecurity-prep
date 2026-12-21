@@ -697,13 +697,25 @@ def test_a_directory_that_cannot_be_opened_after_creation_is_still_removed(
         status, _, err = freeze(capsys, forms, reviews)
     finally:
         os.umask(before)
-        for lock in reviews.glob(".freeze.lock"):
-            lock.chmod(0o644)
     assert status == 1 and "sat-1" in err
     no_traceback(err)
     assert tree(reviews) == []
     assert [p.name for p in reviews.iterdir()] == [".freeze.lock"]
+
+    lock = reviews / ".freeze.lock"
+    created = lock.lstat()
+    assert stat.S_ISREG(created.st_mode) and created.st_uid == os.geteuid()
+    assert stat.S_IMODE(created.st_mode) == 0
+    status, _, err = freeze(capsys, forms, reviews)
+    assert status == 1 and "cannot open the lock" in err
+    no_traceback(err)
+    assert tree(reviews) == []
+
+    lock.chmod(stat.S_IMODE(created.st_mode) | stat.S_IRUSR | stat.S_IWUSR)
     assert freeze(capsys, forms, reviews)[0] == 0
+    recovered = lock.lstat()
+    assert (recovered.st_dev, recovered.st_ino) == (created.st_dev, created.st_ino)
+    assert stat.S_IMODE(recovered.st_mode) == 0o600
 
 
 def test_an_open_failure_right_after_creating_a_directory_removes_every_new_directory(

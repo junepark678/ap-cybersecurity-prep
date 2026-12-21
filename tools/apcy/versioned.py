@@ -23,7 +23,7 @@ from apcy import svg_safe
 from apcy.mathtex import MathProblem, check_math_text, check_tex
 from apcy.package import sha256_hex
 from apcy.schemas import validator
-from apcy.yamlio import LoadError, load_json
+from apcy.yamlio import LoadError, load_json, load_json_text
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSET_KINDS = ("questions", "answers", "route-keys")
@@ -745,11 +745,13 @@ def _figure_files(source: Path, plan: Any) -> tuple[list[Diagnostic], dict[str, 
                     continue
                 data, actual = read
                 if actual != digest:
-                    errors.append((
-                        "figure.digest",
-                        f"{block_path}/sha256",
-                        f"{where}: {src} has SHA-256 {actual}, the block names {digest}",
-                    ))
+                    errors.append(
+                        (
+                            "figure.digest",
+                            f"{block_path}/sha256",
+                            f"{where}: {src} has SHA-256 {actual}, the block names {digest}",
+                        )
+                    )
                     continue
                 if src not in contents:
                     try:
@@ -978,6 +980,117 @@ def _script(path: Path, key: str, kind: str, manifest: dict, payload: dict) -> N
     )
 
 
+def _decode_script(script: str, path: Path) -> tuple[Any, Any]:
+    """Read the compiler's JSON registration without evaluating JavaScript."""
+    if not script.startswith(SCRIPT_PREFIX) or not script.endswith(SCRIPT_SUFFIX):
+        raise ValueError(f"{path}: expected a compiled v2 script")
+    key, separator, data = script[len(SCRIPT_PREFIX) : -len(SCRIPT_SUFFIX)].partition(
+        "]=JSON.parse("
+    )
+    if not separator:
+        raise ValueError(f"{path}: expected a compiled v2 registration")
+    raw = load_json_text(data, path)
+    if not isinstance(raw, str):
+        raise ValueError(f"{path}: expected an encoded envelope")
+    return load_json_text(key, path), load_json_text(raw, path)
+
+
+def _compiled_files(manifest: dict) -> set[Path]:
+    return {Path("plan.js"), *map(Path, manifest.get("figures", {}))} | {
+        Path(kind, f"{mid}.js")
+        for kind, modules in manifest["asset_hashes"].items()
+        for mid in modules
+    }
+
+
+def load_compiled_package(directory: Path) -> tuple[dict, dict]:
+    """Read the manifest and separate assets written by `compile_plan`, including their hashes."""
+
+    def read_script(relative: Path) -> tuple[Any, dict, dict]:
+        path = directory / relative
+        if not stat.S_ISREG(path.lstat().st_mode):
+            raise ValueError(f"{path}: expected a regular file")
+        key, envelope = _decode_script(path.read_text(encoding="utf-8"), path)
+        if not isinstance(envelope, dict) or not isinstance(envelope.get("payload"), dict):
+            raise ValueError(f"{path}: expected a v2 envelope with an object payload")
+        return key, envelope, _integer_values(envelope["payload"])
+
+    def check_shape(relative: Path, name: str, payload: dict) -> None:
+        errors = _collect(payload, _shape(name, payload))
+        if errors:
+            _require_valid(
+                _safe_diagnostics(
+                    [
+                        (code, f"{relative}{location[1:]}", detail)
+                        for code, location, detail in errors
+                    ]
+                )
+            )
+
+    def check_envelope(relative: Path, key: Any, envelope: dict, kind: str) -> None:
+        location = relative.with_suffix("").as_posix()
+        metadata = {name: value for name, value in envelope.items() if name != "payload"}
+        expected = {
+            "format": 1,
+            "schema_version": 2,
+            "kind": kind,
+            "exam_id": exam_id,
+            "exam_hash": manifest["plan_hash"],
+        }
+        if (
+            key != f"{exam_id}/{location}"
+            or metadata != expected
+            or isinstance(metadata.get("format"), bool)
+        ):
+            raise ValueError(f"{relative}: registration or envelope disagrees with the plan")
+
+    plan_path = Path("plan.js")
+    key, envelope, manifest = read_script(plan_path)
+    check_shape(plan_path, "versioned-manifest", manifest)
+    plan = manifest["plan"]
+    exam_id = "/".join(plan[field] for field in ("program", "edition", "form"))
+    check_envelope(plan_path, key, envelope, "plan")
+    manifest_body = {name: value for name, value in manifest.items() if name != "manifest_hash"}
+    if sha256_hex(manifest_body) != manifest["manifest_hash"]:
+        raise ValueError("plan.js: manifest hash disagrees with its contents")
+
+    modules = {module["id"] for module in plan["modules"]}
+    sources = {slot["source"] for slot in plan["slots"] if slot["type"] == "route"}
+    for kind, inventory in manifest["asset_hashes"].items():
+        if set(inventory) != (sources if kind == "route-keys" else modules):
+            raise ValueError(f"plan.js: {kind} asset inventory disagrees with the plan")
+    files = _compiled_files(manifest)
+    dirs = {Path(kind) for kind in ASSET_KINDS}
+    if manifest.get("figures"):
+        dirs.add(Path("figures"))
+    present = {path.relative_to(directory): path.lstat().st_mode for path in directory.rglob("*")}
+    for relative in sorted(files | dirs | present.keys()):
+        mode = present.get(relative, 0)
+        if relative in files and stat.S_ISREG(mode):
+            continue
+        if relative in dirs and stat.S_ISDIR(mode):
+            continue
+        raise ValueError(f"{relative}: missing, unexpected or invalid compiled package entry")
+
+    assets: dict[str, dict] = {kind: {} for kind in ASSET_KINDS}
+    for kind, inventory in manifest["asset_hashes"].items():
+        for mid, digest in inventory.items():
+            relative = Path(kind, f"{mid}.js")
+            key, envelope, payload = read_script(relative)
+            check_envelope(relative, key, envelope, kind)
+            check_shape(relative, f"versioned-{kind}", payload)
+            if sha256_hex(payload) != digest:
+                raise ValueError(f"{relative}: asset hash disagrees with the manifest")
+            assets[kind][mid] = payload
+    semantic = {"plan": plan, "profile": manifest["profile"], "assets": assets}
+    if sha256_hex(semantic) != manifest["plan_hash"]:
+        raise ValueError("plan.js: plan hash disagrees with the plan, profile and assets")
+    for src, digest in manifest.get("figures", {}).items():
+        if hashlib.sha256((directory / src).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"{src}: figure hash disagrees with the manifest")
+    return manifest, assets
+
+
 def _owned_output(output: Path) -> bool:
     """Only replace an empty directory or the exact script inventory of a prior package."""
     if output.is_symlink() or not output.is_dir():
@@ -994,21 +1107,16 @@ def _owned_output(output: Path) -> bool:
             if not stat.S_ISREG(os.fstat(file.fileno()).st_mode):
                 return False
             script = file.read()
-        if not script.startswith(SCRIPT_PREFIX) or not script.endswith(SCRIPT_SUFFIX):
-            return False
-        raw = script.removesuffix(SCRIPT_SUFFIX).split("]=JSON.parse(", 1)[1]
-        manifest = json.loads(json.loads(raw))["payload"]
+        _, envelope = _decode_script(script, manifest_path)
+        manifest = envelope["payload"]
         if _shape("versioned-manifest", manifest):
             return False
-    except (OSError, IndexError, ValueError, KeyError, TypeError):
+    except (OSError, LoadError, ValueError, KeyError, TypeError):
         return False
     found = {entry.relative_to(output): entry for entry in output.rglob("*")}
-    expected_files = {Path("plan.js")}
-    for kind, modules in manifest["asset_hashes"].items():
-        expected_files.update(Path(kind, f"{mid}.js") for mid in modules)
+    expected_files = _compiled_files(manifest)
     expected_dirs = {Path(kind) for kind in ASSET_KINDS}
     if manifest.get("figures"):
-        expected_files.update(Path(src) for src in manifest["figures"])
         expected_dirs.add(Path("figures"))
     actual_files = {path for path, entry in found.items() if entry.is_file()}
     actual_dirs = {path for path, entry in found.items() if entry.is_dir()}

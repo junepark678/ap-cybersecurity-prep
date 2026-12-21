@@ -206,19 +206,48 @@ def freeze_command(argv: list[str]) -> int:
 
 def conform_command(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="apcy blueprint sat conform")
-    parser.add_argument("items", nargs="+", help="authored item records (schema sat-authored)")
+    parser.add_argument("items", nargs="*", help="authored item records (schema sat-authored)")
     parser.add_argument("--root", default=str(B.BLUEPRINT_DIR), help="directory of the blueprints")
     parser.add_argument("--complete", action="store_true", help="every item must be authored")
     parser.add_argument("--subject", choices=SUBJECTS, help="with --complete: one section only")
+    parser.add_argument("--package", type=Path, help="directory of one complete compiled v2 form")
+    parser.add_argument("--items-root", type=Path, help="with --package: item root (items/sat)")
+    parser.add_argument("--reviews", type=Path, help="with --package: freeze root (reviews/sat)")
     arguments = _parse(parser, argv)
     if isinstance(arguments, int):
         return arguments
-    if arguments.subject and not arguments.complete:
-        print("apcy blueprint sat conform: --subject needs --complete", file=sys.stderr)
-        return 2
     root = Path(arguments.root)
     if not root.is_dir():
         print(f"apcy blueprint sat conform: {root} is not a directory", file=sys.stderr)
+        return 2
+    if arguments.package is not None:
+        if arguments.items or arguments.complete or arguments.subject:
+            print(
+                "apcy blueprint sat conform: --package is a separate, complete-form input",
+                file=sys.stderr,
+            )
+            return 2
+        from apcy.sat_items import ITEMS_DIR
+        from apcy.sat_package_conform import conform_package
+
+        found, proofs = conform_package(
+            arguments.package,
+            root,
+            arguments.reviews or B.REPO / K.REVIEWS_SUBDIR,
+            arguments.items_root or B.REPO / ITEMS_DIR,
+        )
+        for proof in proofs:
+            print(proof)
+        return _report("apcy blueprint sat conform", found, " (complete package)")
+    if not arguments.items or arguments.items_root or arguments.reviews:
+        print(
+            "apcy blueprint sat conform: give authored records or --package DIR "
+            "(--items-root and --reviews need --package)",
+            file=sys.stderr,
+        )
+        return 2
+    if arguments.subject and not arguments.complete:
+        print("apcy blueprint sat conform: --subject needs --complete", file=sys.stderr)
         return 2
     problems: list[Violation] = []
     count = 0
