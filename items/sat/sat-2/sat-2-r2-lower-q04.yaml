@@ -24,55 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: recorded-approval-contingent-on-inspection
+  concept: inspection-conditioned-council-approval
   evidence_kind: recorded-approval-with-post-vote-condition
   direction: approval-granted-subject-to-inspection
 passage:
   kind: text
   paragraphs:
-  - At a harbor council meeting, members reviewed a proposal to replace a storm-damaged footbridge.
-    The engineering report found the new span safe under ordinary loads but called for a final inspection
-    of its anchor bolts after installation. In a recorded vote, the council approved the proposal
-    and authorized staff to issue the permit once that inspection passes. The inspection has not
-    yet occurred, and no further council vote is scheduled. The approval is therefore ______.
+  - At a harbor council meeting, members considered replacing a storm-damaged footbridge. An engineering
+    report found the proposed span safe under ordinary loads but called for a final inspection of
+    its anchor bolts after installation. The council’s recorded vote stated that its approval would
+    take effect only if the bolts passed inspection; staff could then issue the permit without another
+    council vote. The inspection has not yet occurred, and the approval has no expiration date.
+    The council’s decision is therefore ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: provisional
+  A: temporary
   B: deferred
   C: unconditional
   D: conditional
 key: D
 support:
   quotes:
-  - In a recorded vote, the council approved the proposal
-  - authorized staff to issue the permit once that inspection passes
-  - no further council vote is scheduled
+  - The council’s recorded vote stated that its approval would take effect only if the bolts passed
+    inspection
+  - the approval has no expiration date
 rationale:
 - type: paragraph
-  text: Choice D is correct. The council has already approved the proposal, while permit issuance
-    remains contingent on the anchor-bolt inspection passing.
+  text: Choice D is correct. The vote makes the approval effective only if the anchor bolts pass
+    inspection.
 - type: paragraph
-  text: Choice A is incorrect. Provisional approval would suggest temporary permission that may
-    later be replaced or withdrawn; here the council has made a recorded approval and specified
-    a condition for permit issuance.
+  text: Choice A is incorrect. The passage gives the approval no expiration date, so it does not
+    describe a time-limited status.
 - type: paragraph
-  text: Choice B is incorrect. A deferred approval would leave the decision for a later vote, but
-    the council already recorded its affirmative vote and scheduled no new vote.
+  text: Choice B is incorrect. The council has already voted; the inspection is a condition of that
+    approval, not a postponed decision.
 - type: paragraph
-  text: 'Choice C is incorrect. The approval is not unconditional: staff may issue the permit only
-    after the required anchor-bolt inspection passes.'
+  text: Choice C is incorrect. The approval explicitly takes effect only if the bolts pass inspection.
 distractors:
 - option: A
-  error: temporary-approval
-  note: Provisional approval would suggest temporary permission that may later be replaced or withdrawn;
-    here the council has made a recorded approval and specified a condition for permit issuance.
+  error: temporary-duration
+  note: The passage gives the approval no expiration date, so it does not describe a time-limited
+    status.
 - option: B
-  error: postponed-decision
-  note: A deferred approval would leave the decision for a later vote, but the council already recorded
-    its affirmative vote and scheduled no new vote.
+  error: deferred-decision
+  note: The council has already voted; the inspection is a condition of that approval, not a postponed
+    decision.
 - option: C
-  error: ignores-condition
-  note: 'The approval is not unconditional: staff may issue the permit only after the required anchor-bolt
-    inspection passes.'
+  error: unconditional-status
+  note: The approval explicitly takes effect only if the bolts pass inspection.

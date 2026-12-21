@@ -24,55 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: dated-sequence-after-fabrication
+  concept: gauge-fabrication-to-installation-year
   evidence_kind: dated-process-sequence
   direction: earlier-fabrication-to-later-installation
 passage:
   kind: text
   paragraphs:
   - At a 2024 exhibition, visitors saw a wooden tide gauge that had once stood in a coastal marsh.
-    The exhibit label dates its first public display to 2024. In 2022, volunteers shaped the gauge
-    from salvaged cedar and coated it with a weather sealant. ______, after the sealant had cured
-    through the winter, the volunteers installed the gauge at the marsh in 2023.
+    The exhibit label dates the gauge’s installation to 2023 and its first public display to 2024.
+    In 2022, volunteers shaped the gauge from salvaged cedar and coated it with a weather sealant.
+    ______, after the sealant had cured through the winter, the volunteers placed the gauge in the
+    marsh.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: The following spring
+  A: The following year
   B: Meanwhile
   C: Even so
-  D: As a result
+  D: In 2025
 key: A
 support:
   quotes:
-  - In 2022, volunteers shaped the gauge from salvaged cedar and coated it with a weather sealant.
+  - The exhibit label dates the gauge’s installation to 2023
+  - In 2022, volunteers shaped the gauge from salvaged cedar and coated it with a weather sealant
   - after the sealant had cured through the winter
-  - the volunteers installed the gauge at the marsh in 2023
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The 2022 fabrication and winter curing precede the explicitly dated
-    2023 installation, which itself precedes the 2024 exhibition; “The following spring” marks that
-    next stage.
+  text: Choice A is correct. The label dates installation to 2023, one year after the volunteers
+    shaped and sealed the gauge in 2022; the winter curing places installation after that process.
 - type: paragraph
-  text: Choice B is incorrect. “Meanwhile” signals events occurring at the same time, but the sealant
-    cured through the winter before installation in spring 2023.
+  text: 'Choice B is incorrect. The events are sequential: the sealant cured through the winter
+    before the gauge was placed in the marsh.'
 - type: paragraph
-  text: Choice C is incorrect. The installation follows the curing process as the next stage; the
-    passage gives no obstacle or contrary circumstance.
+  text: Choice C is incorrect. The text describes a later step in the process and gives no obstacle
+    or opposing circumstance.
 - type: paragraph
-  text: Choice D is incorrect. The installation is reported as a later step in the timeline, not
-    as an outcome caused by the sealant curing.
+  text: Choice D is incorrect. The label dates installation to 2023, so 2025 conflicts with the
+    stated timeline.
 distractors:
 - option: B
   error: overlap
-  note: “Meanwhile” signals events occurring at the same time, but the sealant cured through the
-    winter before installation in spring 2023.
+  note: 'The events are sequential: the sealant cured through the winter before the gauge was placed
+    in the marsh.'
 - option: C
   error: concession
-  note: The installation follows the curing process as the next stage; the passage gives no obstacle
-    or contrary circumstance.
+  note: The text describes a later step in the process and gives no obstacle or opposing circumstance.
 - option: D
-  error: consequence
-  note: The installation is reported as a later step in the timeline, not as an outcome caused by
-    the sealant curing.
+  error: incompatible-date
+  note: The label dates installation to 2023, so 2025 conflicts with the stated timeline.
