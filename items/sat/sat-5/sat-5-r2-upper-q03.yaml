@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-verb
+  concept: rate-versus-prevention
+  evidence_kind: longitudinal-comparison
+  direction: slower-without-stopping
+passage:
+  kind: text
+  paragraphs:
+  - A chemist tested a coating designed to slow the corrosion of iron in salty water. For the first week,
+    coated samples changed little, while uncoated samples developed visible pits. After several months,
+    however, the coated samples also corroded, though more slowly. The coating therefore did not prevent
+    corrosion; it ______ the process.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: accelerated
+  B: eliminated
+  C: retarded
+  D: measured
+key: C
+support:
+  quotes:
+  - A chemist tested a coating designed to slow the corrosion of iron in salty water.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The coating reduced the rate without stopping corrosion, so it retarded the
+    process.
+- type: paragraph
+  text: Choice A is incorrect. The coated samples corroded more slowly, not faster.
+- type: paragraph
+  text: Choice B is incorrect. Months later, coated samples had corroded, so corrosion was not eliminated.
+- type: paragraph
+  text: Choice D is incorrect. The coating affected corrosion; the passage does not say it measured the
+    process.
+distractors:
+- option: A
+  error: reverses-effect
+  note: The coated samples corroded more slowly, not faster.
+- option: B
+  error: overstates-outcome
+  note: Months later, coated samples had corroded, so corrosion was not eliminated.
+- option: D
+  error: confuses-process-with-observation
+  note: The coating affected corrosion; the passage does not say it measured the process.

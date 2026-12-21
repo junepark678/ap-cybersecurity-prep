@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q07
+slot:
+  number: 7
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-claims
+  concept: originals-versus-facsimiles
+  evidence_kind: contrasting-design-rationales
+  direction: cultivation-versus-flexible-access
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - A town council is considering a small archive exhibit about the harbor’s history. One proposal
+      would display original logbooks and letters in a climate-controlled room, arguing that visitors
+      should encounter the fragile sources themselves. The authors say that seeing the handwriting
+      and paper may help visitors appreciate how sailors recorded daily work, even if the documents
+      need careful supervision.
+  - label: Text 2
+    paragraphs:
+    - A second proposal would show high-resolution facsimiles in the public gallery and keep originals
+      in storage. Its authors argue that visitors could handle the copies and compare pages without
+      risking damage. They also believe reproductions would allow more people to examine the material
+      at once.
+stem:
+- type: paragraph
+  text: Which choice best describes a point of disagreement between the authors of the two proposals?
+options:
+  A: Whether the exhibit should focus on the harbor’s history and past sailors
+  B: Whether sailors recorded their daily work in logbooks and letters
+  C: Whether reproductions can show handwriting on the original pages
+  D: Whether originals should be displayed for direct visitor access
+key: D
+support:
+  quotes:
+  - visitors should encounter the fragile sources themselves
+  - keep originals in storage
+rationale:
+- type: paragraph
+  text: Choice D is correct. The first favors displaying originals for direct encounter; the second
+    would keep them in storage and show copies.
+- type: paragraph
+  text: Choice A is incorrect. Both proposals address a harbor-history exhibit and its records.
+- type: paragraph
+  text: Choice C is incorrect. The second proposal explicitly plans high-resolution facsimiles,
+    while the first displays originals.
+- type: paragraph
+  text: Choice B is incorrect. Both proposals treat the logbooks and letters as records of sailors’
+    work.
+distractors:
+- option: A
+  error: unsupported
+  note: Both proposals address a harbor-history exhibit and its records.
+- option: C
+  error: not-disputed
+  note: The second proposal explicitly plans high-resolution facsimiles, while the first displays
+    originals.
+- option: B
+  error: design-option
+  note: Both proposals treat the logbooks and letters as records of sailors’ work.

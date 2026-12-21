@@ -1,0 +1,96 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q11
+slot:
+  number: 11
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: data-evidence
+  concept: matched-storage-mass-retention-comparison
+  evidence_kind: matched-time-comparison
+  direction: compare-retention
+passage:
+  kind: text
+  paragraphs:
+  - A food-science lab tested whether three storage liners slowed moisture loss from sliced apples.
+    Equal-weight slices from one batch were stored under the same temperature and airflow. The table
+    records each slice group's mass as a percentage of its starting mass; a higher percentage indicates
+    that more mass remained.
+  table:
+    columns:
+    - Storage (days)
+    - Liner A (%)
+    - Liner C (%)
+    - No liner (%)
+    rows:
+    - - '2'
+      - '97'
+      - '98'
+      - '94'
+    - - '5'
+      - '90'
+      - '94'
+      - '86'
+    - - '8'
+      - '84'
+      - '91'
+      - '79'
+    alt: 'Table with the columns Storage (days) and then Liner A (%), Liner C (%), No liner (%).
+      2: 97, 98, 94; 5: 90, 94, 86; 8: 84, 91, 79.'
+stem:
+- type: paragraph
+  text: Which choice best uses the table to support the claim that liner C slowed moisture loss
+    more than liner A?
+options:
+  A: At day 2, liner A slices retained 97% of starting mass after two days of storage.
+  B: At day 8, unlined slices retained 79%, while liner A slices retained 84%.
+  C: At day 2, liner C retained 98%, compared with liner A’s 84% at day 8.
+  D: On day 8, C’s slices kept 91% of initial mass; A’s kept 84%.
+key: D
+support:
+  quotes:
+  - Liner A (%)
+  - Liner C (%)
+  - No liner (%)
+rationale:
+- type: paragraph
+  text: Choice D is correct. At the same storage interval, liner C’s group retained a larger share
+    of its starting mass than liner A’s group, supporting less moisture loss.
+- type: paragraph
+  text: Choice A is incorrect. One result for liner A does not compare its moisture loss with liner
+    C.
+- type: paragraph
+  text: Choice B is incorrect. The claim compares liners C and A, so the unlined result does not
+    support it.
+- type: paragraph
+  text: Choice C is incorrect. Measurements from different storage durations cannot establish which
+    liner better retained moisture over the same interval.
+distractors:
+- option: A
+  error: single-result
+  note: One result for liner A does not compare its moisture loss with liner C.
+- option: B
+  error: wrong-comparator
+  note: The claim compares liners C and A, so the unlined result does not support it.
+- option: C
+  error: unequal-interval
+  note: Measurements from different storage durations cannot establish which liner better retained
+    moisture over the same interval.

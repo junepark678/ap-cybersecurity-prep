@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q12
+slot:
+  number: 12
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-change
+  concept: marsh-endpoint-gains
+  evidence_kind: line-graph-endpoints
+  direction: greatest-net-increase
+passage:
+  kind: text
+  paragraphs:
+  - A field team tracked the number of nesting pairs at two restored marshes over four spring counts.
+    They used the same shoreline survey method each year, though weather occasionally shortened
+    a day's work. The team wanted to see whether the sites changed at similar rates after restoration
+    began. The recorded counts are shown below; each line represents one marsh, and the vertical
+    axis gives nesting pairs.
+stem:
+- type: paragraph
+  text: Which marsh had the greatest net increase in nesting pairs from the first count to the fourth?
+options:
+  A: Marsh Birch gained seven nesting pairs between the first and fourth counts.
+  B: Both marshes gained the same number of nesting pairs between the two counts.
+  C: Marsh Alder gained nine nesting pairs between the first and fourth counts.
+  D: Marsh Birch gained nine nesting pairs between the first and fourth counts.
+key: C
+support:
+  quotes:
+  - The recorded counts are shown below
+rationale:
+- type: paragraph
+  text: Choice C is correct. Alder rose from 12 pairs at count 1 to 21 at count 4, a gain of 9;
+    Birch rose from 12 to 19, a gain of 7.
+- type: paragraph
+  text: Choice A is incorrect. Birch did gain 7 pairs, but Alder gained 9, so Birch did not have
+    the greatest increase.
+- type: paragraph
+  text: Choice B is incorrect. Alder gained 9 pairs and Birch gained 7, so the gains differ.
+- type: paragraph
+  text: Choice D is incorrect. Birch’s values are 12 at count 1 and 19 at count 4, for a gain of
+    7.
+distractors:
+- option: A
+  error: smaller-gain
+  note: Birch did gain 7 pairs, but Alder gained 9, so Birch did not have the greatest increase.
+- option: B
+  error: incorrect-comparison
+  note: Alder gained 9 pairs and Birch gained 7, so the gains differ.
+- option: D
+  error: wrong-series
+  note: Birch’s values are 12 at count 1 and 19 at count 4, for a gain of 7.
+figure:
+  spec: figures/sat-4-r2-lower-q12.fig.yaml
+  svg: figures/sat-4-r2-lower-q12.svg
+  alt: 'Line graph: Nesting pairs at restored marshes. The horizontal axis shows Spring count, with
+    the categories 1, 2, 3 and 4; the vertical axis shows Nesting pairs from 0 to 24. It shows Alder
+    and Birch.'
+  long_description: 'Alder by spring count: 1: 12; 2: 15; 3: 18; 4: 21. Birch by spring count: 1:
+    12; 2: 14; 3: 16; 4: 19.'
