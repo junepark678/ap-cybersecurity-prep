@@ -14,20 +14,20 @@ slot:
   practice_points: [1, 1, 6, 1]
 stem:
   - type: paragraph
-    text: 'Let \(f(x)=e^x\). The table gives selected values of \(f\) and its derivatives at \(x=0\).'
+    text: 'Let \(f(x) = e^x\). The table gives values of \(f\) and its derivatives at \(x = 0\).'
   - type: table
-    columns: ['Function', '\(f(0)\)', '\(f^{\prime}(0)\)', '\(f^{\prime\prime}(0)\)', '\(f^{\prime\prime\prime}(0)\)']
+    columns: ['Function', '\(f(0)\)', '\(f''(0)\)', '\(f''''(0)\)', '\(f''''''(0)\)']
     rows:
       - ['Value', '\(1\)', '\(1\)', '\(1\)', '\(1\)']
-    alt: 'Table of values. Function = f(0), f′(0), f′′(0), f′′′(0); Value = 1, 1, 1, 1.'
+    alt: 'Table of values. Function = f(0), f''(0), f''''(0), f''''''(0); Value = 1, 1, 1, 1.'
 params: {center: 0, value: 1}
 bindings:
-  - {in: stem, text: 'Let \(f(x)=e^x\). The table gives selected values of \(f\) and its derivatives at \(x=<<center>>\).'}
+  - {in: stem, at: '0', text: 'Let \(f(x) = e^x\). The table gives values of \(f\) and its derivatives at \(x = <<center>>\).'}
   - {in: stem, at: 1.columns.0, text: 'Function'}
   - {in: stem, at: 1.columns.1, text: '\(f(<<center>>)\)'}
-  - {in: stem, at: 1.columns.2, text: '\(f^{\prime}(<<center>>)\)'}
-  - {in: stem, at: 1.columns.3, text: '\(f^{\prime\prime}(<<center>>)\)'}
-  - {in: stem, at: 1.columns.4, text: '\(f^{\prime\prime\prime}(<<center>>)\)'}
+  - {in: stem, at: 1.columns.2, text: '\(f''(<<center>>)\)'}
+  - {in: stem, at: 1.columns.3, text: '\(f''''(<<center>>)\)'}
+  - {in: stem, at: 1.columns.4, text: '\(f''''''(<<center>>)\)'}
   - {in: stem, at: 1.rows.0.0, text: 'Value'}
   - {in: stem, at: 1.rows.0.1, text: '\(<<value>>\)'}
   - {in: stem, at: 1.rows.0.2, text: '\(<<value>>\)'}
@@ -35,73 +35,333 @@ bindings:
   - {in: stem, at: 1.rows.0.4, text: '\(<<value>>\)'}
 parts:
   - part: a
-    slot: {strand: u10-taylor-polynomial, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
+    slot:
+      strand: u10-taylor-polynomial
+      calculator: {class: none, ops: []}
+      answer_form: expression
+      check: structural
+      method_named: false
+      seconds: 270
     tags: {unit: 10, skill_groups: ["2.A-2.B", "1.E-1.F", "4.A-4.E"]}
     stem:
-      - {type: paragraph, text: 'Write the third-degree Taylor polynomial for \(f\) centered at \(x=0\).'}
-    task: 'Write the third-degree Taylor polynomial for \(f\) centered at \(x=0\)'
-    skeleton: Construct a Taylor polynomial by inserting the tabulated derivatives into the polynomial formula and simplifying zero terms.
-    params: {}
-    bindings: [{in: stem, text: 'Write the third-degree Taylor polynomial for \(f\) centered at \(x=<<center>>\)'}]
-    answer: {text: '\(P_3(x)=1+x+\frac{x^2}{2}+\frac{x^3}{6}\)'}
+      - type: paragraph
+        text: >-
+          Write the third-degree Taylor polynomial for \(f\) centered at \(x = 0\).
+          Show how the table values determine the coefficients.
+    task: 'Write the third-degree Taylor polynomial for \(f\) centered at \(x = 0\)'
+    skeleton: >-
+      Use a derivative table to build the factorial-scaled coefficients of a Taylor polynomial.
+    bindings:
+      - in: stem
+        text: >-
+          Write the third-degree Taylor polynomial for \(f\) centered at \(x = <<center>>\).
+          Show how the table values determine the coefficients.
+    answer:
+      text: '\(P(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6}\)'
     solution:
-      - {type: paragraph, text: 'The Taylor formula at zero is \(P_3(x)=f(0)+f\prime(0)x+f\prime\prime(0)x^2/2!+f\prime\prime\prime(0)x^3/3!\). The table gives 1 for each derivative value.'}
-      - {type: math-display, tex: 'P_3(x)=1+x+\frac{x^2}{2}+\frac{x^3}{6}'}
-    methods: [{name: taylor-formula, summary: 'Substitute the function and derivative values at the center into the Taylor polynomial formula through degree three.'}]
-    space: {pages: 1, fits: 'The formula and one substitution line fit in a few handwritten lines.'}
+      - type: math-display
+        tex: 'P(x) = f(0) + f''(0)x + \frac{f''''(0)x^2}{2!} + \frac{f''''''(0)x^3}{3!}'
+      - type: paragraph
+        text: 'Each of the four values in the table is \(1\), including \(f(0)\).'
+      - type: math-display
+        tex: 'P(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6}'
+    methods:
+      - name: taylor-formula
+        summary: Substitute the tabulated function and derivative values into the Taylor formula through degree three.
+    space: {pages: 1, fits: 'The general form and the substituted polynomial fit in two lines.'}
     rubric:
-      - {id: a1, skill_group: "2.A-2.B", kind: procedure, earns: 'Uses the Taylor polynomial formula through degree three with derivatives evaluated at the center.', not_earned: 'Uses the wrong center or omits the Taylor factorial denominators.', methods: [taylor-formula], examples: {earning: {response: '\(P_3=f(0)+f\prime(0)x+f\prime\prime(0)x^2/2!+f\prime\prime\prime(0)x^3/3!\)', verdict: 'Earned: the correct Taylor formula is shown.'}, not_earning: {response: '\(P_3=f(0)+f\prime(0)x+f\prime\prime(0)x^2+f\prime\prime\prime(0)x^3\)', verdict: 'Not earned: the factorial denominators are missing.'}}}
-      - {id: a2, skill_group: "1.E-1.F", kind: procedure, earns: 'Substitutes the tabulated value 1 for each derivative.', not_earned: 'Uses a table value other than 1 or treats a derivative as zero.', methods: [taylor-formula], depends: {rule: follows, point: a1}, examples: {earning: {response: '\(1+1x+1x^2/2!+1x^3/3!\)', verdict: 'Earned: each tabulated derivative value is substituted.'}, not_earning: {response: '\(1+x+x^2/2!\)', verdict: 'Not earned: the third derivative term is omitted.'}}}
-      - {id: a3, skill_group: "4.A-4.E", kind: notation, earns: 'Writes the simplified polynomial \(1+x+x^2/2+x^3/6\).', not_earned: 'Gives an expression that is not equivalent to the polynomial.', methods: [taylor-formula], depends: {rule: follows, point: a2}, examples: {earning: {response: '\(1+x+\frac{x^2}{2}+\frac{x^3}{6}\)', verdict: 'Earned: this is the simplified polynomial.'}, not_earning: {response: '\(1+x+x^2+x^3\)', verdict: 'Not earned: the factorial coefficients are absent.'}}}
+      - id: a1
+        skill_group: 2.A-2.B
+        kind: procedure
+        earns: >-
+          Matches the derivative of each order at zero to the corresponding power of \(x\)
+          and divides by the factorial of that order through the cubic term. Accept the Taylor
+          formula or equivalent coefficient work.
+        not_earned: Uses the wrong center or omits the factorial scaling on the quadratic or cubic term.
+        methods: [taylor-formula]
+        examples:
+          earning:
+            response: '\(P(x) = f(0) + f''(0)x + \frac{f''''(0)x^2}{2!} + \frac{f''''''(0)x^3}{3!}\)'
+            verdict: 'Earned: the four entries are matched to the correct powers and factorials.'
+          not_earning:
+            response: '\(P(x) = f(0) + f''(0)x + f''''(0)x^2 + f''''''(0)x^3\)'
+            verdict: 'Not earned: the quadratic and cubic terms are missing their factorial divisors.'
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Uses \(1\) for the function value and each of the three derivative values in the coefficient
+          work. Judge the substitution against the student's setup even if a factorial was omitted.
+        not_earned: Uses an incorrect entry or omits a table entry from the coefficient work.
+        methods: [taylor-formula]
+        depends: {rule: follows, point: a1}
+        examples:
+          earning:
+            response: '\(P(x) = 1 + 1x + \frac{1x^2}{2!} + \frac{1x^3}{3!}\)'
+            verdict: 'Earned: all four tabulated values are substituted.'
+          not_earning:
+            response: '\(P(x) = 0 + 1x + \frac{1x^2}{2!} + \frac{1x^3}{3!}\)'
+            verdict: 'Not earned: the table gives a constant term of one.'
+      - id: a3
+        skill_group: 4.A-4.E
+        kind: notation
+        earns: >-
+          Writes the result as a finite polynomial, \(1 + x + \frac{x^2}{2} + \frac{x^3}{6}\)
+          or an equivalent expression. Accept a finite polynomial consistent with the student's
+          earlier coefficients, including exact factorial form.
+        not_earned: Presents an infinite series, gives only a list of coefficients, or changes a coefficient in simplifying.
+        methods: [taylor-formula]
+        depends: {rule: follows, point: a2}
+        examples:
+          earning:
+            response: '\(P(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6}\)'
+            verdict: 'Earned: writes the result as a finite polynomial with exact coefficients.'
+          not_earning:
+            response: '\(P(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \cdots\)'
+            verdict: 'Not earned: the ellipsis presents the result as a series.'
   - part: b
-    slot: {strand: u10-lagrange, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    slot:
+      strand: u10-lagrange
+      calculator: {class: none, ops: []}
+      answer_form: exact-number
+      check: exact
+      method_named: false
+      seconds: 180
     tags: {unit: 10, skill_groups: ["3.B-3.D"]}
     stem:
-      - {type: paragraph, text: 'Use the Lagrange error bound to give an upper bound for the error in using \(P_3(1/2)\) to approximate \(f(1/2)\).'}
-    task: 'Use the Lagrange error bound to give an upper bound for the error in using \(P_3(1/2)\) to approximate \(f(1/2)\)'
-    skeleton: Apply the Lagrange remainder bound using a maximum of the fourth derivative over the closed interval between center and target.
-    params: {target: '0.5'}
-    bindings: [{in: stem, text: 'Use the Lagrange error bound to give an upper bound for the error in using \(P_3(<<target>>)\) to approximate \(f(<<target>>)\)'}]
-    answer: {text: 'The error is at most \(e^{1/2}/384\).', value: 'e^(1/2)/384'}
+      - type: paragraph
+        text: >-
+          Let \(P\) be the third-degree Taylor polynomial for \(f\) centered at \(x = 0\).
+          You may use \(e^{0.5} < 2\).
+      - type: paragraph
+        text: >-
+          Find the upper bound on the error in approximating \(f(0.5)\) by \(P(0.5)\)
+          that results from using \(2\) as a bound on the magnitude of the fourth derivative.
+          Justify both bounds.
+    task: >-
+      Find the upper bound on the error in approximating \(f(0.5)\) by \(P(0.5)\)
+      that results from using \(2\) as a bound on the magnitude of the fourth derivative
+    skeleton: >-
+      Verify a supplied derivative bound on the segment to the evaluation point and use it
+      to compute a Lagrange remainder bound.
+    params: {target: '0.5', upper: 2}
+    bindings:
+      - in: stem
+        at: '0'
+        text: >-
+          Let \(P\) be the third-degree Taylor polynomial for \(f\) centered at \(x = <<center>>\).
+          You may use \(e^{<<target>>} < <<upper>>\).
+      - in: stem
+        at: '1'
+        text: >-
+          Find the upper bound on the error in approximating \(f(<<target>>)\) by \(P(<<target>>)\)
+          that results from using \(<<upper>>\) as a bound on the magnitude of the fourth derivative.
+          Justify both bounds.
+    answer:
+      text: 'The absolute error is at most \(\frac{1}{192}\).'
+      value: '1/192'
     solution:
-      - {type: paragraph, text: 'For a degree-three Taylor polynomial, \(|R_3(x)|\le M|x|^4/4!\). Here \(f^{(4)}(x)=e^x\), whose maximum on \([0,1/2]\) is \(e^{1/2}\).'}
-      - {type: math-display, tex: '|R_3(1/2)|\le\frac{e^{1/2}(1/2)^4}{4!}=\frac{e^{1/2}}{384}'}
-    methods: [{name: lagrange-remainder, summary: 'Bound the fourth derivative on the interval from the center to the target and substitute the distance into the Lagrange remainder formula.'}]
-    space: {pages: 1, fits: 'The derivative maximum and one bound calculation fit in two lines.'}
+      - type: paragraph
+        text: >-
+          Since \(f^{(4)}(t) = e^t\) is positive and increasing, its magnitude on \([0, 0.5]\)
+          is at most \(e^{0.5} < 2\). Apply the Lagrange remainder bound with \(M = 2\)
+          and a distance of \(\frac{1}{2}\) from the center.
+      - type: math-display
+        tex: '\left|f(0.5) - P(0.5)\right| \le \frac{2(\frac{1}{2})^4}{4!} = \frac{1}{192}'
+    methods:
+      - name: lagrange-remainder
+        summary: Bound the magnitude of the fourth derivative throughout the interval and apply the degree-three remainder formula.
+    space: {pages: 1, fits: 'The derivative bound and the error calculation fit in two lines.'}
     rubric:
-      - {id: b1, skill_group: "3.B-3.D", kind: justification, earns: 'Identifies a valid maximum \(M=e^{1/2}\) for \(|f^{(4)}|\) on \([0,1/2]\).', not_earned: 'Uses a maximum that does not bound the fourth derivative throughout the interval.', methods: [lagrange-remainder], examples: {earning: {response: '\(f^{(4)}(x)=e^x\le e^{1/2}\) for \(0\le x\le1/2\)', verdict: 'Earned: the derivative is bounded on the full interval.'}, not_earning: {response: '\(M=1\)', verdict: 'Not earned: 1 does not bound \(e^x\) on the interval.'}}}
-      - {id: b2, skill_group: "3.B-3.D", kind: justification, earns: 'Applies \(M|x|^4/4!\) with distance \(1/2\), obtaining \(e^{1/2}/384\).', not_earned: 'Uses the wrong remainder power, factorial, or distance.', methods: [lagrange-remainder], depends: {rule: requires, point: b1}, examples: {earning: {response: '\(|R_3(1/2)|\le e^{1/2}(1/2)^4/4!=e^{1/2}/384\)', verdict: 'Earned: the degree-three remainder bound is evaluated correctly.'}, not_earning: {response: '\(|R_3(1/2)|\le e^{1/2}(1/2)^3/3!\)', verdict: 'Not earned: the remainder uses the wrong power and factorial.'}}}
+      - id: b1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Shows that \(\left|f^{(4)}(t)\right| = e^t \le e^{0.5} < 2\) for \(0 \le t \le 0.5\),
+          using that the exponential is positive and increasing or giving an equivalent justification
+          over the full interval.
+        not_earned: Checks the fourth derivative at an endpoint without justifying the bound throughout the interval.
+        methods: [lagrange-remainder]
+        examples:
+          earning:
+            response: >-
+              Since \(e^t\) is positive and increasing, \(\left|f^{(4)}(t)\right| = e^t \le e^{0.5} < 2\)
+              for \(0 \le t \le 0.5\).
+            verdict: 'Earned: justifies the bound on the magnitude of the fourth derivative over the full interval.'
+          not_earning:
+            response: '\(f^{(4)}(0) = 1 < 2\), so \(2\) is an upper bound.'
+            verdict: 'Not earned: a value at the center alone cannot establish a bound throughout the interval.'
+      - id: b2
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Uses the fourth power of the distance and the fourth factorial to obtain
+          \(\frac{2(\frac{1}{2})^4}{4!} = \frac{1}{192}\) as a bound on the absolute error.
+          Accept equivalent exact forms.
+        not_earned: >-
+          Uses the wrong power, factorial, distance, or derivative bound, or gives a value
+          without connecting it to the remainder.
+        methods: [lagrange-remainder]
+        depends: {rule: requires, point: b1}
+        examples:
+          earning:
+            response: >-
+              Since \(e^t\) is positive and increasing, \(\left|f^{(4)}(t)\right| = e^t \le e^{0.5} < 2\)
+              for \(0 \le t \le 0.5\). Therefore
+              \(\left|f(0.5) - P(0.5)\right| \le \frac{2(\frac{1}{2})^4}{4!} = \frac{1}{192}\).
+            verdict: 'Earned: verifies the derivative bound and uses it in the degree-three remainder formula.'
+          not_earning:
+            response: >-
+              Since \(e^t\) is positive and increasing, \(\left|f^{(4)}(t)\right| = e^t \le e^{0.5} < 2\)
+              for \(0 \le t \le 0.5\). Therefore
+              \(\left|f(0.5) - P(0.5)\right| \le \frac{2(\frac{1}{2})^3}{3!} = \frac{1}{24}\).
+            verdict: 'Not earned: the error calculation uses the third power and third factorial.'
   - part: c
-    slot: {strand: u10-taylor-series, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    slot:
+      strand: u10-taylor-series
+      calculator: {class: none, ops: []}
+      answer_form: statement
+      check: editorial
+      method_named: false
+      seconds: 180
     tags: {unit: 10, skill_groups: ["3.B-3.D", "3.E-3.G"]}
     stem:
-      - {type: paragraph, text: 'Does the Taylor series for \(f\) centered at \(x=0\) converge to \(f(x)\) for every real \(x\)? Justify your answer.'}
-    task: 'Does the Taylor series for \(f\) centered at \(x=0\) converge to \(f(x)\) for every real \(x\)'
-    skeleton: Identify the Taylor series of the exponential function and use its infinite radius of convergence and equality to the function.
-    params: {}
-    bindings: [{in: stem, text: 'Does the Taylor series for \(f\) centered at \(x=<<center>>\) converge to \(f(x)\) for every real \(x\)'}]
-    answer: {text: 'Yes; the Taylor series is the exponential series and converges to e^x for all real x.'}
+      - type: paragraph
+        text: >-
+          Write the Taylor series for \(f\) centered at \(x = 0\) and evaluated at \(x = -1\).
+          Does this series sum to \(f(-1)\)? Justify your answer.
+    task: 'Write the Taylor series for \(f\) centered at \(x = 0\) and evaluated at \(x = -1\)'
+    skeleton: >-
+      Evaluate the exponential Taylor series at a negative input and justify equality
+      to the function value.
+    params: {input: -1}
+    bindings:
+      - in: stem
+        text: >-
+          Write the Taylor series for \(f\) centered at \(x = <<center>>\) and evaluated at \(x = <<input>>\).
+          Does this series sum to \(f(<<input>>)\)? Justify your answer.
+    answer:
+      text: 'Yes. The series \(\sum_{n=0}^{\infty} \frac{(-1)^n}{n!}\) sums to \(e^{-1} = f(-1)\).'
     solution:
-      - {type: paragraph, text: 'The series is \(\sum_{n=0}^\infty x^n/n!\). Its ratio test gives limit \(|x|/(n+1)\to0\) for every real x, and the exponential Maclaurin series equals \(e^x\). Thus it converges to \(f(x)\) for every real x.'}
-    methods: [{name: exponential-series, summary: 'Recognize the Maclaurin series for the exponential function, which converges to the function for all real inputs.'}]
-    space: {pages: 1, fits: 'A short series identification and convergence explanation fit in a few lines.'}
+      - type: paragraph
+        text: >-
+          Every derivative of \(f\) at zero equals one. Thus the Taylor series at \(x = -1\)
+          is \(\sum_{n=0}^{\infty} \frac{(-1)^n}{n!}\).
+      - type: paragraph
+        text: >-
+          On \([-1, 0]\), every derivative has magnitude at most one. The error after
+          degree \(n\) is at most \(\frac{1}{(n + 1)!}\), which tends to zero.
+          Therefore the series sums to \(e^{-1} = f(-1)\).
+    methods:
+      - name: exponential-series
+        summary: Evaluate the known exponential Maclaurin series at the specified input and use its equality to the exponential there.
+      - name: vanishing-remainder
+        summary: Construct the series from the derivatives at zero and show its remainder tends to zero at the given input.
+    space: {pages: 1, fits: 'The series and the justification of its sum fit in a few handwritten lines.'}
     rubric:
-      - {id: c1, skill_group: "3.B-3.D", kind: justification, earns: 'States yes and identifies the series as \(\sum x^n/n!\), with convergence for every real x.', not_earned: 'Claims convergence only on a finite interval or gives no series/convergence reason.', methods: [exponential-series], examples: {earning: {response: 'Yes. \(\sum_{n=0}^\infty x^n/n!\) converges for all real x.', verdict: 'Earned: identifies the series and its full convergence domain.'}, not_earning: {response: 'It converges only for \(|x|<1\).', verdict: 'Not earned: the radius is not 1.'}}}
-      - {id: c2, skill_group: "3.E-3.G", kind: justification, earns: 'Explains that the Taylor series sums to \(e^x=f(x)\) for all real x.', not_earned: 'Gives convergence without establishing that the sum equals f.', methods: [exponential-series], depends: {rule: follows, point: c1}, examples: {earning: {response: 'This is the Maclaurin series for \(e^x\), so its sum is \(f(x)\).', verdict: 'Earned: connects the series sum to the function.'}, not_earning: {response: 'The ratio test proves convergence.', verdict: 'Not earned: convergence alone does not identify the sum.'}}}
+      - id: c1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Gives \(\sum_{n=0}^{\infty} \frac{(-1)^n}{n!}\) or an equivalent infinite series at \(x = -1\)
+          with its terms and indexing unambiguous.
+        not_earned: Gives the series only in terms of \(x\), drops the alternating sign, or gives only a finite partial sum.
+        methods: [exponential-series, vanishing-remainder]
+        examples:
+          earning:
+            response: '\(\sum_{n=0}^{\infty} \frac{(-1)^n}{n!}\)'
+            verdict: 'Earned: the series is evaluated at negative one, including sign and factorial.'
+          not_earning:
+            response: '\(\sum_{n=0}^{\infty} \frac{1}{n!}\)'
+            verdict: 'Not earned: the sign of the odd terms is wrong.'
+      - id: c2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Concludes that the series sums to \(f(-1)\). Invokes the known identity for the exponential
+          Maclaurin series at negative one or proves equality by showing that the remainder there
+          tends to zero.
+        not_earned: Establishes convergence without identifying the sum or asserts equality without justification.
+        methods: [exponential-series, vanishing-remainder]
+        examples:
+          earning:
+            response: >-
+              Every derivative is at most one on \([-1, 0]\), so the magnitude of the remainder
+              at negative one is at most \(\frac{1}{(n + 1)!}\), which tends to zero.
+              Yes, the sum is \(f(-1)\).
+            verdict: 'Earned: a vanishing remainder gives equality with the function at negative one.'
+          not_earning:
+            response: The series converges by the alternating series test, so its sum is the function value.
+            verdict: 'Not earned: the alternating series test alone does not establish what the series sums to.'
   - part: d
-    slot: {strand: u10-interval, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    slot:
+      strand: u10-interval
+      calculator: {class: none, ops: []}
+      answer_form: statement
+      check: editorial
+      method_named: false
+      seconds: 180
     tags: {unit: 10, skill_groups: ["3.B-3.D", "3.E-3.G"]}
     stem:
-      - {type: paragraph, text: 'State the interval of convergence of the Taylor series for \(f\) centered at \(x=0\), and explain how the endpoints are treated.'}
-    task: 'State the interval of convergence of the Taylor series for \(f\) centered at \(x=0\), and explain how the endpoints are treated'
-    skeleton: Use the Taylor series convergence domain to state the interval and whether finite endpoints require separate tests.
-    params: {}
-    bindings: [{in: stem, text: 'State the interval of convergence of the Taylor series for \(f\) centered at \(x=<<center>>\), and explain how the endpoints are treated'}]
-    answer: {text: 'The interval is \((−∞,∞)\); there are no finite endpoints to test.'}
+      - type: paragraph
+        text: >-
+          Find the interval of convergence of the Taylor series for \(f\) centered at \(x = 0\).
+          Justify your answer, including whether any endpoints require separate tests.
+    task: 'Find the interval of convergence of the Taylor series for \(f\) centered at \(x = 0\)'
+    skeleton: >-
+      Compare successive exponential Taylor terms to determine the convergence interval
+      and explain whether endpoint testing applies.
+    bindings:
+      - in: stem
+        text: >-
+          Find the interval of convergence of the Taylor series for \(f\) centered at \(x = <<center>>\).
+          Justify your answer, including whether any endpoints require separate tests.
+    answer:
+      text: 'The interval is \((-\infty, \infty)\). There are no finite endpoints to test.'
     solution:
-      - {type: paragraph, text: 'The ratio test gives convergence for every real x, so the interval of convergence is \((−\infty,\infty)\). It has no finite endpoints, so no endpoint tests are needed.'}
-    methods: [{name: ratio-test-domain, summary: 'Apply the ratio test to the exponential series and state the resulting real interval, noting there are no finite endpoints.'}]
-    space: {pages: 1, fits: 'The interval and a one-sentence endpoint explanation fit in two lines.'}
+      - type: paragraph
+        text: >-
+          The terms are \(a_n = \frac{x^n}{n!}\). For each fixed \(x \ne 0\),
+          the ratio \(\left|\frac{a_{n+1}}{a_n}\right| = \frac{|x|}{n + 1}\) tends to zero.
+          At \(x = 0\), all terms after the constant term are zero.
+      - type: paragraph
+        text: >-
+          The series therefore converges for every real \(x\). The interval is \((-\infty, \infty)\),
+          which has no finite endpoints to test.
+    methods:
+      - name: ratio-test-domain
+        summary: Apply the ratio test at each nonzero real input and check the center directly.
+      - name: exponential-series-domain
+        summary: Use the known convergence of the exponential Maclaurin series on the full real line.
+    space: {pages: 1, fits: 'The convergence argument and endpoint explanation fit in a few lines.'}
     rubric:
-      - {id: d1, skill_group: "3.B-3.D", kind: justification, earns: 'States the interval of convergence as all real numbers, \((−\infty,\infty)\).', not_earned: 'Gives a finite radius or excludes real values.', methods: [ratio-test-domain], examples: {earning: {response: '\((−\infty,\infty)\)', verdict: 'Earned: gives the full real interval.'}, not_earning: {response: '\((-1,1)\)', verdict: 'Not earned: this is not the exponential series interval.'}}}
-      - {id: d2, skill_group: "3.E-3.G", kind: justification, earns: 'Explains that there are no finite endpoints and therefore no separate endpoint tests.', not_earned: 'Claims finite endpoints need testing or omits the requested endpoint explanation.', methods: [ratio-test-domain], depends: {rule: follows, point: d1}, examples: {earning: {response: 'There are no finite endpoints to test.', verdict: 'Earned: correctly explains endpoint treatment.'}, not_earning: {response: 'Test both endpoints separately.', verdict: 'Not earned: the interval has no finite endpoints.'}}}
+      - id: d1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Gives \((-\infty, \infty)\) or all real numbers, supported by the ratio test and
+          convergence at the center or another valid argument for convergence everywhere.
+        not_earned: Gives a finite interval or states an interval without a valid convergence argument.
+        methods: [ratio-test-domain, exponential-series-domain]
+        examples:
+          earning:
+            response: >-
+              For \(x \ne 0\) the absolute ratio is \(\frac{|x|}{n + 1} \to 0\), and only the
+              constant term is nonzero at \(x = 0\). The interval is \((-\infty, \infty)\).
+            verdict: 'Earned: the argument accounts for all real inputs.'
+          not_earning:
+            response: '\((-1, 1)\), because the ratio is \(|x|\).'
+            verdict: 'Not earned: the ratio is divided by \(n + 1\) because the coefficients contain factorials.'
+      - id: d2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: Explains that the interval has no finite endpoints, so there are no endpoint values to test.
+        not_earned: Treats infinity as a value to substitute or leaves endpoint testing unexplained.
+        methods: [ratio-test-domain, exponential-series-domain]
+        examples:
+          earning:
+            response: The interval contains every real number, so there are no finite endpoints to test.
+            verdict: 'Earned: explains why no separate endpoint tests apply.'
+          not_earning:
+            response: 'Substitute \(x = -\infty\) and \(x = \infty\) to check convergence at both endpoints.'
+            verdict: 'Not earned: infinity is not an input value for the series.'
