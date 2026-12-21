@@ -6082,136 +6082,393 @@ editorial:
   - sat-1-F018
   - sat-1-F019
   - sat-1-F020
+- id: sat-1-E003
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q01
+  - sat-1-r1-q02
+  - sat-1-r1-q03
+  - sat-1-r1-q04
+  - sat-1-r1-q05
+  - sat-1-r1-q06
+  - sat-1-r1-q07
+  - sat-1-r1-q08
+  - sat-1-r1-q09
+  - sat-1-r1-q10
+  - sat-1-r1-q11
+  - sat-1-r1-q12
+  - sat-1-r1-q13
+  - sat-1-r1-q14
+  - sat-1-r1-q15
+  - sat-1-r1-q16
+  - sat-1-r1-q17
+  - sat-1-r1-q18
+  - sat-1-r1-q19
+  - sat-1-r1-q20
+  - sat-1-r1-q21
+  - sat-1-r1-q22
+  - sat-1-r1-q23
+  - sat-1-r1-q24
+  - sat-1-r1-q25
+  - sat-1-r1-q26
+  - sat-1-r1-q27
+  - sat-1-r2-lower-q01
+  - sat-1-r2-lower-q02
+  - sat-1-r2-lower-q03
+  - sat-1-r2-lower-q04
+  - sat-1-r2-lower-q05
+  - sat-1-r2-lower-q06
+  - sat-1-r2-lower-q07
+  - sat-1-r2-lower-q08
+  - sat-1-r2-lower-q09
+  - sat-1-r2-lower-q10
+  - sat-1-r2-lower-q11
+  - sat-1-r2-lower-q12
+  - sat-1-r2-lower-q13
+  - sat-1-r2-lower-q14
+  - sat-1-r2-lower-q15
+  - sat-1-r2-lower-q16
+  - sat-1-r2-lower-q17
+  - sat-1-r2-lower-q18
+  - sat-1-r2-lower-q19
+  - sat-1-r2-lower-q20
+  - sat-1-r2-lower-q21
+  - sat-1-r2-lower-q22
+  - sat-1-r2-lower-q23
+  - sat-1-r2-lower-q24
+  - sat-1-r2-lower-q25
+  - sat-1-r2-lower-q26
+  - sat-1-r2-lower-q27
+  - sat-1-r2-upper-q01
+  - sat-1-r2-upper-q02
+  - sat-1-r2-upper-q03
+  - sat-1-r2-upper-q04
+  - sat-1-r2-upper-q05
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q10
+  - sat-1-r2-upper-q11
+  - sat-1-r2-upper-q12
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q15
+  - sat-1-r2-upper-q16
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q19
+  - sat-1-r2-upper-q20
+  - sat-1-r2-upper-q21
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q23
+  - sat-1-r2-upper-q24
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  - sat-1-r2-upper-q27
+  source_sha256: 3af505bf575361c2698b76e0a4aaa80db8837e2a7580ffaf95d2585a3b403ae3
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-two.md
+  findings:
+  - sat-1-F026
+  - sat-1-F027
+  - sat-1-F028
+  - sat-1-F029
+  - sat-1-F030
+  - sat-1-F031
+  - sat-1-F032
+- id: sat-1-E004
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m1-q01
+  - sat-1-m1-q02
+  - sat-1-m1-q03
+  - sat-1-m1-q04
+  - sat-1-m1-q05
+  - sat-1-m1-q06
+  - sat-1-m1-q07
+  - sat-1-m1-q08
+  - sat-1-m1-q09
+  - sat-1-m1-q10
+  - sat-1-m1-q11
+  - sat-1-m1-q12
+  - sat-1-m1-q13
+  - sat-1-m1-q14
+  - sat-1-m1-q15
+  - sat-1-m1-q16
+  - sat-1-m1-q17
+  - sat-1-m1-q18
+  - sat-1-m1-q19
+  - sat-1-m1-q20
+  - sat-1-m1-q21
+  - sat-1-m1-q22
+  - sat-1-m2-lower-q01
+  - sat-1-m2-lower-q02
+  - sat-1-m2-lower-q03
+  - sat-1-m2-lower-q04
+  - sat-1-m2-lower-q05
+  - sat-1-m2-lower-q06
+  - sat-1-m2-lower-q07
+  - sat-1-m2-lower-q08
+  - sat-1-m2-lower-q09
+  - sat-1-m2-lower-q10
+  - sat-1-m2-lower-q11
+  - sat-1-m2-lower-q12
+  - sat-1-m2-lower-q13
+  - sat-1-m2-lower-q14
+  - sat-1-m2-lower-q15
+  - sat-1-m2-lower-q16
+  - sat-1-m2-lower-q17
+  - sat-1-m2-lower-q18
+  - sat-1-m2-lower-q19
+  - sat-1-m2-lower-q20
+  - sat-1-m2-lower-q21
+  - sat-1-m2-lower-q22
+  - sat-1-m2-upper-q01
+  - sat-1-m2-upper-q02
+  - sat-1-m2-upper-q03
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q05
+  - sat-1-m2-upper-q06
+  - sat-1-m2-upper-q07
+  - sat-1-m2-upper-q08
+  - sat-1-m2-upper-q09
+  - sat-1-m2-upper-q10
+  - sat-1-m2-upper-q11
+  - sat-1-m2-upper-q12
+  - sat-1-m2-upper-q13
+  - sat-1-m2-upper-q14
+  - sat-1-m2-upper-q15
+  - sat-1-m2-upper-q16
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q18
+  - sat-1-m2-upper-q19
+  - sat-1-m2-upper-q20
+  - sat-1-m2-upper-q21
+  - sat-1-m2-upper-q22
+  source_sha256: e6e8a289eb980d581225540cb3a99b4dffa41202558d10896485a5ba3f250205
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-round-two.md
+  findings:
+  - sat-1-F021
+  - sat-1-F022
+  - sat-1-F023
+  - sat-1-F024
+  - sat-1-F025
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
   kind: ambiguity
   status: open
-  summary: "\u2018Accordingly\u2019 can reasonably connect the price listings in sentence two to the combined\
-    \ record in sentence three. Replace A with a transition that cannot express this result, or revise\
-    \ the bridge and rationale to establish a single relationship."
+  summary: ‘Accordingly’ can reasonably connect the price listings in sentence two to the combined record in sentence
+    three. Replace A with a transition that cannot express this result, or revise the bridge and rationale to establish
+    a single relationship.
 - id: sat-1-F002
   item: sat-1-r1-q25
   kind: rationale
   status: open
-  summary: D says the reading room now shares the building with the archive, but the notes only say the
-    building now holds an archive. Keep D faithful to the notes if its intended flaw is relevance, or
-    explain its unsupported coexistence claim.
+  summary: D says the reading room now shares the building with the archive, but the notes only say the building
+    now holds an archive. Keep D faithful to the notes if its intended flaw is relevance, or explain its unsupported
+    coexistence claim.
 - id: sat-1-F003
   item: sat-1-r2-lower-q11
   kind: figure
   status: open
-  summary: Replace the gray square legend swatches with the actual solid/filled and dashed/open line symbols.
-    Where equal-value markers coincide, preserve visibility of both series with an overlay treatment and
-    a single shared value label.
+  summary: Replace the gray square legend swatches with the actual solid/filled and dashed/open line symbols. Where
+    equal-value markers coincide, preserve visibility of both series with an overlay treatment and a single shared
+    value label.
 - id: sat-1-F004
   item: sat-1-r2-lower-q14
   kind: scope
   status: open
-  summary: "Replace \u2018families that had moved in\u2019 with a formulation about households headed\
-    \ by people who moved in from outside the county. Align the rationale with the residence measure in\
-    \ the census returns."
+  summary: Replace ‘families that had moved in’ with a formulation about households headed by people who moved in
+    from outside the county. Align the rationale with the residence measure in the census returns.
 - id: sat-1-F005
   item: sat-1-r2-upper-q02
   kind: rationale
   status: open
-  summary: "Revise the explanation for B. Fanciful detail can be abundant and specific. Explain that the\
-    \ blank describes the apparent precision responsible for the reviewers\u2019 praise, while the reconstruction\
-    \ is disclosed afterward."
+  summary: Revise the explanation for B. Fanciful detail can be abundant and specific. Explain that the blank describes
+    the apparent precision responsible for the reviewers’ praise, while the reconstruction is disclosed afterward.
 - id: sat-1-F006
   item: sat-1-r2-upper-q10
   kind: scope
   status: open
-  summary: Give the stationmaster a comparison showing dairy dominated shipments or narrow the claim to
-    frequent dairy shipping. As written, the lone cargo option can be chosen by topic and cannot substantiate
-    the stated predominance.
+  summary: Give the stationmaster a comparison showing dairy dominated shipments or narrow the claim to frequent
+    dairy shipping. As written, the lone cargo option can be chosen by topic and cannot substantiate the stated
+    predominance.
 - id: sat-1-F007
   item: sat-1-r2-upper-q11
   kind: figure
   status: open
-  summary: Replace the gray square legend keys with the actual solid/filled and dashed/open line samples.
-    The current legend encodes series by a grayscale difference the plotted lines do not use.
+  summary: Replace the gray square legend keys with the actual solid/filled and dashed/open line samples. The current
+    legend encodes series by a grayscale difference the plotted lines do not use.
 - id: sat-1-F008
   item: sat-1-r2-upper-q11
   kind: rationale
   status: open
-  summary: "B\u2019s initial readings are accurate, but the graph does not establish that the storm surge\
-    \ had yet to arrive. Remove that timing claim from B or acknowledge its lack of support in the explanation."
+  summary: B’s initial readings are accurate, but the graph does not establish that the storm surge had yet to arrive.
+    Remove that timing claim from B or acknowledge its lack of support in the explanation.
 - id: sat-1-F009
   item: sat-1-r2-upper-q22
   kind: ambiguity
   status: open
-  summary: "Both \u2018For instance\u2019 and \u2018Nevertheless\u2019 have clear antecedents. Replace\
-    \ B with a distractor that cannot express contrast, or rewrite the opening so the example does not\
-    \ also rebut an earlier assertion."
+  summary: Both ‘For instance’ and ‘Nevertheless’ have clear antecedents. Replace B with a distractor that cannot
+    express contrast, or rewrite the opening so the example does not also rebut an earlier assertion.
 - id: sat-1-F010
   item: sat-1-m1-q03
   kind: provenance
   status: open
-  summary: "Correct the provenance statement from \u201Corchard project\u201D to \u201Cvineyard watering\
-    \ project\u201D so it matches the student stem and registered setting."
+  summary: Correct the provenance statement from “orchard project” to “vineyard watering project” so it matches
+    the student stem and registered setting.
 - id: sat-1-F011
   item: sat-1-m1-q16
   kind: time
   status: open
-  summary: The shortest route is one two-step linear equation and one substitution. Recalibrate the hard
-    105-second estimate or add reasoning demand within linear-function composition.
+  summary: The shortest route is one two-step linear equation and one substitution. Recalibrate the hard 105-second
+    estimate or add reasoning demand within linear-function composition.
 - id: sat-1-F012
   item: sat-1-m1-q20
   kind: rationale
   status: open
-  summary: The slot specifies a fit, but its calculator path records two arithmetic checks. Add a regression
-    result with slope 3 and intercept 12, and retain the centroid test as a second way to select the correct
-    option.
+  summary: The slot specifies a fit, but its calculator path records two arithmetic checks. Add a regression result
+    with slope 3 and intercept 12, and retain the centroid test as a second way to select the correct option.
 - id: sat-1-F013
   item: sat-1-m2-lower-q01
   kind: clue
   status: open
-  summary: "Delete \u201Cexponential\u201D from the stem to make the linear and quadratic alternatives\
-    \ competitive, or use four exponential alternatives and make at least two share the initial value."
+  summary: Delete “exponential” from the stem to make the linear and quadratic alternatives competitive, or use
+    four exponential alternatives and make at least two share the initial value.
 - id: sat-1-F014
   item: sat-1-m2-lower-q06
   kind: figure
   status: open
-  summary: Both stated marked heights, 15 and 7, fall between horizontal grid lines. Label the marked
-    coordinates or use one-kilometer grid subdivisions so the visual route supports exact extrapolation.
+  summary: Both stated marked heights, 15 and 7, fall between horizontal grid lines. Label the marked coordinates
+    or use one-kilometer grid subdivisions so the visual route supports exact extrapolation.
 - id: sat-1-F015
   item: sat-1-m2-lower-q12
   kind: ambiguity
   status: open
-  summary: "Specify the population mean of riders\u2019 reported typical trip times in the stem, options\
-    \ and rationale. This survey gives each rider equal weight through one self-reported value per rider."
+  summary: Specify the population mean of riders’ reported typical trip times in the stem, options and rationale.
+    This survey gives each rider equal weight through one self-reported value per rider.
 - id: sat-1-F016
   item: sat-1-m2-upper-q06
   kind: figure
   status: open
-  summary: Label (3, 15) and (5, 21) or adjust the grid to show them at intersections. Both points fall
-    between labelled tick values and minor grid lines on both dimensions, weakening the visual route to
-    an exact fee.
+  summary: Label (3, 15) and (5, 21) or adjust the grid to show them at intersections. Both points fall between
+    labelled tick values and minor grid lines on both dimensions, weakening the visual route to an exact fee.
 - id: sat-1-F017
   item: sat-1-m2-upper-q12
   kind: rationale
   status: open
-  summary: "Use \u201Cplausibly within\u201D or \u201Cwithin the reported confidence interval\u201D in\
-    \ the choices and rationale. Explain that 95% refers to repeated-sampling coverage, and remove the\
-    \ unsupported comparison of individual variability in the distractor explanation."
+  summary: Use “plausibly within” or “within the reported confidence interval” in the choices and rationale. Explain
+    that 95% refers to repeated-sampling coverage, and remove the unsupported comparison of individual variability
+    in the distractor explanation.
 - id: sat-1-F018
   item: sat-1-m2-upper-q14
   kind: scope
   status: open
-  summary: Derive the area step from the reference-sheet formula and right-triangle sine. Drop a perpendicular
-    from D to AC, equate 90 to half of AC times that height, then divide the height by AD.
+  summary: Derive the area step from the reference-sheet formula and right-triangle sine. Drop a perpendicular from
+    D to AC, equate 90 to half of AC times that height, then divide the height by AD.
 - id: sat-1-F019
   item: sat-1-m2-upper-q19
   kind: ambiguity
   status: open
-  summary: "Replace \u201Clarger than would be expected from random selection alone\u201D with wording\
-    \ about sampling variability in the estimated difference. Retain the distinction between district-level\
-    \ association and causal inference."
+  summary: Replace “larger than would be expected from random selection alone” with wording about sampling variability
+    in the estimated difference. Retain the distinction between district-level association and causal inference.
 - id: sat-1-F020
   item: sat-1-m2-upper-q21
   kind: rationale
   status: open
-  summary: "Give the direct bound 3x + y = 3(x + 2y) \u2212 5y \u2264 42 and show (14, 0) satisfies all\
-    \ three constraints. The existing vertex argument invokes an optimization rule without explaining\
-    \ it."
+  summary: Give the direct bound 3x + y = 3(x + 2y) − 5y ≤ 42 and show (14, 0) satisfies all three constraints.
+    The existing vertex argument invokes an optimization rule without explaining it.
+- id: sat-1-F021
+  item: sat-1-m1-q02
+  kind: figure
+  status: open
+  summary: 'Independent round-two evidence: Move the y = f(x) label off the right branch. The branch crosses the
+    label near SVG coordinates (312, 106).'
+- id: sat-1-F022
+  item: sat-1-m1-q16
+  kind: clue
+  status: open
+  summary: 'Independent round-two evidence: The D metadata stops after substituting 4 into 6x + 1, which yields
+    25. Include substituting 10 and adding 25 + 61 to reproduce choice D.'
+- id: sat-1-F023
+  item: sat-1-m2-lower-q14
+  kind: figure
+  status: open
+  summary: 'Independent round-two evidence: The bold title ends off the 280-unit viewport. Shorten it or widen the
+    SVG. The side and right-angle labels are fully visible.'
+- id: sat-1-F024
+  item: sat-1-m2-upper-q04
+  kind: clue
+  status: open
+  summary: 'Independent round-two evidence: Replace the fallback opener “Commuter type = Bus, Bicycle, Car” with
+    “Commute modes, in column order: bus, bicycle, car.” Commuter types label the rows.'
+- id: sat-1-F025
+  item: sat-1-m2-upper-q22
+  kind: rationale
+  status: open
+  summary: 'Independent round-two evidence: The B explanation says f(−1) = f(1) can occur only for a y-axis-symmetric
+    function. Equality at one pair does not imply evenness. Use the non-unit multiplier to rule out equality for
+    this item.'
+- id: sat-1-F026
+  item: sat-1-r1-q16
+  kind: ambiguity
+  status: open
+  summary: 'Independent round-two evidence: Replace the colon distractor with an unambiguously faulty boundary or
+    adjust the second clause so it cannot plausibly qualify the first. The rationale also treats contrast and elaboration
+    as mutually exclusive.'
+- id: sat-1-F027
+  item: sat-1-r2-lower-q11
+  kind: clue
+  status: open
+  summary: 'Independent round-two evidence: Use a larger open marker or another tie convention at noon, 2pm, 6pm
+    and 8pm. The dashed and solid lines overlap at shared values, and the open markers disappear over the solid
+    markers. The complete text description currently preserves the data.'
+- id: sat-1-F028
+  item: sat-1-r2-lower-q17
+  kind: rationale
+  status: open
+  summary: 'Independent round-two evidence: The explanation says punctuation may never separate a subject and verb.
+    Limit that rule to an unpaired mark in this construction. Paired punctuation can enclose a parenthetical between
+    subject and verb.'
+- id: sat-1-F029
+  item: sat-1-r2-lower-q18
+  kind: ambiguity
+  status: open
+  summary: 'Independent round-two evidence: Make the comma-only choice unambiguously faulty or change the item to
+    ask which punctuation most clearly marks the list. Semicolons are clearer here, but repeated stage names make
+    the all-comma reading intelligible, and the rationale overstates the rule.'
+- id: sat-1-F030
+  item: sat-1-r2-upper-q02
+  kind: ambiguity
+  status: open
+  summary: 'Independent round-two evidence: Separate apparent precision from whether some details were invented.
+    Fanciful details can be highly specific, so reviewers'' praise for apparent memory does not exclude the distractor
+    once reconstruction is revealed. Consider a more direct key such as meticulous and revise the explanation.'
+- id: sat-1-F031
+  item: sat-1-r2-upper-q08
+  kind: ambiguity
+  status: open
+  summary: 'Independent round-two evidence: Ask why Teodor is unlikely to accept, or explicitly state that he ultimately
+    refuses. His spoken answer in the current text is that he will think about it.'
+- id: sat-1-F032
+  item: sat-1-r2-upper-q12
+  kind: ambiguity
+  status: open
+  summary: 'Independent round-two evidence: Describe the improvement as greatest at a moderate glass share and smaller
+    at a high share. This makes the hypothesis compatible with the 30 percent result retaining part of the improvement
+    over zero glass.'
