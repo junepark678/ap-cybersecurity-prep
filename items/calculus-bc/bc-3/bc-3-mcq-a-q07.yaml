@@ -1,0 +1,94 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q07
+slot:
+  number: 7
+  module: mcq-a
+  unit: 3
+  strand: u3-inverse
+  skill_group: 1.E-1.F
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: table
+    concept: inverse-derivative-from-table
+stem:
+- type: paragraph
+  text: The table gives selected values of a differentiable, strictly increasing function \(f\) and its derivative.
+- type: table
+  columns: ['\(x\)', '\(f(x)\)', '\(f''(x)\)']
+  rows:
+  - ['\(3\)', '\(7\)', '\(0.2\)']
+  - ['\(6\)', '\(8\)', '\(1.1\)']
+  - ['\(7\)', '\(10\)', '\(0.25\)']
+  alt: Table of values. x = f(x), f'(x); 3 = 7, 0.2; 6 = 8, 1.1; 7 = 10, 0.25.
+- type: paragraph
+  text: Let \(g\) be the inverse of \(f\). What is the value of \(g'(7)\)?
+options:
+  A: \(0.2\)
+  B: \(3\)
+  C: \(4\)
+  D: \(5\)
+key: D
+solution:
+- type: paragraph
+  text: >-
+    The table gives \(f(3)=7\), so \(g(7)=3\). The inverse derivative formula gives
+    \(g'(7)=\frac{1}{f'(3)}=\frac{1}{0.2}=5\).
+methods:
+- name: inverse-derivative-formula
+  summary: Find the target in the output column and take the reciprocal of the derivative in that row.
+- name: differentiate-inverse-composition
+  summary: Differentiate \(g(f(x))=x\) and substitute the input that produces the target.
+distractors:
+- option: A
+  error: omit-reciprocal
+  note: Reads \(f'(3)\) at the correct preimage and reports it directly.
+- option: B
+  error: report-inverse-value
+  note: Reports \(g(7)=3\) without finding the derivative.
+- option: C
+  error: read-target-as-input
+  note: Takes the reciprocal of \(f'(7)\) instead of \(f'(3)\).
+skeleton: Locate the specified output in a derivative table and invert the slope at its corresponding input.
+params:
+  first_x: 3
+  target: 7
+  first_output: 7
+  first_slope: '0.2'
+  middle_x: 6
+  middle_output: 8
+  middle_slope: '1.1'
+  last_x: 7
+  last_output: 10
+  last_slope: '0.25'
+bindings:
+- {in: stem, at: '0', text: 'The table gives selected values of a differentiable, strictly increasing function \(f\) and its derivative.'}
+- {in: stem, at: 1.columns.0, text: '\(x\)'}
+- {in: stem, at: 1.columns.1, text: '\(f(x)\)'}
+- {in: stem, at: 1.columns.2, text: '\(f''(x)\)'}
+- {in: stem, at: 1.rows.0.0, text: '\(<<first_x>>\)'}
+- {in: stem, at: 1.rows.0.1, text: '\(<<first_output>>\)'}
+- {in: stem, at: 1.rows.0.2, text: '\(<<first_slope>>\)'}
+- {in: stem, at: 1.rows.1.0, text: '\(<<middle_x>>\)'}
+- {in: stem, at: 1.rows.1.1, text: '\(<<middle_output>>\)'}
+- {in: stem, at: 1.rows.1.2, text: '\(<<middle_slope>>\)'}
+- {in: stem, at: 1.rows.2.0, text: '\(<<last_x>>\)'}
+- {in: stem, at: 1.rows.2.1, text: '\(<<last_output>>\)'}
+- {in: stem, at: 1.rows.2.2, text: '\(<<last_slope>>\)'}
+- {in: stem, at: '2', text: 'Let \(g\) be the inverse of \(f\).'}
+- {in: stem, at: '2', text: 'What is the value of \(g''(<<target>>)\)?'}
+task: What is the value of \(g'(7)\)?
