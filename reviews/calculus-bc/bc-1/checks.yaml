@@ -2,12 +2,12 @@
 # happened: the structural validator run (bc-1-E001) and the independent editorial plan review
 # (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Forty-two
 # multiple-choice items are `drafted` (issue #355: 8 pilot, 15 in batch E, 7 in batch N, 12 in
-# batch S): each has an author-side row with its machine record and screens and no solve yet. Two
-# free-response questions (bc-1-frq-a-q02 and bc-1-frq-b-q01, issue #356) are `drafted` the same
-# way, with one row for each of their eight parts: the reference earns every point (`solvers: []`,
-# no self-solve counted as independent), the machine record comes from tests/bc_machine_frq.py and
-# the five screens are filled by the author. The other free-response questions are `planned` and
-# have no row.
+# batch S): each has an author-side row with its machine record and screens and no solve yet. The
+# six free-response questions (issue #356: bc-1-frq-a-q02 and bc-1-frq-b-q01 as the pilot, then
+# bc-1-frq-a-q01, bc-1-frq-b-q02, bc-1-frq-b-q03 and bc-1-frq-b-q04) are `drafted` the same way,
+# with one row for each of their 23 parts: the reference earns every point (`solvers: []`, no
+# self-solve counted as independent), the machine record comes from tests/bc_machine_frq.py and
+# the five screens are filled by the author.
 # A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
 # "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-1`.
 schema_version: 1
@@ -144,7 +144,7 @@ inventory:
   state: drafted
 - id: bc-1-frq-a-q01
   slot_sha256: b5095eff2a6a071507c26631f3e895f280663b809725891d30d3554d7af3038f
-  state: planned
+  state: drafted
 - id: bc-1-frq-a-q02
   slot_sha256: 72c54ba9aaed103d35745fa6ee212b00626e94642f49d7e65c3b1aa22f046728
   state: drafted
@@ -153,13 +153,13 @@ inventory:
   state: drafted
 - id: bc-1-frq-b-q02
   slot_sha256: 5571b60fa6ceb70d15c7ae907077abda2f91d03a258090eb3ae300c4bc81a742
-  state: planned
+  state: drafted
 - id: bc-1-frq-b-q03
   slot_sha256: e06352ec146b10c47d0c75230226759c0595c1dc709036c0f909e5e0902d6e2d
-  state: planned
+  state: drafted
 - id: bc-1-frq-b-q04
   slot_sha256: 30d8d09342b61fd74fbcebc1f6a5b6ccc6bab4419deb3664f9f78ff0d417b559
-  state: planned
+  state: drafted
 events:
 - id: bc-1-E001
   phase: plan
@@ -1945,6 +1945,211 @@ rows:
       detail: author-side row; time is judged after the blind solves
   status: agree
   adjudication: null
+- item: bc-1-frq-a-q01
+  part: a
+  response_format: paper
+  item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: 106.472 tons
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: numeric
+    reference: '106.4719291735'
+    methods:
+    - closed-form-antiderivative
+    - quadrature-of-the-typed-path
+    agreement: '2.7e-16'
+    rounded: '106.472'
+    truncated: '106.471'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The stem gives both rates and the start amount; the part asks for a net change and names
+        no value. The answer 106.472 appears nowhere else in the question or the form.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: clear
+      detail: 'Every part uses a net change by integration, the sign of a rate, a maximum by the first-derivative
+        test and an average rate of change: AB content, with no series, parametric, polar or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-a-q01
+  part: b
+  response_format: paper
+  item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: 'Increasing: the rate of change of the amount of grain at t = 7.7 is 0.688 tons per
+    hour, which is positive'
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: numeric
+    reference: '0.6879082038157'
+    methods:
+    - net-rate-at-the-time
+    - derivative-of-the-closed-form-change
+    agreement: '1.8e-12'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The part names t = 7.7 and asks only for the direction. The rates are close (33.788 and
+        33.1), so the bound sin > 1/2 (L > 33) does not decide it. The answer (increasing) shows only
+        that the maximum of part c is after 7.7; 7.785 is not stated.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: clear
+      detail: 'Every part uses a net change by integration, the sign of a rate, a maximum by the first-derivative
+        test and an average rate of change: AB content, with no series, parametric, polar or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-a-q01
+  part: c
+  response_format: paper
+  item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: 268.213 tons, at time t = 7.785
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  - id: c3
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: numeric
+    reference: '268.2128920578'
+    methods:
+    - root-and-closed-form-antiderivative
+    - secant-root-and-quadrature
+    agreement: '0'
+    rounded: '268.213'
+    truncated: '268.212'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The part asks for the time and the amount at that time; neither number is given anywhere.
+        The answer 268.213 and the time 7.785 appear nowhere else in the form.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: clear
+      detail: 'Every part uses a net change by integration, the sign of a rate, a maximum by the first-derivative
+        test and an average rate of change: AB content, with no series, parametric, polar or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-a-q01
+  part: d
+  response_format: paper
+  item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: 2.728 tons per hour per hour
+  points:
+  - id: d1
+    reference: true
+    solvers: []
+  - id: d2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: numeric
+    reference: '2.727892280477'
+    methods:
+    - difference-quotient
+    - mean-of-the-slope
+    agreement: '1.6e-16'
+    rounded: '2.728'
+    truncated: '2.727'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The part names the average rate of change of the loading rate over [0, 6] and its units;
+        the value 2.728 is not stated elsewhere. The units follow from the stem but not the number.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: clear
+      detail: 'Every part uses a net change by integration, the sign of a rate, a maximum by the first-derivative
+        test and an average rate of change: AB content, with no series, parametric, polar or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
 - item: bc-1-frq-a-q02
   part: a
   response_format: paper
@@ -2362,6 +2567,566 @@ rows:
       detail: 'Every part uses only the accumulation function, the first and second derivative tests and
         the extreme value theorem on a closed interval: AB content, with no series, parametric, polar
         or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q02
+  part: a
+  response_format: paper
+  item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: \(\frac{dy}{dx} = \frac{y - x}{3y - x}\)
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: structural
+    reference: \(\frac{dy}{dx} = \frac{y - x}{3y - x}\)
+    methods:
+    - substitution-against-the-implicit-quotient
+    - substitution-against-the-explicit-branch
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The stem gives the curve; the derivative formula is not stated anywhere. A formula guess
+        is not scorable without the differentiation work.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: clear
+      detail: 'Every part uses implicit differentiation, the tangent line and the second derivative: AB
+        content, with no series, parametric, polar or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q02
+  part: b
+  response_format: paper
+  item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: \(y - 2 = 2(x - 10)\), so \(y \approx \frac{9}{5}\) at \(x = 9.9\)
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: exact
+    reference: 9/5
+    methods:
+    - tangent-line-exact
+    - tangent-line-of-the-branch
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The stem names the point and the nearby x-value; the slope 2 and the value 9/5 are not stated
+        elsewhere. The wording `near (10, 2)` picks the branch; the other point with x = 9.9 is about
+        4.79, far from the tangent value.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: clear
+      detail: 'Every part uses implicit differentiation, the tangent line and the second derivative: AB
+        content, with no series, parametric, polar or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q02
+  part: c
+  response_format: paper
+  item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: x = 6, at the point (6, 6), where dy/dx = 0
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  - id: c3
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: exact
+    reference: '6'
+    methods:
+    - numerator-zero-exact
+    - greatest-height-of-the-branch
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The part asks for the x-coordinate where the tangent is horizontal in the first quadrant;
+        the stem does not give it or the point (6, 6). The answer 6 is a small whole number and non-distinctive.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: clear
+      detail: 'Every part uses implicit differentiation, the tangent line and the second derivative: AB
+        content, with no series, parametric, polar or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q02
+  part: d
+  response_format: paper
+  item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: 'Concave up: d²y/dx² = 9/4 at (10, 2), which is positive'
+  points:
+  - id: d1
+    reference: true
+    solvers: []
+  - id: d2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: Concave up or down is a two-way guess, but the point needs the value of the second derivative
+        and a reason, which the stem does not give. Nothing in the stem states the answer.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: clear
+      detail: 'Every part uses implicit differentiation, the tangent line and the second derivative: AB
+        content, with no series, parametric, polar or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q03
+  part: a
+  response_format: paper
+  item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: \(f(1) \approx \frac{255}{64}\) (3.984375)
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: exact
+    reference: 255/64
+    methods:
+    - euler-step-table
+    - euler-gap-recurrence
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The stem gives the differential equation and the initial value; the step count and size
+        are in the part. The value 255/64 and the middle value 15/4 are not stated elsewhere in the form.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q03
+  part: b
+  response_format: paper
+  item_hash: 63aea99d8d6580fedcc2c1693c02099a54bcfae8b31760ffd21e6c6690b8b574
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx < 0), so each step
+    ends above the graph, and the second step, which starts higher than the graph, still ends above it
+    because 2y − y²/4 is strictly increasing on [3, 4] (its derivative 2 − y/2 is positive on [3, 4))'
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: Over or under is a two-way guess, but the point needs the reason for both steps (concave
+        down, and the second step starts above the graph), which the stem does not give. A bare concavity
+        statement does not earn it.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q03
+  part: c
+  response_format: paper
+  item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: \(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  - id: c3
+    reference: true
+    solvers: []
+  - id: c4
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: structural
+    reference: \(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)
+    methods:
+    - substitution-into-the-differential-equation
+    - separated-integral-from-the-condition
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The stem gives the equation and the initial value; the closed form is stated nowhere. A
+        guessed formula fails the setup and procedure points.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q03
+  part: d
+  response_format: paper
+  item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: 'The limit is 4: f increases from 3 and stays below the equilibrium 4, so it approaches
+    4 (also 12e^(2x)/(1 + 3e^(2x)) tends to 4)'
+  points:
+  - id: d1
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50 and no leak candidate for this part. No answer number is in any other stem, option
+        or figure text.'
+    clues:
+      result: clear
+      detail: The cap 4 is a constant in the shared differential equation; the part is a justification,
+        so the reason (the sign of the rate on each side of y = 4) earns the point, not the number. The
+        stem does not state the limit.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q04
+  part: a
+  response_format: paper
+  item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: \(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots = \sum_{n=0}^{\infty}
+    \frac{(-9)^n x^{2n+1}}{2n+1}\)
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+  - id: a3
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: structural
+    reference: f(x) = x - 3x^3 + (81/5)x^5 - (729/7)x^7 + ...; term (-9)^n x^(2n+1) / (2n+1)
+    methods:
+    - coefficients-from-the-geometric-series
+    - series-sums-against-the-integral
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50; leak candidates are generic series notation in bc-1-mcq-a-q24 and q28, pinned
+        in tests/test_dupes_math.py. No answer number is in any other stem, option or figure text.'
+    clues:
+      result: clear
+      detail: The stem gives f(0) and f' only as a rational function; the series and its general term
+        are stated nowhere. The coefficients 81 and 729 appear in no other stem or option.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q04
+  part: b
+  response_format: paper
+  item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: The interval of convergence is \(\left[-\frac{1}{3}, \frac{1}{3}\right]\)
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+  - id: b3
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: exact
+    reference: '[-1/3, 1/3]'
+    methods:
+    - ratio-of-coefficients-and-end-point-terms
+    - radius-from-the-terms-and-end-point-sums
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50; leak candidates are generic series notation in bc-1-mcq-a-q24 and q28, pinned
+        in tests/test_dupes_math.py. No answer number is in any other stem, option or figure text.'
+    clues:
+      result: clear
+      detail: The stem does not state the radius or the end points. The interval [-1/3, 1/3] is not given
+        elsewhere; the point x = 1/6 in part c is inside the interval and shows only that the radius exceeds
+        1/6.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q04
+  part: c
+  response_format: paper
+  item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: The error is at most \(\frac{1}{2688}\), the magnitude of the first omitted term
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  - id: c3
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: exact
+    reference: 1/2688
+    methods:
+    - first-omitted-term-exact
+    - arctangent-series-term
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts of form 1: no pair
+        at or above 0.50; leak candidates are generic series notation in bc-1-mcq-a-q24 and q28, pinned
+        in tests/test_dupes_math.py. No answer number is in any other stem, option or figure text.'
+    clues:
+      result: clear
+      detail: The stem names the partial sum and the point x = 1/6; the bound 1/2688 is stated nowhere.
+        The number 2688 appears in no other stem or option.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves

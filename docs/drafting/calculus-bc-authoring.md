@@ -637,11 +637,14 @@ the row's `clues` (and `duplicate`) screen: (1) the leak candidates of `apcy dup
 alt text and the long description against the key (a generated text may state what the figure shows, and
 may not state the answer); (3) every number of the answer against the stems and the figure text of the
 other parts and questions; (4) any constant of the stem that the answer makes obvious (a boundary value that
-is the answer without the oscillating term). Form 1 now has 42 multiple-choice items and eight parts: no failing pair,
-no pair at the report limit, and twelve leak candidates: eight between multiple-choice items (read and listed in
-`ADJUDICATED_LEAK_CANDIDATES`) and four of one kind that involve the free-response figure (the key `2.2` of
+is the answer without the oscillating term). Form 1 now has 42 multiple-choice items and 23 free-response parts: no failing pair,
+no pair at the report limit, and eighteen leak candidates: eight between multiple-choice items (read and listed in
+`ADJUDICATED_LEAK_CANDIDATES`), four of one kind that involve the free-response figure (the key `2.2` of
 `bc-1-mcq-a-q23`, read as the words `2 2`, against the coordinates `(-2, 2)` in its long description, once for
-each of its four parts), judged a tokenisation artefact. The adjudications are pinned
+each of its four parts), judged a tokenisation artefact, and six in the explanations of `bc-1-frq-b-q04`
+(generic series notation: the words of a general term `... x^(2n+1) / (2n+1)` against option D of
+`bc-1-mcq-a-q24`, and a sum header against options A, B and D of `bc-1-mcq-a-q28`, which are series of other
+functions), judged coincident notation that reveals no value of that question. The adjudications are pinned
 exactly (`ADJUDICATED_LEAK_CANDIDATES` in `tests/test_dupes_math.py`: item, target, place and phrase), so a
 new candidate, or a changed one, fails the test and no baseline absorbs it. Step (2) is a rule for a
 free-response figure (`frq figure disclosure`); read by hand over the five multiple-choice figures, it
@@ -664,12 +667,16 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
 6. `bc ledger ... --hashes`, `bc conform`, `bc keys`, `apcy dupes items/calculus-bc`, `bc items plan` and
    `apcy compile-plan`.
 
-### The two questions of the pilot
+### The six questions
 
 | Id | Parts | Points | Figure | Checks of the parts |
 |---|---|---|---|---|
 | `bc-1-frq-a-q02` (frq 2, BC, parametric motion, applied) | a, b, c, d | 2, 2, 2, 3 = 9 | none | a `numeric` (decimal-3), b `numeric` (statement), c `numeric` (decimal-3, setup point), d `numeric` (decimal-3, setup point), all calculator active |
 | `bc-1-frq-b-q01` (frq 3, AB-common, a graph of f') | a, b, c, d | 2, 2, 2, 3 = 9 | `figures/bc-1-frq-b-q01.svg` (derivative graph from `data`, `describe: vertices`) | a, b, c, d all `exact` (two exact values, a number, an interval, a number), no calculator |
+| `bc-1-frq-a-q01` (frq 1, AB-common, accumulation, applied: a grain silo) | a, b, c, d | 2, 2, 3, 2 = 9 | none | a, b, c, d all `numeric` (a, c, d decimal-3; b statement), all calculator active |
+| `bc-1-frq-b-q02` (frq 4, AB-common, an implicit curve) | a, b, c, d | 2, 2, 3, 2 = 9 | none | a `structural`, b and c `exact`, d `editorial`; no calculator |
+| `bc-1-frq-b-q03` (frq 5, BC, Euler and a logistic equation) | a, b, c, d | 2, 2, 4, 1 = 9 | none | a `exact` (method named), b `editorial`, c `structural`, d `editorial`; no calculator |
+| `bc-1-frq-b-q04` (frq 6, BC, a series) | a, b, c | 3, 3, 3 = 9 | none | a `structural`, b `exact` (an interval), c `exact`; no calculator |
 
 ## Unsettled
 
@@ -694,11 +701,10 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
   source record and are not in the compiled package: #362 owns the package and runtime fields, and the
   answers record carries the criteria text and the per-part solutions only. The examples are therefore
   not shown to a scorer in the app yet.
-* **Free response: `structural` and `editorial` parts.** The four other questions of `bc-1` have
-  `expression` (structural) and `statement` (editorial) parts; the two pilot questions have neither.
-  The rubric, the ledger and the rules are the same, a structural part needs the substitution helper
-  that the multiple-choice slots also lack, and an editorial part has no machine value (`frq answer`
-  refuses one). Neither is exercised by a committed question.
+* **Free response: `structural` and `editorial` parts (settled for bc-1).** The four questions
+  drafted after the pilot (#356) exercise both: `expression` (structural) parts are checked by the
+  substitution helper in `bc_machine_lib`, and an editorial part has `kind: none` in its machine
+  record, a sanity check in the script and no methods (`frq answer` refuses a machine value for it).
 * **Free response: the page limit is a proxy.** `frq space` counts blocks and characters of the worked
   solution, not handwriting; 12 blocks and 1500 characters is a judgement to revise once a scorer has
   marked a handwritten page. It is a warning and never fails `bc items check`.
@@ -706,7 +712,9 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
   an answer point requires the part's setup or procedure point) has nothing to require in a
   calculator-active part whose points are an answer and units only, and then skips the part.
   `bc-3-frq-a-q01` part d is the only such shape in the five blueprints; decide what its answer point
-  must show (or whether the plan should carry a setup point) before bc-3 is drafted.
+  must show (or whether the plan should carry a setup point) before bc-3 is drafted. None of the six
+  questions of `bc-1` has that shape (checked when the last four were drafted): the answer points of
+  its calculator parts have a setup or procedure point to require.
 * **Free response: no self-solve.** The reference solution is the author's, so each point is
   `reference: true` with `solvers: []`; nothing in these rows is an independent solve.
 * **Shells.** The shell method is used as a check on b-q09 though it is outside the course's required
@@ -714,9 +722,8 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
 
 ## Work left under these conventions
 
-The multiple-choice slots of `bc-1` not yet drafted (34 when this was written; batches E, N and S have drafted all of them: `bc-1` has 42), and the four free-response questions not yet drafted
-(`bc-1-frq-a-q01`, `bc-1-frq-b-q02`, `bc-1-frq-b-q03`, `bc-1-frq-b-q04`; see the end of this section for
-their estimate). By the plan: 15 `exact` (one scripted exact check plus a second numeric method each),
+The multiple-choice slots of `bc-1` not yet drafted (34 when this was written; batches E, N and S have drafted all of them: `bc-1` has 42), and, with the four free-response questions drafted in #356 (`bc-1-frq-a-q01`, `bc-1-frq-b-q02`,
+`bc-1-frq-b-q03`, `bc-1-frq-b-q04`), all 48 slots of `bc-1` are drafted. By the plan: 15 `exact` (one scripted exact check plus a second numeric method each),
 8 `structural` (equation, expression and setup forms: a symbolic comparison by substitution at many
 points), 7 `numeric` (6 decimal-3 and 1 exact-number: reuse `bc_machine_lib`, about an hour each with
 the options and the premature-rounding check), 4 `editorial` (statements: an item and a sanity check
@@ -729,15 +736,8 @@ and setup answers is built: see Decision 3.)
 
 ### Free-response work left
 
-Four questions: `bc-1-frq-a-q01` (accumulation, applied, calculator active, three decimal parts and a
-statement part: the same shape as the pilot's q02, with a root-and-integral part), `bc-1-frq-b-q02`
-(an implicit curve: an expression part, an exact value, an exact value and an editorial statement),
-`bc-1-frq-b-q03` (an Euler step and partial fractions: an exact value, an editorial statement, an
-expression and an editorial statement) and `bc-1-frq-b-q04` (a series: an expression, an interval and an
-exact value, three parts). From drafting the pilot, a question with a calculator and a numeric check
-for each part takes about five to six hours (the record, the two-method check and its mutation guard, the
-ledger rows and the screens), and a question with structural or editorial parts about the same, so
-roughly 20 to 25 hours for the four. The tooling gap is an editorial answer's `text` check (nothing reads it yet; the substitution helper
-for `expression` parts is built, see Decision 3); none of the four has a figure, so none needs the figure
-tools.
+None to draft: all six free-response questions of `bc-1` are `drafted` (23 parts, each with an author-side
+row). The editorial `text` of a statement part is still read by nothing but the reviewer (the substitution
+helper for `expression` parts is built, see Decision 3). Only `bc-1-frq-b-q01` has a figure.
+
 After that the blind solves of the protocol apply to all six questions and are not part of this work.

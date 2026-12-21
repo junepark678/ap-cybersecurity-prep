@@ -1,0 +1,466 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-frq-b-q02
+slot:
+  number: 4
+  module: frq-b
+  scope: ab-common
+  theme: implicit
+  archetype: implicit-curve
+  setting: none
+  representations: [analytic]
+  figure: none
+  practice_points: [5, 1, 2, 1]
+stem:
+  - type: paragraph
+    text: >-
+      Consider the curve given by the equation \(x^2 - 2xy + 3y^2 = 72\). The point \((10, 2)\) lies
+      on the curve.
+params:
+  c_xy: 2
+  c_yy: 3
+  k_curve: 72
+  px: 10
+  py: 2
+bindings:
+  - {in: stem, text: '\(x^2 - <<c_xy>>xy + <<c_yy>>y^2 = <<k_curve>>\)'}
+  - {in: stem, text: 'The point \((<<px>>, <<py>>)\) lies on the curve'}
+parts:
+  - part: a
+    slot:
+      strand: u3-implicit
+      calculator: {class: none, ops: []}
+      answer_form: expression
+      check: structural
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 3
+      skill_groups: ["1.E-1.F", "4.A-4.E"]
+    stem:
+      - type: paragraph
+        text: Find \(\frac{dy}{dx}\).
+    task: 'Find \(\frac{dy}{dx}\)'
+    skeleton: >-
+      Find the derivative of a curve given by an equation in x and y by differentiating both sides
+      with the product rule and the chain rule and solving for the derivative.
+    answer:
+      text: '\(\frac{dy}{dx} = \frac{y - x}{3y - x}\)'
+    solution:
+      - type: paragraph
+        text: >-
+          Differentiate both sides of the equation with respect to \(x\), using the product rule on
+          \(xy\) and the chain rule on \(y^2\).
+      - type: math-display
+        tex: '2x - 2\left(y + x\frac{dy}{dx}\right) + 6y\frac{dy}{dx} = 0'
+      - type: paragraph
+        text: Collect the terms with \(\frac{dy}{dx}\) and solve.
+      - type: math-display
+        tex: '\left(6y - 2x\right)\frac{dy}{dx} = 2y - 2x \quad\text{so}\quad \frac{dy}{dx} = \frac{2y - 2x}{6y - 2x} = \frac{y - x}{3y - x}'
+    methods:
+      - name: implicit-differentiation
+        summary: >-
+          Differentiate both sides with respect to x (product rule on xy, chain rule on y squared),
+          collect the dy/dx terms and solve; any form equal to (y − x)/(3y − x) on the curve is the
+          same answer.
+      - name: explicit-branch
+        summary: >-
+          Solve the equation for y with the quadratic formula, y = (x − √(216 − 2x²))/3 on the
+          branch through (10, 2), and differentiate that function of x; on the curve its derivative
+          equals (y − x)/(3y − x).
+    space:
+      pages: 1
+      fits: 'Three lines: the differentiated equation, the collected terms and the quotient.'
+    rubric:
+      - id: a1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Differentiates both sides with respect to \(x\) correctly: the product rule on \(xy\) and
+          the chain rule on \(y^2\), as \(2x - 2y - 2x\frac{dy}{dx} + 6y\frac{dy}{dx} = 0\) or any
+          correct equation with the terms on either side (for example
+          \(2x + 6y\frac{dy}{dx} = 2y + 2x\frac{dy}{dx}\)). Equivalent work earns the point:
+          differentiating an equivalent form of the equation, or solving for \(y\) on the branch
+          through \((10, 2)\) and differentiating that function.
+        not_earned: >-
+          A missing product rule (treating \(x\) as a constant in \(xy\)), a missing chain rule
+          factor on \(y^2\), the constant 72 differentiated to a nonzero value, or a derivative
+          taken with respect to \(y\).
+        methods: [implicit-differentiation, explicit-branch]
+        examples:
+          earning:
+            response: >-
+              \(2x - 2\left(y + x\frac{dy}{dx}\right) + 6y\frac{dy}{dx} = 0\)
+            verdict: >-
+              Earned: the product rule is used on \(xy\) and the chain rule on \(y^2\).
+          not_earning:
+            response: >-
+              \(2x - 2y + 6y\frac{dy}{dx} = 0\)
+            verdict: >-
+              Not earned: the product rule is not used on \(xy\), so the term \(-2x\frac{dy}{dx}\)
+              is missing.
+      - id: a2
+        skill_group: 4.A-4.E
+        kind: notation
+        earns: >-
+          States the result as an equation with \(\frac{dy}{dx}\) isolated on one side (either side)
+          and an expression in \(x\) and \(y\) on the other, equal on the curve to
+          \(\frac{y - x}{3y - x}\) (for example \(\frac{2y - 2x}{6y - 2x}\)), with the derivative
+          written as \(\frac{dy}{dx}\) or \(y'\) throughout. The derivative of a stated branch, as an expression in \(x\), is an equivalent result. A
+          result consistent with the student's own differentiation earns the point.
+        not_earned: >-
+          A result with \(\frac{dy}{dx}\) still in the expression it equals, an expression with no
+          \(\frac{dy}{dx}\) named at all (an unfinished equation or a bare quotient), or an equals
+          sign that joins unequal expressions in the work.
+        methods: [implicit-differentiation, explicit-branch]
+        depends: {rule: follows, point: a1}
+        examples:
+          earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{y - x}{3y - x}\)
+            verdict: >-
+              Earned: the derivative is isolated on the left and the right side is an expression in
+              \(x\) and \(y\).
+          not_earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{2y - 2x}{6y - 2x\frac{dy}{dx}}\)
+            verdict: >-
+              Not earned: \(\frac{dy}{dx}\) is still on the right side, so it is not solved for.
+  - part: b
+    slot:
+      strand: u4-linearization
+      calculator: {class: none, ops: []}
+      answer_form: exact-number
+      check: exact
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 4
+      skill_groups: ["1.E-1.F"]
+    stem:
+      - type: paragraph
+        text: >-
+          Write an equation for the line tangent to the curve at the point \((10, 2)\). Use the
+          tangent line to approximate the \(y\)-coordinate of the point on the curve near
+          \((10, 2)\) with \(x\)-coordinate \(9.9\).
+    task: 'Use the tangent line to approximate the \(y\)-coordinate of the point on the curve near \((10, 2)\) with \(x\)-coordinate \(9.9\)'
+    skeleton: >-
+      Approximate a nearby value of an implicitly defined curve with the tangent line at a known
+      point, whose slope comes from the implicit derivative evaluated there.
+    params:
+      b_x: 9.9
+    bindings:
+      - {in: stem, text: 'Write an equation for the line tangent to the curve at the point \((<<px>>, <<py>>)\)'}
+      - {in: stem, text: 'point on the curve near \((<<px>>, <<py>>)\) with \(x\)-coordinate \(<<b_x>>\)'}
+    answer:
+      text: '\(y - 2 = 2(x - 10)\), so \(y \approx \frac{9}{5}\) at \(x = 9.9\)'
+      value: '9/5'
+    solution:
+      - type: paragraph
+        text: >-
+          Differentiating implicitly gives \(\frac{dy}{dx} = \frac{y - x}{3y - x}\). At
+          \((10, 2)\) the slope is \(\frac{2 - 10}{6 - 10} = 2\), so the tangent line is
+          \(y - 2 = 2(x - 10)\).
+      - type: math-display
+        tex: 'y \approx 2 + 2(9.9 - 10) = 2 - 0.2 = 1.8 = \frac{9}{5}'
+    methods:
+      - name: tangent-line-at-the-point
+        summary: >-
+          Find the slope from the implicit derivative at (10, 2), write the tangent line through
+          that point and evaluate it at x = 9.9; any equivalent form of the line (slope-intercept,
+          y = 2x − 18, or the linearization 2 + 2(x − 10)) is the same line.
+      - name: tangent-line-of-the-branch
+        summary: >-
+          Differentiate the explicit branch through (10, 2) at x = 10 to get the slope 2 and write
+          the tangent line of that function; the value at x = 9.9 is the same.
+    space:
+      pages: 1
+      fits: 'Three lines: the slope, the tangent line and its value at the new x.'
+    rubric:
+      - id: b1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Finds the slope of the tangent line at \((10, 2)\) from the implicit derivative, \(2\),
+          and writes the tangent line through \((10, 2)\) with that slope (for example
+          \(y - 2 = 2(x - 10)\), or \(y = 2x - 18\), or \(y = 2 + 2(x - 10)\)). The slope may
+          come from the implicit derivative or from the derivative of the explicit branch through
+          \((10, 2)\).
+        not_earned: >-
+          A slope from the derivative evaluated at another point, the reciprocal slope
+          (\(\frac{1}{2}\)), a line that does not pass through \((10, 2)\), or a slope that is not
+          computed from the equation of the curve.
+        methods: [tangent-line-at-the-point, tangent-line-of-the-branch]
+        examples:
+          earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{2 - 10}{6 - 10} = 2\), so \(y - 2 = 2(x - 10)\)
+            verdict: >-
+              Earned: the slope is found at the point and the line passes through it.
+          not_earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{6 - 10}{2 - 10} = \frac{1}{2}\), so \(y - 2 = \frac{1}{2}(x - 10)\)
+            verdict: >-
+              Not earned: the quotient is inverted, so the slope is the reciprocal of the slope of
+              the curve.
+      - id: b2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: >-
+          States \(\frac{9}{5}\) (or 1.8) as the approximation of the \(y\)-coordinate at
+          \(x = 9.9\), the value of the tangent line there. A value that follows from the
+          student's own tangent line earns the point.
+        not_earned: >-
+          A value that is not the tangent line's value at \(9.9\) (the value at \(x = 10\), the
+          slope, or the increment alone), or the value of the curve itself at \(x = 9.9\) (about
+          1.81) presented as the tangent line approximation.
+        methods: [tangent-line-at-the-point, tangent-line-of-the-branch]
+        depends: {rule: follows, point: b1}
+        examples:
+          earning:
+            response: >-
+              \(y \approx 2 + 2(9.9 - 10) = 1.8\)
+            verdict: >-
+              Earned: the tangent line is evaluated at \(x = 9.9\) and the value is 1.8.
+          not_earning:
+            response: >-
+              \(y \approx 2 + 2(9.9 - 10) = 2.2\)
+            verdict: >-
+              Not earned: the increment is added with the wrong sign, so the value is 2.2.
+  - part: c
+    slot:
+      strand: u5-implicit-behavior
+      calculator: {class: none, ops: []}
+      answer_form: exact-number
+      check: exact
+      method_named: false
+      seconds: 270
+    tags:
+      unit: 5
+      skill_groups: ["2.C-2.E", "1.E-1.F", "3.B-3.D"]
+    stem:
+      - type: paragraph
+        text: >-
+          Find the \(x\)-coordinate of the point in the first quadrant at which the line tangent
+          to the curve is horizontal. Justify your answer.
+    task: 'Find the \(x\)-coordinate of the point in the first quadrant at which the line tangent to the curve is horizontal'
+    skeleton: >-
+      Find where an implicitly defined curve has a horizontal tangent by setting the numerator of
+      its derivative to zero, substituting into the equation of the curve, and checking that the
+      denominator is not zero.
+    answer:
+      text: 'x = 6, at the point (6, 6), where dy/dx = 0'
+      value: '6'
+    solution:
+      - type: paragraph
+        text: >-
+          The tangent line is horizontal where \(\frac{dy}{dx} = \frac{y - x}{3y - x} = 0\), that
+          is where \(y - x = 0\) and \(3y - x \ne 0\). Substitute \(y = x\) into the equation of the
+          curve.
+      - type: math-display
+        tex: 'x^2 - 2x^2 + 3x^2 = 72 \quad\text{so}\quad 2x^2 = 72 \quad\text{so}\quad x = \pm 6'
+      - type: paragraph
+        text: >-
+          The point in the first quadrant is \((6, 6)\). There \(3y - x = 12 \ne 0\), so
+          \(\frac{dy}{dx}\) is defined and equals 0, and the tangent line is horizontal.
+    methods:
+      - name: numerator-zero-and-substitute
+        summary: >-
+          Set the numerator of dy/dx to zero (y = x), substitute into the equation of the curve to
+          get x = 6 in the first quadrant, and check that the denominator is not zero there.
+      - name: greatest-height-of-the-branch
+        summary: >-
+          Write the curve as (x − y)² + 2y² = 72, so y is greatest where (x − y)² = 0, that is
+          at y = x = 6; the upper branch is smooth there, so its tangent line is horizontal.
+    space:
+      pages: 1
+      fits: 'Four short lines: the numerator condition, the substitution, the point and the check.'
+    rubric:
+      - id: c1
+        skill_group: 2.C-2.E
+        kind: setup
+        earns: >-
+          Sets \(\frac{dy}{dx} = 0\) and reduces it to the numerator condition \(y - x = 0\) (that
+          is \(y = x\)), using the student's own derivative from the implicit differentiation.
+          Locating the point of greatest \(y\) on the curve by another valid route (for example
+          from \((x - y)^2 + 2y^2 = 72\)) earns the point for the condition it finds.
+        not_earned: >-
+          Setting the denominator to zero (which gives a vertical tangent line), setting
+          \(\frac{dx}{dy}\) to zero, or setting the equation of the curve equal to zero.
+        setup: >-
+          \(\frac{dy}{dx} = 0\) with the numerator of the derivative set to zero: \(y - x = 0\), or
+          \(2y - 2x = 0\), from the student's own derivative.
+        methods: [numerator-zero-and-substitute, greatest-height-of-the-branch]
+        examples:
+          earning:
+            response: >-
+              \(\frac{dy}{dx} = 0\) when \(y - x = 0\), so \(y = x\).
+            verdict: >-
+              Earned: the numerator of the derivative is set to zero.
+          not_earning:
+            response: >-
+              The tangent line is horizontal when \(3y - x = 0\), so \(x = 3y\).
+            verdict: >-
+              Not earned: the denominator is set to zero, which gives a vertical tangent line.
+      - id: c2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Substitutes the condition of point c1 into the equation of the curve and solves for
+          \(x\), obtaining \(2x^2 = 72\) and \(x = 6\) as the first quadrant value. An answer
+          that follows from the student's own condition earns the point.
+        not_earned: >-
+          Substituting into \(\frac{dy}{dx}\) instead of the curve, an algebra error in
+          \(x^2 - 2x^2 + 3x^2\), or both signs given as the answer to a question about the first
+          quadrant.
+        methods: [numerator-zero-and-substitute, greatest-height-of-the-branch]
+        depends: {rule: follows, point: c1}
+        examples:
+          earning:
+            response: >-
+              \(x^2 - 2x(x) + 3x^2 = 2x^2 = 72\), so \(x = 6\) in the first quadrant.
+            verdict: >-
+              Earned: the condition is substituted into the curve and the first quadrant value is
+              taken.
+          not_earning:
+            response: >-
+              \(x^2 - 2x(x) + 3x^2 = 4x^2 = 72\), so \(x = 3\sqrt{2}\).
+            verdict: >-
+              Not earned: the terms are combined as \(4x^2\), which is an algebra error.
+      - id: c3
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Justifies that the tangent line at the point is horizontal: shows that the denominator
+          \(3y - x\) is not zero at \((6, 6)\) (it is 12), so the derivative is defined and equals
+          0 there; or shows by another valid argument that the curve is smooth at \((6, 6)\) and
+          that \(y\) is greatest there on the curve (for example from
+          \((x - y)^2 + 2y^2 = 72\)). The denominator need not be written as \(3y - x\) if the
+          student's own derivative has an equivalent one.
+        not_earned: >-
+          A statement that the slope is 0 because the numerator is 0 with no check of the
+          denominator, a check at a point that is not on the curve, or a check of the second
+          derivative.
+        methods: [numerator-zero-and-substitute, greatest-height-of-the-branch]
+        depends: {rule: requires, point: c2}
+        examples:
+          earning:
+            response: >-
+              At \((6, 6)\), \(3y - x = 18 - 6 = 12 \ne 0\), so \(\frac{dy}{dx} = 0\) there and the
+              tangent line is horizontal.
+            verdict: >-
+              Earned: the denominator is shown not to be zero at the point.
+          not_earning:
+            response: >-
+              The numerator is zero at \((6, 6)\), so the tangent line is horizontal there.
+            verdict: >-
+              Not earned: the denominator is not checked, so the slope may be undefined.
+  - part: d
+    slot:
+      strand: u3-higher-order
+      calculator: {class: none, ops: []}
+      answer_form: statement
+      check: editorial
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 3
+      skill_groups: ["1.E-1.F", "3.B-3.D"]
+    stem:
+      - type: paragraph
+        text: >-
+          Is the curve concave up or concave down at the point \((10, 2)\)? Give a reason for your
+          answer.
+    task: 'Is the curve concave up or concave down at the point \((10, 2)\)'
+    skeleton: >-
+      Decide the concavity of an implicitly defined curve at a point from the sign of the second
+      derivative, found by differentiating the first derivative and substituting the slope.
+    bindings:
+      - {in: stem, text: 'Is the curve concave up or concave down at the point \((<<px>>, <<py>>)\)'}
+    answer:
+      text: 'Concave up: d²y/dx² = 9/4 at (10, 2), which is positive'
+    solution:
+      - type: paragraph
+        text: >-
+          Differentiate \(\frac{dy}{dx} = \frac{y - x}{3y - x}\) with the quotient rule, writing
+          \(y'\) for \(\frac{dy}{dx}\).
+      - type: math-display
+        tex: "\\frac{d^2y}{dx^2} = \\frac{(y' - 1)(3y - x) - (y - x)(3y' - 1)}{(3y - x)^2}"
+      - type: paragraph
+        text: >-
+          At \((10, 2)\), \(y' = 2\) and \(3y - x = -4\), so the numerator is
+          \((1)(-4) - (-8)(5) = 36\) and the denominator is 16.
+      - type: math-display
+        tex: '\frac{d^2y}{dx^2} = \frac{36}{16} = \frac{9}{4} > 0'
+      - type: paragraph
+        text: The second derivative is positive at \((10, 2)\), so the curve is concave up there.
+    methods:
+      - name: quotient-rule-on-the-derivative
+        summary: >-
+          Differentiate (y − x)/(3y − x) with the quotient rule, replace dy/dx by the quotient at
+          (10, 2) (which is 2) and evaluate, getting 9/4.
+      - name: differentiate-the-derivative-equation
+        summary: >-
+          Differentiate the equation (6y − 2x) dy/dx = 2y − 2x again with respect to x, then
+          substitute x = 10, y = 2 and dy/dx = 2 and solve for the second derivative (9/4).
+      - name: second-derivative-of-the-branch
+        summary: >-
+          Differentiate the explicit branch y = (x − √(216 − 2x²))/3 twice and evaluate at x = 10,
+          which gives 9/4.
+    space:
+      pages: 1
+      fits: 'Four short lines: the second derivative, the substitution and the sign.'
+    rubric:
+      - id: d1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Finds the second derivative at \((10, 2)\): differentiates \(\frac{dy}{dx}\) (or the
+          equation for it) with respect to \(x\), replaces \(\frac{dy}{dx}\) by its value 2 at the
+          point, and evaluates to \(\frac{9}{4}\) (or to a value that follows from the student's
+          own work). The second derivative of the explicit branch through \((10, 2)\), evaluated at
+          \(x = 10\), is equivalent work.
+        not_earned: >-
+          A second derivative found by differentiating \(\frac{dy}{dx}\) as if \(y\) were a
+          constant, a derivative that does not replace \(\frac{dy}{dx}\) by its value at the point,
+          or the first derivative reported as the second.
+        methods: [quotient-rule-on-the-derivative, differentiate-the-derivative-equation, second-derivative-of-the-branch]
+        examples:
+          earning:
+            response: >-
+              \(\frac{d^2y}{dx^2} = \frac{(2 - 1)(6 - 10) - (2 - 10)(6 - 1)}{(6 - 10)^2} = \frac{36}{16} = \frac{9}{4}\)
+            verdict: >-
+              Earned: the quotient rule is used, \(\frac{dy}{dx} = 2\) is substituted and the value
+              is found.
+          not_earning:
+            response: >-
+              \(\frac{d^2y}{dx^2} = \frac{(1 - 1)(6 - 10) - (2 - 10)(3 - 1)}{(6 - 10)^2} = 1\)
+            verdict: >-
+              Not earned: \(\frac{dy}{dx}\) is replaced by 1 in the numerator instead of by its value
+              2 at the point.
+      - id: d2
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Concludes that the curve is concave up at \((10, 2)\) because the second derivative is
+          positive there. A conclusion that agrees with the sign of the student's own second
+          derivative earns the point.
+        not_earned: >-
+          A conclusion with no reason, a reason from the sign of the first derivative, or a
+          conclusion that disagrees with the sign of the student's own second derivative.
+        methods: [quotient-rule-on-the-derivative, differentiate-the-derivative-equation, second-derivative-of-the-branch]
+        depends: {rule: follows, point: d1}
+        examples:
+          earning:
+            response: >-
+              The curve is concave up at \((10, 2)\) because \(\frac{d^2y}{dx^2} = \frac{9}{4}\) is
+              positive there.
+            verdict: >-
+              Earned: the sign of the second derivative is the stated reason.
+          not_earning:
+            response: >-
+              The curve is concave up at \((10, 2)\) because \(\frac{dy}{dx} = 2\) is positive.
+            verdict: >-
+              Not earned: the reason is the sign of the first derivative, which shows the curve is
+              rising, not how it bends.
