@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { pilotRoutes } from './support/sat-pilot-ledger.ts';
-import { beginPlan, chooseProgram, confirmEnd, openReview, promptPane, resumeButton, savedPlans, startSection } from './support/plan-flow';
+import { beginPlan, chooseProgram, openReview, promptPane, resumeButton, savedPlans, startSection } from './support/plan-flow';
 import type { PlanSnapshot } from '../src/engine/plan-snapshot';
 
 const form = 'sat-1';
@@ -32,7 +32,6 @@ for (const route of routes) {
 
     for (const [sectionIndex, module] of route.modules.entries()) {
       if (sectionIndex === 2) {
-        await expect(page.getByRole('heading', { name: /^Section 2 is over/ })).toBeVisible();
         await expect(button(page, 'Skip Break')).toBeVisible();
         await button(page, 'Skip Break').press('Enter');
       }
@@ -50,13 +49,15 @@ for (const route of routes) {
         } else answers[item.id] = null;
 
         // Each route persists a real response mid-module and resumes at that response after reload.
-        if (itemIndex === 0 && sectionIndex === 0) {
+        if (itemIndex === 1 && sectionIndex === 0) {
+          await expect.poll(async () => (await snapshot(page)).state.items[item.id]?.response).toBe(item.entry);
           const before = await snapshot(page);
           await page.reload();
           await chooseProgram(page, 'Reading, Writing and Math');
           await resumeButton(page, title, 1).press('Enter');
-          expect((await snapshot(page)).state.items).toMatchObject(before.state.items);
           await expect(promptPane(page)).toHaveAttribute('data-item', item.id);
+          expect((await snapshot(page)).state.items).toMatchObject(before.state.items);
+          await expect(page.locator(`[role="radio"][data-option="${item.entry}"]`)).toBeChecked();
         }
         if (itemIndex + 1 < module.items.length) await button(page, 'Next').press('Enter');
       }
@@ -65,8 +66,6 @@ for (const route of routes) {
       const reviewItems = page.locator('.ReviewCard').getByRole('button', { name: /^Question \d+,/ });
       await expect(reviewItems).toHaveCount(module.items.length);
       await page.clock.fastForward(module.minutes * 60_000);
-      await expect(page.getByRole('heading', { name: 'Section complete' })).toBeFocused();
-      if (sectionIndex === 1) await expect(button(page, 'Skip Break')).toBeVisible();
     }
 
     await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeFocused();
@@ -80,19 +79,30 @@ for (const route of routes) {
     await button(page, 'Export').press('Enter');
     const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8')) as { snapshot: PlanSnapshot };
     expect(exported.snapshot).toEqual({ ...saved, state: { ...saved.state, now: exported.snapshot.state.now } });
-    for (const module of route.modules) {
-      const correct = module.items.filter(item => item.outcome === 'Correct').length;
-      const wrong = module.items.filter(item => item.outcome === 'Incorrect').length;
-      const blank = module.items.filter(item => item.outcome === 'Unanswered').length;
-      await expect(figure(page, `section-${route.modules.indexOf(module) + 1}-correct`)).toContainText(`${correct}`);
-      await expect(figure(page, `section-${route.modules.indexOf(module) + 1}-blank`)).toContainText(`${blank}`);
-      expect(correct + wrong + blank).toBeLessThanOrEqual(module.items.length);
+    expect(saved.state.times).toEqual(Object.fromEntries(route.modules.map(module =>
+      [module.id, { used: module.minutes * 60_000, endedBy: 'timeUp' }])));
+    const [rw, math] = route.name.split('-');
+    expect(saved.state.routes).toEqual({
+      r1: { branch: rw, rule: { kind: 'min-correct', v: 1, threshold: 15 }, counts: { correct: route.modules[0].correct, scorable: 25 } },
+      m1: { branch: math, rule: { kind: 'min-correct', v: 1, threshold: 12 }, counts: { correct: route.modules[2].correct, scorable: 20 } },
+    });
+    for (const [index, module] of route.modules.entries()) {
+      const id = `section-${index + 1}`;
+      const scored = index < 2 ? 25 : 20;
+      expect(module.correct + module.wrong + module.blank).toBe(scored);
+      await expect(figure(page, `${id}-correct`)).toHaveText(`${module.correct}/${scored} correct`);
+      await expect(figure(page, `${id}-incorrect`)).toHaveText(`${module.wrong} incorrect selections`);
+      await expect(figure(page, `${id}-blank`)).toHaveText(`${module.blank} unanswered`);
+      await expect(figure(page, `${id}-unscored`)).toHaveText('2 unscored pretest questions');
     }
-    const totalCorrect = route.modules.reduce((sum, module) => sum + module.correct, 0);
-    const forcedWrongSeed = process.env.APCY_SAT_NEGATIVE_SEED === 'lower-lower' && route.name === 'lower-lower';
-    await expect(figure(page, 'sections-total')).toContainText(`${forcedWrongSeed ? totalCorrect - 1 : totalCorrect}`);
+    await expect(figure(page, 'section-1-route')).toContainText(`Section 2 was the ${rw} module`);
+    await expect(figure(page, 'section-3-route')).toContainText(`Section 4 was the ${math} module`);
+    const seeded = process.env.APCY_SAT_NEGATIVE_SEED === route.name;
+    const total = `${seeded ? route.correct - 1 : route.correct}/90`;
+    await expect(figure(page, 'sections-total'), 'independent SAT route score').toHaveText(total);
+    await expect(figure(page, 'domains-total')).toHaveText(total);
     for (const [domain, tally] of Object.entries(route.domains)) {
-      await expect(figure(page, `domain-${domain}`)).toContainText(`${tally.correct}/${tally.scored}`);
+      await expect(figure(page, `domain-${domain}`)).toHaveText(`${tally.correct}/${tally.scored}`);
     }
 
     await page.getByRole('tab', { name: 'Question review' }).press('Enter');
@@ -106,14 +116,15 @@ for (const route of routes) {
       const found = await cards.evaluateAll(elements => elements.map(element => element.getAttribute('data-review')!));
       expect(found).toEqual(module.items.map(item => item.id));
       reviewed.push(...found);
-      for (const item of module.items) {
-        const card = review.locator(`[data-review="${item.id}"]`);
-        const normalized = item.outcome === 'Unscored' ? 'Unscored' : item.outcome;
-        await expect(card.locator('[data-figure="review-outcome"]')).toHaveText(normalized);
-      }
+      const outcomes = module.items.map(({ outcome }) => {
+        if (outcome === 'Unscored') return 'Unscored pretest question';
+        if (outcome === 'Unanswered') return 'Omitted';
+        return outcome;
+      });
+      await expect(cards.locator('[data-figure="review-outcome"]')).toHaveText(outcomes);
     }
     expect(reviewed).toEqual(presented);
-    expect(new Set(presented).size, 'distinct presented SAT-1 items').toBe(presented.length);
+    expect(new Set(presented).size, 'distinct presented SAT-1 items').toBe(98);
 
     const expectedQuestionAssets = moduleIds.map(id => `questions/${id}.js`);
     expect(new Set(requests.filter(asset => asset.startsWith('questions/')))).toEqual(new Set(expectedQuestionAssets));

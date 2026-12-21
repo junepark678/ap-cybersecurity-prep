@@ -26,6 +26,7 @@ test('SAT-1 pilot Math tools: reference, regression, calculator modes and SPR', 
 
   await page.getByRole('button', button('Reference')).press('Enter');
   await expect(page.getByRole('heading', { name: 'Reference Sheet' })).toBeVisible();
+  await expect(page.locator('[data-entry="triangle-angles"]')).toContainText('180°');
   await page.getByRole('button', button('Close reference sheet')).press('Enter');
 
   for (let question = 1; question < 12; question += 1) {
@@ -52,6 +53,13 @@ test('SAT-1 pilot Math tools: reference, regression, calculator modes and SPR', 
   await mode.getByRole('radio', { name: 'Graphing', exact: true }).check();
   await expect(calculator).toHaveAttribute('data-mode', 'graphing');
 
+  const graph = calculator.locator('canvas.Graph__canvas');
+  const expression = calculator.getByRole('textbox', { name: 'Expression 1', exact: true });
+  await expression.fill('y=3*x+12');
+  await expect(expression).toHaveAccessibleDescription(/^Graphed as y/);
+  await expect(graph).toHaveAttribute('data-render', 'done');
+  await expect(graph).toHaveAccessibleName(/^Graph of/);
+  await expression.clear();
   await calculator.locator('.CalcFit summary').click();
   const fit = calculator.getByRole('table', { name: 'Fit paired data' });
   const points = [[1, 14], [2, 18], [3, 20], [4, 26], [5, 28], [6, 31], [7, 32], [8, 35]];
@@ -61,7 +69,10 @@ test('SAT-1 pilot Math tools: reference, regression, calculator modes and SPR', 
     await fit.getByRole('textbox', { name: `Row ${index + 1}, y` }).fill(String(y));
   }
   await calculator.getByText('Predict at x', { exact: true }).locator('..').getByRole('textbox').fill('4.5');
-  await expect(calculator.getByText('m', { exact: true }).locator('..')).toContainText('3');
-  await expect(calculator.getByText('b', { exact: true }).locator('..')).toContainText('12');
+  const values = calculator.locator('.CalcFit__values dd');
+  await expect(values.nth(0)).toHaveText('3');
+  await expect(values.nth(1)).toHaveText('12');
+  await expect(graph).toHaveAccessibleName(/Fitted curve.*8 data points/);
+  await expect(graph).toHaveAttribute('data-render', 'done');
   await expect(calculator.locator('output')).toHaveText('Predicted y = 25.5');
 });

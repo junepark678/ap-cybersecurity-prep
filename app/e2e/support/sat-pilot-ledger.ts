@@ -1,9 +1,13 @@
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 
-type Key = string | number | Array<string | number>;
+// This oracle reads frozen slots and keys directly. It shares no loader or grader with the runner.
+type Slot = { id: string; domain: string; pretest: boolean; format: 'choice-4' | 'spr' };
+type SourceModule = { id: string; minutes: number; slots: Slot[] };
+type SourceItem = { id: string; key: string | string[] };
 type Outcome = 'Correct' | 'Incorrect' | 'Unanswered' | 'Unscored';
 type Item = {
   id: string;
@@ -29,58 +33,35 @@ type Route = {
 };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../');
-const blueprint = parse(readFileSync(resolve(root, 'blueprints/sat/sat-1.yaml'), 'utf8'));
-const modulesById = new Map(blueprint.modules.map((module: any) => [module.id, module]));
-const itemCache = new Map<string, any>();
-
-function itemData(id: string): any {
-  let data = itemCache.get(id);
-  if (!data) {
-    data = parse(readFileSync(resolve(root, `items/sat/sat-1/${id}.yaml`), 'utf8'));
-    itemCache.set(id, data);
-  }
-  return data;
-}
-
-function equalAnswer(entry: string, key: Key): boolean {
-  const keys = Array.isArray(key) ? key : [key];
-  return keys.some((candidate) => String(candidate).trim().toLowerCase() === entry.trim().toLowerCase());
-}
-
-function wrongAnswer(data: any): string {
-  if (data.slot.format === 'spr') {
-    const key = Array.isArray(data.key) ? data.key[0] : data.key;
-    return String(key) === '0' ? '1' : '0';
-  }
-  const key = String(data.key);
-  return ['A', 'B', 'C', 'D'].find((choice) => choice !== key) ?? 'A';
-}
+const blueprint: { modules: SourceModule[] } = parse(readFileSync(resolve(root, 'blueprints/sat/sat-1.yaml'), 'utf8'));
+const modulesById = new Map(blueprint.modules.map(module => [module.id, module]));
+const keys = new Map(blueprint.modules.flatMap(module => module.slots.map(slot => {
+  const item: SourceItem = parse(readFileSync(resolve(root, `items/sat/sat-1/${slot.id}.yaml`), 'utf8'));
+  assert.equal(item.id, slot.id);
+  assert.equal(Array.isArray(item.key), slot.format === 'spr', slot.id);
+  const key = Array.isArray(item.key) ? item.key[0] : item.key;
+  assert(key && (slot.format === 'spr' || /^[A-D]$/.test(key)), slot.id);
+  return [slot.id, key] as const;
+})));
+assert.equal(keys.size, 147);
 
 function makeModule(moduleId: string, correctTarget: number, routeOffset: number): Module {
-  const definition = modulesById.get(moduleId) as any;
-  const items: Item[] = definition.slots.map((slot: any, index: number) => {
-    const data = itemData(slot.id);
-    const pretest = Boolean(slot.pretest);
-    const numeric = slot.format === 'spr';
-    const scoredIndex = definition.slots.slice(0, index).filter((prior: any) => !prior.pretest).length;
-    let entry: string | null;
-    let outcome: Outcome;
-    if (pretest) {
-      entry = Array.isArray(data.key) ? String(data.key[0]) : String(data.key);
-      outcome = 'Unscored';
-    } else if (scoredIndex < correctTarget) {
-      const key = data.key as Key;
-      entry = numeric && Array.isArray(key) ? String(key[0]) : String(Array.isArray(key) ? key[0] : key);
-      outcome = 'Correct';
-    } else if ((scoredIndex + routeOffset) % 7 === 4) {
-      entry = null;
-      outcome = 'Unanswered';
-    } else {
-      entry = wrongAnswer(data);
-      outcome = 'Incorrect';
-    }
-    return { id: slot.id, domain: slot.domain, pretest, numeric, entry, outcome };
+  const definition = modulesById.get(moduleId);
+  assert(definition, moduleId);
+  let scored = 0;
+  const items: Item[] = definition.slots.map(({ id, domain, pretest, format }) => {
+    const numeric = format === 'spr';
+    const key = keys.get(id)!;
+    const item = { id, domain, pretest, numeric };
+    if (pretest) return { ...item, entry: key, outcome: 'Unscored' };
+    const index = scored++;
+    if (index < correctTarget) return { ...item, entry: key, outcome: 'Correct' };
+    if ((index + routeOffset) % 7 === 4) return { ...item, entry: null, outcome: 'Unanswered' };
+    const wrong = numeric ? (key === '0' ? '1' : '0') : (key === 'A' ? 'B' : 'A');
+    return { ...item, entry: wrong, outcome: 'Incorrect' };
   });
+  assert.equal(items.length, moduleId.startsWith('r') ? 27 : 22);
+  assert.equal(scored, items.length - 2);
   return {
     id: definition.id,
     minutes: definition.minutes,
@@ -115,6 +96,9 @@ export function pilotRoutes(): Route[] {
         if (item.outcome === 'Correct') tally.correct += 1;
       }
     }
+    assert.equal(Object.keys(domains).length, 8);
+    assert.equal(Object.values(domains).reduce((sum, d) => sum + d.scored, 0), 90);
+    assert.equal(new Set(modules.flatMap(m => m.items.map(item => item.id))).size, 98);
     return {
       name: route.name,
       modules,
