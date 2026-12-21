@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q07
+slot:
+  number: 7
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 85
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-findings
+  concept: marsh-channel-study
+  evidence_kind: movement-and-survival
+  direction: qualified-support
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - Researchers studying a tidal marsh found that young fish used narrow channels between patches of
+      reeds. In small enclosures, fish reached shelter more quickly when the channels were clear than
+      when fallen stems partly blocked them. The researchers say these observations suggest that keeping
+      channels open could help juvenile fish move through the marsh, though they have not yet measured
+      whether this changes survival rates.
+  - label: Text 2
+    paragraphs:
+    - A second team tracked fish in a larger marsh over several seasons. It found that juveniles often
+      moved through open channels, but survival was highest in areas with dense reed cover, where predators
+      had fewer clear approaches. The team cautions that channel access and shelter may each matter, and
+      that its observations do not establish which factor has the greater effect.
+stem:
+- type: paragraph
+  text: Which choice best describes how the second team's findings relate to the first team's conclusion?
+options:
+  A: They support channel use for movement but leave survival effects unresolved.
+  B: They suggest that open channels may keep young fish from reaching shelter.
+  C: They suggest that channel access increases survival across the marsh.
+  D: They suggest that juveniles use channels only when moving away from predators.
+key: A
+support:
+  quotes:
+  - juveniles often moved through open channels
+rationale:
+- type: paragraph
+  text: Choice A is correct. The second team also observed juveniles using open channels, yet found survival
+    associated with dense cover and did not isolate the effect of channel access.
+- type: paragraph
+  text: Choice B is incorrect. Both passages describe juveniles moving through open channels, not being
+    prevented by them.
+- type: paragraph
+  text: Choice C is incorrect. The second team did not establish that open channels cause higher survival.
+- type: paragraph
+  text: Choice D is incorrect. The second team observed channel use and discussed predator access only
+    in relation to reed cover.
+distractors:
+- option: B
+  error: movement-reversal
+  note: Both passages describe juveniles moving through open channels, not being prevented by them.
+- option: C
+  error: causal-overreach
+  note: The second team did not establish that open channels cause higher survival.
+- option: D
+  error: claim-misattribution
+  note: The second team observed channel use and discussed predator access only in relation to reed cover.

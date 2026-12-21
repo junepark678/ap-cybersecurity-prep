@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-clause-relationship
+  concept: subordinating-conjunction
+  evidence_kind: evidence-limitation
+  direction: qualify-claim
+passage:
+  kind: text
+  paragraphs:
+  - In a study of local newspapers, historian Mara Bell compared editions printed before and after a regional
+    rail line opened. The later editions carried more notices from towns along the route, suggesting that
+    easier travel strengthened connections among their residents. Bell's evidence comes from surviving
+    papers, ______ many small-town issues are missing from the archive.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: despite
+  B: however
+  C: although
+  D: therefore
+key: C
+support:
+  convention: subordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice C is correct. Although correctly introduces the dependent clause describing a limitation
+    that qualifies Bell's evidence.
+- type: paragraph
+  text: Choice A is incorrect. Despite cannot directly introduce the clause 'many small-town issues are
+    missing'; it needs a noun phrase or gerund.
+- type: paragraph
+  text: Choice B is incorrect. However cannot connect the clauses after a comma; the sentence would need
+    stronger punctuation and a following comma.
+- type: paragraph
+  text: Choice D is incorrect. Therefore is a conjunctive adverb and cannot connect the clauses with only
+    a comma; moreover, the missing papers qualify the evidence rather than follow from it.
+distractors:
+- option: A
+  error: preposition-needs-noun
+  note: Despite cannot directly introduce the clause 'many small-town issues are missing'; it needs a
+    noun phrase or gerund.
+- option: B
+  error: adverb-needs-clause-boundary
+  note: However cannot connect the clauses after a comma; the sentence would need stronger punctuation
+    and a following comma.
+- option: D
+  error: conjunctive-adverb-boundary
+  note: Therefore is a conjunctive adverb and cannot connect the clauses with only a comma; moreover,
+    the missing papers qualify the evidence rather than follow from it.

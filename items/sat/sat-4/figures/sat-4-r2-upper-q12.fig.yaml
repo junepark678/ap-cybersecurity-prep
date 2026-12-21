@@ -1,0 +1,35 @@
+schema_version: 1
+id: sat-4-r2-upper-q12
+kind: line-graph
+title: Cooling in a greenhouse trial
+x_label: Minutes after misting
+y_label: Leaf temperature (°C)
+categories:
+- '0'
+- '5'
+- '10'
+- '15'
+- '20'
+series:
+- id: fine
+  label: Fine-mist bed
+  values:
+  - 30
+  - 27
+  - 25
+  - 26
+  - 28
+- id: coarse
+  label: Coarse-mist bed
+  values:
+  - 30
+  - 28
+  - 27
+  - 27
+  - 28
+y:
+  min: 24
+  max: 30
+  step: 1
+scale: 24
+value_labels: true

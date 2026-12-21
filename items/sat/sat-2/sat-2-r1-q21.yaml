@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: standard-english
+  evidence_kind: local-sentence-structure
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - A city library began lending small toolkits alongside books. At first, staff placed kits on an open
+    shelf near the entrance, where borrowers could inspect the contents before checking one out. The library
+    later moved the kits behind the service desk after several pieces were returned in the wrong cases.
+    Borrowers still requested the kits, but staff spent less time replacing missing parts. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The new storage arrangement reduced losses, and it preserved borrowers’ access to the kits.
+  B: The new storage arrangement reduced losses, it preserved borrowers’ access to the kits.
+  C: The new storage arrangement reduce losses, and it preserved borrowers’ access to the kits.
+  D: The new storage arrangement reduced losses, and they preserved borrowers’ access to the kits.
+key: A
+support:
+  quotes:
+  - A city library began lending small toolkits alongside books.
+  convention: coordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice A is correct. The comma and coordinating conjunction correctly join two independent clauses,
+    and the pronoun refers clearly to the arrangement.
+- type: paragraph
+  text: Choice B is incorrect. The comma alone would join two complete clauses without a conjunction.
+- type: paragraph
+  text: Choice C is incorrect. The singular subject arrangement requires the singular verb reduces.
+- type: paragraph
+  text: Choice D is incorrect. A pronoun referring to staff would not match the stated reduction in lost
+    kit pieces.
+distractors:
+- option: B
+  error: comma-splice
+  note: The comma alone would join two complete clauses without a conjunction.
+- option: C
+  error: subject-verb-agreement
+  note: The singular subject arrangement requires the singular verb reduces.
+- option: D
+  error: pronoun-ambiguity
+  note: A pronoun referring to staff would not match the stated reduction in lost kit pieces.

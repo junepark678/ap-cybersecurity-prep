@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q16
+slot:
+  number: 16
+  module: m1
+  domain: M-A
+  skill: M-A-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-function-from-values
+  concept: slope-and-evaluation
+  evidence_kind: numeric-function-values
+  direction: evaluate-at-input
+stem:
+- type: paragraph
+  text: A linear function \(f\) satisfies \(f(2)=7\) and \(f(8)=19\). What is the value of \(f(13)\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The rate of change is (19 − 7)/(8 − 2) = 2. From input 8 to input 13, the
+    input increases by 5, so the function value increases by 2 × 5 = 10. Thus f(13) = 19 + 10 = 29. Equivalently,
+    f(x) = 2x + 3 from either supplied point, and f(13) = 29.
+- type: paragraph
+  text: Choice A is incorrect. Starts from f(2) and adds the rate of change once, despite the input increasing by 11.
+- type: paragraph
+  text: Choice B is incorrect. Adds the input increase of 5 to f(8)=19 without multiplying by the rate
+    of change.
+- type: paragraph
+  text: Choice C is incorrect. Adds the rate of change times the gap from input 2 to input 13 onto f(8),
+    mixing the two reference points.
+distractors:
+- option: A
+  error: uses-one-unit-rate
+  note: Starts from f(2) and adds the rate of change once, despite the input increasing by 11.
+- option: B
+  error: uses-input-gap-as-output-change
+  note: Starts from f(8) and adds the rate of change once, despite the input increasing by 5.
+- option: C
+  error: uses-target-as-input-change
+  note: Adds the rate of change times the gap from input 2 to input 13 onto f(8), mixing the two reference
+    points.
+skeleton: Use two function values to determine a linear rate of change and evaluate the function at a
+  third input.
+params:
+  x1: 2
+  y1: 7
+  x2: 8
+  y2: 19
+  target: 13
+task: value of
+bindings:
+- in: stem
+  text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). What is the value
+    of \(f(<<target>>)\)?
+options:
+  A: '9'
+  B: '21'
+  C: '24'
+  D: '29'
+key: D

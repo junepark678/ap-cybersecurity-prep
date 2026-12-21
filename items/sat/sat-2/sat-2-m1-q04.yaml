@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q04
+slot:
+  number: 4
+  module: m1
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: sine-in-altitude-subtriangle
+  concept: leg-geometric-mean-relation
+  evidence_kind: labelled-geometry
+  direction: find-sine
+stem:
+- type: paragraph
+  text: In the figure, triangle \(ABC\) has a right angle at \(B\), and \(BD\) is perpendicular to \(AC\).
+    The lengths of \(AD\) and \(DC\) are shown.
+- type: figure
+- type: paragraph
+  text: What is the sine of angle \(ABD\)?
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Use the altitude-to-hypotenuse relation: \(AB^2=AD\cdot AC=9\cdot25=225\),
+    so \(AB=15\). In triangle \(ABD\), the side opposite angle \(ABD\) is \(AD=9\), and the hypotenuse
+    is \(AB=15\). Thus the sine is \(9/15=3/5\).'
+- type: paragraph
+  text: Choice A is incorrect. Uses opposite over adjacent, \(9/12\), which is the tangent.
+- type: paragraph
+  text: Choice C is incorrect. Uses adjacent over hypotenuse, \(12/15\), which is the cosine.
+- type: paragraph
+  text: Choice D is incorrect. Reverses opposite and hypotenuse, giving \(15/9\).
+distractors:
+- option: A
+  error: tangent-instead-of-sine
+  note: Uses opposite over adjacent, \(9/12\), which is the tangent.
+- option: C
+  error: cosine-instead-of-sine
+  note: Uses adjacent over hypotenuse, \(12/15\), which is the cosine.
+- option: D
+  error: inverted-sine-ratio
+  note: Reverses opposite and hypotenuse, giving \(15/9\).
+skeleton: Find the leg of the right triangle from the altitude-to-hypotenuse relation, then form opposite
+  over hypotenuse.
+params:
+  ad: 9
+  dc: 16
+task: What is the sine of angle \(ABD\)?
+bindings:
+- in: figure
+  at: segments.ad.label
+  text: <<ad>>
+- in: figure
+  at: segments.dc.label
+  text: <<dc>>
+- in: figure
+  at: title
+  text: Right triangle ABC with altitude BD to AC
+options:
+  A: \(\frac{3}{4}\)
+  B: \(\frac{3}{5}\)
+  C: \(\frac{4}{5}\)
+  D: \(\frac{5}{3}\)
+key: B
+figure:
+  spec: figures/sat-2-m1-q04.fig.yaml
+  svg: figures/sat-2-m1-q04.svg
+  alt: 'Diagram: Right triangle ABC with altitude BD to AC. It shows 4 labelled points, 5 segments and
+    2 marked angles.'
+  long_description: The labelled points are A, B, C and D. Segment AD is labelled 9. Segment DC is labelled
+    16. Segment AB has no label. Segment BC has no label. Segment BD has no label. Angle ABC is marked
+    as a right angle. Angle ADB is marked as a right angle.

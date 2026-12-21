@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: evidence-based-decision
+  evidence_kind: library-hours
+  direction: response
+passage:
+  kind: text
+  paragraphs:
+  - A town's library began opening one hour earlier on weekdays. During the first month, morning visits
+    increased, but afternoon visits fell slightly; the total number of daily visits changed little. Staff
+    members also observed that many early visitors used the reading room before going to nearby jobs.
+    ______ the library kept the earlier opening time and moved one afternoon program to the morning.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Given that pattern,
+  B: Even so,
+  C: By comparison,
+  D: For example,
+key: A
+support:
+  convention: transition-logic
+  quotes:
+  - During the first month, morning visits increased, but afternoon visits fell slightly; the total number
+    of daily visits changed little.
+rationale:
+- type: paragraph
+  text: Choice A is correct. The transition identifies the relationship between the preceding evidence
+    and the next sentence.
+- type: paragraph
+  text: Choice B is incorrect. This signals a concession, while the decision follows from the observed
+    morning use.
+- type: paragraph
+  text: Choice C is incorrect. No comparison is introduced; the library's decision responds to the visitation
+    pattern.
+- type: paragraph
+  text: Choice D is incorrect. The action is a response to the evidence, not an example of it.
+distractors:
+- option: B
+  error: punctuation
+  note: This signals a concession, while the decision follows from the observed morning use.
+- option: C
+  error: grammar
+  note: No comparison is introduced; the library's decision responds to the visitation pattern.
+- option: D
+  error: meaning
+  note: The action is a response to the evidence, not an example of it.

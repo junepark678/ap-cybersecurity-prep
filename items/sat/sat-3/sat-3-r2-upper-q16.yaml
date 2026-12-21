@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: theater-archive
+  evidence_kind: sentence-structure
+  direction: subject-verb-agreement-with-intervening-phrase
+passage:
+  kind: text
+  paragraphs:
+  - A community theater is preparing a program about a playwright whose early comedies were staged in
+    a converted warehouse. The team has found reviews, rehearsal notes, and a hand-drawn seating plan.
+    Each source offers a clue about how audiences experienced the plays, and the program will introduce
+    those materials before opening night. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The seating plan, unlike the reviews, show how closely the audience sat to the actors.
+  B: The seating plan, unlike the reviews, they show how closely the audience sat to the actors.
+  C: The seating plans, unlike the reviews, shows how closely the audience sat to the actors.
+  D: The seating plan, unlike the reviews, shows how closely the audience sat to the actors.
+key: D
+support:
+  quotes:
+  - A community theater is preparing a program about a playwrigh
+  convention: subject-verb-agreement-with-intervening-phrase
+rationale:
+- type: paragraph
+  text: Choice D is correct. The correct answer applies subject verb agreement with intervening phrase.
+- type: paragraph
+  text: Choice A is incorrect. The singular subject plan requires shows.
+- type: paragraph
+  text: Choice B is incorrect. The inserted they leaves the singular subject plan without a matching verb.
+- type: paragraph
+  text: Choice C is incorrect. The plural subject plans requires show.
+distractors:
+- option: A
+  error: subject-verb-agreement
+  note: The singular subject plan requires shows.
+- option: B
+  error: pronoun-agreement
+  note: The inserted they leaves the singular subject plan without a matching verb.
+- option: C
+  error: agreement-with-plural-subject
+  note: The plural subject plans requires show.
