@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
   registered:
     settings:
     - Lessing Quay
@@ -32,31 +33,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - For most of the nineteenth century, merchants in the grain port of Lessing Quay weighed their goods on whatever scales they owned, and a sack that counted as a full measure at one warehouse could come up short at the next. Buyers complained, and sellers blamed one another. In 1871, the town council required every scale to be checked and stamped each year by an official inspector. Within a decade, complaints to the council about unfair weights had nearly disappeared.
+  - 'For most of the nineteenth century, merchants in the grain port of Lessing Quay weighed their goods on whatever scales they owned, and a sack that counted as a full measure at one warehouse could come up short at the next. Some council members proposed that inconsistent scales, rather than dishonest traders, explained the conflicting weights, but that explanation did not settle the dispute: buyers complained, and sellers blamed one another. In 1871, the town council required every scale to be checked and stamped each year by an official inspector. Within a decade, complaints to the council about unfair weights had nearly disappeared.'
 stem:
 - type: paragraph
   text: Which choice best describes the function of the second sentence in the text as a whole?
 options:
-  A: It introduces a remedy that the council later decides against.
-  B: It describes the dispute that the council's new rule was meant to settle.
-  C: It offers evidence that merchants had already agreed on one standard.
-  D: It contrasts conditions in Lessing Quay with those in a rival port.
+  A: It presents the council's inspection rule as a remedy that buyers and sellers later reject.
+  B: It reports a proposed cause of conflicting weights, then shows that it failed to settle the dispute.
+  C: It reports the later result of the annual inspections required by the council's new rule.
+  D: It compares the merchants' disagreements with trading practices in a rival port.
 key: B
 support:
   quotes:
-  - Buyers complained, and sellers blamed one another.
+  - Some council members proposed that inconsistent scales, rather than dishonest traders, explained the conflicting weights, but that explanation did not settle the dispute
 rationale:
 - type: paragraph
-  text: Choice B is correct. The first sentence describes scales that gave different weights, the second reports the resulting quarrel between buyers and sellers, and the third reports the council's rule requiring every scale to be checked and stamped. The second sentence therefore describes the dispute that the rule was meant to settle.
+  text: Choice B is correct. The first sentence establishes the conflicting weights, and the second reports a proposed explanation—inconsistent scales rather than dishonest traders—then says that explanation did not settle the dispute. The third sentence introduces the council's inspection rule as a new remedy. The second sentence therefore links the proposed explanation to the remedy by showing why the problem remained.
 - type: paragraph
-  text: Choice A is wrong because the council adopts its remedy in the third sentence and the fourth says complaints nearly disappeared, so the remedy was not rejected. Choice C contradicts the text, since buyers and sellers were quarreling and had not agreed on a standard. Choice D is wrong because no other port is mentioned anywhere in the text.
+  text: Choice A is wrong because the second sentence reports the explanation and unresolved dispute; the inspection rule appears in the third sentence, and the text never says buyers or sellers rejected it. Choice C is wrong because the second sentence comes before the rule and its reported outcome; the fourth sentence says complaints nearly disappeared after the rule. Choice D is wrong because the second sentence discusses the dispute in Lessing Quay, and no rival port is mentioned.
 distractors:
 - option: A
-  error: misdescribed-sequence
-  note: Says the council turns the remedy down, but the third sentence has the council adopt it and the fourth reports that it worked.
+  error: assigns-remedy-to-target
+  note: Assigns the remedy and its rejection to the target sentence, but the rule appears in the next sentence and is followed by a decline in complaints.
 - option: C
-  error: reverses-meaning
-  note: Claims merchants shared one standard, but the first two sentences describe unequal weights and a quarrel over them.
+  error: assigns-outcome-to-target
+  note: Assigns the later outcome of the inspections to the target sentence, which occurs before the rule is introduced.
 - option: D
   error: unmentioned-comparison
   note: Invents a comparison with a rival port, which does not appear anywhere in the text.

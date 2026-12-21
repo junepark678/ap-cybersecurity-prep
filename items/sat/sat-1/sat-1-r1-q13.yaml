@@ -40,26 +40,26 @@ figure:
   alt: 'Bar graph: Average fish species per reef. The horizontal axis shows Reef size, with the categories Small, Medium and Large; the vertical axis shows Species per reef from 0 to 24. It shows Protected area and Open waters.'
   long_description: 'Protected area by reef size: Small: 8; Medium: 14; Large: 22. Open waters by reef size: Small: 7; Medium: 9; Large: 10.'
 options:
-  A: Species counts rose with reef size in both settings, from 8 to 22 in protected waters and from 7 to 10 in open waters.
-  B: Protected reefs held more species than open reefs at every size, and the difference was largest on medium reefs.
-  C: On small and medium reefs, protected reefs averaged 8 and 14 species and open reefs averaged 7 and 9.
-  D: Protected reefs held more species than open reefs at every size, by 1 species on small reefs, 5 on medium reefs and 12 on large reefs.
+  A: From small to large reefs, counts rose from 8 to 22 in protected areas and 7 to 10 in open waters, while the advantage narrowed to 1 species.
+  B: From small to large reefs, the protected-area advantage shrank from 12 species (22 versus 10) to 1 (8 versus 7).
+  C: From medium to large reefs, protected reefs averaged 14 then 22 species, while open-water reefs averaged 9 then 10; the advantage stayed at 5.
+  D: 'Protected reefs averaged 8 versus 7 species on small reefs and 22 versus 10 on large reefs; the advantage rose from 1 to 12.'
 key: D
 support:
   quotes:
   - the gain is larger on bigger reefs
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The hypothesis has two parts: that protection raises the species count and that the gain is larger on bigger reefs. The graph gives gaps of 1 species on small reefs (8 against 7), 5 on medium reefs (14 against 9) and 12 on large reefs (22 against 10), so protected reefs held more species at every size and the observed difference widens with reef size, as the hypothesis predicts.'
+  text: 'Choice D is correct. The hypothesis predicts both a positive advantage for protected reefs and a larger advantage on bigger reefs. From small to large reefs, protected reefs averaged 8 and 22 species versus 7 and 10 in open waters, so the advantage grew from 1 to 12 species. The medium reefs also fit that pattern: 14 versus 9, a 5-species advantage.'
 - type: paragraph
-  text: Choice A is accurate and its two sequences show that larger reefs supported more species in both settings, consistent with the proposed hiding and feeding space. It does provide matched protected and open-water counts for the smallest and largest reefs, implying gains of 1 and 12 species and supporting a larger gain on larger reefs. D is stronger because it also includes the medium reefs, explicitly showing all three gaps (1, 5 and 12 species). Choice B is accurate about the direction at every size, but the difference was largest on large reefs (12 species), not on medium reefs (5). Choice C reports accurate means for two sizes, but it leaves out the large reefs, where the difference is greatest, and leaves the change in the differences for the reader to work out.
+  text: 'Choice A is wrong because its values show the advantage growing from 1 species on small reefs (8 minus 7) to 12 on large reefs (22 minus 10), not narrowing. Choice B reverses those same comparisons: the advantage is 1 on small reefs and 12 on large reefs, so it grows rather than shrinks. Choice C correctly gives the medium and protected large counts, but misstates the large open-water mean as 10 when comparing the advantage: the large-reef gap is 22 minus 10, or 12 species, not 5. Each wrong choice gives a cross-size comparison but fails to establish the predicted increase in advantage.'
 distractors:
 - option: A
-  error: size-effect-only
-  note: Shows that counts rise with reef size in both settings, supporting the size premise, but does not compare protected and open reefs at matched sizes.
+  error: reverses-change-description
+  note: Matched counts show a gap of 1 species on small reefs and 12 on large reefs, which widens rather than narrows.
 - option: B
   error: misplaces-largest-difference
   note: Correct that protected reefs held more species at every size, but places the largest difference on medium reefs when the large reefs differ most, by 12.
 - option: C
-  error: omits-largest-size
-  note: Gives accurate matched means for small and medium reefs, implying gains of 1 and 5 species, but omits the large reefs. It therefore does not show whether the gain continues to increase at the largest size.
+  error: incorrect-large-gap
+  note: The large-reef gap is 22 minus 10, or 12 species, so it does not stay at the medium-reef gap of 5.
