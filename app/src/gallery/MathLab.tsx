@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
-  annotationsFor, captureSelection, choiceGesture, clickChoice, defaultStyle, firstOverlap, pressChoice, removeAnnotation,
-  saveAnnotation, type AnnotationStore,
+  annotationsFor, captureSelection, choiceGestures, defaultStyle, firstOverlap, removeAnnotation, saveAnnotation,
+  type AnnotationStore, type ChoiceContext,
 } from '../annotations';
 import { SPLIT_RATIO, SplitPanes } from '../components';
 import type { VersionedAnswers } from '../content/generated/versioned-answers';
@@ -60,16 +60,53 @@ function Toggle<T extends string | number>({ id, label, options, value, onChange
 /** The split's divider position, kept for the lab's session as the exam frame keeps it for a section (DEC-39). */
 interface Split { ratio: number; onRatio: (ratio: number) => void }
 
+/** A layer of highlights for one scope, drawn without reopening its sheet. */
+type Layer = (scope: string) => ReturnType<typeof annotationsFor> & { reopen: false };
+
+/** What a gesture on the lab's choices is bound to: the attempt and the item, and the item's response (no strikes). */
+interface LabChoice extends ChoiceContext { response: string }
+
 /**
- * One question: its directions and stem, and its choices or response field. A choice is a label around its radio, so
- * a click anywhere on it chooses; a drag, double click or triple click that selects words in it does not, as on the
- * question screen.
+ * A choice question's options. Each is a label around its radio, so a click anywhere on it chooses. Each label binds
+ * itself to the shared gesture rule (ADR 0005 section 5), as the question screen's choices do: a drag, Shift-click,
+ * double or triple click that selects words in it leaves the response as it was before the gesture's first press, and
+ * the rule cancels the label's own activation for it. Every activation of a radio, the one its label hands on
+ * included, answers through the rule, which binds a gesture to the attempt and item it began in. This component owns
+ * the labels, so an unfinished gesture is dropped when they go (the other layout draws new ones, another attempt draws
+ * its own) (#447). The column layout keeps the labels from one question to the next on purpose, so a formula's box
+ * outlives what it holds (ADR 0005 section 6, #342): there the item in the gesture's state, and the forgetting when
+ * the item changes, are what keep a press on one question from answering the next.
  */
-function Question({ step, attempt, layout, split, respond }: {
-  step: Step; attempt: Attempt; layout: Layout; split: Split; respond: (value: string) => void;
+function ChoiceOptions({ step, attemptNumber, response, read, respond, layer }: {
+  step: Step; attemptNumber: number; response: string; read: () => string; respond: (value: string) => void; layer: Layer;
 }) {
-  const gesture = useRef(choiceGesture<string>()).current;
-  const layer = (scope: string) => ({ ...annotationsFor(attempt.store, scope), reopen: false });
+  const id = step.item.id;
+  useLayoutEffect(() => () => choiceGestures.forget(id), [id]);
+  const state = (): LabChoice => ({ attempt: attemptNumber, item: id, readOnly: false, response: read() });
+  const binding = { question: id, state, restore: (before: LabChoice) => respond(before.response) };
+  return <fieldset class="MathLab__options">
+    <legend class="MathLab__legend">{text.choices}</legend>
+    {(step.item.options ?? []).map((option, index) => {
+      const letter = LETTERS[index];
+      return <label class="MathLab__option" key={letter} data-letter={letter}
+        ref={(element: HTMLLabelElement | null) => choiceGestures.bind<LabChoice>(element, binding)}>
+        <input type="radio" name={id} value={letter} checked={response === letter}
+          onClick={(event: MouseEvent) => { choiceGestures.choose(event, () => respond(letter)); }} />
+        <span class="MathLab__letter" aria-hidden="true">{letter}</span>
+        <VersionedBlocks blocks={paragraphs([option])} scope={scopeKey.choice(step, letter)} annotations={layer(scopeKey.choice(step, letter))} />
+      </label>;
+    })}
+  </fieldset>;
+}
+
+/**
+ * One question of attempt `attemptNumber`: its directions and stem, and its choices or response field. `read` gives
+ * the response as the last change left it, ahead of the next render, for the choices' gesture rule.
+ */
+function Question({ step, attemptNumber, attempt, layout, split, read, respond }: {
+  step: Step; attemptNumber: number; attempt: Attempt; layout: Layout; split: Split; read: () => string; respond: (value: string) => void;
+}) {
+  const layer: Layer = scope => ({ ...annotationsFor(attempt.store, scope), reopen: false });
   const response = attempt.responses[step.item.id] ?? '';
   const prompt = <div class="MathLab__prompt">
     <section class="MathLab__directions" aria-label={text.directions}>
@@ -79,29 +116,7 @@ function Question({ step, attempt, layout, split, respond }: {
     <VersionedBlocks blocks={step.item.stem} scope={scopeKey.stem(step)} annotations={layer(scopeKey.stem(step))} class="MathLab__stem" />
   </div>;
   const answer = step.item.kind === 'choice'
-    ? <fieldset class="MathLab__options">
-      <legend class="MathLab__legend">{text.choices}</legend>
-      {(step.item.options ?? []).map((option, index) => {
-        const letter = LETTERS[index];
-        return <label class="MathLab__option" key={letter} data-letter={letter}
-          onPointerDown={(event: PointerEvent) => pressChoice(gesture, event)}
-          onPointerCancel={() => { gesture.start = null; }}
-          onClick={(event: MouseEvent) => {
-            // The label passes its click on to its radio, and that click comes back here: it is not one of the gesture's.
-            if ((event.target as Element).localName === 'input') return;
-            const click = clickChoice(gesture, event, event.currentTarget as HTMLElement, response);
-            if (click.act === 'choose') return;
-            // Cancelling the label's click keeps its radio as it was and leaves the selection for the highlight button;
-            // a double or triple click also puts back the response its first click replaced.
-            event.preventDefault();
-            if (click.act === 'restore' && click.before !== response) respond(click.before);
-          }}>
-          <input type="radio" name={step.item.id} value={letter} checked={response === letter} onChange={() => respond(letter)} />
-          <span class="MathLab__letter" aria-hidden="true">{letter}</span>
-          <VersionedBlocks blocks={paragraphs([option])} scope={scopeKey.choice(step, letter)} annotations={layer(scopeKey.choice(step, letter))} />
-        </label>;
-      })}
-    </fieldset>
+    ? <ChoiceOptions step={step} attemptNumber={attemptNumber} response={response} read={read} respond={respond} layer={layer} />
     : <label class="MathLab__response">
       <span class="MathLab__legend">{text.response}</span>
       <textarea class="MathLab__textarea" rows={6} value={response} onInput={event => respond(event.currentTarget.value)} />
@@ -160,7 +175,14 @@ export function MathLab({ catalogue }: { catalogue: unknown }) {
     load(entry).then(loaded => setReading({ state: 'ready', ...loaded }), error => setReading({ state: 'failed', reason: reasonOf(error) }));
   }, [catalogue]);
   const attempt = attempts[attemptNumber] ?? { responses: {}, store: {} };
-  const update = (change: Partial<Attempt>) => setAttempts({ ...attempts, [attemptNumber]: { ...attempt, ...change } });
+  // The attempts as the last change left them, ahead of the next render: what the choices' gesture rule reads (ADR 0005
+  // section 5). Every change goes through `update`, so it is never behind.
+  const live = useRef(attempts);
+  const liveAttempt = () => live.current[attemptNumber] ?? { responses: {}, store: {} };
+  const update = (change: Partial<Attempt>) => {
+    live.current = { ...live.current, [attemptNumber]: { ...liveAttempt(), ...change } };
+    setAttempts(live.current);
+  };
   const highlightCount = useMemo(() => Object.values(attempt.store)
     .reduce<number>((sum, payload) => sum + ((payload as { items?: unknown[] } | null)?.items?.length ?? 0), 0), [attempt.store]);
 
@@ -223,7 +245,10 @@ export function MathLab({ catalogue }: { catalogue: unknown }) {
         <button type="button" class="MathLab__action" id="back" disabled={position === 0} onClick={() => setPosition(position - 1)}>{text.back}</button>
         <button type="button" class="MathLab__action" id="next" disabled={position === steps.length - 1} onClick={() => setPosition(position + 1)}>{text.next}</button>
       </nav>
-      <Question step={step} attempt={attempt} layout={layout} split={{ ratio, onRatio: setRatio }} respond={value => update({ responses: { ...attempt.responses, [step.item.id]: value } })} />
+      {/* Each attempt draws its own choices, so a gesture begun in one attempt ends when another is shown (#447). */}
+      <Question key={attemptNumber} step={step} attemptNumber={attemptNumber} attempt={attempt} layout={layout} split={{ ratio, onRatio: setRatio }}
+        read={() => liveAttempt().responses[step.item.id] ?? ''}
+        respond={value => update({ responses: { ...liveAttempt().responses, [step.item.id]: value } })} />
     </section> : null}
   </main>;
 }

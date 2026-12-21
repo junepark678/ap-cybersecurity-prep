@@ -15,7 +15,7 @@ import {
 import { UnscheduledBreakView } from '../screens/more';
 import { NavigatorPopover, ReviewCard, type GridCell } from '../screens/navigator';
 import { PlanAction, PlanAlert, PlanPage } from '../screens/plan';
-import { Choices, NumericResponse, PaperResponse, TypedResponse, type Question } from '../screens/question';
+import { Choices, NumericResponse, PaperResponse, TypedResponse, type ChoiceState, type Question } from '../screens/question';
 import { t, text } from '../text/catalogue';
 import {
   activePart, includedName, nextEnds, ownerOf, planBreak, planDirectionLines, planEarlyEnd, planFrameView, planIntroTime,
@@ -123,37 +123,64 @@ function guardPaste(event: ClipboardEvent, field: HTMLInputElement | HTMLTextAre
   }
 }
 
+/** What a choice item shows: its answer, and its struck choices (DEC-33, DEC-35). */
+interface ChoiceWork { selected: OptionId | null; eliminated: OptionId[] }
+
+const choiceWork = (value: PlanItemState | undefined): ChoiceWork => ({
+  selected: typeof value?.response === 'string' ? value.response as OptionId : null,
+  eliminated: (value?.eliminated ?? []) as OptionId[],
+});
+
 /**
  * A plan item's choices through the shared choice group (#341, ADR 0005 section 5): each option is v2 content drawn as
  * MathML, and the group's own gesture rule (#447) means a drag, double click or triple click that selects text in a
- * choice does not change the answer (R21). The answer the student last chose shows at once and is the one the
- * next activation toggles, before the session has saved it; once every edit has settled the session's answer shows.
+ * choice does not change the answer or a strike (R21). The session applies an edit after the edits queued before it,
+ * so the choices keep the student's latest answer and strikes until every edit has settled: they show at once, the
+ * next activation toggles from them, and the gesture rule reads them (`read`) along with the attempt, the item and
+ * whether this window may change it now, so a press held while any of these changes chooses nothing and puts nothing
+ * back. Once every edit has settled the session's own state shows.
  */
-function PlanChoices({ item, question, value, writable, send }: {
-  item: { id: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send;
+function PlanChoices({ session, item, question, value, writable, send }: {
+  session: PlanSession; item: { id: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send;
 }) {
   const letters = optionLetters(question.options?.length ?? 0) as OptionId[];
-  const saved = typeof value.response === 'string' ? value.response as OptionId : null;
-  // The latest choice not yet settled, and how many edits are outstanding.
-  const intended = useRef<{ value: OptionId | null; pending: number } | null>(null);
+  // The latest answer and strikes not yet settled, and how many edits are outstanding.
+  const intended = useRef<ChoiceWork & { pending: number } | null>(null);
   const [, redraw] = useState(0);
-  const selected = intended.current ? intended.current.value : saved;
-  const settle = () => {
-    const now = intended.current;
-    if (now && --now.pending === 0) intended.current = null;
+  const shown = intended.current ?? choiceWork(value);
+  const latest = () => intended.current ?? choiceWork(session.getState().items[item.id]);
+  const change = (next: ChoiceWork, command: PlanCommand) => {
+    intended.current = { ...next, pending: (intended.current?.pending ?? 0) + 1 };
     redraw(count => count + 1);
+    void send(command).finally(() => {
+      const now = intended.current;
+      if (now && --now.pending === 0) intended.current = null;
+      redraw(count => count + 1);
+    });
   };
+  // As the session applies them: choosing restores a struck choice, and striking the answer clears it (DEC-35).
   const choose = (option: OptionId) => {
-    const current = intended.current ? intended.current.value : saved;
-    const next = current === option ? null : option;
-    intended.current = { value: next, pending: (intended.current?.pending ?? 0) + 1 };
-    redraw(count => count + 1);
-    void send({ type: 'respond', id: item.id, value: next }).finally(settle);
+    const now = latest();
+    const next = now.selected === option ? null : option;
+    change({ selected: next, eliminated: now.eliminated.filter(struck => struck !== next) }, { type: 'respond', id: item.id, value: next });
   };
-  const eliminate = (option: OptionId, eliminated: boolean) => { void send({ type: 'eliminate', id: item.id, option, eliminated }); };
+  const eliminate = (option: OptionId, eliminated: boolean) => {
+    const now = latest();
+    change({
+      selected: eliminated && now.selected === option ? null : now.selected,
+      eliminated: eliminated ? [...now.eliminated.filter(struck => struck !== option), option] : now.eliminated.filter(struck => struck !== option),
+    }, { type: 'eliminate', id: item.id, option, eliminated });
+  };
+  /** The attempt, the item, whether the session takes an edit to it from this window now, and its answer and strikes. */
+  const read = (): ChoiceState => {
+    const state = session.getState();
+    const current = session.policy()?.current;
+    const readOnly = !session.owns() || state.left || !!state.error || current?.id !== item.id || !current.writable;
+    return { attempt: session.id, item: item.id, readOnly, ...latest() };
+  };
   const shape = { number: question.number, options: {} } as unknown as Question;
-  return <Choices question={shape} exam={item.id} selected={selected} letters={letters} readOnly={!writable}
-    eliminated={value.eliminated as OptionId[]} onEliminate={eliminate} onChoose={choose}
+  return <Choices question={shape} exam={item.id} selected={shown.selected} letters={letters} readOnly={!writable}
+    eliminated={shown.eliminated} onEliminate={eliminate} onChoose={choose} read={read}
     optionContent={(option, scope) => versionedWithSeparateStops({ blocks: paragraphs([question.options![letters.indexOf(option)]]), scope })} />;
 }
 
@@ -162,8 +189,8 @@ function PlanChoices({ item, question, value, writable, send }: {
  * drops in), the paper done mark, and the typed response box. A field shows what was typed until its edit settles; an
  * edit the session refuses puts back the saved response and says so.
  */
-function PlanResponse({ item, question, value, writable, send, refuse }: {
-  item: { id: string; kind: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send; refuse: () => void;
+function PlanResponse({ session, item, question, value, writable, send, refuse }: {
+  session: PlanSession; item: { id: string; kind: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send; refuse: () => void;
 }) {
   const [draft, setDraft] = useState<{ text: string }>();
   const respond = (response: PlanItemState['response']) => send({ type: 'respond', id: item.id, value: response });
@@ -174,7 +201,7 @@ function PlanResponse({ item, question, value, writable, send, refuse }: {
     void respond(response).then(() => setDraft(current => current === mine ? undefined : current));
   };
   const { response } = value;
-  if (item.kind === 'choice') return <PlanChoices item={item} question={question} value={value} writable={writable} send={send} />;
+  if (item.kind === 'choice') return <PlanChoices session={session} item={item} question={question} value={value} writable={writable} send={send} />;
   if (item.kind === 'numeric') return <div class="PlanResponse" onPasteCapture={(event: ClipboardEvent) => {
     if (event.target instanceof HTMLInputElement) guardPaste(event, event.target, maxPlanStringLength, refuse);
   }}>
@@ -216,7 +243,7 @@ function PlanItemPane({ session, state, policy, send, refuse }: {
       </div>
       <Separator placement="bar" />
       <div class="QuestionPane__stem"><PlanBlocks blocks={question.stem} scope={['stem', entry.id].join('-')} /></div>
-      {value ? <PlanResponse key={entry.id} item={entry} question={question} value={value} writable={writable} send={send} refuse={refuse} /> : null}
+      {value ? <PlanResponse key={entry.id} session={session} item={entry} question={question} value={value} writable={writable} send={send} refuse={refuse} /> : null}
     </section>
   </div>;
 }
