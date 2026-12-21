@@ -1,0 +1,61 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-frq-b-q03
+slot: {number: 5, module: frq-b, scope: bc, theme: differential-equation, archetype: logistic-model, setting: applied, representations: [verbal, analytic], figure: none, practice_points: [5, 0, 3, 1]}
+scenario: {setting: Looplet commuter service adoption desk, objects: [Looplet service, subscriber count]}
+stem:
+  - {type: paragraph, text: 'A fictional commuter service called Looplet models its subscriber count (P(t)), (t) weeks after launch, by the logistic differential equation (\frac{dP}{dt}=\frac{\ln 3}{800}P(800-P)), with (P(0)=200). Subscriber counts are measured in people.'}
+params: {carrying_capacity: 800, initial: 200, growth_log: 3, start_time: 0, target_count: 400}
+bindings:
+  - {in: stem, text: 'A fictional commuter service called Looplet models its subscriber count \(P(t)\), with \(t\) weeks after launch.'}
+  - {in: stem, text: 'The logistic differential equation is \(\frac{dP}{dt}=\frac{\ln <<growth_log>>}{<<carrying_capacity>>}P(<<carrying_capacity>>-P)\), with \(P(<<start_time>>)=<<initial>>\). Subscriber counts are measured in people.'}
+parts:
+  - part: a
+    slot: {strand: u7-logistic, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
+    tags: {unit: 7, skill_groups: ['1.C-1.D', '1.E-1.F']}
+    stem: [{type: paragraph, text: 'Solve the differential equation for (P(t)).'}]
+    task: 'Solve the differential equation for (P(t)'
+    skeleton: 'Separate variables in a logistic differential equation, integrate, and apply the initial condition to determine the solution constant.'
+    answer: {text: '\(P(t)=\frac{800}{1+3e^{-(\ln 3)t}}\).'}
+    solution:
+      - {type: paragraph, text: 'For a logistic equation with carrying capacity 800, the solution has form (P(t)=800/(1+Ae^{-(\ln 3)t})). Using (P(0)=200), (200=800/(1+A)), so (A=3).'}
+      - {type: math-display, tex: 'P(t)=\frac{800}{1+3e^{-(\ln 3)t}}'}
+    methods: [{name: logistic-separation, summary: 'Separate variables and integrate, then use the initial condition to determine the logistic constant.'}]
+    space: {pages: 1, fits: 'The standard logistic form and one initial-value substitution fit in a few lines.'}
+    rubric:
+      - {id: a1, skill_group: '1.C-1.D', kind: setup, earns: 'Uses separation of variables or the standard logistic solution form with carrying capacity 800 and rate ln 3.', not_earned: 'Uses a non-logistic model or omits the carrying capacity or rate.', setup: 'Separate the variables or state the logistic solution form.', methods: [logistic-separation], examples: {earning: {response: '\(P=800/(1+Ae^{-(\ln 3)t})\)', verdict: 'Earned: this is the logistic solution form with the given parameters.'}, not_earning: {response: '\(P=200e^{(\ln 3)t}\)', verdict: 'Not earned: this is exponential growth without a carrying capacity.'}}}
+      - {id: a2, skill_group: '1.E-1.F', kind: procedure, earns: 'Applies P(0)=200 to obtain 200=800/(1+A) and A=3.', not_earned: 'Uses the initial value incorrectly or does not determine the integration constant.', depends: {rule: requires, point: a1}, methods: [logistic-separation], examples: {earning: {response: '\(200=800/(1+A)\), hence \(A=3\).', verdict: 'Earned: the initial condition gives the correct constant.'}, not_earning: {response: '\(200=800/(1+A)\), hence \(A=4\).', verdict: 'Not earned: solving the displayed equation gives A=3.'}}}
+      - {id: a3, skill_group: '1.E-1.F', kind: answer, earns: 'Gives an expression equivalent to P(t)=800/(1+3e^{-(ln 3)t}).', not_earned: 'Gives a non-equivalent function or leaves the constant undetermined.', depends: {rule: follows, point: a2}, methods: [logistic-separation], examples: {earning: {response: '\(P(t)=\frac{800}{1+3e^{-(\ln 3)t}}\)', verdict: 'Earned: this is the solution satisfying the initial value.'}, not_earning: {response: '\(P(t)=\frac{800}{1+3e^{(\ln 3)t}}\)', verdict: 'Not earned: the exponent sign is reversed.'}}}
+  - part: b
+    slot: {strand: u7-logistic, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    tags: {unit: 7, skill_groups: ['1.E-1.F', '3.E-3.G']}
+    stem: [{type: paragraph, text: 'Find the time when Looplet has 400 subscribers.'}]
+    task: 'Find the time when Looplet has 400 subscribers'
+    skeleton: 'Set the logistic solution equal to the target population and solve the resulting exponential equation.'
+    answer: {text: 'Looplet reaches 400 subscribers at t=1 week.', value: '1'}
+    solution:
+      - {type: math-display, tex: '400=\frac{800}{1+3e^{-(\ln 3)t}}\;\Longrightarrow\;e^{-(\ln 3)t}=\frac{1}{3}\;\Longrightarrow\;t=1'}
+      - {type: paragraph, text: 'Thus the target is reached one week after launch.'}
+    methods: [{name: solve-logistic-target, summary: 'Substitute the target population in the logistic solution and solve the exponential equation.'}]
+    space: {pages: 1, fits: 'One substitution and logarithm step determine the requested time.'}
+    rubric:
+      - {id: b1, skill_group: '1.E-1.F', kind: setup, earns: 'Sets the solution equal to 400 subscribers.', not_earned: 'Sets the solution equal to a different target or does not use the logistic solution.', setup: 'Substitute 400 for P(t).', methods: [solve-logistic-target], examples: {earning: {response: '\(400=800/(1+3e^{-(\ln 3)t})\)', verdict: 'Earned: the stated target is substituted.'}, not_earning: {response: '\(800=800/(1+3e^{-(\ln 3)t})\)', verdict: 'Not earned: 800 is carrying capacity, not the requested target.'}}}
+      - {id: b2, skill_group: '1.E-1.F', kind: procedure, earns: 'Obtains e^{-(ln 3)t}=1/3 or an equivalent equation.', not_earned: 'Makes an algebraic error that does not lead to an equivalent equation.', depends: {rule: requires, point: b1}, methods: [solve-logistic-target], examples: {earning: {response: '\(1+3e^{-(\ln 3)t}=2\), so \(e^{-(\ln 3)t}=1/3\).', verdict: 'Earned: the equation is rearranged correctly.'}, not_earning: {response: '\(1+3e^{-(\ln 3)t}=2\), so \(e^{-(\ln 3)t}=1\).', verdict: 'Not earned: subtracting 1 and dividing by 3 gives 1/3.'}}}
+      - {id: b3, skill_group: '3.E-3.G', kind: answer, earns: 'Gives t=1 week with a valid logarithmic step or equivalent reasoning.', not_earned: 'Gives another time or omits units and an interpretable time.', depends: {rule: follows, point: b2}, methods: [solve-logistic-target], examples: {earning: {response: '\(-(\ln 3)t=\ln(1/3)=-\ln 3\), so t=1 week.', verdict: 'Earned: the exact time and unit are correct.'}, not_earning: {response: '\(t=-1\) week.', verdict: 'Not earned: the logarithm equation gives positive one week.'}}}
+  - part: c
+    slot: {strand: u7-logistic, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 7, skill_groups: ['3.B-3.D', '3.E-3.G', '4.A-4.E']}
+    stem: [{type: paragraph, text: 'Determine the instantaneous rate of change in subscribers when the count is 400, and explain why this is the maximum growth rate.'}]
+    task: 'Determine the instantaneous rate of change in subscribers when the count is 400, and explain why this is the maximum growth rate'
+    skeleton: 'Evaluate the logistic rate at half the carrying capacity and justify the maximum by the concavity or symmetry of the rate factor.'
+    answer: {text: 'At 400 subscribers the rate is 200 ln 3 subscribers per week, the maximum because P(800-P) is maximized at P=400.'}
+    solution:
+      - {type: math-display, tex: '\frac{dP}{dt}=\frac{\ln 3}{800}(400)(800-400)=200\ln 3'}
+      - {type: paragraph, text: 'The product P(800-P)=-(P-400)^2+160000 is maximized at P=400. Therefore this rate is the maximum logistic growth rate.'}
+    methods: [{name: logistic-maximum-rate, summary: 'Evaluate the rate at half the carrying capacity and maximize the quadratic population factor.'}]
+    space: {pages: 1, fits: 'The rate substitution and a one-line quadratic maximum justification fit on one page.'}
+    rubric:
+      - {id: c1, skill_group: '3.B-3.D', kind: setup, earns: 'Substitutes P=400 in the given differential equation.', not_earned: 'Substitutes a different population or uses P itself as the rate.', setup: 'Evaluate the stated rate expression at P=400.', methods: [logistic-maximum-rate], examples: {earning: {response: '\(P\prime=(\ln 3/800)(400)(800-400)\)', verdict: 'Earned: both population factors are substituted.'}, not_earning: {response: '\(P\prime=(\ln 3/800)(400)\)', verdict: 'Not earned: the factor 800-P is missing.'}}}
+      - {id: c2, skill_group: '1.E-1.F', kind: procedure, earns: 'Simplifies the rate at P=400 to 200 ln 3 subscribers per week.', not_earned: 'Gives an incorrect rate or omits the rate units.', depends: {rule: requires, point: c1}, methods: [logistic-maximum-rate], examples: {earning: {response: '\((\ln 3/800)(400)(400)=200\ln 3\) subscribers per week.', verdict: 'Earned: the exact rate and units are correct.'}, not_earning: {response: '\((\ln 3/800)(400)(400)=400\ln 3\)', verdict: 'Not earned: 160000/800=200.'}}}
+      - {id: c3, skill_group: '3.E-3.G', kind: justification, earns: 'Explains that P(800-P)=-(P-400)^2+160000 is maximal at P=400, so this is the maximum growth rate.', not_earned: 'States maximum without justification or claims a boundary population maximizes the rate.', depends: {rule: follows, point: c2}, methods: [logistic-maximum-rate], examples: {earning: {response: '\(P(800-P)=-(P-400)^2+160000\), maximized at P=400.', verdict: 'Earned: the quadratic vertex proves the maximum.'}, not_earning: {response: 'This is the maximum because 400 is half of 800.', verdict: 'Not earned: the response needs a rate argument, such as maximizing the quadratic factor.'}}}
