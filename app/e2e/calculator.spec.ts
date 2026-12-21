@@ -556,7 +556,7 @@ test.describe('the calculator workspace (#347)', () => {
     await expect(calc.locator('#lab-A-history').getByRole('button', { name: /^Reuse / })).toHaveAccessibleName(ct('historyReuse', { text: '3+4', result: '= 7' }));
   });
 
-  test('held commits settle in Enter order: History and the last announcement follow the Enters', async ({ page, appUrl, shot }) => {
+  test('held commits settle in Enter order: History and the announcements follow the Enters, both said (#350)', async ({ page, appUrl, shot }) => {
     await holdEvaluation(page);
     await openLab(page, appUrl);
     const calc = workspace(page);
@@ -566,7 +566,8 @@ test.describe('the calculator workspace (#347)', () => {
     expect(await held(page)).toBeGreaterThan(0);
     await release(page);
     await expect(result(calc, 2)).toHaveText('= 8');
-    await expect(status(calc)).toHaveText(ct('announceValue', { number: 2, result: '= 8' }));
+    // Both settle in the same turn: both are said, in Enter order, neither replacing the other (#350, from #437).
+    await expect(status(calc)).toHaveText(`${ct('announceValue', { number: 1, result: '= 7' })} ${ct('announceValue', { number: 2, result: '= 8' })}`);
     const disclosure = calc.getByRole('button', { name: ct('historyCount', { count: 2 }) });
     await disclosure.click();
     const entries = calc.locator('#lab-A-history').getByRole('button', { name: /^Reuse / });
