@@ -24,13 +24,13 @@ provenance:
     The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
 fingerprint:
   task_shape: identify-main-idea
-  concept: inherited-template-and-learning
+  concept: shared-song-backbone-and-reared-phrases
   evidence_kind: revised-hypothesis
-  direction: combined-influences
+  direction: paired-rearing-observations
 passage:
   kind: text
   paragraphs:
-  - Field biologists once assumed that the songs of a certain warbler were fixed at birth, since young birds raised in silence still produced a rough version of the adult song. A later set of recordings, made in several valleys, complicated that view. Birds that grew up near neighbors with distinctive local phrases added those phrases to their own songs, while isolated birds never did.
+  - Researchers raised young warblers under two controlled conditions. Birds reared without hearing adult songs still produced the same rough backbone found in the songs of birds reared near adult singers. Only birds reared near singers added the adults' distinctive phrases to that backbone. Together, the observations indicate that the species' song has a shared backbone and can also acquire phrases through hearing adult singers.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
@@ -42,20 +42,20 @@ options:
 key: A
 support:
   quotes:
-  - still produced a rough version of the adult song
-  - added those phrases to their own songs, while isolated birds never did
+  - Birds reared without hearing adult songs still produced the same rough backbone found in the songs of birds reared near adult singers.
+  - Only birds reared near singers added the adults' distinctive phrases to that backbone.
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The first observation, that birds raised in silence still produced a rough version of the adult song, points to something inborn. The second, that birds near neighbors added local phrases while isolated birds never did, shows that hearing other singers matters too. A accounts for both observations: the rough song persists without exposure, while local phrases appear among birds raised near distinctive singers.'
+  text: Choice A is correct. Both controlled rearing conditions produced the same rough song backbone, while only birds reared near adult singers added the adults' distinctive phrases. A accounts for both observations and preserves the joint inference that the song has a shared backbone and can acquire phrases through hearing singers.
 - type: paragraph
-  text: 'Choice B accounts for the second observation but contradicts the first: birds raised in silence heard no singers, yet they still produced a rough version of the song. Choice C is the earlier assumption, which the later recordings contradict, since local phrases appeared only in birds that heard neighbors. Choice D claims that isolated warblers acquire distinctive valley phrases from their parents. The passage says isolated birds never added local phrases and attributes phrase learning to hearing nearby singers; it does not mention parents passing on local phrases.'
+  text: 'Choice B overstates the role of adult singers: birds reared without hearing adult songs still produced the shared backbone. Choice C overstates the shared backbone as the whole song, ignoring that distinctive phrases were added only in the rearing condition with adult singers. Choice D claims a difference in accuracy, though the observations compare song structure and phrases, not accuracy.'
 distractors:
 - option: B
-  error: ignores-silent-birds
-  note: Accounts for the effect of neighbors but cannot explain the rough adult song that birds raised in silence still produced.
+  error: overstates-learning
+  note: 'Overstates what adult singers contribute: birds in both rearing conditions produced the same rough backbone.'
 - option: C
-  error: ignores-neighbor-phrases
-  note: Restates the earlier assumption, which the later recordings contradict by showing that local phrases appear only in birds that heard neighbors.
+  error: overstates-shared-backbone
+  note: Treats the shared backbone as the entire song and overlooks phrases added only by birds reared near adult singers.
 - option: D
-  error: contradicts-isolation-evidence
-  note: Claims that isolated birds acquire local phrases from local parents, while the passage says isolated birds never added those phrases and gives no role to parents.
+  error: unsupported-accuracy-claim
+  note: Claims a difference in accuracy, which the controlled observations do not measure.

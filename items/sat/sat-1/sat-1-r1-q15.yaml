@@ -34,32 +34,32 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Two neighboring towns left very different paper trails. Customs officials at the port of Orlen recorded every shipment that passed through its harbor, and those records survive almost intact. Dunmere, a market town inland, had no customs house; its trade passed through informal agreements between families, and few written records of it exist. Unless researchers can compare an independent measure of the towns' trade, the surviving documents by themselves ______
+  - Two neighboring towns left very different paper trails. Customs officials at the port of Orlen recorded every shipment that passed through its harbor, and those records survive almost intact. Dunmere, a market town inland, had no customs house; its trade passed through informal agreements between families, and few written records of it exist. The surviving documents by themselves ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
   A: suggest that Orlen traded more, since its officials recorded every shipment while Dunmere relied on family agreements.
-  B: indicate that Dunmere traded less, since few written records survive from a town without a customs house.
-  C: show the different ways trade was recorded but leave its relative volume unknown without an independent measure.
+  B: suggest that Dunmere traded more, since informal family agreements may have moved goods beyond Orlen's harbor.
+  C: show that Orlen's complete records and Dunmere's sparse records reflect different survival rates, leaving their relative trade volume unknown.
   D: indicate that Orlen traded more during the years its records cover, though the size of the difference remains unknown.
 key: C
 support:
   quotes:
   - Customs officials at the port of Orlen recorded every shipment that passed through its harbor
-  - its trade passed through informal agreements between families
+  - its trade passed through informal agreements between families, and few written records of it exist
 rationale:
 - type: paragraph
-  text: Choice C is correct. Orlen recorded every shipment through its harbor, while Dunmere's trade ran through informal family agreements that left few written records. Those different recordkeeping methods explain why the documents alone cannot establish the relative volume of trade; an independent measure would be needed for that comparison.
+  text: Choice C is correct. Orlen's shipment records survive almost intact, while Dunmere's informal family agreements left few written records. The sources therefore survive at different rates, so their document counts cannot establish which town traded more.
 - type: paragraph
-  text: Choice A treats Orlen's more complete recordkeeping as evidence of greater trade, though the text gives no comparable measure for Dunmere. Choice B treats Dunmere's few surviving records as evidence of less trade, though the passage says the records are sparse because trade was informal. Choice D appropriately limits its time period and does not claim a size for the difference, but still asserts that Orlen traded more without an independent measure of Dunmere's trade. The missing records reveal how Dunmere's trade was recorded, not how much occurred.
+  text: Choice A infers greater trade in Orlen from its more complete recordkeeping. Choice B infers greater trade in Dunmere from the possibility that informal agreements carried goods outside Orlen's harbor. Both directions exceed what the evidence establishes. Choice D also asserts a direction from the record counts despite their different survival rates; C alone identifies that limitation without inferring a volume comparison.
 distractors:
 - option: A
-  error: assumes-records-measure-trade
-  note: Treats Orlen's complete records and Dunmere's sparse records as comparable measures, though the passage explains that trade was recorded differently.
+  error: infers-direction-from-records
+  note: Infers greater trade in Orlen from its more complete recordkeeping, though the sources differ in how much trade they preserve.
 - option: B
-  error: unsupported-assumption
-  note: Treats few written records as evidence of less trade, though the passage attributes the sparse record to informal agreements.
+  error: unsupported-direction
+  note: Infers greater trade in Dunmere from a possibility about informal agreements, but the passage provides no comparable measure.
 - option: D
-  error: direction-from-missing-records
-  note: A cautious claim that gives up the size of the difference, but it still infers the direction from Dunmere's missing records, which reflect how its trade was recorded.
+  error: direction-from-survival-rates
+  note: Limits the claim to years covered by Orlen's records but still infers a direction from sources with different survival rates.
