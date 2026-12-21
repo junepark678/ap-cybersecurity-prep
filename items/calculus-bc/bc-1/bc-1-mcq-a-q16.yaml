@@ -1,0 +1,71 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q16
+slot:
+  number: 16
+  module: mcq-a
+  unit: 2
+  strand: u2-definition
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: recognize
+    given: limit-expression
+    concept: difference-quotient-as-derivative-ln
+stem:
+- type: paragraph
+  text: The limit \(\lim_{h\to 0}\frac{\ln(8+12h)-\ln 8}{5h}\) is a constant multiple of a derivative. What
+    is the value of the limit?
+options:
+  A: \(0.025\)
+  B: \(0.125\)
+  C: \(0.300\)
+  D: \(2.400\)
+key: C
+solution:
+- type: paragraph
+  text: Set \(k=12h\), so \(5h=\frac{5}{12}k\). The limit is \(\frac{12}{5}\) times the derivative of \(\ln
+    x\) at \(x=8\). Its value is \(\frac{12}{5}\cdot\frac18=0.3\).
+methods:
+- name: scaled-derivative-definition
+  summary: Match the increment in the logarithm with the increment in its derivative definition.
+- name: composite-derivative
+  summary: Factor out one fifth and differentiate the composite logarithm with respect to h at zero.
+- name: lhopitals-rule
+  summary: Differentiate the numerator and denominator with respect to h and substitute.
+distractors:
+- option: A
+  error: drop-inner-increment-scale
+  note: Treat the increment in the logarithm as h and retain the denominator coefficient.
+- option: B
+  error: ignore-increment-ratio
+  note: Treat the numerator and denominator as having matching increments and return the logarithm derivative
+    alone.
+- option: D
+  error: drop-logarithm-derivative-factor
+  note: Use the derivative of the inner linear expression alone in the numerator.
+skeleton: Rescale a logarithmic difference quotient so the denominator is the increment used inside the logarithm.
+params:
+  at: 0
+  base: 8
+  step: 12
+  scale: 5
+bindings:
+- in: stem
+  at: '0'
+  text: The limit \(\lim_{h\to <<at>>}\frac{\ln(<<base>>+<<step>>h)-\ln <<base>>}{<<scale>>h}\) is a constant
+    multiple of a derivative. What is the value of the limit?
+task: What is the value of the limit?

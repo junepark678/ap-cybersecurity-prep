@@ -1,0 +1,62 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q14
+slot:
+  number: 14
+  module: mcq-a
+  unit: 5
+  strand: u5-concavity
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: interval
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: analyze
+    given: formula
+    concept: concavity-intervals-exponential-product
+stem:
+- type: paragraph
+  text: What are all values of \(x\) for which the graph of \(f(x)=(x-7)e^x\) concave up?
+options:
+  A: \((-\infty,5)\)
+  B: \((5,\infty)\)
+  C: \((6,\infty)\)
+  D: \((7,\infty)\)
+key: B
+solution:
+- type: paragraph
+  text: The product rule gives \(f'(x)=(x-6)e^x\) and \(f''(x)=(x-5)e^x\). Since \(e^x>0\), the graph is
+    concave up for \(x>5\), giving \((5,\infty)\).
+methods:
+- name: sign-of-second-derivative
+  summary: Differentiate twice and locate the interval where the surviving linear factor is positive.
+distractors:
+- option: A
+  error: select-negative-second-derivative
+  note: Choose the interval where the second derivative is negative.
+- option: C
+  error: test-first-derivative
+  note: Use positivity of the first derivative, which locates increasing behavior.
+- option: D
+  error: test-original-function
+  note: Use positivity of the function itself, which locates where the graph is above the axis.
+skeleton: Differentiate a linear-exponential product twice and read concavity from the sign of the resulting
+  linear factor.
+params:
+  shift: 7
+bindings:
+- in: stem
+  at: '0'
+  text: What are all values of \(x\) for which the graph of \(f(x)=(x-<<shift>>)e^x\) concave up?
+task: concave up?
