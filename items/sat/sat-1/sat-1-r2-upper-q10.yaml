@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The district, the rail halt, the historian, the logbook and every quotation are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The district, the rail halt, the historian, the logbook and every quotation are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
   registered:
     settings:
     - Lowmere
@@ -39,8 +40,8 @@ stem:
 - type: paragraph
   text: Which quotation from the logbook would most directly support Perrin's argument?
 options:
-  A: “The halt has a shelter of planks and a single lamp, and the company has promised a proper roof before winter.”
-  B: “Every morning this month, forty or more cream cans have stood in a row on the platform, waiting for the 7:10 train.”
+  A: “Grain sacks accounted for about half the freight loaded here this month; cream cans and timber made up most of the rest.”
+  B: “This month, cream cans made up three quarters of freight loaded here; grain and timber made up the rest.”
   C: “The 7:10 train was twelve minutes late on Tuesday and nearly half an hour late on Friday because of fog.”
   D: “Several families came to watch the first train arrive and stayed on the platform talking until dark.”
 key: B
@@ -49,13 +50,13 @@ support:
   - was used mainly to ship dairy products
 rationale:
 - type: paragraph
-  text: Choice B is correct. Perrin argues that the halt was used mainly to ship dairy products, and the stationmaster reports forty or more cream cans waiting on the platform every morning.
+  text: Choice B is correct. Perrin argues that the halt was used mainly to ship dairy products, and the stationmaster reports that cream cans made up three quarters of freight, more than grain and timber together.
 - type: paragraph
-  text: Choice A describes the shelter and the lamp, which does not show what was shipped. Choice C reports train delays, which says nothing about cargo. Choice D describes a gathering of families, not any shipping of dairy products.
+  text: Choice A gives a competing freight breakdown, but it does not show dairy products as the main cargo. Choice C reports train delays, which says nothing about cargo. Choice D describes a gathering of families, not any shipping of dairy products.
 distractors:
 - option: A
-  error: facilities-not-use
-  note: Describes the halt's buildings, which says nothing about what was shipped from it.
+  error: competing-freight-breakdown
+  note: Gives a competing account of freight, but dairy products are not identified as the main cargo.
 - option: C
   error: delay-not-cargo
   note: Reports delays to a train, which does not show what the halt was used to ship.

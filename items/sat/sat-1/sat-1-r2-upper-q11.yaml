@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the Kinnet River, the hydrologist and every reading in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted.
+  statement: >-
+    The passage, the Kinnet River, the hydrologist and every reading in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
   registered:
     settings:
     - Kinnet River
@@ -43,7 +44,7 @@ figure:
   long_description: 'Upstream gauge by hours after the storm began: 0: 2; 2: 7; 4: 12; 6: 9; 8: 6; 10: 4; 12: 3. Downstream gauge by hours after the storm began: 0: 3; 2: 4; 4: 8; 6: 10; 8: 7; 10: 5; 12: 4.'
 options:
   A: The upstream gauge peaked at 12 feet after 4 hours, while the downstream gauge peaked lower, at 9 feet, after 8 hours.
-  B: At the first reading, before the storm's surge arrived, the downstream gauge stood at 3 feet, higher than the upstream gauge's 2 feet.
+  B: At the first reading, the downstream gauge stood at 3 feet, higher than the upstream gauge's 2 feet.
   C: The upstream gauge peaked at 12 feet after 4 hours, while the downstream gauge peaked lower, at 10 feet, after 6 hours.
   D: Both gauges rose to a peak and then fell, and the peak at the downstream gauge was lower than the peak at the upstream gauge.
 key: C

@@ -35,9 +35,9 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: dragged, the
-  B: dragged the
-  C: 'dragged because, the'
+  A: dragged; the
+  B: dragged, and the
+  C: 'dragged: because the'
   D: 'dragged: the'
 key: D
 support:
@@ -46,14 +46,14 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
 - type: paragraph
-  text: Choice A joins the two independent clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice C incorrectly places a comma between the subordinating conjunction because and its subject, interrupting the reason clause.
+  text: Choice A uses a semicolon to separate two independent clauses, but the second clause is intended to give the promised reason, so a colon is needed to introduce that explanation. Choice B joins the two clauses with and, but presents the reason as a coordinated event instead of introducing it as the promised explanation. Choice C places a colon before a subordinate because-clause, which does not complete the explanation promised by the first clause.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join two independent clauses, so the explanation is spliced to the clause before it.
+  error: semicolon-instead-of-explanation
+  note: A semicolon separates independent clauses but does not mark the second as the reason promised by the first.
 - option: B
-  error: run-on
-  note: Without a mark, the reason runs into the clause before it.
+  error: coordination-instead-of-explanation
+  note: And coordinates the clauses instead of marking the second as the specific reason promised by the first.
 - option: C
-  error: comma-after-subordinator
-  note: The comma wrongly separates because from the subject of its reason clause.
+  error: colon-before-subordinate-clause
+  note: A colon introduces the subordinate because-clause instead of the direct explanation that completes the first clause.

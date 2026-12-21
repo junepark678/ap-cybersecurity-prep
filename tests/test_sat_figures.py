@@ -92,6 +92,9 @@ def boxes(svg: str) -> dict[str, list[tuple[float, float, float, float]]]:
         if name == "rect" and kind == "swatch":
             x, y = float(node.get("x", 0)), float(node.get("y", 0))
             out.setdefault("swatch", []).append((x, y, x + 12, y + 12))
+        if name == "line" and kind == "swatch":
+            x1, x2 = float(node.get("x1", 0)), float(node.get("x2", 0))
+            out.setdefault("swatch", []).append((x1, 30, x2, 42))
     return out
 
 
