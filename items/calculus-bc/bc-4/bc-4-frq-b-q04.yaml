@@ -1,0 +1,193 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-frq-b-q04
+slot: {number: 6, module: frq-b, scope: bc, theme: series, archetype: taylor-derivative-pattern, setting: none, representations: [analytic], figure: none, practice_points: [2, 1, 5, 1]}
+stem:
+  - type: paragraph
+    text: 'Let \(f(x)=\ln(1+x)\) for \(x>-1\). Let \(P_3\) be the degree-3 Taylor polynomial for \(f\) centered at \(x=0\).'
+params: {offset: 1, degree: 3, center: 0}
+bindings:
+  - {in: stem, text: 'Let \(f(x)=\ln(<<offset>>+x)\) for \(x>-<<offset>>\). Let \(P_<<degree>>\) be the degree-<<degree>> Taylor polynomial for \(f\) centered at \(x=<<center>>\).'}
+parts:
+  - part: a
+    slot: {strand: u10-taylor-series, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 360}
+    tags: {unit: 10, skill_groups: ['2.C-2.E', '1.E-1.F', '4.A-4.E']}
+    stem:
+      - {type: paragraph, text: 'Find a formula for \(f^{(n)}(x)\) for integers \(n\ge 1\). Explain how you obtain the formula. Then find \(P_3(x)\) and show how you obtain its coefficients.'}
+    task: 'Find a formula for \(f^{(n)}(x)\) for integers \(n\ge 1\)'
+    skeleton: Identify the general derivative pattern and use the values at the center to construct a finite Taylor polynomial.
+    params: {start: 1}
+    bindings:
+      - {in: stem, text: 'Find a formula for \(f^{(n)}(x)\) for integers \(n\ge <<start>>\). Explain how you obtain the formula. Then find \(P_<<degree>>(x)\) and show how you obtain its coefficients.'}
+    answer: {text: '\(f^{(n)}(x)=\frac{(-1)^{n-1}(n-1)!}{(1+x)^n}\) for \(n\ge 1\), and \(P_3(x)=x-\frac{x^2}{2}+\frac{x^3}{3}\).'}
+    solution:
+      - type: paragraph
+        text: >-
+          The first derivative is \((1+x)^{-1}\). Each differentiation multiplies the current
+          coefficient by the current negative exponent and reduces the exponent by one.
+      - {type: math-display, tex: 'f^{(n)}(x)=\frac{(-1)^{n-1}(n-1)!}{(1+x)^n},\qquad n\ge 1'}
+      - {type: math-display, tex: 'f(0)=0,\qquad f^{(1)}(0)=1,\qquad f^{(2)}(0)=-1,\qquad f^{(3)}(0)=2'}
+      - {type: math-display, tex: 'P_3(x)=0+\frac{1}{1!}x-\frac{1}{2!}x^2+\frac{2}{3!}x^3=x-\frac{x^2}{2}+\frac{x^3}{3}'}
+    methods:
+      - {name: repeated-derivative-pattern, summary: Apply the chain and power rules to obtain the general derivative and use the Taylor coefficient formula at the center.}
+    space: {pages: 1, fits: The derivative pattern and the evaluation and scaling of the derivatives fit in four short steps.}
+    rubric:
+      - id: a1
+        skill_group: 2.C-2.E
+        kind: procedure
+        earns: >-
+          Gives the correct general derivative and supports it by explaining the change in sign, factor,
+          and exponent under differentiation, or by showing successive derivatives that illustrate the pattern.
+        not_earned: 'Gives an incorrect general expression, lists only individual derivatives, or gives a formula without supporting work.'
+        methods: [repeated-derivative-pattern]
+        examples:
+          earning:
+            response: 'The first derivative is \((1+x)^{-1}\). Each differentiation of \((1+x)^{-n}\) introduces a factor of \(-n\) and changes the exponent to \(-(n+1)\), so \(f^{(n)}(x)=(-1)^{n-1}(n-1)!/(1+x)^n\).'
+            verdict: 'Earned: gives the general formula and explains the recurrence that produces it.'
+          not_earning:
+            response: '\(f^{(1)}(x)=1/(1+x)\), \(f^{(2)}(x)=-1/(1+x)^2\), and \(f^{(3)}(x)=2/(1+x)^3\).'
+            verdict: 'Not earned: the individual derivatives do not supply a formula for general order.'
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: 'Gives \(f(0)=0\), \(f^{(1)}(0)=1\), \(f^{(2)}(0)=-1\), and \(f^{(3)}(0)=2\), explicitly or as the inputs in the Taylor coefficient calculation.'
+        not_earned: 'Omits a needed value or gives an incorrect value at the center.'
+        methods: [repeated-derivative-pattern]
+        examples:
+          earning: {response: '\(f(0)=0\), \(f^{(1)}(0)=1\), \(f^{(2)}(0)=-1\), and \(f^{(3)}(0)=2\).', verdict: 'Earned: all four inputs are evaluated at the center.'}
+          not_earning: {response: '\(f(0)=0\), \(f^{(1)}(0)=1\), \(f^{(2)}(0)=-1\), and \(f^{(3)}(0)=1\).', verdict: 'Not earned: the third derivative at the center is two.'}
+      - id: a3
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: 'Shows how the values at the center give the coefficients by dividing each derivative value by its order factorial. Credit consistent scaling of carried derivative values.'
+        not_earned: 'Uses incorrect factorial denominators, scales the carried values inconsistently, or lists coefficients without showing how they were obtained.'
+        depends: {rule: follows, point: a2}
+        methods: [repeated-derivative-pattern]
+        examples:
+          earning:
+            response: 'I found the values \(0,1,-1,1\). My coefficients in increasing degree are \(0/0!=0\), \(1/1!=1\), \(-1/2!=-1/2\), and \(1/3!=1/6\).'
+            verdict: 'Earned: every carried value is divided by the correct factorial.'
+          not_earning:
+            response: 'My third derivative at zero is \(2\), so the cubic coefficient is \(2/3\).'
+            verdict: 'Not earned: the cubic coefficient uses the factorial of three as its denominator.'
+      - id: a4
+        skill_group: 4.A-4.E
+        kind: notation
+        earns: >-
+          Reports a finite Taylor polynomial with the coefficients on their corresponding powers of
+          \(x\) through degree three. Credit correct placement of carried coefficients, including
+          a zero coefficient when it is clear from the work.
+        not_earned: 'Writes an infinite series, leaves the polynomial unassembled, or attaches a coefficient to the wrong power.'
+        depends: {rule: follows, point: a3}
+        methods: [repeated-derivative-pattern]
+        examples:
+          earning:
+            response: 'My coefficients in increasing degree are \(0,1,-1/2,1/6\), so \(P_3(x)=x-x^2/2+x^3/6\).'
+            verdict: 'Earned: the response places the carried coefficients on the correct powers and stops at degree three.'
+          not_earning:
+            response: '\(P_3(x)=x-x^2/2+x^3/3-\cdots\).'
+            verdict: 'Not earned: the ellipsis extends the expression beyond the finite polynomial.'
+  - part: b
+    slot: {strand: u10-interval, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem:
+      - {type: paragraph, text: 'Find the interval of convergence of the Taylor series for \(f\) with the stated center. Justify the radius and test each endpoint.'}
+    task: 'Find the interval of convergence of the Taylor series for \(f\) with the stated center'
+    skeleton: Compute the convergence radius and test both endpoints by substituting into the series.
+    bindings: [{in: stem, text: 'Find the interval of convergence of the Taylor series for \(f\) with the stated center. Justify the radius and test each endpoint.'}]
+    answer: {text: 'The interval of convergence is \((-1,1]\).'}
+    solution:
+      - {type: paragraph, text: 'Repeated differentiation gives \(f^{(n)}(0)=(-1)^{n-1}(n-1)!\) for positive integers \(n\). Dividing by \(n!\) gives the coefficient of \(x^n\), and the constant term is zero.'}
+      - {type: math-display, tex: '\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n}'}
+      - {type: paragraph, text: 'For \(x\ne 0\), the absolute ratio of successive terms is \(|x|n/(n+1)\), with limit \(|x|\). At \(x=0\), all the terms are zero. The radius is \(1\), giving the open interval \((-1,1)\).'}
+      - {type: paragraph, text: 'At \(x=-1\), the terms are \(-1/n\), so the series diverges by the harmonic series. At \(x=1\), the terms are \((-1)^{n-1}/n\). The magnitudes \(1/n\) decrease to zero, so the Alternating Series Test gives convergence. The interval is \((-1,1]\).'}
+    methods:
+      - {name: ratio-test-endpoints, summary: Use the ratio limit for the radius and test both endpoints in the original series.}
+      - {name: root-test-endpoints, summary: Use the root limit for the radius and test both endpoints in the original series.}
+    space: {pages: 1, fits: The series and radius calculation and the two endpoint tests fit in a short paragraph and a display.}
+    rubric:
+      - id: b1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Uses a valid argument applied to the correct Taylor coefficients to obtain radius \(1\) and the open interval \((-1,1)\).'
+        not_earned: 'Gives a radius without justification, uses an incorrect series for the radius, or gets the wrong open interval.'
+        methods: [ratio-test-endpoints, root-test-endpoints]
+        examples:
+          earning: {response: 'The absolute term ratio for \(x\ne0\) tends to \(|x|\) because it is \(|x|n/(n+1)\). The center converges, so the radius is \(1\) and the open interval is \((-1,1)\).', verdict: 'Earned: uses the ratio limit to determine the radius and gives the correct open interval.'}
+          not_earning: {response: 'The radius is \(1\) because the logarithm has domain \(x>-1\).', verdict: 'Not earned: the domain alone does not establish a radius of convergence.'}
+      - id: b2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Tests both endpoints in the correct Taylor series and gives the interval with endpoints
+          included exactly when their series converge. Credit valid tests at both endpoints of a
+          carried open interval and consistent assembly, even if the radius was incorrect.
+        not_earned: 'Omits an endpoint test, assumes a ratio limit of one determines convergence, or uses endpoint brackets inconsistent with the tests.'
+        depends: {rule: follows, point: b1}
+        methods: [ratio-test-endpoints, root-test-endpoints]
+        examples:
+          earning:
+            response: 'My open interval was \((-1/2,1/2)\). At both endpoints the absolute term ratio of \(\sum_{n=1}^{\infty}(-1)^{n-1}x^n/n\) tends to \(1/2<1\), so both endpoints converge and my interval is \([-1/2,1/2]\).'
+            verdict: 'Earned: the endpoint tests apply to the actual series and the carried interval includes both convergent endpoints.'
+          not_earning:
+            response: 'At \(x=-1\) the terms are \(-1/n\), so the series diverges. At \(x=1\) it is the alternating harmonic series and converges. Therefore the interval is \([-1,1)\).'
+            verdict: 'Not earned: the response reverses the inclusion of the two endpoints.'
+  - part: c
+    slot: {strand: u10-lagrange, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem:
+      - type: paragraph
+        text: >-
+          Find an exact upper bound on \(\left|f(0.5)-P_3(0.5)\right|\) by using the maximum
+          magnitude of the fourth derivative on the interval from the center to \(0.5\).
+          Justify the derivative bound and show how it gives your error bound.
+    task: 'Find an exact upper bound on \(\left|f(0.5)-P_3(0.5)\right|\)'
+    skeleton: Find the maximum magnitude of the first omitted derivative on the segment and use it in the Taylor remainder bound.
+    params: {test_point: '0.5'}
+    bindings:
+      - {in: stem, text: 'Find an exact upper bound on \(\left|f(<<test_point>>)-P_<<degree>>(<<test_point>>)\right|\) by using the maximum magnitude of the fourth derivative on the interval from the center to \(<<test_point>>\). Justify the derivative bound and show how it gives your error bound.'}
+    answer: {text: 'The absolute error is at most \(\frac{1}{64}\).', value: '1/64'}
+    solution:
+      - type: paragraph
+        text: >-
+          The fourth derivative is \(-6/(1+x)^4\). On \([0,0.5]\), the denominator
+          \((1+x)^4\) is at least one, and it equals one at the center. Thus the maximum
+          magnitude is \(6\).
+      - {type: math-display, tex: '\left|f(0.5)-P_3(0.5)\right|\le\frac{6\,(0.5)^4}{4!}=\frac{1}{64}'}
+    methods:
+      - {name: lagrange-remainder-bound, summary: Show where the magnitude of the fourth derivative is maximized and use that value in the Taylor remainder inequality.}
+    space: {pages: 1, fits: The derivative calculation and the remainder inequality fit in three lines.}
+    rubric:
+      - id: c1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Shows that \(\left|f^{(4)}(x)\right|\) is at most \(6\) throughout \([0,0.5]\) and attains \(6\) on that interval.'
+        not_earned: 'Uses the wrong derivative, gives an unsupported maximum, or checks only one endpoint without an argument valid on the interval.'
+        methods: [lagrange-remainder-bound]
+        examples:
+          earning: {response: 'On \([0,0.5]\), \(1+x\ge1\), so \(|f^{(4)}(x)|=6/(1+x)^4\le 6\), with equality at \(x=0\).', verdict: 'Earned: the magnitude is bounded throughout the interval and attains the stated maximum.'}
+          not_earning: {response: 'The maximum is \(6/(1.5)^4\) because it is the magnitude at \(x=0.5\).', verdict: 'Not earned: the magnitude at the center is greater.'}
+      - id: c2
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Uses distance \(0.5\) from the center and remainder order four to obtain \(M(0.5)^4/4!\), where \(M\) is the stated maximum or a positive value carried from the derivative work.'
+        not_earned: 'Uses the wrong distance, exponent, or factorial, or substitutes a negative number for the derivative magnitude bound.'
+        depends: {rule: follows, point: c1}
+        methods: [lagrange-remainder-bound]
+        examples:
+          earning: {response: 'I found \(M=12\), so my remainder expression is \(12(0.5)^4/4!\).', verdict: 'Earned: the response uses the carried bound with the correct distance and remainder order.'}
+          not_earning: {response: 'My remainder expression is \(6(0.5)^3/3!\).', verdict: 'Not earned: the remainder for the degree-three polynomial uses order four.'}
+      - id: c3
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Gives \(1/64\) as an exact upper bound on the absolute error.
+          When carrying a different positive \(M\), consistently evaluates the correct remainder
+          expression using that value and reports the result as an upper bound.
+        not_earned: 'Gives an inconsistent numerical value, gives only an approximation to the bound, or reports the bound as the actual error.'
+        depends: {rule: follows, point: c2}
+        methods: [lagrange-remainder-bound]
+        examples:
+          earning: {response: 'Using my value \(M=12\), I get \(|f(0.5)-P_3(0.5)|\le 12(0.5)^4/4!=1/32\).', verdict: 'Earned: gives the exact carried bound as an inequality.'}
+          not_earning: {response: '\(|f(0.5)-P_3(0.5)|=6(0.5)^4/4!=1/64\).', verdict: 'Not earned: the remainder formula here gives an upper bound, not equality with the error.'}

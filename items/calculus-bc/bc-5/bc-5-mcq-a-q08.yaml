@@ -1,0 +1,64 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q08
+slot:
+  number: 8
+  module: mcq-a
+  unit: 3
+  strand: u3-rule-selection
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: graph-f, concept: composite-derivative-from-two-graphs}
+stem:
+  - {type: paragraph, text: 'The graphs of f and g are shown. What is the value of the derivative of the composite function f(g(x)) at x=1?'}
+  - {type: figure}
+options:
+  A: '\(4\)'
+  B: '\(7\)'
+  C: '\(9\)'
+  D: '\(10\)'
+key: D
+solution:
+  - {type: paragraph, text: 'The graph of g gives g(1)=2 and slope 2 at x=1. The graph of f gives slope 5 at x=2. By the chain rule, multiply the slopes: 5 times 2 equals 10.'}
+methods:
+  - {name: chain-rule-from-graphs, summary: 'Read the inner function value and slope, then multiply the outer slope at that value by the inner slope.'}
+  - {name: tangent-rate-composition, summary: 'Track the change in the inner graph at the input and scale it by the outer graph rate at the resulting input.'}
+distractors:
+  - {option: A, error: multiply-misread-slope, note: 'Reads the outer slope as 2 instead of 5, then multiplies by the inner slope 2.'}
+  - {option: B, error: add-rates, note: 'Adds the outer slope 5 and inner slope 2 instead of multiplying them.'}
+  - {option: C, error: report-outer-function-value, note: 'Reports the height f(g(1))=9 instead of multiplying the two local slopes.'}
+skeleton: 'Read the inner graph value and both local slopes to evaluate a composite derivative.'
+params: {ix: 1, fx0: 0, fy0: -1, fx1: 2, fy1: 9, fx2: 4, fy2: 19, gx0: 0, gy0: 0, gx1: 1, gy1: 2, gx2: 2, gy2: 4}
+bindings:
+  - {in: stem, at: '0', text: 'The graphs of f and g are shown. What is the value of the derivative of the composite function f(g(x)) at x=<<ix>>?'}
+  - {in: figure, at: 'curves.f.data.0.0', text: '<<fx0>>'}
+  - {in: figure, at: 'curves.f.data.0.1', text: '<<fy0>>'}
+  - {in: figure, at: 'curves.f.data.1.0', text: '<<fx1>>'}
+  - {in: figure, at: 'curves.f.data.1.1', text: '<<fy1>>'}
+  - {in: figure, at: 'curves.f.data.2.0', text: '<<fx2>>'}
+  - {in: figure, at: 'curves.f.data.2.1', text: '<<fy2>>'}
+  - {in: figure, at: 'curves.f.label', text: 'y = f(x)'}
+  - {in: figure, at: 'curves.g.data.0.0', text: '<<gx0>>'}
+  - {in: figure, at: 'curves.g.data.0.1', text: '<<gy0>>'}
+  - {in: figure, at: 'curves.g.data.1.0', text: '<<gx1>>'}
+  - {in: figure, at: 'curves.g.data.1.1', text: '<<gy1>>'}
+  - {in: figure, at: 'curves.g.data.2.0', text: '<<gx2>>'}
+  - {in: figure, at: 'curves.g.data.2.1', text: '<<gy2>>'}
+  - {in: figure, at: 'curves.g.label', text: 'y = g(x)'}
+task: 'What is the value of the derivative of the composite function f(g(x)) at x=1?'
+figure:
+  spec: figures/bc-5-mcq-a-q08.fig.yaml
+  svg: figures/bc-5-mcq-a-q08.svg
+  alt: 'Graph of the curves y = f(x) and y = g(x) on the interval from x = 0 to 4, with no marked points.'
+  long_description: 'The curve y = f(x) is drawn through the points (0, −1), (2, 9) and (4, 19). The curve y = f(x) crosses the x-axis from below to above at x = 0.2. The curve y = g(x) is drawn through the points (0, 0), (1, 2) and (2, 4).'

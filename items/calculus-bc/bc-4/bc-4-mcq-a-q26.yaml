@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q26
+slot:
+  number: 26
+  module: mcq-a
+  unit: 6
+  strand: u6-parts
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: formula, concept: parts-definite-log}
+stem:
+- type: paragraph
+  text: If \(\int_{2}^{7}\ln x\,dx=7\ln 7-2\ln 2+k\), what is \(k\)?
+options:
+  A: \(-5\)
+  B: \(0\)
+  C: \(2\)
+  D: \(9\)
+key: A
+solution:
+- type: paragraph
+  text: Integration by parts gives \(\int_2^7\ln x\,dx=[x\ln x-x]_2^7=7\ln 7-2\ln 2-(7-2)\). Thus \(k=-(7-2)=-5\).
+methods:
+- name: integration-by-parts
+  summary: Use integration by parts with \(u=\ln x\), \(dv=dx\), then collect the endpoint logarithms and the remaining endpoint terms.
+- name: verify-antiderivative
+  summary: Differentiate \(x\ln x-x\) to recover \(\ln x\), then isolate the constant remainder after evaluating at 2 and 7.
+distractors:
+- option: B
+  error: omit-remaining-integral
+  note: Omits the remaining \(\int_2^7 1\,dx=5\) term after integration by parts and reports \(k=0\).
+- option: C
+  error: retain-lower-endpoint-only
+  note: Retains only the lower endpoint contribution of \(-x\), reporting \(k=2\) instead of subtracting the upper endpoint contribution too.
+- option: D
+  error: add-endpoint-magnitudes
+  note: Adds the endpoint magnitudes \(7+2=9\) for the remainder instead of evaluating \(-(7-2)\).
+skeleton: Use integration by parts on a definite logarithm integral and identify the constant remainder after extracting endpoint logarithms.
+params: {lower: 2, upper: 7}
+bindings:
+- {in: stem, at: '0', text: 'If \(\int_{<<lower>>}^{<<upper>>}\ln x\,dx=<<upper>>\ln <<upper>>-<<lower>>\ln <<lower>>+k\), what is \(k\)?'}
+task: 'If \(\int_{2}^{7}\ln x\,dx=7\ln 7-2\ln 2+k\), what is \(k\)?'
