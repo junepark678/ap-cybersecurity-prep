@@ -20,55 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-supporting-finding
-  concept: canal-fees
+  concept: canal-seasonal-costs
   evidence_kind: report-evidence
-  direction: cost-flow-mismatch
+  direction: seasonal-cost-flow
 passage:
   kind: text
   paragraphs:
-  - 'In the 1880s, several towns along the Alder Canal charged mills according to the width of their intake
-    gates. Town councils described the fee as a way to fund dredging, since wider gates could admit more
-    sediment during seasonal floods. Mill owners objected that gate width did not measure actual water
-    use: some factories ran only part of the year, while others diverted water through narrow, deep channels.
-    A later council report found that dredging costs rose after floods regardless of which mills were
-    operating. The report proposed a seasonal fee tied to measured flow, but the surviving minutes do
-    not show whether the proposal was adopted.'
+  - 'In the 1880s, several towns along the Alder Canal charged mills according to the width of their
+    intake gates. Councils said the fees would fund dredging, since wider gates could admit more
+    sediment during seasonal floods. Mill owners objected that gate width did not measure actual
+    water use: some factories ran only part of the year, while others diverted water through narrow,
+    deep channels. A later council report found that dredging costs rose and fell with the canal’s
+    seasonal flow, including during periods when mill activity changed little. The report proposed
+    a seasonal fee tied to measured flow, but the surviving minutes do not show whether the proposal
+    was adopted.'
 stem:
 - type: paragraph
-  text: Which finding from the council report most directly supports replacing gate-width fees with a
-    seasonal fee tied to measured flow?
+  text: Which finding from the council report most directly supports making the fee seasonal?
 options:
-  A: Mill owners said that narrow, deep channels could still divert substantial water.
-  B: The proposed seasonal fee would be tied to measured flow.
-  C: Dredging costs rose after floods regardless of which mills were operating.
+  A: The report describes a proposal tied to measured flow.
+  B: Mill owners said narrow, deep channels could still divert substantial water.
+  C: Dredging costs rose and fell with the canal’s seasonal flow.
   D: Several towns charged mills according to intake-gate width.
 key: C
 support:
   quotes:
-  - 'In the 1880s, several towns along the Alder Canal charged mills according to the width of '
+  - A later council report found that dredging costs rose and fell with the canal’s seasonal flow
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because dredging costs rose after floods even when mill activity differed,
-    gate width and mill operation did not track the expense closely.
+  text: Choice C is correct. The report links the expense the fee would fund to seasonal changes
+    in canal flow.
 - type: paragraph
-  text: Choice A is incorrect. This is an objection by mill owners, not a finding from the council report.
+  text: Choice A is incorrect. This gives the proposed fee design, not a finding about when dredging
+    costs changed.
 - type: paragraph
-  text: Choice B is incorrect. This describes the proposed fee's design, not evidence that gate width
-    failed to track costs.
+  text: Choice B is incorrect. This is an objection by mill owners and does not connect dredging
+    costs to seasons.
 - type: paragraph
-  text: Choice D is incorrect. This states the existing policy and does not establish why the report proposed
-    changing it.
+  text: Choice D is incorrect. This states the existing policy without supporting a seasonal fee.
 distractors:
 - option: A
-  error: owner-claim-not-finding
-  note: This is an objection by mill owners, not a finding from the council report.
+  error: proposal-not-finding
+  note: This gives the proposed fee design, not a finding about when dredging costs changed.
 - option: B
-  error: proposal-not-support
-  note: This describes the proposed fee's design, not evidence that gate width failed to track costs.
+  error: owner-claim-not-finding
+  note: This is an objection by mill owners and does not connect dredging costs to seasons.
 - option: D
-  error: background-not-finding
-  note: This states the existing policy and does not establish why the report proposed changing it.
+  error: background-policy
+  note: This states the existing policy without supporting a seasonal fee.

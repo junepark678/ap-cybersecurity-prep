@@ -20,53 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-caution-from-recommendation
-  concept: observatory-roof
-  evidence_kind: engineering-test
-  direction: heat-versus-wind
+  concept: rehearsal-gesture-alone
+  evidence_kind: rehearsal-test
+  direction: isolated-gesture
 passage:
   kind: text
   paragraphs:
-  - At a mountain observatory, an engineer tested a hinged roof panel that could be opened to reduce heat
-    around a telescope. The panel's new latch held securely during a week of calm weather, and the interior
-    temperature fell when the panel was open. On the week's final afternoon, a gust pushed the panel shut,
-    but the latch remained intact. The engineer later found a thin streak of dust on the panel's inner
-    edge, showing that it had shifted slightly before closing. She recommended a second trial with a wind
-    sensor and a brace, noting that the calm-weather test addressed heat but not reliable operation during
-    gusts.
+  - During a rehearsal, a playwright watched an actor pause whenever a distant bell sounded. The
+    actor later said the pauses were meant to suggest that the character was waiting for news from
+    a ship at sea. In an early draft, however, the character’s sister also paused at each bell,
+    although she had already learned the ship was safe. The playwright removed those pauses from
+    the sister’s part and asked the actor to keep them. She said the next rehearsal should test
+    whether the pauses still read as anxious waiting once the sister no longer echoed them.
 stem:
 - type: paragraph
-  text: What does the engineer's recommendation most strongly suggest?
+  text: What does the playwright’s recommendation most strongly suggest?
 options:
-  A: The panel could not reduce telescope heat, despite the temperature drop during the trial.
-  B: The dust streak proved that the latch had broken before the gust arrived.
-  C: A wind sensor would replace the brace by preventing the panel from moving.
-  D: A gust moved the panel, so the engineer proposed another wind test with a sensor and brace.
+  A: She wants both characters to drop the pauses because the ship is safe.
+  B: She thinks the actor’s pauses already work clearly in every context.
+  C: She wants extra bell sounds to show the audience that the ship is safe.
+  D: She wants to see whether the pause still signals anxious waiting on its own.
 key: D
 support:
   quotes:
-  - 'At a mountain observatory, an engineer tested a hinged roof panel that could be opened to '
+  - She said the next rehearsal should test whether the pauses still read as anxious waiting once
+    the sister no longer echoed them.
 rationale:
 - type: paragraph
-  text: Choice D is correct. A gust moved the panel, so the engineer proposed another wind test with a
-    sensor and brace.
+  text: Choice D is correct. The revised rehearsal tests the actor’s pause without the sister repeating
+    it.
 - type: paragraph
-  text: Choice A contradicts the recorded temperature drop when the panel was open.
+  text: Choice A is incorrect. She removed the sister’s pauses but asked the actor to keep the pause.
 - type: paragraph
-  text: 'Choice B overreads the dust streak: the latch was intact, and the trace showed slight movement.'
+  text: Choice B is incorrect. The playwright requested another rehearsal to test whether the pause
+    reads as intended.
 - type: paragraph
-  text: Choice C assigns the sensor an unsupported function; the text proposes a sensor and brace for
-    testing.
+  text: Choice C is incorrect. The recommendation concerns the pauses and sister’s actions, not
+    adding bell sounds.
 distractors:
 - option: A
-  error: contradicts-result
-  note: The passage says interior temperature fell when the panel was open.
+  error: contradicts-rehearsal-plan
+  note: She removed the sister’s pauses but asked the actor to keep them.
 - option: B
-  error: overreads-trace
-  note: The latch remained intact; the dust indicated slight movement, not a broken latch.
+  error: claims-test-settled
+  note: She requested another rehearsal to test whether the pauses read as intended.
 - option: C
-  error: assigns-unsupported-function
-  note: The passage proposes both a sensor and brace but does not claim the sensor prevents movement.
+  error: adds-unsupported-device
+  note: The recommendation concerns the pauses and sister’s actions, not adding bell sounds.

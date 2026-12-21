@@ -20,53 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: main-idea
-  concept: museum-case
+  task_shape: select-supporting-finding
+  concept: case-comparison-limit
   evidence_kind: trial-limitation
-  direction: observed-versus-causal
+  direction: missing-control
 passage:
   kind: text
   paragraphs:
   - A museum's conservation team tested a new display case after staff noticed that paper maps curled
     during humid weeks. The case has a sensor that records humidity and a vent that opens when readings
-    pass a preset limit. In a month-long trial, the sensor logged several brief spikes, and the vent opened
-    each time. The maps remained flat, but the team did not display any untreated maps in the room for
-    comparison. Staff therefore reported that the system maintained stable conditions during the trial,
-    while reserving judgment about whether it prevented curling. They plan to compare matched maps in
-    the next season, when the building's humidity usually rises.
+    pass a preset limit. In a month-long trial, the sensor logged several brief spikes, and the
+    vent opened each time. The maps remained flat, but the team did not display any untreated maps
+    in the room for comparison. Staff therefore reported that the system maintained stable conditions
+    during the trial, while reserving judgment about whether it prevented curling. They plan to
+    compare matched maps in the next season, when the building's humidity usually rises.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the text?
+  text: Which finding best supports the team’s decision to reserve judgment about whether the case
+    prevented maps from curling?
 options:
-  A: The case failed because its vent opened several times during the month.
-  B: The trial proved that the sensor alone kept every map from curling.
-  C: The team delayed testing until humidity rose because the current trial produced no useful data.
-  D: The case responded and maps stayed flat, but the trial could not confirm prevention of curling.
+  A: The vent opened each time the sensor recorded a brief humidity spike.
+  B: The maps remained flat during the month-long trial.
+  C: The sensor and vent formed the new display case system.
+  D: No untreated maps were displayed for comparison during the trial.
 key: D
 support:
   quotes:
-  - A museum's conservation team tested a new display case after staff noticed that paper maps
+  - The maps remained flat, but the team did not display any untreated maps in the room for comparison
 rationale:
 - type: paragraph
-  text: Choice D is correct. The case responded and maps stayed flat, but the trial could not confirm
-    prevention of curling.
+  text: Choice D is correct. Without a comparison group, the trial cannot show whether the case
+    prevented curling.
 - type: paragraph
-  text: Choice A mistakes the intended vent response for failure; the maps stayed flat during the trial.
+  text: Choice A is incorrect. This confirms the system responded, but does not address whether
+    it prevented curling.
 - type: paragraph
-  text: Choice B assigns the result to the sensor alone and claims proof despite no untreated comparison.
+  text: Choice B is incorrect. This records the outcome, but without untreated maps it does not
+    establish what caused it.
 - type: paragraph
-  text: Choice C says the trial lacked useful data, though it recorded humidity spikes, vent responses,
-    and flat maps.
+  text: Choice C is incorrect. This identifies system parts but gives no reason to reserve judgment
+    about prevention.
 distractors:
 - option: A
-  error: misreads-response-as-failure
-  note: The vent opening was the intended response to humidity spikes, and the maps stayed flat.
+  error: records-response-not-limit
+  note: This confirms the system responded, but does not address whether it prevented curling.
 - option: B
-  error: overclaims-cause
-  note: There was no untreated comparison group, and the system includes both a sensor and vent.
+  error: outcome-without-comparison
+  note: This records the outcome, but without untreated maps it does not establish what caused it.
 - option: C
-  error: ignores-observation
-  note: The trial recorded spikes, vent responses, and flat maps; the team plans a comparison next season.
+  error: component-detail
+  note: This identifies system parts but gives no reason to reserve judgment about prevention.
