@@ -388,6 +388,11 @@ def _route_sections_differ(first: dict, second: dict) -> bool:
     )
 
 
+def _ab_strands() -> dict[str, int]:
+    registry = load_yaml(ROOT / "blueprints/calculus-bc/strands.yaml")
+    return {row["id"]: row["unit"] for row in registry["strands"] if row["scope"] == "ab"}
+
+
 def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
     errors: list[Diagnostic] = []
 
@@ -411,14 +416,7 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
     profile_policies = _object(profile.get("policies"))
     route_scorable = profile.get("route_scorable")
     categories = _categories(profile)
-    strand_scope = profile.get("calculus_strand_scope")
-    allowed_strands = None
-    if strand_scope == "ab":
-        registry = load_yaml(ROOT / "blueprints/calculus-bc/strands.yaml")
-        allowed_strands = {
-            row["id"] for row in registry.get("strands", [])
-            if row.get("scope") == "ab"
-        }
+    allowed_strands = _ab_strands() if profile.get("calculus_strand_scope") == "ab" else None
 
     module_rows = _array(plan.get("modules"))
     modules = {}
@@ -864,7 +862,9 @@ def _integer_values(value: Any) -> Any:
     return value
 
 
-def _feedback_errors(scoring: dict, item: dict | None, path: str) -> list[Diagnostic]:
+def _feedback_errors(
+    scoring: dict, item: dict | None, path: str, *, ab_only: bool,
+) -> list[Diagnostic]:
     feedback = _object(scoring.get("feedback"))
     if feedback.get("version") != 1:
         return []  # the schema checks the version
@@ -881,8 +881,14 @@ def _feedback_errors(scoring: dict, item: dict | None, path: str) -> list[Diagno
     criteria = [_object(criterion) for criterion in _array(scoring.get("criteria"))]
     points = [criterion.get("points") for criterion in criteria]
     feedback_ids = []
+    allowed_units = set(_ab_strands().values()) if ab_only else None
     for index, part in enumerate(parts):
         part_path = f"{path}/parts/{index}"
+        unit = part.get("unit")
+        if allowed_units is not None and (type(unit) is not int or unit not in allowed_units):
+            errors.append((
+                "profile.unit", f"{part_path}/unit", "feedback unit outside the AB scope"
+            ))
         groups: list[str] = []
         for number, raw_criterion in enumerate(_array(part.get("criteria"))):
             criterion = _object(raw_criterion)
@@ -969,7 +975,10 @@ def _answer_errors(
                         )
                     )
                 seen.add(cid)
-        errors.extend(_feedback_errors(scoring, expected.get(iid), f"{path}/scoring/feedback"))
+        errors.extend(_feedback_errors(
+            scoring, expected.get(iid), f"{path}/scoring/feedback",
+            ab_only=_object(profile).get("calculus_strand_scope") == "ab",
+        ))
         texts = [(f"{path}/rationale", answer.get("rationale"))] + [
             (f"{path}/scoring/criteria/{index}/text", _object(criterion).get("text"))
             for index, criterion in enumerate(_array(criteria))

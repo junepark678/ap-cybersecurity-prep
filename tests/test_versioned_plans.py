@@ -516,6 +516,25 @@ def test_compile_and_validate_refuse_invalid_written_feedback(
     assert re.search(message, capsys.readouterr().err)
 
 
+def test_ab_written_feedback_units_must_be_in_scope(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    shutil.copytree(ROOT / "exams/fixtures/fx-bc-frq", source)
+    plan = json.loads((source / "plan.json").read_text())
+    plan.update(program="calculus-ab", profile="calculus-ab/1")
+    for module in plan["modules"]:
+        for item in module["items"]:
+            item["strand"] = "u1-squeeze"
+    write_json(source / "plan.json", plan)
+    compile_plan(source, tmp_path / "valid")
+    key = source / "keys/frq-a.json"
+    answers = json.loads(key.read_text())
+    answers["fx-bc-frq-frq-a-q01"]["scoring"]["feedback"]["parts"][0]["unit"] = 10
+    write_json(key, answers)
+    with pytest.raises(ValueError, match="profile.unit"):
+        compile_plan(source, tmp_path / "invalid")
+    assert validate_main([str(source)]) == 1
+
+
 def test_validate_accepts_a_plan_directory_and_plan_json(
     capsys: pytest.CaptureFixture[str],
 ) -> None:

@@ -1,4 +1,8 @@
 [
+  {"name": "missing-ab-strand", "fixture": "exams/fixtures/fx-ab-score/plan.json", "code": "profile.strand", "path": ["modules", 0, "items", 0, "strand"]},
+  {"name": "bc-strand-in-ab", "fixture": "exams/fixtures/fx-ab-score/plan.json", "code": "profile.strand", "path": ["modules", 0, "items", 0, "strand"], "value": "u9-parametric-derivative"},
+  {"name": "mismatched-calculus-program", "fixture": "exams/fixtures/fx-ab-score/plan.json", "code": "profile.program", "path": ["program"], "value": "calculus-bc"},
+  {"name": "substituted-ab-profile", "fixture": "exams/fixtures/fx-ab-score/plan.json", "code": "profile.program", "path": ["profile"], "value": "fixture-paper/1"},
   {"name": "duplicate-diagram-node", "fixture": "exams/fixtures/fx-paper4/plan.json", "code": "diagram.duplicate-node", "path": ["modules", 0, "items", 0, "stem", 4, "data", "nodes", 1, "id"], "value": "client"},
   {"name": "unknown-diagram-edge-source", "fixture": "exams/fixtures/fx-paper4/plan.json", "code": "diagram.unknown-node", "path": ["modules", 0, "items", 0, "stem", 4, "data", "edges", 0, "from"], "value": "absent"},
   {"name": "unknown-diagram-edge-target", "fixture": "exams/fixtures/fx-paper4/plan.json", "code": "diagram.unknown-node", "path": ["modules", 0, "items", 0, "stem", 4, "data", "edges", 0, "to"], "value": "absent"},

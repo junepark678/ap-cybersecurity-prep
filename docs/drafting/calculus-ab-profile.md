@@ -1,6 +1,6 @@
 # Calculus AB versioned practice profile
 
-`calculus-ab/1` is the runtime profile for original AB practice plans. It reuses the versioned plan, timed module sequence, calculator policy, paper response booklet, and weighted rubric contracts. Each item must name a strand in `blueprints/calculus-bc/strands.yaml` with `scope: ab`. The shared registry remains the source of strand identity and boundaries.
+`calculus-ab/1` is the runtime profile for original AB practice plans. It reuses the versioned plan, timed module sequence, calculator policy, paper response booklet, and weighted rubric contracts. Each item must name a strand in `blueprints/calculus-bc/strands.yaml` with `scope: ab`. The shared registry remains the source of strand identity and boundaries. The compiler and app authoring validator check every declared strand against it. The app generator derives the permitted strands and units from the same file. Written scoring feedback can span several units, all of which must be in AB scope. Both compilation and the answer loader reject a BC-only unit before it can appear in results.
 
 ## Tested scope
 
