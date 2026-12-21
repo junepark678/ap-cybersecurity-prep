@@ -6759,6 +6759,30 @@ editorial:
   - sat-1-F104
   - sat-1-F105
   - sat-1-F106
+- id: sat-1-E017
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q12
+  - sat-1-r2-upper-q16
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  - sat-1-r2-upper-q27
+  source_sha256: cfdb118d5650f70e93abb1a50fda4efffa3d17e750b90d69da5cf75fc34a0ed7
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-twelve.md
+  findings:
+  - sat-1-F107
+  - sat-1-F108
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7388,14 +7412,14 @@ findings:
 - id: sat-1-F095
   item: sat-1-r2-upper-q08
   kind: ambiguity
-  status: open
+  status: fixed
   summary: "C can imply lower legibility than the old loom\u2019s sample, yet the passage gives neither\
     \ sample a clear legibility advantage. State the concern as whether the trial sample will show the\
     \ commissioned border distinctly."
 - id: sat-1-F096
   item: sat-1-r2-upper-q08
   kind: rationale
-  status: open
+  status: fixed
   summary: "The rationale rejects A because the passage never says the old sample\u2019s border is difficult\
     \ to distinguish. A only says it may be difficult, so the explanation should address why C directly\
     \ concerns the new loom\u2019s result."
@@ -7429,7 +7453,7 @@ findings:
 - id: sat-1-F101
   item: sat-1-r2-upper-q06
   kind: clue
-  status: open
+  status: fixed
   summary: The last two sentences explicitly label what each piece of evidence does and state the later-defense
     qualification in the same order as A. B and C reverse those explicit statements, and D contradicts
     both explicit caveats. Remove the interpretive recap so the hard item requires readers to infer the
@@ -7444,29 +7468,42 @@ findings:
 - id: sat-1-F103
   item: sat-1-r2-upper-q08
   kind: scope
-  status: open
+  status: fixed
   summary: "The fingerprint describes a choice of tradition over speed, but the current stem asks about\
     \ the border\u2019s legibility and the passage leaves Teodor\u2019s decision open. Describe the distinction\
     \ between the observed blur and what can be inferred from the comparison sample."
 - id: sat-1-F104
   item: sat-1-r2-upper-q08
   kind: rationale
-  status: open
+  status: fixed
   summary: A stays within what the passage supports about the comparison cloth. The error tag calls this
     an overreading, but the keyed rationale correctly excludes it because it addresses the comparison
     cloth alone. Tag A as answering about the wrong sample.
 - id: sat-1-F105
   item: sat-1-r2-upper-q12
   kind: rationale
-  status: open
+  status: fixed
   summary: D claims one-quarter of the reduction was lost when three-quarters was lost. Its distractor
     note gives this comparison correctly, but the overstates-reversal tag gives the opposite diagnosis
     and omits the incorrect initial reduction.
 - id: sat-1-F106
   item: sat-1-r2-upper-q27
   kind: ambiguity
-  status: open
+  status: fixed
   summary: "In A and C, the wording \u2018because its report says members believed\u2019 places the report\u2019\
     s statement inside the causal clause, creating a reading where that statement explains the decision.\
     \ The stem specifically asks why the team acted. Place \u2018according to its report\u2019 parenthetically\
     \ inside the clause so the team\u2019s belief is clearly the reason."
+- id: sat-1-F107
+  item: sat-1-r2-upper-q07
+  kind: scope
+  status: open
+  summary: The stem repeats the vote-as-stake claim. Students can distinguish all four answers using the
+    canal and market example plus Ekwueme's statement in Text 2, without using Text 1's reasoning.
+- id: sat-1-F108
+  item: sat-1-r2-upper-q26
+  kind: scope
+  status: open
+  summary: Every choice already states both comparisons and gives the requested period. The distinguishing
+    demands are correcting a double count and comparing counts against the appropriate group sizes, leaving
+    no rhetorical synthesis decision.

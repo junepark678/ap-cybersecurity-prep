@@ -155,3 +155,13 @@ decisions. GPT-6.2 Sol cleared all 19 changed stem matches and nine
 other hits. All three previous disputes cleared. Students now illustrate
 a difference in recovery times, qualify evidence linking a speech to
 the wording of an ordinance, and apply a dictionary eligibility rule.
+
+## Revised pilot at 4e477f06
+
+Inventory `79c47e85e20671f78bfca8eb9eded4d4d0b010c99d7d0a2cf403019aad51552c`
+covers 147 items and 10,731 pairs. Of 442 hits, 399 retained their
+decisions. GPT-6.2 Sol cleared 36 of 37 changed stem matches and all
+six lexical matches. First Reading 19 and upper Reading 18 both use
+a singular subject with a plural noun in an intervening modifier
+to eliminate two alternatives in a theater context. Upper Reading 18
+needs a different second decision.
