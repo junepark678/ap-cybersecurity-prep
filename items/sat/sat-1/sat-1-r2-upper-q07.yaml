@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: 'Both texts, the planning memo, the muralist and the two people are invented for this form
+  statement: 'Both texts and the two people are invented for this form
     and written from the author''s own ideas; no published, practice or public-domain text was consulted,
     quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial
     review. Editorial revision: gpt-6-luna (openai).'
@@ -29,10 +29,10 @@ provenance:
     - Odalys Brandt
     - Tove Ekwueme
 fingerprint:
-  task_shape: predict-response-across-texts
+  task_shape: contrast-positions-across-texts
   concept: voice-versus-vote
   evidence_kind: paired-claims
-  direction: shared-goal-different-method
+  direction: compare-voting-and-consultation
 passage:
   kind: paired-text
   texts:
