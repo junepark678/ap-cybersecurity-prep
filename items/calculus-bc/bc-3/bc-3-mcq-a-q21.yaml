@@ -23,8 +23,8 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      A differentiable function \(f\) satisfies \(f(0)=1\). Its derivative is positive
-      for \(x<1\), negative for \(1<x<3\), and positive for \(x>3\). Which graph
+      A differentiable function \(f\) satisfies \(f(0)=<<initial>>\). Its derivative is positive
+      for \(x<<left<<\), negative for \(<<left>><x<<right>>\), and positive for \(x><<right>>\). Which graph
       could be the graph of \(f\)?
   - type: figure
 figure:
@@ -47,7 +47,7 @@ solution:
     text: >-
       Where \(f'\) is positive, \(f\) increases; where \(f'\) is negative, \(f\)
       decreases. Thus \(f\) has a local maximum at \(x=1\) and a local minimum at
-      \(x=3\). The condition \(f(0)=1\) selects Graph D among the graphs with this
+      \(x=3\). The condition \(f(0)=<<initial>>\) selects Graph D among the graphs with this
       increase-decrease pattern.
 methods:
   - name: translate-derivative-signs
@@ -65,11 +65,13 @@ distractors:
     error: disregard-initial-value
     note: Matches the increase-decrease pattern but does not pass through the required point at x=0.
 skeleton: Translate derivative signs into intervals of increase and decrease, then use the initial value to distinguish candidates.
-params: {}
+params: {left: 1, right: 3, initial: 1, other: 2}
 bindings:
-  - {in: stem, at: '0', text: 'A differentiable function \\(f\\) satisfies \\(f(0)=1\\). Its derivative is positive for \\(x<1\\), negative for \\(1<x<3\\), and positive for \\(x>3\\). Which graph could be the graph of \\(f\\)?'}
-  - {in: figure, at: graphs.a, text: '(x-1)*(x-3)'}
-  - {in: figure, at: graphs.b, text: '-(x-1)*(x-3)'}
-  - {in: figure, at: graphs.c, text: '2+x^3/3-2*x^2+3*x'}
-  - {in: figure, at: graphs.d, text: '1+x^3/3-2*x^2+3*x'}
+  - {in: stem, at: '0', text: 'A differentiable function \\(f\\) satisfies \\(f(0)=<<initial>>\\). Its derivative is positive for \\(x<<left<<\\), negative for \\(<<left>><x<<right>>\\), and positive for \\(x><<right>>\\). Which graph could be the graph of \\(f\\)?'}
+  - {in: stem, at: '0', text: '0'}
+  - {in: stem, at: '0', text: 'Which graph could be the graph of \\(f\\)?'}
+  - {in: figure, at: graphs.a, text: '(x-<<left>>)*(x-<<right>>)'}
+  - {in: figure, at: graphs.b, text: '-(x-<<left>>)*(x-<<right>>)'}
+  - {in: figure, at: graphs.c, text: '<<other>>+x^3/3-2*x^2+3*x'}
+  - {in: figure, at: graphs.d, text: '<<initial>>+x^3/3-2*x^2+3*x'}
 task: 'Which graph could be the graph of \\(f\\)?'
