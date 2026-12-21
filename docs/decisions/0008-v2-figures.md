@@ -47,8 +47,9 @@ before.
 hidden route alternatives included.
 
 - **The file.** A regular file reached with no symbolic link (the plan's `figures` directory included), strict UTF-8,
-  at most 256 KiB. Compile reads it once, checks the digest and validates it; the same bytes are staged for packaging
-  and print. Nothing is repaired or reserialized.
+  at most 256 KiB. Compile reads it once, verifies the digest, and only then validates it; the same bytes are staged
+  for packaging and print. Bytes that do not match the block's digest are reported as `figure.digest` and never judged
+  as a drawing. Nothing is repaired or reserialized.
 - **Parsing.** No DTD, entities, processing instructions or external resolution: any `<!` or `<?` in the bytes is
   refused before parsing (Fable), which also refuses comments, CDATA and the XML declaration. One `svg` root in the SVG
   namespace, as the default namespace, and no other namespace.
@@ -56,7 +57,11 @@ hidden route alternatives included.
   `0 0 width height`; `role="img"` is optional.
 - **Elements.** `svg g defs title desc rect circle ellipse line polyline polygon path text tspan clipPath pattern`.
 - **Attributes.** Fable's list: geometry, transforms, paint, stroke, opacity, text, and `id`, `class`, `role` and
-  `data-*` with token values. Every value is checked against its own grammar.
+  `data-*` with token values. Every value is checked against its own grammar, and malformed geometry is refused: path
+  data follows SVG 1.1's grammar (a leading moveto, each command with whole sets of its own count of numbers, arc
+  flags of 0 or 1 and no negative arc radius, no stray comma); each transform function takes its own count of
+  arguments (`matrix` 6, `translate` and `scale` 1 or 2, `rotate` 1 or 3, `skewX` and `skewY` 1); `width`, `height`,
+  `r`, `rx` and `ry` are never negative; `points` are x,y pairs; every number is finite.
 - **References.** Only `url(#id)`, only in `fill`, `stroke` or `clip-path`, naming a `pattern` (paint) or a `clipPath`
   (clip) in the same file. BC needs clipping and hatching.
 - **Paint is grey.** `fill` and `stroke` take `none`, a grey hex colour with equal channels, or a local `url(#id)`. The
@@ -93,15 +98,18 @@ hidden route alternatives included.
   WebKit leaves a summary out of the tab order otherwise. A figure in the next prompt starts closed.
 - A missing or undecodable image leaves a visible box with the alt text, named the same for assistive technology; the
   description still opens.
-- **Size.** The image's own width, capped at the column, `height: auto`, and never narrower than 15rem; a column
+- **Size.** The image's own width, capped at the column, `height: auto`, and never shrunk below 15rem; a column
   narrower than that scrolls it sideways in ADR 0005's overflow region, a stop only while it overflows, with shaded
-  edges. The page never grows wider: at 320 px and at 200% zoom only the frame scrolls, inside its 960 px minimum
+  edges. The floor is the lesser of the image's own width and 15rem: a drawing narrower than 15rem keeps its own size,
+  is never scaled up, and fits a narrow column without scrolling (`max-width: max(100%, 15rem)` on an image of its own
+  width). The page never grows wider: at 320 px and at 200% zoom only the frame scrolls, inside its 960 px minimum
   (DEC-02, ADR 0006). No lightbox, pan or zoom.
 - **Annotations (ADR 0007).** A figure plans no runs, so its image, caption and description take no offsets, and the
   Annotate menu offers no block for it. A selection that starts or ends inside it is refused
   (`data-apcy-figure`, checked in `captureSelection`); one around it takes only the text beside it.
-- Figures draw wherever a prompt does: the open prompt, an included prompt, a prompt reopened from review and the
-  results' marking view.
+- Figures draw wherever a prompt does: the open prompt, an included prompt, a prompt reopened from review, the
+  question review and the results' marking view, in the stem, a written part's stem and a passage (#373). Marking
+  shows a written question's passage first, as the review does, with its saved highlights painted to read.
 - The app never reads or hashes figure bytes. The loader refuses a question asset whose figure is not in the
   manifest's inventory by the same digest (`figure.inventory`) or whose texts are not plain (`figure.text`).
   `apcy compile-plan`, `app/scripts/plan-catalogue.mjs` at packaging and `apcy render --check` verify the bytes.
@@ -124,10 +132,11 @@ hidden route alternatives included.
 
 - `bc items plan` writes each figure as a figure block in place of the "Figure. alt" paragraph: the same file name,
   the record's own digest (`figure_bytes_sha256`), and its generated alt text and long description. All eight BC pilot
-  items compile.
+  items compile, and so does BC-1 as drafted after #463: 23 items, five with figures.
 - `exams/fixtures/fx-figure` is our own synthetic form: a single graph with a caption, a four-panel "which graph"
-  figure lettered A to D, a two-panel data graphic in a passage (#373) and a graph in a written part, with pytest, vitest, Playwright and
-  print proofs.
+  figure lettered A to D, a two-panel data graphic in a passage (#373), and a handwritten question with a small
+  (160 by 64) sign chart in its passage and a graph in a written part, with pytest, vitest, Playwright and print
+  proofs.
 
 ## 7. Out of scope
 

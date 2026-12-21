@@ -732,17 +732,21 @@ letters, digits, `.`, `_` and `-`, relative to the plan directory; `sha256` is t
 `caption` (1 to 200) are plain text: a math delimiter, a blank paragraph, a control character or a line break in `alt`
 or `caption` fails as `figure.text`. Figures may stand in item stems, passages and written-part stems, never in options,
 directions, rationales or worked answers. `apcy compile-plan` reads each file once through `tools/apcy/svg_safe.py`:
-a regular file reached by no symbolic link, strict UTF-8, at most 256 KiB, whose digest matches, holding one SVG of a
-closed subset. Its root has unitless `width` and `height` of at most 4096 and `viewBox` `0 0 width height`; only
-the listed shape, text, group, `clipPath` and `pattern` elements and attributes occur; paint is `none`, a grey hex
-colour or `url(#id)` naming a local `pattern`, and `clip-path` names a local `clipPath`; `font-family` is a generic
-family. A DTD, entity, processing instruction, comment, style, script, link, image or any other URL is refused.
+a regular file reached by no symbolic link, strict UTF-8, at most 256 KiB, whose digest matches (checked before the
+content is judged), holding one SVG of a closed subset. Its root has unitless `width` and `height` of at most 4096
+and `viewBox` `0 0 width height`; only the listed shape, text, group, `clipPath` and `pattern` elements and
+attributes occur; paint is `none`, a grey hex colour or `url(#id)` naming a local `pattern`, and `clip-path` names a
+local `clipPath`; `font-family` is a generic family. Geometry is well formed: path data in SVG 1.1's grammar, each
+transform function with its own count of arguments, no negative `width`, `height`, `r`, `rx` or `ry`, `points` in
+pairs and every number finite. A DTD, entity, processing instruction, comment, style, script, link, image or any
+other URL is refused.
 Failures are `figure.missing`, `figure.digest`, `figure.unsafe`, `figure.size` and `figure.text`, each naming the
 item, the block and the reason. The checked bytes are copied to `figures/` in the output, and the manifest's
 optional `figures` map lists them, sorted, as `{src: sha256}` under `manifest_hash`. A plan without figures has
 neither the map nor the directory, so its package is unchanged. The app draws a figure as an image of
-`<catalogue directory>/<src>` only when the inventory lists it by the block's digest, with its long description in
-a disclosure, and refuses a question asset that names a figure the inventory does not hold (`figure.inventory`).
+`<catalogue directory>/<src>` only when the inventory lists it by the block's digest, at its own width capped at the
+column and never shrunk below 15rem (a smaller drawing keeps its own size), with its long description in a
+disclosure, and refuses a question asset that names a figure the inventory does not hold (`figure.inventory`).
 The build's plan catalogue checks every figure file against the inventory, and `apcy render` prints the same bytes.
 
 Every string in a versioned package, including plan text, metadata, and answer records, must be
