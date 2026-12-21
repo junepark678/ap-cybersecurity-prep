@@ -40,11 +40,11 @@ passage:
   - On a hot day that summer, the roof under the garden was about 8 degrees Celsius cooler than the bare roof next door.
 stem:
 - type: paragraph
-  text: The student wants to identify the garden, planting year, roof area, and retention result with the storm year, all in one sentence. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to identify the garden, planting year, roof area, and the share of rain falling on that roof retained during the 2022 storm, all in one sentence. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Planted in 2019 across about 400 square meters, Pinecrest Academy's garden held back about 60 percent of the rain in every storm, while the roof was 8 degrees Celsius cooler on one hot day.
-  B: Planted in 2019 across about 400 square meters, Pinecrest Academy's garden held back about 60 percent of the rain in one large storm; its roof was about 8 degrees Celsius cooler on one hot day.
-  C: Across about 400 square meters, Pinecrest Academy's garden held back about 60 percent of the rain in one large storm in 2022, as measured by the school's flow meter.
+  A: Pinecrest Academy's rooftop garden, planted in 2019 on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the garden during one large storm in 2022.
+  B: Pinecrest Academy's rooftop garden, planted in 2019 on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the roof during one large storm in 2019.
+  C: Pinecrest Academy's rooftop garden, planted in 2019 on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the roof during every large storm in 2022.
   D: Pinecrest Academy’s rooftop garden, planted in 2019 on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the roof during one large storm in 2022.
 key: D
 support:
@@ -53,16 +53,16 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D is correct. It identifies the garden at Pinecrest Academy, gives its 2019 planting year and area of about 400 square meters of flat roof, and reports the retention result with the storm year, all in one sentence. Choice A includes the planting year, area, and outcomes, but falsely extends the storm result to every storm and omits the year. Choice B includes the planting year, area, runoff result, and cooling comparison, but omits the storm year. Choice C gives the area and correctly scoped retention result with the storm year, but omits the planting year. Only D meets every part of the goal.
+  text: Choice D is correct. It distinguishes the 2019 planting date from the 2022 measurement date, identifies the school and roof area, and gives the measured share of rain falling on the roof in one storm. A changes the denominator from roof rainfall to rain falling on the garden; B assigns the storm to the planting year; C generalizes one observed storm to every large storm. Only D preserves the denominator, observation scope, and both dates.
 - type: paragraph
-  text: Choice A combines the area and both measured outcomes, but improperly generalizes the runoff result from one large storm to every storm. Choice B combines the area, the runoff result, and the separate temperature comparison, but omits the storm's year. Choice C gives the area and correctly bounded flow-meter result with its year, but omits when the garden was planted; D alone meets the full goal.
+  text: Choice A changes what the percentage is of; Choice B confuses the planting date with the storm date; and Choice C extends a single-storm observation to all large storms. Choice D alone matches the notes' denominator and scope. All four name the school, planting year, area, and percentage.
 distractors:
 - option: A
   error: runoff-scope-overclaim
-  note: Gives the planting year and roof area, but overstates the result from one storm as applying to every storm and omits the storm year.
+  note: Gives both dates and the area, but changes the measured denominator from rain falling on the roof to rain falling on the garden.
 - option: B
   error: storm-year-omitted
-  note: Gives the planting year, roof area, and runoff result, but leaves out the storm's stated year.
+  note: Gives both dates and the area, but assigns the 2022 storm measurement to 2019, the planting year.
 - option: C
   error: planting-year-omitted
-  note: Gives the roof area and correctly scoped retention result with the storm year, but omits when the garden was planted.
+  note: Gives the planting year, roof area, and storm year, but extends a one-storm result to every large storm.

@@ -33,7 +33,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The editor of the invented Fenrow Regional Dictionary held that no word should be defined without a quotation showing how people actually used it. In 1986, volunteers submitted a thousand new entries, none with a quotation of the word in use. ______ the editor sent every one back to the contributors with a request for a sentence in which the word appeared in ordinary speech.
+  - The Fenrow Regional Dictionary editor required a quotation of actual use for each word, except obsolete terms, for which a dated archival citation was accepted. In 1986, volunteers submitted 40 obsolete terms with citations and 960 current terms with none. ______ the editor returned the 960 current-term entries and requested a sentence showing each word in ordinary speech.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -45,10 +45,10 @@ options:
 key: C
 support:
   quotes:
-  - no word should be defined without a quotation showing how people actually used it
+  - a quotation of actual use for each word
 rationale:
 - type: paragraph
-  text: Choice C is correct. The first sentence states the editor's rule that every word needs a quotation of actual use, the second says that none of the new entries had one, and the last describes the editor sending every entry back for such a sentence. The action follows from the rule, and Accordingly introduces a consequence.
+  text: Choice C is correct. The rule exempts obsolete terms when they have dated archival citations; the 40 such entries meet that exception. The 960 current terms have neither the required quotation nor an applicable exception, so returning those entries follows from the rule. Accordingly marks that consequence.
 - type: paragraph
   text: Choice A would present the editor's response as surprising despite the missing quotations, though it follows directly from the rule. Choice B would suggest the editor initially responded this way before later changing course, but no later change is described. Choice D would place the response alongside the volunteers' submission, while the argument links it to the rule and the entries' failure to meet it.
 distractors:
