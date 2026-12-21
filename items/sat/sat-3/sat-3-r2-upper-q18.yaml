@@ -24,54 +24,56 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: footbridge-inspection-semicolon-consequence
+  concept: colon-introduces-direct-question
   evidence_kind: sentence-structure
   direction: semicolon-independent-clauses
 passage:
   kind: text
   paragraphs:
-  - A regional council is reviewing a proposal to restore a stone footbridge linking two market
-    streets. Engineers found cracks in three supports; residents supplied photographs showing how
-    people use the crossing each day. The council plans to publish both kinds of evidence before
-    voting, since the engineering report describes structural condition while the photographs document
-    the bridge's neighborhood role. After reviewing the materials, members agreed that all three
-    damaged supports needed attention before winter. ______ Residents have asked whether restoration
-    can preserve the bridge's appearance while making it safer to cross.
+  - 'A regional council is reviewing a proposal to restore a stone footbridge linking two market
+    streets. Engineers found cracks in three supports, and residents supplied photographs showing
+    how people use the crossing each day. The council will publish both kinds of evidence before
+    voting: the inspection describes structural condition, while the photographs document the bridge''s
+    neighborhood role. Members agreed that the damaged supports need attention before winter, but
+    they still need an estimate of the work. At their next meeting, they will decide ______ can
+    the original stones be reused safely? Residents also hope the repair will preserve the bridge''s
+    appearance.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The inspection found three cracked supports, the council therefore requested a repair estimate.
-  B: The inspection found three cracked supports; because the council therefore requested a repair
-    estimate.
-  C: The inspection found three cracked supports, therefore; the council requested a repair estimate.
-  D: The inspection found three cracked supports; the council therefore requested a repair estimate.
+  A: ','
+  B: ;
+  C: whether
+  D: ':'
 key: D
 support:
   quotes:
-  - members agreed that all three damaged supports needed attention before winter
-  - The inspection found three cracked supports; the council therefore requested a repair estimate.
-  convention: semicolon-independent-clauses
+  - 'they still need an estimate of the work. At their next meeting, they will decide: can the original
+    stones be reused safely?'
+  convention: colon-introducing-question
 rationale:
 - type: paragraph
-  text: Choice D is correct. Both sides of the semicolon are independent clauses, and therefore
-    signals the consequence of the inspection finding.
+  text: Choice D is correct. The words before the blank form a complete clause, and the direct question
+    after it states the specific question members will decide.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice A is incorrect. A comma cannot introduce this direct question after the complete
+    clause Members will decide.
 - type: paragraph
-  text: Choice B is incorrect. Because makes the second clause dependent, leaving it without a main
-    clause.
+  text: Choice B is incorrect. A semicolon joins independent clauses; it does not introduce the
+    direct question that follows decide.
 - type: paragraph
-  text: Choice C is incorrect. The comma is left between independent clauses, while the semicolon
-    wrongly separates therefore from the clause it modifies.
+  text: 'Choice C is incorrect. Whether would make the words an indirect question, which requires
+    statement order: whether the original stones can be reused.'
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  error: comma-before-direct-question
+  note: A comma cannot introduce this direct question after the complete clause Members will decide.
 - option: B
-  error: subordinate-clause-fragment
-  note: Because makes the second clause dependent, leaving it without a main clause.
+  error: semicolon-before-direct-question
+  note: A semicolon joins independent clauses; it does not introduce the direct question that follows
+    decide.
 - option: C
-  error: misplaced-semicolon
-  note: The comma is left between independent clauses, while the semicolon wrongly separates therefore
-    from the clause it modifies.
+  error: inverted-indirect-question
+  note: 'Whether would make the words an indirect question, which requires statement order: whether
+    the original stones can be reused.'
