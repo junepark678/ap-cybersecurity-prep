@@ -1,0 +1,75 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q04
+slot:
+  number: 4
+  module: mcq-a
+  unit: 6
+  strand: u6-substitution
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: substitution-definite-trig
+stem:
+- type: paragraph
+  text: Evaluate the definite integral.
+- type: math-display
+  tex: \int_{0}^{\frac{\pi}{2}}6\sin x\,(1+2\cos x)^{2}\,dx
+options:
+  A: \(8\)
+  B: \(14\)
+  C: \(26\)
+  D: \(39\)
+key: C
+solution:
+- type: paragraph
+  text: Let \(u=1+2\cos x\). Then \(du=-2\sin x\,dx\), so \(6\sin x\,dx=-3\,du\). As \(x\) goes from \(0\)
+    to \(\frac{\pi}{2}\), \(u\) goes from \(3\) to \(1\).
+- type: paragraph
+  text: The integral is \(-3\int_3^1 u^2\,du=-\left[u^3\right]_3^1=27-1=26\).
+methods:
+- name: substitute-full-inner-expression
+  summary: Use the affine expression in cosine as the new variable and convert both limits.
+- name: substitute-cosine
+  summary: Use cosine as the new variable, expand the resulting squared binomial, and integrate the polynomial
+    term by term from zero to one after reversing the limits.
+distractors:
+- option: A
+  error: drop-inner-constant
+  note: Square only the cosine term without including the constant inside the parentheses.
+- option: B
+  error: omit-cross-term
+  note: Replace the squared binomial with the sum of the squares of its terms.
+- option: D
+  error: divide-by-old-exponent
+  note: Integrate the transformed square by raising the exponent to three but dividing the result by two.
+skeleton: Substitute the affine expression in cosine for the inner variable, change both bounds, and integrate
+  the resulting power.
+params:
+  lo: 0
+  angle_divisor: 2
+  scale: 6
+  offset: 1
+  cos_scale: 2
+  power: 2
+bindings:
+- in: stem
+  at: '1'
+  text: \[\int_{<<lo>>}^{\frac{\pi}{<<angle_divisor>>}}<<scale>>\sin x\,(<<offset>>+<<cos_scale>>\cos
+    x)^{<<power>>}\,dx\]
+task: Evaluate the definite integral.

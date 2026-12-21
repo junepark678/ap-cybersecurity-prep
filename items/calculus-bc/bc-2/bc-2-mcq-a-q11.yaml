@@ -1,0 +1,70 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q11
+slot:
+  number: 11
+  module: mcq-a
+  unit: 1
+  strand: u1-asymptotes
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: horizontal-asymptotes-exponential-quotient
+stem:
+- type: paragraph
+  text: Let \(f(x)=\frac{12e^x+52}{4e^x+4}\). What is the smaller of the two y-coordinates of the horizontal asymptotes of \(f\)?
+options:
+  A: \(3\)
+  B: \(8\)
+  C: \(12\)
+  D: \(13\)
+key: A
+solution:
+- type: paragraph
+  text: As \(x\to\infty\), divide the numerator and denominator by \(e^x\) to get a limit of \(12/4=3\).
+    As \(x\to-\infty\), \(e^x\to 0\) and the quotient tends to \(52/4=13\).
+    Thus the lower horizontal asymptote is \(y=3\).
+methods:
+- name: divide-by-leading-exponential
+  summary: Divide by the growing exponential at the right end and substitute the exponential limit at the left end.
+- name: constant-plus-remainder
+  summary: Rewrite \(f(x)=3+\frac{10}{e^x+1}\) and take the limits of the remainder at both ends.
+distractors:
+- option: B
+  error: evaluate-at-origin
+  note: Substitute \(e^x=1\), which gives the function value at the vertical axis.
+- option: C
+  error: omit-leading-denominator
+  note: Read the coefficient of the growing numerator term while omitting its denominator counterpart.
+- option: D
+  error: choose-higher-asymptote
+  note: Use the limit at the left end, which gives the higher asymptote.
+skeleton: Compute both end limits of an exponential quotient and select the lower asymptote.
+params:
+  leading_numerator: 12
+  constant_numerator: 52
+  leading_denominator: 4
+  constant_denominator: 4
+bindings:
+- in: stem
+  at: '0'
+  text: Let \(f(x)=\frac{<<leading_numerator>>e^x+<<constant_numerator>>}{<<leading_denominator>>e^x+<<constant_denominator>>}\).
+- in: stem
+  at: '0'
+  text: What is the smaller of the two y-coordinates of the horizontal asymptotes of \(f\)?
+task: What is the smaller of the two y-coordinates of the horizontal asymptotes of \(f\)?

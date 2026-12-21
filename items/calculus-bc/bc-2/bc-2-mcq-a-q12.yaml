@@ -1,0 +1,70 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q12
+slot:
+  number: 12
+  module: mcq-a
+  unit: 10
+  strand: u10-series-basics
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: determine-convergence
+    given: series-term
+    concept: nth-term-divergence
+stem:
+- type: paragraph
+  text: Which statement about the following series is true?
+- type: math-display
+  tex: \sum_{n=1}^{\infty}\frac{3n}{n+1}
+options:
+  A: The series converges because the ratio of consecutive terms approaches \(1\).
+  B: The series converges because its terms approach \(3\).
+  C: The series diverges because its terms do not approach \(0\).
+  D: The series diverges because its terms are positive.
+key: C
+solution:
+- type: paragraph
+  text: Dividing by \(n\) gives \(\frac{3n}{n+1}=\frac{3}{1+1/n}\), which approaches \(3\).
+    A convergent series must have terms that approach zero, so this series diverges.
+methods:
+- name: nth-term-test
+  summary: Compute the nonzero limit of the terms and apply the divergence test.
+- name: direct-comparison
+  summary: Each term is at least \(\frac{3}{2}\), so the partial sums grow without bound.
+distractors:
+- option: A
+  error: ratio-test-claim
+  note: Treat the boundary value of the Ratio Test as proof of convergence.
+- option: B
+  error: nonzero-limit-means-convergent
+  note: Confuse a nonzero term limit with evidence of convergence.
+- option: D
+  error: positive-terms-diverge
+  note: Use positivity alone as a divergence test.
+skeleton: Take the termwise limit of a rational sequence and use its nonzero value to classify the series.
+params:
+  start: 1
+  scale: 3
+  offset: 1
+bindings:
+- in: stem
+  at: '0'
+  text: Which statement about the following series is true?
+- in: stem
+  at: '1'
+  text: \[\sum_{n=<<start>>}^{\infty}\frac{<<scale>>n}{n+<<offset>>}\]
+task: Which statement about the following series is true?

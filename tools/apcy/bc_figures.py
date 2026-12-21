@@ -9,9 +9,8 @@ field's slope at its lattice point and the same length as every other, a polar p
 curve, and a polyline follows its function. A hand-written or hand-edited SVG goes through the same
 check, and `check_files` fails when the committed bytes differ from a fresh render.
 
-Five kinds: `function-graph`, `derivative-graph`, `slope-field`, `region` and `polar-curve`. The
-first two differ only in what they name (a graph of f, or of f'); the item's `figure` field says
-which one the slot asks for.
+The item's `figure` field names the kind its slot asks for. Option graphs share one window and
+grid. A diagram draws a network of named vertices and labeled straight segments.
 
 The figure's bytes are part of its item's hash (see `bc_items.item_hash`).
 """
@@ -27,7 +26,12 @@ from apcy import bc_calc_expr as expr
 from apcy.blueprint import schema_violations
 from apcy.yamlio import LoadError, load_yaml
 
-KINDS = ("function-graph", "derivative-graph", "slope-field", "region", "polar-curve")
+KINDS = (
+    "function-graph", "derivative-graph", "slope-field", "region", "polar-curve",
+    "option-graphs", "diagram",
+)
+COMPOSED_KINDS = frozenset({"option-graphs", "diagram"})
+GRAPH_LETTERS = "ABCD"
 # The inputs each kind takes besides the common ones: an input of another kind is refused (a
 # `field` on a graph, a `polar` on a region), so a figure carries only what its kind draws.
 COMMON_KEYS = frozenset({"schema_version", "id", "kind", "title", "window", "grid", "label_every"})
@@ -83,12 +87,21 @@ def normalize(spec: dict[str, Any]) -> dict[str, Any]:
         return [_number(v) for v in value]
 
     out["window"] = {axis: pair(spec["window"][axis]) for axis in ("x", "y")}
-    out["grid"] = {"step": _number(spec["grid"]["step"])}
+    if "grid" in spec:
+        out["grid"] = {"step": _number(spec["grid"]["step"])}
     if "scale" in spec:
         out["scale"] = _number(spec["scale"])
 
     def label(value: dict[str, Any]) -> dict[str, Any]:
         return {**value, **{k: _number(value[k]) for k in ("x", "y", "dx", "dy") if k in value}}
+
+    if spec["kind"] == "diagram":
+        out["vertices"] = {name: label(vertex) for name, vertex in spec["vertices"].items()}
+        out["segments"] = {
+            name: {**segment, "label": label(segment["label"])} if "label" in segment else segment
+            for name, segment in spec["segments"].items()
+        }
+        return out
 
     if "curves" in spec:
         curves = []
@@ -158,6 +171,8 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
     """Semantic defects of a spec that passed the schema (empty when it can be drawn)."""
     found: list[str] = []
     kind = spec["kind"]
+    if kind in COMPOSED_KINDS:
+        return _composed_problems(spec)
     window = spec["window"]
     for axis in ("x", "y"):
         low, high = window[axis]
@@ -233,6 +248,76 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
     if found:
         return found
     found += _range_problems(spec, curves)
+    return found
+
+
+def _option_curve(spec: dict[str, Any], letter: str) -> dict[str, Any]:
+    return {"id": letter.lower(), "expr": spec["graphs"][letter], "domain": spec["window"]["x"]}
+
+
+def _composed_problems(spec: dict[str, Any]) -> list[str]:
+    common = {"schema_version", "id", "kind", "title", "window", "scale"}
+    expected = common | (
+        {"vertices", "segments"} if spec["kind"] == "diagram" else {"grid", "graphs", "label_every"}
+    )
+    if extra := sorted(set(spec) - expected):
+        return [f"a {spec['kind']} has no `{'`, `'.join(extra)}`"]
+    window = spec["window"]
+    for axis, (low, high) in window.items():
+        if not (math.isfinite(low) and math.isfinite(high) and low < high):
+            return [f"window.{axis}: give finite, increasing bounds"]
+    scale = spec.get("scale", 40)
+    if not math.isfinite(scale) or scale <= 0:
+        return ["scale: give a positive, finite number"]
+    frame = _Frame(spec)
+    multiplier = 2 if spec["kind"] == "option-graphs" else 1
+    if multiplier * max(frame.total_width, frame.total_height) > 4096:
+        return ["window and scale: the resulting SVG sides must be at most 4096 pixels"]
+    if spec["kind"] == "diagram":
+        return _diagram_problems(spec)
+    step = spec["grid"]["step"]
+    spans = [high - low for low, high in window.values()]
+    if not math.isfinite(step) or step <= 0 or max(spans) / step > 100:
+        return ["grid.step: give a positive, finite step with at most 100 intervals per side"]
+    found = []
+    for letter in GRAPH_LETTERS:
+        curve = _option_curve(spec, letter)
+        bad_expr = expr.problems(curve["expr"])
+        if bad_expr:
+            found.extend(f"graphs.{letter}: {problem}" for problem in bad_expr)
+            continue
+        try:
+            found += [
+                problem.replace(f"curves.{curve['id']}", f"graphs.{letter}")
+                for problem in _range_problems(spec, {curve["id"]: curve})
+            ]
+        except (ArithmeticError, ValueError) as error:
+            found.append(f"graphs.{letter}: cannot evaluate over the window ({error})")
+    return found
+
+
+def _diagram_problems(spec: dict[str, Any]) -> list[str]:
+    vertices = spec["vertices"]
+    segments = spec["segments"]
+    found = []
+    seen = set()
+    for name, segment in sorted(segments.items()):
+        start, end = segment["from"], segment["to"]
+        seen.update((start, end))
+        if start not in vertices or end not in vertices:
+            found.append(f"segments.{name}: both endpoints must name vertices")
+        elif all(vertices[start][axis] == vertices[end][axis] for axis in ("x", "y")):
+            found.append(f"segments.{name}: the endpoints coincide")
+    if set(vertices) - seen:
+        found.append("vertices: each vertex must belong to a segment")
+    locations = {f"vertices.{name}": vertex for name, vertex in vertices.items()}
+    locations.update({
+        f"segments.{name}.label": segment["label"]
+        for name, segment in segments.items() if "label" in segment
+    })
+    for name, position in sorted(locations.items()):
+        if not all(low <= position[axis] <= high for axis, (low, high) in spec["window"].items()):
+            found.append(f"{name}: the position is outside the window")
     return found
 
 
@@ -331,8 +416,10 @@ def render(spec: dict[str, Any]) -> str:
     if problems:
         raise FigureError("\n".join(problems))
     frame = _Frame(spec)
-    step = float(spec["grid"]["step"])
     kind = spec["kind"]
+    if kind in COMPOSED_KINDS:
+        return _render_composed(spec, frame)
+    step = float(spec["grid"]["step"])
     out: list[str] = []
     add = out.append
     add(
@@ -384,6 +471,62 @@ def render(spec: dict[str, Any]) -> str:
     add("</g>")
     add("</svg>")
     return "\n".join(out) + "\n"
+
+
+def _render_composed(spec: dict[str, Any], frame: _Frame) -> str:
+    options = spec["kind"] == "option-graphs"
+    columns = 2 if options else 1
+    width = _text(columns * frame.total_width)
+    height = _text(columns * frame.total_height)
+    out = [
+        f'<svg xmlns="{SVG_NS}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        'role="img" font-family="sans-serif" font-size="12">',
+        f"<title>{_escape(spec['title'])}</title>",
+        f"<desc>{_escape(describe_long(spec))}</desc>",
+        f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
+    ]
+    if options:
+        for index, letter in enumerate(GRAPH_LETTERS):
+            x = _text((index % 2) * frame.total_width)
+            y = _text((index // 2) * frame.total_height)
+            center = _text(frame.left + frame.width / 2)
+            out.append(f'<g id="graph-{letter}" transform="translate({x} {y})">')
+            out.append(
+                f'<text x="{center}" y="19" text-anchor="middle" font-weight="bold">{letter}</text>'
+            )
+            _grid(out.append, frame, spec["grid"]["step"], spec, spec["kind"])
+            _curve(out.append, frame, _option_curve(spec, letter), include_expr=False)
+            out.append("</g>")
+    else:
+        _draw_diagram(out.append, frame, spec)
+    return "\n".join([*out, "</svg>"]) + "\n"
+
+
+def _draw_diagram(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
+    vertices = spec["vertices"]
+    for name, segment in sorted(spec["segments"].items()):
+        start, end = (vertices[segment[key]] for key in ("from", "to"))
+        dashed = segment.get("style") == "dashed"
+        stroke = 'stroke-width="1.4" stroke-dasharray="5 4"' if dashed else 'stroke-width="2.2"'
+        add(
+            f'<line id="segment-{name}" x1="{_text(frame.px(start["x"]))}" '
+            f'y1="{_text(frame.py(start["y"]))}" x2="{_text(frame.px(end["x"]))}" '
+            f'y2="{_text(frame.py(end["y"]))}" stroke="{INK}" {stroke}/>'
+        )
+    for name, vertex in sorted(vertices.items()):
+        x, y = frame.px(vertex["x"]), frame.py(vertex["y"])
+        add(f'<circle id="vertex-{name}" cx="{_text(x)}" cy="{_text(y)}" r="3" fill="{INK}"/>')
+        offset = 17 if vertex.get("label_side") == "below" else -9
+        add(f'<text x="{_text(x)}" y="{_text(y + offset)}" text-anchor="middle">{name}</text>')
+    for name, segment in sorted(spec["segments"].items()):
+        if "label" in segment:
+            label = segment["label"]
+            x, y = _text(frame.px(label["x"])), _text(frame.py(label["y"]))
+            anchor = label.get("anchor", "middle")
+            add(
+                f'<text id="label-{name}" x="{x}" y="{y}" text-anchor="{anchor}">'
+                f'{_escape(label["text"])}</text>'
+            )
 
 
 def _escape(text: str) -> str:
@@ -489,12 +632,14 @@ def _polar(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
     )
 
 
-def _curve(add: Any, frame: _Frame, curve: dict[str, Any]) -> None:
+def _curve(
+    add: Any, frame: _Frame, curve: dict[str, Any], *, include_expr: bool = True
+) -> None:
     points = " ".join(f"{_text(frame.px(x))},{_text(frame.py(y))}" for x, y in _curve_points(curve))
-    source = f'data-expr="{_escape(curve["expr"])}"' if "expr" in curve else 'data-expr=""'
+    source = f' data-expr="{_escape(curve.get("expr", ""))}"' if include_expr else ""
     dash = ' stroke-dasharray="7 4"' if curve.get("style") == "dashed" else ""
     add(
-        f'<polyline class="curve" data-curve="{curve["id"]}" {source} fill="none" stroke="{INK}" '
+        f'<polyline class="curve" data-curve="{curve["id"]}"{source} fill="none" stroke="{INK}" '
         f'stroke-width="2.2"{dash} points="{points}"/>'
     )
 
@@ -626,6 +771,9 @@ def check_svg(spec: dict[str, Any], svg: str) -> list[str]:
     The rule of the protocol: every marked key point lies within half a minor grid unit of the
     function value. It is judged on the pixels of the SVG itself.
     """
+    if spec["kind"] in COMPOSED_KINDS:
+        # The canonical comparison checks panel placement, label text, styles and all geometry.
+        return [] if svg == render(spec) else ["the SVG differs from a fresh render"]
     try:
         root = ET.fromstring(svg)
     except ET.ParseError as error:
@@ -951,8 +1099,10 @@ def _axis_events(
     return sorted(events)
 
 
-def _describe_curve(curve: dict[str, Any], *, axis_events: bool = True) -> list[str]:
-    name = _curve_name(curve)
+def _describe_curve(
+    curve: dict[str, Any], *, axis_events: bool = True, name: str | None = None
+) -> list[str]:
+    name = name or _curve_name(curve)
     if "data" in curve:
         data = curve["data"]
         points = _join([_coords(x, y) for x, y in data])
@@ -1055,6 +1205,10 @@ def _describe_marks(spec: dict[str, Any]) -> list[str]:
 def describe_alt(spec: dict[str, Any]) -> str:
     """The alt text of a figure, read from its spec (what the figure is, never the answer)."""
     kind, window = spec["kind"], spec["window"]
+    if kind == "option-graphs":
+        return "Four coordinate graphs labeled A through D, all on the same scale."
+    if kind == "diagram":
+        return spec["title"] + "."
     marks = len(spec.get("points", []))
     count = f"{marks} marked point{'s' if marks != 1 else ''}" if marks else "no marked points"
     if kind == "slope-field":
@@ -1111,6 +1265,17 @@ def describe_long(spec: dict[str, Any]) -> str:
     to read the graph (free response, #356). With `describe: shape` an expression graph gives
     the turning points and marks and leaves out the axis events."""
     kind = spec["kind"]
+    if kind == "option-graphs":
+        sentences = []
+        for letter in GRAPH_LETTERS:
+            curve = _option_curve(spec, letter)
+            sentences.append(f"{letter}: " + " ".join(_describe_curve(curve, name="curve")))
+            if curve["domain"][0] <= 0 <= curve["domain"][1]:
+                y = _fn(curve["expr"])(0)
+                sentences.append(f"The y-intercept is {_coords(0, y)}.")
+        return " ".join(sentences)
+    if kind == "diagram":
+        return _describe_diagram(spec)
     if kind == "slope-field":
         return describe_slope_field(spec)
     if kind == "polar-curve":
@@ -1133,6 +1298,24 @@ def describe_long(spec: dict[str, Any]) -> str:
                 else f"A dashed {shape} line {where} is drawn."
             )
     sentences += _describe_marks(spec)
+    return " ".join(sentences)
+
+
+def _describe_diagram(spec: dict[str, Any]) -> str:
+    sentences = []
+    for segment in (spec["segments"][name] for name in sorted(spec["segments"])):
+        start, end = segment["from"], segment["to"]
+        a, b = spec["vertices"][start], spec["vertices"][end]
+        directions = []
+        if a["y"] != b["y"]:
+            directions.append("up" if a["y"] < b["y"] else "down")
+        if a["x"] != b["x"]:
+            directions.append("right" if a["x"] < b["x"] else "left")
+        style = "dashed" if segment.get("style") == "dashed" else "solid"
+        label = f', labeled {segment["label"]["text"]}' if "label" in segment else ""
+        sentences.append(
+            f"A {style} segment runs {' and '.join(directions)} from {start} to {end}{label}."
+        )
     return " ".join(sentences)
 
 
@@ -1177,6 +1360,8 @@ def _describe_polar(spec: dict[str, Any]) -> str:
     thetas = [low + (high - low) * i / POLAR_SAMPLES for i in range(POLAR_SAMPLES + 1)]
     values = [r(t) for t in thetas]
     crossings = [t for t, _ in _crossings(r, thetas, values)]
+    if not spec.get("points") and len(crossings) >= 2:
+        return _describe_polar_loops(name, r, low, high, crossings)
     gap = 2 * (high - low) / POLAR_SAMPLES
     touches = []
     for i in range(1, POLAR_SAMPLES):
@@ -1221,6 +1406,49 @@ def _describe_polar(spec: dict[str, Any]) -> str:
     return " ".join(sentences)
 
 
+def _describe_polar_loops(
+    name: str, radius: Any, low: float, high: float, crossings: list[float]
+) -> str:
+    """Describe unmarked, pole-crossing petals by visible Cartesian geometry, not θ limits."""
+    boundaries = [*crossings, crossings[0] + (high - low)]
+    loops = []
+    for index, start in enumerate(crossings):
+        end = boundaries[index + 1]
+        # The final arc wraps through the end of the full period.
+        if end <= start:
+            end += high - low
+        count = max(24, int(POLAR_SAMPLES * (end - start) / (high - low)))
+        samples = [start + (end - start) * i / count for i in range(count + 1)]
+        def magnitude(t: float) -> float:
+            return abs(radius(t if t <= high else t - (high - low)))
+
+        magnitudes = [magnitude(t) for t in samples]
+        peak = max(range(1, count), key=lambda i: magnitudes[i])
+        a, b = samples[peak - 1], samples[peak + 1]
+        peak_theta = _refine(magnitude, a, b, True)
+        theta = peak_theta if peak_theta <= high else peak_theta - (high - low)
+        signed_r = radius(theta)
+        x, y = signed_r * math.cos(theta), signed_r * math.sin(theta)
+        distance = math.hypot(x, y)
+        if abs(x) <= 1e-7:
+            position = "upper" if y > 0 else "lower"
+        elif abs(y) <= 1e-7:
+            position = "right" if x > 0 else "left"
+        else:
+            position = ("upper " if y > 0 else "lower ") + ("right" if x > 0 else "left")
+        loops.append((position, x, y, distance))
+    loops.sort(key=lambda loop: (0 if loop[2] > 0 else 1, loop[1]))
+    petals = [
+        f"the {position} loop at {_coords(x, y)}, about {_n(distance)} units from the pole"
+        for position, x, y, distance in loops
+    ]
+    return (
+        f"The polar curve {name} forms {_n(len(loops))} loops meeting at the pole. "
+        f"The farthest point of each loop is {_join(petals)}. Dashed circles mark each whole "
+        "radius, and the polar axis is labelled with the radii."
+    )
+
+
 def check_files(spec_path: Path, svg_path: Path) -> list[str]:
     """Check a committed figure: its spec is valid, its SVG equals a fresh render, and it is drawn
     to its function."""
@@ -1233,7 +1461,7 @@ def check_files(spec_path: Path, svg_path: Path) -> list[str]:
     except OSError as error:
         return [f"{svg_path}: cannot read: {error.strerror or error}"]
     found = [f"{svg_path}: {line}" for line in check_svg(spec, have)]
-    if have != render(spec):
+    if spec["kind"] not in COMPOSED_KINDS and have != render(spec):
         found.append(f"{svg_path}: differs from a fresh render of {spec_path}; run `figure render`")
     return found
 
