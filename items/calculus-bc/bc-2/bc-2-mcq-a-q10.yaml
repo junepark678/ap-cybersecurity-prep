@@ -30,10 +30,12 @@ stem:
   text: The table gives the value and derivative of a differentiable function \(f\) at \(x=2\).
     Use the tangent line at \(x=2\) to estimate \(f(2.3)\).
 - type: table
-  columns: ['\(x\)', '\(f(x)\)', '\(f''(x)\)']
+  columns: [Quantity, Value]
   rows:
-  - ['\(2\)', '\(6\)', '\(4\)']
-  alt: "Table of values. x = f(x), f'(x); 2 = 6, 4."
+  - [x, '\(2\)']
+  - ['\(f(x)\)', '\(6\)']
+  - ['\(f''(x)\)', '\(4\)']
+  alt: "Table of values. Quantity = Value; x = 2; f(x) = 6; f'(x) = 4."
 options:
   A: \(4.8\)
   B: \(6.3\)
@@ -74,21 +76,27 @@ bindings:
   at: '0'
   text: Use the tangent line at \(x=<<base>>\) to estimate \(f(<<target>>)\).
 - in: stem
-  text: \(x\)
+  text: Quantity
   at: 1.columns.0
 - in: stem
-  text: \(f(x)\)
+  text: Value
   at: 1.columns.1
 - in: stem
-  text: \(f'(x)\)
-  at: 1.columns.2
-- in: stem
-  text: \(<<base>>\)
+  text: x
   at: 1.rows.0.0
 - in: stem
-  text: \(<<value>>\)
+  text: \(<<base>>\)
   at: 1.rows.0.1
 - in: stem
+  text: \(f(x)\)
+  at: 1.rows.1.0
+- in: stem
+  text: \(<<value>>\)
+  at: 1.rows.1.1
+- in: stem
+  text: \(f'(x)\)
+  at: 1.rows.2.0
+- in: stem
   text: \(<<slope>>\)
-  at: 1.rows.0.2
+  at: 1.rows.2.1
 task: Use the tangent line at \(x=2\) to estimate \(f(2.3)\).

@@ -304,7 +304,8 @@ STEM = {
             bound(
                 "stem",
                 r"The table gives the sign of \(f'\) on open subintervals of the domain of a "
-                r"differentiable function \(f\).",
+                r"function \(f\) that is differentiable throughout the interval covered by "
+                r"the table.",
                 "0",
             ),
             bound("stem", "Interval", "1.columns.0"),
@@ -324,8 +325,8 @@ STEM = {
         [
             bound(
                 "stem",
-                "At a pottery glazing bench, dry glaze powder is added to a mixing bowl until "
-                "the mass of powder in the bowl reaches <<target>> grams.",
+                "At a pottery glazing bench, dry glaze powder is added to a mixing bowl toward "
+                "a target mass of <<target>> grams.",
                 "0",
             ),
             bound(
