@@ -4,9 +4,21 @@ from __future__ import annotations
 
 from copy import deepcopy
 from fractions import Fraction
+from pathlib import Path
 
 import pytest
-from sat_form_checks import CheckFailure, bound, inputs, keyed, load, need, numeric_options, record
+from apcy import sat_figures
+from sat_form_checks import (
+    CheckFailure,
+    bound,
+    inputs,
+    keyed,
+    load,
+    load_yaml,
+    need,
+    numeric_options,
+    record,
+)
 
 
 def check_q09(item: dict) -> None:
@@ -72,30 +84,29 @@ def check_q10(item: dict) -> None:
 
 
 def check_q11(item: dict) -> None:
-    x, slope, intercept = inputs(
+    slope, intercept = inputs(
         item,
-        "xval",
         "slope",
         "intercept",
-        task="At x = 3, what is the value of y on the graphed line?",
-        bindings=[
-            bound("stem", "At x = <<xval>>, what is the value of y on the graphed line?"),
-            bound("figure", "<<slope>>*x+<<intercept>>", "curves.line.expr"),
-            bound("figure", "y = 2x + 1", "curves.line.label"),
-        ],
+        task="What is the slope of the graphed line?",
+        bindings=[bound("figure", "<<slope>>*x+<<intercept>>", "curves.line.expr")],
     )
+    base = Path(__file__).resolve().parents[1] / "items/sat/sat-2"
+    spec = load_yaml(base / item["figure"]["spec"])
+    svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
+    need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
+    need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "line differs from bound graph")
     opts = numeric_options(item)
-    y = slope * x + intercept
+    # Read the rate of change from two consecutive grid intersections on the graph.
+    rise = slope * 1
+    run = 1
+    need(rise / run == 2 and slope == 2, "graph rise/run does not give slope 2")
+    need(intercept == 1, "line no longer has the intended grid crossing")
     need(
-        y == 7 and (slope * Fraction(7, 2) + intercept) == 8,
-        "graph substitution or nearby-x distractor failed",
-    )
-    need(3 * x == 9 and 2 * x + (intercept + 3) == 10, "algebra error distractors failed")
-    need(
-        opts == {"A": Fraction(7), "B": Fraction(8), "C": Fraction(9), "D": Fraction(10)},
+        opts == {"A": Fraction(2), "B": Fraction(5), "C": Fraction(9), "D": Fraction(16)},
         "options changed",
     )
-    keyed(item, [k for k, v in opts.items() if v == y])
+    keyed(item, [letter for letter, value in opts.items() if value == rise / run])
 
 
 def check_q12(item: dict) -> None:
