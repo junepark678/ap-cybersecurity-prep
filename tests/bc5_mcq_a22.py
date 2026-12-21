@@ -44,17 +44,17 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
         "frozen polar radii and intersection",
     )
     # Route 1 integrates half the difference of squared radii.
-    outer_sector = 2 * pi + 4
-    inner_sector = 2 * pi
-    integral = (outer_sector - inner_sector) / 2
+    outer_sector = pi + 2
+    inner_sector = pi
+    integral = outer_sector - inner_sector
     # Route 2 uses symmetry and the exact antiderivative sin(2 theta).
     symmetric = sin(pi / 2) - sin(-pi / 2)
     need(
         abs(integral - 2) < 1e-12 and symmetric == 2, "polar integral and symmetry evaluation agree"
     )
-    expected = {"A": r"\(0.5\)", "B": r"\(2\)", "C": r"\(5\)", "D": r"\(8\)"}
+    expected = {"A": r"\(1.73\)", "B": r"\(2\)", "C": r"\(3.6\)", "D": r"\(5\)"}
     need(item["options"] == expected, "all four area choices")
-    keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == 2])
+    keyed(item, ["B"] if integral == 2 else [])
     need(item["key"] == item["slot"]["planned_key"] == "B", "key and frozen plan")
     need(
         item["slot"]["number"] == 22 and item["slot"]["strand"] == "u9-polar-area-between",
@@ -63,8 +63,15 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
     need("=2." in item["solution"][0]["text"], "rationale states evaluated area")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
-        == {"A": "subtract-cosine-contribution", "C": "omit-inner-radius", "D": "omit-one-half"},
+        == {"A": "wrong-intersection-angle", "C": "omit-inner-radius", "D": "omit-inner-area"},
         "all distractor diagnoses",
+    )
+    notes = {d["option"]: d["note"] for d in item["distractors"]}
+    need("\\sqrt3\\approx1.73" in notes["A"], "A shows the wrong-intersection calculation")
+    need("2+\\pi/2\\approx3.6" in notes["C"], "C shows the incorrect inner-radius calculation")
+    need(
+        "2+\\pi" in notes["D"] and "\\approx5" in notes["D"],
+        "D shows the outer-only sector calculation",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
     return record(
@@ -74,54 +81,60 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
 
 def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     need(item["id"] == Q23, "q23 full item ID")
-    degree, lower, numerator, denominator = inputs(
+    degree, order, maximum, lower, numerator, denominator = inputs(
         item,
         "degree",
+        "remainder_order",
+        "maximum",
         "lower_endpoint",
         "upper_numerator",
         "upper_denominator",
-        task="what Lagrange error bound applies on 0≤x≤1/2?",
+        task="Calculate the bound.",
         bindings=[
             bound(
                 "stem",
                 (
-                    "For P_<<degree>>(x)=x−x^<<degree>>/3! approximating sin x, "
-                    "what Lagrange error bound applies on <<lower_endpoint>>≤x≤"
-                    "<<upper_numerator>>/<<upper_denominator>>?"
+                    "Given degree <<degree>> and "
+                    "\\(P_<<degree>>(x)=x-x^<<degree>>/<<degree>>!\\), use "
+                    "\\(|R_<<degree>>(x)|\\le M|x|^<<remainder_order>>/<<remainder_order>>!\\) "
+                    "with \\(M=<<maximum>>\\) on "
+                    "\\(<<lower_endpoint>>\\le x\\le "
+                    "<<upper_numerator>>/<<upper_denominator>>\\). "
+                    "Calculate the bound."
                 ),
                 "0",
             )
         ],
     )
     need(
-        (degree, lower, numerator, denominator) == (3, 0, 1, 2),
+        (degree, order, maximum, lower, numerator, denominator) == (3, 4, 1, 0, 1, 2),
         "frozen polynomial degree and interval",
     )
     # Route 1 uses M=1 in the Lagrange formula; route 2 bounds the integral remainder.
-    lagrange = Fraction(1, 1) * Fraction(numerator, denominator) ** 4 / 24
+    lagrange = Fraction(maximum, 1) * Fraction(numerator, denominator) ** 4 / 24
     integral_remainder_bound = Fraction(1, 24) * Fraction(numerator, denominator) ** 4
     need(
         lagrange == integral_remainder_bound == Fraction(1, 384),
         "Lagrange and integral remainder give 1/384",
     )
-    expected = {"A": r"\(0.0005\)", "B": r"\(0.0011\)", "C": r"\(0.002\)", "D": r"\(0.0026041667\)"}
+    expected = {"A": r"\(1/6144\)", "B": r"\(1/1920\)", "C": r"\(1/640\)", "D": r"\(1/384\)"}
     need(item["options"] == expected, "all four error bound choices")
-    keyed(item, [k for k, v in expected.items() if abs(float(v[2:-2]) - float(lagrange)) < 1e-9])
+    keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == lagrange])
     need(item["key"] == item["slot"]["planned_key"] == "D", "key and frozen plan")
     rationale = item["solution"][0]["text"]
-    need(
-        "fourth derivative" in rationale and "1/384" in rationale,
-        "rationale gives applicable derivative and exact bound",
-    )
+    need("M=1" in rationale and "1/384" in rationale, "rationale applies stated M and formula")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "wrong-derivative-order",
-            "B": "incorrect-factorial",
-            "C": "underestimated-derivative-maximum",
+            "A": "use-wrong-endpoint",
+            "B": "use-wrong-factorial",
+            "C": "use-wrong-maximum",
         },
         "all distractor diagnoses",
     )
+    notes = {d["option"]: d["note"] for d in item["distractors"]}
+    for option, calculation in (("A", "1/6144"), ("B", "1/1920"), ("C", "1/640")):
+        need(calculation in notes[option], f"{option} shows its substituted-M calculation")
     need(item["slot"]["check"] == "exact" and item["slot"]["number"] == 23, "frozen exact slot")
     return record("exact", "1/384", ["lagrange-remainder-bound", "derivative-cycle"])
 

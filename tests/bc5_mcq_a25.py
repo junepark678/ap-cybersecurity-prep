@@ -40,7 +40,7 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
         ],
     )
     need(
-        (start, end, time, power, bend) == (-2, 2, -1, 3, Fraction(1, 10)),
+        (start, end, time, power, bend) == (-2, Fraction(3, 2), -1, 3, Fraction(1, 10)),
         "frozen parametric path and time",
     )
     # Route 1: differentiate the parameterization at the stated time.
@@ -65,13 +65,13 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
     spec = spec_of(item)
     need(
         spec["kind"] == "parametric-path"
-        and spec["parametric"] == {"x": "t^2+0.1*t", "y": "t^3", "domain": [-2, 2]},
+        and spec["parametric"] == {"x": "t^2+0.1*t", "y": "t^3", "domain": [-2, 1.5]},
         "figure plots the stated path and domain",
     )
     need(
-        item["figure"]["long_description"].find("(0.9, −1)") >= 0
-        and item["figure"]["long_description"].find("(0, 0)") >= 0
-        and item["figure"]["long_description"].find("(1.1, 1)") >= 0,
+        item["figure"]["long_description"].find("(about 1.15, about −1.42)") >= 0
+        and item["figure"]["long_description"].find("(about 0.04, about −0.02)") >= 0
+        and item["figure"]["long_description"].find("(about 0.45, about 0.24)") >= 0,
         "figure description gives correctly ordered checkpoints",
     )
     expected = {
@@ -95,8 +95,8 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "A": "Uses a positive horizontal component while correctly identifying "
-            "positive vertical velocity.",
+            "A": "Reverses both signs: treats x′(−1)=−1.9 as positive and "
+            "y′(−1)=3 as negative, giving down-right motion.",
             "C": "Treats positive x-position as motion to the right and correctly "
             "identifies positive vertical velocity.",
             "D": "Correctly identifies negative horizontal velocity but treats the "
@@ -125,7 +125,7 @@ def check_q26(item: dict[str, Any]) -> dict[str, Any]:
                 "stem",
                 r"What is the minimum distance from the point "
                 r"\( (<<point_x>>,<<point_y>>) \) to the parabola "
-                r"\(y=x^<<parabola_power>>\)?",
+                r"\(y=x^<<parabola_power>>\), rounded to the nearest thousandth?",
                 "0",
             )
         ],
@@ -144,7 +144,7 @@ def check_q26(item: dict[str, Any]) -> dict[str, Any]:
         py**2 > squared_distance,
         "the vertex candidate is farther than the nonzero stationary points",
     )
-    expected = {"A": r"\(2\)", "B": r"\(2.136\)", "C": r"\(3.4\)", "D": r"\(4.25\)"}
+    expected = {"A": r"\(2.000\)", "B": r"\(2.136\)", "C": r"\(3.400\)", "D": r"\(4.250\)"}
     need(item["options"] == expected, "all distance choices")
     keyed(item, ["A"])
     need(item["key"] == item["slot"]["planned_key"] == "A", "key matches frozen plan")
@@ -160,8 +160,14 @@ def check_q26(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "B": "Uses x² = 3 instead of x² = 15/4, giving sqrt(3 + 1.25²) ≈ 2.136.",
-            "C": "Evaluates the distance at x = 1, giving sqrt(1 + 3.25²) = 3.4.",
+            "B": (
+                "Uses the nearby candidate x²=3 instead of the stationary value x²=15/4; "
+                "then D²=3+(3−17/4)²=73/16, so D=√73/4≈2.136."
+            ),
+            "C": (
+                "Tests x=1 instead of a minimizing candidate; then "
+                "D²=1+(1−17/4)²=185/16, so D=√185/4≈3.400."
+            ),
             "D": "Evaluates the distance at x = 0, giving the vertical distance 4.25.",
         },
         "all q26 distractors reproduce",
@@ -176,61 +182,64 @@ def check_q26(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q27(item: dict[str, Any]) -> dict[str, Any]:
-    start, upper, xc, yc = inputs(
+    start, upper, xc, yc, x_power, y_power = inputs(
         item,
         "start",
         "upper",
         "x_coefficient",
         "y_coefficient",
+        "x_power",
+        "y_power",
         task="What is the length of the curve on this interval?",
         bindings=[
             bound(
                 "stem",
-                r"A curve is given by \(x(t)=<<x_coefficient>>t\) and "
-                r"\(y(t)=<<y_coefficient>>t\) for "
+                r"A curve is given by \(x(t)=<<x_coefficient>>t-t^<<x_power>>\) and "
+                r"\(y(t)=<<y_coefficient>>t^<<y_power>>\) for "
                 r"\(<<start>>\leq t\leq <<upper>>\). "
                 r"What is the length of the curve on this interval?",
                 "0",
             )
         ],
     )
-    need((start, upper, xc, yc) == (0, 1, 3, 4), "frozen linear parameterization and interval")
-    # Route 1: integrate the constant parametric speed.
-    speed_squared = xc**2 + yc**2
-    by_integral = (upper - start) * 5
-    # Route 2: use the endpoint displacement of this straight segment.
-    by_displacement = ((xc * (upper - start)) ** 2 + (yc * (upper - start)) ** 2) ** Fraction(1, 2)
     need(
-        speed_squared == 25 and by_integral == by_displacement == 5,
-        "speed integral and straight-line displacement agree",
+        (start, upper, xc, yc, x_power, y_power) == (0, 1, 3, 3, 3, 2),
+        "frozen interval and coefficients",
     )
-    expected = {"A": r"\(5\)", "B": r"\(7\)", "C": r"\(8\)", "D": r"\(17\)"}
+    speed_squared = (xc - 3 * start**2) ** 2 + (2 * yc * start) ** 2
+    # Algebraically, (3-3t²)²+(6t)² = 9(1+t²)², so speed is 3(1+t²).
+    length = 3 * ((upper - start) + (upper**3 - start**3) / 3)
+    component_sum = 3 * (upper - upper**3 / 3) + 3 * upper**2
+    chord_squared = (xc * upper - upper**3) ** 2 + (yc * upper**2) ** 2
+    omitted_root = 9 * ((upper - start) + 2 * (upper**3 - start**3) / 3 + (upper**5 - start**5) / 5)
+    need(speed_squared == 9 and length == 4, "perfect-square speed integrates to four")
+    need(component_sum == 5 and chord_squared == 13 and omitted_root == Fraction(84, 5),
+         "each wrong method reproduces its displayed distractor")
+    expected = {"A": r"\(4\)", "B": r"\(5\)", "C": r"\(13\)", "D": r"\(16.8\)"}
     need(item["options"] == expected, "all length choices")
     keyed(item, ["A"])
     need(item["key"] == item["slot"]["planned_key"] == "A", "key matches frozen plan")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
-        == {"B": "add-component-rates", "C": "use-squared-speed", "D": "square-vertical-component"},
+        == {"B": "add-component-rates", "C": "square-endpoint-distance", "D": "omit-speed-radical"},
         "all q27 distractor diagnoses",
     )
     need(
-        {d["note"] for d in item["distractors"]}
+        {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "Adds the horizontal and vertical component speeds to get 7 for one unit of time.",
-            "Adds the squared component speeds and then divides by the interval "
-            "length to report 8.",
-            "Squares the vertical component speed and integrates over one unit, "
-            "adds the unit interval endpoint to 4², giving 17.",
+            "B": "Adds the magnitudes of the component rates: ∫₀¹(|3−3t²|+6t)dt=2+3=5.",
+            "C": "Squares the endpoint displacement and forgets to take its square root: 2²+3²=13.",
+            "D": (
+                "Drops the square root from the speed and integrates its radicand: "
+                "∫₀¹9(1+t²)²dt=9(1+2/3+1/5)=16.8."
+            ),
         },
-        "all q27 distractors are explained",
+        "each q27 distractor shows its calculation",
     )
-    need(
-        "speed is \\(\\sqrt{3^2+4^2}=5\\)" in item["solution"][0]["text"]
-        and "\\int_0^1 5\\,dt=5" in item["solution"][0]["text"],
-        "rationale derives and integrates speed",
-    )
+    need("3(1+t^2)" in item["solution"][0]["text"] and "\\int_0^1" in item["solution"][0]["text"],
+         "rationale simplifies and integrates the speed")
     need(item["slot"]["check"] == "exact", "frozen exact check type")
-    return record("exact", "5", ["integrate-parametric-speed", "recognize-perfect-square-speed"])
+    return record("exact", "4", ["integrate-parametric-speed", "recognize-perfect-square-speed"])
 
 
 CHECKS = {Q25: check_q25, Q26: check_q26, Q27: check_q27}
