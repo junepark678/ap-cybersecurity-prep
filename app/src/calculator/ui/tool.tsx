@@ -141,12 +141,31 @@ export function useCalculatorTool({ policy, attempt, blocked = false, stores, gr
   };
 }
 
+/** The panel as drawn at the start of a move or resize (`measure`). */
+interface Measured {
+  rect: PanelRect;
+  bounds: PanelBounds;
+  inset: number;
+  /** The height the area gives up for a while (`heldRoom`). */
+  held: number;
+}
+
+/**
+ * The height the band gives up for a while (#481): the room the tool layer leaves for the open annotation sheet below
+ * it (AnnotationSheet.css) and for the timer's five-minute notice the header reserves above it (`--timer-notice-space`,
+ * ExamFrame.css). Both go once the sheet or the notice closes.
+ */
+function heldRoom(area: HTMLElement): number {
+  const style = getComputedStyle(area);
+  return Math.max(0, Number.parseFloat(style.bottom) || 0) + Math.max(0, Number.parseFloat(style.getPropertyValue('--timer-notice-space')) || 0);
+}
+
 /**
  * The panel's box and the size of the area it may use, measured from the page as drawn: the start of every move and
  * resize. Both are in the area's own px; `inset` is how far the area starts right of the band's left edge (the open
  * reference sheet's width, #377, else 0), which `toBand` adds back, so a kept box is always in the band's px.
  */
-function measure(panel: HTMLElement | null): { rect: PanelRect; bounds: PanelBounds; inset: number } | null {
+function measure(panel: HTMLElement | null): Measured | null {
   const area = panel?.parentElement;
   if (!panel || !area) return null;
   const box = panel.getBoundingClientRect();
@@ -154,8 +173,33 @@ function measure(panel: HTMLElement | null): { rect: PanelRect; bounds: PanelBou
   return {
     rect: { x: box.left - frame.left - area.clientLeft, y: box.top - frame.top - area.clientTop, width: box.width, height: box.height },
     bounds: { width: area.clientWidth, height: area.clientHeight },
-    inset: area.offsetLeft
+    inset: area.offsetLeft,
+    held: heldRoom(area)
   };
+}
+
+/**
+ * The size the panel keeps through a move or resize (#481), which the band may draw smaller for a while: a floating
+ * box's is the one the student chose, and a docked panel's (crowded or not) the dock's, the band's whole height, with
+ * the room the band gives up for a while (`heldRoom`) given back.
+ */
+const intendedSize = (placement: PanelPlacement, start: Measured): Pick<PanelRect, 'width' | 'height'> => placement.docked
+  ? { width: start.rect.width, height: start.rect.height + start.held }
+  : { width: placement.rect.width, height: placement.rect.height };
+
+/**
+ * The box a move or resize from `start` keeps, in the band's px: where the panel is drawn now (`next`, in the area's
+ * px), and the size it is drawn at only along an axis the gesture changed. Along any other the panel keeps `size`, so
+ * a band shortened for a while (the annotation sheet, the five-minute notice) or a smaller window never becomes the
+ * size it keeps, and the panel is drawn at that size again once there is room (#481).
+ */
+function keptBox(next: PanelRect, start: Measured, size: Pick<PanelRect, 'width' | 'height'>): PanelRect {
+  const changed = (now: number, before: number) => Math.abs(now - before) >= 0.5;
+  return toBand({
+    ...next,
+    width: changed(next.width, start.rect.width) ? next.width : size.width,
+    height: changed(next.height, start.rect.height) ? next.height : size.height,
+  }, start.inset);
 }
 
 /** A box in the area's px (`measure`) as the band's px, which a floating placement keeps. */
@@ -279,6 +323,7 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
     if (gesture === 'move' && control && !control.matches('.CalcPanel__move')) return;
     const start = measure(panel.current);
     if (!start) return;
+    const size = intendedSize(placement, start);
     const origin = { x: event.clientX, y: event.clientY };
     let dragging = false;
     try { target.setPointerCapture(event.pointerId); } catch { /* the pointer is already gone */ }
@@ -289,7 +334,7 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
       dragging = true;
       next.preventDefault();
       const rect = gesture === 'move' ? moveRect(start.rect, dx, dy, start.bounds) : resizeRect(start.rect, dx, dy, gesture, start.bounds);
-      onPlacement({ docked: false, rect: toBand(rect, start.inset) });
+      onPlacement({ docked: false, rect: keptBox(rect, start, size) });
     };
     const end = () => {
       target.removeEventListener('pointermove', onMove);
@@ -312,7 +357,7 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
     if (!start) return;
     reveal.current = true;
     const rect = gesture === 'move' ? moveRect(start.rect, step.dx, step.dy, start.bounds) : growRect(start.rect, step.dx, step.dy, start.bounds);
-    onPlacement({ docked: false, rect: toBand(rect, start.inset) });
+    onPlacement({ docked: false, rect: keptBox(rect, start, intendedSize(placement, start)) });
   };
 
   const style = placement.docked ? (crowded ? CROWDED_BOX : undefined) : {
@@ -329,42 +374,45 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
       event.stopPropagation();
       onClose();
     }}>
-    <div class="CalcPanel__bar" onPointerDown={movable ? drag('move') : undefined} onMouseDown={keepFocus}>
-      {movable ? <button type="button" class="CalcPanel__move" ref={moveHandle} aria-label={calculatorText.movePanel} aria-describedby={moveHintId}
-        onKeyDown={keys('move')}>
-        <Icon icon="move" class="CalcPanel__handleIcon" />
-      </button> : null}
-      <h2 class="CalcPanel__title" id={titleId}>{calculatorText.calculator}</h2>
-      {/* #377: under a switchable policy the bar holds the one mode switch, on the tool's seam; otherwise it names the
-          only mode the policy allows. Either way the mode stays in view however the workspace below is scrolled. */}
-      {switchable && mode ? <div class="CalcPanel__modes">
-        <Segmented name={MODE_SWITCH} legend={calculatorText.mode} hideLegend size={COMPACT} value={mode}
-          options={[{ value: 'scientific', label: calculatorText.modeScientific }, { value: 'graphing', label: calculatorText.modeGraphing }]}
-          onChange={next => (onMode ?? (value => store.setMode(value)))(next)} />
-      </div> : mode ? <span class="CalcPanel__mode">{mode === 'graphing' ? calculatorText.modeGraphing : calculatorText.modeScientific}</span> : null}
-      <span class="CalcPanel__actions">
-        {/* Dock goes once the panel is docked, so focus stays in the panel, on the handle that floats it again. While
-            the band has no room to dock (#377) it is not offered: the panel docks again by itself once there is. */}
-        {movable && floating && !crowded ? <IconButton icon="dock" label={calculatorText.dockPanel} buttonRef={trackDock} onClick={() => {
-          reveal.current = true;
-          onPlacement(DOCKED);
-          // Shown where it lands, once the panel is docked, not where it was.
-          moveHandle.current?.focus({ preventScroll: true });
-        }} /> : null}
-        <IconButton icon="close" label={calculatorText.closeCalculator} onClick={onClose} />
-      </span>
+    {/* #481: in a band too short for the bar, the workspace and the grip together, this scrolls, so each stays in reach. */}
+    <div class="CalcPanel__scroll">
+      <div class="CalcPanel__bar" onPointerDown={movable ? drag('move') : undefined} onMouseDown={keepFocus}>
+        {movable ? <button type="button" class="CalcPanel__move" ref={moveHandle} aria-label={calculatorText.movePanel} aria-describedby={moveHintId}
+          onKeyDown={keys('move')}>
+          <Icon icon="move" class="CalcPanel__handleIcon" />
+        </button> : null}
+        <h2 class="CalcPanel__title" id={titleId}>{calculatorText.calculator}</h2>
+        {/* #377: under a switchable policy the bar holds the one mode switch, on the tool's seam; otherwise it names the
+            only mode the policy allows. Either way the mode stays in view however the workspace below is scrolled. */}
+        {switchable && mode ? <div class="CalcPanel__modes">
+          <Segmented name={MODE_SWITCH} legend={calculatorText.mode} hideLegend size={COMPACT} value={mode}
+            options={[{ value: 'scientific', label: calculatorText.modeScientific }, { value: 'graphing', label: calculatorText.modeGraphing }]}
+            onChange={next => (onMode ?? (value => store.setMode(value)))(next)} />
+        </div> : mode ? <span class="CalcPanel__mode">{mode === 'graphing' ? calculatorText.modeGraphing : calculatorText.modeScientific}</span> : null}
+        <span class="CalcPanel__actions">
+          {/* Dock goes once the panel is docked, so focus stays in the panel, on the handle that floats it again. While
+              the band has no room to dock (#377) it is not offered: the panel docks again by itself once there is. */}
+          {movable && floating && !crowded ? <IconButton icon="dock" label={calculatorText.dockPanel} buttonRef={trackDock} onClick={() => {
+            reveal.current = true;
+            onPlacement(DOCKED);
+            // Shown where it lands, once the panel is docked, not where it was.
+            moveHandle.current?.focus({ preventScroll: true });
+          }} /> : null}
+          <IconButton icon="close" label={calculatorText.closeCalculator} onClick={onClose} />
+        </span>
+      </div>
+      <div class="CalcPanel__body">
+        <CalculatorWorkspace store={store} id="calculator-panel" graphPanel={graphPanel} autoFocus modeSwitch={!switchable} />
+      </div>
+      {movable ? <div class="CalcPanel__foot">
+        <p class="CalcPanel__hint" id={moveHintId}>{calculatorText.moveHint}</p>
+        <p class="CalcPanel__hint" id={resizeHintId}>{calculatorText.resizeHint}</p>
+        <button type="button" class="CalcPanel__resize" aria-label={calculatorText.resizePanel} aria-describedby={resizeHintId}
+          onKeyDown={keys('resize')} onPointerDown={drag({ x: 1, y: 1 })}>
+          <Icon icon="resize" class="CalcPanel__handleIcon" />
+        </button>
+      </div> : null}
     </div>
-    <div class="CalcPanel__body">
-      <CalculatorWorkspace store={store} id="calculator-panel" graphPanel={graphPanel} autoFocus modeSwitch={!switchable} />
-    </div>
-    {movable ? <div class="CalcPanel__foot">
-      <p class="CalcPanel__hint" id={moveHintId}>{calculatorText.moveHint}</p>
-      <p class="CalcPanel__hint" id={resizeHintId}>{calculatorText.resizeHint}</p>
-      <button type="button" class="CalcPanel__resize" aria-label={calculatorText.resizePanel} aria-describedby={resizeHintId}
-        onKeyDown={keys('resize')} onPointerDown={drag({ x: 1, y: 1 })}>
-        <Icon icon="resize" class="CalcPanel__handleIcon" />
-      </button>
-    </div> : null}
     {movable && floating ? EDGES.map(([name, edges]) =>
       <span key={name} class={`CalcPanel__edge CalcPanel__edge--${name}`} aria-hidden="true" onPointerDown={drag(edges)} onMouseDown={keepFocus} />) : null}
   </div>;

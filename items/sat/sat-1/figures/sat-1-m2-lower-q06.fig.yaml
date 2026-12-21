@@ -1,0 +1,34 @@
+schema_version: 1
+id: sat-1-m2-lower-q06
+kind: function-graph
+title: Distance remaining to the lookout by hours walked
+window:
+  x:
+  - 0
+  - 5
+  y:
+  - 0
+  - 16
+grid:
+  step: 1
+label_every: 2
+scale: 28
+curves:
+- id: f
+  expr: 15-4*x
+  domain:
+  - 0
+  - 3
+  label:
+    text: Distance remaining
+    x: '0.3'
+    y: '2'
+points:
+- curve: f
+  x: 0
+  y: 15
+  mark: filled
+- curve: f
+  x: 2
+  y: 7
+  mark: filled
