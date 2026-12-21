@@ -21,40 +21,55 @@ slot:
   planned_key: C
   fingerprint: {task_shape: interpret, given: polar, concept: polar-distance-from-origin-changing}
 stem:
-- type: paragraph
-  text: 'A particle moves along the polar curve shown as \(\theta\) increases. At \(\theta=1\), is its distance from the origin increasing or decreasing?'
-- type: figure
+  - type: paragraph
+    text: >-
+      The graph shows a particle's polar path. The particle passes through the marked
+      point at \(\theta=\frac{2\pi}{3}\) as \(\theta\) increases.
+      Which statement describes the particle's distance from the pole and its radial coordinate \(r\) at that instant?
+  - type: figure
 figure:
   spec: figures/bc-3-mcq-a-q29.fig.yaml
   svg: figures/bc-3-mcq-a-q29.svg
-  alt: Polar graph of r = 2 + cos(theta), with a marked point in the first quadrant.
-  long_description: The curve is r = 2 + cos(theta), a limaçon symmetric about the polar axis. At theta = 1 the radius is 5/2 and is decreasing as \theta increases.
+  alt: >-
+    Graph of the polar curve r = 1 + 4 cos(θ) for θ from 0 to 2π, drawn over dashed circles about the pole, with 1 marked point.
+  long_description: >-
+    The polar curve r = 1 + 4 cos(θ) is drawn for θ from 0 to 2π, with r positive from θ = 0 to about 1.82, negative from θ = about 1.82 to about 4.46 and positive from θ = about 4.46 to 2π. The curve passes through the pole at θ = about 1.82 and about 4.46. Dashed circles about the pole mark each whole radius, and the polar axis is labelled with the radii. Marked points: (r = −1, θ = 2π/3).
 options:
-  A: 'Increasing, because the curve is above the polar axis.'
-  B: 'Constant, because the curve is smooth at that point.'
-  C: 'Decreasing, because \(dr/d\theta=-\sin(1)<0\) while \(r>0\).'
-  D: 'Increasing, because \(dr/d\theta<0\) means the point moves outward.'
+  A: 'The distance is increasing, and \(r\) is increasing.'
+  B: 'The distance is decreasing, and \(r\) is decreasing.'
+  C: 'The distance is increasing, and \(r\) is decreasing.'
+  D: 'The distance is decreasing, and \(r\) is increasing.'
 key: C
 solution:
-- type: paragraph
-  text: 'The distance from the origin is r=2+cos(\theta), which is positive. Its derivative is dr/d\theta=−sin(theta), so at \theta=1 the derivative is negative and the distance is decreasing.'
+  - type: paragraph
+    text: >-
+      At \(\theta=\frac{2\pi}{3}\), the polar equation gives \(r=1+4(-\frac{1}{2})=-1\).
+      The radial coordinate is decreasing because \(\frac{dr}{d\theta}=-4\sin\theta<0\) at that angle.
+      The distance from the pole is \(|r|\), which equals \(-r\) near the marked point.
+      As \(r\) becomes more negative, the distance increases.
 methods:
-- name: radial-derivative
-  summary: Since r is positive here, the sign of dr/d\theta gives the change in distance from the origin.
-- name: inspect-radius-function
-  summary: Evaluate the derivative of the radius function at the specified angle.
+  - name: differentiate-the-signed-radius
+    summary: Determine the signs of the radial coordinate and its derivative, then obtain the sign of the derivative of the absolute radius.
+  - name: compare-adjacent-radii
+    summary: Use the local decrease of cosine and the negative radius to compare distances at angles on either side of the marked point.
 distractors:
-- option: A
-  error: confuse-polar-axis-with-distance-change
-  note: Being above the polar axis does not determine whether the radius is increasing.
-- option: B
-  error: confuse-smoothness-with-constant-radius
-  note: A smooth curve can have changing distance from the origin.
-- option: D
-  error: reverse-radial-change
-  note: A negative radial derivative means the distance is decreasing.
-skeleton: Determine the sign of the derivative of the positive polar radius at the stated angle.
-params: {radius_constant: 2, radius_amplitude: 1, angle: 1}
+  - option: A
+    error: read-distance-as-signed-coordinate
+    note: Reads the increasing distance from the pole as an increase in the signed radial coordinate as well.
+  - option: B
+    error: use-signed-rate-for-distance
+    note: Computes the decrease in the radial coordinate and incorrectly applies that direction to the distance.
+  - option: D
+    error: reverse-traversal
+    note: Reads both changes in the order the particle would travel if the angle were decreasing.
+skeleton: Read a polar equation from its graph and compare the local change of a negative radial coordinate with the change of its absolute value.
+params: {offset: 1, amplitude: 4, angle_numerator: 2, angle_denominator: 3, start: 0, end_pi: 2}
 bindings:
-- {in: stem, at: '0', text: 'A particle moves along the polar curve shown as \(\theta\) increases.'}
-task: At \\theta=1, is the distance from the origin increasing or decreasing?
+  - {in: stem, at: '0', text: 'The graph shows a particle''s polar path.'}
+  - {in: stem, at: '0', text: 'The particle passes through the marked point at \(\theta=\frac{<<angle_numerator>>\pi}{<<angle_denominator>>}\) as \(\theta\) increases.'}
+  - {in: stem, at: '0', text: 'Which statement describes the particle''s distance from the pole and its radial coordinate \(r\) at that instant?'}
+  - {in: figure, at: polar.expr, text: '<<offset>>+<<amplitude>>*cos(x)'}
+  - {in: figure, at: polar.theta.0, text: '<<start>>'}
+  - {in: figure, at: polar.theta.1, text: '<<end_pi>>*pi'}
+  - {in: figure, at: polar.label, text: 'r = <<offset>> + <<amplitude>> cos(θ)'}
+task: 'Which statement describes the particle''s distance from the pole and its radial coordinate \(r\) at that instant?'
