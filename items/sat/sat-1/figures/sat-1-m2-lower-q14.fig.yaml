@@ -1,16 +1,16 @@
 schema_version: 1
 id: sat-1-m2-lower-q14
 kind: geometry
-title: Right triangle ABC with two labelled sides
+title: Right triangle ABC
 scale: 16
 points:
 - id: A
-  x: 15
+  x: 12
   y: 0
   label: A
 - id: B
   x: 0
-  y: 8
+  y: 5
   label: B
 - id: C
   x: 0
@@ -19,10 +19,10 @@ points:
 segments:
 - from: A
   to: B
-  label: '17'
+  label: '13'
 - from: B
   to: C
-  label: '8'
+  label: '5'
 - from: C
   to: A
 angles:

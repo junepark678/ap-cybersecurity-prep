@@ -185,6 +185,19 @@ def table_alt(table: dict[str, Any]) -> str:
     return f"Table with the columns {table['columns'][0]} and then {head}. " + "; ".join(rows) + "."
 
 
+def math_table_alt(table: dict[str, Any]) -> str:
+    """Describe every Math table row with its first header and named column values."""
+    columns = [bc.plain_option(value) for value in table["columns"]]
+    rows = []
+    for row in table["rows"]:
+        cells = [bc.plain_option(value) for value in row]
+        rows.append(
+            f"{columns[0]} {cells[0]}, "
+            + ", ".join(f"{name} {value}" for name, value in zip(columns[1:], cells[1:]))
+        )
+    return ". ".join(rows) + "."
+
+
 def item_strings(item: dict[str, Any]) -> list[tuple[str, str]]:
     """Every content string of an item with its path, for the notation and minus checks."""
     strings = [(f"passage[{i}]", t) for i, t in enumerate(passage_lines(item))]
@@ -691,13 +704,13 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
             return found
         if graphic == "data-display" and figure is None and table_in_stem and not markers:
             for index, block in enumerate(item["stem"]):
-                if block["type"] == "table" and block["alt"] != bc.table_alt(block):
+                if block["type"] == "table" and block["alt"] != math_table_alt(block):
                     found.append(
                         Violation(
                             "item figure",
                             f"{where} stem[{index}].alt",
                             f"text that differs from the table: {block['alt'][:60]!r}",
-                            f"the text generated from the cells: {bc.table_alt(block)}",
+                            f"the text generated from the cells: {math_table_alt(block)}",
                         )
                     )
             return found

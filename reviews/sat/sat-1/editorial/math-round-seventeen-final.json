@@ -1,0 +1,12 @@
+[
+  {
+    "id": "C07",
+    "item": "sat-1-m2-upper-q07",
+    "item_hash": "228bf286aa9868a4c589905bddf846b47ec37f7973b97a463ec65b09e5789b34",
+    "slot_hash": "1246652287b899e3eb53f1d6b0103bcecc307e32731f1c09ab86590be6511052",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The valid intersections are (3, 5) and (13, 15). Their midpoint has x-coordinate 8, giving a unique horizontal distance of 5/2 from the vertex.",
+    "findings": []
+  }
+]

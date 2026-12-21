@@ -20,44 +20,57 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The experiment, the Maddox Memory Laboratory and every figure in the passage are invented for this form and written from the author's own ideas; no published study, data set or text was consulted, quoted or adapted.
+  statement: 'The experiment, the Maddox Memory Laboratory and every figure in the passage are invented
+    for this form and written from the author''s own ideas; no published study, data set or text was consulted,
+    quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial
+    review. Editorial revision: gpt-6-luna (openai).'
   registered:
     objects:
     - Maddox Memory Laboratory
 fingerprint:
-  task_shape: main-idea
+  task_shape: compare-between-group-details
   concept: sleep-benefit-by-subgroup
   evidence_kind: experiment-summary
-  direction: aggregate-versus-subgroup
+  direction: comparing-between-group-details
 passage:
   kind: text
   paragraphs:
-  - At the invented Maddox Memory Laboratory, psychologists had volunteers learn forty pairs of unrelated words. Right after learning, each volunteer marked the pairs they could already recall with confidence. Half then slept for eight hours; half stayed awake. The next day, the sleepers recalled a larger share of pairs overall. Among pairs marked as confidently recalled, the two groups' shares were nearly equal; among the rest, the sleepers recalled about three quarters and the others about half.
+  - >-
+    At the Maddox Memory Laboratory, exactly twenty volunteers each learned twenty-three word pairs and marked the pairs they
+    could already recall confidently before being assigned to a group. Ten volunteers slept eight hours and ten
+    stayed awake, so each group learned 230 pairs. For marked pairs, the sleep group recalled 24 of 30 and the awake group 40 of 50.
+    Among unmarked pairs, the sleep group recalled 150 of 200, while the awake group recalled 90 of 180.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the text?
+  text: Which choice correctly compares the shares recalled by the sleep and awake groups for both classes of pairs,
+    without inferring a cause?
 options:
-  A: The sleepers' higher recall overall shows that sleep improves memory for any pair that was learned earlier in the day.
-  B: In this experiment, the sleepers' clear advantage came from the pairs they had been confident of, not the pairs they had not been confident of.
-  C: The volunteers who stayed awake forgot most of the pairs they had not been confident of right after learning.
-  D: In this experiment, the sleepers' clear advantage came from the pairs they had not been confident of, not the pairs they had been confident of.
+  A: The groups recalled equal shares of marked pairs; the awake group recalled a larger share of unmarked pairs.
+  B: The sleep group recalled a larger share of marked pairs; the awake group recalled a larger share of unmarked pairs.
+  C: The groups recalled equal numbers of marked pairs; the sleep group recalled a larger share of unmarked pairs.
+  D: The groups recalled equal shares of marked pairs; the sleep group recalled a larger share of unmarked pairs.
 key: D
 support:
   quotes:
-  - the two groups' shares were nearly equal
-  - among the rest, the sleepers recalled about three quarters and the others about half
+  - the sleep group recalled 24 of 30 and the awake group 40 of 50
+  - the sleep group recalled 150 of 200
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sleepers recalled a larger share overall, but the text says that the two groups' shares were nearly equal for the pairs marked as confidently recalled and that the clear difference appeared among the pairs not so marked, where the sleepers recalled about three quarters and the others about half.
+  text: >-
+    Choice D is correct. It compares the sleep and awake groups for both classes: readers can calculate the marked-pair shares
+    from 24 of 30 and 40 of 50 (both 80%), while the sleep group recalled a larger share
+    of unmarked pairs (150/200, or 75%, versus 90/180, or 50%). The comparison reports observed counts and rates without
+    claiming the sleep assignment caused the difference.
 - type: paragraph
-  text: Choice A rests on the overall difference and overlooks that the shares for the confidently recalled pairs were nearly equal. Choice B reverses which pairs showed a difference. Choice C says that most of the unsure pairs were forgotten, but the text reports that about half were recalled, and failing to recall a pair at the test does not show that it had been recalled before.
+  text: >-
+    Choice A correctly identifies equal marked shares but reverses the unmarked comparison. Choice B invents a marked-rate advantage for sleep and reverses the unmarked rates. Choice C gets the unmarked rate comparison right but mistakes equal marked rates for equal counts despite the different denominators. D alone gives the reported group comparison for both classes.
 distractors:
 - option: A
-  error: aggregate-overgeneralized
-  note: Rests on the overall difference alone and ignores that the two groups' shares were nearly equal for the confidently recalled pairs.
-- option: B
   error: reverses-groups
-  note: Reverses which pairs showed the difference, since the confidently recalled pairs were recalled in nearly equal shares.
+  note: The marked shares are equal, but the sleep group has the higher unmarked share (150/200 versus 90/180).
+- option: B
+  error: aggregate-overgeneralized
+  note: The marked shares are equal and the sleep group has the higher unmarked share.
 - option: C
-  error: unsupported-forgetting
-  note: Says that most of these pairs were lost, but the text reports that about half were recalled, and not recalling a pair does not show it had been recalled before.
+  error: within-group-comparison
+  note: Treats equal marked rates as equal counts, overlooking the 30-pair and 50-pair denominators.

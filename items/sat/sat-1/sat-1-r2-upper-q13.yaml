@@ -20,7 +20,9 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the playwright and the drafts it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage, the playwright and the drafts it describes are invented for this form and written
+    from the author''s own ideas; no published, practice or public-domain text was consulted, quoted or
+    adapted. Editorial revision: gpt-6-luna (openai).'
   registered:
     people:
     - Ivo Kessar
@@ -32,32 +34,32 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'In the surviving drafts of the playwright Ivo Kessar''s last comedy, the gardener, a minor character at first, gets longer lines with each revision, while the lines of the hero, a celebrated actor-manager, are trimmed again and again: his longest speech runs to forty lines in the first draft and four in the last. This pattern suggests that Kessar came to regard ______'
+  - In an early draft of Ivo Kessar's last comedy, the gardener's brief warning is ignored and the characters continue with their plan to open the floodgate. In a later draft, the gardener warns that the gate will flood the lower stage; the others then postpone opening it until the stagehands can move their equipment. Across the same drafts, the hero's longest speech contracts from forty lines to four. These changes suggest that Kessar came to regard ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: the hero as a character who needed more lines than the first draft gave him.
-  B: the gardener as more important to the comedy than he had first thought.
-  C: the whole comedy as too long and in need of further cutting from every part.
-  D: the gardener as a role that could be dropped without loss to the comedy.
+  A: the gardener's warning as more convincing, though the characters open the gate at the originally planned time in both drafts.
+  B: the gardener as more consequential, since his later warning changes the plan and the hero's longest speech contracts.
+  C: the gardener as replacing the hero, since the later draft postpones the gate opening while the hero's speech contracts.
+  D: the hero's speech as the cause of the delay, since it becomes shorter in the same draft as the plan changes.
 key: B
 support:
   quotes:
-  - gets longer lines with each revision
-  - are trimmed again and again
+  - In an early draft of Ivo Kessar's last comedy, the gardener's brief warning is ignored and the characters continue with their plan to open the floodgate.
+  - In a later draft, the gardener warns that the gate will flood the lower stage; the others then postpone opening it until the stagehands can move their equipment.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The gardener began as a minor character and received longer lines in every revision, while the hero's longest speech fell from forty lines to four, so the pattern suggests that Kessar came to see the gardener as more important than he had first thought.
+  text: Choice B is correct. The early warning leaves the plan unchanged, while the later warning causes the others to postpone opening the gate. That altered cause and effect shows the gardener's greater influence; the hero's longest speech contracts at the same time. The speech change alone does not establish who causes the delay.
 - type: paragraph
-  text: Choice A reverses the pattern, since the hero's lines were cut with each revision. Choice C goes beyond the text, which describes cuts for one character and additions for another and not general trimming. Choice D contradicts the lengthening of the gardener's lines.
+  text: Choice A conflicts with the later draft, where the warning postpones the opening beyond its originally planned time. Choice C confuses a change to the gate plan with replacing the hero, which the passage does not establish. Choice D assigns the delay to the hero's shorter speech, though the gardener's warning is what prompts the change.
 distractors:
 - option: A
-  error: reverses-pattern
-  note: Reverses the pattern, since the hero's lines were cut with each revision.
+  error: one-revision-detail
+  note: It claims the characters open the gate at the originally planned time in both drafts, but the later draft's warning prompts them to postpone the opening.
 - option: C
-  error: unsupported-extension
-  note: Goes beyond the evidence, since the text shows cuts to one character and additions to another, not a general trimming.
+  error: confuses-expansion-with-replacement
+  note: A changed plan does not show that the gardener replaces the hero; the text only establishes a new response to the warning.
 - option: D
-  error: contradicts-lengthening
-  note: Contradicts the lengthening of the gardener's lines in every revision.
+  error: one-presence-detail
+  note: The text names the gardener's warning, not the hero's speech, as the reason the others postpone opening the gate.

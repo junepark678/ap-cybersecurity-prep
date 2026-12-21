@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the town in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The passage and the town in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
   registered:
     settings:
     - Ashgrove
@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In some river towns, a public fountain was more than a source of water. In Ashgrove, women gathered at the fountain each morning to trade news, merchants pinned their notices to its stone rim, and travelers arriving by road were told to wait beside it until someone could point them toward a lodging house.
+  - In some river towns, a public fountain was more than a source of water. In Ashgrove, women gathered at the fountain each morning to trade news, merchants pinned their notices to its stone rim, and travelers arriving by road were told to wait beside it until someone could point them toward a lodging house. The square filled early, as buckets passed from hand to hand. Broad steps left room beside the narrow lane.
 stem:
 - type: paragraph
   text: Which choice best describes the function of the detail about travelers in the text as a whole?

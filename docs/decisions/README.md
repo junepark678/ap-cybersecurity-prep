@@ -8,3 +8,4 @@ Owned by milestone A0 (repository foundation and shared contracts). Record durab
 - [0006: Handwritten free response in written parts](0006-handwritten-free-response.md) — accepted 2026-12-21, issue #360.
 - [0007: Highlights and notes in a plan sitting](0007-plan-annotations.md) — accepted 2026-12-21, issue #452.
 - [0008: Figures in versioned plans](0008-v2-figures.md) — accepted 2026-12-21, issue #448.
+- [0009 · Independent SAT screening](0009-sat-screening.md) — accepted 2026-12-21, issue #370.

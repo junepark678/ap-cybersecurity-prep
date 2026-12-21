@@ -1,0 +1,102 @@
+[
+  {
+    "id": "C06",
+    "item": "sat-1-r2-upper-q06",
+    "item_hash": "bb838428cbc9346e3f85df25066ffab7304bd297c7a0ea875da6b63b5d6b298b",
+    "slot_hash": "661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The 1409 spending and toll dispute support an initial civic function, and the later records support defensive use.",
+    "findings": []
+  },
+  {
+    "id": "C07",
+    "item": "sat-1-r2-upper-q07",
+    "item_hash": "a88f443c05b311241bdf527e6441d8eb41092889be3aa03455814b9d0d3403e2",
+    "slot_hash": "dacd87d67ede93bd9d1876d16ccd9e35ee7c88f51b61e738642d2e96e2e6323a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key is sound, but the stem supplies Brandt's position and Text 2 alone resolves every choice.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The stem repeats the vote-as-stake claim. Students can distinguish all four answers using the canal and market example plus Ekwueme's statement in Text 2, without using Text 1's reasoning."
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "0990d475c76b07c968c2c7201f060b0b8e271721660b95159dd59eb46826a3aa",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The new sample's blurred commissioned border supports a legibility concern while leaving the cause uncertain.",
+    "findings": []
+  },
+  {
+    "id": "C12",
+    "item": "sat-1-r2-upper-q12",
+    "item_hash": "231e4c2574a9b2c884269faaf970e8bad360e498fcde5ccac18a5bbc49a1a4e0",
+    "slot_hash": "39e00ce0eafb1be7f560a1b0a0dceff203c912d898ee21104af19c0b88b40de7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The 10 percent mix cuts the baseline count by eight and the 30 percent mix gives back six of that reduction.",
+    "findings": []
+  },
+  {
+    "id": "C16",
+    "item": "sat-1-r2-upper-q16",
+    "item_hash": "afde146826fdb6617147830217cf57206d377cbd73160c6348eec7fff699e53f",
+    "slot_hash": "128ce992489ac3f6b1ffbdaee5508b41370005f50e6d85c57fca5618cda8a377",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The paired dashes enclose the appositive, and a period separates the two independent sentences.",
+    "findings": []
+  },
+  {
+    "id": "C18",
+    "item": "sat-1-r2-upper-q18",
+    "item_hash": "94657717e996832b7948b15e66f9a8e877bc2639bbe11c6df3e9203b34659fe1",
+    "slot_hash": "585e4ebcc0b14aad6a4e78312b05edceb693aa03a5ad311d1c4a0f1b9e3f4e9a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The colon follows a complete clause, and the singular subject 'rehearsal' requires 'was.'",
+    "findings": []
+  },
+  {
+    "id": "C25",
+    "item": "sat-1-r2-upper-q25",
+    "item_hash": "d2c59867bd39b2a4593992448c0ae56211164f3b26d8c8064780cade3d9391b7",
+    "slot_hash": "5d7d9e9156ff7690476bfd4a5a4291d63add5cf84bba4f2ba9f98542e91d3cb8",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The 3,600 liters are 30 percent of the roof's pooled 12,000 liters, and the claim applies to the 2022 storm.",
+    "findings": []
+  },
+  {
+    "id": "C26",
+    "item": "sat-1-r2-upper-q26",
+    "item_hash": "0bb85a80578e059c8d176e2fca962f045d02c68f6fc94a2ebac50df491c0e04c",
+    "slot_hash": "7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key is correct, but all choices provide the same period and comparisons, leaving the arithmetic to decide.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "Every choice already states both comparisons and gives the requested period. The distinguishing demands are correcting a double count and comparing counts against the appropriate group sizes, leaving no rhetorical synthesis decision."
+      }
+    ]
+  },
+  {
+    "id": "C27",
+    "item": "sat-1-r2-upper-q27",
+    "item_hash": "baec5f05a1894e0a3b1fadc0d68913f51e719a337bfdfaea2d2dea86cf334824",
+    "slot_hash": "28209e01afac64b3574b0f628c01c324ec5a508705f7bde000228536da03e84b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The choice separates the blower proposal from the later decision and preserves the team's belief as the reported reason.",
+    "findings": []
+  }
+]

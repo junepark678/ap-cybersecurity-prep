@@ -1,0 +1,12 @@
+[
+  {
+    "id": "B02",
+    "item": "sat-1-r2-lower-q02",
+    "item_hash": "568ef93150dba4678443742c8d1297493b4c82c1856d597c36de2f079a343a55",
+    "slot_hash": "44ac89697673ed9699c3982ef09a1bffacf23322cfbf54eeca3792b78d05448d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Determination uniquely fits her repeated returns and study after losses. The rationale and all three distractor explanations support the key.",
+    "findings": []
+  }
+]

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "A05",
+    "item": "sat-1-r1-q05",
+    "item_hash": "f293941edd3ee26984eb1258db8fa448c761ce2a000e5e925ac848c88928b1b0",
+    "slot_hash": "32dbbd01ec0bfb2e41b6464583bdb60c40c1932e49114450bc132c3fe27bc30d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The blank limits the statement to periods when reception is absent.",
+    "findings": [
+      {
+        "kind": "key",
+        "summary": "Intermittent describes reception across repeated sweeps. During the stated gaps the signal is absent, and no option says so."
+      },
+      {
+        "kind": "rationale",
+        "summary": "The explanation repeats the faulty time qualifier and should distinguish the gaps from the overall reception pattern."
+      }
+    ]
+  },
+  {
+    "id": "A07",
+    "item": "sat-1-r1-q07",
+    "item_hash": "838bc33fba323f6b6548ed2a374b3c9369e7896b5ed55b711d285c014981b750",
+    "slot_hash": "b871d2ab32637acddd794d8ac8bcdd79ea57067797be473d437cf72ea0185731",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B captures the proposed explanation and the ongoing dispute, preparing the reader for the later inspection rule.",
+    "findings": []
+  },
+  {
+    "id": "A10",
+    "item": "sat-1-r1-q10",
+    "item_hash": "91b73eac7f72188e38227f4ef0c3f2cc49805fbd352d30226b93b7f06a39c99e",
+    "slot_hash": "467a6d92e3af3c6356cc15634138803911700578f6bf7108f8a35c38ba608463",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A accounts for both the rough song produced in silence and the local phrases picked up from neighboring singers.",
+    "findings": []
+  },
+  {
+    "id": "A13",
+    "item": "sat-1-r1-q13",
+    "item_hash": "f72d41da174c9a96afbf0632c27aa43aa40994f330092ef13cc2f5b08918ef56",
+    "slot_hash": "8115ea41ecdd633cb4de6d0a8c38734cd2401f20b2c7edac77c62f2dd25bd9f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "D has the correct reef-size differences, but the options let students recover them without reading the graph.",
+    "findings": [
+      {
+        "kind": "clue",
+        "summary": "D alone changes the sentence frame. It also combines the most common value in the options at each size. The distractors each add exactly one to a different value."
+      }
+    ]
+  },
+  {
+    "id": "A15",
+    "item": "sat-1-r1-q15",
+    "item_hash": "4255e4187923973395a4b69bcfe08db9d30a627f01c6bb3d60fc4c8cf8577f59",
+    "slot_hash": "ea18db6caa23660414877b4178de5900dfb70d199c7c47c714449002a47eb6de",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C makes the warranted inference, but it repeats the stem’s condition and is the only option to question the ranking.",
+    "findings": [
+      {
+        "kind": "clue",
+        "summary": "Only C echoes “independent measure.” A, B, and D all rank Orlen above Dunmere, so the wording and answer pattern let students choose C without weighing the two sources."
+      }
+    ]
+  },
+  {
+    "id": "A26",
+    "item": "sat-1-r1-q26",
+    "item_hash": "b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b",
+    "slot_hash": "29b069bcd9e73cba52d7560c0524dcd2bd8e8738baa50aeb4e7220b2673ce52e",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A compares the same two site groups on water temperature and insect species, using the figures from the notes.",
+    "findings": []
+  },
+  {
+    "id": "A27",
+    "item": "sat-1-r1-q27",
+    "item_hash": "804128ec59926937b304c45c3aa27aca4125066f46e9a1ed3f36dd75186e4c7b",
+    "slot_hash": "54f851903a766360fca17155275ae3b3ee4ef0f8ecb0a41a2f5f468df757f274",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C combines the ferry’s capacity limit with the increase in wagonloads and supports the bridge as a plausible reason.",
+    "findings": []
+  },
+  {
+    "id": "C02",
+    "item": "sat-1-r2-upper-q02",
+    "item_hash": "4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17",
+    "slot_hash": "94656cf3d5182af0a8f6b1f9a37c67038799b05a42bb01a1982f1dcabdf105e3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A describes the narrator’s painstaking specificity, which the reviewers initially credit to memory.",
+    "findings": []
+  },
+  {
+    "id": "C03",
+    "item": "sat-1-r2-upper-q03",
+    "item_hash": "31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b",
+    "slot_hash": "914a2e2037361c54569315be07cc9faa1173f88729a4535186496bc62eeeb0d4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D fits the essay’s reasoned appraisal of the painter’s skill, intent, and failure to meet the patrons’ requests.",
+    "findings": []
+  },
+  {
+    "id": "C06",
+    "item": "sat-1-r2-upper-q06",
+    "item_hash": "7e10b4a5de7209e5ed4b65d2b221dd9477779e85496ef50c076270f225908479",
+    "slot_hash": "661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A follows the passage from the established account through the construction timeline to the revised order of purposes.",
+    "findings": []
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "0071ffb447b3a2e793d5ee3b5210415d66d1cf73844faa09482eeaea0768b55f",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C gives the specific risk to orders. The evidence annotation omits the defective sample.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The support annotation quotes the loom’s higher output, which cannot establish the risk. Pair the orders quote with the text about the sample blurring the identifying border."
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "item": "sat-1-r2-upper-q09",
+    "item_hash": "0d1c18191daf46241d97bab5b9bf69011ab4570232a55f6304f7bbc519a8474a",
+    "slot_hash": "d32ca4bdec478a371546e9d240090b06736d36363b0dfdb8769c61db3077bc12",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "D gives the correct two comparisons. The explanation and task annotation misdescribe what is being compared.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "A invents an awake-group advantage for marked pairs. Describing this as a reversal is inaccurate because the passage reports similar shares."
+      },
+      {
+        "kind": "scope",
+        "summary": "The task annotation says “main-idea” and “aggregate-versus-subgroup.” The prompt asks for two between-group detail comparisons and gives no aggregate recall result."
+      }
+    ]
+  },
+  {
+    "id": "C10",
+    "item": "sat-1-r2-upper-q10",
+    "item_hash": "16ece46d7701f9f7cbad866175a5fa8d9866fcdc1db938cff713c6e71e386838",
+    "slot_hash": "9c8903aabd1c6bb626820d697c4853ff5d685478e324ccd860dc3b8720cb3269",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "B supplies 56 percent of all loaded freight by weight. The claim should attach “during its first season” directly to loading.",
+    "findings": [
+      {
+        "kind": "ambiguity",
+        "summary": "The claim places “during its first season” immediately after “opened there in 1894,” allowing it to modify the opening rather than set the period for the freight share."
+      }
+    ]
+  },
+  {
+    "id": "C11",
+    "item": "sat-1-r2-upper-q11",
+    "item_hash": "9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b",
+    "slot_hash": "b36a8e12ab0b7ac67cc2a647fdeb47e7cb6aa0f950377c2116066e21b6f2ddd1",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A correctly finds a one-sixth drop and a two-hour delay. The task annotation still describes a different question.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The fingerprint labels the task as choosing evidence to support a hypothesis. The actual task tests two explicit thresholds, of which only one is reached."
+      }
+    ]
+  },
+  {
+    "id": "C14",
+    "item": "sat-1-r2-upper-q14",
+    "item_hash": "58dc0bf86fd841fec3edabe74e1ae314438d56c5d8e10c338a82e3ba1abe6002",
+    "slot_hash": "14c54526bf1e7cb2b1b7a57544f74ec7a35557b75e31d990ea56ec34205b47cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A is supported, but the time reference can extend guild control into 1846 after the guild was dissolved.",
+    "findings": [
+      {
+        "kind": "ambiguity",
+        "summary": "“During those years” follows two dates and can include 1846, while the next sentence dissolves the guild in 1845. Give the guild-control period a clear end."
+      }
+    ]
+  },
+  {
+    "id": "C21",
+    "item": "sat-1-r2-upper-q21",
+    "item_hash": "a36e5a96bc66ed563b96bbb77490ef63da2e375e8fcc50d0cd15b131653fa592",
+    "slot_hash": "aab3b9bf59ad3fe6de6131c83f6952bd442ceffff8a4a63cc55925d174bdeabc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "D correctly stands for the arguments in the later essays. The rationale introduces an erroneous antecedent discussion.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "“Those revisions” appears later and concerns editing the essays. The explanation misleadingly calls it a nearer plural phrase. Explain the parallel comparison of arguments directly."
+      }
+    ]
+  },
+  {
+    "id": "C25",
+    "item": "sat-1-r2-upper-q25",
+    "item_hash": "d0fb6a1d9f534086258c3030cdc24c6b63c2d6c2dbfa506d1d2a38c4a5bc0fc0",
+    "slot_hash": "5d7d9e9156ff7690476bfd4a5a4291d63add5cf84bba4f2ba9f98542e91d3cb8",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D identifies the garden and area, gives both years, and limits the retention result to the single measured storm.",
+    "findings": []
+  },
+  {
+    "id": "C27",
+    "item": "sat-1-r2-upper-q27",
+    "item_hash": "eb4b026246f24088b23a9bfe578489310703dffbc75fd0fb118cbc0d178221b2",
+    "slot_hash": "28209e01afac64b3574b0f628c01c324ec5a508705f7bde000228536da03e84b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C best preserves the restorers’ belief, but the notes never say that the belief motivated the decision.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The notes give the decision and the belief separately. State that the report gives the belief as the reason for keeping the bellows, or ask for a plausible explanation rather than the reported reason."
+      },
+      {
+        "kind": "rationale",
+        "summary": "The note for D says the restorers believed the sound was part of the original sound. The relevant belief concerns the slightly uneven air supply."
+      }
+    ]
+  }
+]

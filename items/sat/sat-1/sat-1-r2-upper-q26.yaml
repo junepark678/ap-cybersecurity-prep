@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The notes, the savings bank and every figure in them are invented for this form and written from the author's own ideas; no historical record, data set or published text was consulted, quoted or adapted.
+  statement: >-
+    The notes, the savings bank and every figure in them are invented for this form and written from the author's own ideas; no historical record, data set or published text was consulted, quoted or adapted. Editorial revision: gpt-6-luna (openai).
   registered:
     settings:
     - Daleford
@@ -28,43 +29,47 @@ provenance:
     - Daleford Women's Savings Bank
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: loans-mostly-for-business
+  concept: count-distinct-loans-and-attribute-report
   evidence_kind: notes
-  direction: proportion-needs-total
+  direction: remove-overlap-without-implying-motive
 passage:
   kind: notes
   lead: 'A student is writing about the Daleford Women''s Savings Bank, an invented bank from a classroom case study, and has taken the following notes:'
   notes:
   - The Daleford Women's Savings Bank opened in 1887 and took deposits only from women.
-  - Between 1890 and 1910 the bank made 412 loans to women.
-  - Of those 412 loans, 268 paid for equipment or stock for a shop, dairy or sewing business.
+  - Between 1890 and 1910 the bank made 412 loans, all to women.
+  - Of those 412 loans, 166 paid for equipment or stock for a shop or dairy, and 84 paid for equipment or stock for a sewing business.
+  - Exactly 52 loans funded both of those uses.
   - In 31 cases the borrower fell behind on payments, though every loan was eventually settled.
   - A local newspaper in 1905 called the bank “a worthy charity.”
 stem:
 - type: paragraph
-  text: The student wants to suggest that the bank's loans were used mainly to help women run small businesses. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: Which choice gives one sentence reporting the period and the share of all loans that served at least one of the two listed business uses as a count, while explaining how overlap affects that count and reporting the newspaper's description without speculating about its motive?
 options:
-  A: Between 1890 and 1910, the Daleford Women's Savings Bank made 268 loans that paid for equipment or stock for a shop, dairy or sewing business.
-  B: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans to women, and in 31 cases the borrower fell behind on payments, though every loan was eventually settled.
-  C: Opened in 1887 to accept deposits only from women, the Daleford Women's Savings Bank was called “a worthy charity” by a local newspaper in 1905.
-  D: Of the 412 loans that the Daleford Women's Savings Bank made to women between 1890 and 1910, 268 paid for equipment or stock for a shop, dairy or sewing business.
+  A: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted once in 198, and this count explains why the 1905 newspaper called the bank “a worthy charity.”
+  B: Between 1890 and 1910, 250 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted in both categories, and in 1905 a local newspaper called the bank “a worthy charity.”
+  C: Between 1890 and 1910, 250 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted in both categories, and this count explains why the 1905 newspaper called the bank “a worthy charity.”
+  D: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted once in 198, and in 1905 a local newspaper called the bank “a worthy charity.”
 key: D
 support:
   notes:
   - 2
   - 3
+  - 4
+  - 6
 rationale:
 - type: paragraph
-  text: Choice D is correct. It combines note 2, which gives the 412 loans made between 1890 and 1910, with note 3, which says that 268 of them paid for equipment or stock for a business. Giving both numbers lets a reader see that business loans were well over half, which supports the word mainly.
+  text: Choice D is correct. The 166 shop-or-dairy loans and 84 sewing-business loans total 250 category entries, but the 52 loans serving both uses appear in both counts, so subtracting that overlap gives 198 distinct loans serving at least one of the two listed business uses out of 412. The newspaper called the bank “a worthy charity,” but the notes do not establish a motive for that description.
 - type: paragraph
-  text: Choice A gives the 268 business loans without the total, so a reader cannot tell whether they were most of the loans. Choice B draws on notes 2 and 4 and describes repayment, not the use of the loans. Choice C draws on notes 1 and 5 and gives the founding policy and a newspaper's opinion, neither of which shows how loans were used.
+  text: >-
+    Choice A gives the correct count and overlap explanation but infers that the count explains the newspaper's label, a link the notes do not establish. Choices B and C fail to subtract the 52 loans counted in both categories, giving 250 rather than 198 distinct loans; C also makes the unsupported newspaper inference. Only D reports the correct count, explains the overlap, and reports the newspaper's description without speculating about its motive.
 distractors:
 - option: A
-  error: count-without-total
-  note: Gives the count of business loans but not the total of 412, so a reader cannot tell whether business loans were the main use.
+  error: unsupported-causal-inference
+  note: The count and overlap explanation are correct, but the notes do not connect the count to the newspaper's label or explain the newspaper's motive.
 - option: B
-  error: repayment-not-use
-  note: Gives the number of loans and the repayment record, but says nothing about what the loans were used for.
+  error: double-counted-overlap
+  note: Counting the 52 loans in both categories inflates the distinct-loan count; subtract the overlap to get 198.
 - option: C
-  error: reputation-not-use
-  note: Reports the bank's founding policy and a newspaper's opinion, neither of which shows how the loans were used.
+  error: double-counting-and-unsupported-inference
+  note: It counts the 52 overlapping loans twice and claims the figures explain the newspaper's label without evidence.
