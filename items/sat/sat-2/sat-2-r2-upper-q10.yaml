@@ -23,51 +23,57 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: interpret-bounded-comparison
-  concept: archive-folder-stain-monitoring
-  evidence_kind: sampled-before-after-inventory
-  direction: observed-difference-with-confound
+  task_shape: select-controlled-study-design
+  concept: controlled-folder-handling-comparison
+  evidence_kind: comparative-follow-up-design
+  direction: control-handling-confound
 passage:
   kind: text
   paragraphs:
-  - A conservator compared inventory reports for two groups of archival letters. In one group, staff
-    used a new acid-free folder; the other remained in its original paper sleeve. After six months,
-    the new-folder group had fewer newly observed stains, while both groups already contained some
-    older marks. The reports describe only the sampled letters, and staff handled the folders during
-    different shifts. The conservator therefore treats the difference as a reason for further monitoring
-    rather than proof that the folder alone prevented damage.
+  - A conservator compared inventory reports for two groups of archival letters. One group was stored
+    in a new acid-free folder, while the other remained in its original paper sleeve. After six
+    months, the folder group had fewer newly observed stains, but the letters came from a sample
+    and staff handled the two groups during different shifts. The records therefore do not show
+    whether folder type or handling explains the difference.
 stem:
 - type: paragraph
-  text: Which conclusion is best supported?
+  text: Which follow-up study would best help determine whether folder type affects the number of
+    new stains?
 options:
-  A: The folder sample had fewer newly observed stains; cause remains uncertain.
-  B: The folders eliminated every stain from all the archive’s letters.
-  C: Original sleeves produced fewer new stains than the folders.
-  D: One shift handled letters more carefully than the other.
+  A: Randomly assign comparable letters to folders or sleeves and keep handling consistent.
+  B: Let each shift choose which letters receive folders, then compare the groups after six months.
+  C: Put every letter in a folder and compare its stain count with the earlier inventory.
+  D: Randomly assign comparable letters to folders or sleeves, but have each group handled by a
+    different shift.
 key: A
 support:
   quotes:
-  - the new-folder group had fewer newly observed stains
-  - both groups already contained some older marks
-  - handled the folders during different shifts
+  - the folder group had fewer newly observed stains
+  - staff handled the two groups during different shifts
 rationale:
 - type: paragraph
-  text: Choice A is correct. The sampled letters in new folders had fewer newly observed stains;
-    different handling shifts prevent attributing the difference to folders alone.
+  text: Choice A is correct. Random assignment helps balance the letters’ starting condition, and
+    consistent handling addresses the shift difference. Inspecting both groups on the same schedule
+    would better isolate a folder effect within the sample.
 - type: paragraph
-  text: Choice B is incorrect. Older marks remained, and the reports cover only a sample.
+  text: Choice B is incorrect. Shift choice could sort letters by condition or handling, leaving
+    the original confound in place.
 - type: paragraph
-  text: Choice C is incorrect. The reports found fewer newly observed stains in the new-folder group.
+  text: Choice C is incorrect. A before-and-after comparison has no sleeve group to show what would
+    have happened over the same period without the new folder.
 - type: paragraph
-  text: Choice D is incorrect. The groups were handled on different shifts, but staff behavior was
-    not compared.
+  text: Choice D is incorrect. Random assignment helps balance the letters, but assigning each treatment
+    to a different shift would still confound folder type with handling.
 distractors:
 - option: B
-  error: universalizes-and-erases
-  note: Older marks remained, and the reports cover only a sample.
+  error: selection-and-handling-confound
+  note: Shift choice could sort letters by condition or handling, leaving the original confound
+    in place.
 - option: C
-  error: reverses-comparison
-  note: The reports found fewer newly observed stains in the new-folder group.
+  error: no-concurrent-comparison
+  note: A before-and-after comparison has no sleeve group to show what would have happened over
+    the same period without the new folder.
 - option: D
-  error: infers-unmeasured-cause
-  note: The groups were handled on different shifts, but staff behavior was not compared.
+  error: retains-handling-confound
+  note: Random assignment helps balance the letters, but assigning each treatment to a different
+    shift would still confound folder type with handling.
