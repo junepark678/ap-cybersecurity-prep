@@ -34,34 +34,35 @@ passage:
   paragraphs:
   - In the invented city of Torvale, historians have long explained the walls as protection from raiders.
     A historian asks why the original expenditures recorded in 1409 concentrated on gatehouses and toll
-    desks. That same year, Torvale's civic council and bishop disputed who could collect gate tolls. The
-    first recorded raid came in 1421; later accounts describe defensive additions to the walls.
+    desks. She notes that Torvale's civic council and bishop disputed who could collect gate tolls that
+    same year. The first recorded raid came in 1421; later accounts describe defensive additions to the
+    walls.
 stem:
 - type: paragraph
   text: Which choice best describes how the historian develops the argument?
 options:
-  A: She draws attention to what the 1409 spending records and toll dispute concern, then places the 1421 raid and later additions alongside the older account of the walls.
-  B: She treats the 1409 spending records as evidence that the bishop funded defenses, and the toll dispute as a later disagreement over maintenance after the raid.
-  C: She uses the 1421 raid to explain the original 1409 expenditures, while treating gatehouses and toll desks as evidence that the council later took over toll collection.
-  D: She treats the council-bishop dispute as evidence that the bishop authorized construction in 1409, and the later defensive additions as proof that the raid account applies to every phase of the walls.
+  A: She uses the focus of the 1409 spending and the contemporary toll dispute to suggest an initial civic function for the walls, while acknowledging later evidence consistent with the familiar defensive account.
+  B: She accepts that the walls were originally built for defense, then argues that after the 1421 raid toll collection gradually took over as their principal civic function.
+  C: She treats the concentration of spending on gatehouses and toll desks as evidence that tolls collected there financed the walls' construction as a defensive project overall.
+  D: She treats the later defensive additions as a reason to reject the relevance of the earlier dispute over toll collection when explaining the walls' original purpose at first.
 key: A
 support:
   quotes:
   - original expenditures recorded in 1409 concentrated on gatehouses and toll desks
-  - civic council and bishop disputed who could collect gate tolls
+  - Torvale's civic council and bishop disputed who could collect gate tolls that same year
   - first recorded raid came in 1421; later accounts describe defensive additions
 rationale:
 - type: paragraph
-  text: Choice A is correct. Rather than stating a conclusion about the walls' first purpose, the historian asks about the specific focus of the 1409 expenditures and pairs it with the same year's dispute over toll collection. She then places the first recorded raid in 1421 and later defensive additions beside the older explanation, leaving readers to consider how evidence from the different phases bears on it.
+  text: Choice A is correct. The historian points to the 1409 concentration of spending on gatehouses and toll desks and the same-year dispute over who could collect tolls, evidence that suggests an initial civic function without proving it. She also acknowledges the first recorded raid in 1421 and later defensive additions, evidence consistent with the familiar account of the walls as protection from raiders.
 - type: paragraph
-  text: Choice B assigns the 1409 records to bishop-funded defenses and moves the toll dispute to a post-raid maintenance context; neither detail appears in the passage. Choice C makes the 1421 raid explain expenditures from 1409 and recasts those expenditures as evidence of a later transfer of toll collection. Choice D turns a dispute over collection rights into evidence that the bishop authorized construction, then uses later additions to extend the raid explanation to every phase; the passage gives neither inference.
+  text: Choice B preserves the chronology but claims that toll collection took over as the walls' function after the raid; the passage identifies no such change. Choice C infers that tolls financed a defensive project from the spending pattern, though the passage gives no evidence about how construction was funded. Choice D uses later defensive additions to dismiss the earlier toll dispute, a relationship the passage does not establish.
 distractors:
 - option: B
   error: misassigns-evidence-and-purpose
-  note: Assigns the 1409 records to bishop-funded defenses and places the toll dispute after the 1421 raid, although neither relationship is stated.
+  note: Accepts the defensive account as the walls' original purpose, then invents a later shift to toll collection after the 1421 raid.
 - option: C
-  error: accepts-challenged-cause
-  note: Uses the 1421 raid to explain earlier expenditures and recasts the gate-related spending as a later change in toll authority.
+  error: unsupported-causal-inference
+  note: Treats gate-related spending as proof that tolls financed defensive construction, although the passage gives no financing evidence.
 - option: D
-  error: overstates-rejection-and-evidence
-  note: Treats the toll dispute as proof of the bishop's authorization and applies the later defensive additions to every phase of the walls.
+  error: dismisses-relevant-evidence
+  note: Uses later defensive additions to reject the relevance of the earlier toll dispute without support from the passage.
