@@ -32,6 +32,8 @@ stem:
     alt: >-
       Table of values. Interval or point = x < -1, x = -1, −1 < x < 2, x = 2, x > 2; Sign of
       \(f'(x)\) = −, 0, −, 0, +.
+  - type: paragraph
+    text: Within the displayed interval, all four graph alternatives have a horizontal tangent at \(x=<<stationary>>\).
   - type: figure
 options:
   A: Graph A
@@ -93,6 +95,7 @@ params:
   scale_divisor: 3
 bindings:
   - {in: stem, at: '0', text: 'The table gives the sign of \(f''(x)\) for a differentiable function \(f\). Which graph could be the graph of \(f\)?'}
+  - {in: stem, at: '2', text: 'Within the displayed interval, all four graph alternatives have a horizontal tangent at \(x=<<stationary>>\).'}
   - {in: stem, at: 1.columns.0, text: 'Interval or point'}
   - {in: stem, at: 1.columns.1, text: '\(x < <<stationary>>\)'}
   - {in: stem, at: 1.columns.2, text: '\(x = <<stationary>>\)'}
