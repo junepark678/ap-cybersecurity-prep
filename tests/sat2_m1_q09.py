@@ -84,48 +84,26 @@ def check_q10(item: dict) -> None:
 
 
 def check_q11(item: dict) -> None:
-    slope, intercept = inputs(
-        item,
-        "slope",
-        "intercept",
-        task="What is the slope of the graphed line?",
-        bindings=[bound("figure", "<<slope>>*x+<<intercept>>", "curves.line.expr")],
-    )
+    h, k = inputs(item, "h", "k", task="What is the minimum value of the function?", bindings=[bound("figure", "(x-<<h>>)^2+<<k>>", "curves.parabola.expr")])
     base = Path(__file__).resolve().parents[1] / "items/sat/sat-2"
     spec = load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
-    need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "line differs from bound graph")
+    need(h == 2 and k == -1 and spec["curves"][0]["expr"] == "(x-2)^2-1", "parabola changed")
+    vertex_value = k
+    need((h-h)**2+k == -1 and ((0-h)**2+k) == 3, "vertex or intercept calculation failed")
     opts = numeric_options(item)
-    # Read the rate of change from two consecutive grid intersections on the graph.
-    rise = slope * 1
-    run = 1
-    need(rise / run == 2 and slope == 2, "graph rise/run does not give slope 2")
-    need(intercept == 1, "line no longer has the intended grid crossing")
-    need(
-        opts == {"A": Fraction(2), "B": Fraction(5), "C": Fraction(9), "D": Fraction(16)},
-        "options changed",
-    )
-    keyed(item, [letter for letter, value in opts.items() if value == rise / run])
+    need(opts == {"A": Fraction(-1), "B": Fraction(2), "C": Fraction(1), "D": Fraction(3)}, "options changed")
+    keyed(item, [letter for letter, value in opts.items() if value == vertex_value])
 
 
 def check_q12(item: dict) -> None:
-    a, b = inputs(
-        item,
-        "leg1",
-        "leg2",
-        task="What is its area, in square meters?",
-        bindings=[
-            bound(
-                "stem",
-                "A right triangular garden has perpendicular sides of length <<leg1>> meters and <<leg2>> meters. What is its area, in square meters?",  # noqa: E501
-            )
-        ],
-    )
-    area = a * b / 2
-    need(area == 54, "triangle area is not 54")
-    need(a * b == 108 and (Fraction(8) * b / 2) == 48, "rectangle and wrong-side checks failed")
-    need(a + b == 21 and item["key"] == ["54"], "sum distractor or key changed")
+    (radius,) = inputs(item, "radius", task="Using π = 22/7, what is its circumference, in meters?", bindings=[bound("stem", "A circular fountain has radius <<radius>> meters. Using π = 22/7, what is its circumference, in meters?")])
+    circumference = Fraction(44, 7) * radius
+    need(radius == 7 and circumference == 44, "circle circumference is not 44")
+    need(2 * radius == 14 and Fraction(22, 7) * (2 * radius) == circumference, "diameter method failed")
+    need(Fraction(22, 7) * radius == 22 and 2*circumference == 88 and Fraction(22,7)*radius**2 == 154, "distractors do not reproduce")
+    need(item["key"] == ["44"], "SPR key changed")
 
 
 def records() -> dict[str, dict]:
@@ -150,15 +128,15 @@ def records() -> dict[str, dict]:
         ),
         "sat-2-m1-q11": (
             "exact",
-            "evaluate the bound graphed line at x=3",
-            ["read graph", "substitute in slope-intercept form"],
+            "read the minimum of the bound nonlinear graph",
+            ["locate vertex", "evaluate vertex y-coordinate"],
             None,
         ),
         "sat-2-m1-q12": (
             "exact",
-            "area from the two perpendicular sides",
-            ["triangle formula", "half of enclosing rectangle"],
-            [Fraction(54)],
+            "circumference from radius",
+            ["radius formula", "diameter formula"],
+            [Fraction(44)],
         ),
     }
     found = {}

@@ -24,37 +24,34 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: area-from-perpendicular-sides
-  concept: triangle-area
+  task_shape: circle-circumference-from-radius
+  concept: circle-circumference
   evidence_kind: geometric-quantity
-  direction: find-area
+  direction: find-circumference
 stem:
 - type: paragraph
-  text: A right triangular garden has perpendicular sides of length 9 meters and 12 meters. What is its
-    area, in square meters?
+  text: A circular fountain has radius 7 meters. Using π = 22/7, what is its circumference, in meters?
 rationale:
 - type: paragraph
-  text: The two given sides are perpendicular, so they can serve as the base and height. The area is (1/2)(9)(12)
-    = 54 square meters. A 9-by-12 rectangle has area 108 square meters, and the right triangle is half
-    that rectangle, again giving 54 square meters.
+  text: The circumference is 2πr. Substituting r = 7 and π = 22/7 gives 2(22/7)(7) = 44 meters. Equivalently,
+    the diameter is 14 meters and (22/7)(14) = 44.
 distractors:
-- value: '108'
-  error: omits-one-half
-  note: Multiplies the perpendicular side lengths but does not take half.
-- value: '21'
-  error: adds-side-lengths
-  note: Adds the two side lengths instead of using the triangle area formula.
-- value: '48'
-  error: uses-eight-as-side
-  note: Uses 8 instead of the given perpendicular side length 9, calculating (1/2)(8)(12).
-skeleton: Use half the product of the lengths of the perpendicular sides to find the triangle's area.
+- value: '22'
+  error: uses-radius-as-diameter
+  note: Calculates πr = (22/7)(7) rather than 2πr.
+- value: '88'
+  error: doubles-circumference
+  note: Doubles the correct circumference.
+- value: '154'
+  error: uses-area-formula
+  note: Calculates πr² = (22/7)(7²) instead of circumference.
+skeleton: Use the radius to determine the circumference of the circle.
 params:
-  leg1: 9
-  leg2: 12
-task: What is its area, in square meters?
+  radius: 7
+task: Using π = 22/7, what is its circumference, in meters?
 bindings:
 - in: stem
-  text: A right triangular garden has perpendicular sides of length <<leg1>> meters and <<leg2>> meters.
-    What is its area, in square meters?
+  text: A circular fountain has radius <<radius>> meters. Using π = 22/7, what is its circumference, in
+    meters?
 key:
-- '54'
+- '44'
