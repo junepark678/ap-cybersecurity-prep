@@ -1,6 +1,6 @@
 # Information and Ideas
 
-[Study plan](../plan.md)
+[Study plan](../plan.md) · [Timed set 1](../sets/mixed.md)
 
 All examples are original and invented for this guide. Each skill below has one linked transfer task.
 

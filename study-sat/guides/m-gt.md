@@ -1,6 +1,6 @@
 # Geometry and Trigonometry: shapes and relationships
 
-[Study plan](../plan.md)
+[Study plan](../plan.md) · [Timed set 1](../sets/mixed.md) · [Reference lab](../sets/reference.md)
 
 The examples and practice below are original, invented situations. This guide
 covers the four M-GT skills in the SAT profile, in profile order.

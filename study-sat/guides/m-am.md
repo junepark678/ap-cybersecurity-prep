@@ -1,6 +1,6 @@
 # Advanced Math study guide
 
-[Study plan](../plan.md)
+[Study plan](../plan.md) · [Timed set 2](../sets/mixed-two.md)
 
 The examples and practice below are original, invented situations. This guide
 covers the four M-AM skills in profile order.

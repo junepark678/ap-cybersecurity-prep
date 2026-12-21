@@ -1,5 +1,8 @@
 # SAT domain guide review
 
+> This record covers #406 at `f9cd6be7`. For the expanded collection, see
+> the [mixed practice and lab review](drills/README.md).
+
 The [plan](../../../study-sat/plan.md) links the eight domains, worksheets
 and separate keys. Each profile skill has a worked example, an error to
 diagnose and a direct link to the corresponding task. The entry checklist
