@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: singular-head-with-intervening-phrase
+  evidence_kind: independent-clauses
+  direction: separate-then-continue
+passage:
+  kind: text
+  paragraphs:
+  - At a coastal observatory, technicians compare paired readings from three tide sensors. Each
+    sensor has its own clock, so the team checks the devices against one reference signal before
+    combining their records. A set of paired readings from the northern sensor, along with its calibration
+    notes, ______ in the daily report so later analysts can inspect the comparison.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: appears
+  B: appear
+  C: have appeared
+  D: are appearing
+key: A
+support:
+  quotes:
+  - A set of paired readings from the northern sensor, along with its calibration notes
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. The singular head noun 'set' is the subject; the intervening phrase
+    'along with its calibration notes' does not change the singular verb form.
+- type: paragraph
+  text: Choice B is incorrect. 'Appear' is plural, but the subject is the singular noun 'set.'
+- type: paragraph
+  text: Choice C is incorrect. 'Have appeared' uses a plural auxiliary with the singular subject
+    'set.'
+- type: paragraph
+  text: Choice D is incorrect. 'Are appearing' also uses a plural auxiliary with the singular subject
+    'set.'
+distractors:
+- option: B
+  error: plural-present-verb
+  note: '''Appear'' is plural, but the subject is the singular noun ''set.'''
+- option: C
+  error: plural-perfect-auxiliary
+  note: '''Have appeared'' uses a plural auxiliary with the singular subject ''set.'''
+- option: D
+  error: plural-progressive-auxiliary
+  note: '''Are appearing'' also uses a plural auxiliary with the singular subject ''set.'''

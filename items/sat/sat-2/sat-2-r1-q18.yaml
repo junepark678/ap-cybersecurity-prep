@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: two-boundaries-nonessential-relative-clause
+  evidence_kind: modifier-boundaries
+  direction: punctuation
+passage:
+  kind: text
+  paragraphs:
+  - In a sequence of lyric poems, rain and a ticking clock recur as the speaker moves from a closed
+    room to an open window. The change in setting shifts the speaker’s attention. In one poem, the
+    window______ gives the final image its quiet focus, while the clock’s tick fades from the scene.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', which overlooks a narrow courtyard,'
+  B: ' which overlooks a narrow courtyard,'
+  C: ', which overlooks a narrow courtyard'
+  D: ; which overlooks a narrow courtyard;
+key: A
+support:
+  quotes:
+  - In one poem, the window
+  - gives the final image its quiet focus
+  convention: nonessential-relative-clause
+rationale:
+- type: paragraph
+  text: Choice A is correct. The clause “which overlooks a narrow courtyard” adds nonessential information
+    about the window, so commas mark both its beginning and end within the sentence.
+- type: paragraph
+  text: Choice B is incorrect. The nonessential clause begins after “window” and needs an opening
+    comma.
+- type: paragraph
+  text: Choice C is incorrect. The nonessential clause must close with a comma before “gives.”
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot separate a subject from its verb; “the window”
+    must connect directly to “gives.”
+distractors:
+- option: B
+  error: missing-opening-comma
+  note: The nonessential clause begins after “window” and needs an opening comma.
+- option: C
+  error: missing-closing-comma
+  note: The nonessential clause must close with a comma before “gives.”
+- option: D
+  error: misused-semicolon
+  note: A semicolon cannot separate a subject from its verb; “the window” must connect directly
+    to “gives.”

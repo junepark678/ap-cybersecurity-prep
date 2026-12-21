@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: marsh-wrack-growth-example
+  evidence_kind: observed-pattern-and-causal-limit
+  direction: illustrate-observation
+passage:
+  kind: text
+  paragraphs:
+  - A coastal ecologist surveyed several salt marshes after spring tides. Across the sites, seedling
+    growth was weakest in patches where thick wrack covered the soil and strongest where wrack formed
+    only a thin layer. To see whether removing excess wrack might help, the team cleared it from
+    marked plots at one marsh and left nearby plots untouched. ______, seedlings in the cleared
+    plots grew more than those beneath the deep, undisturbed piles.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example
+  B: By contrast
+  C: Instead
+  D: Likewise
+key: A
+support:
+  quotes:
+  - seedling growth was weakest in patches where thick wrack covered the soil
+  - strongest where wrack formed only a thin layer.
+  - seedlings in the cleared plots grew more than those beneath the deep, undisturbed piles.
+rationale:
+- type: paragraph
+  text: Choice A is correct. This introduces a specific illustration of the broader pattern described
+    in the preceding sentences; the marked plots provide that example.
+- type: paragraph
+  text: Choice B is incorrect. This signals an opposing result, but the sentence reports the same
+    growth advantage associated with less wrack.
+- type: paragraph
+  text: Choice C is incorrect. This signals a replacement of one approach by another, but the final
+    sentence illustrates the previously described pattern rather than substituting an approach.
+- type: paragraph
+  text: Choice D is incorrect. This signals a parallel case, but the final sentence reports a specific
+    result from the one marsh introduced in the passage.
+distractors:
+- option: B
+  error: unsupported-conclusion
+  note: This signals an opposing result, but the sentence reports the same growth advantage associated
+    with less wrack.
+- option: C
+  error: wrong-example
+  note: This signals a replacement of one approach by another, but the final sentence illustrates
+    the previously described pattern rather than substituting an approach.
+- option: D
+  error: false-parallel
+  note: This signals a parallel case, but the final sentence reports a specific result from the
+    one marsh introduced in the passage.

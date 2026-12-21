@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-based-inference
+  concept: connecting-archival-references-to-location
+  evidence_kind: cross-referenced-documentary-details
+  direction: possible-explanation
+passage:
+  kind: text
+  paragraphs:
+  - At the town archive, Nera was asked to catalog a box of letters whose writer had never signed
+    them. Most were ordinary requests about deliveries, but one referred to “the blue room” without
+    explaining the name. Nera found the same phrase in a later letter describing a ceiling leak,
+    then in a repair invoice addressed to the building’s former caretaker. She placed the letters
+    beside the building plans rather than filing them under the names of their recipients. When
+    the curator asked why, Nera pointed to a penciled mark on a plan that matched the odd phrase.
+stem:
+- type: paragraph
+  text: Which conclusion about Nera’s decision is best supported by the text?
+options:
+  A: The former caretaker wrote every letter in the box.
+  B: The letters could help identify a location in the building.
+  C: The blue room was damaged by a ceiling leak.
+  D: Nera is setting aside letters about routine deliveries.
+key: B
+support:
+  quotes:
+  - the same phrase in a later letter describing a ceiling leak
+  - a penciled mark on a plan that matched the odd phrase
+rationale:
+- type: paragraph
+  text: Choice B is correct. The repeated “blue room” reference, repair invoice, and matching mark
+    on a plan connect the letters to a possible place in the archive.
+- type: paragraph
+  text: Choice A is incorrect. The invoice is addressed to the caretaker, but the passage does not
+    identify the letter writer.
+- type: paragraph
+  text: Choice C is incorrect. The letters mention a leak and a matching plan mark, but no confirmed
+    room or damage is established.
+- type: paragraph
+  text: Choice D is incorrect. She groups the letters with plans; no letter is discarded or excluded.
+distractors:
+- option: A
+  error: unsupported-authorship
+  note: The invoice is addressed to the caretaker, but the passage does not identify the letter
+    writer.
+- option: C
+  error: overstated-confirmation
+  note: The letters mention a leak and a matching plan mark, but no confirmed room or damage is
+    established.
+- option: D
+  error: unsupported-disposal
+  note: She groups the letters with plans; no letter is discarded or excluded.
