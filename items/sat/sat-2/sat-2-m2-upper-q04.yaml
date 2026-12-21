@@ -59,8 +59,8 @@ rationale:
   text: Choice A is incorrect. Subtracts the measured output from the prediction, 14 − 18, instead of
     subtracting the prediction from the measured output.
 - type: paragraph
-  text: Choice B is incorrect. Rounds the fitted output at setting 3 from 14 to 17 before subtracting
-    it from the measured output, producing 1; the unrounded regression prediction is 14.
+  text: Choice B is incorrect. Uses an incorrect intercept of 6, predicting 15 at setting 3 and reporting
+    18 − 15 = 3 as the residual.
 - type: paragraph
   text: Choice D is incorrect. Reports the model's predicted output 14 at setting 3 instead of subtracting
     it from the measured output.
@@ -70,9 +70,8 @@ distractors:
   note: Subtracts the measured output from the prediction, 14 − 18, instead of subtracting the prediction
     from the measured output.
 - option: B
-  error: rounds-fitted-output
-  note: Rounds the fitted output at setting 3 from 14 to 17 before subtracting it from the measured output,
-    producing 1; the unrounded regression prediction is 14.
+  error: uses-wrong-intercept
+  note: Uses an incorrect intercept of 6, predicting 15 at setting 3 and reporting a residual of 3.
 - option: D
   error: reports-fitted-value
   note: Reports the model's predicted output 14 at setting 3 instead of subtracting it from the measured
@@ -133,7 +132,7 @@ bindings:
   text: <<y5>>
 options:
   A: '-4'
-  B: '1'
+  B: '3'
   C: '4'
   D: '14'
 key: C
