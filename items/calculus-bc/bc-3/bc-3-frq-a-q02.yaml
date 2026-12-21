@@ -23,7 +23,7 @@ parts:
     skeleton: Differentiate both position components and evaluate the magnitude of velocity at a specified time.
     params: {a_time: 1}
     bindings: [{in: stem, text: '\(t=<<a_time>>\)'}, {in: path, text: 'sqrt(1+(2*x)^2)'}]
-    calculator_path: [{op: evaluate, expr: 'sqrt(1+(2*x)^2)', at: '1', reads: 'speed at t=1, 4.1231056 to 7 decimal places'}]
+    calculator_path: [{op: evaluate, expr: 'sqrt(1+(2*x)^2)', at: '1', reads: 'speed at t=1, 2.2360679 to 7 decimal places'}]
     answer: {text: 'The speed is 2.236.', value: '2.236'}
     solution: [{type: math-display, tex: 'x''=1,\quad y''=2t,\quad v(1)=\sqrt{1^2+2^2}=\sqrt{5}\approx2.236'}]
     methods: [{name: velocity-magnitude, summary: Differentiate each coordinate and take the Euclidean magnitude of the velocity.}]
@@ -70,10 +70,10 @@ parts:
     params: {d_time: 1}
     bindings: [{in: stem, text: '\(t=<<d_time>>\)'}, {in: path, text: 'sqrt(1+(2*x)^2)'}]
     calculator_path: [{op: derivative, expr: 'sqrt(1+(2*x)^2)', at: '1', reads: 'rate of change of speed at t=1, 1.7888544 to 7 decimal places'}]
-    answer: {text: 'The particle is speeding up; the speed derivative is positive.'}
+    answer: {text: 'The particle is speeding up; the speed derivative is positive.', value: '1.789'}
     solution: [{type: math-display, tex: 'v(t)=\sqrt{1+4t^2},\quad v''(t)=\frac{4t}{\sqrt{1+4t^2}},\quad v''(1)=\frac{4}{\sqrt5}>0'}, {type: paragraph, text: 'The positive derivative of speed means the particle is speeding up.'}]
     methods: [{name: differentiate-speed, summary: Differentiate the speed and determine the sign at the stated time.}]
     space: {pages: 1, fits: 'The speed derivative and its sign interpretation fit in two lines.'}
     rubric:
       - {id: d1, skill_group: '3.E-3.G', kind: interpretation, earns: 'Finds a positive derivative of speed at t=1.', not_earned: 'Uses the sign of a velocity component alone or gives a negative derivative.', methods: [differentiate-speed], examples: {earning: {response: 'v′(1)=4/√5>0', verdict: 'Earned: speed is increasing at the specified time.'}, not_earning: {response: 'y′(1)=2, so speed derivative is 2', verdict: 'Not earned: a component rate is not the derivative of speed.'}}}
-      - {id: d2, skill_group: '4.A-4.E', kind: units, earns: 'States the particle is speeding up because the rate of change of speed is positive.', not_earned: 'States slowing down or gives no interpretation.', methods: [differentiate-speed], depends: {rule: requires, point: d1}, examples: {earning: {response: 'Speeding up because v′(1)>0.', verdict: 'Earned: positive speed derivative means speed increases.'}, not_earning: {response: 'Slowing down because v′(1)>0.', verdict: 'Not earned: the interpretation contradicts the sign.'}}}
+      - {id: d2, skill_group: '4.A-4.E', kind: units, earns: 'States the particle is speeding up because the rate of change of speed is positive.', not_earned: 'States slowing down or gives no interpretation.', methods: [differentiate-speed], units: 'positive rate of change of speed', depends: {rule: requires, point: d1}, examples: {earning: {response: 'Speeding up because v′(1)>0.', verdict: 'Earned: positive speed derivative means speed increases.'}, not_earning: {response: 'Slowing down because v′(1)>0.', verdict: 'Not earned: the interpretation contradicts the sign.'}}}
