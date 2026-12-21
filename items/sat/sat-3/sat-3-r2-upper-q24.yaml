@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: sequence-evidence-without-dating
+  concept: joint-decoding-and-sequence-evidence
   evidence_kind: cross-record-sequence-and-date-limit
   direction: infers-use-and-limit-of-records
 passage:
@@ -33,8 +33,9 @@ passage:
   - A regional rail museum holds timetable cards from a line that closed before today’s station
     names were adopted. Volunteers used a later directory to match the cards’ abbreviations to locations,
     and the cards list several stops in sequence. A catalog note confirms that none of the cards
-    bears a date. ______ the records establish a route’s stop order, but they do not show when its
-    service changed.
+    bears a date. The directory alone does not show how the cards ordered stops, and the cards alone
+    do not identify what their abbreviations mean. ______ the records establish the route’s stop
+    order, though they do not show when its service changed.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -49,30 +50,33 @@ support:
   quotes:
   - Volunteers used a later directory to match the cards’ abbreviations to locations, and the cards
     list several stops in sequence.
+  - The directory alone does not show how the cards ordered stops, and the cards alone do not identify
+    what their abbreviations mean.
   - A catalog note confirms that none of the cards bears a date.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The directory identifies locations, the cards provide their sequence,
-    and the catalog note establishes the absence of dates; the combined evidence supports stop order
-    but not a service-change date.
+  text: Choice C is correct. The directory decodes the abbreviations and the cards provide the sequence;
+    neither source alone supports the stop-order conclusion, while the cards’ lack of dates limits
+    claims about service changes.
 - type: paragraph
-  text: Choice A is incorrect. The conclusion synthesizes what the records establish; it does not
-    concede a point against an obstacle.
+  text: Choice A is incorrect. The conclusion depends on combining the directory’s location matches
+    with the cards’ sequence, rather than conceding a point despite an obstacle.
 - type: paragraph
-  text: Choice B is incorrect. The sentence combines information from records; it does not introduce
-    a concurrent event.
+  text: Choice B is incorrect. The sentence combines evidence from two sources; it does not describe
+    events occurring at the same time.
 - type: paragraph
-  text: Choice D is incorrect. The final sentence states the general use and limit of the records,
-    rather than offering an instance of an earlier claim.
+  text: Choice D is incorrect. The sentence draws a conclusion from both records rather than illustrating
+    a preceding general statement.
 distractors:
 - option: A
   error: concession-mismatch
-  note: The conclusion synthesizes what the records establish; it does not concede a point against
-    an obstacle.
+  note: The conclusion depends on combining the directory’s location matches with the cards’ sequence,
+    rather than conceding a point despite an obstacle.
 - option: B
   error: simultaneity-mismatch
-  note: The sentence combines information from records; it does not introduce a concurrent event.
+  note: The sentence combines evidence from two sources; it does not describe events occurring at
+    the same time.
 - option: D
   error: example-mismatch
-  note: The final sentence states the general use and limit of the records, rather than offering
-    an instance of an earlier claim.
+  note: The sentence draws a conclusion from both records rather than illustrating a preceding general
+    statement.

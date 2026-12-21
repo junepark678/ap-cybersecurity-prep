@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: qualified-catalog-inference
+  concept: limited-inference-from-maintenance-records
   evidence_kind: dated-records-with-identity-limit
   direction: draws-limited-conclusion
 passage:
@@ -39,38 +39,41 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Even so,
+  A: For example,
   B: On that basis,
-  C: For instance,
-  D: At the same time,
+  C: Even so,
+  D: Thereafter,
 key: B
 support:
   convention: transition-logic
   quotes:
-  - Its corrosion layers correspond to periods in dated maintenance logs,
+  - Its corrosion layers correspond to periods in dated maintenance logs, and the logs mention repainting
+    the gauge housing.
   - They do not identify the workers or record when the gauge was first installed.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The dated maintenance records support linking the gauge to upkeep at
-    the pier, while the missing installation and worker records limit what the catalog can claim.
+  text: Choice B is correct. The corrosion pattern aligns with dated maintenance logs that document
+    repainting, supporting a link to pier upkeep; the missing installation and worker records limit
+    the catalog claim.
 - type: paragraph
-  text: Choice A is incorrect. The catalog’s limited conclusion follows from the records; it does
-    not oppose them.
+  text: Choice A is incorrect. The final sentence states the catalog’s conclusion from the records;
+    it does not supply an instance of an earlier general claim.
 - type: paragraph
-  text: Choice C is incorrect. The catalog sentence draws a conclusion from the records rather than
-    giving an example of a broader claim.
+  text: Choice C is incorrect. The catalog conclusion follows from the maintenance evidence and
+    its limits; it does not proceed despite a contrary result.
 - type: paragraph
-  text: Choice D is incorrect. The sentence states a catalog conclusion, not an event occurring
-    concurrently with the record keeping.
+  text: Choice D is incorrect. The sentence draws an evidentiary conclusion and does not describe
+    an event occurring later in time.
 distractors:
 - option: A
-  error: false-contrast
-  note: The catalog’s limited conclusion follows from the records; it does not oppose them.
-- option: C
   error: example-mismatch
-  note: The catalog sentence draws a conclusion from the records rather than giving an example of
-    a broader claim.
+  note: The final sentence states the catalog’s conclusion from the records; it does not supply
+    an instance of an earlier general claim.
+- option: C
+  error: false-concession
+  note: The catalog conclusion follows from the maintenance evidence and its limits; it does not
+    proceed despite a contrary result.
 - option: D
-  error: simultaneity-mismatch
-  note: The sentence states a catalog conclusion, not an event occurring concurrently with the record
-    keeping.
+  error: sequence-mismatch
+  note: The sentence draws an evidentiary conclusion and does not describe an event occurring later
+    in time.

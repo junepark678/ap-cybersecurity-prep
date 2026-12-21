@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: parallel-items-in-series-with-internal-complexity
+  concept: semicolons-separate-complex-series
   evidence_kind: sentence-structure
-  direction: clause-boundary
+  direction: separates-complex-list-items
 passage:
   kind: text
   paragraphs:
@@ -53,27 +53,27 @@ support:
   convention: items-in-series
 rationale:
 - type: paragraph
-  text: Choice C is correct. This final noun phrase parallels the first two measures and completes
-    the series after and.
+  text: Choice C is correct. The first two entries contain internal commas, so semicolons separate
+    all three measures clearly; and introduces the final entry.
 - type: paragraph
-  text: Choice A is incorrect. A comma cannot separate these list entries because each of the earlier
-    entries already contains a descriptive comma.
+  text: Choice A is incorrect. A comma is too weak to separate this final item from the preceding
+    item, which itself contains a descriptive comma.
 - type: paragraph
-  text: Choice B is incorrect. The final item is separated by a semicolon but the series also requires
-    its coordinating conjunction and.
+  text: Choice B is incorrect. This separates the item with a semicolon but omits and, so the three-item
+    series lacks its coordinating conjunction.
 - type: paragraph
-  text: Choice D is incorrect. A colon cannot replace a separator between the second and third items
-    in this already introduced series.
+  text: Choice D is incorrect. A colon cannot introduce the last member after the series has already
+    begun; the semicolon is the needed separator.
 distractors:
 - option: A
   error: comma-in-complex-series
-  note: A comma cannot separate these list entries because each of the earlier entries already contains
+  note: A comma is too weak to separate this final item from the preceding item, which itself contains
     a descriptive comma.
 - option: B
   error: missing-final-conjunction
-  note: The final item is separated by a semicolon but the series also requires its coordinating
-    conjunction and.
+  note: This separates the item with a semicolon but omits and, so the three-item series lacks its
+    coordinating conjunction.
 - option: D
   error: colon-inside-series
-  note: A colon cannot replace a separator between the second and third items in this already introduced
-    series.
+  note: A colon cannot introduce the last member after the series has already begun; the semicolon
+    is the needed separator.
