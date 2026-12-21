@@ -20,54 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-clause-relationship
-  concept: subordinating-conjunction
+  concept: causal-caution-directory-evidence
   evidence_kind: evidence-limitation
   direction: qualify-claim
 passage:
   kind: text
   paragraphs:
-  - In a study of local newspapers, historian Mara Bell compared editions printed before and after a regional
-    rail line opened. The later editions carried more notices from towns along the route, suggesting that
-    easier travel strengthened connections among their residents. Bell's evidence comes from surviving
-    papers, ______ many small-town issues are missing from the archive.
+  - A historian compared city directories from before and after a new tram line opened. The later
+    directories listed more businesses near stops, but the directories alone could not show whether
+    the tram caused the increase. The historian therefore limits the claim to a change in recorded
+    listings ______ actual business growth may have had other causes.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: despite
-  B: however
-  C: although
-  D: therefore
+  A: although
+  B: unless
+  C: because
+  D: while
 key: C
 support:
   convention: subordinating-conjunction
+  quotes:
+  - The historian therefore limits the claim to a change in recorded listings ______ actual business
+    growth may have had other causes.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Although correctly introduces the dependent clause describing a limitation
-    that qualifies Bell's evidence.
+  text: 'Choice C is correct. “Because” introduces the reason for limiting the claim: other causes
+    could explain actual growth.'
 - type: paragraph
-  text: Choice A is incorrect. Despite cannot directly introduce the clause 'many small-town issues are
-    missing'; it needs a noun phrase or gerund.
+  text: Choice A is incorrect. It would signal a concession rather than explain why the claim is
+    limited.
 - type: paragraph
-  text: Choice B is incorrect. However cannot connect the clauses after a comma; the sentence would need
-    stronger punctuation and a following comma.
+  text: Choice B is incorrect. It makes the limitation depend on a condition that the passage does
+    not propose.
 - type: paragraph
-  text: Choice D is incorrect. Therefore is a conjunctive adverb and cannot connect the clauses with only
-    a comma; moreover, the missing papers qualify the evidence rather than follow from it.
+  text: Choice D is incorrect. It suggests simultaneity or contrast instead of the stated reason
+    for caution.
 distractors:
 - option: A
-  error: preposition-needs-noun
-  note: Despite cannot directly introduce the clause 'many small-town issues are missing'; it needs a
-    noun phrase or gerund.
+  error: concession-not-reason
+  note: It would signal a concession rather than explain why the claim is limited.
 - option: B
-  error: adverb-needs-clause-boundary
-  note: However cannot connect the clauses after a comma; the sentence would need stronger punctuation
-    and a following comma.
+  error: condition-not-reason
+  note: It makes the limitation depend on a condition that the passage does not propose.
 - option: D
-  error: conjunctive-adverb-boundary
-  note: Therefore is a conjunctive adverb and cannot connect the clauses with only a comma; moreover,
-    the missing papers qualify the evidence rather than follow from it.
+  error: time-or-contrast
+  note: It suggests simultaneity or contrast instead of the stated reason for caution.

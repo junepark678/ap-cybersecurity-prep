@@ -20,52 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-independent-clauses
-  concept: conjunctive-adverb
+  concept: subordinate-contrast-leaf-count-area
   evidence_kind: sentence-boundary
   direction: mark-contrast
 passage:
   kind: text
   paragraphs:
-  - In a greenhouse study, botanist Imani Chen measured how young bean plants responded to brief changes
-    in light. One group received a short burst of blue light each morning; another remained under steady
-    white lamps. After ten days, the blue-light group had produced more leaves, ______ the difference
-    in leaf area between the groups was small.
+  - In a greenhouse trial, researchers exposed bean seedlings to blue light each morning and kept
+    a second group under steady white lamps. After ten days, the blue-light seedlings had produced
+    more leaves ______ the average leaf area in the two groups remained nearly equal.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: however
-  B: however,
-  C: ', however'
-  D: ; although
+  B: although
+  C: therefore
+  D: and
 key: B
 support:
-  convention: semicolon-conjunctive-adverb
+  convention: subordinating-conjunction
+  quotes:
+  - After ten days, the blue-light seedlings had produced more leaves ______ the average leaf area
+    in the two groups remained nearly equal.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The first clause is independent and ends with a semicolon. However is a conjunctive
-    adverb introducing a contrast, so it is followed by a comma.
+  text: Choice B is correct. “Although” properly subordinates the second clause and marks its contrast
+    with the greater leaf count.
 - type: paragraph
-  text: Choice A is incorrect. A conjunctive adverb introducing the independent clause needs a comma after
-    it.
+  text: Choice A is incorrect. “However” cannot join these two independent clauses without a preceding
+    semicolon or period.
 - type: paragraph
-  text: Choice C is incorrect. A comma cannot join the two independent clauses; however does not function
-    as a coordinating conjunction.
+  text: Choice C is incorrect. “Therefore” has the same clause-joining problem and would also claim
+    an unsupported result.
 - type: paragraph
-  text: Choice D is incorrect. Although introduces a dependent clause, leaving the second clause without
-    a main clause to complete the construction.
+  text: Choice D is incorrect. “And” can join the clauses grammatically but fails to mark the contrast
+    between leaf count and leaf area.
 distractors:
 - option: A
-  error: missing-adverb-comma
-  note: A conjunctive adverb introducing the independent clause needs a comma after it.
+  error: conjunctive-adverb-boundary
+  note: “However” cannot join these two independent clauses without a preceding semicolon or period.
 - option: C
-  error: comma-splice-conjunctive-adverb
-  note: A comma cannot join the two independent clauses; however does not function as a coordinating conjunction.
+  error: inappropriate-result-marker
+  note: “Therefore” has the same clause-joining problem and would also claim an unsupported result.
 - option: D
-  error: incomplete-subordinate-clause
-  note: Although introduces a dependent clause, leaving the second clause without a main clause to complete
-    the construction.
+  error: coordination-misses-contrast
+  note: “And” can join the clauses grammatically but fails to mark the contrast between leaf count
+    and leaf area.

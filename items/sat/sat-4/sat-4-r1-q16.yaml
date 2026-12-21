@@ -20,54 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-independent-clauses
-  concept: coordinating-conjunction-so
+  concept: purpose-clause-distinguishes-record-tool
   evidence_kind: cause-and-result
   direction: select-logical-connector
 passage:
   kind: text
   paragraphs:
-  - At the coastal archive, a conservator cataloged a set of handwritten tide logs. The pages, softened
-    by years of salt air, record harbor conditions before modern gauges were installed. The oldest volume
-    is now displayed beside a brass compass, ______ visitors can compare the instruments used to track
-    the same shifting shoreline.
+  - At a mountain weather station, technician Leena Ortiz compared a handwritten snow log with a
+    brass depth gauge used decades earlier. The log records daily measurements; the gauge is the
+    tool that produced them. A display places the two objects side by side, ______ visitors can
+    distinguish the record from the instrument.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: so
+  A: so that
   B: although
   C: because
   D: and
 key: A
 support:
-  convention: coordinating-conjunction-so
+  convention: subordinating-conjunction
+  quotes:
+  - A display places the two objects side by side, ______ visitors can distinguish the record from
+    the instrument.
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The clauses express cause and result: displaying the log beside the compass
-    enables visitors to compare the instruments. The coordinating conjunction so joins the two independent
-    clauses.'
+  text: Choice A is correct. “So that” introduces the purpose clause explaining why the display
+    places the objects together.
 - type: paragraph
-  text: Choice B is incorrect. Although signals a contrast, but the second clause gives the result of
-    the display arrangement.
+  text: Choice B is incorrect. It introduces a contrast, but the sentence gives no opposing condition.
 - type: paragraph
-  text: Choice C is incorrect. Because would make the visitors' comparison the cause of displaying the
-    volume, reversing the stated relationship.
+  text: Choice C is incorrect. It would make the display the reason visitors can distinguish the
+    objects, reversing the intended purpose relation.
 - type: paragraph
-  text: Choice D is incorrect. And merely adds a second action; it does not express that the display arrangement
-    enables the comparison.
+  text: Choice D is incorrect. It coordinates two clauses without expressing the stated purpose
+    of the display.
 distractors:
 - option: B
-  error: contrast-misstates-result
-  note: Although signals a contrast, but the second clause gives the result of the display arrangement.
+  error: concession-error
+  note: It introduces a contrast, but the sentence gives no opposing condition.
 - option: C
-  error: cause-reverses-result
-  note: Because would make the visitors' comparison the cause of displaying the volume, reversing the
-    stated relationship.
+  error: cause-direction-error
+  note: It would make the display the reason visitors can distinguish the objects, reversing the
+    intended purpose relation.
 - option: D
-  error: coordination-loses-result
-  note: And merely adds a second action; it does not express that the display arrangement enables the
-    comparison.
+  error: coordination-error
+  note: It coordinates two clauses without expressing the stated purpose of the display.
