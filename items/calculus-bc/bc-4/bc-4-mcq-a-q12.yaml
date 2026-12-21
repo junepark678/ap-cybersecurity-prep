@@ -62,6 +62,6 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: 'A quantity y satisfies the differential equation \({\frac{dy}{dx}}=<<rate>>y\) and the initial condition \(y(<<initial_x>>)=<<initial>>\). What is y as a function of x?'
+  text: 'A quantity y satisfies the differential equation \(\frac{dy}{dx}=<<rate>>y\) and the initial condition \(y(<<initial_x>>)=<<initial>>\). What is y as a function of x?'
 task: A quantity y satisfies the differential equation \(\frac{dy}{dx}=3y\) and the initial condition \(y(0)=2\). What is
   y as a function of x?

@@ -29,9 +29,9 @@ stem:
 - type: paragraph
   text: For x>0, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?
 options:
-  A: \(0\)
-  B: \(\frac{1}{2}\)
-  C: \(\frac{\pi}{2}\)
+  A: \(0.1\)
+  B: \(0.31\)
+  C: \(0.67\)
   D: \(1\)
 key: D
 solution:
@@ -48,10 +48,10 @@ distractors:
   error: substitute-zero-into-numerator
   note: Substitutes the limiting x-value into sin x and reports the numerator value, ignoring the quotient’s limiting behavior.
 - option: B
-  error: confuse-cosine-value-at-pi-over-three
-  note: Evaluates the lower bound at a familiar angle π/3 rather than taking its limit as x approaches zero.
+  error: use-unrelated-small-value
+  note: Selects a positive value below the common limit without evaluating either bound.
 - option: C
-  error: swap-limit-and-integral-angle
+  error: halve-the-common-limit
   note: Uses the angle π/2 as the limit value, confusing the domain endpoint of a trigonometric function with the limit of
     the quotient.
 skeleton: Squeeze a quotient between two expressions with a shared limit.

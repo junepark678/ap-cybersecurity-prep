@@ -32,15 +32,15 @@ stem:
 - type: paragraph
   text: What is the average value of f on [<<left>>,<<right>>]?
 options:
-  A: \(1\)
-  B: \(3\)
+  A: \(0\)
+  B: \(2\)
   C: \(5\)
-  D: \(8\)
+  D: \(9\)
 key: C
 solution:
 - type: paragraph
-  text: The graph is the line f(x)=x from x=0 to x=4. Its integral is the area of a triangle with base 4 and height 4, which
-    is 8. The average value is \(\frac{1}{4-0}\int_0^4 f(x)\,dx=\frac{8}{4}=2\).
+  text: The graph is the line f(x)=2x+1 from x=0 to x=4. Its integral is the trapezoid area, with endpoint heights 1 and 9
+    and width 4, which is 20. The average value is \(\frac{1}{4-0}\int_0^4 f(x)\,dx=\frac{20}{4}=5\).
 methods:
 - name: integral-average-value
   summary: Integrate the function on the interval and divide by the interval length.
@@ -48,28 +48,28 @@ methods:
   summary: Find the area under the graph and divide by the horizontal width.
 distractors:
 - option: A
-  error: use-endpoint-height-average
-  note: Uses the left endpoint height, 0, and right endpoint height, 4, then averages these with an incorrect halving again
-    to report 1.
+  error: subtract-intercept
+  note: Finds the average slope contribution but omits the positive vertical intercept.
 - option: B
-  error: divide-area-by-too-large-length
-  note: Uses the correct triangular area 8 but divides by 4+? treating two copies of the interval width as the divisor, producing
-    3/2.
+  error: average-endpoint-heights
+  note: Averages the endpoint heights 1 and 9 but mistakenly halves that average.
 - option: D
-  error: use-maximum-height
-  note: Treats the right endpoint height 4 as representative across the whole interval and halves it, instead of averaging
-    the full triangular area.
+  error: use-right-endpoint-height
+  note: Uses the height at the right endpoint as the average over the interval.
 skeleton: Find the signed area under a graph and divide by interval width.
 params:
   left: 0
   right: 4
+  intercept: 1
+  slope: 2
 bindings:
 - {in: stem, at: '0', text: 'The graph of f is shown for <<left>>≤x≤<<right>>.'}
+- {in: figure, at: curves.f.expr, text: '<<slope>>*x+<<intercept>>'}
+- {in: figure, at: curves.f.label, text: 'y = f(x)'}
 - {in: stem, at: '2', text: 'What is the average value of f on [<<left>>,<<right>>]?'}
 task: What is the average value of f on [0,4]?
 figure:
   spec: figures/bc-4-mcq-a-q10.fig.yaml
   svg: figures/bc-4-mcq-a-q10.svg
-  alt: A coordinate graph showing the line y=x from x=0 to x=4.
-  long_description: The graph is the line y=x on the interval from x=0 to x=4. It passes through (0,0) and (4,4), and the
-    region between the graph and the x-axis is a right triangle.
+  alt: Graph of the curve y = f(x) on the interval from x = 0 to 4, with 2 marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (0, 1), rises to (4, 9). The curve y = f(x) has the marked points (0, 1) and (4, 9).
