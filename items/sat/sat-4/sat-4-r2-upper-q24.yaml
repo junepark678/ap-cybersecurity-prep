@@ -20,50 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-selection
-  concept: comparative-conclusion
+  concept: compare-reliability-within-tested-conditions
   evidence_kind: two-pad-test
   direction: weigh-overall-and-limitation
 passage:
   kind: text
   paragraphs:
-  - A robotics club tested two gripper pads on the same set of smooth blocks. The rubber pad held every
-    block during a slow lift but slipped on two during a faster lift. The felt pad slipped more often
-    at both speeds.______
+  - A robotics club tested two gripper pads on smooth blocks, repeating each lift several times.
+    The rubber pad held every block during slow lifts but slipped on two blocks during faster lifts.
+    The felt pad slipped on more blocks than rubber at both speeds. The team has not yet tested
+    either pad on rough or irregular objects. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Similarly, the rubber pad performed better overall, although lift speed still affected its grip.
-  B: Instead, the rubber pad performed better overall, although lift speed still affected its grip.
-  C: Thus, the rubber pad performed better overall, although lift speed still affected its grip.
-  D: For example, the rubber pad performed better overall, although lift speed still affected its grip.
+  A: Similarly, the rubber pad was more reliable on these smooth blocks, though faster lifts still
+    challenged its grip.
+  B: Instead, the rubber pad was more reliable on these smooth blocks, though faster lifts still
+    challenged its grip.
+  C: Thus, the rubber pad was more reliable on these smooth blocks, though faster lifts still challenged
+    its grip.
+  D: For example, the rubber pad was more reliable on these smooth blocks, though faster lifts still
+    challenged its grip.
 key: C
 support:
   quotes:
-  - The felt pad slipped more often at both speeds.
+  - The felt pad slipped on more blocks than rubber at both speeds.
+  - A robotics club tested two gripper pads on smooth blocks, repeating each lift several times.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Thus introduces a conclusion that accounts for both the comparison and the
-    rubber pad's speed-dependent slips.
+  text: Choice C is correct. Across both speeds the rubber pad slipped less often, while its faster-lift
+    failures limit the claim to a relative advantage in the tested conditions.
 - type: paragraph
-  text: Choice A is incorrect. The sentence draws a conclusion from the results instead of adding a parallel
-    test condition.
+  text: Choice A is incorrect. Similarly signals a parallel result, but the evidence compares the
+    pads rather than adding a matching case.
 - type: paragraph
-  text: Choice B is incorrect. No prior proposed action is being replaced; the data support an inference.
+  text: Choice B is incorrect. No pad or procedure was replaced; this is a conclusion from the comparison.
 - type: paragraph
-  text: Choice D is incorrect. The sentence summarizes comparative findings rather than supplying a particular
-    example.
+  text: Choice D is incorrect. The statement summarizes the comparative results instead of giving
+    one instance.
 distractors:
 - option: A
-  error: similarity-transition
-  note: The sentence draws a conclusion from the results instead of adding a parallel test condition.
+  error: similarity-without-comparison
+  note: Similarly signals a parallel result, but the evidence compares the pads rather than adding
+    a matching case.
 - option: B
-  error: replacement-transition
-  note: No prior proposed action is being replaced; the data support an inference.
+  error: replacement-without-alternative
+  note: No pad or procedure was replaced; this is a conclusion from the comparison.
 - option: D
   error: example-transition
-  note: The sentence summarizes comparative findings rather than supplying a particular example.
+  note: The statement summarizes the comparative results instead of giving one instance.

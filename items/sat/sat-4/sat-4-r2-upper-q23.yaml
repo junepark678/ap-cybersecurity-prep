@@ -20,52 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-selection
-  concept: evidence-to-inference
+  concept: trial-tests-choice-confusion-concern
   evidence_kind: trial-observation
   direction: draw-implication
 passage:
   kind: text
   paragraphs:
-  - A museum's new audio guide lets visitors choose a short route or a longer one with extra context.
-    Staff initially worried that the choices would confuse families, but a weekend trial found that most
-    groups selected a route quickly. Visitors on both routes spent about the same amount of time looking
-    at the exhibits.______
+  - A museum’s new audio guide lets visitors choose a short route or a longer one with extra context.
+    Staff initially worried that the choices would confuse families. In a weekend trial, most groups
+    selected a route quickly, and visitors on both routes spent about the same amount of time looking
+    at exhibits. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: In contrast, the trial suggests that offering route options need not disrupt a visit.
-  B: For instance, the trial suggests that offering route options need not disrupt a visit.
-  C: Previously, the trial suggests that offering route options need not disrupt a visit.
-  D: The trial therefore suggests that offering route options need not disrupt a visit.
+  A: The findings contrast with the concern that route choices might confuse families.
+  B: For instance, the findings suggest that offering route options need not disrupt a visit.
+  C: Before the trial, the findings suggested that route options would disrupt a visit.
+  D: The findings therefore suggest that offering route options need not disrupt a visit.
 key: D
 support:
   quotes:
-  - Visitors on both routes spent about the same amount of time looking at the exhibits.
+  - most groups selected a route quickly
 rationale:
 - type: paragraph
-  text: Choice D is correct. Therefore signals a conclusion drawn from the trial's findings about selection
-    and exhibit viewing.
+  text: Choice D is correct. Quick route selection and similar exhibit-viewing time address the
+    staff’s concern and support this measured inference.
 - type: paragraph
-  text: Choice A is incorrect. The findings support the conclusion; they do not oppose the idea that route
-    options are workable.
+  text: Choice A is incorrect. This describes the contrast but does not state the inference supported
+    by the trial.
 - type: paragraph
-  text: Choice B is incorrect. The sentence states a broad inference from the trial rather than a specific
-    example.
+  text: Choice B is incorrect. The sentence draws a general inference from the trial rather than
+    supplying a particular instance.
 - type: paragraph
-  text: Choice C is incorrect. Previously conflicts with the present-tense conclusion and does not express
-    its evidentiary relationship.
+  text: Choice C is incorrect. The concern came before the trial, but the trial’s findings do not
+    support disruption.
 distractors:
 - option: A
-  error: contrast-transition
-  note: The findings support the conclusion; they do not oppose the idea that route options are workable.
+  error: contrast-but-no-completion
+  note: This describes the contrast but does not state the inference supported by the trial.
 - option: B
   error: example-transition
-  note: The sentence states a broad inference from the trial rather than a specific example.
+  note: The sentence draws a general inference from the trial rather than supplying a particular
+    instance.
 - option: C
-  error: time-transition
-  note: Previously conflicts with the present-tense conclusion and does not express its evidentiary relationship.
+  error: reversed-time-and-claim
+  note: The concern came before the trial, but the trial’s findings do not support disruption.

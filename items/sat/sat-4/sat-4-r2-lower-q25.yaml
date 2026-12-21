@@ -20,11 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: notes-synthesis
-  concept: combine-benefits-example
+  concept: sediment-stability-and-animal-shelter
   evidence_kind: habitat-function
   direction: audience-explanation
 passage:
@@ -37,7 +37,8 @@ passage:
   - Some seagrass species flower underwater and release pollen into the water.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to meet the club's goal?
+  text: Which choice most effectively uses relevant information from the notes to explain how seagrass
+    can both stabilize coastal sediment and provide shelter for young animals?
 options:
   A: Seagrass leaves slow moving water, allowing suspended particles to settle.
   B: Seagrass slows water and traps sediment, while its blades shelter young blue crabs.
@@ -53,22 +54,24 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The sentence combines two benefits of the meadow with the requested animal
-    example. The other details may be accurate, but they omit a goal: flowering does not explain a benefit
-    or identify an animal, and either habitat fact alone leaves out the animal.'
+  text: Choice B is correct. It links the leaves and roots to two sediment effects and identifies
+    young blue crabs as animals sheltered by the blades.
 - type: paragraph
-  text: Choice A is incorrect. This gives one benefit but no second benefit or animal example.
+  text: Choice A is incorrect. This describes settling particles but omits the roots’ role and the
+    shelter example.
 - type: paragraph
-  text: Choice C is incorrect. This names the animal example but omits both requested benefits.
+  text: Choice C is incorrect. This gives the shelter example without explaining either sediment
+    effect.
 - type: paragraph
-  text: Choice D is incorrect. This note does not explain a coastal benefit or provide an animal example.
+  text: Choice D is incorrect. Flowering is in the notes but does not address sediment stability
+    or animal shelter.
 distractors:
 - option: A
-  error: incomplete-goal
-  note: This gives one benefit but no second benefit or animal example.
+  error: single-process
+  note: This describes settling particles but omits the roots’ role and the shelter example.
 - option: C
-  error: single-note-only
-  note: This names the animal example but omits both requested benefits.
+  error: animal-only
+  note: This gives the shelter example without explaining either sediment effect.
 - option: D
   error: off-goal-detail
-  note: This note does not explain a coastal benefit or provide an animal example.
+  note: Flowering is in the notes but does not address sediment stability or animal shelter.
