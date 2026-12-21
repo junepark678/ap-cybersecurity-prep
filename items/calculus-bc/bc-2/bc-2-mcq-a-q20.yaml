@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q20
+slot:
+  number: 20
+  module: mcq-a
+  unit: 10
+  strand: u10-ratio
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: determine-convergence, given: series-term, concept: ratio-test-factorial-exponential}
+stem:
+  - type: paragraph
+    text: 'Consider the series whose nth term is \(a_n = \frac{n! 2^n}{(2n)!}\). Which statement correctly describes the conclusion from the Ratio Test?'
+options:
+  A: The ratio limit is <<coefficient>>, so the series converges by the Ratio Test.
+  B: The ratio limit is 1, so the Ratio Test gives no conclusion.
+  C: The ratio limit is 0, so the series diverges by the Ratio Test.
+  D: The ratio limit is 0, so the series converges by the Ratio Test.
+key: D
+solution:
+  - type: paragraph
+    text: 'For positive terms, the ratio of consecutive terms is \(\frac{a_{n+1}}{a_n}=\frac{(n+1)!2^{n+1}}{(2n+2)!}\frac{(2n)!}{n!2^n}=\frac{1}{2n+1}\). This tends to zero, which is less than one, so the Ratio Test guarantees convergence.'
+  - type: paragraph
+    text: >-
+      A incorrectly keeps the factor (2) while omitting the factorial ratio. B confuses the zero limit
+      with the inconclusive boundary value one. C has the correct limit but reverses the Ratio Test's
+      conclusion for a limit below one.
+methods:
+  - name: consecutive-term-ratio
+    summary: Form the ratio of consecutive positive terms, cancel factorials and powers, and take its limit.
+distractors:
+  - {option: A, error: omit-factorial-ratio, note: "Keeps the exponential factor 2 but fails to simplify the factorial quotient, which tends to zero."}
+  - {option: B, error: confuse-zero-with-one, note: "Treats a ratio limit of zero as the inconclusive boundary value one."}
+  - {option: C, error: reverse-ratio-test-conclusion, note: "Finds the zero limit but says that a limit below one implies divergence."}
+skeleton: >-
+  Simplify consecutive terms of a factorial and exponential series, take the ratio limit, and use the
+  less-than-one case of the Ratio Test.
+params: {coefficient: 2}
+bindings:
+  - in: stem
+    text: 'Consider the series whose nth term is \(a_n = \frac{n! <<coefficient>>^n}{(2n)!}\).'
+task: Which statement correctly describes the conclusion from the Ratio Test?
