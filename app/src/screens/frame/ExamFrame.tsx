@@ -169,6 +169,11 @@ export interface ExamFrameProps {
    * and the pointer path while it is. The content band ends at the top of the sheet.
    */
   sheetOpen?: boolean;
+  /**
+   * Whether the header draws Annotate (default true). A versioned plan sitting passes false: until its highlights have
+   * an anchor and storage format (#452), it draws no Annotate control at all rather than one that does nothing.
+   */
+  annotate?: boolean;
 }
 
 /**
@@ -182,7 +187,7 @@ export interface ExamFrameProps {
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer. The three bands
  * carry `data-region`, which F6 and Shift+F6 cycle through (UI-KEY-02, UI-FOCUS-03; the shell's `regions.ts`).
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, toolPanel, overlay, modalOpen = false, sheetOpen = false, calculator, dockPanel }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, toolPanel, overlay, modalOpen = false, sheetOpen = false, calculator, dockPanel, annotate = true }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false, toolOpen = null } = controls;
   // Until #350 joins them, the docked calculator (#347) and the policy tools (#341) can both offer a Calculator: where
   // the docked one is given, the policy one is skipped.
@@ -230,9 +235,9 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
             </PopoverAnchor>
           </span>)}
           {/* A press on Annotate must not take the student's text selection or focus away before it is read (DEC-47). */}
-          <span class="ExamFrame__tool ExamFrame__tool--annotate" onMouseDown={controls.onAnnotate ? (event: MouseEvent) => event.preventDefault() : undefined}>
+          {annotate ? <span class="ExamFrame__tool ExamFrame__tool--annotate" onMouseDown={controls.onAnnotate ? (event: MouseEvent) => event.preventDefault() : undefined}>
             <ToolButton icon="pencil" muted={annotateMuted} expanded={sheetOpen} aria-haspopup="dialog" onClick={controls.onAnnotate}>{text.annotate}</ToolButton>
-          </span>
+          </span> : null}
           <span class="ExamFrame__tool ExamFrame__tool--more">
             <PopoverAnchor>
               <ToolButton icon="more" open={moreOpen} aria-haspopup="menu" buttonRef={controls.moreRef} onClick={controls.onMore}>{text.more}</ToolButton>

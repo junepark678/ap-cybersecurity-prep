@@ -4,16 +4,16 @@ import { resolve } from 'node:path';
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import type { OpenVersionedExam } from '../../engine/plan';
-import { createPlanSession, type CalculatorState, type PlanOptions } from '../../engine/plan-session';
-import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity } from '../../engine/plan-snapshot';
-import { minute } from '../../engine/time';
-import { maxTypedResponseLength } from '../../engine/validation';
-import { createPlanAttempts, maxPlanFileBytes, parsePlanFile, readPlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
-import { local } from '../../testing/local-storage';
-import { response } from '../../testing/session-fixtures';
-import { text } from '../../text/catalogue';
-import { PlanSitting } from './PlanSitting';
+import type { OpenVersionedExam } from '../engine/plan';
+import { createPlanSession, type CalculatorState, type PlanOptions } from '../engine/plan-session';
+import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity } from '../engine/plan-snapshot';
+import { minute } from '../engine/time';
+import { maxTypedResponseLength } from '../engine/validation';
+import { createPlanAttempts, maxPlanFileBytes, parsePlanFile, readPlanFile, serializePlanAttempt } from '../storage/plan-attempts';
+import { local } from '../testing/local-storage';
+import { response } from '../testing/session-fixtures';
+import { text } from '../text/catalogue';
+import { PlanSittingScreen } from './plan-sitting';
 
 const snapshotValidation = { inspect: inspectPlanSnapshot, fits: fitsPlanSnapshot };
 
@@ -33,7 +33,7 @@ function countValues(value: unknown): number {
 
 function fixture(form = 'fx-branch') {
   const plan: OpenVersionedExam['manifest']['plan'] = JSON.parse(readFileSync(
-    resolve(import.meta.dirname, `../../../../exams/fixtures/${form}/plan.json`), 'utf8'));
+    resolve(import.meta.dirname, `../../../exams/fixtures/${form}/plan.json`), 'utf8'));
   const exam: OpenVersionedExam = {
     manifest: { plan, plan_hash: form, profile: { option_count: 4 } } as OpenVersionedExam['manifest'],
     questions: vi.fn<OpenVersionedExam['questions']>(async mid => {
@@ -717,10 +717,12 @@ it.each(['Export', 'an oversized paste'])('preserves typing across %s while the 
   await session.dispatch({ type: 'begin' });
   const id = exam.manifest.plan.modules[1].items[0].id;
   const host = document.createElement('div');
-  const onExport = async () => !!await session.stateAfterEdits();
-  act(() => render(h(PlanSitting, { session, onExport, onLeave: vi.fn() }), host));
+  let exported = false;
+  const onExport = async () => { const done = !!await session.stateAfterEdits(); exported = true; return done; };
+  document.body.append(host);
+  act(() => render(h(PlanSittingScreen, { session, title: 'Synthetic Paper Four', onExport, onLeave: vi.fn() }), host));
   const input = host.querySelector('textarea')!;
-  const exportButton = Array.from(host.querySelectorAll('button')).find(button => button.textContent === text.exportAttempt)!;
+  const button = (name: string) => Array.from(host.querySelectorAll('button')).find(item => item.textContent === name)!;
   const gate = held = deferred<void>();
   const first = 'First sentence.';
   const second = ' Second sentence.';
@@ -734,8 +736,10 @@ it.each(['Export', 'an oversized paste'])('preserves typing across %s while the 
   try {
     append(first);
     if (trigger === 'Export') {
-      act(() => exportButton.click());
-      expect(exportButton.disabled).toBe(true);
+      // Export is in the frame's More menu; it waits for the held edit before it writes the file.
+      act(() => button(text.more).click());
+      act(() => button(text.planMoreExport).click());
+      expect(exported).toBe(false);
     } else {
       const paste = new Event('paste', { bubbles: true, cancelable: true });
       Object.defineProperty(paste, 'clipboardData', { value: { getData: () => 'x'.repeat(maxTypedResponseLength + 1) } });
@@ -755,6 +759,7 @@ it.each(['Export', 'an oversized paste'])('preserves typing across %s while the 
     held = undefined;
     gate.resolve();
     act(() => render(null, host));
+    host.remove();
   }
 });
 

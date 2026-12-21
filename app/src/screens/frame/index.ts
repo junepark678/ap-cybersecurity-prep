@@ -8,10 +8,10 @@ export { shortcutCommand, timerModel, toggleCommand, TIME_UP_MS, WARNING_SECONDS
 export { TimeUp, endedFrame, timeUpMessage } from './TimeUp';
 
 export { DirectionsPanel, DirectionsScrim, useDirections, type DirectionsPanelProps } from './DirectionsPanel';
-export { DirectionsLead, SectionIntro } from './SectionIntro';
+export { DirectionsLead, PartIntro, SectionIntro, type PartIntroProps } from './SectionIntro';
 export { defaultDirections, introModel, planDirections, sectionDirections, type IntroModel } from './directions';
 
 // Section transitions (#91): the early-end confirmation over the review page and the scheduled break.
-export { BreakScreen } from './BreakScreen';
+export { BreakScreen, BreakView } from './BreakScreen';
 export { EarlyEndDialog } from './EarlyEndDialog';
 export { breakCommand, breakModel, earlyEndModel, type BreakModel, type EarlyEndModel } from './break-model';

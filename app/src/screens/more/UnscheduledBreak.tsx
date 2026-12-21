@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { Pill } from '../../components';
 import { t, text } from '../../text/catalogue';
@@ -17,16 +18,29 @@ export function UnscheduledBreak({ formatClock }: { formatClock: (seconds: numbe
     if (phase.kind !== 'unscheduledBreak' || !attempt) return null;
     return { section: phase.section, seconds: attempt.sections[phase.section].remainingSeconds };
   });
+  if (!view) return null;
+  return <UnscheduledBreakView section={view.section === 'I' ? text.sectionI : text.sectionII} seconds={view.seconds}
+    formatClock={formatClock} onResume={() => { dispatch({ type: 'endUnscheduledBreak' }); }} />;
+}
+
+/**
+ * The unscheduled break drawn from its values alone, for any part (#435): the part's full title, its seconds left
+ * (null when untimed) and Resume, which returns to the screen the break was taken from and takes focus. A plan sitting
+ * adds its own `actions` after Resume (Export and Leave Attempt), and draws its dialog and warnings as `children`, inside
+ * the break's layer, so they show over it.
+ */
+export function UnscheduledBreakView({ section, seconds, formatClock, onResume, actions, children }: {
+  section: string; seconds: number | null; formatClock: (seconds: number) => string; onResume: () => void;
+  actions?: ComponentChildren; children?: ComponentChildren;
+}) {
   const resume = useRef<HTMLButtonElement>(null);
   useEffect(() => { resume.current?.focus({ preventScroll: true }); }, []);
-  if (!view) return null;
-  const section = view.section === 'I' ? text.sectionI : text.sectionII;
-  const untimed = view.seconds === null;
+  const untimed = seconds === null;
   return <div class="UnscheduledBreak" role="region" aria-label={text.breakRegion}>
     <div class="UnscheduledBreak__box">
       <p class="UnscheduledBreak__caption">{t(untimed ? 'breakCaptionUntimed' : 'ubkCaption', { section })}</p>
       <p class={untimed ? 'UnscheduledBreak__clock UnscheduledBreak__clock--untimed' : 'UnscheduledBreak__clock'} role="timer">
-        {view.seconds === null ? text.breakUntimed : formatClock(view.seconds)}
+        {seconds === null ? text.breakUntimed : formatClock(seconds)}
       </p>
     </div>
     <div class="UnscheduledBreak__group">
@@ -35,7 +49,9 @@ export function UnscheduledBreak({ formatClock }: { formatClock: (seconds: numbe
         <li>{text.breakBulletDevice}</li>
         <li>{untimed ? text.breakBulletUntimed : text.breakBulletTime}</li>
       </ul>
-      <Pill variant="attention" size="resume" buttonRef={resume} onClick={() => { dispatch({ type: 'endUnscheduledBreak' }); }}>{text.breakResume}</Pill>
+      <Pill variant="attention" size="resume" buttonRef={resume} onClick={onResume}>{text.breakResume}</Pill>
+      {actions ? <div class="UnscheduledBreak__actions">{actions}</div> : null}
     </div>
+    {children}
   </div>;
 }

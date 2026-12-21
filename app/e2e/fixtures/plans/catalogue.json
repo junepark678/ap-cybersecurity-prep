@@ -1,0 +1,8 @@
+{
+  "programs": {
+    "cyber": { "title": "Cybersecurity", "editions": { "1": "Edition 1" } },
+    "calculus-bc": { "title": "Calculus BC", "editions": { "may-2027": "May 2027" } },
+    "sat": { "title": "Reading, Writing and Math", "editions": { "1": "Edition 1" } }
+  },
+  "forms": {}
+}

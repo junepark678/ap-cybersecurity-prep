@@ -1,8 +1,10 @@
+import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { annotationScope, annotationsFor, choiceGestures, type AnnotationStore, type ChoiceContext } from '../../annotations';
 import { Icon } from '../../components';
 import type { OptionId } from '../../engine';
 import { CONTROLS_ATTRIBUTE, START_ATTRIBUTE, blocksWithSeparateStops } from '../../render';
+import type { HighlightStop } from '../../render/plan';
 import { t, text } from '../../text/catalogue';
 import { blocksOf, isChooseKey, moveFocus, OPTION_IDS, scopeId, type Question } from './model';
 
@@ -25,6 +27,11 @@ export interface ChoicesProps {
   letters?: readonly OptionId[];
   /** An earlier part's prompt shown to read (#341, ADR 0003 section 5): the choices show the answer and take none. */
   readOnly?: boolean;
+  /**
+   * Draws one choice's content and returns its highlight stops, in place of the legacy renderer over
+   * `question.options`: a plan item's choices are v2 content with formulas (#435, ADR 0005).
+   */
+  optionContent?: (option: OptionId, scope: string) => { content: ComponentChildren; stops: HighlightStop[] };
   /**
    * This question's context, answer and strikes as the store holds them at the moment of the call, not as last drawn:
    * the gesture rule compares them before and after each click (ADR 0005 section 5).
@@ -93,7 +100,7 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
  * before its first press, wherever its release lands, unless something else changed them meanwhile. A plain click
  * and the keyboard still choose at once. The screen's `read` gives the rule the store's state at each click.
  */
-export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, read, stop, focusChoice, onFocusChoice, onLeave, choiceRef }: ChoiceGroupProps) {
+export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, read, stop, focusChoice, onFocusChoice, onLeave, choiceRef, optionContent }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
     // A nested scrolling table owns its own navigation keys.
     if (event.target !== event.currentTarget) return;
@@ -132,7 +139,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
   const binding = { question: gestureQuestion(exam, question.number), state, restore };
   const rows = letters.map(option => {
     const scope = scopeId(question.number, `option-${option}`);
-    const { content, stops } = blocksWithSeparateStops({
+    const { content, stops } = optionContent ? optionContent(option, scope) : blocksWithSeparateStops({
       blocks: blocksOf(question.options[option]), scope, exam,
       annotations: annotationsFor(annotations, annotationScope.choice(question.number, option), editing),
     });

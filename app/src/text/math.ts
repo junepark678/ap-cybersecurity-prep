@@ -24,6 +24,7 @@ export const mathSpeech = {
   integralFromTo: 'the {name} from {sub} to {sup} of',
   integralOver: 'the {name} over {sub} of',
   integral: 'the {name} of',
+  largeOnlyAbove: 'the {name}, with {sup} above, of',
   limit: 'the limit as {sub} of',
   limitAbove: 'the limit as {sub}, with {sup} above, of',
   limitFunction: 'the {name} over {sub} of',

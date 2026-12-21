@@ -81,7 +81,8 @@ test('both fixtures show their status after a scripted start, exit and finish', 
   await page.clock.setFixedTime(EPOCH);
   await openHome(page, appUrl);
   await checkRequirement('UI-FLOW-11', async () => {
-    await expect(page.locator('.ExamCard')).toHaveCount(2);
+    // A development build also lists its fixture plan forms (#435); the legacy cards are these two.
+    await expect(page.locator('.ExamCard:not(.ExamCard--plan)')).toHaveCount(2);
     for (const id of ['fx-mini', 'fx-full']) {
       await expect(card(page, id).locator('.ExamCard__status')).toHaveText(text.examNotStarted);
       await expect(card(page, id).getByRole('button', { name: text.choose })).toBeVisible();
@@ -484,11 +485,19 @@ test('home and setup work from the keyboard and focus returns where the student 
   await page.clock.setFixedTime(EPOCH);
   await openHome(page, appUrl);
   const focused = () => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '');
+  // The development build's fixture plan forms (#435) add programs, so the program choice comes first, and this
+  // program's plan cards follow its legacy cards.
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('radio', { name: text.programLegacy })).toBeFocused();
   await page.keyboard.press('Tab');
   expect(await focused()).toBe(text.choose);
   await expect(card(page, 'fx-mini').getByRole('button', { name: text.choose })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(card(page, 'fx-full').getByRole('button', { name: text.choose })).toBeFocused();
+  for (const plan of await page.locator('.ExamCard--plan').all()) {
+    await page.keyboard.press('Tab');
+    await expect(plan.getByRole('button', { name: text.choose })).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(button(page, text.importAttempt)).toBeFocused();
 

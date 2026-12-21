@@ -102,6 +102,46 @@ $endif$
     inner sep=0pt,minimum size=5.2mm,font=\sffamily\footnotesize] (b) {#1};}
 \newcommand{\response}{\vskip12pt\labeltext{RESPONSE}\par
   {\color{line}\cleaders\vbox to 23pt{\vfil\hrule width \linewidth height .45pt}\vfill\kern0pt}}
+$if(planmath)$
+\usepackage{amsmath,unicode-math}
+\setcounter{MaxMatrixCols}{20}
+\setmathfont{latinmodern-math.otf}[Path={}]
+\tracinglostchars=3
+\directlua{dofile("glyphs.lua")}
+\newcommand{\printmathchar}[1]{{\fontspec[Path={}]{latinmodern-math.otf}\char#1\relax}}
+\newcommand{\planresponse}{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<216pt\newpage\fi
+  \response}
+\newsavebox{\formulabox}
+\newsavebox{\formulaline}
+\newsavebox{\formulapart}
+\newcommand{\formulaowner}{unlabelled formula}
+\everymath\expandafter{\the\everymath\typeout{APCY math: \formulaowner}}
+\newcommand{\formulaoverflow}[1]{%
+  \PackageError{apcy}{Display overflow for \formulaowner:
+    \the\wd#1\space at natural size, \the\linewidth\space available at minimum scale .75}{}}
+\newcommand{\emitformula}[1]{%
+  \centerline{\ifdim\wd#1>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{#1}}%
+  \else\usebox{#1}\fi}}
+\newcommand{\formulaatom}[1]{%
+  \sbox{\formulapart}{#1}%
+  \ifdim.75\wd\formulapart>\linewidth\formulaoverflow\formulapart\fi
+  \ifdim\dimexpr.75\wd\formulaline+.75\wd\formulapart\relax>\linewidth
+    \emitformula\formulaline\setbox\formulaline=\box\formulapart
+  \else
+    \sbox{\formulaline}{\unhcopy\formulaline\usebox\formulapart}%
+  \fi}
+\newcommand{\printformula}[2]{%
+  \par\smallskip\sbox{\formulabox}{#1}%
+  \ifdim.75\wd\formulabox>\linewidth
+    \if\relax\detokenize{#2}\relax\formulaoverflow\formulabox\fi
+    \sbox{\formulaline}{}#2\emitformula\formulaline
+  \else
+    \emitformula\formulabox
+  \fi\smallskip}
+$endif$
 \begin{document}
 \color{ink}\raggedright\raggedbottom
 $if(study)$

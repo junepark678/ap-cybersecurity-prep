@@ -180,8 +180,8 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   the text: `\frac{1}{xy}` is `1/(xy)` and `\frac{1}{x}y` is `(1/x)y`. Authored text is one unit by the same rule
   as a spoken word: `\frac{3}{\text{kg}}` is `3/kg`, but `\frac{1}{\text{m/s}}` is `1/(m/s)` and
   `\frac{\text{a/b}}{\text{c/d}}` is `(a/b)/(c/d)`. The test is a probe `<mspace>` of fixed size,
-  measured once per page. The linear text is printable ASCII except for authored `\text` and rare blackboard letters,
-  as ADR 0004 section 5 asks.
+  measured once per page. The linear text uses printable ASCII where possible. Relations without an ASCII
+  equivalent keep their mathematical glyph, as do authored `\text` and rare blackboard letters.
 
 ## 5. Selection, highlights and the text model
 
@@ -192,6 +192,9 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
 - **Selection.** A selection that starts or ends inside a formula moves outward to the formula's edge. The DOM has no
   point inside a formula.
 - **Highlights.** A highlight paints the whole formula as one mark. A quotation reads the formula's spoken text.
+  The legacy sitting highlights through these rules now. Highlights in a versioned plan sitting are deferred to #452,
+  which decides their anchor and storage format; until then the plan sitting draws no Annotate control, menu row or
+  shortcut (#435).
 - **Stale anchors.** A stored anchor whose end falls inside a formula is stale and paints nothing.
 - **Choices.** Highlighting never selects a choice, and answers load only with the results. No pointer gesture that
   selects text inside a choice changes the answer or the choice's strike. A plain click and the keyboard still choose
@@ -251,11 +254,16 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
       their work in component state, so they update a synchronous copy with every change and read that. The plan
       lab's attempt is the form, and its ownership the prompt's own `readOnly`. The formula lab's attempt is the
       attempt number, and it is never read-only.
+    - #435's framed sitting reads its plan session. The attempt is the session's id and the item is the prompt drawn.
+      Ownership is whether the session takes an edit to that item from this window now: the window owns the attempt,
+      the attempt is not left or in error, and the item is the open prompt of its own part. The session applies an
+      edit only after the edits queued before it, so the sitting keeps a synchronous copy of the answer and strikes
+      until every edit has settled, and reads that.
     - The formula lab's labels bind the same way. Each radio answers through `choose` from its click, the click its
       label hands on included. `ChoiceOptions` owns the labels and forgets when they go, as on a change of layout.
     - Component keys are a second line of defence, used where they do not conflict with #342's box-reuse test
       (section 6). The question screen keys its column or right pane by question and its sitting screen by attempt.
-      The plan lab keys each prompt's response by item. The formula lab keys `Question` by attempt, and its split
+      The plan lab and the framed sitting key each prompt's response by item. The formula lab keys `Question` by attempt, and its split
       layout keys the answer pane by item. The formula lab's column layout reuses the choice labels from one item to
       the next on purpose, so a formula's box outlives what it holds. There the tuple guards the gesture: the item in
       its state, and the click of a press that `forget` dropped when the item changed (R34).
@@ -265,8 +273,6 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
     screen reader could still voice the radio's checked state if the choice had focus. No screen reader was available
     to check speech.
   - **Limits.**
-    - The live `PlanSitting`'s native labels (R21 of #447) keep their old behaviour until #435 replaces that page with
-      `ChoiceGroup`.
     - A press whose release is never followed by a click is judged but not acted on. Chromium and WebKit always send
       that click, to the common ancestor when needed, so this does not arise in the engines we test.
     - Chromium itself skips a label's activation when the click ends a text selection inside the label. WebKit does

@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { ContentBlock } from '../../content/types';
 import { Pill } from '../../components';
 import { Blocks } from '../../render';
@@ -22,6 +23,45 @@ export function SectionIntro({ model, onStart }: { model: IntroModel; onStart: (
       {model.timed && <p class="SectionIntro__note">{text.introClockNote}</p>}
       <div class="SectionIntro__actions">
         <Pill variant="primary" size="nav" onClick={onStart}>{text.introStart}</Pill>
+      </div>
+    </div>
+  </main>;
+}
+
+export interface PartIntroProps {
+  /** The part's full title from its profile label, "Section 2" (#341). */
+  title: string;
+  /** "Time for this section: 38:00" under the chosen timing, or the untimed line. */
+  time: string;
+  timed: boolean;
+  /** The part's directions, drawn by the caller's renderer (a plan's are v2 content with formulas, #342). */
+  directions: ComponentChildren;
+  /** A line above the directions: how a local rule chose this module, say. */
+  lead?: string | null;
+  /** Start waits, as while the part's prompts are unavailable or a save is outstanding. */
+  startDisabled?: boolean;
+  onStart: () => void;
+  /** Further page actions after Start, which stays the first: a plan sitting's Export and Leave Attempt (#435). */
+  actions?: ComponentChildren;
+}
+
+/**
+ * A plan part's intro (#435): the legacy intro's page for any part of a versioned plan. The title takes focus when it
+ * opens, so the change of screen is announced; the part's clock waits in the session until Start sends `begin`.
+ */
+export function PartIntro({ title, time, timed, directions, lead, startDisabled = false, onStart, actions }: PartIntroProps) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, [title]);
+  return <main class="SectionIntro SectionIntro--part" aria-labelledby={INTRO_TITLE}>
+    <div class="SectionIntro__column">
+      <h1 class="SectionIntro__title" id={INTRO_TITLE} ref={heading} tabIndex={-1}>{title}</h1>
+      <p class="SectionIntro__time">{time}</p>
+      {lead ? <p class="SectionIntro__lead">{lead}</p> : null}
+      <section class="SectionIntro__directions" aria-label={text.directions}>{directions}</section>
+      {timed && <p class="SectionIntro__note">{text.introClockNote}</p>}
+      <div class="SectionIntro__actions">
+        <Pill variant="primary" size="nav" disabled={startDisabled} onClick={onStart}>{text.introStart}</Pill>
+        {actions}
       </div>
     </div>
   </main>;

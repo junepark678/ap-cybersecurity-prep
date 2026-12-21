@@ -41,6 +41,16 @@ def text(value: Inline) -> list[Record]:
     return result
 
 
+def svg_graphic(source: str, *, width: str, height: int) -> str:
+    """Place a converted local SVG using fixed print bounds."""
+    if not re.fullmatch(r"(?:figures|assets)/(?:[\w-]+/)*[\w.-]+\.svg", source):
+        raise ValueError(f"invalid print figure {source}")
+    return (
+        rf"\centerline{{\includegraphics[width={width}\linewidth,height={height}mm,"
+        "keepaspectratio]{" + source + ".pdf}}"
+    )
+
+
 def _longest_token(cell: Inline) -> int:
     # Styling changes do not separate adjacent runs. Only whitespace and actual
     # discretionary breaks within a run give TeX a place to wrap.
@@ -137,6 +147,14 @@ class Document:
                 break
             mark = "→"
 
+    def figure(
+        self, source: str, alt: str, *, caption: str | None = None, description: str = ""
+    ) -> None:
+        self.line(r"\capline{FIGURE}{", text(alt if caption is None else caption), "}")
+        self.line(svg_graphic(source, width=".94", height=70))
+        if description:
+            self.line(text(description), r"\par")
+
     def blocks(self, blocks: list[Record]) -> None:
         for block in blocks:
             kind = block["type"]
@@ -174,11 +192,7 @@ class Document:
                     self.grid(block["columns"], block["rows"])
             elif kind == "figure":
                 # The schema restricts src to figures/<safe basename>.svg.
-                self.line(r"\capline{FIGURE}{", text(block.get("caption", block["alt"])), "}")
-                self.line(
-                    r"\centerline{\includegraphics[width=.94\linewidth,height=70mm,"
-                    r"keepaspectratio]{" + block["src"] + ".pdf}}"
-                )
+                self.figure(block["src"], block["alt"], caption=block.get("caption"))
             elif kind == "message":
                 self.line(r"\capline{MESSAGE}{}")
                 previous = None
