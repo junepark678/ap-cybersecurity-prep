@@ -24,17 +24,16 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-precision
-  concept: artifact-evidence-limits
-  evidence_kind: causal-link
-  direction: fragments-insufficient-evidence
+  concept: shared-materials-limit-attribution
+  evidence_kind: nonunique-material-traits
+  direction: cannot-identify-maker
 passage:
   kind: text
   paragraphs:
-  - At a neighborhood theater, volunteers rebuilt a painted sign from fragments found behind its
-    old stage. The pieces showed a blue border and three gold stars, but several sections were missing.
-    A newly uncovered program from the theater’s opening year depicts the sign with a red border
-    and four stars. Since the program was printed before the sign was damaged, the reconstruction
-    team decided the fragments alone could not ______ the original design.
+  - A museum curator sorting unsigned prints finds that several local workshops used the same ink
+    and paper during the period when one print was made. A note on the back names the town but not
+    the artist, and no workshop records survive. Because the materials were widely shared, the curator
+    concludes that ink and paper alone cannot ______ who made the print.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -46,28 +45,30 @@ options:
 key: A
 support:
   quotes:
-  - the fragments alone could not ______ the original design
+  - several local workshops used the same ink and paper during the period when one print was made
+  - the curator concludes that ink and paper alone cannot ______ who made the print
 rationale:
 - type: paragraph
-  text: Choice A is correct. The fragments reveal some features, but the earlier program records
-    a different border and star count; the fragments alone cannot determine the original design.
+  text: Choice A is correct. Several workshops used the same ink and paper, so those materials alone
+    cannot determine which artist made the unsigned print.
 - type: paragraph
-  text: Choice B is incorrect. The blank asks what the fragments can show about the design, not
-    what workers can physically rebuild.
+  text: Choice B is incorrect. Restore means repair or return the print to an earlier condition;
+    the passage asks what its materials reveal about authorship.
 - type: paragraph
-  text: Choice C is incorrect. The issue is whether the fragments provide enough evidence, not whether
-    they hide the design.
+  text: Choice C is incorrect. The ink and paper are available for examination; they do not hide
+    the print’s maker.
 - type: paragraph
-  text: Choice D is incorrect. The fragments might be copied, but copying them would not settle
-    the original sign’s appearance.
+  text: Choice D is incorrect. Duplicate means make a copy of the print, while the blank asks whether
+    the materials identify its artist.
 distractors:
 - option: B
-  error: confuses-action
-  note: The blank asks what the fragments can show about the design, not what workers can physically
-    rebuild.
+  error: confuses-attribution-with-repair
+  note: Restore means repair or return the print to an earlier condition; the passage asks what
+    its materials reveal about authorship.
 - option: C
   error: opposite-meaning
-  note: The issue is whether the fragments provide enough evidence, not whether they hide the design.
+  note: The ink and paper are available for examination; they do not hide the print’s maker.
 - option: D
-  error: wrong-scope
-  note: The fragments might be copied, but copying them would not settle the original sign’s appearance.
+  error: wrong-action
+  note: Duplicate means make a copy of the print, while the blank asks whether the materials identify
+    its artist.

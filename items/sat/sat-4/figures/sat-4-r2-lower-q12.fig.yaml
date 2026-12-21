@@ -20,7 +20,7 @@ series:
   label: Alder
   values:
   - 12
-  - 15
+  - 16
   - 18
   - 21
 - id: birch
