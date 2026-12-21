@@ -117,4 +117,23 @@ describe('the commit queue (#347)', () => {
     commits.clear();
     expect(missed).toHaveLength(2);
   });
+
+  it('says whether commits were waiting for inputs it resolves, settled at once or still behind older ones (#350)', () => {
+    const { commits, missed, add } = queue();
+    // Nothing committed these inputs: the failure is the rows' alone to say.
+    expect(commits.resolve('X', 'failed')).toBe(false);
+    add('A', 'r1');
+    add('B', 'r2');
+    // B waits behind A, and says its failure in its turn; A settles at once once answered.
+    expect(commits.resolve('B', 'failed')).toBe(true);
+    expect(missed).toEqual([]);
+    expect(commits.resolve('A', answer('a'))).toBe(true);
+    expect(missed).toEqual(['r2:B:failed']);
+    // A commit at the head, failed, is told at once, and still counts.
+    add('C', 'r3');
+    expect(commits.resolve('C', 'failed')).toBe(true);
+    expect(missed).toEqual(['r2:B:failed', 'r3:C:failed']);
+    // Resolved already: nothing waits for it any longer.
+    expect(commits.resolve('C', 'failed')).toBe(false);
+  });
 });

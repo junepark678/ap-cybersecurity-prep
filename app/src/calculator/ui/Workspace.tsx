@@ -138,17 +138,13 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
   }, []);
 
   // Inputs shown that could not be computed are said once, when they fail (if a shown row has text to say it for);
-  // their rows say it until the inputs change. A commit of them that failed has said so, by its row, already: `miss`
-  // marks that, and the mark holds until the draw that publishes the row's words, which is the draw that shows the
-  // failure too (both come from the same task). Both effects run as that draw is laid out. A passive effect would run
-  // only after the next paint, or at the start of the next draw, so a draw's clearing of the mark could come after a
-  // slice that fails first, and the failure would be said twice (#350).
-  const commitFailureSaid = useRef(false);
+  // their rows say it until the inputs change. When commits of exactly those inputs were waiting, each says it itself,
+  // by its row, in its turn (`miss`): at once, or after older commits settle. So it is not said here as well (#350).
+  // The evaluation knows that when the inputs fail, in the same draw, whatever order the draws, paints and slices come in.
   useLayoutEffect(() => {
-    if (evaluation.failed && !commitFailureSaid.current && store.state.expressions.some(item => item.visible && item.text.trim()))
+    if (evaluation.failed && !evaluation.failedCommitted && store.state.expressions.some(item => item.visible && item.text.trim()))
       announce(calculatorText.resultFailed);
   }, [evaluation.failed]);
-  useLayoutEffect(() => { commitFailureSaid.current = false; });
 
   function requestFocusNow(rowId: string) {
     const input = inputs.current.get(rowId);
@@ -188,7 +184,6 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     if (reason === 'dropped') { announce(ct('announceSkipped', { text: row.text })); return; }
     const rows = store.state.expressions;
     const index = rows.findIndex(item => item.id === row.id);
-    commitFailureSaid.current = true;
     announce(index >= 0 && rows[index]!.text === row.text ? ct('announceValue', { number: index + 1, result: calculatorText.resultFailed })
       : ct('announceValueOf', { text: row.text, result: calculatorText.resultFailed }));
   }

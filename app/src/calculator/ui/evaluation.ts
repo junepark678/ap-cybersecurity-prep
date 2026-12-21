@@ -27,6 +27,11 @@ export interface Evaluation {
    */
   readonly failed: boolean;
   /**
+   * True when `failed` and commits of exactly these inputs were waiting when they failed: each of those says the failure
+   * itself, by its row, in its turn (`missed`), at once or once the older commits have settled (#350).
+   */
+  readonly failedCommitted: boolean;
+  /**
    * Commits these inputs (Enter in `row`): their own answer is handed to `settle` once it is computed, even when the
    * inputs change before then. The inputs shown always come first: a commit whose inputs are no longer shown is
    * computed, oldest first, once the inputs shown are answered, so typing never waits for one. Commits settle in the
@@ -150,14 +155,20 @@ export class CommitQueue {
     this.settleReady();
   }
 
-  /** Gives the commits of these inputs their outcome, then settles commits in Enter order, from the oldest, while they have one. */
-  resolve(key: string, outcome: Outputs | 'failed'): void {
+  /**
+   * Gives the commits of these inputs their outcome, then settles commits in Enter order, from the oldest, while they
+   * have one. True when any commit was waiting for these inputs: each hears its outcome in its turn, now or later.
+   */
+  resolve(key: string, outcome: Outputs | 'failed'): boolean {
     const computation = this.unknown.get(key);
+    // Counted before they settle: settling takes them off the queue.
+    const waiting = !!computation && computation.commits > 0;
     if (computation) {
       this.unknown.delete(key);
       computation.outcome = outcome;
     }
     this.settleReady();
+    return waiting;
   }
 
   /** Drops every commit, unsettled. */
@@ -221,14 +232,15 @@ interface Live {
 export function useEvaluation(expressions: readonly CalculatorExpression[], angle: Angle): Evaluation {
   const key = inputsKey(expressions, angle);
   const [published, setPublished] = useState<Answer | null>(null);
-  const [failedKey, setFailedKey] = useState<string | null>(null);
+  // The inputs shown, when their computation failed, and whether commits of them were waiting then (`failedCommitted`).
+  const [failure, setFailure] = useState<{ readonly key: string; readonly committed: boolean } | null>(null);
   const live = useRef<Live | null>(null);
   const shown = useRef<Inputs>({ key, expressions, angle });
   shown.current = { key, expressions, angle };
 
-  function markFailed(state: Live, failed: string | null) {
+  function markFailed(state: Live, failed: string | null, committed = false) {
     state.failedKey = failed;
-    setFailedKey(failed);
+    setFailure(failed === null ? null : { key: failed, committed });
   }
 
   /**
@@ -264,10 +276,13 @@ export function useEvaluation(expressions: readonly CalculatorExpression[], angl
     }
   }
 
-  /** Inputs whose computation failed: their commits are dropped in their turn, and the rows do not ask for them again. */
+  /**
+   * Inputs whose computation failed: their commits are dropped in their turn, each saying so to its `missed`, and the
+   * rows do not ask for them again.
+   */
   function fail(state: Live, failed: string) {
-    if (failed === shown.current.key) markFailed(state, failed);
-    state.commits.resolve(failed, 'failed');
+    const committed = state.commits.resolve(failed, 'failed');
+    if (failed === shown.current.key) markFailed(state, failed, committed);
   }
 
   useLayoutEffect(() => {
@@ -327,7 +342,8 @@ export function useEvaluation(expressions: readonly CalculatorExpression[], angl
   return {
     outputs: current ? published.outputs : EMPTY,
     current,
-    failed: !current && failedKey === key,
+    failed: !current && failure?.key === key,
+    failedCommitted: !current && failure?.key === key && failure.committed,
     commit(rows, unit, row, settle, missed) {
       const state = live.current;
       if (!state) return;

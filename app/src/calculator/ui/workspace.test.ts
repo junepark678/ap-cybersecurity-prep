@@ -105,7 +105,8 @@ const keydown = (element: Element, key: string, modifiers: KeyboardEventInit = {
 });
 /**
  * Every message the status region says from the call on, in order, as an observer of the live region sees them: each
- * change of its text is one message, a repeat included (it differs by a trailing no-break space, dropped here).
+ * change of its text is one message, a repeat included (it differs by a trailing no-break space, dropped here). A write
+ * of the same text is not one.
  */
 function listen(): () => string[] {
   const region = $('[role="status"]')!;
@@ -114,10 +115,14 @@ function listen(): () => string[] {
   observer.observe(region, { characterData: true, characterDataOldValue: true, childList: true, subtree: true });
   return () => {
     records.push(...observer.takeRecords());
-    return records.map((record, index) => {
+    const said: string[] = [];
+    records.forEach((record, index) => {
       if (record.type !== 'characterData') throw new Error('The status region replaced its text instead of changing it');
-      return (records[index + 1]?.oldValue ?? region.textContent ?? '').trim();
+      // A write of the text it already had is no change, so nothing is heard.
+      const after = records[index + 1]?.oldValue ?? region.textContent ?? '';
+      if (after !== record.oldValue) said.push(after.trim());
     });
+    return said;
   };
 }
 
@@ -379,8 +384,11 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
       keydown(field(1), 'Enter');
       type(field(1), '3+4');
       keydown(field(1), 'Enter');
+      const said = listen();
       // The commit of 3+4 fails in its first slice; the commit of 1+1 is still held, so the failed one waits behind it.
+      // It says its failure in its turn, by its row, so the failure is not said in general now as well (#350).
       expect(channels.deliverUntil(() => row(1).dataset.state === 'failed')).toBe(true);
+      expect(said()).toEqual([]);
       expect(store.history).toEqual([]);
       type(field(1), '3+5');
       type(field(1), '3+4');
@@ -390,11 +398,11 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
       channels.deliver();
       expect(result(1).textContent).toBe('= 7');
       expect(recorded(store)).toEqual([['3+4', '= 7'], ['1+1', '= 2']]);
-      // In Enter order: 1+1, the commit of 3+4 that failed, and its retry.
-      expect(status()).toBe([
+      // In Enter order, and said once: 1+1, the commit of 3+4 that failed, and its retry.
+      expect(said()).toEqual([[
         ct('announceValueOf', { text: '1+1', result: '= 2' }), ct('announceValue', { number: 1, result: calculatorText.resultFailed }),
         ct('announceValue', { number: 1, result: '= 7' }),
-      ].join(' '));
+      ].join(' ')]);
     } finally {
       window.removeEventListener('error', listener);
       vi.restoreAllMocks();
