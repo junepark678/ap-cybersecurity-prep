@@ -1,0 +1,61 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q27
+slot:
+  number: 27
+  module: mcq-a
+  unit: 6
+  strand: u6-algebraic-prep
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: A
+  fingerprint: {task_shape: compute, given: formula, concept: integral-after-long-division}
+stem:
+  - type: paragraph
+    text: >-
+      Which expression is an antiderivative of \(\frac{2x^2-3x+5}{x-2}\)
+      on any interval that does not contain \(2\)?
+options:
+  A: '\(x^2+x+7\ln|x-2|\)'
+  B: '\(x^2+x+5\ln|x-2|\)'
+  C: '\(2x^2+x+7\ln|x-2|\)'
+  D: '\(x^2-x+7\ln|x-2|\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      Dividing \(2x^2-3x+5\) by \(x-2\) gives quotient \(2x+1\) and remainder \(7\).
+      The integrals of \(2x\), \(1\), and \(7/(x-2)\) give the terms
+      \(x^2\), \(x\), and \(7\ln|x-2|\) in choice A.
+      Differentiating their sum gives \(2x+1+7/(x-2)\), which equals the original integrand
+      on either side of \(2\).
+methods:
+  - name: polynomial-division
+    summary: Divide by the linear denominator and integrate the resulting polynomial and reciprocal terms.
+  - name: differentiate-choice
+    summary: Differentiate each choice and clear the denominator to compare with the original numerator.
+distractors:
+  - option: B
+    error: use-dividend-constant
+    note: Uses the dividend's constant as the logarithm coefficient in place of the remainder.
+  - option: C
+    error: omit-power-rule-division
+    note: Raises the power when integrating the linear term and keeps its coefficient unchanged.
+  - option: D
+    error: negate-quotient-constant
+    note: Reverses the sign of the quotient's constant when integrating that term.
+skeleton: Divide a quadratic by a linear factor and integrate the resulting quotient and simple-pole remainder.
+params: {quadratic: 2, degree: 2, linear_magnitude: 3, constant: 5, root: 2}
+bindings:
+  - {in: stem, at: '0', text: 'Which expression is an antiderivative of \(\frac{<<quadratic>>x^<<degree>>-<<linear_magnitude>>x+<<constant>>}{x-<<root>>}\) on any interval that does not contain \(<<root>>\)?'}
+task: 'Which expression is an antiderivative of \(\frac{2x^2-3x+5}{x-2}\) on any interval that does not contain \(2\)?'

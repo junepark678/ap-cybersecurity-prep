@@ -1,0 +1,63 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q12
+slot:
+  number: 12
+  module: mcq-a
+  unit: 2
+  strand: u2-definition
+  skill_group: 2.C-2.E
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: setup
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: match
+    given: limit-expression
+    concept: derivative-as-limit-expression-choice
+stem:
+- type: paragraph
+  text: Assume \(f\) is differentiable at \(x=3\). Which limit expression always equals \(f'(3)\)?
+options:
+  A: \(\lim_{h\to 0}\frac{f(3+h)-f(3-h)}{h}\)
+  B: \(\lim_{h\to 0}\frac{f(3+h)-f(3)}{h}\)
+  C: \(\lim_{h\to 0}\frac{f(3+h)-f(3)}{h^{2}}\)
+  D: \(\lim_{h\to 0}\frac{f(3+h)-f(3)}{3}\)
+key: B
+solution:
+- type: paragraph
+  text: The outputs at \(3+h\) and \(3\) differ by \(f(3+h)-f(3)\), and the input change is \(h\). The limit of this quotient as \(h\) approaches \(0\) is the derivative at \(3\).
+methods:
+- name: derivative-definition
+  summary: Divide the change in output by the corresponding change in input and let the input change approach zero.
+- name: first-order-expansion
+  summary: Use differentiability to compare the leading output change in each numerator with its denominator.
+distractors:
+- option: A
+  error: symmetric-difference
+  note: Use the two symmetric outputs but include only one increment in the denominator.
+- option: C
+  error: square-denominator
+  note: Divide by the square of the input change.
+- option: D
+  error: wrong-input-change
+  note: Divide by the base input instead of the input change.
+skeleton: Match the derivative definition by pairing the output change with the corresponding input increment.
+params: {base: 3}
+bindings:
+- {in: stem, at: '0', text: 'Assume \(f\) is differentiable at \(x=<<base>>\).'}
+- in: stem
+  at: '0'
+  text: >-
+    Which limit expression always equals \(f'(<<base>>)\)?
+task: Which limit expression always equals \(f'(3)\)?

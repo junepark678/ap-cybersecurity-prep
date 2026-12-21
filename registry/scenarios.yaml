@@ -101,8 +101,8 @@ namespaces:
     - horizontal guide slot
     people: []
   bc-3:
-    settings: []
-    objects: []
+    settings: [seed library, greenhouse nursery, river gauge at footbridge, brewery cooling vat heat balance, test cart straight-track trial, custom component workshop pricing, greenhouse service-cart aisle, warehouse loading bay]
+    objects: [seed allotment, rare fern population, water depth measurements, cooling vat, heat-removal coil, test cart, straight track, custom component, workshop, service cart, propagation bench, extension ladder, vertical wall, level concrete floor]
     people: []
   bc-4:
     settings: []

@@ -1,0 +1,180 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-frq-b-q01
+slot: {number: 3, module: frq-b, scope: ab-common, theme: table-analysis, archetype: table-theorems, setting: none, representations: [tabular], figure: none, practice_points: [1, 2, 5, 1]}
+stem:
+  - type: paragraph
+    text: >-
+      Let \(P(t)\) be the rate at which a volume changes, in liters per minute, where
+      \(t\) is elapsed time in minutes. The function \(P\) is continuous on the interval shown.
+  - type: table
+    columns: ['Time (minutes)', '\(0\)', '\(3\)', '\(7\)', '\(10\)']
+    rows:
+      - ['Rate of change (liters per minute)', '\(6\)', '\(10\)', '\(7\)', '\(11\)']
+    alt: 'Table of values. Time (minutes) = 0, 3, 7, 10; Rate of change (liters per minute) = 6, 10, 7, 11.'
+params: {t0: 0, t1: 3, t2: 7, t3: 10, p0: 6, p1: 10, p2: 7, p3: 11}
+bindings:
+  - {in: stem, text: 'Let \(P(t)\) be the rate at which a volume changes, in liters per minute, where \(t\) is elapsed time in minutes. The function \(P\) is continuous on the interval shown.'}
+  - {in: stem, at: 1.columns.0, text: 'Time (minutes)'}
+  - {in: stem, at: 1.columns.1, text: '\(<<t0>>\)'}
+  - {in: stem, at: 1.columns.2, text: '\(<<t1>>\)'}
+  - {in: stem, at: 1.columns.3, text: '\(<<t2>>\)'}
+  - {in: stem, at: 1.columns.4, text: '\(<<t3>>\)'}
+  - {in: stem, at: 1.rows.0.0, text: 'Rate of change (liters per minute)'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<p0>>\)'}
+  - {in: stem, at: 1.rows.0.2, text: '\(<<p1>>\)'}
+  - {in: stem, at: 1.rows.0.3, text: '\(<<p2>>\)'}
+  - {in: stem, at: 1.rows.0.4, text: '\(<<p3>>\)'}
+parts:
+  - part: a
+    slot: {strand: u1-ivt, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 1, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem: [{type: paragraph, text: 'Explain why there must be a time \(c\) with \(3 < c < 7\) such that \(P(c)=8\).'}]
+    task: 'Explain why there must be a time \(c\) with \(3 < c < 7\) such that \(P(c)=8\).'
+    skeleton: Apply continuity and endpoint values to establish that an intermediate rate occurs strictly inside a table interval.
+    params: {target: 8}
+    bindings: [{in: stem, text: 'Explain why there must be a time \(c\) with \(<<t1>> < c < <<t2>>\) such that \(P(c)=<<target>>\).'}]
+    answer: {text: 'By the Intermediate Value Theorem, there is a time \(c\) with \(3 < c < 7\) and \(P(c)=8\).'}
+    solution:
+      - {type: paragraph, text: 'The function \(P\) is continuous on \([3,7]\). Since \(P(3)=10\) and \(P(7)=7\), the value 8 lies strictly between the endpoint values. The Intermediate Value Theorem guarantees some \(c\) with \(3 < c < 7\) and \(P(c)=8\).'}
+    methods: [{name: intermediate-value-theorem, summary: 'Use continuity on the closed interval and show that the target lies strictly between the endpoint values.'}]
+    space: {pages: 1, fits: 'The continuity statement, endpoint comparison, and conclusion fit in a few lines.'}
+    rubric:
+      - id: a1
+        skill_group: '3.B-3.D'
+        kind: justification
+        earns: 'States that \(P\) is continuous on \([3,7]\) and identifies 10 and 7 as its endpoint values.'
+        not_earned: 'Does not establish continuity on the interval or gives an incorrect endpoint value.'
+        methods: [intermediate-value-theorem]
+        examples:
+          earning: {response: '\(P\) is continuous on \([3,7]\), with \(P(3)=10\) and \(P(7)=7\).', verdict: 'Earned: continuity and both endpoint values are stated.'}
+          not_earning: {response: '\(P\) is continuous at \(t=5\).', verdict: 'Not earned: continuity at one interior point is insufficient.'}
+      - id: a2
+        skill_group: '3.E-3.G'
+        kind: justification
+        earns: 'Shows that 8 is strictly between the endpoint values and uses continuity to conclude that \(P(c)=8\) for some \(c\) with \(3 < c < 7\).'
+        not_earned: 'Claims existence without the endpoint comparison, or gives only a point in the closed interval.'
+        methods: [intermediate-value-theorem]
+        depends: {rule: requires, point: a1}
+        examples:
+          earning: {response: 'On \([3,7]\), \(P\) is continuous and \(P(7)=7 < 8 < 10=P(3)\), so \(P(c)=8\) for some \(3 < c < 7\) by the Intermediate Value Theorem.', verdict: 'Earned: continuity and the strict endpoint comparison support the IVT conclusion.'}
+          not_earning: {response: 'The endpoint values differ, so \(P(c)=8\) for some \(c\).', verdict: 'Not earned: does not show that 8 is between those values.'}
+  - part: b
+    slot: {strand: u5-mvt, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 5, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem:
+      - {type: paragraph, text: 'For this part, assume also that \(P\) is differentiable on \((0,10)\).'}
+      - {type: paragraph, text: 'Explain why there is a time \(d\) with \(0 < d < 10\) such that \(P''(d)=\frac{1}{2}\).'}
+    task: 'Explain why there is a time \(d\) with \(0 < d < 10\) such that \(P''(d)=\frac{1}{2}\).'
+    skeleton: Apply the Mean Value Theorem to a continuous rate function differentiable on the interval between two tabulated times.
+    params: {slope_numerator: 1, slope_denominator: 2}
+    bindings:
+      - {in: stem, at: '0', text: 'For this part, assume also that \(P\) is differentiable on \((<<t0>>,<<t3>>)\).'}
+      - {in: stem, at: '1', text: 'Explain why there is a time \(d\) with \(<<t0>> < d < <<t3>>\) such that \(P''(d)=\frac{<<slope_numerator>>}{<<slope_denominator>>}\).'}
+    answer: {text: 'By the Mean Value Theorem, there is a time \(d\) with \(0 < d < 10\) and \(P''(d)=\frac{1}{2}\).'}
+    solution:
+      - {type: paragraph, text: 'Because \(P\) is continuous on \([0,10]\) and differentiable on \((0,10)\), the Mean Value Theorem applies. It gives a \(d\) in \((0,10)\) for which \(P''(d)=\frac{P(10)-P(0)}{10-0}=\frac{11-6}{10-0}=\frac{1}{2}\).'}
+    methods: [{name: mean-value-theorem, summary: 'Verify the hypotheses and equate a derivative value at an interior point with the secant slope.'}]
+    space: {pages: 1, fits: 'The hypotheses and secant slope calculation fit in a few lines.'}
+    rubric:
+      - id: b1
+        skill_group: '3.B-3.D'
+        kind: justification
+        earns: 'States that \(P\) is continuous on \([0,10]\) and differentiable on \((0,10)\).'
+        not_earned: 'Does not establish both hypotheses on the required intervals.'
+        methods: [mean-value-theorem]
+        examples:
+          earning: {response: '\(P\) is continuous on \([0,10]\) and differentiable on \((0,10)\).', verdict: 'Earned: both hypotheses are stated on the required intervals.'}
+          not_earning: {response: '\(P\) is continuous on \([0,10]\).', verdict: 'Not earned: differentiability on the open interval is missing.'}
+      - id: b2
+        skill_group: '3.E-3.G'
+        kind: justification
+        earns: 'Computes the secant slope \(\frac{11-6}{10-0}=\frac{1}{2}\) and uses the Mean Value Theorem or equivalent reasoning to conclude \(P''(d)=\frac{1}{2}\) for some \(d\) in \((0,10)\).'
+        not_earned: 'Uses an incorrect quotient, or does not connect the quotient to an interior derivative value.'
+        methods: [mean-value-theorem]
+        depends: {rule: requires, point: b1}
+        examples:
+          earning: {response: '\(P\) is continuous on \([0,10]\) and differentiable on \((0,10)\). The Mean Value Theorem gives a \(d\) in \((0,10)\) where \(P''(d)=\frac{11-6}{10-0}=\frac{1}{2}\).', verdict: 'Earned: both hypotheses hold and the secant slope is correctly tied to an interior derivative.'}
+          not_earning: {response: '\(\frac{11-6}{10-0}=\frac{1}{2}\).', verdict: 'Not earned: a secant slope alone does not state the MVT conclusion.'}
+  - part: c
+    slot: {strand: u6-riemann, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 6, skill_groups: ['2.A-2.B', '2.C-2.E', '1.E-1.F']}
+    stem: [{type: paragraph, text: 'Estimate the change in volume from \(t=0\) to \(t=10\) by modeling the rate as linear between consecutive entries. Show the contribution from each subinterval and include units.'}]
+    task: 'Estimate the change in volume from \(t=0\) to \(t=10\) by modeling the rate as linear between consecutive entries'
+    skeleton: Estimate a change in volume by summing trapezoid areas from adjacent tabulated rates over their unequal time widths.
+    params: {}
+    bindings:
+      - {in: stem, text: 'Estimate the change in volume from \(t=<<t0>>\) to \(t=<<t3>>\) by modeling the rate as linear between consecutive entries. Show the contribution from each subinterval and include units.'}
+    answer: {text: 'The volume increased by approximately 85 liters.', value: '85'}
+    solution:
+      - {type: paragraph, text: 'The widths of the three intervals are 3, 4, and 3 minutes. The trapezoidal estimate is'}
+      - {type: math-display, tex: '\frac{3}{2}(6+10)+\frac{4}{2}(10+7)+\frac{3}{2}(7+11)=85'}
+      - {type: paragraph, text: 'The volume increased by approximately 85 liters.'}
+    methods:
+      - {name: trapezoidal-sum, summary: 'Multiply each time width by the mean of its two endpoint rates, then add the products.'}
+      - {name: piecewise-linear-integration, summary: 'Integrate each linear rate model over its subinterval and add the resulting changes in volume.'}
+    space: {pages: 1, fits: 'The three trapezoid contributions and total fit in a few lines.'}
+    rubric:
+      - id: c1
+        skill_group: '2.A-2.B'
+        kind: procedure
+        earns: 'Represents the estimate as a sum of trapezoid areas using adjacent tabulated rates and the corresponding time widths. Equivalent work such as integrating each linear rate model also earns the point.'
+        not_earned: 'Uses nonadjacent rates, incorrect widths, or a sum that is not a trapezoidal estimate.'
+        methods: [trapezoidal-sum, piecewise-linear-integration]
+        examples:
+          earning: {response: '\(\frac{3}{2}(6+10)+\frac{4}{2}(10+7)+\frac{3}{2}(7+11)\)', verdict: 'Earned: each interval width multiplies the average of its endpoint rates.'}
+          not_earning: {response: '\(3(6)+4(10)+3(7)\)', verdict: 'Not earned: this is not the trapezoidal estimate.'}
+      - id: c2
+        skill_group: '2.C-2.E'
+        kind: procedure
+        earns: 'Evaluates the stated sum of linear-model contributions correctly. Award after a copied rate or width error if the stated work still integrates a linear rate model on each subinterval.'
+        not_earned: 'Evaluates the stated sum incorrectly, gives no evaluable sum, or evaluates a sum that does not represent linear-model contributions.'
+        methods: [trapezoidal-sum, piecewise-linear-integration]
+        depends: {rule: follows, point: c1}
+        examples:
+          earning: {response: '\(\frac{2}{2}(6+10)+\frac{4}{2}(10+7)+\frac{3}{2}(7+11)=16+34+27=77\)', verdict: 'Earned: by follow-through, the first width is wrong, but the stated trapezoidal sum is evaluated correctly.'}
+          not_earning: {response: '\(24+34+27=84\)', verdict: 'Not earned: the sum is evaluated incorrectly.'}
+      - id: c3
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Reports the estimated volume increase as 85 liters or gives the result of the student''s own linear-model work in liters, including after an arithmetic error.'
+        not_earned: 'Gives a value that disagrees with both the correct estimate and the student''s trapezoidal work, or omits or misstates the units.'
+        units: liters
+        methods: [trapezoidal-sum, piecewise-linear-integration]
+        depends: {rule: follows, point: c2}
+        examples:
+          earning: {response: '\(24+34+27=84\), so the volume increased by about 84 liters.', verdict: 'Earned: by follow-through, the student reports the result of their trapezoidal work in liters.'}
+          not_earning: {response: '85 liters per minute.', verdict: 'Not earned: this is a rate unit.'}
+  - part: d
+    slot: {strand: u4-rate-meaning, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 4, skill_groups: ['3.E-3.G', '4.A-4.E']}
+    stem: [{type: paragraph, text: 'Interpret the table entry \(P(3)=10\) in terms of the volume, including units.'}]
+    task: 'Interpret the table entry \(P(3)=10\) in terms of the volume'
+    skeleton: Interpret a tabulated instantaneous rate at a specified time in its stated context and units.
+    params: {}
+    bindings: [{in: stem, text: 'Interpret the table entry \(P(<<t1>>)=<<p1>>\) in terms of the volume, including units.'}]
+    answer: {text: 'At 3 minutes, the volume is increasing at 10 liters per minute.'}
+    solution: [{type: paragraph, text: 'At 3 minutes, the volume is increasing at 10 liters per minute.'}]
+    methods: [{name: interpret-tabulated-rate, summary: 'Read the table input as elapsed time and the output as the instantaneous rate of change of volume at that time.'}]
+    space: {pages: 1, fits: 'The interpretation fits in one sentence.'}
+    rubric:
+      - id: d1
+        skill_group: '3.E-3.G'
+        kind: interpretation
+        earns: 'Identifies 3 minutes as the instant and states that the volume is increasing at that time.'
+        not_earned: 'Omits the elapsed time, describes an interval, or gives the wrong direction of change.'
+        methods: [interpret-tabulated-rate]
+        examples:
+          earning: {response: 'At 3 minutes, the volume is increasing.', verdict: 'Earned: identifies the elapsed time and direction of change.'}
+          not_earning: {response: 'During the first 3 minutes, the volume increases by 10 liters.', verdict: 'Not earned: treats a rate at an instant as an accumulated amount over an interval.'}
+      - id: d2
+        skill_group: '4.A-4.E'
+        kind: units
+        earns: 'States the rate as 10 liters per minute.'
+        not_earned: 'Gives the wrong magnitude, omits units, or gives volume units instead of rate units.'
+        units: liters per minute
+        methods: [interpret-tabulated-rate]
+        examples:
+          earning: {response: 'The rate is 10 liters per minute.', verdict: 'Earned: gives the correct magnitude and rate units.'}
+          not_earning: {response: 'The rate is 10 liters.', verdict: 'Not earned: liters alone measure an amount.'}
