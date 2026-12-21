@@ -1,0 +1,62 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q01
+slot:
+  number: 30
+  module: mcq-b
+  unit: 1
+  strand: u1-asymptotes
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator: {class: neutral, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: easy
+  seconds: 110
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: interpret, given: graph-f, concept: asymptote-statements-from-graph}
+stem:
+- type: paragraph
+  text: The graph of the function \(f\) is shown. Which statement about its asymptotes is true?
+- type: figure
+figure:
+  spec: figures/bc-4-mcq-b-q01.fig.yaml
+  svg: figures/bc-4-mcq-b-q01.svg
+  alt: Graph of the curves y = f(x) and f-right on the interval from x = −4 to 6, with no marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (−4, about 1.17), rises to (1.8, 6). Reading from left to right, the curve f-right starts at (2.2, −4), rises to (6, 0.75). The curve f-right crosses the x-axis from below to above at x = 3.
+options:
+  A: The graph has a horizontal asymptote at \(y=0\).
+  B: The graph has a vertical asymptote at \(x=1\).
+  C: The graph has a horizontal asymptote at \(x=2\).
+  D: The graph has a vertical asymptote at \(x=2\).
+key: D
+solution:
+- type: paragraph
+  text: As \(x\) approaches 2 from either side, the function values grow without bound in magnitude, so \(x=2\) is a vertical asymptote. As \(x\) tends to either infinity, the graph approaches 1, giving the horizontal asymptote \(y=1\).
+methods:
+- name: inspect-end-behavior
+  summary: Read the unbounded behavior near the vertical line and the limiting height at both ends of the graph.
+- name: rational-function-limits
+  summary: Evaluate the one-sided limits at the denominator zero and the end behavior as x tends to either infinity.
+distractors:
+- option: A
+  error: confuse-axis-with-limit
+  note: Assumes the x-axis is the horizontal asymptote without reading the end behavior.
+- option: B
+  error: shift-vertical-asymptote
+  note: Reads the nearby tick mark instead of the line where both branches diverge.
+- option: C
+  error: swap-asymptote-orientations
+  note: Names a vertical line as a horizontal asymptote.
+skeleton: Read the end behavior of a two-branch rational graph to identify its asymptotes.
+params: {vertical: 2, horizontal: 1}
+bindings:
+- {in: figure, at: curves.f-left.expr, text: '<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)'}
+- {in: figure, at: curves.f-left.label, text: 'y = f(x)'}
+- {in: figure, at: curves.f-right.expr, text: '<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)'}
+task: Which statement about its asymptotes is true?

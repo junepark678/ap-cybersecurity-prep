@@ -1,0 +1,76 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q05
+slot:
+  number: 5
+  module: mcq-a
+  unit: 5
+  strand: u5-mvt
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: count
+    given: graph-f
+    concept: mvt-points-count-from-graph
+stem:
+- type: paragraph
+  text: The graph of \(f(x)=x^3-3x\) is shown on the interval \([-2,2]\). How many values of \(c\) in \((-2,2)\) satisfy the conclusion of the Mean Value Theorem on \([-2,2]\)?
+- type: figure
+figure:
+  spec: figures/bc-4-mcq-a-q05.fig.yaml
+  svg: figures/bc-4-mcq-a-q05.svg
+  alt: Graph of the curve y = f(x) on the interval from x = −2 to 2, with no marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (−2, −2), rises to a high point at (−1, 2), falls to a low point at (1, −2) and rises to (2, 2). The curve y = f(x) crosses the x-axis from below to above at x = about −1.73, crosses the x-axis from above to below at x = 0 and crosses the x-axis from below to above at x = about 1.73.
+options:
+  A: \(2\)
+  B: \(7\)
+  C: \(13\)
+  D: \(19\)
+key: A
+solution:
+- type: paragraph
+  text: \(f(-2)=-2\) and \(f(2)=2\), so the secant slope is 1. The MVT values satisfy \(\frac{df}{dx}(c)=1\). For the displayed cubic, solving the derivative equation gives two interior values, \(c=\pm 2/\sqrt{3}\). Thus the count is 2.
+methods:
+- name: solve-secant-slope-equation
+  summary: Compute the endpoint secant slope and count intersections of the derivative with that slope.
+- name: read-parallel-tangents
+  summary: Draw or imagine the secant through the endpoints and count interior tangents parallel to it.
+distractors:
+- option: B
+  error: count-intercepts-critical-points-and-endpoints
+  note: Counts the three x-intercepts, two critical points, and two endpoints to get seven locations.
+- option: C
+  error: add-unrelated-feature-counts
+  note: Adds seven graph locations to the six upward or downward row changes in the written graph description, obtaining thirteen.
+- option: D
+  error: multiply-feature-counts
+  note: Multiplies the seven distinct intercept, turning, and endpoint locations by the number of monotonic branches plus one, obtaining nineteen.
+skeleton: Find the endpoint secant slope of a smooth cubic graph and count interior points with matching tangent slope.
+params:
+  left: -2
+  right: 2
+  coefficient: 3
+bindings:
+- in: stem
+  at: '0'
+  text: 'The graph of \(f(x)=x^3-<<coefficient>>x\) is shown on the interval \([<<left>>,<<right>>]\). How many values of \(c\) in \((<<left>>,<<right>>)\) satisfy the conclusion of the Mean Value Theorem on \([<<left>>,<<right>>]\)?'
+- in: figure
+  at: curves.f.expr
+  text: x^3-<<coefficient>>*x
+- in: figure
+  at: curves.f.label
+  text: y = f(x)
+task: How many values of \(c\) in \((-2,2)\) satisfy the conclusion of the Mean Value Theorem on \([-2,2]\)?

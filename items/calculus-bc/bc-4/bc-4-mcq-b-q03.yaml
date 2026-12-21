@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q03
+slot:
+  number: 32
+  module: mcq-b
+  unit: 9
+  strand: u9-parametric-arc-length
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: exponential
+  context: applied
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: words, concept: path-length-of-described-motion}
+stem:
+- type: paragraph
+  text: A small inspection cart moves in a straight horizontal corridor at a constant rate while its height changes. Its horizontal position is x(t)=2t meters and its height is y(t)=e^t meters for 0≤t≤1 minute. What distance does the cart travel during this minute, to the nearest thousandth of a meter?
+options:
+  A: \(2.607\)
+  B: \(2.718\)
+  C: \(2.828\)
+  D: \(3.142\)
+key: A
+solution:
+- type: paragraph
+  text: The speed is \(\sqrt{(dx/dt)^2+(dy/dt)^2}=\sqrt{4+e^{2t}}\). The distance is the integral of this speed from 0 to 1, approximately 2.607 meters.
+methods:
+- name: parametric-speed-integral
+  summary: Differentiate each coordinate, form the speed, and numerically integrate over the time interval.
+- name: arc-length-formula
+  summary: Apply the arc-length formula to the parametric path and evaluate the definite integral numerically.
+distractors:
+- option: B
+  error: use-vertical-change-only
+  note: Reports the change in height and ignores horizontal travel.
+- option: C
+  error: add-component-changes
+  note: Adds horizontal displacement to a mistaken underestimate of vertical displacement.
+- option: D
+  error: omit-square-root-speed
+  note: Integrates the sum of squared component rates instead of its square root.
+skeleton: Integrate the speed of a parametric exponential path over a fixed time interval.
+scenario: {setting: narrow inspection corridor, objects: [small inspection cart, corridor floor]}
+params: {horizontal_rate: 2, time_start: 0, time_end: 1}
+bindings:
+- in: stem
+  at: '0'
+  text: >-
+    Its horizontal position is x(t)=<<horizontal_rate>>t meters and its height is y(t)=e^t meters for <<time_start>>≤t≤<<time_end>> minute.
+- {in: stem, at: '0', text: 'What distance does the cart travel during this minute, to the nearest thousandth of a meter?'}
+task: What distance does the cart travel during this minute, to the nearest thousandth of a meter?
+calculator_path:
+- op: integral
+  expr: sqrt(4+e^(2*x))
+  from: '0'
+  to: '1'
+  reads: The definite integral is approximately 2.607 meters.
