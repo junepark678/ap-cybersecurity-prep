@@ -721,7 +721,8 @@ def test_the_projection_conforms_with_only_the_missing_slot_warning(
     assert f"{48 - len(items)} of 48 slots have no item" in out + err
     code, out, err = run(capsys, "keys", str(path))
     assert code == 0, err
-    assert f"{len(mcq)} of 42 keys drafted" in out + err
+    if len(mcq) < 42:  # no warning once every multiple-choice key is drafted
+        assert f"{len(mcq)} of 42 keys drafted" in out + err
     assert f"{free} of 6 free-response questions drafted" in out + err
 
 
