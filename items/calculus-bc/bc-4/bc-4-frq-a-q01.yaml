@@ -4,39 +4,40 @@ form: bc-4
 id: bc-4-frq-a-q01
 slot: {number: 1, module: frq-a, scope: ab-common, theme: area-volume, archetype: area-volume-calc, setting: none, representations: [graphical], figure: region, practice_points: [5, 1, 1, 2]}
 stem:
-  - {type: paragraph, text: 'The shaded region \(R\) is bounded by the graphs of \(f(x)=2x\) and \(g(x)=x^2\), as shown. The curves intersect at \(x=0\) and \(x=2\).'}
+  - {type: paragraph, text: 'The shaded region \(R\) is bounded by the y-axis and \(f(x)=x+1.5\), \(g(x)=x^5+0.35\sin(x)\) (radians). Let \(b\) be the x-coordinate of their positive intersection, as shown.'}
   - {type: figure}
 figure:
   spec: figures/bc-4-frq-a-q01.fig.yaml
   svg: figures/bc-4-frq-a-q01.svg
-  alt: 'Graph of y = 2x and y = x^2 with the region between them shaded from x = 0 to x = 2, and 2 marked points.'
-  long_description: 'Reading from left to right, the curve y = 2x starts at (−0.5, −1), rises to (2.1, 4.2). The curve y = 2x crosses the x-axis from below to above at x = 0. Reading from left to right, the curve y = x^2 starts at (−0.5, 0.25), falls to a low point at (0, 0) and rises to (2.1, 4.41). The curve y = x^2 touches the x-axis without crossing it at x = 0. The shaded region is bounded above by the curve y = 2x and below by the curve y = x^2; the two curves meet at (0, 0) on the left and (2, 4) on the right, and the region lies between them. The curve y = 2x has the marked points (0, 0) (labelled) and (2, 4) (labelled).'
-params: {line_slope: 2, power: 2, left: 0, right: 2}
+  alt: 'Graph of y = x + 1.5 and y = x^5 + 0.35 sin(x) with the region between them shaded from x = 0 to the point where the curves meet, and no marked points.'
+  long_description: 'Reading from left to right, the curve y = x + 1.5 starts at (0, 1.5), rises to (1.25, 2.75). Reading from left to right, the curve y = x^5 + 0.35 sin(x) starts at (0, 0), rises to (1.25, about 3.38). The shaded region is bounded above by the curve y = x + 1.5, below by the curve y = x^5 + 0.35 sin(x) and on the left by the vertical line x = 0; on the right the two curves meet at (about 1.19, about 2.69).'
+params: {offset: 1.5, power: 5, scale: 0.35, left: 0}
 bindings:
-  - {in: stem, text: 'The shaded region \(R\) is bounded by the graphs of \(f(x)=<<line_slope>>x\) and \(g(x)=x^<<power>>\), as shown. The curves intersect at \(x=<<left>>\) and \(x=<<right>>\).'}
-  - {in: figure, at: curves.line.expr, text: '<<line_slope>>*x'}
-  - {in: figure, at: curves.parabola.expr, text: 'x^<<power>>'}
-  - {in: figure, at: curves.line.label, text: 'y = <<line_slope>>x'}
-  - {in: figure, at: curves.parabola.label, text: 'y = x^2'}
+  - {in: stem, text: 'The shaded region \(R\) is bounded by the y-axis and \(f(x)=x+<<offset>>\), \(g(x)=x^<<power>>+<<scale>>\sin(x)\) (radians). Let \(b\) be the x-coordinate of their positive intersection, as shown.'}
+  - {in: figure, at: curves.line.expr, text: 'x+<<offset>>'}
+  - {in: figure, at: curves.quintic.expr, text: 'x^<<power>>+<<scale>>*sin(x)'}
+  - {in: figure, at: curves.line.label, text: 'y = x + <<offset>>'}
+  - {in: figure, at: curves.quintic.label, text: 'y = x^<<power>> + <<scale>> sin(x)'}
   - {in: figure, at: region.from, text: '<<left>>'}
-  - {in: figure, at: region.to, text: '<<right>>'}
+  - {in: figure, at: region.to, text: intersection}
 parts:
   - part: a
     slot: {strand: u8-area, calculator: {class: active, ops: [intersect, integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
     tags: {unit: 8, skill_groups: ['1.C-1.D', '1.E-1.F', '4.A-4.E']}
-    stem: [{type: paragraph, text: 'Find the area of \(R\). Show the definite integral you evaluate and give the area to three decimal places.'}]
-    task: Find the area of \(R\). Show the definite integral you evaluate and give the area to three decimal places.
-    skeleton: Find the intersections, integrate upper minus lower, and report the area to three decimals.
-    params: {}
+    stem: [{type: paragraph, text: 'Use a calculator to find \(b\) in \((1, 1.25)\), then find the area of \(R\) in square units by showing and evaluating the definite integral from \(0\) to \(b\). Use the unrounded intersection value and report the area to three decimal places.'}]
+    task: Use a calculator to find \(b\) in \((1, 1.25)\), then find the area of \(R\) in square units by showing and evaluating the definite integral from \(0\) to \(b\). Use the unrounded intersection value and report the area to three decimal places.
+    skeleton: Use a calculator to find b, then integrate f-g from the left bound to b. Report the area in square units to three decimals.
+    params: {lower: 1, upper: 1.25}
     bindings:
-      - {in: path, text: '<<line_slope>>*x-x^<<power>>'}
+      - {in: stem, at: '0', text: 'Use a calculator to find \(b\) in \((<<lower>>, <<upper>>)\), then find the area of \(R\) in square units by showing and evaluating the definite integral from \(0\) to \(b\). Use the unrounded intersection value and report the area to three decimal places.'}
+      - {in: path, text: '(x+1.5)-(x^5+0.35*sin(x))'}
     calculator_path:
-      - {op: intersect, exprs: ['2*x', 'x^2'], interval: ['0', '2'], reads: 'Intersections at x = 0 and x = 2; use the bounds 0 and 2.'}
-      - {op: integral, expr: '2*x-x^2', from: '0', to: '2', reads: 'Area = 1.333333333..., which rounds to 1.333.'}
-    answer: {text: 'The area is \(1.333\) square units.', value: '1.333'}
+      - {op: intersect, exprs: ['x+1.5', 'x^5+0.35*sin(x)'], interval: ['1', '1.25'], reads: 'The positive intersection is b = 1.1876658219808787; retain full precision.'}
+      - {op: integral, expr: '(x+1.5)-(x^5+0.35*sin(x))', from: '0', to: '1.1876658219808787', reads: 'Area = 1.799862283061969, which rounds to 1.800 or truncates to 1.799.'}
+    answer: {text: 'The area is \(1.800\) square units.', value: '1.800'}
     solution:
-      - {type: math-display, tex: '\text{Area} = \int_0^2 (2x-x^2)\,dx = \left[x^2-\frac{x^3}{3}\right]_0^2 = \frac{4}{3} \approx 1.333'}
-      - {type: paragraph, text: 'The area is \(1.333\) square units.'}
+      - {type: math-display, tex: 'b \approx 1.1876658219808787; \quad \text{Area} = \int_0^b [(x+1.5)-(x^5+0.35\sin x)]\,dx = 1.799862283061969 \approx 1.800'}
+      - {type: paragraph, text: 'The area is \(1.800\) square units.'}
     methods:
       - {name: upper-minus-lower, summary: Integrate the upper curve minus the lower curve between the intersection points.}
       - {name: calculator-area, summary: Use the intersection and definite-integral operations on the displayed curves.}
@@ -45,24 +46,24 @@ parts:
       - id: a1
         skill_group: '1.C-1.D'
         kind: setup
-        earns: 'Gives an integral of upper minus lower over the full bounded interval, \(\int_0^2 (2x-x^2)\,dx\), or an equivalent setup.'
+        earns: 'Gives an integral of upper minus lower over the full bounded interval, \(\int_0^b [(x+1.5)-(x^5+0.35\sin x)]\,dx\), or an equivalent setup.'
         not_earned: 'Reverses upper and lower, uses incorrect limits, or integrates only one curve.'
-        setup: 'The upper function minus lower function integrated from \(x=0\) to \(x=2\).'
+        setup: 'The upper function minus lower function integrated from \(x=0\) to \(x=b\).'
         methods: [upper-minus-lower, calculator-area]
         examples:
-          earning: {response: '\(\int_0^2(2x-x^2)\,dx\)', verdict: 'Earned: this is upper minus lower over the complete region.'}
-          not_earning: {response: '\(\int_0^2(x^2-2x)\,dx\)', verdict: 'Not earned: the integrand is lower minus upper and gives negative signed area.'}
+          earning: {response: '\(\int_0^b[(x+1.5)-(x^5+0.35\sin x)]\,dx\)', verdict: 'Earned: this is upper minus lower over the complete region.'}
+          not_earning: {response: '\(\int_0^b[(x^5+0.35\sin x)-(x+1.5)]\,dx\)', verdict: 'Not earned: the integrand is lower minus upper and gives negative signed area.'}
       - id: a2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Evaluates the correct area integral as 1.333 to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if the correct integral setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 1.333.'
-        not_earned: 'Gives an incorrect value or reports a value unsupported by the correct integral.'
+        earns: 'Shows calculator evidence for the crossing \(b\approx1.18766582198087863655\ldots\) (intersect on the curves in (1,1.25)), or an equivalent full-precision root command and evaluated result; evaluates the correct area as 1.800 rounded or 1.799 truncated. A graph estimate of 1.19 alone is insufficient. Setup alone does not earn this point. Exact evaluation earns with the correct setup and crossing evidence; longer decimal approximation must begin with 1.799.'
+        not_earned: 'Uses 1.19 based only on the graph without calculator crossing evidence, gives an incorrect value, or reports a value unsupported by the correct integral.'
         depends: {rule: requires, point: a1}
-        rounding: {accepted: ['1.333'], premature: null}
+        rounding: {accepted: ['1.800', '1.799'], premature: null}
         methods: [upper-minus-lower, calculator-area]
         examples:
-          earning: {response: '\(\int_0^2(2x-x^2)\,dx=\frac43\approx1.333\)', verdict: 'Earned: the value is correctly evaluated and rounded.'}
-          not_earning: {response: '\(\int_0^2(2x-x^2)\,dx=1.300\)', verdict: 'Not earned: the integral is evaluated incorrectly.'}
+          earning: {response: '\(b=1.18766582198087863655\ldots\) from the calculator intersection; \(\int_0^b[(x+1.5)-(x^5+0.35\sin x)]\,dx=1.799862283061969\approx1.800\)', verdict: 'Earned: the calculator crossing and its full-precision bound are shown, and the correct integral is evaluated and rounded.'}
+          not_earning: {response: '\(b\approx1.19\) read from the graph; area reported as 1.700.', verdict: 'Not earned: 1.19 is only a graph estimate; no calculator crossing evidence or valid evaluation is shown.'}
       - id: a3
         skill_group: '4.A-4.E'
         kind: units
@@ -72,50 +73,50 @@ parts:
         depends: {rule: follows, point: a2}
         methods: [upper-minus-lower, calculator-area]
         examples:
-          earning: {response: 'The area is 1.300 square units.', verdict: 'Earned: the area quantity has appropriate units despite the numerical error.'}
-          not_earning: {response: 'The area is 1.333 cubic units.', verdict: 'Not earned: cubic units measure volume.'}
+          earning: {response: 'The area is 1.800 square units.', verdict: 'Earned: the area quantity has appropriate units.'}
+          not_earning: {response: 'The area is 1.800 cubic units.', verdict: 'Not earned: cubic units measure volume.'}
   - part: b
     slot: {strand: u8-volume-revolution, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
     tags: {unit: 8, skill_groups: ['1.C-1.D', '1.E-1.F', '4.A-4.E']}
-    stem: [{type: paragraph, text: 'The region \(R\) is revolved about the \(x\)-axis. Find the volume of the resulting solid. Show your integral and give the volume to three decimal places.'}]
-    task: The region \(R\) is revolved about the \(x\)-axis. Find the volume of the resulting solid. Show your integral and give the volume to three decimal places.
+    stem: [{type: paragraph, text: 'The region \(R\) is revolved about the \(x\)-axis. Find the volume of the resulting solid, in cubic units. Show your integral and give the volume to three decimal places.'}]
+    task: The region \(R\) is revolved about the \(x\)-axis. Find the volume of the resulting solid, in cubic units. Show your integral and give the volume to three decimal places.
     skeleton: Use washers with the upper curve as the outer radius and the lower curve as the inner radius.
     params: {}
     bindings:
-      - {in: path, text: 'pi*((2*x)^2-(x^2)^2)'}
+      - {in: path, text: 'pi*((x+1.5)^2-(x^5+0.35*sin(x))^2)'}
     calculator_path:
-      - {op: integral, expr: 'pi*((2*x)^2-(x^2)^2)', from: '0', to: '2', reads: 'Washer volume = 13.404128655..., which rounds to 13.404.'}
-    answer: {text: 'The volume is \(13.404\) cubic units.', value: '13.404'}
+      - {op: integral, expr: 'pi*((x+1.5)^2-(x^5+0.35*sin(x))^2)', from: '0', to: '1.1876658219808787', reads: 'Washer volume = 13.874207410484045, which rounds to 13.874.'}
+    answer: {text: 'The volume is \(13.874\) cubic units.', value: '13.874'}
     solution:
-      - {type: math-display, tex: 'V = \pi\int_0^2\left((2x)^2-(x^2)^2\right)\,dx = \pi\int_0^2(4x^2-x^4)\,dx = \frac{64\pi}{15} \approx 13.404'}
-      - {type: paragraph, text: 'The volume is \(13.404\) cubic units.'}
+      - {type: math-display, tex: 'V = \pi\int_0^b[(x+1.5)^2-(x^5+0.35\sin x)^2]\,dx=13.874207410484045\approx13.874'}
+      - {type: paragraph, text: 'The volume is \(13.874\) cubic units.'}
     methods:
       - {name: washer-method, summary: Integrate pi times outer radius squared minus inner radius squared.}
       - {name: calculator-washers, summary: Evaluate the definite washer integral on the supplied bounds.}
       - {name: cylindrical-shells, summary: Integrate 2 pi times radius times shell height over the full region.}
-    space: {pages: 1, fits: 'The radii and volume integral fit in a few lines.'}
+    space: {pages: 1, fits: 'The outer and inner radii and washer subtraction fit in a few lines.'}
     rubric:
       - id: b1
         skill_group: '1.C-1.D'
         kind: setup
-        earns: 'Gives any equivalent correct volume setup over the full region, including washers \(\pi\int_0^2((2x)^2-(x^2)^2)\,dx\) or shells \(2\pi\int_0^4 y(\sqrt y-y/2)\,dy\). Shells are accepted as an equivalent setup.'
+        earns: 'Gives a washer setup \(\pi\int_0^b[(x+1.5)^2-(x^5+0.35\sin x)^2]dx\), or an equivalent setup. Shells are accepted as \(2\pi\int_0^{b+1.5} y[g^{-1}(y)-\max(0,y-1.5)]\,dy\), or any equivalent shell setup with height \(g^{-1}(y)-\max(0,y-1.5)\) for \(0\le y\le b+1.5\).'
         not_earned: 'Does not give a correct volume setup or uses incorrect radii, shell height, or bounds.'
         setup: 'An equivalent washer or cylindrical-shell volume integral over the full region.'
         methods: [washer-method, calculator-washers, cylindrical-shells]
         examples:
-          earning: {response: '\(2\pi\int_0^4 y(\sqrt y-y/2)\,dy\)', verdict: 'Earned: this equivalent shell setup uses the correct radius, height, and bounds.'}
-          not_earning: {response: '\(\pi\int_0^2(x^2)^2\,dx\)', verdict: 'Not earned: this integrates only the inner disk area and omits the outer disk.'}
+          earning: {response: '\(\pi\int_0^b[(x+1.5)^2-(x^5+0.35\sin x)^2]dx\)', verdict: 'Earned: this washer setup uses the correct radii and full interval.'}
+          not_earning: {response: '\(\pi\int_0^b(x^5+0.35\sin x)^2\,dx\)', verdict: 'Not earned: this integrates only the inner disk and omits the outer disk.'}
       - id: b2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Evaluates a correct equivalent volume setup as 13.404 to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if a correct equivalent integral setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 13.404.'
+        earns: 'Evaluates a correct volume setup as 13.874; setup alone does not earn this point. An equivalent exact evaluation earns credit when supported by the correct setup. A longer decimal approximation must begin with 13.874.'
         not_earned: 'Does not give a correct volume evaluation or reports a value unsupported by a correct setup.'
         depends: {rule: requires, point: b1}
-        rounding: {accepted: ['13.404'], premature: null}
+        rounding: {accepted: ['13.874'], premature: '13.873'}
         methods: [washer-method, calculator-washers, cylindrical-shells]
         examples:
-          earning: {response: '\(2\pi\int_0^4 y(\sqrt y-y/2)\,dy=\frac{64\pi}{15}\approx13.404\)', verdict: 'Earned: the equivalent shell integral is correctly evaluated.'}
-          not_earning: {response: '\(\frac{64\pi}{15}\approx13.400\)', verdict: 'Not earned: the reported value is not correctly rounded.'}
+          earning: {response: '\(\pi\int_0^b[(x+1.5)^2-(x^5+0.35\sin x)^2]dx\approx13.874207410484045\approx13.874\)', verdict: 'Earned: the washer integral is correctly evaluated.'}
+          not_earning: {response: '\(\int_0^b[(x+1.5)^2-(x^5+0.35\sin x)^2]dx\approx4.41629738172148\to4.416;\;4.416\pi\approx13.873\)', verdict: 'Not earned: rounding the unscaled integral to 4.416 before multiplying by \(\pi\) causes a premature-rounding error; the correctly rounded volume is 13.874.'}
       - id: b3
         skill_group: '4.A-4.E'
         kind: units
@@ -125,56 +126,56 @@ parts:
         depends: {rule: follows, point: b2}
         methods: [washer-method, calculator-washers, cylindrical-shells]
         examples:
-          earning: {response: 'The volume is 13.400 cubic units.', verdict: 'Earned: the volume has appropriate units despite a numerical error.'}
-          not_earning: {response: 'The volume is 13.404 square units.', verdict: 'Not earned: square units measure area.'}
+          earning: {response: 'The volume is 13.874 cubic units.', verdict: 'Earned: the volume has appropriate units.'}
+          not_earning: {response: 'The volume is 13.874 square units.', verdict: 'Not earned: square units measure area.'}
   - part: c
     slot: {strand: u8-volume-cross-section, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
     tags: {unit: 8, skill_groups: ['2.C-2.E', '1.E-1.F', '3.E-3.G']}
-    stem: [{type: paragraph, text: 'A solid has base \(R\). Each cross section perpendicular to the \(x\)-axis is a square. Find the volume of the solid. Show your integral and give the volume to three decimal places.'}]
-    task: A solid has base \(R\). Each cross section perpendicular to the \(x\)-axis is a square. Find the volume of the solid. Show your integral and give the volume to three decimal places.
-    skeleton: Integrate the square of the vertical distance between the curves over the base interval.
+    stem: [{type: paragraph, text: 'A solid has base \(R\). Cross sections perpendicular to the \(x\)-axis are isosceles right triangles with hypotenuse equal to the vertical distance between the curves. Explain how the hypotenuse determines each area, then find the volume. Show the integral and give the answer to three decimals.'}]
+    task: A solid has base \(R\). Cross sections perpendicular to the \(x\)-axis are isosceles right triangles with hypotenuse equal to the vertical distance between the curves. Explain how the hypotenuse determines each area, then find the volume. Show the integral and give the answer to three decimals.
+    skeleton: Integrate one fourth the square of the vertical distance between the curves over the base interval.
     params: {}
     bindings:
-      - {in: path, text: '(2*x-x^2)^2'}
+      - {in: path, text: '((x+1.5)-(x^5+0.35*sin(x)))^2/4'}
     calculator_path:
-      - {op: integral, expr: '(2*x-x^2)^2', from: '0', to: '2', reads: 'Square cross-section volume = 1.066666667..., which rounds to 1.067.'}
-    answer: {text: 'The volume is \(1.067\) cubic units.', value: '1.067'}
+      - {op: integral, expr: '((x+1.5)-(x^5+0.35*sin(x)))^2/4', from: '0', to: '1.1876658219808787', reads: 'Triangular cross-section volume = 0.7312883751600218, which rounds to 0.731 or truncates to 0.731.'}
+    answer: {text: 'The volume is \(0.731\) cubic units.', value: '0.731'}
     solution:
-      - {type: math-display, tex: 'V = \int_0^2(2x-x^2)^2\,dx = \int_0^2(4x^2-4x^3+x^4)\,dx = \frac{16}{15} \approx 1.067'}
-      - {type: paragraph, text: 'The side length of each square is the vertical distance (2x-x^2), so its area is (2x-x^2)^2 square units. Integrating that area from x=0 to x=2 gives the volume, \(1.067\) cubic units.'}
+      - {type: math-display, tex: 'V = \int_0^b\frac{[(x+1.5)-(x^5+0.35\sin x)]^2}{4}\,dx=0.7312883751600218\approx0.731'}
+      - {type: paragraph, text: 'For hypotenuse \(h=f(x)-g(x)\), the legs are \(h/\sqrt2\), so each triangle area is \(h^2/4\) square units. Integrating this area from 0 to b gives \(0.731\) cubic units.'}
     methods:
-      - {name: square-cross-sections, summary: Integrate the square of the vertical side length of each cross section.}
-      - {name: calculator-cross-sections, summary: Evaluate the definite integral of the squared vertical distance.}
+      - {name: isosceles-right-triangle-cross-sections, summary: Integrate one fourth the square of the triangle hypotenuse over the base interval.}
+      - {name: calculator-cross-sections, summary: Evaluate the definite integral of the one fourth the squared vertical distance.}
     space: {pages: 1, fits: 'The cross-sectional area integral and volume fit in a few lines.'}
     rubric:
       - id: c1
         skill_group: '2.C-2.E'
         kind: setup
-        earns: 'Identifies the square side as upper minus lower and sets up the integral of \( (2x-x^2)^2 \) from \(0\) to \(2\).'
-        not_earned: 'Does not square the side length, uses a single curve as the side, or uses incorrect bounds.'
-        setup: 'Integrate the square of the vertical distance between the curves from 0 to 2.'
-        methods: [square-cross-sections, calculator-cross-sections]
+        earns: 'Identifies the triangle hypotenuse as \(h=f-g\) and sets up the integral of \(h^2/4\) from 0 to b.'
+        not_earned: 'Does not use one fourth the square of the hypotenuse, or uses incorrect bounds.'
+        setup: 'Integrate one fourth the square of the vertical distance between the curves from 0 to b.'
+        methods: [isosceles-right-triangle-cross-sections, calculator-cross-sections]
         examples:
-          earning: {response: '\(\int_0^2(2x-x^2)^2\,dx\)', verdict: 'Earned: the square area is integrated over the entire base.'}
-          not_earning: {response: '\(\int_0^2(2x-x^2)\,dx\)', verdict: 'Not earned: this integrates the side length, not the square area.'}
+          earning: {response: '\(\int_0^b\frac{[(x+1.5)-(x^5+0.35\sin x)]^2}{4}\,dx\)', verdict: 'Earned: the triangular cross-sectional area is integrated over the entire base.'}
+          not_earning: {response: '\(\int_0^b[(x+1.5)-(x^5+0.35\sin x)]\,dx\)', verdict: 'Not earned: this integrates the hypotenuse, not the triangular cross-sectional area.'}
       - id: c2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Evaluates the correct cross-section volume integral as 1.067 rounded or 1.066 truncated to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if the correct squared-side setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 1.066.'
+        earns: 'Evaluates a correct cross-section volume integral as 0.731 rounded or 0.731 truncated; setup alone does not earn this point. An equivalent exact evaluation earns credit when supported by the correct setup. A longer decimal approximation must begin with 0.731.'
         not_earned: 'Gives an incorrect volume or reports a value unsupported by the correct integral.'
         depends: {rule: requires, point: c1}
-        rounding: {accepted: ['1.067', '1.066'], premature: null}
-        methods: [square-cross-sections, calculator-cross-sections]
+        rounding: {accepted: ['0.731'], premature: null}
+        methods: [isosceles-right-triangle-cross-sections, calculator-cross-sections]
         examples:
-          earning: {response: '\(\int_0^2(2x-x^2)^2\,dx=\frac{16}{15}\approx1.067\)', verdict: 'Earned: 1.067 is rounded and 1.066 is truncated consistently to three decimal places.'}
-          not_earning: {response: '\(\frac{16}{15}\approx1.060\)', verdict: 'Not earned: the exact value is not correctly rounded.'}
+          earning: {response: '\(\int_0^b\frac{[(x+1.5)-(x^5+0.35\sin x)]^2}{4}\,dx\approx0.7312883751600218\)', verdict: 'Earned: 0.731 is correctly rounded and 0.731 is correctly truncated.'}
+          not_earning: {response: '\(\int_0^b\frac{[(x+1.5)-(x^5+0.35\sin x)]^2}{4}\,dx=0.700\)', verdict: 'Not earned: the exact value is not correctly rounded.'}
       - id: c3
         skill_group: '3.E-3.G'
         kind: interpretation
-        earns: 'Explains that the square side length is the vertical distance between the curves and that integrating its square gives volume, with follow-through.'
-        not_earned: 'Does not connect the cross-section dimensions to the integrand, or describes a different cross-section shape.'
+        earns: 'Explains that the triangle hypotenuse is the vertical distance, that the area is one fourth its square, and that integrating this cross-sectional area gives volume, with follow-through.'
+        not_earned: 'Does not explain how the hypotenuse determines the triangular cross-sectional area and its link to volume, or describes a different shape.'
         depends: {rule: follows, point: c1}
-        methods: [square-cross-sections, calculator-cross-sections]
+        methods: [isosceles-right-triangle-cross-sections, calculator-cross-sections]
         examples:
-          earning: {response: 'At each \(x\), the square side is \(2x-x^2\) units, so its area is \( (2x-x^2)^2 \) square units; integrating this area over 0 to 2 gives volume in cubic units.', verdict: 'Earned: connects the side to square area and integrates that area to obtain volume with appropriate units.'}
-          not_earning: {response: 'The cross sections are circles with radius \(2x-x^2\).', verdict: 'Not earned: the prompt specifies square cross sections.'}
+          earning: {response: 'At each \(x\), the triangle hypotenuse is \(h=(x+1.5)-(x^5+0.35\sin x)\) units, so each leg is \(h/\sqrt2\) and its area is \(h^2/4=[(x+1.5)-(x^5+0.35\sin x)]^{2}/4\) square units; integrating this area over \(0\le x\le b\) gives volume in cubic units.', verdict: 'Earned: connects the side to triangular cross-sectional area and integrates that area to obtain volume with appropriate units.'}
+          not_earning: {response: 'The cross sections are squares with side \(f(x)-g(x)\).', verdict: 'Not earned: the prompt specifies isosceles right triangles, not squares.'}

@@ -24,48 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: contrast-seedling-and-adult-distribution
+  concept: comma-before-contrastive-subordinate-clause
   evidence_kind: clause-relationship
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - Marine biologists mapped eelgrass beds in two shallow coves. At one cove, loose sediment repeatedly
-    covered the seafloor after storms; at the other, the bottom remained firm. Divers also measured
-    light at several depths, since dense floating algae can shade young shoots. The team found that
-    seedlings were scarce where sediment accumulated ______
+  - Marine biologists mapped eelgrass in two shallow coves. Loose sediment often covered the bottom
+    of one cove after storms, while the other cove’s seafloor stayed firm. Divers also measured
+    light because floating algae can shade young shoots. Seedlings were scarce where sediment accumulated
+    ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', adult plants persisted on the firmer bottom'
-  B: ; adult plants persisted on the firmer bottom
-  C: ', whereas adult plants persisted on the firmer bottom'
-  D: ': adult plants persisted on the firmer bottom'
+  A: ', adult plants persisted on the firmer bottom.'
+  B: ' adult plants persisted on the firmer bottom.'
+  C: ', whereas adult plants persisted on the firmer bottom.'
+  D: ; whereas adult plants persisted on the firmer bottom.
 key: C
 support:
   quotes:
-  - seedlings were scarce where sediment accumulated
-  convention: comma-whereas-independent-clauses
+  - Seedlings were scarce where sediment accumulated
+  convention: comma-subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice C is correct. The comma plus “whereas” correctly joins the independent clauses and
-    signals the contrast between seedling scarcity and adult persistence.
+  text: Choice C is correct. “Whereas” introduces a dependent clause that contrasts with the independent
+    clause before the blank. The comma correctly separates the clauses, and the period ends the
+    sentence.
 - type: paragraph
-  text: Choice A is incorrect. The two independent clauses cannot be joined by a comma alone.
+  text: Choice A is incorrect. The text after the comma is an independent clause, so the comma alone
+    creates a comma splice.
 - type: paragraph
-  text: Choice B is incorrect. The printed comma before the blank would create an invalid comma-semicolon
-    sequence.
+  text: Choice B is incorrect. The independent clauses run together without a joining mark or conjunction.
 - type: paragraph
-  text: Choice D is incorrect. The printed comma before the blank would create an invalid comma-colon
-    sequence.
+  text: Choice D is incorrect. “Whereas” makes the second clause dependent; a semicolon cannot join
+    an independent clause directly to a subordinate clause.
 distractors:
 - option: A
   error: comma-splice
-  note: The two independent clauses cannot be joined by a comma alone.
+  note: The text after the comma is an independent clause, so the comma alone creates a comma splice.
 - option: B
-  error: semicolon-after-comma
-  note: The printed comma before the blank would create an invalid comma-semicolon sequence.
+  error: fused-sentence
+  note: The independent clauses run together without a joining mark or conjunction.
 - option: D
-  error: colon-after-comma
-  note: The printed comma before the blank would create an invalid comma-colon sequence.
+  error: semicolon-before-subordinator
+  note: “Whereas” makes the second clause dependent; a semicolon cannot join an independent clause
+    directly to a subordinate clause.

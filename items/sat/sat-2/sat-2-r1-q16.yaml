@@ -24,46 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: semicolon-between-research-steps
+  concept: semicolon-between-sequential-independent-clauses
   evidence_kind: two-clause-syntax
   direction: complete-sentence
 passage:
   kind: text
   paragraphs:
-  - A spectrometer separates incoming light into wavelengths, allowing researchers to compare the
-    signatures of minerals in distant stars. To check whether a faint line was real, the team calibrated
-    the instrument before each session ______
+  - A spectrometer separates incoming light into wavelengths so astronomers can compare mineral
+    signatures in distant stars. During a survey, the team checked a faint spectral line against
+    three nights of observations. Before each session, technicians calibrated the instrument ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to Standard English?
 options:
-  A: ', measurements from the same star were then compared across three nights'
-  B: ; measurements from the same star were then compared across three nights
-  C: ' measurements from the same star were then compared across three nights'
-  D: ': measurements from the same star were then compared across three nights'
+  A: ', the team then compared measurements from the same star across all three nights.'
+  B: ; the team then compared measurements from the same star across all three nights.
+  C: ' the team then compared measurements from the same star across all three nights.'
+  D: ': because the team then compared measurements from the same star across all three nights.'
 key: B
 support:
   quotes:
-  - the team calibrated the instrument before each session
+  - Before each session, technicians calibrated the instrument
   convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. The material before and after the blank are independent clauses, so
-    the semicolon correctly separates the calibration procedure from the later comparison.
+  text: Choice B is correct. The text before the blank and the clause after it are independent clauses.
+    The semicolon separates the calibration step from the subsequent comparison, and the period
+    closes the sentence.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. Without punctuation, the independent clauses run together.
+  text: Choice C is incorrect. With no punctuation or conjunction, the two independent clauses run
+    together.
 - type: paragraph
-  text: Choice D is incorrect. The second clause reports the next procedure rather than explaining
-    or specifying the calibration.
+  text: Choice D is incorrect. The clause beginning with “because” is subordinate, so it cannot
+    serve as the independent clause after the colon; the colon does not repair that clause boundary.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: run-on
-  note: Without punctuation, the independent clauses run together.
+  error: fused-sentence
+  note: With no punctuation or conjunction, the two independent clauses run together.
 - option: D
-  error: colon-misuse
-  note: The second clause reports the next procedure rather than explaining or specifying the calibration.
+  error: colon-before-dependent-clause
+  note: The clause beginning with “because” is subordinate, so it cannot serve as the independent
+    clause after the colon; the colon does not repair that clause boundary.

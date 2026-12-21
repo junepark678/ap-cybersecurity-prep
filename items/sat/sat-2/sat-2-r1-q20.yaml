@@ -24,52 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: comma-but-project-status-contrast
+  concept: comma-before-contrasting-coordinator
   evidence_kind: syntax-and-punctuation
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - A city history project is digitizing council minutes from several decades. The minutes record
-    debates about street lighting, market hours, and repairs to public fountains. Because the original
-    volumes cannot circulate, archivists are making searchable scans for researchers and residents.
-    The project has already indexed the first decade ______
+  - A municipal archive is digitizing council minutes that document debates over street lighting,
+    market hours, and fountain repairs. The original volumes are too fragile for general circulation,
+    so searchable scans are being prepared for local researchers. The project has indexed its first
+    decade ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', but the remaining volumes are still being prepared'
-  B: ; but the remaining volumes are still being prepared
-  C: ', and the remaining volumes are still being prepared'
-  D: ' although the remaining volumes are still being prepared'
+  A: ', but staff are still scanning the remaining volumes.'
+  B: ', staff are still scanning the remaining volumes.'
+  C: ; but staff are still scanning the remaining volumes.
+  D: ' but staff are still scanning the remaining volumes.'
 key: A
 support:
   quotes:
-  - The project has already indexed the first decade
+  - The project has indexed its first decade
   convention: comma-coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice A is correct. “But” joins the complete clauses and accurately marks the contrast
-    between the decade already indexed and the volumes still in preparation.
+  text: Choice A is correct. The comma belongs before the coordinating conjunction “but,” which
+    joins the two independent clauses and marks the contrast between the completed decade and the
+    ongoing work. The period closes the sentence.
 - type: paragraph
-  text: Choice B is incorrect. The printed comma before the blank would combine with the semicolon
-    to create an invalid boundary.
+  text: Choice B is incorrect. The comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. “And” marks simple addition, while the second clause contrasts completed
-    and unfinished work.
+  text: Choice C is incorrect. A semicolon cannot be followed by the coordinating conjunction “but”
+    at this clause boundary.
 - type: paragraph
-  text: Choice D is incorrect. “Although” subordinates the second clause and leaves the first clause
-    without a completing main clause at the blank.
+  text: Choice D is incorrect. When “but” joins these independent clauses, a comma is required before
+    the conjunction.
 distractors:
 - option: B
-  error: double-punctuation
-  note: The printed comma before the blank would combine with the semicolon to create an invalid
-    boundary.
+  error: comma-splice
+  note: The comma alone cannot join these two independent clauses.
 - option: C
-  error: relationship-mismatch
-  note: “And” marks simple addition, while the second clause contrasts completed and unfinished
-    work.
+  error: semicolon-before-coordinator
+  note: A semicolon cannot be followed by the coordinating conjunction “but” at this clause boundary.
 - option: D
-  error: subordinator-fragment
-  note: “Although” subordinates the second clause and leaves the first clause without a completing
-    main clause at the blank.
+  error: missing-comma-before-coordinator
+  note: When “but” joins these independent clauses, a comma is required before the conjunction.
