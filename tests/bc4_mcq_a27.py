@@ -14,8 +14,7 @@ Q27 = "bc-4-mcq-a-q27"
 Q28 = "bc-4-mcq-a-q28"
 Q29 = "bc-4-mcq-a-q29"
 Q27_TASK = (
-    r"What is \(3+4\) times the sum of the series "
-    r"\(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?"
+    r"What is \(3+4\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?"
 )
 Q28_TASK = r"What is \(\frac{d^2y}{dx^2}\) at \((1,2)\)?"
 Q29_TASK = r"Is the Euler estimate above or below the actual value of \(y(0.2)\)?"

@@ -27,7 +27,7 @@ slot:
     concept: sum-recognized-as-known-series
 stem:
 - type: paragraph
-  text: What is \(3+4\) times the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
+  text: What is \(3+4\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
 options:
   A: \(1\)
   B: \(5\)
@@ -67,5 +67,5 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: What is \(<<constant>>+<<multiplier>>\) times the sum of the series \(\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?
-task: What is \(3+4\) times the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
+  text: What is \(<<constant>>+<<multiplier>>\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?
+task: What is \(3+4\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
