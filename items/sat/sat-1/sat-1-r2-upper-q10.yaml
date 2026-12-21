@@ -35,7 +35,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that most freight loaded at the rail halt opened there in 1894 during its first season was dairy, measured by weight. To make his case, he quotes from the logbook of the halt's first stationmaster.
+  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that, in the first season after the rail halt opened there in 1894, most freight loaded was dairy, measured by weight. To make his case, he quotes from the logbook of the halt's first stationmaster.
 stem:
 - type: paragraph
   text: Which quotation from the logbook would most directly support Perrin's claim?
@@ -47,7 +47,7 @@ options:
 key: B
 support:
   quotes:
-  - most freight loaded at the rail halt opened there in 1894 during its first season was dairy, measured by weight
+  - in the first season after the rail halt opened there in 1894, most freight loaded was dairy, measured by weight
 rationale:
 - type: paragraph
   text: Choice B is correct. Cream is 34 percent and butter 22 percent, each less than half; together they account for 56 percent of all freight loaded by weight during the first season, so dairy exceeded half of the total. The denominator and time span match Perrin's claim.

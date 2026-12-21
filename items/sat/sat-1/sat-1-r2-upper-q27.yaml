@@ -37,7 +37,7 @@ passage:
   - The organ in St. Aldric's Chapel was built in 1871 by a local joiner.
   - A fire in 1955 damaged the organ's case but left its pipes and bellows intact.
   - In 2018 the restorers kept the hand-pumped bellows and added no electric blower.
-  - Their report says hand pumping gives the pipes a slightly uneven supply of air, which they believed was part of the organ's original sound.
+  - Their report says the restorers believed hand pumping's slightly uneven air supply was part of the organ's original sound, which explains why they kept the bellows.
   - The chapel's choir meets to sing every Thursday evening.
 stem:
 - type: paragraph
@@ -66,4 +66,4 @@ distractors:
   note: Combines the bellows' survival and the report's sound observation but assigns the decision to the fire, a link the notes do not establish.
 - option: D
   error: belief-stated-as-fact
-  note: The report says the restorers believed the sound was part of the organ's original sound; it does not establish that belief as fact.
+  note: The report describes the restorers' belief that the uneven air supply was part of the organ's original sound; D wrongly presents that belief as established fact.
