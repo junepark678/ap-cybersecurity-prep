@@ -202,10 +202,13 @@ test('the results draw the written question\'s passage and part figures for mark
   await summary(chart).focus();
   await page.keyboard.press('Enter');
   await expect(description(chart).locator('p').first()).toHaveText(/^A number line for t from 0 to 8 seconds/);
-  // The passage's highlight is painted to read only: no keyboard stop, and a click opens no note.
+  // The passage's highlight is painted to read only: no keyboard stop (the figure's summary is the passage's only
+  // stop), and a click opens no note.
   const painted = passage.locator(`[data-apcy-annotations="${surface}"]`);
   await expect.poll(async () => (await painted.locator('mark').allTextContents()).join('')).toBe('sign chart');
-  await expect(painted.locator('[tabindex="0"]')).toHaveCount(0);
+  await expect(painted.locator('[data-apcy-start], mark[tabindex]')).toHaveCount(0);
+  await expect(painted.locator('[tabindex="0"]')).toHaveCount(1);
+  await expect(painted.locator('[tabindex="0"]')).toHaveText(mathText.figureDescription);
   await painted.locator('mark').first().click();
   await expect(page.locator('.AnnotationSheet')).toHaveCount(0);
   await expect(figureIn(passage).locator('mark')).toHaveCount(0);
