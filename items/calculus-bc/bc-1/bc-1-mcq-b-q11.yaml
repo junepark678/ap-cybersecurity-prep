@@ -37,11 +37,11 @@ figure:
     Graph of the polar curve r = 2 + 3 cos θ for θ from 0 to 2π, drawn over dashed circles about the
     pole, with 4 marked points.
   long_description: >-
-    The polar curve r = 2 + 3 cos θ is drawn for θ from 0 to 2π, with r positive from θ = 0 to 2.3,
-    negative from θ = 2.3 to 3.98 and positive from θ = 3.98 to 6.28. The curve passes through the
-    pole at θ = 2.3 and 3.98. Dashed circles about the pole mark each whole radius, and the polar
-    axis is labelled with the radii. Marked points: (r = 5, θ = 0), (r = 2, θ = π/2), (r = −1, θ =
-    π) and (r = 2, θ = 3π/2).
+    The polar curve r = 2 + 3 cos θ is drawn for θ from 0 to 2π, with r positive from θ = 0 to about
+    2.3, negative from θ = about 2.3 to about 3.98 and positive from θ = about 3.98 to 2π. The curve
+    passes through the pole at θ = about 2.3 and about 3.98. Dashed circles about the pole mark each
+    whole radius, and the polar axis is labelled with the radii. Marked points: (r = 5, θ = 0), (r =
+    2, θ = π/2), (r = −1, θ = π) and (r = 2, θ = 3π/2).
 options:
   A: '\(6.837\)'
   B: '\(13.352\)'

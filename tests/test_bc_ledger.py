@@ -770,14 +770,25 @@ def test_the_completion_gate_passes_a_ledger_with_no_open_slot(
     assert "ledger complete" not in rules_of(gated)
 
 
-def test_the_complete_flag_fails_the_committed_pilot_ledger(
-    capsys: pytest.CaptureFixture[str],
+def test_the_complete_flag_gates_the_committed_pilot_ledger(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
+    """bc-1 is complete since the third whole-form re-solve of #357, so the committed ledger
+    passes `--complete`; the same ledger with one slot back in `drafted` still fails it."""
     ledger = "reviews/calculus-bc/bc-1/checks.yaml"
     assert blueprint_main(["bc", "ledger", ledger]) == 0
+    assert blueprint_main(["bc", "ledger", ledger, "--complete"]) == 0
     capsys.readouterr()
-    assert blueprint_main(["bc", "ledger", ledger, "--complete"]) == 1
-    assert "ledger complete" in capsys.readouterr().err
+    data = load_yaml(Path(ledger))
+    slot = data["inventory"][0]
+    slot["state"] = "drafted"
+    path = tmp_path / "checks.yaml"
+    path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    assert blueprint_main(["bc", "ledger", str(path)]) == 0
+    capsys.readouterr()
+    assert blueprint_main(["bc", "ledger", str(path), "--complete"]) == 1
+    err = capsys.readouterr().err
+    assert "ledger complete" in err and slot["id"] in err
 
 
 # -- the keyed option of an exact-number row is compared with the exact reference ---------------

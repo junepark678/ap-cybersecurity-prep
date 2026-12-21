@@ -224,3 +224,25 @@ def test_seal_score_import_smoke(
     validation = capsys.readouterr().err
     assert "ledger time" in validation and "ledger solve" in validation
     assert "ledger scorer" not in validation and "ledger item hash" not in validation
+
+
+def test_unquoted_whole_number_value_is_kept_as_text(
+    bc1: bc_solves.SolveForm, tmp_path: Path
+) -> None:
+    answers = deepcopy(bc1.answers)
+    for entry in answers:
+        entry.update(answer="dummy" if "part" in entry else "A", seconds=1)
+        entry["solution" if "part" in entry else "method"] = "Dummy evidence"
+    data = bc_solves.yaml_bytes({"form": "bc-1", "solver": "gpt-astra", "answers": answers})
+    first = answers[0]["item"]
+    assert "part" not in answers[0]
+    data = data.replace(b"  value: null\n", b"  value: -26\n", 1)
+    data = data.replace(b"  value: null\n", b"  value: 0.8\n", 1)
+    data = data.replace(b"  value: null\n", b"  value: true\n", 1)
+    path = tmp_path / "answers.yaml"
+    with pytest.raises(bc_solves.SolveError, match="optional text value"):
+        bc_solves.checked_answers(bc1, path, data, "gpt-astra")
+    data = data.replace(b"  value: true\n", b"  value: null\n", 1)
+    checked = bc_solves.checked_answers(bc1, path, data, "gpt-astra")
+    assert checked[first]["value"] == "-26"
+    assert checked[answers[1]["item"]]["value"] == "0.8"

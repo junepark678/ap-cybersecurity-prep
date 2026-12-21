@@ -932,12 +932,13 @@ snapshot, so it travels with restore, export and import and belongs to that atte
 decisions only for a finished sitting, only on written non-pretest items and only as 0 or 1; the criterion ids are
 checked against the answers when results open, and results that contradict their answers are refused rather than read
 around. A snapshot saved before judgments existed has no `decisions` and reads as nothing judged. The `calculus-bc/1`
-profile adds the practice composite: 50% of keyed correct over keyed total plus 50% of rubric points earned over rubric
-points possible, as a percentage of the practice composite. It is worked out from exact integer counts, rounded only for
-display (half away from zero, one decimal), withheld until every criterion of every written question is judged, labelled a
-local practice estimate and never converted to a 1–5 score. A question's own points show as soon as its criteria are all
-judged. Feedback by subject uses each item's `subject`, because a v2 item carries no unit; a `raw-tallies` breakdown
-adds its `domain` and `skill`, below.
+profile adds the practice composite: `50 × keyed correct / keyed total + 50 × rubric points earned / rubric points
+possible`, as a percentage. Print tallies show the pooled keyed and rubric totals separately, with each denominator
+derived from the included scored items; they do not combine unlike raw counts into one total. It is worked out from exact
+integer counts, rounded only for display to the nearest tenth (ties up), withheld until every criterion of every written
+question is judged, labelled a local practice estimate and never converted to a 1–5 score. A question's own points show
+as soon as its criteria are all judged. Feedback by subject uses each item's `subject`, because a v2 item carries no
+unit; a `raw-tallies` breakdown adds its `domain` and `skill`, below.
 
 A timed SAT sitting (#373) runs each module on its own clock: 32 minutes for each Reading and Writing module and 35 for
 each Math module under standard timing, as the plan sets them, and an ended or expired module locks. Moving, review

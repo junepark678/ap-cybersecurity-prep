@@ -289,6 +289,10 @@ def checked_answers(source: SolveForm, path: Path, data: bytes, line: str) -> di
         if type(seconds) is not int or not 1 <= seconds <= 99999:
             raise SolveError(f"{path}: {key}: seconds must be an integer from 1 to 99999")
         answer = entry["answer"]
+        if "part" not in template and type(entry.get("value")) is int:
+            # The strict loader reads an unquoted whole number (`value: 126`) as an integer. Keep
+            # the number as text so a sealed table need not be rewritten, which would change it.
+            entry["value"] = str(entry["value"])
         if "part" in template:
             if not _short_text(answer, 200) or not _short_text(entry["solution"], len(data)):
                 raise SolveError(f"{path}: {key}: a short answer and full solution are required")

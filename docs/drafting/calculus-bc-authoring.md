@@ -189,7 +189,9 @@ write, and the machine check of the item reads its inputs from it, not from a co
   spec (`bc_figures.describe_alt`, `describe_long`) or the cells (`bc_items.table_alt`), and requires
   the record to equal it. The texts name the curves, their turning points and meetings with the
   x-axis, the region, the signs of r and the marked points with their coordinates, so a description
-  cannot disagree with the drawing. A point label is the point's own coordinates (`(3, 0)`), and a
+  cannot disagree with the drawing. A region names a vertical line as a boundary only where it has
+  an edge of positive length along it; an end where the two curves meet is given as the point where
+  they meet (#357). A point label is the point's own coordinates (`(3, 0)`), and a
   figure carries only the inputs of its kind. Change the spec, then paste the expected text.
 * **Blind-solve checklist.** In the blind solve, the solver confirms that the clause that introduces
   each bound expression says what the machine check assumes: what a series is a series *of* ("of the
