@@ -35,7 +35,7 @@ parts:
   - {in: stem, text: 'Find the value of \(k\) that makes \(f\) continuous at \(x=<<a_join>>\), and state the corresponding value of \(f(<<a_join>>)\).'}
   answer: {text: '\(k=3\) and \(f(2)=5\).', value: '5'}
   solution:
-  - {type: paragraph, text: 'The polynomial gives \(\lim_{x\to 2^-}f(x)=2^2+1=5\). The linear branch gives both \(\lim_{x\to 2^+}f(x)=2k-1\) and \(f(2)=2k-1\).'}
+  - {type: paragraph, text: 'The polynomial gives \(\lim_{x\to 2^{-}}f(x)=2^2+1=5\). The linear branch gives both \(\lim_{x\to 2^{+}}f(x)=2k-1\) and \(f(2)=2k-1\).'}
   - {type: paragraph, text: 'Continuity requires \(2k-1=5\), so \(k=3\). With this choice both one-sided limits and \(f(2)\) equal \(5\).'}
   methods: [{name: match-limit-and-value, summary: Match both one-sided limits and the value at the join.}]
   space: {pages: 1, fits: The two limit evaluations and a linear equation fit in a few lines.}

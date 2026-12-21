@@ -128,8 +128,8 @@ def _continuity(part: dict[str, Any], v: dict[str, Fraction]) -> dict[str, Any]:
     left = f"{a}^{power}+{offset}={common}"
     match = f"{line}={common}"
     parameter, value = f"k={k}", f"f({a})={common}"
-    limit_left = rf"\lim_{{x\to {a}^-}}f(x)={left}"
-    limit_right = rf"\lim_{{x\to {a}^+}}f(x)={line}"
+    limit_left = rf"\lim_{{x\to {a}^{{-}}}}f(x)={left}"
+    limit_right = rf"\lim_{{x\to {a}^{{+}}}}f(x)={line}"
     need(
         part["answer"] == {"text": rf"\({parameter}\) and \({value}\).", "value": str(common)},
         "a: the reference must give both the parameter and the common value",
