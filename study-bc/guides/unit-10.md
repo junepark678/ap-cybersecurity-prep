@@ -11,7 +11,7 @@
 
 ## Sequences, partial sums and the divergence test
 
-A sequence is an ordered list of terms written \(a_n\). Its series is studied through partial sums \(S_N=sum_{n=1}^N a_n\). The series converges exactly when \(S_N\) has a finite limit. If \(a_n\) does not tend to zero, the series must diverge.
+A sequence is an ordered list of terms written \(a_n\). Its series is studied through partial sums \(S_N=\sum_{n=1}^N a_n\). The series converges exactly when \(S_N\) has a finite limit. If \(a_n\) does not tend to zero, the series must diverge.
 
 ### Worked example
 
@@ -29,15 +29,15 @@ For \(a_n=3+1/n\), the terms approach \(3\), not zero. Thus its series diverges 
 
 ## Geometric series
 
-A geometric series has terms \(ar^n\) (or \(ar^{n-1}\)). Its finite sums have a closed form. The infinite series converges only for \(|r|<1\), when the tail vanishes.
+A geometric series has terms \(ar^n\) (or \(ar^{n-1}\)). Its finite sums have a closed form. When \(a\ne0\), the infinite series converges exactly for \(|r|<1\), when the tail vanishes. If \(a=0\), every term is zero.
 
 ### Worked example
 
-Evaluate \(\sum_{n=0}^{\infty} 5(1/3\)^n). Here \(a=5\) and \(r=1/3\), so the sum is (a/\(1-r\)=5/\(2/3\)=15/2).
+Evaluate \(\sum_{n=0}^{\infty} 5(1/3)^n\). Here \(a=5\) and \(r=1/3\), so the sum is \(a/(1-r)=5/(2/3)=15/2\).
 
 ### Why it works
 
-The first \(N+1\) terms sum to (5(1-\(1/3\)^{N+1})/\(1-1/3\)). Since (\(1/3\)^{N+1}\to0), these partial sums approach \(15/2\).
+The first \(N+1\) terms sum to \(5(1-(1/3)^{N+1})/(1-1/3)\). Since \((1/3)^{N+1}\to0\), these partial sums approach \(15/2\).
 
 ### Error check
 
@@ -47,7 +47,7 @@ The first two terms total \(5+5/3=20/3\), which is below \(15/2\). The omitted t
 
 ## Integral test and p-series
 
-For positive, continuous, decreasing \(f\) with (f\(n\)=a_n), the integral test makes \sum and \(\int_1^\infty f(x\)\,dx) converge or diverge together. In particular, \(\sum 1/n^p\) converges exactly when \(p>1\).
+For positive, continuous, decreasing \(f\) with \(f(n)=a_n\), the integral test says \(\sum_{n=1}^{\infty} a_n\) and \(\int_1^\infty f(x)\,dx\) converge or diverge together. In particular, \(\sum 1/n^p\) converges exactly when \(p>1\).
 
 ### Worked example
 
@@ -55,7 +55,7 @@ Determine whether \(\sum_{n=1}^\infty 1/n^{3/2}\) converges. The function \(x^{-
 
 ### Why it works
 
-The rectangles of heights (f\(n\)) bound the area under a decreasing positive curve. Finite initial terms do not affect convergence.
+The rectangles of heights \(f(n)\) bound the area under a decreasing positive curve. Finite initial terms do not affect convergence.
 
 ### Error check
 
@@ -69,7 +69,7 @@ For nonnegative terms, compare with a known positive series. If \(0\le a_n\le b_
 
 ### Worked example
 
-Test \(\sum_{n=1}^\infty 1/(n^2+4\)). Since (0<1/\(n^2+4\)\le1/n^2) and the \(p\)-series with \(p=2\) converges, the given series converges.
+Test \(\sum_{n=1}^\infty 1/(n^2+4)\). Since \(0<1/(n^2+4)\le1/n^2\) and the \(p\)-series with \(p=2\) converges, the given series converges.
 
 ### Why it works
 
@@ -87,7 +87,7 @@ For \(\sum (-1)^{n-1}b_n\), the alternating series test proves convergence when 
 
 ### Worked example
 
-The series \(\sum_{n=1}^\infty(-1\)^{n-1}/n) converges because \(1/n\) decreases to zero. Its fourth partial sum is \(1-1/2+1/3-1/4=7/12\).
+The series \(\sum_{n=1}^\infty(-1)^{n-1}/n\) converges because \(1/n\) decreases to zero. Its fourth partial sum is \(1-1/2+1/3-1/4=7/12\).
 
 ### Why it works
 
@@ -123,7 +123,7 @@ For nonzero terms, compute \(L=\lim |a_{n+1}/a_n|\). If \(L<1\), the series conv
 
 ### Worked example
 
-Test \(\sum_{n=1}^\infty n/3^n\). The ratio is \(((n+1\)/3^{n+1})/\(n/3^n\)=\(n+1\)/\(3n\)), which tends to \(1/3<1\). The series converges absolutely.
+Test \(\sum_{n=1}^\infty n/3^n\). The ratio is \(\frac{(n+1)/3^{n+1}}{n/3^n}=\frac{n+1}{3n}\), which tends to \(1/3<1\). The series converges absolutely.
 
 ### Why it works
 
@@ -137,11 +137,11 @@ For large \(n\), the ratio is near \(1/3\), consistent with terms shrinking geom
 
 ## Radius and interval of convergence
 
-For a power series centered at (c), find the radius \(R\) using a ratio or root test. It converges for \(|x-c|<R\), diverges for \(|x-c|>R\), and each endpoint must be tested in the original series.
+For a power series centered at \(c\), find the radius \(R\) using a ratio or root test. It converges for \(|x-c|<R\), diverges for \(|x-c|>R\), and each finite endpoint must be tested in the original series.
 
 ### Worked example
 
-Find the interval for \(\sum_{n=1}^\infty (x-2\)^n/n). The ratio of consecutive absolute terms tends to \(|x-2|\), so \(R=1\). At \(x=1\), the series is \(\sum(-1\)^n/n), which converges. At \(x=3\), it is the harmonic series and diverges. The interval is \([1,3\)).
+Find the interval for \(\sum_{n=1}^\infty (x-2)^n/n\). The ratio of consecutive absolute terms tends to \(|x-2|\), so \(R=1\). At \(x=1\), the series is \(\sum(-1)^n/n\), which converges. At \(x=3\), it is the harmonic series and diverges. The interval is \([1,3)\).
 
 ### Why it works
 
@@ -159,7 +159,7 @@ A known power series can be transformed within its interval of convergence. Subs
 
 ### Worked example
 
-From \(1/(1-x\)=\sum_{n=0}^\infty x^n) for \(|x|<1\), substitute \(-x^2\) to get \(1/(1+x^2\)=\sum_{n=0}^\infty\(-1\)^n x^{2n}), valid for \(|x|<1\). Integrating from \(0\) to \(x\) gives \(\arctan x=\sum_{n=0}^\infty(-1\)^n x^{2n+1}/\(2n+1\)) in the interior.
+From \(1/(1-x)=\sum_{n=0}^\infty x^n\) for \(|x|<1\), substitute \(-x^2\) to get \(1/(1+x^2)=\sum_{n=0}^\infty(-1)^n x^{2n}\), valid for \(|x|<1\). Integrating from \(0\) to \(x\) gives \(\arctan x=\sum_{n=0}^\infty(-1)^n x^{2n+1}/(2n+1)\) in the interior.
 
 ### Why it works
 
@@ -177,15 +177,15 @@ A Taylor series centered at \(a\) uses derivatives at \(a\), with formula \(\sum
 
 ### Worked example
 
-For (f\(x\)=e^x) centered at zero, every derivative is \(e^x\), so every derivative at zero is \(1\). Its Maclaurin series is \(\sum_{n=0}^\infty x^n/n!\).
+For \(f(x)=e^x\) centered at zero, every derivative is \(e^x\), so every derivative at zero is \(1\). Its Maclaurin series is \(\sum_{n=0}^\infty x^n/n!\).
 
 ### Why it works
 
-Taylor coefficients encode local derivative data. For the exponential, the ratio test gives \(|x|/(n+1\)\to0) for every fixed \(x\), and Taylor's theorem's remainder tends to zero.
+Taylor coefficients encode local derivative data. For the exponential, the ratio test gives \(|x|/(n+1)\to0\) for every fixed \(x\), and Taylor's theorem's remainder tends to zero.
 
 ### Error check
 
-The first terms are \(1+x+x^2/2\). At zero the series gives (1=f\(0\)), and its first derivative there is (1=f'\(0\)).
+The first terms are \(1+x+x^2/2\). At zero the series gives \(1=f(0)\), and its first derivative there is \(1=f'(0)\).
 
 [Practice Taylor and Maclaurin series](../practice/unit-10.md#taylor-and-maclaurin-series)
 
@@ -195,7 +195,7 @@ The degree-\(n\) Taylor polynomial keeps terms through power \(n\). It matches t
 
 ### Worked example
 
-Approximate \(\sqrt{1.1}\) with the degree-two Taylor polynomial for \(f(x\)=\sqrt{1+x}) at zero. Since (f\(0\)=1), (f'\(0\)=1/2), and (f''\(0\)=-1/4), the polynomial is \(1+x/2-x^2/8\). At \(x=0.1\), it gives \(1.04875\).
+Approximate \(\sqrt{1.1}\) with the degree-two Taylor polynomial for \(f(x)=\sqrt{1+x}\) at zero. Since \(f(0)=1\), \(f'(0)=1/2\), and \(f''(0)=-1/4\), the polynomial is \(1+x/2-x^2/8\). At \(x=0.1\), it gives \(1.04875\).
 
 ### Why it works
 
@@ -203,7 +203,7 @@ The coefficients are the derivatives at the center divided by factorials. Taylor
 
 ### Error check
 
-Squaring \(1.04875\) gives about \(1.09989\), close to \(1.1\), and the estimate is slightly low as the function is concave down for \(x>-1\).
+Squaring \(1.04875\) gives about \(1.09988\), close to \(1.1\). The estimate is slightly low because the third derivative is positive between zero and \(0.1\), making the Taylor remainder positive.
 
 [Practice Taylor polynomials](../practice/unit-10.md#taylor-polynomials-and-approximation)
 
@@ -227,15 +227,15 @@ The next partial sum is \(7/12+1/5=47/60\). The exact value is between these con
 
 ## Lagrange error bound
 
-If (|f^{\(n+1\)}\(t\)|\le M) between the center \(a\) and \(x\), the degree-\(n\) Taylor remainder satisfies \(|R_n(x\)|\le M|x-a|^{n+1}/\(n+1\)!). Bound the derivative on the whole interval before applying the formula.
+If \(|f^{(n+1)}(t)|\le M\) between the center \(a\) and \(x\), the degree-\(n\) Taylor remainder satisfies \(|R_n(x)|\le M|x-a|^{n+1}/(n+1)!\). Bound the derivative on the whole interval before applying the formula.
 
 ### Worked example
 
-For the degree-two Maclaurin approximation of \(e^{0.2}\), the third derivative is \(e^t\le e^{0.2}<1.23\) on \([0,0.2]\). Thus \(|R_2(0.2\)|\le1.23\(0.2\)^3/6=0.00164).
+For the degree-two Maclaurin approximation of \(e^{0.2}\), the third derivative is \(e^t\le e^{0.2}<1.23\) on \([0,0.2]\). Thus \(|R_2(0.2)|\le1.23(0.2)^3/6=0.00164\).
 
 ### Why it works
 
-Taylor's theorem expresses the remainder using an (\(n+1\))st derivative at an intermediate point. A bound valid throughout the interval therefore bounds the unknown remainder.
+Taylor's theorem expresses the remainder using the \((n+1)\)st derivative at an intermediate point. A bound valid throughout the interval therefore bounds the unknown remainder.
 
 ### Error check
 

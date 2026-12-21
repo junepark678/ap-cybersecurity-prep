@@ -8,19 +8,19 @@ Divide numerator and denominator by \(n\) to get \(a_n\to2\). Since the terms do
 
 ## Geometric series
 
-Here \(a=4\) and \(r=-1/2\). Since \(|r|<1\), the sum is \(a/(1-r\)=4/\(3/2\)=8/3).
+Here \(a=4\) and \(r=-1/2\). Since \(|r|<1\), the sum is \(a/(1-r)=4/(3/2)=8/3\).
 
 ## Integral test and p-series
 
-For (f\(x\)=x^{-5/4}), the function is positive, continuous and decreasing on \([1,\infty\)). The improper integral is \([ -4x^{-1/4}]_1^\infty=4\), so the series converges.
+For \(f(x)=x^{-5/4}\), the function is positive, continuous and decreasing on \([1,\infty)\). The improper integral is \([ -4x^{-1/4}]_1^\infty=4\), so the series converges.
 
 ## Comparison tests
 
-For every \(n\ge1\), (0<1/\(n^2+n\)\le1/n^2). The comparison p-series converges because \(p=2>1\), hence the given series converges.
+For every \(n\ge1\), \(0<1/(n^2+n)\le1/n^2\). The comparison p-series converges because \(p=2>1\), hence the given series converges.
 
 ## Alternating series test
 
-The magnitudes \(1/\sqrt n\) decrease and approach zero. Therefore the alternating series converges. The terms do not decrease strictly at every real input, but the integer sequence is nonincreasing, which is sufficient.
+The magnitudes \(1/\sqrt n\) decrease and approach zero. Therefore the alternating series converges by the alternating series test.
 
 ## Absolute and conditional convergence
 
@@ -28,15 +28,15 @@ The absolute series is \(\sum1/n^{3/2}\), which converges by the p-series rule. 
 
 ## Ratio test
 
-With \(a_n=2^n/n!\), \(|a_{n+1}/a_n|=2/(n+1\)\to0<1). The series converges absolutely.
+With \(a_n=2^n/n!\), \(|a_{n+1}/a_n|=2/(n+1)\to0<1\). The series converges absolutely.
 
 ## Radius and interval of convergence
 
-The ratio of consecutive absolute terms tends to \(|x+1|/2\). Thus \(R=2\) around center \(-1\), giving candidate endpoints \(-3\) and \(1\). At \(x=-3\), the series is \(\sum(-1\)^n/n), which converges. At \(x=1\), it is \(\sum1/n\), which diverges. The interval is \([-3,1\)).
+The ratio of consecutive absolute terms tends to \(|x+1|/2\). Thus \(R=2\) around center \(-1\), giving candidate endpoints \(-3\) and \(1\). At \(x=-3\), the series is \(\sum(-1)^n/n\), which converges. At \(x=1\), it is \(\sum1/n\), which diverges. The interval is \([-3,1)\).
 
 ## Series by substitution, differentiation and integration
 
-Termwise integration gives \(\sum_{n=0}^\infty x^{n+1}/(n+1\)=\sum_{n=1}^\infty x^n/n), which equals \(-\ln(1-x\)) for \(|x|<1\). The termwise operation is justified in the interior of the geometric series radius.
+Termwise integration gives \(\sum_{n=0}^\infty x^{n+1}/(n+1)=\sum_{n=1}^\infty x^n/n\), which equals \(-\ln(1-x)\) for \(|x|<1\). The termwise operation is justified in the interior of the geometric series radius.
 
 ## Taylor and Maclaurin series
 
@@ -44,7 +44,7 @@ The derivatives cycle through cosine, negative sine, negative cosine and sine. A
 
 ## Taylor polynomials and approximation
 
-At \(x=1\), \(f(1\)=0), (f'\(1\)=1), and (f''\(1\)=-1). So \(P_2(x\)=\(x-1\)-\(x-1\)^2/2). At \(1.2\), this is \(0.2-0.02=0.18\). Since \(\ln(1.2\)\approx0.1823), the estimate is close and low.
+At \(x=1\), \(f(1)=0\), \(f'(1)=1\), and \(f''(1)=-1\). So \(P_2(x)=(x-1)-(x-1)^2/2\). At \(1.2\), this is \(0.2-0.02=0.18\). Since \(\ln(1.2)\approx0.1823\), the estimate is close and low.
 
 ## Alternating series error bound
 
@@ -52,4 +52,4 @@ The four-term sum is \(1-1/4+1/9-1/16=115/144\). The alternating magnitudes decr
 
 ## Lagrange error bound
 
-The degree-two Maclaurin polynomial is (P_2\(x\)=x), since the quadratic coefficient for sine is zero. On \([0,0.3]\), the third derivative is \(-\cos t\), whose magnitude is at most \(1\). Therefore \(|R_2(0.3\)|\le\(0.3\)^3/3!=0.0045). The actual next term has magnitude \(0.3^3/3!\) with a smaller remainder after cancellation, consistent with the bound.
+The degree-two Maclaurin polynomial is \(P_2(x)=x\), since the quadratic coefficient for sine is zero. On \([0,0.3]\), the third derivative is \(-\cos t\), whose magnitude is at most \(1\). Therefore \(|R_2(0.3)|\le(0.3)^3/3!=0.0045\). The next nonzero term has magnitude \(0.3^3/3!\), consistent with the bound.
