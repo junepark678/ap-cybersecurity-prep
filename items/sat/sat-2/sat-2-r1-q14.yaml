@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-comparative-method-purpose
+  concept: matched-topic-across-election-systems
+  evidence_kind: different-representation-rules-and-matched-topic-timing
+  direction: infer-comparable-debate-not-turnout
+passage:
+  kind: text
+  paragraphs:
+  - 'A historian compares two districts that adopted different rules for choosing council members:
+    one elects a representative from each ward, while the other elects all members across the district.
+    In surviving newspaper coverage, debates about street repairs appear in both districts during
+    the same spring election seasons. Turnout figures survive for only two election years in either
+    district, and the newspaper archive is organized by election season.'
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the historian’s comparison?
+options:
+  A: The shared issue and election timing help isolate differences in how the two systems framed
+    local debate.
+  B: Ward elections produced more debate about street repairs than districtwide elections did.
+  C: The election systems caused residents to disagree about how street repairs should be funded.
+  D: The matching election seasons show that both districts adopted the same council structure.
+key: A
+support:
+  quotes:
+  - different rules for choosing council members
+  - debates about street repairs appear in both districts during the same spring election seasons
+  - Turnout figures survive for only two election years in either district
+rationale:
+- type: paragraph
+  text: Choice A is correct. The districts used different election systems, yet coverage treats
+    the same issue during matching election seasons; together these clues support a comparison of
+    debate framing, while the sparse turnout figures do not support a turnout conclusion.
+- type: paragraph
+  text: Choice B is incorrect. The passage gives no counts showing that one system produced more
+    coverage.
+- type: paragraph
+  text: Choice C is incorrect. The passage reports newspaper topics, not residents’ opinions or
+    what caused them.
+- type: paragraph
+  text: Choice D is incorrect. Their election calendars align, but their rules for choosing members
+    differ.
+distractors:
+- option: B
+  error: claims-unsupported-quantity
+  note: The passage gives no counts showing that one system produced more coverage.
+- option: C
+  error: infers-cause-and-view
+  note: The passage reports newspaper topics, not residents’ opinions or what caused them.
+- option: D
+  error: confuses-timing-with-rule
+  note: Their election calendars align, but their rules for choosing members differ.

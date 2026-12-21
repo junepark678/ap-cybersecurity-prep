@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: singular-subject-agreement
+  evidence_kind: syntax
+  direction: agreement
+passage:
+  kind: text
+  paragraphs:
+  - A county archive recently reorganized its files on a stone canal crossing. A survey map records
+    the arches before a major flood, while a later engineer’s notebook lists repairs after the water
+    receded. Staff gave both documents one catalog entry because together they trace the crossing’s
+    changes. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The archive, groups the plans and report by phase.
+  B: The archive grouping the plans and report by phase.
+  C: The archive group the plans and report by phase.
+  D: The archive groups the plans and report by phase.
+key: D
+support:
+  convention: subject-verb-agreement
+  quotes:
+  - A survey map records the arches before a major flood
+  - a later engineer’s notebook lists repairs after the water receded
+rationale:
+- type: paragraph
+  text: Choice D is correct. The present-tense singular verb groups agrees with the singular subject
+    archive.
+- type: paragraph
+  text: Choice A is incorrect. A comma separates the subject from its verb.
+- type: paragraph
+  text: Choice B is incorrect. The participle grouping does not form a finite predicate.
+- type: paragraph
+  text: Choice C is incorrect. The plural verb group disagrees with singular archive.
+distractors:
+- option: A
+  error: comma-boundary
+  note: A comma separates the subject from its verb.
+- option: B
+  error: fragment
+  note: The participle grouping does not form a finite predicate.
+- option: C
+  error: subject-verb-agreement
+  note: The plural verb group disagrees with singular archive.

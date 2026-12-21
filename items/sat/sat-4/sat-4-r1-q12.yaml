@@ -1,0 +1,89 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q12
+slot:
+  number: 12
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-data-for-two-part-goal
+  concept: mulch-weed-and-temperature
+  evidence_kind: table
+  direction: minimum-weeds-with-cool-soil
+passage:
+  kind: text
+  paragraphs:
+  - A city horticulture group tested three mulch materials in identical garden beds. Each bed received
+    the same amount of water, and volunteers counted weeds after four weeks. The group wants to identify
+    which material suppressed weeds most effectively while also noting whether that material kept soil
+    relatively cool.
+  table:
+    columns:
+    - Mulch
+    - Weeds per bed
+    - Soil temperature (°C)
+    rows:
+    - - Straw
+      - '10'
+      - '24'
+    - - Gravel
+      - '7'
+      - '22'
+    - - Cocoa husks
+      - '4'
+      - '19'
+    alt: 'Table with the columns Mulch and then Weeds per bed, Soil temperature (°C). Straw: 10, 24; Gravel:
+      7, 22; Cocoa husks: 4, 19.'
+stem:
+- type: paragraph
+  text: Which choice best uses the table to address the group's goal?
+options:
+  A: Gravel had 4 weeds per bed and 18°C soil, both lower than the other materials.
+  B: Straw had 10 weeds per bed and soil at 24°C, the warmest reading.
+  C: Cocoa husks had 4 weeds per bed and 19°C soil, versus gravel's 7 weeds and 22°C.
+  D: Cocoa husks had 8 weeds per bed and soil at 19°C.
+key: C
+support:
+  quotes:
+  - The group wants to identify which material suppressed weeds most effectively while also noting whether
+    that material kept soil relatively cool
+rationale:
+- type: paragraph
+  text: Choice C is correct. The table shows cocoa husks combined the smallest weed count with a lower
+    soil temperature than gravel, addressing both weed suppression and soil cooling.
+- type: paragraph
+  text: 'Choice A is incorrect. Those values do not match gravel: the table gives it 7 weeds and 22°C
+    soil.'
+- type: paragraph
+  text: Choice B is incorrect. This accurately reports straw but does not identify the best weed suppression
+    or a relatively cool bed.
+- type: paragraph
+  text: Choice D is incorrect. The table reports 4 weeds for cocoa husks, not 8.
+distractors:
+- option: A
+  error: mixes-table-values
+  note: 'Those values do not match gravel: the table gives it 7 weeds and 22°C soil.'
+- option: B
+  error: misses-primary-goal
+  note: This accurately reports straw but does not identify the best weed suppression or a relatively
+    cool bed.
+- option: D
+  error: misreads-weed-count
+  note: The table reports 4 weeds for cocoa husks, not 8.

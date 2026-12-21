@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q21
+slot:
+  number: 21
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: factor-common-exponential-and-substitute
+  concept: laws-of-exponents
+  evidence_kind: symbolic
+  direction: evaluate-expression
+stem:
+- type: paragraph
+  text: If \(3^x=4\), what is the value of \(\frac{2\cdot 3\cdot 3^x+5\cdot 3^x}{3^x}\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Factor \(3^x\) from the numerator to get \(\frac{3^x(2\cdot3+5)}{3^x}=11\).
+- type: paragraph
+  text: Choice A is incorrect. Omits the factor of 3 in \(3\cdot 3^x\), making the coefficients add to 7.
+- type: paragraph
+  text: Choice C is incorrect. Reads the coefficient 5 as 7 after factoring, giving \(6+7=13\).
+- type: paragraph
+  text: Choice D is incorrect. Multiplies the coefficient 2 by the base 3 twice, giving \(2\cdot9+5=23\).
+distractors:
+- option: A
+  error: omits-base-factor
+  note: Omits the factor of 3 in \(3\cdot 3^x\), making the coefficients add to 7.
+- option: C
+  error: misreads-second-coefficient
+  note: Reads the coefficient 5 as 7 after factoring, giving 6+7=13.
+- option: D
+  error: applies-base-factor-twice
+  note: Multiplies the coefficient 2 by the base 3 twice, giving 23.
+skeleton: Factor the common exponential expression before substituting its given value.
+params:
+  base: 3
+  x_value: 4
+  coeff: 2
+  other: 5
+task: what is the value of
+bindings:
+- in: stem
+  text: If \(<<base>>^x=<<x_value>>\), what is the value of \(\frac{<<coeff>>\cdot <<base>>\cdot <<base>>^x+<<other>>\cdot <<base>>^x}{<<base>>^x}\)?
+options:
+  A: '7'
+  B: '11'
+  C: '13'
+  D: '23'
+key: B

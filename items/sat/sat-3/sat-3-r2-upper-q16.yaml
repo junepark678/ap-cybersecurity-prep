@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: theater-seating-plan-intervening-phrase
+  evidence_kind: sentence-structure
+  direction: subject-verb-agreement-with-intervening-phrase
+passage:
+  kind: text
+  paragraphs:
+  - A community theater is preparing a program about a playwright whose early comedies were staged
+    in a converted warehouse. The theater's records include reviews, rehearsal notes, and a hand-drawn
+    seating plan from the first production. Reviews describe the actors' performances, while rehearsal
+    notes document changes made during preparation. The plan marks the rows of benches and the narrow
+    aisle between them. Because the original stage has since been rebuilt, the team hopes the plan
+    will help visitors picture how the audience and actors once shared the room. ______  The program
+    will reproduce a small section of the drawing beside a photograph of the rebuilt stage. Visitors
+    can compare the old arrangement with the current room and see why the narrow aisle mattered
+    during crowded performances. The archivist has checked the plan's date against the rehearsal
+    notes.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The seating plan, unlike the reviews, show how closely the audience sat to the actors.
+  B: The seating plan, unlike the reviews, they show how closely the audience sat to the actors.
+  C: The seating plans, unlike the reviews, shows how closely the audience sat to the actors.
+  D: The seating plan, unlike the reviews, shows how closely the audience sat to the actors.
+key: D
+support:
+  quotes:
+  - The seating plan, unlike the reviews, shows how closely the audience sat to the actors.
+  convention: subject-verb-agreement-with-intervening-phrase
+rationale:
+- type: paragraph
+  text: Choice D is correct. The singular subject plan takes shows; the intervening comparison phrase
+    does not change its number.
+- type: paragraph
+  text: Choice A is incorrect. The singular subject plan requires shows.
+- type: paragraph
+  text: Choice B is incorrect. They duplicates the subject plan, leaving two competing subjects.
+- type: paragraph
+  text: Choice C is incorrect. The plural subject plans requires show, not shows.
+distractors:
+- option: A
+  error: plural-verb-singular-subject
+  note: The singular subject plan requires shows.
+- option: B
+  error: doubled-subject
+  note: They duplicates the subject plan, leaving two competing subjects.
+- option: C
+  error: plural-subject-singular-verb
+  note: The plural subject plans requires show, not shows.

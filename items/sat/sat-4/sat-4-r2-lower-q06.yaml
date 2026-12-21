@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q06
+slot:
+  number: 6
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organization-of-explanatory-text
+  concept: evidence-guided-intervention
+  evidence_kind: sequence-of-policy-and-result
+  direction: response-supported-by-observation
+passage:
+  kind: text
+  paragraphs:
+  - In one coastal district, officials mapped which streets flooded most often, then raised the
+    curbs on three blocks. Residents had asked for pumps, but the map showed that water chiefly
+    entered from the harbor during high tides and pooled where curbs were lowest. The district also
+    kept a monthly log of rainfall. After the curb work, fewer homes reported water indoors, though
+    the log showed no decline in rain.
+stem:
+- type: paragraph
+  text: Which choice best describes how the text is organized?
+options:
+  A: It compares two districts to determine which faces the greater flood risk.
+  B: It introduces a proposed solution, lists several objections, and concludes that the proposal
+    failed.
+  C: It presents flooding, explains the basis for a response, and reports a supporting outcome.
+  D: It describes a recurring flood, then argues that rainfall records are too unreliable to use.
+key: C
+support:
+  quotes:
+  - water chiefly entered from the harbor during high tides and pooled where curbs were lowest
+  - fewer homes reported water indoors, though the log showed no decline in rain
+rationale:
+- type: paragraph
+  text: Choice C is correct. The text first describes recurring floods, then explains that harbor
+    water pooled at low curbs, and finally reports fewer indoor-water reports after curb raising
+    despite unchanged rainfall.
+- type: paragraph
+  text: Choice A is incorrect. Only one district is described; there is no comparison with another
+    district.
+- type: paragraph
+  text: Choice B is incorrect. Residents requested pumps, but the passage does not present a list
+    of objections or say the curb work failed.
+- type: paragraph
+  text: Choice D is incorrect. The monthly log is reported without any claim that it is unreliable.
+distractors:
+- option: A
+  error: invented-comparison
+  note: Only one district is described; there is no comparison with another district.
+- option: B
+  error: wrong-sequence
+  note: Residents requested pumps, but the passage does not present a list of objections or say
+    the curb work failed.
+- option: D
+  error: invented-criticism
+  note: The monthly log is reported without any claim that it is unreliable.

@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: interrupting-phrase
+  evidence_kind: singular-head-subject
+  direction: select-verb-form
+passage:
+  kind: text
+  paragraphs:
+  - 'A regional pension office tested two versions of its annual statement. The first version listed each
+    payment in a dense table; the second grouped payments by month and added a short explanation of deductions.
+    In a reader survey, participants using the grouped statement found a requested payment sooner. The
+    office plans to retain the monthly headings while revising its explanation of deductions.
+
+    The grouped statement, along with its explanation of deductions, ______ readers locate a payment sooner.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: help
+  B: were helping
+  C: helped
+  D: has helped
+key: C
+support:
+  quotes:
+  - The grouped statement, along with its explanation of deductions, ______ readers locate a payment sooner.
+  convention: clause-boundary
+rationale:
+- type: paragraph
+  text: Choice C is correct. The subject is singular statement; the phrase along with its explanation
+    does not change the subject number. The past-tense singular verb helped agrees.
+- type: paragraph
+  text: Choice A is incorrect. Help is the present plural form and does not agree in tense or number with
+    the singular subject in this past-tense account.
+- type: paragraph
+  text: Choice B is incorrect. Were helping is plural and progressive, while the passage reports the completed
+    survey result with a singular subject.
+- type: paragraph
+  text: Choice D is incorrect. Has helped shifts to present perfect even though the surrounding account
+    reports a completed past survey.
+distractors:
+- option: A
+  error: plural-verb
+  note: Help is the present plural form and does not agree in tense or number with the singular subject
+    in this past-tense account.
+- option: B
+  error: plural-progressive
+  note: Were helping is plural and progressive, while the passage reports the completed survey result
+    with a singular subject.
+- option: D
+  error: tense-shift
+  note: Has helped shifts to present perfect even though the surrounding account reports a completed past
+    survey.
