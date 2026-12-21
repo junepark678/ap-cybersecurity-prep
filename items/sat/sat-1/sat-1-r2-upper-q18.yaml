@@ -30,21 +30,21 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the director could name______ the actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
+  - After the premiere, the director could ______ the actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ': only one reason the second act dragged'
-  B: ' only one reason the second act: dragged'
-  C: ' only one: reason the second act dragged'
-  D: ' only one reason the second act dragged:'
+  A: 'name: only one reason the second act dragged'
+  B: 'name only one reason the second act: dragged'
+  C: 'name only one: reason the second act dragged'
+  D: 'name only one reason the second act dragged:'
 key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
+  text: Choice D is correct. The words before the colon form a complete clause that promises a single reason, and the words after it state that reason, so a colon correctly introduces the explanation.
 - type: paragraph
   text: Choice A wrongly puts a colon between the verb “name” and its object, “only one reason the second act dragged.” Choice B wrongly puts a colon between the noun phrase subject “the second act” and its predicate “dragged.” Choice C wrongly puts a colon inside the noun phrase “only one reason.”
 distractors:
