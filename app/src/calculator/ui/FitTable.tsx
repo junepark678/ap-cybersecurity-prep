@@ -4,6 +4,7 @@ import {
 } from '../../text/fit';
 import { fitRows, readNumber, type FittedModel, type Issue } from '../fit/fit';
 import { CELL_LENGTH, DATA_ROWS, EMPTY_ROW, MODELS, type DataRow, type FitTableState, type Model } from '../fit/state';
+import { historyInputAction, historyShortcut, type HistoryAction } from './editing';
 import { formatValue } from './format';
 import './FitTable.css';
 
@@ -45,17 +46,41 @@ function predictionText(fit: FittedModel, text: string): string {
   return Number.isFinite(y) ? fitPrediction(formatValue(y)) : fitText.outsideRange;
 }
 
-export function FitTable({ table, onChange }: { table: FitTableState; onChange: (table: FitTableState) => void }) {
+export function FitTable({ table, onChange, onHistory }: {
+  table: FitTableState;
+  onChange: (table: FitTableState) => void;
+  onHistory?: (action: HistoryAction) => void;
+}) {
   const { rows, model, prediction } = table;
   const result = useMemo(() => fitRows(rows, model), [rows, model]);
   const lastRow = useRef<HTMLInputElement>(null);
   const focusNewRow = useRef(false);
+  const addButton = useRef<HTMLButtonElement>(null);
+  const historyTarget = useRef<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
-    if (!focusNewRow.current) return;
-    lastRow.current?.focus();
+    if (focusNewRow.current) lastRow.current?.focus();
+    // Undo can unmount the focused cell. Keep a focus target where keyboard redo works.
+    else if (historyTarget.current && !historyTarget.current.isConnected) addButton.current?.focus();
     focusNewRow.current = false;
-  }, [rows.length]);
+    historyTarget.current = null;
+  });
+
+  const runHistory = (action: HistoryAction | null, event: Event) => {
+    if (!action) return;
+    event.preventDefault();
+    const target = event.target;
+    if (target instanceof HTMLElement && target === document.activeElement) historyTarget.current = target;
+    onHistory?.(action);
+  };
+  const onHistoryKey = (event: KeyboardEvent) => runHistory(historyShortcut(event), event);
+  const onHistoryInput = (event: InputEvent) => runHistory(historyInputAction(event), event);
+
+  const editField = (event: Event, input: HTMLInputElement, value: string, change: (value: string) => void) => {
+    // Some native edits deliver a non-cancelable beforeinput. Never record their DOM change as a new edit.
+    if (historyInputAction(event as InputEvent)) input.value = value;
+    else change(input.value);
+  };
 
   const edit = (row: number, column: number, value: string) => {
     const next = rows.map((pair, index): DataRow => {
@@ -75,11 +100,12 @@ export function FitTable({ table, onChange }: { table: FitTableState; onChange: 
           {COLUMNS.map((column, col) => <td key={column}>
             <input type="text" {...FIELD} aria-label={fitCell(index + 1, column)} value={pair[col]}
               ref={index === rows.length - 1 && col === 0 ? lastRow : undefined}
-              onInput={event => edit(index, col, event.currentTarget.value)} />
+              onKeyDown={onHistoryKey} onBeforeInput={event => onHistoryInput(event as InputEvent)}
+              onInput={event => editField(event, event.currentTarget, pair[col]!, value => edit(index, col, value))} />
           </td>)}
         </tr>)}</tbody>
       </table>
-      <button type="button" disabled={rows.length >= DATA_ROWS} onClick={() => {
+      <button type="button" ref={addButton} disabled={rows.length >= DATA_ROWS} onKeyDown={onHistoryKey} onClick={() => {
         focusNewRow.current = true;
         onChange({ ...table, rows: [...rows, EMPTY_ROW] });
       }}>{fitText.addRow}</button>
@@ -100,7 +126,8 @@ export function FitTable({ table, onChange }: { table: FitTableState; onChange: 
       <label class="CalcFit__control">
         <span>{fitText.predictAt}</span>
         <input type="text" {...FIELD} value={prediction}
-          onInput={event => onChange({ ...table, prediction: event.currentTarget.value })} />
+          onKeyDown={onHistoryKey} onBeforeInput={event => onHistoryInput(event as InputEvent)}
+          onInput={event => editField(event, event.currentTarget, prediction, value => onChange({ ...table, prediction: value }))} />
       </label>
       <output>{result.status === 'fit' ? predictionText(result.fit, prediction) : ''}</output>
     </div>

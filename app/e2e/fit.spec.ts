@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
+import { calculatorText } from '../src/text/calculator';
 import { fitCell, fitText } from '../src/text/fit';
 import { graphText } from '../src/text/graph';
 
@@ -67,6 +68,59 @@ test('fits all three models, predicts, and updates the canvas as cells change by
   await expect(prediction(page)).toBeEmpty();
   await ready(page);
   await expect(canvas(page)).toHaveAccessibleName(/^Empty graph/);
+});
+
+test('keyboard undo removes the added row without changing existing pairs, and redo restores it', async ({ page, appUrl }) => {
+  await page.goto(new URL('gallery-calculator.html?fit&policy=graphing', appUrl).href);
+  await typeThreePairs(page);
+  const addRow = page.getByRole('button', { name: fitText.addRow });
+  const redo = page.getByRole('button', { name: calculatorText.redo, exact: true });
+  const lastCell = cell(page, 4, 'x');
+  await expect(addRow).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(lastCell).toBeFocused();
+
+  await page.keyboard.press('Control+z');
+  await expect(lastCell).toHaveCount(0);
+  await expect(cell(page, 3, 'y')).toHaveValue('8');
+  await expect(result(page)).toHaveText(['3', '1.66666666667', '0.981980506062', '0.964285714286']);
+  await expect(redo).toBeEnabled();
+  await expect(addRow).toBeFocused();
+
+  await page.keyboard.press('Control+Shift+z');
+  await expect(lastCell).toHaveValue('');
+  await expect(redo).toBeDisabled();
+  await lastCell.press('Control+z');
+  await expect(lastCell).toHaveCount(0);
+  await page.keyboard.press('Control+y');
+  await expect(lastCell).toHaveValue('');
+  await expect(cell(page, 3, 'y')).toHaveValue('8');
+  await expect(redo).toBeDisabled();
+});
+
+test('prediction and paired cells route beforeinput history through workspace undo and redo', async ({ page, appUrl }) => {
+  await page.goto(new URL('gallery-calculator.html?fit&policy=graphing', appUrl).href);
+  await typeThreePairs(page);
+  const predictAt = page.getByRole('textbox', { name: fitText.predictAt });
+  await predictAt.pressSequentially('3');
+  await expect(prediction(page)).toHaveText('Predicted y = 10.6666666667');
+  await predictAt.press('Control+z');
+  await expect(predictAt).toHaveValue('');
+  await predictAt.press('Control+y');
+  await expect(predictAt).toHaveValue('3');
+
+  const dispatchHistory = (inputType: 'historyUndo' | 'historyRedo') => predictAt.evaluate((field, type) =>
+    field.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, cancelable: true, inputType: type })), inputType);
+  expect(await dispatchHistory('historyUndo')).toBe(false);
+  await expect(prediction(page)).toBeEmpty();
+
+  const pairedCell = cell(page, 3, 'y');
+  await pairedCell.focus();
+  expect(await pairedCell.evaluate(field => field.dispatchEvent(new InputEvent('beforeinput', {
+    bubbles: true, cancelable: true, inputType: 'historyRedo'
+  })))).toBe(false);
+  await expect(pairedCell).toHaveValue('8');
+  await expect(prediction(page)).toHaveText('Predicted y = 10.6666666667');
 });
 
 for (const view of [

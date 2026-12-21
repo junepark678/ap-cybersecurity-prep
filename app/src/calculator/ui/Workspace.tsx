@@ -5,7 +5,7 @@ import { calculatorText, ct } from '../../text/calculator';
 import { readFitTable } from '../fit/state';
 import { LIMITS } from '../limits';
 import { isDefined, isFailure, isValue, type Angle, type Failure } from '../types';
-import { applyKey, field, type Field } from './editing';
+import { applyKey, field, historyInputAction, historyShortcut, type Field } from './editing';
 import { useEvaluation, type Outputs } from './evaluation';
 import { ExpressionRow, type RowHandlers, type RowPart } from './ExpressionRow';
 import { describeOutput } from './format';
@@ -51,9 +51,6 @@ function useAnnouncer(): [string, (message: string) => void] {
 
 type FocusRequest = { readonly id: string; readonly part: RowPart; readonly start?: number; readonly end?: number };
 
-const isUndo = (event: KeyboardEvent) => (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'z';
-const isRedo = (event: KeyboardEvent) => (event.ctrlKey || event.metaKey) && !event.altKey &&
-  ((event.shiftKey && event.key.toLowerCase() === 'z') || (!event.shiftKey && event.key.toLowerCase() === 'y'));
 const COMPACT = 'compact';
 /** A DOM id inside this workspace: the workspace's prefix and a part. */
 const within = (prefix: string, part: string) => `${prefix}-${part}`;
@@ -268,16 +265,21 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     onSelection: remember,
     onBeforeInput(_rowId, event) {
       // The browser's own undo (its Edit menu) would only know part of the history: route it to the workspace's.
-      if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
+      const action = historyInputAction(event);
+      if (action) {
         event.preventDefault();
-        if (event.inputType === 'historyUndo') undo(true); else redo(true);
+        if (action === 'undo') undo(true); else redo(true);
       }
     },
     onKeyDown(rowId, event) {
       const input = event.currentTarget as HTMLInputElement;
       const index = expressions.findIndex(item => item.id === rowId);
-      if (isUndo(event)) { event.preventDefault(); undo(true); return; }
-      if (isRedo(event)) { event.preventDefault(); redo(true); return; }
+      const action = historyShortcut(event);
+      if (action) {
+        event.preventDefault();
+        if (action === 'undo') undo(true); else redo(true);
+        return;
+      }
       if (event.isComposing) return;
       if (event.key === 'Enter' && plain(event)) {
         event.preventDefault();
@@ -398,7 +400,8 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
       </div>
     </div>
 
-    {state.mode === 'graphing' && <FitTable table={readFitTable(state.tables)} onChange={table => store.setFitTable(table)} />}
+    {state.mode === 'graphing' && <FitTable table={readFitTable(state.tables)} onChange={table => store.setFitTable(table)}
+      onHistory={action => { if (action === 'undo') undo(false); else redo(false); }} />}
     {state.mode === 'graphing' && graphPanel ? <section class="Calc__graph" aria-label={calculatorText.graph}>{graphPanel}</section> : null}
 
     <ol class="Calc__rows" aria-label={calculatorText.expressions}>
