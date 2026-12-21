@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createChoiceGestures, type ChoiceContext, type ChoiceGestures } from './choice-gesture';
+import { createChoiceGestures, watchSelectingPress, type ChoiceContext, type ChoiceGestures } from './choice-gesture';
 
 /**
  * The gesture rule of ADR 0005 section 5 as a state machine (#447). jsdom does not select text itself, so each test
@@ -117,6 +117,82 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
     tap('A');
     expect(answer).toBe('A');
     expect(log).toEqual(['choose B', 'choose D', 'choose A']);
+  });
+
+  describe('whether a click on a saved highlight ends a press that selected (#452, review)', () => {
+    const at = (x: number) => ({ clientX: x, clientY: 10 });
+    const clickOn = (target: Element, detail = 1) => new MouseEvent('click', { bubbles: true, cancelable: true, detail });
+    let presses: ReturnType<typeof watchSelectingPress>;
+    // The highlight is all of D; presses elsewhere are not kept.
+    beforeEach(() => {
+      choices.D.setAttribute('data-highlight', '');
+      presses = watchSelectingPress(document, '[data-highlight]');
+    });
+    afterEach(() => presses.detach());
+
+    it('takes a drag that selected the highlighted words as a selection, and one click inside them, kept, as a click', () => {
+      // The highlight is "Option D"; B is the answer.
+      tap('B');
+      expect(answer).toBe('B');
+      // Drag across it: the selection now holds it, and the pointer moved.
+      press(choices.D, at(10));
+      pointer('pointermove', choices.D, at(40));
+      select(textOf('D'), 0, textOf('D'), 8);
+      release(choices.D);
+      expect(presses.selecting(clickOn(choices.D))).toBe(true);
+      // One click inside the selection, which it keeps: not a selection, so the highlight opens and nothing chooses.
+      press(choices.D, at(20));
+      release(choices.D);
+      expect(presses.selecting(clickOn(choices.D))).toBe(false);
+    });
+
+    it('takes a drag over the same words again as a selection, by movement or a selection change, and no press as a click', () => {
+      select(textOf('D'), 0, textOf('D'), 8);
+      press(choices.D, at(10));
+      pointer('pointermove', choices.D, at(11));
+      release(choices.D);
+      expect(presses.selecting(clickOn(choices.D))).toBe(true);
+      press(choices.D, at(10));
+      document.dispatchEvent(new Event('selectionchange'));
+      release(choices.D);
+      expect(presses.selecting(clickOn(choices.D))).toBe(true);
+      // A change after the release is not the press's; a click with no count has no press of its own.
+      press(choices.D, at(10));
+      release(choices.D);
+      document.dispatchEvent(new Event('selectionchange'));
+      pointer('pointermove', choices.D, at(30));
+      expect(presses.selecting(clickOn(choices.D))).toBe(false);
+      press(choices.D, at(10));
+      pointer('pointermove', choices.D, at(30));
+      release(choices.D);
+      expect(presses.selecting(clickOn(choices.D, 0))).toBe(false);
+      // Nothing selected at the click: a click, however the press moved.
+      press(choices.D, at(10));
+      pointer('pointermove', choices.D, at(30));
+      release(choices.D);
+      document.getSelection()!.removeAllRanges();
+      expect(presses.selecting(clickOn(choices.D))).toBe(false);
+    });
+
+    it('keeps no press that starts outside the highlight, and judges a press at its release', () => {
+      select(textOf('D'), 0, textOf('D'), 8);
+      press(choices.C, at(10));
+      pointer('pointermove', choices.C, at(40));
+      release(choices.C);
+      expect(presses.selecting(clickOn(choices.D))).toBe(false);
+      // Still held: not yet a selection. Released after moving: one.
+      press(choices.D, at(10));
+      pointer('pointermove', choices.D, at(40));
+      expect(presses.selecting(clickOn(choices.D))).toBe(false);
+      release(choices.D);
+      expect(presses.selecting(clickOn(choices.D))).toBe(true);
+      // A cancelled press is forgotten.
+      press(choices.D, at(10));
+      pointer('pointermove', choices.D, at(40));
+      pointer('pointercancel', choices.D);
+      release(choices.D);
+      expect(presses.selecting(clickOn(choices.D))).toBe(false);
+    });
   });
 
   describe('a drag over exactly the range already selected (#452)', () => {

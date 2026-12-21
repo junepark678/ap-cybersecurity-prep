@@ -7,7 +7,9 @@ export { blockTargets, captureSelection, restoreAnchor, selectionAnchor, type An
 export {
   parsePlanScope, planAnnotationEdit, planAnnotationStore, planScope, planSurface, type AnnotationChange, type PlanPayload, type PlanRecord,
 } from './plan';
-export { choiceGestures, createChoiceGestures, type ChoiceBinding, type ChoiceContext, type ChoiceGestures } from './choice-gesture';
+export {
+  choiceGestures, createChoiceGestures, watchSelectingPress, type ChoiceBinding, type ChoiceContext, type ChoiceGestures,
+} from './choice-gesture';
 
 export const annotationScope = {
   stem: (question: number) => 'I:q:' + question + ':stem',

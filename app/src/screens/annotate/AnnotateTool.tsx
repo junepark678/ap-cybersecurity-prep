@@ -1,7 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
-  ANNOTATION_LIMIT, blockTargets, captureSelection, type AnnotationCommand, type AnnotationStore, type AnnotationTarget, type BlockTarget,
+  ANNOTATION_LIMIT, blockTargets, captureSelection, watchSelectingPress, type AnnotationCommand, type AnnotationStore,
+  type AnnotationTarget, type BlockTarget,
 } from '../../annotations';
 import { Menu, type MenuItem } from '../../components';
 import { ANNOTATIONS_ATTRIBUTE, CONTROLS_ATTRIBUTE, MARK_ATTRIBUTE, START_ATTRIBUTE } from '../../render';
@@ -236,11 +237,15 @@ export function useAnnotateTool({ resetKey, store, readOnly, write, wholeBlocks,
   // Saved highlights: click, Enter and Space (DEC-50). Capture runs first, so a click on a highlight inside an answer
   // choice opens the highlight and does not also choose the answer.
   useEffect(() => {
+    // A click that ends a drag selecting text over a highlight is a selection, not a click on it. A click that does not
+    // move, inside text already selected, is a click, by the choice gesture rule (#452): it opens the highlight, and
+    // inside a choice it never chooses.
+    const presses = watchSelectingPress(document, `mark[${MARK_ATTRIBUTE}]`);
     const onClick = (event: MouseEvent) => {
       const target = (event.target as Element | null)?.closest?.(`mark[${MARK_ATTRIBUTE}], [${START_ATTRIBUTE}]`);
       if (!target) return;
       const painted = target.getAttribute(MARK_ATTRIBUTE);
-      if (painted && document.getSelection()?.isCollapsed === false) return;
+      if (painted && presses.selecting(event)) return;
       const order = Number(painted?.split(' ')[0] ?? target.getAttribute(START_ATTRIBUTE));
       const element = scopeFor(target, order);
       if (!element) return;
@@ -260,6 +265,7 @@ export function useAnnotateTool({ resetKey, store, readOnly, write, wholeBlocks,
     document.addEventListener('click', onClick, true);
     document.addEventListener('keydown', onKeyDown, true);
     return () => {
+      presses.detach();
       document.removeEventListener('click', onClick, true);
       document.removeEventListener('keydown', onKeyDown, true);
     };

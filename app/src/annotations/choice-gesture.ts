@@ -291,3 +291,56 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
  * own activation is cancelled for it, and a gesture whose click never reaches the choice is put back through its binding.
  */
 export const choiceGestures = createChoiceGestures();
+
+/** A press `watchSelectingPress` keeps: the selection at the press until its release, then whether it selected. */
+interface HeldPress { ends: Ends | null; at: { x: number; y: number }; moved: boolean; changed: boolean; released: boolean; selected: boolean }
+
+/**
+ * Whether a click ends a press that selected text, by the rule a choice applies (#452, ADR 0007, ADR 0005 section 5):
+ * at its release the selection holds text, and it differs from the selection at the press, or the pointer moved (by
+ * any distance), or the document's selection changed, while the press was held. So a drag over exactly the text
+ * already selected is a selection, and a click that does not move inside a selection it leaves as it was is a click.
+ * Only a press that starts inside an element matching `within` is kept, and it keeps no node past its release, so a
+ * press keeps nothing of a question that has gone. A click with no press of its own (`detail` 0: assistive technology,
+ * a script, a key) selected nothing, and neither does one whose selection is empty by the click.
+ */
+export function watchSelectingPress(document: Document, within: string): { selecting(event: MouseEvent): boolean; detach(): void } {
+  let press: HeldPress | null = null;
+  const down = (event: PointerEvent) => {
+    const target = event.target as Element | null;
+    press = primary(event) && target?.closest?.(within) ? {
+      ends: endsOf(document.getSelection()), at: { x: event.clientX, y: event.clientY },
+      moved: false, changed: false, released: false, selected: false,
+    } : null;
+  };
+  const move = (event: PointerEvent) => {
+    if (press && !press.released && event.isPrimary !== false && (event.clientX !== press.at.x || event.clientY !== press.at.y)) press.moved = true;
+  };
+  const selectionChange = () => { if (press && !press.released) press.changed = true; };
+  const up = (event: PointerEvent) => {
+    if (!press || press.released || !primary(event)) return;
+    const selection = document.getSelection();
+    press.selected = !!selection && !selection.isCollapsed && (!sameEnds(endsOf(selection), press.ends) || press.moved || press.changed);
+    press.released = true;
+    press.ends = null;
+  };
+  const cancel = () => { press = null; };
+  document.addEventListener('pointerdown', down, true);
+  document.addEventListener('pointermove', move, true);
+  document.addEventListener('selectionchange', selectionChange);
+  document.addEventListener('pointerup', up, true);
+  document.addEventListener('pointercancel', cancel, true);
+  return {
+    selecting(event: MouseEvent) {
+      const selection = document.getSelection();
+      return event.detail !== 0 && !!press?.released && press.selected && !!selection && !selection.isCollapsed;
+    },
+    detach() {
+      document.removeEventListener('pointerdown', down, true);
+      document.removeEventListener('pointermove', move, true);
+      document.removeEventListener('selectionchange', selectionChange);
+      document.removeEventListener('pointerup', up, true);
+      document.removeEventListener('pointercancel', cancel, true);
+    },
+  };
+}

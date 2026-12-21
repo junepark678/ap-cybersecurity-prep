@@ -89,7 +89,10 @@ the surface no longer has) paints nothing and cannot be reopened.
 **Ruling.** Highlighting a choice never changes its answer, strike or mark.
 
 - The gesture tuple of #447 (attempt, item, read-only, answer, struck) is unchanged.
-- A click on a saved mark in a choice opens it, and is taken before the radio activates.
+- A click on a saved mark in a choice opens it, and is taken before the radio activates. This holds with text
+  selected over the mark: only a press that selected text, by the rule of section 10, ends as a selection. One click
+  that does not move, inside a selection it leaves as it was, opens the mark and never chooses
+  (`watchSelectingPress` in `app/src/annotations/choice-gesture.ts`). The annotate tool applies this in every sitting.
 - A highlight's keyboard stop is drawn after the radio group, so a key on it reopens the highlight and never chooses.
 - A test checks that response, strikes and mark are identical before and after a highlight, a note and a removal on a
   choice (`app/src/shell/plan-annotate.test.ts`, `app/e2e/plan-annotate.spec.ts`).

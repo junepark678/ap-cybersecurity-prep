@@ -50,7 +50,7 @@ async function sitting(form = 'fx-math') {
   let exported = false;
   const onExport = async () => { const done = !!await session.stateAfterEdits(); exported = true; return done; };
   act(() => render(h(PlanSittingScreen, { session, title: 'Synthetic Math', onExport, onLeave: vi.fn() }), host!));
-  return { session, control, exported: () => exported };
+  return { session, control, exported: () => exported, reopen: () => store.open(exam, 'first') };
 }
 
 const $ = <E extends Element = HTMLElement>(selector: string) => host!.querySelector<E>(selector);
@@ -217,5 +217,70 @@ describe('Annotate in a plan sitting', () => {
     click(annotate());
     expect(sheet()).toBeNull();
     expect($('.AnnotateHint[role="status"]')!.textContent).toBe(text.annotateReadOnly);
+  });
+});
+
+describe('a click inside text selected over a saved choice highlight (#452, review)', () => {
+  const Q5 = 'fx-math-m1-q05';
+  const pointer = (type: string, target: Element, x: number) => act(() => {
+    target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, button: 0, isPrimary: true, clientX: x, clientY: 10 }));
+  });
+
+  it('opens the highlight and never chooses, after a drag that selected it; the answer, strikes and mark survive a reload', async () => {
+    const { session, reopen } = await sitting();
+    await act(async () => { await session.dispatch({ type: 'go', id: Q5 }); });
+    // Choose B with a plain click.
+    const choiceB = $('.QuestionPane .Choice[data-option="B"]')!;
+    pointer('pointerdown', choiceB, 5);
+    pointer('pointerup', choiceB, 5);
+    click(choiceB);
+    await settle(session);
+    expect(session.getState().items[Q5].response).toBe('B');
+
+    // Highlight the words of choice D, with a note.
+    const key = planScope(Q5, 'choice:D');
+    const words = scopeText(scope(key));
+    expect(words).toBe('The series diverges.');
+    select(key, words.indexOf('series'), words.indexOf('.'));
+    click(annotate());
+    note('Compare the ratio');
+    click(button(text.save));
+    await settle(session);
+    expect(sheet()).toBeNull();
+    const mark = () => scope(key).querySelector('mark')!;
+    expect(mark().textContent).toBe('series diverges');
+    const work = () => { const { annotations: _, ...rest } = session.getState().items[Q5]; return rest; };
+    const before = work();
+    expect(before).toEqual({ response: 'B', marked: false, eliminated: [] });
+
+    // A drag across the saved highlight selects its text: no sheet, no choice.
+    pointer('pointerdown', mark(), 10);
+    pointer('pointermove', mark(), 40);
+    select(key, words.indexOf('series'), words.indexOf('.'));
+    pointer('pointerup', mark(), 40);
+    click(mark());
+    await settle(session);
+    expect(sheet()).toBeNull();
+    expect(document.getSelection()!.toString()).toBe('series diverges');
+    expect(work()).toEqual(before);
+
+    // One click inside that selection, which it keeps: the highlight opens, and D is not chosen.
+    pointer('pointerdown', mark(), 20);
+    pointer('pointerup', mark(), 20);
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 });
+    act(() => { mark().dispatchEvent(event); });
+    await settle(session);
+    expect(event.defaultPrevented).toBe(true);
+    expect(sheet()?.getAttribute('data-mode')).toBe('edit');
+    expect($<HTMLTextAreaElement>('.AnnotationSheet__notes')!.value).toBe('Compare the ratio');
+    expect($('.QuestionPane .Choice[data-option="D"]')!.getAttribute('aria-checked')).toBe('false');
+    expect(work()).toEqual(before);
+    click(button(text.cancel));
+
+    // Reloaded from the store: the same answer, strikes and mark, and the note.
+    const restored = await reopen();
+    const { annotations, ...kept } = restored.initial.items[Q5];
+    expect(kept).toEqual(before);
+    expect(annotations).toEqual({ v: 1, scopes: { 'choice:D': [expect.objectContaining({ note: 'Compare the ratio' })] } });
   });
 });

@@ -232,7 +232,7 @@ test.describe('a gesture that selects text in a live sitting\'s choice changes n
   const choice = (page: Page, letter: string) => page.locator(`.QuestionPane .Choice[data-option="${letter}"]`);
   const words = (page: Page, letter: string) => choice(page, letter).locator('.Choice__text');
   const items = async (page: Page) =>
-    ((await savedPlans(page))[0]?.snapshot.state.items ?? {}) as Record<string, { response: unknown; eliminated: string[] }>;
+    ((await savedPlans(page))[0]?.snapshot.state.items ?? {}) as Record<string, { response: unknown; eliminated: string[]; marked: boolean; annotations?: unknown }>;
 
   /** The first prompt open in a new untimed sitting, with nothing chosen. */
   async function sitting(page: Page, appUrl: string) {
@@ -340,6 +340,48 @@ test.describe('a gesture that selects text in a live sitting\'s choice changes n
     const middle = await characterMiddle(words(page, 'B'), 0);
     await page.mouse.click(Math.round(middle.x), middle.y);
     await expectState(page, 'B');
+  });
+
+  test('a click inside text a drag selected over a saved highlight in a choice opens it and never chooses, after resuming too (#452)', async ({ page, appUrl }) => {
+    await sitting(page, appUrl);
+    await choice(page, 'B').click();
+    await expectState(page, 'B');
+    const marked = async () => (await items(page))[ITEM].marked;
+    expect(await marked()).toBe(false);
+    // Highlight D's words with a note.
+    const box = (await words(page, 'D').boundingBox())!;
+    const y = Math.round(box.y + box.height / 2);
+    const from = { x: Math.floor(box.x) - 3, y }, to = { x: Math.ceil(box.x + box.width) + 6, y };
+    await drag(page, from, to);
+    await expectState(page, 'B');
+    const sheet = page.locator('.AnnotationSheet');
+    const notes = page.locator('.AnnotationSheet__notes');
+    await page.getByRole('button', { name: 'Annotate', exact: true }).click();
+    await expect(sheet).toHaveAttribute('data-mode', 'new');
+    await notes.fill('Check D');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(sheet).toHaveCount(0);
+    const mark = choice(page, 'D').locator('mark');
+    await expect(mark).toHaveCount(1);
+    // A drag across the saved highlight selects its text: no sheet, and B stays.
+    await drag(page, from, to);
+    await expect(sheet).toHaveCount(0);
+    expect(await selectionReaches(mark), 'the drag selected the highlighted text').toBe(true);
+    await expectState(page, 'B');
+    // One click inside that selection opens the highlight, and chooses nothing.
+    const middle = await characterMiddle(mark, 0);
+    await page.mouse.click(Math.round(middle.x), middle.y);
+    await expect(sheet).toHaveAttribute('data-mode', 'edit');
+    await expect(notes).toHaveValue('Check D');
+    await expectState(page, 'B');
+    expect(await marked()).toBe(false);
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
+    await expectAfterResume(page, 'B');
+    expect(await marked()).toBe(false);
+    expect((await items(page))[ITEM].annotations)
+      .toEqual({ v: 1, scopes: { 'choice:D': [expect.objectContaining({ note: 'Check D' })] } });
+    await expect(mark).toHaveCount(1);
   });
 
   for (const [name, start] of [['Next', 1], ['Back', 2]] as const) {
