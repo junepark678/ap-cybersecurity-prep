@@ -23,7 +23,7 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      A delivery robot has velocity components vx(t)=t-2 and vy(t)=sin(t), in meters per second. When does it attain minimum speed for 0<=t<=4? Give the time to the nearest thousandth.
+      A delivery robot's velocity components are \(v_x(t)=t-2\) and \(v_y(t)=\sin t\) m/s, where \(t\) is elapsed time in seconds. For \(0\le t\le 4\), when is its speed minimum? Give time in seconds to the nearest thousandth.
 options:
   A: '\(0.000\)'
   B: '\(1.333\)'
@@ -33,8 +33,12 @@ key: D
 solution:
   - type: paragraph
     text: >-
-      Speed is \(\sqrt{(t-2)^2+\sin^2 t}\), so minimize \(g(t)=(t-2)^2+\sin^2 t\).
-      The interior critical point satisfies \(g'(t)=2(t-2)+\sin(2t)=0\), giving approximately \(t=2.484\) seconds.
+      The speed is \(\sqrt{(t-2)^2+\sin^2 t}\), so its minimum occurs where
+      \(g(t)=(t-2)^2+\sin^2 t\) is minimized. We have
+      \(g'(t)=2(t-2)+\sin(2t)\) and \(g''(t)=2+2\cos(2t)\ge 0\), with equality only at isolated points.
+      Thus \(g'\) is strictly increasing on \([0,4]\). Since \(g'(0)=-4<0\) and
+      \(g'(4)=4+\sin 8>0\), it has exactly one zero, which is the global minimum of \(g\).
+      Solving \(2(t-2)+\sin(2t)=0\) gives \(t\approx 2.484\) seconds.
 methods:
   - {name: minimize-speed, summary: Graph the magnitude of the velocity vector on the interval and locate its minimum.}
   - {name: minimize-squared-speed, summary: Minimize (t-2)^2 + sin(t)^2 numerically on the interval.}
@@ -49,7 +53,7 @@ params: {center_time: 2, interval_start: 0, interval_end: 4}
 bindings:
   - in: stem
     at: '0'
-    text: 'A delivery robot has velocity components vx(t)=t-<<center_time>> and vy(t)=sin(t), in meters per second. When does it attain minimum speed for <<interval_start>><=t<=<<interval_end>>? Give the time to the nearest thousandth.'
+    text: 'A delivery robot''s velocity components are \(v_x(t)=t-<<center_time>>\) and \(v_y(t)=\sin t\) m/s, where \(t\) is elapsed time in seconds. For \(<<interval_start>>\le t\le <<interval_end>>\), when is its speed minimum? Give time in seconds to the nearest thousandth.'
   - in: path
     text: 'sqrt((x-<<center_time>>)^2+sin(x)^2)'
-task: When does it attain minimum speed for 0<=t<=4? Give the time to the nearest thousandth.
+task: For \(0\le t\le 4\), when is its speed minimum? Give time in seconds to the nearest thousandth.
