@@ -62,8 +62,8 @@ DIRECTIONS = {
     "math": [
         "Math has two modules. Each module has 22 questions and 35 minutes of its own.",
         "A reference sheet and a scientific or graphing calculator are permitted in Math.",
-        "For a multiple-choice question, choose the one best answer. For a question with an answer "
-        "box, enter an integer, decimal or fraction (not a mixed number, comma or percent sign) "
+        "For a multiple-choice question, choose the one best answer. For a numeric response, enter "
+        "an integer, decimal or fraction (not a mixed number, comma or percent sign) "
         "within five characters, or six if it begins with a minus sign. Count the minus sign, "
         "decimal point and fraction slash. For a long decimal, enter as many digits as fit, "
         "truncated or rounded. Equivalent values earn credit.",

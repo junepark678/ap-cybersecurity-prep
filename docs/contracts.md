@@ -1128,6 +1128,14 @@ size. `print-plan.json` records the compiler manifest and asset hashes, its `fig
 `apcy render PLAN_DIR -o OUTPUT --check` checks existing proofs against the
 current canonical inputs.
 
+For the canonical `sat/1` plan, the renderer includes `math-reference.pdf` when
+at least one Math module permits the reference sheet. It is a standalone
+one-page student document included in `print-plan.json` inventory and checked
+with the other student documents. Distribute it with the Math materials only;
+Reading and Writing has no reference sheet. Its fourteen facts are also listed
+in `app/src/text/reference.ts` and in `tools/apcy/sat_reference.py` for the
+separate solve packet.
+
 Per decision log #336, each module has a student question booklet, an answer
 sheet, and a separate worked key and scoring guide. Each of these identifies the
 form, module and items by their source IDs. Included earlier prompts are marked

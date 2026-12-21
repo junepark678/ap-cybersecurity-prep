@@ -807,6 +807,44 @@ def test_committed_plans_print_no_withheld_text():
             doc.check_withheld_source()
 
 
+def test_sat_math_reference_requires_sat1_math_permission_and_is_in_inventory():
+    from apcy.pdf import _plan_inventory, plan
+    from apcy.sat_reference import REFERENCE, ROWS
+
+    manifest = {
+        "profile": {"id": "sat/1"},
+        "plan": {"program": "sat", "form": "sat-1", "title": "SAT 1", "modules": [
+            {
+                "id": "m1", "minutes": 35, "directions": [], "includes": [],
+                "tools": {"calculator": {"mode": "off"}, "reference": True},
+            },
+        ], "slots": []},
+    }
+    assets = {"questions": {"m1": {"items": []}}, "answers": {"m1": {"items": {}}},
+              "route-keys": {}}
+    books = plan.documents(manifest, assets)
+    assert len(ROWS) == 14
+    assert "math-reference" in books
+    assert "math-reference.pdf" in _plan_inventory(books)
+    doc = books["math-reference"]
+    assert len(doc.sources) == 29
+    for title, fact in ROWS:
+        assert title in REFERENCE
+        assert fact in REFERENCE
+
+    for changed in (
+        {**manifest, "profile": {"id": "sat/2"}},
+        {**manifest, "plan": {**manifest["plan"], "form": "sat-2"}},
+        {**manifest, "plan": {**manifest["plan"], "modules": [
+            {
+                "id": "m1", "minutes": 35, "directions": [], "includes": [],
+                "tools": {"calculator": {"mode": "off"}, "reference": False},
+            },
+        ]}},
+    ):
+        assert "math-reference" not in plan.documents(changed, assets)
+
+
 def test_render_and_check_report_rubric_text_with_math(tmp_path, capsys):
     if not os.environ.get("APCY_PDF_PROOFS"):
         pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
