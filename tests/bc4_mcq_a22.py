@@ -144,8 +144,8 @@ def check_q23(item: dict[str, Any] | None = None) -> dict[str, Any]:
         == {
             "A": "It converges absolutely, because absolute convergence is preserved when a sum "
             "of terms is replaced by their difference.",
-            "B": "It converges conditionally: 2 sum a_n - sum(a_n+b_n) converges, but "
-            "sum|a_n-b_n| diverges.",
+            "B": "It converges conditionally. An absolutely convergent correction "
+            "preserves that property.",
             "C": "It diverges, because subtracting the terms can remove the cancellation "
             "that gives conditional convergence.",
             "D": "It converges, but deciding whether it converges absolutely requires knowing the "
