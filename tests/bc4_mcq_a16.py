@@ -54,7 +54,7 @@ def check_q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     need(item["options"] == options, "all four statements must match the tested classifications")
 
-    # For the upper branch, y=sqrt(r²−x²), so y′(0)=0 and y′′(0)=−1/y(0).
+    # For the upper branch, y=sqrt(r²−x²), so y'(0)=0 and y''(0)=−1/y(0).
     second_derivative = -1 / point_y
     truths = {
         "A": second_derivative > 0,

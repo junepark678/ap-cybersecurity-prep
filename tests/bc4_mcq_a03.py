@@ -14,9 +14,9 @@ from bc_machine_forms import CheckFailure, bound, inputs, load, need
 
 Q03 = "bc-4-mcq-a-q03"
 Q04 = "bc-4-mcq-a-q04"
-Q03_TASK = r"what is \(f′(x)\)?"
+Q03_TASK = r"what is \(f'(x)\)?"
 Q03_BINDINGS = [
-    bound("stem", r"If \(f(x)=\sin(<<coefficient>>x^<<exponent>>)\), what is \(f′(x)\)?", "0")
+    bound("stem", r"If \(f(x)=\sin(<<coefficient>>x^{<<exponent>>})\), what is \(f'(x)\)?", "0")
 ]
 Q04_TASK = (
     r"Which limit expression is equal to \(\int_0^2 \sin x\,dx\) when the interval is divided into "
