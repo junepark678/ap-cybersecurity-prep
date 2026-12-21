@@ -1,35 +1,40 @@
 # Calculus BC study plan
 
-Start with the [study checklist](checklist.md). Unit 9 has lessons, worked examples,
-practice and a separate answer key. The checklist shows progress for all ten units.
+Start with the [study checklist](checklist.md), which links every strand to its lesson
+and practice. The collection has ten units: Units 1–8 contain shared AB and BC material,
+with a small number of BC-only topics in Units 6–8; Units 9–10 are BC-only. Each unit
+has a guide, a practice worksheet, a separate worked answer key and a reference sheet.
 
-## Where Unit 9 fits
+## Unit map and prerequisites
 
-Units 1–8 teach shared AB and BC material. Within those units, integration by parts,
-partial fractions, improper integrals, Euler's method, logistic models and planar
-arc length are BC-only. Units 9 and 10 are BC-only in full. Unit 9 covers parametric,
-vector-valued and polar functions. Unit 10 covers sequences and series.
+1. [Limits and continuity](guides/unit-1.md): algebra, functions and basic trigonometry.
+2. [Differentiation](guides/unit-2.md): Unit 1 limits and continuity.
+3. [Composite and implicit differentiation](guides/unit-3.md): Unit 2 derivative rules.
+4. [Contextual differentiation](guides/unit-4.md): Units 1–3, especially derivatives and rates.
+5. [Analytical applications of differentiation](guides/unit-5.md): Units 2–4 and function behavior.
+6. [Integration and accumulation](guides/unit-6.md): Units 1–5, antiderivatives and derivative rules.
+7. [Differential equations](guides/unit-7.md): Units 2 and 6, derivatives and integration.
+8. [Applications of integration](guides/unit-8.md): Units 6–7 and definite integrals.
+9. [Parametric, vector and polar functions](guides/unit-9.md): differentiation, integration,
+   trigonometry and the Unit 8 arc-length foundation. All Unit 9 strands are BC-only.
+10. [Infinite sequences and series](guides/unit-10.md): algebra, limits, derivatives and
+    integration. All Unit 10 strands are BC-only.
 
-Before Unit 9, review derivative rules, trigonometry, definite integrals and accumulated
-change. The Unit 9 guide starts with a short readiness check.
+Units 1–8 build the shared AB/BC foundation. Within that range, integration by parts,
+improper integrals and partial fractions (Unit 6), logistic models and Euler's method
+(Unit 7), and smooth planar arc length (Unit 8) are BC-only. Units 9 and 10 extend the
+course with parametric and polar analysis, planar vector motion, and convergence and
+approximation of sequences and series.
 
-## Three study sessions
+## Suggested sequence
 
-1. **Parametric curves.** Read the curve in increasing parameter order, find a tangent,
-   differentiate the slope and measure arc length.
-2. **Vectors and motion.** Differentiate and integrate components, then decide whether a
-   question asks for displacement, speed or distance traveled.
-3. **Polar curves.** Convert to Cartesian coordinates for slope. For area, sketch the rays
-   and mark where the outer and inner boundaries meet before writing the integral.
+Study in unit order when learning the course. If reviewing, use the checklist to find
+gaps and follow the prerequisite links above. For each unit, read its guide and reference,
+then attempt the linked practice without looking at the key. Check each worked solution
+and record the strand on the checklist only when you can explain the setup and verify
+your result.
 
-## How to use each lesson
-
-Read the example and cover its solution. Reproduce the calculation and explain the
-condition that lets you use the formula. Try the linked practice on a separate sheet.
-Open the answer key from the worksheet after you finish. Tick the checklist box when you
-can explain your setup and check the result without the example. Redo missed steps later
-with the reference sheet closed.
-
-Keep the Markdown folder together for offline use. For print or offline PDF reading,
-keep the PDFs together and open the study plan first. Print the worksheet and key as
-separate documents.
+Use the separate answer file after completing the worksheet; it is linked from that
+worksheet. Keep the Markdown folder together for offline use. For print or offline PDF
+reading, keep the PDFs together and open this plan first. Print a unit's worksheet and
+answer key as separate documents.

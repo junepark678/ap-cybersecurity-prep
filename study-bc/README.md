@@ -37,8 +37,9 @@ uv run apcy study-bc check --complete
 
 Use the [repository PDF toolchain](../docs/pdf.md). Put the proof outside the
 checkout and keep the PDFs together so the links resolve locally. Open `plan.pdf`
-first, or download and print `unit-9-reference.pdf` by itself. The worksheet
-and the answer key can be printed independently.
+first, or open a unit's reference PDF by itself. Each unit's worksheet and answer
+key can be printed independently; the key stays separate so students can attempt
+the practice before checking their work.
 
 ```sh
 proof_dir=$(mktemp -d "$HOME/.cache/calculus-bc-proof.XXXXXX")
