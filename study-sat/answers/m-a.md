@@ -1,6 +1,6 @@
 # Algebra worked answers
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 ## M-A-01 Equations in one variable
 

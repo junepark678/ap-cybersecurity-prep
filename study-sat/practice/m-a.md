@@ -1,6 +1,6 @@
 # Algebra practice
 
-[Study plan](../README.md) · [Worked key](../answers/m-a.md)
+[Study plan](../plan.md) · [Worked key](../answers/m-a.md)
 
 Answer each item independently. Numeric entry means enter the requested value; for inequalities, state the full solution set in your working.
 ## M-A-01 Equations in one variable

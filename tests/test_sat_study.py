@@ -22,7 +22,7 @@ def collection(tmp_path):
             f"| [Worksheet](practice/{slug}.md) |"
         )
         for role in ("guides", "practice", "answers"):
-            links = ["[Collection](../README.md)"]
+            links = ["[Collection](../plan.md)"]
             if role == "guides":
                 links.append(f"[Practice](../practice/{slug}.md)")
             if role == "practice":
@@ -34,7 +34,7 @@ def collection(tmp_path):
                 ])
             body = f"# {domain['label']}\n\n{' · '.join(links)}\n\n" + "\n".join(sections)
             (root / role / f"{slug}.md").write_text(body)
-    (root / "README.md").write_text("# SAT study\n\n" + "\n".join(rows) + "\n")
+    (root / "plan.md").write_text("# SAT study\n\n" + "\n".join(rows) + "\n")
     return root, profile_path
 
 
@@ -42,7 +42,7 @@ def test_complete_profile_collection_is_covered(collection):
     root, profile = collection
     books, covered = check_collection(root, profile)
     assert covered == 30
-    assert len(books) == 24
+    assert len(books) == 25
 
 
 def test_rejects_missing_skill_and_wrong_order(collection):
@@ -57,7 +57,7 @@ def test_rejects_missing_skill_and_wrong_order(collection):
 
 def test_rejects_missing_guide_link(collection):
     root, profile = collection
-    readme = root / "README.md"
+    readme = root / "plan.md"
     readme.write_text(readme.read_text().replace("[Guide](guides/rw-c.md)", "Guide pending"))
     with pytest.raises(ValueError, match="link all eight guides"):
         check_collection(root, profile)

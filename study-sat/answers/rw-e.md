@@ -1,6 +1,6 @@
 # Expression of Ideas worked key
 
-[Study plan](../README.md) · [Practice](../practice/rw-e.md)
+[Study plan](../plan.md) · [Practice](../practice/rw-e.md)
 
 ## RW-E-01 Rhetorical Synthesis
 

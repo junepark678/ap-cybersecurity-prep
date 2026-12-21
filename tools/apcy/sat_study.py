@@ -5,9 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import shutil
 import sys
-import tempfile
 from pathlib import Path
 
 from markdown_it.tree import SyntaxTreeNode as Node
@@ -21,7 +19,7 @@ from apcy.yamlio import read_guide_text
 
 ROOT = Path("study-sat")
 PROFILE = Path("profiles/sat/1.json")
-README = Path("README.md")
+PLAN = Path("plan.md")
 ROLES = ("guides", "practice", "answers")
 DOMAIN_ID = re.compile(r"[A-Z]+(?:-[A-Z]+)*")
 
@@ -69,13 +67,13 @@ def headings(nodes: list[Node], source: Path) -> list[str]:
     for node in nodes[1:]:
         if node.tag == "h2":
             found.append(_plain_text(node.children[0].token))
-    if any(node.tag in {"h3", "h4", "h5", "h6"} for node in nodes):
-        raise ValueError(f"{source}: use only a title and skill headings")
+    if any(node.tag in {"h4", "h5", "h6"} for node in nodes):
+        raise ValueError(f"{source}: use only a title, skill headings and subheadings")
     return found
 
 
 def books_for(domains: list[dict]) -> dict[str, tuple[Path, ...]]:
-    books = {}
+    books = {"plan": (PLAN,)}
     names = {"guides": "guide", "practice": "practice", "answers": "answers"}
     for domain in domains:
         slug = domain["id"].lower()
@@ -87,25 +85,14 @@ def books_for(domains: list[dict]) -> dict[str, tuple[Path, ...]]:
 def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, int]:
     domains = load_profile(profile)
     books = books_for(domains)
-    readme = page(root, README)
-    targets = link_targets(readme)
+    plan = page(root, PLAN)
+    targets = link_targets(plan)
     guide_paths = {f"guides/{d['id'].lower()}.md" for d in domains}
     practice_paths = {f"practice/{d['id'].lower()}.md" for d in domains}
     if not guide_paths <= targets or not practice_paths <= targets:
-        raise ValueError("README.md: link all eight guides and all eight worksheets")
+        raise ValueError("plan.md: link all eight guides and all eight worksheets")
 
-    # README is intentionally a reader-facing index, not a printable booklet. Validate the
-    # printable pages with the shared composer after removing only their back-links to it.
-    with tempfile.TemporaryDirectory(prefix="apcy-sat-study-") as temporary:
-        printable = Path(temporary) / "study-sat"
-        shutil.copytree(root, printable)
-        for _, sources in books.items():
-            source = printable / sources[0]
-            text = source.read_text(encoding="utf-8")
-            text = re.sub(r"\[[^\]]+\]\(\.\./README\.md\)", "Collection", text)
-            source.write_text(text, encoding="utf-8")
-        docs = documents(printable, books, keep_sections=True)
-
+    docs = documents(root, books, keep_sections=True)
     covered = 0
     for domain in domains:
         slug = domain["id"].lower()
@@ -113,13 +100,13 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
             source = Path(role, f"{slug}.md")
             nodes = page(root, source)
             actual = headings(nodes, source)
-            ids = [value.split(maxsplit=1)[0] for value in actual]
+            ids = [value.partition(" ")[0] for value in actual]
             expected_ids = [skill["id"] for skill in domain["skills"]]
             if ids != expected_ids:
                 details = ", ".join(expected_ids)
                 raise ValueError(f"{source}: expected profile skill headings in order: {details}")
-            if f"../{README.as_posix()}" not in link_targets(nodes):
-                raise ValueError(f"{source}: link README.md")
+            if f"../{PLAN.as_posix()}" not in link_targets(nodes):
+                raise ValueError(f"{source}: link plan.md")
             if role == "guides" and f"../practice/{slug}.md" not in link_targets(nodes):
                 raise ValueError(f"{source}: link matching practice page")
             answer_links = {
@@ -137,7 +124,7 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
 
     for name, doc in docs.items():
         for target, _ in doc.links:
-            if target.startswith("answers-") and not name.startswith("practice-"):
+            if target.startswith("answers-") and target.replace("answers-", "practice-") != name:
                 raise ValueError(f"{name}: answer keys are linked only from practice")
         for source in sorted(doc.figures):
             figure = (root / source).resolve()
@@ -162,15 +149,7 @@ def main(argv: list[str]) -> int:
         print(f"SAT study coverage: {covered}/30 skills")
         if args.action == "check":
             return int(args.complete and covered != 30)
-        with tempfile.TemporaryDirectory(prefix="apcy-sat-render-") as temporary:
-            printable = Path(temporary) / "study-sat"
-            shutil.copytree(ROOT, printable)
-            for _, sources in books.items():
-                source = printable / sources[0]
-                text = source.read_text(encoding="utf-8")
-                text = re.sub(r"\[[^\]]+\]\(\.\./README\.md\)", "Collection", text)
-                source.write_text(text, encoding="utf-8")
-            return render(printable, args.output, args.paper, args.check, study_sources=books)
+        return render(ROOT, args.output, args.paper, args.check, study_sources=books)
     except (*ERRORS, OSError, ValueError, json.JSONDecodeError) as error:
         print(f"SAT study: {error}", file=sys.stderr)
         return 1

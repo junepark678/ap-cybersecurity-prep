@@ -1,6 +1,6 @@
 # Standard English Conventions worked key
 
-[Study plan](../README.md) · [Practice](../practice/rw-s.md)
+[Study plan](../plan.md) · [Practice](../practice/rw-s.md)
 
 ## RW-S-01 Boundaries
 

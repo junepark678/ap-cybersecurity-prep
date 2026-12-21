@@ -1,6 +1,6 @@
 # Worked key: Problem-Solving and Data Analysis
 
-[Study plan](../README.md) · [Practice](../practice/m-pda.md) · [Lesson](../guides/m-pda.md)
+[Study plan](../plan.md) · [Practice](../practice/m-pda.md) · [Lesson](../guides/m-pda.md)
 
 ## M-PDA-01 — Label printer
 

@@ -1,6 +1,6 @@
 # Information and Ideas Worked Key
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 ## RW-I-01 Central Ideas and Details
 

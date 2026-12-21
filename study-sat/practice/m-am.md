@@ -1,6 +1,6 @@
 # Advanced Math practice
 
-[Study plan](../README.md) · [Worked key](../answers/m-am.md)
+[Study plan](../plan.md) · [Worked key](../answers/m-am.md)
 
 Answer each item independently. Numeric entry means enter the requested value; for inequalities, state the full solution set in your working.
 ## M-AM-01 Nonlinear functions

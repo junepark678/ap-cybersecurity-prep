@@ -1,6 +1,6 @@
 # Standard English Conventions practice
 
-[Study plan](../README.md) · [Worked key](../answers/rw-s.md)
+[Study plan](../plan.md) · [Worked key](../answers/rw-s.md)
 
 Choose the option that best completes or revises each sentence. Write a brief reason before checking the key.
 

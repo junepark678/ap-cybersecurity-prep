@@ -1,6 +1,6 @@
 # Geometry and Trigonometry: shapes and relationships
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 The examples and practice below are original, invented situations. This guide
 covers the four M-GT skills in the SAT profile, in profile order.
@@ -25,7 +25,7 @@ Multiplying all three box dimensions gives volume, not area. If asked for the
 panel's area, stop after multiplying the two side lengths; the unit check
 \(\text{cm}\cdot\text{cm}=\text{cm}^2\) catches the extra depth.
 
-![A rectangular prism with a 6-unit by 4-unit base and perpendicular height 5 units.](../figures/triangle.svg)
+![A rectangular prism with a 6-unit by 4-unit base and perpendicular height 5 units.](../assets/prism.svg)
 
 Text equivalent: the diagram shows a rectangular prism with base side lengths
 6 units and 4 units, and perpendicular height 5 units. The base area is 24

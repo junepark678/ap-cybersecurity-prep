@@ -1,6 +1,6 @@
 # Information and Ideas Practice
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 Choose one answer per item. Write a short reason before checking the [key](../answers/rw-i.md).
 

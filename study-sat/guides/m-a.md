@@ -1,6 +1,6 @@
 # Algebra study guide
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 Scope follows profiles/sat/1.json. All contexts and numbers below are original practice material.
 ## M-A-01 Equations in one variable

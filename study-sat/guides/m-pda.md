@@ -1,6 +1,6 @@
 # Problem-Solving and Data Analysis
 
-[Study plan](../README.md) · [Practice](../practice/m-pda.md) · [Worked key](../answers/m-pda.md)
+[Study plan](../plan.md) · [Practice](../practice/m-pda.md)
 
 **Scope:** the seven M-PDA skills in `profiles/sat/1.json`. All situations and data in these lessons are original invented examples.
 

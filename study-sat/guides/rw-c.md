@@ -1,6 +1,6 @@
 # Craft and Structure
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 All examples are original and invented for this guide. Each skill below has one linked transfer task.
 

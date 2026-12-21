@@ -1,6 +1,6 @@
 # Geometry and Trigonometry worked answers
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 ## M-GT-01 Area and volume
 

@@ -1,6 +1,6 @@
 # Standard English Conventions
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 Scope is RW-S-01 and RW-S-02 in the SAT profile at `profiles/sat/1.json`. All passages and examples are original and invented.
 

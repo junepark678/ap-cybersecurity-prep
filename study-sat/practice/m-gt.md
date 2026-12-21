@@ -1,6 +1,6 @@
 # Geometry and Trigonometry practice
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 Solve each original problem and show a setup. Leave exact answers in terms of
 \(\pi\) when appropriate. See the separate [worked answers](../answers/m-gt.md).

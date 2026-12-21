@@ -1,6 +1,6 @@
 # Advanced Math worked answers
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 ## M-AM-01 Nonlinear functions
 

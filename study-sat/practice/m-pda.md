@@ -1,6 +1,6 @@
 # Practice: Problem-Solving and Data Analysis
 
-[Study plan](../README.md) · [Lesson](../guides/m-pda.md) · [Worked key](../answers/m-pda.md)
+[Study plan](../plan.md) · [Lesson](../guides/m-pda.md) · [Worked key](../answers/m-pda.md)
 
 Show your reasoning and include units where relevant. These are original practice situations.
 

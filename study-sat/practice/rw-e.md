@@ -1,6 +1,6 @@
 # Expression of Ideas practice
 
-[Study plan](../README.md) · [Worked key](../answers/rw-e.md)
+[Study plan](../plan.md) · [Worked key](../answers/rw-e.md)
 
 Answer each item using the notes or sentence relationship provided. Write a brief reason. Check the key after attempting both items.
 

@@ -1,6 +1,6 @@
 # Expression of Ideas
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 Scope is RW-E-01 and RW-E-02 in the SAT profile at `profiles/sat/1.json`. All passages, facts, and examples here are original and invented.
 

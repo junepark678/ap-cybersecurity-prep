@@ -1,6 +1,6 @@
 # Craft and Structure Worked Key
 
-[Study plan](../README.md)
+[Study plan](../plan.md)
 
 ## RW-C-01 Words in Context
 
