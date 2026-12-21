@@ -4,7 +4,7 @@ import type { Span } from './types';
  * Syntax tree of one expression. Every node carries the span of the text it was parsed from (a
  * parenthesized node's span includes its parentheses), so a failure anywhere can point at the source.
  */
-export type Node = NumberNode | NameNode | UnaryNode | BinaryNode | FactorialNode | CallNode;
+export type Node = NumberNode | NameNode | UnaryNode | BinaryNode | FactorialNode | CallNode | PiecewiseNode;
 
 export interface NumberNode { readonly type: 'number'; readonly value: number; readonly span: Span }
 export interface NameNode { readonly type: 'name'; readonly name: string; readonly span: Span }
@@ -26,6 +26,22 @@ export interface CallNode {
   readonly args: readonly Node[];
   readonly span: Span;
 }
+
+/**
+ * One piece of a piecewise function (#363): `condition : value`, or a bare `value` that applies wherever no earlier piece
+ * does (only the last piece may be bare). The condition is a `Comparison` parsed by `parseComparison`, the one grammar of
+ * comparisons, so `0 <= x < 2` here is read exactly as it is in a relation row.
+ */
+export interface Piece { readonly condition: Comparison | null; readonly value: Node; readonly span: Span }
+
+/**
+ * `{ x < 0 : -x, 0 <= x < 2 : x^2, 4 }`: the value of the first piece whose condition holds. No piece applying is a failure
+ * (the function has no value there), so a single piece `{0 <= x <= 3 : x^2}` restricts a function to its domain.
+ */
+export interface PiecewiseNode { readonly type: 'piecewise'; readonly pieces: readonly Piece[]; readonly span: Span }
+
+/** The calls whose second argument names an index that the first argument (the term) uses: `sum(k^2, k, 1, 10)`. */
+export const INDEXED_CALLS: readonly string[] = ['sum', 'seq'];
 
 /** The comparison operators, the only place they are named (#376). `=` compares only where a row is not a definition. */
 export type ComparisonOp = '<' | '<=' | '>' | '>=' | '=';
@@ -51,6 +67,20 @@ export type ParsedRow =
   /** A comparison that is not a definition: `y < 2x + 1`, `x^2 + y^2 = 25`, `1 < x < 3`. It has no single value. */
   | { readonly kind: 'relation'; readonly comparison: Comparison }
   | { readonly kind: 'variable'; readonly name: string; readonly nameSpan: Span; readonly expression: Node }
+  /** `(x(t), y(t))` with an optional `: lo <= t <= hi` (#363). Drawn as a path; it has no single value. */
+  | { readonly kind: 'parametric'; readonly x: Node; readonly y: Node; readonly range: Comparison | null; readonly span: Span }
+  /** `r = f(theta)` with an optional `: lo <= theta <= hi` (#363). Drawn as a path in polar coordinates; it has no single value. */
+  | { readonly kind: 'polar'; readonly radius: Node; readonly range: Comparison | null; readonly span: Span }
+  /** `seq(term, n, from, to)` (#363): the points (n, term) for the whole numbers from `from` to `to`. Drawn as dots. */
+  | {
+    readonly kind: 'sequence';
+    readonly term: Node;
+    readonly index: string;
+    readonly indexSpan: Span;
+    readonly from: Node;
+    readonly to: Node;
+    readonly span: Span;
+  }
   | {
     readonly kind: 'function';
     readonly name: string;
@@ -74,4 +104,34 @@ export function relationOf(row: ParsedRow): Comparison | null {
   const name: Node = { type: 'name', name: row.name, span: row.nameSpan };
   const equals = { start: row.nameSpan.end, end: row.expression.span.start };
   return { operands: [name, row.expression], ops: ['='], opSpans: [equals], span: { start: row.nameSpan.start, end: row.expression.span.end } };
+}
+
+/** The names of the parameters of a parametric and of a polar row (#363). */
+export const PATH_PARAMETER = { parametric: 't', polar: 'theta' } as const;
+
+/**
+ * True when `node` uses the free name `name`: a name no index or calculus variable of its own shadows. Inside `sum` or `seq`
+ * the index name is the call's own, and the expression of a derivative or an integral has its own `x`. Syntax only: a user
+ * function's body is not looked into.
+ */
+export function mentionsName(node: Node, name: string): boolean {
+  switch (node.type) {
+    case 'number': return false;
+    case 'name': return node.name === name;
+    case 'unary':
+    case 'factorial': return mentionsName(node.operand, name);
+    case 'binary': return mentionsName(node.left, name) || mentionsName(node.right, name);
+    case 'piecewise':
+      return node.pieces.some(piece => mentionsName(piece.value, name) || (piece.condition?.operands.some(operand => mentionsName(operand, name)) ?? false));
+    case 'call': {
+      const calculus = node.name === 'derivative' || node.name === 'integral';
+      const indexed = INDEXED_CALLS.includes(node.name);
+      const index = indexed && node.args[1]?.type === 'name' ? node.args[1].name : null;
+      return node.args.some((arg, position) => {
+        if (indexed && position === 1) return false;
+        if (position === 0 && ((calculus && name === 'x') || (index !== null && index === name))) return false;
+        return mentionsName(arg, name);
+      });
+    }
+  }
 }
