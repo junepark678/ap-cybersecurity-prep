@@ -20,6 +20,7 @@ FORM = "bc-2"
 ITEMS = ROOT / "items/calculus-bc" / FORM
 LEDGER = ROOT / "reviews/calculus-bc" / FORM / "checks.yaml"
 AUTHOR = {"model": "gpt-6-luna", "family": "openai"}
+SCREENS = ("duplicate", "clues", "figure", "scope", "time")
 
 
 def _records() -> dict[str, dict[str, Any]]:
@@ -52,9 +53,11 @@ def assemble(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
     items, _ = bc_items.load_form_items(ROOT / "items/calculus-bc", FORM)
     expected = bc_items.hashes(items, ROOT / "items/calculus-bc")
     if set(records) != set(expected):
+        missing = sorted(set(expected) - set(records))
+        unknown = sorted(set(records) - set(expected))
         raise ValueError(
-            f"machine records must cover exactly all drafted IDs/parts; missing={sorted(set(expected)-set(records))}, "
-            f"unknown={sorted(set(records)-set(expected))}"
+            f"machine records must cover exactly all drafted IDs/parts; "
+            f"missing={missing}, unknown={unknown}"
         )
     inventory = []
     for row in old["inventory"]:
@@ -71,10 +74,13 @@ def assemble(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
                 row = {
                     "item": item_id, "part": part["part"], "response_format": "paper",
                     "item_hash": expected[identity], "author": dict(AUTHOR),
-                    "reference_answer": part["answer"].get("reference", part["answer"].get("value", "")),
-                    "points": [{"id": point["id"], "reference": True, "solvers": []} for point in part["rubric"]],
+                    "reference_answer": part["answer"]["text"],
+                    "points": [
+                        {"id": point["id"], "reference": True, "solvers": []}
+                        for point in part["rubric"]
+                    ],
                     "solves": [], "machine": records[identity],
-                    "screens": {key: {"result": "n/a", "detail": "not run"} for key in ("duplicate", "clues", "figure", "scope", "time")},
+                    "screens": {key: {"result": "n/a", "detail": "not run"} for key in SCREENS},
                     "status": "agree", "adjudication": None,
                 }
                 rows.append(_carry_matching_evidence(row, previous_rows.get(identity)))
@@ -83,16 +89,19 @@ def assemble(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
             key = item["key"]
             row = {
                 "item": item_id, "response_format": "choice-4", "item_hash": expected[identity],
-                "author": dict(AUTHOR), "key": key, "key_value": bc_items.plain_option(item["options"][key]),
+                "author": dict(AUTHOR), "key": key,
+                "key_value": bc_items.plain_option(item["options"][key]),
                 "solves": [], "machine": records[identity],
-                "screens": {name: {"result": "n/a", "detail": "not run"} for name in ("duplicate", "clues", "figure", "scope", "time")},
+                "screens": {name: {"result": "n/a", "detail": "not run"} for name in SCREENS},
                 "status": "agree", "adjudication": None,
             }
             rows.append(_carry_matching_evidence(row, previous_rows.get(identity)))
     return {**old, "protocol": "bc-checks/3", "inventory": inventory, "rows": rows}
 
 
-def _carry_matching_evidence(row: dict[str, Any], previous: dict[str, Any] | None) -> dict[str, Any]:
+def _carry_matching_evidence(
+    row: dict[str, Any], previous: dict[str, Any] | None
+) -> dict[str, Any]:
     """Retain historical evidence only when it belongs to this exact content hash."""
     if previous is None or previous.get("item_hash") != row["item_hash"]:
         return row
