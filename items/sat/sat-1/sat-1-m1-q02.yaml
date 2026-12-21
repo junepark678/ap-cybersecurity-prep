@@ -16,7 +16,7 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  statement: The function, its graph and the four equations are composed for this form from general knowledge of quadratic functions; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: The function, its graph and the four equations are composed for this form from general knowledge of quadratic functions; no published, practice or public-domain question was consulted, quoted or adapted. Edited by gpt-6-luna (openai) after independent review.
 fingerprint:
   task_shape: choose-equation-from-graph
   concept: vertex-form-quadratic

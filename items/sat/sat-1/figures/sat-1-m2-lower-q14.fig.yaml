@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-1-m2-lower-q14
 kind: geometry
-title: Right triangle ABC with two labelled sides
+title: Right triangle ABC
 scale: 16
 points:
 - id: A

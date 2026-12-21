@@ -2166,7 +2166,7 @@ L14_TASK = r"What is the value of \(\tan A\)?"
 L14_BINDINGS = [
     bound("figure", "<<hyp>>", "segments.ab.label"),
     bound("figure", "<<leg>>", "segments.bc.label"),
-    bound("figure", "Right triangle ABC with two labelled sides", "title"),
+    bound("figure", "Right triangle ABC", "title"),
 ]
 
 
@@ -3026,7 +3026,7 @@ def check_u03() -> dict[str, Any]:
 # -- q04: a conditional probability from a two-way table ----------------------------------------
 
 U04_TASK = "What is the probability that the selected resident is a student?"
-U04_COLUMNS = ["Commuter type", "Bus", "Bicycle", "Car"]
+U04_COLUMNS = ["Commute mode", "Bus", "Bicycle", "Car"]
 U04_ROWS = ["Student", "Employee", "Retiree"]
 U04_STEM = (
     "A transit agency conducted a commuter survey of <<total>> residents. Each resident chose "
