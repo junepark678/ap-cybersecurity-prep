@@ -5,10 +5,10 @@ id: bc-4-frq-a-q02
 slot: {number: 2, module: frq-a, scope: bc, theme: parametric, archetype: parametric-curve, setting: none, representations: [analytic], figure: none, practice_points: [5, 1, 2, 1]}
 stem:
   - type: paragraph
-    text: 'A curve is defined parametrically by (x(t)=t) and (y(t)=t^3-3t) for (0leq tleq 2).'
-params: {x_rate: 1, y_cubic: 1, y_linear: 3, t_start: 0, t_end: 2, a_time: 1, d_time: 1}
+    text: 'A curve is defined parametrically by \(x(t)=t\) and \(y(t)=t^3-<<y_linear>>t\) for \(0\leq t\leq 2\).'
+params: {t_start: 0, t_end: 2, y_linear: 3, d_time: 1}
 bindings:
-  - {in: stem, text: 'A curve is defined parametrically by \(x(t)=<<x_rate>>\cdot t\) and \(y(t)=<<y_cubic>>t^3-<<y_linear>>t\) for \(<<t_start>>\leq t\leq <<t_end>>\).'}
+  - {in: stem, text: 'A curve is defined parametrically by \(x(t)=t\) and \(y(t)=t^3-<<y_linear>>t\) for \(<<t_start>>\leq t\leq <<t_end>>\).'}
 parts:
   - part: a
     slot: {strand: u9-parametric-derivative, calculator: {class: neutral, ops: []}, answer_form: equation, check: structural, method_named: false, seconds: 180}
@@ -16,7 +16,7 @@ parts:
     stem: [{type: paragraph, text: 'Find \\(\frac{dy}{dx}\\) as a function of (t).'}]
     task: 'Find \\(\frac{dy}{dx}\\) as a function of (t)'
     skeleton: Differentiate both parametric coordinates and divide the vertical rate by the horizontal rate.
-    bindings: [{in: stem, text: 'Find \\(\frac{dy}{dx}\\) as a function of \(t\).'}]
+    bindings: []
     answer: {text: '\(\frac{dy}{dx}=3t^2-3\)'}
     solution:
       - {type: math-display, tex: '\frac{dx}{dt}=1,\qquad \frac{dy}{dt}=3t^2-3,\qquad \frac{dy}{dx}=\frac{dy/dt}{dx/dt}=3t^2-3'}
@@ -28,16 +28,16 @@ parts:
       - id: a1
         skill_group: 1.E-1.F
         kind: procedure
-        earns: 'Finds (dx/dt=1) and (dy/dt=3t^2-3), or equivalent derivatives.'
+        earns: 'Finds \(dx/dt=1\) and \(dy/dt=3t^2-3\), or equivalent derivatives.'
         not_earned: 'Differentiates a coordinate incorrectly or uses a position coordinate as a derivative.'
         methods: [parametric-derivative-quotient, eliminate-parameter]
         examples:
-          earning: {response: '\(x\prime(t)=1\), \(y\prime(t)=3t^2-3\)', verdict: 'Earned: both component derivatives are correct.'}
-          not_earning: {response: '\(y\prime(t)=t^2-3\)', verdict: 'Not earned: the cubic derivative is missing its factor of three.'}
+          earning: {response: '\(dx/dt=1\), \(dy/dt=3t^2-3\)', verdict: 'Earned: both component derivatives are correct.'}
+          not_earning: {response: '\(dy/dt=t^2-3\)', verdict: 'Not earned: the cubic derivative is missing its factor of three.'}
       - id: a2
         skill_group: 1.E-1.F
         kind: answer
-        earns: 'Gives (dy/dx=3t^2-3) or an equivalent expression.'
+        earns: 'Gives \(dy/dx=3t^2-3\) or an equivalent expression.'
         not_earned: 'Does not divide the vertical rate by the horizontal rate or gives an incorrect quotient.'
         methods: [parametric-derivative-quotient, eliminate-parameter]
         depends: {rule: requires, point: a1}
@@ -52,7 +52,7 @@ parts:
     skeleton: Integrate the magnitude of the parametric velocity over the specified parameter interval.
     bindings:
       - {in: stem, text: 'on the stated interval'}
-      - {in: path, text: 'sqrt((<<x_rate>>)^2+(<<y_cubic>>*x^2-<<y_linear>>)^2)'}
+      - {in: path, text: 'sqrt(1+(3*x^2-3)^2)'}
     calculator_path: [{op: integral, expr: 'sqrt(1+(3*x^2-3)^2)', from: '0', to: '2', reads: 'The curve length is 8.268 to three decimal places.'}]
     answer: {text: 'The curve length is (8.268).', value: '8.268'}
     solution:
@@ -65,32 +65,23 @@ parts:
       - id: b1
         skill_group: 1.C-1.D
         kind: setup
-        earns: 'Sets up the integral of parametric speed from (t=0) to (t=2).'
-        not_earned: 'Uses displacement, a single component rate, or incorrect limits.'
+        earns: 'Sets up the speed integral over \(0\leq t\leq 2\).'
+        not_earned: 'Uses displacement, one component rate, or incorrect limits.'
         methods: [parametric-speed-integral, cartesian-arc-length]
         setup: 'A definite integral of the magnitude of velocity over the full parameter interval.'
         examples:
-          earning: {response: '\(\int_0^2\sqrt{(x\prime(t))^2+(y\prime(t))^2}\,dt\)', verdict: 'Earned: integrates speed over the full interval.'}
+          earning: {response: '\(\int_0^2\sqrt{(dx/dt)^2+(dy/dt)^2}\,dt\)', verdict: 'Earned: integrates speed over the full interval.'}
           not_earning: {response: '\(\sqrt{(x(2)-x(0))^2+(y(2)-y(0))^2}\)', verdict: 'Not earned: this is endpoint displacement.'}
       - id: b2
         skill_group: 1.E-1.F
-        kind: procedure
-        earns: 'Uses the correct derivatives to obtain the integrand (\sqrt{1+(3t^2-3)^2}).'
-        not_earned: 'Uses incorrect coordinate derivatives or the position magnitude.'
-        methods: [parametric-speed-integral, cartesian-arc-length]
-        examples:
-          earning: {response: '\(\sqrt{1+(3t^2-3)^2}\)', verdict: 'Earned: the integrand is the speed.'}
-          not_earning: {response: '\(\sqrt{t^2+(t^3-3t)^2}\)', verdict: 'Not earned: this is position magnitude.'}
-      - id: b3
-        skill_group: 1.E-1.F
         kind: answer
-        earns: 'Reports (8.268) or (8.267) from the correct integral.'
+        earns: 'Evaluates the speed integral and reports the curve length to three decimal places.'
         not_earned: 'Gives an unsupported or incorrect length.'
         methods: [parametric-speed-integral, cartesian-arc-length]
         depends: {rule: requires, point: b1}
-        rounding: {accepted: ['8.268', '8.267'], premature: null}
+        rounding: {accepted: ['8.268'], premature: null}
         examples:
-          earning: {response: '\(\int_0^2\sqrt{1+(3t^2-3)^2}\,dt\approx 8.268\)', verdict: 'Earned: correct setup and rounded value.'}
+          earning: {response: '\(\int_0^2\sqrt{(dx/dt)^2+(dy/dt)^2}\,dt=\int_0^2\sqrt{1+(3t^2-3)^2}\,dt\approx 8.268\)', verdict: 'Earned: correct setup and rounded value.'}
           not_earning: {response: '\(\sqrt{4^2+2^2}=4.472\)', verdict: 'Not earned: this is not the curve length.'}
   - part: c
     slot: {strand: u9-parametric-derivative, calculator: {class: active, ops: [root]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
@@ -102,7 +93,7 @@ parts:
     calculator_path: [{op: root, expr: '3*x^2-3', interval: ['0', '2'], reads: 'The zero in the interior is t = 1.000.'}]
     answer: {text: 'The tangent is horizontal at (t=1.000).', value: '1.000'}
     solution:
-      - {type: paragraph, text: 'A horizontal tangent requires (dy/dt=0) and (dx/dt\ne 0). Here (3t^2-3=0), whose only solution in (0<t<2) is (t=1); also (dx/dt=1) throughout. Thus the only interior horizontal tangent occurs at (t=1.000).'}
+      - {type: paragraph, text: 'A horizontal tangent requires \(dy/dt=0\) and \(dx/dt\ne 0\). Here \\(3t^2-3=0\\), whose only solution in \\(0<t<2\\) is \\(t=1\\); also \\(dx/dt=1\\) throughout. Thus the only interior horizontal tangent occurs at \\(t=1.000\\).'}
     methods:
       - {name: solve-parametric-tangent-condition, summary: Set the vertical derivative to zero and check that the horizontal derivative is nonzero.}
       - {name: cartesian-derivative-zero, summary: Find where the Cartesian derivative (dy/dx) is zero.}
@@ -111,47 +102,47 @@ parts:
       - id: c1
         skill_group: 1.C-1.D
         kind: setup
-        earns: 'Sets (dy/dt=3t^2-3=0) or equivalently (dy/dx=0) on the interval.'
-        not_earned: 'Sets (dx/dt=0), or uses the position coordinates as tangent components.'
+        earns: 'Sets \(dy/dt=3t^2-3=0\) or equivalently \(dy/dx=0\) on the interval.'
+        not_earned: 'Sets \(dx/dt=0\), or uses position coordinates as tangent components.'
         methods: [solve-parametric-tangent-condition, cartesian-derivative-zero]
-        setup: 'The horizontal tangent condition is (dy/dt=0) with (dx/dt\ne0).'
+        setup: 'The horizontal tangent condition is \(dy/dt=0\) with \(dx/dt\ne0\).'
         examples:
           earning: {response: '\(3t^2-3=0\)', verdict: 'Earned: this is the horizontal tangent condition.'}
           not_earning: {response: '\(t^3-3t=0\)', verdict: 'Not earned: a zero vertical position does not imply a horizontal tangent.'}
       - id: c2
         skill_group: 3.B-3.D
         kind: justification
-        earns: 'Finds the unique interior root (t=1) of (3t^2-3=0) on (0<t<2).'
+        earns: 'Finds the unique interior root \(t=1\) of \(3t^2-3=0\) on \(0<t<2\).'
         not_earned: 'Gives an incorrect root or does not establish uniqueness in the open interval.'
         methods: [solve-parametric-tangent-condition, cartesian-derivative-zero]
         depends: {rule: requires, point: c1}
         examples:
-          earning: {response: '\(3(t-1)(t+1)=0\), so only (t=1) lies in (0<t<2).', verdict: 'Earned: identifies the unique interior root.'}
+          earning: {response: '\(3(t-1)(t+1)=0\), so only \(t=1\) lies in \(0<t<2\).', verdict: 'Earned: identifies the unique interior root.'}
           not_earning: {response: '\(t=1\) because the calculator gives that root.', verdict: 'Not earned: does not rule out another interior root.'}
       - id: c3
         skill_group: 3.E-3.G
         kind: justification
-        earns: 'Confirms (dx/dt=1\ne0), so the root gives a horizontal tangent, and reports (t=1.000).'
+        earns: 'Confirms \(dx/dt=1\ne0\), so the root gives a horizontal tangent, and reports \(t=1.000\).'
         not_earned: 'Does not verify the horizontal component is nonzero or reports a time outside the interval.'
         methods: [solve-parametric-tangent-condition, cartesian-derivative-zero]
         depends: {rule: follows, point: c2}
         rounding: {accepted: ['1.000'], premature: null}
         examples:
-          earning: {response: '\(dx/dt=1\), so the tangent is horizontal at (t=1.000\).', verdict: 'Earned: confirms the tangent condition and reports the time.'}
-          not_earning: {response: '\(dx/dt=0\) at (t=1\), so it is horizontal.', verdict: 'Not earned: the horizontal derivative is not zero.'}
+          earning: {response: '\(dx/dt=1\), so the tangent is horizontal at \(t=1.000\).', verdict: 'Earned: confirms the tangent condition and reports the time.'}
+          not_earning: {response: '\(dx/dt=0\) at \(t=1\), so it is horizontal.', verdict: 'Not earned: the horizontal derivative is not zero.'}
   - part: d
     slot: {strand: u9-parametric-second, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 9, skill_groups: ['2.C-2.E', '4.A-4.E']}
-    stem: [{type: paragraph, text: 'Find the value of (\frac{d^2y}{dx^2}) at the time found in part (c). Give your answer to three decimal places.'}]
-    task: 'Find the value of (\frac{d^2y}{dx^2}) at the time found in part (c)'
+    stem: [{type: paragraph, text: 'Find the value of the second derivative with respect to x at t=<<d_time>>. Give your answer to three decimal places.'}]
+    task: 'Find the value of the second derivative with respect to x at t=<<d_time>>'
     skeleton: Differentiate the parametric slope with respect to the parameter and divide by the horizontal rate.
     bindings:
-      - {in: stem, text: 'at the time found in part (c)'}
+      - {in: stem, text: 'at t=<<d_time>>'}
       - {in: path, text: '6*x'}
     calculator_path: [{op: derivative, expr: '6*x', at: '1', reads: 'The second derivative with respect to x at t = 1 is 6.000.'}]
     answer: {text: '\(\frac{d^2y}{dx^2}=6.000\)', value: '6.000'}
     solution:
-      - {type: math-display, tex: '\frac{d^2y}{dx^2}=\frac{d}{dt}(3t^2-3)\big/\frac{dx}{dt}=6t,\qquad \left.\frac{d^2y}{dx^2}\right|_{t=1}=6.000'}
+      - {type: math-display, tex: '\frac{d^2y}{dx^2}=\frac{d}{dt}(3t^2-3)/\frac{dx}{dt}=6t,\qquad \left.\frac{d^2y}{dx^2}\right|_{t=1}=6.000'}
     methods:
       - {name: parametric-second-derivative, summary: Differentiate (dy/dx) with respect to (t) and divide by (dx/dt).}
       - {name: cartesian-second-derivative, summary: Rewrite the curve as a Cartesian function and differentiate twice.}
@@ -160,19 +151,20 @@ parts:
       - id: d1
         skill_group: 2.C-2.E
         kind: procedure
-        earns: 'Obtains (d^2y/dx^2=6t) using the parametric second derivative formula.'
-        not_earned: 'Reports (d^2y/dt^2) without dividing by (dx/dt), or differentiates incorrectly.'
+        earns: 'Obtains \(d^2y/dx^2=6t\) using the parametric second derivative formula.'
+        not_earned: 'Reports \(d^2y/dt^2\) without dividing by \(dx/dt\), or differentiates incorrectly.'
         methods: [parametric-second-derivative, cartesian-second-derivative]
         examples:
-          earning: {response: '\(\frac{d}{dt}(3t^2-3)\big/\frac{dx}{dt}=6t\)', verdict: 'Earned: applies the parametric second derivative formula.'}
+          earning: {response: '\(\frac{d}{dt}(3t^2-3)/\frac{dx}{dt}=6t\)', verdict: 'Earned: applies the parametric second derivative formula.'}
           not_earning: {response: '\(d^2y/dx^2=6\)', verdict: 'Not earned: gives the evaluated result without the general procedure.'}
       - id: d2
         skill_group: 4.A-4.E
         kind: units
-        earns: 'Reports (6.000) at (t=1), to three decimal places.'
+        earns: 'Reports \(6.000\) at \(t=1\), to three decimal places.'
         not_earned: 'Reports an incorrect value or does not evaluate at the specified time.'
         methods: [parametric-second-derivative, cartesian-second-derivative]
         depends: {rule: requires, point: d1}
+        units: second derivative units
         rounding: {accepted: ['6.000'], premature: null}
         examples:
           earning: {response: '\(6t|_{t=1}=6.000\)', verdict: 'Earned: evaluates at the specified time.'}
