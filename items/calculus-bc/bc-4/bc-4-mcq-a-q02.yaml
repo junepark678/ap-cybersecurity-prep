@@ -1,0 +1,119 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q02
+slot:
+  number: 2
+  module: mcq-a
+  unit: 10
+  strand: u10-series-basics
+  skill_group: 2.A-2.B
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: analyze
+    given: table
+    concept: partial-sums-table-limit
+stem:
+- type: paragraph
+  text: The table gives the first four partial sums S_n of a series.
+- type: table
+  columns:
+  - n
+  - S_n
+  rows:
+  - - '1'
+    - \(\frac{1}{2}\)
+  - - '2'
+    - \(\frac{3}{4}\)
+  - - '3'
+    - \(\frac{7}{8}\)
+  - - '4'
+    - \(\frac{15}{16}\)
+  alt: Table of values. n = 1, S_n = \frac{1}{2}; n = 2, S_n = \frac{3}{4}; n = 3, S_n = \frac{7}{8}; n = 4, S_n = \frac{15}{16}.
+- type: paragraph
+  text: Based on the pattern, what is the limit of the sequence of partial sums?
+options:
+  A: The partial sums approach 1.
+  B: The partial sums approach 15/16.
+  C: The partial sums approach 7/8.
+  D: The partial sums approach 3/4.
+key: A
+solution:
+- type: paragraph
+  text: 'The partial sums are 1-2^{-n}: each additional term halves the remaining gap to 1. Thus S_n approaches 1 as n increases.'
+methods:
+- name: identify-geometric-partial-sums
+  summary: Recognize the partial sums as 1-2^{-n} and take their limit.
+- name: remaining-tail
+  summary: Observe that the positive gap 1-S_n halves at each step and tends to zero.
+distractors:
+- option: B
+  error: use-last-listed-partial-sum
+  note: Reports S_4=15/16 as the limit, treating the last displayed value as the final sum.
+- option: C
+  error: stop-at-third-partial-sum
+  note: Uses the third listed partial sum S_3=7/8 rather than considering the sequence as n grows.
+- option: D
+  error: stop-at-second-partial-sum
+  note: Uses S_2=3/4 as though a finite partial sum were the limiting value.
+skeleton: Recognize the shrinking remainder in a table of partial sums and find its limit.
+params:
+  n1: 1
+  n2: 2
+  n3: 3
+  n4: 4
+  s1_num: 1
+  s1_den: 2
+  s2_num: 3
+  s2_den: 4
+  s3_num: 7
+  s3_den: 8
+  s4_num: 15
+  s4_den: 16
+bindings:
+- in: stem
+  at: 1.columns.0
+  text: n
+- in: stem
+  at: 1.columns.1
+  text: S_n
+- in: stem
+  at: 1.rows.0.0
+  text: <<n1>>
+- in: stem
+  at: 1.rows.0.1
+  text: \(\frac{<<s1_num>>}{<<s1_den>>}\)
+- in: stem
+  at: 1.rows.1.0
+  text: <<n2>>
+- in: stem
+  at: 1.rows.1.1
+  text: \(\frac{<<s2_num>>}{<<s2_den>>}\)
+- in: stem
+  at: 1.rows.2.0
+  text: <<n3>>
+- in: stem
+  at: 1.rows.2.1
+  text: \(\frac{<<s3_num>>}{<<s3_den>>}\)
+- in: stem
+  at: 1.rows.3.0
+  text: <<n4>>
+- in: stem
+  at: 1.rows.3.1
+  text: \(\frac{<<s4_num>>}{<<s4_den>>}\)
+- in: stem
+  at: '2'
+  text: Based on the pattern, what is the limit of the sequence of partial sums?
+task: Based on the pattern, what is the limit of the sequence of partial sums?
