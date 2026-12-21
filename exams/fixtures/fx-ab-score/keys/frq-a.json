@@ -1,0 +1,43 @@
+{
+  "fx-ab-score-frq-a-q01": {
+    "rationale": "Synthetic worked answer for frq-a-q01: state the rule, apply it step by step, then state the result with its units.",
+    "scoring": {
+      "points": 4,
+      "criteria": [
+        {
+          "id": "point-a",
+          "text": "Synthetic point A of frq-a-q01: the response states the step this point rewards.",
+          "points": 1
+        },
+        {
+          "id": "point-b",
+          "text": "Synthetic point B of frq-a-q01: the response states the step this point rewards.",
+          "points": 1
+        },
+        {
+          "id": "point-c",
+          "text": "Synthetic point C of frq-a-q01: the response states the step this point rewards.",
+          "points": 2
+        }
+      ]
+    }
+  },
+  "fx-ab-score-frq-a-q02": {
+    "rationale": "Synthetic worked answer for frq-a-q02: state the rule, apply it step by step, then state the result with its units.",
+    "scoring": {
+      "points": 2,
+      "criteria": [
+        {
+          "id": "point-a",
+          "text": "Synthetic point A of frq-a-q02: the response states the step this point rewards.",
+          "points": 1
+        },
+        {
+          "id": "point-b",
+          "text": "Synthetic point B of frq-a-q02: the response states the step this point rewards.",
+          "points": 1
+        }
+      ]
+    }
+  }
+}

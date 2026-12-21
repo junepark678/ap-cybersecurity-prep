@@ -1,5 +1,5 @@
 import { validNumericKey } from '../contracts/route-keys';
-import { EXAM_PROFILES } from './generated/profiles';
+import { AB_STRANDS, AB_UNITS, EXAM_PROFILES } from './generated/profiles';
 import {
   validateVersionedAnswersShape, validateVersionedManifestShape, validateVersionedPlanShape,
   validateVersionedQuestionsShape, validateVersionedRouteKeysShape
@@ -42,7 +42,7 @@ function isScorable(item: Pick<Item, 'kind' | 'pretest'>): boolean {
 const sameSequence = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id, i) => id === b[i]);
 
 /** Resolved against the manifest so answer validation works without loading the question asset. */
-function checkRubricFeedback(item: Item, scoring: NonNullable<VersionedAnswers['items'][string]['scoring']>, path: string) {
+function checkRubricFeedback(item: Item, scoring: NonNullable<VersionedAnswers['items'][string]['scoring']>, path: string, profile: Profile) {
   const { criteria, feedback } = scoring;
   if (!feedback) return;
   const { parts } = feedback;
@@ -57,6 +57,8 @@ function checkRubricFeedback(item: Item, scoring: NonNullable<VersionedAnswers['
 
   for (const part of parts) {
     const partPath = `${where}.parts.${part.part}`;
+    if (profile.calculus_strand_scope === 'ab' && !AB_UNITS.includes(part.unit))
+      throw new VersionedDataError('profile.unit', `${partPath}.unit`);
     const groups = [...new Set(part.criteria.map(criterion => criterion.skill_group))];
     if (!sameSequence(groups, part.skill_groups)) throw new VersionedDataError('rubric.feedback-skills', `${partPath}.skill_groups`);
     for (const criterion of part.criteria) {
@@ -81,6 +83,12 @@ function checkRubricFeedback(item: Item, scoring: NonNullable<VersionedAnswers['
 function checkPlanSemantics(plan: Plan | VersionedPlan, profile: Profile): VersionedProblem[] {
   const problems: VersionedProblem[] = [];
   const report = (code: string, path: string) => { problems.push({ code, path }); };
+  for (const program of ['calculus-ab', 'calculus-bc']) {
+    if ((plan.program === program) !== (profile.id === `${program}/1`)) {
+      report('profile.program', 'program');
+      break;
+    }
+  }
   const modules = new Map(plan.modules.map(module => [module.id, module]));
   if (modules.size !== plan.modules.length) report('module.duplicate-id', 'modules');
   if (/^exam-[0-9]+$/.test(plan.form)) report('form.reserved', 'form');
@@ -277,6 +285,8 @@ export function checkVersionedPlan(value: unknown, profiles: Readonly<Record<str
   const problems = checkPlanSemantics(value, profile);
   for (const module of value.modules) for (const item of module.items) {
     const path = `modules.${module.id}.items.${item.id}`;
+    if (profile.calculus_strand_scope === 'ab' && (!item.strand || !AB_STRANDS.includes(item.strand)))
+      problems.push({ code: 'profile.strand', path: `${path}.strand` });
     if (item.kind === 'choice' && item.options?.length !== profile.option_count)
       problems.push({ code: 'profile.option-count', path });
     problems.push(...checkDiagrams(item, path), ...checkFigureTexts(item, path), ...checkItemMath(item, path));
@@ -449,7 +459,7 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
               const problem = text === undefined ? null : checkMathText(text);
               if (problem) throw new VersionedDataError(problem.code, `${path}.${field}`);
             }
-            if (answer?.scoring) checkRubricFeedback(item, answer.scoring, path);
+            if (answer?.scoring) checkRubricFeedback(item, answer.scoring, path, profile);
             const key = answer?.key;
             if (isScorable(item) ? key === undefined || !validKey(item, key, profile.option_count) : key !== undefined)
               throw new VersionedDataError('keys.mismatch', item.id);

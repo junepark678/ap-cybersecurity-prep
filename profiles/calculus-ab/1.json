@@ -1,0 +1,25 @@
+{
+  "id": "calculus-ab/1",
+  "option_count": 4,
+  "max_form_items": 200,
+  "subjects": [
+    "synthetic"
+  ],
+  "scoring": "weighted-rubric",
+  "policies": {
+    "review": [
+      "module"
+    ],
+    "calculator": [
+      "off",
+      "graphing"
+    ],
+    "onEnter": [
+      "clear"
+    ],
+    "reference": [
+      false
+    ]
+  },
+  "calculus_strand_scope": "ab"
+}

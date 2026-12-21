@@ -27,6 +27,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parse as parseYaml } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import standaloneCode from 'ajv/dist/standalone/index.js';
 import { build } from 'esbuild';
@@ -191,6 +192,10 @@ async function generateProfiles() {
     }
   }
   await visit(profileDir);
+  const registry = parseYaml(await readFile(resolve(appRoot, '../blueprints/calculus-bc/strands.yaml'), 'utf8'));
+  const ab = registry.strands.filter(row => row.scope === 'ab');
+  if (!ab.length || profiles['calculus-ab/1']?.calculus_strand_scope !== 'ab')
+    throw new Error('The AB profile requires the certified AB strand list');
   // One constant per profile lets a module import it by name (#341). The compile-time release flag selects a
   // separate profile map; Vitest leaves the flag undefined and development bundles define it as false.
   const name = id => `PROFILE_${id.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}`;
@@ -207,6 +212,8 @@ async function generateProfiles() {
   return { source: `/* ${HEADER} */
 import type { VersionedManifest } from './versioned-manifest';
 declare const __APCY_RELEASE__: boolean | undefined;
+export const AB_STRANDS: readonly string[] = typeof __APCY_RELEASE__ !== 'undefined' && __APCY_RELEASE__ ? [] : ${JSON.stringify(ab.map(row => row.id))};
+export const AB_UNITS: readonly number[] = typeof __APCY_RELEASE__ !== 'undefined' && __APCY_RELEASE__ ? [] : ${JSON.stringify([...new Set(ab.map(row => row.unit))])};
 ${constants}const DEVELOPMENT_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {\n${allMap}\n};
 const RELEASE_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {\n${releaseMap}\n};
 export const EXAM_PROFILES = typeof __APCY_RELEASE__ !== 'undefined' && __APCY_RELEASE__ ? RELEASE_PROFILES : DEVELOPMENT_PROFILES;

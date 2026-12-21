@@ -1,0 +1,1036 @@
+{
+  "profile": "calculus-ab/1",
+  "form": "fx-ab-score",
+  "title": "Synthetic AB Compatibility and Scoring Plan",
+  "slots": [
+    {
+      "type": "module",
+      "module": "mcq-a"
+    },
+    {
+      "type": "module",
+      "module": "mcq-b"
+    },
+    {
+      "type": "break",
+      "minutes": 10,
+      "skippable": true
+    },
+    {
+      "type": "module",
+      "module": "frq-a"
+    },
+    {
+      "type": "module",
+      "module": "frq-b"
+    }
+  ],
+  "modules": [
+    {
+      "id": "mcq-a",
+      "minutes": 62,
+      "directions": [
+        "Read each synthetic placeholder carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "clear"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-ab-score-mcq-a-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 1 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u1-squeeze"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q02",
+          "kind": "choice",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 2 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-product-quotient"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q03",
+          "kind": "choice",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 3 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-definition"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q04",
+          "kind": "choice",
+          "number": 4,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 4 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-average-vs-instant"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q05",
+          "kind": "choice",
+          "number": 5,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 5 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-basic-rules"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q06",
+          "kind": "choice",
+          "number": 6,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 6 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-differentiability"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q07",
+          "kind": "choice",
+          "number": 7,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 7 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-tangent-line"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q08",
+          "kind": "choice",
+          "number": 8,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 8 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-chain"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q09",
+          "kind": "choice",
+          "number": 9,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 9 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-implicit"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q10",
+          "kind": "choice",
+          "number": 10,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 10 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-inverse"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q11",
+          "kind": "choice",
+          "number": 11,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 11 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-inverse-trig"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q12",
+          "kind": "choice",
+          "number": 12,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 12 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-higher-order"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q13",
+          "kind": "choice",
+          "number": 13,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 13 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-rule-selection"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q14",
+          "kind": "choice",
+          "number": 14,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 14 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u4-lhospital"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q15",
+          "kind": "choice",
+          "number": 15,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 15 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u4-related-rates"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q16",
+          "kind": "choice",
+          "number": 16,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 16 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u4-rate-meaning"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q17",
+          "kind": "choice",
+          "number": 17,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 17 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u4-linearization"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q18",
+          "kind": "choice",
+          "number": 18,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 18 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u4-rectilinear-motion"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q19",
+          "kind": "choice",
+          "number": 19,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 19 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u5-graph-connections"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q20",
+          "kind": "choice",
+          "number": 20,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 20 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u5-concavity"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q21",
+          "kind": "choice",
+          "number": 21,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 21 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u5-mvt"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q22",
+          "kind": "choice",
+          "number": 22,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 22 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u5-first-derivative"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q23",
+          "kind": "choice",
+          "number": 23,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 23 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u5-evt-critical"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q24",
+          "kind": "choice",
+          "number": 24,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 24 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u5-optimization"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q25",
+          "kind": "choice",
+          "number": 25,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 25 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u5-implicit-behavior"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q26",
+          "kind": "choice",
+          "number": 26,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 26 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u6-ftc-evaluate"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q27",
+          "kind": "choice",
+          "number": 27,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 27 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u6-substitution"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q28",
+          "kind": "choice",
+          "number": 28,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 28 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u7-slope-field"
+        },
+        {
+          "id": "fx-ab-score-mcq-a-q29",
+          "kind": "choice",
+          "number": 29,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 29 for mcq-a."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u8-area"
+        }
+      ]
+    },
+    {
+      "id": "mcq-b",
+      "minutes": 38,
+      "directions": [
+        "Read each synthetic placeholder carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "graphing",
+          "onEnter": "clear"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-ab-score-mcq-b-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 1 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u1-squeeze"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q02",
+          "kind": "choice",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 2 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-product-quotient"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q03",
+          "kind": "choice",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 3 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-definition"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q04",
+          "kind": "choice",
+          "number": 4,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 4 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-average-vs-instant"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q05",
+          "kind": "choice",
+          "number": 5,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 5 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-basic-rules"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q06",
+          "kind": "choice",
+          "number": 6,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 6 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-differentiability"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q07",
+          "kind": "choice",
+          "number": 7,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 7 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u2-tangent-line"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q08",
+          "kind": "choice",
+          "number": 8,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 8 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-chain"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q09",
+          "kind": "choice",
+          "number": 9,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 9 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-implicit"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q10",
+          "kind": "choice",
+          "number": 10,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 10 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-inverse"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q11",
+          "kind": "choice",
+          "number": 11,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 11 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u3-inverse-trig"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q12",
+          "kind": "choice",
+          "number": 12,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 12 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u7-separable"
+        },
+        {
+          "id": "fx-ab-score-mcq-b-q13",
+          "kind": "choice",
+          "number": 13,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic placeholder 13 for mcq-b."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [
+            "Placeholder A",
+            "Placeholder B",
+            "Placeholder C",
+            "Placeholder D"
+          ],
+          "response": "text",
+          "strand": "u8-volume-revolution"
+        }
+      ]
+    },
+    {
+      "id": "frq-a",
+      "minutes": 30,
+      "directions": [
+        "Read each synthetic placeholder carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "graphing",
+          "onEnter": "clear"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-ab-score-frq-a-q01",
+          "kind": "paper",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic written question frq-a number 1: describe the rule you would apply and show your work."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "strand": "u1-squeeze"
+        },
+        {
+          "id": "fx-ab-score-frq-a-q02",
+          "kind": "paper",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic written question frq-a number 2: describe the rule you would apply and show your work."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "strand": "u7-model-verify"
+        }
+      ]
+    },
+    {
+      "id": "frq-b",
+      "minutes": 60,
+      "directions": [
+        "Read each synthetic placeholder carefully."
+      ],
+      "review": "module",
+      "includes": [
+        "frq-a"
+      ],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "clear"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-ab-score-frq-b-q01",
+          "kind": "paper",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic written question frq-b number 1: describe the rule you would apply and show your work."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "strand": "u1-squeeze"
+        },
+        {
+          "id": "fx-ab-score-frq-b-q02",
+          "kind": "paper",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic written question frq-b number 2: describe the rule you would apply and show your work."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "strand": "u2-product-quotient"
+        },
+        {
+          "id": "fx-ab-score-frq-b-q03",
+          "kind": "paper",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic written question frq-b number 3: describe the rule you would apply and show your work."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "strand": "u2-definition"
+        },
+        {
+          "id": "fx-ab-score-frq-b-q04",
+          "kind": "paper",
+          "number": 4,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic written question frq-b number 4: describe the rule you would apply and show your work."
+            }
+          ],
+          "options": [],
+          "response": "paper",
+          "strand": "u8-motion-integral"
+        }
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "program": "calculus-ab",
+  "edition": "may-2027"
+}
