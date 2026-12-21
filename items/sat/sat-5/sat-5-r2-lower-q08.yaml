@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q08
+slot:
+  number: 8
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: conclusion-from-details
+  concept: plant-care
+  evidence_kind: environmental-observation
+  direction: reduced-moisture-exposure
+passage:
+  kind: text
+  paragraphs:
+  - In the conservatory’s winter log, Mara notes that the west window fogged each morning, even after
+    the watering schedule was cut in half. She moved the ferns to a shelf across the room and left a paper
+    strip beside them. By noon, the strip was dry, and the leaves no longer carried beads of water. The
+    next week brought colder nights, but the same routine produced the same result. Mara added the new
+    shelf location to the care chart, though she did not change the watering instructions.
+stem:
+- type: paragraph
+  text: Which conclusion about Mara’s move is best supported by the passage?
+options:
+  A: The ferns were moved closer to the fogging window, increasing their moisture exposure.
+  B: The same shelf routine will keep the ferns dry through every season.
+  C: Mara changed the watering instructions to reduce moisture on the leaves.
+  D: Moving the ferns reduced their exposure to the damp conditions near the west window.
+key: D
+support:
+  quotes:
+  - the west window fogged each morning
+  - By noon, the strip was dry, and the leaves no longer carried beads of water
+rationale:
+- type: paragraph
+  text: Choice D is correct. The dry paper and bead-free leaves after the move suggest that the shelf
+    was less damp than the window area.
+- type: paragraph
+  text: Choice A is incorrect. The passage links the improvement to moving the ferns away from the fogging
+    window, not to putting them nearer it.
+- type: paragraph
+  text: Choice B is incorrect. The routine worked the following week, but the passage does not establish
+    that the ferns will remain dry in all future conditions.
+- type: paragraph
+  text: Choice C is incorrect. Mara updated the chart with the new location but explicitly left watering
+    instructions unchanged.
+distractors:
+- option: A
+  error: reverses-cause
+  note: The passage links the improvement to moving the ferns away from the fogging window, not to putting
+    them nearer it.
+- option: B
+  error: overstates-duration
+  note: The routine worked the following week, but the passage does not establish that the ferns will
+    remain dry in all future conditions.
+- option: C
+  error: unsupported-change
+  note: Mara updated the chart with the new location but explicitly left watering instructions unchanged.

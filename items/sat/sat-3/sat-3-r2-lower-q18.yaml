@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: modifier-placement
+  concept: participial-modifier-attachment
+  evidence_kind: participial-phrase-subject-alignment
+  direction: attach-description
+passage:
+  kind: text
+  paragraphs:
+  - At a hillside fort, archivists mounted a recovered signal bell on a timber frame by the eastern
+    gate. ______, the instrument rang clearly across the valley on a cool morning.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Having suspended itself from a timber frame near the gate
+  B: Suspended from its frame beside the eastern gate
+  C: To suspend the bell beneath a timber frame near the gate
+  D: Suspended beneath the frame beside the eastern gate, the valley
+key: B
+support:
+  quotes:
+  - At a hillside fort, archivists mounted a recovered signal bell on a timber frame by the eastern
+    gate. ______, the instrument rang clearly across the valley on a cool morning.
+  convention: modifier-attachment
+rationale:
+- type: paragraph
+  text: Choice B is correct. “Suspended” describes the signal bell, which is the subject of “rang.”
+- type: paragraph
+  text: Choice A is incorrect. The phrase makes the bell appear to have suspended itself from the
+    frame.
+- type: paragraph
+  text: Choice C is incorrect. The opening infinitive suggests that the instrument rang in order
+    to suspend the bell, although the archivists performed that action.
+- type: paragraph
+  text: Choice D is incorrect. The opening phrase describes the valley as suspended beneath the
+    frame, although it is the bell that was suspended.
+distractors:
+- option: A
+  error: dangling-modifier
+  note: The phrase makes the bell appear to have suspended itself from the frame.
+- option: C
+  error: misattached-infinitive
+  note: The opening infinitive suggests that the instrument rang in order to suspend the bell, although
+    the archivists performed that action.
+- option: D
+  error: misattached-modifier
+  note: The opening phrase describes the valley as suspended beneath the frame, although it is the
+    bell that was suspended.
