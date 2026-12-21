@@ -3,10 +3,11 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 
 type Scalar = { op: 'evaluate' | 'derivative' | 'integral'; expr: string; at?: string; from?: string; to?: string };
-type Graph = { op: 'plot'; expr: string }
+type Graph = ({ op: 'plot'; expr: string }
   | { op: 'root'; expr: string; interval: [string, string] }
-  | { op: 'intersect'; exprs: [string, string]; interval: [string, string] };
-type Step = Scalar | Graph;
+  | { op: 'extremum'; expr: string; interval: [string, string] }
+  | { op: 'intersect'; exprs: [string, string]; interval: [string, string] }) & { reads: string };
+type Step = Scalar | Graph | { op: 'table'; expr: string; reads: string };
 type Task = { slot: { calculator?: { class: string } }; calculator_path?: Step[] };
 type Item = Task & { id: string; parts?: (Task & { part: string })[] };
 
@@ -26,6 +27,23 @@ export function activePaths(form: string) {
   return cases;
 }
 
+// BC-3 B01 specifies the table settings in its written calculator instructions.
+export function limitTable(reads: string) {
+  const settings = /Start x to (-?[0-9.]+) and Step to ([0-9.]+)\./.exec(reads);
+  if (!settings) throw new Error(`Missing table settings: ${reads}`);
+  return { start: Number(settings[1]), step: Number(settings[2]) };
+}
+
+// The vertical bounds for these two graphs are in the written instructions.
+export function verticalWindow(id: string, step: Graph): [number, number] {
+  const bounds = /vertical window from \\\((-?\d+)\\\) to \\\((-?\d+)\\\)/.exec(step.reads);
+  if (bounds) return [Number(bounds[1]), Number(bounds[2])];
+  if (id === 'bc-3-mcq-b-q09.1' || id === 'bc-3-mcq-b-q10.1' || step.reads.includes('vertical window')) {
+    throw new Error(`Missing or invalid vertical window for ${id}`);
+  }
+  return [-10, 10];
+}
+
 export function scalarInput(step: Scalar) {
   switch (step.op) {
     case 'integral': return `integral(${step.expr},${step.from},${step.to})`;
@@ -36,8 +54,10 @@ export function scalarInput(step: Scalar) {
 
 export function tolerance(op: Step['op'], target: number) {
   switch (op) {
+    case 'table':
     case 'evaluate': return Math.abs(target) * 1e-12;
     case 'integral': return 1e-9;
+    case 'extremum': return 1e-6;
     case 'derivative': return Math.abs(target) * 1e-8;
     default: return 1e-8;
   }
@@ -52,4 +72,15 @@ export const expected: Record<string, number> = {
   'bc-2-frq-a-q01.b.1': 144.9937620385657, 'bc-2-frq-a-q01.d.1': 2 + 0.75 * Math.cos(0.75),
   'bc-2-frq-a-q02.a.1': Math.PI / 2, 'bc-2-frq-a-q02.a.2': 2.392699081698724,
   'bc-2-frq-a-q02.b.1': 0.665685424949238, 'bc-2-frq-a-q02.c.1': -0.866025403784439,
+  'bc-3-frq-a-q01.a.1': 1.1252, 'bc-3-frq-a-q01.b.1': 1.834133333333333,
+  'bc-3-frq-a-q01.d.1': -0.1252, 'bc-3-frq-a-q02.a.1': Math.sqrt(5),
+  'bc-3-frq-a-q02.b.1': Math.sqrt(17) + Math.asinh(4) / 4,
+  'bc-3-frq-a-q02.d.1': 4 / Math.sqrt(5), 'bc-3-mcq-b-q01.1': Math.sin(0.005) / 0.007,
+  'bc-3-mcq-b-q02.1': 45 * (1 - Math.exp(-0.8)) - 10,
+  'bc-3-mcq-b-q04.1': 0.576332574414833,
+  'bc-3-mcq-b-q05.1': Math.E - 1, 'bc-3-mcq-b-q07.1': Math.PI / 4,
+  'bc-3-mcq-b-q07.2': 2 * (Math.SQRT2 - 1), 'bc-3-mcq-b-q08.1': -1.894688,
+  'bc-3-mcq-b-q09.1': 27.57276138258758, 'bc-3-mcq-b-q10.1': 0.8647532499,
+  'bc-3-mcq-b-q10.2': -0.420708118193714, 'bc-3-mcq-b-q11.1': 1.4592,
+  'bc-3-mcq-b-q12.1': 0.5, 'bc-3-mcq-b-q12.2': 1 / Math.LN2 - 1,
 };
