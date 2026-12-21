@@ -24,49 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: semicolon-between-related-interpretive-claims
-  evidence_kind: sentence-structure
-  direction: conventions
+  concept: two-boundaries-nonessential-relative-clause
+  evidence_kind: modifier-boundaries
+  direction: punctuation
 passage:
   kind: text
   paragraphs:
-  - In a sequence of lyric poems, rain and a ticking clock appear first in a closed room, then beside
-    an open window. The recurring sounds help readers track how the speaker’s attention changes
-    as the setting shifts ______
+  - In a sequence of lyric poems, rain and a ticking clock recur as the speaker moves from a closed
+    room to an open window. The change in setting shifts the speaker’s attention. In one poem, the
+    window______ gives the final image its quiet focus, while the clock’s tick fades from the scene.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ; the window frames what the speaker now notices.
-  B: ', the window frames what the speaker now notices.'
-  C: ' the window frames what the speaker now notices.'
-  D: ; the window frame what the speaker now notices.
+  A: ', which overlooks a narrow courtyard,'
+  B: ' which overlooks a narrow courtyard,'
+  C: ', which overlooks a narrow courtyard'
+  D: ; which overlooks a narrow courtyard;
 key: A
 support:
   quotes:
-  - rain and a ticking clock appear first in a closed room, then beside an open window
-  - help readers track how the speaker’s attention changes
-  convention: independent-clause-boundary
+  - In one poem, the window
+  - gives the final image its quiet focus
+  convention: nonessential-relative-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. Both parts are independent clauses. The semicolon correctly joins the
-    claim about the setting shift to the related claim about the window’s role, and the period ends
-    the sentence.
+  text: Choice A is correct. The clause “which overlooks a narrow courtyard” adds nonessential information
+    about the window, so commas mark both its beginning and end within the sentence.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice B is incorrect. The nonessential clause begins after “window” and needs an opening
+    comma.
 - type: paragraph
-  text: Choice C is incorrect. The two independent clauses have no punctuation or conjunction between
-    them.
+  text: Choice C is incorrect. The nonessential clause must close with a comma before “gives.”
 - type: paragraph
-  text: Choice D is incorrect. The singular subject “window” requires “frames”; “frame” does not
-    agree with it.
+  text: Choice D is incorrect. A semicolon cannot separate a subject from its verb; “the window”
+    must connect directly to “gives.”
 distractors:
 - option: B
-  error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  error: missing-opening-comma
+  note: The nonessential clause begins after “window” and needs an opening comma.
 - option: C
-  error: fused-sentence
-  note: The two independent clauses have no punctuation or conjunction between them.
+  error: missing-closing-comma
+  note: The nonessential clause must close with a comma before “gives.”
 - option: D
-  error: subject-verb-agreement
-  note: The singular subject “window” requires “frames”; “frame” does not agree with it.
+  error: misused-semicolon
+  note: A semicolon cannot separate a subject from its verb; “the window” must connect directly
+    to “gives.”

@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: modifier
-  concept: modifier-subject-and-event-sequence
+  concept: introductory-time-clause-identifies-sample-subject
   evidence_kind: research-sequence
   direction: agent-match
 passage:
@@ -37,41 +37,39 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Having equilibrated overnight
+  A: Having undergone overnight temperature equilibration
   B: After the samples had equilibrated overnight
-  C: The samples, having equilibrated overnight
-  D: After comparing the dissolved-oxygen readings
+  C: The samples, having undergone overnight temperature equilibration
+  D: Once equilibrated inside the cabinet overnight
 key: B
 support:
   quotes:
-  - At an estuary lab, technicians sealed water samples before placing them in a temperature-controlled
-    cabinet.
   - the team compared dissolved-oxygen readings from each sample with measurements taken at the
-    collection site.
+    collection site
   convention: introductory-modifier
 rationale:
 - type: paragraph
-  text: Choice B is correct. This introductory time clause has the samples as its subject, so the
-    later comparison follows the stated overnight equilibration.
+  text: Choice B is correct. The introductory time clause names the samples as the subject that
+    equilibrated; the main clause then says the team compared the readings.
 - type: paragraph
-  text: Choice A is incorrect. This modifier attaches to the team, incorrectly making the researchers
-    the things that equilibrated overnight.
+  text: Choice A is incorrect. This participial phrase attaches to “the team,” suggesting that the
+    researchers underwent overnight temperature equilibration.
 - type: paragraph
-  text: Choice C is incorrect. This noun phrase is left without a main clause predicate before the
-    comma; the following clause begins with the team as its subject.
+  text: Choice C is incorrect. This noun phrase has no main-clause predicate before the comma; “the
+    team compared” supplies a different subject.
 - type: paragraph
-  text: Choice D is incorrect. This places the comparison before the sentence’s later statement
-    that the readings were compared.
+  text: Choice D is incorrect. This reduced clause attaches to “the team,” suggesting that the researchers
+    were equilibrated inside the cabinet overnight.
 distractors:
 - option: A
   error: misattached-participial-agent
-  note: This modifier attaches to the team, incorrectly making the researchers the things that equilibrated
-    overnight.
+  note: This participial phrase attaches to “the team,” suggesting that the researchers underwent
+    overnight temperature equilibration.
 - option: C
-  error: dangling-noun-phrase
-  note: This noun phrase is left without a main clause predicate before the comma; the following
-    clause begins with the team as its subject.
+  error: incomplete-main-clause
+  note: This noun phrase has no main-clause predicate before the comma; “the team compared” supplies
+    a different subject.
 - option: D
-  error: sequence-reversal
-  note: This places the comparison before the sentence’s later statement that the readings were
-    compared.
+  error: misattached-reduced-clause
+  note: This reduced clause attaches to “the team,” suggesting that the researchers were equilibrated
+    inside the cabinet overnight.
