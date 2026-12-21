@@ -24,49 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: archive-adds-date-navigation
-  evidence_kind: navigation-design
-  direction: infer-combined-use
+  concept: economy-of-portrait-detail
+  evidence_kind: visual-detail-and-contrast
+  direction: name-aesthetic-quality-from-described-technique
 passage:
   kind: text
   paragraphs:
-  - 'An online archive of a ceramics festival originally listed each demonstration under the participating
-    artist, so visitors could follow one artist’s work across the weekend. Staff later added a day-by-day
-    schedule; every entry linked back to the artist’s profile, and the original profile pages remained
-    available. With both views available, the archive ______: someone planning Saturday could scan
-    that day’s events, then open an artist page for more work.'
+  - An art historian compares two portraits made by the same workshop for different civic halls.
+    In the older portrait, the painter used a bright patterned backdrop that competes with the sitter’s
+    face; in the later one, the backdrop is nearly bare, and small changes in light define the sitter’s
+    features. The later work contains fewer decorative details, but its careful contrasts draw attention
+    to expression and posture. The artist’s approach is best described as ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: made the day-by-day schedule the archive’s only index
-  B: added date-based browsing while preserving artist pages
-  C: translated the archive into a different language
-  D: removed the artist-centered route through the archive
+  A: ornate
+  B: spare
+  C: uniform
+  D: improvised
 key: B
 support:
   quotes:
-  - every entry linked back to the artist’s profile
-  - the original profile pages remained available
+  - the backdrop is nearly bare
+  - contains fewer decorative details
+  - small changes in light define the sitter’s features
 rationale:
 - type: paragraph
-  text: Choice B is correct. The schedule gives visitors a date-based route, and its links retain
-    the route through artist profiles.
+  text: Choice B is correct. The nearly bare backdrop and reduced ornament leave a few carefully
+    chosen contrasts to carry the portrait’s effect.
 - type: paragraph
-  text: Choice A is incorrect. The new schedule links to artist profiles, which remain available.
+  text: Choice A is incorrect. The later portrait deliberately omits the abundant decoration associated
+    with an ornate style.
 - type: paragraph
-  text: Choice C is incorrect. The passage describes a new way to browse entries, not a language
-    change.
+  text: Choice C is incorrect. Changes in light distinguish the sitter’s features rather than making
+    the image visually even.
 - type: paragraph
-  text: Choice D is incorrect. The entries link back to profiles, so artist-centered browsing remains
-    possible.
+  text: Choice D is incorrect. The passage describes deliberate choices in backdrop and lighting,
+    not an unplanned method.
 distractors:
 - option: A
-  error: replacement
-  note: The new schedule links to artist profiles, which remain available.
+  error: opposite-style
+  note: The later portrait deliberately omits the abundant decoration associated with an ornate
+    style.
 - option: C
-  error: literal-misread
-  note: The passage describes a new way to browse entries, not a language change.
+  error: ignores-contrast
+  note: Changes in light distinguish the sitter’s features rather than making the image visually
+    even.
 - option: D
-  error: overgeneralization
-  note: The entries link back to profiles, so artist-centered browsing remains possible.
+  error: unsupported-process
+  note: The passage describes deliberate choices in backdrop and lighting, not an unplanned method.
