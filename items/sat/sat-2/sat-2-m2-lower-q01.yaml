@@ -24,47 +24,47 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: equate-linear-expressions
-  concept: linear-equation
+  task_shape: solve-quadratic-equation
+  concept: quadratic-equation
   evidence_kind: symbolic
-  direction: find-intersection
+  direction: select-larger-root
 stem:
 - type: paragraph
-  text: For what value of (x) do the expressions (3x+7) and (5x-1) have the same value?
+  text: What is the larger solution to the equation \(x^2 - 5x + 4 = 0\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Set (3x+7=5x−1). Adding 1 and subtracting 3x gives 8=2x, so x=4. Both expressions
-    then equal 19.
+  text: Choice D is correct. Factor the quadratic as \((x-1)(x-4)=0\), giving solutions 1 and 4. The larger
+    solution is 4. The quadratic formula also gives \((5+\sqrt{25-16})/2=4\) for the larger solution.
 - type: paragraph
-  text: Choice A is incorrect. Reverses the signs when moving both variable and constant terms.
+  text: Choice A is incorrect. Divides the constant term 4 by the x-coefficient 5 and reports 0.8.
 - type: paragraph
-  text: Choice B is incorrect. Combines the variable terms with the wrong sign, then divides.
+  text: Choice B is incorrect. Uses the vertex's x-coordinate, the average of the roots, instead of a solution.
 - type: paragraph
-  text: Choice C is incorrect. Treats the right side 8 as x after reaching 2x=8, with an additional mistaken
-    halving.
+  text: Choice C is incorrect. Miscalculates the square root of the discriminant 9 as 2; then
+    (5 + 2)/2 = 3.5. The correct square root is 3, so the larger root is 4.
 distractors:
 - option: A
-  error: reverses-equation
-  note: Reverses the signs when moving both variable and constant terms.
+  error: divides-constant-by-coefficient
+  note: Divides the constant term 4 by the x-coefficient 5 and reports 0.8.
 - option: B
-  error: moves-variable-wrong-way
-  note: Combines the variable terms with the wrong sign, then divides.
+  error: uses-vertex-coordinate
+  note: Uses the vertex's x-coordinate, the average of the roots, instead of a solution.
 - option: C
-  error: forgets-variable-coefficient
-  note: Treats the right side 8 as x after reaching 2x=8, with an additional mistaken halving.
-skeleton: Set two linear expressions equal and isolate the variable.
+  error: square-root-arithmetic
+  note: Miscalculates the square root of the discriminant 9 as 2, then evaluates the larger root as 3.5.
+skeleton: Solve a quadratic equation and identify its larger real solution.
 params:
-  a: 3
-  b: 7
-  c: 5
-  d: 1
-task: For what value of (x) do the expressions (3x+7) and (5x−1) have the same value?
+  a: 5
+  b: 4
+  power: 2
+  zero: 0
+task: What is the larger solution to the equation
 bindings:
 - in: stem
-  text: For what value of (x) do the expressions (<<a>>x+<<b>>) and (<<c>>x-<<d>>) have the same value?
+  text: What is the larger solution to the equation \(x^<<power>> - <<a>>x + <<b>> = <<zero>>\)?
 options:
-  A: −12
-  B: −7
-  C: −1
-  D: '4'
+  A: '0.8'
+  B: '2.5'
+  C: '3.5'
+  D: '4.0'
 key: D
