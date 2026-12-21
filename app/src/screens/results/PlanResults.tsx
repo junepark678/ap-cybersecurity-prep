@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { annotationsFor, planAnnotationStore, planScope, planSurface, type AnnotationStore } from '../../annotations';
 import { Disclosure, Segmented, Tabs, tabIds, tabPanel } from '../../components';
 import type { VersionedAnswers, VersionedQuestions } from '../../content/types';
 import { numericGraderOf, type PlanSession, type PlanState } from '../../engine/plan-session';
@@ -57,8 +58,9 @@ function progressOf(frqs: readonly FrqView[]) {
   return { decided, total, done: total > 0 && decided === total && frqs.every(frq => frq.criteria !== null) };
 }
 
-function Question({ frq, prompt, exam, onJudge, shown, saving }: {
+function Question({ frq, prompt, exam, onJudge, shown, saving, highlights }: {
   frq: FrqView; prompt: VersionedQuestions['items'][number] | undefined; exam: string; onJudge: Judge; shown: Shown; saving: boolean;
+  highlights: AnnotationStore;
 }) {
   const [worked, setWorked] = useState(false);
   const part = t('planModule', { number: frq.part });
@@ -68,7 +70,10 @@ function Question({ frq, prompt, exam, onJudge, shown, saving }: {
     <p class="PlanMark__subject">{frq.item.subject === null ? text.planMarkNoSubject : t('planMarkSubject', { subject: frq.item.subject })}</p>
     <section class="PlanMark__block" aria-labelledby={domId('mark-prompt', key)}>
       <h4 id={domId('mark-prompt', key)}>{text.planMarkPrompt}</h4>
-      {prompt ? <PlanBlocks blocks={prompt.stem} scope={domId('mark-stem', key)} exam={exam} /> : null}
+      {/* The prompt's saved highlights, painted to read: nothing reopens them here (ADR 0007). A written part's stem
+          (#360) is drawn outside the stem surface, so it has none; the rubric and the worked answer are not annotatable. */}
+      {prompt ? <PlanBlocks blocks={prompt.stem} scope={domId('mark-stem', key)} exam={exam}
+        annotations={{ ...annotationsFor(highlights, planScope(key, planSurface.stem)), reopen: false }} /> : null}
       {prompt?.parts?.map(part => <div class="PlanMark__part" key={part.part} data-part={part.part}>
         <h5 class="PlanMark__partTitle">{t('paperPart', { part: part.part })}</h5>
         <PlanBlocks blocks={part.stem} scope={domId('mark-part', key, part.part)} exam={exam} />
@@ -121,6 +126,7 @@ function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, sh
   // What is judged is what the session has accepted: while a save is outstanding none of it is claimed.
   const done = !saving && progress.done;
   const promptOf = (frq: FrqView) => questions.get(frq.module)?.items.find(item => item.id === frq.item.id);
+  const highlights = useMemo(() => planAnnotationStore(state.items), [state.items]);
   return <div class="PlanMarking" data-judged={String(Object.keys(state.decisions).length)}>
     <div class="PlanMarking__progress">
       <h3>{text.planMarkQuestions}</h3>
@@ -138,7 +144,8 @@ function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, sh
           <span class="PlanMark__count" aria-hidden={saving ? 'true' : undefined}>{saving ? text.planMarkSavingCount : t('planMarkTabCount', { decided: frq.decided, total: frq.criteria?.length ?? 0 })}</span></>
       }))} />
     {frqs.map(frq => <div key={frq.item.id} {...tabPanel(MARKS, frq.item.id, selected)}>
-      {frq.item.id === selected ? <Question frq={frq} prompt={promptOf(frq)} exam={exam} onJudge={onJudge} shown={shown} saving={saving} /> : null}
+      {frq.item.id === selected ? <Question frq={frq} prompt={promptOf(frq)} exam={exam} onJudge={onJudge} shown={shown} saving={saving}
+        highlights={highlights} /> : null}
     </div>)}
   </div>;
 }

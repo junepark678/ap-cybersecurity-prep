@@ -93,6 +93,7 @@ export const text = {
   planSaveError: 'Could not save this attempt. Accepted edits are held in this window. Retry saving or export a copy.',
   planLoadError: 'Could not prepare this section. Your work is held.',
   planCalculatorReset: 'Calculator settings were reset because their saved version is unsupported.',
+  planAnnotationsReset: 'Highlights and notes were removed because their saved version is unsupported. Answers, marks for review and struck choices are kept.',
   planOpenError: 'Could not open this exam.',
   planFinished: 'Practice exam complete',
   planLeave: 'Leave Attempt',
@@ -751,6 +752,16 @@ export const text = {
   // The annotate tool (#85): the selection hint, the sheet and its controls (UI-ANN, DEC-47 to DEC-52). Our own wording.
   annotateNeedsSelection: 'Select some text to annotate.',
   annotateLimit: 'This attempt already has {limit} highlights. Delete one to add another.',
+  // A plan sitting (#452, ADR 0007): Annotate with nothing selected offers the blocks in view, so the keyboard alone can
+  // highlight; an earlier section's prompt shown to read keeps its highlights as they are.
+  annotateReadOnly: 'This prompt is shown to read only, so its highlights cannot be changed.',
+  annotateBlocks: 'Highlight a whole block',
+  annotateBlockStem: 'Question, block {n}: {quote}',
+  annotateBlockPassage: 'Passage, block {n}: {quote}',
+  annotateBlockChoice: 'Choice {letter}: {quote}',
+  annotateBlockQuote: '{quote}…',
+  sheetSaving: 'Saving…',
+  sheetRefused: 'Could not save this highlight. The attempt may have no room left for it.',
   sheetNew: 'New highlight:',
   sheetEdit: 'Edit highlight:',
   sheetQuote: '“{quote}”',

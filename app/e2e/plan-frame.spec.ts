@@ -124,16 +124,18 @@ test('focus order in the frame: header tools, the content band, the prompt, the 
     await page.keyboard.press('Tab');
   }
   // A choice prompt's bar ends with the Option Eliminator (#373), as the legacy question bar does.
-  expect(order).toEqual(['Directions', 'More', 'Exam content', 'Mark for Review', 'Option Eliminator', 'radio', 'Question 1 of 9', 'Next']);
+  expect(order).toEqual(['Directions', 'Annotate', 'More', 'Exam content', 'Mark for Review', 'Option Eliminator', 'radio', 'Question 1 of 9', 'Next']);
 });
 
-test('a plan sitting has no Annotate until #452: no header control, no More row, and its shortcut does nothing', async ({ page, appUrl }) => {
+test('a plan sitting has Annotate in its header (#452), and like its other tools no More row or shortcut', async ({ page, appUrl }) => {
   await open(page, appUrl);
   await begin(page, MATH);
   await startSection(page);
   await expect(promptPane(page)).toHaveAccessibleName('Question 1');
-  await expect(page.getByRole('button', { name: 'Annotate', exact: true })).toHaveCount(0);
-  await expect(page.locator('.ExamFrame__tool--annotate')).toHaveCount(0);
+  const annotate = page.getByRole('button', { name: 'Annotate', exact: true });
+  await expect(annotate).toBeVisible();
+  await expect(annotate).toBeEnabled();
+  await expect(annotate).toHaveAttribute('aria-haspopup', 'dialog');
   const more = page.getByRole('button', { name: 'More', exact: true });
   await more.press('Enter');
   const menu = page.getByRole('menu');
@@ -143,8 +145,8 @@ test('a plan sitting has no Annotate until #452: no header control, no More row,
   await expect(menu).toHaveCount(0);
   await expect(more).toBeFocused();
 
-  // With words of the stem selected, as a live Annotate would need, the shortcut and its fallback reach no handler:
-  // nothing opens, the selection and focus stay, and the attempt is unchanged.
+  // A plan sitting has no keyboard shortcuts (they are the legacy engine's), so Annotate has none either: with words of
+  // the stem selected, the legacy chord and its fallback open nothing, and the selection, focus and attempt stay.
   await page.locator('.QuestionPane p').first().click({ clickCount: 3 });
   const selected = await page.evaluate(() => getSelection()!.toString());
   expect(selected.length).toBeGreaterThan(0);
@@ -160,6 +162,11 @@ test('a plan sitting has no Annotate until #452: no header control, no More row,
   expect(await page.evaluate(() => getSelection()!.toString())).toBe(selected);
   expect(await focused()).toBe(focusBefore);
   expect((await savedPlans(page))[0].snapshot.state.items).toEqual(before);
+
+  // The control itself opens the sheet on that selection.
+  await annotate.click();
+  await expect(page.locator('.AnnotationSheet')).toBeVisible();
+  await expect(page.locator('.AnnotationSheet__notes')).toBeFocused();
 });
 
 test('a legacy sitting keeps its Annotate control', async ({ page, appUrl }) => {
@@ -226,7 +233,7 @@ test.describe('a gesture that selects text in a live sitting\'s choice changes n
   const choice = (page: Page, letter: string) => page.locator(`.QuestionPane .Choice[data-option="${letter}"]`);
   const words = (page: Page, letter: string) => choice(page, letter).locator('.Choice__text');
   const items = async (page: Page) =>
-    ((await savedPlans(page))[0]?.snapshot.state.items ?? {}) as Record<string, { response: unknown; eliminated: string[] }>;
+    ((await savedPlans(page))[0]?.snapshot.state.items ?? {}) as Record<string, { response: unknown; eliminated: string[]; marked: boolean; annotations?: unknown }>;
 
   /** The first prompt open in a new untimed sitting, with nothing chosen. */
   async function sitting(page: Page, appUrl: string) {
@@ -296,7 +303,7 @@ test.describe('a gesture that selects text in a live sitting\'s choice changes n
   test('a drag across a choice\'s text, released on it or off it, and a 1 px drag across a character, after resuming too (R20)', async ({ page, appUrl }) => {
     await chosenC(page, appUrl);
     const { text: at, gap } = await points(page);
-    // Each gesture starts with nothing selected: one that selects exactly what is already selected selects nothing new.
+    // Each gesture starts with nothing selected. One that selects exactly what is already selected is the next test.
     const unselect = () => page.evaluate(() => document.getSelection()!.removeAllRanges());
     await drag(page, { x: at.x - 3, y: at.y }, { x: at.x + 6, y: at.y });
     await expectState(page, 'C');
@@ -310,6 +317,72 @@ test.describe('a gesture that selects text in a live sitting\'s choice changes n
     await expectState(page, 'C');
     expect(await selectedText(page), 'the one character').toBe('B');
     await expectAfterResume(page, 'C');
+  });
+
+  test('a drag that selects exactly the text already selected chooses nothing, and a still click on it chooses (#452)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const box = (await words(page, 'B').boundingBox())!;
+    const y = Math.round(box.y + box.height / 2);
+    const from = { x: Math.floor(box.x) - 3, y }, to = { x: Math.ceil(box.x + box.width) + 6, y };
+    expect(await outside(page, from, '.Choice'), 'the drag starts on the choice').toBe(false);
+    await drag(page, from, to);
+    await expectState(page, 'C');
+    const first = await selectedText(page);
+    expect(first, 'the drag selected B\'s text').toContain('B');
+    // The same drag again: the selection ends where it was, but the pointer moved while held.
+    await drag(page, from, to);
+    await expectState(page, 'C');
+    expect(await selectedText(page)).toBe(first);
+    expect(await selectionReaches(choice(page, 'B'))).toBe(true);
+    await expectAfterResume(page, 'C');
+    // A click that does not move still chooses, with text selected in the choice or not (DEC-33).
+    await drag(page, from, to);
+    await expectState(page, 'C');
+    const middle = await characterMiddle(words(page, 'B'), 0);
+    await page.mouse.click(Math.round(middle.x), middle.y);
+    await expectState(page, 'B');
+  });
+
+  test('a click inside text a drag selected over a saved highlight in a choice opens it and never chooses, after resuming too (#452)', async ({ page, appUrl }) => {
+    await sitting(page, appUrl);
+    await choice(page, 'B').click();
+    await expectState(page, 'B');
+    const marked = async () => (await items(page))[ITEM].marked;
+    expect(await marked()).toBe(false);
+    // Highlight D's words with a note.
+    const box = (await words(page, 'D').boundingBox())!;
+    const y = Math.round(box.y + box.height / 2);
+    const from = { x: Math.floor(box.x) - 3, y }, to = { x: Math.ceil(box.x + box.width) + 6, y };
+    await drag(page, from, to);
+    await expectState(page, 'B');
+    const sheet = page.locator('.AnnotationSheet');
+    const notes = page.locator('.AnnotationSheet__notes');
+    await page.getByRole('button', { name: 'Annotate', exact: true }).click();
+    await expect(sheet).toHaveAttribute('data-mode', 'new');
+    await notes.fill('Check D');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(sheet).toHaveCount(0);
+    const mark = choice(page, 'D').locator('mark');
+    await expect(mark).toHaveCount(1);
+    // A drag across the saved highlight selects its text: no sheet, and B stays.
+    await drag(page, from, to);
+    await expect(sheet).toHaveCount(0);
+    expect(await selectionReaches(mark), 'the drag selected the highlighted text').toBe(true);
+    await expectState(page, 'B');
+    // One click inside that selection opens the highlight, and chooses nothing.
+    const middle = await characterMiddle(mark, 0);
+    await page.mouse.click(Math.round(middle.x), middle.y);
+    await expect(sheet).toHaveAttribute('data-mode', 'edit');
+    await expect(notes).toHaveValue('Check D');
+    await expectState(page, 'B');
+    expect(await marked()).toBe(false);
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
+    await expectAfterResume(page, 'B');
+    expect(await marked()).toBe(false);
+    expect((await items(page))[ITEM].annotations)
+      .toEqual({ v: 1, scopes: { 'choice:D': [expect.objectContaining({ note: 'Check D' })] } });
+    await expect(mark).toHaveCount(1);
   });
 
   for (const [name, start] of [['Next', 1], ['Back', 2]] as const) {
