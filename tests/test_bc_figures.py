@@ -311,8 +311,26 @@ def test_the_description_of_a_region_and_a_polar_curve_state_the_geometry() -> N
     assert "on the left by the vertical line x = 0" in region
     assert "where the two curves meet" in region and "labelled line y = −2" in region
     polar = figures.describe_long(_pilot("bc-1-mcq-b-q11"))
-    assert "r positive from θ = 0 to 2.3, negative from θ = 2.3 to 3.98" in polar
+    assert "r positive from θ = 0 to about 2.3, negative from θ = about 2.3 to about 3.98" in polar
+    assert "positive from θ = about 3.98 to 2π." in polar and "6.28" not in polar
     assert "(r = −1, θ = π)" in polar
+
+
+def test_a_rounded_value_in_a_description_says_about() -> None:
+    """#357: b-q09 read "on the right by x = 2.5" for an intersection at 2.5035, and b-q11 gave
+    the pole crossings 2.3005 and 3.9827 as 2.3 and 3.98, as if exact. A value that two decimals
+    change reads "about"; an exact one, or a refined root a few 1e-8 off it, does not."""
+    region = figures.describe_long(_pilot("bc-1-mcq-b-q09"))
+    assert "on the right by x = about 2.5 where the two curves meet" in region
+    assert "(−1, about 0.61)" in region and "(0, 1)" in region and "(4, 2)" in region
+    polar = figures.describe_long(_pilot("bc-1-mcq-b-q11"))
+    assert "passes through the pole at θ = about 2.3 and about 3.98" in polar
+    graph = figures.describe_long(_pilot("bc-1-mcq-a-q05"))
+    assert "a high point at (1, about 1.33)" in graph
+    assert "a low point at (3.75, about −0.18)" in graph and "(5, 0)" in graph
+    exact = _graph([{"id": "f", "data": [[-3, -1], [0, 2], [3, -1]]}])
+    assert "about" not in figures.describe_long(exact)
+    assert "(−3, −1), (0, 2) and (3, −1)" in figures.describe_long(exact)
     assert "2 + 3 cos θ" in figures.describe_alt(_pilot("bc-1-mcq-b-q11"))
 
 
@@ -368,10 +386,11 @@ def test_a_polar_radius_that_is_nonnegative_with_a_zero_on_a_sample_is_not_negat
     assert figures.spec_problems(spec) == []
     text = figures.describe_long(spec)
     assert "negative" not in text.replace("nonnegative", "")
-    assert "r nonnegative from θ = 0 to 6.28" in text and "positive from" not in text
-    assert "passes through the pole at θ = 3.14" in text
+    assert "r nonnegative from θ = 0 to 2π" in text and "positive from" not in text
+    assert "passes through the pole at θ = about 3.14" in text
     # a true crossing through a sample is still a sign change (q11 itself, and x on [-1, 1])
-    assert "negative from θ = 2.3 to 3.98" in figures.describe_long(_pilot("bc-1-mcq-b-q11"))
+    polar = figures.describe_long(_pilot("bc-1-mcq-b-q11"))
+    assert "negative from θ = about 2.3 to about 3.98" in polar
     line = figures.describe_long(_graph([{"id": "f", "expr": "x", "domain": [-1, 1]}]))
     assert "crosses the x-axis from below to above at x = 0" in line
 

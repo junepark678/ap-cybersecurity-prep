@@ -38,10 +38,11 @@ figure:
     Graph of y = √x and y = x/3 with the region between them shaded from x = 0 to x = 9, and 2 marked
     points.
   long_description: >-
-    Reading from left to right, the curve y = √x starts at (0, 0), rises to (10, 3.16). Reading from left
-    to right, the curve y = x/3 starts at (0, 0), rises to (10, 3.33). The shaded region is bounded above
-    by the curve y = √x, below by the curve y = x/3, on the left by the vertical line x = 0 and on the
-    right by x = 9. The curve y = √x has the marked points (0, 0) and (9, 3).
+    Reading from left to right, the curve y = √x starts at (0, 0), rises to (10, about 3.16).
+    Reading from left to right, the curve y = x/3 starts at (0, 0), rises to (10, about 3.33). The
+    shaded region is bounded above by the curve y = √x, below by the curve y = x/3, on the left by
+    the vertical line x = 0 and on the right by x = 9. The curve y = √x has the marked points (0, 0)
+    and (9, 3).
 options:
   A: \(\int_0^3 (3y - y^2)\,dy\)
   B: \(\int_0^3 3y\,dy\)

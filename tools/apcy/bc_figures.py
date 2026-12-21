@@ -823,6 +823,22 @@ def _n(value: float) -> str:
     return _label(round(value, 2) + 0.0)
 
 
+# A located root or extreme that is exact (x = 1, x = 3.75) comes back within about 1e-8 of its
+# value; a value that two decimals really round (2.5035 for 2.5) is off by 1e-4 or more.
+EXACT_TO = 1e-6
+
+
+def _about(value: float) -> str:
+    """A number in a description, marked "about" when two decimals round it, so a rounded value
+    (an intersection at 2.5035, read "about 2.5") is never presented as exact."""
+    text = _n(value)
+    return f"about {text}" if abs(round(value, 2) - value) > EXACT_TO else text
+
+
+def _coords(x: float, y: float) -> str:
+    return f"({_about(x)}, {_about(y)})"
+
+
 def _angle(text: str) -> str:
     return str(text).replace("*pi", "\u03c0").replace("pi", "\u03c0")
 
@@ -913,7 +929,7 @@ def _axis_events(
             if j > i and all(abs(value((xs[m] + xs[m + 1]) / 2)) <= tolerance for m in range(i, j)):
                 runs.append((i, j))
                 events.append(
-                    (xs[i], f"lies on the x-axis from x = {_n(xs[i])} to x = {_n(xs[j])}")
+                    (xs[i], f"lies on the x-axis from x = {_about(xs[i])} to x = {_about(xs[j])}")
                 )
             i = j + 1
         else:
@@ -927,10 +943,10 @@ def _axis_events(
             if (ys[last] > 0) != (y > 0):
                 way = "from below to above" if y > 0 else "from above to below"
                 x = root(last, k)
-                events.append((x, f"crosses the x-axis {way} at x = {_n(x)}"))
+                events.append((x, f"crosses the x-axis {way} at x = {_about(x)}"))
             elif gap:
                 x = xs[gap[0]]
-                events.append((x, f"touches the x-axis without crossing it at x = {_n(x)}"))
+                events.append((x, f"touches the x-axis without crossing it at x = {_about(x)}"))
         last = k
     return sorted(events)
 
@@ -939,7 +955,7 @@ def _describe_curve(curve: dict[str, Any], *, axis_events: bool = True) -> list[
     name = _curve_name(curve)
     if "data" in curve:
         data = curve["data"]
-        points = _join([f"({_n(x)}, {_n(y)})" for x, y in data])
+        points = _join([_coords(x, y) for x, y in data])
         sentences = [f"The {name} is drawn through the points {points}."]
 
         def segment_root(i: int, k: int) -> float:
@@ -978,14 +994,14 @@ def _describe_curve(curve: dict[str, Any], *, axis_events: bool = True) -> list[
         following = runs[index + 1][0] if index + 1 < len(runs) else None
         if following is not None and way != 0 and following == -way:
             x = _refine(f, xs[end - 1], xs[end + 1], way > 0)
-            point = f"a {'high' if way > 0 else 'low'} point at ({_n(x)}, {_n(f(x))})"
+            point = f"a {'high' if way > 0 else 'low'} point at {_coords(x, f(x))}"
             if abs(f(x)) < 1e-6:
                 touches.append(x)
         else:
-            point = f"({_n(xs[end])}, {_n(ys[end])})"
+            point = _coords(xs[end], ys[end])
         steps.append(f"{verb} to {point}")
     sentences = [
-        f"Reading from left to right, the {name} starts at ({_n(low)}, {_n(ys[0])}), "
+        f"Reading from left to right, the {name} starts at {_coords(low, ys[0])}, "
         + _join(steps)
         + "."
     ]
@@ -993,7 +1009,7 @@ def _describe_curve(curve: dict[str, Any], *, axis_events: bool = True) -> list[
         return sentences
     meets = _axis_events(xs, ys, lambda i, k: _bisect(f, xs[i], xs[k]), f)
     meets = [(x, t) for x, t in meets if not t.startswith("touches")]
-    meets += [(x, f"touches the x-axis without crossing it at x = {_n(x)}") for x in touches]
+    meets += [(x, f"touches the x-axis without crossing it at x = {_about(x)}") for x in touches]
     meets.sort()
     if meets:
         sentences.append(f"The {name} {_join([text for _, text in meets])}.")
@@ -1006,11 +1022,11 @@ def _describe_vertices(curve: dict[str, Any]) -> list[str]:
     falling). It says nothing about the x-axis, a sign or an extreme."""
     name = _curve_name(curve)
     data = curve["data"]
-    points = _join([f"({_n(x)}, {_n(y)})" for x, y in data])
+    points = _join([_coords(x, y) for x, y in data])
     runs = []
     for (xa, ya), (xb, yb) in zip(data, data[1:], strict=False):
         verb = "stays level" if ya == yb else ("rises" if yb > ya else "falls")
-        runs.append(f"{verb} from ({_n(xa)}, {_n(ya)}) to ({_n(xb)}, {_n(yb)})")
+        runs.append(f"{verb} from {_coords(xa, ya)} to {_coords(xb, yb)}")
     return [
         f"The {name} is drawn through the points {points}.",
         f"Between neighbouring points the {name} is a line segment: it {_join(runs)}.",
@@ -1027,7 +1043,7 @@ def _describe_marks(spec: dict[str, Any]) -> list[str]:
         )
         if marks:
             listed = [
-                f"({_n(p['x'])}, {_n(p['y'])})"
+                _coords(p["x"], p["y"])
                 + (" (hollow)" if p.get("mark") == "hollow" else "")
                 + (" (labelled)" if "label" in p else "")
                 for p in marks
@@ -1120,11 +1136,11 @@ def describe_long(spec: dict[str, Any]) -> str:
         sentences.append(
             f"The shaded region is bounded above by the {_curve_name(curves[region['upper']])}, "
             f"below by the {_curve_name(curves[region['lower']])}, on the left by the vertical "
-            f"line x = {_n(region['from'])} and on the right by x = {_n(end)}{meeting}."
+            f"line x = {_about(region['from'])} and on the right by x = {_about(end)}{meeting}."
         )
         axis = spec.get("axis")
         if axis:
-            where = f"y = {_n(axis['y'])}" if "y" in axis else f"x = {_n(axis['x'])}"
+            where = f"y = {_about(axis['y'])}" if "y" in axis else f"x = {_about(axis['x'])}"
             shape = "horizontal" if "y" in axis else "vertical"
             sentences.append(
                 f"A dashed {shape} line is drawn, labelled {axis['label']}."
@@ -1154,8 +1170,9 @@ def _describe_polar(spec: dict[str, Any]) -> str:
                 touches.append(t)
     zeros = sorted([*crossings, *touches])
     cuts = [low, *crossings, high]
+    names = [t0, *(_about(t) for t in crossings), t1]
     runs = []
-    for a_, b_ in zip(cuts, cuts[1:], strict=False):
+    for index, (a_, b_) in enumerate(zip(cuts, cuts[1:], strict=False)):
         inside = [v for t, v in zip(thetas, values, strict=True) if a_ <= t <= b_]
         touching = any(a_ <= t <= b_ for t in touches)
         positive = sum(v > 1e-12 for v in inside) >= sum(v < -1e-12 for v in inside)
@@ -1165,7 +1182,7 @@ def _describe_polar(spec: dict[str, Any]) -> str:
             if positive
             else ("nonpositive" if zero else "negative")
         )
-        runs.append(f"{sign} from \u03b8 = {_n(a_)} to {_n(b_)}")
+        runs.append(f"{sign} from \u03b8 = {names[index]} to {names[index + 1]}")
     sentences = [
         f"The polar curve {name} is drawn for \u03b8 from {t0} to {t1}, with r {_join(runs)}.",
         "Dashed circles about the pole mark each whole radius, and the polar axis is labelled "
@@ -1173,12 +1190,12 @@ def _describe_polar(spec: dict[str, Any]) -> str:
     ]
     if zeros:
         sentences.insert(
-            1, f"The curve passes through the pole at \u03b8 = {_join([_n(z) for z in zeros])}."
+            1, f"The curve passes through the pole at \u03b8 = {_join([_about(z) for z in zeros])}."
         )
     marks = sorted(spec.get("points", []), key=lambda p: _const(str(p["theta"])))
     if marks:
         listed = [
-            f"(r = {_n(float(p['r']))}, \u03b8 = {_angle(p['theta'])})"
+            f"(r = {_about(float(p['r']))}, \u03b8 = {_angle(p['theta'])})"
             + (" (hollow)" if p.get("mark") == "hollow" else "")
             + (" (labelled)" if "label" in p else "")
             for p in marks
