@@ -157,6 +157,11 @@ def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(options == {"A": 0.400, "B": 0.927, "C": 1.903, "D": 2.255}, "all choices")
     keyed(item, [k for k, v in options.items() if rounded_text(distance) == f"{v:.3f}"])
     named_options(item, {"A": 1 - math.cos(root), "B": root, "C": speed * 0.8 + 1 - math.cos(0.8)})
+    need(
+        next(d["error"] for d in item["distractors"] if d["option"] == "C")
+        == "use-sine-value-as-time",
+        "C treats the sine value as the time",
+    )
     premature(distance, item)
     need(item["key"] == item["slot"]["planned_key"] == "D", "key agrees with frozen plan")
     need(item["slot"]["check"] == "numeric", "frozen check type")

@@ -14,7 +14,7 @@ from bc_machine_lib import rounded_text
 Q12 = "bc-5-mcq-b-q12"
 Q13 = "bc-5-mcq-b-q13"
 TASK12 = r"What amount does the model predict at \(t=3\) days, to the nearest thousandth?"
-TASK13 = "What is the maximum possible error, to the nearest thousandth?"
+TASK13 = "Give the alternating-series error bound to the nearest thousandth."
 
 
 def check_q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -80,10 +80,11 @@ def check_q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
             bound(
                 "stem",
                 (
-                    r"For the alternating power series for \(\arctan x\), use its first "
-                    r"\(<<term_count>>\) nonzero terms to approximate \(\arctan(<<argument>>)\). "
-                    r"The first omitted term is \(x^<<omitted_index>>/<<omitted_index>>\). "
-                    r"What is the maximum possible error, to the nearest thousandth?"
+                    r"For \(\arctan(<<argument>>)\), use the first \(<<term_count>>\) terms "
+                    r"of its alternating power series. The first omitted term is "
+                    r"\(-x^<<omitted_index>>/<<omitted_index>>\); its magnitude is "
+                    r"\(x^<<omitted_index>>/<<omitted_index>>\). Give the alternating-series "
+                    "error bound to the nearest thousandth."
                 ),
                 "0",
             ),
@@ -116,6 +117,11 @@ def check_q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "every numeric distractor",
     )
     need(item["key"] == item["slot"]["planned_key"] == "A", "frozen key")
+    need(
+        "first omitted term is \\(-x^7/7\\)" in item["stem"][0]["text"]
+        and "alternating-series error bound" in item["stem"][0]["text"],
+        "stem states the signed omitted term and requests its error bound",
+    )
     need(
         [d["error"] for d in item["distractors"]]
         == ["use-last-included-term", "divide-next-power-by-term-count", "omit-denominator"],

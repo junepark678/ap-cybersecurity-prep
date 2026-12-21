@@ -35,7 +35,7 @@ methods:
 distractors:
   - {option: A, error: omit-constant-velocity, note: 'Integrates only sin(t) from zero to the root, giving 1-cos(arcsin(0.8)) = 0.400.'}
   - {option: B, error: report-root-as-distance, note: 'Reports the root time 0.927 as the distance.'}
-  - {option: C, error: round-threshold-time-too-coarsely, note: 'Rounds the threshold time coarsely to 0.8 seconds before evaluating 2t+1-cos(t), giving 1.903 meters.'}
+  - {option: C, error: use-sine-value-as-time, note: 'Treats sin(t)=0.8 as t=0.8 seconds, then evaluates 2t+1-cos(t) at that time, giving 1.903 meters.'}
 calculator_path:
   - {op: root, expr: '2+sin(x)-2.8', interval: ['0', 'pi/2'], reads: 'The first root is approximately 0.9272952180 seconds.'}
   - {op: integral, expr: '2+sin(x)', from: '0', to: '0.9272952180', reads: 'The distance is approximately 2.2545904360 meters, rounding to 2.255.'}
