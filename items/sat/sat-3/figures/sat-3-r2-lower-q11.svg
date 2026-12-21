@@ -1,49 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="310" height="1382" viewBox="0 0 310 1382" role="img" font-family="sans-serif" font-size="12">
-<title>Attendance at neighborhood assemblies</title>
-<rect width="310" height="1382" fill="#ffffff"/>
-<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="80" data-left="62" data-top="40" data-scale="16" data-count="4" data-catw="56">
-<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Attendance at neighborhood assemblies</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="358" viewBox="0 0 310 358" role="img" font-family="sans-serif" font-size="12">
+<title>Assembly attendance</title>
+<rect width="310" height="358" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="8" data-left="62" data-top="40" data-scale="32" data-count="4" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Assembly attendance</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="1320" x2="286" y2="1320"/>
-<line x1="62" y1="1160" x2="286" y2="1160"/>
-<line x1="62" y1="1000" x2="286" y2="1000"/>
-<line x1="62" y1="840" x2="286" y2="840"/>
-<line x1="62" y1="680" x2="286" y2="680"/>
-<line x1="62" y1="520" x2="286" y2="520"/>
-<line x1="62" y1="360" x2="286" y2="360"/>
+<line x1="62" y1="296" x2="286" y2="296"/>
+<line x1="62" y1="264" x2="286" y2="264"/>
+<line x1="62" y1="232" x2="286" y2="232"/>
 <line x1="62" y1="200" x2="286" y2="200"/>
+<line x1="62" y1="168" x2="286" y2="168"/>
+<line x1="62" y1="136" x2="286" y2="136"/>
+<line x1="62" y1="104" x2="286" y2="104"/>
+<line x1="62" y1="72" x2="286" y2="72"/>
 <line x1="62" y1="40" x2="286" y2="40"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="1320" x2="286" y2="1320"/>
-<line x1="62" y1="40" x2="62" y2="1320"/>
+<line x1="62" y1="296" x2="286" y2="296"/>
+<line x1="62" y1="40" x2="62" y2="296"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="1324">0</text>
-<text x="54" y="1164">10</text>
-<text x="54" y="1004">20</text>
-<text x="54" y="844">30</text>
-<text x="54" y="684">40</text>
-<text x="54" y="524">50</text>
-<text x="54" y="364">60</text>
-<text x="54" y="204">70</text>
-<text x="54" y="44">80</text>
+<text x="54" y="300">0</text>
+<text x="54" y="268">1</text>
+<text x="54" y="236">2</text>
+<text x="54" y="204">3</text>
+<text x="54" y="172">4</text>
+<text x="54" y="140">5</text>
+<text x="54" y="108">6</text>
+<text x="54" y="76">7</text>
+<text x="54" y="44">8</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="1338">Morning</text>
-<text x="146" y="1338">Afternoon</text>
-<text x="202" y="1338">Evening</text>
-<text x="258" y="1338">Weekend</text>
+<text x="90" y="314">Morning</text>
+<text x="146" y="314">Afternoon</text>
+<text x="202" y="314">Evening</text>
+<text x="258" y="314">Weekend</text>
 </g>
-<rect class="bar" data-series="attendance" data-category="Morning" data-value="36" x="72.64" y="744" width="34.72" height="576" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="90" y="739" text-anchor="middle" fill="#111111">36</text>
-<rect class="bar" data-series="attendance" data-category="Afternoon" data-value="52" x="128.64" y="488" width="34.72" height="832" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="146" y="483" text-anchor="middle" fill="#111111">52</text>
-<rect class="bar" data-series="attendance" data-category="Evening" data-value="71" x="184.64" y="184" width="34.72" height="1136" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="202" y="179" text-anchor="middle" fill="#111111">71</text>
-<rect class="bar" data-series="attendance" data-category="Weekend" data-value="64" x="240.64" y="296" width="34.72" height="1024" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="258" y="291" text-anchor="middle" fill="#111111">64</text>
-<text class="x-title" x="174" y="1364" text-anchor="middle" fill="#111111">Meeting format</text>
-<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Residents attending</text>
+<rect class="bar" data-series="attendance" data-category="Morning" data-value="3.6" x="72.64" y="180.8" width="34.72" height="115.2" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="90" y="175.8" text-anchor="middle" fill="#111111">3.6</text>
+<rect class="bar" data-series="attendance" data-category="Afternoon" data-value="5.2" x="128.64" y="129.6" width="34.72" height="166.4" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="146" y="124.6" text-anchor="middle" fill="#111111">5.2</text>
+<rect class="bar" data-series="attendance" data-category="Evening" data-value="7.1" x="184.64" y="68.8" width="34.72" height="227.2" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="202" y="63.8" text-anchor="middle" fill="#111111">7.1</text>
+<rect class="bar" data-series="attendance" data-category="Weekend" data-value="6.4" x="240.64" y="91.2" width="34.72" height="204.8" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="258" y="86.2" text-anchor="middle" fill="#111111">6.4</text>
+<text class="x-title" x="174" y="340" text-anchor="middle" fill="#111111">Meeting format</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Residents (tens)</text>
 </g>
 </svg>

@@ -49,31 +49,30 @@ support:
   - the meetings were not randomly scheduled
 rationale:
 - type: paragraph
-  text: Choice A is correct. Evening attendance was 71 and weekend attendance was 64, a difference
-    of seven; the text cautions that scheduling cannot establish why counts differed.
+  text: Choice A is correct. The graph gives 71 attendees in the evening and 64 on the weekend,
+    a difference of seven; the text says the schedule does not establish why attendance differed.
 - type: paragraph
-  text: Choice B is incorrect. Afternoon attendance was 52, which is 16 more than the morning count
-    of 36.
+  text: Choice B is incorrect. The graph shows 52 in the afternoon and 36 in the morning, so afternoon
+    attendance was 16 higher.
 - type: paragraph
-  text: Choice C is incorrect. Morning and afternoon counts, 36 and 52, are both below evening attendance
-    of 71.
+  text: Choice C is incorrect. The morning count of 36 and afternoon count of 52 are each below
+    the evening count of 71.
 - type: paragraph
-  text: Choice D is incorrect. Weekend attendance was 64; evening attendance was higher at 71.
+  text: Choice D is incorrect. The graph assigns 7.1 tens to evening attendance and 6.4 tens to weekend attendance.
 distractors:
 - option: B
   error: misread-value
-  note: Afternoon attendance was 52, which is 16 more than the morning count of 36.
+  note: The graph shows 52 in the afternoon and 36 in the morning, so afternoon attendance was 16
+    higher.
 - option: C
   error: reverse-comparison
-  note: Morning and afternoon counts, 36 and 52, are both below evening attendance of 71.
+  note: The morning and afternoon counts, 3.6 and 5.2 tens, are each below the evening count of 7.1 tens.
 - option: D
   error: misread-maximum
-  note: Weekend attendance was 64; evening attendance was higher at 71.
+  note: The graph assigns 7.1 tens to evening attendance and 6.4 tens to weekend attendance.
 figure:
   spec: figures/sat-3-r2-lower-q11.fig.yaml
   svg: figures/sat-3-r2-lower-q11.svg
-  alt: 'Bar graph: Attendance at neighborhood assemblies. The horizontal axis shows Meeting format,
-    with the categories Morning, Afternoon, Evening and Weekend; the vertical axis shows Residents
-    attending from 0 to 80. It shows Residents.'
-  long_description: 'Residents by meeting format: Morning: 36; Afternoon: 52; Evening: 71; Weekend:
-    64.'
+  alt: 'Bar graph: Assembly attendance. The horizontal axis shows Meeting format, with the categories
+    Morning, Afternoon, Evening and Weekend; the vertical axis shows Residents (tens) from 0 to 8. It shows Residents.'
+  long_description: 'Residents by meeting format: Morning: 3.6; Afternoon: 5.2; Evening: 7.1; Weekend: 6.4.'

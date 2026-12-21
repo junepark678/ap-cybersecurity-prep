@@ -48,27 +48,27 @@ support:
   - vendors came out carrying bundles wrapped in dry cloth
 rationale:
 - type: paragraph
-  text: Choice A is correct. The dry bundles when the bell rings support the inference that the
-    keeper waited until the market goods were protected.
+  text: Choice A is correct. Vendors emerge with bundles wrapped in dry cloth while rain is still
+    falling, supporting the inference that the covered goods could now be brought out.
 - type: paragraph
-  text: Choice B is incorrect. Nothing suggests the keeper aimed to stop trade; vendors emerge with
-    goods after the bell sounds.
+  text: Choice B is incorrect. The vendors come out with goods after the bell rings, and nothing
+    suggests the keeper meant to stop trade.
 - type: paragraph
-  text: Choice C is incorrect. The market master repeatedly requested a ring, but no order requiring
-    one every morning is reported.
+  text: Choice C is incorrect. The text says only that the keeper “was asked”; it never identifies
+    a market master or says an order required a daily ring.
 - type: paragraph
-  text: Choice D is incorrect. The vendors appear in the square on the final morning, and there
-    is no indication they left town before the rain.
+  text: Choice D is incorrect. Vendors are in the square on the final morning, so the text does
+    not support that they had left town.
 distractors:
 - option: B
   error: unsupported-motive
-  note: Nothing suggests the keeper aimed to stop trade; vendors emerge with goods after the bell
-    sounds.
+  note: The vendors come out with goods after the bell rings, and nothing suggests the keeper meant
+    to stop trade.
 - option: C
-  error: overstates-request
-  note: The market master repeatedly requested a ring, but no order requiring one every morning
-    is reported.
+  error: unsupported-requester
+  note: The text says only that the keeper “was asked”; it never identifies a market master or says
+    an order required a daily ring.
 - option: D
   error: contradicted-event
-  note: The vendors appear in the square on the final morning, and there is no indication they left
-    town before the rain.
+  note: Vendors are in the square on the final morning, so the text does not support that they had
+    left town.

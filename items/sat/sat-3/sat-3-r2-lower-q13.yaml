@@ -45,29 +45,31 @@ options:
 key: A
 support:
   quotes:
-  - the visitor leaves before dusk
+  - a radiator clicks at irregular intervals
+  - asks whether anyone else is home
 rationale:
 - type: paragraph
-  text: Choice A is correct. The ordinary room details and the visitor’s unexplained question and
-    departure together suggest unease without a visible threat.
+  text: Choice A is correct. The radiator’s irregular clicking accompanies the visitor’s unexplained
+    question and early departure, suggesting unease without showing a threat.
 - type: paragraph
-  text: Choice B is incorrect. The visitor asks whether anyone is home, but the chapter reveals
-    no concealed danger or other person.
+  text: Choice B is incorrect. The visitor asks whether anyone is home, but the passage reveals
+    neither a hidden danger nor another person.
 - type: paragraph
-  text: Choice C is incorrect. The text does not connect the hallway smell to the visitor’s question
-    or departure.
+  text: Choice C is incorrect. The text reports the hallway smell but does not connect it to the
+    visitor’s question or departure.
 - type: paragraph
-  text: Choice D is incorrect. The notebook records sensory details, and the draft also includes
-    the radiator and curtain; it does not remove them all.
+  text: Choice D is incorrect. The draft explicitly retains the radiator’s irregular clicking, so
+    it does not remove every sensory detail; the passage does not describe a finished chapter.
 distractors:
 - option: B
   error: unsupported-threat
-  note: The visitor asks whether anyone is home, but the chapter reveals no concealed danger or
-    other person.
+  note: The visitor asks whether anyone is home, but the passage reveals neither a hidden danger
+    nor another person.
 - option: C
   error: unsupported-causation
-  note: The text does not connect the hallway smell to the visitor’s question or departure.
+  note: The text reports the hallway smell but does not connect it to the visitor’s question or
+    departure.
 - option: D
   error: contradicted-detail
-  note: The notebook records sensory details, and the draft also includes the radiator and curtain;
-    it does not remove them all.
+  note: The draft explicitly retains the radiator’s irregular clicking, so it does not remove every
+    sensory detail; the passage does not describe a finished chapter.
