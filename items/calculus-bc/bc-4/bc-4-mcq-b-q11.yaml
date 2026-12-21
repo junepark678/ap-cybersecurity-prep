@@ -23,7 +23,7 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      The dashed curve is the graph of \(f\).
+      The dashed curve labeled \(y=f(x)\) represents \(f(x)=\cos x\) (in radians).
       Consider the second-degree Taylor polynomial for \(f\) centered at \(x=0\).
       Which labeled curve is the graph of this polynomial?
   - type: figure
@@ -43,21 +43,20 @@ key: D
 solution:
   - type: paragraph
     text: >-
-      The quadratic must match the value, slope, and second derivative of \(f\) at the center.
-      The dashed curve has a horizontal tangent at \((0,1)\) and bends downward.
-      Curves B and D both have a horizontal tangent there and open downward.
-      On either side of the center, B drops more sharply than the dashed curve.
-      D has the matching curvature near the center.
+      Since the dashed curve is \(f(x)=\cos x\) in radians, \(f(0)=1\), \(f'(0)=0\), and \(f''(0)=-1\).
+      Its second-degree Taylor polynomial is \(1-x^2/2\), which is curve D.
+      At \(x=1\), D is at \(1/2\), while the dashed curve is at \(\cos 1\), about \(0.54\).
+      D crosses near \(x=\pm\sqrt{2}\), between B's crossings at \(\pm1\) and the dashed curve's crossings near \(\pm\pi/2\).
 methods:
-  - {name: match-local-derivative-behavior, summary: "Compare the value, tangent slope, and rate of bending at the center of the dashed curve."}
+  - {name: match-local-derivative-behavior, summary: "Use f(0)=1, f'(0)=0, and f''(0)=-1 to form 1-x²/2, then compare curve D with the dashed curve at x=1 and by its zero crossings."}
 distractors:
   - {option: A, error: omit-quadratic-term, note: Keeps the horizontal tangent and omits the quadratic term.}
-  - {option: B, error: omit-factorial-in-quadratic-term, note: Uses the second derivative itself as the quadratic coefficient and doubles the downward curvature.}
-  - {option: C, error: reverse-concavity, note: Reverses the sign of the quadratic coefficient and opens upward.}
+  - {option: B, error: omit-factorial-in-quadratic-term, note: "Uses f''(0)=-1 directly as the x² coefficient, giving 1-x² and zero crossings at ±1."}
+  - {option: C, error: reverse-concavity, note: "Uses 1+x²/2, so it opens upward and does not match the dashed curve near x=0."}
 skeleton: Match the local value, slope, and concavity of a function to its second-degree Taylor polynomial.
 params: {center: 0, one: 1, degree: 2}
 bindings:
-  - {in: stem, at: '0', text: 'The dashed curve is the graph of \(f\). Consider the second-degree Taylor polynomial for \(f\) centered at \(x=<<center>>\). Which labeled curve is the graph of this polynomial?'}
+  - {in: stem, at: '0', text: 'The dashed curve labeled \(y=f(x)\) represents \(f(x)=\cos x\) (in radians). Consider the second-degree Taylor polynomial for \(f\) centered at \(x=<<center>>\). Which labeled curve is the graph of this polynomial?'}
   - {in: figure, at: curves.f.expr, text: cos(x)}
   - {in: figure, at: curves.f.label, text: 'y = f(x)'}
   - {in: figure, at: curves.a.expr, text: '<<one>>'}

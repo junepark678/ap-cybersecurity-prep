@@ -22,7 +22,7 @@ slot:
   fingerprint: {task_shape: interpret, given: graph-f, concept: asymptote-statements-from-graph}
 stem:
 - type: paragraph
-  text: The graph of a function \(f\) is shown. Both branches extend beyond the viewing window. Which asymptote is suggested by the graph?
+  text: The graph shows the branches of \(f(x)=1-1/(x-2)\), which extend beyond the viewing window. Which asymptote is suggested by the graph?
 - type: figure
 figure:
   spec: figures/bc-4-mcq-b-q01.fig.yaml
@@ -54,6 +54,7 @@ distractors:
 skeleton: Read the end behavior of a two-branch rational graph to identify its asymptotes.
 params: {vertical: 2, horizontal: 1}
 bindings:
+- {in: stem, at: '0', text: 'The graph shows the branches of \(f(x)=<<horizontal>>-1/(x-<<vertical>>)\), which extend beyond the viewing window. Which asymptote is suggested by the graph?'}
 - {in: figure, at: curves.f-left.expr, text: '<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)'}
 - {in: figure, at: curves.f-left.label, text: 'Left branch of f'}
 - {in: figure, at: curves.f-right.expr, text: '<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)'}
