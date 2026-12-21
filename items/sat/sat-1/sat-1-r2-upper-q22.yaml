@@ -20,40 +20,50 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted.
+  statement: >-
+    The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the example and transition choices to test an evidence-based distinction.
 fingerprint:
   task_shape: choose-transition
-  concept: common-description-and-exception
-  evidence_kind: concession
-  direction: contradicts-description
+  concept: statement-followed-by-example
+  evidence_kind: illustration
+  direction: exemplifies-distinction
 passage:
   kind: text
   paragraphs:
-  - Mosses are often described as plants that can live only where water is always close at hand. ______ some mosses of the high desert survive months of drought by drying out almost completely and then turning green again within hours of the next rain.
+  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. In one study, the same proportions of moss survived six and twelve months of drying. After identical watering, the six-month group greened in 4 days and the twelve-month group in 9 days. A survival-only summary can therefore hide differences in recovery time. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: Nevertheless,
-  B: For example,
-  C: Therefore,
-  D: Similarly,
+  A: "For instance, despite the tie in survival, the twelve-month group needed 5 more days to green than the six-month group did."
+  B: "Therefore, despite the tie in survival, the twelve-month group needed 5 fewer days to green than the six-month group did."
+  C: "For instance, despite the tie in survival, the twelve-month group needed 4 more days to green than the six-month group did."
+  D: "Nevertheless, despite the tie in survival, the twelve-month group needed 5 more days to green than the six-month group did."
 key: A
 support:
   quotes:
-  - plants that can live only where water is always close at hand
+  - the same proportions of moss survived six and twelve months of drying
+  - the six-month group greened in 4 days and the twelve-month group in 9 days
 rationale:
 - type: paragraph
-  text: Choice A is correct. The first sentence reports a common description of mosses as needing water at hand, and the second describes mosses that survive months of drought, which goes against that description. Nevertheless introduces a statement that holds in spite of what was just said.
+  text: >-
+    Choice A is correct. For instance introduces a concrete example of the
+    claim about what survival-only summaries hide. The 12-month group took
+    9 - 4 = 5 more days to green, even though the survival proportions tied.
 - type: paragraph
-  text: Choice B would present drought survival as an example of the description, but it contradicts it. Choice C would present it as a result of needing water, which it is not. Choice D would suggest that the two sentences agree, when they do not.
+  text: >-
+    Choice B reverses the numerical comparison: 9 days is 5 more than 4,
+    not fewer. Choice C has the right connective but subtracts incorrectly;
+    the difference is 5 days, not 4. Choice D gives the accurate difference,
+    but Nevertheless signals a contrast or concession rather than an example
+    illustrating the preceding general claim.
 distractors:
 - option: B
-  error: example-for-contrast
-  note: Introduces an example of the description, but the second sentence goes against it.
+  error: reverses-comparison
+  note: The twelve-month group took 9 days and the six-month group 4, so it needed 5 more days, not 5 fewer.
 - option: C
-  error: result-for-contrast
-  note: Signals a result of the description, but drought survival is not a consequence of needing constant water.
+  error: arithmetic-error
+  note: The correct difference between 9 days and 4 days is 5 days, not 4.
 - option: D
-  error: likeness-for-contrast
-  note: Signals that the second sentence matches the first, when it describes mosses that behave differently from the description.
+  error: concession-for-illustration
+  note: The sentence illustrates the preceding general claim, so Nevertheless mislabels the relationship as a contrast or concession.

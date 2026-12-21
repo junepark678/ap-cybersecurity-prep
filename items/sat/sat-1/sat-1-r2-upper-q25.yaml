@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The notes, the school and the garden are invented for this form and written from the author's own ideas; no published text, study or measurement was consulted, quoted or adapted.
+  statement: >-
+    The notes, the school and the garden are invented for this form and written from the author's own ideas; no published text, study or measurement was consulted, quoted or adapted. Editorial revision: gpt-6-luna (openai).
   registered:
     settings:
     - Pinecrest Academy
@@ -33,35 +34,37 @@ passage:
   kind: notes
   lead: 'A student is writing about a school''s rooftop garden and has taken the following notes:'
   notes:
-  - The rooftop garden at Pinecrest Academy was planted in 2019 on about 400 square meters of flat roof.
+  - The rooftop garden at Pinecrest Academy was planted in 2019; it occupies about 400 square meters of a flat roof that is 1,000 square meters in total.
   - Its beds hold sedum and native grasses chosen to survive dry spells.
-  - In one large storm in 2022, the garden held back about 60 percent of the rain that fell on the roof, according to the school's flow meter.
+  - During the first phase of a large storm in 2022, the flow meter recorded 1,800 liters from the garden section and 2,200 liters from the rest of the roof.
+  - During the second phase of that storm, it recorded 1,800 liters from the garden section and 6,200 liters from the rest of the roof.
   - On a hot day that summer, the roof under the garden was about 8 degrees Celsius cooler than the bare roof next door.
 stem:
 - type: paragraph
-  text: The student wants to introduce the garden and describe its effect on storm runoff. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to identify the garden and its planting year, and describe its runoff as a share of the whole roof's runoff across both phases of this 2022 storm. Which choice best meets the goal without generalizing beyond this storm?
 options:
-  A: Pinecrest Academy's rooftop garden, which was planted in 2019, sat above a roof about 8 degrees Celsius cooler than the bare roof next door on one hot day.
-  B: According to the school's flow meter, about 60 percent of the rain that fell on the roof of Pinecrest Academy was held back in one large storm in 2022.
-  C: Pinecrest Academy's rooftop garden, which was planted in 2019, has beds of sedum and native grasses chosen to survive dry spells.
-  D: During one large storm, the rooftop garden planted on about 400 square meters of flat roof at Pinecrest Academy held back about 60 percent of the rain that fell on the roof.
+  A: In the 2022 storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 33.75 percent of the roof's total runoff across both phases.
+  B: Pinecrest Academy's rooftop garden, planted in 2019, accounted for 30 percent of the roof's total runoff across both phases of a typical storm.
+  C: For a typical storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 33.75 percent of the roof's total runoff across both phases.
+  D: Across both phases of the 2022 storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 30 percent of the roof's total runoff.
 key: D
 support:
   notes:
   - 1
   - 3
+  - 4
 rationale:
 - type: paragraph
-  text: Choice D is correct. It combines note 1, which introduces the garden and the area it was planted on, with note 3, which reports that the garden held back about 60 percent of the rain in one large storm, so it both introduces the garden and describes its effect on storm runoff.
+  text: Choice D is correct. Across both phases of the 2022 storm, the garden produced 1,800 + 1,800 = 3,600 liters and the rest of the roof produced 2,200 + 6,200 = 8,400 liters. Thus the garden's share was 3,600 / 12,000 = 30 percent. D identifies Pinecrest Academy's garden and its 2019 planting year, and limits the runoff claim to this storm.
 - type: paragraph
-  text: Choice A draws on notes 1 and 4 and introduces the garden, but reports a cooler roof on one day, which is a different effect. Choice B draws on note 3 and reports the runoff result, but it never names or describes the garden. Choice C draws on notes 1 and 2 and introduces the garden but gives no effect on runoff.
+  text: Choice A averages the two phase percentages, 45 percent and 22.5 percent, without weighting them by each phase's total runoff; the phase totals differ. Choice B gives the measured 30 percent figure but overgeneralizes it to a typical storm. Choice C substitutes the unweighted mean of the two measured phase percentages, 33.75 percent, and also overgeneralizes to a typical storm. Only Choice D gives the measured 30 percent share for this 2022 storm and identifies the garden's planting year.
 distractors:
-- option: A
-  error: wrong-effect-temperature
-  note: Introduces the garden, but reports the roof temperature on one day, which is a different effect from the effect on storm runoff.
-- option: B
-  error: result-without-introduction
-  note: Gives an accurate runoff result, but it never names or describes the garden, so it meets only half of the goal.
-- option: C
-  error: description-without-effect
-  note: Introduces the garden, but gives no effect on storm runoff, so it meets only half of the goal.
+  - option: A
+    error: unweighted-average
+    note: The phase percentages are 45 percent and 22.5 percent, but their runoff totals differ; the whole-storm share is (1,800 + 1,800) / (1,800 + 2,200 + 1,800 + 6,200) = 30 percent.
+  - option: B
+    error: scope-overgeneralization
+    note: The measured 30 percent share is supported for this 2022 storm only, not for a typical storm.
+  - option: C
+    error: unweighted-average-overgeneralized
+    note: 33.75 percent is the unweighted mean of the two measured phase percentages; the whole-storm share is 30 percent, and the notes do not establish a typical-storm result.

@@ -20,7 +20,9 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the essay and the portraitist are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage, the essay and the portraitist are invented for this form and written from the
+    author''s own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+    Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.'
 fingerprint:
   task_shape: complete-with-word
   concept: even-handed-assessment
@@ -29,7 +31,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'The art historian''s catalogue essay on the forgotten portraitist is ______: it neither inflates his modest talent into genius nor sneers at the stiffness of his figures, but sets out what he attempted, what his patrons wanted, and where the finished canvases fall short of both.'
+  - 'The art historian''s catalogue essay on the forgotten portraitist is ______: it singles out the
+    unusual control of light in three canvases, yet notes that patrons repeatedly asked for more lively
+    likenesses after receiving portraits with stiff poses. The essay connects those poses to the painter''s
+    stated aim of signaling civic formality, while observing that this purpose did not fulfill the patrons'' requests.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -41,20 +46,21 @@ options:
 key: D
 support:
   quotes:
-  - neither inflates his modest talent into genius nor sneers at the stiffness of his figures
-  - where the finished canvases fall short of both
+  - unusual control of light in three canvases
+  - patrons repeatedly asked for more lively likenesses
+  - stated aim of signaling civic formality
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The essay neither exaggerates the painter''s talent nor mocks his figures, and it still identifies specific shortcomings: it sets out what he attempted and what his patrons wanted and says where the canvases fall short of both. Judicious means showing sound, balanced judgment, which describes the whole assessment.'
+  text: Choice D is correct. The essay's attention to the light suggests real praise, while the patrons' repeated requests indicate that the stiff poses did not succeed as lively likenesses. By relating the poses to the painter's civic aim without claiming that aim met the patrons' wishes, the essay weighs achievement, reception, and purpose. Judicious describes that considered assessment.
 - type: paragraph
-  text: Choice A fits an essay that goes easy on the painter, but this essay does not excuse the canvases; it measures them against two standards and says where they fall short. Choice B fits an essay that sneers at the figures, which the essay is said not to do. Choice C means shy or uncertain, but the essay states its assessments plainly.
+  text: Choice A suggests excessive leniency; although the essay recognizes a civic purpose, it still notes the patrons' repeated requests for livelier likenesses. Choice B suggests outright rejection; the essay singles out the control of light and connects the poses to an intentional aim. Choice C suggests uncertainty; the essay presents the painter's purpose and the patrons' response as distinct, definite considerations.
 distractors:
 - option: A
-  error: goes-easy-on-faults
-  note: Fits an essay that goes easy on the painter, but this essay measures the canvases against two standards and says where they fall short.
+  error: overlooks-shortcomings
+  note: The essay notes repeated requests for livelier likenesses, evidence that it does not excuse the poses' failure to satisfy the patrons.
 - option: B
-  error: matches-the-sneer
-  note: Fits an essay that sneers at the stiffness of the figures, which the text says this essay does not do.
+  error: mistakes-balance-for-contempt
+  note: The essay singles out the light and connects the poses to a civic aim, evidence inconsistent with outright rejection.
 - option: C
-  error: hesitant-for-balanced
-  note: Means shy or hesitant, but the essay is described as setting out plainly what the painter attempted and where he fell short.
+  error: mistakes-restraint-for-hesitation
+  note: The essay clearly distinguishes the painter's stated purpose from the patrons' response, rather than expressing uncertainty about either.

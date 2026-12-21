@@ -20,39 +20,42 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised three non-key punctuation options, their explanations, and distractor codes.
 fingerprint:
   task_shape: choose-boundary-punctuation
-  concept: colon-before-explanation
+  concept: colon-before-explanation-and-parallel-list
   evidence_kind: explanation-of-cause
-  direction: complete-clause-then-reason
+  direction: complete-clause-then-parallel-causes
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the director could name only one reason the second act ______ actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
+  - After the premiere of the theater's new production, the director reviewed the rehearsal logs and considered why the second act had dragged. In interviews, the actors recalled spending three weeks rehearsing on a bare stage before the set was finished. The director could ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: dragged, the
-  B: dragged the
-  C: dragged; because the
-  D: 'dragged: the'
+  A: 'identify: two causes of the slow pace—a late change to the set and a shortage of rehearsal time.'
+  B: 'identify: two causes of the slow pace—a late change to the set and the actors lacked rehearsal time.'
+  C: 'identify two causes of the slow pace: a late change to the set and the actors lacked rehearsal time.'
+  D: 'identify two causes of the slow pace: a late change to the set and a shortage of rehearsal time.'
 key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
+  text: >-
+    Choice D is correct. The colon follows the complete main clause “the director could identify two causes of the slow pace” and introduces two parallel noun phrases: “a late change to the set” and “a shortage of rehearsal time.”
 - type: paragraph
-  text: Choice A joins the two independent clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice C uses a semicolon before a clause that begins with because, so the words that follow cannot stand alone.
+  text: >-
+    Choice A puts a colon between the verb “identify” and its object, though its two causes are parallel noun phrases. Choice B has the same colon error and pairs a noun phrase with a finite clause. Choice C places the colon correctly after a complete clause, but also pairs a noun phrase with a finite clause.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join two independent clauses, so the explanation is spliced to the clause before it.
+  error: colon-between-verb-and-object
+  note: Puts a colon between the verb “identify” and its object; the two causes are parallel noun phrases.
 - option: B
-  error: run-on
-  note: Without a mark, the reason runs into the clause before it.
+  error: colon-between-verb-and-object-and-nonparallel-list
+  note: Puts a colon between “identify” and its object and pairs a noun phrase with a finite clause.
 - option: C
-  error: semicolon-before-dependent-clause
-  note: A semicolon must join independent clauses, but the words that follow begin with because and cannot stand alone.
+  error: nonparallel-list
+  note: Places the colon correctly after a complete clause but pairs a noun phrase with a finite clause.

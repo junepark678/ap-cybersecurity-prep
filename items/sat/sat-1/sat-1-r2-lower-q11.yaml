@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the beekeeper and every count in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted.
+  statement: >-
+    The passage, the beekeeper and every count in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
 fingerprint:
   task_shape: choose-data-to-support-hypothesis
   concept: sun-and-early-foraging

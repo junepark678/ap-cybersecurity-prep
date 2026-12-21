@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The district, the rail halt, the historian, the logbook and every quotation are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The district, the rail halt, the historian, the logbook and every quotation are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Editorial revision: gpt-6-luna (openai) revised the item following independent editorial review.
   registered:
     settings:
     - Lowmere
@@ -34,31 +35,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that the rail halt opened there in 1894 was used mainly to ship dairy products. To make his case, he quotes from the logbook of the halt's first stationmaster.
+  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that, in the first season after the rail halt opened there in 1894, most freight loaded was dairy, measured by weight. To make his case, he quotes from the logbook of the halt's first stationmaster, which divides the season into two periods of unequal total tonnage.
 stem:
 - type: paragraph
-  text: Which quotation from the logbook would most directly support Perrin's argument?
+  text: Which quotation from the logbook would most directly support Perrin's claim?
 options:
-  A: “The halt has a shelter of planks and a single lamp, and the company has promised a proper roof before winter.”
-  B: “Every morning this month, forty or more cream cans have stood in a row on the platform, waiting for the 7:10 train.”
-  C: “The 7:10 train was twelve minutes late on Tuesday and nearly half an hour late on Friday because of fog.”
-  D: “Several families came to watch the first train arrive and stayed on the platform talking until dark.”
+  A: “First season, first four months—40 percent of 600 tons loaded here was dairy; next eight months—60 percent of 400 tons loaded was dairy.”
+  B: “First season, first four months—60 percent of 600 tons loaded here was dairy; next eight months—40 percent of 400 tons loaded was dairy.”
+  C: “During the first week of June, dairy made up three quarters of all freight loaded here, by weight.”
+  D: “Across the first season, dairy made up three quarters of the perishable freight loaded here, by weight.”
 key: B
 support:
   quotes:
-  - was used mainly to ship dairy products
+  - in the first season after the rail halt opened there in 1894, most freight loaded was dairy, measured by weight
 rationale:
 - type: paragraph
-  text: Choice B is correct. Perrin argues that the halt was used mainly to ship dairy products, and the stationmaster reports forty or more cream cans waiting on the platform every morning.
+  text: Choice B is correct. It explicitly reports freight loaded at the halt in both periods of the first season. The first period had 600 tons, of which 60 percent, or 360 tons, was dairy. The second had 400 tons, of which 40 percent, or 160 tons, was dairy. Together, 520 of the season's 1,000 tons were dairy, a majority by weight across the whole season.
 - type: paragraph
-  text: Choice A describes the shelter and the lamp, which does not show what was shipped. Choice C reports train delays, which says nothing about cargo. Choice D describes a gathering of families, not any shipping of dairy products.
+  text: Choice A gives the same loaded-freight evidence for both periods but yields 240 tons of dairy in the first period and 240 in the second, 480 of 1,000 tons overall, below a majority. Choice C gives a majority for one week, not for the first season. Choice D gives a majority within perishable freight only, not within all freight loaded.
 distractors:
 - option: A
-  error: facilities-not-use
-  note: Describes the halt's buildings, which says nothing about what was shipped from it.
+  error: fails-to-support-majority
+  note: Gives loaded freight by weight in both periods, but the percentages yield only 480 of 1,000 tons of dairy across the first season, not a majority.
 - option: C
-  error: delay-not-cargo
-  note: Reports delays to a train, which does not show what the halt was used to ship.
+  error: one-week-scope
+  note: The dairy share is for one week only, so it does not establish the share across the first season.
 - option: D
-  error: event-not-cargo
-  note: Describes a gathering at the opening, which does not show that dairy products were shipped.
+  error: subset-denominator
+  note: The share is of perishable freight only, not all freight loaded; it does not establish a majority of the total by weight.

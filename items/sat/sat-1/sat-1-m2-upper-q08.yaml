@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The two intercepts and the four equations are composed for this form from general knowledge of lines in the plane; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: "The two intercepts and the four equations are composed for this form from general knowledge of lines in the plane; no published, practice or public-domain question was consulted, quoted or adapted. Copy edit credit: gpt-6-luna (openai)."
 fingerprint:
   task_shape: write-line-from-two-intercepts
   concept: intercepts-to-standard-form
@@ -28,35 +28,35 @@ fingerprint:
   direction: write-equation
 stem:
 - type: paragraph
-  text: In the \(xy\)-plane, a line crosses the \(x\)-axis at \(x = 8\) and the \(y\)-axis at \(y = -6\). Which of the following is an equation of the line?
+  text: In the \(xy\)-plane, a line crosses the \(x\)-axis at a positive value \(a\) and the \(y\)-axis at a negative value \(b\). If \(a+b=4\) and \(a-b=14\), which of the following is an equation of the line?
 options:
-  A: \(3x - 4y = 24\)
-  B: \(4x - 3y = 24\)
-  C: \(3x + 4y = 24\)
-  D: \(3x + 4y = -24\)
+  A: \(5x - 9y = 45\)
+  B: \(9x - 5y = 45\)
+  C: \(5x + 9y = 45\)
+  D: \(5x + 9y = -45\)
 key: A
 rationale:
 - type: paragraph
-  text: Choice A is correct. The line passes through \((8, 0)\) and \((0, -6)\), so its slope is \(\frac{0 - (-6)}{8 - 0} = \frac{3}{4}\) and its equation is \(y = \frac{3}{4}x - 6\). Multiplying both sides by 4 gives \(4y = 3x - 24\), which is \(3x - 4y = 24\).
+  text: Choice A is correct. Adding the two equations gives \(2a=18\), so \(a=9\); then \(b=4-a=-5\). The intercepts give points \((9,0)\) and \((0,-5)\). Their slope is \(\frac{0-(-5)}{9-0}=\frac59\), so \(y=\frac59x-5\), or \(5x-9y=45\).
 - type: paragraph
-  text: Choice B is incorrect because the intercepts of \(4x - 3y = 24\) are 6 and \(-8\), which interchanges the magnitudes of the intercepts, 8 and 6, and keeps each sign with its axis. Choice C is incorrect because \(3x + 4y = 24\) crosses the \(y\)-axis at 6, not \(-6\). Choice D is incorrect because \(3x + 4y = -24\) crosses the \(x\)-axis at \(-8\), not 8.
+  text: Choice B gives an x-intercept of 5 and a y-intercept of \(-9\), interchanging the magnitudes. Choice C gives a positive y-intercept of 5. Choice D gives a negative x-intercept of \(-9\).
 distractors:
 - option: B
   error: intercept-magnitudes-interchanged
-  note: Writes 4x - 3y = 24, whose intercepts are 24/4 = 6 and 24/(-3) = -8, the magnitudes 8 and 6 of the two intercepts of the line interchanged while each sign stays with its axis.
+  note: Writes 9x - 5y = 45, whose intercepts are 45/9 = 5 and 45/(-5) = -9, the magnitudes 9 and 5 of the two intercepts interchanged while each sign stays with its axis.
 - option: C
   error: y-intercept-sign-lost
-  note: Writes 3x + 4y = 24, whose y-intercept is 24/4 = 6 and not -6, so the sign of the y-intercept is lost.
+  note: Writes 5x + 9y = 45, whose y-intercept is 45/9 = 5 and not -5, so the sign of the y-intercept is lost.
 - option: D
   error: x-intercept-sign-lost
-  note: Writes 3x + 4y = -24, whose x-intercept is -24/3 = -8 and not 8, so the sign of the x-intercept is lost.
-skeleton: Turn the two axis crossings of a line into points, find the slope between them and write the equation in standard form with whole-number coefficients.
+  note: Writes 5x + 9y = -45, whose x-intercept is -45/5 = -9 and not 9, so the sign of the x-intercept is lost.
+skeleton: Solve the sum and difference equations for the signed intercepts, then use the two intercept points to form the line equation.
 params:
-  xi: 8
-  yi: 6
-task: Which of the following is an equation of the line?
+  a_sum: 4
+  a_difference: 14
+task: which of the following is an equation of the line?
 bindings:
 - in: stem
-  text: \(x = <<xi>>\)
+  text: \(a+b=<<a_sum>>\)
 - in: stem
-  text: \(y = -<<yi>>\)
+  text: \(a-b=<<a_difference>>\)

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "C07",
+    "item": "sat-1-r2-upper-q07",
+    "item_hash": "71b448b4c392e91311e199a43711a5c6e7ad066191f9f3b0104f529b77b7842b",
+    "slot_hash": "dacd87d67ede93bd9d1876d16ccd9e35ee7c88f51b61e738642d2e96e2e6323a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A captures Brandt's preference for a vote and Ekwueme's use of panel advice alongside the wall's location.",
+    "findings": []
+  },
+  {
+    "id": "C26",
+    "item": "sat-1-r2-upper-q26",
+    "item_hash": "63437cf7bf4f6bd7012b3186a6bb0a3aba3e09902a7d696212d81caf4ef73a65",
+    "slot_hash": "7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D counts 198 of 412 distinct loans, explains the 52-loan overlap, and attributes the 1905 description to the newspaper.",
+    "findings": []
+  }
+]

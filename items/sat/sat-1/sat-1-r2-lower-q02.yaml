@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the chess player in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The passage and the chess player in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
 fingerprint:
   task_shape: complete-text-with-word
   concept: persistence-after-defeat
@@ -29,13 +29,13 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The young chess player lost her first twelve games, and each loss was noticed by the older members of the club. Yet she returned every Saturday with such ______ that they soon began to save her a seat by the window and to teach her the openings they had once learned the hard way.
+  - The young chess player lost her first twelve games, and each loss was noticed by the older members of the club. Yet she returned every Saturday with such ______ that they soon began to save her a seat by the window and to teach her the openings they had once learned the hard way. The club met above the library. She studied each game as pieces were put away, then came back the next week.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: determination
-  B: reluctance
+  B: embarrassment
   C: amusement
   D: arrogance
 key: A
@@ -46,14 +46,14 @@ rationale:
 - type: paragraph
   text: Choice A is correct. The player lost twelve games in a row yet came back every Saturday, and the older members were moved to give her a seat and lessons. Her repeated returns despite defeat support determination, a firm purpose to keep going despite setbacks.
 - type: paragraph
-  text: Choice B is not supported, since her repeated returns show no sign of reluctance. Choice C names a feeling that the text never attributes to her and that would not explain why the members began to help. Choice D names a trait that nothing in the text shows, since she keeps losing and then accepts the members' lessons.
+  text: "Choice B is not supported: the text says she returned every Saturday, studied each game, and came back the next week, but gives no evidence that she felt embarrassment. Choice C names a feeling that the text never attributes to her and that would not explain why the members began to help. Choice D names a trait that nothing in the text shows; the evidence is that she persists by returning after losses."
 distractors:
 - option: B
   error: unsupported-feeling
-  note: Her repeated returns after every loss give no sign of reluctance, and the members' welcome suggests the opposite attitude.
+  note: The text describes her continued effort and the club's support, but does not say she felt embarrassed about losing.
 - option: C
   error: unsupported-emotion
   note: Nothing in the text says she enjoyed losing, and amusement would not explain why the older members began to help her.
 - option: D
   error: unsupported-trait
-  note: Nothing shows her as boastful; a player who keeps losing and then accepts lessons is not described as arrogant.
+  note: Nothing shows her as boastful; the passage shows her persisting by returning after losses, not feeling superior to others.

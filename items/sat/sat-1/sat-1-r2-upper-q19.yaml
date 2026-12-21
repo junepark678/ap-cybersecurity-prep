@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the Dunmoor Glassworks, its glassmakers and the kiln record are invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted.
+  statement: >-
+    The passage, the Dunmoor Glassworks, its glassmakers and the kiln record are invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
   registered:
     settings:
     - Dunmoor Glassworks
@@ -32,30 +33,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Glassmakers at the invented Dunmoor Glassworks found a batch of crystal vases clouded after a day in the kiln. The firing record showed that the temperature had reached 640 degrees Celsius. Using a model of that batch, they calculated that if the temperature ______ held below 600 degrees Celsius throughout the firing, every vase would have stayed clear.
+  - Glassmakers at the invented Dunmoor Glassworks found a batch of crystal vases clouded after a day in the kiln. The firing record showed that the temperature had reached 640 degrees Celsius, above the model’s 600-degree threshold. Using that model to consider the completed firing, they calculated that ______ clear.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: was
-  B: had been
-  C: would have been
-  D: has been
+  A: 'if the readings, which the sensor at the center of the kiln records, have shown a temperature below 600 degrees throughout, the vases would have stayed'
+  B: 'if the readings, which the sensor at the center of the kiln records, had shown a temperature below 600 degrees throughout, the vases would have stayed'
+  C: 'if the readings, which the sensor at the center of the kiln record, had shown a temperature below 600 degrees throughout, the vases would have stayed'
+  D: 'if the readings, which the sensor at the center of the kiln record, have shown a temperature below 600 degrees throughout, the vases would have stayed'
 key: B
 support:
   convention: past-unreal-conditional
 rationale:
 - type: paragraph
-  text: Choice B is correct. The record shows that the temperature reached 640 degrees, so the sentence imagines a past condition that did not occur, with the result clause every vase would have stayed clear. In that construction the if-clause takes the past perfect, had been held.
+  text: Choice B is correct. The record establishes that the temperature exceeded the threshold during the completed firing, so the readings could not have shown a temperature below 600 degrees throughout; the condition is counterfactual and takes had shown. In the relative clause, sensor is singular, so it takes records. In the result clause, would have stayed describes the completed past counterfactual.
 - type: paragraph
-  text: Choice A uses the simple past, which presents the condition as an ordinary past event instead of an imagined one. Choice C places would have in the if-clause, but it belongs in the result clause. Choice D uses a present perfect, which does not fit a firing that is over.
+  text: 'Choice A incorrectly uses have with the plural subject readings in the counterfactual condition; the plural readings are correct, but the completed past condition requires had shown. Choice C uses record with the singular relative-clause subject sensor; it should be records. Choice D makes both errors: record should be records, and have shown should be had shown.'
 distractors:
 - option: A
-  error: simple-past-for-unreal
-  note: States the condition as an ordinary past event, but the model imagines a condition that did not occur, which the past perfect marks.
+  error: past-unreal-conditional
+  note: Uses have shown instead of had shown for the condition contrary to the completed kiln firing.
 - option: C
-  error: would-in-if-clause
-  note: Places the would-form in the if-clause, but it belongs in the result clause, which the text already supplies.
+  error: agreement-with-intervening-singular
+  note: Uses record with the singular subject sensor in the relative clause; it requires records.
 - option: D
-  error: present-perfect-for-past
-  note: Uses a present perfect, which links a past event to the present, for a firing that is over and a condition that did not occur.
+  error: dual-errors
+  note: Uses record with singular sensor and have shown instead of had shown in the completed past counterfactual.

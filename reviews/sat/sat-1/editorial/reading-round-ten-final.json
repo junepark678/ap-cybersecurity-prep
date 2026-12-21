@@ -1,0 +1,161 @@
+[
+  {
+    "id": "C02",
+    "item": "sat-1-r2-upper-q02",
+    "item_hash": "11a86b7e4c432a2e34154d58828997608b7e4d2b11023092bb90f8c1746ad4ad",
+    "slot_hash": "94656cf3d5182af0a8f6b1f9a37c67038799b05a42bb01a1982f1dcabdf105e3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "Exacting fits the attention to precise details. The provenance statement still refers to a novel absent from the current item.",
+    "findings": [
+      {
+        "kind": "provenance",
+        "summary": "The statement identifies an invented novel that the current passage never describes. Update the statement to identify the childhood account in this version."
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "item": "sat-1-r2-upper-q05",
+    "item_hash": "ad50a2997ac07e12011190081c90c33e7ff39ce38e2cf165bd13e22626cdaab0",
+    "slot_hash": "fdecf7f39acb9d8f7118473d2e392e326a8ef91578519428417a3f54ee561daf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B explains how the final sentence connects the measured layout to the missing landmarks that residents used for directions.",
+    "findings": []
+  },
+  {
+    "id": "C06",
+    "item": "sat-1-r2-upper-q06",
+    "item_hash": "b4f072bfeb7cc09bf0c7b879be90a5f62cf62185fbad2e020bc1d9678eaaa0fe",
+    "slot_hash": "661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A preserves all three moves of the argument: the chronological objection, the toll-dispute evidence, and the allowance for later defense.",
+    "findings": []
+  },
+  {
+    "id": "C07",
+    "item": "sat-1-r2-upper-q07",
+    "item_hash": "98f71eef5071332b219d4384ba5b9a6fad639383c16ae6b69940a50f86e96c90",
+    "slot_hash": "dacd87d67ede93bd9d1876d16ccd9e35ee7c88f51b61e738642d2e96e2e6323a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A captures the muralist’s approach. The explanation for D should distinguish earlier panel advice from the later vote the option proposes.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "D proposes a vote after design selection and leaves earlier advice possible. The explanation rejects D by treating that vote as the panel consultation. Explain that the texts give no basis for Ekwueme to seek a post-selection vote."
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "1f074a631b05b7ea32d186c9bcae4d97af4de59245a11c72b186676f06839b3f",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C identifies the trial blur, but the comparison cloth also has a softened edge and the item leaves the benchmark for “harder to distinguish” unclear.",
+    "findings": [
+      {
+        "kind": "ambiguity",
+        "summary": "C can imply lower legibility than the old loom’s sample, yet the passage gives neither sample a clear legibility advantage. State the concern as whether the trial sample will show the commissioned border distinctly."
+      },
+      {
+        "kind": "rationale",
+        "summary": "The rationale rejects A because the passage never says the old sample’s border is difficult to distinguish. A only says it may be difficult, so the explanation should address why C directly concerns the new loom’s result."
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "item": "sat-1-r2-upper-q09",
+    "item_hash": "25aecfdae0d037cad6bac899a18ad4313f8887eced4eeb8e2f8b653c3e3a6752",
+    "slot_hash": "d32ca4bdec478a371546e9d240090b06736d36363b0dfdb8769c61db3077bc12",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D matches the equal marked recall rates of 80% and the unmarked rates of 75% for sleep and 50% for awake.",
+    "findings": []
+  },
+  {
+    "id": "C10",
+    "item": "sat-1-r2-upper-q10",
+    "item_hash": "5ae1f31011d73163b548e8c64b57c00e3288b2752f8d8e49e4fd4cfd6728f343",
+    "slot_hash": "9c8903aabd1c6bb626820d697c4853ff5d685478e324ccd860dc3b8720cb3269",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B yields 520 dairy tons out of 1,000 across the two periods, which supports the claim about all freight loaded in the first season.",
+    "findings": []
+  },
+  {
+    "id": "C13",
+    "item": "sat-1-r2-upper-q13",
+    "item_hash": "faa498b5ca43181470c49a59920a492de3e03409d59b18e747742456ef5f7290",
+    "slot_hash": "6b35f8b1fb647c7a0d561914952ffbddf9b2448b0d4e74888e6bc85dd7f0eadc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "B captures the gardener’s increased influence, but A can also fit if “original plan” refers to opening the gate and allows a delay.",
+    "findings": [
+      {
+        "kind": "ambiguity",
+        "summary": "The later draft postpones the opening without abandoning it. A can describe the same opening plan carried out later, and “more convincing” fits the warning’s greater effect. Make A specify that the opening proceeds at the originally planned time."
+      }
+    ]
+  },
+  {
+    "id": "C14",
+    "item": "sat-1-r2-upper-q14",
+    "item_hash": "8f292e2ef8b3146e5a576e698c2f694e950d8010a4046816d98d4950e5ced7d9",
+    "slot_hash": "14c54526bf1e7cb2b1b7a57544f74ec7a35557b75e31d990ea56ec34205b47cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A follows from the flat prices after repeal and the guild dissolution and harbor changes before the later price drop.",
+    "findings": []
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-r2-upper-q17",
+    "item_hash": "8f6a1bc26ef210fccda42ecc4208d2025096de6a1b598b17a63c7139bbfd473a",
+    "slot_hash": "9767c53c8bf3641d8867514e18722bfbfd6acf720ba4ac22df39b0b3a6ea053b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C gives the natural identifying reading. D is also grammatical if the journal kept for fifty years identifies the referent and “Odile” supplies her name parenthetically.",
+    "findings": [
+      {
+        "kind": "ambiguity",
+        "summary": "The context can support a reading in which the relative clause identifies the journal by the fifty-year detail and “Odile” supplements a particular-sister reference. The rationale treats three siblings as categorically excluding that reading."
+      }
+    ]
+  },
+  {
+    "id": "C22",
+    "item": "sat-1-r2-upper-q22",
+    "item_hash": "8a4b50681bada69c97ee5b8dba72896fa06f83e115a197c52c0f680d1cd6e2cd",
+    "slot_hash": "23325aaf2ed1fb301d11b396c7f67963f7a92a7ecd932c4d52181546e8a2daf6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A draws the intended inference from equal survival and different recovery times. The item metadata describes the reverse discourse relationship.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The fingerprint labels the task “statement-followed-by-example” and “exemplifies-distinction,” but the observed example precedes a conclusion. The example transition is a distractor."
+      }
+    ]
+  },
+  {
+    "id": "C23",
+    "item": "sat-1-r2-upper-q23",
+    "item_hash": "0c6f1b92fe313148c95abe4fd0264516ea8cfcea4872f65c15e4eefa7ae87360",
+    "slot_hash": "0497c3ae724917acab304a10165a6b3675f9674b3d53004aaa55ffc3de3c54c4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A correctly uses “Therefore,” but both A and B claim that no substantive changes occurred. The minutes establish only that none were recorded.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The keyed option asserts an absence of substantive changes while the source establishes an absence of recorded changes. Keep “were recorded” in the answer and in the supporting explanation."
+      }
+    ]
+  }
+]

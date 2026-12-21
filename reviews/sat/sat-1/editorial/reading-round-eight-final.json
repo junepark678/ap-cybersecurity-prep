@@ -1,0 +1,116 @@
+[
+  {
+    "id": "A10",
+    "item": "sat-1-r1-q10",
+    "item_hash": "81f043afec48570758bde2153deb2c8bc780fca2d42d33023d36062c24a9a5b0",
+    "slot_hash": "467a6d92e3af3c6356cc15634138803911700578f6bf7108f8a35c38ba608463",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The exposed and unexposed groups establish a shared backbone, and the mixed-exposure group confirms that adult songs shape valley phrases.",
+    "findings": []
+  },
+  {
+    "id": "A13",
+    "item": "sat-1-r1-q13",
+    "item_hash": "e8f30e71c2dccaec04cc5f65364597bf00f1f27426a9e9a6c9566bc66bf5ce35",
+    "slot_hash": "8115ea41ecdd633cb4de6d0a8c38734cd2401f20b2c7edac77c62f2dd25bd9f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The graph and its text equivalent give protected gains of 6 and 8 versus open-water gains of 2 and 1, so the protection gap grows with reef size.",
+    "findings": []
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "48a2f68d9d6f4b1845b834852db545ffa8ec1f8e542b26d8767cad6f26245a63",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The blurred border can make the sample fail the specified pattern requirement. The treadle, frame, and throughput choices miss that risk.",
+    "findings": []
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-r2-upper-q17",
+    "item_hash": "a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e",
+    "slot_hash": "9767c53c8bf3641d8867514e18722bfbfd6acf720ba4ac22df39b0b3a6ea053b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The closing comma alone identifies the key, so students can bypass the identifying-name distinction.",
+    "findings": [
+      {
+        "kind": "clue",
+        "summary": "Every distractor omits the closing comma after abroad. None pairs a correctly closed relative clause with an erroneous comma before Odile, so the intended restrictive-name decision is avoidable."
+      },
+      {
+        "kind": "duplicate",
+        "summary": "As offered, C17 reduces to choosing the closing comma before the main verb after a nonessential relative clause, the same decisive operation already tested by A18."
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "item": "sat-1-r2-upper-q18",
+    "item_hash": "54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797",
+    "slot_hash": "585e4ebcc0b14aad6a4e78312b05edceb693aa03a5ad311d1c4a0f1b9e3f4e9a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The complete main clause ends with dragged, and the clause after the colon supplies the reason the director could name.",
+    "findings": []
+  },
+  {
+    "id": "C21",
+    "item": "sat-1-r2-upper-q21",
+    "item_hash": "a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e",
+    "slot_hash": "aab3b9bf59ad3fe6de6131c83f6952bd442ceffff8a4a63cc55925d174bdeabc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The later essays explicitly have different arguments. Those stands for the plural arguments, and were agrees with the plural essays.",
+    "findings": []
+  },
+  {
+    "id": "C22",
+    "item": "sat-1-r2-upper-q22",
+    "item_hash": "69441ec7632b32d1f4ac2e76fc6797de8dffd233daee9ef0ab703edf4f28caab",
+    "slot_hash": "23325aaf2ed1fb301d11b396c7f67963f7a92a7ecd932c4d52181546e8a2daf6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Dormant survival followed by renewed growth illustrates the distinction, and For instance introduces that example.",
+    "findings": []
+  },
+  {
+    "id": "C24",
+    "item": "sat-1-r2-upper-q24",
+    "item_hash": "4d736fc794f44b4a0b830cc1d9056a70441a0c54d4af3389200485028c13dd78",
+    "slot_hash": "e5e28b2715a3f77a1471763e8de8e05a6b102f956f0b0453e830f527c54b8f73",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The evidence rules require accepting the obsolete entries and returning the current ones. Accordingly links those actions to the rules.",
+    "findings": []
+  },
+  {
+    "id": "C25",
+    "item": "sat-1-r2-upper-q25",
+    "item_hash": "26d0d282998f40b28fd3fe78ca10721ff3022955237d99505b84125798c26ef6",
+    "slot_hash": "5d7d9e9156ff7690476bfd4a5a4291d63add5cf84bba4f2ba9f98542e91d3cb8",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A student can select the sole option with one storm in 2022 without calculating the runoff share.",
+    "findings": [
+      {
+        "kind": "clue",
+        "summary": "The only 40 percent option also gives the wrong storm year. Checking year and scope eliminates every distractor without distinguishing the 30 percent runoff share from the 40 percent area share."
+      }
+    ]
+  },
+  {
+    "id": "C26",
+    "item": "sat-1-r2-upper-q26",
+    "item_hash": "4f76d2ddcc1cb8c9a9ac2c4348f55c4694df550114031e20a189a23c77144c18",
+    "slot_hash": "7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The two nonoverlapping uses total 268 of 412 loans, above the halfway mark of 206. The figures count loans during the stated period.",
+    "findings": []
+  }
+]
