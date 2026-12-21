@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: archival-inference
+  concept: storage-conditions
+  evidence_kind: preservation-evidence
+  direction: broader-checklist
+passage:
+  kind: text
+  paragraphs:
+  - 'When the town archive digitized its harbor maps, the team expected the newest sheets to require the
+    most repair: they had been handled more often, and several showed torn corners. But the oldest map,
+    drawn on thin paper, had faded most severely where sunlight crossed the reading room. Staff placed
+    it in a low-light enclosure and scanned it in sections. The newer sheets needed only brief cleaning.
+    The project changed the team’s preservation checklist to ask where an object had been stored, not
+    merely how often it had been used.'
+stem:
+- type: paragraph
+  text: Which choice is the most logical inference from the passage?
+options:
+  A: The newest harbor maps may have been too fragile to digitize safely.
+  B: The archive may have kept all maps in direct sunlight before digitization.
+  C: The oldest map may have been less historically useful because its paper had faded.
+  D: Storage conditions sometimes harm archival objects despite limited handling.
+key: D
+support:
+  quotes:
+  - faded most severely where sunlight crossed
+  - not merely how often it had been used
+rationale:
+- type: paragraph
+  text: Choice D is correct. The oldest map’s sunlight exposure caused severe fading, prompting staff
+    to consider storage history alongside handling.
+- type: paragraph
+  text: Choice A is incorrect. The team successfully scanned it in sections, and newer sheets needed only
+    brief cleaning.
+- type: paragraph
+  text: Choice B is incorrect. The passage identifies sunlight crossing the room, not that all maps were
+    stored there.
+- type: paragraph
+  text: Choice C is incorrect. Fading affected preservation, but the passage does not say it reduced historical
+    usefulness.
+distractors:
+- option: A
+  error: storage-exposure
+  note: The team successfully scanned it in sections, and newer sheets needed only brief cleaning.
+- option: B
+  error: overgeneralized-fragility
+  note: The passage identifies sunlight crossing the room, not that all maps were stored there.
+- option: C
+  error: unsupported-storage-history
+  note: Fading affected preservation, but the passage does not say it reduced historical usefulness.

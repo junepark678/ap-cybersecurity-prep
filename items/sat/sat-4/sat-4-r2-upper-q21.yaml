@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuation-within-clause
+  concept: conjunctive-adverb
+  evidence_kind: inserted-adverb
+  direction: limit-causal-claim
+passage:
+  kind: text
+  paragraphs:
+  - In a greenhouse trial, seedlings received the same amount of water but were grown under lamps of different
+    colors. The blue-light group developed shorter stems than the red-light group, although both groups
+    produced a similar number of leaves. Researchers are repeating the trial with more seedlings to see
+    whether the stem difference persists.______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The first result, however does not establish that blue light alone caused the difference.
+  B: The first result, however, does not establish that blue light alone caused the difference.
+  C: The first result; however, does not establish that blue light alone caused the difference.
+  D: The first result, however, does not establish that blue light alone caused the difference,
+key: B
+support:
+  quotes:
+  - In a greenhouse trial, seedlings received the same amount of water but were grown under lamps of different
+    colors
+  convention: paired-commas-around-conjunctive-adverb
+rationale:
+- type: paragraph
+  text: Choice B is correct. The commas correctly set off however inside an independent clause, and the
+    statement avoids overstating the preliminary result.
+- type: paragraph
+  text: Choice A is incorrect. The inserted however requires a comma after it.
+- type: paragraph
+  text: Choice C is incorrect. The semicolon incorrectly separates the subject from its predicate.
+- type: paragraph
+  text: Choice D is incorrect. A completed independent clause cannot end with a comma here.
+distractors:
+- option: A
+  error: missing-closing-comma
+  note: The inserted however requires a comma after it.
+- option: C
+  error: semicolon-in-clause
+  note: The semicolon incorrectly separates the subject from its predicate.
+- option: D
+  error: dangling-comma
+  note: A completed independent clause cannot end with a comma here.

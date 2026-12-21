@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q06
+slot:
+  number: 6
+  module: m1
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: true
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-linear-system-by-intersection
+  concept: systems-of-equations-two-variables
+  evidence_kind: symbolic
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: 'Two lines model a machine setting x and its output y: (y = x - 4) and (y = 0). At what value
+    of x do the lines intersect?'
+rationale:
+- type: paragraph
+  text: At an intersection, x − 4 = 0, so x = 4. Both equations then give y = 0. The plotted expression
+    x − 4 crosses the x-axis at x = 4, confirming the intersection.
+distractors:
+- value: '0'
+  error: reports-y-coordinate
+  note: Reports the shared y-coordinate instead of the requested x-coordinate.
+- value: '3'
+  error: uses-intercept-as-answer
+  note: Uses the magnitude of the vertical shift as the x-coordinate.
+- value: '8'
+  error: doubles-root
+  note: Doubles the x-coordinate while reading the plotted intersection.
+skeleton: Set two linear expressions for the same variable equal, solve for the input, and verify the
+  intersection with a graph.
+params:
+  b: 4
+  zero: 0
+task: At what value of x do the lines intersect?
+bindings:
+- in: stem
+  text: 'Two lines model a machine setting x and its output y: (y = x - <<b>>) and (y = <<zero>>). At
+    what value of x do the lines intersect?'
+- in: path
+  text: x-<<b>>
+key:
+- '4'
+calculator_path:
+- op: plot
+  expr: x-4
+  reads: the line crosses the x-axis at x = 4, matching the intersection's x-coordinate

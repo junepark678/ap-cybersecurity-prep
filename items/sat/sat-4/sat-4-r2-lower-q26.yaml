@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q26
+slot:
+  number: 26
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: link-and-effect
+  evidence_kind: trade-route
+  direction: historical-caption
+passage:
+  kind: notes
+  lead: 'A local history society gathered these notes for its exhibit:'
+  notes:
+  - The Alder Canal opened in 1888 and linked inland farms to East Junction rail depot.
+  - Farmers could send grain by barge to the depot, where it was loaded onto trains.
+  - The canal's towpath is now a popular route for cyclists and walkers.
+  - A stone marker near the former lock lists the names of four construction crews.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to meet the society's goal?
+options:
+  A: The Alder Canal linked inland farms to East Junction, where grain from barges could be loaded onto
+    trains.
+  B: The Alder Canal linked inland farms with East Junction, giving growers a route to the rail depot.
+  C: Farmers moved grain by barge to East Junction, and depot workers transferred the cargo to trains.
+  D: The canal's towpath is now used by cyclists and walkers, and a marker lists construction crews.
+key: A
+support:
+  quotes:
+  - The Alder Canal opened in 1888 and linked inland farms to East Junction rail depot.
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice A is correct. This caption identifies both linked places and explains the practical trade
+    effect, using the transfer of grain from barges to trains. The towpath and marker notes may interest
+    visitors but do not address the requested historical connection and its effect.
+- type: paragraph
+  text: Choice B is incorrect. This identifies the connection but does not explain how it changed or enabled
+    trade.
+- type: paragraph
+  text: Choice C is incorrect. This explains a trade process but does not identify the places the canal
+    linked.
+- type: paragraph
+  text: Choice D is incorrect. These details omit both the regional link and the canal's effect on moving
+    goods.
+distractors:
+- option: B
+  error: missing-trade-effect
+  note: This identifies the connection but does not explain how it changed or enabled trade.
+- option: C
+  error: missing-geography
+  note: This explains a trade process but does not identify the places the canal linked.
+- option: D
+  error: present-day-distraction
+  note: These details omit both the regional link and the canal's effect on moving goods.

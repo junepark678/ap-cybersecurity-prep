@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: introductory-modifier
+  concept: modifier-subject-alignment
+  evidence_kind: syntax-cue
+  direction: attach-action-to-artist
+passage:
+  kind: text
+  paragraphs:
+  - In a series of charcoal studies, an artist depicted the same harbor at dawn, noon, and dusk. The works
+    differ in tone, but each preserves the angular silhouette of the breakwater. ______ a narrow band
+    of unmarked paper to represent the reflection of light on the water. The technique makes the otherwise
+    dense scenes feel open without softening their sharp outlines.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: To suggest the glare of the rising sun, the paper was left
+  B: The artist, to suggest the glare of the rising sun, leaving
+  C: To suggest the glare of the rising sun, the artist used
+  D: The rising sun was suggested by the artist, leaving
+key: C
+support:
+  quotes:
+  - Voss used a narrow band of unmarked paper to represent the reflection of light on the water
+  convention: introductory-modifier
+rationale:
+- type: paragraph
+  text: Choice C is correct. The introductory infinitive phrase describes the artist, the subject of the
+    main clause.
+- type: paragraph
+  text: Choice A is incorrect. This construction says the paper intended to suggest the glare; only the
+    artist can perform that action.
+- type: paragraph
+  text: Choice B is incorrect. The phrase supplies no finite verb to complete a sentence about the artist.
+- type: paragraph
+  text: Choice D is incorrect. The participial phrase ‘leaving a narrow band’ grammatically modifies ‘the
+    rising sun,’ implying that the sun left the paper; the artist must be the actor.
+distractors:
+- option: A
+  error: dangling-modifier
+  note: This construction says the paper intended to suggest the glare; only the artist can perform that
+    action.
+- option: B
+  error: sentence-fragment
+  note: The phrase supplies no finite verb to complete a sentence about the artist.
+- option: D
+  error: misattached-modifier
+  note: The participial phrase ‘leaving a narrow band’ grammatically modifies ‘the rising sun,’ implying
+    that the sun left the paper; the artist must be the actor.

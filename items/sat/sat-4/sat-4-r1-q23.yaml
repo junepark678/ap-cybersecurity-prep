@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-choice
+  concept: field-study-inference
+  evidence_kind: evidence-to-conclusion
+  direction: result
+passage:
+  kind: text
+  paragraphs:
+  - In a field study, botanist Mira Sen marked two neighboring plots of the same hillside. One plot received
+    a shallow layer of leaf litter; the other remained bare. After several dry weeks, the soil beneath
+    the litter held more moisture, and seedlings there showed less wilting. The litter also shaded the
+    ground, slowing evaporation. ______, the team concluded that the cover helped seedlings endure the
+    dry spell by keeping the soil moist.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Nevertheless,
+  B: For example,
+  C: Meanwhile,
+  D: Thus,
+key: D
+support:
+  quotes:
+  - the soil beneath the litter held more moisture, and seedlings there showed less wilting.
+  - the team concluded that the cover helped seedlings endure the dry spell by keeping the soil moist.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sentence states the team's conclusion from the observed moisture and
+    wilting differences, so a result marker fits.
+- type: paragraph
+  text: Choice A is incorrect. Nothing in the observations opposes the team's conclusion; the evidence
+    supports it.
+- type: paragraph
+  text: Choice B is incorrect. The sentence gives the study's conclusion, not an instance illustrating
+    a broader claim.
+- type: paragraph
+  text: Choice C is incorrect. The sentence reports an inference from the preceding evidence rather than
+    a separate event happening at the same time.
+distractors:
+- option: A
+  error: contrast-marker
+  note: Nothing in the observations opposes the team's conclusion; the evidence supports it.
+- option: B
+  error: example-marker
+  note: The sentence gives the study's conclusion, not an instance illustrating a broader claim.
+- option: C
+  error: simultaneity-marker
+  note: The sentence reports an inference from the preceding evidence rather than a separate event happening
+    at the same time.
