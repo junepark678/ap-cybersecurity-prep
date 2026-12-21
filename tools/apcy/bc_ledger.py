@@ -1,4 +1,4 @@
-"""The Calculus BC solution-check ledger, `reviews/calculus-bc/<form>/checks.yaml` (bc-checks/2).
+"""The Calculus BC solution-check ledger, `reviews/calculus-bc/<form>/checks.yaml`.
 
 `check_ledger` joins a ledger to its blueprint and applies the protocol rules written in
 docs/drafting/calculus-bc-blueprint-rules.md. It never judges mathematics. It judges the record:
@@ -34,6 +34,13 @@ from apcy.bc_blueprint import (
 )
 from apcy.bc_conform import option_value
 from apcy.blueprint import schema_violations
+from apcy.review_policy import (
+    actor_line,
+    adjudication_rules,
+    has_other_provider,
+    shared_seal,
+    solver_lines,
+)
 from apcy.rulelib import Violation
 from apcy.yamlio import LoadError, load_yaml
 
@@ -44,27 +51,11 @@ MAX_EXPONENT = 60
 EXACT_NUMBER_FORM = "exact-number"
 
 
-MODEL_LINES = {
-    "claude-fable": (r"claude-fable-[0-9]+(?:[.-][0-9]+)*", "claude"),
-    "claude-opus": (r"claude-opus-[0-9]+(?:[.-][0-9]+)*", "claude"),
-    "claude-sonnet": (r"claude-sonnet-[0-9]+(?:[.-][0-9]+)*", "claude"),
-    "gpt-astra": (r"gpt-[0-9]+(?:[.-][0-9]+)*-astra", "openai"),
-    "gpt-sol": (r"gpt-[0-9]+(?:[.-][0-9]+)*-sol", "openai"),
-    "gpt-luna": (r"gpt-[0-9]+(?:[.-][0-9]+)*-luna", "openai"),
-}
-
-
-def model_identity(model: str) -> tuple[str, str] | None:
-    """Return the registered solver line and provider family for a versioned model id."""
-    for line, (pattern, family) in MODEL_LINES.items():
-        if re.fullmatch(pattern, model):
-            return line, family
+def _protocol_problem(form: str, protocol: str) -> Violation | None:
+    allowed = K.PROTOCOLS if form in K.FUTURE_FORMS else (K.PROTOCOL,)
+    if protocol not in allowed:
+        return Violation("ledger protocol", form, protocol, " or ".join(allowed))
     return None
-
-
-def actor_line(actor: dict[str, str]) -> str | None:
-    identity = model_identity(actor["model"])
-    return identity[0] if identity and identity[1] == actor["family"] else None
 
 
 def load_ledger(path: Path) -> tuple[dict[str, Any] | None, list[Violation]]:
@@ -73,6 +64,8 @@ def load_ledger(path: Path) -> tuple[dict[str, Any] | None, list[Violation]]:
     except LoadError as error:
         return None, [Violation("schema", str(path), "unreadable", str(error))]
     problems = schema_violations(path, "bc-checks", data)
+    if not problems and (problem := _protocol_problem(data["form"], data["protocol"])):
+        problems.append(problem)
     return (None if problems else data), problems
 
 
@@ -178,7 +171,7 @@ def _plan_of(
     return {}, None
 
 
-def _needs_two(plan: dict[str, Any], part: dict[str, Any] | None, row: dict[str, Any]) -> bool:
+def _needs_two(plan: dict[str, Any], row: dict[str, Any]) -> bool:
     if row["response_format"] == "paper":
         return True
     if plan.get("difficulty") == "hard" or plan.get("check") == "editorial":
@@ -189,14 +182,16 @@ def _needs_two(plan: dict[str, Any], part: dict[str, Any] | None, row: dict[str,
     return any(not solve["agrees"] for solve in row["solves"])
 
 
-def skeleton_ledger(form: Form, strands: Strands, blueprint_sha256: str) -> dict[str, Any]:
+def skeleton_ledger(
+    form: Form, strands: Strands, blueprint_sha256: str, *, protocol: str = K.PROTOCOL
+) -> dict[str, Any]:
     """A ledger that follows `form` and holds no check yet: every slot `planned`, no event, no
     row, no finding. This is how a ledger is started, and restarted when a revision changes a form.
     It is never a passing ledger: with no editorial plan event `check_ledger` rejects it, and the
     events that follow are written by the people or tools that actually ran the checks."""
     return {
         "schema_version": 1,
-        "protocol": K.PROTOCOL,
+        "protocol": protocol,
         "revision": K.REVISION,
         "form": form["form"],
         "blueprint_sha256": blueprint_sha256,
@@ -262,8 +257,10 @@ def check_ledger(
     found: list[Violation] = []
     if name != form["form"]:
         found.append(Violation("ledger form", f"{name} form", name, form["form"]))
-    if ledger["protocol"] != K.PROTOCOL:
-        found.append(Violation("ledger protocol", name, ledger["protocol"], K.PROTOCOL))
+    protocol = ledger["protocol"]
+    model_lines = protocol == K.MODEL_LINE_PROTOCOL
+    if problem := _protocol_problem(form["form"], protocol):
+        found.append(problem)
     if ledger["revision"] != K.REVISION:
         found.append(Violation("ledger form", f"{name} revision", ledger["revision"], K.REVISION))
     if ledger["blueprint_sha256"] != blueprint_sha256:
@@ -282,9 +279,17 @@ def check_ledger(
     found += _row_coverage(name, ledger, form, state)
     for row in ledger["rows"]:
         found += _row_rules(
-            name, row, form, item_hashes, ledger["findings"], state.get(row["item"]) == "drafted"
+            name,
+            row,
+            form,
+            item_hashes,
+            ledger["findings"],
+            state.get(row["item"]) == "drafted",
+            model_lines=model_lines,
         )
-    found += _event_rules(name, ledger, blueprint_sha256)
+    if model_lines and shared_seal(s for row in ledger["rows"] for s in row["solves"]):
+        found.append(Violation("ledger solve", name, "one seal shared by lines", "a seal per line"))
+    found += _event_rules(name, ledger, blueprint_sha256, model_lines=model_lines)
     if complete:
         found += completion_violations(ledger)
     for finding in ledger["findings"]:
@@ -398,6 +403,8 @@ def _row_rules(
     item_hashes: dict[str, str] | None,
     findings: list[dict[str, Any]],
     drafted: bool = False,
+    *,
+    model_lines: bool,
 ) -> list[Violation]:
     """The rules of one row. A `drafted` item (author-side evidence: the machine check and the
     screens) may have no solve yet; only the solve-count rule is exempt (see `_solve_rules`)."""
@@ -456,8 +463,8 @@ def _row_rules(
                     "a key that differs from the blueprint is a blueprint change or a finding",
                 )
             )
-    found += _solve_rules(where, row, plan, part_plan, drafted)
-    found += _adjudication_rules(where, row)
+    found += _solve_rules(where, row, plan, drafted, model_lines=model_lines)
+    found += adjudication_rules(where, row, rule="ledger outcome", model_lines=model_lines)
     found += _machine_rules(where, row, plan, part_plan)
     found += _screen_rules(where, row, plan, part_plan, findings_of(findings, item))
     return found
@@ -471,21 +478,22 @@ def _solve_rules(
     where: str,
     row: dict[str, Any],
     plan: dict[str, Any],
-    part_plan: dict[str, Any] | None,
     drafted: bool = False,
+    *,
+    model_lines: bool,
 ) -> list[Violation]:
     """The solve rules of a row. Decision log #336 (2026-12-21): a `drafted` row with no solve is
     exempt from the solve-count rule and from nothing else (status, adjudication, hash and family
     rules all still apply); a drafted row that holds a solve is counted like any other."""
     found: list[Violation] = []
-    author = actor_line(row["author"])
+    author = actor_line(row["author"], legacy=not model_lines)
     solves = row["solves"]
     key = row.get("key")
     for index, solve in enumerate(solves, start=1):
         at = f"{where} solve {index}"
         if not solve["blind"]:
             found.append(Violation("ledger blind", at, "not blind", "a blind, sealed solve"))
-        line = actor_line(solve["solver"])
+        line = actor_line(solve["solver"], legacy=not model_lines)
         if line is None or line == author:
             found.append(
                 Violation(
@@ -497,11 +505,20 @@ def _solve_rules(
             )
         scorer = solve.get("scorer")
         if row["response_format"] == "paper":
-            scorer_line = actor_line(scorer) if scorer is not None else None
-            if scorer_line is None or scorer_line == author:
+            scorer_line = actor_line(scorer, legacy=not model_lines) if scorer else None
+            if (
+                scorer_line is None
+                or scorer_line == author
+                or (model_lines and scorer_line == line)
+            ):
                 found.append(
                     Violation(
-                        "ledger scorer", at, str(scorer), "a registered independent scorer line"
+                        "ledger scorer",
+                        at,
+                        str(scorer),
+                        "a scorer line distinct from the author and solver"
+                        if model_lines
+                        else "a registered independent scorer line",
                     )
                 )
         elif scorer is not None:
@@ -553,13 +570,11 @@ def _solve_rules(
                 "ledger solve", where, "status agree with an adjudication record", "adjudicated"
             )
         )
-    others = {actor_line(s["solver"]) for s in solves} - {None, author}
+    others = solver_lines(row, model_lines=model_lines)
+    cross_family = has_other_provider(others, row["author"]["family"])
     if author is None:
         found.append(Violation("ledger family", where, str(row["author"]), "a registered author"))
-    if solves and not any(
-        actor_line(s["solver"]) in others and s["solver"]["family"] != row["author"]["family"]
-        for s in solves
-    ):
+    if solves and not model_lines and not cross_family:
         found.append(
             Violation(
                 "ledger family", where, "no independent provider", "a solve from another family"
@@ -567,7 +582,8 @@ def _solve_rules(
         )
     if drafted and not solves:
         return found
-    if _needs_two(plan, part_plan, row):
+    same_provider = model_lines and not cross_family
+    if _needs_two(plan, row) or same_provider:
         if len(others) < K.SOLVES_STRICT:
             found.append(
                 Violation(
@@ -576,157 +592,13 @@ def _solve_rules(
                     f"{len(solves)} solves from {len(others)} other lines",
                     f"{K.SOLVES_STRICT} solves from {K.SOLVES_STRICT} lines other than "
                     "the author's",
-                    "hard slots, editorial checks, free-response parts, revised items and "
-                    "disputed items",
+                    "same-provider evidence"
+                    if same_provider
+                    else "hard slots, editorial checks, free response, revisions and disputes",
                 )
             )
     elif not solves:
         found.append(Violation("ledger solve count", where, "no solve", "at least 1"))
-    return found
-
-
-def _adjudication_rules(where: str, row: dict[str, Any]) -> list[Violation]:
-    """The decision table of the protocol, applied to the recorded outcome and solves.
-
-    * `agree`: no solve dissents and no item was replaced.
-    * `solver-error`: one line dissents, the machine check passes and two other lines agree.
-    * `key-corrected`, `item-revised`, `slot-change`, `withdrawn-replaced`: the item was replaced,
-      so `supersedes_hash` names the old hash and differs from the current one, and the solves on
-      the row are fresh (of the current hash) and all agree.
-    """
-    adjudication = row["adjudication"]
-    if adjudication is None:
-        return []
-    found: list[Violation] = []
-    outcome = adjudication["outcome"]
-    at = f"{where} adjudication {adjudication['id']}"
-    solves = row["solves"]
-    author = actor_line(row["author"])
-    dissent = [s for s in solves if not s["agrees"]]
-    dissenting_lines = {actor_line(s["solver"]) for s in dissent}
-    replaced = outcome in K.REVISING_OUTCOMES
-    original_dissenters = adjudication.get("superseded_dissenting_lines")
-    if replaced:
-        if original_dissenters is None or any(
-            line not in MODEL_LINES for line in original_dissenters
-        ):
-            found.append(
-                Violation(
-                    "ledger outcome",
-                    at,
-                    str(original_dissenters),
-                    "the registered dissenting lines from the superseded evidence (empty if none)",
-                )
-            )
-    elif original_dissenters is not None:
-        found.append(
-            Violation(
-                "ledger outcome",
-                at,
-                str(original_dissenters),
-                "superseded dissenting lines only for revising outcomes",
-            )
-        )
-    excluded = dissenting_lines | {author} | set(original_dissenters or [])
-    for model in adjudication["by"]:
-        identity = model_identity(model)
-        if identity is None or identity[0] in excluded:
-            found.append(
-                Violation(
-                    "ledger outcome",
-                    at,
-                    model,
-                    "an adjudicator line distinct from the author and dissenters",
-                )
-            )
-    old = adjudication["supersedes_hash"]
-    if replaced:
-        if old is None or old == row["item_hash"]:
-            found.append(
-                Violation(
-                    "ledger outcome",
-                    at,
-                    f"{outcome} with supersedes_hash {str(old)[:12] + '...' if old else 'null'}",
-                    "the hash of the replaced item, different from the current item_hash",
-                    "a revised item has a new hash",
-                )
-            )
-        if dissent:
-            found.append(
-                Violation(
-                    "ledger outcome",
-                    at,
-                    f"{outcome} with {len(dissent)} dissenting solve(s) on the current item",
-                    "fresh solves of the revised item, all agreeing",
-                    "every check is repeated on the revised item by a solver who did not see the "
-                    "old key",
-                )
-            )
-    else:
-        if old is not None:
-            found.append(
-                Violation(
-                    "ledger outcome",
-                    at,
-                    f"{outcome} with a supersedes_hash",
-                    "null unless the item was replaced",
-                )
-            )
-        if outcome == "agree" and dissent:
-            found.append(
-                Violation(
-                    "ledger outcome",
-                    at,
-                    f"agree with {len(dissent)} dissenting solve(s)",
-                    "no dissenting solve; a key disagreement is never waived",
-                    "adjudicate the dissent as solver-error or revise the item",
-                )
-            )
-    if outcome == "solver-error":
-        agreeing = (
-            {actor_line(s["solver"]) for s in solves if s["agrees"]}
-            - dissenting_lines
-            - {None, author}
-        )
-        cross_family = any(
-            actor_line(s["solver"]) in agreeing and s["solver"]["family"] != row["author"]["family"]
-            for s in solves
-        )
-        if not dissent:
-            found.append(
-                Violation(
-                    "ledger outcome", at, "solver-error with no dissenting solve", "one dissent"
-                )
-            )
-        elif len(dissenting_lines) > 1:
-            found.append(
-                Violation(
-                    "ledger outcome",
-                    at,
-                    f"solver-error with {len(dissenting_lines)} dissenting lines",
-                    "one dissenting line; otherwise the item is ambiguous and revised",
-                )
-            )
-        if len(agreeing) < K.SOLVES_STRICT or not cross_family:
-            found.append(
-                Violation(
-                    "ledger outcome",
-                    where,
-                    f"solver-error with {len(agreeing)} agreeing lines",
-                    f"{K.SOLVES_STRICT} agreeing lines including one from another family",
-                )
-            )
-        machine = row["machine"]
-        if machine["kind"] == "none" or machine["result"] != "pass":
-            found.append(
-                Violation(
-                    "ledger outcome",
-                    at,
-                    f"solver-error with machine kind {machine['kind']}, result {machine['result']}",
-                    "a machine check that passed",
-                    "an editorial check that the solvers do not both confirm is item-revised",
-                )
-            )
     return found
 
 
@@ -1080,7 +952,9 @@ def _screen_rules(
     return found
 
 
-def _event_rules(name: str, ledger: dict[str, Any], blueprint_sha256: str) -> list[Violation]:
+def _event_rules(
+    name: str, ledger: dict[str, Any], blueprint_sha256: str, *, model_lines: bool
+) -> list[Violation]:
     found: list[Violation] = []
     events = ledger["events"]
     counts = Counter(event["id"] for event in events)
@@ -1096,16 +970,23 @@ def _event_rules(name: str, ledger: dict[str, Any], blueprint_sha256: str) -> li
             "model": "apcy blueprint bc check",
             "family": "apcy-validator",
         }
-        if (
-            actor_line(event["author"]) is None
-            or (not validator and actor_line(event["reviewer"]) is None)
-            or event["author"]["family"] == event["reviewer"]["family"]
+        author = actor_line(event["author"], legacy=not model_lines)
+        reviewer = actor_line(event["reviewer"], legacy=not model_lines)
+        if author is None or (
+            not validator
+            and (
+                reviewer is None
+                or reviewer == author
+                or (not model_lines and event["author"]["family"] == event["reviewer"]["family"])
+            )
         ):
             found.append(
                 Violation(
                     "ledger family",
                     where,
-                    "an unknown actor or a reviewer from the author's family",
+                    "an unknown actor or a reviewer from the author's line"
+                    if model_lines
+                    else "an unknown actor or a reviewer from the author's family",
                     "an independent reviewer",
                 )
             )

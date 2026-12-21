@@ -17,8 +17,9 @@ import yaml
 
 from apcy import bc_blueprint_constants as K
 from apcy import bc_frq, bc_items
-from apcy.bc_ledger import MODEL_LINES, actor_line, load_ledger, model_identity
+from apcy.bc_ledger import load_ledger
 from apcy.package import canonical_json
+from apcy.review_policy import MODEL_LINES, actor_line, model_identity
 from apcy.svg_safe import FigureProblem, check_svg, read_figure
 from apcy.yamlio import load_yaml, load_yaml_text
 
@@ -107,8 +108,9 @@ class SolveForm:
             row["item_hash"] != self.hashes[key] for key, row in rows.items()
         ):
             raise SolveError(f"{path}: need a current ledger row for every item and part")
+        legacy = ledger["protocol"] == K.PROTOCOL
         for key, row in rows.items():
-            if actor_line(row["author"]) is None:
+            if actor_line(row["author"], legacy=legacy) is None:
                 raise SolveError(f"{key}: unknown author model or family")
             plan = self.plans[row["item"]]
             if ("/" in key) != (row["response_format"] == "paper"):
@@ -126,7 +128,7 @@ def require_independent(line: str, rows: dict, role: str) -> None:
     if line not in MODEL_LINES:
         raise SolveError(f"unknown {role} line {line!r}")
     for key, row in rows.items():
-        if actor_line(row["author"]) == line:
+        if actor_line(row["author"], legacy=True) == line:
             raise SolveError(f"{key}: {role} line {line} equals the author line")
 
 
@@ -302,7 +304,7 @@ def checked_answers(source: SolveForm, path: Path, data: bytes, line: str) -> di
     return answers
 
 
-def _seals(path: Path, data: bytes) -> dict[str, dict]:
+def _seals(path: Path, data: bytes, *, legacy: bool) -> dict[str, dict]:
     records = load_yaml_text(data.decode("utf-8"), path)
     if not isinstance(records, list):
         raise SolveError(f"{path}: expected a list of seals")
@@ -314,7 +316,7 @@ def _seals(path: Path, data: bytes) -> dict[str, dict]:
         line, model = entry["line"], entry["model"]
         if not isinstance(line, str) or line not in MODEL_LINES or not isinstance(model, str):
             raise SolveError(f"{path}: invalid solver identity")
-        if model_identity(model) != (line, MODEL_LINES[line][1]) or line in seals:
+        if model_identity(model, legacy=legacy) != (line, MODEL_LINES[line][1]) or line in seals:
             raise SolveError(f"{path}: unknown model, mismatched line or duplicate entry: {line}")
         try:
             if date.fromisoformat(entry["date"]).isoformat() != entry["date"]:
@@ -333,16 +335,21 @@ def _seals(path: Path, data: bytes) -> dict[str, dict]:
 
 
 def seal(source: SolveForm, answers: Path, line: str, model: str) -> Path:
-    identity = model_identity(model)
-    if identity is None or identity[0] != line:
-        raise SolveError(f"{model}: expected a registered model for {line}")
     with locked(source.review):
-        _, rows = source.ledger()
+        ledger, rows = source.ledger()
+        legacy = ledger["protocol"] == K.PROTOCOL
+        identity = model_identity(model, legacy=legacy)
+        if identity is None or identity[0] != line:
+            raise SolveError(f"{model}: expected a registered model for {line}")
         require_independent(line, rows, "solver")
         data = answers.read_bytes()
         sha256 = digest(data)
         record_path = source.review / "seals.yaml"
-        seals = _seals(record_path, record_path.read_bytes()) if record_path.exists() else {}
+        seals = (
+            _seals(record_path, record_path.read_bytes(), legacy=legacy)
+            if record_path.exists()
+            else {}
+        )
         if any(record["sha256"] == sha256 for other, record in seals.items() if other != line):
             raise SolveError(f"{answers}: duplicate answer table digest across solver lines")
         checked_answers(source, answers, data, line)
@@ -384,12 +391,12 @@ def _committed(source: SolveForm, head: str, path: Path, data: bytes) -> None:
         )
 
 
-def _verified_tables(source: SolveForm, rows: dict) -> list[tuple[dict, dict]]:
+def _verified_tables(source: SolveForm, rows: dict, *, legacy: bool) -> list[tuple[dict, dict]]:
     record_path = source.review / "seals.yaml"
     if not record_path.is_file():
         raise SolveError(f"{record_path}: no recorded seals")
     seal_bytes = record_path.read_bytes()
-    seals = _seals(record_path, seal_bytes)
+    seals = _seals(record_path, seal_bytes, legacy=legacy)
     folder = source.review / "solves"
     if not seals or {p.stem for p in folder.glob("*.yaml")} != seals.keys():
         raise SolveError(f"{folder}: need exactly one table for every recorded seal")
@@ -435,17 +442,29 @@ def _score_entries(rows: dict, tables: list[tuple[dict, dict]]) -> dict:
 
 
 def score_template(source: SolveForm, model: str) -> bytes:
-    identity = model_identity(model)
-    if identity is None:
-        raise SolveError(f"unknown scorer model {model!r}")
     with locked(source.review):
-        _, rows = source.ledger()
-        require_independent(identity[0], {k: r for k, r in rows.items() if "part" in r}, "scorer")
-        tables = _verified_tables(source, rows)
-        return yaml_bytes({"model": model, "scores": list(_score_entries(rows, tables).values())})
+        ledger, rows = source.ledger()
+        legacy = ledger["protocol"] == K.PROTOCOL
+        identity = model_identity(model, legacy=legacy)
+        if identity is None:
+            raise SolveError(f"unknown scorer model {model!r}")
+        line, _ = identity
+        if legacy:
+            require_independent(line, {k: r for k, r in rows.items() if "part" in r}, "scorer")
+        tables = _verified_tables(source, rows, legacy=legacy)
+        entries = [
+            entry
+            for (solver, key), entry in _score_entries(rows, tables).items()
+            if legacy or (line != solver and line != actor_line(rows[key]["author"]))
+        ]
+        if not legacy and not entries:
+            raise SolveError(f"{line}: no free-response solve this line can score")
+        return yaml_bytes({"model": model, "scores": entries})
 
 
-def _scores(source: SolveForm, rows: dict, tables: list[tuple[dict, dict]]) -> dict:
+def _scores(
+    source: SolveForm, rows: dict, tables: list[tuple[dict, dict]], *, legacy: bool
+) -> dict:
     expected = _score_entries(rows, tables)
     scores = {}
     for path in sorted((source.review / "scores").glob("*.yaml")):
@@ -457,7 +476,7 @@ def _scores(source: SolveForm, rows: dict, tables: list[tuple[dict, dict]]) -> d
             or not isinstance(table["scores"], list)
         ):
             raise SolveError(f"{path}: expected model and scores")
-        identity = model_identity(table["model"])
+        identity = model_identity(table["model"], legacy=legacy)
         if identity is None or identity[0] != path.stem:
             raise SolveError(f"{path}: scorer model does not match its line")
         for entry in table["scores"]:
@@ -471,6 +490,8 @@ def _scores(source: SolveForm, rows: dict, tables: list[tuple[dict, dict]]) -> d
             if template is None or pair in scores or set(entry) != set(template):
                 raise SolveError(f"{path}: unexpected or duplicate score for {pair}")
             require_independent(path.stem, {key: rows[key]}, "scorer")
+            if not legacy and path.stem == entry["solver"]:
+                raise SolveError(f"{path}: {pair}: scorer line equals the solver line")
             for field in ("item", "part", "sealed_sha256", "item_hash"):
                 if entry[field] != template[field]:
                     raise SolveError(f"{path}: {pair}: stale or invalid {field}")
@@ -493,7 +514,7 @@ def _time_evidence(source: SolveForm, ledger: dict, item: str, key: str, solve: 
     limit = K.SOLVE_TIME_FACTOR * source.seconds[key]
     if solve["seconds"] <= limit:
         return None
-    line = actor_line(solve["solver"])
+    line = actor_line(solve["solver"], legacy=ledger["protocol"] == K.PROTOCOL)
     summary = f"{key}: {line} took {solve['seconds']} s, over the {limit:g} s limit."
     findings = ledger["findings"]
     if not any(
@@ -519,14 +540,16 @@ def _time_evidence(source: SolveForm, ledger: dict, item: str, key: str, solve: 
 def import_solves(source: SolveForm) -> list[str]:
     with locked(source.review):
         ledger, rows = source.ledger()
-        tables = _verified_tables(source, rows)
-        scores = _scores(source, rows, tables)
+        legacy = ledger["protocol"] == K.PROTOCOL
+        tables = _verified_tables(source, rows, legacy=legacy)
+        scores = _scores(source, rows, tables, legacy=legacy)
         records = {record["line"]: record["sha256"] for record, _ in tables}
         before = yaml_bytes(ledger)
         messages = []
         for key, row in rows.items():
             for old in row["solves"]:
-                if records.get(actor_line(old["solver"])) != old["sealed_sha256"]:
+                line = actor_line(old["solver"], legacy=legacy)
+                if line not in records or records[line] != old["sealed_sha256"]:
                     raise SolveError(f"{key}: existing solve has no matching current table")
             row["solves"] = []
             points = {point["id"]: point for point in row.get("points", [])}

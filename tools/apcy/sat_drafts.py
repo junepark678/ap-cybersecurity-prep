@@ -10,9 +10,8 @@ then moves a row into `reviews/sat/<form>/checks.yaml`).
 Editorial checks are events of their own: a reviewer of another model line reads a batch and writes
 a report; the event names the reviewer, the author lines it covers and the hash of what was read.
 
-Solver independence follows the ruling on #357: a solver is a model line; it never solves an item
-its own line wrote; every item needs a solve from another family; a hard item needs two solves from
-two lines, neither the author's, at least one of another family.
+The pilot uses cross-provider evidence. Forms 2–5 can opt into sat-review-drafts/2,
+which also supports blind evidence from independent lines of the same provider (#490).
 """
 
 from __future__ import annotations
@@ -24,10 +23,22 @@ from apcy import sat_clues, sat_figures
 from apcy import sat_items as I  # noqa: E741
 from apcy.blueprint import schema_violations
 from apcy.package import sha256_hex
+from apcy.review_policy import (
+    MODEL_LINES,
+    REVISING_OUTCOMES,
+    actor_line,
+    adjudication_rules,
+    has_other_provider,
+    shared_seal,
+    solver_lines,
+)
 from apcy.rulelib import Violation
 from apcy.sat_evidence import blueprint_hash, slot_hash
+from apcy.versioned import numeric_key_value
 
 NO_SOLVES = "sealed blind solves belong to #370"
+MODEL_LINE_PROTOCOL = "sat-review-drafts/2"
+FUTURE_FORMS = ("sat-2", "sat-3", "sat-4", "sat-5")
 
 
 def screen(result: str, detail: str = "") -> dict[str, str]:
@@ -88,10 +99,10 @@ def ledger_rows(
     items: dict[str, dict[str, Any]],
     base: Path,
     machine: dict[str, dict[str, Any]],
-    author: dict[str, str],
+    author: dict[str, str] | None,
     duplicates: dict[str, list[str]],
 ) -> list[dict[str, Any]]:
-    """One author-side row for each drafted item, in blueprint order."""
+    """One author-side row per item in blueprint order. Use item provenance when author is None."""
     slots = I.reservations(record)
     hashes = I.hashes(items, base)
     rows = []
@@ -99,13 +110,17 @@ def ledger_rows(
         if slot_id not in items:
             continue
         item = items[slot_id]
+        authorship = author
+        if authorship is None:
+            source = item["provenance"]["author"]
+            authorship = {**source, "line": actor_line(source)}
         rows.append(
             {
                 "item": slot_id,
                 "response_format": slot["format"],
                 "item_hash": hashes[slot_id],
                 "slot_hash": slot_hash(record, module, slot),
-                "author": dict(author),
+                "author": dict(authorship),
                 "machine": machine.get(slot_id, none_machine()),
                 "screens": item_screens(item, module, slot, base, duplicates.get(slot_id, [])),
                 "solves": [],
@@ -127,13 +142,20 @@ def none_machine() -> dict[str, Any]:
     }
 
 
-def new_ledger(record: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
+def new_ledger(
+    record: dict[str, Any], rows: list[dict[str, Any]], *, protocol: str | None = None
+) -> dict[str, Any]:
+    if protocol is not None and (
+        protocol != MODEL_LINE_PROTOCOL or record["form"] not in FUTURE_FORMS
+    ):
+        raise ValueError(f"{protocol!r} is unavailable for {record['form']}")
     return {
         "schema_version": 1,
+        **({"protocol": protocol} if protocol is not None else {}),
         "form": record["form"],
         "revision": record["blueprint_version"],
         "blueprint_hash": blueprint_hash(record),
-        "rows": rows,
+        "rows": [{**row, "adjudication": None} for row in rows] if protocol else rows,
         "editorial": [],
         "findings": [],
     }
@@ -145,21 +167,32 @@ def refresh_ledger(
     """A ledger of freshly derived `rows` that keeps what only a person or a later stage can write.
 
     The derived fields (hashes, machine record, screens) come from `rows`. For each item whose hash
-    is unchanged, the old row's `author`, `solves` and `status` are kept. Every editorial event and
-    every finding is kept as it was: an event whose reviewed hash no longer matches is not erased
-    but stays and is reported by `check_drafts` (`source_sha256 differs`) until a reviewer reads
-    the new version and a new event is written. Only an item whose hash changed starts over (its
-    old solves were of another version)."""
-    ledger = new_ledger(record, rows)
+    is unchanged, the old row's `author`, `solves` and `status` are kept. Version 2 also
+    preserves adjudication and requires the same slot hash and author to carry review evidence.
+    Every editorial event and finding is kept. An event of an older item hash is reported by
+    `check_drafts` until a later independent event covers the current version."""
+    protocol = old.get("protocol") if isinstance(old, dict) else None
+    if isinstance(old, dict) and "protocol" in old and protocol is None:
+        raise ValueError("invalid null SAT draft review protocol")
+    model_lines = protocol == MODEL_LINE_PROTOCOL
+    ledger = new_ledger(record, rows, protocol=protocol)
     if not isinstance(old, dict):
         return ledger
     prior = {row["item"]: row for row in old.get("rows", [])}
-    for row in rows:
+    for row in ledger["rows"]:
         before = prior.get(row["item"])
-        if before is not None and before["item_hash"] == row["item_hash"]:
-            row["author"] = before["author"]
-            row["solves"] = before["solves"]
-            row["status"] = before["status"]
+        if before is None or before["item_hash"] != row["item_hash"]:
+            continue
+        if model_lines and (
+            before["slot_hash"] != row["slot_hash"]
+            or not _same_author(before["author"], row["author"])
+        ):
+            continue
+        row["author"] = before["author"]
+        row["solves"] = before["solves"]
+        row["status"] = before["status"]
+        if model_lines:
+            row["adjudication"] = before["adjudication"]
     ledger["editorial"] = list(old.get("editorial", []))
     ledger["findings"] = list(old.get("findings", []))
     return ledger
@@ -187,6 +220,9 @@ def check_drafts(
         return [Violation("drafts schema", v.where, v.measured, v.limit, v.note) for v in problems]
     found: list[Violation] = []
     form = record["form"]
+    model_lines = ledger.get("protocol") == MODEL_LINE_PROTOCOL
+    if model_lines and form not in FUTURE_FORMS:
+        found.append(Violation("drafts protocol", form, MODEL_LINE_PROTOCOL, "sat-2 through sat-5"))
     if ledger["form"] != form:
         found.append(Violation("drafts form", form, ledger["form"], form))
     if ledger["revision"] != record["blueprint_version"] or ledger[
@@ -204,6 +240,7 @@ def check_drafts(
     seen: set[str] = set()
     ids = [r["item"] for r in ledger["rows"]]
     order = list(expected)
+    slots = I.reservations(record)
     if ids != [i for i in order if i in set(ids)]:
         found.append(
             Violation("drafts order", form, "rows out of blueprint order", "blueprint order")
@@ -242,14 +279,21 @@ def check_drafts(
                     "the screens `ledger_rows` computes from the record",
                 )
             )
-        found += _solve_rules(name, row, items[name])
+        if model_lines:
+            found += _model_line_rules(name, row, items[name], slots[name][1])
+        else:
+            found += _solve_rules(name, row, items[name])
     for name in sorted(set(expected) - seen):
         found.append(
             Violation(
                 "drafts row", name, "a drafted item with no row", "one row for each drafted item"
             )
         )
-    found += _editorial_rules(ledger, items, base)
+    if model_lines and shared_seal(s for row in ledger["rows"] for s in row["solves"]):
+        found.append(
+            Violation("drafts solver", form, "one seal shared by lines", "a seal per line")
+        )
+    found += _editorial_rules(ledger, items, base, model_lines=model_lines)
     return found
 
 
@@ -298,8 +342,77 @@ def _solve_rules(name: str, row: dict[str, Any], item: dict[str, Any]) -> list[V
     return found
 
 
+def _same_author(author: dict[str, str], source: dict[str, str]) -> bool:
+    return (
+        actor_line(author) is not None
+        and actor_line(author) == actor_line(source)
+        and author["model"].replace(".", "-") == source["model"].replace(".", "-")
+    )
+
+
+def _model_line_rules(
+    name: str, row: dict[str, Any], item: dict[str, Any], slot: dict[str, Any]
+) -> list[Violation]:
+    found: list[Violation] = []
+    if not _same_author(row["author"], item["provenance"]["author"]):
+        found.append(
+            Violation("drafts author", name, str(row["author"]), "registered item authorship")
+        )
+    author = actor_line(row["author"])
+    for solve in row["solves"]:
+        line = actor_line(solve["solver"])
+        if line is None or line == author:
+            found.append(
+                Violation("drafts solver", name, str(line), "a registered nonauthor solver line")
+            )
+        if not solve["blind"] or solve["item_hash"] != row["item_hash"]:
+            found.append(
+                Violation("drafts solver", name, str(line), "a blind solve of the current hash")
+            )
+        answer = solve["answer"]
+        if slot["format"] == "spr":
+            value = numeric_key_value(answer)
+            agrees = value is not None and (
+                any(value == numeric_key_value(key) for key in item["key"])
+                or (
+                    row["machine"]["result"] == "pass"
+                    and answer in row["machine"]["accepted_forms"]
+                )
+            )
+        else:
+            agrees = answer == item["key"]
+        if solve["agrees"] != agrees:
+            found.append(
+                Violation("drafts solver", name, str(line), "an agreement verdict matching the key")
+            )
+    adjudication = row["adjudication"]
+    if row["status"] == "drafted":
+        if row["solves"] or adjudication is not None:
+            found.append(
+                Violation("drafts status", name, "a drafted row with review evidence", "checked")
+            )
+        return found
+    if any(not solve["agrees"] for solve in row["solves"]) and adjudication is None:
+        found.append(Violation("drafts outcome", name, "an unresolved dissent", "an adjudication"))
+    lines = solver_lines(row, model_lines=True)
+    needs_two = (
+        not has_other_provider(lines, row["author"]["family"])
+        or slot["difficulty"] == "hard"
+        or any(not solve["agrees"] for solve in row["solves"])
+        or (adjudication is not None and adjudication["outcome"] in REVISING_OUTCOMES)
+    )
+    need = 2 if needs_two else 1
+    if len(lines) < need:
+        found.append(
+            Violation(
+                "drafts solver", name, f"{len(lines)} valid line(s)", f"{need} nonauthor line(s)"
+            )
+        )
+    return found + adjudication_rules(name, row, rule="drafts outcome", model_lines=True)
+
+
 def _editorial_rules(
-    ledger: dict[str, Any], items: dict[str, dict[str, Any]], base: Path
+    ledger: dict[str, Any], items: dict[str, dict[str, Any]], base: Path, *, model_lines: bool
 ) -> list[Violation]:
     found: list[Violation] = []
     authors = {r["item"]: r["author"] for r in ledger["rows"]}
@@ -312,7 +425,7 @@ def _editorial_rules(
         if name <= last_id:
             found.append(Violation("drafts editorial", name, "an id out of order", "ascending ids"))
         last_id = name
-        covered = [i for i in event["items"] if i in authors]
+        covered = [i for i in event["items"] if i in authors and i in hashes]
         if len(covered) != len(event["items"]):
             found.append(
                 Violation("drafts editorial", name, "an item with no row", "items of the ledger")
@@ -320,7 +433,19 @@ def _editorial_rules(
             continue
         lines = {authors[i]["line"] for i in covered}
         families = {authors[i]["family"] for i in covered}
-        if sorted(lines) != sorted(event["author_lines"]):
+        current = event["source_sha256"] == source_hash(hashes, covered)
+        claimed = set(event["author_lines"])
+        reviewer = event["reviewer"]
+        if model_lines and (actor_line(reviewer) is None or not claimed <= MODEL_LINES.keys()):
+            found.append(
+                Violation(
+                    "drafts editorial",
+                    name,
+                    "an unknown reviewer or author line",
+                    "registered lines",
+                )
+            )
+        if (current or not model_lines) and sorted(lines) != sorted(event["author_lines"]):
             found.append(
                 Violation(
                     "drafts editorial",
@@ -329,7 +454,8 @@ def _editorial_rules(
                     f"the lines of its items {sorted(lines)}",
                 )
             )
-        if event["reviewer"]["line"] in lines:
+        reviewed_lines = claimed if model_lines and not current else lines
+        if reviewer["line"] in reviewed_lines:
             found.append(
                 Violation(
                     "drafts editorial",
@@ -338,7 +464,7 @@ def _editorial_rules(
                     "a reviewer of another model line",
                 )
             )
-        if event["reviewer"]["family"] in families:
+        if not model_lines and reviewer["family"] in families:
             found.append(
                 Violation(
                     "drafts editorial",
@@ -349,12 +475,14 @@ def _editorial_rules(
                     "line, and another family wherever an author is of the reviewer's (#357)",
                 )
             )
-        independent = (
-            event["reviewer"]["line"] not in lines and event["reviewer"]["family"] not in families
+        independent = reviewer["line"] not in lines and (
+            (actor_line(reviewer) is not None and sorted(lines) == sorted(event["author_lines"]))
+            if model_lines
+            else reviewer["family"] not in families
         )
-        if event["source_sha256"] != source_hash(hashes, covered):
+        if not current:
             stale.append((name, set(covered)))
-        elif independent:
+        elif independent and (not model_lines or event["verdict"] == "pass"):
             valid.append((name, set(covered)))
     # An event whose reviewed hash is not the current one stays in the history; it is a finding
     # only while an item it covered has no later event that read the current version and passes the

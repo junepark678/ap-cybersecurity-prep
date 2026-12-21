@@ -283,10 +283,13 @@ def ledger_init_command(argv: list[str]) -> int:
     """Print the skeleton of the check ledger of a form (inventory and hashes, no check yet)."""
     parser = _parser("ledger-init")
     parser.add_argument("form", help="bc-1 to bc-5")
+    parser.add_argument("--protocol", choices=K.PROTOCOLS, default=K.PROTOCOL)
     arguments = parser.parse_args(argv)
     root = _root(arguments.root)
     if not re.fullmatch(K.FORM_ID_PATTERN, arguments.form):
         raise UsageError(f"form: expected one form from bc-1 to bc-5, got {arguments.form!r}")
+    if arguments.protocol == K.MODEL_LINE_PROTOCOL and arguments.form not in K.FUTURE_FORMS:
+        raise UsageError(f"{arguments.protocol} is for bc-2 through bc-5")
     names = (arguments.form,)
     batch = load_batch(root, names)
     problems = [str(v) for v in batch.problems]
@@ -296,7 +299,7 @@ def ledger_init_command(argv: list[str]) -> int:
     blueprint_hash = file_sha256(root / f"{names[0]}.yaml")
     sys.stdout.write(
         yaml.safe_dump(
-            skeleton_ledger(form, batch.strands, blueprint_hash),
+            skeleton_ledger(form, batch.strands, blueprint_hash, protocol=arguments.protocol),
             sort_keys=False,
             default_flow_style=False,
             width=100,

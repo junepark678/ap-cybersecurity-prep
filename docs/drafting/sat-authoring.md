@@ -258,8 +258,8 @@ author lines and items it covers, the `source_sha256` of the item hashes it read
 findings are rows of `findings`. The sealed blind solves are #370's and are not done here. When #370
 runs them it moves a row into `checks.yaml`, which requires the blind-solve reference.
 
-Solver independence follows the ruling on #357: a solver is a model *line*, and every version of
-a line counts as one solver. A solver never solves an item its own line wrote or edited. Every item
+The pilot and existing unversioned draft ledgers follow #357 for solver independence.
+Every version of a model line counts as one solver. A solver never solves an item its own line wrote or edited. Every item
 needs one solve from a family other than the author's; where two solves are required (a hard item),
 they come from two different lines, neither the author's, at least one of another family.
 `check_drafts` enforces it from the `line` and `family` of each solve and of each editorial
@@ -271,6 +271,9 @@ solves to start; recomputed screens cannot be typed to say "clear".
 **Rejected.** Extending `checks.yaml` (every covered row needs a blind-solve ref, so the file would
 be invalid until #370); reusing the BC ledger schema (calculus fields: `rounded`, `truncated`,
 `calc_path`); typing the screens by hand.
+
+For forms 2–5, initialize the draft ledger with
+[`sat-review-drafts/2`](review-model-lines.md) before recording review evidence.
 
 ### 8. Duplicates and misleading clues
 
