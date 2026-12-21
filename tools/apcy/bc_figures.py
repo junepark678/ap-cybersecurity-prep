@@ -1122,22 +1122,7 @@ def describe_long(spec: dict[str, Any]) -> str:
         else:
             sentences += _describe_curve(curve, axis_events=spec.get("describe") != "shape")
     if kind == "region":
-        curves = {c["id"]: c for c in spec["curves"]}
-        region = spec["region"]
-        end = region["to"]
-        if end == "intersection":
-            end = _intersection(
-                curves[region["upper"]],
-                curves[region["lower"]],
-                region["from"],
-                spec["window"]["x"][1],
-            )
-        meeting = " where the two curves meet" if region["to"] == "intersection" else ""
-        sentences.append(
-            f"The shaded region is bounded above by the {_curve_name(curves[region['upper']])}, "
-            f"below by the {_curve_name(curves[region['lower']])}, on the left by the vertical "
-            f"line x = {_about(region['from'])} and on the right by x = {_about(end)}{meeting}."
-        )
+        sentences.append(_describe_region(spec))
         axis = spec.get("axis")
         if axis:
             where = f"y = {_about(axis['y'])}" if "y" in axis else f"x = {_about(axis['x'])}"
@@ -1149,6 +1134,38 @@ def describe_long(spec: dict[str, Any]) -> str:
             )
     sentences += _describe_marks(spec)
     return " ".join(sentences)
+
+
+def _describe_region(spec: dict[str, Any]) -> str:
+    """The sentence that bounds a shaded region. An end where the two curves meet is a point,
+    not an edge, so it is given as the point where they meet. A vertical line is named as a
+    boundary only where the region has an edge of positive length along it (#357: a-q25 read
+    "on the left by the vertical line x = 0" for curves that meet at the origin)."""
+    curves = {c["id"]: c for c in spec["curves"]}
+    region = spec["region"]
+    upper, lower = curves[region["upper"]], curves[region["lower"]]
+    start, end = float(region["from"]), region["to"]
+    if end == "intersection":
+        end = _intersection(upper, lower, start, spec["window"]["x"][1])
+    fu, fl = _fn(upper["expr"]), _fn(lower["expr"])
+    bounds = [f"above by the {_curve_name(upper)}", f"below by the {_curve_name(lower)}"]
+    meets: list[tuple[str, str]] = []
+    for side, x in (("left", start), ("right", float(end))):
+        computed = side == "right" and region["to"] == "intersection"
+        if computed or abs(fu(x) - fl(x)) <= EXACT_TO:
+            meets.append((side, _coords(x, fu(x))))
+        else:
+            bounds.append(f"on the {side} by the vertical line x = {_about(x)}")
+    sentence = f"The shaded region is bounded {_join(bounds)}"
+    if not meets:
+        return f"{sentence}."
+    if len(meets) == 1:
+        side, point = meets[0]
+        return f"{sentence}; on the {side} the two curves meet at {point}."
+    return (
+        f"{sentence}; the two curves meet at {meets[0][1]} on the left and {meets[1][1]} on the "
+        "right, and the region lies between them."
+    )
 
 
 def _describe_polar(spec: dict[str, Any]) -> str:

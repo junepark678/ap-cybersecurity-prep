@@ -309,11 +309,64 @@ def test_the_description_of_a_graph_is_read_from_its_curve() -> None:
 def test_the_description_of_a_region_and_a_polar_curve_state_the_geometry() -> None:
     region = figures.describe_long(_pilot("bc-1-mcq-b-q09"))
     assert "on the left by the vertical line x = 0" in region
-    assert "where the two curves meet" in region and "labelled line y = −2" in region
+    assert "on the right the two curves meet at" in region and "labelled line y = −2" in region
     polar = figures.describe_long(_pilot("bc-1-mcq-b-q11"))
     assert "r positive from θ = 0 to about 2.3, negative from θ = about 2.3 to about 3.98" in polar
     assert "positive from θ = about 3.98 to 2π." in polar and "6.28" not in polar
     assert "(r = −1, θ = π)" in polar
+
+
+def _region(upper: str, lower: str, start: Any, end: Any) -> dict[str, Any]:
+    spec = _pilot("bc-1-mcq-a-q25")
+    for curve, text in zip(spec["curves"], (upper, lower), strict=True):
+        curve.update(expr=text, label={**curve["label"], "text": f"y = {text}"})
+    spec["region"].update({"from": start, "to": end})
+    spec.pop("points")
+    return spec
+
+
+def _bounds(spec: dict[str, Any]) -> str:
+    (sentence,) = [s for s in figures.describe_long(spec).split(". ") if "shaded" in s]
+    return sentence if sentence.endswith(".") else f"{sentence}."
+
+
+def test_a_region_end_where_the_curves_meet_is_a_point_not_a_vertical_edge() -> None:
+    """#357: a-q25 read "on the left by the vertical line x = 0" for curves that meet at the
+    origin, which names the y-axis as the left boundary (the error one distractor is built on).
+    An end where the curves meet is given as the meeting point; a vertical line is named only
+    where the region has an edge of positive length along it."""
+    both = _bounds(_pilot("bc-1-mcq-a-q25"))
+    assert "vertical line" not in both and "x = 0" not in both and "x = 9" not in both
+    assert both == (
+        "The shaded region is bounded above by the curve y = √x and below by the curve "
+        "y = x/3; the two curves meet at (0, 0) on the left and (9, 3) on the right, and the "
+        "region lies between them."
+    )
+    # the alt text keeps the extent, which is true of the drawing
+    assert "shaded from x = 0 to x = 9" in figures.describe_alt(_pilot("bc-1-mcq-a-q25"))
+    # a numeric end where the curves meet is a point too, on either side
+    left = _bounds(_region("2*x", "x^2/2", 0, 3))
+    assert left.endswith(
+        "and on the right by the vertical line x = 3; on the left the two curves meet at (0, 0)."
+    )
+    assert "x = 0" not in left
+    right = _bounds(_region("2*x", "x^2/2", 1, 4))
+    assert "on the left by the vertical line x = 1;" in right
+    assert right.endswith("on the right the two curves meet at (4, 8).")
+    # an intersection end is always a meeting point
+    found = _bounds(_region("2*x", "x^2/2", 1, "intersection"))
+    assert found.endswith("on the right the two curves meet at (4, 8).")
+
+
+def test_a_region_with_true_vertical_edges_names_both_lines() -> None:
+    spec = _region("4", "x/2", 1, 3)
+    assert _bounds(spec) == (
+        "The shaded region is bounded above by the curve y = 4, below by the curve y = x/2, on "
+        "the left by the vertical line x = 1 and on the right by the vertical line x = 3."
+    )
+    assert "meet" not in figures.describe_long(spec)
+    # a sliver of positive length is still an edge
+    assert "vertical line x = 1" in _bounds(_region("x/2 + 0.001", "x/2", 1, 3))
 
 
 def test_a_rounded_value_in_a_description_says_about() -> None:
@@ -321,7 +374,7 @@ def test_a_rounded_value_in_a_description_says_about() -> None:
     the pole crossings 2.3005 and 3.9827 as 2.3 and 3.98, as if exact. A value that two decimals
     change reads "about"; an exact one, or a refined root a few 1e-8 off it, does not."""
     region = figures.describe_long(_pilot("bc-1-mcq-b-q09"))
-    assert "on the right by x = about 2.5 where the two curves meet" in region
+    assert "on the right the two curves meet at (about 2.5, about 3.5)." in region
     assert "(−1, about 0.61)" in region and "(0, 1)" in region and "(4, 2)" in region
     polar = figures.describe_long(_pilot("bc-1-mcq-b-q11"))
     assert "passes through the pole at θ = about 2.3 and about 3.98" in polar
