@@ -61,6 +61,18 @@ describe('the rounding bound of a row (review round 5 of #460)', () => {
     expect(boundOf(magnitude!, -2)).toBe(0);
   });
 
+  it('bounds a floor by every step within its argument\'s error, not by one: the tenths digit of x/0.07 at x = 7', () => {
+    const [digit, step] = rowsOf(['floor(10*(x/0.07-floor(x/0.07)))', 'floor(x)']);
+    // Exactly, 7/0.07 = 100, so its fractional part is 0 and so is the digit. Computed, 7/0.07 is just under 100, so the digit is 9.
+    expect(value(digit!, 7)).toBe(9);
+    expect(boundOf(digit!, 7) as number).toBeGreaterThanOrEqual(9);
+    // A step of a well-placed argument is still exact, and one within e < 1 of a whole number is off by at most one.
+    expect(boundOf(step!, 2.5)).toBe(0);
+    const [near] = rowsOf(['floor((x+0.1)-0.1)']);
+    expect(boundOf(near!, 3)).toBe(1);
+    expect(boundOf(near!, 3.5)).toBe(0);
+  });
+
   it('gives no bound for a row with a derivative or an integral in it, or where the row has no value', () => {
     const [slope, area, root] = rowsOf(['derivative(x^2,x)', 'integral(x^2,0,1)+x', 'sqrt(x)']);
     expect(boundOf(slope!, 1)).toBeNull();

@@ -165,8 +165,10 @@ function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded 
       return rounded(value, (slope === 0 ? 0 : e / slope / perUnit) + (angle === 'degrees' ? U * Math.abs(value) : 0));
     }
     case 'atan': return rounded(value, e / (1 + a * a) / perUnit + (angle === 'degrees' ? U * Math.abs(value) : 0));
-    // A step: a whole number, exact, unless its argument is within its error of a whole number, where it may be off by one.
-    case 'floor': return exactly(value, e > 0 && Math.abs(a - Math.round(a)) <= e ? 1 : 0);
+    // A step: a whole number, exact, unless a step lies within its argument's error. The exact argument is in [a - e, a + e], so
+    // the exact floor and this one are both between the floors of its ends: off by at most their difference (1 within e < 1 of a
+    // whole number, more where e is larger: floor(10(x/0.07 - floor(x/0.07))) at x = 7 is 9 where it should be 0).
+    case 'floor': return exactly(value, e === 0 ? 0 : Math.floor(a + e) - Math.floor(a - e));
     // A selector returns one of its arguments unchanged, so it carries that argument's error and adds none: max(1, x) where it is
     // 1 is exact. Where another argument is within both errors of the one returned, the exact pick may be that one instead, and
     // the bound is the larger of their errors (min and max move no further than their arguments do).
