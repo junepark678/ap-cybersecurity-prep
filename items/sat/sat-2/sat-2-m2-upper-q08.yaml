@@ -25,42 +25,41 @@ fingerprint:
   task_shape: solve-linear-system-by-equating-outputs
   concept: systems-linear-equations
   evidence_kind: two-linear-models
-  direction: find-intersection-abscissa
+  direction: find-intersection-ordinate
 stem:
 - type: paragraph
-  text: The graphs of y=2x+3 and y=−1x+36 intersect at one point. What is the x-coordinate of the intersection?
+  text: The graphs of y=2x+3 and y=−x+36 intersect at one point. What is the y-coordinate of the intersection?
 rationale:
 - type: paragraph
-  text: Choice D is correct. At the intersection the y-values are equal, so 2x+3=−x+36. Adding x and subtracting 3 gives 3x=33, hence x=11. Substitution gives y=25 in both equations, confirming the intersection. Alternatively, each line has the same output 25 at x=11, while their slopes differ, so this is the unique intersection. Choice D is correct.
+  text: Choice D is correct. At the intersection, 2x+3=−x+36, so 3x=33 and x=11. Substitution gives y=2(11)+3=25; the second equation also gives −11+36=25. Elimination gives x=11, and substituting into either equation gives y=25.
 - type: paragraph
-  text: Choice A is incorrect. Misreads the second intercept 36 as 9; then (9−3)/(2+1)=2.
+  text: Choice A is incorrect. Solves for x=11 correctly but reports the x-coordinate instead of substituting to find y.
 - type: paragraph
-  text: Choice B is incorrect. Misreads the second intercept 36 as 18; then (18−3)/(2+1)=5.
+  text: Choice B is incorrect. Omits +3 and solves 2x=−x+36, giving x=12, then reports that x-value as y.
 - type: paragraph
-  text: Choice C is incorrect. Misreads the second intercept 36 as 27; then (27−3)/(2+1)=8.
+  text: "Choice C is incorrect. Finds x=11 correctly but subtracts 3 rather than adding it when substituting: 2(11)−3=19."
 distractors:
 - option: A
-  error: misreads-intercept-as-9
-  note: Uses 9 instead of the second intercept 36, giving (9−3)/(2+1)=2.
+  error: reports-x-coordinate
+  note: Solves for x=11 correctly but reports the x-coordinate instead of substituting to find y.
 - option: B
-  error: misreads-intercept-as-18
-  note: Misreads the second intercept 36 as 18; then (18−3)/(2+1)=5.
+  error: omits-positive-constant
+  note: Omits +3 and solves 2x=−x+36, giving x=12, then reports that x-value as y.
 - option: C
-  error: misreads-intercept-as-27
-  note: Uses 27 instead of the second intercept 36, giving (27−3)/(2+1)=8.
-skeleton: Equate two linear expressions and solve their system for an intersection coordinate.
+  error: subtracts-positive-constant
+  note: Finds x=11 correctly but computes 2(11)−3=19 instead of 2(11)+3.
+skeleton: Solve a linear system for its intersection, then substitute to find the requested ordinate.
 params:
   m1: 2
   b1: 3
-  m2: 1
   b2: 36
-task: What is the x-coordinate of the intersection?
+task: What is the y-coordinate of the intersection?
 bindings:
 - in: stem
-  text: The graphs of y=<<m1>>x+<<b1>> and y=−<<m2>>x+<<b2>> intersect at one point. What is the x-coordinate of the intersection?
+  text: The graphs of y=<<m1>>x+<<b1>> and y=−x+<<b2>> intersect at one point. What is the y-coordinate of the intersection?
 options:
-  A: '2'
-  B: '5'
-  C: '8'
-  D: '11'
+  A: '11'
+  B: '12'
+  C: '19'
+  D: '25'
 key: D

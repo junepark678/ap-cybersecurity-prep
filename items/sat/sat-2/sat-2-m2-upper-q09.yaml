@@ -38,21 +38,21 @@ rationale:
     units. Alternatively, the legs are in the ratio 3:4; scaling the 4-part adjacent leg to 20 multiplies
     each part by 5, so the 3-part opposite leg is 15. The ratio 15/20 reduces to 3/4. Choice C is correct.
 - type: paragraph
-  text: Choice A is incorrect. Uses (4−3)/4=1/4 in place of 3/4, then computes (1/4)·20=5 units.
+  text: Choice A is incorrect. Reports 20/4=5 as the scale factor rather than multiplying it by 3 to get the opposite side.
 - type: paragraph
-  text: Choice B is incorrect. Finds 15 using the ratio, then subtracts 4−3=1 to get 14.
+  text: Choice B is incorrect. Treats 20 as the hypotenuse of a 3–4–5 triangle, so the opposite side is (3/5)·20=12.
 - type: paragraph
-  text: Choice D is incorrect. Scales the 3–4–5 right-triangle ratio by 5 and reports the hypotenuse, 5·5=25, rather than the opposite leg.
+  text: Choice D is incorrect. Scales the 3–4–5 ratio by 20/4=5 and reports the hypotenuse, 5·5=25, instead of the opposite leg.
 distractors:
 - option: A
-  error: uses-ratio-difference-as-scale
-  note: Uses (4−3)/4=1/4 in place of 3/4, then computes (1/4)·20=5 units.
+  error: reports-scale-factor
+  note: Reports 20/4=5 as the scale factor rather than multiplying it by 3 to get the opposite side.
 - option: B
-  error: subtracts-one-from-ratio-scaled-side
-  note: Finds 15 using the ratio but then subtracts 4−3=1, reporting 14.
+  error: assumes-adjacent-is-hypotenuse
+  note: Treats 20 as the hypotenuse and uses the 3/5 opposite-to-hypotenuse ratio, giving 12.
 - option: D
-  error: adds-ratio-terms-to-adjacent
-  note: Scales the 3–4–5 right-triangle ratio by 5 and reports the hypotenuse, 5·5=25, rather than the opposite leg.
+  error: reports-hypotenuse
+  note: Scales the 3–4–5 ratio by 20/4=5 and reports the hypotenuse, 5·5=25, instead of the opposite leg.
 skeleton: Apply a tangent ratio to find a side length in a right triangle, then verify by proportional
   similarity.
 params:
@@ -66,7 +66,7 @@ bindings:
     to θ is <<adjacent>> units long, how long is the side opposite θ?
 options:
   A: '5'
-  B: '14'
+  B: '12'
   C: '15'
   D: '25'
 key: C
