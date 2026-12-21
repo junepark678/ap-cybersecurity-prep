@@ -902,20 +902,38 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
     return found
 
 
+def _figure_expression(text: str) -> str:
+    """Put common TeX and plain-text figure notation into the same form."""
+    text = _plain(text).replace("−", "-")
+    text = re.sub(r"\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}", r"\1/\2", text)
+    text = re.sub(r"\\(?:cdot|left|right)\b", "", text)
+    return "".join(text.split())
+
+
 def _figure_disclosure(item: dict[str, Any]) -> list[Violation]:
     """Check answer statements in figure text, leaving coordinates for the student to read."""
     figure = item.get("figure")
     if figure is None:
         return []
     answer = _plain(item["options"][item["key"]]).replace("−", "-")
-    if not answer:
-        return []
-    # A bare numeric choice is stated as an equality. Keep its token whole so that the
-    # coordinate (3, 0), clauses such as x = 13, and decimals such as x = 3.75 differ.
+    texts = {field: figure[field] for field in ("alt", "long_description")}
     if re.fullmatch(r"-?\d+(?:\.\d+)?", answer):
-        pattern = rf"=\s*{re.escape(answer)}(?![\w/]|\.\d)"
+        # Ignore coordinates and numbers used as terms. After whitespace, a single
+        # letter can be a variable, while prose such as "3 and touches" still counts.
+        pattern = (
+            rf"(?:\b(?:at|is|are|equals|of)\s+|[=≈]\s*){re.escape(answer)}"
+            r"(?!\w|\.\d|\s*(?:[+\-*/^·]|[^\W\d_]\b))"
+        )
+        matches = [
+            field
+            for field, text in texts.items()
+            if re.search(pattern, _plain(text).replace("−", "-"), re.IGNORECASE)
+        ]
     else:
-        pattern = r"(?<!\w)" + r"\s*".join(map(re.escape, answer.split())) + r"(?!\w)"
+        normalized = _figure_expression(answer)
+        if len(normalized) < 2 or re.fullmatch(r"\\[A-Za-z]+", normalized):
+            return []
+        matches = [field for field, text in texts.items() if normalized in _figure_expression(text)]
     return [
         Violation(
             "item figure disclosure",
@@ -923,8 +941,7 @@ def _figure_disclosure(item: dict[str, Any]) -> list[Violation]:
             f"the key `{answer}` is stated",
             "a description that leaves the answer for the student to infer",
         )
-        for field in ("alt", "long_description")
-        if re.search(pattern, _plain(figure[field]).replace("−", "-"))
+        for field in matches
     ]
 
 
