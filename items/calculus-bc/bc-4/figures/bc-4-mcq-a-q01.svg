@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="322" viewBox="0 0 318 322" role="img" font-family="sans-serif" font-size="12">
+<title>Slope field for a first-order differential equation</title>
+<defs><clipPath id="plot"><rect x="46" y="30" width="252" height="252"/></clipPath><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#555555" stroke-width="1.2"/></pattern></defs>
+<rect width="318" height="322" fill="#ffffff"/>
+<g id="frame" data-kind="slope-field" data-xmin="-3" data-xmax="3" data-ymin="-1" data-ymax="5" data-left="46" data-top="30" data-scale="42" data-step="1">
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="46" y1="30" x2="46" y2="282"/>
+<line x1="88" y1="30" x2="88" y2="282"/>
+<line x1="130" y1="30" x2="130" y2="282"/>
+<line x1="172" y1="30" x2="172" y2="282"/>
+<line x1="214" y1="30" x2="214" y2="282"/>
+<line x1="256" y1="30" x2="256" y2="282"/>
+<line x1="298" y1="30" x2="298" y2="282"/>
+<line x1="46" y1="282" x2="298" y2="282"/>
+<line x1="46" y1="240" x2="298" y2="240"/>
+<line x1="46" y1="198" x2="298" y2="198"/>
+<line x1="46" y1="156" x2="298" y2="156"/>
+<line x1="46" y1="114" x2="298" y2="114"/>
+<line x1="46" y1="72" x2="298" y2="72"/>
+<line x1="46" y1="30" x2="298" y2="30"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="46" y1="240" x2="298" y2="240"/>
+<line x1="172" y1="30" x2="172" y2="282"/>
+<rect x="46" y="30" width="252" height="252" stroke-width="1"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="46" y="298">−3</text>
+<text x="88" y="298">−2</text>
+<text x="130" y="298">−1</text>
+<text x="172" y="298">0</text>
+<text x="214" y="298">1</text>
+<text x="256" y="298">2</text>
+<text x="298" y="298">3</text>
+<text x="38" y="286" text-anchor="end">−1</text>
+<text x="38" y="244" text-anchor="end">0</text>
+<text x="38" y="202" text-anchor="end">1</text>
+<text x="38" y="160" text-anchor="end">2</text>
+<text x="38" y="118" text-anchor="end">3</text>
+<text x="38" y="76" text-anchor="end">4</text>
+<text x="38" y="34" text-anchor="end">5</text>
+<text x="172" y="315" font-style="italic">x</text>
+<text x="12" y="156" font-style="italic">y</text>
+</g>
+<g clip-path="url(#plot)">
+<g class="slope-field" stroke="#111111" stroke-width="1.6" stroke-linecap="round">
+<line class="seg" data-x="-3" data-y="-1" x1="42.016" y1="293.953" x2="49.984" y2="270.047"/>
+<line class="seg" data-x="-3" data-y="0" x1="40.365" y1="251.270" x2="51.635" y2="228.730"/>
+<line class="seg" data-x="-3" data-y="1" x1="37.090" y1="206.910" x2="54.910" y2="189.090"/>
+<line class="seg" data-x="-3" data-y="2" x1="33.400" y1="156.000" x2="58.600" y2="156.000"/>
+<line class="seg" data-x="-3" data-y="3" x1="37.090" y1="105.090" x2="54.910" y2="122.910"/>
+<line class="seg" data-x="-3" data-y="4" x1="40.365" y1="60.730" x2="51.635" y2="83.270"/>
+<line class="seg" data-x="-3" data-y="5" x1="42.016" y1="18.047" x2="49.984" y2="41.953"/>
+<line class="seg" data-x="-2" data-y="-1" x1="84.016" y1="293.953" x2="91.984" y2="270.047"/>
+<line class="seg" data-x="-2" data-y="0" x1="82.365" y1="251.270" x2="93.635" y2="228.730"/>
+<line class="seg" data-x="-2" data-y="1" x1="79.090" y1="206.910" x2="96.910" y2="189.090"/>
+<line class="seg" data-x="-2" data-y="2" x1="75.400" y1="156.000" x2="100.600" y2="156.000"/>
+<line class="seg" data-x="-2" data-y="3" x1="79.090" y1="105.090" x2="96.910" y2="122.910"/>
+<line class="seg" data-x="-2" data-y="4" x1="82.365" y1="60.730" x2="93.635" y2="83.270"/>
+<line class="seg" data-x="-2" data-y="5" x1="84.016" y1="18.047" x2="91.984" y2="41.953"/>
+<line class="seg" data-x="-1" data-y="-1" x1="126.016" y1="293.953" x2="133.984" y2="270.047"/>
+<line class="seg" data-x="-1" data-y="0" x1="124.365" y1="251.270" x2="135.635" y2="228.730"/>
+<line class="seg" data-x="-1" data-y="1" x1="121.090" y1="206.910" x2="138.910" y2="189.090"/>
+<line class="seg" data-x="-1" data-y="2" x1="117.400" y1="156.000" x2="142.600" y2="156.000"/>
+<line class="seg" data-x="-1" data-y="3" x1="121.090" y1="105.090" x2="138.910" y2="122.910"/>
+<line class="seg" data-x="-1" data-y="4" x1="124.365" y1="60.730" x2="135.635" y2="83.270"/>
+<line class="seg" data-x="-1" data-y="5" x1="126.016" y1="18.047" x2="133.984" y2="41.953"/>
+<line class="seg" data-x="0" data-y="-1" x1="168.016" y1="293.953" x2="175.984" y2="270.047"/>
+<line class="seg" data-x="0" data-y="0" x1="166.365" y1="251.270" x2="177.635" y2="228.730"/>
+<line class="seg" data-x="0" data-y="1" x1="163.090" y1="206.910" x2="180.910" y2="189.090"/>
+<line class="seg" data-x="0" data-y="2" x1="159.400" y1="156.000" x2="184.600" y2="156.000"/>
+<line class="seg" data-x="0" data-y="3" x1="163.090" y1="105.090" x2="180.910" y2="122.910"/>
+<line class="seg" data-x="0" data-y="4" x1="166.365" y1="60.730" x2="177.635" y2="83.270"/>
+<line class="seg" data-x="0" data-y="5" x1="168.016" y1="18.047" x2="175.984" y2="41.953"/>
+<line class="seg" data-x="1" data-y="-1" x1="210.016" y1="293.953" x2="217.984" y2="270.047"/>
+<line class="seg" data-x="1" data-y="0" x1="208.365" y1="251.270" x2="219.635" y2="228.730"/>
+<line class="seg" data-x="1" data-y="1" x1="205.090" y1="206.910" x2="222.910" y2="189.090"/>
+<line class="seg" data-x="1" data-y="2" x1="201.400" y1="156.000" x2="226.600" y2="156.000"/>
+<line class="seg" data-x="1" data-y="3" x1="205.090" y1="105.090" x2="222.910" y2="122.910"/>
+<line class="seg" data-x="1" data-y="4" x1="208.365" y1="60.730" x2="219.635" y2="83.270"/>
+<line class="seg" data-x="1" data-y="5" x1="210.016" y1="18.047" x2="217.984" y2="41.953"/>
+<line class="seg" data-x="2" data-y="-1" x1="252.016" y1="293.953" x2="259.984" y2="270.047"/>
+<line class="seg" data-x="2" data-y="0" x1="250.365" y1="251.270" x2="261.635" y2="228.730"/>
+<line class="seg" data-x="2" data-y="1" x1="247.090" y1="206.910" x2="264.910" y2="189.090"/>
+<line class="seg" data-x="2" data-y="2" x1="243.400" y1="156.000" x2="268.600" y2="156.000"/>
+<line class="seg" data-x="2" data-y="3" x1="247.090" y1="105.090" x2="264.910" y2="122.910"/>
+<line class="seg" data-x="2" data-y="4" x1="250.365" y1="60.730" x2="261.635" y2="83.270"/>
+<line class="seg" data-x="2" data-y="5" x1="252.016" y1="18.047" x2="259.984" y2="41.953"/>
+<line class="seg" data-x="3" data-y="-1" x1="294.016" y1="293.953" x2="301.984" y2="270.047"/>
+<line class="seg" data-x="3" data-y="0" x1="292.365" y1="251.270" x2="303.635" y2="228.730"/>
+<line class="seg" data-x="3" data-y="1" x1="289.090" y1="206.910" x2="306.910" y2="189.090"/>
+<line class="seg" data-x="3" data-y="2" x1="285.400" y1="156.000" x2="310.600" y2="156.000"/>
+<line class="seg" data-x="3" data-y="3" x1="289.090" y1="105.090" x2="306.910" y2="122.910"/>
+<line class="seg" data-x="3" data-y="4" x1="292.365" y1="60.730" x2="303.635" y2="83.270"/>
+<line class="seg" data-x="3" data-y="5" x1="294.016" y1="18.047" x2="301.984" y2="41.953"/>
+</g>
+</g>
+</g>
+</svg>
