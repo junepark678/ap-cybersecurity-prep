@@ -25,8 +25,8 @@ provenance:
 fingerprint:
   task_shape: main-idea
   concept: translation-process
-  evidence_kind: research-design
-  direction: confounding-to-follow-up
+  evidence_kind: revision-and-commentary
+  direction: process-to-purpose
 passage:
   kind: text
   paragraphs:
@@ -39,10 +39,12 @@ stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
-  A: The translator abandoned the source poems’ structure to make the lines easier to perform.
-  B: The translator used rehearsal and notes to negotiate rhythm and meaning in her versions.
-  C: The actors selected the final wording after the translator presented several alternatives.
-  D: The program’s notes explain why the source poems cannot be translated literally.
+  A: The translator discarded the poems’ original line breaks so actors could perform the translated
+    lines more easily.
+  B: The actors chose the final wording from alternatives prepared by the translator.
+  C: The translator used rehearsal feedback to revise lines and explained choices shaped by competing
+    poetic aims.
+  D: The program’s notes show that the poems cannot be translated literally into another language.
 key: C
 support:
   quotes:
@@ -50,25 +52,24 @@ support:
   - where rhythm and literal meaning pulled in different directions
 rationale:
 - type: paragraph
-  text: Choice C is correct. She revised after reading with actors and explained choices where rhythm
-    and literal meaning competed.
+  text: Choice C is correct. She read drafts aloud, revised phrases that stalled the performance,
+    and noted choices where rhythm and literal meaning conflicted.
 - type: paragraph
-  text: Choice A is incorrect. The passage says she retained the original line breaks in her first
-    drafts, not that she abandoned the structure.
+  text: Choice A is incorrect. Her first drafts retained the original line breaks, and the passage
+    does not say she discarded them.
 - type: paragraph
-  text: Choice B is incorrect. The translator revised the phrases; the passage does not say actors
-    chose the wording.
+  text: Choice B is incorrect. The translator revised the phrases; the actors are described as listeners
+    during rehearsal.
 - type: paragraph
-  text: Choice D is incorrect. The notes address several choices, not an inability to translate
-    the poems literally.
+  text: Choice D is incorrect. The notes explain several specific choices, not an impossibility.
 distractors:
 - option: A
-  error: overstates-change
-  note: The passage says she retained the original line breaks in her first drafts, not that she
-    abandoned the structure.
+  error: overstates-revision
+  note: Her first drafts retained the original line breaks, and the passage does not say she discarded
+    them.
 - option: B
-  error: asserts-untested-cause
-  note: The translator revised the phrases; the passage does not say actors chose the wording.
+  error: assigns-agency
+  note: The translator revised the phrases; the actors are described as listeners during rehearsal.
 - option: D
   error: overgeneralizes-notes
-  note: The notes address several choices, not an inability to translate the poems literally.
+  note: The notes explain several specific choices, not an impossibility.

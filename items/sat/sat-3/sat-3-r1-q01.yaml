@@ -25,8 +25,8 @@ provenance:
 fingerprint:
   task_shape: contextual-word-choice
   concept: transcript-detail
-  evidence_kind: measurement-validity
-  direction: invalidate
+  evidence_kind: record-completeness
+  direction: more-detail
 passage:
   kind: text
   paragraphs:
@@ -40,34 +40,32 @@ stem:
 options:
   A: conclusive
   B: routine
-  C: consistent
-  D: misleading
+  C: misleading
+  D: more informative
 key: D
 support:
   quotes:
   - also preserves interruptions and audience responses
 rationale:
 - type: paragraph
-  text: Choice D is correct. The second transcript records audience reactions and interruptions,
-    making it more informative about residents’ responses.
+  text: Choice D is correct. The added interruptions and audience responses provide more detail
+    about residents’ reactions than the first copy preserves.
 - type: paragraph
-  text: Choice A is incorrect. The second transcript adds details about the hearing rather than
-    proving that the account was exhaustive.
+  text: Choice A is incorrect. The additional details do not establish that the transcript captures
+    every reaction.
 - type: paragraph
-  text: Choice B is incorrect. Routine means customary; the passage compares what each copy preserves,
-    not how often it was made.
+  text: Choice B is incorrect. The comparison concerns what the copy records, not how customary
+    the transcript is.
 - type: paragraph
-  text: Choice C is incorrect. Both copies concern the same hearing, but only one preserves audience
-    responses.
+  text: Choice C is incorrect. The added exchanges make the second copy more useful for studying
+    reactions, not deceptive.
 distractors:
 - option: A
-  error: overstates-evidence
-  note: The second transcript adds details about the hearing rather than proving that the account
-    was exhaustive.
+  error: overstates-record
+  note: The additional details do not establish that the transcript captures every reaction.
 - option: B
-  error: wrong-meaning
-  note: Routine means customary; the passage compares what each copy preserves, not how often it
-    was made.
+  error: wrong-sense
+  note: The comparison concerns what the copy records, not how customary the transcript is.
 - option: C
-  error: wrong-focus
-  note: Both copies concern the same hearing, but only one preserves audience responses.
+  error: reverses-implication
+  note: The added exchanges make the second copy more useful for studying reactions, not deceptive.

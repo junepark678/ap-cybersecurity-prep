@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-status-from-records
+  task_shape: inference-from-test-record
   concept: instrument-reliability
-  evidence_kind: contrast-and-caveat
-  direction: proposal-not-proof
+  evidence_kind: controlled-setting-and-comparison
+  direction: infer-measurement-reliability
 passage:
   kind: text
   paragraphs:
@@ -39,10 +39,10 @@ stem:
 - type: paragraph
   text: What can most reasonably be inferred about the first gauge?
 options:
-  A: The tunnel was built after the survey crew confirmed the route.
-  B: The tunnel was removed from the plans because excavation proved too expensive.
-  C: The proposal advanced, but the maps do not show that the tunnel was built.
-  D: The later maps are less reliable than the earlier ones because they omit dates.
+  A: It was designed to measure fracture thresholds more precisely than a comparison gauge.
+  B: It measured a higher fracture threshold than the ceramic actually had.
+  C: It was unreliable for setting the threshold because it rose despite steady pressure.
+  D: Its upward drift confirms that pressure in the chamber was increasing.
 key: C
 support:
   quotes:
@@ -50,27 +50,24 @@ support:
   - may have overstated the pressure
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because it drifted while the setting was steady and may have overstated
-    pressure, its readings were less dependable for determining the threshold.
+  text: Choice C is correct. The first gauge rose even though the pressure setting stayed steady,
+    and the scientist notes that it may have overstated pressure.
 - type: paragraph
-  text: Choice A is incorrect. The passage describes a calibration problem and a drifting reading,
-    not confirmation of a fracture threshold.
+  text: Choice A is incorrect. The passage describes no design purpose for either gauge.
 - type: paragraph
-  text: Choice B is incorrect. The gauge’s upward drift is identified as a measurement problem;
-    it does not show that the material exceeded a safe limit.
+  text: Choice B is incorrect. The text says it may have overstated pressure, not that the material’s
+    threshold was measured or established with it.
 - type: paragraph
-  text: Choice D is incorrect. The stable comparison gauge supports the scientist’s conclusion;
-    nothing says the reference instrument or the test was unreliable.
+  text: Choice D is incorrect. The setting was held steady and a calibrated comparison gauge stayed
+    stable.
 distractors:
 - option: A
-  error: unsupported-result
-  note: The passage describes a calibration problem and a drifting reading, not confirmation of
-    a fracture threshold.
+  error: invented-purpose
+  note: The passage describes no design purpose for either gauge.
 - option: B
-  error: confuses-measurement-with-material
-  note: The gauge’s upward drift is identified as a measurement problem; it does not show that the
-    material exceeded a safe limit.
+  error: overstates-consequence
+  note: The text says it may have overstated pressure, not that the material’s threshold was measured
+    or established with it.
 - option: D
-  error: reverses-evidence
-  note: The stable comparison gauge supports the scientist’s conclusion; nothing says the reference
-    instrument or the test was unreliable.
+  error: mistakes-error-for-signal
+  note: The setting was held steady and a calibrated comparison gauge stayed stable.
