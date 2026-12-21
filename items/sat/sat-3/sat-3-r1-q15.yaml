@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-status-from-records
+  concept: archival-map-notation
+  evidence_kind: contrast-and-caveat
+  direction: proposal-not-proof
+passage:
+  kind: text
+  paragraphs:
+  - A museum archivist cataloging a set of hand-drawn transit maps finds that the earliest sheets label
+    a proposed tunnel with dotted lines. Later sheets show the tunnel as a solid line, but none includes
+    a construction date. In a folder of meeting notes, she finds a plan to test the route with a small
+    survey crew before approving the expensive excavation. The maps are carefully inked, yet the archivist
+    files the tunnel under ‘proposals’ until she can match it with a record of work actually completed.
+stem:
+- type: paragraph
+  text: What can most reasonably be inferred about the tunnel shown on the later maps?
+options:
+  A: The tunnel was built after the survey crew confirmed the route.
+  B: The tunnel was removed from the plans because excavation proved too expensive.
+  C: The proposal advanced, but the maps do not show that the tunnel was built.
+  D: The later maps are less reliable than the earlier ones because they omit dates.
+key: C
+support:
+  quotes:
+  - until she can match it with a record of work actually completed
+rationale:
+- type: paragraph
+  text: Choice C is correct. Changing from dotted to solid lines suggests a shift in how the route was
+    represented, while the archivist still lacks evidence of construction.
+- type: paragraph
+  text: Choice A is incorrect. The notes describe a plan to test the route, and the passage gives no evidence
+    that the survey or excavation occurred.
+- type: paragraph
+  text: Choice B is incorrect. Cost is mentioned as a concern, but no cancellation or removal is reported.
+- type: paragraph
+  text: Choice D is incorrect. The absent construction date limits what can be concluded about completion,
+    but does not make the maps generally less reliable.
+distractors:
+- option: A
+  error: assumes-unrecorded-completion
+  note: The notes describe a plan to test the route, and the passage gives no evidence that the survey
+    or excavation occurred.
+- option: B
+  error: reverses-project-status
+  note: Cost is mentioned as a concern, but no cancellation or removal is reported.
+- option: D
+  error: overgeneralizes-missing-date
+  note: The absent construction date limits what can be concluded about completion, but does not make
+    the maps generally less reliable.

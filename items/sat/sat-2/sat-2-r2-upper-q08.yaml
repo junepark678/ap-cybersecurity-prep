@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-frames
+  concept: chart-local-knowledge
+  evidence_kind: paired-text
+  direction: qualified-interpretation
+passage:
+  kind: text
+  paragraphs:
+  - 'A travel diary praises a coastal chart’s straight channels as orderly. A later novel calls the same
+    chart an instrument of control: its boundary crosses fishing grounds used by several families. The
+    novelist concedes that ships navigate with the chart, but follows a boat that repeatedly leaves its
+    marked route for places the chart leaves unnamed.'
+  - A scholar argues these departures are not geographic errors. They make local knowledge visible beyond
+    the chart’s labels. The scholar cautions that the novel does not show every resident sharing the boat’s
+    route or opposing harbor rules.
+stem:
+- type: paragraph
+  text: Which claim would both passages most strongly support about the novelist’s use of the chart?
+options:
+  A: The novelist calls the chart useless because its marked channels cannot guide any ship safely.
+  B: The boat’s departure shows every resident rejects the harbor rules and their limits.
+  C: The novelist accepts the chart as complete but objects to its straight channels and borders.
+  D: The chart helps ships navigate but leaves local knowledge unnamed, which the boat’s route makes
+    visible.
+key: D
+support:
+  quotes:
+  - repeatedly leaves its marked route
+  - does not show every resident sharing the boat’s route
+rationale:
+- type: paragraph
+  text: Choice D is correct. The diary grants navigational value; the scholar explains what the departures
+    reveal and cautions against generalizing one route.
+- type: paragraph
+  text: Choice A is incorrect. Both allow that the chart helps ships navigate.
+- type: paragraph
+  text: Choice B is incorrect. The scholar says the novel does not establish every resident’s view.
+- type: paragraph
+  text: Choice C is incorrect. The route reaches places the chart leaves unnamed.
+distractors:
+- option: A
+  error: overturns-concession
+  note: Both allow that the chart helps ships navigate.
+- option: B
+  error: overgeneralizes-route
+  note: The scholar says the novel does not establish every resident’s view.
+- option: C
+  error: misstates-critique
+  note: The route reaches places the chart leaves unnamed.

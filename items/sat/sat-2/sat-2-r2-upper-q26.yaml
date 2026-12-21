@@ -1,0 +1,90 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q26
+slot:
+  number: 26
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: report-experimental-capability-with-caveat
+  evidence_kind: notes-1-5
+  direction: describe-without-intent-inference
+passage:
+  kind: notes
+  lead: 'A student is preparing a short museum label about an invented ceramicist, the ceramicist, and
+    has gathered these notes:'
+  notes:
+  - the ceramicist made small clay whistles in the coastal settlement of a coastal settlement.
+  - The whistles were fired in shallow pits rather than large kilns.
+  - Most surviving whistles have one finger hole; a few have two.
+  - A reconstruction experiment found that two-hole whistles could produce a lower second tone.
+  - The experiment did not establish whether the ceramicist intended the lower tone.
+  - the ceramicist's workshop also produced roof tiles.
+stem:
+- type: paragraph
+  text: Which choice best combines the notes to identify a sound difference while avoiding a claim about
+    Nemm's intention?
+options:
+  A: the ceramicist deliberately designed the few two-hole whistles to produce a lower second tone, as
+    the reconstruction confirmed; most surviving one-hole whistles came from the same coastal workshop,
+    which also produced roof tiles.
+  B: Although most surviving whistles had one finger hole and a few had two, a reconstruction found that
+    two-hole whistles could produce a lower second tone; the experiment did not establish whether the
+    ceramicist intended that effect.
+  C: Most surviving whistles had two holes and produced a lower second tone, whereas the one-hole versions
+    were fired in large kilns; the notes instead specify shallow pits for all the whistles made in the
+    coastal settlement.
+  D: At a coastal settlement, the ceramicist made whistles and roof tiles in shallow pits; because reconstructions
+    of the few two-hole whistles produced a lower tone, the ceramicist must have designed those unusual
+    examples for that sound.
+key: B
+support:
+  notes:
+  - 1
+  - 3
+  - 4
+  - 5
+rationale:
+- type: paragraph
+  text: Choice B is correct. This sentence identifies the one-hole/two-hole distinction, reports the supported
+    acoustic difference, and explicitly preserves the uncertainty about intent.
+- type: paragraph
+  text: Choice A is incorrect. The experiment found what reconstructed whistles could do, not what Nemm
+    intended; the workshop's location and other product do not establish that intention.
+- type: paragraph
+  text: Choice C is incorrect. Most surviving whistles had one hole, and all were fired in shallow pits;
+    the notes do not assign the lower tone to most whistles.
+- type: paragraph
+  text: Choice D is incorrect. The reconstruction establishes a possible sound, but the notes explicitly
+    say they do not establish Nemm's intention.
+distractors:
+- option: A
+  error: unsupported-intent
+  note: The experiment found what reconstructed whistles could do, not what Nemm intended; the workshop's
+    location and other product do not establish that intention.
+- option: C
+  error: reverses-and-invents
+  note: Most surviving whistles had one hole, and all were fired in shallow pits; the notes do not assign
+    the lower tone to most whistles.
+- option: D
+  error: omits-caveat-and-infers-intent
+  note: The reconstruction establishes a possible sound, but the notes explicitly say they do not establish
+    Nemm's intention.

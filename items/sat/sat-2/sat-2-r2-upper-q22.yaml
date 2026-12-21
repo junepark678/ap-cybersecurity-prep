@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: evidence-limited-conclusion
+  evidence_kind: map-comparison
+  direction: draw-qualified-inference
+passage:
+  kind: text
+  paragraphs:
+  - A historian comparing two municipal maps found that both show the canal ending at the same stone basin.
+    One map, however, labels a narrow channel continuing beyond the basin, whereas the other stops its
+    inked line at the basin wall. The discrepancy could reflect a later repair, a copying error, or a
+    difference in what each surveyor considered part of the canal. ______ the maps agree about the location
+    of the basin but do not establish whether the channel beyond it remained navigable.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Thus
+  B: For example
+  C: Nevertheless
+  D: Similarly
+key: A
+support:
+  quotes:
+  - the maps agree about the location
+rationale:
+- type: paragraph
+  text: Choice A is correct. The final sentence draws a cautious conclusion from the maps' agreement and
+    their unresolved difference.
+- type: paragraph
+  text: Choice B is incorrect. The sentence summarizes what can and cannot be concluded; it does not give
+    an instance of the preceding possibilities.
+- type: paragraph
+  text: Choice C is incorrect. The final point follows from the comparison rather than contradicting it.
+- type: paragraph
+  text: Choice D is incorrect. The sentence does not add a second parallel map feature; it states an inference
+    about the evidence.
+distractors:
+- option: B
+  error: example-for-conclusion
+  note: The sentence summarizes what can and cannot be concluded; it does not give an instance of the
+    preceding possibilities.
+- option: C
+  error: contrast-for-inference
+  note: The final point follows from the comparison rather than contradicting it.
+- option: D
+  error: parallelism-without-comparison
+  note: The sentence does not add a second parallel map feature; it states an inference about the evidence.
