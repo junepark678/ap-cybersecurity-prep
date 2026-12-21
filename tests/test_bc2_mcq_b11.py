@@ -30,7 +30,7 @@ def test_q12_rejects_a_changed_split_calculator_integrand() -> None:
 def test_q12_rejects_a_changed_cardioid_interval() -> None:
     item = copy.deepcopy(load("bc-2-mcq-b-q12"))
     item["calculator_path"][1]["to"] = "2*pi"
-    with pytest.raises(CheckFailure, match="split common-area integral|binding"):
+    with pytest.raises(CheckFailure, match="split union-area integral|binding"):
         machine.check_q12(item)
 
 

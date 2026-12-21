@@ -24,7 +24,7 @@ stem:
   - type: paragraph
     text: >-
       The graph shows the polar curve \(r=2+2\cos\theta\). The other boundary is the circle
-      centered at the pole with radius \(3\). This circle is dashed on the grid. What is the area common to the regions enclosed by the cardioid and
+      centered at the pole with radius \(3\). This circle is dashed on the grid. What is the area of the union of the regions enclosed by the cardioid and
       the circle, to the nearest thousandth?
   - type: figure
 figure:
@@ -39,36 +39,36 @@ figure:
     each whole radius, and the polar axis is labelled with the radii. Marked points: (r = 4, θ = 0),
     (r = 2, θ = π/2), (r = 0, θ = π) and (r = 2, θ = 3π/2).
 options:
-  A: '\(14.197\)'
-  B: '\(18.850\)'
-  C: '\(28.274\)'
-  D: '\(28.394\)'
+  A: '\(32.927\)'
+  B: '\(47.124\)'
+  C: '\(50.265\)'
+  D: '\(69.115\)'
 key: A
 solution:
   - type: paragraph
     text: >-
       Set the radii equal: \(2+2\cos\theta=3\), so \(\cos\theta=1/2\) and the intersection angles are \(-\pi/3\) and \(\pi/3\). By symmetry, integrate from 0 to \(\pi\), using the circle as the smaller radius on \([0,\pi/3]\) and the cardioid on \([\pi/3,\pi]\), then double.
   - type: math-display
-    tex: 'A=2\left[\frac{1}{2}\int_0^{\pi/3}3^2\,d\theta+\frac{1}{2}\int_{\pi/3}^{\pi}(2+2\cos\theta)^2\,d\theta\right]=7\pi-\frac{9\sqrt{3}}{2}\approx14.197'
+    tex: 'A_{\text{union}}=6\pi+9\pi-\left(7\pi-\frac{9\sqrt{3}}{2}\right)=8\pi+\frac{9\sqrt{3}}{2}\approx32.927'
 methods:
-  - name: difference-of-polar-areas
-    summary: Find the intersections, then integrate one half of the square of the smaller radius on each interval.
+  - name: smaller-radius-split
+    summary: Find the intersections and integrate one half of the square of the smaller radius on each interval to compute the intersection area.
   - name: symmetry-and-half-interval
     summary: Use symmetry about the polar axis and split the half-plane integral at the positive intersection.
 distractors:
-  - {option: B, error: use-full-cardioid, note: 'Uses the full cardioid area, 6π, or about 18.850.'}
-  - {option: C, error: use-full-disk, note: 'Uses the full disk area, 9π, or about 28.274.'}
-  - {option: D, error: omit-symmetry-half, note: 'Doubles the common area without the polar-area factor of one half, giving about 28.394.'}
+  - {option: B, error: add-overlap-twice, note: 'Adds the cardioid and disk areas without subtracting their intersection, giving about 47.124.'}
+  - {option: C, error: use-maximum-radius-disk, note: 'Uses the maximum cardioid radius as the radius of an entire disk, giving about 50.265.'}
+  - {option: D, error: use-maximum-radius-disk-with-cardioid, note: 'Combines the full cardioid with a disk of radius 4, giving 22π, or about 69.115.'}
 calculator_path:
   - op: intersect
     exprs: ["2+2*cos(x)", "3"]
     interval: ["0", "2"]
     reads: the positive intersection angle, π/3 ≈ 1.0471976 to 7 decimal places
   - op: integral
-    expr: "0.5*(3^2+(2+2*cos(x))^2-abs(3^2-(2+2*cos(x))^2))"
+    expr: "0.25*(3^2+(2+2*cos(x))^2+abs(3^2-(2+2*cos(x))^2))"
     from: "0"
     to: "pi"
-    reads: θ=π/3≈1.0471976; smaller-radius split gives circle 3π/2≈4.712389 and cardioid 7π/2-9√3/4≈2.386; doubled total 7π-9√3/2≈14.197080, rounds to 14.197.
+    reads: 32.926970, which rounds to 32.927.
 skeleton: Find the two polar intersections, use symmetry, and integrate one half the square of the smaller radius on each interval split at the positive intersection.
 params: {base: 2, amplitude: 2, circle_radius: 3, theta_start: 0, turns: 2}
 bindings:
@@ -79,5 +79,5 @@ bindings:
   - {in: figure, at: polar.theta.1, text: '<<turns>>*pi'}
   - {in: figure, at: polar.label, text: 'r = <<base>> + <<amplitude>> cos θ'}
   - {in: path, text: '<<base>>+<<amplitude>>*cos(x)'}
-  - {in: path, text: '0.5*(<<circle_radius>>^2+(<<base>>+<<amplitude>>*cos(x))^2-abs(<<circle_radius>>^2-(<<base>>+<<amplitude>>*cos(x))^2))'}
-task: What is the area common to the regions enclosed by the cardioid and the circle, to the nearest thousandth?
+  - {in: path, text: '0.25*(<<circle_radius>>^2+(<<base>>+<<amplitude>>*cos(x))^2+abs(<<circle_radius>>^2-(<<base>>+<<amplitude>>*cos(x))^2))'}
+task: What is the area of the union of the regions enclosed by the cardioid and the circle, to the nearest thousandth?
