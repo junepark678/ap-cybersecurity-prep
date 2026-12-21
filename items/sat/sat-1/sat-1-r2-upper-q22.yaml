@@ -30,34 +30,40 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. In one study, the same proportions of moss survived six and twelve months of drying, but after identical watering the six-month group greened sooner. A count of survivors can therefore conceal differences in recovery time. ______
+  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. In one study, the same proportions of moss survived six and twelve months of drying. After identical watering, the six-month group greened in 4 days and the twelve-month group in 9 days. A survival-only summary can therefore hide differences in recovery time. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "For instance, the six-month group could be matched with a group assessed after twelve months of drying, revealing that equal survival rates do not mean equal recovery times."
-  B: "For instance, the six-month group could be matched with a group assessed after twelve months of drying, confirming that equal survival rates mean equal recovery times."
-  C: "Thus, the six-month group could be matched with a group assessed after twelve months of drying, revealing that equal survival rates do not mean equal recovery times."
-  D: "Nevertheless, the six-month group could be matched with a group assessed after twelve months of drying, revealing that equal survival rates do not mean equal recovery times."
+  A: "For instance, despite the tie in survival, the twelve-month group needed 5 more days to green than the six-month group did."
+  B: "Therefore, despite the tie in survival, the twelve-month group needed 5 fewer days to green than the six-month group did."
+  C: "For instance, despite the tie in survival, the twelve-month group needed 4 more days to green than the six-month group did."
+  D: "Nevertheless, despite the tie in survival, the twelve-month group needed 5 more days to green than the six-month group did."
 key: A
 support:
   quotes:
   - the same proportions of moss survived six and twelve months of drying
-  - the six-month group greened sooner
+  - the six-month group greened in 4 days and the twelve-month group in 9 days
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The passage states the general principle that survivor counts can conceal recovery-time differences, then For instance introduces a concrete comparison of the six- and twelve-month groups. The faster greening of the six-month group shows what equal survival rates alone miss.
+    Choice A is correct. For instance introduces a concrete example of the
+    claim about what survival-only summaries hide. The 12-month group took
+    9 - 4 = 5 more days to green, even though the survival proportions tied.
 - type: paragraph
   text: >-
-    Choice B reverses the evidence: equal survival rates do not establish equal recovery times, especially since the six-month group greened sooner. Choice C repeats the valid example but Thus signals a conclusion rather than the illustration of the immediately preceding general principle. Choice D's Nevertheless signals a concession or contrast that the example does not make.
+    Choice B reverses the numerical comparison: 9 days is 5 more than 4,
+    not fewer. Choice C has the right connective but subtracts incorrectly;
+    the difference is 5 days, not 4. Choice D gives the accurate difference,
+    but Nevertheless signals a contrast or concession rather than an example
+    illustrating the preceding general claim.
 distractors:
 - option: B
-  error: unsupported-equality
-  note: Equal survival rates cannot confirm equal recovery times; the six-month group greened sooner.
+  error: reverses-comparison
+  note: The twelve-month group took 9 days and the six-month group 4, so it needed 5 more days, not 5 fewer.
 - option: C
-  error: conclusion-for-illustration
-  note: The sentence gives a concrete instance of the preceding general principle, so Thus mislabels the relationship.
+  error: arithmetic-error
+  note: The correct difference between 9 days and 4 days is 5 days, not 4.
 - option: D
   error: concession-for-illustration
-  note: The example supports the preceding principle without conceding or contrasting a claim.
+  note: The sentence illustrates the preceding general claim, so Nevertheless mislabels the relationship as a contrast or concession.
