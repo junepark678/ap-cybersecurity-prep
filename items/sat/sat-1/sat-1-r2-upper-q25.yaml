@@ -43,10 +43,10 @@ stem:
 - type: paragraph
   text: The student wants to identify the garden and its planting year, and describe its runoff as a share of the whole roof's runoff across both phases of this 2022 storm. Which choice best meets the goal without generalizing beyond this storm?
 options:
-  A: In the 2022 storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 33.75 percent of the school's total runoff across both phases.
-  B: Pinecrest Academy's rooftop garden, planted in 2019, accounted for 30 percent of the school's total runoff across both phases of a typical storm.
-  C: For a typical storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 33.75 percent of the school's total runoff across both phases.
-  D: Across both phases of the 2022 storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 30 percent of the school's total runoff.
+  A: In the 2022 storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 33.75 percent of the roof's total runoff across both phases.
+  B: Pinecrest Academy's rooftop garden, planted in 2019, accounted for 30 percent of the roof's total runoff across both phases of a typical storm.
+  C: For a typical storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 33.75 percent of the roof's total runoff across both phases.
+  D: Across both phases of the 2022 storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 30 percent of the roof's total runoff.
 key: D
 support:
   notes:
