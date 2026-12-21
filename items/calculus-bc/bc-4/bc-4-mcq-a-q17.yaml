@@ -1,0 +1,63 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q17
+slot:
+  number: 17
+  module: mcq-a
+  unit: 10
+  strand: u10-ratio
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: interval
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: solve-parameter
+    given: series-term
+    concept: ratio-test-parameter-values
+stem:
+- type: paragraph
+  text: 'Determine the convergence interval for the series:'
+- type: math-inline
+  tex: \sum_{n=<<index_start>>}^{\infty}\frac{(x-<<center>>)^n}{n}
+options:
+  A: \((1,3)\)
+  B: \([1,3]\)
+  C: \((1,3]\)
+  D: \([1,3)\)
+key: D
+solution:
+- type: paragraph
+  text: 'For \(a_n=(x-2)^n/n\), the ratio of successive absolute terms approaches \(|x-2|\). The Ratio Test gives absolute convergence when \(|x-2|<1\), or \(1<x<3\), and divergence when \(|x-2|>1\). At \(x=1\), the series is the alternating harmonic series and converges. At \(x=3\), it is the harmonic series and diverges. Therefore the interval is \([1,3)\).'
+methods:
+- name: ratio-test-and-endpoint-checks
+  summary: Compute the successive-term ratio to find the open interval, then substitute each boundary value into the original series and test it separately.
+- name: absolute-convergence-root-and-endpoints
+  summary: The root test gives radius one centered at two for absolute convergence; test the two boundary series directly, giving conditional convergence at the left endpoint and divergence at the right.
+distractors:
+- option: A
+  error: discard-convergent-alternating-endpoint
+  note: Uses the ratio-test interior as the full answer and omits the convergent alternating harmonic series at the left endpoint.
+- option: B
+  error: include-divergent-harmonic-endpoint
+  note: Includes both endpoints because they satisfy the boundary equality, without checking that the right endpoint is the divergent harmonic series.
+- option: C
+  error: include-right-endpoint-only
+  note: Checks that the right endpoint terms are positive but treats their limit as sufficient for convergence, despite the harmonic divergence.
+skeleton: Apply a convergence-radius test to a shifted power series and test each boundary series separately.
+params:
+  center: 2
+  index_start: 1
+bindings:
+- in: stem
+  at: '0'
+  text: 'For which values of \(x\) does the series \(\sum_{n=<<index_start>>}^{\infty}\frac{(x-<<center>>)^n}{n}\) converge?'
+task: 'For which values of (x) does the series \(\sum_{n=1}^{\infty}\frac{(x-2)^n}{n}\) converge?'
