@@ -80,7 +80,7 @@ parts:
           By how much does the left-endpoint estimate exceed the right-endpoint estimate of the
           net change in kiln temperature over the entire trial? Give one exact answer in degrees Celsius.
     task: 'By how much does the left-endpoint estimate exceed the right-endpoint estimate of the net change in kiln temperature over the entire trial?'
-    skeleton: Compute each endpoint sum with its interval width, then subtract the right-endpoint sum from the left-endpoint sum.
+    skeleton: Compute each left-minus-right rate difference times its interval width and add the four contributions, equivalently subtracting the right-endpoint sum from the left-endpoint sum.
     solution:
       - {type: math-display, tex: 'L=2(-1.8)+3(2.5)+4(4.1)+5(-4.1)=-0.2'}
       - {type: math-display, tex: 'R=2(2.5)+3(4.1)+4(-4.1)+5(-10.9)=-53.6'}
@@ -94,16 +94,16 @@ parts:
       - id: a1
         skill_group: 2.A-2.B
         kind: procedure
-        earns: Uses the four unequal interval widths and the appropriate endpoint rates to calculate both signed sums, then subtracts right from left.
-        not_earned: Uses a common width, averages consecutive rates, or misassigns endpoint rates or interval widths.
+        earns: Uses the four unequal interval widths and appropriate endpoint rates to calculate both signed sums and subtracts right from left, or directly adds the four width-times-left-minus-right contributions to obtain (53.4).
+        not_earned: Uses a common width, averages consecutive rates, misassigns endpoint rates or interval widths, or gives an incorrect grouped difference.
         methods: [endpoint-sums, signed-endpoint-difference]
         examples:
           earning:
-            response: '\(L=2(-1.8)+3(2.5)+4(4.1)+5(-4.1)=-0.2,\quad R=2(2.5)+3(4.1)+4(-4.1)+5(-10.9)=-53.6,\quad L-R=53.4\)'
-            verdict: 'Earned: both endpoint sums use the four correct widths, and the requested difference is exact.'
+            response: '\(2(-1.8-2.5)+3(2.5-4.1)+4(4.1-(-4.1))+5(-4.1-(-10.9))=53.4\)'
+            verdict: 'Earned: adds the four correct interval-width times endpoint-rate-difference contributions.'
           not_earning:
-            response: '\(2(-1.8)+3(2.5)+4(4.1)+5(-4.1)=-0.2\)'
-            verdict: 'Not earned: this gives only the left-endpoint sum and does not compute or subtract the right-endpoint sum.'
+            response: '\(2(-1.8-2.5)+3(2.5-4.1)+4(4.1-(-4.1))+5(-4.1-(-10.9))=54.4\)'
+            verdict: 'Not earned: the interval contributions are formed correctly, but their sum is not the required exact difference.'
       - id: a2
         skill_group: 1.E-1.F
         kind: answer
@@ -207,8 +207,9 @@ parts:
       - type: paragraph
         text: >-
           The modeled \(T\) is continuous on \([0,14]\) and differentiable in its interior.
-          Interior extrema can occur only where \(T'(t)=r(t)=0\). The graph of \(r\) crosses the axis
-          twice, and solving \(r(t)=0\) gives \(t_1\approx 0.7802361022\) and \(t_2\approx7.4352522705\).
+          Interior nonzero extrema can occur only where \(T'(t)=r(t)=0\). Solving \(r(t)=0\)
+          gives \(t_1\approx 0.7802361022\) and \(t_2\approx7.4352522705\); any point where
+          \(T(t)=720\) has zero deviation.
       - type: paragraph
         text: >-
           To see why the graph shows all the zeros, observe that \(r\) is strictly concave down
@@ -233,7 +234,7 @@ parts:
         skill_group: 1.C-1.D
         kind: setup
         setup: '\(T''(t)=r(t)=0\) for interior critical times.'
-        earns: Identifies zeros of the modeled temperature rate as the interior critical times. Accept equivalent zero or sign-change setup for the rate.
+        earns: Identifies zeros of the modeled temperature rate as candidates for interior extrema of absolute deviation, or gives an equivalent complete global argument that rules out omitted candidates. Accept equivalent zero or sign-change setup for the rate.
         not_earned: Sets the temperature or the derivative of the modeled rate equal to zero.
         methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
         examples:
@@ -247,15 +248,15 @@ parts:
         skill_group: 3.B-3.D
         kind: justification
         earns: >-
-          Applies the closed-interval test by identifying both endpoints and both interior zeros
-          of the rate as candidates for greatest absolute deviation. Explains that every time
-          \(T(t)=720\) has zero deviation, and includes the endpoints and both critical times.
+          Gives a rigorous global justification by comparing both endpoints and all interior
+          candidates, or an equivalent sign or bound argument that rules out omitted candidates.
+          Any time with \(T(t)=720\) has zero deviation and may be ruled out implicitly.
         not_earned: Omits any endpoint or interior critical candidate, or assumes a local temperature maximum gives the greatest absolute deviation.
         methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
         examples:
           earning:
-            response: 'The deviation is \(|T(t)-720|\), continuous on \([0,14]\). Its interior nonzero extrema can occur only where \(r(t)=0\); the zeros are near \(0.780\) and \(7.435\). I compare deviations at both zeros and at 0 and 14. Whenever \(T(t)=720\), deviation is zero.'
-            verdict: 'Earned: includes both endpoints, both interior critical times, and the zero-deviation case.'
+            response: 'The deviation is continuous on \([0,14]\). Its interior nonzero extrema can occur where \(r(t)=0\), near 0.780 and 7.435; I compare these with both endpoints. Any time where \(T(t)=720\) has deviation zero, so cannot exceed the positive deviation at 14.'
+            verdict: 'Earned: gives a complete closed-interval argument and rules out zero-deviation times.'
           not_earning:
             response: 'The temperature has a local maximum at the later zero, so its absolute deviation must be greatest there.'
             verdict: 'Not earned: a temperature maximum does not establish the greatest absolute deviation; the endpoint at 14 and other candidates must be checked.'
@@ -263,20 +264,17 @@ parts:
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Uses \(T(t)-720=\int_0^t r(s)\,ds\) or equivalent to evaluate and compare the absolute
-          deviations at \(t=0,t_1,t_2,14\). Concludes that the greatest deviation is positive
-          \(29.652\) degrees Celsius at \(t=14\). Accept three-place results, longer decimals
-          with the same rounded value, and equivalent evaluated values.
+          Uses \(T(t)-720=\int_0^t r(s)\,ds\) or equivalent to rigorously establish the greatest
+          absolute deviation as positive \(29.652\) degrees Celsius at \(t=14\), by evaluating all
+          required candidates or an equivalent global sign or bound argument. Accept three-place
+          results, longer decimals with the same rounded value, and equivalent evaluated values.
         not_earned: Compares rates or temperatures without taking absolute deviations, omits a candidate, or gives an incorrect deviation or time.
         depends: {rule: requires, point: c1}
         methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
         examples:
           earning:
-            response: >-
-              The candidate deviations at \(0,t_1,t_2,14\) are \(0,0.697,18.466,29.652\) degrees.
-              Thus the greatest absolute deviation is \(29.652\) degrees Celsius at \(t=14\) minutes.
-              A time with \(T(t)=720\) has deviation \(|720-720|=0\).
-            verdict: 'Earned: compares all candidate absolute deviations and identifies why a return to the initial temperature contributes zero.'
+            response: 'Because the rate is negative from the later zero through 14, the deviation increases there, so its largest value on that segment is at 14: \(|T(14)-720|=29.652\). Comparing the earlier candidates (0, 0.697, and 18.466) establishes the global maximum. Any return to 720 has zero deviation.'
+            verdict: 'Earned: a complete sign argument and necessary values establish the global maximum; zero-deviation times are ruled out.'
           not_earning:
             response: 'At \(t_2\approx7.435\), the temperature is greatest, so the greatest absolute deviation is \(18.466\) degrees Celsius.'
             verdict: 'Not earned: fails to compare the endpoint deviation of about 29.652 degrees and does not account for all candidates.'
