@@ -1,0 +1,149 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q04
+slot:
+  number: 4
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 90
+  calculator_use: fit
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: residual-from-linear-regression
+  concept: observed-minus-fitted-value
+  evidence_kind: paired-data-table
+  direction: calculate-residual
+stem:
+- type: paragraph
+  text: A technician records the setting and measured output of a device. The data are shown in the table.
+- type: table
+  columns:
+  - Setting, x
+  - Measured output, y
+  rows:
+  - - '1'
+    - '7'
+  - - '2'
+    - '10'
+  - - '3'
+    - '18'
+  - - '4'
+    - '16'
+  - - '5'
+    - '19'
+  alt: Setting, x 1, Measured output, y 7. Setting, x 2, Measured output, y 10. Setting, x 3, Measured
+    output, y 18. Setting, x 4, Measured output, y 16. Setting, x 5, Measured output, y 19.
+- type: paragraph
+  text: The least-squares line is fitted to the data. For the observation with setting 3, what is its
+    residual, defined as measured output minus the output predicted by the model?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The least-squares line is y = 3x + 5. At setting 3, the model predicts 3(3)
+    + 5 = 14. The measured output is 18, so the residual, measured minus predicted, is 18 − 14 = 4.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts the measured output from the prediction, 14 − 18, instead of
+    subtracting the prediction from the measured output.
+- type: paragraph
+  text: Choice B is incorrect. Rounds the fitted output at setting 3 from 14 to 17 before subtracting
+    it from the measured output, producing 1; the unrounded regression prediction is 14.
+- type: paragraph
+  text: Choice D is incorrect. Reports the model's predicted output 14 at setting 3 instead of subtracting
+    it from the measured output.
+distractors:
+- option: A
+  error: reverses-residual-order
+  note: Subtracts the measured output from the prediction, 14 − 18, instead of subtracting the prediction
+    from the measured output.
+- option: B
+  error: rounds-fitted-output
+  note: Rounds the fitted output at setting 3 from 14 to 17 before subtracting it from the measured output,
+    producing 1; the unrounded regression prediction is 14.
+- option: D
+  error: reports-fitted-value
+  note: Reports the model's predicted output 14 at setting 3 instead of subtracting it from the measured
+    output.
+skeleton: Fit a least-squares line to paired measurements, evaluate the model at one observed input, and
+  subtract the prediction from the observed output.
+params:
+  x1: 1
+  x2: 2
+  x3: 3
+  x4: 4
+  x5: 5
+  y1: 7
+  y2: 10
+  y3: 18
+  y4: 16
+  y5: 19
+task: For the observation with setting 3, what is its residual, defined as measured output minus the output
+  predicted by the model?
+bindings:
+- in: stem
+  text: For the observation with setting <<x3>>, what is its residual, defined as measured output minus
+    the output predicted by the model?
+- in: stem
+  text: Setting, x
+- in: stem
+  at: 1.columns.1
+  text: Measured output, y
+- in: stem
+  at: 1.rows.0.0
+  text: <<x1>>
+- in: stem
+  at: 1.rows.1.0
+  text: <<x2>>
+- in: stem
+  at: 1.rows.2.0
+  text: <<x3>>
+- in: stem
+  at: 1.rows.3.0
+  text: <<x4>>
+- in: stem
+  at: 1.rows.4.0
+  text: <<x5>>
+- in: stem
+  at: 1.rows.0.1
+  text: <<y1>>
+- in: stem
+  at: 1.rows.1.1
+  text: <<y2>>
+- in: stem
+  at: 1.rows.2.1
+  text: <<y3>>
+- in: stem
+  at: 1.rows.3.1
+  text: <<y4>>
+- in: stem
+  at: 1.rows.4.1
+  text: <<y5>>
+options:
+  A: '-4'
+  B: '1'
+  C: '4'
+  D: '14'
+key: C
+calculator_path:
+- op: evaluate
+  expr: (5*(1*7+2*10+3*18+4*16+5*19)-(1+2+3+4+5)*(7+10+18+16+19))/(5*(1^2+2^2+3^2+4^2+5^2)-(1+2+3+4+5)^2)
+  reads: '3'
+- op: evaluate
+  expr: (7+10+18+16+19)/5-3*(1+2+3+4+5)/5
+  reads: '5'
+- op: evaluate
+  expr: 18-(3*3+5)
+  reads: '4'
