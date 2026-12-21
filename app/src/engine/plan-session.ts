@@ -1,6 +1,7 @@
 import { validNumericKey } from '../contracts/route-keys';
 import type { ResponseDoc } from '../contracts/session';
 import { isRouteScorable, LEGACY_NUMERIC_GRADER, modulePolicy, NUMERIC_GRADER, partAt, routeKeyMatches, sameRule, validRouteDecision, type NumericGrader, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
+import { planAnnotationOrders, planSurfaces, PLAN_ANNOTATION_LIMIT, validPlanAnnotations, type PlanAnnotations } from './plan-annotations';
 import { isWritten, usableRubric } from './rubric';
 import { minute, remainingMs, seconds } from './time';
 import { fields, freeze, isBoundedPlanJson, maxPlanStringLength, record, validClock, validResponse } from './validation';
@@ -177,6 +178,21 @@ export async function recoverPlanRoute(
   if (plan.profile === 'sat/1') decision.counts = { correct, scorable: scorable.length };
   await checkpoint.write(identity, existing, decision);
   return decision;
+}
+
+/** Whether `payload` can replace item `id`'s annotations: its orders unused by every other item, and 400 records at most. */
+function fitsAttemptAnnotations(items: Readonly<Record<string, PlanItemState>>, id: string, payload: PlanAnnotations) {
+  const orders = planAnnotationOrders(payload);
+  const taken = new Set(orders);
+  if (taken.size !== orders.length) return false;
+  for (const [other, { annotations }] of Object.entries(items)) {
+    if (other === id || annotations === undefined) continue;
+    for (const order of planAnnotationOrders(annotations as PlanAnnotations)) {
+      if (taken.has(order)) return false;
+      taken.add(order);
+    }
+  }
+  return taken.size <= PLAN_ANNOTATION_LIMIT;
 }
 
 export function createPlanSession({ exam, id, options, clock, checkpoint, persistence, calculator: calculatorSession }: {
@@ -618,7 +634,14 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const next = { ...saved };
     const validChoice = (value: unknown) => validPlanChoice(value, profile.option_count);
     if (command.type === 'annotate') {
-      if (!isBoundedPlanJson(command.payload)) return reject();
+      // ADR 0007: a valid v1 payload for the open item's own surfaces, whose orders no other item uses, within the
+      // attempt's 400 records. Only `annotations` changes; an edit or a removal at the limit still fits.
+      // The passage surface (#373) is the item's where its loaded question or its plan record has one.
+      const question = prompts.get(item.module)?.items.find(prompt => prompt.id === item.id) as { passage?: unknown } | undefined;
+      const planned = modules.get(item.module)?.items.find(entry => entry.id === item.id) as { passage?: unknown } | undefined;
+      const surfaces = planSurfaces({ kind: item.kind, passage: question?.passage ?? planned?.passage }, profile.option_count);
+      if (!isBoundedPlanJson(command.payload) || !validPlanAnnotations(command.payload, surfaces) ||
+          !fitsAttemptAnnotations(state.items, item.id, command.payload)) return reject();
       next.annotations = structuredClone(command.payload);
     } else if (command.type === 'mark') {
       if (typeof command.marked !== 'boolean') return reject();
