@@ -1,0 +1,80 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q27
+slot:
+  number: 27
+  module: mcq-a
+  unit: 6
+  strand: u6-integral-properties
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: graph-f
+    concept: integral-from-graph-with-properties
+stem:
+- type: paragraph
+  text: The graph of \(f\) consists of the line segments shown. Evaluate the integral. \(\int_{8}^{-3}(f(x)+2)\,dx\)?
+- type: figure
+figure:
+  spec: figures/bc-1-mcq-a-q27.fig.yaml
+  svg: figures/bc-1-mcq-a-q27.svg
+  alt: Graph of the curve y = f(x) on the interval from x = −3 to 8, with 5 marked points.
+  long_description: The curve y = f(x) is drawn through the points (−3, 0), (0, 4), (2, 0), (3, −2) and (8,
+    0). The curve y = f(x) crosses the x-axis from above to below at x = 2. The curve y = f(x) has the marked
+    points (−3, 0), (0, 4), (2, 0), (3, −2) and (8, 0).
+options:
+  A: \(-26\)
+  B: \(-18\)
+  C: \(-6\)
+  D: \(-4\)
+key: A
+solution:
+- type: paragraph
+  text: From \(-3\) to \(2\), the graph encloses a triangle of area \(\frac{5\cdot 4}{2}=10\) above the axis.
+    From \(2\) to \(8\), it encloses a triangle of area \(\frac{6\cdot 2}{2}=6\) below the axis. The signed
+    integral of \(f\) from \(-3\) to \(8\) is therefore \(4\). The constant adds \(2(8-(-3))=22\) in that
+    direction. Reversing the bounds negates the sum, giving \(-26\).
+methods:
+- name: signed-triangle-areas-and-linearity
+  summary: Compute the signed areas, add the integral of the constant and reverse the sign for the orientation.
+- name: translate-the-graph
+  summary: Shift the marked graph upward and add the oriented trapezoid areas for the resulting line segments.
+distractors:
+- option: B
+  error: reverse-only-constant-integral
+  note: Use the reversed bounds for the constant but the forward bounds for the integral of f.
+- option: C
+  error: add-constant-once
+  note: Negate the forward integral of f plus the constant itself, without multiplying the constant by the
+    interval length.
+- option: D
+  error: omit-constant-integral
+  note: Use the integral of f with the stated orientation and omit the constant.
+skeleton: Combine the signed areas under a polygonal graph with the integral of a constant using reversed
+  bounds.
+params:
+  hi: 8
+  lo: -3
+  offset: 2
+bindings:
+- in: stem
+  at: '0'
+  text: The graph of \(f\) consists of the line segments shown. Evaluate the integral. \(\int_{<<hi>>}^{<<lo>>}(f(x)+<<offset>>)\,dx\)?
+- in: figure
+  at: curves.f.label
+  text: y = f(x)
+task: Evaluate the integral.

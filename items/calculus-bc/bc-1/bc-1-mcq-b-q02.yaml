@@ -1,0 +1,131 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q02
+slot:
+  number: 31
+  module: mcq-b
+  unit: 6
+  strand: u6-riemann
+  skill_group: 1.E-1.F
+  representation: tabular
+  figure: none
+  family: general
+  context: applied
+  calculator:
+    class: neutral
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 110
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: estimate
+    given: table
+    concept: trapezoidal-sum-unequal-widths
+stem:
+- type: paragraph
+  text: At a papermaking rinse station, a nozzle sends water across a pulp screen.  The table gives the flow
+    rate \(R(t)\), in liters per minute, at selected times \(t\) in minutes. Using the subintervals defined
+    by consecutive times in the table, estimate the total volume of water sent across the screen during the
+    recorded interval. Use the trapezoidal rule. Give the estimate in liters.
+- type: table
+  columns:
+  - \(t\)
+  - \(0\)
+  - \(4\)
+  - \(6\)
+  - \(9\)
+  rows:
+  - - \(R(t)\)
+    - \(18\)
+    - \(13\)
+    - \(11\)
+    - \(6\)
+  alt: Table of values. t = 0, 4, 6, 9; R(t) = 18, 13, 11, 6.
+options:
+  A: \(86.0\)
+  B: \(92.0\)
+  C: \(108.0\)
+  D: \(111.5\)
+key: D
+solution:
+- type: paragraph
+  text: For each pair of readings, multiply their average flow rate by the elapsed time. The estimates are
+    \(4\cdot\frac{18+13}{2}=62\), \(2\cdot\frac{13+11}{2}=24\), and \(3\cdot\frac{11+6}{2}=25.5\) liters.
+    The total estimate is \(111.5\) liters.
+methods:
+- name: unequal-width-trapezoidal-sum
+  summary: Find each trapezoid's area using its own width and the two recorded rates.
+- name: average-left-and-right-sums
+  summary: Average the left and right sums, weighting each reading by that rectangle's width.
+distractors:
+- option: A
+  error: omit-last-subinterval
+  note: Add the first two trapezoids and miss the final interval.
+- option: B
+  error: use-right-endpoints
+  note: Use the right endpoint rate alone for each interval.
+- option: C
+  error: assume-equal-widths
+  note: Replace all actual widths by the average width.
+scenario:
+  setting: papermaking rinse station
+  objects:
+  - pulp screen
+  - rinse nozzle
+skeleton: Approximate accumulated volume from flow observations by adding trapezoids over the actual elapsed
+  times.
+params:
+  t_a: 0
+  t_b: 4
+  t_c: 6
+  t_d: 9
+  r_a: 18
+  r_b: 13
+  r_c: 11
+  r_d: 6
+bindings:
+- in: stem
+  at: '0'
+  text: 'At a papermaking rinse station, a nozzle sends water across a pulp screen. '
+- in: stem
+  at: '0'
+  text: The table gives the flow rate \(R(t)\), in liters per minute, at selected times \(t\) in minutes.
+- in: stem
+  at: '0'
+  text: Using the subintervals defined by consecutive times in the table, estimate the total volume of water
+    sent across the screen during the recorded interval. Use the trapezoidal rule. Give the estimate in liters.
+- in: stem
+  at: 1.columns.0
+  text: \(t\)
+- in: stem
+  at: 1.columns.1
+  text: \(<<t_a>>\)
+- in: stem
+  at: 1.columns.2
+  text: \(<<t_b>>\)
+- in: stem
+  at: 1.columns.3
+  text: \(<<t_c>>\)
+- in: stem
+  at: 1.columns.4
+  text: \(<<t_d>>\)
+- in: stem
+  at: 1.rows.0.0
+  text: \(R(t)\)
+- in: stem
+  at: 1.rows.0.1
+  text: \(<<r_a>>\)
+- in: stem
+  at: 1.rows.0.2
+  text: \(<<r_b>>\)
+- in: stem
+  at: 1.rows.0.3
+  text: \(<<r_c>>\)
+- in: stem
+  at: 1.rows.0.4
+  text: \(<<r_d>>\)
+task: Use the trapezoidal rule.

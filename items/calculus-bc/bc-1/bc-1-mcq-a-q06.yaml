@@ -1,0 +1,126 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q06
+slot:
+  number: 6
+  module: mcq-a
+  unit: 3
+  strand: u3-chain
+  skill_group: 2.A-2.B
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: table
+    concept: chain-rule-from-value-table
+stem:
+- type: paragraph
+  text: The table gives values of the differentiable function \(f\) and its derivative. Let \(g(x)=f(f(x))\).
+    Find the indicated derivative. \(g'(3)\)
+- type: table
+  columns:
+  - \(x\)
+  - \(1\)
+  - \(3\)
+  - \(8\)
+  rows:
+  - - \(f(x)\)
+    - \(3\)
+    - \(8\)
+    - \(1\)
+  - - \(f'(x)\)
+    - \(2\)
+    - \(7\)
+    - \(11\)
+  alt: Table of values. x = 1, 3, 8; f(x) = 3, 8, 1; f'(x) = 2, 7, 11.
+options:
+  A: \(14\)
+  B: \(49\)
+  C: \(77\)
+  D: \(88\)
+key: C
+solution:
+- type: paragraph
+  text: The chain rule gives \(g'(x)=f'(f(x))f'(x)\). The table gives \(f(3)=8\), \(f'(8)=11\) and \(f'(3)=7\),
+    so \(g'(3)=11\cdot 7=77\).
+methods:
+- name: chain-rule
+  summary: Use the function row to find the input to the outer derivative, then multiply the two derivative
+    values.
+distractors:
+- option: A
+  error: look-up-input-in-wrong-direction
+  note: Find the input whose function value is the target input, and use the derivative at that input for
+    the outer factor.
+- option: B
+  error: reuse-inner-derivative
+  note: Evaluate the outer derivative at the original input as well.
+- option: D
+  error: use-inner-function-value
+  note: Use the inner function value for the inner derivative factor.
+skeleton: Trace the output of the inner function through the table to locate the outer derivative and multiply
+  by the inner derivative.
+params:
+  at: 3
+  x_a: 1
+  x_c: 8
+  f_a: 3
+  f_b: 8
+  f_c: 1
+  d_a: 2
+  d_b: 7
+  d_c: 11
+bindings:
+- in: stem
+  at: '0'
+  text: The table gives values of the differentiable function \(f\) and its derivative. Let \(g(x)=f(f(x))\).
+    Find the indicated derivative. \(g'(<<at>>)\)
+- in: stem
+  at: 1.columns.0
+  text: \(x\)
+- in: stem
+  at: 1.columns.1
+  text: \(<<x_a>>\)
+- in: stem
+  at: 1.columns.2
+  text: \(<<at>>\)
+- in: stem
+  at: 1.columns.3
+  text: \(<<x_c>>\)
+- in: stem
+  at: 1.rows.0.0
+  text: \(f(x)\)
+- in: stem
+  at: 1.rows.0.1
+  text: \(<<f_a>>\)
+- in: stem
+  at: 1.rows.0.2
+  text: \(<<f_b>>\)
+- in: stem
+  at: 1.rows.0.3
+  text: \(<<f_c>>\)
+- in: stem
+  at: 1.rows.1.0
+  text: \(f'(x)\)
+- in: stem
+  at: 1.rows.1.1
+  text: \(<<d_a>>\)
+- in: stem
+  at: 1.rows.1.2
+  text: \(<<d_b>>\)
+- in: stem
+  at: 1.rows.1.3
+  text: \(<<d_c>>\)
+task: Find the indicated derivative.

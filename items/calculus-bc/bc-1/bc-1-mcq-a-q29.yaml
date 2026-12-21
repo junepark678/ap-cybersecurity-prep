@@ -1,0 +1,71 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q29
+slot:
+  number: 29
+  module: mcq-a
+  unit: 9
+  strand: u9-polar-derivative
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: polar
+    concept: polar-slope-at-angle
+stem:
+- type: paragraph
+  text: A polar curve is given by \(r=8\sin\theta+5\cos\theta\). Find the tangent slope at the indicated
+    angle. \(\theta=\frac{\pi}{4}\)
+options:
+  A: \(-1.600\)
+  B: \(-0.625\)
+  C: \(1.000\)
+  D: \(1.600\)
+key: A
+solution:
+- type: paragraph
+  text: Use \(x=r\cos\theta\) and \(y=r\sin\theta\). At \(\theta=\frac{\pi}{4}\), both sine and cosine equal
+    \(\frac{\sqrt{2}}{2}\), so \(r=\frac{13\sqrt{2}}{2}\) and \(r'=\frac{3\sqrt{2}}{2}\). The product rule
+    gives \(\frac{dx}{d\theta}=r'\cos\theta-r\sin\theta=-5\) and \(\frac{dy}{d\theta}=r'\sin\theta+r\cos\theta=8\).
+    The resulting slope is \(-\frac{8}{5}\).
+methods:
+- name: polar-to-parametric
+  summary: Differentiate both Cartesian coordinates with respect to the angle and divide.
+- name: cartesian-circle
+  summary: Rewrite the curve as a circle using the polar identities and implicitly differentiate its Cartesian
+    equation.
+distractors:
+- option: B
+  error: invert-parametric-slope
+  note: Divide the horizontal derivative by the vertical derivative.
+- option: C
+  error: use-radial-line-slope
+  note: Use the slope of the line through the origin and the point on the curve.
+- option: D
+  error: take-absolute-slope
+  note: Use the magnitude of the derivative ratio and discard its sign.
+skeleton: Convert the polar radius to Cartesian coordinates and compare their derivatives at the angle where
+  sine equals cosine.
+params:
+  a: 8
+  b: 5
+  divisor: 4
+bindings:
+- in: stem
+  at: '0'
+  text: A polar curve is given by \(r=<<a>>\sin\theta+<<b>>\cos\theta\). Find the tangent slope at the indicated
+    angle. \(\theta=\frac{\pi}{<<divisor>>}\)
+task: Find the tangent slope at the indicated angle.

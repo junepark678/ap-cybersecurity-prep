@@ -1,0 +1,69 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q02
+slot:
+  number: 2
+  module: mcq-a
+  unit: 1
+  strand: u1-limit-algebraic
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: limit-by-conjugate
+stem:
+- type: paragraph
+  text: Evaluate the limit. \(\lim_{x\to 0}\frac{\sqrt{25+24x}-5}{3x}\).
+options:
+  A: \(0.80\)
+  B: \(1.25\)
+  C: \(2.40\)
+  D: \(8.00\)
+key: A
+solution:
+- type: paragraph
+  text: Multiply the numerator and denominator by the conjugate \(\sqrt{25+24x}+5\). The new numerator is
+    \(24x\). For \(x\ne 0\), cancel \(x\) to get \(\frac{24}{3(\sqrt{25+24x}+5)}\). Substitution now gives
+    \(\frac{24}{30}=0.8\).
+methods:
+- name: conjugate
+  summary: Rationalize the numerator and cancel the factor of x.
+- name: derivative-definition
+  summary: Read the limit as one third of the derivative of the square-root function at zero and use the
+    chain rule.
+distractors:
+- option: B
+  error: reverse-limit-quotient
+  note: Take the limit of the reciprocal of the original quotient.
+- option: C
+  error: omit-denominator-coefficient
+  note: Cancel x and drop its coefficient from the denominator.
+- option: D
+  error: omit-conjugate-factor
+  note: Expand the product in the numerator but omit the conjugate in the denominator.
+skeleton: Rationalize the square-root difference, cancel the vanishing linear factor, and substitute.
+params:
+  center: 0
+  square: 25
+  rate: 24
+  root: 5
+  scale: 3
+bindings:
+- in: stem
+  at: '0'
+  text: Evaluate the limit. \(\lim_{x\to <<center>>}\frac{\sqrt{<<square>>+<<rate>>x}-<<root>>}{<<scale>>x}\).
+task: Evaluate the limit.

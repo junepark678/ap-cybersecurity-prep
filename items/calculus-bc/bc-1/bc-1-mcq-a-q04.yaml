@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q04
+slot:
+  number: 4
+  module: mcq-a
+  unit: 10
+  strand: u10-geometric
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: series-term
+    concept: geometric-sum-shifted-index
+stem:
+- type: paragraph
+  text: Find the sum of the series. \(\sum_{n=2}^{\infty}140(0.3)^n\)?
+options:
+  A: \(12.6\)
+  B: \(18.0\)
+  C: \(42.0\)
+  D: \(200.0\)
+key: B
+solution:
+- type: paragraph
+  text: The first term is \(140(0.3)^2=12.6\), and successive terms have ratio \(0.3\). Since this ratio
+    has magnitude less than one, the sum is \(\frac{12.6}{1-0.3}=18\).
+methods:
+- name: geometric-series-formula
+  summary: Use the actual first term and divide by one minus the common ratio.
+- name: index-shift
+  summary: Factor out the initial power and apply the geometric sum starting at exponent zero.
+distractors:
+- option: A
+  error: first-term-only
+  note: Use the first term as the sum.
+- option: C
+  error: divide-by-ratio
+  note: Divide the first term by the common ratio instead of by one minus the ratio.
+- option: D
+  error: ignore-starting-index
+  note: Use the coefficient as the first term, as if the series began at exponent zero.
+skeleton: Identify the actual first term of a geometric series whose index starts after zero and sum it.
+params:
+  start: 2
+  scale: 140
+  ratio: '0.3'
+bindings:
+- in: stem
+  at: '0'
+  text: Find the sum of the series. \(\sum_{n=<<start>>}^{\infty}<<scale>>(<<ratio>>)^n\)?
+task: Find the sum of the series.
