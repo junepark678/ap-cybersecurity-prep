@@ -1,0 +1,83 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q05
+slot:
+  number: 34
+  module: mcq-b
+  unit: 9
+  strand: u9-planar-motion
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: parametric
+    concept: planar-distance-traveled
+stem:
+  - type: paragraph
+    text: >-
+      A particle moves in the \(xy\)-plane so that its position at time \(t\) is \((x(t), y(t))\),
+      where \(x(t) = t^2\) and \(y(t) = 5\sin t\). Consider the time interval \(0 \le t \le 3\).
+      What is the total distance traveled by the particle during this time interval?
+options:
+  A: '\(9.028\)'
+  B: '\(14.052\)'
+  C: '\(18.294\)'
+  D: '\(71.754\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      The velocity components are \(x'(t) = 2t\) and \(y'(t) = 5\cos t\), so the speed is
+      \(\sqrt{(2t)^2 + (5\cos t)^2}\). The total distance traveled is the integral of the speed
+      over the time interval, which the calculator evaluates.
+  - type: math-display
+    tex: '\int_0^3 \sqrt{(2t)^2 + (5\cos t)^2}\, dt \approx 14.052'
+methods:
+  - name: integrate-the-speed-with-the-calculator
+    summary: >-
+      Differentiate both components by hand, write the speed as the square root of the sum of
+      squares and integrate it over the interval with the calculator.
+distractors:
+  - option: A
+    error: displacement-instead-of-distance
+    note: >-
+      Found the straight-line distance between the positions at \(t = 0\) and \(t = 3\), which is
+      the size of the displacement, not the distance along the path.
+  - option: C
+    error: added-the-component-speeds
+    note: >-
+      Integrated \(|x'(t)| + |y'(t)|\), the sum of the speeds in each coordinate, instead of the
+      square root of the sum of the squares.
+  - option: D
+    error: omitted-the-square-root-of-the-speed
+    note: >-
+      Integrated \((x'(t))^2 + (y'(t))^2\), the square of the speed, with no square root.
+calculator_path:
+  - op: integral
+    expr: "sqrt((2*x)^2+(5*cos(x))^2)"
+    from: "0"
+    to: "3"
+    reads: the integral of the speed from t = 0 to t = 3, 14.0521 to 4 decimal places
+skeleton: >-
+  Differentiate each component of a parametric position, then integrate the speed over a time
+  interval to find the total distance traveled, using the calculator's definite integral.
+params:
+  x_power: 2
+  y_amplitude: 5
+  t_start: 0
+  t_end: 3
+bindings:
+  - {in: stem, text: 'A particle moves in the \(xy\)-plane so that its position at time \(t\) is \((x(t), y(t))\), where \(x(t) = t^<<x_power>>\) and \(y(t) = <<y_amplitude>>\sin t\).'}
+  - {in: stem, text: 'Consider the time interval \(<<t_start>> \le t \le <<t_end>>\).'}
+task: 'What is the total distance traveled by the particle during this time interval?'

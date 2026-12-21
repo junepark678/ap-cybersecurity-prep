@@ -1,0 +1,84 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q12
+slot:
+  number: 41
+  module: mcq-b
+  unit: 3
+  strand: u3-inverse
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [root, derivative]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: inverse-derivative-numerical-preimage
+stem:
+  - type: paragraph
+    text: >-
+      The function \(f\) is defined by \(f(x) = 3x + e^{x/2}\) for all real numbers \(x\). Let
+      \(g\) be the inverse function of \(f\), and let \(c = 8\). What is the value of
+      \(g'(c)\)?
+options:
+  A: '\(0.033\)'
+  B: '\(0.055\)'
+  C: '\(0.235\)'
+  D: '\(4.250\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      Since \(f'(x) = 3 + \frac{1}{2}e^{x/2} > 0\), \(f\) is one-to-one and the derivative of its
+      inverse is \(g'(c) = \frac{1}{f'(g(c))}\). The number \(g(8)\) is the solution of \(f(x) =
+      8\), which the calculator finds as \(x \approx 1.8331\). Then \(f'(1.8331) \approx 4.2503\),
+      so \(g'(8) = \frac{1}{4.2503} \approx 0.235\).
+methods:
+  - name: inverse-derivative-formula-with-a-numerical-preimage
+    summary: >-
+      Solve \(f(x) = c\) with the calculator to find \(g(c)\), find \(f'\) at that number with
+      the calculator's derivative, and take the reciprocal.
+distractors:
+  - option: A
+    error: derivative-at-c-instead-of-at-g-of-c
+    note: >-
+      Evaluated \(f'\) at \(c = 8\) instead of at \(g(8)\), giving \(\frac{1}{f'(8)}\).
+  - option: B
+    error: squared-the-derivative-in-the-reciprocal
+    note: >-
+      Used \(\frac{1}{(f'(g(c)))^2}\), mixing the formula for the inverse with the rule for the
+      derivative of a reciprocal.
+  - option: D
+    error: forgot-the-reciprocal
+    note: >-
+      Gave \(f'(g(c))\) and forgot that \(g'(c)\) is its reciprocal.
+calculator_path:
+  - op: root
+    expr: "3*x+exp(x/2)-8"
+    interval: ["0", "4"]
+    reads: the solution of f(x) = 8, which is g(8), 1.8331122 to 7 decimal places
+  - op: derivative
+    expr: "3*x+exp(x/2)"
+    at: "1.8331122"
+    reads: the derivative of f at g(8), 4.2503 to 4 decimal places; its reciprocal is the answer
+skeleton: >-
+  Find the derivative of an inverse function at a point when the preimage of the point is found
+  numerically, using the reciprocal of the derivative of the function at that preimage.
+params:
+  linear_coefficient: 3
+  exp_divisor: 2
+  target: 8
+bindings:
+  - {in: stem, text: 'The function \(f\) is defined by \(f(x) = <<linear_coefficient>>x + e^{x/<<exp_divisor>>}\) for all real numbers \(x\).'}
+  - {in: stem, text: 'Let \(g\) be the inverse function of \(f\), and let \(c = <<target>>\).'}
+  - {in: path, text: '<<linear_coefficient>>*x+exp(x/<<exp_divisor>>)'}
+task: 'What is the value of \(g''(c)\)?'

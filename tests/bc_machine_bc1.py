@@ -23,6 +23,7 @@ Two methods per item share no code:
 
 from __future__ import annotations
 
+import importlib
 import math
 import re
 import sys
@@ -979,6 +980,21 @@ CHECKS = {
     "bc-1-mcq-b-q09": check_b_q09,
     "bc-1-mcq-b-q11": check_b_q11,
 }
+
+
+def fold_in_batches() -> None:
+    """Add the checks of the drafting batches (`bc_machine_bc1_<batch>.py`, issue #355) to CHECKS
+    and to this module's names, so the guards and the ledger test read them like the pilot's. A
+    batch module that is still being imported (it imported this one first) has no CHECKS yet and
+    is skipped; the import that is running folds it in."""
+    for path in sorted(Path(__file__).parent.glob("bc_machine_bc1_*.py")):
+        batch = getattr(importlib.import_module(path.stem), "CHECKS", {})
+        for item, check in batch.items():
+            CHECKS[item] = check
+            globals()[check.__name__] = check
+
+
+fold_in_batches()
 
 
 def records() -> dict[str, dict[str, Any]]:

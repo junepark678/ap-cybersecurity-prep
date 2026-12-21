@@ -1,0 +1,93 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q07
+slot:
+  number: 36
+  module: mcq-b
+  unit: 6
+  strand: u6-accumulation-function
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [root, integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: integral-fn
+    concept: accumulation-maximum-value
+stem:
+  - type: paragraph
+    text: >-
+      The function \(F\) is defined by \(F(x) = 3 + \int_0^x \left(4\cos t - \frac{t}{2}\right)
+      dt\) on the closed interval \(0 \le x \le 10\). What is the maximum value of \(F\) on this
+      interval?
+options:
+  A: '\(-24.176\)'
+  B: '\(3.452\)'
+  C: '\(6.452\)'
+  D: '\(6.939\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      By the Fundamental Theorem of Calculus, \(F'(x) = 4\cos x - \frac{x}{2}\). On \(0 \le x \le
+      10\) this is zero at \(x \approx 1.3955\), \(5.4643\) and \(6.8307\), and \(F'\) changes from
+      positive to negative at the first and the last. The candidates for the maximum are the
+      endpoints and these two points: \(F(0) = 3\), \(F(1.3955) \approx 6.452\), \(F(6.8307)
+      \approx -6.582\) and \(F(10) \approx -24.176\). The maximum value is \(F(1.3955)\).
+  - type: math-display
+    tex: 'F(1.3955) = 3 + \int_0^{1.3955} \left(4\cos t - \frac{t}{2}\right) dt \approx 3 + 3.452 = 6.452'
+methods:
+  - name: zeros-of-the-integrand-and-candidates
+    summary: >-
+      Find where the integrand, which is \(F'\), changes sign with the calculator, evaluate
+      \(F\) at each such point and at the endpoints with the calculator's integral, and add the
+      initial value.
+distractors:
+  - option: A
+    error: evaluated-at-the-right-endpoint
+    note: >-
+      Evaluated \(F(10)\), the value at the right endpoint, instead of the value where \(F'\)
+      changes from positive to negative.
+  - option: B
+    error: left-out-the-initial-value
+    note: >-
+      Found the right zero and the integral from 0 to it, 3.452, but did not add the constant 3
+      in the definition of \(F\).
+  - option: D
+    error: integrated-only-the-cosine-term
+    note: >-
+      Integrated only \(4\cos t\) from 0 to the zero, \(4\sin(1.3955)\), and added 3, leaving out
+      the term \(-\frac{t}{2}\).
+calculator_path:
+  - op: root
+    expr: "4*cos(x)-x/2"
+    interval: ["0", "3"]
+    reads: the first zero of F', 1.3954661 to 7 decimal places, where F' changes from positive to negative
+  - op: integral
+    expr: "4*cos(x)-x/2"
+    from: "0"
+    to: "1.3954661"
+    reads: the integral from 0 to the zero, 3.4518 to 4 decimal places; adding the 3 gives F at the zero
+skeleton: >-
+  Find the zeros of the integrand of an accumulation function, compare the value at the zero where
+  it changes from positive to negative with the values at the other zeros and the endpoints, and
+  add the constant to the integral up to that zero.
+params:
+  initial_value: 3
+  amplitude: 4
+  divisor: 2
+  lower: 0
+  upper: 10
+bindings:
+  - {in: stem, text: 'The function \(F\) is defined by \(F(x) = <<initial_value>> + \int_<<lower>>^x \left(<<amplitude>>\cos t - \frac{t}{<<divisor>>}\right) dt\) on the closed interval \(<<lower>> \le x \le <<upper>>\).'}
+  - {in: path, text: '<<amplitude>>*cos(x)-x/<<divisor>>'}
+task: 'What is the maximum value of \(F\) on this interval?'

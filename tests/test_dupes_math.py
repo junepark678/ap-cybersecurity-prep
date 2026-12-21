@@ -181,7 +181,7 @@ def bc_bank(root: Path = BC_ITEMS) -> Any:
 
 def test_the_loader_reads_every_bc_field_of_the_pilot_records() -> None:
     bank = bc_bank()
-    assert len(bank.units) == 8
+    assert len(bank.units) == len(list(BC_ITEMS.glob("*.yaml")))
     for unit in bank.units:
         assert unit.exam == "bc-1", unit.id
         assert unit.body and len(unit.options) == 4, unit.id

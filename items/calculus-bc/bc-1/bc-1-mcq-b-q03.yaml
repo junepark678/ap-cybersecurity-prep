@@ -1,0 +1,93 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q03
+slot:
+  number: 32
+  module: mcq-b
+  unit: 5
+  strand: u5-first-derivative
+  skill_group: 2.C-2.E
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [plot, root]}
+  answer_form: exact-number
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: count
+    given: derivative-formula
+    concept: count-relative-minima-from-derivative-formula
+stem:
+  - type: paragraph
+    text: >-
+      The derivative of a function \(f\) is given by \(f'(x) = \frac{x}{6} - 4\sin(3x)\) for all
+      real numbers \(x\). Consider the open interval \((0, 19)\). How many relative minima does
+      \(f\) have on this interval?
+options:
+  A: '\(2\)'
+  B: '\(5\)'
+  C: '\(8\)'
+  D: '\(9\)'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      A relative minimum of \(f\) occurs where \(f'\) changes from negative to positive. Plot
+      \(f'\) on \(0 \le x \le 19\) and find its zeros. For small positive \(x\) we have \(f'(x) <
+      0\), and the graph crosses the \(x\)-axis 17 times in the interval, alternately from below
+      to above and from above to below. The 9 crossings from below to above are at \(x \approx
+      1.033\), \(3.098\), \(5.164\), \(7.228\), \(9.292\), \(11.355\), \(13.416\), \(15.474\) and
+      \(17.529\), so \(f\) has 9 relative minima.
+methods:
+  - name: plot-the-derivative-and-count-upward-crossings
+    summary: >-
+      Plot the derivative on the whole interval and count the zeros where its graph passes from
+      below the axis to above it.
+  - name: find-the-zeros-and-test-the-signs
+    summary: >-
+      Find each zero of the derivative with the calculator and check the sign of the derivative
+      on each side to classify it.
+distractors:
+  - option: A
+    error: counted-only-a-window-ending-at-five
+    note: >-
+      Left the window at \(-5 \le x \le 5\) and counted only the relative minima that show in it,
+      the ones at \(x \approx 1.033\) and \(3.098\).
+  - option: B
+    error: counted-only-a-window-ending-at-ten
+    note: >-
+      Left the window at \(-10 \le x \le 10\) and counted only the relative minima that show in
+      it, the ones at \(x \approx 1.033\), \(3.098\), \(5.164\), \(7.228\) and \(9.292\).
+  - option: C
+    error: counted-the-relative-maxima
+    note: >-
+      Counted the zeros where \(f'\) changes from positive to negative, which are relative maxima
+      of \(f\), not relative minima.
+calculator_path:
+  - op: plot
+    expr: "x/6-4*sin(3*x)"
+    reads: the graph of f' on 0 to 19, to see where it crosses the x-axis from below to above
+  - op: root
+    expr: "x/6-4*sin(3*x)"
+    interval: ["0.5", "1.5"]
+    reads: the first zero of f', 1.0328 to 4 decimal places, where f' changes from negative to positive; each later zero is found the same way
+skeleton: >-
+  Count the zeros at which a derivative changes from negative to positive over an interval, for a
+  derivative that is a linear term minus a sine term with a scaled argument.
+params:
+  slope_divisor: 6
+  amplitude: 4
+  frequency: 3
+  lower: 0
+  upper: 19
+bindings:
+  - {in: stem, text: 'The derivative of a function \(f\) is given by \(f''(x) = \frac{x}{<<slope_divisor>>} - <<amplitude>>\sin(<<frequency>>x)\) for all real numbers \(x\).'}
+  - {in: stem, text: 'Consider the open interval \((<<lower>>, <<upper>>)\).'}
+  - {in: path, text: 'x/<<slope_divisor>>-<<amplitude>>*sin(<<frequency>>*x)'}
+task: 'How many relative minima does \(f\) have on this interval?'

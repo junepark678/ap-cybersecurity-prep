@@ -1,8 +1,8 @@
 # Plan-phase check ledger of bc-1 (protocol bc-checks/1). It records only checks that
 # happened: the structural validator run (bc-1-E001) and the independent editorial plan review
-# (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Eight
-# pilot items are `drafted` (issue #355): each has an author-side row with its machine record and
-# screens and no solve yet. The other 40 slots are `planned` and have no row.
+# (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Fifteen
+# items are `drafted` (issue #355): each has an author-side row with its machine record and
+# screens and no solve yet. The other 33 slots are `planned` and have no row.
 # A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
 # "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-1`.
 schema_version: 1
@@ -100,25 +100,25 @@ inventory:
   state: planned
 - id: bc-1-mcq-b-q01
   slot_sha256: f3c2af2369043cf6777eb4772203499606ded40774d2c0a88b6bf17b922bfca2
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q02
   slot_sha256: 520495a1d9bc43f13ad7276302af184f7c74cbc5ca45502a14f94d0f22c22df0
   state: planned
 - id: bc-1-mcq-b-q03
   slot_sha256: 5f3165705a6e867c50d0c5b709a803717a43a8ba50ad5ee73c33a4a652df6034
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q04
   slot_sha256: 3bab5dd2cbbb5f7ca84237a452d56fc68d927db0d901a2db4c1833222195b60a
   state: drafted
 - id: bc-1-mcq-b-q05
   slot_sha256: 82a21f5cff23ff18f27fa5d4834d265812a8255b8e3c9fc0c490980341e479f5
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q06
   slot_sha256: acb31c84e69e480fb87da06217d1cfeacffdc63cb571ac8a2fd99356d7208732
   state: planned
 - id: bc-1-mcq-b-q07
   slot_sha256: ebc9d5adbe12232351caba69cada1191264560cb5cde7018de6e154e11da127e
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q08
   slot_sha256: 6c78949b4ff8e049686f867256a8557ab71ed2ad975971b2ac429c9a96b66c2a
   state: planned
@@ -127,16 +127,16 @@ inventory:
   state: drafted
 - id: bc-1-mcq-b-q10
   slot_sha256: 7a737f19a078822965220565d60a272420aa96675fcd3c0e364ad6d9ac182920
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q11
   slot_sha256: 256fc5434b49de2a41ef5eb64ce2d6fab49a85efe6b24d44abe6eb07d3c7aeee
   state: drafted
 - id: bc-1-mcq-b-q12
   slot_sha256: 4d02973a1d8877f0bc8d3f3224f3f14891a786cda4be11d4046714e2322a23df
-  state: planned
+  state: drafted
 - id: bc-1-mcq-b-q13
   slot_sha256: c716b924ba7ab5791cd6abfac81aae4dca16d313513757d75876323151d83a50
-  state: planned
+  state: drafted
 - id: bc-1-frq-a-q01
   slot_sha256: b5095eff2a6a071507c26631f3e895f280663b809725891d30d3554d7af3038f
   state: planned
@@ -389,6 +389,91 @@ rows:
       detail: author-side row; time is judged after the blind solves
   status: agree
   adjudication: null
+- item: bc-1-mcq-b-q01
+  response_format: choice-4
+  item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: A
+  key_value: '3.705'
+  solves: []
+  machine:
+    kind: numeric
+    reference: '3.704750029072'
+    methods:
+    - product-and-chain-rule
+    - richardson-central-difference
+    agreement: '9.2e-14'
+    rounded: '3.705'
+    truncated: '3.704'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
+        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+    clues:
+      result: clear
+      detail: Options are plain numbers in ascending order; the key is the smallest and no other option
+        is a rounding variant of it, each being a named error (a secant slope, the function value, a dropped
+        chain-rule factor). No option is a number printed in the stem.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-b-q03
+  response_format: choice-4
+  item_hash: 4a5cce8a28ee6f5a4f51a2c01e8dca3a6dfa6fb8e0481445a78104a39ae83afc
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: D
+  key_value: '9'
+  solves: []
+  machine:
+    kind: numeric
+    reference: '9'
+    methods:
+    - sign-changes-of-the-derivative
+    - local-minima-of-the-antiderivative
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
+        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+    clues:
+      result: clear
+      detail: Options are four counts with no sum, difference, half or double of another, so the options
+        give no arithmetic path to the key; the key is the largest count, and each other count is a named
+        error (the maxima, and the minima visible in two plotting windows). No option is a number printed
+        in the stem.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
 - item: bc-1-mcq-b-q04
   response_format: choice-4
   item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
@@ -417,6 +502,91 @@ rows:
       detail: The four statements have one shape and one length, differing only in "at least", "exactly"
         or "at most" and in the count; no option reuses a word of the stem that the others lack, and each
         of "exactly", "at most" and the count one higher is a single named misreading.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-b-q05
+  response_format: choice-4
+  item_hash: a79617653633779b072ca5ace91fd5d2b3f547cb476485e368dba624d6852eea
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: B
+  key_value: '14.052'
+  solves: []
+  machine:
+    kind: numeric
+    reference: '14.05222365231'
+    methods:
+    - speed-gauss-kronrod
+    - speed-romberg
+    agreement: '0'
+    rounded: '14.052'
+    truncated: '14.052'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
+        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+    clues:
+      result: clear
+      detail: Options are plain numbers in ascending order; the key is not the first or last, none is
+        printed in the stem, and each other option is a named error (the displacement, the sum of the
+        component speeds, the square of the speed).
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-b-q07
+  response_format: choice-4
+  item_hash: b2927fbdc805c043d5f4dc5c69807a2585e23a623422bf42abebde95b2ffc64f
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: C
+  key_value: '6.452'
+  solves: []
+  machine:
+    kind: numeric
+    reference: '6.451844551104'
+    methods:
+    - zeros-of-the-integrand-gauss-kronrod
+    - antiderivative-newton
+    agreement: '0'
+    rounded: '6.452'
+    truncated: '6.451'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
+        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+    clues:
+      result: clear
+      detail: Options are plain numbers in ascending order; the key is the third, none is printed in the
+        stem, and each other option is a named error (the right end point, the constant left out, the
+        cosine term alone); the key and the left-out-constant option differ by the stem's 3, as such a
+        pair always does.
     figure:
       result: n/a
       detail: no figure
@@ -470,6 +640,48 @@ rows:
       detail: author-side row; time is judged after the blind solves
   status: agree
   adjudication: null
+- item: bc-1-mcq-b-q10
+  response_format: choice-4
+  item_hash: 29341e6541e1dc3d1260b267d4a640ec997e9f39138b7e0b1eb507d3cf19c607
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: B
+  key_value: '6.733'
+  solves: []
+  machine:
+    kind: numeric
+    reference: '6.732605524408'
+    methods:
+    - critical-point-bisection
+    - golden-section-search
+    agreement: '1.6e-15'
+    rounded: '6.733'
+    truncated: '6.732'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
+        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+    clues:
+      result: clear
+      detail: Options are plain numbers in ascending order; the key is the second, none is printed in
+        the stem, and each other option is a named error (the x-coordinate, the smaller end-point value,
+        the absolute maximum), so no distractor is a rounding variant of the key.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
 - item: bc-1-mcq-b-q11
   response_format: choice-4
   item_hash: 4b32452af26a605c7b13a7b72080bc726f81827fa1cd7d8178721d5b04628c8f
@@ -504,6 +716,90 @@ rows:
       result: clear
       detail: 'The SVG is generated from its spec and read back by the figure checker: every marked point
         lies within half a minor grid unit of the function, and the alt text does not state the key.'
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-b-q12
+  response_format: choice-4
+  item_hash: 918ba72d072838b3fd47e93da337201c140b6db8a14415ea9cfca9e2194b357b
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: C
+  key_value: '0.235'
+  solves: []
+  machine:
+    kind: numeric
+    reference: '0.2352757529497'
+    methods:
+    - reciprocal-of-f-prime-at-the-preimage
+    - difference-of-the-inverse
+    agreement: '5.3e-16'
+    rounded: '0.235'
+    truncated: '0.235'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
+        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+    clues:
+      result: clear
+      detail: Options are plain numbers in ascending order; the key is the third, none is printed in the
+        stem, and each other option is a named error (f' at c, the squared reciprocal, no reciprocal),
+        so none is a rounding variant of the key.
+    figure:
+      result: n/a
+      detail: no figure
+    scope:
+      result: n/a
+      detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-mcq-b-q13
+  response_format: choice-4
+  item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  key: B
+  key_value: '0.383'
+  solves: []
+  machine:
+    kind: numeric
+    reference: '0.3831630704863'
+    methods:
+    - function-minus-polynomial
+    - sum-of-the-omitted-terms
+    agreement: '0'
+    rounded: '0.383'
+    truncated: '0.383'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
+        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+    clues:
+      result: clear
+      detail: Options are plain numbers in ascending order; the key is the second, none is printed in
+        the stem, and each other option is a named error (the polynomial of sin x, the Lagrange bound,
+        the linear polynomial alone), so no distractor is a rounding variant of the key.
+    figure:
+      result: n/a
+      detail: no figure
     scope:
       result: n/a
       detail: multiple-choice item
