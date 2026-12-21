@@ -30,33 +30,34 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. In one study, the same proportions of moss survived six and twelve months of drying, but after identical watering the six-month group greened sooner. ______
+  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. In one study, the same proportions of moss survived six and twelve months of drying, but after identical watering the six-month group greened sooner. A count of survivors can therefore conceal differences in recovery time. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "Thus, a survival count alone can conceal differences in how long recovery takes."
-  B: "For example, a survival count alone can conceal differences in how long recovery takes."
-  C: "Thus, a survival count alone fully describes the effects of drought because the same proportion survived."
-  D: "For example, a survival count alone fully describes the effects of drought because the same proportion survived."
+  A: "For instance, the six-month group could be matched with a group assessed after twelve months of drying, revealing that equal survival rates do not mean equal recovery times."
+  B: "For instance, the six-month group could be matched with a group assessed after twelve months of drying, confirming that equal survival rates mean equal recovery times."
+  C: "Thus, the six-month group could be matched with a group assessed after twelve months of drying, revealing that equal survival rates do not mean equal recovery times."
+  D: "Nevertheless, the six-month group could be matched with a group assessed after twelve months of drying, revealing that equal survival rates do not mean equal recovery times."
 key: A
 support:
   quotes:
   - the same proportions of moss survived six and twelve months of drying
+  - the six-month group greened sooner
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The passage reports equal proportions surviving but faster greening in the six-month group after identical watering. Thus draws the supported implication: a survival count can miss a difference in recovery time.
+    Choice A is correct. The passage states the general principle that survivor counts can conceal recovery-time differences, then For instance introduces a concrete comparison of the six- and twelve-month groups. The faster greening of the six-month group shows what equal survival rates alone miss.
 - type: paragraph
   text: >-
-    Choice B reaches the supported inference, but For example presents it as an illustration even though the preceding study result supports it as a consequence. Choice C uses the consequence connective, but equal survival proportions do not show that a count fully describes drought effects; the reported difference in greening time shows otherwise. Choice D has the same unsupported interpretation, and For example does not express the conclusion relationship.
+    Choice B reverses the evidence: equal survival rates do not establish equal recovery times, especially since the six-month group greened sooner. Choice C repeats the valid example but Thus signals a conclusion rather than the illustration of the immediately preceding general principle. Choice D's Nevertheless signals a concession or contrast that the example does not make.
 distractors:
 - option: B
-  error: example-for-consequence
-  note: The reported difference supports the inference, but For example frames the conclusion as an illustration.
+  error: unsupported-equality
+  note: Equal survival rates cannot confirm equal recovery times; the six-month group greened sooner.
 - option: C
-  error: survival-count-overclaim
-  note: Equal survival proportions do not fully describe drought effects because the passage reports different recovery times.
+  error: conclusion-for-illustration
+  note: The sentence gives a concrete instance of the preceding general principle, so Thus mislabels the relationship.
 - option: D
-  error: example-for-overclaim
-  note: For example supplies the wrong relationship, and the claim that the count fully describes drought effects conflicts with the different recovery times.
+  error: concession-for-illustration
+  note: The example supports the preceding principle without conceding or contrasting a claim.
