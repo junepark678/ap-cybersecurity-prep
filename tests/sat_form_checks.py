@@ -1,4 +1,5 @@
 """Reusable author-side checks and ledger assembly for SAT forms 2–5."""
+
 from __future__ import annotations
 
 import importlib.util
@@ -15,7 +16,6 @@ from apcy.yamlio import load_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS_ROOT = ROOT / "items/sat"
-AUTHOR = {"model": "claude-sonnet-5-5", "family": "claude", "line": "claude-sonnet"}
 FORM_IDS = {f"sat-{n}" for n in range(2, 6)}
 
 
@@ -84,11 +84,15 @@ def entry_checks(item: dict[str, Any], values: list[Fraction]) -> list[Fraction]
     key = [lib.parse(text) for text in item["key"]]
     need(all(v is not None for v in key), f"a key is not an exact entry: {item['key']}")
     need(key == values, f"keys {key} do not match computed values {values}")
-    for value in key:
-        need(lib.accepted_spellings(value) == lib.accepted_spellings(value, lib.values_by_places),
-             f"accepted-form derivations disagree for {value}")
-        need(all(lib.accepts(text, value, lib.values_by_digit_cut(value)) for text in item["key"]),
-             f"key spellings {item['key']} are not accepted")
+    for value, spelling in zip(key, item["key"], strict=True):
+        need(
+            lib.accepted_spellings(value) == lib.accepted_spellings(value, lib.values_by_places),
+            f"accepted-form derivations disagree for {value}",
+        )
+        need(
+            lib.accepts(spelling, value, lib.values_by_digit_cut(value)),
+            f"key spellings {item['key']} are not accepted",
+        )
     for distractor in item["distractors"]:
         text = distractor.get("value")
         if text is not None:
@@ -107,9 +111,9 @@ def _add_check(
     found[item_id] = machine_record
 
 
-def _chunks() -> dict[str, dict[str, Any]]:
+def _chunks(form: str) -> dict[str, dict[str, Any]]:
     found: dict[str, dict[str, Any]] = {}
-    for path in sorted((ROOT / "tests").glob("sat[2-5]_m*_q*.py")):
+    for path in sorted((ROOT / "tests").glob(f"sat{form[-1]}_m*_q*.py")):
         spec = importlib.util.spec_from_file_location(f"_sat_chunk_{path.stem}", path)
         need(spec is not None and spec.loader is not None, f"cannot load {path}")
         module = importlib.util.module_from_spec(spec)
@@ -121,12 +125,11 @@ def _chunks() -> dict[str, dict[str, Any]]:
 
 def records(form: str) -> dict[str, dict[str, Any]]:
     need(form in FORM_IDS, f"unknown form {form!r}")
-    checked = _chunks()
+    checked = _chunks(form)
     items, problems = sat_items.load_form_items(ITEMS_ROOT, form)
     need(not problems, f"items do not load: {problems}")
-    checked = {name: value for name, value in checked.items() if name.startswith(f"{form}-")}
     expected = {name for name, item in items.items() if item["slot"]["module"].startswith("m")}
-    unknown = set(checked) - set(items)
+    unknown = set(checked) - expected
     missing = expected - set(checked)
     need(not unknown, f"unknown checker IDs: {sorted(unknown)}")
     need(not missing, f"missing Math checker coverage: {sorted(missing)}")
@@ -142,7 +145,7 @@ def refresh_ledger(form: str) -> dict[str, Any]:
     checked = records(form)
     duplicates = sat_drafts.duplicate_pairs(ITEMS_ROOT, sat_items.REGISTRY_PATH)
     base = ITEMS_ROOT / form
-    rows = sat_drafts.ledger_rows(record_data, items, base, checked, AUTHOR, duplicates)
+    rows = sat_drafts.ledger_rows(record_data, items, base, checked, None, duplicates)
     path = ROOT / "reviews/sat" / form / "drafts.yaml"
     old = load_yaml(path) if path.is_file() else None
     return sat_drafts.refresh_ledger(record_data, rows, old)
