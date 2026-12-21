@@ -23,6 +23,16 @@ created for this collection.
 
 ## Run a short diagnostic
 
+Use this checklist for each skill. Tick a box only when you can do the step
+without looking at the key. Start the next study session at the first empty box.
+
+- [ ] I can explain what the question asks in my own words.
+- [ ] I can point to the supporting words or set up the calculation.
+- [ ] I can explain why a tempting alternative fails.
+- [ ] I can solve a similar problem on a later day without help.
+
+### Record your results
+
 1. Pick one worksheet. Fold a sheet of paper into columns for the skill ID,
    your answer, your evidence or setup, and how sure you feel. Record elapsed
    time if that will help you plan.

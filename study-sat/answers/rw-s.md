@@ -4,7 +4,14 @@
 
 ## RW-S-01 Boundaries
 
-**A.** “The conservator cleaned the brass frame” and “she left the delicate paper backing untouched” are complete clauses. The comma plus coordinating conjunction “but” joins them correctly and signals the contrast. B puts a semicolon after a comma, which is not a valid boundary. C leaves a comma splice. D produces “, she,” joining two independent clauses with only a comma; that is also a comma splice.
+**A.** “The conservator cleaned the brass frame” and “she left the delicate
+paper backing untouched” can each stand alone. A comma followed by “but”
+joins them and signals the contrast.
+
+B joins the clauses with a comma alone. C adds “however,” which cannot
+join two complete clauses with just commas. A period before “However,”
+would start a new sentence. D puts the comma after “but.” Here the comma
+belongs before the conjunction that joins the two clauses.
 
 ## RW-S-02 Form, Structure, and Sense
 

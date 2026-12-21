@@ -23,7 +23,7 @@ The student wants to explain how the club will check whether mulch reduces water
 
 A weak answer might say, “The garden has three beds and received 18 millimeters of rain, so mulch will reduce watering.” This combines notes but invents a result. Correct it by naming the comparison as a plan, not a proven outcome.
 
-[Practice](../practice/rw-e.md)
+[Practice](../practice/rw-e.md#rw-e-01-rhetorical-synthesis)
 
 ## RW-E-02 Transitions
 
@@ -39,4 +39,4 @@ The community theater labeled each storage box. ____ volunteers found props more
 
 If you choose “however” because the sentence changes topic, check whether the ideas actually oppose each other. Here, finding props quickly supports the labeling action. Replace the contrast with a cause-and-effect transition.
 
-[Practice](../practice/rw-e.md)
+[Practice](../practice/rw-e.md#rw-e-02-transitions)

@@ -75,12 +75,14 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
     covered = 0
     for domain in domains:
         slug = domain["id"].lower()
-        for role in ROLES:
+        # Worksheet headings can use scenario names instead of the guide's topic labels.
+        practice_targets = {}
+        for role in ("practice", "guides", "answers"):
             source = Path(role, f"{slug}.md")
             nodes = page(root, source)
             if any(node.tag in {"h4", "h5", "h6"} for node in nodes):
                 raise ValueError(f"{source}: use only a title, skill headings and subheadings")
-            intro, sections = split_sections(nodes, "h2", source)
+            _, sections = split_sections(nodes, "h2", source)
             actual = list(sections)
             ids = [value.partition(" ")[0] for value in actual]
             expected_ids = [skill["id"] for skill in domain["skills"]]
@@ -100,9 +102,11 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
                     raise ValueError(f"{source}: link only its matching answers page")
             elif answer_links:
                 raise ValueError(f"{source}: only practice may link answers")
-            for skill, heading, body in zip(domain["skills"], actual, sections.values()):
+            for skill_id, (heading, body) in zip(ids, sections.items(), strict=True):
                 where = f"{source} / {heading}"
                 require_body(body, where)
+                if role == "practice":
+                    practice_targets[skill_id] = f"../practice/{slug}.md#{_slug(heading)}"
                 if role == "guides":
                     subintro, parts = split_sections(body, "h3", source)
                     require_body(subintro, where)
@@ -115,13 +119,8 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
                         )
                     for title, content in parts.items():
                         require_body(content, f"{where} / {title}")
-                    expected = f"../practice/{slug}.md"
-                    allowed = {expected, f"{expected}#{_slug(heading)}"}
-                    if not links(body) & allowed:
+                    if practice_targets[skill_id] not in links(body):
                         raise ValueError(f"{where}: link the matching practice prompt")
-            if role == "practice":
-                for heading, body in sections.items():
-                    require_body(body, f"{source} / {heading}")
         covered += len(domain["skills"])
 
     for name, doc in docs.items():

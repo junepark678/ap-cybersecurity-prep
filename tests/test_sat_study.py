@@ -4,6 +4,7 @@ import shutil
 import pytest
 from apcy.sat_study import PROFILE as PROFILE_PATH
 from apcy.sat_study import check_collection, main
+from apcy.study import _slug
 
 
 @pytest.fixture
@@ -35,7 +36,7 @@ def collection(tmp_path):
                         f"## {title}", "", "Skill explanation.", "",
                         "### Worked example", "", "Worked example body.", "",
                         "### Error check", "", "Error check body.", "",
-                        f"[Practice](../practice/{slug}.md)", "",
+                        f"[Practice](../practice/{slug}.md#{_slug(title)})", "",
                     ])
                 else:
                     sections.extend([f"## {title}", "", "Original practice content.", ""])
@@ -92,7 +93,9 @@ def test_rejects_empty_guide_section(collection):
 def test_rejects_missing_skill_practice_link(collection):
     root, profile = collection
     guide = root / "guides/rw-c.md"
-    guide.write_text(guide.read_text().replace("[Practice](../practice/rw-c.md)", "Practice"))
+    body = guide.read_text()
+    start = body.index("../practice/rw-c.md#")
+    guide.write_text(body[:start] + "../practice/rw-c.md" + body[body.index(")", start):])
     with pytest.raises(ValueError, match="link the matching practice prompt"):
         check_collection(root, profile)
 
@@ -111,3 +114,13 @@ def test_cli_complete_flag_uses_checked_collection(collection, monkeypatch, caps
     monkeypatch.setattr("apcy.sat_study.PROFILE", profile)
     assert main(["check", "--complete"]) == 0
     assert "30/30 skills" in capsys.readouterr().out
+
+
+def test_rejects_a_link_to_the_wrong_skill(collection):
+    root, profile = collection
+    guide = root / "guides/rw-c.md"
+    body = guide.read_text()
+    targets = [line for line in body.splitlines() if "(../practice/rw-c.md#" in line]
+    guide.write_text(body.replace(targets[0], targets[1]))
+    with pytest.raises(ValueError, match="link the matching practice prompt"):
+        check_collection(root, profile)

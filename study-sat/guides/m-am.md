@@ -21,7 +21,7 @@ quadratic around the y-axis.
 Do not carry the negative sign through the square as if \((-3)^2=-9\).
 Since \((-3)(-3)=9\), the function value is 5.
 
-[Practice](../practice/m-am.md)
+[Practice](../practice/m-am.md#m-am-01-nonlinear-functions)
 
 ## M-AM-02 Nonlinear equations in one variable
 
@@ -38,7 +38,7 @@ Substitution confirms that each value makes the original expression zero.
 Dividing by \(x-2\) would discard the solution \(x=2\). Before dividing by
 an expression containing the variable, check whether it could equal zero.
 
-[Practice](../practice/m-am.md)
+[Practice](../practice/m-am.md#m-am-02-nonlinear-equations-in-one-variable)
 
 ## M-AM-03 Systems of equations in two variables
 
@@ -59,7 +59,7 @@ The x-values alone do not describe the intersection points. Use the first
 equation to find each y-value, and substitute both ordered pairs into the
 original equations.
 
-[Practice](../practice/m-am.md)
+[Practice](../practice/m-am.md#m-am-03-systems-of-equations-in-two-variables)
 
 ## M-AM-04 Equivalent expressions
 
@@ -76,4 +76,4 @@ like terms: \(5x+6\).
 Writing \(5x+2\) leaves the 3 undistributed over the constant. The term
 \(3\cdot2\) is 6, so the constant term remains 6.
 
-[Practice](../practice/m-am.md)
+[Practice](../practice/m-am.md#m-am-04-equivalent-expressions)

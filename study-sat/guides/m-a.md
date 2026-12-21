@@ -20,7 +20,7 @@ Writing \(3x-2\) after distributing misses the factor on the second term.
 Distribute to both terms: \(3(x-2)=3x-6\). Substitution into the original
 equation is a quick way to check the result.
 
-[Practice](../practice/m-a.md)
+[Practice](../practice/m-a.md#m-a-01-equations-in-one-variable)
 
 ## M-A-02 Linear functions
 
@@ -39,7 +39,7 @@ The output 7 at \(x=2\) is not the intercept. The intercept is the output at
 \(x=0\). Substitute either known point into the rule to check the slope and
 intercept together.
 
-[Practice](../practice/m-a.md)
+[Practice](../practice/m-a.md#m-a-02-linear-functions)
 
 ## M-A-03 Equations in two variables
 
@@ -59,7 +59,7 @@ Testing only the x-coordinate is not enough: both coordinates must satisfy
 the equation. For a vertical line \(x=4\), for example, every point has
 x-coordinate 4 and there is no slope-intercept form.
 
-[Practice](../practice/m-a.md)
+[Practice](../practice/m-a.md#m-a-03-equations-in-two-variables)
 
 ## M-A-04 Systems of two linear equations
 
@@ -78,7 +78,7 @@ solution is \((4,9)\); checking gives \(9=2(4)+1\) and \(4+9=13\).
 Finding \(x\) alone is not the ordered-pair solution. Substitute it into an
 original equation to find \(y\), then check the pair in both equations.
 
-[Practice](../practice/m-a.md)
+[Practice](../practice/m-a.md#m-a-04-systems-of-two-linear-equations)
 
 ## M-A-05 Linear inequalities
 
@@ -96,4 +96,4 @@ Keeping \(<\) after dividing by \(-2\) gives the wrong side of the boundary.
 Test a value in the proposed solution, such as \(x=0\): the original
 inequality is true, and \(0>-3\).
 
-[Practice](../practice/m-a.md)
+[Practice](../practice/m-a.md#m-a-05-linear-inequalities)

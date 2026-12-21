@@ -16,7 +16,7 @@ Draft: “The mural team finished the outline, the paint was still drying.” Bo
 
 Do not repair a comma splice by adding only a transition word after the comma. “The team finished the outline, however the paint was still drying” remains incorrectly joined. Put a period before “however” and a comma after it: “The team finished the outline. However, the paint was still drying.” The two complete clauses are now separated correctly, and the contrast is clear.
 
-[Practice](../practice/rw-s.md)
+[Practice](../practice/rw-s.md#rw-s-01-boundaries)
 
 ## RW-S-02 Form, Structure, and Sense
 
@@ -30,4 +30,4 @@ Check what a verb, pronoun, or modifier must agree with. For a singular subject,
 
 A common error is choosing “have” because “cases” is nearby. Cover the phrase “of the display cases” and read “Each has a card.” The singular subject remains clear, so the correction is “has.”
 
-[Practice](../practice/rw-s.md)
+[Practice](../practice/rw-s.md#rw-s-02-form-structure-and-sense)

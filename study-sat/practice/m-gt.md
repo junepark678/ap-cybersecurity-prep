@@ -23,10 +23,10 @@ Answer: __________ degrees  Work: _________________________________
 
 ## M-GT-03 Right triangles and trigonometry
 
-A right triangle has legs 6 and 8 units. For one acute angle, the opposite
-and adjacent legs are 6 and 8 units. Find \(\sin\theta\), \(\cos\theta\), and
-\(\tan\theta\). Then switch to the other acute angle and state how each
-ratio changes. Explain using the side labels.
+In right triangle \(PQR\), angle \(R\) is a right angle, \(PR=20\)
+and \(QR=21\). Find the sine, cosine and tangent of angle \(P\).
+Then give the three ratios for angle \(Q\) without repeating the
+length calculation. Explain what changed when you switched angles.
 
 Ratios: ____________________  After switching: ____________________
 Work: _____________________________________________________________

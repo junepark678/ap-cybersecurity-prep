@@ -28,7 +28,7 @@ D. Seedlings always need shade in the afternoon.
 
 Choosing A mistakes a true detail for the whole point. Ask whether the answer covers both methods and why they were retained. Revise it to C.
 
-[Practice](../practice/rw-i.md)
+[Practice](../practice/rw-i.md#rw-i-01-central-ideas-and-details)
 
 ## RW-I-02 Inferences
 
@@ -54,7 +54,7 @@ D. Demand for the workshop exceeded the number of available seats.
 
 Do not infer a future plan from the fact that people were turned away. Combine the capacity detail with the turnaways: the evidence establishes excess demand, but says nothing about another session.
 
-[Practice](../practice/rw-i.md)
+[Practice](../practice/rw-i.md#rw-i-02-inferences)
 
 ## RW-I-03 Command of Evidence
 
@@ -80,4 +80,4 @@ D. The workshop was in a neighborhood.
 
 A tempting error is A because a large stock sounds meaningful. Ask if it could be true while nobody used it. Yes. B records use directly.
 
-[Practice](../practice/rw-i.md)
+[Practice](../practice/rw-i.md#rw-i-03-command-of-evidence)

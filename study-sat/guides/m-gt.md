@@ -31,7 +31,7 @@ Text equivalent: the diagram shows a rectangular prism with base side lengths
 6 units and 4 units, and perpendicular height 5 units. The base area is 24
 square units, and the volume is 120 cubic units.
 
-[Practice](../practice/m-gt.md)
+[Practice](../practice/m-gt.md#m-gt-01-area-and-volume)
 
 ## M-GT-02 Lines, angles, and triangles
 
@@ -56,7 +56,7 @@ pair shares a vertex and a side, so its angles are supplementary and sum to
 \(180^\circ\). Other angle pairs can also be supplementary when their
 measures total \(180^\circ\); corresponding angles, by contrast, are equal.
 
-[Practice](../practice/m-gt.md)
+[Practice](../practice/m-gt.md#m-gt-02-lines-angles-and-triangles)
 
 ## M-GT-03 Right triangles and trigonometry
 
@@ -69,19 +69,20 @@ then label the sides relative to it.
 
 ### Worked model
 
-A right triangle has legs 9 and 12, so its hypotenuse is
-\(\sqrt{9^2+12^2}=15\). For the acute angle opposite the side of length 9,
-\(\sin\theta=9/15=3/5\), \(\cos\theta=12/15=4/5\), and
-\(\tan\theta=9/12=3/4\).
+A ramp rises 4 feet over a horizontal run of 7 feet. Its length is
+\(\sqrt{4^2+7^2}=\sqrt{65}\) feet. Measure \(\theta\) at the foot of
+the ramp, between the ramp and the ground. The rise is opposite that
+angle and the run is adjacent, so \(\tan\theta=4/7\).
+The ramp itself is the hypotenuse. It gives the denominator in
+\(\sin\theta=4/\sqrt{65}\) and \(\cos\theta=7/\sqrt{65}\).
 
 ### Error correction
 
-Using \(15/9\) for sine reverses opposite and hypotenuse. Sine of an acute
-angle must be between 0 and 1, so the ratio greater than 1 signals the
-reversal. Sketch or label the triangle from the chosen angle before selecting
-a ratio.
+Using \(4/7\) for sine divides by the horizontal run. For sine, find
+the side across from the right angle and put its length in the
+denominator. Leaving the square root exact keeps the ratios accurate.
 
-[Practice](../practice/m-gt.md)
+[Practice](../practice/m-gt.md#m-gt-03-right-triangles-and-trigonometry)
 
 ## M-GT-04 Circles
 
@@ -104,4 +105,4 @@ full turn. Check with \(C=\pi d\): since the diameter is 12 cm, this gives
 \(12\pi\) cm as well. Also keep circumference in length units and area in
 square units.
 
-[Practice](../practice/m-gt.md)
+[Practice](../practice/m-gt.md#m-gt-04-circles)

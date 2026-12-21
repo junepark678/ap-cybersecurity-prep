@@ -28,7 +28,7 @@ D. Removed from the archive
 
 Do not select a familiar meaning just because it is valid elsewhere. Replace the word with “marked for attention”; the reason for reviewing the letters remains clear.
 
-[Practice](../practice/rw-c.md)
+[Practice](../practice/rw-c.md#rw-c-01-words-in-context)
 
 ## RW-C-02 Text Structure and Purpose
 
@@ -54,7 +54,7 @@ D. To explain why the barrels were removed
 
 A topic match is not enough. “Rain” appears in C, but the passage never claims storms are identical. Identify the paragraph's job: it supplies a concrete example.
 
-[Practice](../practice/rw-c.md)
+[Practice](../practice/rw-c.md#rw-c-02-text-structure-and-purpose)
 
 ## RW-C-03 Cross-Text Connections
 
@@ -82,4 +82,4 @@ D. Both claim sidewalks should never be repaired.
 
 A shared topic does not mean shared position. Track the proposed action and its timing in each text; that reveals the priority difference.
 
-[Practice](../practice/rw-c.md)
+[Practice](../practice/rw-c.md#rw-c-03-cross-text-connections)

@@ -16,7 +16,7 @@ A packing line fills 96 cartons in 8 minutes. Its rate is 96 cartons / 8 minutes
 
 Using 8/96 gives minutes per carton, not cartons per minute. If a question asks for the production rate, write the requested unit first and choose the division that yields it. The constant-rate assumption is what permits scaling to 7 minutes.
 
-[Practice](../practice/m-pda.md)
+[Practice](../practice/m-pda.md#m-pda-01--label-printer)
 
 ## M-PDA-02 Percentages
 
@@ -24,13 +24,18 @@ A percent is a part per 100. For a percent change, divide the change by the orig
 
 ### Worked example
 
-A library's weekly visitors rise from 120 to 150. The change is 30 visitors, and 30/120 = 0.25, so visits rose 25%. For a share rising from 20% to 32%, the difference is 12 percentage points; relative to the original share, 12/20 = 60% increase.
+A library recorded 120 visits one week and 102 the next. It lost 18 visits.
+Divide by the original count to get 18/120 = 0.15, a 15% decrease.
+Check by keeping 85% of the original visits. Multiplying 120 by 0.85 gives 102.
+
+For a share rising from 20% to 32%, the difference is 12 percentage points.
+Relative to the original share, the increase is 12/20 = 60%.
 
 ### Error check
 
 Calling 32% − 20% a 12% increase confuses percentage points with relative change. Name the base before dividing: a relative increase is change/original. Check 20% × 1.6 = 32%.
 
-[Practice](../practice/m-pda.md)
+[Practice](../practice/m-pda.md#m-pda-02--price-change)
 
 ## M-PDA-03 One-variable data (distributions and measures of center and spread)
 
@@ -44,7 +49,7 @@ For daily deliveries 2, 5, 6, 8, 14, the mean is 35/5 = 7 deliveries, the median
 
 Taking the middle value before sorting can give a wrong median. Sort first, then locate position (n + 1)/2 for odd n. Do not treat range as a typical value: it uses only the two extremes.
 
-[Practice](../practice/m-pda.md)
+[Practice](../practice/m-pda.md#m-pda-03--package-weights)
 
 ## M-PDA-04 Two-variable data (models and scatterplots)
 
@@ -58,7 +63,7 @@ A plant-height model is h = 2.5d + 4, where d is days and h is centimeters. The 
 
 The 19 cm prediction is not the slope. Slope is the coefficient of d and has units cm/day; substitute the specified d to get a predicted height in cm. Treat predictions outside the observed range cautiously.
 
-[Practice](../practice/m-pda.md)
+[Practice](../practice/m-pda.md#m-pda-04--cooling-model)
 
 ## M-PDA-05 Probability and conditional probability
 
@@ -72,7 +77,7 @@ A bag has 6 blue and 4 yellow counters. A counter is drawn at random and kept ou
 
 After the first blue counter is kept, the original 6/10 no longer applies. Update both the favorable count and total count to 5 and 9. If the first counter is returned, the counts would instead stay 6 and 10; state which process occurs.
 
-[Practice](../practice/m-pda.md)
+[Practice](../practice/m-pda.md#m-pda-05--colored-tokens)
 
 ## M-PDA-06 Inference from sample statistics and margin of error
 
@@ -86,7 +91,7 @@ A survey estimates that 52% of residents support a proposal, with a margin of er
 
 Do not subtract 3 percent of 52 to get the stated interval: the margin is 3 percentage points. Calculate 52 − 3 = 49 and 52 + 3 = 55. Also do not read the interval as a guarantee that every individual response lies inside it; it describes uncertainty about the population estimate.
 
-[Practice](../practice/m-pda.md)
+[Practice](../practice/m-pda.md#m-pda-06--neighborhood-survey)
 
 ## M-PDA-07 Evaluating statistical claims (observational studies and experiments)
 
@@ -100,4 +105,4 @@ People who choose a walking group report more weekly exercise than people who do
 
 A large difference alone does not remove confounding. Ask how groups were formed and whether other factors could explain the outcome. Random assignment to walking and comparison groups would strengthen a causal test; random sampling instead helps represent a population.
 
-[Practice](../practice/m-pda.md)
+[Practice](../practice/m-pda.md#m-pda-07--study-method-and-quiz-scores)

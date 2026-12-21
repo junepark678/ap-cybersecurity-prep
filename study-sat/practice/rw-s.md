@@ -6,17 +6,17 @@ Choose the option that best completes or revises each sentence. Write a brief re
 
 ## RW-S-01 Boundaries
 
-The conservator cleaned the brass frame, ____ she left the delicate paper backing untouched.
+The conservator cleaned the brass ____ she left the delicate paper backing untouched.
 
-Which choice correctly completes the sentence?
+Which choice completes the sentence according to standard English conventions?
 
-A. but
+A. frame, but
 
-B. ;
+B. frame,
 
-C. ,
+C. frame, however,
 
-D. she
+D. frame but,
 
 Answer: ____  Reason: ______________________________________________
 

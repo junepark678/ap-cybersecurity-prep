@@ -17,7 +17,15 @@ same-side interior angles together make a straight angle.
 
 ## M-GT-03 Right triangles and trigonometry
 
-For the angle with opposite leg 6, adjacent leg 8, and hypotenuse \(\sqrt{6^2+8^2}=10\), the ratios are \(\sin\theta=6/10=3/5\), \(\cos\theta=8/10=4/5\), and \(\tan\theta=6/8=3/4\). Switching to the other acute angle swaps opposite and adjacent: sine becomes \(4/5\), cosine becomes \(3/5\), and tangent becomes \(4/3\), its reciprocal.
+The hypotenuse is \(PQ=\sqrt{20^2+21^2}=29\). At \(P\), the opposite
+leg is \(QR\), so \(\sin P=21/29\), \(\cos P=20/29\) and
+\(\tan P=21/20\).
+
+At \(Q\), the opposite and adjacent legs exchange roles. The hypotenuse
+stays the same. Thus \(\sin Q=20/29\), \(\cos Q=21/29\) and
+\(\tan Q=20/21\). Sine and cosine trade places and tangent becomes
+its reciprocal. The larger acute angle has the larger opposite side,
+which also explains why \(\sin P\) is larger.
 
 ## M-GT-04 Circles
 
