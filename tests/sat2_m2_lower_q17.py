@@ -162,40 +162,51 @@ def q20():
 
 def q21():
     item = load("sat-2-m2-lower-q21")
-    m, a, n, c = inputs(
+    a, b, c, d, e, f = inputs(
         item,
-        "m",
         "a",
-        "n",
+        "b",
         "c",
-        task=r"Which value is the smallest integer \(k\) for which the system \(4x-2 < y < 4x+3k-20\) has at least one solution \((x,y)\)?",  # noqa: E501
+        "d",
+        "e",
+        "f",
+        task="What is the greatest possible value of x + y?",
         bindings=[
             bound(
                 "stem",
-                "Which value is the smallest integer \\(k\\) for which the system \\(<<m>>x-<<a>> < y < <<m>>x+<<n>>k-<<c>>\\) has at least one solution \\((x,y)\\)?",  # noqa: E501
+                "Nonnegative integers x and y satisfy <<a>>x + <<b>>y ≤ <<c>> and "
+                "<<d>>x + <<e>>y ≤ <<f>>. What is the greatest possible value of x + y?",
             )
         ],
     )
-    threshold = (c - a) / n
-    answer = threshold.numerator // threshold.denominator + 1
+    feasible = [
+        (x, y)
+        for x in range(c // a + 1)
+        for y in range(min(c // b, f // e) + 1)
+        if a * x + b * y <= c and d * x + e * y <= f
+    ]
+    answer = max(x + y for x, y in feasible)
+    witnesses = [(x, y) for x, y in feasible if x + y == answer]
+    need(answer == 7, "q21 extremal value is not 7")
+    need((4, 3) in witnesses, "claimed optimal value is not attained by the stated pair")
+    need(a + d == b + e and c + f == 35, "combined-constraint upper-bound check failed")
     need(
-        n * answer > c - a and n * (answer - 1) <= c - a,
-        "strict-boundary threshold does not yield the least integer",
+        5 * answer <= c + f and 5 * (answer + 1) > c + f,
+        "combined bound does not prove the integer maximum",
     )
-    need((m * 0 - a) < (m * 0 + n * answer - c), "at k answer no y interval exists")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "divides-by-wrong-value": Fraction(4),
-        "drops-constant-term": Fraction(5),
-        "includes-strict-boundary": threshold,
+        "divides-by-wrong-coefficient-sum": Fraction(4),
+        "axis-only": Fraction(6),
+        "divides-by-wrong-coefficient": Fraction(5),
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"q21 distractor {d['error']} not reproduced")
     return record(
         "exact",
-        f"{n}k>{c - a}, so least integer k={answer}",
-        ["interval nonemptiness", "strict inequality threshold"],
+        f"maximum x+y={answer}, attained at (4, 3)",
+        ["combine both inequalities for the upper bound", "verify a feasible maximizing pair"],
         [Fraction(answer)],
     )
 

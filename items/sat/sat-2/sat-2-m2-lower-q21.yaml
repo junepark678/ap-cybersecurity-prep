@@ -24,51 +24,50 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: overlap-between-parallel-bounds
-  concept: strict-linear-inequalities
+  task_shape: integer-linear-optimization
+  concept: feasible-region-and-extremal-objective
   evidence_kind: symbolic
-  direction: find-smallest-integer-parameter
+  direction: find-maximum-integer-objective
 stem:
 - type: paragraph
-  text: Which value is the smallest integer \(k\) for which the system \(4x-2 < y < 4x+3k-20\) has at least
-    one solution \((x,y)\)?
+  text: >-
+    Nonnegative integers x and y satisfy 2x + 3y ≤ 17 and 3x + 2y ≤ 18. What is the greatest possible value of x + y?
 rationale:
 - type: paragraph
-  text: Choice D is correct. For a fixed \(x\), the interval of possible \(y\)-values is nonempty exactly
-    when \(4x+3k-20>4x-2\). Canceling \(4x\) gives \(3k>18\), or \(k>6\), so the smallest integer that
-    works is 7. At \(k=7\), the upper bound is exactly 1 greater than the lower bound, confirming that
-    such \(y\)-values exist.
+  text: >-
+    Choice A is incorrect. Adds the constraints to get 5(x + y) ≤ 35 but mistakenly divides 35 by 8, reporting 4.
 - type: paragraph
-  text: Choice A is incorrect. From 3k>18, divides 18 by a number other than the coefficient 3 and reports
-    4.
+  text: >-
+    Choice D is correct. Add the constraints to obtain 5x + 5y ≤ 35. Since x and y are nonnegative, 5(x + y) ≤ 35, so the integer x + y is at most 7. The feasible pair (4, 3) satisfies 2(4) + 3(3) = 17 and 3(4) + 2(3) = 18, and has x + y = 7. Thus the bound is attained and the maximum is 7.
 - type: paragraph
-  text: Choice B is incorrect. Mishandles the constant terms and obtains the incorrect bound k>5.
+  text: >-
+    Choice B is incorrect. Divides the combined bound 35 by 6, the coefficient sum in the second inequality, and truncates the result to 5.
 - type: paragraph
-  text: Choice C is incorrect. Finds the boundary k=6 but reports it even though the strict bounds coincide,
-    leaving no possible y.
+  text: >-
+    Choice C is incorrect. Checks only the axis pairs: the largest feasible x-only value is 6 and the largest feasible y-only value is 5, then reports 6 without considering mixed pairs.
 distractors:
 - option: A
-  error: divides-by-wrong-value
-  note: From 3k>18, divides 18 by a number other than the coefficient 3 and reports 4.
-- option: B
-  error: drops-constant-term
-  note: Mishandles the constant terms and obtains the incorrect bound k>5.
+  error: divides-by-wrong-coefficient-sum
+  note: Adds the constraints but divides 35 by 8 instead of the actual coefficient sum 5, reporting 4.
 - option: C
-  error: includes-strict-boundary
-  note: Finds the boundary k=6 but reports it even though the strict bounds coincide, leaving no possible
-    y.
-skeleton: Compare the lower and upper parallel bounds on y, retain strictness, and solve for the smallest
-  integer parameter that makes the interval nonempty.
+  error: axis-only
+  note: Checks only the axis pairs and reports 6, missing feasible mixed pairs.
+- option: B
+  error: divides-by-wrong-coefficient
+  note: Divides the combined bound 35 by 6, the coefficient sum in the second inequality, and reports 5.
+skeleton: Combine the inequalities to bound the integer objective, then verify that a feasible integer pair attains the bound.
 params:
-  m: 4
   a: 2
-  n: 3
-  c: 20
-task: Which value is the smallest integer \(k\) for which the system \(4x-2 < y < 4x+3k-20\) has at least one solution \((x,y)\)?
+  b: 3
+  c: 17
+  d: 3
+  e: 2
+  f: 18
+task: What is the greatest possible value of x + y?
 bindings:
 - in: stem
-  text: Which value is the smallest integer \(k\) for which the system \(<<m>>x-<<a>> < y < <<m>>x+<<n>>k-<<c>>\)
-    has at least one solution \((x,y)\)?
+  text: >-
+    Nonnegative integers x and y satisfy <<a>>x + <<b>>y ≤ <<c>> and <<d>>x + <<e>>y ≤ <<f>>. What is the greatest possible value of x + y?
 options:
   A: '4'
   B: '5'
