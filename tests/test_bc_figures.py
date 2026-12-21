@@ -362,10 +362,44 @@ def test_a_polar_radius_that_is_nonnegative_with_a_zero_on_a_sample_is_not_negat
         point.pop("label", None)
     assert figures.spec_problems(spec) == []
     text = figures.describe_long(spec)
-    assert "negative" not in text
-    assert "r positive from θ = 0 to 6.28" in text
+    assert "negative" not in text.replace("nonnegative", "")
+    assert "r nonnegative from θ = 0 to 6.28" in text and "positive from" not in text
     assert "passes through the pole at θ = 3.14" in text
     # a true crossing through a sample is still a sign change (q11 itself, and x on [-1, 1])
     assert "negative from θ = 2.3 to 3.98" in figures.describe_long(_pilot("bc-1-mcq-b-q11"))
     line = figures.describe_long(_graph([{"id": "f", "expr": "x", "domain": [-1, 1]}]))
     assert "crosses the x-axis from below to above at x = 0" in line
+
+
+# -- the last generator round (PR #454, ec0130a3): zero intervals, level pieces, nonnegative r --
+
+
+def test_a_zero_interval_is_on_the_axis_and_not_a_crossing() -> None:
+    """`x+(abs(x-1)-abs(x+1))/2` on [-2, 2] is 0 on all of [-1, 1]; the description invented a
+    crossing at x = 0.25."""
+    spec = _graph([{"id": "f", "expr": "x+(abs(x-1)-abs(x+1))/2", "domain": [-2, 2]}])
+    text = figures.describe_long(spec)
+    assert "lies on the x-axis from x = −1 to x = 1" in text
+    assert "crosses" not in text
+    assert "rises to (−1, 0), stays level to (1, 0) and rises to (2, 1)" in text
+
+
+def test_a_data_segment_on_the_axis_is_a_zero_interval_too() -> None:
+    spec = _graph([{"id": "f", "data": [[-2, -1], [-1, 0], [1, 0], [2, 1]]}])
+    text = figures.describe_long(spec)
+    assert "lies on the x-axis from x = −1 to x = 1" in text and "crosses" not in text
+    crossing = _graph([{"id": "f", "data": [[-3, -1], [1, 3], [3, 1]]}])
+    assert "crosses the x-axis from below to above at x = −2" in figures.describe_long(crossing)
+    touching = _graph([{"id": "f", "data": [[-2, 1], [0, 0], [2, 1]]}])
+    assert "touches the x-axis without crossing it at x = 0" in figures.describe_long(touching)
+
+
+def test_equal_endpoints_are_not_a_constant_curve() -> None:
+    """`abs(x+1)+abs(x-1)-3` on [-2, 2] falls, is level, then rises; it was read as level."""
+    spec = _graph([{"id": "f", "expr": "abs(x+1)+abs(x-1)-3", "domain": [-2, 2]}])
+    text = figures.describe_long(spec)
+    assert (
+        "starts at (−2, 1), falls to (−1, −1), stays level to (1, −1) and rises to (2, 1)" in text
+    )
+    constant = figures.describe_long(_graph([{"id": "f", "expr": "2", "domain": [-3, 3]}]))
+    assert "stays level to (3, 2)" in constant

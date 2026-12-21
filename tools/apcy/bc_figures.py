@@ -876,47 +876,102 @@ def _ends(curve: dict[str, Any]) -> tuple[float, float]:
     return curve["domain"][0], curve["domain"][1]
 
 
+LEVEL = 1e-9  # a step or a value smaller than this is level or zero
+
+
+def _axis_events(xs: list[float], ys: list[float], root: Any) -> list[tuple[float, str]]:
+    """How the samples meet the x-axis, left to right: a zero interval (two or more consecutive
+    zero samples) is "lies on the x-axis from x = a to x = b" and is never read as a crossing; an
+    isolated zero between values of opposite sign, or a sign change between two samples, is a
+    crossing at its root (`root(low, high)`); a single zero between values of the same sign is a
+    touch."""
+    zero = [abs(y) < LEVEL for y in ys]
+    events: list[tuple[float, str]] = []
+    runs: list[tuple[int, int]] = []
+    i = 0
+    while i < len(ys):
+        if zero[i]:
+            j = i
+            while j + 1 < len(ys) and zero[j + 1]:
+                j += 1
+            if j > i:
+                runs.append((i, j))
+                events.append(
+                    (xs[i], f"lies on the x-axis from x = {_n(xs[i])} to x = {_n(xs[j])}")
+                )
+            i = j + 1
+        else:
+            i += 1
+    last = None
+    for k, y in enumerate(ys):
+        if zero[k]:
+            continue
+        if last is not None and not any(a > last and b < k for a, b in runs):
+            gap = [m for m in range(last + 1, k)]
+            if (ys[last] > 0) != (y > 0):
+                way = "from below to above" if y > 0 else "from above to below"
+                x = root(last, k)
+                events.append((x, f"crosses the x-axis {way} at x = {_n(x)}"))
+            elif gap:
+                x = xs[gap[0]]
+                events.append((x, f"touches the x-axis without crossing it at x = {_n(x)}"))
+        last = k
+    return sorted(events)
+
+
 def _describe_curve(curve: dict[str, Any]) -> list[str]:
     name = _curve_name(curve)
     if "data" in curve:
-        points = _join([f"({_n(x)}, {_n(y)})" for x, y in curve["data"]])
-        return [f"The {name} is drawn through the points {points}."]
+        data = curve["data"]
+        points = _join([f"({_n(x)}, {_n(y)})" for x, y in data])
+        sentences = [f"The {name} is drawn through the points {points}."]
+
+        def segment_root(i: int, k: int) -> float:
+            (xa, ya), (xb, yb) = data[i], data[k]
+            return xa + (xb - xa) * ya / (ya - yb)
+
+        meets = _axis_events([x for x, _ in data], [y for _, y in data], segment_root)
+        if meets:
+            sentences.append(f"The {name} {_join([text for _, text in meets])}.")
+        return sentences
     low, high = curve["domain"]
     f = _fn(curve["expr"])
     xs = [low + (high - low) * i / SAMPLES for i in range(SAMPLES + 1)]
     ys = [f(x) for x in xs]
-    turns: list[tuple[float, float, bool]] = []
-    for i in range(1, SAMPLES):
-        before, after = ys[i] - ys[i - 1], ys[i + 1] - ys[i]
-        if before * after < 0:
-            x = _refine(f, xs[i - 1], xs[i + 1], before > 0)
-            turns.append((x, f(x), before > 0))
-    rising = turns[0][2] if turns else ys[-1] > ys[0]
+    # The pieces of the curve: runs of steps that rise, fall or stay level. Where a rise meets a
+    # fall the extreme is refined; any other change of piece is a corner at a sample.
+    runs: list[list[int]] = []
+    for i in range(1, SAMPLES + 1):
+        delta = ys[i] - ys[i - 1]
+        way = 0 if abs(delta) < LEVEL else (1 if delta > 0 else -1)
+        if runs and runs[-1][0] == way:
+            runs[-1][1] = i
+        else:
+            runs.append([way, i])
     steps = []
-    for x, y, _ in turns:
-        way = "rises" if rising else "falls"
-        steps.append(f"{way} to a {'high' if rising else 'low'} point at ({_n(x)}, {_n(y)})")
-        rising = not rising
-    if not turns and abs(ys[-1] - ys[0]) < 1e-9:
-        steps.append(f"stays level to ({_n(high)}, {_n(ys[-1])})")  # a constant is neither
-    else:
-        steps.append(f"{'rises' if rising else 'falls'} to ({_n(high)}, {_n(ys[-1])})")
+    touches = []
+    for index, (way, end) in enumerate(runs):
+        verb = {1: "rises", -1: "falls", 0: "stays level"}[way]
+        following = runs[index + 1][0] if index + 1 < len(runs) else None
+        if following is not None and way != 0 and following == -way:
+            x = _refine(f, xs[end - 1], xs[end + 1], way > 0)
+            point = f"a {'high' if way > 0 else 'low'} point at ({_n(x)}, {_n(f(x))})"
+            if abs(f(x)) < 1e-6:
+                touches.append(x)
+        else:
+            point = f"({_n(xs[end])}, {_n(ys[end])})"
+        steps.append(f"{verb} to {point}")
     sentences = [
         f"Reading from left to right, the {name} starts at ({_n(low)}, {_n(ys[0])}), "
         + _join(steps)
         + "."
     ]
-    meets = []
-    for x, up in _crossings(f, xs, ys):
-        way = "from below to above" if up else "from above to below"
-        meets.append(f"crosses the x-axis {way} at x = {_n(x)}")
-    meets += [
-        f"touches the x-axis without crossing it at x = {_n(x)}"
-        for x, y, _ in turns
-        if abs(y) < 1e-6
-    ]
+    meets = _axis_events(xs, ys, lambda i, k: _bisect(f, xs[i], xs[k]))
+    meets = [(x, t) for x, t in meets if not t.startswith("touches")]
+    meets += [(x, f"touches the x-axis without crossing it at x = {_n(x)}") for x in touches]
+    meets.sort()
     if meets:
-        sentences.append(f"The {name} {_join(meets)}.")
+        sentences.append(f"The {name} {_join([text for _, text in meets])}.")
     return sentences
 
 
@@ -1053,10 +1108,15 @@ def _describe_polar(spec: dict[str, Any]) -> str:
     cuts = [low, *crossings, high]
     runs = []
     for a_, b_ in zip(cuts, cuts[1:], strict=False):
-        inside = [
-            v for t, v in zip(thetas, values, strict=True) if a_ <= t <= b_ and abs(v) > 1e-12
-        ]
-        sign = "positive" if inside and inside[len(inside) // 2] > 0 else "negative"
+        inside = [v for t, v in zip(thetas, values, strict=True) if a_ <= t <= b_]
+        touching = any(a_ <= t <= b_ for t in touches)
+        positive = sum(v > 1e-12 for v in inside) >= sum(v < -1e-12 for v in inside)
+        zero = touching or any(abs(v) <= 1e-12 for v in inside)
+        sign = (
+            ("nonnegative" if zero else "positive")
+            if positive
+            else ("nonpositive" if zero else "negative")
+        )
         runs.append(f"{sign} from \u03b8 = {_n(a_)} to {_n(b_)}")
     sentences = [
         f"The polar curve {name} is drawn for \u03b8 from {t0} to {t1}, with r {_join(runs)}.",
