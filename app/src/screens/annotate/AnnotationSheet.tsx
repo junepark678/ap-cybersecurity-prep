@@ -30,6 +30,13 @@ export interface AnnotationSheetProps {
   onCancel: () => void;
   onDelete?: () => void;
   sheetRef?: Ref<HTMLElement>;
+  /**
+   * A write that has not settled, or was refused (#452). While `saving`, Save and Delete wait and say so; once
+   * `refused`, the sheet says the highlight was not saved and offers `onRetry`. The legacy sitting writes at once and
+   * never sets it.
+   */
+  status?: 'saving' | 'refused';
+  onRetry?: () => void;
 }
 
 const keyIs = (event: KeyboardEvent, ...names: string[]) => names.some(name => event.key === name || event.code === name);
@@ -95,7 +102,8 @@ function ColourControl({ colour, onColour }: { colour: Colour; onColour: (colour
  * Escape anywhere in it discards the draft like Cancel (DEC-52). It draws its props and owns only whether the colour
  * menu is open, so Section I and Section II share it.
  */
-export function AnnotationSheet({ mode, quote, style, note, onStyle, onNote, onSave, onCancel, onDelete, sheetRef }: AnnotationSheetProps) {
+export function AnnotationSheet({ mode, quote, style, note, onStyle, onNote, onSave, onCancel, onDelete, sheetRef, status, onRetry }: AnnotationSheetProps) {
+  const saving = status === 'saving';
   const titleId = useId();
   const notes = useRef<HTMLTextAreaElement>(null);
   useLayoutEffect(() => { notes.current?.focus(); }, []);
@@ -126,9 +134,15 @@ export function AnnotationSheet({ mode, quote, style, note, onStyle, onNote, onS
       <textarea ref={notes} class="AnnotationSheet__notes" aria-label={text.note} maxLength={NOTE_LIMIT} value={note}
         onInput={(event: Event) => onNote((event.currentTarget as HTMLTextAreaElement).value.slice(0, NOTE_LIMIT))} />
       <div class="AnnotationSheet__actions">
-        <Pill variant="primary" size="save" onClick={onSave}>{text.save}</Pill>
+        {/* While a write is outstanding the buttons keep their place and focus, and wait (#452). */}
+        <Pill variant="primary" size="save" disabled={saving} onClick={onSave}>{saving ? text.sheetSaving : text.save}</Pill>
         <span class="AnnotationSheet__cancel"><TextButton onClick={onCancel}>{text.cancel}</TextButton></span>
-        {mode === 'edit' && onDelete ? <TextButton variant="danger" onClick={onDelete}>{text.deleteHighlight}</TextButton> : null}
+        {mode === 'edit' && onDelete ? <TextButton variant="danger" disabled={saving} onClick={onDelete}>{text.deleteHighlight}</TextButton> : null}
+        {status === 'refused' ? <span class="AnnotationSheet__refused" role="alert">
+          <Icon icon="warning" class="AnnotationSheet__refusedIcon" />
+          <span>{text.sheetRefused}</span>
+          {onRetry ? <TextButton variant="underlined" onClick={onRetry}>{text.planRetry}</TextButton> : null}
+        </span> : null}
       </div>
     </div>
   </section>;

@@ -31,6 +31,19 @@ function countValues(value: unknown): number {
     ? Object.values(value).reduce<number>((sum, child) => sum + countValues(child), 0) : 0);
 }
 
+/** A valid v1 payload (ADR 0007): one yellow highlight on the stem's first word, with a note. */
+const keepNote = {
+  v: 1, scopes: { stem: [{ anchor: { startBlock: '0', endBlock: '0', start: 0, end: 4 }, style: { colour: 'yellow', underline: false }, note: 'Keep', order: 1 }] },
+};
+
+/**
+ * Calculator settings holding `padding` as their viewport: opaque to the snapshot, so the budget tests fill an attempt
+ * with them. Highlights cannot: an attempt holds at most 400 of them, with notes of 250 units (ADR 0007).
+ */
+const paddedCalculator = (padding: unknown): CalculatorState => ({
+  v: 1, angle: 'degrees', mode: 'scientific', expressions: [], viewport: padding, tables: null,
+});
+
 function fixture(form = 'fx-branch') {
   const plan: OpenVersionedExam['manifest']['plan'] = JSON.parse(readFileSync(
     resolve(import.meta.dirname, `../../../exams/fixtures/${form}/plan.json`), 'utf8'));
@@ -39,7 +52,7 @@ function fixture(form = 'fx-branch') {
     questions: vi.fn<OpenVersionedExam['questions']>(async mid => {
       const [first, ...rest] = plan.modules.find(module => module.id === mid)!.items;
       const prompt = (item: typeof first, index: number): Awaited<ReturnType<OpenVersionedExam['questions']>>['items'][number] => ({
-        ...item as Omit<typeof item, 'parts'>, number: index + 1, stem: [{ type: 'paragraph', text: 'Test prompt' }]
+        ...item as Omit<typeof item, 'parts' | 'passage'>, number: index + 1, stem: [{ type: 'paragraph', text: 'Test prompt' }]
       });
       return { items: [prompt(first, 0), ...rest.map((item, index) => prompt(item, index + 1))] };
     }),
@@ -79,7 +92,7 @@ it.each(['before commit', 'after commit'])('recovers %s and repeatedly restores 
   const [first, second] = exam.manifest.plan.modules[0].items;
   await session.dispatch({ type: 'respond', id: first.id, value: 'A' });
   await session.dispatch({ type: 'mark', id: first.id, marked: true });
-  await session.dispatch({ type: 'annotate', id: first.id, payload: { note: 'Keep' } });
+  await session.dispatch({ type: 'annotate', id: first.id, payload: keepNote });
   await session.dispatch({ type: 'next' });
   await session.dispatch({ type: 'respond', id: second.id, value: 'A' });
   if (interruption === 'before commit') vi.mocked(exam.routeKeys).mockRejectedValueOnce(new Error('offline'));
@@ -94,7 +107,7 @@ it.each(['before commit', 'after commit'])('recovers %s and repeatedly restores 
   expect(await restored.ready).toBe(true);
   expect(restored.getState().phase).toEqual({ kind: 'intro', module: 'r2-upper' });
   expect(restored.getState().items[first.id]).toMatchObject({
-    response: 'A', marked: true, annotations: { note: 'Keep' }
+    response: 'A', marked: true, annotations: keepNote
   });
   const repeated = await restore(exam, createPlanAttempts(snapshotValidation, source));
   expect(await repeated.ready).toBe(true);
@@ -193,6 +206,81 @@ it('memory-only export and import preserve typed work, a frozen clock and calcul
   Object.assign(unknown.state.tools.calculator!, { v: 99 });
   await fresh.import(exam, unknown);
   await expect(fresh.open(exam, 'new')).resolves.toMatchObject({ calculatorReset: true, initial: { tools: {} } });
+});
+
+describe('highlights and notes in a saved attempt (ADR 0007)', () => {
+  const second = { ...keepNote, scopes: { 'choice:B': [{ ...keepNote.scopes.stem[0], note: '', order: 2 }] } };
+
+  async function annotated(store: Store, exam: OpenVersionedExam) {
+    const session = start(exam, store);
+    await session.ready;
+    await session.dispatch({ type: 'begin' });
+    const [first, next] = exam.manifest.plan.modules[0].items.map(item => item.id);
+    await session.dispatch({ type: 'respond', id: first, value: 'A' });
+    await session.dispatch({ type: 'eliminate', id: first, option: 'C', eliminated: true });
+    await session.dispatch({ type: 'mark', id: first, marked: true });
+    expect(await session.dispatch({ type: 'annotate', id: first, payload: keepNote })).toBe(true);
+    await session.dispatch({ type: 'next' });
+    expect(await session.dispatch({ type: 'annotate', id: next, payload: second })).toBe(true);
+    await session.dispatch({ type: 'leave' });
+    return { session, first, next };
+  }
+
+  it('travels through export and import and is kept on restore', async () => {
+    const exam = fixture();
+    const source = local();
+    const store = createPlanAttempts(snapshotValidation, source);
+    const { session, first, next } = await annotated(store, exam);
+    const file = parsePlanFile(store.export(exam, 'first'));
+    expect(file.version).toBe(2);
+    expect(file.state.items[first].annotations).toEqual(keepNote);
+    await store.import(exam, { ...file, id: 'copy' });
+    for (const id of ['first', 'copy']) {
+      const opened = await createPlanAttempts(snapshotValidation, source).open(exam, id);
+      expect(opened.annotationsReset).toBe(false);
+      expect(opened.initial.items).toEqual(session.getState().items);
+      expect(opened.initial.items[next].annotations).toEqual(second);
+    }
+  });
+
+  it.each(['import', 'local restore'])('removes every highlight on %s when one payload is not version 1, keeping answers, marks and strikes', async mode => {
+    const exam = fixture();
+    const source = local();
+    const store = createPlanAttempts(snapshotValidation, source);
+    const { session, first, next } = await annotated(store, exam);
+    const kept = Object.fromEntries(Object.entries(session.getState().items).map(([id, { annotations: _, ...item }]) => [id, item]));
+    let id = 'first';
+    if (mode === 'import') {
+      const file = parsePlanFile(store.export(exam, 'first'));
+      file.state.items[next].annotations = { v: 2, scopes: {} };
+      id = 'future';
+      await store.import(exam, { ...file, id });
+    } else {
+      const raw = JSON.parse(source.raw.get('apcy:v2:attempt:first')!);
+      raw.snapshot.state.items[next].annotations = { ...second, extra: true };
+      source.raw.set('apcy:v2:attempt:first', JSON.stringify(raw));
+    }
+    const opened = await createPlanAttempts(snapshotValidation, source).open(exam, id);
+    expect(opened).toMatchObject({ annotationsReset: true, calculatorReset: false });
+    expect(opened.initial.items).toEqual(kept);
+    expect(opened.initial.items[first]).toMatchObject({ response: 'A', marked: true, eliminated: ['C'] });
+    expect(parsePlanFile(store.export(exam, id)).state.items[first]).not.toHaveProperty('annotations');
+    expect((await createPlanAttempts(snapshotValidation, source).open(exam, id)).annotationsReset).toBe(false);
+    if (mode === 'import') expect(parsePlanFile(store.export(exam, 'first')).state.items[first].annotations).toEqual(keepNote);
+  });
+
+  it.each([
+    ['a surface the item lacks', { v: 1, scopes: { directions: [] } }],
+    ['an order another item holds', { v: 1, scopes: { stem: [{ ...keepNote.scopes.stem[0], order: 2 }] } }],
+  ])('counts %s as unsupported', async (_, value) => {
+    const exam = fixture();
+    const store = createPlanAttempts(snapshotValidation, local());
+    const { first } = await annotated(store, exam);
+    const file = parsePlanFile(store.export(exam, 'first'));
+    expect(inspectPlanSnapshot(exam, file, { importing: true }).annotationsReset).toBe(false);
+    file.state.items[first].annotations = value;
+    expect(inspectPlanSnapshot(exam, file, { importing: true }).annotationsReset).toBe(true);
+  });
 });
 
 it('keeps a quota-failed edit exportable and retries its write before routing', async () => {
@@ -432,10 +520,10 @@ it('reopens a 50,000-value import after review, finish and route growth', async 
   const session = start(exam, store);
   await session.ready;
   await session.dispatch({ type: 'begin' });
-  const item = exam.manifest.plan.modules[0].items[0].id;
   const snapshot = parsePlanFile(store.export(exam, 'first'));
   snapshot.id = 'large';
-  snapshot.state.items[item].annotations = Array(50_000 - countValues(snapshot) - 1).fill(null);
+  snapshot.state.tools = { calculator: paddedCalculator([]) };
+  (snapshot.state.tools.calculator!.viewport as null[]).push(...Array(50_000 - countValues(snapshot)).fill(null));
   expect(countValues(snapshot)).toBe(50_000);
   await store.import(exam, snapshot);
   const imported = await restore(exam, store, 'large');
@@ -445,7 +533,7 @@ it('reopens a 50,000-value import after review, finish and route growth', async 
   const reopened = await restore(exam, store, 'large');
   expect(await reopened.ready).toBe(true);
   expect(reopened.getState().phase.kind).toBe('intro');
-  expect(reopened.getState().items[item].annotations).toEqual(snapshot.state.items[item].annotations);
+  expect(reopened.getState().tools).toEqual(snapshot.state.tools);
   const anotherStore = createPlanAttempts(snapshotValidation, null);
   await anotherStore.import(exam, parsePlanFile(store.export(exam, 'large')));
   expect((await anotherStore.open(exam, 'large')).initial.phase.kind).toBe('intro');
@@ -459,18 +547,28 @@ it('rejects edits and imports that would consume the plan’s transition headroo
   await imported.dispatch({ type: 'begin' });
   const item = exam.manifest.plan.modules[0].items[0].id;
   const snapshot = parsePlanFile(store.export(exam, 'large'));
-  const largeEdit = Array(59_999 - countValues(snapshot) - 1).fill(null);
-  const before = store.export(exam, 'large');
-  expect(await imported.dispatch({ type: 'annotate', id: item, payload: largeEdit })).toBe(false);
-  const largeBytes = Array(6).fill('\0'.repeat(64_000));
-  expect(await imported.dispatch({ type: 'annotate', id: item, payload: largeBytes })).toBe(false);
-  expect(store.export(exam, 'large')).toBe(before);
-  await expect(store.import(exam, {
-    ...snapshot, id: 'over-budget', state: { ...snapshot.state, items: {
-      ...snapshot.state.items, [item]: { ...snapshot.state.items[item], annotations: largeEdit }
-    } }
-  })).rejects.toThrow('Invalid attempt file');
+  const largeEdit = Array(59_999 - countValues(snapshot) - 7).fill(null);
+  await expect(store.import(exam, { ...snapshot, id: 'over-budget', state: { ...snapshot.state, tools: { calculator: paddedCalculator(largeEdit) } } }))
+    .rejects.toThrow('Invalid attempt file');
 
+  // The most padding an import takes leaves no room for the one highlight an edit would add (ADR 0007): the session
+  // refuses it and the saved attempt is unchanged.
+  const padded = (size: number) => ({ ...snapshot, id: 'near-budget', state: { ...snapshot.state, tools: { calculator: paddedCalculator(Array(size).fill(null)) } } });
+  const fits = (size: number) => fitsPlanSnapshot(padded(size), maxPlanFileBytes - Buffer.byteLength(serializePlanAttempt(padded(size))), exam);
+  let low = 0;
+  let high = 60_000;
+  while (low < high) {
+    const size = Math.ceil((low + high) / 2);
+    if (fits(size)) low = size;
+    else high = size - 1;
+  }
+  await store.import(exam, padded(low));
+  const near = await restore(exam, store, 'near-budget');
+  expect(await near.ready).toBe(true);
+  const before = store.export(exam, 'near-budget');
+  expect(await near.dispatch({ type: 'annotate', id: item, payload: keepNote })).toBe(false);
+  expect(store.export(exam, 'near-budget')).toBe(before);
+  expect(near.getState().items[item].annotations).toBeUndefined();
 });
 
 it('imports a mid-part BC attempt with its remaining time and graphing state', async () => {
@@ -681,9 +779,8 @@ it('budgets the normalized error flag at the import byte boundary', async () => 
   const snapshot = parsePlanFile(store.export(exam, 'first'));
   snapshot.id = 'byte-boundary';
   snapshot.state.error = true;
-  const item = exam.manifest.plan.modules[0].items[0].id;
   const padding = Array(6).fill('\0'.repeat(58_000)).concat('');
-  snapshot.state.items[item].annotations = padding;
+  snapshot.state.tools = { calculator: paddedCalculator(padding) };
   const fits = () => fitsPlanSnapshot(snapshot, maxPlanFileBytes - Buffer.byteLength(serializePlanAttempt(snapshot)), exam);
   let low = 0;
   let high = 64_000;

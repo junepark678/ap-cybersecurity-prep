@@ -5,7 +5,7 @@ import type { MathNode } from '../../content/math';
 import { readEntry, type EntryCheck, type EntryProblem } from '../../contracts/numeric-entry';
 import { mathElement, mathLayout, speak } from '../../render/math';
 import '../../render/Math.css';
-import { t, text } from '../../text/catalogue';
+import { entryProblemText, t, text } from '../../text/catalogue';
 
 /**
  * Responses for plan items. A numeric answer (#372) is kept exactly as typed: the field never trims, rewrites or cuts
@@ -29,12 +29,7 @@ export type NumericState = 'empty' | 'typing' | 'invalid' | 'valid';
 
 // No message names the character count: the count beside the field stays current, while the live region below it
 // changes only when the problem does, so typing past the limit is announced once and not on every keystroke.
-const PROBLEMS: Record<EntryProblem, keyof typeof text> = {
-  space: 'numericProblemSpace', mixed: 'numericProblemMixed', comma: 'numericProblemComma',
-  percent: 'numericProblemPercent', symbol: 'numericProblemSymbol', minus: 'numericProblemMinus',
-  sign: 'numericProblemSign', unfinished: 'numericProblemUnfinished', room: 'numericProblemRoom',
-  shape: 'numericProblemShape', zero: 'numericProblemZero', long: 'numericProblemLong',
-};
+const PROBLEMS: Record<EntryProblem, keyof typeof text> = entryProblemText;
 
 const GUIDE: (keyof typeof text)[] = [
   'numericGuideOne', 'numericGuideLimit', 'numericGuideFraction', 'numericGuideDecimal', 'numericGuideMixed',
