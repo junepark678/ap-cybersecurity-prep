@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
+    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the question, distractors and explanations while retaining the original task.
   registered:
     settings:
     - Lessing Quay
@@ -33,31 +33,32 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'For most of the nineteenth century, merchants in the grain port of Lessing Quay weighed their goods on whatever scales they owned, and a sack that counted as a full measure at one warehouse could come up short at the next. Some council members proposed that inconsistent scales, rather than dishonest traders, explained the conflicting weights, but that explanation did not settle the dispute: buyers complained, and sellers blamed one another. In 1871, the town council required every scale to be checked and stamped each year by an official inspector. Within a decade, complaints to the council about unfair weights had nearly disappeared.'
+  - For most of the nineteenth century, merchants in the grain port of Lessing Quay weighed their goods on whatever scales they owned, and a sack that counted as a full measure at one warehouse could come up short at the next. Buyers complained, and sellers blamed one another. In 1871, the town council required every scale to be checked and stamped each year by an official inspector. Within a decade, complaints to the council about unfair weights had nearly disappeared.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the second sentence in the text as a whole?
+  text: Which choice best describes the function of the first sentence in the text as a whole?
 options:
-  A: It presents the council's inspection rule as a remedy that buyers and sellers later reject.
-  B: It reports a proposed cause of conflicting weights, then shows that it failed to settle the dispute.
-  C: It reports the later result of the annual inspections required by the council's new rule.
-  D: It compares the merchants' disagreements with trading practices in a rival port.
+  A: It treats the inconsistent weights as a result of the council's rule and as the reason complaints later faded.
+  B: It explains what prompted the dispute and identifies the problem the council's rule later addressed.
+  C: It presents the merchants' proposed solution to the dispute and explains why the council adopted it.
+  D: It describes the council's response to complaints and shows how that response ended the dispute.
 key: B
 support:
   quotes:
-  - Some council members proposed that inconsistent scales, rather than dishonest traders, explained the conflicting weights, but that explanation did not settle the dispute
+  - For most of the nineteenth century, merchants in the grain port of Lessing Quay weighed their goods on whatever scales they owned, and a sack that counted as a full measure at one warehouse could come up short at the next.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The first sentence establishes the conflicting weights, and the second reports a proposed explanation—inconsistent scales rather than dishonest traders—then says that explanation did not settle the dispute. The third sentence introduces the council's inspection rule as a new remedy. The second sentence therefore links the proposed explanation to the remedy by showing why the problem remained.
+  text: Choice B is correct. The first sentence establishes the inconsistent weighing practices that made disputes possible and supplied the problem addressed by the council's later rule requiring annual inspection and stamping. The ensuing complaints and blame show the dispute; the rule is the policy response.
 - type: paragraph
-  text: Choice A is wrong because the second sentence reports the explanation and unresolved dispute; the inspection rule appears in the third sentence, and the text never says buyers or sellers rejected it. Choice C is wrong because the second sentence comes before the rule and its reported outcome; the fourth sentence says complaints nearly disappeared after the rule. Choice D is wrong because the second sentence discusses the dispute in Lessing Quay, and no rival port is mentioned.
+  text: >-
+    Choice A reverses the sequence and causation: the uneven weights precede the council's rule, and the rule precedes the decline in complaints. Choice C makes the merchants propose the inspection policy, although the text attributes it to the council and gives no merchant proposal. Choice D assigns the inspectors' later policy and its outcome to the opening sentence, which instead establishes the earlier conditions. Choice B correctly identifies the opening sentence as establishing the problem behind both the dispute and its later policy response.
 distractors:
-- option: A
-  error: assigns-remedy-to-target
-  note: Assigns the remedy and its rejection to the target sentence, but the rule appears in the next sentence and is followed by a decline in complaints.
-- option: C
-  error: assigns-outcome-to-target
-  note: Assigns the later outcome of the inspections to the target sentence, which occurs before the rule is introduced.
 - option: D
-  error: unmentioned-comparison
-  note: Invents a comparison with a rival port, which does not appear anywhere in the text.
+  error: misassigns-policy-function
+  note: Assigns the council's later policy and its result to the sentence that establishes the earlier weighing conditions.
+- option: C
+  error: invents-merchant-proposal
+  note: Attributes the council's later inspection policy to merchants, though no merchant proposal appears.
+- option: A
+  error: reverses-cause-and-sequence
+  note: 'Reverses the sequence: uneven weights precede the rule, and the rule precedes fewer complaints.'

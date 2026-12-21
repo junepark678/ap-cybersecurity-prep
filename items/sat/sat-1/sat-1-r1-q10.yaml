@@ -30,15 +30,16 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Researchers raised young warblers under two controlled conditions. Birds reared without hearing adult songs still produced the same rough backbone found in the songs of birds reared near adult singers. Birds reared near singers in each valley added that valley’s distinctive phrases to the backbone.
+  - >-
+    Researchers raised young warblers under two controlled conditions. Birds reared without hearing adult songs still produced the same rough backbone found in the songs of birds reared near adult singers. Birds reared near singers in each valley added that valley’s distinctive phrases to the backbone. An exception complicated the pattern: some pupils heard singers from a different valley during rearing, yet their songs retained the same rough backbone and included phrases associated with both valleys.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
   A: Warblers inherit a basic song pattern, while hearing other singers adds local phrases.
-  B: Warblers learn their songs entirely from other singers, and the rough version in silent birds is only practice.
-  C: The warbler's song is fixed at birth, and hearing neighbors has no effect on what the birds sing.
-  D: Warblers raised in isolation can still acquire a valley's distinctive phrases from their local parents.
+  B: Warblers learn the whole song from nearby singers, while the rough version in silent birds is only practice.
+  C: Warblers inherit both the backbone and every valley phrase, regardless of which singers they hear.
+  D: Warblers can acquire a single local variant only when they hear singers from their own valley.
 key: A
 support:
   quotes:
@@ -49,14 +50,14 @@ rationale:
   text: Choice A is correct. Both controlled rearing conditions produced the same rough song backbone, while only birds reared near adult singers added the adults' distinctive phrases. A accounts for both observations and preserves the joint inference that the song has a shared backbone and can acquire phrases through hearing singers.
 - type: paragraph
   text: >-
-    Choice B overstates the role of adult singers: birds reared without hearing adult songs still produced the shared backbone. Choice C overstates the shared backbone as the whole song, ignoring that distinctive phrases were added only in the rearing condition with adult singers. Choice D claims that isolated birds acquire a valley's distinctive phrases from local parents. The isolated birds heard no adult songs, and the valley-specific phrases appeared only in birds reared near singers.
+    Choice B cannot explain the shared backbone produced by birds reared without adult songs. Choice C ignores that the rearing conditions affected phrase variants, including in pupils who heard a different valley’s singers. Choice D makes valley-matched exposure necessary, but the exception shows that some pupils heard singers from another valley and retained a shared backbone while acquiring phrases associated with both valleys.
 distractors:
 - option: B
   error: overstates-learning
   note: 'Overstates what adult singers contribute: birds in both rearing conditions produced the same rough backbone.'
 - option: C
-  error: overstates-shared-backbone
-  note: Treats the shared backbone as the entire song and overlooks phrases added only by birds reared near adult singers.
+  error: ignores-learned-variants
+  note: Treats the backbone and all valley phrases as inherited, overlooking how rearing exposure affected phrase variants.
 - option: D
-  error: unsupported-accuracy-claim
-  note: Claims isolated birds acquire a valley's distinctive phrases from local parents, but the isolated birds heard no adult songs and the observations do not identify local parents as a source.
+  error: overstates-matched-exposure
+  note: Requires singers from the same valley, but some pupils heard singers from another valley and acquired phrases associated with both.
