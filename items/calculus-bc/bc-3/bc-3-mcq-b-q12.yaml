@@ -43,7 +43,7 @@ methods:
   - {name: compare-derivative-and-average-rate, summary: Find where the derivative matches the average rate.}
 distractors:
   - {option: A, error: halve-the-interval, note: Uses one tenth of the interval as the guaranteed point without equating the derivative and secant slope.}
-  - {option: B, error: use-midpoint-derivative, note: Substitutes the midpoint into the derivative and misreports the resulting slope as c.}
+  - {option: B, error: use-quarter-interval, note: Uses one quarter of the interval as an unsupported estimate for the MVT point.}
   - {option: C, error: round-root-down, note: Rounds the root downward to the nearest tenth before expressing it to three decimal places.}
 calculator_path:
   - op: derivative
