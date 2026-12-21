@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q12
+slot:
+  number: 12
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the four ponds and every number in the table are invented for this form; no field study, data set or published text was consulted, and no real research team is described.
+  registered:
+    settings:
+    - Alder Pond
+    - Birch Pond
+    - Cedar Pond
+    - Dunn Pond
+fingerprint:
+  task_shape: choose-data-to-support-hypothesis
+  concept: acidity-and-frog-species
+  evidence_kind: table
+  direction: negative-relationship
+passage:
+  kind: text
+  paragraphs:
+  - A group of ecologists suspected that the more acidic a pond is, the fewer species of frog it supports. They measured the acidity of four ponds, using the pH scale on which a lower number means a more acidic pond, and then counted the species of frog heard calling at each pond over one season.
+  table:
+    columns:
+    - Pond
+    - pH
+    - Frog species
+    rows:
+    - - Alder Pond
+      - '7.0'
+      - '6'
+    - - Birch Pond
+      - '6.0'
+      - '4'
+    - - Cedar Pond
+      - '5.0'
+      - '2'
+    - - Dunn Pond
+      - '4.5'
+      - '1'
+    alt: 'Table with the columns Pond and then pH, Frog species. Alder Pond: 7.0, 6; Birch Pond: 6.0, 4; Cedar Pond: 5.0, 2; Dunn Pond: 4.5, 1.'
+stem:
+- type: paragraph
+  text: Which choice most effectively uses data from the table to support the ecologists' suspicion?
+options:
+  A: Cedar Pond, the less acidic at pH 5.0, had 2 species of frog, while Birch Pond, the more acidic at pH 6.0, had 4.
+  B: Birch Pond, with a pH of 6.0, had 4 species of frog heard calling at the pond over the course of the season.
+  C: Alder Pond, the less acidic at pH 7.0, had 6 species of frog, while Dunn Pond, the more acidic at pH 4.5, had only 1.
+  D: Alder Pond, the less acidic at pH 7.0, had 6 species of frog, while Cedar Pond, the more acidic at pH 5.0, had 4.
+key: C
+support:
+  quotes:
+  - the more acidic a pond is, the fewer species of frog it supports
+  - Alder Pond 7.0 6
+  - Dunn Pond 4.5 1
+rationale:
+- type: paragraph
+  text: Choice C is correct. The suspicion is that more acidic ponds support fewer species of frog. The table shows Alder Pond, with pH 7.0, the less acidic, at 6 species and Dunn Pond, with pH 4.5, the more acidic, at only 1, so the two ponds fit the suspicion.
+- type: paragraph
+  text: Choice A reads the pH scale backward, so it misdescribes which pond is more acidic. Choice B gives true values for a single pond, which cannot show a relationship. Choice D labels the ponds correctly but gives Cedar Pond 4 species, which is the count in the row for Birch Pond.
+distractors:
+- option: A
+  error: reversed-scale
+  note: Reads the pH scale backward, calling the lower pH the less acidic, so the ponds' acidity is misdescribed.
+- option: B
+  error: single-pond
+  note: Accurate values for one pond, which cannot show how acidity and frog species are related across ponds.
+- option: D
+  error: misread-cell
+  note: Describes the ponds correctly, but gives Cedar Pond the count from the Birch Pond row; the table gives Cedar Pond 2.

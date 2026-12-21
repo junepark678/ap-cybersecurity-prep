@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q06
+slot:
+  number: 6
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the town in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Ashgrove
+fingerprint:
+  task_shape: function-of-detail
+  concept: fountain-as-meeting-place
+  evidence_kind: detail-in-claim
+  direction: serves-newcomers
+passage:
+  kind: text
+  paragraphs:
+  - In some river towns, a public fountain was more than a source of water. In Ashgrove, women gathered at the fountain each morning to trade news, merchants pinned their notices to its stone rim, and travelers arriving by road were told to wait beside it until someone could point them toward a lodging house.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the detail about travelers in the text as a whole?
+options:
+  A: It explains why the town built its fountain beside the road that entered the town.
+  B: It shows that the fountain helped newcomers as well as residents by giving them a place to find information.
+  C: It contrasts the fountain's usefulness to travelers with its small value to the town's merchants.
+  D: It suggests that travelers, and not the town's residents, were the main users of the fountain.
+key: B
+support:
+  quotes:
+  - travelers arriving by road were told to wait beside it
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. The first sentence says a fountain was more than a source of water, and the list that follows shows its other uses. The detail about travelers adds a use for newcomers: they were told to wait there until someone could direct them, so the fountain gave them information too.'
+- type: paragraph
+  text: Choice A offers a reason for the fountain's location that the text never gives. Choice C misreads the text, which shows merchants using the fountain's rim for their notices. Choice D makes travelers the main users, though women and merchants are described using it as well.
+distractors:
+- option: A
+  error: unsupported-cause
+  note: Gives a reason for the fountain's site that the text never states; the detail says what travelers were told to do.
+- option: C
+  error: misread-detail
+  note: The text says merchants pinned notices to the fountain, so it does not treat the fountain as of small value to them.
+- option: D
+  error: overstated-claim
+  note: The women and merchants also use the fountain, so the detail does not make travelers its main users.

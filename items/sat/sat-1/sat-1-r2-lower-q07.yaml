@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q07
+slot:
+  number: 7
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: Both texts, the village and the two people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Kessel Row
+    people:
+    - Ilka
+    - Bruna Halvik
+fingerprint:
+  task_shape: relate-two-texts
+  concept: learning-craft-by-watching
+  evidence_kind: paired-general-and-case
+  direction: example-of-claim
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - Folklorists who study traditional crafts often point out that many skills are handed down without written instructions. A learner spends years working beside an experienced maker, copying small movements of the hands and absorbing habits that no manual records. The craft survives because each new maker has watched it done many times.
+  - label: Text 2
+    paragraphs:
+    - In the pottery village of Kessel Row, thirteen-year-old Ilka spends each afternoon at the wheel beside her aunt, the master potter Bruna Halvik. Bruna rarely explains anything. She tilts her wrists in a certain way as she draws up the wall of a bowl, and Ilka copies her until her own hands do the same.
+stem:
+- type: paragraph
+  text: Based on the texts, which choice best describes how Text 2 relates to Text 1?
+options:
+  A: Text 2 offers a specific case of the kind of learning that Text 1 describes in general terms.
+  B: Text 2 argues that the way of learning described in Text 1 should be replaced by written instruction.
+  C: Text 2 questions whether the learning described in Text 1 ever produces a skilled maker.
+  D: Text 2 shows that the learning described in Text 1 works only in villages with a single master.
+key: A
+support:
+  quotes:
+  - without written instructions
+  - Bruna rarely explains anything
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Text 1 says in general that crafts are passed down by years of watching and copying an experienced maker, and Text 2 shows one case: Ilka copies the wrist movements of her aunt Bruna, who rarely explains anything.'
+- type: paragraph
+  text: Choice B gives Text 2 an argument for written instruction that it never makes. Choice C gives it a doubt about the method, but Text 2 shows the method in use. Choice D claims a limit on where the method works that neither text states.
+distractors:
+- option: B
+  error: invented-argument
+  note: Text 2 only describes a pair at work and makes no argument for written instruction.
+- option: C
+  error: invented-doubt
+  note: Text 2 shows the method in use and raises no doubt about its results.
+- option: D
+  error: overstated-limit
+  note: Goes beyond Text 2, which describes one village and one master and says nothing about where the method succeeds.

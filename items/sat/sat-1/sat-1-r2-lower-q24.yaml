@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q24
+slot:
+  number: 24
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the two artists are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Cleo Marchetti
+    - Anselm Roy
+fingerprint:
+  task_shape: choose-transition
+  concept: layering-in-two-media
+  evidence_kind: parallel-examples
+  direction: likeness
+passage:
+  kind: text
+  paragraphs:
+  - The painter Cleo Marchetti built her portraits from dozens of thin layers of translucent color, letting each layer dry before she added the next. ______ her contemporary Anselm Roy built his sculptures from many thin sheets of glass, fusing them one at a time in a kiln until the work reached its full depth.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Similarly,
+  B: However,
+  C: As a result,
+  D: Eventually,
+key: A
+support:
+  quotes:
+  - built her portraits from dozens of thin layers
+rationale:
+- type: paragraph
+  text: Choice A is correct. Marchetti built her portraits from thin layers of color, and Roy built his sculptures from thin sheets of glass, so the second sentence gives a parallel case. Similarly signals that likeness.
+- type: paragraph
+  text: Choice B signals a contrast, but both artists work in thin layers. Choice C would make Roy's method a result of Marchetti's, which the text never says. Choice D signals a later time, which the text does not mention.
+distractors:
+- option: B
+  error: contrast-for-likeness
+  note: Signals a contrast, but both artists build their work in thin layers.
+- option: C
+  error: cause-not-supported
+  note: Signals that Roy's method followed from Marchetti's, which nothing in the text says.
+- option: D
+  error: sequence-not-supported
+  note: Signals a later point in time, but the text does not place Roy's work after Marchetti's.

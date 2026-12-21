@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q10
+slot:
+  number: 10
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the historian and the letter are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Petra Lindqvist
+fingerprint:
+  task_shape: choose-supporting-quotation
+  concept: market-as-meeting-place
+  evidence_kind: textual-evidence
+  direction: support-claim-from-source
+passage:
+  kind: text
+  paragraphs:
+  - The historian Petra Lindqvist argues that, in the eighteenth century, a village market was as much a place for meeting people as a place for buying and selling. To make her case, she quotes from a letter that a miller's daughter wrote to her sister after a market day.
+stem:
+- type: paragraph
+  text: Which quotation from the letter would most directly support Lindqvist's argument?
+options:
+  A: '"Father sold all twelve sacks of flour before noon and was paid a fair price for each of them."'
+  B: '"The road was so muddy that our cart lost a wheel before we reached the village square."'
+  C: '"The clerk collected two coins from every stall for the use of the ground on market day."'
+  D: '"I went mostly to see my friends, and I came home with news of three weddings and one bag of salt."'
+key: D
+support:
+  quotes:
+  - as much a place for meeting people as a place for buying and selling
+rationale:
+- type: paragraph
+  text: Choice D is correct. Lindqvist argues that the market was as much a place for meeting people as for buying and selling, and the writer says she went mostly to see friends and came home with news of weddings and just one bag of salt.
+- type: paragraph
+  text: Choice A describes only selling, so it fits the trading half of the claim alone. Choice B reports a mishap on the road, which says nothing about the market. Choice C describes a fee for stalls, which concerns trade and not the meeting of people.
+distractors:
+- option: A
+  error: trade-only
+  note: Describes buying and selling alone, so it supports only half of what Lindqvist claims.
+- option: B
+  error: irrelevant-detail
+  note: A detail of the journey that says nothing about what happened at the market itself.
+- option: C
+  error: market-rules
+  note: Concerns the cost of trading, not the meeting of people, so it does not support her argument.

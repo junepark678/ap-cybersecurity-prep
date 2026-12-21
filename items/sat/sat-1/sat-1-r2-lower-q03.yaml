@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q03
+slot:
+  number: 3
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the architect and the town hall are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-text-with-word
+  concept: unfinished-design-options
+  evidence_kind: elaboration-clue
+  direction: open-ended
+passage:
+  kind: text
+  paragraphs:
+  - The architect's first drawings for the new town hall were deliberately ______. Rather than settle on a single design, she sketched four quite different versions of the entrance, from a plain wooden door to a wide stone arch, and asked the town council to compare them before she drew anything further.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: definitive
+  B: extravagant
+  C: exploratory
+  D: careless
+key: C
+support:
+  quotes:
+  - Rather than settle on a single design
+rationale:
+- type: paragraph
+  text: Choice C is correct. The architect sketched four different entrances instead of settling on one and asked the council to compare them, so her first drawings tried out possibilities. Exploratory means meant to test or investigate options, which fits that purpose.
+- type: paragraph
+  text: Choice A has the opposite meaning, since the drawings left the question open. Choice B concerns cost or lavishness, which the text does not discuss. Choice D suggests a lack of care, but the text says the drawings were deliberate and that she asked for comparison before going further.
+distractors:
+- option: A
+  error: opposite-meaning
+  note: A definitive drawing settles a question, but the architect deliberately left the entrance undecided.
+- option: B
+  error: unsupported-cost
+  note: Nothing in the text concerns how costly or lavish the drawings were, so the word has no support.
+- option: D
+  error: unsupported-judgment
+  note: The word suggests a lack of care, but the architect drew four versions on purpose and asked for comparison.
