@@ -39,20 +39,21 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Reports the first intersection x-coordinate instead of adding both.
 - type: paragraph
-  text: Choice B is incorrect. Averages the intersection x-coordinates instead of adding them.
+  text: Choice B is incorrect. Misreads the graphing calculator cursor near the first intersection
+    and records an approximate x-coordinate of 2.7.
 - type: paragraph
-  text: Choice C is incorrect. Subtracts the smaller intersection x-coordinate from the larger instead
-    of adding them.
+  text: Choice C is incorrect. Misreads the graphing calculator cursor near the second intersection
+    and records an approximate x-coordinate of 4.2.
 distractors:
 - option: A
   error: reports-first-intersection
   note: Reports the first intersection x-coordinate instead of adding both.
 - option: B
-  error: averages-roots
-  note: Averages the intersection x-coordinates instead of adding them.
+  error: misreads-first-intersection
+  note: Misreads the graphing calculator cursor near the first intersection and records an approximate x-coordinate of 2.7.
 - option: C
-  error: subtracts-intersections
-  note: Subtracts the smaller intersection x-coordinate from the larger instead of adding them.
+  error: misreads-second-intersection
+  note: Misreads the graphing calculator cursor near the second intersection and records an approximate x-coordinate of 4.2.
 skeleton: Set a quadratic function equal to a linear function and determine the number of real solutions
   from their intersections.
 params:
