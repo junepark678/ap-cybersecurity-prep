@@ -39,10 +39,10 @@ stem:
 - type: paragraph
   text: Which conclusion is best supported?
 options:
-  A: Coating P reduced color loss under the tested lamp; its effect in daylight remains unknown.
-  B: Coating P prevents fading in every lighting condition.
-  C: Coating P caused strips in darkness to change very little.
-  D: Coating P retains more color than every other coating.
+  A: Under the tested lamp, coating P reduced color loss; its daylight effect is still unknown.
+  B: Coating P prevents fading under every kind of light and in all conditions.
+  C: Coating P kept the strips in darkness from changing much, unlike the uncoated strips.
+  D: Coating P retains more color than any other coating tested by the materials team.
 key: A
 support:
   quotes:

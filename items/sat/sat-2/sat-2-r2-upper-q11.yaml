@@ -47,10 +47,10 @@ stem:
 - type: paragraph
   text: Which conclusion is best supported?
 options:
-  A: Survival was higher with less frequent watering, but other influences were not ruled out.
-  B: The less frequent schedule caused higher survival in all conditions.
-  C: More frequent watering produced higher survival.
-  D: The schedules yielded equal survival because total water was equal.
+  A: Survival was higher with less frequent watering; the warm afternoon was uncontrolled.
+  B: Less frequent watering increased survival under every condition, though only one trial is reported.
+  C: More frequent watering led to higher survival in these groups, though only one trial is reported.
+  D: Equal total water produced equal survival across schedules, though only one trial is reported.
 key: A
 support:
   quotes:

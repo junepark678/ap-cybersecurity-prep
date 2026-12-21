@@ -41,11 +41,11 @@ stem:
 - type: paragraph
   text: Which claim would both passages most strongly support about the novelist’s use of the chart?
 options:
-  A: The novelist portrays the chart as useless because no boat can follow it safely.
-  B: The route proves all residents reject the new rules.
-  C: The novelist accepts the chart as complete but objects to straight lines.
-  D: The chart aids navigation but omits local knowledge; the boat’s route reveals this limit without
-    speaking for all residents.
+  A: The novelist calls the chart useless because its marked channels cannot guide any ship safely.
+  B: The boat’s departure shows every resident rejects the harbor rules and their limits.
+  C: The novelist accepts the chart as complete but objects to its straight channels and borders.
+  D: The chart helps ships navigate but leaves local knowledge unnamed, which the boat’s route makes
+    visible.
 key: D
 support:
   quotes:
