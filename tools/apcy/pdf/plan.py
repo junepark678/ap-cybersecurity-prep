@@ -172,6 +172,11 @@ def _label(doc: PlanDocument, item: Record) -> None:
 
 def _prompt(doc: PlanDocument, item: Record) -> None:
     _label(doc, item)
+    if "passage" in item:
+        # The passage the app draws beside the question (#373) prints above it, with a caption.
+        doc.line(r"\capline{PASSAGE}{}")
+        doc.plan_blocks(item["passage"])
+        doc.line(r"\capline{QUESTION}{}")
     doc.plan_blocks(item["stem"])
     for letter, option in zip(string.ascii_uppercase, item.get("options", [])):
         doc.sources.append(option)

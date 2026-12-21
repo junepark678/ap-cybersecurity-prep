@@ -48,6 +48,22 @@ describe('shared authoring plan validation cases', () => {
     plan.modules[1].tools = { reference, calculator: { onEnter, mode } };
     expect(checkVersionedPlan(plan)).toEqual([]);
   });
+
+  it('checks SAT item domains and skills against the profile, and leaves unclassified items valid (#373)', () => {
+    const plan = readRepoJson('exams/fixtures/fx-sat-routing/plan.json');
+    expect(checkVersionedPlan(plan)).toEqual([]);
+    const [first, second, third, fourth] = plan.modules[0].items;
+    first.domain = 'RW-X';
+    second.skill = 'M-A-01';
+    delete third.domain;
+    delete fourth.domain;
+    delete fourth.skill;
+    expect(checkVersionedPlan(plan).map(({ code, path }) => [code, path])).toEqual([
+      ['profile.domain', 'modules.r1.items.fx-sat-routing-r1-q01.domain'],
+      ['profile.skill', 'modules.r1.items.fx-sat-routing-r1-q02.skill'],
+      ['profile.skill', 'modules.r1.items.fx-sat-routing-r1-q03.skill']
+    ]);
+  });
 });
 
 type Envelope = {
@@ -151,6 +167,21 @@ describe('compiled classic-script versioned packages', () => {
     expect(environment.registry).toEqual({});
   });
 
+  it('summarises SAT domains and skills, carries passages, and rejects a question file whose category differs (#373)', async () => {
+    const { loader, entry } = fixture('fx-sat-routing');
+    const loaded = await loader.open(entry);
+    expect(loaded.manifest.plan.modules[0].items[0]).toEqual({
+      id: 'fx-sat-routing-r1-q01', kind: 'choice', subject: 'reading-writing', domain: 'RW-C', skill: 'RW-C-01', passage: true
+    });
+    expect((await loaded.questions('r1')).items[0].passage?.[0])
+      .toEqual({ type: 'paragraph', text: 'Synthetic passage r1, item 1.' });
+    const changed = fixture('fx-sat-routing', (file, envelope) => {
+      if (file === 'questions/r1.js') envelope.payload.items[0].skill = 'RW-C-02';
+    });
+    await expect((await changed.loader.open(changed.entry)).questions('r1'))
+      .rejects.toMatchObject({ code: 'questions.mismatch' });
+  });
+
   it('round-trips paper rubric, structured response, and numeric key', async () => {
     const { loader, entry } = fixture('fx-paper4');
     const loaded = await loader.open(entry);
@@ -207,6 +238,23 @@ describe('compiled classic-script versioned packages', () => {
     await expect((await dropped.loader.open(dropped.entry)).questions('frq-a')).rejects.toMatchObject({ code: 'questions.mismatch' });
     const relettered = fixture('fx-bc-frq', undefined, manifest => { manifest.plan.modules[0].items[0].parts = ['a', 'c', 'b', 'd']; });
     await expect(relettered.loader.open(relettered.entry)).rejects.toMatchObject({ code: 'item.parts' });
+  });
+
+  it('marks each item with a passage in the manifest, and rejects questions that disagree with it (#373, ADR 0007)', async () => {
+    // Restore and import check passage highlights against the manifest, before any question loads.
+    const good = fixture('fx-sat-routing');
+    const open = await good.loader.open(good.entry);
+    const marked = Object.fromEntries(open.manifest.plan.modules.map(module =>
+      [module.id, [...new Set(module.items.map(item => (item as { passage?: unknown }).passage))]]));
+    expect(marked).toEqual({ r1: [true], 'r2-lower': [true], 'r2-upper': [true], m1: [undefined], 'm2-lower': [undefined], 'm2-upper': [undefined] });
+    expect((await open.questions('r1')).items.every(item => item.passage?.length)).toBe(true);
+    const dropped = fixture('fx-sat-routing', (file, envelope) => {
+      if (file === 'questions/r1.js') delete envelope.payload.items[0].passage;
+    });
+    await expect((await dropped.loader.open(dropped.entry)).questions('r1')).rejects.toMatchObject({ code: 'questions.mismatch' });
+    const unmarked = fixture('fx-sat-routing', undefined, manifest => { delete manifest.plan.modules[0].items[0].passage; });
+    await expect((await unmarked.loader.open(unmarked.entry)).questions('r1'))
+      .rejects.toMatchObject({ code: 'questions.mismatch' });
   });
 
   it('rejects a key inside a question asset', async () => {
