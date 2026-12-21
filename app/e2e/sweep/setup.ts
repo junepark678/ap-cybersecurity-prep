@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { installedExams } from '../../scripts/read-package.ts';
+import { desktopExams, installedExams } from '../../scripts/read-package.ts';
 import { releasedIds } from '../../scripts/released.ts';
 import globalSetup from '../global-setup.ts';
 import { distDir, outDir, repoRoot, runId } from '../support/paths.ts';
@@ -22,12 +22,28 @@ export default async function setup() {
   rmSync(directory, { recursive: true, force: true });
   const development = process.env.APCY_SWEEP_DEVELOPMENT === 'fx-full';
   assert(!development || !process.env.CI, 'fixture rehearsals are local only');
-  const expected = development ? null : await releaseInputs();
+  const qualification = process.env.APCY_SWEEP_QUALIFICATION;
+  assert(!qualification || !development, 'select one sweep input mode');
+  const expected = qualification
+    ? candidates(readFileSync(join(repoRoot, 'tests/fixtures/legacy-package-hashes.json'), 'utf8'))
+    : development ? null : await releaseInputs();
+  let qualificationRevision: string | undefined;
+  if (qualification) {
+    const manifest = JSON.parse(readFileSync(join(distDir(), 'QUALIFICATION-ONLY.json'), 'utf8'));
+    assert.equal(manifest.purpose, 'qualification-only');
+    assert.equal(manifest.release, false);
+    assert.deepEqual(manifest.legacy, expected);
+    assert.match(manifest.revision, /^[a-f0-9]{40}$/);
+    qualificationRevision = manifest.revision;
+  }
   // #96 compiles and checks clearance afresh. Never use an adjacent package.json as the oracle.
-  const { packages, figures } = await installedExams(!development);
+  const { packages, figures } = qualification
+    ? await desktopExams(repoRoot, qualification)
+    : await installedExams(!development);
   if (expected) verifyCandidates(expected, packages);
-  verifyBuild(packages);
-  for (const [file, bytes] of figures)
+  const fixtures = qualification ? await installedExams(false) : null;
+  verifyBuild([...packages, ...(fixtures?.packages ?? [])]);
+  for (const [file, bytes] of [...figures, ...(fixtures?.figures ?? [])])
     assert(bytes.equals(readFileSync(join(distDir(), 'exams', file))), `wrong figure: ${file}`);
 
   const forms = SLOTS.map(slot => {
@@ -36,7 +52,8 @@ export default async function setup() {
   });
   const plan: Plan = {
     runId: runId(), development, candidates: expected, forms,
-    commit: development ? 'local fixture rehearsal' : execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+    commit: qualificationRevision ?? (development ? 'local fixture rehearsal' : execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()),
+    ...(qualification ? { qualification: true } : {}),
   };
   mkdirSync(directory, { recursive: true });
   writeFileSync(join(directory, 'plan.json'), JSON.stringify(plan, null, 2));

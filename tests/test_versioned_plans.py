@@ -792,3 +792,20 @@ def test_sat_profile_category_ids_are_unique(
     assert ("profile.invalid", path) in {(code, where) for code, where, _ in validate_plan(plan)}
     with pytest.raises(ValueError, match="profile.invalid"):
         compile_plan(ROOT / "exams/fixtures/fx-sat-routing", tmp_path / "compiled")
+
+
+def test_playwright_plan_fixtures_match_compiler_bytes(tmp_path: Path) -> None:
+    fixtures = ROOT / "app/e2e/fixtures/plans"
+    sources = sorted((ROOT / "exams/fixtures").glob("*/plan.json"))
+    assert {source.parent.name for source in sources} == {
+        path.name for path in fixtures.iterdir() if path.is_dir()
+    }
+    for source in sources:
+        form = source.parent.name
+        output = tmp_path / form
+        result = _compile_cli(source.parent, output)
+        assert result.returncode == 0, result.stdout + result.stderr
+        expected, actual = files(fixtures / form), files(output)
+        assert actual.keys() == expected.keys(), form
+        for name, contents in expected.items():
+            assert actual[name] == contents, f"{form}/{name}: fixture differs from compile-plan"

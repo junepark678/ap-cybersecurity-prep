@@ -190,9 +190,20 @@ export function makeFake(mutation = {}) {
     colorScheme: 'light only',
   };
 
+  const plan = 'cyber/1/fx-branch';
+  const planQuestion = '.QuestionPane[data-item="fx-branch-r1-q01"]';
+  const planChoice = `${planQuestion} [data-option="C"]`;
+  let planSelected = null;
+  const planSteps = [
+    `[data-exam="${plan}"] .ExamCard__head button`,
+    '.Setup--plan .Pill--primary',
+    '.SectionIntro__actions .Pill--primary',
+    planChoice,
+  ];
   const page = {
     async appView(selector) {
       if (selector === m.missingControl || (selector === '#home-outcome .Notice--action' && !sitting.ui.notice)) return null;
+      if (selector === planQuestion && planSteps.length <= 1) return { work: { selected: planSelected ? [planSelected] : [] } };
       return sitting.ui;
     },
     async identity() {
@@ -442,6 +453,16 @@ export function makeFake(mutation = {}) {
       },
       handles: async () => Array.from({ length: s.windows }, (_, index) => `w${index}`),
       async clickSelector(selector) {
+        if (selector === planSteps[0]) {
+          planSteps.shift();
+          if (selector === planChoice) {
+            planSelected = 'C';
+            s.storage.set('apcy:v2:attempt:plan', JSON.stringify({ snapshot: {
+              examId: plan, state: { items: { 'fx-branch-r1-q01': { response: m.planLostChoice ? null : planSelected } } },
+            } }));
+          }
+          return;
+        }
         if (!selector.startsWith('#')) return sitting.act(selector);
         if (s.link && selector === `#${s.link.id}`) {
           s.clicks.push({ href: s.link.href, target: s.link.target, trusted: true, prevented: false });

@@ -81,7 +81,7 @@ export function formPlan(slot: number, pack: ExamPackage) {
 }
 export type Form = ReturnType<typeof formPlan>;
 export type Plan = {
-  runId: string; commit: string; development: boolean; candidates: Record<string, string> | null; forms: Form[];
+  runId: string; commit: string; development: boolean; qualification?: boolean; candidates: Record<string, string> | null; forms: Form[];
 };
 
 // Each layout pass skips the break. Only timed sittings alternate the route and fill the editors.
