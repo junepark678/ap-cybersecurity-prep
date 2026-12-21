@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: introductory-clause-punctuation
-  concept: dependent-clause-comma
+  concept: introductory-dependent-clause-boundary
   evidence_kind: punctuation
   direction: comma-after-introductory-clause
 passage:
@@ -50,22 +50,23 @@ support:
     thermometer
 rationale:
 - type: paragraph
-  text: Choice D is correct. A comma follows the introductory dependent clause, and plural assistants
+  text: Choice D is correct. The introductory dependent clause is followed by a comma, and assistants
     agrees with checked.
 - type: paragraph
-  text: Choice A is incorrect. A comma is needed after the introductory dependent clause.
+  text: Choice A is incorrect. The introductory dependent clause needs a comma to mark its boundary
+    before the main clause.
 - type: paragraph
-  text: Choice B is incorrect. Checks is singular and disagrees with plural assistants.
+  text: Choice B is incorrect. Checks is singular, but its subject assistants is plural.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot separate an introductory dependent clause from
-    its main clause.
+  text: Choice C is incorrect. The first clause is dependent and cannot stand before a semicolon
+    as an independent clause.
 distractors:
 - option: A
-  error: introductory-clause-comma
-  note: A comma is needed after the introductory dependent clause.
+  error: missing-introductory-comma
+  note: The introductory dependent clause needs a comma to mark its boundary before the main clause.
 - option: B
   error: subject-verb-agreement
-  note: Checks is singular and disagrees with plural assistants.
+  note: Checks is singular, but its subject assistants is plural.
 - option: C
-  error: semicolon-boundary
-  note: A semicolon cannot separate an introductory dependent clause from its main clause.
+  error: semicolon-after-dependent-clause
+  note: The first clause is dependent and cannot stand before a semicolon as an independent clause.

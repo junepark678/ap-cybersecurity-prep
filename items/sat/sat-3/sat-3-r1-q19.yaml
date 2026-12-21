@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: head-noun-agreement
+  concept: semicolon-between-independent-clauses
   evidence_kind: syntax
-  direction: agreement
+  direction: sentence-boundary
 passage:
   kind: text
   paragraphs:
@@ -38,31 +38,32 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: A series of interviews show how crews adjust loading.
-  B: A series of interviews have shown how crews adjust loading.
-  C: A series of interviews showing how crews adjust loading.
-  D: A series of interviews shows how crews adjust loading.
+  A: The log records each delay, the interviews explain how crews responded.
+  B: The log records each delay; because the interviews explain how crews responded.
+  C: The log records each delay the interviews explain how crews responded.
+  D: The log records each delay; the interviews explain how crews responded.
 key: D
 support:
-  convention: subject-verb-agreement
+  convention: sentence-boundary
   quotes:
   - Researchers compared the logs with interviews conducted after each shift
 rationale:
 - type: paragraph
-  text: Choice D is correct. Series is the singular subject head, so it takes shows.
+  text: Choice D is correct. A semicolon correctly joins the two closely related independent clauses.
 - type: paragraph
-  text: Choice A is incorrect. Show incorrectly agrees with interviews instead of singular series.
+  text: Choice A is incorrect. The comma alone joins two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. Have incorrectly agrees with interviews instead of singular series.
+  text: Choice B is incorrect. Because introduces a dependent clause, so the semicolon leaves the
+    second clause incomplete.
 - type: paragraph
-  text: Choice C is incorrect. Showing does not provide a finite verb.
+  text: Choice C is incorrect. Two independent clauses run together without punctuation or a conjunction.
 distractors:
 - option: A
-  error: agreement-with-nearest-noun
-  note: Show incorrectly agrees with interviews instead of singular series.
+  error: comma-splice
+  note: The comma alone joins two independent clauses.
 - option: B
-  error: auxiliary-agreement
-  note: Have incorrectly agrees with interviews instead of singular series.
+  error: semicolon-before-dependent-clause
+  note: Because introduces a dependent clause, so the semicolon leaves the second clause incomplete.
 - option: C
-  error: participle-fragment
-  note: Showing does not provide a finite verb.
+  error: fused-sentence
+  note: Two independent clauses run together without punctuation or a conjunction.
