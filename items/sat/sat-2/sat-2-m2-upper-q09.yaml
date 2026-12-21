@@ -38,25 +38,21 @@ rationale:
     units. Alternatively, the legs are in the ratio 3:4; scaling the 4-part adjacent leg to 20 multiplies
     each part by 5, so the 3-part opposite leg is 15. The ratio 15/20 reduces to 3/4. Choice C is correct.
 - type: paragraph
-  text: Choice A is incorrect. Takes the difference 4 − 3 = 1 as the opposite-to-adjacent ratio, then
-    incorrectly scales that one-part difference to 8 units.
+  text: Choice A is incorrect. Uses (4−3)/4=1/4 in place of 3/4, then computes (1/4)·20=5 units.
 - type: paragraph
-  text: Choice B is incorrect. Finds 15 using the ratio, then subtracts 2, the difference between the
-    ratio terms, from the result.
+  text: Choice B is incorrect. Finds 15 using the ratio, then subtracts 4−3=1 to get 14.
 - type: paragraph
-  text: Choice D is incorrect. Adds the ratio terms 3 and 4 directly to the adjacent side length instead
-    of scaling the ratio.
+  text: Choice D is incorrect. Scales the 3–4–5 right-triangle ratio by 5 and reports the hypotenuse, 5·5=25, rather than the opposite leg.
 distractors:
 - option: A
   error: uses-ratio-difference-as-scale
-  note: Takes the difference 4 − 3 = 1 as the opposite-to-adjacent ratio, then incorrectly scales that
-    one-part difference to 8 units.
+  note: Uses (4−3)/4=1/4 in place of 3/4, then computes (1/4)·20=5 units.
 - option: B
   error: subtracts-one-from-ratio-scaled-side
-  note: Finds 15 using the ratio but then subtracts 1, the difference between the ratio terms, from the result.
+  note: Finds 15 using the ratio but then subtracts 4−3=1, reporting 14.
 - option: D
   error: adds-ratio-terms-to-adjacent
-  note: Adds 3 and 4 to form 7 and adds that number directly to the adjacent side length, producing 27.
+  note: Scales the 3–4–5 right-triangle ratio by 5 and reports the hypotenuse, 5·5=25, rather than the opposite leg.
 skeleton: Apply a tangent ratio to find a side length in a right triangle, then verify by proportional
   similarity.
 params:
@@ -72,5 +68,5 @@ options:
   A: '5'
   B: '14'
   C: '15'
-  D: '27'
+  D: '25'
 key: C

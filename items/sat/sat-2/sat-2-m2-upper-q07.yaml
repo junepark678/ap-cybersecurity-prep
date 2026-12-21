@@ -20,39 +20,35 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: recover-pair-from-sum-product
-  concept: nonlinear-system
-  evidence_kind: symmetric-sum-and-product
-  direction: find-larger-value
+  task_shape: nonlinear-equivalent-expression
+  concept: equivalent-expressions
+  evidence_kind: polynomial-identity
+  direction: find-coefficient
 stem:
 - type: paragraph
-  text: Two real numbers have sum 13 and product 40. What is the larger number?
+  text: For all values of x, (x+3)(x−3)+k is equivalent to x²−2. What is the value of k?
 rationale:
 - type: paragraph
-  text: The pair 5 and 8 has product 40 and sum 13, so the larger number is 8. Equivalently, if the numbers
-    are roots r and t, the monic quadratic with those roots is z² − 13z + 40 = 0 = (z − 5)(z − 8), giving
-    roots 5 and 8. The pair is unique because these are the two roots. Enter 8.
+  text: The difference of squares gives (x+3)(x−3)=x²−9, so matching x²−9+k with x²−2 gives −9+k=−2 and k=7. Alternatively, evaluating at x=0 gives the left side is −9+k and the right side is −2, again giving k=7. Enter 7.
 distractors:
-- value: '5'
-  error: reports-smaller-root
-  note: Finds the correct pair 5 and 8 but reports the smaller number.
-- value: '7'
-  error: subtracts-product-root-from-sum
-  note: Takes the square root of 40 as if one number were √40, then subtracts it from 13 and rounds the resulting approximation, about 6.68, to 7.
-- value: '20'
-  error: halves-product
-  note: Halves the product 40 and reports 20 without using the sum condition.
-skeleton: Use the sum and product of two real numbers to identify the pair and select the larger value.
+- value: '9'
+  error: ignores-target-constant
+  note: Sets −9+k=0, matching to x² rather than the specified x²−2.
+- value: '11'
+  error: adds-constant-magnitudes
+  note: Adds 9 and 2 instead of solving −9+k=−2.
+- value: '-7'
+  error: reverses-compensation-sign
+  note: Uses k=−(9−2), reversing the sign needed to raise −9 to −2.
+skeleton: Use a nonlinear identity and coefficient matching to determine a constant.
 params:
-  sum: 13
-  product: 40
-task: What is the larger number?
+  offset: 3
+  target_constant: 2
+task: What is the value of k?
 bindings:
 - in: stem
-  text: Two real numbers have sum <<sum>> and product <<product>>. What is the larger number?
+  text: For all values of x, (x+<<offset>>)(x−<<offset>>)+k is equivalent to x²−<<target_constant>>. What is the value of k?
 key:
-- '8'
+- '7'
