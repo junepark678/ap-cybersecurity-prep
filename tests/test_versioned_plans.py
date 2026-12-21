@@ -397,10 +397,43 @@ def test_fx_ab_score_is_synthetic_ab_scoped_and_compiles(tmp_path: Path) -> None
     assert not errors
     out = tmp_path / "compiled"
     compile_plan(form, out)
-    assert (out / "plan.js").is_file()
-    broken = json.loads(json.dumps(plan))
-    broken["modules"][0]["items"][0]["strand"] = "u9-parametric"
-    assert any(error[0] == "profile.strand" for error in validate_plan(broken))
+    assert files(out) == files(ROOT / "app/e2e/fixtures/plans/fx-ab-score")
+    from apcy.yamlio import load_yaml
+
+    registry = load_yaml(ROOT / "blueprints/calculus-bc/strands.yaml")
+    ab_units = {row["unit"] for row in registry["strands"] if row["scope"] == "ab"}
+    represented_units = {
+        int(item["strand"].split("-", 1)[0][1:])
+        for module in plan["modules"] for item in module["items"]
+    }
+    assert represented_units == ab_units
+
+    mutations = [
+        (lambda item: item.pop("strand"), "profile.strand"),
+        (lambda item: item.__setitem__("strand", "not-a-strand"), "profile.strand"),
+        (lambda item: item.__setitem__("strand", "u9-parametric"), "profile.strand"),
+    ]
+    for mutate, expected in mutations:
+        broken = json.loads(json.dumps(plan))
+        mutate(broken["modules"][0]["items"][0])
+        assert expected in {error[0] for error in validate_plan(broken)}
+    for field, value in (("program", "calculus-bc"), ("profile", "calculus-bc/1")):
+        broken = json.loads(json.dumps(plan))
+        broken[field] = value
+        assert "profile.program" in {error[0] for error in validate_plan(broken)}
+
+
+def test_calculus_profile_rejects_unsupported_strand_scope(tmp_path: Path, monkeypatch) -> None:
+    import apcy.versioned as versioned
+
+    profile_root = tmp_path / "profiles"
+    (profile_root / "calculus-ab").mkdir(parents=True)
+    profile = json.loads((ROOT / "profiles/calculus-ab/1.json").read_text())
+    profile["calculus_strand_scope"] = "typo"
+    write_json(profile_root / "calculus-ab/1.json", profile)
+    monkeypatch.setattr(versioned, "ROOT", tmp_path)
+    plan = json.loads((ROOT / "exams/fixtures/fx-ab-score/plan.json").read_text())
+    assert "profile.invalid" in {error[0] for error in validate_plan(plan)}
 
 
 def test_fx_bc_frq_written_parts_compile_without_keys(tmp_path: Path) -> None:

@@ -1,9 +1,24 @@
 # Calculus AB versioned practice profile
 
-`calculus-ab/1` is the runtime profile for original AB practice plans. It reuses the existing versioned plan, timed module sequence, calculator policy, paper response/booklet, and rubric scoring contracts. Its only content distinction is `calculus_strand_scope: ab`: each calculus item must name a strand in the certified repository registry at `blueprints/calculus-bc/strands.yaml` whose scope is `ab`. That registry is shared with BC and remains the source of strand identity and boundary; AB does not copy it.
+`calculus-ab/1` is the runtime profile for original AB practice plans. It reuses the versioned plan, timed module sequence, calculator policy, paper response booklet, and weighted rubric contracts. Each item must name a strand in `blueprints/calculus-bc/strands.yaml` with `scope: ab`. The shared registry remains the source of strand identity and boundaries.
 
-The shared `fx-ab-score` fixture lives under `exams/fixtures`, never the released catalogue. It exercises 29/13 multiple-choice items, the 10-minute skippable break, 2/4 handwritten response items, calculator off/graphing modules, and six scoring rubrics. Items carry synthetic placeholder content and AB strand identifiers only. A future AB bank can plug in by assigning each item its certified strand and retaining this profile; the fixture is not a source of authored questions.
+## Tested scope
 
-The profile owner is the versioned profile and semantic validator (`profiles/calculus-ab/1.json`, `tools/apcy/versioned.py`). Plan authors consume it through `apcy compile` and `apcy validate`; the app consumes compiled plans through the existing versioned exam loader and shared session, calculator, booklet, and results screens. Example acceptance: any registry strand scoped `ab`. Example rejection: a Unit 9/10 or other `bc-only` strand such as `u9-parametric`.
+`exams/fixtures/fx-ab-score` is a synthetic compatibility and scoring fixture, not authored exam content. It has 29 and 13 multiple-choice items and 2 and 4 written items, split into the `mcq-a`, `mcq-b`, `frq-a`, and `frq-b` modules. It covers all AB registry units (1–8), a 10-minute skippable break, calculator-off and graphing-calculator modules, six written scoring rubrics, and separate response sheets for `frq-a` and `frq-b`. The written rubric total is 19 points and the two keyed choice modules total 42 points. The printed estimate gives each section half weight, sums each section's earned points, and rounds only the final percentage to the nearest tenth with ties rounded up. These are fixture assumptions, not an official AP scoring conversion.
 
-Known limit: AB scope is enforced on versioned plan items that carry `strand`; legacy items and BC plans remain compatible and are not retroactively required to carry one. This profile does not certify item quality, exact AB topic coverage, or a future bank. Keep AB coverage declarations on every new calculus item and update the shared certified registry through its established review process.
+## Validation and examples
+
+The profile and semantic validator are `profiles/calculus-ab/1.json` and `tools/apcy/versioned.py`. Use the repository CLI against the source fixture:
+
+```sh
+uv run apcy validate exams/fixtures/fx-ab-score
+uv run apcy compile-plan exams/fixtures/fx-ab-score -o build/fx-ab-score
+```
+
+An item tagged with an existing AB strand such as `u1-squeeze` is accepted. Missing strands, unknown IDs, and BC-only strands such as `u9-parametric` are rejected. The profile must be paired with `program: calculus-ab`; pairing it with `calculus-bc` or changing the profile to `calculus-bc/1` is rejected.
+
+## Compatibility and release
+
+The legacy `exam-1` package and its scoring/printing behavior are unchanged. AB strand enforcement applies only to versioned plans using the AB profile; BC and legacy plans keep their existing contracts.
+
+For a release, author and review the plan and its keys, run `apcy validate`, compile it with `apcy compile-plan`, compare the complete output inventory and bytes with the intended compiled fixture, and run the focused Python checks and Ruff. Only after those checks pass should the reviewed compiled output be added to the released catalogue through its normal release process. Keep synthetic fixtures out of the catalogue, and update the shared certified strand registry through its established review process when strand definitions change.
