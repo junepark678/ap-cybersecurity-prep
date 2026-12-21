@@ -6,29 +6,32 @@ slot: {number: 30, module: mcq-b, unit: 10, strand: u10-taylor-series, skill_gro
 stem:
 - type: paragraph
   text: >-
-    A Taylor polynomial approximates \(e^x\) on \([0,1]\).
-    What is the value of \(\int_0^1 e^x\,dx\), to the nearest thousandth?
-options: {A: '\(1.000\)', B: '\(1.700\)', C: '\(1.718\)', D: '\(3.718\)'}
+    Use the cubic Taylor polynomial \(P(x)\) for \(e^x\) centered at zero
+    on \([0,1]\). What is \(\int_0^1 P(x)\,dx\),
+    to the nearest thousandth?
+options: {A: '\(1.542\)', B: '\(1.667\)', C: '\(1.708\)', D: '\(2.667\)'}
 key: C
 solution:
 - type: paragraph
   text: >-
-    The requested value is \(\int_0^1 e^x\,dx=e-1\approx1.718282\), which rounds to 1.718.
-    The displayed cubic is an approximation context; it does not replace the stated integrand.
+    Integrate the specified polynomial term by term:
+    \(\int_0^1P_3(x)\,dx=[x+\frac{x^2}{2}+\frac{x^3}{6}+\frac{x^4}{24}]_0^1
+    =1+\frac12+\frac16+\frac1{24}=\frac{41}{24}\approx1.708333\),
+    which rounds to 1.708.
 methods:
-- {name: definite-integral-calculator, summary: Enter the stated integrand and bounds in the definite-integral command.}
-- {name: antiderivative-check, summary: Use the antiderivative \(e^x\) and evaluate it at both bounds.}
+- {name: definite-integral-calculator, summary: Enter the specified cubic polynomial and bounds in the definite-integral command.}
+- {name: term-by-term-integration, summary: Integrate each polynomial term and evaluate the antiderivative at both bounds.}
 distractors:
-- {option: A, error: use-left-endpoint-rectangle, note: Uses the left endpoint value (e^0=1) as a rectangle estimate across the unit interval.}
-- {option: B, error: truncate-intermediate-exponential, note: 'Truncates e to 2.70 before subtracting 1, producing 1.700.'}
-- {option: D, error: add-endpoint-values, note: Adds the endpoint values (e^0+e^1=1+e) instead of evaluating their net change.}
+- {option: A, error: omit-quadratic-term, note: 'Omits x^2/2 before integrating, giving 1+1/2+1/24=1.542.'}
+- {option: B, error: omit-cubic-term, note: 'Omits x^3/6 before integrating, giving 1+1/2+1/6=1.667.'}
+- {option: D, error: evaluate-polynomial-at-upper-bound, note: 'Evaluates P_3(1)=1+1+1/2+1/6=2.667 instead of integrating.'}
 calculator_path:
-- {op: integral, expr: 'exp(x)', from: '0', to: '1', reads: 'The definite integral is approximately 1.718282.'}
-- {op: evaluate, expr: '1+1/2+1/6+1/24', reads: 'The integral of the cubic Taylor polynomial is approximately 1.708333.'}
-skeleton: Evaluate an exponential definite integral and compare it with a polynomial approximation over the same interval.
+- {op: integral, expr: '1+x+x^2/2+x^3/6', from: '0', to: '1', reads: 'The definite integral is approximately 1.708333.'}
+- {op: evaluate, expr: '1+1/2+1/6+1/24', reads: 'The sum is approximately 1.708333.'}
+skeleton: Integrate a specified Taylor polynomial term by term and evaluate the resulting sum with a calculator.
 params: {lower: 0, upper: 1}
 bindings:
-- {in: stem, at: '0', text: 'A Taylor polynomial approximates \(e^x\) on \([<<lower>>,<<upper>>]\).'}
-- {in: stem, at: '0', text: 'What is the value of \(\int_<<lower>>^<<upper>> e^x\,dx\), to the nearest thousandth?'}
-- {in: path, text: 'exp(x)'}
-task: What is the value of \(\int_0^1 e^x\,dx\), to the nearest thousandth?
+  - {in: stem, at: '0', text: 'Use the cubic Taylor polynomial \(P(x)\) for \(e^x\) centered at zero on \([<<lower>>,<<upper>>]\).'}
+  - {in: stem, at: '0', text: 'What is \(\int_<<lower>>^<<upper>> P(x)\,dx\), to the nearest thousandth?'}
+  - {in: path, text: '1+x+x^2/2+x^3/6'}
+task: What is \(\int_0^1 P(x)\,dx\), to the nearest thousandth?

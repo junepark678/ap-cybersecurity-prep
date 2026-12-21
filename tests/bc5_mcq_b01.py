@@ -11,9 +11,10 @@ import yaml
 from bc_machine_bc1 import keyed, numeric_options, numeric_record, record
 from bc_machine_bc1_n import compiled
 from bc_machine_forms import CheckFailure, bound, inputs, load, need
+from bc_machine_lib import agreement_text, relative_gap
 
 Q01, Q02, Q03 = (f"bc-5-mcq-b-q{i:02}" for i in range(1, 4))
-TASK01 = r"What is the value of \(\int_0^1 e^x\,dx\), to the nearest thousandth?"
+TASK01 = r"What is \(\int_0^1 P(x)\,dx\), to the nearest thousandth?"
 TASK02 = (
     r"At what time in \([0,2]\) does the instantaneous rate of change of \(Q\) equal its "
     r"average rate of change over \([0,2]\)?"
@@ -30,31 +31,35 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
         bindings=[
             bound(
                 "stem",
-                r"A Taylor polynomial approximates \(e^x\) on \([<<lower>>,<<upper>>]\).",
+                r"Use the cubic Taylor polynomial \(P(x)\) for \(e^x\) centered at zero "
+                r"on \([<<lower>>,<<upper>>]\).",
                 "0",
             ),
             bound(
                 "stem",
-                r"What is the value of \(\int_<<lower>>^<<upper>> e^x\,dx\), "
-                "to the nearest thousandth?",
+                r"What is \(\int_<<lower>>^<<upper>> P(x)\,dx\), to the nearest thousandth?",
                 "0",
             ),
-            bound("path", "exp(x)"),
+            bound("path", "1+x+x^2/2+x^3/6"),
         ],
     )
     need((lower, upper) == (0, 1), "frozen integral bounds")
-    # Fundamental theorem route and a convergent composite Simpson calculation.
-    exact = math.exp(upper) - math.exp(lower)
+    # Exact term-by-term integral and independent composite Simpson calculation.
+    exact = sum(1 / ((k + 1) * math.factorial(k)) for k in range(4))
     n = 100
     h = (upper - lower) / n
+
+    def polynomial(x: float) -> float:
+        return sum(x**k / math.factorial(k) for k in range(4))
+
     simpson = (
         h
         / 3
         * (
-            math.exp(lower)
-            + math.exp(upper)
-            + 4 * sum(math.exp(lower + i * h) for i in range(1, n, 2))
-            + 2 * sum(math.exp(lower + i * h) for i in range(2, n, 2))
+            polynomial(lower)
+            + polynomial(upper)
+            + 4 * sum(polynomial(lower + i * h) for i in range(1, n, 2))
+            + 2 * sum(polynomial(lower + i * h) for i in range(2, n, 2))
         )
     )
     need(abs(exact - simpson) < 1e-10, "antiderivative and Simpson integration agree")
@@ -62,27 +67,26 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
     need(
         options
         == {
-            "A": Fraction(1),
-            "B": Fraction(1700, 1000),
-            "C": Fraction(1718, 1000),
-            "D": Fraction(3718, 1000),
+            "A": Fraction(1542, 1000),
+            "B": Fraction(1667, 1000),
+            "C": Fraction(1708, 1000),
+            "D": Fraction(2667, 1000),
         },
-        "left rectangle, rounded exponential, exact integral, and endpoint sum",
+        "omit quadratic term, omit cubic term, keyed integral, and upper-bound polynomial value",
     )
     keyed(item, [letter for letter, value in options.items() if abs(float(value) - exact) < 0.0005])
     need(item["key"] == item["slot"]["planned_key"] == "C", "frozen key")
     need(item["slot"]["check"] == "numeric", "numeric check type")
-    # The listed approximation readout itself determines the polynomial distractor.
     (poly,) = [step for step in item["calculator_path"] if step["op"] == "evaluate"]
     polynomial_value = sum(Fraction(1, (k + 1) * math.factorial(k)) for k in range(4))
-    need(poly["expr"] == "1+1/2+1/6+1/24", "cubic Taylor calculator expression")
+    need(poly["expr"] == "1+1/2+1/6+1/24", "integrated cubic Taylor polynomial")
     need(abs(float(polynomial_value) - 1.7083333333333333) < 1e-12, "cubic integral readout")
     need(
         {entry["option"]: entry["error"] for entry in item["distractors"]}
         == {
-            "A": "use-left-endpoint-rectangle",
-            "B": "truncate-intermediate-exponential",
-            "D": "add-endpoint-values",
+            "A": "omit-quadratic-term",
+            "B": "omit-cubic-term",
+            "D": "evaluate-polynomial-at-upper-bound",
         },
         "q01 distractors name their checked calculations",
     )
@@ -212,12 +216,21 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         },
         "q03 distractors name their checked calculations",
     )
+    gap = relative_gap(analytic, samples[-1])
+    need(gap < 1e-9, "dominant-term limit and calculator tail agree at full precision")
+    # The true value is exactly 1, centered between the three-decimal rounding boundaries.
+    scaled = 1000 * analytic
+    distance_to_rounding_boundary = abs((scaled - math.floor(scaled)) - 0.5)
+    need(distance_to_rounding_boundary == 0.5, "the exact limit is stable at three decimals")
     return record(
         "numeric",
-        f"{analytic:.3f}",
+        f"{analytic:.13f}",
         ["divide-by-dominant-power", "calculator-table-tail"],
-        f"{abs(samples[-1] - analytic):.3g}",
+        agreement_text(gap),
         active=True,
+        rounded="1.000",
+        truncated="1.000",
+        margin_ok=True,
     )
 
 
