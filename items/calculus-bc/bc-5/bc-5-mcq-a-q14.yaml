@@ -23,7 +23,7 @@ slot:
 stem:
 - {type: paragraph, text: 'A particle moves in the plane with velocity \(\langle 2t,3\rangle\). Its position at time \(t=0\) is \(\langle 1,2\rangle\). What is the \(x\)-coordinate of the particle at time \(t=2\)?'}
 options:
-  A: '\(3\)'
+  A: '\(1\)'
   B: '\(5\)'
   C: '\(7\)'
   D: '\(9\)'
@@ -34,7 +34,7 @@ methods:
 - {name: integrate-horizontal-velocity, summary: Integrate the horizontal velocity over the time interval and add the initial horizontal position.}
 - {name: recover-position-function, summary: 'Integrate x velocity to obtain x(t)=t²+C, then apply the initial position.'}
 distractors:
-- {option: A, error: omit-initial-coordinate-and-integrate-wrongly, note: 'Integrates the velocity to get displacement 4, then subtracts the initial horizontal coordinate 1 instead of adding it, giving 3.'}
+- {option: A, error: omit-displacement, note: 'Uses only the initial horizontal coordinate and omits the displacement, giving 1.'}
 - {option: C, error: omit-initial-position, note: 'Integrates 2t to get displacement 4 and adds both initial coordinates 1 and 2, giving 7.'}
 - {option: D, error: double-displacement, note: 'Doubles the displacement 4 before adding the initial horizontal coordinate 1, giving 9.'}
 skeleton: Recover one coordinate of a particle position by integrating its velocity and applying an initial condition.

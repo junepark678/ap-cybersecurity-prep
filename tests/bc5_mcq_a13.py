@@ -129,14 +129,14 @@ def _check_q14(item: dict[str, Any]) -> dict[str, Any]:
         by_displacement == by_position_function == 5,
         "displacement and position-function methods agree",
     )
-    expected = {"A": r"\(3\)", "B": r"\(5\)", "C": r"\(7\)", "D": r"\(9\)"}
+    expected = {"A": r"\(1\)", "B": r"\(5\)", "C": r"\(7\)", "D": r"\(9\)"}
     need(item["options"] == expected, "all coordinate alternatives")
     keyed(item, [k for k, v in item["options"].items() if v == r"\(5\)"])
     need(item["key"] == item["slot"]["planned_key"] == "B", "key and frozen plan")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "omit-initial-coordinate-and-integrate-wrongly",
+            "A": "omit-displacement",
             "C": "omit-initial-position",
             "D": "double-displacement",
         },
