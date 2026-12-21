@@ -24,57 +24,63 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: subtract-circle-area-from-rectangle
+  task_shape: infer-circle-radius-from-chord
   concept: composite-area
-  evidence_kind: contextual-numeric
+  evidence_kind: symbolic-numeric
   direction: find-remaining-area
 stem:
 - type: paragraph
-  text: A rectangular metal panel is 18 inches long and 11 inches wide. A circular opening of radius 3
-    inches is cut from its center. Using 3 for π, what is the area of the remaining panel, in square inches?
+  text: A rectangular panel is 20 inches by 12 inches and has a circular opening. A chord of the opening
+    is 6 inches long; its perpendicular distance from the circle center is 4 inches. Using 3 for π, what
+    is the panel area left after the opening is cut?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The panel area is 18 × 11 = 198 square inches. The opening area is 3 × 3²
-    = 27 square inches, so the remaining area is 198 − 27 = 171. This also follows by subtracting the
-    circle's area directly from the rectangle's area.
+  text: Choice B is correct. A perpendicular from the center to a chord bisects the chord, so half the
+    chord is 3 inches. The radius is therefore √(3²+4²)=5 inches. The rectangle has area 20×12=240 square
+    inches, and the opening has area 3×5²=75 square inches. The remaining area is 240−75=165. The right
+    triangle confirms the inferred radius before the circle area is removed from the panel.
 - type: paragraph
-  text: Choice A is incorrect. Calculates the opening area, 3 × 3² = 27, but reports it instead of the remaining panel area.
+  text: Choice A is incorrect. Calculates the opening area, 3×5²=75, but reports it instead of the remaining
+    panel area.
 - type: paragraph
-  text: Choice C is incorrect. Makes an arithmetic error when multiplying 18 × 11 and uses 199 as the rectangle area.
+  text: Choice C is incorrect. Treats the 6-inch chord as the circle diameter, giving radius 3 and remaining
+    area 240−3×3²=213.
 - type: paragraph
-  text: Choice D is incorrect. Miscalculates the rectangle as 203, then adds the opening area 27 instead of subtracting it.
+  text: Choice D is incorrect. Finds the panel area 240 and adds the opening area 75 instead of subtracting
+    it, giving 315.
 distractors:
 - option: A
   error: reports-opening-area
-  note: Calculates the opening area, 3 × 3² = 27, but reports it instead of the remaining panel area.
+  note: Calculates the opening area, 3×5²=75, but reports it instead of the remaining panel area.
 - option: C
-  error: miscalculates-rectangle
-  note: Makes an arithmetic error when multiplying 18 × 11 and uses 199 as the rectangle area.
+  error: treats-chord-as-diameter
+  note: Treats the 6-inch chord as the circle diameter, giving radius 3 and remaining area 240−3×3²=213.
 - option: D
-  error: adds-opening-to-miscalculated-rectangle
-  note: Miscalculates the rectangle as 203, then adds the opening area 27 instead of subtracting it.
+  error: adds-opening-area
+  note: Finds the panel area 240 and adds the opening area 75 instead of subtracting it, giving 315.
 skeleton: Find the rectangle's area and subtract the area of the circular opening, using the supplied
   value of pi.
 params:
-  length: 18
-  width: 11
-  radius: 3
+  length: 20
+  width: 12
+  chord: 6
+  distance: 4
   pi: 3
-task: what is the area of the remaining panel, in square inches?
+task: what is the panel area left after the opening is cut?
 bindings:
 - in: stem
-  text: A rectangular metal panel is <<length>> inches long and <<width>> inches wide. A circular opening
-    of radius <<radius>> inches is cut from its center. Using <<pi>> for π, what is the area of the remaining
-    panel, in square inches?
+  text: A rectangular panel is <<length>> inches by <<width>> inches and has a circular opening. A chord
+    of the opening is <<chord>> inches long; its perpendicular distance from the circle center is <<distance>>
+    inches. Using <<pi>> for π, what is the panel area left after the opening is cut?
 - in: path
-  text: <<length>>*<<width>>-<<pi>>*<<radius>>^2
+  text: <<length>>*<<width>>-<<pi>>*((<<chord>>/2)^2+<<distance>>^2)
 options:
-  A: '27'
-  B: '171'
-  C: '199'
-  D: '230'
+  A: '75'
+  B: '165'
+  C: '213'
+  D: '315'
 key: B
 calculator_path:
 - op: evaluate
-  expr: 18*11-3*3^2
-  reads: '171'
+  expr: 20*12-3*((6/2)^2+4^2)
+  reads: '165'

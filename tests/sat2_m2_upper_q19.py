@@ -1,6 +1,7 @@
 """Independent mathematical checks for SAT-2 module 2 upper questions 19–22."""
 
 from fractions import Fraction
+from math import isqrt
 
 import pytest
 import sat_form_checks as checks
@@ -14,67 +15,78 @@ def q19():
         "rate",
         "mins",
         "liters_per_gallon",
-        task="how many gallons are dispensed?",
+        task="how many gallons remain?",
         bindings=[
             bound(
                 "stem",
-                "A beverage dispenser fills a container at a constant rate of <<rate>> liters per minute. A batch runs for <<mins>> minutes. If <<liters_per_gallon>> liters make one gallon, how many gallons are dispensed?",  # noqa: E501
+                "A dispenser fills a tank at <<rate>> liters per minute for <<mins>> minutes. One quarter of the liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?",  # noqa: E501
             ),
-            bound("path", "<<rate>>*<<mins>>/<<liters_per_gallon>>"),
+            bound("path", "<<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>"),
         ],
     )
-    liters = rate * mins
-    answer = liters / lpg
-    converted_rate = rate / lpg
-    need(answer == converted_rate * mins, "volume-first and rate-first conversions disagree")
-    need(item["calculator_path"][0]["reads"] == str(answer), "calculator path is inaccurate")
+    delivered = rate * mins
+    remaining = delivered * Fraction(3, 4)
+    answer = remaining / lpg
+    alternate = (rate / lpg) * mins * Fraction(3, 4)
+    need(answer == alternate, "convert-first and drain-first methods disagree")
+    need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"B": Fraction(mins), "C": liters / Fraction(mins, rate), "D": liters * lpg / rate}
+    wrong = {"B": Fraction(mins), "C": delivered / Fraction(mins, rate), "D": delivered * lpg}
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q19 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"{rate}×{mins}÷{lpg}={answer}",
-        ["convert total volume", "convert rate then multiply"],
+        f"{rate}×{mins}×3/4÷{lpg}={answer}",
+        ["drain then convert", "convert rate then retain three quarters"],
         [answer],
     )
 
 
 def q20():
     item = load("sat-2-m2-upper-q20")
-    length, width, radius, pi = inputs(
+    length, width, chord, distance, pi = inputs(
         item,
         "length",
         "width",
-        "radius",
+        "chord",
+        "distance",
         "pi",
-        task="what is the area of the remaining panel, in square inches?",
+        task="what is the panel area left after the opening is cut?",
         bindings=[
             bound(
                 "stem",
-                "A rectangular metal panel is <<length>> inches long and <<width>> inches wide. A circular opening of radius <<radius>> inches is cut from its center. Using <<pi>> for π, what is the area of the remaining panel, in square inches?",  # noqa: E501
+                "A rectangular panel is <<length>> inches by <<width>> inches and has a circular opening. A chord of the opening is <<chord>> inches long; its perpendicular distance from the circle center is <<distance>> inches. Using <<pi>> for π, what is the panel area left after the opening is cut?",  # noqa: E501
             ),
-            bound("path", "<<length>>*<<width>>-<<pi>>*<<radius>>^2"),
+            bound("path", "<<length>>*<<width>>-<<pi>>*((<<chord>>/2)^2+<<distance>>^2)"),
         ],
     )
-    rect = length * width
-    circle = pi * radius**2
-    answer = rect - circle
+    radius_squared = (chord / 2) ** 2 + distance**2
+    answer = length * width - pi * radius_squared
     need(
-        answer == (length - radius) * width + radius * width - circle,
-        "area subtraction and partition methods disagree",
+        radius_squared == (chord / 2 + distance) * (chord / 2 - distance) + 2 * distance**2,
+        "radius calculation cross-check failed",
     )
-    need(item["calculator_path"][0]["reads"] == str(answer), "calculator path is inaccurate")
+    need(
+        answer == (length - radius_squared * pi / width) * width, "area decomposition check failed"
+    )
+    need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"A": circle, "C": rect + 1, "D": rect + 5 + circle}
+    wrong = {
+        "A": pi * radius_squared,
+        "C": length * width - pi * (chord / 2) ** 2,
+        "D": length * width + pi * radius_squared,
+    }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q20 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"{length}×{width}−{pi}×{radius}²={answer}",
-        ["subtract opening area", "partition panel then remove opening"],
+        f"r²=({chord}/2)²+{distance}²; remaining area={answer}",
+        [
+            "infer radius then subtract",
+            "verify radius with chord right triangle and subtract circle",
+        ],
         [answer],
     )
 
@@ -89,76 +101,85 @@ def q21():
         "coef2",
         "const2",
         "bound2",
-        task="Which value is the greatest integer that satisfies both inequalities 2x + 7 ≤ 19 and 5x − 4 > 11?",  # noqa: E501
+        task="Which value is the number of integers x that satisfy both 2x + 7 ≤ 25 and 5x − 4 > 16?",  # noqa: E501
         bindings=[
             bound(
                 "stem",
-                "Which value is the greatest integer that satisfies both inequalities <<coef1>>x + <<const1>> ≤ <<bound1>> and <<coef2>>x − <<const2>> > <<bound2>>?",  # noqa: E501
+                "Which value is the number of integers x that satisfy both <<coef1>>x + <<const1>> ≤ <<bound1>> and <<coef2>>x − <<const2>> > <<bound2>>?",  # noqa: E501
             )
         ],
     )
     upper = (c - b) / a
     lower = (f + e) / d
-    answer = upper.numerator // upper.denominator
+    integers = [
+        x
+        for x in range(
+            lower.numerator // lower.denominator - 1, upper.numerator // upper.denominator + 2
+        )
+        if lower < x <= upper
+    ]
+    answer = Fraction(len(integers))
+    need(integers == [5, 6, 7, 8, 9], "inequality intersection has changed")
     need(
-        lower < answer <= upper and not (lower < answer + 1 <= upper),
-        "intersection does not yield greatest integer",
+        all(a * x + b <= c and d * x - e > f for x in integers), "count includes an invalid integer"
     )
-    need(a * answer + b <= c and d * answer - e > f, "direct substitution failed")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    # A is below the second bound; C includes its endpoint; D uses the first bound as answer.
-    wrong = {
-        "A": lower.numerator // lower.denominator - 1,
-        "C": upper + d,
-        "D": c,
-    }
+    wrong = {"A": lower, "C": len(integers) + 1, "D": f}
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q21 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"{lower}<x≤{upper}; greatest integer={answer}",
-        ["intersect bounds", "direct integer check"],
+        f"{lower}<x≤{upper}; integers={integers}; count={answer}",
+        ["solve both bounds then count", "test the inclusive and strict endpoints"],
         [answer],
     )
 
 
 def q22():
     item = load("sat-2-m2-upper-q22")
-    r, lead, constant, zero = inputs(
+    shift, power, constant, zero = inputs(
         item,
-        "root1",
-        "lead",
+        "shift",
+        "power",
         "constant",
         "zero",
-        task="What is the product of all values of x for which f(x) = 0?",
+        task="the product of all values of x for which f(x)=0?",
         bindings=[
             bound(
                 "stem",
-                "A nonlinear function is defined by f(x) = (x − <<root1>>)(<<lead>>x + <<constant>>). What is the product of all values of x for which f(x) = <<zero>>?",  # noqa: E501
+                "A function is defined by f(x)=(x+<<shift>>)^<<power>>+(x+<<shift>>)−<<constant>>. What is the product of all values of x for which f(x)=<<zero>>?",  # noqa: E501
             )
         ],
     )
-    roots = (r, -constant / lead)
+    need(power == 2, "function is not quadratic")
+    discriminant = 1 + 4 * constant
+    root_discriminant = Fraction(isqrt(discriminant.numerator), isqrt(discriminant.denominator))
+    need(root_discriminant**2 == discriminant, "discriminant is not a rational square")
+    u_roots = [(-1 + root_discriminant) / 2, (-1 - root_discriminant) / 2]
+    roots = [u - shift for u in u_roots]
     answer = roots[0] * roots[1]
-    expanded_product = -r * constant / lead
-    need(answer == expanded_product, "factor roots and coefficient product disagree")
+    expanded_product = shift**2 + shift - constant
+    need(
+        roots == [3, -8] and answer == expanded_product,
+        "substitution and expanded quadratic disagree",
+    )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"A": -r * constant, "B": answer + roots[1], "D": abs(answer)}
+    wrong = {"A": u_roots[0] * (u_roots[1] - shift), "B": u_roots[0] * u_roots[1], "D": sum(roots)}
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q22 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"{roots[0]}×{roots[1]}={answer}",
-        ["solve factors then multiply", "use constant/leading coefficient"],
+        f"u=x+{shift}; u-roots={u_roots}; x-roots={roots}; product={answer}",
+        ["substitute then shift both roots", "expand and use constant-to-leading ratio"],
         [answer],
     )
 
 
 def records():
     return {
-        f"sat-2-m2-upper-q{i:02d}": fn()
+        f"sat-2-m2-upper-q{i:02}": fn()
         for i, fn in zip(range(19, 23), (q19, q20, q21, q22), strict=True)
     }
 
@@ -183,12 +204,12 @@ def test_changed_parameter_is_rejected():
             "rate",
             "mins",
             "liters_per_gallon",
-            task="how many gallons are dispensed?",
+            task="how many gallons remain?",
             bindings=[
                 bound(
                     "stem",
-                    "A beverage dispenser fills a container at a constant rate of <<rate>> liters per minute. A batch runs for <<mins>> minutes. If <<liters_per_gallon>> liters make one gallon, how many gallons are dispensed?",  # noqa: E501
+                    "A dispenser fills a tank at <<rate>> liters per minute for <<mins>> minutes. One quarter of the liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?",  # noqa: E501
                 ),
-                bound("path", "<<rate>>*<<mins>>/<<liters_per_gallon>>"),
+                bound("path", "<<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>"),
             ],
         )

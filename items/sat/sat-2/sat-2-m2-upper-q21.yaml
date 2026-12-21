@@ -24,52 +24,54 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: intersect-two-linear-inequality-bounds
-  concept: compound-inequalities
+  task_shape: count-integers-in-inequality-intersection
+  concept: strict-and-inclusive-bounds
   evidence_kind: symbolic-numeric
-  direction: find-greatest-integer
+  direction: count-integer-solutions
 stem:
 - type: paragraph
-  text: Which value is the greatest integer that satisfies both inequalities 2x + 7 ≤ 19 and 5x − 4 >
-    11?
+  text: Which value is the number of integers x that satisfy both 2x + 7 ≤ 25 and 5x − 4 > 16?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The first inequality gives 2x ≤ 12, so x ≤ 6. The second gives 5x > 15, so
-    x > 3. Together, 3 < x ≤ 6, and the greatest integer that works is 6. Checking directly, 6 satisfies
-    both while 7 fails the first.
+  text: 'Choice B is correct. The first inequality gives x≤9, and the second gives x>4, so the integer
+    solutions are 5, 6, 7, 8, and 9: there are 5.'
 - type: paragraph
-  text: Choice A is incorrect. Reverses 5x > 15 to x < 3 and reports 2, the greatest integer below 3, without intersecting with the first bound.
+  text: Choice A is incorrect. Reports the strict lower boundary 4 as the count instead of counting the
+    integers in the intersection.
 - type: paragraph
-  text: Choice C is incorrect. Solves the first inequality as x ≤ 6, then adds the second inequality's coefficient 5 to that bound to get 11.
+  text: Choice C is incorrect. Includes the excluded lower endpoint 4 along with the five valid integers,
+    giving 6.
 - type: paragraph
-  text: Choice D is incorrect. Uses the first inequality's right-hand side, 19, as the answer without solving either inequality.
+  text: Choice D is incorrect. Reports the second inequality's right-hand side, 16, as the count instead
+    of counting integers in the intersection.
 distractors:
 - option: A
-  error: reverses-second-bound
-  note: Reverses 5x > 15 to x < 3 and reports 2, the greatest integer below 3, without intersecting with the first bound.
+  error: reports-lower-bound
+  note: Reports the strict lower boundary 4 as the count instead of counting the integers in the intersection.
 - option: C
-  error: includes-strict-boundary
-  note: Solves the first inequality as x ≤ 6, then adds the second inequality's coefficient 5 to that bound to get 11.
+  error: includes-excluded-lower-bound
+  note: Includes the excluded lower endpoint 4 along with the five valid integers, giving 6.
 - option: D
-  error: adds-constant-to-bound
-  note: Uses the first inequality's right-hand side, 19, as the answer without solving either inequality.
+  error: reports-upper-bound
+  note: Reports the second inequality's right-hand side, 16, as the count instead of counting integers
+    in the intersection.
 skeleton: Solve each linear inequality, intersect the resulting bounds, and identify the greatest integer
   in the intersection.
 params:
   coef1: 2
   const1: 7
-  bound1: 19
+  bound1: 25
   coef2: 5
   const2: 4
-  bound2: 11
-task: Which value is the greatest integer that satisfies both inequalities 2x + 7 ≤ 19 and 5x − 4 > 11?
+  bound2: 16
+task: Which value is the number of integers x that satisfy both 2x + 7 ≤ 25 and 5x − 4 > 16?
 bindings:
 - in: stem
-  text: Which value is the greatest integer that satisfies both inequalities <<coef1>>x + <<const1>> ≤
-    <<bound1>> and <<coef2>>x − <<const2>> > <<bound2>>?
+  text: Which value is the number of integers x that satisfy both <<coef1>>x + <<const1>> ≤ <<bound1>>
+    and <<coef2>>x − <<const2>> > <<bound2>>?
 options:
-  A: '2'
-  B: '6'
-  C: '11'
-  D: '19'
+  A: '4'
+  B: '5'
+  C: '6'
+  D: '16'
 key: B
