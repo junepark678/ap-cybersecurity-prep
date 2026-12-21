@@ -1,0 +1,67 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q19
+slot:
+  number: 19
+  module: mcq-a
+  unit: 3
+  strand: u3-rule-selection
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: combined-product-chain-rule
+stem:
+- type: paragraph
+  text: For the function below, what is f′(x)?
+- type: math-display
+  tex: f(x)=(x^2+4)e^{2x}
+options:
+  A: \(2xe^{2x}\)
+  B: \(e^{2x}(2x^2+2x+8)\)
+  C: \(2(x^2+4)e^{2x}\)
+  D: \(e^{2x}(x^2+2x+4)\)
+key: B
+solution:
+- type: paragraph
+  text: Apply the product rule. The derivative of x² + 4 is 2x, and the chain rule gives d(e^{2x})/dx = 2e^{2x}.
+    Thus f′(x)=2xe^{2x}+2(x²+4)e^{2x}=e^{2x}(2x²+2x+8).
+methods:
+- name: product-then-chain-rule
+  summary: Differentiate each factor and add the two product-rule terms, using the chain rule on the exponential.
+- name: factor-common-exponential
+  summary: Write both product-rule terms with e^{3x} and combine their polynomial factors.
+distractors:
+- option: A
+  error: differentiate-first-factor-only
+  note: Differentiate x² + 4 but leave the exponential factor unchanged in the product.
+- option: C
+  error: differentiate-second-factor-only
+  note: Differentiate the exponential factor but omit the derivative contribution from x² + 4.
+- option: D
+  error: ignore-inner-derivative
+  note: Use e^{2x} as though its derivative were e^{2x}, dropping the factor 2.
+skeleton: Differentiate a polynomial times a composed exponential by combining both product-rule terms.
+params:
+  power: 2
+  constant: 4
+  rate: 2
+bindings:
+- in: stem
+  at: '1'
+  text: \[f(x)=(x^<<power>>+<<constant>>)e^{<<rate>>x}\]
+task: For the function below, what is f′(x)?
