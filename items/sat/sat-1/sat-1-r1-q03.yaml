@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Brannock Ford
+fingerprint:
+  task_shape: complete-text-with-word
+  concept: employer-and-community-life
+  evidence_kind: example-clue
+  direction: shape
+passage:
+  kind: text
+  paragraphs:
+  - Historians of small manufacturing towns often observe that a single employer can ______ the daily life of an entire community. In the mill town of Brannock Ford, for instance, the school day, the shopping hours and even the church bells were set to fit the mill's three shifts, and few residents arranged their lives around anything else.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: dominate
+  B: diversify
+  C: document
+  D: disrupt
+key: A
+support:
+  quotes:
+  - the school day, the shopping hours and even the church bells were set to fit the mill's three shifts
+rationale:
+- type: paragraph
+  text: Choice A is correct. The example of Brannock Ford shows the school day, the shopping hours and even the church bells set to fit the mill's shifts, with few residents arranging their lives around anything else. A single employer that controls community life in this way is said to dominate it.
+- type: paragraph
+  text: Choice B has the opposite sense, since diversifying daily life would mean adding other influences, and the example says there were few. Choice C does not fit, because the example describes the mill setting the town's schedule, not recording it. Choice D suggests breaking up daily routines, but the town's routines were organized around the mill, not broken by it.
+distractors:
+- option: B
+  error: opposite-meaning
+  note: Diversify means to add variety, but the example says few residents arranged their lives around anything other than the mill.
+- option: C
+  error: wrong-sense
+  note: Document means to record, but the example shows the mill setting the town's schedule, not keeping a record of it.
+- option: D
+  error: plausible-but-contradicted
+  note: Disrupt sounds like a strong effect, yet the example shows the town's routines fitted to the mill's shifts and so not broken by them.

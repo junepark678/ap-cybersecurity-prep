@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q13
+slot:
+  number: 13
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the reefs and every count in the graph are invented for this form; no survey, data set or published text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-data-to-support-hypothesis
+  concept: protection-and-reef-size
+  evidence_kind: bar-graph
+  direction: interaction
+passage:
+  kind: text
+  paragraphs:
+  - Marine ecologists studying patch reefs off a coastline hypothesized that a ban on fishing raises the number of fish species a reef supports, and that the gain is larger on bigger reefs, which offer more places to hide and feed. To test the idea, they counted the species on small, medium and large reefs inside a protected area and on reefs of the same three sizes in nearby open waters, then compared the averages.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses data from the graph to support the ecologists' hypothesis?
+figure:
+  spec: figures/sat-1-r1-q13.fig.yaml
+  svg: figures/sat-1-r1-q13.svg
+  alt: 'Bar graph: Average fish species counted per reef. The horizontal axis shows Reef size, with the categories Small, Medium and Large; the vertical axis shows Species per reef from 0 to 24. It shows Protected area and Open waters.'
+  long_description: 'Protected area by reef size: Small: 8; Medium: 14; Large: 22. Open waters by reef size: Small: 7; Medium: 9; Large: 10.'
+options:
+  A: Within the protected area, large reefs held 22 species on average, compared with 14 on medium reefs and 8 on small reefs.
+  B: In open waters, average counts rose only slightly with reef size, from 7 species on small reefs to 10 on large reefs.
+  C: On medium reefs, the protected area averaged 14 species and open waters averaged 9, so protection raised the count.
+  D: Protected and open reefs differed by just 1 species on small reefs, but on large reefs the protected area averaged 22 species and open waters 10.
+key: D
+support:
+  quotes:
+  - the gain is larger on bigger reefs
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The hypothesis has two parts: that protection raises the species count and that the gain is larger on bigger reefs. The graph shows a gap of 1 species on small reefs (8 against 7) and a gap of 12 on large reefs (22 against 10), so D supports both parts at once.'
+- type: paragraph
+  text: Choice A reports true values but only for the protected area, so it compares sizes without comparing protected reefs with open ones. Choice B reports true values only for open waters and so says nothing about the effect of protection. Choice C reports true values for one size and supports the first part of the hypothesis, but one reef size cannot show that the gain is larger on bigger reefs.
+distractors:
+- option: A
+  error: one-group-only
+  note: Compares reef sizes inside the protected area alone, so it never sets protected reefs against open ones.
+- option: B
+  error: wrong-group
+  note: Reports only the open-water reefs, which are the comparison group and cannot show an effect of protection.
+- option: C
+  error: supports-half-the-claim
+  note: Shows that protection raised the count on medium reefs but uses a single size, so it cannot show that the gain grows with reef size.

@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q11
+slot:
+  number: 11
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Calder Landing
+fingerprint:
+  task_shape: choose-supporting-finding
+  concept: railway-and-river-trade
+  evidence_kind: textual-evidence
+  direction: support-claim
+passage:
+  kind: text
+  paragraphs:
+  - A historian proposes that when a railway line reached the river port of Calder Landing in 1880, it drew trade away from the port's old river docks. To test the idea, she studied the harbormaster's yearly ledgers, which list every boat that unloaded cargo at the docks, and she compared the years before the railway with the years after.
+stem:
+- type: paragraph
+  text: Which finding from the ledgers, if true, would most directly support the historian's claim?
+options:
+  A: The harbormaster recorded more boats unloading in 1879 than in any earlier year.
+  B: The harbormaster's salary was raised in the year the railway line opened.
+  C: The number of boats unloading at the river docks fell sharply after the railway opened.
+  D: Many residents of Calder Landing praised the railway line in letters to a newspaper.
+key: C
+support:
+  quotes:
+  - it drew trade away from the port's old river docks
+rationale:
+- type: paragraph
+  text: Choice C is correct. The historian's claim is that the railway drew trade away from the river docks, and the ledgers list the boats that unloaded cargo there. A sharp fall in that number after the railway opened is the finding that most directly fits the claim.
+- type: paragraph
+  text: Choice A describes the year before the railway arrived and so says nothing about its effect. Choice B reports a change to the harbormaster's pay, which is not trade at the docks. Choice D reports opinions about the railway, which are not a record of how much cargo moved through the docks and are not found in the ledgers.
+distractors:
+- option: A
+  error: wrong-time-period
+  note: Describes the year before the railway came, so it cannot show what happened to the docks afterward.
+- option: B
+  error: irrelevant-detail
+  note: A change in the harbormaster's salary is not a measure of how much trade the river docks handled.
+- option: D
+  error: opinion-not-evidence
+  note: Praise for the railway in letters is a matter of opinion, is not a record in the ledgers and does not show a loss of trade at the docks.

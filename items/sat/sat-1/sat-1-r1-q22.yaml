@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    objects:
+    - Merrow
+fingerprint:
+  task_shape: choose-verb-form
+  concept: inverted-compound-subject
+  evidence_kind: subject-verb-agreement
+  direction: plural-after-verb
+passage:
+  kind: text
+  paragraphs:
+  - Among the objects recovered from the wreck of the Merrow, a trading vessel that sank off the coast in the third century, ______ a set of bronze lamps and a small stone mortar.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: was
+  B: were
+  C: has been
+  D: is
+key: B
+support:
+  convention: subject-verb-agreement-inverted-compound-subject
+rationale:
+- type: paragraph
+  text: Choice B is correct. The verb comes before its subject, which is the compound a set of bronze lamps and a small stone mortar. Two items joined by and are plural, and the objects were recovered in the past, so the plural past verb were is needed.
+- type: paragraph
+  text: Choice A is singular and agrees with only the nearest noun, set, ignoring the second item joined by and. Choice C is singular and in the present perfect, so it fails both agreement and the past setting. Choice D is singular and present, so it fails agreement and does not fit a ship that sank long ago.
+distractors:
+- option: A
+  error: agrees-with-nearest-noun
+  note: Singular, agreeing with only the first noun set and overlooking that two items are joined by and.
+- option: C
+  error: present-perfect-singular
+  note: Singular and in the present perfect, so it fails to agree with the compound subject and does not fit the past setting.
+- option: D
+  error: present-singular
+  note: Singular and in the present, so it fails to agree with the compound subject and does not fit the past setting.

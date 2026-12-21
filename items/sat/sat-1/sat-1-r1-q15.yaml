@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Orlen
+    - Dunmere
+fingerprint:
+  task_shape: infer-from-details
+  concept: records-versus-trade
+  evidence_kind: absence-of-evidence
+  direction: question-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - Two neighboring towns left very different paper trails. Customs officials at the port of Orlen recorded every shipment that passed through its harbor, and those records survive almost intact. Dunmere, a market town inland, had no customs house; its trade passed through informal agreements between families, and few written records of it exist. A historian who simply counts the surviving documents might conclude that Orlen traded far more than Dunmere, but that conclusion would be ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: justified, because surviving written records are the most reliable measure of trade.
+  B: justified, because a town without a customs house usually has little trade at all.
+  C: questionable, because the gap in records may reflect how trade was recorded, not how much occurred.
+  D: questionable, because Orlen's harbor was probably too shallow for most trading ships.
+key: C
+support:
+  quotes:
+  - its trade passed through informal agreements between families
+rationale:
+- type: paragraph
+  text: Choice C is correct. Orlen had customs officials who recorded every shipment, while Dunmere's trade ran through informal agreements that left few written records. The difference in surviving documents may therefore come from how trade was recorded, so counting documents does not show which town traded more.
+- type: paragraph
+  text: Choice A treats surviving records as a reliable measure of trade, which the text undercuts by explaining why Dunmere's records are few. Choice B assumes that a town without a customs house has little trade, but the text says Dunmere traded through informal agreements. Choice D introduces a claim about the depth of Orlen's harbor that the text never makes.
+distractors:
+- option: A
+  error: assumes-records-measure-trade
+  note: Treats surviving documents as a reliable measure of trade, though the text explains why Dunmere would have left few.
+- option: B
+  error: unsupported-assumption
+  note: Assumes a town with no customs house had little trade, but the text says Dunmere's trade ran through informal agreements.
+- option: D
+  error: invented-fact
+  note: Brings in the depth of Orlen's harbor, which the text never mentions, to reach a conclusion the passage does not support.

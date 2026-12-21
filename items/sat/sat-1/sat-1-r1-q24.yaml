@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Daybrook Library
+fingerprint:
+  task_shape: choose-transition
+  concept: low-expectations-high-value
+  evidence_kind: concession-contrast
+  direction: unexpected-outcome
+passage:
+  kind: text
+  paragraphs:
+  - Archivists at the Daybrook Library expected the donated letters to reveal little, since most were short notes about household errands. ______ the notes, read together, show how one family's spending changed over thirty years, giving economic historians a rare record of ordinary prices.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Accordingly,
+  B: In the same way,
+  C: For instance,
+  D: Even so,
+key: D
+support:
+  quotes:
+  - expected the donated letters to reveal little
+rationale:
+- type: paragraph
+  text: Choice D is correct. The first sentence says the archivists expected the letters to reveal little, and the second says that, read together, the notes are a rare record of ordinary prices. The second sentence turns against the expectation of the first, and even so signals that turn.
+- type: paragraph
+  text: Choice A signals that the second sentence follows from the first, but it opposes the expectation. Choice B signals a similar case, but the sentences describe a different result and not a similar one. Choice C signals an example of the first sentence, but the second sentence is not an example of letters revealing little.
+distractors:
+- option: A
+  error: consequence-for-contrast
+  note: Accordingly signals a result, but the second sentence reverses the archivists' expectation instead of following from it.
+- option: B
+  error: similarity-for-contrast
+  note: In the same way signals a likeness, but the second sentence reports an outcome that is the reverse of what was expected.
+- option: C
+  error: example-for-contrast
+  note: For instance introduces an example, but the second sentence is not an example of the letters revealing little.

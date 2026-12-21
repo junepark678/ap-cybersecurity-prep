@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q10
+slot:
+  number: 10
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: identify-main-idea
+  concept: inherited-template-and-learning
+  evidence_kind: revised-hypothesis
+  direction: combined-influences
+passage:
+  kind: text
+  paragraphs:
+  - Field biologists once assumed that the songs of a certain warbler were fixed at birth, since young birds raised in silence still produced a rough version of the adult song. A later set of recordings complicated that view. Birds that grew up near neighbors with distinctive local phrases added those phrases to their own songs, while isolated birds never did. The researchers concluded that the warbler inherits a template for its song but must hear other singers to fill in the details.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: The warbler's song rests on an inherited template that hearing other singers helps to complete.
+  B: Warblers raised in silence produce songs that differ little from those of birds raised among neighbors.
+  C: The song of the warbler comes entirely from neighboring birds and has no inherited basis.
+  D: Recordings of warblers have shown that isolated birds sing more complex songs than their neighbors.
+key: A
+support:
+  quotes:
+  - inherits a template for its song but must hear other singers to fill in the details
+rationale:
+- type: paragraph
+  text: Choice A is correct. The text first reports that birds raised in silence still produced a rough version of the adult song, which points to an inherited template, and then that birds near neighbors added local phrases while isolated birds did not, which shows that hearing others completes the song. The researchers conclude exactly this.
+- type: paragraph
+  text: 'Choice B ignores the later recordings, which show that birds raised among neighbors added local phrases that isolated birds never did, so the songs do differ. Choice C goes too far: the text says that birds raised in silence still produced a rough version of the song, so it is not learned entirely from neighbors. Choice D is not supported, because the text says nothing about how complex the isolated birds'' songs were.'
+distractors:
+- option: B
+  error: ignores-later-evidence
+  note: Takes the early finding about the rough song and overlooks the later recordings showing that neighbors' phrases appear only in birds that heard them.
+- option: C
+  error: overstated-claim
+  note: Says the song comes entirely from neighbors, which conflicts with the rough adult song that birds raised in silence still produced.
+- option: D
+  error: unsupported-comparison
+  note: Compares the complexity of isolated and neighboring birds' songs, which the text never measures.

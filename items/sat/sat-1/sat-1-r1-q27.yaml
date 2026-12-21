@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q27
+slot:
+  number: 27
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Hesketh
+    - Dunlow
+    - Marrow River
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: bridge-and-market-growth
+  evidence_kind: notes
+  direction: attribute-change
+passage:
+  kind: notes
+  lead: 'A student is writing about how a bridge affected a farming town and has taken the following notes:'
+  notes:
+  - The Marrow River separated the farming town of Hesketh from the market town of Dunlow until 1894.
+  - Before 1894, farmers crossed by a ferry that ran twice a day and carried at most six wagons.
+  - In 1894, the county opened a stone bridge between the two towns.
+  - By 1900, Hesketh farmers were sending about four times as many wagonloads to the Dunlow market each week as in 1893.
+  - The county paid for the bridge with a tax on river shipping.
+  - The Dunlow market had been founded in 1821.
+stem:
+- type: paragraph
+  text: The student wants to present the bridge as a likely reason that more farm goods reached the Dunlow market. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: In 1894, the county opened a stone bridge between Hesketh and Dunlow, which it paid for with a tax on river shipping.
+  B: Until 1894, farmers in Hesketh crossed the Marrow River to the Dunlow market by a ferry that ran twice a day and carried at most six wagons.
+  C: Once the county opened a stone bridge in 1894, weekly wagonloads from Hesketh to Dunlow had risen by 1900 to about four times their 1893 level.
+  D: The Dunlow market, founded in 1821, drew Hesketh farmers, who by 1900 were sending about four times as many wagonloads each week as in 1893.
+key: C
+support:
+  notes:
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice C is correct. It joins note 3, which says the county opened a stone bridge in 1894, with note 4, which says that Hesketh farmers by 1900 were sending about four times as many wagonloads to the market each week as in 1893. Putting the bridge before the increase presents it as a likely reason for the increase.
+- type: paragraph
+  text: Choice A draws on notes 3 and 5, so it reports the bridge and how it was paid for but says nothing about farm goods reaching the market. Choice B draws on notes 1 and 2 and describes the ferry before the bridge, so it gives the earlier situation and no change. Choice D draws on notes 4 and 6 and reports the increase while crediting the market, not the bridge, so it does not present the bridge as the reason.
+distractors:
+- option: A
+  error: bridge-without-effect
+  note: Reports the bridge and its funding but not the increase in farm goods, so it gives no evidence of an effect.
+- option: B
+  error: before-state-only
+  note: Describes the ferry crossing before the bridge, so it shows no change and nothing about the bridge itself.
+- option: D
+  error: effect-without-cause
+  note: Reports the increase but credits the market for it and leaves out the bridge, so it does not present the bridge as the reason.

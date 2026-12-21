@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q26
+slot:
+  number: 26
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Pelham Creek
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: shade-temperature-insects
+  evidence_kind: notes
+  direction: relate-two-measures
+passage:
+  kind: notes
+  lead: 'A student is writing a report on a stream study and has taken the following notes:'
+  notes:
+  - The Pelham Creek Watershed Group tested stream water at six sites during one spring.
+  - At every site, volunteers took the water's temperature and counted the insect species living in it.
+  - The two sites shaded by tall trees averaged 11 degrees Celsius; the other four sites averaged 17 degrees.
+  - The shaded sites averaged 14 insect species each; the other four sites averaged 7.
+  - The group plans to plant native trees along two unshaded stretches next fall.
+stem:
+- type: paragraph
+  text: The student wants to show how shade was related to the temperature and the insect life of the streams. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: At the Pelham Creek sites shaded by tall trees, the water averaged 11 degrees Celsius and held 14 insect species, against 17 degrees and 7 species elsewhere.
+  B: Volunteers with the Pelham Creek Watershed Group took the water's temperature and counted the insect species at each of six stream sites during one spring.
+  C: To help the streams, the Pelham Creek Watershed Group plans to plant native trees along two unshaded stretches of stream next fall.
+  D: At the two Pelham Creek sites shaded by tall trees, the water averaged 11 degrees Celsius, while at the other four sites the average was 17 degrees.
+key: A
+support:
+  notes:
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice A is correct. It combines note 3, which gives the average water temperatures at shaded and other sites, with note 4, which gives the average insect species at each, so it relates shade to both the temperature and the insect life of the streams.
+- type: paragraph
+  text: Choice B draws on notes 1 and 2 and describes how the study was done, not how shade related to the streams. Choice C draws on note 5 and describes a plan, which says nothing about how shade related to temperature or insects. Choice D draws on note 3 alone, so it covers temperature but leaves out the insect life that the goal also names.
+distractors:
+- option: B
+  error: wrong-notes-method
+  note: Uses the notes about how the study was carried out, which are true but do not relate shade to temperature or insects.
+- option: C
+  error: wrong-notes-plan
+  note: Uses the note about a future planting, which does not report any result of the study.
+- option: D
+  error: half-the-goal
+  note: Uses only the note on temperature, so it leaves out the insect species that the stated goal also requires.

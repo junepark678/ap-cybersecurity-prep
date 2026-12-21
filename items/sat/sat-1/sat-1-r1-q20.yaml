@@ -1,0 +1,58 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-pronoun
+  concept: possessive-for-colony
+  evidence_kind: pronoun-antecedent-agreement
+  direction: match-antecedent
+passage:
+  kind: text
+  paragraphs:
+  - A honeybee colony spends the summer storing honey in wax cells so that ______ members will have enough food to survive the winter, when almost no flowers bloom for the bees to visit.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: it's
+  B: their
+  C: they're
+  D: its
+key: D
+support:
+  convention: pronoun-antecedent-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct. The pronoun refers to the singular noun colony and shows possession of the members, so the singular possessive its is needed.
+- type: paragraph
+  text: Choice A is the contraction of it is, and the sentence needs a possessive, not a verb. Choice B is plural, but the antecedent colony is singular. Choice C is the contraction of they are, which is neither possessive nor agreeing with the singular antecedent.
+distractors:
+- option: A
+  error: contraction-of-it-is
+  note: It's means it is, but the sentence needs a possessive pronoun before the noun members.
+- option: B
+  error: pronoun-number-mismatch
+  note: Their is plural, but the antecedent colony is a singular noun.
+- option: C
+  error: contraction-of-they-are
+  note: They're means they are, which is neither possessive nor singular, and so it cannot stand before members.

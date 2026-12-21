@@ -1,0 +1,29 @@
+schema_version: 1
+id: sat-1-r1-q13
+kind: bar-graph
+title: Average fish species counted per reef
+x_label: Reef size
+y_label: Species per reef
+categories:
+- Small
+- Medium
+- Large
+series:
+- id: protected
+  label: Protected area
+  values:
+  - 8
+  - 14
+  - 22
+- id: open
+  label: Open waters
+  values:
+  - 7
+  - 9
+  - 10
+y:
+  min: 0
+  max: 24
+  step: 4
+scale: 28
+value_labels: true

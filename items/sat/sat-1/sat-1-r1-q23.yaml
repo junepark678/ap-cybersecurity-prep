@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: wide-roots-and-water
+  evidence_kind: cause-effect
+  direction: consequence
+passage:
+  kind: text
+  paragraphs:
+  - Rain is rare in deserts, and when it does fall, the water soaks only a thin layer of soil. Many desert plants have wide, shallow root systems instead of deep ones. ______ a single cactus can draw rainwater from a patch of ground many times wider than the plant itself.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: However,
+  B: Similarly,
+  C: As a result,
+  D: Previously,
+key: C
+support:
+  quotes:
+  - Many desert plants have wide, shallow root systems instead of deep ones.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The wide, shallow roots of the second sentence are the reason a cactus can draw water from a wide patch of ground in the third, so the third sentence states a result of the second. As a result signals that relationship.
+- type: paragraph
+  text: Choice A signals a contrast, but the third sentence follows from the second and does not oppose it. Choice B signals that the third sentence repeats an idea in a parallel case, but it states a consequence. Choice D signals an earlier time, though both sentences describe how the plants live now.
+distractors:
+- option: A
+  error: contrast-for-consequence
+  note: However signals a contrast, but the cactus's wide reach follows from its wide roots and does not oppose them.
+- option: B
+  error: addition-for-consequence
+  note: Similarly signals a parallel example, but the third sentence is a result of the roots and not a comparison.
+- option: D
+  error: time-for-consequence
+  note: Previously signals an earlier time, but the sentences describe how desert plants live now, and one follows from the other.
