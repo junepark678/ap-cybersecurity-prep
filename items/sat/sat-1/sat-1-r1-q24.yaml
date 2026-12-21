@@ -27,12 +27,12 @@ provenance:
 fingerprint:
   task_shape: choose-transition
   concept: low-expectations-high-value
-  evidence_kind: concession-contrast
+  evidence_kind: reversal-emphasis
   direction: unexpected-outcome
 passage:
   kind: text
   paragraphs:
-  - Archivists at the Daybrook Library expected the donated letters to reveal little. Most were short notes about household errands, and many were undated. ______ read together, the notes show how one family's spending changed over thirty years, giving economic historians a rare record of ordinary prices.
+  - Archivists at the Daybrook Library expected the donated letters to reveal little. Most were short notes about household errands, many of them listing what was paid for goods. ______ read together, the notes show how one family's spending changed over thirty years, giving economic historians a rare record of ordinary prices.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -40,23 +40,23 @@ options:
   A: Accordingly,
   B: For instance,
   C: In addition,
-  D: Even so,
+  D: In fact,
 key: D
 support:
   quotes:
   - expected the donated letters to reveal little
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The first sentence says the archivists expected the letters to reveal little, and the second adds reasons: the notes were short, about errands and often undated. The third sentence turns against that expectation by reporting that, read together, the notes are a rare record of prices, and even so signals the turn.'
+  text: Choice D is correct. The first sentence says the archivists expected the letters to reveal little, and the third reports that, read together, the notes are a rare record of ordinary prices, which is far more than was expected. In fact signals that what follows is the truth about the letters, set against the expectation in the first sentence.
 - type: paragraph
-  text: Choice A signals that the third sentence follows from the second, but a result of short, undated notes would be more reason to expect little. Choice B signals an example of the second sentence, but the third sentence is not an instance of notes about errands. Choice C fits the second sentence alone, since it adds one more fact about the notes, but it ignores that the third sentence reverses the expectation set up in the first.
+  text: Choice A signals that the third sentence is a result of the second, but short notes about errands do not cause a rare record of prices. Choice B signals an example of the second sentence, but the third sentence is not an instance of notes listing what was paid. Choice C fits the second sentence taken alone, since it adds one more fact about the notes, but it treats the third sentence as only another detail and ignores the expectation in the first that the third overturns.
 distractors:
 - option: A
-  error: consequence-for-contrast
-  note: Accordingly signals a result, but a result of short, undated notes would be more reason to expect little, not the opposite.
+  error: consequence-for-reversal
+  note: Accordingly signals a result, but a rare record of prices is not caused by short notes about errands.
 - option: B
-  error: example-for-contrast
-  note: For instance introduces an example, but the third sentence is not an example of notes about errands.
+  error: example-for-reversal
+  note: For instance introduces an example, but the third sentence is not an instance of notes listing what was paid.
 - option: C
-  error: addition-for-contrast
-  note: In addition fits the second sentence taken alone but ignores that the third sentence reverses the expectation set up in the first.
+  error: addition-for-reversal
+  note: In addition fits the second sentence taken alone but treats the third as a further detail and ignores the expectation in the first that it overturns.
