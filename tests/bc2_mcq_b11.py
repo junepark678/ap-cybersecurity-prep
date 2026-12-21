@@ -1,0 +1,160 @@
+"""Author-side machine checks for BC-2 MCQ-B q11 and q12."""
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+from apcy import bc_items
+from apcy.bc_calc_expr import compile_expr
+from bc_machine_bc1 import keyed, record
+from bc_machine_forms import bound, inputs, load, need
+from bc_machine_lib import bisect, derivative, gauss_kronrod, romberg, tex_function, tex_inner
+
+Q11_TASK = r"What is the derivative of \(G\)?"
+Q12_TASK = "What is the area of the shaded region?"
+
+
+def check_q11(item: dict[str, Any]) -> dict[str, Any]:
+    lower, power, shift = inputs(
+        item,
+        "lower",
+        "power",
+        "shift",
+        task=Q11_TASK,
+        bindings=[
+            bound("stem", r"Let \(G(x)=\int_{<<lower>>}^{x^{<<power>>}+<<shift>>} e^{t}\,dt\)."),
+            bound("stem", Q11_TASK),
+        ],
+    )
+    need(
+        power.denominator == shift.denominator == 1 and power > 0, "invalid upper-limit parameters"
+    )
+    def upper(x: float) -> float:
+        return x ** int(power) + float(shift)
+
+    def expected(x: float) -> float:
+        return math.exp(upper(x)) * int(power) * x ** (int(power) - 1)
+
+    def accumulated(x: float) -> float:
+        return math.exp(upper(x)) - math.exp(float(lower))
+
+    # Compare the FTC chain rule with a Richardson derivative of the antiderivative form.
+    numerical = [derivative(accumulated, x) for x in (-1.3, -0.2, 0.7, 1.8)]
+    analytic = [expected(x) for x in (-1.3, -0.2, 0.7, 1.8)]
+    need(
+        all(abs(a - n) < 1e-7 for a, n in zip(analytic, numerical, strict=True)),
+        "derivative methods disagree",
+    )
+    funcs = {letter: tex_function(text, ("x",)) for letter, text in item["options"].items()}
+    samples = (-1.3, -0.2, 0.7, 1.8)
+    keyed(
+        item,
+        [
+            letter
+            for letter, fn in funcs.items()
+            if all(abs(float(fn(x)) - expected(x)) < 1e-10 for x in samples)
+        ],
+    )
+    return record(
+        "exact",
+        tex_inner(item["options"][item["key"]]),
+        ["ftc-chain-rule", "antiderivative-chain-rule"],
+        "0",
+    )
+
+
+def check_q12(item: dict[str, Any]) -> dict[str, Any]:
+    base, amplitude, radius, theta_start, turns = inputs(
+        item,
+        "base",
+        "amplitude",
+        "circle_radius",
+        "theta_start",
+        "turns",
+        task=Q12_TASK,
+        bindings=[
+            bound(
+                "stem", r"The graph shows the polar curve \(r=<<base>>+<<amplitude>>\cos\theta\)."
+            ),
+            bound(
+                "stem",
+                r"The other boundary is the circle centered at the pole with radius "
+                r"\(<<circle_radius>>\).",
+            ),
+            bound("stem", "The region inside the polar curve and outside the circle is shaded."),
+            bound("figure", "<<base>>+<<amplitude>>*cos(x)", "polar.expr"),
+            bound("figure", "<<theta_start>>", "polar.theta.0"),
+            bound("figure", "<<turns>>*pi", "polar.theta.1"),
+            bound("figure", "r = <<base>> + <<amplitude>> cos θ", "polar.label"),
+            bound("path", "<<base>>+<<amplitude>>*cos(x)"),
+            bound("path", "<<circle_radius>>"),
+            bound("path", "0.5*((<<base>>+<<amplitude>>*cos(x))^2-<<circle_radius>>^2)"),
+        ],
+    )
+    a, b, r = float(base), float(amplitude), float(radius)
+    need(
+        amplitude > 0 and base == radius and theta_start == 0 and turns == 2,
+        "polar setup does not give the stated intersections",
+    )
+    # Solve a + b cos(theta) = r. The positive crossing bounds the right-hand lobe.
+    crossing = math.acos(float((radius - base) / amplitude))
+    lo, hi = -crossing, crossing
+    def radial_difference(t: float) -> float:
+        return 0.5 * ((a + b * math.cos(t)) ** 2 - r**2)
+    quadrature = gauss_kronrod(radial_difference, lo, hi)
+    independent = romberg(radial_difference, lo, hi)
+    closed = (
+        (a * a - r * r) * crossing
+        + 2 * a * b * math.sin(crossing)
+        + b * b * (crossing / 2 + math.sin(2 * crossing) / 4)
+    )
+    need(abs(quadrature - independent) < 1e-10, "polar area integrators disagree")
+    need(abs(quadrature - closed) < 1e-10, "polar area integral and antiderivative disagree")
+    first = ["2+2*cos(x)", "2"]
+    steps = item["calculator_path"]
+    need(
+        steps[0]["op"] == "intersect" and steps[0]["exprs"] == first,
+        "calculator intersection expressions differ",
+    )
+    need(steps[0]["interval"] == ["0", "3.2"], "calculator intersection interval differs")
+    need(steps[1]["op"] == "integral", "calculator path must finish with an integral")
+    need(steps[1]["expr"] == "0.5*((2+2*cos(x))^2-2^2)", "calculator path integrand differs")
+    need(steps[1]["from"] == "-pi/2" and steps[1]["to"] == "pi/2", "calculator path bounds differ")
+    first_root = compile_expr(first[0])
+    second_root = compile_expr(first[1])
+    positive_intersection = bisect(lambda x: first_root(x) - second_root(x), 0.0, 3.2)
+    need(
+        abs(positive_intersection - hi) < 5e-7,
+        "calculator intersection is not the positive boundary",
+    )
+    typed = gauss_kronrod(compile_expr(steps[1]["expr"]), -math.pi / 2, math.pi / 2)
+    need(abs(typed - quadrature) < 1e-10, "calculator path area disagrees")
+    option_values = {
+        letter: float(bc_items.plain_option(text)) for letter, text in item["options"].items()
+    }
+    target = round(quadrature, 3)
+    keyed(item, [letter for letter, value in option_values.items() if abs(value - target) < 1e-12])
+    return record(
+        "numeric",
+        f"{target:.3f}",
+        ["polar-area-quadrature", "polar-area-antiderivative"],
+        "0",
+        active=True,
+        rounded=f"{target:.3f}",
+        truncated=f"{target:.3f}",
+        margin_ok=True,
+    )
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return {
+        "bc-2-mcq-b-q11": check_q11(load("bc-2-mcq-b-q11")),
+        "bc-2-mcq-b-q12": check_q12(load("bc-2-mcq-b-q12")),
+    }
+
+
+if __name__ == "__main__":
+    import yaml
+
+    print(yaml.safe_dump(records(), sort_keys=False), end="")
