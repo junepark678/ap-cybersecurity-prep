@@ -36,28 +36,30 @@ passage:
   - In a teaching case about the invented town of Tarrow, popular accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council passed the law three months later. ______ the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: Even so,
-  B: Similarly,
-  C: For example,
-  D: As a result,
+  A: "Even so, the minutes show drafting and a decision before the speech, weakening its credited role."
+  B: "Similarly, the minutes show drafting and a decision after the speech, confirming its credited role."
+  C: "For example, the minutes show drafting and a decision before the speech, confirming its credited role."
+  D: "As a result, the minutes show drafting and a decision after the speech, weakening its credited role."
 key: A
 support:
   quotes:
   - popular accounts credit the mayor's speech of 1891 for the town's clean-water law
 rationale:
 - type: paragraph
-  text: Choice A is correct. The popular chronology and the speech's admiration can make it seem that the speech caused the law, but neither establishes that link. The minutes provide documentary evidence that drafting and the decision came earlier. Even so concedes the apparent force of the chronology before undercutting the credit assigned to the speech.
+  text: >-
+    Choice A is correct. The admired speech and the law's passage three months later may seem to support the mayor's credited role, but the minutes document drafting and a decision before the speech. Even so marks the turn from that apparent chronology to evidence that weakens the credit. Choice B pairs a confirming implication with chronology that contradicts it; C gives the accurate earlier chronology but wrongly says it confirms the mayor's role; D claims later chronology while drawing the weakening inference that only earlier work supports.
 - type: paragraph
-  text: Choice B would signal that the minutes support a parallel account, but their timeline challenges the speech's credited role. Choice C would frame the minutes as an instance of the speech's influence, though they show the decision preceded it. Choice D would make the minutes a consequence of the speech, though they document earlier work and a decision already made.
+  text: >-
+    Choice B signals parallel support, but its claim that drafting and the decision followed the speech contradicts the minutes. Choice C uses the documented earlier chronology but misstates its implication: it weakens rather than confirms the speech's credited role. Choice D's result transition implies that the speech caused the minutes, while its later chronology would support rather than weaken the mayor's role.
 distractors:
 - option: B
   error: addition-for-counter
-  note: Signals a parallel account supporting the speech's credited role, but the minutes' timeline challenges that role.
+  note: The parallel-support relation and confirming inference conflict with the minutes' earlier drafting and decision.
 - option: C
   error: example-for-counter
-  note: Would make the minutes an instance of the speech's influence, but the minutes show the decision preceded the speech.
+  note: The earlier chronology is accurate, but it undercuts rather than confirms the speech's credited role.
 - option: D
   error: result-for-counter
-  note: Makes the minutes a consequence of the speech, but they document earlier drafting and a decision already made.
+  note: The sentence claims later chronology, which would confirm rather than weaken the mayor's credited role.
