@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: structure-sequence
+  concept: pilot-policy-evaluation
+  evidence_kind: motivation-limited-evidence-next-test
+  direction: change-to-decision
+passage:
+  kind: text
+  paragraphs:
+  - A small city replaced several fixed bus timetables with signs showing when the next bus was expected.
+    The transit office had noticed that roadwork made printed times unreliable, especially on two routes
+    that crossed the construction zone. A pilot survey found that riders on those routes checked the signs
+    more often, but it did not ask whether they preferred the new system. The office plans to compare
+    missed connections over a longer trial before deciding whether to expand it.
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It presents a general complaint, lists riders' preferred remedies, and rejects each one.
+  B: It describes a policy change, gives a reason for trying it, and identifies evidence still needed
+    before expanding it.
+  C: It explains why roadwork ended, then argues that fixed schedules should be restored.
+  D: It compares two cities' transit systems and concludes that both require the same change.
+key: A
+support:
+  quotes:
+  - roadwork made printed times unreliable
+  - compare missed connections over a longer trial
+rationale:
+- type: paragraph
+  text: Choice A is correct. The passage moves from the shift to predicted-arrival signs, to the timetable
+    problem that motivated the pilot, to limited survey results and a planned longer comparison before
+    expansion.
+- type: paragraph
+  text: Choice B is incorrect. The survey measured sign checking, not riders' preferred remedies, and
+    no remedies are rejected.
+- type: paragraph
+  text: Choice C is incorrect. Roadwork is ongoing in the described trial, and the office has not decided
+    to restore fixed schedules.
+- type: paragraph
+  text: Choice D is incorrect. Only one city is discussed; there is no comparison with another transit
+    system.
+distractors:
+- option: B
+  error: unsupported-preference
+  note: The survey measured sign checking, not riders' preferred remedies, and no remedies are rejected.
+- option: C
+  error: false-ending
+  note: Roadwork is ongoing in the described trial, and the office has not decided to restore fixed schedules.
+- option: D
+  error: invented-comparison
+  note: Only one city is discussed; there is no comparison with another transit system.
