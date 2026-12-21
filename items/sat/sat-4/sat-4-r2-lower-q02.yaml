@@ -23,49 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: describe-imagery-effect
+  task_shape: contextual-word
   concept: temporary-light-on-decay
-  evidence_kind: visual-contrast
-  direction: momentary-beauty
+  evidence_kind: visual-light-cue
+  direction: brief-glow
 passage:
   kind: text
   paragraphs:
   - The abandoned observatory appears in the poem only at dusk. Its cracked dome catches the last orange
     light, while the empty hill below it disappears into shadow. The speaker never calls the building
     beautiful or mourns its closure; instead, she lingers over the brief moment when its damaged surface
-    still seems to shine.
+    seems to ______ in the fading light.
 stem:
 - type: paragraph
-  text: Which choice best describes the effect of the observatory's appearance in the text?
+  text: Which choice completes the text with the most logical and precise word?
 options:
-  A: It establishes that the observatory has been carefully restored.
-  B: It gives the observatory a fleeting radiance that contrasts with its neglect.
-  C: It explains why the speaker wants to reopen the observatory.
-  D: It shows that the hill is more important to the speaker than the building.
+  A: flicker
+  B: glow
+  C: endure
+  D: darken
 key: B
 support:
   quotes:
-  - brief moment when its damaged surface still seems to shine
+  - Its cracked dome catches the last orange light
+  - brief moment
 rationale:
 - type: paragraph
-  text: Choice B is correct. The observatory is explicitly abandoned and cracked, yet the final light
-    makes it seem to shine briefly. That contrast between neglect and temporary radiance is the passage’s
-    central effect.
+  text: Choice B is correct. The last orange light catches the cracked dome, and the speaker lingers on
+    the brief moment it seems to glow. The word describes the surface's temporary radiance.
 - type: paragraph
-  text: Choice A is incorrect. The cracked dome and abandonment indicate neglect, and no restoration is
-    described.
+  text: Choice A is incorrect. Flicker suggests an unsteady light; the passage emphasizes the dome's
+    brief radiance.
 - type: paragraph
-  text: Choice C is incorrect. The speaker expresses no plan or desire to reopen it.
+  text: Choice C is incorrect. The cue is the brief light on the surface, not the building's ability to
+    remain unchanged over time.
 - type: paragraph
-  text: Choice D is incorrect. The passage focuses its visual attention on the dome; the hill merely falls
-    into shadow.
+  text: Choice D is incorrect. The dome catches the last orange light, so the cue is a brief radiance
+    rather than a loss of light.
 distractors:
 - option: A
-  error: reversal-of-condition
-  note: The cracked dome and abandonment indicate neglect, and no restoration is described.
+  error: near-synonym-misfit
+  note: Flicker suggests an unsteady light; the passage emphasizes the dome's brief radiance.
 - option: C
-  error: invented-motive
-  note: The speaker expresses no plan or desire to reopen it.
+  error: wrong-cue
+  note: The cue is the brief light on the surface, not the building's ability to remain unchanged.
 - option: D
-  error: misdirected-focus
-  note: The passage focuses its visual attention on the dome; the hill merely falls into shadow.
+  error: opposite-direction
+  note: The dome catches the last orange light, so it briefly gains visible radiance rather than darkening.
