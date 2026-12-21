@@ -211,7 +211,8 @@ def check_q14() -> dict[str, Any]:
         marks == {("left", at, left_limit, "hollow"), ("right", at, right_limit, "filled")},
         "branch endpoints must have the expected coordinates and fill",
     )
-    marked_left = next(y for branch, _, y, _ in marks if branch == "left")
+    left_height = next(y for branch, _, y, _ in marks if branch == "left")
+    right_height = next(y for branch, _, y, _ in marks if branch == "right")
 
     curves = {
         curve["id"]: [tuple(map(written, vertex)) for vertex in curve["data"]]
@@ -224,15 +225,23 @@ def check_q14() -> dict[str, Any]:
     need(curves == expected_curves, "each branch must be a single segment at the approach input")
     (x0, y0), (x1, y1) = curves["left"]
     slope = (y1 - y0) / (x1 - x0)
-    limit = slope * at + (y0 - slope * x0)
+    left_limit_value = slope * at + (y0 - slope * x0)
+    (right_x0, right_y0), (right_x1, right_y1) = curves["right"]
+    right_slope = (right_y1 - right_y0) / (right_x1 - right_x0)
+    right_limit_value = right_slope * (at - right_x0) + right_y0
+    answer = left_limit_value - right_limit_value
+    need(
+        math.isclose(float(answer), float(left_height - right_height)),
+        "one-sided branch limits disagree with marked endpoints",
+    )
     return exact(
         item,
-        marked_left,
-        float(limit),
-        ("left-endpoint-mark", "continuous-line-extension"),
+        answer,
+        float(answer),
+        ("subtract-one-sided-limits", "use-branch-endpoints"),
         {
-            "read-horizontal-coordinate": at,
-            "read-point-value": right_limit,
+            "add-limit-heights": left_height + right_height,
+            "use-filled-value-twice": Fraction(0),
             "read-far-endpoint": left_y,
         },
     )
@@ -302,7 +311,10 @@ Q12_TASK = "Which statement about the following series is true?"
 Q13_TASK = (
     r"What is the value of \(c\) guaranteed by the Mean Value Theorem for \(f\) on this interval?"
 )
-Q14_TASK = r"What is the value of \(\lim_{x\to <<approach>>^{-}}f(x)\)?"
+Q14_TASK = (
+    r"What is the left limit at \(x=<<approach>>\) minus the right limit at "
+    r"\(x=<<approach>>\)?"
+)
 Q15_TASK = "Which statement correctly classifies the following series?"
 
 STEM = {
