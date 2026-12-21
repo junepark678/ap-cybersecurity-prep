@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q02
+slot:
+  number: 2
+  module: m2-upper
+  domain: M-A
+  skill: M-A-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-function-output
+  concept: linear-function
+  evidence_kind: graph
+  direction: evaluate-at-input
+stem:
+- type: paragraph
+  text: The graph shows the function \(f\). What is the value of \(f(3)\)?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice D is correct. At horizontal coordinate 3, the plotted line has vertical coordinate 0, so
+    f(3)=0.
+- type: paragraph
+  text: Choice A is incorrect. Reads the output at x=8 instead of x=3.
+- type: paragraph
+  text: Choice B is incorrect. Reads the output at x=6 instead of x=3.
+- type: paragraph
+  text: Choice C is incorrect. Reads the output at x=4 instead of x=3.
+distractors:
+- option: A
+  error: reads-one-unit-late
+  note: Reads the output at x=8 instead of x=3.
+- option: B
+  error: reads-wrong-point
+  note: Reads the output at x=6 instead of x=3.
+- option: C
+  error: reverses-output-sign
+  note: Reads the output at x=4 instead of x=3.
+skeleton: Read the output of a linear function at a specified input from its graph.
+params:
+  n: 3
+  a: 6
+  b: 2
+task: What is the value of
+bindings:
+- in: stem
+  text: The graph shows the function \(f\). What is the value of \(f(<<n>>)\)?
+- in: figure
+  at: curves.f.expr
+  text: <<a>>-<<b>>*x
+options:
+  A: −10
+  B: −6
+  C: −2
+  D: '0'
+key: D
+figure:
+  spec: figures/sat-2-m2-upper-q02.fig.yaml
+  svg: figures/sat-2-m2-upper-q02.svg
+  alt: Graph of the curve f on the interval from x = −1 to 8, with no marked points.
+  long_description: Reading from left to right, the curve f starts at (−1, 8), falls to (8, −10). The
+    curve f crosses the x-axis from above to below at x = 3.
