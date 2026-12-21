@@ -1,0 +1,23 @@
+schema_version: 1
+id: bc-4-frq-b-q01
+kind: function-graph
+title: Inflow rate to a storage tank
+window: {x: [-1, 9], y: [-1, 7]}
+grid: {step: 1}
+scale: 36
+curves:
+  - id: r
+    expr: '2*x+2'
+    domain: [0, 2]
+    label: {text: 'r(t)', x: '1.5', y: '5.2', anchor: end}
+  - id: r2
+    expr: '6'
+    domain: [2, 5]
+  - id: r3
+    expr: '16-2*x'
+    domain: [5, 8]
+points:
+  - {curve: r, x: 0, y: 2, mark: filled}
+  - {curve: r, x: 2, y: 6, mark: filled}
+  - {curve: r2, x: 5, y: 6, mark: filled}
+  - {curve: r3, x: 8, y: 0, mark: filled}
