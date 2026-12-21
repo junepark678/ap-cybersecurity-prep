@@ -31,10 +31,10 @@ stem:
 - type: paragraph
   text: What was the average rate of change in the number of young trees over the recorded interval, in trees per hour?
 options:
-  A: '\(25\)'
+  A: '\(18\)'
   B: '\(30\)'
-  C: '\(43\)' 
-  D: '\(61\)'
+  C: '\(185\)'
+  D: '\(270\)'
 key: B
 solution:
 - type: paragraph
