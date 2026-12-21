@@ -43,10 +43,10 @@ stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: the gardener as receiving more stage time, as his lines lengthen through the revisions.
-  B: the gardener as more consequential, as his role expands while the hero’s speech contracts.
-  C: the comedy as needing uniform cuts because one speech was shortened substantially.
-  D: the hero as still important, since he remains present in the final scene.
+  A: the gardener as occupying more script space, since his lines lengthen, without gaining influence over events.
+  B: the gardener as more consequential, since his expanding role now includes changing others' plans as the hero's major speech contracts.
+  C: the gardener as replacing the hero in the finale, since his lines expand while the hero's longest speech shrinks.
+  D: the hero as keeping the decisive role, since he remains in the final scene despite his shorter speech.
 key: B
 support:
   quotes:
@@ -54,22 +54,16 @@ support:
   - the only line that prompts the other characters to change their plans
 rationale:
 - type: paragraph
-  text: Choice B is correct. A captures only the expanding lines, and D only the hero’s continued presence.
-    The gardener’s line that changes the others’ plans, paired with his growing role and the hero’s shrinking
-    speech, supports the broader conclusion that the gardener became more consequential.
+  text: Choice B is correct. A captures the gardener's added script space but wrongly dismisses the final draft's evidence that his line changes others' plans. The length comparison alone could not establish influence; the changed dramatic function, alongside the hero's contracted speech, supports B. C incorrectly turns continued hero presence into replacement, and D overlooks the gardener's uniquely plan-changing line.
 - type: paragraph
-  text: Choice A is supported by the longer lines but does not account for their effect on the plot or
-    the hero’s contraction. Choice C generalizes one speech’s cut to the whole comedy. Choice D relies
-    on the hero’s presence while overlooking the paired changes in dramatic function and emphasis.
+  text: Choice A mistakes increased script space for increased influence and misses the plan-changing line. Choice C wrongly infers replacement from a contracted speech even though the hero remains in the final scene. Choice D uses that continued presence to infer decisiveness, but the gardener alone prompts a change of plans.
 distractors:
 - option: A
   error: one-revision-detail
-  note: The gardener’s lines do expand, but this alone does not establish the shift in dramatic consequence
-    shown by the other evidence.
+  note: Line growth alone shows increased script space; the gardener's plan-changing line supplies evidence of a changed dramatic function.
 - option: C
-  error: generalizes-one-cut
-  note: One shortened speech does not show uniform cuts, especially as the gardener’s lines expand.
+  error: confuses-expansion-with-replacement
+  note: The gardener's expanding lines do not show that he replaces the hero, who still appears in the final scene.
 - option: D
   error: one-presence-detail
-  note: The hero remains in the final scene, but this alone does not account for the gardener’s expanding
-    role and change-making line.
+  note: The hero's presence supports continued participation, but cannot outweigh evidence that the gardener's line changes the others' plans.
