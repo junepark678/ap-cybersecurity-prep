@@ -20,18 +20,19 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-connection
-  concept: causal-clause
+  concept: causal-subordination
   evidence_kind: independent-clause-plus-reason
   direction: connect-explanation
 passage:
   kind: text
   paragraphs:
-  - A city archive recently acquired the field journals of surveyor Lena Voss. The journals are useful
-    to historians ______ they include daily sketches of streets that were later widened or rerouted.
+  - A regional archive cataloged a set of weather logs from a farming district. The logs help researchers
+    compare planting seasons across decades ______ researchers can identify the first frost date
+    recorded in each year.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -43,28 +44,34 @@ options:
 key: D
 support:
   quotes:
-  - A city archive recently acquired the field journals of surveyor Lena Voss. The journals are useful
-    to historians ______ they include daily sketches of streets that were later widened or rerouted.
+  - A regional archive cataloged a set of weather logs from a farming district. The logs help researchers
+    compare planting seasons across decades ______ researchers can identify the first frost date
+    recorded in each year.
   convention: subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice D is correct. The clause explains why the journals are useful, so ‘because’ connects the
-    clauses correctly.
+  text: Choice D is correct. The dependent clause introduced by “because” correctly gives the reason
+    the logs are useful.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join these independent clauses.
+  text: Choice A is incorrect. A comma alone cannot join “The logs help researchers compare planting
+    seasons across decades” and “researchers can identify the first frost date recorded in each
+    year.”
 - type: paragraph
-  text: Choice B is incorrect. The words after the semicolon form a dependent clause, not an independent
-    one.
+  text: Choice B is incorrect. The clause after the semicolon begins with “because” and is dependent,
+    so it cannot stand after that mark.
 - type: paragraph
-  text: Choice C is incorrect. A colon cannot make the dependent ‘because’ clause into a standalone explanation
-    here.
+  text: Choice C is incorrect. The colon is incorrectly placed after “decades,” which is not a complete
+    clause; the because-clause also depends on the main clause.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join these independent clauses.
+  note: A comma alone cannot join “The logs help researchers compare planting seasons across decades”
+    and “researchers can identify the first frost date recorded in each year.”
 - option: B
   error: dependent-clause-fragment
-  note: The words after the semicolon form a dependent clause, not an independent one.
+  note: The clause after the semicolon begins with “because” and is dependent, so it cannot stand
+    after that mark.
 - option: C
   error: invalid-colon-structure
-  note: A colon cannot make the dependent ‘because’ clause into a standalone explanation here.
+  note: The colon is incorrectly placed after “decades,” which is not a complete clause; the because-clause
+    also depends on the main clause.

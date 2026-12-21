@@ -20,52 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: causal-subordinator
+  concept: cause-subordination
   evidence_kind: independent-and-dependent-clauses
   direction: join-reason
 passage:
   kind: text
   paragraphs:
-  - Researchers studying a hillside garden compared plots with different ground covers. They found that
-    plots planted with low native grasses retained more moisture after a dry week ______ the grasses shaded
-    the soil and slowed evaporation.
+  - Researchers compared garden plots with different ground covers. After a dry week, the grass-covered
+    plots retained more moisture ______ shade from their leaves had slowed evaporation.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', the grasses'
+  A: ', shade from'
   B: because
   C: ; because
   D: ', because of'
 key: B
 support:
   quotes:
-  - Researchers studying a hillside garden compared plots with different ground covers. They found that
-    plots planted with low native grasses retained more moisture after a dry week ______ the grasses shaded
-    the soil and slowed evaporation.
+  - After a dry week, the grass-covered plots retained more moisture ______ shade from their leaves
+    had slowed evaporation.
   convention: subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice B is correct. ‘Because’ correctly introduces the reason the grass plots retained more moisture.
+  text: Choice B is correct. “Because” introduces the reason in a dependent clause and connects
+    it correctly to the main clause.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice A is incorrect. The comma joins two independent clauses without a conjunction, creating
+    a comma splice.
 - type: paragraph
-  text: Choice C is incorrect. The dependent clause beginning with ‘because’ cannot stand after a semicolon
-    as a complete clause.
+  text: Choice C is incorrect. A semicolon must separate independent clauses; the clause beginning
+    with “because” is dependent.
 - type: paragraph
-  text: Choice D is incorrect. ‘Because of’ needs a noun phrase, not the clause ‘the grasses shaded the
-    soil.’
+  text: Choice D is incorrect. “Because of” must be followed by a noun phrase, but “shade from their
+    leaves had slowed evaporation” is a clause.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: The comma joins two independent clauses without a conjunction, creating a comma splice.
 - option: C
   error: fragment-after-semicolon
-  note: The dependent clause beginning with ‘because’ cannot stand after a semicolon as a complete clause.
+  note: A semicolon must separate independent clauses; the clause beginning with “because” is dependent.
 - option: D
   error: incomplete-cause-phrase
-  note: ‘Because of’ needs a noun phrase, not the clause ‘the grasses shaded the soil.’
+  note: “Because of” must be followed by a noun phrase, but “shade from their leaves had slowed
+    evaporation” is a clause.

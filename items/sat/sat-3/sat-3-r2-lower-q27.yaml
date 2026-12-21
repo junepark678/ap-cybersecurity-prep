@@ -20,11 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: reservoir-location-and-delivery
+  concept: synthesize-location-source-mechanism
   evidence_kind: place-and-mechanism
   direction: describe-system
 passage:
@@ -33,44 +33,48 @@ passage:
   notes:
   - In 1894, Bellford residents formed a board to plan a public water system.
   - The first reservoir stood on a ridge east of town.
-  - A steam pump moved water uphill to it.
+  - A steam pump moved water uphill from the river to the reservoir.
   - The system initially supplied 140 homes.
   - An electric pump replaced the steam pump in 1922.
 stem:
 - type: paragraph
-  text: The student wants to describe where the first reservoir stood and how water reached it. Which
-    choice best accomplishes this goal?
+  text: The student wants to describe the first reservoir’s location and the route water took to
+    reach it. Which choice best accomplishes this goal?
 options:
-  A: Bellford residents formed a planning board for the public water system in 1894.
-  B: At first, the new water system supplied a total of 140 homes in Bellford.
-  C: In 1922, the town replaced the system's original steam pump with an electric pump.
-  D: Bellford's first reservoir stood on a ridge east of town, where a steam pump moved water uphill.
+  A: The first reservoir stood east of town, on a ridge above the river from which water was pumped.
+  B: Water from the river was pumped uphill to Bellford’s first reservoir, which stood east of town.
+  C: A steam pump moved river water uphill to the town’s reservoir, which served 140 homes at first.
+  D: Bellford’s first reservoir stood on a ridge east of town, and a steam pump moved river water
+    uphill to it.
 key: D
 support:
   notes:
-  - 1
   - 2
   - 3
+  quotes:
+  - The first reservoir stood on a ridge east of town.
 rationale:
 - type: paragraph
-  text: Choice D is correct. Note 2 gives the reservoir's location, and note 3 explains how water was
-    moved there.
+  text: Choice D is correct. The statement combines the reservoir’s location with the steam pump’s
+    uphill delivery of river water.
 - type: paragraph
-  text: Choice A is incorrect. This explains how the project began but gives neither the reservoir's location
-    nor delivery method.
+  text: Choice A is incorrect. This gives the reservoir location and river relationship but omits
+    the mechanism by which water reached it.
 - type: paragraph
-  text: Choice B is incorrect. This gives the system's reach, not the reservoir's location or how water
-    reached it.
+  text: Choice B is incorrect. This gives the source, uphill route, and reservoir location but omits
+    the steam pump that moved the water.
 - type: paragraph
-  text: Choice C is incorrect. This later change omits where the first reservoir stood and how water initially
-    reached it.
+  text: Choice C is incorrect. This gives the source and pump mechanism but omits the reservoir’s
+    position east of town.
 distractors:
 - option: A
   error: planning-event
-  note: This explains how the project began but gives neither the reservoir's location nor delivery method.
+  note: This gives the reservoir location and river relationship but omits the mechanism by which
+    water reached it.
 - option: B
   error: capacity-only
-  note: This gives the system's reach, not the reservoir's location or how water reached it.
+  note: This gives the source, uphill route, and reservoir location but omits the steam pump that
+    moved the water.
 - option: C
   error: later-equipment-change
-  note: This later change omits where the first reservoir stood and how water initially reached it.
+  note: This gives the source and pump mechanism but omits the reservoir’s position east of town.

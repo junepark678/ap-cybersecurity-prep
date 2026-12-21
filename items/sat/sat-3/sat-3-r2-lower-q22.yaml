@@ -20,19 +20,19 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: concession
+  concept: benefit-tradeoff-contrast
   evidence_kind: benefit-followed-by-cost
   direction: qualify-benefit
 passage:
   kind: text
   paragraphs:
-  - A ceramic studio tested two kiln schedules on identical clay tiles. Tiles fired slowly showed fewer
-    surface cracks than tiles fired quickly. The studio now uses the slower schedule for pieces that must
-    withstand outdoor temperature changes. ______, the longer firing time has increased energy costs.
+  - A ceramic studio tested two kiln schedules on identical tiles. Slow firing produced fewer surface
+    cracks, so the studio chose it for outdoor pieces. The schedule also requires the kiln to run
+    for several extra hours. ______, the improved durability comes with a substantial time cost.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -44,26 +44,29 @@ options:
 key: C
 support:
   quotes:
-  - A ceramic studio tested two kiln schedules on identical clay tiles. Tiles fired slowly showed fewer
-    surface cracks than tiles fired quickly. The studio now uses the slower schedule for pieces that must
-    withstand outdoor temperature changes. ______, t
+  - Slow firing produced fewer surface cracks, so the studio chose it for outdoor pieces. The schedule
+    also requires the kiln to run for several extra hours. ______, the improved durability comes
+    with a substantial time cost.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The transition marks a limitation that contrasts with the benefit of the
-    slower schedule.
+  text: Choice C is correct. “Even so” marks the contrast between the advantage and the time burden.
 - type: paragraph
-  text: Choice A is incorrect. The energy cost is a drawback, not an example of improved durability.
+  text: Choice A is incorrect. The time cost is not an example of improved durability; it is a separate
+    drawback.
 - type: paragraph
-  text: Choice B is incorrect. The passage does not say the slower firing caused the energy costs to rise.
+  text: Choice B is incorrect. The final sentence does not state a result of the added firing time;
+    it summarizes the tradeoff against the benefit.
 - type: paragraph
-  text: Choice D is incorrect. Energy costs do not parallel the reduced cracking; they qualify the benefit.
+  text: Choice D is incorrect. The time burden does not parallel the improvement in durability;
+    it qualifies that benefit.
 distractors:
 - option: A
   error: example-not-contrast
-  note: The energy cost is a drawback, not an example of improved durability.
+  note: The time cost is not an example of improved durability; it is a separate drawback.
 - option: B
   error: causal-overclaim
-  note: The passage does not say the slower firing caused the energy costs to rise.
+  note: The final sentence does not state a result of the added firing time; it summarizes the tradeoff
+    against the benefit.
 - option: D
   error: false-parallel
-  note: Energy costs do not parallel the reduced cracking; they qualify the benefit.
+  note: The time burden does not parallel the improvement in durability; it qualifies that benefit.
