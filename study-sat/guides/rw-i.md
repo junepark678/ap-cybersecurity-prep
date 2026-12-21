@@ -36,23 +36,23 @@ An inference must follow from the stated facts, even though it is not repeated w
 
 ### Worked example
 
-At a seed exchange, Lina arrived with 12 labeled packets. She traded away 5, received some packets, and left with 9. No packets were added or removed in any other way.
+A library's seedling workshop had 18 seats. All seats were filled, and the organizer turned away four people after the room reached capacity. The library did not add another session.
 
-How many packets did Lina receive?
+What can reasonably be inferred?
 
-A. 2
+A. The workshop had fewer than 18 participants.
 
-B. 3
+B. Everyone who wanted to attend was able to do so.
 
-C. 5
+C. The library planned the workshop for the following week.
 
-D. 9
+D. Demand for the workshop exceeded the number of available seats.
 
-**Answer: A.** After giving away 5, Lina had 7. To finish with 9, she must have received 2. The count follows from the stated changes; it does not reveal what kinds of seeds were traded. B would leave her with 10, C with 12, and D with 16.
+**Answer: D.** A full room establishes that all 18 seats were occupied, and four people were turned away. Together those facts show that more people wanted to attend than there were seats. A and B conflict with the details; C is not stated.
 
 ### Error check
 
-A common mistake is to compare the final 9 directly with the initial 12 and answer 3. That net decrease combines both directions of the exchange. First subtract the 5 given away, then add the unknown received amount to reach 9.
+Do not infer a future plan from the fact that people were turned away. Combine the capacity detail with the turnaways: the evidence establishes excess demand, but says nothing about another session.
 
 [Practice](../practice/rw-i.md)
 
@@ -78,6 +78,6 @@ D. The workshop was in a neighborhood.
 
 ### Error check
 
-A tempting error is A because a large stock sounds meaningful. Ask if it could be true while nobody used the shelf. Yes. B records use directly.
+A tempting error is A because a large stock sounds meaningful. Ask if it could be true while nobody used it. Yes. B records use directly.
 
 [Practice](../practice/rw-i.md)

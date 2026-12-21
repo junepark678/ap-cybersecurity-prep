@@ -4,11 +4,11 @@
 
 ## RW-I-01 Central Ideas and Details
 
-**C.** It brings together both heat-reduction methods and the reason the staff retained them. A and B are individual supporting details. D gives an unstated timing detail.
+**D.** It brings together both heat-reduction methods and the reason the staff retained them. A and B are individual supporting details. C gives an unstated timing detail.
 
 ## RW-I-02 Inferences
 
-**B.** The passage directly reports that visitors bought 7 bowls. A makes a claim about every visitor, C extends the count to a month, and D invents a price change.
+**A.** The firing takes three hours and must be supervised until it is complete. Since the studio closes at 6 p.m., it needs to begin by 3 p.m. B reverses the sequence described, while C and D contradict the stated need for supervision or invent a closing rule.
 
 ## RW-I-03 Command of Evidence
 

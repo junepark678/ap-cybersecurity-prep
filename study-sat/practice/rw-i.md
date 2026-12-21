@@ -14,25 +14,25 @@ A. Vents can release warm air.
 
 B. A pale coating reflects sunlight.
 
-C. The greenhouse kept two complementary ways to reduce heat.
+C. The roof coating was applied in the morning.
 
-D. The roof coating was applied in the morning.
+D. The greenhouse kept two complementary ways to reduce heat.
 
 Answer: ____  Reason: ______________________________________________
 
 ## RW-I-02 Inferences
 
-A ceramics studio had 20 bowls on a shelf before its open house. During the event, visitors bought 7 bowls. At closing, 13 bowls remained, and no bowls were added or moved.
+A ceramics studio scheduled its kiln for the afternoon because the morning class would still be glazing pieces. The firing takes three hours, and the studio closes at 6 p.m. The kiln must be supervised throughout a firing.
 
 What can reasonably be inferred?
 
-A. Every visitor bought a bowl.
+A. The firing must begin by 3 p.m. to finish before closing.
 
-B. Seven bowls were sold during the event.
+B. The morning class will fire its pieces before glazing them.
 
-C. The studio made exactly 20 bowls that month.
+C. The studio closes as soon as the kiln is switched on.
 
-D. The bowls were discounted.
+D. The kiln can be left unattended during its final hour.
 
 Answer: ____  Reason: ______________________________________________
 

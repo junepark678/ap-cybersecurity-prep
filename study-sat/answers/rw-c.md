@@ -8,8 +8,8 @@
 
 ## RW-C-02 Text Structure and Purpose
 
-**A.** The gauge provides rainfall information that students use to adjust watering. B says the opposite of comparing rainfall. C opposes an idea the article presents positively. D claims a complete inventory, which the article does not provide.
+**C.** The students recorded rainfall, compared it with soil moisture, and used the observations to change watering on dry weeks. That sequence shows how gathered information informed a practical choice. A and B are unsupported, and D overstates the passage's scope.
 
 ## RW-C-03 Cross-Text Connections
 
-**B.** Text 1 proposes extending Saturday hours; Text 2 proposes a weekday evening. A ignores the different days and invents a shared staffing reason. C contradicts Text 2's goal of another option for working families. D is unsupported by both texts.
+**D.** Text 1 recommends audio guides for self-paced learning; Text 2 prioritizes clearer printed labels as a way to support understanding. A invents a goal, B contradicts Text 2, and C reverses its preference for improving labels.
