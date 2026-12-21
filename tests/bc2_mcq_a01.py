@@ -227,6 +227,7 @@ def check_q06() -> dict[str, Any]:
         "transform_offset",
     )
     need(left == -right and left < at == 0 < right, "the approach input must lie between the edges")
+    need(at == 0, "the approach input is zero")
     need(divisor == 2 * right and power == 2, "the squared sine must go from zero to one")
     need(lower > 0 and upper > 0, "the curves must give lower and upper bounds")
     need(
@@ -257,9 +258,9 @@ def check_q06() -> dict[str, Any]:
         numeric,
         ("squeeze-transformed-expression", "invert-affine-transformation"),
         {
-            "wrong-inversion-sign": (center - transform_offset) / scale,
+            "report-approach-input": at,
             "omit-inversion": center,
-            "apply-transformation-forward": scale * center + transform_offset,
+            "apply-transformation-forward": scale * center - transform_offset,
         },
     )
 
