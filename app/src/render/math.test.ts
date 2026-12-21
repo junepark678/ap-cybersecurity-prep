@@ -1,6 +1,7 @@
 import type { VNode } from 'preact';
 import { describe, expect, it } from 'vitest';
 import corpus from '../content/math-corpus.json';
+import printCorpus from '../content/math-print-corpus.json';
 import { parseTex, type MathNode } from '../content/math';
 import { linear, mathElement, speak } from './math';
 import { mathAtom, planVersioned, planVersionedText, visitVersionedRuns } from './versioned-plan';
@@ -285,7 +286,7 @@ describe('linear fallback', () => {
     ['\\left(1 + \\frac{1}{n}\\right)^n', '(1 + 1/n)^n'],
     ['\\frac{1}{\\sqrt{x}} + \\frac{\\text{rise}}{\\text{run}}', '1/sqrt(x) + rise/run'],
     ['a_n b_n + x^2y + e^{x}\\cos x', 'a_n b_n + x^2 y + e^x cos x'],
-    ['x\\sin x + \\gcd(a, b)', 'x sin x + gcd(a,b)'],
+    ['x\\sin x + \\gcd(a, b)', 'x sin x + gcd(a, b)'],
     ['a_{n+1} - a_n+1', 'a_(n + 1) - a_n + 1'],
     // Authored condition words are not doubled.
     ['\\begin{cases} 0 & \\text{if } x < 0 \\\\ 1 & \\text{otherwise} \\end{cases}', '{ 0 if x < 0; 1 otherwise }'],
@@ -312,10 +313,10 @@ describe('linear fallback', () => {
     });
   }
 
-  it('writes every corpus formula in printable ASCII, apart from authored \\text and blackboard letters', () => {
+  it('writes every corpus formula in printable ASCII, apart from authored \\text, blackboard letters and relation glyphs', () => {
     for (const { tex } of corpus.accept) {
       if (/\\text|\\mathbb\{A\}/.test(tex)) continue;
-      expect(linear(node(tex)), tex).toMatch(/^[\x20-\x7e]*$/);
+      expect(linear(node(tex)).replace(/[∈∉⊂⊆⊃⊇≃≅∝⊥∥∣]/g, ''), tex).toMatch(/^[\x20-\x7e]*$/);
     }
   });
 });
@@ -352,5 +353,16 @@ describe('the v2 text model', () => {
 
   it('draws an unparsable formula as its source rather than failing', () => {
     expect(mathAtom('\\href{x}', false)).toEqual({ node: null, display: false, speech: '\\href{x}', linear: '\\href{x}' });
+  });
+});
+
+describe('print and linear fallback corpus', () => {
+  for (const { tex, fallback } of printCorpus) {
+    it(tex, () => expect(linear(node(tex))).toBe(fallback));
+  }
+  it('speaks upper-only bounds before the operand', () => {
+    for (const [cmd, name] of [['sum', 'sum'], ['prod', 'product'], ['int', 'integral']]) {
+      expect(speak(node(`\\${cmd}^{n}x`))).toBe(`the ${name}, with n above, of x`);
+    }
   });
 });

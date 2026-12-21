@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 from collections import Counter
@@ -70,6 +71,41 @@ def test_missing_drill_invalidates_old_build_without_touching_other_files(tmp_pa
     assert sorted(output.rglob("*")) == before
 
 
+@pytest.mark.parametrize("failure", ["dangling", "directory", "loop"])
+def test_bad_reference_invalidates_previous_proofs(tmp_path, capsys, failure):
+    root = tmp_path / "study"
+    shutil.copytree(ROOT, root)
+    bad = root / "reference/permissions.md"
+    bad.unlink()
+    if failure == "directory":
+        bad.mkdir()
+    else:
+        bad.symlink_to("missing.md" if failure == "dangling" else bad.name)
+    output = tmp_path / "proofs"
+    output.mkdir()
+    previous = {
+        "pages.json": b'{"pages": []}',
+        "sources.json": b"{}",
+        "render-check.json": b'{"failures": 0, "checks": []}',
+        "plan.pdf": b"prior proof",
+        "permissions.pdf": b"prior reference proof",
+        "keep.txt": b"unrelated file",
+    }
+    for name, content in previous.items():
+        (output / name).write_bytes(content)
+
+    assert render(root, output, "a4", True) == 1
+    assert {path.name: path.read_bytes() for path in output.iterdir()} == previous
+    assert str(bad) in capsys.readouterr().err
+
+    assert render(root, output, "a4", False) == 1
+    assert str(bad) in capsys.readouterr().err
+    for name in ("pages.json", "sources.json", "plan.pdf", "permissions.pdf"):
+        assert not (output / name).exists()
+    assert json.loads((output / "render-check.json").read_text())["failures"] == 1
+    assert (output / "keep.txt").read_bytes() == previous["keep.txt"]
+
+
 def test_cross_document_fragments_and_pdf_annotations(tmp_path):
     a, b = Path("first.md"), Path("second.md")
     (tmp_path / a).write_text("# One\n\n[Here](#one) and [there](second.md#two-1)")
@@ -111,6 +147,40 @@ def proofs() -> Path:
     if "APCY_PDF_PROOFS" not in os.environ:
         pytest.skip("requires study PDF qualification")
     return Path(os.environ["APCY_PDF_PROOFS"]) / "study" / "pdf"
+
+
+def test_failed_study_render_can_be_retried(proofs, tmp_path, capsys):
+    root = tmp_path / "study"
+    shutil.copytree(ROOT, root)
+    reference = root / "reference/permissions.md"
+    original = reference.read_text(encoding="utf-8")
+    extra = ("Review the permissions before granting access. " * 12).strip()
+    reference.write_text(original + "\n\n" + "\n\n".join([extra] * 70), encoding="utf-8")
+    output = tmp_path / "proofs"
+
+    assert render(root, output, "a4", False) == 1
+    diagnostic = capsys.readouterr().err
+    assert "reference permissions.pdf:" in diagnostic
+    assert "maximum 4" in diagnostic
+    assert (output / "failed/crypto-and-hashing.pdf").is_file()
+    assert not (output / "pages.json").exists()
+
+    reference.write_text(original, encoding="utf-8")
+    assert render(root, output, "a4", False) == 0
+    assert not (output / "failed").exists()
+    assert render(root, output, "a4", True) == 0
+
+
+def test_rebuild_study_publication_with_pages_only_manifest(proofs, tmp_path):
+    legacy_root = os.environ.get("APCY_LEGACY_STUDY_PROOFS")
+    legacy = Path(legacy_root) / "study/pdf" if legacy_root else proofs
+    assert set(json.loads((legacy / "pages.json").read_text())) == {"pages"}
+    output = tmp_path / "proofs"
+    shutil.copytree(legacy, output, ignore=shutil.ignore_patterns("images"))
+    assert (output / "crypto-and-hashing.pdf").is_file()
+    assert render(ROOT, output, "a4", True) == 0
+    assert render(ROOT, output, "a4", False) == 0
+    assert render(ROOT, output, "a4", True) == 0
 
 
 def test_all_printed_pages_have_matching_proofs(proofs):

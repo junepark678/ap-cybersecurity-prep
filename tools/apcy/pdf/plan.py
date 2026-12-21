@@ -1,0 +1,255 @@
+"""Print projections of validated, canonical v2 packages."""
+
+from __future__ import annotations
+
+import re
+import string
+from itertools import batched
+
+from apcy.mathprint import print_math
+from apcy.mathtex import MathProblem, split_math
+from apcy.pdf.blocks import Document, Record, text
+from apcy.pdf.math import literal_math_text
+
+
+def formula(tex: str, display: bool = False, *, owner: str = "unlabelled formula") -> list[Record]:
+    parsed = print_math(tex, lambda value: literal_math_text(value, owner))
+    if display:
+        atoms = []
+        if parsed.breaks:
+            starts = (0, *parsed.breaks)
+            ends = (*parsed.breaks, len(parsed.tex))
+            for start, end in zip(starts, ends, strict=True):
+                fragment = ("{}" if start else "") + parsed.tex[start:end]
+                atoms.append(r"\formulaatom{\(\displaystyle " + fragment + r"\)}")
+        return [
+            {"t": "RawInline", "c": ["latex", r"\printformula{"]},
+            {"t": "Math", "c": [{"t": "InlineMath"}, r"\displaystyle " + parsed.tex]},
+            {"t": "RawInline", "c": ["latex", "}{" + "".join(atoms) + "}"]},
+        ]
+    return [{"t": "Math", "c": [{"t": "InlineMath"}, parsed.tex]}]
+
+
+def runs(value: str, *, in_cell: bool = False, owner: str = "unlabelled formula") -> list[Record]:
+    parts = split_math(value)
+    if isinstance(parts, MathProblem):
+        raise ValueError(parts.detail)
+    result = []
+    start = 0
+    for display, tex, at in parts:
+        result.extend(text(value[start:at]))
+        result.extend(formula(tex, display and not in_cell, owner=owner))
+        start = at + len(tex) + 4
+    result.extend(text(value[start:]))
+    return result
+
+
+class PlanDocument(Document):
+    def __init__(self, title: str, section: str, heading: str):
+        super().__init__(title, section, heading)
+        self.references: list[str] = []
+        self.owner = section
+
+    def check_references(self, content: str) -> None:
+        # Poppler may insert whitespace at line wraps or leave a continuation arrow.
+        remaining = "".join(content.replace("→", "").split())
+        for item_id in self.references:
+            _, found, remaining = remaining.partition(item_id)
+            if not found:
+                raise ValueError(f"printed item ID missing or out of sequence: {item_id}")
+
+    def pandoc(self, version: list[int]) -> Record:
+        result = super().pandoc(version)
+        result["meta"]["planmath"] = {"t": "MetaBool", "c": True}
+        return result
+
+    def paragraph(self, value: str) -> None:
+        self.line(runs(value, owner=self.owner), r"\par")
+
+    def plan_blocks(self, blocks: list[Record]) -> None:
+        for block in blocks:
+            kind = block["type"]
+            if kind == "paragraph":
+                self.paragraph(block["text"])
+            elif kind.startswith("math-"):
+                self.line(formula(block["tex"], kind == "math-display", owner=self.owner))
+            elif kind == "table":
+                if "alt" in block:
+                    self.line(r"\capline{TABLE}{", text(block["alt"]), "}")
+                self.grid_rows(
+                    [1] * len(block["columns"]),
+                    ([runs(cell, in_cell=True, owner=self.owner) for cell in row]
+                     for row in [block["columns"], *block["rows"]]),
+                )
+            elif kind == "diagram":
+                self.line(r"\capline{FLOW DIAGRAM}{", text(block["alt"]), "}")
+                nodes = block["data"]["nodes"]
+                numbers = {node["id"]: i for i, node in enumerate(nodes, 1)}
+                edges = block["data"]["edges"]
+                for node in nodes:
+                    number = numbers[node["id"]]
+                    targets = [str(numbers[e["to"]]) for e in edges if e["from"] == node["id"]]
+                    next_steps = "Leads to " + ", ".join(targets) if targets else "End of diagram"
+                    self.line(
+                        r"\begin{unit}\hairline\labeltext{Step ", text(str(number)),
+                        r"}\par{}", runs(node["label"], owner=self.owner), r"\par{}",
+                        text(next_steps), r"\par\end{unit}",
+                    )
+            else:
+                raise ValueError(f"unsupported v2 print block {kind!r}")
+
+
+def _label(doc: PlanDocument, item: Record) -> None:
+    doc.references.append(item["id"])
+    doc.owner = item["id"]
+    doc.line(r"\def\formulaowner{" + item["id"] + "}")
+    doc.line(r"\question{" + str(item["number"]) + "}", text(item["id"]), r"\par")
+
+
+def _prompt(doc: PlanDocument, item: Record) -> None:
+    _label(doc, item)
+    doc.plan_blocks(item["stem"])
+    for letter, option in zip(string.ascii_uppercase, item.get("options", [])):
+        doc.line(rf"\choice{{{letter}}}", runs(option, owner=doc.owner), r"\par")
+
+
+def _booklet(doc: PlanDocument, module: Record, questions: dict, items: list[Record]) -> None:
+    calc = module["tools"]["calculator"]["mode"]
+    doc.paragraph(f"{module['minutes']} minutes · Calculator: {calc}")
+    for direction in module["directions"]:
+        doc.paragraph(direction)
+    for item in items:
+        paper = item["kind"] in {"paper", "typed"}
+        doc.line(r"\newpage" if paper else r"\begin{unit}")
+        _prompt(doc, item)
+        if paper:
+            doc.line(r"\planresponse")
+        else:
+            doc.line(r"\par\end{unit}")
+    for mid in module["includes"]:
+        doc.line(r"\newpage\subhead{Earlier prompts}{Read only}")
+        for item in questions[mid]["items"]:
+            _prompt(doc, item)
+
+
+def _sheet(doc: PlanDocument, items: list[Record]) -> None:
+    for index, group in enumerate(batched(items, 12)):
+        if index:
+            doc.line(r"\newpage")
+        for item in group:
+            doc.line(r"\begin{unit}")
+            _label(doc, item)
+            options = item.get("options")
+            if options:
+                letters = string.ascii_uppercase[: len(options)]
+                bubbles = [rf"\bubble{{{letter}}}" for letter in letters]
+                doc.line(r"\quad", r"\quad".join(bubbles), r"\par")
+            else:
+                doc.line(r"\vskip4pt\rule{.55\linewidth}{.4pt}\par")
+            doc.line(r"\end{unit}")
+
+
+def _rubric(item: Record, answer: Record) -> Record | None:
+    """Mirror isWritten and usableRubric in app/src/engine/rubric.ts."""
+    if item["kind"] not in {"typed", "paper"} or item.get("pretest") is True:
+        return None
+    scoring = answer.get("scoring")
+    if not scoring or not (criteria := scoring.get("criteria")):
+        return None
+    names = [criterion["id"] for criterion in criteria]
+    if len(set(names)) != len(names) or any(
+        not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) for name in names
+    ):
+        return None
+    points = [criterion["points"] for criterion in criteria]
+    safe = 2**53 - 1
+    if any(type(point) is not int or not 0 <= point <= safe for point in points):
+        return None
+    total = sum(points)
+    return scoring if total <= safe and total == scoring["points"] else None
+
+
+def _points(item: Record, answer: Record) -> int:
+    if item.get("pretest") is True:
+        return 0
+    if item["kind"] in {"choice", "numeric"}:
+        return int("key" in answer)
+    scoring = _rubric(item, answer)
+    return scoring["points"] if scoring else 0
+
+
+def _key(doc: PlanDocument, items: list[Record], answers: Record, *, worked: bool) -> None:
+    for item in items:
+        doc.line(r"\begin{unit}")
+        _label(doc, item)
+        answer = answers.get(item["id"], {})
+        key = answer.get("key")
+        if item.get("pretest"):
+            doc.paragraph("Unscored practice item")
+        if key is not None:
+            value = " / ".join(key) if isinstance(key, list) else key
+            doc.line(text("Answer: " + value), r"\par")
+        if worked and "rationale" in answer:
+            doc.paragraph(answer["rationale"])
+        if worked and (scoring := _rubric(item, answer)):
+            doc.paragraph(f"Points available: {scoring['points']}")
+            for criterion in scoring.get("criteria", []):
+                doc.paragraph(f"{criterion['id']} ({criterion['points']}): {criterion['text']}")
+        doc.line(r"\end{unit}")
+
+
+def _worksheet(doc: PlanDocument, slots: list[Record], denominators: dict) -> None:
+    doc.paragraph("Record earned points for each module taken. Add only those modules’ points.")
+    for slot in slots:
+        match slot["type"]:
+            case "module":
+                mid = slot["module"]
+                doc.paragraph(f"{mid}: ______ / {denominators[mid]}")
+            case "route":
+                doc.paragraph(
+                    f"After {slot['source']}, mark the module taken and record one tally:"
+                )
+                for mid in (slot["lower"], slot["upper"]):
+                    doc.paragraph(f"[ ] {mid}: ______ / {denominators[mid]}")
+            case "break":
+                doc.paragraph(f"Optional break: {slot['minutes']} minutes")
+    doc.paragraph("Local practice tally: ______ earned / ______ available on this path")
+
+
+def documents(manifest: Record, assets: Record) -> dict[str, PlanDocument]:
+    plan = manifest["plan"]
+    questions = assets["questions"]
+    output = {}
+    denominators = {}
+    for module in plan["modules"]:
+        mid = module["id"]
+        items = questions[mid]["items"]
+        answers = assets["answers"][mid]["items"]
+        section = f"{plan['form']} / {mid}"
+        booklet = PlanDocument(plan["title"], section, "Question booklet")
+        output[f"booklet-{mid}"] = booklet
+        _booklet(booklet, module, questions, items)
+        sheet = output[f"sheet-{mid}"] = PlanDocument(plan["title"], section, "Answer sheet")
+        _sheet(sheet, items)
+        key = output[f"review-{mid}"] = PlanDocument(plan["title"], section, "Answers and scoring")
+        _key(key, items, answers, worked=True)
+        denominators[mid] = sum(_points(item, answers.get(item["id"], {})) for item in items)
+    for slot in plan["slots"]:
+        if slot["type"] != "route":
+            continue
+        mid = slot["source"]
+        section = f"{plan['form']} / {mid}"
+        doc = output[f"routing-{mid}"] = PlanDocument(plan["title"], section, "Routing page")
+        route = assets["route-keys"][mid]
+        keys = {iid: {"key": answer} for iid, answer in route["keys"].items()}
+        _key(doc, questions[mid]["items"], keys, worked=False)
+        threshold = route["rule"]["threshold"]
+        doc.paragraph("Count correct answers. Skip unscored items and count blanks as incorrect.")
+        doc.paragraph(
+            f"Open booklet {slot['upper']} with {threshold} or more correct answers. "
+            f"Otherwise open booklet {slot['lower']}."
+        )
+    sheet = PlanDocument(plan["title"], plan["form"], "Local practice tally")
+    output["local-tally"] = sheet
+    _worksheet(sheet, plan["slots"], denominators)
+    return output
