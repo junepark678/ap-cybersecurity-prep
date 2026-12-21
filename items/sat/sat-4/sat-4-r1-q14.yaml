@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-distinct-causes
+  concept: dramatic-syntax-signals-hesitant-farewell
+  evidence_kind: dramatic-dialogue-and-stage-direction
+  direction: hesitation-at-departure
+passage:
+  kind: text
+  paragraphs:
+  - In the final scene of the fictional verse drama The Lantern Room, Ivo stands at a station just
+    before dawn. “The train is here. Is it?” he asks, then folds a letter and opens it again. “You
+    said tomorrow. Which tomorrow?” The stage direction gives no reply from the empty platform.
+    He steps aboard only after the bell sounds, still holding the unopened letter.
+stem:
+- type: paragraph
+  text: What does the scene’s use of brief statements and repeated questions chiefly suggest about
+    Ivo’s farewell?
+options:
+  A: Ivo’s orderly future plans make the farewell sound confident as the final scene ends.
+  B: The long landscape descriptions make the farewell feel leisurely while the letter remains unopened.
+  C: The clipped lines and repeated questions make Ivo’s farewell feel unsettled.
+  D: Ivo’s cheerful jokes make the farewell seem comic at the empty station.
+key: C
+support:
+  quotes:
+  - “You said tomorrow. Which tomorrow?”
+rationale:
+- type: paragraph
+  text: Choice C is correct. The scene’s abrupt statements and repeated questions convey uncertainty
+    as Ivo boards while still holding the unopened letter.
+- type: paragraph
+  text: Choice A is incorrect. The excerpt shows no orderly plan; his repeated questions signal
+    uncertainty.
+- type: paragraph
+  text: Choice B is incorrect. No extended landscape description appears.
+- type: paragraph
+  text: Choice D is incorrect. The scene contains no jokes and leaves his questions unanswered.
+distractors:
+- option: A
+  error: opposite-tone
+  note: The excerpt shows no orderly plan; his repeated questions signal uncertainty.
+- option: B
+  error: unsupported-technique
+  note: No extended landscape description appears.
+- option: D
+  error: unsupported-purpose
+  note: The scene contains no jokes and leaves his questions unanswered.
