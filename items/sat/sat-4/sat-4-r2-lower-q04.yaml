@@ -20,55 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-precision
-  concept: stress-tolerance-limits
+  concept: signal-observation-pattern
   evidence_kind: contrast-between-survival-and-reproduction
-  direction: resilience-not-immunity
+  direction: repeatable-under-condition
 passage:
   kind: text
   paragraphs:
-  - 'In a study of shoreline plants, ecologist Mira Sen marked patches where salt-tolerant grass grew
-    beside a tidal marsh. After a dry summer, the grass remained green, but the number of flowering stems
-    fell sharply. Sen therefore cautioned against calling the species ______: its ability to survive salt
-    exposure did not mean it could maintain reproduction under every stressful condition. A later wet
-    season brought the flowering count close to its earlier level.'
+  - 'A high-altitude survey station records brief radio bursts from a ridge during clear weather.
+    The bursts stop when the station’s receiver is moved behind a metal panel, then return when
+    it is moved back into the open. Because the station has not yet compared readings from other
+    receivers or weather conditions, the team calls the ridge signal ______: the repeated interruption
+    points to a real pattern, but its source remains uncertain.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: dormant
-  B: abundant
-  C: seasonal
-  D: invulnerable
+  A: intermittent
+  B: conclusive
+  C: inaudible
+  D: consistent
 key: D
 support:
   quotes:
-  - did not mean it could maintain reproduction under every stressful condition
+  - The bursts stop when the station’s receiver is moved behind a metal panel, then return when
+    it is moved back into the open
+  - its source remains uncertain
 rationale:
 - type: paragraph
-  text: Choice D is correct. The grass survived salt exposure but produced far fewer flowering stems during
-    drought. Sen warns that one form of tolerance does not make the species safe from every stress; invulnerable
-    means unable to be harmed.
+  text: Choice D is correct. The burst’s disappearance behind the panel and return in the open recur
+    as a pattern, though the team has not established what causes it.
 - type: paragraph
-  text: Choice A is incorrect. The passage says the grass remained green, and the lower flowering count
-    is not described as dormancy.
+  text: Choice A is incorrect. The signal was not described as appearing at irregular intervals;
+    the change tracks the receiver’s position.
 - type: paragraph
-  text: Choice B is incorrect. The blank characterizes how vulnerable the species is to stress, not how
-    much grass is present.
+  text: Choice B is incorrect. The observations establish a repeated pattern, but the source remains
+    uncertain.
 - type: paragraph
-  text: Choice C is incorrect. The later recovery suggests a seasonal pattern, but Sen specifically cautions
-    against claiming the plant cannot be harmed.
+  text: Choice C is incorrect. The station records the bursts; the passage gives no indication that
+    they cannot be heard.
 distractors:
 - option: A
-  error: wrong-plant-state
-  note: The passage says the grass remained green, and the lower flowering count is not described as dormancy.
+  error: misreads-pattern
+  note: The signal was not described as appearing at irregular intervals; the change tracks the
+    receiver’s position.
 - option: B
-  error: abundance-not-resilience
-  note: The blank characterizes how vulnerable the species is to stress, not how much grass is present.
+  error: overstates-evidence
+  note: The observations establish a repeated pattern, but the source remains uncertain.
 - option: C
-  error: seasonality-not-immunity
-  note: The later recovery suggests a seasonal pattern, but Sen specifically cautions against claiming
-    the plant cannot be harmed.
+  error: wrong-property
+  note: The station records the bursts; the passage gives no indication that they cannot be heard.

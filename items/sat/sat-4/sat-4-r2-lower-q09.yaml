@@ -20,51 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: interpret-experiment
-  concept: thermal-coating
+  concept: coating-warming-cooling
   evidence_kind: comparative-result
   direction: warming-versus-cooling
 passage:
   kind: text
   paragraphs:
-  - A materials lab tests a thin coating meant to reduce heat entering small greenhouses. Researchers
-    apply the same amount of coating to identical panels, then place each panel under a lamp for twenty
-    minutes. The coated panels warm more slowly than untreated panels. Yet when the lamp is switched off,
-    both kinds cool at similar rates. The team therefore cautions that the coating may help limit daytime
-    heating but has not shown that it can keep a greenhouse warm after sunset.
+  - A materials lab tests a thin coating meant to limit heat entering small greenhouses. Researchers
+    apply the coating to half of a set of identical panels and leave the other half untreated. They
+    place all panels under the same lamp for twenty minutes. The coated panels warm more slowly
+    than the untreated panels. After the lamp is switched off, both groups cool at similar rates.
+    The team concludes that the coating may limit daytime heating but has not shown that it keeps
+    a greenhouse warm after sunset.
 stem:
 - type: paragraph
   text: Which conclusion is best supported by the experiment?
 options:
-  A: The coating prevents all daily temperature changes in a greenhouse.
-  B: Coated panels warmed more slowly; both panel types cooled at similar rates.
+  A: The coating prevented any temperature change in the panels.
+  B: Coated panels warmed more slowly; both groups cooled at similar rates.
   C: Untreated panels cooled more slowly after the lamp was switched off.
-  D: The coating keeps greenhouse crops warm during every night.
+  D: The coating kept greenhouse crops warm on every night.
 key: B
 support:
   quotes:
-  - both kinds cool at similar rates
+  - Researchers apply the coating to half of a set of identical panels and leave the other half
+    untreated
+  - The coated panels warm more slowly than the untreated panels
+  - both groups cool at similar rates
 rationale:
 - type: paragraph
-  text: Choice B is correct. Coated panels warmed more slowly under the lamp, while both kinds cooled
-    at similar rates afterward.
+  text: Choice B is correct. Identical panels were split into coated and untreated groups under
+    the same lamp. The coated group warmed more slowly, while both groups later cooled at similar
+    rates.
 - type: paragraph
-  text: Choice A is incorrect. The panels still warmed, so the coating did not prevent all temperature
-    changes.
+  text: Choice A is incorrect. The coated panels warmed under the lamp and cooled after it was switched
+    off.
 - type: paragraph
-  text: Choice C is incorrect. The passage says both panel types cooled at similar rates.
+  text: Choice C is incorrect. The passage reports similar cooling rates for the two groups.
 - type: paragraph
-  text: Choice D is incorrect. The experiment did not show that the coating keeps crops warm after sunset.
+  text: Choice D is incorrect. The experiment compared panels under a lamp, not nighttime temperatures
+    for crops.
 distractors:
 - option: A
   error: overstates-effect
-  note: The panels still warmed, so the coating did not prevent all temperature changes.
+  note: The coated panels warmed under the lamp and cooled after it was switched off.
 - option: C
   error: reverses-comparison
-  note: The passage says both panel types cooled at similar rates.
+  note: The passage reports similar cooling rates for the two groups.
 - option: D
   error: unsupported-generalization
-  note: The experiment did not show that the coating keeps crops warm after sunset.
+  note: The experiment compared panels under a lamp, not nighttime temperatures for crops.
