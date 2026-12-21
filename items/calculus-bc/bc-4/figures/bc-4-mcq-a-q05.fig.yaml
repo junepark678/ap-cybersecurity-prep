@@ -6,7 +6,7 @@ window:
   x: [-0.5, 2.5]
   y: [-1.5, 1.5]
 grid:
-  step: 0.25
+  step: 0.5
 scale: 58
 curves:
 - id: f

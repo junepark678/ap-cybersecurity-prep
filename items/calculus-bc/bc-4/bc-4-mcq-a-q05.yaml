@@ -50,14 +50,14 @@ methods:
   summary: The endpoints have equal height, so count the horizontal tangents to the smooth graph in the open interval.
 distractors:
 - option: B
-  error: include-endpoints-with-extrema
-  note: Adds an endpoint to the four interior horizontal tangents, although MVT values must lie in the open interval.
+  error: count-closed-interval-function-zeros
+  note: Counts the five zeros of the function on the closed interval, including both endpoints.
 - option: C
-  error: count-zero-crossings-and-turning-points
-  note: Combines interior zero crossings and turning points instead of counting only matching tangent slopes.
+  error: include-endpoints-with-extrema
+  note: Counts both endpoints as candidates in addition to all four extrema in the closed-interval extrema procedure.
 - option: D
-  error: count-zeros-of-function-instead-of-derivative-equation
-  note: Counts the five zeros of the function on the closed interval rather than the four interior derivative solutions.
+  error: count-zero-crossings-and-turning-points
+  note: Counts all three interior zero crossings along with all four turning points.
 skeleton: Find the endpoint secant slope of a smooth sinusoidal graph and count interior points with matching tangent slope.
 params:
   left: 0

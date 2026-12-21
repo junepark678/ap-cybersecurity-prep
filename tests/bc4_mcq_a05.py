@@ -71,11 +71,28 @@ def check_q05() -> dict[str, Any]:
     extrema = [Fraction(1, 4), Fraction(3, 4), Fraction(5, 4), Fraction(7, 4)]
     by_shape = sum(left < c < right for c in extrema)
     need(by_derivative == by_shape == 4, "independent MVT counts disagree")
+
+    # Count the distractor pathways on the same exact interval and frequency lattice.
+    # Zeros are k/coefficient; extrema are (2k+1)/(2*coefficient).
+    zeros = [Fraction(k, coefficient) for k in range(0, int(right * coefficient) + 1)]
+    turning_points = [
+        Fraction(2 * k + 1, 2 * coefficient)
+        for k in range(int(left * coefficient), int(right * coefficient))
+    ]
+    closed_zero_count = sum(left <= c <= right for c in zeros)
+    closed_extrema_with_endpoints = len(turning_points) + 2
+    interior_zero_count = sum(left < c < right for c in zeros)
+    zeroes_and_turning_points = interior_zero_count + len(turning_points)
+    need(
+        (closed_zero_count, closed_extrema_with_endpoints, zeroes_and_turning_points)
+        == (5, 6, 7),
+        "distractor counts must follow from the bounded sine lattice",
+    )
     errors = {d["option"]: d["error"] for d in item["distractors"]}
     need(errors == {
-        "B": "include-endpoints-with-extrema",
-        "C": "count-zero-crossings-and-turning-points",
-        "D": "count-zeros-of-function-instead-of-derivative-equation",
+        "B": "count-closed-interval-function-zeros",
+        "C": "include-endpoints-with-extrema",
+        "D": "count-zero-crossings-and-turning-points",
     }, "each distractor has a concrete count pathway")
     options = numeric_options(item)
     keyed(item, [letter for letter, value in options.items() if value == Fraction(by_derivative)])
