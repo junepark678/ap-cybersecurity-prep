@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q26
+slot:
+  number: 26
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: cordgrass-flood-tolerance
+  evidence_kind: plant-structure-and-habitat
+  direction: explain-function
+passage:
+  kind: notes
+  lead: 'A student is explaining how a marsh plant functions during flooding and has taken these notes:'
+  notes:
+  - Salt-marsh cordgrass grows along tidal wetlands.
+  - Its stems keep air channels open when surrounding mud is flooded.
+  - Its leaves often turn yellow in late autumn.
+  - Dense stands can slow small waves near shore.
+  - Marsh crabs shelter among the roots.
+stem:
+- type: paragraph
+  text: The student wants to explain how cordgrass can function when its habitat is flooded. Which choice
+    best accomplishes this goal?
+options:
+  A: In late autumn, cordgrass leaves often turn yellow as the season changes.
+  B: Cordgrass stems keep air channels open when tidal mud around them is flooded.
+  C: Dense cordgrass stands slow small waves as they approach the nearby shore.
+  D: Marsh crabs often shelter among cordgrass roots in the tidal wetland.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+rationale:
+- type: paragraph
+  text: Choice B is correct. Notes 1 and 2 identify the plant and describe the stem feature that helps
+    it function in flooded mud.
+- type: paragraph
+  text: Choice A is incorrect. This seasonal change does not explain how the plant functions during flooding.
+- type: paragraph
+  text: Choice C is incorrect. This describes an effect on waves, not how cordgrass functions in flooded
+    mud.
+- type: paragraph
+  text: Choice D is incorrect. This tells how crabs use the marsh, not how the plant functions during
+    flooding.
+distractors:
+- option: A
+  error: seasonal-appearance
+  note: This seasonal change does not explain how the plant functions during flooding.
+- option: C
+  error: wave-effect
+  note: This describes an effect on waves, not how cordgrass functions in flooded mud.
+- option: D
+  error: animal-shelter
+  note: This tells how crabs use the marsh, not how the plant functions during flooding.

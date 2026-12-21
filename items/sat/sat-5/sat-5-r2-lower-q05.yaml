@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q05
+slot:
+  number: 5
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-structure
+  concept: plankton-sample-analysis
+  evidence_kind: closing-restatement
+  direction: methodological-shift
+passage:
+  kind: text
+  paragraphs:
+  - 'The coastal survey team first sorted its samples by collection date, expecting each day''s jars to
+    show a clear change in plankton abundance. That pattern did not appear. When analyst Rafi Nwosu regrouped
+    the same samples by distance from the harbor, a gradient emerged: near-shore jars contained more of
+    a pollution-tolerant species, while offshore jars contained more sensitive species. The team then
+    checked salinity and temperature records to see whether either could explain the contrast. Their revised
+    analysis shifted attention from when the samples were collected to where.'
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the final sentence?
+options:
+  A: It introduces a conclusion that the pollution-tolerant species caused the offshore pattern.
+  B: It summarizes how the analyst's regrouping changed the focus of the investigation.
+  C: It provides evidence that salinity and temperature had no effect on the samples.
+  D: It explains why the team collected samples on different dates.
+key: B
+support:
+  quotes:
+  - from when the samples were collected to where
+rationale:
+- type: paragraph
+  text: Choice B is correct. The final sentence restates the shift from collection dates to location,
+    linking Nwosu's regrouping to the study's new direction.
+- type: paragraph
+  text: Choice A is incorrect. The passage reports a spatial association and further checks, not a causal
+    conclusion.
+- type: paragraph
+  text: Choice C is incorrect. Those records are being checked; the text gives no result from that comparison.
+- type: paragraph
+  text: Choice D is incorrect. The final sentence explicitly contrasts dates with location and describes
+    a change in analytical focus.
+distractors:
+- option: A
+  error: cause-confusion
+  note: The passage reports a spatial association and further checks, not a causal conclusion.
+- option: C
+  error: unfinished-check
+  note: Those records are being checked; the text gives no result from that comparison.
+- option: D
+  error: wrong-focus
+  note: The final sentence explicitly contrasts dates with location and describes a change in analytical
+    focus.

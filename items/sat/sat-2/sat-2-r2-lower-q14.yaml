@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q14
+slot:
+  number: 14
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: inference-from-process
+  concept: document-digitization
+  evidence_kind: training-and-review
+  direction: infer-qualified-improvement
+passage:
+  kind: text
+  paragraphs:
+  - A neighborhood archive digitized a collection of handwritten shop ledgers, hoping researchers could
+    search them by product name. Its first transcription software performed well on clean pages but often
+    misread faded ink and crowded columns. Volunteers corrected the errors, and the corrections were added
+    to a second training set. On later pages with similar damage, the revised software made fewer mistakes.
+    The archive still asks a person to review uncertain entries, since a legible transcription is useful
+    only if it preserves what the merchant actually wrote.
+stem:
+- type: paragraph
+  text: Which conclusion about the archive's digitization process is best supported?
+options:
+  A: The revised software now transcribes every ledger page accurately without help.
+  B: Volunteers replaced the software because it could not read any handwritten text.
+  C: Corrections improved the software on similar pages, though people still review uncertain entries.
+  D: The archive added new products to the ledgers to make them easier to search.
+key: C
+support:
+  quotes:
+  - Volunteers corrected the errors, and the corrections were added to a second training set.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The second training set used volunteer corrections, and the revised software
+    made fewer errors on similarly damaged pages; uncertain entries still receive human review.
+- type: paragraph
+  text: Choice A is incorrect. The passage reports fewer errors on similar pages and says people still
+    review uncertain entries.
+- type: paragraph
+  text: Choice B is incorrect. The software handled clean pages and was revised with volunteers' corrections.
+- type: paragraph
+  text: Choice D is incorrect. The archive digitized and transcribed existing ledgers; it did not alter
+    their contents.
+distractors:
+- option: A
+  error: absolute-overclaim
+  note: The passage reports fewer errors on similar pages and says people still review uncertain entries.
+- option: B
+  error: role-reversal
+  note: The software handled clean pages and was revised with volunteers' corrections.
+- option: D
+  error: unsupported-action
+  note: The archive digitized and transcribed existing ledgers; it did not alter their contents.

@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: qualified-evidence
+  evidence_kind: passage-detail
+  direction: logical-fit
+passage:
+  kind: text
+  paragraphs:
+  - A conservator studying a mural found that its blue pigment contained grains from two mineral sources.
+    Earlier restorers had assumed the painter used only local stone, but chemical tests detected a second
+    mineral uncommon in the valley. The pigment's layered application also suggests deliberate mixing
+    rather than later contamination. No surviving ledger identifies the supplier, and the conservator
+    cautions that mineral origin alone cannot establish a trade route.
+stem:
+- type: paragraph
+  text: The pigment is ______ evidence that the painter had access to materials from beyond the valley.
+options:
+  A: conclusive
+  B: suggestive
+  C: irrelevant
+  D: contradictory
+key: B
+support:
+  quotes:
+  - A rare mineral is detected, but origin alone cannot prove a route.
+  convention: predicative-complement
+rationale:
+- type: paragraph
+  text: Choice B is correct. The unusual mineral supports that possibility, while the conservator explicitly
+    limits what it can prove.
+- type: paragraph
+  text: Choice A is incorrect. The passage warns that mineral origin alone cannot establish a trade route.
+- type: paragraph
+  text: Choice C is incorrect. The second mineral bears directly on whether nonlocal materials were available.
+- type: paragraph
+  text: Choice D is incorrect. The tests add evidence; they do not conflict with the pigment analysis.
+distractors:
+- option: A
+  error: overclaim
+  note: The passage warns that mineral origin alone cannot establish a trade route.
+- option: C
+  error: wrong-scope
+  note: The second mineral bears directly on whether nonlocal materials were available.
+- option: D
+  error: mischaracterization
+  note: The tests add evidence; they do not conflict with the pigment analysis.

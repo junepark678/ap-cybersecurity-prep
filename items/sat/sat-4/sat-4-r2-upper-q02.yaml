@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-adjective
+  concept: neighboring-piano-lessons
+  evidence_kind: behavioral-shift
+  direction: annoyance-to-recognition
+passage:
+  kind: text
+  paragraphs:
+  - In a novel, a tenant spends a winter listening through the wall to the piano lessons next door. At
+    first she marks each wrong note in the margins of her newspaper. Weeks later, she begins waiting for
+    the same hesitant passage, and one evening she taps its rhythm on the radiator. When the lessons stop,
+    she finds the silence less restful than she expected. The small change suggests that the music has
+    become ______ to her.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: inconvenient
+  B: impressive
+  C: unavoidable
+  D: familiar
+key: D
+support:
+  quotes:
+  - begins waiting for the same hesitant passage
+  - taps its rhythm on the radiator
+rationale:
+- type: paragraph
+  text: Choice D is correct. She moves from criticizing the notes to anticipating the passage and joining
+    its rhythm; repeated exposure has made the music familiar.
+- type: paragraph
+  text: Choice A is incorrect. That fits her early annoyance, but waiting for the passage and tapping
+    along show a changed response.
+- type: paragraph
+  text: Choice B is incorrect. The passage gives no sign that she judges the playing as especially skillful.
+- type: paragraph
+  text: Choice C is incorrect. The wall lets her hear lessons, but changed behavior points to recognition,
+    not merely lack of choice.
+distractors:
+- option: A
+  error: initial-attitude
+  note: That fits her early annoyance, but waiting for the passage and tapping along show a changed response.
+- option: B
+  error: unsupported-evaluation
+  note: The passage gives no sign that she judges the playing as especially skillful.
+- option: C
+  error: physical-circumstance
+  note: The wall lets her hear lessons, but changed behavior points to recognition, not merely lack of
+    choice.

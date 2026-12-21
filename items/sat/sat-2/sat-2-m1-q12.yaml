@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q12
+slot:
+  number: 12
+  module: m1
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: area-from-perpendicular-sides
+  concept: triangle-area
+  evidence_kind: geometric-quantity
+  direction: find-area
+stem:
+- type: paragraph
+  text: A right triangular garden has perpendicular sides of length 9 meters and 12 meters. What is its
+    area, in square meters?
+rationale:
+- type: paragraph
+  text: The two given sides are perpendicular, so they can serve as the base and height. The area is (1/2)(9)(12)
+    = 54 square meters. A 9-by-12 rectangle has area 108 square meters, and the right triangle is half
+    that rectangle, again giving 54 square meters.
+distractors:
+- value: '108'
+  error: omits-one-half
+  note: Multiplies the perpendicular side lengths but does not take half.
+- value: '21'
+  error: adds-side-lengths
+  note: Adds the two side lengths instead of using the triangle area formula.
+- value: '48'
+  error: uses-eight-as-side
+  note: Uses 8 instead of the given perpendicular side length 9, calculating (1/2)(8)(12).
+skeleton: Use half the product of the lengths of the perpendicular sides to find the triangle's area.
+params:
+  leg1: 9
+  leg2: 12
+task: What is its area, in square meters?
+bindings:
+- in: stem
+  text: A right triangular garden has perpendicular sides of length <<leg1>> meters and <<leg2>> meters.
+    What is its area, in square meters?
+key:
+- '54'

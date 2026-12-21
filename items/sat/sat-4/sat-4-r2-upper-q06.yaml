@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q06
+slot:
+  number: 6
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: predict-next-paragraph
+  concept: tiered-streetcar-fare
+  evidence_kind: two-behavioral-indicators
+  direction: compare-outcomes-to-test-claim
+passage:
+  kind: text
+  paragraphs:
+  - In the 1930s, a city changed its streetcar fares from a flat rate to a lower base fare plus a charge
+    for longer trips. Officials said the plan would make short rides more affordable, and early receipts
+    showed a rise in short-trip tickets. But records also show some riders began walking to a boundary
+    stop to avoid the added charge, while total revenue barely changed. A historian is examining whether
+    the policy altered travel habits, not just the price paid. The next paragraph will most logically
+    ______.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: describe the mechanical design of the streetcars used in the 1930s
+  B: argue that nearly unchanged revenue proves the policy had no effect
+  C: list every fare policy the city considered before adopting the plan
+  D: compare the new fare's effects on short trips and boundary-stop behavior
+key: D
+support:
+  quotes:
+  - rise in short-trip tickets
+  - walking to a boundary stop
+  - whether the policy altered travel habits
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The passage sets up two indicators of behavior: more short tickets and riders
+    walking to boundary stops. Comparing them would address whether the policy changed habits, the historian''s
+    stated question.'
+- type: paragraph
+  text: Choice A is incorrect. The focus is fare policy and travel behavior, not vehicle technology.
+- type: paragraph
+  text: Choice B is incorrect. Revenue does not establish whether trip lengths or boarding locations changed.
+- type: paragraph
+  text: Choice C is incorrect. The next step concerns effects of the adopted policy, not alternatives.
+distractors:
+- option: A
+  error: setting-detail
+  note: The focus is fare policy and travel behavior, not vehicle technology.
+- option: B
+  error: overstates-one-measure
+  note: Revenue does not establish whether trip lengths or boarding locations changed.
+- option: C
+  error: unfocused-background
+  note: The next step concerns effects of the adopted policy, not alternatives.

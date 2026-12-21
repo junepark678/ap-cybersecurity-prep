@@ -1,0 +1,32 @@
+schema_version: 1
+id: sat-2-r1-q11
+kind: bar-graph
+title: Plastic pieces in weekly inlet nets
+x_label: Study week
+y_label: Pieces collected
+categories:
+- '1'
+- '2'
+- '3'
+- '4'
+series:
+- id: boom
+  label: Boom inlet
+  values:
+  - 5
+  - 4
+  - 6
+  - 3
+- id: open
+  label: Unprotected inlet
+  values:
+  - 9
+  - 8
+  - 10
+  - 7
+y:
+  min: 0
+  max: 12
+  step: 2
+scale: 18
+value_labels: true
