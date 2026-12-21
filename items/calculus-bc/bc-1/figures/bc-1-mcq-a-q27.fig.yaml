@@ -1,0 +1,55 @@
+schema_version: 1
+id: bc-1-mcq-a-q27
+kind: function-graph
+title: Graph of y = f(x)
+window:
+  x:
+  - -4
+  - 9
+  y:
+  - -3
+  - 5
+grid:
+  step: 1
+scale: 39
+curves:
+- id: f
+  data:
+  - - -3
+    - 0
+  - - 0
+    - 4
+  - - 2
+    - 0
+  - - 3
+    - -2
+  - - 8
+    - 0
+  domain:
+  - -3
+  - 8
+  label:
+    text: y = f(x)
+    x: 5
+    y: 3
+points:
+- curve: f
+  x: -3
+  y: 0
+  mark: filled
+- curve: f
+  x: 0
+  y: 4
+  mark: filled
+- curve: f
+  x: 2
+  y: 0
+  mark: filled
+- curve: f
+  x: 3
+  y: -2
+  mark: filled
+- curve: f
+  x: 8
+  y: 0
+  mark: filled

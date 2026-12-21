@@ -1,0 +1,70 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q19
+slot:
+  number: 19
+  module: mcq-a
+  unit: 3
+  strand: u3-implicit
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: implicit
+    concept: implicit-slope-at-point
+stem:
+- type: paragraph
+  text: The curve \(x^{2}+5y^{2}+7x=50\) passes through \((3,2)\). Find the slope at that point.
+options:
+  A: \(-0.65\)
+  B: \(-0.50\)
+  C: \(-0.30\)
+  D: \(0.65\)
+key: A
+solution:
+- type: paragraph
+  text: Implicitly differentiate to get \(2x+10y\frac{dy}{dx}+7=0\). At \((3,2)\), this becomes \(13+20\frac{dy}{dx}=0\),
+    so \(\frac{dy}{dx}=-\frac{13}{20}=-0.65\).
+methods:
+- name: implicit-differentiation
+  summary: Differentiate each term and solve for the slope after substituting the coordinates.
+- name: local-explicit-branch
+  summary: Solve for y using the positive square-root branch near the point, then differentiate.
+distractors:
+- option: B
+  error: drop-power-rule-multiplier
+  note: Use x as the derivative of x squared.
+- option: C
+  error: omit-linear-term-derivative
+  note: Omit the derivative of the linear term in x.
+- option: D
+  error: wrong-sign-when-isolating
+  note: Move the x terms across the equality without reversing their sign.
+skeleton: Differentiate a quadratic implicit relation with a linear term and isolate the slope at the specified
+  point.
+params:
+  power: 2
+  a: 5
+  b: 7
+  level: 50
+  x: 3
+  y: 2
+bindings:
+- in: stem
+  at: '0'
+  text: The curve \(x^{<<power>>}+<<a>>y^{<<power>>}+<<b>>x=<<level>>\) passes through \((<<x>>,<<y>>)\).
+    Find the slope at that point.
+task: Find the slope at that point.
