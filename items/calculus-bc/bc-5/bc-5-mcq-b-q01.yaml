@@ -1,0 +1,37 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q01
+slot: {number: 30, module: mcq-b, unit: 10, strand: u10-taylor-series, skill_group: '1.E-1.F', representation: analytic, figure: none, family: exponential, context: none, calculator: {class: active, ops: [integral, evaluate]}, answer_form: decimal-3, check: numeric, difficulty: medium, seconds: 160, option_order: natural-numeric, planned_key: C, fingerprint: {task_shape: estimate, given: formula, concept: integral-approximated-by-series-terms}}
+stem:
+- type: paragraph
+  text: >-
+    Use the cubic Taylor polynomial \(P(x)\) for \(e^x\) centered at zero
+    on \([0,1]\). What is \(\int_0^1 P(x)\,dx\),
+    to the nearest thousandth?
+options: {A: '\(1.542\)', B: '\(1.667\)', C: '\(1.708\)', D: '\(2.667\)'}
+key: C
+solution:
+- type: paragraph
+  text: >-
+    Integrate the specified polynomial term by term:
+    \(\int_0^1P_3(x)\,dx=[x+\frac{x^2}{2}+\frac{x^3}{6}+\frac{x^4}{24}]_0^1
+    =1+\frac12+\frac16+\frac1{24}=\frac{41}{24}\approx1.708333\),
+    which rounds to 1.708.
+methods:
+- {name: definite-integral-calculator, summary: Enter the specified cubic polynomial and bounds in the definite-integral command.}
+- {name: term-by-term-integration, summary: Integrate each polynomial term and evaluate the antiderivative at both bounds.}
+distractors:
+- {option: A, error: omit-quadratic-term, note: 'Omits x^2/2 before integrating, giving 1+1/2+1/24=1.542.'}
+- {option: B, error: omit-cubic-term, note: 'Omits x^3/6 before integrating, giving 1+1/2+1/6=1.667.'}
+- {option: D, error: evaluate-polynomial-at-upper-bound, note: 'Evaluates P_3(1)=1+1+1/2+1/6=2.667 instead of integrating.'}
+calculator_path:
+- {op: integral, expr: '1+x+x^2/2+x^3/6', from: '0', to: '1', reads: 'The definite integral is approximately 1.708333.'}
+- {op: evaluate, expr: '1+1/2+1/6+1/24', reads: 'The sum is approximately 1.708333.'}
+skeleton: Integrate a specified Taylor polynomial term by term and evaluate the resulting sum with a calculator.
+params: {lower: 0, upper: 1}
+bindings:
+  - {in: stem, at: '0', text: 'Use the cubic Taylor polynomial \(P(x)\) for \(e^x\) centered at zero on \([<<lower>>,<<upper>>]\).'}
+  - {in: stem, at: '0', text: 'What is \(\int_<<lower>>^<<upper>> P(x)\,dx\), to the nearest thousandth?'}
+  - {in: path, text: '1+x+x^2/2+x^3/6'}
+task: What is \(\int_0^1 P(x)\,dx\), to the nearest thousandth?

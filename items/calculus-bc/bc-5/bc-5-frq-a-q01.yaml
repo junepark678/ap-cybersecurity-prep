@@ -1,0 +1,351 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-a-q01
+slot:
+  number: 1
+  module: frq-a
+  scope: ab-common
+  theme: accumulation
+  archetype: rate-table-and-model
+  setting: applied
+  representations: [tabular, analytic]
+  figure: none
+  practice_points: [3, 2, 2, 2]
+scenario:
+  setting: ceramics studio kiln trial
+  objects: [electric kiln, kiln temperature]
+stem:
+  - type: paragraph
+    text: >-
+      During a trial at a ceramics studio, \(T(t)\) is the temperature inside an electric kiln,
+      in degrees Celsius, \(t\) minutes after the trial begins. At \(t = 0\), the temperature is
+      \(720\) degrees Celsius. The table shows recorded rates of change of the kiln temperature.
+  - type: table
+    columns: ['Time (minutes)', '\(0\)', '\(2\)', '\(5\)', '\(9\)', '\(14\)']
+    rows:
+      - ['Rate (degrees Celsius per minute)', '\(-1.8\)', '\(2.5\)', '\(4.1\)', '\(-4.1\)', '\(-10.9\)']
+    alt: 'Table of values. Time (minutes) = 0, 2, 5, 9, 14; Rate (degrees Celsius per minute) = −1.8, 2.5, 4.1, −4.1, −10.9.'
+  - type: paragraph
+    text: >-
+      The trial runs over \(0 \le t \le 14\). The function \(r(t) = 7\sin(0.36t) - 1.8 - 0.18t\)
+      models \(T'(t)\), the rate of change of the kiln temperature in degrees Celsius per minute.
+      The sine argument is in radians.
+params:
+  start: 0
+  end: 14
+  initial: 720
+  amplitude: 7
+  frequency: '0.36'
+  offset: '1.8'
+  drift: '0.18'
+  time_b: 2
+  time_c: 5
+  time_d: 9
+  rate_a: '-1.8'
+  rate_b: '2.5'
+  rate_c: '4.1'
+  rate_d: '-4.1'
+  rate_e: '-10.9'
+bindings:
+  - in: stem
+    at: '0'
+    text: 'At \(t = <<start>>\), the temperature is \(<<initial>>\) degrees Celsius.'
+  - {in: stem, at: 1.columns.0, text: 'Time (minutes)'}
+  - {in: stem, at: 1.columns.1, text: '\(<<start>>\)'}
+  - {in: stem, at: 1.columns.2, text: '\(<<time_b>>\)'}
+  - {in: stem, at: 1.columns.3, text: '\(<<time_c>>\)'}
+  - {in: stem, at: 1.columns.4, text: '\(<<time_d>>\)'}
+  - {in: stem, at: 1.columns.5, text: '\(<<end>>\)'}
+  - {in: stem, at: 1.rows.0.0, text: 'Rate (degrees Celsius per minute)'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<rate_a>>\)'}
+  - {in: stem, at: 1.rows.0.2, text: '\(<<rate_b>>\)'}
+  - {in: stem, at: 1.rows.0.3, text: '\(<<rate_c>>\)'}
+  - {in: stem, at: 1.rows.0.4, text: '\(<<rate_d>>\)'}
+  - {in: stem, at: 1.rows.0.5, text: '\(<<rate_e>>\)'}
+  - in: stem
+    at: '2'
+    text: >-
+      The trial runs over \(<<start>> \le t \le <<end>>\). The function
+      \(r(t) = <<amplitude>>\sin(<<frequency>>t) - <<offset>> - <<drift>>t\) models \(T'(t)\),
+      the rate of change of the kiln temperature in degrees Celsius per minute.
+parts:
+  - part: a
+    slot: {strand: u6-riemann, calculator: {class: neutral, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    tags: {unit: 6, skill_groups: ['2.A-2.B', '1.E-1.F']}
+    stem:
+      - type: paragraph
+        text: >-
+          Use the left-endpoint and right-endpoint sums on the four unequal intervals in the table.
+          By how much does the left-endpoint estimate exceed the right-endpoint estimate of the
+          net change in kiln temperature over the entire trial? Give one exact answer in degrees Celsius.
+    task: 'By how much does the left-endpoint estimate exceed the right-endpoint estimate of the net change in kiln temperature over the entire trial?'
+    skeleton: Compute each left-minus-right rate difference times its interval width and add the four contributions, equivalently subtracting the right-endpoint sum from the left-endpoint sum.
+    solution:
+      - {type: math-display, tex: 'L=2(-1.8)+3(2.5)+4(4.1)+5(-4.1)=-0.2'}
+      - {type: math-display, tex: 'R=2(2.5)+3(4.1)+4(-4.1)+5(-10.9)=-53.6'}
+      - {type: math-display, tex: 'L-R=-0.2-(-53.6)=53.4'}
+    answer: {text: 'The left-endpoint estimate exceeds the right-endpoint estimate by \(53.4\) degrees Celsius.', value: '53.4'}
+    methods:
+      - {name: endpoint-sums, summary: 'Multiply each left and right endpoint rate by its corresponding interval width, then subtract the right sum from the left sum.'}
+      - {name: signed-endpoint-difference, summary: 'Compute the signed endpoint sums over all four intervals and take their difference in the requested order.'}
+    space: {pages: 1, fits: 'The four interval contributions to both endpoint sums and their exact difference fit in four lines.'}
+    rubric:
+      - id: a1
+        skill_group: 2.A-2.B
+        kind: procedure
+        earns: Uses the four unequal interval widths and appropriate endpoint rates to calculate both signed sums and subtracts right from left, or directly adds the four width-times-left-minus-right contributions to obtain (53.4).
+        not_earned: Uses a common width, averages consecutive rates, misassigns endpoint rates or interval widths, or gives an incorrect grouped difference.
+        methods: [endpoint-sums, signed-endpoint-difference]
+        examples:
+          earning:
+            response: '\(2(-1.8-2.5)+3(2.5-4.1)+4(4.1-(-4.1))+5(-4.1-(-10.9))=53.4\)'
+            verdict: 'Earned: adds the four correct interval-width times endpoint-rate-difference contributions.'
+          not_earning:
+            response: '\(2(-1.8-2.5)+3(2.5-4.1)+4(4.1-(-4.1))+5(-4.1-(-10.9))=54.4\)'
+            verdict: 'Not earned: the interval contributions are formed correctly, but their sum is not the required exact difference.'
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: Gives the exact difference of \(53.4\) degrees Celsius.
+        not_earned: Reverses the subtraction, gives an incorrect difference, or reports an endpoint sum rather than their difference.
+        depends: {rule: requires, point: a1}
+        methods: [endpoint-sums, signed-endpoint-difference]
+        examples:
+          earning:
+            response: '\(-0.2-(-53.6)=53.4\) degrees Celsius.'
+            verdict: 'Earned: subtracts the right-endpoint estimate from the left-endpoint estimate.'
+          not_earning:
+            response: '\(-53.6-(-0.2)=-53.4\) degrees Celsius.'
+            verdict: 'Not earned: the requested order is left estimate minus right estimate.'
+  - part: b
+    slot: {strand: u8-net-change, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 8, skill_groups: ['1.C-1.D', '4.A-4.E']}
+    stem:
+      - type: paragraph
+        text: >-
+          Use the model to find the kiln temperature at \(t = 10\). Show the mathematical setup.
+          Give your answer to three decimal places with units.
+    task: 'Use the model to find the kiln temperature at \(t = 10\).'
+    skeleton: Add the initial temperature to the signed integral of the modeled rate up to the requested time.
+    params: {at_temp: 10}
+    bindings:
+      - {in: stem, text: 'Use the model to find the kiln temperature at \(t = <<at_temp>>\).'}
+      - {in: path, text: '<<amplitude>>*sin(<<frequency>>*x)-<<offset>>-<<drift>>*x'}
+    calculator_path:
+      - op: integral
+        expr: '7*sin(0.36*x)-1.8-0.18*x'
+        from: '0'
+        to: '10'
+        reads: 'In radian mode the integral is about 9.881413651. Add 720 to obtain 729.881 degrees Celsius to three decimal places.'
+    answer: {text: 'The modeled temperature is \(729.881\) degrees Celsius.', value: '729.881'}
+    solution:
+      - {type: math-display, tex: 'T(10)=720+\int_0^{10}r(t)\,dt\approx 720+9.881413651\approx 729.881'}
+      - {type: paragraph, text: 'Integrating degrees Celsius per minute over minutes gives a change in degrees Celsius. Adding the starting temperature gives a temperature of \(729.881\) degrees Celsius.'}
+    methods:
+      - {name: temperature-net-change, summary: 'Add the starting temperature to the net change from the definite integral, evaluated numerically or with an antiderivative.'}
+    space: {pages: 1, fits: 'The integral, evaluation and units fit in two lines.'}
+    rubric:
+      - id: b1
+        skill_group: 1.C-1.D
+        kind: setup
+        setup: '\(720+\int_0^{10}r(t)\,dt\) or the starting temperature plus the corresponding difference of antiderivative values.'
+        earns: Adds the initial temperature to the signed change from the correct modeled rate and time bounds. Accept an equivalent antiderivative difference.
+        not_earned: Omits the initial temperature, changes the integrand, or uses an incorrect bound.
+        methods: [temperature-net-change]
+        examples:
+          earning:
+            response: '\(720+\int_0^{10}r(t)\,dt\)'
+            verdict: 'Earned: adds the starting temperature to the signed change over the requested interval.'
+          not_earning:
+            response: '\(\int_0^{10}r(t)\,dt\)'
+            verdict: 'Not earned: this integral gives only the change in temperature.'
+      - id: b2
+        skill_group: 4.A-4.E
+        kind: units
+        earns: >-
+          With the correct setup, reports \(729.881\) degrees Celsius, which is both the rounded
+          and truncated result. Accept a longer decimal beginning \(729.881\) or an equivalent
+          exact value from evaluating the setup.
+        not_earned: Gives an incorrect value, leaves the setup unevaluated, or omits or misstates the units.
+        depends: {rule: requires, point: b1}
+        units: degrees Celsius
+        rounding: {accepted: ['729.881'], premature: null}
+        methods: [temperature-net-change]
+        examples:
+          earning:
+            response: '\(720+\int_0^{10}r(t)\,dt\approx729.881\) degrees Celsius.'
+            verdict: 'Earned: evaluates the correct setup and gives temperature units.'
+          not_earning:
+            response: '\(\int_0^{10}r(t)\,dt\approx9.881\) degrees Celsius.'
+            verdict: 'Not earned: the net change alone does not give the final temperature.'
+  - part: c
+    slot: {strand: u5-evt-critical, calculator: {class: active, ops: [root, integral]}, answer_form: statement, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 5, skill_groups: ['1.C-1.D', '3.B-3.D', '3.E-3.G']}
+    stem:
+      - type: paragraph
+        text: >-
+          Use the model to find the greatest absolute deviation of the kiln temperature from its
+          initial temperature during the trial, and when it occurs. Justify your answer over the
+          entire trial. Give the positive deviation and time to three decimal places with units.
+    task: 'Use the model to find the greatest absolute deviation of the kiln temperature from its initial temperature during the trial, and when it occurs.'
+    skeleton: Find all interior critical times of temperature, include both endpoints, and compare the absolute signed temperature changes from the initial value.
+    bindings:
+      - {in: path, text: '<<amplitude>>*sin(<<frequency>>*x)-<<offset>>-<<drift>>*x'}
+    calculator_path:
+      - op: root
+        expr: '7*sin(0.36*x)-1.8-0.18*x'
+        interval: ['7', '8']
+        reads: 'In radian mode, graph the rate for x from 0 to 14 and y from −12 to 6 to locate both crossings. Find x about 7.4352522705 on [7, 8]. Repeat to find x about 0.7802361022 on [0, 1].'
+      - op: integral
+        expr: '7*sin(0.36*x)-1.8-0.18*x'
+        from: '0'
+        to: '7.4352522705'
+        reads: 'Use the unrounded second zero as the upper bound. The integral is about 18.466242103. Repeating with the first zero and with 14 gives about −0.697195851 and −29.652428347. Add 720 to each net change.'
+    answer: {text: 'The greatest absolute deviation is \(29.652\) degrees Celsius at \(t=14\) minutes.', value: '29.652'}
+    solution:
+      - type: paragraph
+        text: >-
+          The modeled \(T\) is continuous on \([0,14]\) and differentiable in its interior.
+          Interior nonzero extrema can occur only where \(T'(t)=r(t)=0\). Solving \(r(t)=0\)
+          gives \(t_1\approx 0.7802361022\) and \(t_2\approx7.4352522705\); any point where
+          \(T(t)=720\) has zero deviation.
+      - type: paragraph
+        text: >-
+          To see why the graph shows all the zeros, observe that \(r\) is strictly concave down
+          for \(0<0.36t<\pi\), since \(r''(t)=-0.9072\sin(0.36t)<0\) there.
+          Its signs at \(t=0,4,8\) are negative, positive and negative, so it has two zeros
+          on that first half-wave and strict concavity rules out a third.
+          When \(\pi\le0.36t\le5.04\), the sine is nonpositive and the other terms make \(r(t)<0\).
+      - {type: math-display, tex: 'T(t)=720+\int_0^t r(s)\,ds'}
+      - {type: math-display, tex: 'T(0)=720,\quad T(t_1)\approx719.303,\quad T(t_2)\approx738.466,\quad T(14)\approx690.348'}
+      - {type: math-display, tex: '|T(0)-720|=0,\quad |T(t_1)-720|\approx0.697,\quad |T(t_2)-720|\approx18.466,\quad |T(14)-720|\approx29.652'}
+      - type: paragraph
+        text: >-
+          Since \(T(t)-720=\int_0^t r(s)\,ds\), its absolute value is the deviation from the
+          initial temperature. The greatest deviation is \(29.652\) degrees Celsius at \(t=14\)
+          minutes. Any time with \(T(t)=720\) has zero deviation.
+    methods:
+      - {name: closed-interval-absolute-deviation, summary: 'Compare the absolute signed accumulated temperature changes at both interior zeros of the rate and both endpoints.'}
+      - {name: global-sign-and-deviation, summary: 'Use the signs of the rate to describe temperature change, then compare absolute deviations from the initial temperature at every candidate.'}
+    space: {pages: 1, fits: 'The rate zeros, endpoint and interior candidate deviations, and comparison fit on one response page.'}
+    rubric:
+      - id: c1
+        skill_group: 1.C-1.D
+        kind: setup
+        setup: '\(T''(t)=r(t)=0\) for interior critical times.'
+        earns: Identifies zeros of the modeled temperature rate as candidates for interior extrema of absolute deviation, or gives an equivalent complete global argument that rules out omitted candidates. Accept equivalent zero or sign-change setup for the rate.
+        not_earned: Sets the temperature or the derivative of the modeled rate equal to zero.
+        methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
+        examples:
+          earning:
+            response: '\(T''(t)=r(t)=7\sin(0.36t)-1.8-0.18t=0\) for interior critical times.'
+            verdict: 'Earned: sets the derivative of the temperature equal to zero.'
+          not_earning:
+            response: '\(r''(t)=2.52\cos(0.36t)-0.18=0\).'
+            verdict: 'Not earned: this equation gives critical times of the modeled rate.'
+      - id: c2
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Gives a rigorous global justification by comparing both endpoints and all interior
+          candidates, or an equivalent sign or bound argument that rules out omitted candidates.
+          Any time with \(T(t)=720\) has zero deviation and may be ruled out implicitly.
+        not_earned: Omits any endpoint or interior critical candidate, or assumes a local temperature maximum gives the greatest absolute deviation.
+        methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
+        examples:
+          earning:
+            response: 'The deviation is continuous on \([0,14]\). Its interior nonzero extrema can occur where \(r(t)=0\), near 0.780 and 7.435; I compare these with both endpoints. Any time where \(T(t)=720\) has deviation zero, so cannot exceed the positive deviation at 14.'
+            verdict: 'Earned: gives a complete closed-interval argument and rules out zero-deviation times.'
+          not_earning:
+            response: 'The temperature has a local maximum at the later zero, so its absolute deviation must be greatest there.'
+            verdict: 'Not earned: a temperature maximum does not establish the greatest absolute deviation; the endpoint at 14 and other candidates must be checked.'
+      - id: c3
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Uses \(T(t)-720=\int_0^t r(s)\,ds\) or equivalent to rigorously establish the greatest
+          absolute deviation as positive \(29.652\) degrees Celsius at \(t=14\), by evaluating all
+          required candidates or an equivalent global sign or bound argument. Accept three-place
+          results, longer decimals with the same rounded value, and equivalent evaluated values.
+        not_earned: Compares rates or temperatures without taking absolute deviations, omits a candidate, or gives an incorrect deviation or time.
+        depends: {rule: requires, point: c1}
+        methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
+        examples:
+          earning:
+            response: 'Because the rate is negative from the later zero through 14, the deviation increases there, so its largest value on that segment is at 14: \(|T(14)-720|=29.652\). Comparing the earlier candidates (0, 0.697, and 18.466) establishes the global maximum. Any return to 720 has zero deviation.'
+            verdict: 'Earned: a complete sign argument and necessary values establish the global maximum; zero-deviation times are ruled out.'
+          not_earning:
+            response: 'At \(t_2\approx7.435\), the temperature is greatest, so the greatest absolute deviation is \(18.466\) degrees Celsius.'
+            verdict: 'Not earned: fails to compare the endpoint deviation of about 29.652 degrees and does not account for all candidates.'
+  - part: d
+    slot: {strand: u2-average-vs-instant, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 2, skill_groups: ['2.C-2.E', '4.A-4.E']}
+    stem:
+      - type: paragraph
+        text: >-
+          Find the instantaneous rate of change of \(r\) at \(t = 7\) minus the average rate of
+          change of \(r\) over \([3,10]\). Show your work and give the difference to three decimal
+          places with units.
+    task: 'Find the instantaneous rate of change of \(r\) at \(t = 7\) minus the average rate of change of \(r\) over \([3,10]\).'
+    skeleton: Subtract the secant slope of the modeled rate from its derivative at the specified time.
+    params: {at_slope: 7, secant_start: 3, secant_end: 10}
+    bindings:
+      - in: stem
+        text: >-
+          Find the instantaneous rate of change of \(r\) at \(t = <<at_slope>>\) minus the average
+          rate of change of \(r\) over \([<<secant_start>>,<<secant_end>>]\).
+      - {in: path, text: '<<amplitude>>*sin(<<frequency>>*x)-<<offset>>-<<drift>>*x'}
+    calculator_path:
+      - op: derivative
+        expr: '7*sin(0.36*x)-1.8-0.18*x'
+        at: '7'
+        reads: 'In radian mode the derivative is about −2.228639133. Using r(3) and r(10) in the secant slope gives about −1.504478250. Subtract the unrounded secant slope from the unrounded derivative.'
+    answer: {text: 'The difference is \(-0.724\) degrees Celsius per minute squared.', value: '-0.724'}
+    solution:
+      - {type: math-display, tex: '\frac{r(10)-r(3)}{10-3}\approx -1.504478250,\quad r''(7)=2.52\cos(0.36(7))-0.18\approx -2.228639133'}
+      - {type: math-display, tex: 'r''(7)-\frac{r(10)-r(3)}{10-3}\approx -0.724160883\approx -0.724'}
+      - type: paragraph
+        text: >-
+          The difference is \(-0.724\) degrees Celsius per minute squared. Both slopes measure the
+          change in degrees Celsius per minute per minute of elapsed time.
+    methods:
+      - {name: tangent-minus-secant, summary: 'Evaluate the tangent slope of the modeled rate numerically or analytically and subtract the secant slope computed from the model.'}
+      - {name: slope-minus-average-derivative, summary: 'Use the average value of the rate derivative over the interval as the secant slope, then subtract it from the instantaneous slope.'}
+    space: {pages: 1, fits: 'The two slopes and their signed difference fit in three lines.'}
+    rubric:
+      - id: d1
+        skill_group: 2.C-2.E
+        kind: procedure
+        earns: >-
+          Sets up the instantaneous slope as the derivative of the modeled rate at \(7\) and the
+          average slope as the secant slope over \([3,10]\), then subtracts in the given order.
+          Accept equivalent setups, including the average value of \(r'\) for the secant slope.
+        not_earned: Uses the rate itself for the instantaneous slope, uses the average value of the rate for the secant slope, or reverses the subtraction.
+        methods: [tangent-minus-secant, slope-minus-average-derivative]
+        examples:
+          earning:
+            response: '\(r''(7)-\frac{r(10)-r(3)}{10-3}\)'
+            verdict: 'Earned: forms the requested difference of tangent and secant slopes of the modeled rate.'
+          not_earning:
+            response: '\(r''(7)-\frac{1}{7}\int_3^{10}r(t)\,dt\)'
+            verdict: 'Not earned: the second term is the average value of the modeled rate.'
+      - id: d2
+        skill_group: 4.A-4.E
+        kind: units
+        earns: >-
+          With the correct setup, reports \(-0.724\) degrees Celsius per minute squared, which is
+          both the rounded and truncated result. Accept a longer decimal beginning \(-0.724\) or
+          an equivalent exact value from evaluating the setup, with the correct units.
+        not_earned: Gives an incorrect difference, rounds a slope early and changes the result, or omits or misstates the units.
+        depends: {rule: requires, point: d1}
+        units: degrees Celsius per minute squared
+        rounding: {accepted: ['-0.724'], premature: '-0.725'}
+        methods: [tangent-minus-secant, slope-minus-average-derivative]
+        examples:
+          earning:
+            response: '\(r''(7)-\frac{r(10)-r(3)}{10-3}\approx -0.724\) degrees Celsius per minute squared.'
+            verdict: 'Earned: the tangent and secant slopes are subtracted in order and the answer includes the correct units.'
+          not_earning:
+            response: 'Rounding the slopes first gives \(-2.229-(-1.504)=-0.725\) degrees Celsius per minute squared.'
+            verdict: 'Not earned: rounding the slopes before subtraction changes the three-place answer.'

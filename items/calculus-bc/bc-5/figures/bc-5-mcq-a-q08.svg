@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="646" viewBox="0 0 192 646" role="img" font-family="sans-serif" font-size="12">
+<title>Graphs of f and g</title>
+<defs><clipPath id="plot"><rect x="46" y="30" width="126" height="576"/></clipPath><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#555555" stroke-width="1.2"/></pattern></defs>
+<rect width="192" height="646" fill="#ffffff"/>
+<g id="frame" data-kind="function-graph" data-xmin="-0.5" data-xmax="3" data-ymin="-1" data-ymax="15" data-left="46" data-top="30" data-scale="36" data-step="1">
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="64" y1="30" x2="64" y2="606"/>
+<line x1="100" y1="30" x2="100" y2="606"/>
+<line x1="136" y1="30" x2="136" y2="606"/>
+<line x1="172" y1="30" x2="172" y2="606"/>
+<line x1="46" y1="606" x2="172" y2="606"/>
+<line x1="46" y1="570" x2="172" y2="570"/>
+<line x1="46" y1="534" x2="172" y2="534"/>
+<line x1="46" y1="498" x2="172" y2="498"/>
+<line x1="46" y1="462" x2="172" y2="462"/>
+<line x1="46" y1="426" x2="172" y2="426"/>
+<line x1="46" y1="390" x2="172" y2="390"/>
+<line x1="46" y1="354" x2="172" y2="354"/>
+<line x1="46" y1="318" x2="172" y2="318"/>
+<line x1="46" y1="282" x2="172" y2="282"/>
+<line x1="46" y1="246" x2="172" y2="246"/>
+<line x1="46" y1="210" x2="172" y2="210"/>
+<line x1="46" y1="174" x2="172" y2="174"/>
+<line x1="46" y1="138" x2="172" y2="138"/>
+<line x1="46" y1="102" x2="172" y2="102"/>
+<line x1="46" y1="66" x2="172" y2="66"/>
+<line x1="46" y1="30" x2="172" y2="30"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="46" y1="570" x2="172" y2="570"/>
+<line x1="64" y1="30" x2="64" y2="606"/>
+<rect x="46" y="30" width="126" height="576" stroke-width="1"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="64" y="622">0</text>
+<text x="100" y="622">1</text>
+<text x="136" y="622">2</text>
+<text x="172" y="622">3</text>
+<text x="38" y="610" text-anchor="end">−1</text>
+<text x="38" y="574" text-anchor="end">0</text>
+<text x="38" y="538" text-anchor="end">1</text>
+<text x="38" y="502" text-anchor="end">2</text>
+<text x="38" y="466" text-anchor="end">3</text>
+<text x="38" y="430" text-anchor="end">4</text>
+<text x="38" y="394" text-anchor="end">5</text>
+<text x="38" y="358" text-anchor="end">6</text>
+<text x="38" y="322" text-anchor="end">7</text>
+<text x="38" y="286" text-anchor="end">8</text>
+<text x="38" y="250" text-anchor="end">9</text>
+<text x="38" y="214" text-anchor="end">10</text>
+<text x="38" y="178" text-anchor="end">11</text>
+<text x="38" y="142" text-anchor="end">12</text>
+<text x="38" y="106" text-anchor="end">13</text>
+<text x="38" y="70" text-anchor="end">14</text>
+<text x="38" y="34" text-anchor="end">15</text>
+<text x="109" y="639" font-style="italic">x</text>
+<text x="12" y="318" font-style="italic">y</text>
+</g>
+<g clip-path="url(#plot)">
+<polyline class="curve" data-curve="f" data-expr="" fill="none" stroke="#111111" stroke-width="2.2" points="64,426 100,282 154,66"/>
+<polyline class="curve" data-curve="g" data-expr="" fill="none" stroke="#111111" stroke-width="2.2" points="64,570 100,480 154,345"/>
+</g>
+<text class="curve-label" x="127" y="174" text-anchor="start" fill="#111111" font-style="italic">y = f(x)</text>
+<text class="curve-label" x="71.2" y="516" text-anchor="start" fill="#111111" font-style="italic">y = g(x)</text>
+</g>
+</svg>
