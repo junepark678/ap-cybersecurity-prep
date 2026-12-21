@@ -1,0 +1,64 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q06
+slot:
+  number: 35
+  module: mcq-b
+  unit: 6
+  strand: u6-accumulation-function
+  skill_group: 2.C-2.E
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator: {class: neutral, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 160
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: analyze, given: graph-f, concept: accumulation-behavior-from-integrand-graph}
+stem:
+  - type: paragraph
+    text: >-
+      The graph of a continuous function \(f\) is shown. Let
+      \(F(x)=\int_0^x f(t)\,dt\). Which statement about \(F\) is true?
+  - type: figure
+figure:
+  spec: figures/bc-3-mcq-b-q06.fig.yaml
+  svg: figures/bc-3-mcq-b-q06.svg
+  alt: Graph of the curve y = f(x) on the interval from x = −1 to 1, with no marked points.
+  long_description: >-
+    Reading from left to right, the curve y = f(x) starts at (−1, 0), falls to a low point at
+    (0, −1) and rises to (1, 0).
+options:
+  A: '\(F\) increases between the zeros and has a local maximum at the second zero.'
+  B: '\(F\) decreases before the first zero and has a local minimum there.'
+  C: '\(F\) increases after the second zero and has a local maximum there.'
+  D: '\(F\) decreases between the zeros, with a maximum at the first and a minimum at the second.'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      By the Fundamental Theorem of Calculus, \(F'(x)=f(x)\). The graph shows \(f<0\)
+      for \(-1<x<1\), so \(F\) decreases there. At \(x=-1\), \(f\) changes from
+      positive to negative, giving a local maximum of \(F\); at \(x=1\), it changes
+      from negative to positive, giving a local minimum.
+methods:
+  - name: ftc-sign-chart
+    summary: Use the graph's sign of f as the sign of F prime, then locate sign changes at the zeros.
+  - {name: accumulation-slope, summary: Read the slope of the accumulation function from the signed height of the integrand graph.}
+distractors:
+  - {option: A, error: reverse-integrand-sign, note: Reverses the sign of f when deciding whether F increases or decreases.}
+  - {option: B, error: assign-minimum-at-first-zero, note: Correctly notices the sign change at the first zero but labels positive-to-negative as a local minimum.}
+  - {option: C, error: assign-maximum-at-second-zero, note: Correctly notices F is increasing after the second zero but labels negative-to-positive as a local maximum.}
+skeleton: Read the sign of the integrand graph to determine where its accumulation function increases and decreases.
+params: {lower: 0, level: 1, power: 2}
+bindings:
+  - in: stem
+    text: 'The graph of a continuous function \(f\) is shown. Let \(F(x)=\int_<<lower>>^x f(t)\,dt\). Which statement about \(F\) is true?'
+  - {in: figure, at: curves.f.expr, text: 'x^<<power>>-<<level>>'}
+  - {in: figure, at: curves.f.label, text: 'y = f(x)'}
+task: Which statement about \(F\) is true?
