@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: coordinate-independent-field-measures
+  evidence_kind: local-sentence-structure
+  direction: coordinate-parallel-findings
+passage:
+  kind: text
+  paragraphs:
+  - A field ecologist surveyed two marsh plots after spring flooding. Native sedges were planted
+    in one plot; the other was left undisturbed. By midsummer, the planted plot had fewer bare patches,
+    while dragonfly counts were similar in both. The team recorded vegetation cover at each visit
+    ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', the assistant logged dragonfly counts separately.'
+  B: ' the assistant logged dragonfly counts separately.'
+  C: ', and the assistant logged dragonfly counts separately.'
+  D: ', which the assistant logged dragonfly counts separately.'
+key: C
+support:
+  quotes:
+  - The team recorded vegetation cover at each visit
+  convention: comma-coordinating-conjunction
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. The comma and coordinating conjunction join two independent clauses:
+    the team recorded vegetation cover, and the assistant logged the counts. The period supplies
+    the sentence’s terminal punctuation.'
+- type: paragraph
+  text: Choice A is incorrect. The comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. The two independent clauses run together without punctuation or a
+    conjunction.
+- type: paragraph
+  text: Choice D is incorrect. “Which” is already the object of “logged,” which also has “dragonfly
+    counts” as its object. The clause therefore assigns the verb two direct objects without a grammatical
+    construction linking them.
+distractors:
+- option: A
+  error: comma-splice
+  note: The comma alone cannot join the two independent clauses.
+- option: B
+  error: fused-sentence
+  note: The two independent clauses run together without punctuation or a conjunction.
+- option: D
+  error: relative-clause-structure
+  note: “Which” is already the object of “logged,” which also has “dragonfly counts” as its object.
+    The clause therefore assigns the verb two direct objects without a grammatical construction
+    linking them.

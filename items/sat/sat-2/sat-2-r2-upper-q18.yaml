@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-clause-colon
+  concept: colon-before-protocol-sequence
+  evidence_kind: list-structure
+  direction: general-to-specific
+passage:
+  kind: text
+  paragraphs:
+  - To estimate how quickly a dissolved mineral crystallizes, the researchers used a fixed protocol
+    ______ cooling each solution to the same temperature, recording the first visible crystals,
+    and repeating the trial three times. Keeping the procedure constant let the team compare samples
+    with different mineral concentrations.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', which'
+  B: ;
+  C: .
+  D: ':'
+key: D
+support:
+  quotes:
+  - the researchers used a fixed protocol
+  - cooling each solution to the same temperature, recording the first visible crystals, and repeating
+    the trial three times
+  convention: colon-introduces-list
+rationale:
+- type: paragraph
+  text: Choice D is correct. The independent clause announces the laboratory protocol, and the colon
+    introduces the specific sequence of steps that follows.
+- type: paragraph
+  text: Choice A is incorrect. “Which” would need a grammatical relative clause, but “they cooled
+    each solution” is an independent clause.
+- type: paragraph
+  text: Choice B is incorrect. The words after the blank are three gerund phrases, not an independent
+    clause.
+- type: paragraph
+  text: Choice C is incorrect. A period would separate the complete announcement from a list that
+    has no independent clause.
+distractors:
+- option: A
+  error: comma-splice-before-explanation
+  note: “Which” would need a grammatical relative clause, but “they cooled each solution” is an
+    independent clause.
+- option: B
+  error: semicolon-before-dependent-series
+  note: The words after the blank are three gerund phrases, not an independent clause.
+- option: C
+  error: period-before-fragment
+  note: A period would separate the complete announcement from a list that has no independent clause.

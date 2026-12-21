@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q27
+slot:
+  number: 27
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: ecosystem-story-side-diagrams
+  evidence_kind: editorial-design-notes
+  direction: introduce-distinction-and-benefit
+passage:
+  kind: notes
+  lead: 'A children''s publisher is drafting an introduction to a new illustrated book series. State what
+    makes the series distinctive and explain how its design supports young readers:'
+  notes:
+  - Each volume tells a story about a different ecosystem.
+  - The illustrations include small diagrams of how water, nutrients, or energy move through that ecosystem.
+  - The diagrams appear beside the story scenes rather than in a separate reference section.
+  - Editors say this placement helps readers connect scientific processes with events in the narrative.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish the goal?
+options:
+  A: The series places ecosystem diagrams beside stories, connecting science with narrative events.
+  B: Each volume in the series tells a story about a different ecosystem.
+  C: The series includes diagrams of water, nutrients, and energy in a separate reference section for
+    readers.
+  D: Editors believe the illustrated books will be popular with children who enjoy ecosystems.
+key: A
+support:
+  notes:
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice A is correct. The sentence identifies the series' distinctive combination and explains
+    how the placement of diagrams supports its intended readers.
+- type: paragraph
+  text: Choice B is incorrect. This states the topic of the stories but omits the diagram feature that
+    distinguishes the series.
+- type: paragraph
+  text: Choice C is incorrect. The notes say the diagrams appear beside story scenes, not in a separate
+    section.
+- type: paragraph
+  text: Choice D is incorrect. The notes explain a learning benefit but do not make a prediction about
+    popularity or preference.
+distractors:
+- option: B
+  error: distinctive-design-omitted
+  note: This states the topic of the stories but omits the diagram feature that distinguishes the series.
+- option: C
+  error: placement-reversed
+  note: The notes say the diagrams appear beside story scenes, not in a separate section.
+- option: D
+  error: unsupported-audience-claim
+  note: The notes explain a learning benefit but do not make a prediction about popularity or preference.

@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q05
+slot:
+  number: 5
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-function
+  concept: character-revision
+  evidence_kind: preceding-action
+  direction: interpretive-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - In a story, a young cartographer is asked to draw a map of an island she has never visited. She begins
+    with the harbor chart her aunt left behind, then adds hills and streams from travelers' descriptions.
+    When a fisherman later points out that the northern inlet shifts after storms, the cartographer erases
+    a confident straight line and marks the shore as uncertain. The change does not weaken her map; it
+    shows that she values accuracy more than a polished appearance.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the final sentence in the text as a whole?
+options:
+  A: It introduces the first evidence that the map may be inaccurate.
+  B: It supplies a new fact about the island's geography.
+  C: It interprets the revision as revealing her priorities.
+  D: It argues that the aunt's chart should be discarded.
+key: C
+support:
+  quotes:
+  - When a fisherman later points out that the northern inlet shifts after storms
+rationale:
+- type: paragraph
+  text: Choice C is correct. The final sentence explains what the erased line and uncertain shoreline
+    reveal about the cartographer's values.
+- type: paragraph
+  text: Choice A is incorrect. The fisherman has already identified the shifting inlet before the final
+    sentence.
+- type: paragraph
+  text: Choice B is incorrect. The sentence interprets the revision and does not add a geographic detail.
+- type: paragraph
+  text: Choice D is incorrect. The cartographer uses the chart as a starting point; no dismissal of it
+    is stated.
+distractors:
+- option: A
+  error: sequence-reversal
+  note: The fisherman has already identified the shifting inlet before the final sentence.
+- option: B
+  error: evidence-role
+  note: The sentence interprets the revision and does not add a geographic detail.
+- option: D
+  error: unsupported-conclusion
+  note: The cartographer uses the chart as a starting point; no dismissal of it is stated.

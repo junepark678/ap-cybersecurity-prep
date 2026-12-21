@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q05
+slot:
+  number: 5
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: grouped-data
+  evidence_kind: qualified-comparison
+  direction: precision
+passage:
+  kind: text
+  paragraphs:
+  - A regional survey once treated every household's energy use as comparable, although the sample included
+    apartments and detached homes. A new team separated the results by building type and found that insulation
+    upgrades had different effects in the two groups. The earlier average was not false; it simply obscured
+    a meaningful distinction. The revised analysis makes the comparison more ______ by accounting for
+    that difference.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: nuanced
+  B: absolute
+  C: brief
+  D: uniform
+key: A
+support:
+  quotes:
+  - accounting for that difference
+rationale:
+- type: paragraph
+  text: Choice A is correct. “Nuanced” fits because separating building types preserves complexity that
+    the single average hid.
+- type: paragraph
+  text: Choice B is incorrect. The analysis recognizes differences instead of making an unconditional
+    claim.
+- type: paragraph
+  text: Choice C is incorrect. The passage concerns the comparison's detail, not its length.
+- type: paragraph
+  text: Choice D is incorrect. The revision highlights variation between building types rather than uniformity.
+distractors:
+- option: B
+  error: overstatement
+  note: The analysis recognizes differences instead of making an unconditional claim.
+- option: C
+  error: irrelevant
+  note: The passage concerns the comparison's detail, not its length.
+- option: D
+  error: reversal
+  note: The revision highlights variation between building types rather than uniformity.
