@@ -54,17 +54,19 @@ skeleton: Find the axis of symmetry of a quadratic from its equation or its root
 params:
   power: 2
   a: 7
-  b: 12.25
+  b: 49
+  c: 4
+  zero: 0
 task: What is the sole real solution of
 bindings:
 - in: stem
-  text: The graph of \(y=x^<<power>>-<<a>>x+<<b>>\) is tangent to the x-axis. What is the sole real solution of
-    \(x^<<power>>-<<a>>x+<<b>>=0\)?
+  text: The graph of \(y=x^<<power>>-<<a>>x+<<b>>/<<c>>\) is tangent to the x-axis. What is the sole real solution of
+    \(x^<<power>>-<<a>>x+<<b>>/<<c>>=<<zero>>\)?
 - in: path
-  text: x^<<power>>-<<a>>*x+<<b>>
+  text: x^2-7*x+12.25
 options:
-  A: '3.5'
-  B: '7'
+  A: '3.50'
+  B: '7.00'
   C: '12.25'
   D: '1.75'
 key: A

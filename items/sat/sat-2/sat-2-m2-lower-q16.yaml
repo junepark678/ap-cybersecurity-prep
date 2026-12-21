@@ -29,46 +29,43 @@ fingerprint:
   direction: select-equivalent-form
 stem:
 - type: paragraph
-  text: Which expression is equivalent to \(3(4x-2)-2(3x+1)+5x-9\)?
+  text: Which expression is equivalent to \(2(5x-3)-3(2x+4)+4x-7\)?
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. Distribute and combine: \(12x-6-6x-2+5x-9=11x-17\). Check independently at x=0: both
-    expressions equal −17; at x=1, both equal −6. Since both are linear, matching at two inputs verifies equivalence.'
+  text: 'Choice B is correct. Distribute and combine: \(10x-6-6x-12+4x-7=8x-25\). Check independently by writing each as a coefficient of x plus a constant: the original has coefficient 10−6+4=8 and constant −6−12−7=−25. Thus it equals 8x−25 for every x. At x=1, both expressions equal −17, an independent check.'
 - type: paragraph
-  text: 'Choice A is incorrect. It omits the −6x term from distributing the first product: \(12x-2+5x-9=17x-11\).
-    At x=1 this gives 6, whereas the original gives −6.'
+  text: 'Choice A is incorrect. It omits the final +4x term: \(10x-6-6x-12-7=4x-25\).'
 - type: paragraph
-  text: 'Choice C is incorrect. It changes the sign of −6x when combining coefficients: \(12+6+5=23\), while the
-    constants remain −17.'
+  text: 'Choice C is incorrect. It distributes −3 across 2x+4 but changes the sign of only the variable term, giving \(10x-6-6x+12+4x-7=8x-1\).'
 - type: paragraph
-  text: Choice D is incorrect. It reverses the signs of both terms in distributing \(-2(3x+1)\), producing \(12x-6+6x+2+5x-9=23x-13\).
+  text: Choice D is incorrect. It combines the coefficients as 10−6−4=0 instead of 10−6+4=8, while keeping the constant −25, producing −25.
 distractors:
 - option: A
   error: omit-first-product-variable-term
-  note: Omitting −6x produces 17x − 11.
+  note: Omitting −6x produces 4x − 25.
 - option: C
   error: reverse-variable-term-sign
-  note: Changing −6x to +6x produces 23x − 17.
+  note: Changing −6x to +6x produces 8x − 1.
 - option: D
   error: reverse-both-distributed-signs
-  note: Changing −2(3x+1) to +6x+2 produces 23x − 13.
+  note: Changing −2(3x+1) to +6x+2 produces −25.
 skeleton: Distribute factors across grouped linear expressions, then combine like terms.
 params:
-  a: 3
-  b: 4
-  c: 2
-  d: 2
-  e: 3
-  f: 1
-  g: 5
-  h: 9
+  a: 2
+  b: 5
+  c: 3
+  d: 3
+  e: 2
+  f: 4
+  g: 4
+  h: 7
 task: Which expression is equivalent to
 bindings:
 - in: stem
   text: Which expression is equivalent to \(<<a>>(<<b>>x-<<c>>)-<<d>>(<<e>>x+<<f>>)+<<g>>x-<<h>>\)?
 options:
-  A: 17x − 11
-  B: 11x − 17
-  C: 23x − 17
-  D: 23x − 13
+  A: 4x − 25
+  B: 8x − 25
+  C: 8x − 1
+  D: −25
 key: B
