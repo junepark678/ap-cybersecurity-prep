@@ -24,37 +24,37 @@ stem:
   - type: paragraph
     text: >-
       At a riverside field station, a rectangular native-plant plot is built against a straight riverbank,
-      so fencing is needed along only three sides. If 40 meters of fencing are available, what is the
+      so fencing is needed along only three sides. If 36 meters of fencing are available, what is the
       greatest possible area of the plot, in square meters?
 options:
-  A: '\(115\)'
-  B: '\(170\)'
-  C: '\(200\)'
-  D: '\(240\)'
+  A: '\(54\)'
+  B: '\(144\)'
+  C: '\(162\)'
+  D: '\(243\)'
 key: C
 solution:
   - type: paragraph
     text: >-
       Let x be the width perpendicular to the bank and y the length parallel to it. The fencing constraint
-      is \(2x+y=40\), so \(y=40-2x\). The area is \(A(x)=x(40-2x)=40x-2x^2\), a downward-opening
-      quadratic. Its derivative is \(40-4x\), which is zero at x=10; then y=20 and the area is 200 square
+      is \(2x+y=36\), so \(y=36-2x\). The area is \(A(x)=x(36-2x)=36x-2x^2\), a downward-opening
+      quadratic. Its derivative is \(36-4x\), which is zero at x=9; then y=18 and the area is 162 square
       meters. The endpoints give zero area, so this is the maximum.
   - type: paragraph
     text: >-
-      A corresponds to using a square of side 10 and fencing all four sides. B can result from using the
-      incorrect constraint x+y=40. D doubles the maximum by forgetting that only the product x times y
-      gives area after using the constraint.
+      A is the full perimeter \(2(9+18)=54\) of the optimal rectangle. B results from forcing the
+      three fenced sides to be equal: \(x=12\), \(y=12\), so the area is 144. D uses the optimal width
+      \(x=9\) but subtracts only one width from 36, giving \(y=27\) and area \(9\cdot27=243\).
 methods:
   - name: substitute-constraint-and-differentiate
     summary: Express the bank-parallel length from the three-side fencing constraint, then maximize the resulting quadratic area.
   - name: complete-square
     summary: Rewrite the quadratic area as a constant minus a positive multiple of a square to identify its maximum.
 distractors:
-  - {option: A, error: assume-four-fenced-sides, note: Uses the square configuration for a four-sided perimeter of 40 meters.}
-  - {option: B, error: count-two-fenced-sides, note: Uses x+y=40 and fails to account for the two perpendicular fenced sides.}
-  - {option: D, error: double-area, note: Doubles the product at the maximizing dimensions.}
+  - {option: A, error: report-full-perimeter, note: Computes the full perimeter of the optimal 9-by-18 rectangle, \(2(9+18)=54\), instead of its area.}
+  - {option: B, error: force-fenced-sides-equal, note: Sets each of the three fenced sides to 12 meters, producing a 12-by-12 rectangle with area 144.}
+  - {option: D, error: subtract-one-width, note: Uses width 9 but computes the length as \(36-9=27\) rather than \(36-2(9)=18\), giving area 243.}
 skeleton: Maximize a rectangle's area after expressing its bank-parallel side through a three-side fencing constraint.
-params: {fence: 40}
+params: {fence: 36}
 bindings:
   - in: stem
     text: >-
