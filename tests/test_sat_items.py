@@ -244,9 +244,11 @@ def test_the_hashes_are_stable_and_cover_the_figure_bytes(items: dict[str, dict[
 def test_the_authored_projection_conforms_to_the_blueprint(
     record: dict[str, Any], items: dict[str, dict[str, Any]]
 ) -> None:
-    found, notices = conform(record, I.authored(record, items), complete=False, label="sat-1")
+    assert conform(record, I.authored(record, items), complete=True) == ([], [])
+    partial = {name: item for name, item in items.items() if name != "sat-1-m2-upper-q22"}
+    found, notices = conform(record, I.authored(record, partial), complete=False, label="sat-1")
     assert found == []
-    assert any(f"{len(items)} of 147" in n for n in notices)
+    assert any("146 of 147 items drafted" in n for n in notices)
 
 
 # -- each rule fires ----------------------------------------------------------------------------
@@ -393,7 +395,9 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
 ) -> None:
     out = I.plan_source(record, items, BASE, tmp_path, complete=False)
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
-    assert [m["id"] for m in plan["modules"]] == ["r1", "r2-lower", "r2-upper", "m1"]
+    assert [m["id"] for m in plan["modules"]] == [
+        "r1", "r2-lower", "r2-upper", "m1", "m2-lower", "m2-upper"
+    ]
     for module in plan["modules"]:
         assert [i["id"] for i in module["items"]] == sorted(
             n for n in items if items[n]["slot"]["module"] == module["id"]
@@ -416,18 +420,22 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
     )
 
 
-def test_the_whole_form_compiles_with_placeholders_and_no_override(
-    record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
+@pytest.mark.parametrize("scaffold", [False, True], ids=["complete", "one-placeholder"])
+def test_the_whole_form_compiles_without_a_profile_override(
+    record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path, scaffold: bool
 ) -> None:
+    if scaffold:
+        items = {name: item for name, item in items.items() if name != "sat-1-m2-upper-q22"}
     out = I.plan_source(
         record,
         items,
         BASE,
         tmp_path / "plan",
         complete=True,
-        scaffold=True,
+        scaffold=scaffold,
     )
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
+    assert ("Placeholder for " in json.dumps(plan)) == scaffold
     assert [m["id"] for m in plan["modules"]] == [
         "r1",
         "r2-lower",
@@ -451,8 +459,9 @@ def test_the_whole_form_compiles_with_placeholders_and_no_override(
 def test_a_complete_plan_without_every_item_is_refused(
     record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
 ) -> None:
+    partial = {name: item for name, item in items.items() if name != "sat-1-m2-upper-q22"}
     with pytest.raises(ValueError, match="no item"):
-        I.plan_source(record, items, BASE, tmp_path, complete=True)
+        I.plan_source(record, partial, BASE, tmp_path, complete=True)
 
 
 # -- the CLI ------------------------------------------------------------------------------------

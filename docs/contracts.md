@@ -871,7 +871,20 @@ a read-only included prompt is named by its own section ("Earlier prompt 1 from 
 unscheduled break, routing and loading, load error with Retry, leave and resume, and finished pages are drawn from the
 subject view, and its stems, choices and directions through the #342 renderer. The session keeps the timer's Hide state
 and the five-minute notice for the open section in memory only. Each prompt and the review page open at the top of the
-content band; a redraw of the same one, such as a timer tick, keeps the scroll. A section's intro, the scheduled break
+content band; a redraw of the same one, such as a timer tick, keeps the scroll. While a section runs in the frame, F6 and Shift+F6 (or
+Control + comma, then `]` or `[`) move focus through its regions as in a legacy sitting (#481): the header, the
+content band, the reference sheet and then the calculator where open, and the footer, or the annotation sheet that
+covers it, wrapping at either end. They act from a typing field without typing or taking any other key, do nothing
+behind a modal dialog, and are not bound on an intro, a break, the unscheduled break, the results, or once a timed
+section's clock reaches 0 while a failed save waits for Retry. A control that a floating calculator lies over whole,
+or all but a sliver thinner than its ring, is passed over. Below the 960 × 540 floor, where the frame scrolls, a band
+whose part in the window lies all under the panel is scrolled on to the nearest part the panel leaves, from the band's
+own edge, so its ring shows, on arrival and again whenever the window changes size. The calculator and the reference sheet end, as the content band does, at the top of an
+open annotation sheet. A floating calculator keeps the size the student chose, and one moved from the dock the dock's
+height, the band's whole height: a band shortened for a while (the annotation sheet, the five-minute notice) or a
+smaller window only draws it smaller, and only a resize along that axis changes it. A panel too short for its bar, its
+workspace and its grip scrolls, so each stays in reach by wheel or touch as well as by keyboard: scrolling past either
+end of the workspace goes on in the panel, and stops there, never moving the page behind it. A section's intro, the scheduled break
 and the unscheduled break offer Export and Leave Attempt after their own Start, Skip Break or Resume Testing, which
 stay first; a section still loading or being routed offers Export only. Leave Attempt from the frame or the
 unscheduled break asks first, worded by the attempt's own clock policy as saved with it: a timed clock that keeps
@@ -883,7 +896,7 @@ Home's card say so and point to Export, never to this device. Home opens one for
 questions load, no other launch is offered, and a plan launch supersedes a load still outstanding. A plan's request
 to focus its Choose or Resume on return Home is used once. A plan sitting highlights and notes through the
 legacy annotate tool, as ADR 0007 (#452) records. Annotate is in the frame's header, as in a legacy sitting; the
-More menu has no annotate row, and a plan sitting has no keyboard shortcuts. A stem (its tables and diagram labels
+More menu has no annotate row, and a plan sitting has no command shortcuts. A stem (its tables and diagram labels
 included), a passage and each choice can be annotated; directions, explanations, rubrics and worked answers cannot.
 With nothing selected, Annotate offers each block in view as a whole, so the keyboard alone can highlight. A
 highlight never changes an answer, a strike or a mark. A prompt included to read, and a stem in the results, paint

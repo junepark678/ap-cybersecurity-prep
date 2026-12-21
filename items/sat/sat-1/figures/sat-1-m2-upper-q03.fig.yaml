@@ -1,0 +1,25 @@
+schema_version: 1
+id: sat-1-m2-upper-q03
+kind: geometry
+title: Pentagon ABCDE with height DF
+scale: 16
+points:
+  - {id: A, x: 0, y: 0, label: A}
+  - {id: B, x: 10, y: 0, label: B}
+  - {id: C, x: 10, y: 8, label: C}
+  - {id: D, x: 5, y: 20, label: D}
+  - {id: E, x: 0, y: 8, label: E}
+  - {id: F, x: 5, y: 8, label: F}
+segments:
+  - {from: A, to: B, label: "10"}
+  - {from: B, to: C, label: "8"}
+  - {from: C, to: D, label: "13"}
+  - {from: D, to: E, label: "13"}
+  - {from: E, to: A, label: "8"}
+  - {from: E, to: F}
+  - {from: F, to: C}
+  - {from: D, to: F, label: "12"}
+angles:
+  - {at: A, from: B, to: E, right: true}
+  - {at: B, from: A, to: C, right: true}
+  - {at: F, from: D, to: E, right: true}

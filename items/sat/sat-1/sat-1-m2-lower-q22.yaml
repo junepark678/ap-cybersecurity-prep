@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q22
+slot:
+  number: 22
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The factored quadratic, its given point and the four values are composed for this form from general knowledge of nonlinear functions; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: minimum-of-a-quadratic-given-its-zeros-and-a-point
+  concept: find-the-scale-factor-then-evaluate-at-the-midpoint
+  evidence_kind: symbolic
+  direction: find-extreme-value
+stem:
+- type: paragraph
+  text: The function \(f\) is defined by \(f(x) = a(x - 2)(x + 6)\), where \(a\) is a constant. The graph of \(f\) in the \(xy\)-plane passes through the point \((0, -36)\). What is the minimum value of \(f\)?
+options:
+  A: \(-192\)
+  B: \(-48\)
+  C: \(-36\)
+  D: \(-16\)
+key: B
+rationale:
+- type: paragraph
+  text: Choice B is correct. Because \(f(0) = a(-2)(6) = -12a = -36\), \(a = 3\). The graph opens upward, so its lowest point is on the axis of symmetry, halfway between the zeros 2 and \(-6\), at \(x = -2\). Then \(f(-2) = 3(-4)(4) = -48\).
+- type: paragraph
+  text: Choice A is incorrect because \(-192 = -3(8)^2\) uses the whole distance between the zeros, 8, where the distance from the axis of symmetry to a zero, 4, belongs. Choice C is incorrect because \(-36\) is the value of \(f\) at \(x = 0\), the given point, not the minimum. Choice D is incorrect because \(-16 = (-4)(4)\) takes \(a = 1\) and never uses the given point.
+distractors:
+- option: A
+  error: uses-the-distance-between-the-zeros
+  note: Finds a = 3 but takes the full distance between the zeros, 8, as the distance from the axis of symmetry, so it reports -3(8)^2 = -192.
+- option: C
+  error: reports-the-given-point
+  note: Takes the y-coordinate of the point (0, -36) as the minimum value.
+- option: D
+  error: ignores-the-scale-factor
+  note: Evaluates (x - 2)(x + 6) at x = -2 with a = 1 and does not use the given point to find a.
+skeleton: Use a point on the graph to find the leading constant of a quadratic in factored form, then evaluate the function halfway between its two zeros to find the minimum.
+params:
+  r1: 2
+  r2: 6
+  px: 0
+  py: 36
+task: What is the minimum value of \(f\)?
+bindings:
+- in: stem
+  text: \(f(x) = a(x - <<r1>>)(x + <<r2>>)\)
+- in: stem
+  text: \((<<px>>, -<<py>>)\)

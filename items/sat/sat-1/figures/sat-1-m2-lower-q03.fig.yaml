@@ -1,0 +1,43 @@
+schema_version: 1
+id: sat-1-m2-lower-q03
+kind: geometry
+title: Flower bed ABCD with height AD
+scale: 16
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 21
+  y: 0
+  label: B
+- id: C
+  x: 13
+  y: 9
+  label: C
+- id: D
+  x: 0
+  y: 9
+  label: D
+segments:
+- from: A
+  to: B
+  label: '21'
+- from: B
+  to: C
+- from: C
+  to: D
+  label: '13'
+- from: D
+  to: A
+  label: '9'
+angles:
+- at: A
+  from: B
+  to: D
+  right: true
+- at: D
+  from: A
+  to: C
+  right: true

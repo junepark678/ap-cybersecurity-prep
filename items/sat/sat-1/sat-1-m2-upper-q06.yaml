@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q06
+slot:
+  number: 6
+  module: m2-upper
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The kayak rental shop and its prices are invented for this form; the graph and the question are composed from general knowledge of linear functions and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    settings:
+    - kayak rental shop
+fingerprint:
+  task_shape: fixed-fee-from-a-partial-graph
+  concept: linear-cost-model-before-the-graph
+  evidence_kind: coordinate-graph
+  direction: find-initial-value
+stem:
+- type: paragraph
+  text: A kayak rental shop charges a one-time fee plus a fixed amount for each hour. The graph shows the total cost, in dollars, \(y\), of renting a kayak for \(x\) hours, for part of the possible rental times.
+- type: figure
+- type: paragraph
+  text: What is the one-time fee, in dollars?
+figure:
+  spec: figures/sat-1-m2-upper-q06.fig.yaml
+  svg: figures/sat-1-m2-upper-q06.svg
+  alt: Graph of the curve Total cost on the interval from x = 2 to 8, with 2 marked points.
+  long_description: Reading from left to right, the curve Total cost starts at (2, 12), rises to (8, 30). The curve Total cost has the marked points (3, 15) and (5, 21).
+key:
+- '6'
+rationale:
+- type: paragraph
+  text: 'The graph passes through \((3, 15)\) and \((5, 21)\). The total cost rises \(21 - 15 = 6\) dollars in 2 hours, a rate of 3 dollars per hour. The graph is drawn only from \(x = 2\), so the one-time fee, the cost for 0 hours, is found by going back from \(x = 3\) to \(x = 0\): \(15 - 3(3) = 6\) dollars.'
+- type: paragraph
+  text: The one-time fee is 6 dollars. The same value is the \(y\)-intercept of the line, \(y = 6 + 3x\), which the drawn part does not reach.
+distractors:
+- value: '3'
+  error: rate-for-fee
+  note: Finds the hourly rate, (21 - 15) / (5 - 3) = 3 dollars per hour, and reports it as the one-time fee.
+- value: '12'
+  error: first-drawn-point
+  note: Reads the cost at the first drawn point, (2, 12), as the fee, though the fee is the cost at 0 hours.
+- value: '15'
+  error: first-marked-point
+  note: Reads the cost of the marked point (3, 15) as the fee, though that point is at 3 hours.
+skeleton: Find the constant rate of a rising line from two marked points and use it to step back from the drawn part of the graph to the value at the start of the horizontal axis, the fixed part of a cost.
+params:
+  start: 6
+  rate: 3
+task: What is the one-time fee, in dollars?
+bindings:
+- in: figure
+  at: curves.f.expr
+  text: <<start>>+<<rate>>*x
+- in: figure
+  at: curves.f.label
+  text: Total cost

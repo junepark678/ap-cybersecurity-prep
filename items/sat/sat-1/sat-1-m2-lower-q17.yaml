@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q17
+slot:
+  number: 17
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The equation and its four values of the constant are composed for this form from general knowledge of linear equations with one variable; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: constant-that-gives-infinitely-many-solutions
+  concept: match-both-sides-of-an-identity
+  evidence_kind: symbolic
+  direction: find-the-constant
+stem:
+- type: paragraph
+  text: In the equation \(3(x - 5) + 4 = 3x + c\), \(c\) is a constant. For which value of \(c\) does the equation have infinitely many solutions?
+options:
+  A: \(-19\)
+  B: \(-15\)
+  C: \(-11\)
+  D: \(11\)
+key: C
+rationale:
+- type: paragraph
+  text: Choice C is correct. The left side simplifies to \(3x - 15 + 4 = 3x - 11\). The equation \(3x - 11 = 3x + c\) is true for every \(x\) exactly when \(c = -11\), so it then has infinitely many solutions.
+- type: paragraph
+  text: Choice A is incorrect because \(-19\) subtracts the 4 instead of adding it. Choice B is incorrect because \(-15\) leaves out the \(+4\) on the left side. Choice D is incorrect because \(c = 11\) gives \(3x - 11 = 3x + 11\), which is never true.
+distractors:
+- option: A
+  error: subtracts-the-added-constant
+  note: Distributes to get 3x - 15 and subtracts the 4 instead of adding it, which gives -19.
+- option: B
+  error: omits-the-added-constant
+  note: Distributes to get 3x - 15 and forgets to add the 4, so the constant is -15.
+- option: D
+  error: sign-error-on-the-constant
+  note: Simplifies the left side to 3x - 11 and then keeps the constant 11 without its negative sign.
+skeleton: Simplify one side of a linear equation until the coefficients of the variable agree, then choose the constant that makes the two sides identical so that every value of the variable is a solution.
+params:
+  m: 3
+  k: 5
+  j: 4
+task: For which value of \(c\) does the equation have infinitely many solutions?
+bindings:
+- in: stem
+  text: \(<<m>>(x - <<k>>) + <<j>> = <<m>>x + c\)

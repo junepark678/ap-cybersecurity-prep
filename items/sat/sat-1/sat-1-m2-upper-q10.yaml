@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q10
+slot:
+  number: 10
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The rational expression and the four simplified forms are composed for this form from general knowledge of the laws of exponents; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: simplify-quotient-with-power-of-a-product
+  concept: laws-of-exponents
+  evidence_kind: symbolic
+  direction: find-equivalent-expression
+stem:
+- type: paragraph
+  text: For positive values of \(x\) and \(y\), \(\frac{(3x^2y)^3}{9xy^2}\) is equivalent to which of the following?
+options:
+  A: \(27x^5y\)
+  B: \(3x^5y\)
+  C: \(3x^7y^5\)
+  D: \(27x^6y^3\)
+key: B
+rationale:
+- type: paragraph
+  text: Choice B is correct. Cubing each factor of the numerator gives \((3x^2y)^3 = 27x^6y^3\). Then \(\frac{27x^6y^3}{9xy^2} = \frac{27}{9} \cdot x^{6-1} \cdot y^{3-2} = 3x^5y\).
+- type: paragraph
+  text: Choice A is incorrect because 27 is the cube of 3, and the quotient of the coefficients, \(\frac{27}{9}\), is 3, not 27. Choice C is incorrect because it adds the exponents when dividing, \(6 + 1\) for \(x\) and \(3 + 2\) for \(y\), where the quotient needs \(6 - 1\) and \(3 - 2\). Choice D is incorrect because it is the cubed numerator \(27x^6y^3\) with no division by \(9xy^2\) at all.
+distractors:
+- option: A
+  error: coefficient-not-divided
+  note: Cubes the numerator to 27x^6y^3 and subtracts the exponents correctly, 6 - 1 = 5 and 3 - 2 = 1, but leaves the coefficient 27 undivided by the 9, giving 27x^5y.
+- option: C
+  error: exponents-added-when-dividing
+  note: Adds the exponents when dividing, 6 + 1 = 7 for x and 3 + 2 = 5 for y, instead of subtracting them, giving 3x^7y^5.
+- option: D
+  error: numerator-only
+  note: Cubes the numerator to 27x^6y^3 and stops, giving 27x^6y^3 with no division by 9xy^2.
+skeleton: Raise each factor of a product to the outer power, then divide the coefficients and subtract the exponents of each variable.
+params:
+  a: 3
+  b: 2
+  c: 3
+  d: 9
+  e: 2
+task: is equivalent to which of the following?
+bindings:
+- in: stem
+  text: \(\frac{(<<a>>x^<<b>>y)^<<c>>}{<<d>>xy^<<e>>}\)
