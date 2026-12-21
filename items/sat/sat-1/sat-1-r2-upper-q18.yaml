@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) replaced one punctuation distractor and revised its explanation to distinguish the tested error. Rewrite: gpt-6-luna (openai) revised the sentence and options to test colon introduction of an explanatory noun phrase.
+    The theater passage and choices were newly written by gpt-6-luna (openai) for this item; no published text was consulted, quoted, or adapted.
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: colon-before-explanation
@@ -30,30 +30,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the explanation for the second act's delay became clear ______ the cast's unfamiliarity with the revolving set, which had been installed only the night before opening.
+  - The touring company performed in a small black-box theater, where the aisle lights were dimmed during scenes. Before each performance, the stage manager checked one detail ______ the glow-in-the-dark tape marking the emergency aisle.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
-  B: ';'
-  C: ''
-  D: ':'
+  A: '; even though'
+  B: ', even though'
+  C: ', which'
+  D: ': namely,'
 key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the blank form a complete clause, and the words after it are a noun phrase naming the explanation. A colon can introduce that explanatory phrase.
+  text: Choice D is correct. The words before the blank form a complete clause, and the noun phrase after it identifies the detail the stage manager checked. A colon can introduce that explanatory phrase.
 - type: paragraph
-  text: Choice A incorrectly places a comma between a complete clause and a noun phrase that is not an appositive. Choice B uses a semicolon, which must join independent clauses, and choice C leaves the noun phrase improperly attached without punctuation.
+  text: Choice A puts a semicolon before an incomplete even-though clause. Choice B uses even though without supplying the clause it introduces. Choice C begins a relative clause with which but supplies no verb.
 distractors:
 - option: A
-  error: comma-before-nonappositive-explanation
-  note: The noun phrase names the explanation but does not rename a noun in the preceding clause, so a comma cannot introduce it as an appositive.
+  error: semicolon-before-incomplete-subordinate-clause
+  note: Even though introduces a dependent clause, but the words that follow are only a noun phrase.
 - option: B
-  error: semicolon-before-noun-phrase
-  note: A semicolon must join independent clauses, but the words after it are a noun phrase.
+  error: incomplete-subordinate-clause
+  note: Even though requires a clause, but the words after it are only a noun phrase.
 - option: C
-  error: missing-boundary-punctuation
-  note: The noun phrase is not syntactically integrated as a clause complement, so it cannot follow the complete clause without punctuation.
+  error: incomplete-relative-clause
+  note: Which needs a verb in this relative clause, but the words after it are only a noun phrase.
