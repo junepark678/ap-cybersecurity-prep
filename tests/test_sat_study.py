@@ -29,9 +29,16 @@ def collection(tmp_path):
                 links.append(f"[Answers](../answers/{slug}.md)")
             sections = []
             for skill in domain["skills"]:
-                sections.extend([
-                    f"## {skill['id']} {skill['label']}", "", "Original practice content.", "",
-                ])
+                title = f"{skill['id']} {skill['label']}"
+                if role == "guides":
+                    sections.extend([
+                        f"## {title}", "", "Skill explanation.", "",
+                        "### Worked example", "", "Worked example body.", "",
+                        "### Error check", "", "Error check body.", "",
+                        f"[Practice](../practice/{slug}.md)", "",
+                    ])
+                else:
+                    sections.extend([f"## {title}", "", "Original practice content.", ""])
             body = f"# {domain['label']}\n\n{' · '.join(links)}\n\n" + "\n".join(sections)
             (root / role / f"{slug}.md").write_text(body)
     (root / "plan.md").write_text("# SAT study\n\n" + "\n".join(rows) + "\n")
@@ -71,6 +78,30 @@ def test_rejects_answers_linked_from_guide(collection):
     )
     guide.write_text(body)
     with pytest.raises(ValueError, match="only practice may link answers"):
+        check_collection(root, profile)
+
+
+def test_rejects_empty_guide_section(collection):
+    root, profile = collection
+    guide = root / "guides/rw-c.md"
+    guide.write_text(guide.read_text().replace("Worked example body.", "", 1))
+    with pytest.raises(ValueError, match="Worked example: add content"):
+        check_collection(root, profile)
+
+
+def test_rejects_missing_skill_practice_link(collection):
+    root, profile = collection
+    guide = root / "guides/rw-c.md"
+    guide.write_text(guide.read_text().replace("[Practice](../practice/rw-c.md)", "Practice"))
+    with pytest.raises(ValueError, match="link the matching practice prompt"):
+        check_collection(root, profile)
+
+
+def test_rejects_answer_link_from_plan(collection):
+    root, profile = collection
+    plan = root / "plan.md"
+    plan.write_text(plan.read_text() + "\n[Answers](answers/rw-c.md)\n")
+    with pytest.raises(ValueError, match="answer keys are linked only from practice"):
         check_collection(root, profile)
 
 

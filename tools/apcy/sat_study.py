@@ -8,14 +8,12 @@ import re
 import sys
 from pathlib import Path
 
-from markdown_it.tree import SyntaxTreeNode as Node
-
 from apcy.pdf import render
 from apcy.pdf.report import ERRORS
-from apcy.pdf.study import MARKDOWN, documents
-from apcy.study import _plain_text
+from apcy.pdf.study import documents
+from apcy.study import _slug
+from apcy.study_sections import links, page, require_body, split_sections
 from apcy.svg_safe import check_svg
-from apcy.yamlio import read_guide_text
 
 ROOT = Path("study-sat")
 PROFILE = Path("profiles/sat/1.json")
@@ -51,27 +49,6 @@ def load_profile(path: Path = PROFILE) -> list[dict]:
     return domains
 
 
-def page(root: Path, source: Path) -> list[Node]:
-    nodes = Node(MARKDOWN.parse(read_guide_text(root / source))).children
-    if not nodes or nodes[0].tag != "h1" or any(node.tag == "h1" for node in nodes[1:]):
-        raise ValueError(f"{source}: expected one opening title")
-    return nodes
-
-
-def link_targets(nodes: list[Node]) -> set[str]:
-    return {node.attrs["href"] for block in nodes for node in block.walk() if node.type == "link"}
-
-
-def headings(nodes: list[Node], source: Path) -> list[str]:
-    found = []
-    for node in nodes[1:]:
-        if node.tag == "h2":
-            found.append(_plain_text(node.children[0].token))
-    if any(node.tag in {"h4", "h5", "h6"} for node in nodes):
-        raise ValueError(f"{source}: use only a title, skill headings and subheadings")
-    return found
-
-
 def books_for(domains: list[dict]) -> dict[str, tuple[Path, ...]]:
     books = {"plan": (PLAN,)}
     names = {"guides": "guide", "practice": "practice", "answers": "answers"}
@@ -86,11 +63,13 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
     domains = load_profile(profile)
     books = books_for(domains)
     plan = page(root, PLAN)
-    targets = link_targets(plan)
+    targets = links(plan)
     guide_paths = {f"guides/{d['id'].lower()}.md" for d in domains}
     practice_paths = {f"practice/{d['id'].lower()}.md" for d in domains}
     if not guide_paths <= targets or not practice_paths <= targets:
         raise ValueError("plan.md: link all eight guides and all eight worksheets")
+    if any("answers/" in target or target.startswith("answers-") for target in targets):
+        raise ValueError("plan.md: answer keys are linked only from practice")
 
     docs = documents(root, books, keep_sections=True)
     covered = 0
@@ -99,18 +78,19 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
         for role in ROLES:
             source = Path(role, f"{slug}.md")
             nodes = page(root, source)
-            actual = headings(nodes, source)
+            if any(node.tag in {"h4", "h5", "h6"} for node in nodes):
+                raise ValueError(f"{source}: use only a title, skill headings and subheadings")
+            intro, sections = split_sections(nodes, "h2", source)
+            actual = list(sections)
             ids = [value.partition(" ")[0] for value in actual]
             expected_ids = [skill["id"] for skill in domain["skills"]]
             if ids != expected_ids:
                 details = ", ".join(expected_ids)
                 raise ValueError(f"{source}: expected profile skill headings in order: {details}")
-            if f"../{PLAN.as_posix()}" not in link_targets(nodes):
+            if f"../{PLAN.as_posix()}" not in links(nodes):
                 raise ValueError(f"{source}: link plan.md")
-            if role == "guides" and f"../practice/{slug}.md" not in link_targets(nodes):
-                raise ValueError(f"{source}: link matching practice page")
             answer_links = {
-                target for target in link_targets(nodes)
+                target for target in links(nodes)
                 if "/answers/" in target or target.startswith("answers/")
             }
             if role == "practice":
@@ -120,6 +100,28 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
                     raise ValueError(f"{source}: link only its matching answers page")
             elif answer_links:
                 raise ValueError(f"{source}: only practice may link answers")
+            for skill, heading, body in zip(domain["skills"], actual, sections.values()):
+                where = f"{source} / {heading}"
+                require_body(body, where)
+                if role == "guides":
+                    subintro, parts = split_sections(body, "h3", source)
+                    require_body(subintro, where)
+                    worked = {"Worked example", "Worked model"} & parts.keys()
+                    error = {"Error check", "Error correction"} & parts.keys()
+                    if len(worked) != 1 or len(error) != 1:
+                        raise ValueError(
+                            f"{where}: require a Worked example or Worked model and "
+                            "an Error check or Error correction section"
+                        )
+                    for title, content in parts.items():
+                        require_body(content, f"{where} / {title}")
+                    expected = f"../practice/{slug}.md"
+                    allowed = {expected, f"{expected}#{_slug(heading)}"}
+                    if not links(body) & allowed:
+                        raise ValueError(f"{where}: link the matching practice prompt")
+            if role == "practice":
+                for heading, body in sections.items():
+                    require_body(body, f"{source} / {heading}")
         covered += len(domain["skills"])
 
     for name, doc in docs.items():
