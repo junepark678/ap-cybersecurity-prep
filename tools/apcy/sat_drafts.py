@@ -34,7 +34,7 @@ from apcy.review_policy import (
 )
 from apcy.rulelib import Violation
 from apcy.sat_evidence import blueprint_hash, slot_hash
-from apcy.versioned import numeric_key_value
+from apcy.versioned import numeric_entry_matches
 
 NO_SOLVES = "sealed blind solves belong to #370"
 MODEL_LINE_PROTOCOL = "sat-review-drafts/2"
@@ -371,14 +371,7 @@ def _model_line_rules(
             )
         answer = solve["answer"]
         if slot["format"] == "spr":
-            value = numeric_key_value(answer)
-            agrees = value is not None and (
-                any(value == numeric_key_value(key) for key in item["key"])
-                or (
-                    row["machine"]["result"] == "pass"
-                    and answer in row["machine"]["accepted_forms"]
-                )
-            )
+            agrees = numeric_entry_matches(answer, item["key"])
         else:
             agrees = answer == item["key"]
         if solve["agrees"] != agrees:

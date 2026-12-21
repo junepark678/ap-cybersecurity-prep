@@ -57,7 +57,7 @@
         "methods": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 60 } },
         "reference": { "type": ["string", "null"], "maxLength": 100 },
         "accepted_forms": {
-          "description": "An spr item: the spellings of every accepted entry, derived from the exact key by the independent enumeration of the machine check. Empty for a choice item.",
+          "description": "An spr item: one shortest spelling per accepted value, derived from the exact key by the independent enumeration of the machine check. Empty for a choice item.",
           "type": "array",
           "items": { "type": "string", "minLength": 1, "maxLength": 12 }
         },

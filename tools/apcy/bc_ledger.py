@@ -41,6 +41,7 @@ from apcy.review_policy import (
     shared_seal,
     solver_lines,
 )
+from apcy.review_policy import model_identity as model_identity
 from apcy.rulelib import Violation
 from apcy.yamlio import LoadError, load_yaml
 

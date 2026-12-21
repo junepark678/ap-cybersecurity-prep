@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import subprocess
 from copy import deepcopy
 from pathlib import Path
@@ -12,12 +13,14 @@ from apcy import bc_ledger, bc_solves, sat_drafts, sat_items
 from apcy.bc_cli import bc_main
 from apcy.review_policy import MODEL_LINES, model_identity
 from apcy.sat_items_cli import items_main
+from apcy.versioned import numeric_entry_matches
 from apcy.yamlio import load_yaml, load_yaml_text
 from bc_ledger_base import machine, screens, sha
 from bc_ledger_base import solve as bc_solve
 
 BC = Path("blueprints/calculus-bc")
 SAT = Path("blueprints/sat")
+SPR_BOUNDARIES = Path(__file__).with_name("fixtures") / "plans/spr-boundaries.json"
 
 
 def actor(line: str, *, sat: bool = False) -> dict[str, str]:
@@ -45,6 +48,13 @@ def test_model_registry_binds_family_line_and_version() -> None:
     )
     for model in ("gpt-6.2-terra", "gpt-6.1-astra", "gpt-terra", "gpt-6.1-unknown"):
         assert model_identity(model) is None
+
+
+def test_bc_ledger_reexports_model_identity_for_sat_blind_solves() -> None:
+    assert bc_ledger.model_identity is model_identity
+    assert bc_ledger.model_identity("gpt-6-1-terra") == ("gpt-terra", "openai")
+    assert bc_ledger.model_identity("claude-sonnet-5-5") == ("claude-sonnet", "claude")
+    assert bc_ledger.model_identity("gpt-6.1-astra", legacy=True) == ("gpt-astra", "openai")
 
 
 @pytest.mark.parametrize("number", range(2, 6))
@@ -424,7 +434,26 @@ def test_sat_refresh_preserves_review_and_requires_recheck_after_content_edit(sa
     assert sat_rules((form, changed, base, updated, refreshed)) == set()
 
 
-def test_sat_numeric_agreement_uses_exact_keys_and_machine_accepted_forms(tmp_path) -> None:
+@pytest.mark.parametrize(
+    ("keys", "first_answer", "answer", "forms", "machine_result", "agrees"),
+    [
+        (["1/11"], "1/011", "0.090", ["0.09", ".0909", "1/11", "0.091"], "pass", True),
+        (["1/11"], "1/11", ".090", ["0.09", ".0909", "1/11", "0.091"], "pass", False),
+        (["1/11"], "1/11", "01/011", ["0.09", ".0909", "1/11", "0.091"], "pass", False),
+        (["42"], "42", "69", ["42", "69"], "pass", False),
+        (["42", "-0.43625"], "42", "-.4363", [], "fail", True),
+        (["9.99996"], "9.999", "20/2", [], "pass", True),
+    ],
+)
+def test_sat_numeric_agreement_uses_current_keys_and_entry_rules(
+    tmp_path: Path,
+    keys: list[str],
+    first_answer: str,
+    answer: str,
+    forms: list[str],
+    machine_result: str,
+    agrees: bool,
+) -> None:
     form = load_yaml(SAT / "sat-2.yaml")
     name = "sat-2-m1-q12"
     item = load_yaml(Path("items/sat/sat-1/sat-1-m1-q12.yaml"))
@@ -432,7 +461,7 @@ def test_sat_numeric_agreement_uses_exact_keys_and_machine_accepted_forms(tmp_pa
     item.update(
         id=name,
         form=form["form"],
-        key=["2/3"],
+        key=keys,
         slot={**{k: v for k, v in slot.items() if k != "id"}, "module": module["id"]},
     )
     item["provenance"]["author"] = actor("gpt-luna")
@@ -441,10 +470,10 @@ def test_sat_numeric_agreement_uses_exact_keys_and_machine_accepted_forms(tmp_pa
         name: {
             "kind": "exact",
             "methods": ["synthetic calculation"],
-            "reference": "2/3",
-            "accepted_forms": ["0.667"],
+            "reference": keys[0],
+            "accepted_forms": forms,
             "distractors": "reproduced",
-            "result": "pass",
+            "result": machine_result,
         }
     }
     rows = sat_drafts.ledger_rows(form, items, tmp_path, machine, None, {})
@@ -453,11 +482,19 @@ def test_sat_numeric_agreement_uses_exact_keys_and_machine_accepted_forms(tmp_pa
     row.update(
         status="checked",
         solves=[
-            sat_solve(row, "gpt-terra", "4/6"),
-            sat_solve(row, "gpt-sol", "0.667"),
+            sat_solve(row, "gpt-terra", first_answer),
+            sat_solve(row, "gpt-sol", answer),
         ],
     )
     review = form, items, tmp_path, rows, ledger
-    assert sat_rules(review) == set()
-    row["solves"][1]["answer"] = "0.66"
-    assert sat_rules(review) == {"drafts solver"}
+    assert sat_rules(review) == (set() if agrees else {"drafts solver"})
+
+
+@pytest.mark.parametrize(
+    "group", json.loads(SPR_BOUNDARIES.read_text())["groups"], ids=lambda g: g["rule"]
+)
+def test_sat_numeric_agreement_matches_app_boundary_fixtures(group: dict) -> None:
+    key = group["key"]
+    keys = [key] if isinstance(key, str) else key
+    for entry, grade in group["cases"]:
+        assert numeric_entry_matches(entry, keys) is (grade == "correct"), (keys, entry, grade)

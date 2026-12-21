@@ -113,6 +113,16 @@
       ]
     },
     {
+      "rule": "equivalent spellings of a form-specific approximation and the length limit on an exact fraction",
+      "spec": "specs/sat/responses-and-scoring.md:16-25",
+      "key": "1/11",
+      "cases": [
+        ["1/11", "correct"], ["01/011", "invalid:long"], ["0.09", "correct"], ["0.090", "correct"],
+        ["00.09", "correct"], ["9/100", "correct"], [".090", "incorrect"], [".0909", "correct"],
+        ["0.091", "correct"], [".091", "incorrect"]
+      ]
+    },
+    {
       "rule": "a negative value below one in both written forms, in six characters",
       "spec": "specs/sat/responses-and-scoring.md:16,18,23-25",
       "key": "-2/3",
