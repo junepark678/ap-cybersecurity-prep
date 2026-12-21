@@ -14,8 +14,7 @@ ID = "bc-2-frq-b-q02"
 SHARED = [
     bound(
         "stem",
-        "A propagation tank in a glasshouse is kept at a constant room temperature of "
-        "<<ambient>> degrees Celsius.",
+        "room held at a constant temperature of <<ambient>> degrees Celsius.",
     ),
     bound(
         "stem",
@@ -41,7 +40,7 @@ PARTS: PartConstants = {
     ),
     "d": (
         "What temperature does the model predict the tank approaches as t increases without bound",
-        [],
+        [bound("stem", "when T is above the displayed temperature range,")],
     ),
 }
 
@@ -124,12 +123,13 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     d = item["parts"][3]
     need(math.exp(-1000 / float(tau)) < 1e-12, "d: exponential term tends to zero")
     need(
-        d["answer"]["text"] == "The tank temperature approaches 20 degrees Celsius.",
+        "\\lim_{t\\to\\infty}T(t)" in d["answer"]["text"] and "=20" in d["answer"]["text"],
         "d: limiting temperature",
     )
     need(
-        "approaches 20 degrees Celsius" in d["rubric"][0]["earns"]
-        and "approaches 0" in d["rubric"][0]["not_earned"],
+        "limit" in d["rubric"][0]["earns"]
+        and "T>22" in d["rubric"][0]["earns"]
+        and "constant temperature" in d["rubric"][0]["not_earned"],
         "d: rubric distinguishes tank temperature from temperature difference",
     )
     return {
