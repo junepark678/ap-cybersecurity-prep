@@ -52,8 +52,74 @@ areas of circles with radii \(1\) and \(3\).
 
 ## Area between polar curves
 
-The radii agree when \(\cos\theta=0\), at \(\theta=\pm\pi/2\). The cardioid
-is farther out between those angles. The area is
-\[\frac12\int_{-\pi/2}^{\pi/2}(2\cos\theta+\cos^2\theta)\,d\theta=2+\frac{\pi}{4}.\]
-The integral before halving is \(4+\pi/2\). The result is positive and less than
-the area of the right half of the radius-\(2\) disk.
+On \([0,\pi]\), \(r=2\sin\theta\) traces the circle of radius one
+centered at \((0,1)\) once. Its radius from the pole is at least one
+from \(\pi/6\) to \(5\pi/6\), with equality at the two endpoints.
+Subtract the area swept out by the unit radius on those rays.
+\[A=\frac12\int_{\pi/6}^{5\pi/6}(4\sin^2\theta-1)\,d\theta
+=\frac12[\theta-\sin(2\theta)]_{\pi/6}^{5\pi/6}
+=\frac{\pi}{3}+\frac{\sqrt3}{2}.\]
+This is less than the area \(\pi\) of the first circle. Integrating through
+a second half-turn would trace the same circle again.
+
+**Calculator lab — Survey outside a planted bed**
+
+**1. Set up by hand.** The scanner radius ranges from \(3\) to \(7\) meters,
+and the bed radius ranges from \(2\) to \(6\) meters. Both radii are positive
+throughout a turn. Each boundary gives one point per ray, so a common point must
+use the same angle (up to a full turn) and radius. The radial difference is
+\[
+D(\theta)=r_S-r_B=1+2\sin\theta-2\cos\theta
+=1+2\sqrt{2}\sin(\theta-\pi/4).
+\]
+The sine equals \(-1/(2\sqrt{2})\) twice per full period. On the positive
+horizontal axis, the bed reaches farther (\(6\) m versus \(5\) m). On the
+positive vertical axis the scanner reaches farther (\(7\) m versus \(4\) m).
+
+**2. Draw and trace.** In row order, the app labels the paths `polar1` and
+`polar2`. The text traces should give these radii.
+
+| Angle (radians) | Scanner radius (m) | Bed radius (m) |
+| ---: | ---: | ---: |
+| 0 | 5 | 6 |
+| 1 | 6.683 | 5.081 |
+
+The order reverses, so at least one crossing lies between these two angles.
+The four axis radii, starting east and turning counterclockwise, are
+\((5,7,5,3)\) for the scanner and \((6,4,2,4)\) for the bed, in meters.
+
+**3. Find the angles.** Let \(d=\arcsin(1/(2\sqrt{2}))\), with
+\(0<d<\pi/4\). The roots in one turn are
+\[
+a=\pi/4-d\approx0.4240310395,\qquad
+b=5\pi/4+d\approx4.288357941
+\]
+in radians. The second angle uses the other solution of the sine equation,
+\(\theta-\pi/4=\pi+d\). The checks \(D(0)=-1\), \(D(\pi/2)=3\) and
+\(D(2\pi)=-1\) give the signs on the three intervals. Continuity and exactly
+two zeros imply that the scanner is farther out only between \(a\) and \(b\).
+The zeros on the Cartesian plot give angles. Its vertical coordinate measures
+the radial difference in meters.
+
+**4. Find the area.** On those rays the strip covers radii from \(r_B\) to
+\(r_S\). The wedge formula \(\tfrac12r^2\,d\theta\) gives
+\[
+A=\tfrac12\int_a^b[(5+2\sin\theta)^2-(4+2\cos\theta)^2]\,d\theta.
+\]
+After expansion, the integrand including the factor of one-half is
+\(9/2+10\sin\theta-8\cos\theta-2\cos(2\theta)\). An antiderivative is
+\((9/2)\theta-10\cos\theta-8\sin\theta-\sin(2\theta)\).
+At these endpoints, the sine and cosine each change by \(-\sqrt{7}/2\),
+and \(\sin(2b)=\sin(2a)\). Since \(b-a=\pi+2d\), the exact area is
+\[
+9(\pi/2+d+\sqrt{7})\ \text{m}^2.
+\]
+This gives \(41.2012328559\) before rounding, so the result is
+\(41.201\) square meters, between zero and the enclosing disk area
+\(49\pi\) square meters.
+
+**Common mistakes.** Square each radius before subtracting. Squaring the radial
+gap gives the area of a different wedge. Integrating over the whole turn counts a
+negative contribution where the bed contains the scanner's reach. Use radians
+throughout, keep extra root digits until the final rounding, and distinguish the
+angle of a crossing from its location in the polar plot.

@@ -6,6 +6,14 @@
 
 The net change is \(\int_0^2(3t-2)dt=[1.5t^2-2t]_0^2=2\) \(\text{m}^3\). The final amount is \(40+2=42\) \(\text{m}^3\).
 
+**Calculator lab — Net inflow over a time interval**
+
+The antiderivative is \(\tfrac32t^2-2t\); evaluating from 0 to 2 gives
+\(6-4=2\,\text{m}^3\). The calculator row
+`integral(3*x-2,0,2)` gives \(2\). The rate is negative from 0 to \(2/3\) and
+positive from \(2/3\) to 2, but the positive signed area is larger, so the net
+change is positive. Adding the starting volume gives \(42\,\text{m}^3\).
+
 ## Motion from velocity by integration
 
 Displacement is \(\int_0^4(3-t)dt=[3t-t^2/2]_0^4=4\) m. Thus \(s(4)=-2+4=2\) m.
@@ -28,4 +36,9 @@ A semicircle with diameter \(x\) has radius \(x/2\) and area \(\tfrac12\pi(x/2)^
 
 ## Arc length of a smooth planar curve
 
-Since \(y'=x\), \(L=\int_0^1\sqrt{1+x^2}\,dx=\frac12(\sqrt2+\ln(1+\sqrt2))\). This is greater than the chord length \(\sqrt{5}/2\).
+Since \(y'=x^2/2-1/(2x^2)\), the expression \(1+(y')^2\) equals
+\((x^2/2+1/(2x^2))^2\). The quantity squared is positive throughout the interval.
+\[L=\int_1^2\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)dx
+=\left[\frac{x^3}{6}-\frac{1}{2x}\right]_1^2=\frac{17}{12}.\]
+The rise is \(19/12-2/3=11/12\) and the run is \(1\). The chord length
+\(\sqrt{265}/12\) is smaller than the arc length, as expected.

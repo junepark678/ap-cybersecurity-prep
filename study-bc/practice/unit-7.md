@@ -12,6 +12,29 @@ For \(y'=2-x\), sketch or describe the slope marks at \(x=0,1,2\), and state the
 
 Check whether \(y=4e^{-2x}\) solves \(y'=-2y\), \(y(0)=4\). Show both checks.
 
+**Calculator lab — Check a proposed solution**
+
+A proposed solution to \(y'=6x(x-1)\), \(y(0)=1\), is
+\(y=2x^3-3x^2+1\). Before graphing, predict the slope at \(x=1\)
+from the differential equation. Check that slope numerically, then verify the
+initial condition and the equation for all real \(x\) by hand. Both variables
+are dimensionless. Explain why a check at one point can miss an error.
+
+In a section that allows graphing, open **Calculator** and choose **Graphing**
+under **Mode** if needed. Start with an empty workspace, select **Radians**, and
+press **Reset view**. Type each row and press **Enter** after each.
+
+```text
+derivative(2*x^3-3*x^2+1,1)
+```
+
+Read the displayed scalar value and its accessible text label. State what it
+checks and what it cannot establish.
+
+**Paper route.** Differentiate the polynomial term by term, then evaluate at
+\(x=1\). Compare the derivative to the right side for arbitrary \(x\). Check the
+initial value separately.
+
 ## Separable differential equations
 
 Solve \(dy/dx=2xy\), \(y(0)=5\), and verify by differentiation.

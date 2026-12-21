@@ -38,6 +38,17 @@ Widths are 2. Estimate = (2/2)(2+4)+(2/2)(4+1)=11.
 
 FTC gives H′(x)=2x+1, hence H′(3)=7. H(3)=∫_0^3(2t+1)dt=9+3=12.
 
+**Calculator lab — Net fluid accumulation**
+
+The displayed input is `integral(x-1,0,3)` and its numerical result is
+\(3/2=1.5\) liters. By hand,
+\[\int_0^3(t-1)\,dt=[t^2/2-t]_0^3=3/2.\]
+The rate is negative on \(0\le t<1\), so the tank loses
+\(\int_0^1(1-t)\,dt=1/2\) liter there. It is positive on \(1<t\le3\),
+adding \(\int_1^3(t-1)\,dt=2\) liters. The signed net is \(2-1/2=1.5\)
+liters; total fluid moved is \(2+1/2=2.5\) liters. The input rate is in
+liters per minute and the integration variable is in minutes, giving liters.
+
 ## Definite integral as a limit of sums
 
 **Scope** Shared AB and BC.
