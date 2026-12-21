@@ -44,10 +44,11 @@ PARTS = {
         [bound("path", "pi*(x^2-x^10)")],
     ),
     "c": (
-        "A solid has base \\(R\\). Each cross section perpendicular to the \\(x\\)-axis is an "
-        "isosceles right triangle whose hypotenuse is the vertical distance between the curves. "
-        "Find the volume of the solid, in cubic units. Show your integral and give the volume to "
-        "three decimal places.",
+        "A solid has base \\(R\\). Cross sections perpendicular to the \\(x\\)-axis are "
+        "isosceles right triangles with hypotenuse equal to the vertical distance "
+        "between the curves. "
+        "Explain how the hypotenuse determines each area, then find the volume. Show the integral "
+        "and give the answer to three decimals.",
         [bound("path", "(x-x^5)^2/4")],
     ),
 }
@@ -127,6 +128,19 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(area == Fraction(1, 3), "area exact value must be 1/3")
     need(abs(float(washer) - 8 * pi / 33) < 1e-14, "washer exact value must be 8pi/33")
     need(triangle == Fraction(8, 231), "triangle exact value must be 8/231")
+    c = part_of(item, "c")
+    need(
+        "explain how the hypotenuse determines each area" in c["task"].lower()
+        and c["task"] in c["stem"][0]["text"],
+        "part c stem and task must both request the hypotenuse-to-area explanation",
+    )
+    c2_earning = c["rubric"][1]["examples"]["earning"]
+    need(
+        "0.035 rounded or 0.034 truncated" in c2_earning["response"]
+        and "0.035 is correctly rounded" in c2_earning["verdict"]
+        and "0.034 is correctly truncated" in c2_earning["verdict"],
+        "c2 earning example must distinguish rounding 0.035 from truncation 0.034",
+    )
     area_tex = part_of(item, "a")["solution"][0]["tex"]
     need(
         r"\left[\frac{x^2}{2}-\frac{x^6}{6}\right]_0^1" in area_tex,
@@ -167,8 +181,9 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "triangle example must connect hypotenuse, area, integration, volume, and units",
     )
     need(
-        "square" in c3["not_earning"]["response"].lower(),
-        "triangle negative example must contrast the specified shape",
+        "square" in c3["not_earning"]["response"].lower()
+        and "isosceles right triangles, not squares" in c3["not_earning"]["verdict"].lower(),
+        "triangle negative example and verdict must match the specified shape",
     )
 
     fig = load_yaml(BASE / item["figure"]["spec"])
