@@ -26,12 +26,13 @@ SHARED = [
 ]
 PARTS: PartConstants = {
     "a": (
-        "Use the slope field to state whether the tank temperature is increasing, decreasing, "
-        "or constant when it is above room temperature",
+        "Is the tank temperature increasing, decreasing, or constant when it is above room "
+        "temperature",
         [],
     ),
     "b": (
-        "Write the equation of the tangent line to the temperature solution at the initial time",
+        "Write the equation of the tangent line to the temperature solution at the initial time. "
+        "Show how you found the slope and state its units.",
         [],
     ),
     "c": (
@@ -64,12 +65,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         xs == [0, 10] and ys == [18, 22],
         "figure covers an interval and temperatures around equilibrium",
     )
+    field_slope = bc_calc_expr.compile_expr(field["expr"], variables=("x", "y"))
     for temp in range(18, 23):
         expected = -(temp - float(ambient)) / float(tau)
         for time in range(11):
-            actual = bc_calc_expr.compile_expr(field["expr"], variables=("x", "y"))(time, temp)
+            actual = field_slope(time, temp)
             need(abs(actual - expected) < 1e-12, f"field slope at (t={time}, T={temp})")
 
+    initial_slope = -(initial - ambient) / tau
     a = item["parts"][0]
     need(
         a["answer"]["text"]
@@ -78,12 +81,17 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "a: field interpretation",
     )
     need(
-        "decreases" in a["solution"][0]["text"] and "stable" in a["solution"][0]["text"],
-        "a: solution supports both rubric points",
+        initial > ys[-1] and initial_slope < 0,
+        "a: the equation gives cooling even at the initial temperature outside the field",
+    )
+    need(
+        field_slope(float(start), float(ambient - 1)) > 0
+        and field_slope(float(start), float(ambient)) == 0
+        and field_slope(float(start), float(ambient + 1)) < 0,
+        "a: nearby field slopes point toward the equilibrium from both sides",
     )
 
     b = item["parts"][1]
-    initial_slope = -(initial - ambient) / tau
     point_slope = f"T − {num(initial)} = {num(initial_slope)}(t − {num(start)})"
     intercept_form = f"T = {num(initial_slope)}t + {num(initial - initial_slope * start)}"
     need(

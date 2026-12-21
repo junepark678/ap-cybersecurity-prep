@@ -42,43 +42,46 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          Use the slope field to state whether the tank temperature is increasing, decreasing, or
-          constant when it is above room temperature. Describe the equilibrium temperature and say
-          whether it is stable.
-    task: 'Use the slope field to state whether the tank temperature is increasing, decreasing, or constant when it is above room temperature'
-    skeleton: Read the derivative signs and zero-slope equilibrium from a slope field, then classify the equilibrium by nearby directions.
+          Is the tank temperature increasing, decreasing, or constant when it is above room
+          temperature? Use the differential equation to justify your answer even for temperatures
+          above the displayed range. Identify the equilibrium shown in the slope field. Use the
+          slopes on both sides to explain how a nearby solution's distance from the equilibrium
+          changes as time increases. Is the equilibrium stable?
+    task: 'Is the tank temperature increasing, decreasing, or constant when it is above room temperature'
+    skeleton: Determine a temperature trend from the sign of its derivative, then use nearby slope-field directions to classify the equilibrium.
     bindings: []
     answer: {text: 'Above room temperature the temperature decreases; the equilibrium at room temperature is stable.'}
     solution:
-      - {type: paragraph, text: 'Above room temperature, the field segments slope downward as time increases, so dT/dt < 0 and the temperature decreases. At room temperature the slope is zero. Above that level the arrows point down toward it, and below it they point up toward it, so the equilibrium is stable.'}
+      - {type: paragraph, text: 'For all \(T>20\), the equation gives \(dT/dt=-(T-20)/10<0\), so the temperature decreases. This includes \(T>22\), above the displayed range.'}
+      - {type: paragraph, text: 'At \(T=20\) the slope is zero for every \(t\), so \(T=20\) is an equilibrium. Just above 20, negative slopes lower the temperature toward 20. Just below 20, positive slopes raise it toward 20. The distance from 20 decreases on both sides, so the equilibrium is stable.'}
     methods:
-      - {name: read-field-signs, summary: Read the direction of the slope segments above and below the horizontal zero-slope line.}
-    space: {pages: 1, fits: 'A short description of the field directions and equilibrium.'}
+      - {name: equation-and-field-signs, summary: Determine the sign from the differential equation over the full range asked for and use the field to explain local motion relative to equilibrium.}
+    space: {pages: 1, fits: 'A derivative inequality and a short explanation of the nearby solution directions.'}
     rubric:
       - id: a1
         skill_group: "2.A-2.B"
         kind: procedure
-        earns: 'States that the tank temperature decreases when it is above room temperature, as the field slopes are negative there.'
-        not_earned: 'Says it increases or stays constant above room temperature, or gives no direction.'
-        methods: [read-field-signs]
+        earns: 'Uses the equation to show \(dT/dt<0\) for all \(T>20\), including temperatures above the displayed range, and concludes that the tank temperature decreases there.'
+        not_earned: 'Uses only the downward slopes shown in the field, gives a conclusion without equation-based support for all temperatures above room temperature, or gives the wrong direction.'
+        methods: [equation-and-field-signs]
         examples:
-          earning: {response: 'Above room temperature the field slopes downward, so the tank temperature decreases.', verdict: 'Earned: correctly reads the negative slopes above room temperature.'}
-          not_earning: {response: 'Above room temperature the tank temperature increases.', verdict: 'Not earned: the field slopes downward in that region.'}
+          earning: {response: 'For any \(T>20\), including \(T>22\), \(-(T-20)/10<0\). Thus \(dT/dt<0\) and the tank cools.', verdict: 'Earned: justifies the decrease across the full temperature range asked for.'}
+          not_earning: {response: 'The segments above 20 slope down, so the tank temperature always decreases above 20.', verdict: 'Not earned: the displayed slopes alone give no evidence for temperatures above the plotted range.'}
       - id: a2
         skill_group: "2.C-2.E"
         kind: procedure
-        earns: 'Identifies room temperature as the equilibrium and states it is stable because nearby solutions move toward it.'
-        not_earned: 'Names another equilibrium or calls this equilibrium unstable without explaining motion toward the level.'
-        methods: [read-field-signs]
+        earns: 'Identifies \(T=20\) as an equilibrium from the zero slopes and uses the nearby field slopes to explain that temperatures above 20 decrease toward it and temperatures below 20 increase toward it, making it stable.'
+        not_earned: 'Names another equilibrium, gives no stability conclusion, or lists slope directions without explaining the motion toward the equilibrium from both sides.'
+        methods: [equation-and-field-signs]
         examples:
-          earning: {response: 'At room temperature the slope is zero, and nearby temperatures move toward it, so it is stable.', verdict: 'Earned: identifies the equilibrium and its attracting direction.'}
-          not_earning: {response: 'The equilibrium at 20 degrees Celsius is unstable.', verdict: 'Not earned: the nearby field segments point toward the equilibrium.'}
+          earning: {response: 'The flat row at \(T=20\) gives a constant solution. Just above that row a solution falls toward 20, and just below it a solution rises toward 20. Both get closer, so the equilibrium is stable.', verdict: 'Earned: explains how local slopes bring solutions closer to the equilibrium from either side.'}
+          not_earning: {response: 'The slopes are negative above \(T=20\), zero at \(T=20\), and positive below \(T=20\).', verdict: 'Not earned: lists the signs without explaining their effect on solutions or classifying stability.'}
   - part: b
     slot: {strand: u2-tangent-line, calculator: {class: none, ops: []}, answer_form: equation, check: structural, method_named: false, seconds: 180}
     tags: {unit: 2, skill_groups: ["1.E-1.F"]}
     stem:
-      - {type: paragraph, text: 'Write the equation of the tangent line to the temperature solution at the initial time.'}
-    task: 'Write the equation of the tangent line to the temperature solution at the initial time'
+      - {type: paragraph, text: 'Write the equation of the tangent line to the temperature solution at the initial time. Show how you found the slope and state its units.'}
+    task: 'Write the equation of the tangent line to the temperature solution at the initial time. Show how you found the slope and state its units.'
     skeleton: Form a tangent line from an initial value and the derivative supplied by a differential equation.
     bindings: []
     answer: {text: 'T = 80 − 6t'}
@@ -95,11 +98,11 @@ parts:
         skill_group: "1.E-1.F"
         kind: procedure
         earns: 'Substitutes the initial temperature into the differential equation and obtains a tangent slope of \(-6\) degrees Celsius per hour.'
-        not_earned: 'Uses the wrong sign, fails to substitute the initial temperature, or treats the rate as a temperature.'
+        not_earned: 'Uses the wrong sign, fails to substitute the initial temperature, or gives incorrect or missing slope units.'
         methods: [point-slope-tangent, linearization]
         examples:
           earning: {response: '\(dT/dt\) at \(t = 0\) is \(-(80 - 20)/10 = -6\) degrees Celsius per hour.', verdict: 'Earned: correctly evaluates the instantaneous rate.'}
-          not_earning: {response: '\(dT/dt\) at \(t = 0\) is \(6\).', verdict: 'Not earned: the rate has the wrong sign.'}
+          not_earning: {response: '\(dT/dt\) at \(t = 0\) is \(-(80 - 20)/10 = -6\).', verdict: 'Not earned: the calculation is correct but the slope units are missing.'}
       - id: b2
         skill_group: "1.E-1.F"
         kind: answer
