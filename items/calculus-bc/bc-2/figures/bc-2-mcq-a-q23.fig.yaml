@@ -1,18 +1,18 @@
 schema_version: 1
 id: bc-2-mcq-a-q23
 kind: region
-title: Base region under y = 4 - x squared
+title: Base region under y = 9 - x squared
 window:
   x: [-3, 3]
-  y: [-1, 5]
+  y: [-1, 10]
 grid:
   step: 1
 scale: 42
 curves:
   - id: upper
-    expr: 4-x^2
-    domain: [-2, 2]
-    label: {text: y = 4 - x², x: "0.7", y: "3.8"}
+    expr: 9-x^2
+    domain: [-3, 3]
+    label: {text: y = 9 - x², x: "1.4", y: "7.1"}
   - id: lower
     expr: "0"
     domain: [-3, 3]
@@ -20,5 +20,5 @@ curves:
 region:
   upper: upper
   lower: lower
-  from: -2
-  to: 2
+  from: -3
+  to: 3

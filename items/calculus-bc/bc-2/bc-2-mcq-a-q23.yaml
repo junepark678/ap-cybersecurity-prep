@@ -23,28 +23,28 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      The base of a solid is the region bounded by \(y=4-x^2\) and the x-axis, as shown. Cross sections
+      The base of a solid is the region bounded by \(y=9-x^2\) and the x-axis, as shown. Cross sections
       perpendicular to the x-axis are squares. Which integral gives the volume of the solid?
   - type: figure
 figure:
   spec: figures/bc-2-mcq-a-q23.fig.yaml
   svg: figures/bc-2-mcq-a-q23.svg
   alt: >-
-    Graph of y = 4 - x² and y = 0 with the region between them shaded from x = −2 to x = 2, and no marked points.
+    Graph of y = 9 - x² and y = 0 with the region between them shaded from x = −3 to x = 3, and no marked points.
   long_description: >-
-    Reading from left to right, the curve y = 4 - x² starts at (−2, 0), rises to a high point at (0, 4) and falls to (2, 0). Reading from left to right, the curve y = 0 starts at (−3, 0), stays level to (3, 0). The curve y = 0 lies on the x-axis from x = −3 to x = 3. The shaded region is bounded above by the curve y = 4 - x² and below by the curve y = 0; the two curves meet at (−2, 0) on the left and (2, 0) on the right, and the region lies between them.
+    Reading from left to right, the curve y = 9 - x² starts at (−3, 0), rises to a high point at (0, 9) and falls to (3, 0). Reading from left to right, the curve y = 0 starts at (−3, 0), stays level to (3, 0). The curve y = 0 lies on the x-axis from x = −3 to x = 3. The shaded region is bounded above by the curve y = 9 - x² and below by the curve y = 0; the two curves meet at (−3, 0) on the left and (3, 0) on the right, and the region lies between them.
 options:
-  A: '\(\int_{-2}^{2}(4-x^2)\,dx\)'
-  B: '\(\int_{-2}^{2}(4-x^2)^2\,dx\)'
-  C: '\(\int_{0}^{4}(4-y^2)^2\,dy\)'
-  D: '\(2\int_{-2}^{2}(4-x^2)^2\,dx\)'
+  A: '\(\int_{-3}^{3}(9-x^2)\,dx\)'
+  B: '\(\int_{-3}^{3}(9-x^2)^2\,dx\)'
+  C: '\(\int_{0}^{9}(9-y^2)^2\,dy\)'
+  D: '\(2\int_{-3}^{3}(9-x^2)^2\,dx\)'
 key: B
 solution:
   - type: paragraph
     text: >-
-      The upper curve meets the x-axis when \(4-x^2=0\), at x-values −2 and 2. At each x, the square's
-      side is the vertical distance \(4-x^2\) from the x-axis to the curve, so its area is
-      \((4-x^2)^2\). Integrating these cross-sectional areas over the base interval gives option B.
+      The upper curve meets the x-axis when \(9-x^2=0\), at x-values −3 and 3. At each x, the square's
+      side is the vertical distance \(9-x^2\) from the x-axis to the curve, so its area is
+      \((9-x^2)^2\). Integrating these cross-sectional areas over the base interval gives option B.
   - type: paragraph
     text: >-
       A integrates side lengths rather than square areas. C uses y as the slicing variable and an
@@ -57,14 +57,14 @@ distractors:
   - {option: C, error: use-horizontal-slice-width, note: Treats the vertical coordinate as the integration variable without deriving the horizontal slice width.}
   - {option: D, error: double-count-sections, note: Multiplies every cross-sectional area by two.}
 skeleton: Integrate the squared vertical distance between a curve and an axis to obtain volume from square cross sections.
-params: {height: 4, zero: 0, region_from: -2, region_to: 2}
+params: {height: 9, zero: 0, power: 2, region_from: -3, region_to: 3}
 bindings:
   - in: stem
     text: >-
-      The base of a solid is the region bounded by \(y=<<height>>-x^2\) and the x-axis, as shown.
+      The base of a solid is the region bounded by \(y=<<height>>-x^<<power>>\) and the x-axis, as shown.
   - in: figure
     at: curves.upper.expr
-    text: <<height>>-x^2
+    text: <<height>>-x^<<power>>
   - in: figure
     at: curves.lower.expr
     text: <<zero>>

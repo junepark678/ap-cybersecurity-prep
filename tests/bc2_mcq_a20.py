@@ -148,10 +148,11 @@ def check_q22() -> dict[str, Any]:
 
 def check_q23() -> dict[str, Any]:
     item = load("bc-2-mcq-a-q23")
-    height, zero, left, right = inputs(
+    height, zero, power, left, right = inputs(
         item,
         "height",
         "zero",
+        "power",
         "region_from",
         "region_to",
         task="Which integral gives the volume of the solid?",
@@ -159,9 +160,9 @@ def check_q23() -> dict[str, Any]:
             bound(
                 "stem",
                 "The base of a solid is the region bounded by "
-                "\\(y=<<height>>-x^2\\) and the x-axis, as shown.",
+                "\\(y=<<height>>-x^<<power>>\\) and the x-axis, as shown.",
             ),
-            bound("figure", "<<height>>-x^2", "curves.upper.expr"),
+            bound("figure", "<<height>>-x^<<power>>", "curves.upper.expr"),
             bound("figure", "<<zero>>", "curves.lower.expr"),
             bound("figure", "y = <<zero>>", "curves.lower.label"),
             bound("figure", "y = <<height>> - x²", "curves.upper.label"),
@@ -169,6 +170,7 @@ def check_q23() -> dict[str, Any]:
             bound("figure", "<<region_to>>", "region.to"),
         ],
     )
+    need(power == 2, "this square-cross-section item uses a quadratic upper curve")
     need(left < 0 < right and height > zero, "the region must have positive height and span zero")
     need(
         left * left == right * right == height - zero, "bounds must be the curve-axis intersections"
@@ -193,10 +195,10 @@ def check_q23() -> dict[str, Any]:
     )
     need(abs(gauss_kronrod(area, low, high) - answer) < 1e-10, "cross-section integral")
     expected_options = {
-        "A": r"\int_{-2}^{2}(4-x^2)\,dx",
-        "B": r"\int_{-2}^{2}(4-x^2)^2\,dx",
-        "C": r"\int_{0}^{4}(4-y^2)^2\,dy",
-        "D": r"2\int_{-2}^{2}(4-x^2)^2\,dx",
+        "A": r"\int_{-3}^{3}(9-x^2)\,dx",
+        "B": r"\int_{-3}^{3}(9-x^2)^2\,dx",
+        "C": r"\int_{0}^{9}(9-y^2)^2\,dy",
+        "D": r"2\int_{-3}^{3}(9-x^2)^2\,dx",
     }
     normalized = {
         letter: text.replace("\\(", "").replace("\\)", "").replace(" ", "")
