@@ -25,9 +25,9 @@ stem:
   text: The derivative of a function is \(f'(x)=e^x(x-1)(x-3)\). How many points of inflection does the graph of \(f\) have?
 options:
   A: \(2\)
-  B: \(7\)
-  C: \(11\)
-  D: \(16\)
+  B: \(0\)
+  C: \(1\)
+  D: \(4\)
 key: A
 solution:
 - type: paragraph
@@ -45,8 +45,8 @@ distractors:
   error: count-one-root
   note: Finds only one of the two real zeros of the quadratic factor.
 - option: D
-  error: count-first-derivative-zeros
-  note: Counts the zeros of f' as inflection points without differentiating f'.
+  error: double-count-turning-points
+  note: Counts each of the two sign changes twice.
 skeleton: Differentiate an exponential times a quadratic and count sign-changing zeros of the result.
 params: {linear_root_a: 1, linear_root_b: 3}
 bindings:

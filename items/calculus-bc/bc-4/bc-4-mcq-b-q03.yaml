@@ -24,14 +24,14 @@ stem:
 - type: paragraph
   text: A small inspection cart moves in a straight horizontal corridor at a constant rate while its height changes. Its horizontal position is x(t)=2t meters and its height is y(t)=e^t meters for 0≤t≤1 minute. What distance does the cart travel during this minute, to the nearest thousandth of a meter?
 options:
-  A: \(2.607\)
-  B: \(2.718\)
-  C: \(2.828\)
-  D: \(3.142\)
+  A: \(2.663\)
+  B: \(3.375\)
+  C: \(3.718\)
+  D: \(7.195\)
 key: A
 solution:
 - type: paragraph
-  text: The speed is \(\sqrt{(dx/dt)^2+(dy/dt)^2}=\sqrt{4+e^{2t}}\). The distance is the integral of this speed from 0 to 1, approximately 2.607 meters.
+  text: The speed is \(\sqrt{(dx/dt)^2+(dy/dt)^2}=\sqrt{4+e^{2t}}\). The distance is the integral of this speed from 0 to 1, approximately 2.663 meters.
 methods:
 - name: parametric-speed-integral
   summary: Differentiate each coordinate, form the speed, and numerically integrate over the time interval.
@@ -39,13 +39,13 @@ methods:
   summary: Apply the arc-length formula to the parametric path and evaluate the definite integral numerically.
 distractors:
 - option: B
-  error: use-vertical-change-only
-  note: Reports the change in height and ignores horizontal travel.
+  error: final-speed-rectangle
+  note: Uses the final speed as a constant across the full interval.
 - option: C
-  error: add-component-changes
-  note: Adds horizontal displacement to a mistaken underestimate of vertical displacement.
+  error: add-component-displacements
+  note: Adds horizontal and vertical displacements instead of integrating speed.
 - option: D
-  error: omit-square-root-speed
+  error: integrate-squared-speed
   note: Integrates the sum of squared component rates instead of its square root.
 skeleton: Integrate the speed of a parametric exponential path over a fixed time interval.
 scenario: {setting: narrow inspection corridor, objects: [small inspection cart, corridor floor]}
@@ -62,4 +62,4 @@ calculator_path:
   expr: sqrt(4+e^(2*x))
   from: '0'
   to: '1'
-  reads: The definite integral is approximately 2.607 meters.
+  reads: The definite integral is approximately 2.663 meters.
