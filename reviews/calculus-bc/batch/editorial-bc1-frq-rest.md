@@ -229,7 +229,99 @@ rules and machine checks identified in E-1 through E-9 before approval.
 - E-5. a-q01 b: changed the time from 9 to 7.7, where L(7.7) ≈ 33.788 and S(7.7) = 33.1 (net rate 0.688, increasing), so the bound sin > 1/2 (L > 33) cannot decide it and the evaluate operation is needed. Parts a, c and d are unchanged. The answer, solution, rubric, calculator path and machine check were recomputed, and the check tests that the sin bound falls short. The answer only shows that the maximum of part c is after 7.7 (7.785 is not stated); this is recorded in the ledger clue screen.
 - E-6. a-q01: the c2 and d2 earning examples now carry the work of c1 and d1; c3 `follows` c1 (a miss in c1 costs at most two points) and c1 accepts a sign chart that locates the zero; d1 and d2 accept (1/6) times the integral of L′ with the same meaning and unit.
 - E-7. b-q02: part b now says "the point on the curve near (10, 2) with x-coordinate 9.9" (bindings and the machine constant updated); a, b, c and d list the explicit branch y = (x − √(216 − 2x²))/3 as an equivalent method, a2 accepts dy/dx on either side, b1 accepts any form of the tangent line, and c1 and c3 accept the greatest-y argument from (x − y)² + 2y² = 72 with no fixed denominator.
-- E-8. `tests/bc_machine_frq.py` now compares the whole answer text of every keyed part with text built from the recomputed value: a-q01 a to d, b-q02 b to d, b-q03 a, b and d, and b-q04 a (the ellipsis is required), b (square brackets and both end points) and c. The seven mutants of the report, and the wrong direction of a-q01 b, are in `MUTANT_ANSWERS` (28 cases) and each fails the check.
+- E-8. `tests/bc_machine_frq.py` now compares the whole answer text of every keyed part with text built from the recomputed value: a-q01 a to d, b-q02 b to d, b-q03 a, b and d, and b-q04 a (the ellipsis is required), b (square brackets and both end points) and c. The seven mutants of the report, and the wrong direction of a-q01 b, are in `MUTANT_ANSWERS` (27 cases: the 20 earlier ones, with the wrong direction of a-q01 b flipped in place, and the 7 new text mutants) and each fails the check.
 - E-9. a-q01 c: the second method finds the root by the secant rule on the typed expression and integrates to it (both roots are compared). b-q03 a: the second method follows the gap to the cap, g(1 − hy/den), with no table. b-q03 c: method 1 puts the answer into the equation as written, method 2 puts it into the separated integral; neither calls the other's function, and the Runge-Kutta run is an extra check. b-q04 b: the radius is found from the growth of the terms (bisection) and rounded to a fraction before the end points are summed. b-q04 c: method 2 is the term of the arctangent series, (1/2)⁷ / (3 · 7), which uses no coefficient of f.
 - E-10. Kept as drafted (CONTRIVED): the rounded 7.785 is an exact sign boundary only in a 0.0001 interval and the answer is stable.
 - E-11. Kept (CONTRIVED); the partial-projection test in `tests/test_bc_frq.py` already asserts both warning messages through the API.
+
+## Re-check (round 2)
+
+**CHANGES** at `35f02155e03f05c83cb0544c7613cf8d714a770d`, including `c8154c3e`.
+I used the repository and general calculus only. I worked from the stems before opening the keys
+at this head. The review brief already described several answers, so these are editorial checks.
+The 17 requested Part B criteria and their 34 examples give the intended decisions on the supplied
+responses. Three issues remain in the solution or the handling of other valid student work.
+
+### Findings at the new head
+
+| ID | Tag | Location | Evidence and correction |
+|---|---|---|---|
+| E-1 | REALISTIC | b-q03:183 | The new worked proof says T′(y) > 0 throughout [3,4]. Substitution gives T′(4) = 2 − 4/2 = 0. State that T′ is positive on [3,4) and zero at 4, so T is strictly increasing on [3,4]. The comparison and answer stand. |
+| E-4 | REALISTIC | b-q04:216–220, 228–240, 256–264 | The geometric method earns b1, yet b1's written setup lists only the two limit tests and b2 still demands a limit. A student can write “The geometric expansion of f′ requires 9x² < 1. Integration preserves its radius, so R = 1/3,” then test both endpoints correctly. This matches the listed method and has no limit to evaluate. Include the geometric condition in b1 setup and explicitly credit its solution plus preservation of radius in b2. |
+| E-7 | REALISTIC | b-q02:79–89, 105–114 | Part (b) is fixed. In (a), a1 now accepts differentiation of an equivalent equation but still rejects a nonzero right side. For example, x² + 3y² = 72 + 2xy gives 2x + 6yy′ = 2y + 2xy′, a correct response that meets both rules. Restrict that rejection to differentiating the constant 72 incorrectly. In a2 replace “alone on the left” with “isolated on either side” to agree with the later permission. |
+
+The scoring conflicts matter under the authoring guide's F2 rule at lines 455–465. A valid listed
+method should earn credit even when it omits work specific to a different method.
+
+### Prompt calculations and disposition
+
+- **E-1, partial.** For 3 ≤ y < 4, y″ = (2 − y)y′ < 0. The first tangent gives f(1/2) < 15/4.
+  The next tangent and monotonicity give f(1) < T(f(1/2)) < T(15/4) = 255/64. Direct
+  comparison with 12e²/(1 + 3e²) reduces to e² < 85. The b1 pair distinguishes the chain rule
+  from a missing y′. The b2 pair distinguishes the two-step argument from concavity alone,
+  and b2 follows b1. Correct the endpoint statement above.
+- **E-2, closed.** Integration from the initial point gives ln(y/(4 − y)) − ln 3 = 2x.
+  Substitution in 4/(1 + Ce^(−2x)) gives the same solution with C = 1/3. The four pairs
+  distinguish division from multiplication, the factor 1/4, use of the initial condition,
+  and a solved expression from an implicit one. The positive initial ratio justifies c4.
+- **E-3, closed.** Integrating the geometric expansion gives x − 3x³ + 81x⁵/5 − 729x⁷/7
+  and (−9)ⁿx^(2n+1)/(2n+1) for n ≥ 0. The alternatives using derivatives and arctan(3x)/3
+  are credited. The pairs isolate alternating signs, division by the new powers and the
+  indexed term. Only a2 charges a missing fourth term.
+- **E-4, partial.** The ratio limit is 9x² away from zero. At ±1/3 the series has terms
+  ±(−1)ⁿ/[3(2n+1)], giving the closed interval. The b examples distinguish the correct
+  ratio, the solved inequality and the endpoint tests. The provisional open interval is
+  allowed. At 1/6 the magnitudes 1/[6·4ⁿ(2n+1)] decrease to zero with ratio below 1/4.
+  The fourth term is −1/2688. The c examples distinguish its magnitude from 1/480
+  and a full test from mere alternation. The prompt now requests those checks.
+- **E-5, closed.** Direct radian evaluation gives L(7.7) = 33.787908203816 to 12 decimals,
+  S(7.7) = 33.1, and net +0.687908203816 tons/h, so the amount increases. The derivative
+  of the net rate is about −8.035 and answers a different question. The familiar-angle
+  bound sin(77/30) > 1/2 gives L > 33, short of the comparison with 33.1. A more involved
+  hand estimate is possible. The sign is sufficiently close for the planned evaluation.
+  A primitive of the net rate and bisection give 106.471929174 tons in (a) and a maximum
+  268.212892058 tons at 7.785126555 h in (c). Part (d) gives 3 sin 2 = 2.727892280 tons/h².
+  I compared the four slots, calculator operations and all nine point IDs, kinds and skill
+  groups programmatically against the frozen blueprint. All matched.
+
+| Part | Calculator operations | Point IDs and kinds |
+|---|---|---|
+| a | integral | a1 setup, a2 units |
+| b | evaluate | b1 procedure, b2 justification |
+| c | root, integral | c1 setup, c2 procedure, c3 justification |
+| d | evaluate | d1 interpretation, d2 units |
+
+- **E-6, closed.** The c2 and d2 examples include the required prior work. The zero may be
+  shown by a sign chart, c3 follows c1, and both d points accept the mean of L′.
+- **E-7, partial.** The minus branch (x − √(216 − 2x²))/3 has slope 2 at x = 10.
+  The local line is y = 2x − 18 and gives 9/5. The b pairs reject the reciprocal slope
+  and the wrong increment sign. The question identifies the nearby branch. See (a) above.
+- **E-8, closed for all seven probes.** I changed only answer text in memory, keeping each
+  numeric field intact. The unmodified checks rejected 106.473, 7.875, tangent slope 3,
+  245/64, the missing ellipsis, the open interval and 1/480 separately.
+- **E-9, closed.** I checked the secant root with quadrature, the gap recurrence, numerical
+  integration of the separated equation, the radius estimate from term growth and the
+  arctangent fourth term. Each supplies an independent result for comparison.
+
+### Verification at the new head
+
+- **CONTRIVED follow-up on E-8 reporting.** The focused run collected 27 cases, all passing.
+  The previous 20 already included the direction test, which changed in place. Seven cases
+  were added. Full-string equality also overstates the checks on editorial prose. For example,
+  changing (2 − y) to (2 + y) in b-q03(b) survived the prefix and substring checks at
+  `tests/bc_machine_frq.py:1246–1248`. Part (d) checks a prefix at line 1317. F5 assigns
+  these editorial parts no machine key. This limits the claim about coverage.
+- `uv run apcy blueprint bc items check bc-1` passed 48 items. Fresh `items hashes bc-1`
+  followed by `ledger reviews/calculus-bc/bc-1/checks.yaml --hashes` passed 65 rows.
+- `uv run apcy blueprint bc items plan bc-1` and `uv run apcy compile-plan` succeeded.
+  The compiled plan digest was `660e803d8bfb691fd3134fe3f3e1f02f5151080f51bd821db14e3b9019760518`.
+- `uv run pytest -q tests/test_bc*.py tests/test_dupes*.py` passed 1,256 tests in 135.42 s.
+- `uv run pytest -q tests/test_bc_machine_frq.py -k changed_answer_or_rubric_value` passed 27 cases, with 23 deselected.
+
+### Author response (round 2)
+
+- E-1. b-q03 b: the solution, answer, rubric (b2 and the method summary) and the earning example now say that T′(y) = 2 − y/2 is positive on [3, 4) and zero only at 4, so T is strictly increasing on [3, 4]; the machine check's statement test follows the new wording.
+- E-4. b-q04 b: the b1 setup text lists the geometric condition |−9x²| < 1 for the series of f′; b2 is earned on the geometric route with no limit (the radius is kept by integration), and the "limit that keeps n in it" rejection applies to the ratio and root routes only. The ratio route is unchanged.
+- E-7. b-q02 a: a1 accepts any correct implicit-differentiation equation with the terms on either side (the example 2x + 6y·dy/dx = 2y + 2x·dy/dx is given) and rejects only a differentiated constant 72 with a nonzero value; a2 says dy/dx is isolated on one side, either side, which removes the contradiction.
+- Count. The focused run collects 27 cases for `changed_answer_or_rubric_value`: `MUTANT_ANSWERS` has 20 earlier cases (the PR description's 21 counted the `changed_answer_value` test) plus the 7 new text mutants. The round-1 line above said 28 for the same list and is corrected to 27; no mutant is missing.
+- Editorial prose. The statement parts (b-q03 b and d, b-q02 d) keep prefix and substring checks only, as F5 assigns them no machine key.

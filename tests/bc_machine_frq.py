@@ -1244,7 +1244,7 @@ def check_b_q03() -> dict[str, dict[str, Any]]:
     need(math.exp(2) < 85 and float(first) > 12 * math.exp(2) / (1 + 3 * math.exp(2)), "e^2 < 85")
     need(
         part_b["answer"]["text"].startswith("Greater than f(1): f is concave down (")
-        and "increases with y on [3, 4]" in part_b["answer"]["text"],
+        and "strictly increasing on [3, 4]" in part_b["answer"]["text"],
         f"the statement of part b: {part_b['answer']['text']!r}",
     )
 

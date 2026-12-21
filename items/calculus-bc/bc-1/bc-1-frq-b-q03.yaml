@@ -160,7 +160,7 @@ parts:
         text: >-
           Is the approximation less than \(f(<<b_end>>)\) or greater than \(f(<<b_end>>)\)
     answer:
-      text: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx < 0), so each step ends above the graph, and the second step, which starts higher than the graph, still ends above it because 2y − y²/4 increases with y on [3, 4]'
+      text: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx < 0), so each step ends above the graph, and the second step, which starts higher than the graph, still ends above it because 2y − y²/4 is strictly increasing on [3, 4] (its derivative 2 − y/2 is positive on [3, 4))'
     solution:
       - type: paragraph
         text: >-
@@ -180,7 +180,7 @@ parts:
           The second step starts at \(\left(\frac{1}{2}, \frac{15}{4}\right)\), which is above the
           graph, so concavity alone does not compare it with \(f(1)\). One step of size
           \(\frac{1}{2}\) takes the value \(y\) to \(T(y) = y + \frac{1}{2}\cdot\frac{y(4 - y)}{2} = 2y - \frac{y^2}{4}\),
-          and \(T'(y) = 2 - \frac{y}{2} > 0\) on \([3, 4]\), so a higher start gives a higher end.
+          and \(T'(y) = 2 - \frac{y}{2} > 0\) on \([3, 4)\) (it is 0 only at 4), so \(T\) is strictly increasing on \([3, 4]\) and a higher start gives a higher end.
       - type: math-display
         tex: 'f(1) < T\left(f\left(\tfrac{1}{2}\right)\right) < T\left(\tfrac{15}{4}\right) = \frac{255}{64}'
       - type: paragraph
@@ -195,7 +195,7 @@ parts:
         summary: >-
           Differentiate the differential equation to get d²y/dx² = (2 − y) dy/dx, note y stays
           above 2 and dy/dx stays positive, so f is concave down; then follow the two steps: the
-          first ends above the graph, and the step map T(y) = 2y − y²/4 is increasing on [3, 4], so
+          first ends above the graph, and the step map T(y) = 2y − y²/4 is strictly increasing on [3, 4] (T′ = 2 − y/2 > 0 on [3, 4)), so
           the second ends above the graph too.
       - name: explicit-solution-comparison
         summary: >-
@@ -235,12 +235,12 @@ parts:
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Concludes that the approximation is greater than \(f(1)\), with a reason that covers both
-          steps: \(f\) is concave down (\(y > 2\) and \(\frac{dy}{dx} > 0\) give a negative second
-          derivative), and the second step, which starts above the graph, still ends above it
-          because the new value increases with the starting value on \([3, 4]\). Comparing with
-          \(f(1) = \frac{12e^2}{1 + 3e^2}\) (since \(e^2 < 85\)) is equally valid. A conclusion that
-          follows from the student's own point b1 earns the point.
+          Concludes that the approximation is greater than \(f(1)\), with a reason for both steps:
+          \(f\) is concave down (\(y > 2\), \(\frac{dy}{dx} > 0\)), and the second step, which starts
+          above the graph, still ends above it because the new value is strictly increasing in the
+          start on \([3, 4]\) (derivative positive on \([3, 4)\)). The explicit comparison with
+          \(f(1)\) (\(e^2 < 85\)) is equally valid. A conclusion that follows from the student's own
+          b1 earns the point.
         not_earned: >-
           A conclusion with no reason, concavity of \(f\) alone with no account of the second step
           (which starts off the graph), a reason that says only that the solution is increasing, a
@@ -252,8 +252,8 @@ parts:
           earning:
             response: >-
               \(y > 2\), \(\frac{dy}{dx} > 0\), so \(\frac{d^2y}{dx^2} < 0\) and \(\frac{15}{4} > f\left(\frac{1}{2}\right)\).
-              As \(2y - \frac{y^2}{4}\) increases on \([3, 4]\), the second value is above the tangent
-              value at the graph point, which is above \(f(1)\).
+              \(2y - \frac{y^2}{4}\) is strictly increasing on \([3, 4]\), so the second value is above
+              the tangent value at the graph point, which is above \(f(1)\).
             verdict: >-
               Earned: the sign of the second derivative on the interval and the effect of the second
               step's higher start are both given.

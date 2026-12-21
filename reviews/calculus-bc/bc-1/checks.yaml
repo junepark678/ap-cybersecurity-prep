@@ -2575,7 +2575,7 @@ rows:
 - item: bc-1-frq-b-q02
   part: a
   response_format: paper
-  item_hash: f6d3c4eb6d35c2f166ab70342705d91485391eb01f8338ef0dec887ec56a1df2
+  item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -2826,13 +2826,13 @@ rows:
 - item: bc-1-frq-b-q03
   part: b
   response_format: paper
-  item_hash: ea21873d7670beb2ba3c9151db302e03b6ec4160adaf4980e39f58f4903cf27c
+  item_hash: 63aea99d8d6580fedcc2c1693c02099a54bcfae8b31760ffd21e6c6690b8b574
   author:
     model: claude-sonnet-5-5
     family: claude
   reference_answer: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx < 0), so each step
     ends above the graph, and the second step, which starts higher than the graph, still ends above it
-    because 2y − y²/4 increases with y on [3, 4]'
+    because 2y − y²/4 is strictly increasing on [3, 4] (its derivative 2 − y/2 is positive on [3, 4))'
   points:
   - id: b1
     reference: true
@@ -3030,7 +3030,7 @@ rows:
 - item: bc-1-frq-b-q04
   part: b
   response_format: paper
-  item_hash: 236d1ed9b1551bd82fcf7b474345ec6367e5a7ad93a77b7564b031b05fe168cb
+  item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
   author:
     model: claude-sonnet-5-5
     family: claude

@@ -77,15 +77,16 @@ parts:
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Differentiates both sides with respect to \(x\) correctly: the product rule on \(xy\), the
-          chain rule on \(y^2\) and a right side of 0, as
-          \(2x - 2y - 2x\frac{dy}{dx} + 6y\frac{dy}{dx} = 0\) or an equivalent equation. Equivalent
-          work earns the point: differentiating an equivalent form of the equation, or solving for
-          \(y\) on the branch through \((10, 2)\) and differentiating that function.
+          Differentiates both sides with respect to \(x\) correctly: the product rule on \(xy\) and
+          the chain rule on \(y^2\), as \(2x - 2y - 2x\frac{dy}{dx} + 6y\frac{dy}{dx} = 0\) or any
+          correct equation with the terms on either side (for example
+          \(2x + 6y\frac{dy}{dx} = 2y + 2x\frac{dy}{dx}\)). Equivalent work earns the point:
+          differentiating an equivalent form of the equation, or solving for \(y\) on the branch
+          through \((10, 2)\) and differentiating that function.
         not_earned: >-
           A missing product rule (treating \(x\) as a constant in \(xy\)), a missing chain rule
-          factor on \(y^2\), a right side that is not 0, or a derivative taken with respect to
-          \(y\).
+          factor on \(y^2\), the constant 72 differentiated to a nonzero value, or a derivative
+          taken with respect to \(y\).
         methods: [implicit-differentiation, explicit-branch]
         examples:
           earning:
@@ -103,11 +104,10 @@ parts:
         skill_group: 4.A-4.E
         kind: notation
         earns: >-
-          States the result as an equation with \(\frac{dy}{dx}\) alone on the left and an
-          expression in \(x\) and \(y\) on the right, equal on the curve to
+          States the result as an equation with \(\frac{dy}{dx}\) isolated on one side (either side)
+          and an expression in \(x\) and \(y\) on the other, equal on the curve to
           \(\frac{y - x}{3y - x}\) (for example \(\frac{2y - 2x}{6y - 2x}\)), with the derivative
-          written as \(\frac{dy}{dx}\) or \(y'\) throughout, on either side of the equals sign. The
-          derivative of a stated branch, as an expression in \(x\), is an equivalent result. A
+          written as \(\frac{dy}{dx}\) or \(y'\) throughout. The derivative of a stated branch, as an expression in \(x\), is an equivalent result. A
           result consistent with the student's own differentiation earns the point.
         not_earned: >-
           A result with \(\frac{dy}{dx}\) still in the expression it equals, an expression with no

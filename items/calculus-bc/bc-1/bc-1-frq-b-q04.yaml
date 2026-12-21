@@ -236,7 +236,8 @@ parts:
           infinity, or a comparison of terms with no test named.
         setup: >-
           \(\lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right|\) with \(a_n = \frac{(-9)^n x^{2n+1}}{2n+1}\) written out, or the
-          root test limit of \(|a_n|^{1/n}\).
+          root test limit of \(|a_n|^{1/n}\), or the geometric condition \(\left|-9x^2\right| < 1\)
+          for the series of \(f'\).
         methods: [ratio-test-and-endpoints, root-test-and-endpoints, geometric-radius-and-endpoints]
         examples:
           earning:
@@ -254,13 +255,15 @@ parts:
         skill_group: 3.B-3.D
         kind: procedure
         earns: >-
-          Evaluates the limit, \(9x^2\), and solves \(9x^2 < 1\) for the radius \(\frac{1}{3}\),
-          stating convergence for \(|x| < \frac{1}{3}\) (an open interval is a correct intermediate
-          result here; the final answer is judged in b3). A limit and radius that follow from the
-          student's own ratio earn the point.
+          Solves \(9x^2 < 1\) for the radius \(\frac{1}{3}\) and states convergence for
+          \(|x| < \frac{1}{3}\), after evaluating the limit \(9x^2\) on the ratio or root route. On
+          the geometric route no limit is needed: \(\left|-9x^2\right| < 1\) for \(f'\), with the radius
+          kept by integration. An open interval is a correct intermediate result here (b3 judges the
+          final answer). Results that follow from the student's own b1 earn the point.
         not_earned: >-
-          A limit that keeps \(n\) in it, or a radius that does not follow from the student's ratio
-          (for example 3 or \(\frac{1}{9}\) from \(9x^2\)).
+          On the ratio or root route, a limit that keeps \(n\) in it; on any route, a radius that
+          does not follow from the student's condition (for example 3 or \(\frac{1}{9}\) from
+          \(9x^2\)).
         methods: [ratio-test-and-endpoints, root-test-and-endpoints, geometric-radius-and-endpoints]
         depends: {rule: follows, point: b1}
         examples:
