@@ -2,41 +2,43 @@ schema_version: 1
 revision: bc-2027-r1
 form: bc-4
 id: bc-4-mcq-b-q13
-slot: {number: 13, module: mcq-b, unit: 8, strand: u8-volume-cross-section, skill_group: 1.E-1.F, representation: graphical, figure: region, family: logarithmic, context: none, calculator: {class: active, ops: [intersect, integral]}, answer_form: decimal-3, check: numeric, difficulty: hard, seconds: 220, option_order: natural-numeric, planned_key: C, fingerprint: {task_shape: compute, given: region, concept: cross-section-semicircles-numerical}}
+slot: {number: 42, module: mcq-b, unit: 8, strand: u8-volume-cross-section, skill_group: 1.E-1.F, representation: graphical, figure: region, family: logarithmic, context: none, calculator: {class: active, ops: [intersect, integral]}, answer_form: decimal-3, check: numeric, difficulty: hard, seconds: 220, option_order: natural-numeric, planned_key: C, fingerprint: {task_shape: compute, given: region, concept: cross-section-semicircles-numerical}}
 stem:
-  - {type: paragraph, text: 'A region is bounded by (y=\sqrt{x}) and (y=x/2) from their intersections at (x=0) and (x=4), as shown. Cross sections perpendicular to the (x)-axis are semicircles whose diameters span the region. What is the volume, to three decimal places?'}
+  - {type: paragraph, text: 'A region is bounded by y = sqrt(x) and y = x/2 from their intersections at x = 0 and x = 4, where the curves meet at y = <<top>>. Cross sections perpendicular to the x-axis are semicircles whose diameters span the region. What is the volume, to three decimal places?'}
   - {type: figure}
 figure:
   spec: figures/bc-4-mcq-b-q13.fig.yaml
   svg: figures/bc-4-mcq-b-q13.svg
-  alt: 'The curves y = square root of x and y = x divided by 2 meet at the origin and at (4, 2), enclosing a shaded region.'
-  long_description: 'The curve y = square root of x rises from (0, 0) to (4, 2), concave down. The straight line y = x/2 rises from (0, 0) to (4, 2). Between the endpoints, the square-root curve is above the line. The region between the two curves is shaded, with no other markings.'
+  alt: 'Graph of y = sqrt(x) and y = x/2 with the region between them shaded from x = 0 to x = 4, and 2 marked points.'
+  long_description: 'Reading from left to right, the curve y = sqrt(x) starts at (0, 0), rises to (4, 2). Reading from left to right, the curve y = x/2 starts at (0, 0), rises to (4, 2). The shaded region is bounded above by the curve y = sqrt(x) and below by the curve y = x/2; the two curves meet at (0, 0) on the left and (4, 2) on the right, and the region lies between them. The curve y = sqrt(x) has the marked points (0, 0) and (4, 2).'
 options:
-  A: '1.571'
-  B: '2.094'
-  C: '2.723'
-  D: '4.189'
+  A: '\(0.150\)'
+  B: '\(0.175\)'
+  C: '\(0.209\)'
+  D: '\(0.314\)'
 key: C
 solution:
   - type: paragraph
-    text: 'The cross-sectional area is pi over 8 times the square of the diameter sqrt(x) minus x/2. Integrating from zero to four gives 13 pi over 15, approximately 2.723 cubic units.'
+    text: 'The cross-sectional area is pi over 8 times the square of the diameter sqrt(x) minus x/2. Integrating from zero to four gives pi over 15, approximately 0.209 cubic units.'
 methods:
   - {name: semicircle-cross-sections, summary: 'Square half the vertical distance between the curves, multiply by pi/8, and integrate over the bounded interval.'}
   - {name: calculator-volume-integral, summary: 'Use the displayed intersection bounds and evaluate the semicircle cross-section integral.'}
 distractors:
-  - {option: A, error: omit-radius-square-factor, note: 'Uses an incorrect cross-sectional area factor, halving the correct result.'}
-  - {option: B, error: use-quarter-pi-factor, note: 'Uses pi d squared over 12 rather than the semicircle area pi d squared over 8.'}
-  - {option: D, error: use-full-circle-sections, note: 'Uses full circular cross sections rather than semicircles, doubling the volume.'}
+  - {option: A, error: halve-semicircle-area, note: 'Uses pi d squared over 16, halving the semicircle area.'}
+  - {option: B, error: use-two-thirds-area-factor, note: 'Uses pi d squared over 6, overestimating the semicircular cross-sectional area.'}
+  - {option: D, error: use-full-circle-sections, note: 'Uses pi d squared over 10 rather than pi d squared over 8 for each semicircular cross section.'}
 skeleton: 'Use the distance between the curves as the semicircle diameter and integrate cross-sectional area.'
-params: {left: 0, right: 4}
+params: {left: 0, right: 4, top: 2}
 bindings:
-  - {in: stem, at: '0', text: 'A region is bounded by (y=\sqrt{x}) and (y=x/2) from their intersections at (x=<<left>>) and (x=<<right>>), as shown. Cross sections perpendicular to the (x)-axis are semicircles whose diameters span the region. What is the volume, to three decimal places?'}
+  - {in: stem, at: '0', text: 'A region is bounded by y = sqrt(x) and y = x/2 from their intersections at x = <<left>> and x = <<right>>, where the curves meet at y = <<top>>. Cross sections perpendicular to the x-axis are semicircles whose diameters span the region. What is the volume, to three decimal places?'}
   - {in: figure, at: curves.root.expr, text: 'sqrt(x)'}
+  - {in: figure, at: curves.root.label, text: 'y = sqrt(x)'}
   - {in: figure, at: curves.line.expr, text: 'x/2'}
+  - {in: figure, at: curves.line.label, text: 'y = x/2'}
   - {in: figure, at: region.from, text: '<<left>>'}
   - {in: figure, at: region.to, text: '<<right>>'}
   - {in: path, text: 'pi/8*(sqrt(x)-x/2)^2'}
-task: 'A region is bounded by y = square root of x and y = x/2 from x = 0 to x = 4. Cross sections perpendicular to the x-axis are semicircles whose diameters span the region. What is the volume, to three decimal places?'
+task: 'What is the volume, to three decimal places?'
 calculator_path:
   - {op: intersect, exprs: ['sqrt(x)', 'x/2'], interval: ['0', '4'], reads: 'The curves meet at x = 0 and x = 4.'}
-  - {op: integral, expr: 'pi/8*(sqrt(x)-x/2)^2', from: '0', to: '4', reads: 'The volume is 2.722713633..., which rounds to 2.723.'}
+  - {op: integral, expr: 'pi/8*(sqrt(x)-x/2)^2', from: '0', to: '4', reads: 'The volume is pi/15 = 0.209439510..., which rounds to 0.209.'}

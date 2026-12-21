@@ -2,14 +2,14 @@ schema_version: 1
 revision: bc-2027-r1
 form: bc-4
 id: bc-4-mcq-b-q12
-slot: {number: 12, module: mcq-b, unit: 6, strand: u6-integral-properties, skill_group: 1.E-1.F, representation: analytic, figure: none, family: algebraic, context: none, calculator: {class: active, ops: [integral, evaluate]}, answer_form: decimal-3, check: numeric, difficulty: hard, seconds: 220, option_order: natural-numeric, planned_key: A, fingerprint: {task_shape: solve-parameter, given: formula, concept: constant-making-net-integral-zero}}
+slot: {number: 41, module: mcq-b, unit: 6, strand: u6-integral-properties, skill_group: 1.E-1.F, representation: analytic, figure: none, family: algebraic, context: none, calculator: {class: active, ops: [integral, evaluate]}, answer_form: decimal-3, check: numeric, difficulty: hard, seconds: 220, option_order: natural-numeric, planned_key: A, fingerprint: {task_shape: solve-parameter, given: formula, concept: constant-making-net-integral-zero}}
 stem:
-  - {type: paragraph, text: 'A value of (c) makes the net signed area between (y=x^2) and (y=cx) on (0leq xleq 2) equal to zero. What is (c), to three decimal places?'}
+  - {type: paragraph, text: 'A value of c makes the net signed area between y = x^2 and y = cx on 0 <= x <= 2 equal to zero. What is c, to three decimal places?'}
 options:
-  A: '1.333'
-  B: '0.667'
-  C: '2.000'
-  D: '2.667'
+  A: '\(1.333\)'
+  B: '\(1.571\)'
+  C: '\(1.828\)'
+  D: '\(2.236\)'
 key: A
 solution:
   - {type: math-display, tex: '\int_0^2 (x^2-cx)\,dx=\frac83-2c=0,\quad c=\frac43\approx1.333'}
@@ -18,15 +18,15 @@ methods:
   - {name: signed-integral-equation, summary: 'Integrate the difference of the two functions and solve the zero-net-area equation.'}
   - {name: calculator-integral-parameter, summary: 'Use the definite-integral operation to evaluate the expression and solve the resulting linear equation.'}
 distractors:
-  - {option: B, error: halve-parameter, note: 'Divides the required coefficient by two after confusing the interval width with the coefficient.'}
+  - {option: B, error: use-wrong-integral-sign, note: 'Uses the interval midpoint as the coefficient instead of solving the signed-integral equation.'}
   - {option: C, error: use-upper-bound-as-coefficient, note: 'Uses the right endpoint as the parameter without setting the net signed area to zero.'}
   - {option: D, error: add-curve-areas, note: 'Adds the magnitudes of the two integrals instead of equating the signed difference to zero.'}
 skeleton: 'Set the signed integral of the difference equal to zero and solve for the parameter.'
 params: {left: 0, right: 2}
 bindings:
-  - {in: stem, at: '0', text: 'A value of (c) makes the net signed area between (y=x^2) and (y=cx) on <<left>>\leq x\leq<<right>> equal to zero. What is (c), to three decimal places?'}
-  - {in: path, text: 'x^2-c*x'}
-task: 'A value of c makes the net signed area between y = x^2 and y = cx on 0 ≤ x ≤ 2 equal to zero. What is c, to three decimal places?'
+  - {in: stem, at: '0', text: 'A value of c makes the net signed area between y = x^2 and y = cx on <<left>> <= x <= <<right>> equal to zero. What is c, to three decimal places?'}
+  - {in: path, text: 'x^2-(4/3)*x'}
+task: 'A value of c makes the net signed area between y = x^2 and y = cx on 0 <= x <= 2 equal to zero. What is c, to three decimal places?'
 calculator_path:
-  - {op: integral, expr: 'x^2-c*x', from: '0', to: '2', reads: 'The integral is 8/3 - 2c; setting it to zero gives c = 1.333333333...'}
+  - {op: integral, expr: 'x^2-(4/3)*x', from: '0', to: '2', reads: 'At the solved coefficient 4/3, the definite integral is zero.'}
   - {op: evaluate, expr: '4/3', reads: 'The value rounds to 1.333.'}
