@@ -1,6 +1,6 @@
 # BC-1 assembly and print proof
 
-The source for this proof is commit `966b409e2df762f3372946140e59499260c16732`.
+The source for this proof is commit `97fa5b0988ef1ae4159462e643da26db9c774d36`.
 The compiled plan digest is `d7a126a8f5443b392dcc744ca95e403ed24a8a75732711e09a31a640cf4c8d6f`.
 The [review ledger](checks.yaml) identifies each independent solve and adjudication. The
 [authoring guide](../../../docs/drafting/calculus-bc-authoring.md) and
@@ -70,13 +70,13 @@ the local estimate. Round only the final result to the nearest tenth, with ties 
 | booklet-frq-a | 3 / 27,433 | 3 / 27,488 |
 | sheet-frq-a | 1 / 12,888 | 1 / 12,879 |
 | responses-frq-a | 9 / 22,814 | 9 / 22,828 |
-| review-frq-a | 3 / 41,033 | 3 / 41,061 |
+| review-frq-a | 3 / 41,009 | 3 / 41,067 |
 | booklet-frq-b | 5 / 40,603 | 5 / 40,580 |
 | sheet-frq-b | 1 / 13,665 | 1 / 13,656 |
 | responses-frq-b | 16 / 27,662 | 16 / 27,625 |
-| review-frq-b | 7 / 70,631 | 7 / 70,598 |
+| review-frq-b | 7 / 70,576 | 7 / 70,574 |
 | local-tally | 1 / 15,500 | 1 / 15,466 |
-| **Total** | **73 / 562,892** | **76 / 565,424** |
+| **Total** | **73 / 562,813** | **76 / 565,406** |
 
 `content-sha256.txt` covers the source, compiled package, PDFs and print inventories. It omits
-run-specific TeX logs. Its SHA-256 is `6321abe520c29e43777db76605a0ee3efad2befd463d1775fb4dcc5684b0b4f5`.
+run-specific TeX logs. Its SHA-256 is `0dd62d16613ec6dc12f8f65d3c70cc28f799a631ef7aab3b413edbeec16ee811`.
