@@ -1,0 +1,13 @@
+schema_version: 1
+id: sat-2-m2-lower-q14
+kind: geometry
+title: Circle with a diameter
+points:
+  - {id: a, x: -3, y: 0, label: A}
+  - {id: o, x: 0, y: 0}
+  - {id: b, x: 3, y: 0, label: B}
+circles:
+  - {center: o, radius: 3}
+segments:
+  - {from: a, to: b, label: "6"}
+to_scale: true
