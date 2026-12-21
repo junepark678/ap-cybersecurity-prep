@@ -38,31 +38,32 @@ stem:
 - type: paragraph
   text: Which choice is the best inference about the novelist's approach?
 options:
-  A: The novelist builds unease through ordinary details and the visitor's reaction.
-  B: The novelist planned to reveal a visible danger in the room.
-  C: The visitor leaves because the hallway smells of oranges.
-  D: The novelist removed all sensory description from the chapter.
+  A: The novelist uses ordinary details and the visitor’s response to create unease.
+  B: The novelist planned to reveal a visible danger hidden in the room.
+  C: The visitor leaves because the hallway carries a smell of oranges.
+  D: The novelist removed every sensory detail from the finished chapter.
 key: A
 support:
   quotes:
   - let the visitor supply the unease
 rationale:
 - type: paragraph
-  text: Choice A is correct. The note calls for an ordinary room, and the chapter's unexplained early
-    departure lets the visitor's behavior create unease without an explicit threat.
+  text: Choice A is correct. The room stays ordinary, while the unexplained early departure lets the visitor’s
+    reaction suggest unease.
 - type: paragraph
-  text: Choice B is incorrect. The note asks to keep the room ordinary, and the chapter contains no threat.
+  text: Choice B is incorrect. The note asks for an ordinary room, and the chapter describes no threat.
 - type: paragraph
-  text: Choice C is incorrect. The text never connects the smell to the visitor's departure.
+  text: Choice C is incorrect. Nothing links the orange smell to the visitor’s decision to leave.
 - type: paragraph
-  text: Choice D is incorrect. The notebook lists sensory details, and no removal is reported.
+  text: Choice D is incorrect. The notebook lists sensory details, and no removal from the chapter is
+    reported.
 distractors:
 - option: B
   error: target-error-1
-  note: The note asks to keep the room ordinary, and the chapter contains no threat.
+  note: The note asks for an ordinary room, and the chapter describes no threat.
 - option: C
   error: target-error-2
-  note: The text never connects the smell to the visitor's departure.
+  note: Nothing links the orange smell to the visitor’s decision to leave.
 - option: D
   error: target-error-3
-  note: The notebook lists sensory details, and no removal is reported.
+  note: The notebook lists sensory details, and no removal from the chapter is reported.

@@ -39,34 +39,33 @@ stem:
 - type: paragraph
   text: How is the text primarily organized?
 options:
-  A: It presents two competing explanations and rejects one.
-  B: It lists several locations and ranks their fog levels.
-  C: It describes a forecast, then questions whether any measurements are useful.
-  D: It traces a measurement problem, the team's response, and the response's benefit.
+  A: It compares rival explanations, then rejects the one based on location.
+  B: It lists the sensors and ranks them by how often each detects fog.
+  C: It questions whether visibility reports can help predict any local weather.
+  D: It identifies a limit, describes a revised method, and reports its benefit.
 key: D
 support:
   quotes:
   - their forecasts matched local visibility reports more often
 rationale:
 - type: paragraph
-  text: Choice D is correct. The passage first explains the single sensor's limitation, then describes
-    adding sensors and comparing locations, and finally reports better agreement with visibility reports.
+  text: Choice D is correct. The account offers one explanation of forecast improvement, not competing
+    explanations.
 - type: paragraph
-  text: Choice A is incorrect. Only the observatory's revised approach is described; no rival explanation
-    appears.
+  text: Choice A is incorrect. The text explains why multiple locations matter but ranks no sensor or
+    site.
 - type: paragraph
-  text: Choice B is incorrect. The text explains the reason for multiple locations but gives no ranking
-    of fog levels.
+  text: Choice B is incorrect. The reports provide a comparison that supports the revised forecasts.
 - type: paragraph
-  text: Choice C is incorrect. The improved forecasts support the revised measurements; the account does
-    not dismiss measurement.
+  text: Choice C is incorrect. First comes the single sensor’s limit, then added comparisons, then better
+    forecast agreement.
 distractors:
 - option: A
   error: target-error-1
-  note: Only the observatory's revised approach is described; no rival explanation appears.
+  note: The text explains why multiple locations matter but ranks no sensor or site.
 - option: B
   error: target-error-2
-  note: The text explains the reason for multiple locations but gives no ranking of fog levels.
+  note: The reports provide a comparison that supports the revised forecasts.
 - option: C
   error: target-error-3
-  note: The improved forecasts support the revised measurements; the account does not dismiss measurement.
+  note: First comes the single sensor’s limit, then added comparisons, then better forecast agreement.

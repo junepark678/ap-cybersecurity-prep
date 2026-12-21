@@ -39,33 +39,32 @@ stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
-  A: The lane was formally converted from public to private use.
-  B: Residents consistently gave surveyors inaccurate directions.
-  C: The later map is more reliable because it was made more recently.
-  D: Different source methods may explain why surveyors labeled the same lane differently.
+  A: The lane may have been officially changed from public to private use.
+  B: Residents could have given false directions to every surveyor who asked.
+  C: The newer map might be more accurate because it was drawn later.
+  D: Surveyors’ different information sources could explain their labels.
 key: D
 support:
   quotes:
   - one relied on residents' directions and another copied property documents
 rationale:
 - type: paragraph
-  text: Choice D is correct. The historian points to the surveyors' different information sources as a
-    possible reason for the conflicting labels.
+  text: Choice D is correct. One surveyor used residents’ directions while another copied property records,
+    which could explain the different labels.
 - type: paragraph
-  text: Choice A is incorrect. No formal ownership change has been found, and the labels alone do not
-    prove one.
+  text: Choice A is incorrect. The archive has no record of a formal ownership change, so the labels do
+    not establish one.
 - type: paragraph
-  text: Choice B is incorrect. The text says one surveyor used residents' directions, not that they were
-    inaccurate.
+  text: Choice B is incorrect. The text does not establish that residents gave inaccurate directions.
 - type: paragraph
-  text: Choice C is incorrect. The historian compares methods and does not rank the maps by date.
+  text: Choice C is incorrect. The historian does not claim that a later map is more reliable.
 distractors:
 - option: A
   error: target-error-1
-  note: No formal ownership change has been found, and the labels alone do not prove one.
+  note: The archive has no record of a formal ownership change, so the labels do not establish one.
 - option: B
   error: target-error-2
-  note: The text says one surveyor used residents' directions, not that they were inaccurate.
+  note: The text does not establish that residents gave inaccurate directions.
 - option: C
   error: target-error-3
-  note: The historian compares methods and does not rank the maps by date.
+  note: The historian does not claim that a later map is more reliable.

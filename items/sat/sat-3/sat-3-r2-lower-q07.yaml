@@ -45,32 +45,31 @@ stem:
 - type: paragraph
   text: Which choice best describes how Historian B's view relates to Historian A's?
 options:
-  A: B rejects A's claim that circles offered loans at all.
-  B: B argues that local trust made repayment impossible.
-  C: B claims the circles were created by banks to replace larger loans.
-  D: B accepts the circles' small loans but challenges how widely they expanded access.
+  A: B argues the circles never provided small loans to their members.
+  B: B says local trust prevented neighbors from managing repayments.
+  C: B says banks created circles to replace ordinary large loans.
+  D: B accepts the small loans but questions how widely access expanded.
 key: D
 support:
   quotes:
   - members had to contribute before borrowing
 rationale:
 - type: paragraph
-  text: Choice D is correct. B acknowledges the same small-loan feature A cites, then argues that the
-    contribution requirement limited who could benefit.
+  text: Choice D is correct. B acknowledges the small loans, then argues that required contributions limited
+    who could benefit.
 - type: paragraph
   text: Choice A is incorrect. B explicitly agrees that the circles offered small loans.
 - type: paragraph
-  text: Choice B is incorrect. B says local trust may have helped manage repayment.
+  text: Choice B is incorrect. B says local trust may have helped manage repayment, not prevented it.
 - type: paragraph
-  text: Choice C is incorrect. Neither historian discusses banks creating the circles or replacing large
-    loans.
+  text: Choice C is incorrect. Neither historian says banks created the circles or replaced larger loans.
 distractors:
 - option: A
   error: target-error-1
   note: B explicitly agrees that the circles offered small loans.
 - option: B
   error: target-error-2
-  note: B says local trust may have helped manage repayment.
+  note: B says local trust may have helped manage repayment, not prevented it.
 - option: C
   error: target-error-3
-  note: Neither historian discusses banks creating the circles or replacing large loans.
+  note: Neither historian says banks created the circles or replaced larger loans.

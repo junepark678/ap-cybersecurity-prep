@@ -38,31 +38,33 @@ stem:
 - type: paragraph
   text: Which choice best describes the team's finding?
 options:
-  A: The coating prevented all fading in the samples.
-  B: Indoor curtains fade faster than samples under bright lamps.
-  C: The coating reduced fading under the test conditions, though its effect at home is uncertain.
-  D: The coating works only when cloth is kept away from light.
+  A: The coating stopped every sample from fading under the lamps.
+  B: The coating made the samples fade more quickly in the bright lamps.
+  C: The coating reduced fading in the test, but home effects remain uncertain.
+  D: The coating works only when fabric is kept away from light.
 key: C
 support:
   quotes:
   - coated samples retained more of their original color
 rationale:
 - type: paragraph
-  text: Choice C is correct. The coated cloth retained more color under the lamps, while the team cautions
-    that the unusually bright test may not reflect homes.
+  text: Choice C is correct. The coated samples retained more color, but the unusually bright lamps may
+    not reflect homes.
 - type: paragraph
-  text: Choice A is incorrect. Both coated and uncoated samples faded.
+  text: Choice A is incorrect. Both coated and uncoated samples faded during the test.
 - type: paragraph
-  text: Choice B is incorrect. The team did not compare curtains or measure typical indoor fading.
+  text: Choice B is incorrect. The coated samples retained more color, so the coating did not make them
+    fade faster.
 - type: paragraph
-  text: Choice D is incorrect. All samples were exposed to lamps, so the study does not support that condition.
+  text: Choice D is incorrect. All samples were exposed to lamps, so the experiment does not support avoiding
+    light.
 distractors:
 - option: A
   error: target-error-1
-  note: Both coated and uncoated samples faded.
+  note: Both coated and uncoated samples faded during the test.
 - option: B
   error: target-error-2
-  note: The team did not compare curtains or measure typical indoor fading.
+  note: The coated samples retained more color, so the coating did not make them fade faster.
 - option: D
   error: target-error-3
-  note: All samples were exposed to lamps, so the study does not support that condition.
+  note: All samples were exposed to lamps, so the experiment does not support avoiding light.

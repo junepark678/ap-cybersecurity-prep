@@ -38,32 +38,34 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: uniform
-  B: accidental
-  C: composite
-  D: isolated
+  A: coherent whole whose parts share one pattern
+  B: haphazard whole whose parts were placed by chance
+  C: composite whole whose parts work together in sequence
+  D: randomly assembled whole whose parts have no relation
 key: C
 support:
   quotes:
   - arranged together by the artist to create a path visitors can follow
 rationale:
 - type: paragraph
-  text: Choice C is correct. The panels were made separately but arranged to function as one work, so
-    the whole is assembled from distinct parts.
+  text: Choice C is correct. The panels were made separately but arranged as one work; composite names
+    a whole assembled from distinct pieces.
 - type: paragraph
-  text: Choice A is incorrect. The passage emphasizes that the panels use different patterns, not a consistent
-    one.
+  text: Choice A is incorrect. Different patterns alone do not mean the completed work lacks coherence
+    as an artwork.
 - type: paragraph
-  text: Choice B is incorrect. Their placement was deliberate and creates a path for visitors.
+  text: Choice B is incorrect. The placement was deliberate, so chance does not describe how the panels
+    were assembled.
 - type: paragraph
-  text: Choice D is incorrect. The panels' meaning depends on their relation and placement, not separation.
+  text: Choice D is incorrect. The artist arranged the panels to form a path, giving their sequence a
+    clear relation.
 distractors:
 - option: A
   error: target-error-1
-  note: The passage emphasizes that the panels use different patterns, not a consistent one.
+  note: Different patterns alone do not mean the completed work lacks coherence as an artwork.
 - option: B
   error: target-error-2
-  note: Their placement was deliberate and creates a path for visitors.
+  note: The placement was deliberate, so chance does not describe how the panels were assembled.
 - option: D
   error: target-error-3
-  note: The panels' meaning depends on their relation and placement, not separation.
+  note: The artist arranged the panels to form a path, giving their sequence a clear relation.

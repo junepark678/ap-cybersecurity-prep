@@ -38,32 +38,33 @@ stem:
 - type: paragraph
   text: Which choice best states what can be inferred from the test?
 options:
-  A: Soil composition has no effect on the film's breakdown.
-  B: The film will soften at the same rate in every outdoor setting.
-  C: Moisture caused the warm jars to soften faster than cool jars.
-  D: Warmer conditions may speed the film's softening, but the test does not establish its field performance.
+  A: Soil type may affect breakdown, but this test held soil constant.
+  B: Outdoor softening rates could vary with local soil and temperature.
+  C: Moisture may explain why the warm jars softened faster than cool jars.
+  D: Warmer conditions speed softening, though field performance remains untested.
 key: D
 support:
   quotes:
   - all jars contained the same kind of soil and received the same amount of moisture
 rationale:
 - type: paragraph
-  text: Choice D is correct. The warm jars softened faster under controlled soil and moisture conditions;
-    the technician cautions that variable field conditions remain untested.
+  text: Choice D is correct. The warm jars softened faster under controlled conditions, but variable field
+    conditions remain untested.
 - type: paragraph
-  text: Choice A is incorrect. The experiment held soil type constant and therefore did not test its effect.
+  text: Choice A is incorrect. The experiment used one kind of soil, so it did not test how soil type
+    affects breakdown.
 - type: paragraph
-  text: Choice B is incorrect. The technician notes that field conditions vary, so this conclusion goes
-    beyond the test.
+  text: Choice B is incorrect. The technician notes that field soil varies in warmth and composition.
 - type: paragraph
-  text: Choice C is incorrect. Moisture was kept the same in both groups; temperature differed.
+  text: Choice C is incorrect. Both groups received the same amount of moisture; the jars differed in
+    temperature.
 distractors:
 - option: A
   error: target-error-1
-  note: The experiment held soil type constant and therefore did not test its effect.
+  note: The experiment used one kind of soil, so it did not test how soil type affects breakdown.
 - option: B
   error: target-error-2
-  note: The technician notes that field conditions vary, so this conclusion goes beyond the test.
+  note: The technician notes that field soil varies in warmth and composition.
 - option: C
   error: target-error-3
-  note: Moisture was kept the same in both groups; temperature differed.
+  note: Both groups received the same amount of moisture; the jars differed in temperature.
