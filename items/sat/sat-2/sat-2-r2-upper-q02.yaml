@@ -24,50 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-completion
-  concept: revisable-survey-map
-  evidence_kind: later-observation-challenges-map
-  direction: working-not-final
+  concept: uncertain-observatory-record
+  evidence_kind: use-before-verification
+  direction: useful-but-unconfirmed
 passage:
   kind: text
   paragraphs:
-  - 'The first map of a newly surveyed ridge showed one unbroken line. Later radar readings revealed
-    several gaps, so the geologists kept the original drawing in their field notebook as a ______
-    outline: useful for planning, but still subject to revision.'
+  - 'In a novel about an abandoned observatory, Mara finds a star chart whose penciled dates conflict
+    with the logbook. She uses the chart to locate a scratched brass marker, but postpones copying
+    its coordinates until she can compare the two records. In her notes she calls the chart a ______
+    guide: valuable for finding the marker, though its dates remain uncertain.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: technical
-  B: permanent
+  A: permanent
+  B: decorative
   C: comprehensive
   D: provisional
 key: D
 support:
   quotes:
-  - Later radar readings revealed several gaps
-  - useful for planning, but still subject to revision
+  - She uses the chart to locate a scratched brass marker
+  - postpones copying its coordinates until she can compare the two records
 rationale:
 - type: paragraph
-  text: Choice D is correct. The geologists retain the outline for planning while recognizing that
-    later readings may change it; provisional describes that temporary status.
+  text: Choice D is correct. Mara can use the chart to find the marker but has not settled whether
+    its dates are reliable, so provisional precisely describes a useful guide that remains subject
+    to confirmation.
 - type: paragraph
-  text: Choice A is incorrect. The map is a working outline, but the text does not emphasize specialized
-    methods or terminology.
+  text: Choice A is incorrect. Mara postpones copying the coordinates until she compares records,
+    so she has not treated the chart as settled.
 - type: paragraph
-  text: Choice B is incorrect. The new readings have already challenged the uninterrupted ridge,
-    so the outline is not fixed beyond revision.
+  text: Choice B is incorrect. She uses the chart to locate a physical marker, giving it a practical
+    navigational role.
 - type: paragraph
-  text: Choice C is incorrect. The drawing represents the ridge as continuous even though later
-    readings reveal gaps, so it does not include all known features.
+  text: Choice C is incorrect. The chart’s dates conflict with the logbook, so the passage gives
+    no basis for calling its information complete.
 distractors:
 - option: A
-  error: wrong-emphasis
-  note: The map is a working outline, but the text does not emphasize specialized methods or terminology.
+  error: overstates-certainty
+  note: Mara postpones copying the coordinates until she compares records, so she has not treated
+    the chart as settled.
 - option: B
-  error: contradicted-by-revision
-  note: The new readings have already challenged the uninterrupted ridge, so the outline is not
-    fixed beyond revision.
+  error: misstates-purpose
+  note: She uses the chart to locate a physical marker, giving it a practical navigational role.
 - option: C
-  error: incomplete-coverage
-  note: The drawing represents the ridge as continuous even though later readings reveal gaps, so
-    it does not include all known features.
+  error: overstates-coverage
+  note: The chart’s dates conflict with the logbook, so the passage gives no basis for calling its
+    information complete.
