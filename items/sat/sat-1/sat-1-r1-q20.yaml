@@ -21,38 +21,41 @@ provenance:
     family: claude
   original: true
   statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Maren
 fingerprint:
   task_shape: choose-pronoun
-  concept: possessive-for-colony
-  evidence_kind: pronoun-antecedent-agreement
-  direction: match-antecedent
+  concept: possessive-relative-pronoun
+  evidence_kind: whose-versus-contractions
+  direction: match-function
 passage:
   kind: text
   paragraphs:
-  - A honeybee colony spends the summer storing honey in wax cells so that ______ members will have enough food to survive the winter, when almost no flowers bloom for the bees to visit.
+  - Maren, a beekeeper ______ hives line the north fence of the orchard, has kept bees for thirty years. She says she can tell a healthy colony from a failing one by the pitch of its hum alone, even before she lifts the lid.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: it's
-  B: their
-  C: they're
-  D: its
+  A: who's
+  B: whom
+  C: that's
+  D: whose
 key: D
 support:
-  convention: pronoun-antecedent-agreement
+  convention: possessive-relative-pronoun
 rationale:
 - type: paragraph
-  text: Choice D is correct. The pronoun refers to the singular noun colony and shows possession of the members, so the singular possessive its is needed.
+  text: Choice D is correct. The pronoun must show that the hives belong to the beekeeper and introduce the clause that describes her, and whose does both as a possessive relative pronoun.
 - type: paragraph
-  text: Choice A is the contraction of it is, and the sentence needs a possessive, not a verb. Choice B is plural, but the antecedent colony is singular. Choice C is the contraction of they are, which is neither possessive nor agreeing with the singular antecedent.
+  text: Choice A is the contraction of who is, which would leave the clause with two verbs and no possessor of the hives. Choice B is the objective form, which cannot show possession before the noun hives. Choice C is the contraction of that is, and it too lacks possession and cannot refer to a person.
 distractors:
 - option: A
-  error: contraction-of-it-is
-  note: It's means it is, but the sentence needs a possessive pronoun before the noun members.
+  error: contraction-of-who-is
+  note: Who's means who is, so it supplies a verb where the sentence needs a possessive before the noun hives.
 - option: B
-  error: pronoun-number-mismatch
-  note: Their is plural, but the antecedent colony is a singular noun.
+  error: objective-case
+  note: Whom is the objective form and cannot show that the hives belong to the beekeeper.
 - option: C
-  error: contraction-of-they-are
-  note: They're means they are, which is neither possessive nor singular, and so it cannot stand before members.
+  error: contraction-of-that-is
+  note: That's means that is, which supplies a verb and no possessor, and that does not refer to a person here.

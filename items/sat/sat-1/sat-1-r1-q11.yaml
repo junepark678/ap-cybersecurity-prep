@@ -37,10 +37,10 @@ stem:
 - type: paragraph
   text: Which finding from the ledgers, if true, would most directly support the historian's claim?
 options:
-  A: The harbormaster recorded more boats unloading in 1879 than in any earlier year.
-  B: The harbormaster's salary was raised in the year the railway line opened.
+  A: More of the boats that unloaded at the docks arrived in autumn than in spring in every year of the ledgers.
+  B: The number of boats unloading at the river docks rose sharply after the railway opened.
   C: The number of boats unloading at the river docks fell sharply after the railway opened.
-  D: Many residents of Calder Landing praised the railway line in letters to a newspaper.
+  D: The number of boats unloading at the river docks fell sharply in the years before the railway opened.
 key: C
 support:
   quotes:
@@ -49,14 +49,14 @@ rationale:
 - type: paragraph
   text: Choice C is correct. The historian's claim is that the railway drew trade away from the river docks, and the ledgers list the boats that unloaded cargo there. A sharp fall in that number after the railway opened is the finding that most directly fits the claim.
 - type: paragraph
-  text: Choice A describes the year before the railway arrived and so says nothing about its effect. Choice B reports a change to the harbormaster's pay, which is not trade at the docks. Choice D reports opinions about the railway, which are not a record of how much cargo moved through the docks and are not found in the ledgers.
+  text: Choice A describes a seasonal pattern that holds in every year of the ledgers, before and after the railway, so it says nothing about trade moving away. Choice B reports a rise in boats after the railway opened, which would count against the claim. Choice D reports a fall in the years before the railway opened, so the railway cannot have caused it.
 distractors:
 - option: A
-  error: wrong-time-period
-  note: Describes the year before the railway came, so it cannot show what happened to the docks afterward.
+  error: irrelevant-seasonal-pattern
+  note: A pattern that holds in every year, before and after the railway, cannot show that trade moved away from the docks.
 - option: B
-  error: irrelevant-detail
-  note: A change in the harbormaster's salary is not a measure of how much trade the river docks handled.
+  error: contradicts-claim
+  note: A rise in boats unloading after the railway opened is the opposite of trade being drawn away from the docks.
 - option: D
-  error: opinion-not-evidence
-  note: Praise for the railway in letters is a matter of opinion, is not a record in the ledgers and does not show a loss of trade at the docks.
+  error: wrong-time-period
+  note: The fall comes before the railway opened, so it cannot support the claim that the railway drew trade away.

@@ -92,9 +92,9 @@ namespaces:
     objects: []
     people: []
   sat-1:
-    settings: [Harlow Valley, Larkspur Museum of Textiles, Marlowe Street Reading Room, tile mosaic workshop, camera shop, school reading challenge, Brannock Ford, Lessing Quay, Calder Landing, Orlen, Dunmere, Orsa Basin, Wexcombe, Daybrook Library, Pelham Creek, Hesketh, Dunlow, Marrow River]
-    objects: [Harlow Valley songbook, mosaic panel, mirrorless camera, Merrow]
-    people: [Ines Calloway, Marit Voss, Dev Aldous, Ada Pruitt, Tomas, Lucia]
+    settings: [Harlow Valley, Larkspur Museum of Textiles, Marlowe Street Reading Room, tile mosaic workshop, camera shop, school reading challenge, Brannock Ford, Lessing Quay, Calder Landing, Orlen, Dunmere, Orsa Basin, Wexcombe, Daybrook Library, Pelham Creek, Hesketh, Dunlow, Marrow River, Veskan Confederation]
+    objects: [Harlow Valley songbook, mosaic panel, mirrorless camera, Merrow, Salt Harbor, Karsley Accord]
+    people: [Ines Calloway, Marit Voss, Dev Aldous, Ada Pruitt, Tomas, Lucia, Maren]
   sat-2:
     settings: []
     objects: []

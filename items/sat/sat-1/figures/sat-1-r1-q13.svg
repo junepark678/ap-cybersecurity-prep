@@ -1,52 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="254" height="774" viewBox="0 0 254 774" role="img" font-family="sans-serif" font-size="12">
-<title>Average fish species counted per reef</title>
-<rect width="254" height="774" fill="#ffffff"/>
-<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="24" data-left="62" data-top="40" data-scale="28" data-count="3" data-catw="56">
-<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Average fish species counted per reef</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="313" height="508" viewBox="0 0 313 508" role="img" font-family="sans-serif" font-size="12">
+<title>Average fish species per reef</title>
+<rect width="313" height="508" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="24" data-left="62" data-top="62" data-scale="16" data-count="3" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Average fish species per reef</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="712" x2="230" y2="712"/>
-<line x1="62" y1="600" x2="230" y2="600"/>
-<line x1="62" y1="488" x2="230" y2="488"/>
-<line x1="62" y1="376" x2="230" y2="376"/>
-<line x1="62" y1="264" x2="230" y2="264"/>
-<line x1="62" y1="152" x2="230" y2="152"/>
-<line x1="62" y1="40" x2="230" y2="40"/>
+<line x1="62" y1="446" x2="230" y2="446"/>
+<line x1="62" y1="382" x2="230" y2="382"/>
+<line x1="62" y1="318" x2="230" y2="318"/>
+<line x1="62" y1="254" x2="230" y2="254"/>
+<line x1="62" y1="190" x2="230" y2="190"/>
+<line x1="62" y1="126" x2="230" y2="126"/>
+<line x1="62" y1="62" x2="230" y2="62"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="712" x2="230" y2="712"/>
-<line x1="62" y1="40" x2="62" y2="712"/>
+<line x1="62" y1="446" x2="230" y2="446"/>
+<line x1="62" y1="62" x2="62" y2="446"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="716">0</text>
-<text x="54" y="604">4</text>
-<text x="54" y="492">8</text>
-<text x="54" y="380">12</text>
-<text x="54" y="268">16</text>
-<text x="54" y="156">20</text>
-<text x="54" y="44">24</text>
+<text x="54" y="450">0</text>
+<text x="54" y="386">4</text>
+<text x="54" y="322">8</text>
+<text x="54" y="258">12</text>
+<text x="54" y="194">16</text>
+<text x="54" y="130">20</text>
+<text x="54" y="66">24</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="730">Small</text>
-<text x="146" y="730">Medium</text>
-<text x="202" y="730">Large</text>
+<text x="90" y="464">Small</text>
+<text x="146" y="464">Medium</text>
+<text x="202" y="464">Large</text>
 </g>
-<rect class="bar" data-series="protected" data-category="Small" data-value="8" x="72.64" y="488" width="17.36" height="224" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="81.32" y="483" text-anchor="middle" fill="#111111">8</text>
-<rect class="bar" data-series="protected" data-category="Medium" data-value="14" x="128.64" y="320" width="17.36" height="392" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="137.32" y="315" text-anchor="middle" fill="#111111">14</text>
-<rect class="bar" data-series="protected" data-category="Large" data-value="22" x="184.64" y="96" width="17.36" height="616" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="193.32" y="91" text-anchor="middle" fill="#111111">22</text>
-<rect class="bar" data-series="open" data-category="Small" data-value="7" x="90" y="516" width="17.36" height="196" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="98.68" y="511" text-anchor="middle" fill="#111111">7</text>
-<rect class="bar" data-series="open" data-category="Medium" data-value="9" x="146" y="460" width="17.36" height="252" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="154.68" y="455" text-anchor="middle" fill="#111111">9</text>
-<rect class="bar" data-series="open" data-category="Large" data-value="10" x="202" y="432" width="17.36" height="280" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="210.68" y="427" text-anchor="middle" fill="#111111">10</text>
-<text class="x-title" x="146" y="756" text-anchor="middle" fill="#111111">Reef size</text>
-<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Species per reef</text>
-<rect class="swatch" x="-10" y="10" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="8" y="21" fill="#111111">Protected area</text>
-<rect class="swatch" x="110" y="10" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="128" y="21" fill="#111111">Open waters</text>
+<rect class="bar" data-series="protected" data-category="Small" data-value="8" x="72.64" y="318" width="17.36" height="128" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="81.32" y="313" text-anchor="middle" fill="#111111">8</text>
+<rect class="bar" data-series="protected" data-category="Medium" data-value="14" x="128.64" y="222" width="17.36" height="224" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="137.32" y="217" text-anchor="middle" fill="#111111">14</text>
+<rect class="bar" data-series="protected" data-category="Large" data-value="22" x="184.64" y="94" width="17.36" height="352" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="193.32" y="89" text-anchor="middle" fill="#111111">22</text>
+<rect class="bar" data-series="open" data-category="Small" data-value="7" x="90" y="334" width="17.36" height="112" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="98.68" y="329" text-anchor="middle" fill="#111111">7</text>
+<rect class="bar" data-series="open" data-category="Medium" data-value="9" x="146" y="302" width="17.36" height="144" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="154.68" y="297" text-anchor="middle" fill="#111111">9</text>
+<rect class="bar" data-series="open" data-category="Large" data-value="10" x="202" y="286" width="17.36" height="160" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="210.68" y="281" text-anchor="middle" fill="#111111">10</text>
+<text class="x-title" x="146" y="490" text-anchor="middle" fill="#111111">Reef size</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Species per reef</text>
+<rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="80" y="40" fill="#111111">Protected area</text>
+<rect class="swatch" x="194" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="212" y="40" fill="#111111">Open waters</text>
 </g>
 </svg>
