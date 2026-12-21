@@ -20,52 +20,47 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: distribute-and-combine-linear-terms
-  concept: equivalent-expressions
-  evidence_kind: symbolic-expression
-  direction: identify-equivalent-form
+  task_shape: solve-linear-system-by-equating-outputs
+  concept: systems-linear-equations
+  evidence_kind: two-linear-models
+  direction: find-intersection-abscissa
 stem:
 - type: paragraph
-  text: Which expression is equivalent to 3(4x − 2) + 5x?
+  text: The graphs of y=2x+3 and y=−1x+36 intersect at one point. What is the x-coordinate of the intersection?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Distributing gives 12x − 6 + 5x = 17x − 6. As a check, at x = 0 both the
-    original and 17x − 6 equal −6; at x = 1 both equal 11. Thus D is equivalent.
+  text: Choice D is correct. At the intersection the y-values are equal, so 2x+3=−x+36. Adding x and subtracting 3 gives 3x=33, hence x=11. Substitution gives y=25 in both equations, confirming the intersection. Alternatively, each line has the same output 25 at x=11, while their slopes differ, so this is the unique intersection. Choice D is correct.
 - type: paragraph
-  text: Choice A is incorrect. Distributes the factor correctly but omits the separate 5x term.
+  text: Choice A is incorrect. Misreads the second intercept 36 as 9; then (9−3)/(2+1)=2.
 - type: paragraph
-  text: Choice B is incorrect. Combines the variable terms correctly but changes the negative constant
-    to positive.
+  text: Choice B is incorrect. Misreads the second intercept 36 as 18; then (18−3)/(2+1)=5.
 - type: paragraph
-  text: Choice C is incorrect. Adds 3 to 4 to get a coefficient of 7 instead of multiplying 3 by 4 before
-    adding 5.
+  text: Choice C is incorrect. Misreads the second intercept 36 as 27; then (27−3)/(2+1)=8.
 distractors:
 - option: A
-  error: drops-added-variable-term
-  note: Distributes the factor correctly but omits the separate 5x term.
+  error: misreads-intercept-as-9
+  note: Uses 9 instead of the second intercept 36, giving (9−3)/(2+1)=2.
 - option: B
-  error: reverses-constant-sign
-  note: Combines the variable terms correctly but changes the negative constant to positive.
+  error: misreads-intercept-as-18
+  note: Misreads the second intercept 36 as 18; then (18−3)/(2+1)=5.
 - option: C
-  error: adds-factor-to-coefficient
-  note: Adds 3 to 4 to get a coefficient of 7 instead of multiplying 3 by 4 before adding 5.
-skeleton: Distribute a factor over a binomial and combine like terms while preserving the constant term.
+  error: misreads-intercept-as-27
+  note: Uses 27 instead of the second intercept 36, giving (27−3)/(2+1)=8.
+skeleton: Equate two linear expressions and solve their system for an intersection coordinate.
 params:
-  factor: 3
-  coefficient: 4
-  constant: 2
-  term_coefficient: 5
-task: Which expression is equivalent to
+  m1: 2
+  b1: 3
+  m2: 1
+  b2: 36
+task: What is the x-coordinate of the intersection?
 bindings:
 - in: stem
-  text: Which expression is equivalent to <<factor>>(<<coefficient>>x − <<constant>>) + <<term_coefficient>>x?
+  text: The graphs of y=<<m1>>x+<<b1>> and y=−<<m2>>x+<<b2>> intersect at one point. What is the x-coordinate of the intersection?
 options:
-  A: 12x − 6
-  B: 17x + 6
-  C: 7x − 6
-  D: 17x − 6
+  A: '2'
+  B: '5'
+  C: '8'
+  D: '11'
 key: D
