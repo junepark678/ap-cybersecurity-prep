@@ -11,7 +11,7 @@ import yaml
 from apcy.yamlio import load_yaml
 from bc_machine_bc1 import need, record
 from bc_machine_forms import bound
-from bc_machine_frq import exact_part, part_of, values_of
+from bc_machine_frq import part_of, values_of
 from bc_machine_lib import gauss_kronrod, romberg
 
 ID = "bc-2-frq-b-q03"
@@ -28,11 +28,13 @@ PARTS = {
     "b": (
         r"Determine whether the improper integral \(\int_{1}^{\infty} f(x)\,dx\) converges, "
         r"and if it does, find its value",
-        [bound(
-            "stem",
-            r"Determine whether the improper integral \(\int_{<<lower>>}^{\infty} f(x)\,dx\) "
-            r"converges, and if it does, find its value",
-        )],
+        [
+            bound(
+                "stem",
+                r"Determine whether the improper integral \(\int_{<<lower>>}^{\infty} f(x)\,dx\) "
+                r"converges, and if it does, find its value",
+            )
+        ],
     ),
     "c": (
         r"Explain why replacing \(f(x)\) by \(1/x\) in the improper integral from the stated "
@@ -55,8 +57,9 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         return -(math.log(x) + 1) / x
 
     step = 1e-5
-    derivative_numeric = (antiderivative(1 + step) - antiderivative(1 - step)) / (2 * step)
-    need(abs(derivative_numeric - f(1)) < 1e-8, "a: numerical derivative recovers the integrand")
+    for x in (1.25, 2.0, 4.0, 9.0):
+        derivative_numeric = (antiderivative(x + step) - antiderivative(x - step)) / (2 * step)
+        need(abs(derivative_numeric - f(x)) < 1e-8, "a: derivative recovers the integrand")
     part_a = part_of(item, "a")
     expected_a = r"An antiderivative is \(-\frac{\ln x+1}{x}\)."
     need(part_a["answer"]["text"] == expected_a, "a: the displayed antiderivative")
@@ -66,6 +69,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     # Evaluate the improper integral by its endpoint limit and by two unrelated quadratures
     # after x = exp(t), which maps [1, infinity) to [0, infinity).
     endpoint = 0.0 - antiderivative(1)
+
     def transformed(t: float) -> float:
         return t * math.exp(-t)
 
@@ -99,8 +103,11 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     )
 
     return {
-        f"{ID}/a": exact_part(
-            r"-\frac{\ln x+1}{x}", ["integration-by-parts", "numerical-derivative"]
+        f"{ID}/a": record(
+            "structural",
+            r"-\frac{\ln x+1}{x}",
+            ["integration-by-parts", "numerical-derivative"],
+            "0",
         ),
         f"{ID}/b": record("exact", "1", ["endpoint-limit", "gauss-kronrod", "romberg"], "0"),
         f"{ID}/c": record("none"),

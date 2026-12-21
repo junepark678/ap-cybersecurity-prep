@@ -109,7 +109,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
             abs(derivative - analytic) < 1e-12,
             f"c: solution satisfies differential equation at t={t}",
         )
-    need(c["answer"]["text"] == "\\(T(t) = 20 + 60e^{−t/10}\\)", "c: explicit solution key")
+    need(c["answer"]["text"] == "\\(T(t) = 20 + 60e^{-t/10}\\)", "c: explicit solution key")
     need(
         len(c["methods"]) == 2
         and c["rubric"][0]["kind"] == "setup"
