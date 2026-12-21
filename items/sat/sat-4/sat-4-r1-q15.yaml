@@ -23,51 +23,57 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-limit-of-observation
-  concept: limits-of-aggregate-relief-registers
-  evidence_kind: aggregate-relief-registers
-  direction: temporary-displacement-uncertain
+  task_shape: infer-pattern-from-aggregate-records
+  concept: temporary-shift-in-aggregate-relief-counts
+  evidence_kind: monthly-district-totals
+  direction: temporary-eastward-pattern-without-household-tracking
 passage:
   kind: text
   paragraphs:
   - A historian examined monthly relief registers from two districts after a river rose in spring.
-    The eastern office counted more households during the weeks when officials issued flood warnings
-    for the western bank. The registers list totals by district, not names, and the clerk noted
-    that some families sought beds with relatives until water levels fell. Later entries returned
-    close to the earlier pattern. The documents show a temporary change in where relief was requested,
-    but cannot identify each household or establish how long anyone stayed.
+    During the weeks when officials warned of flooding along the western bank, the eastern office
+    counted more households than it had earlier. The registers give totals by district, not names.
+    A clerk noted that some families sought beds with relatives until water levels fell. In later
+    months, the eastern totals moved back toward their earlier level.
 stem:
 - type: paragraph
   text: Which inference is best supported by the passage?
 options:
-  A: Every household counted in the east had settled there permanently according to the monthly
-    register.
-  B: The registers show a temporary shift east but cannot establish how long families stayed.
-  C: The clerk recorded each household’s daily route between districts in the surviving district
-    records.
-  D: The warnings kept households from reaching the eastern district during the weeks of warnings.
+  A: The eastern increase proves that most families made permanent homes there after the western-bank
+    warnings.
+  B: The eastern increase may reflect temporary relief-seeking during western-bank warnings, but
+    totals cannot track families over time.
+  C: The later decline proves that the same families who sought eastern relief returned to their
+    original homes.
+  D: The western warnings caused the eastern increase, since the registers show that families crossed
+    the river.
 key: B
 support:
   quotes:
-  - The registers list totals by district, not names
+  - In later months, the eastern totals moved back toward their earlier level.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The monthly district totals change during the warnings and later return
-    near the earlier pattern, but unnamed aggregate counts cannot track a household’s residence.
+  text: Choice B is correct. The increase coincides with western-bank warnings and later recedes,
+    suggesting a temporary shift in requests; unnamed monthly totals cannot track particular families.
 - type: paragraph
-  text: Choice A is incorrect. Totals without names or individual follow-up cannot establish permanent
-    settlement.
+  text: Choice A is incorrect. Monthly counts cannot identify households or show whether most made
+    permanent homes in the east.
 - type: paragraph
-  text: Choice C is incorrect. The registers contain monthly totals, not names or daily routes.
+  text: Choice C is incorrect. A later decline in the total does not establish that the same households
+    left or where they went.
 - type: paragraph
-  text: Choice D is incorrect. The eastern office counted more households during the warning weeks.
+  text: Choice D is incorrect. The timing is consistent with a connection, but the registers do
+    not record crossings or establish that warnings caused the increase.
 distractors:
 - option: A
   error: claims-more-than-records
-  note: Totals without names or individual follow-up cannot establish permanent settlement.
+  note: Monthly counts cannot identify households or show whether most made permanent homes in the
+    east.
 - option: C
   error: invented-measurement
-  note: The registers contain monthly totals, not names or daily routes.
+  note: A later decline in the total does not establish that the same households left or where they
+    went.
 - option: D
   error: contradicts-counts
-  note: The eastern office counted more households during the warning weeks.
+  note: The timing is consistent with a connection, but the registers do not record crossings or
+    establish that warnings caused the increase.
