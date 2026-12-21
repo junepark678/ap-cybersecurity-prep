@@ -52,14 +52,14 @@ rationale:
 - type: paragraph
   text: Choice C is correct. The orders explicitly require the pattern woven on his mother's loom, and the trial sample blurs its identifying border. Together, those details show why this loom may prevent Teodor from meeting the current order.
 - type: paragraph
-  text: 'Choice A pairs the required pattern with the worn treadle, which does not establish a production risk. Choice B pairs the blurred border with faster output but never connects the border to the order. Choice D reverses the offer: the new frame would not need yearly adjustment.'
+  text: 'Choice A pairs the required pattern with the worn treadle, which does not establish a production risk. Choice B raises a possible lack of capacity, but the sample gives no throughput measurement and therefore provides no evidence that the loom cannot make enough cloth. Choice D reverses the offer: the new frame would not need yearly adjustment.'
 distractors:
 - option: A
   error: irrelevant-attachment
   note: The ordered pattern and her loom’s worn treadle do not establish a risk to producing what the village requires.
 - option: B
-  error: ignores-current-orders
-  note: Pairs a blurred border with faster output but omits that the border identifies the pattern the orders require.
+  error: unsupported-capacity-concern
+  note: The sample shows a pattern risk, but gives no throughput measurement or evidence that the loom lacks capacity.
 - option: D
   error: reverses-frame-offer
   note: 'This reverses the offer: the new frame would not need yearly adjustment.'
