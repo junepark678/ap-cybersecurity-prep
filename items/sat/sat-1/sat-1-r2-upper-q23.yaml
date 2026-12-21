@@ -33,33 +33,33 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a teaching case about the invented town of Tarrow, popular accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council passed the law three months later. ______
+  - In a teaching case about the invented town of Tarrow, popular accounts credit the wording of the town's clean-water law specifically to the mayor's 1891 speech. The speech was widely admired, and the council passed the law three months later. Council minutes, however, show that a committee approved a draft in 1889 and that no substantive textual changes were recorded after the speech. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "Even so, the council's minutes show that a committee had approved a draft in 1889, with no substantive changes recorded after the mayor's 1891 speech."
-  B: "Similarly, the council's minutes show that a committee had approved a draft in 1889, with no substantive changes recorded after the mayor's 1891 speech."
-  C: "Even so, the council's minutes show that a committee had approved a draft in 1892, with no substantive changes recorded after the mayor's 1891 speech."
-  D: "Similarly, the council's minutes show that a committee had approved a draft in 1892, with no substantive changes recorded after the mayor's 1891 speech."
+  A: "Even so, the chronology weakens the claim that the speech shaped the wording, though it cannot establish what persuaded voters."
+  B: "Therefore, the chronology weakens the claim that the speech shaped the wording, though it cannot establish what persuaded voters."
+  C: "Even so, the chronology shows that the speech won votes, even if it did not shape the wording."
+  D: "Therefore, the chronology shows that the speech won votes, even if it did not shape the wording."
 key: A
 support:
   quotes:
-  - popular accounts credit the mayor's speech of 1891 for the town's clean-water law
+  - a committee approved a draft in 1889
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The law's passage three months after an admired speech may suggest a connection. But a draft approved two years before the speech, with no substantive changes recorded afterward, makes that chronology poor evidence that the speech produced the law. Even so marks the turn to evidence that complicates the apparent connection. Choice B gives the same evidence but treats it as parallel support. Choices C and D place the draft after the speech, which would not undermine the apparent connection; D also signals parallel support.
+    Choice A is correct. The 1889 draft and lack of recorded substantive changes after the 1891 speech weaken the claim that the speech shaped the wording. The later vote does not reveal what persuaded council members, so the choice appropriately limits the inference. Even so marks a qualification of the preceding claim about the admired speech and later passage. Choice B makes the same inference but Therefore suggests the chronology follows from the admiration and later vote. Choices C and D claim the speech won votes, which the passage's dates and textual record do not establish; D also uses a consequence connective for that unsupported claim.
 - type: paragraph
   text: >-
-    Choice B's dates and record match the passage, but Similarly signals parallel information rather than evidence that complicates the apparent connection. Choice C uses a suitable countering transition but puts committee approval after the speech, so the dates do not challenge the apparent connection. Choice D makes that same timing error and also signals parallel information.
+    Choice B's inference is supported, but Therefore presents it as a consequence of the preceding admiration and later passage rather than as a qualification based on the minutes. Choice C uses the fitting qualifying connective, but the passage does not establish that the speech won votes; the chronology bears on wording, while the later vote's cause remains unknown. Choice D makes that unsupported claim and uses a consequence connective that does not express the qualification.
 distractors:
 - option: B
-  error: parallel-for-counter
-  note: The dates support the intended inference, but the parallel-support relation misses the turn from chronology to counterevidence.
+  error: consequence-for-qualification
+  note: The minutes qualify the wording claim, but Therefore misstates the relation to the preceding sentence.
 - option: C
-  error: reverses-counterevidence
-  note: Even so signals a counterturn, but approval after the speech does not undermine the apparent connection.
+  error: wording-for-votes-overclaim
+  note: Even so fits the qualification, but the record cannot establish that the speech won votes.
 - option: D
-  error: addition-for-counter
-  note: Similarly misses the counterturn, and approval after the speech does not undermine the apparent connection.
+  error: consequence-for-overclaim
+  note: The chronology cannot establish that the speech won votes, and Therefore does not mark the passage's qualification.

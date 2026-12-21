@@ -30,33 +30,33 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. Researchers distinguish survival from the speed of recovery after drought. ______
+  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. In one study, the same proportions of moss survived six and twelve months of drying, but after identical watering the six-month group greened sooner. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "For instance, colonies dried for six and twelve months both survived, but after identical watering the six-month colonies greened sooner."
-  B: "Meanwhile, colonies dried for six and twelve months both survived, but after identical watering the six-month colonies greened sooner."
-  C: "For instance, colonies dried for six and twelve months both survived, and after identical watering they greened at the same rate."
-  D: "Therefore, colonies dried for six and twelve months both survived, but after identical watering the six-month colonies greened sooner."
+  A: "Thus, a survival count alone can conceal differences in how long recovery takes."
+  B: "For example, a survival count alone can conceal differences in how long recovery takes."
+  C: "Thus, a survival count alone fully describes the effects of drought because the same proportion survived."
+  D: "For example, a survival count alone fully describes the effects of drought because the same proportion survived."
 key: A
 support:
   quotes:
-  - survival means the moss stayed alive while dormant
+  - the same proportions of moss survived six and twelve months of drying
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The prior claims distinguish surviving dormancy from the speed of renewed activity. Both groups survive, but the shorter-dried colonies green sooner after the same watering, showing that survival and recovery speed are separate measures. For instance introduces this comparison as an example. Choice B gives the same evidence but frames it as a simultaneous event. Choice C makes the groups green at the same rate, so it offers no difference in recovery speed. D presents the comparison as a consequence rather than an example.
+    Choice A is correct. The passage reports equal proportions surviving but faster greening in the six-month group after identical watering. Thus draws the supported implication: a survival count can miss a difference in recovery time. Choice B gives that same implication, but For example frames it as an illustration rather than a conclusion from the finding. Choices C and D overstate what equal survival proportions show: the different greening times establish that survival counts do not fully describe recovery.
 - type: paragraph
   text: >-
-    Choice B's evidence supports the distinction, but Meanwhile signals an accompanying event rather than introducing an example. Choice C uses the fitting example transition but erases the difference in recovery speed. Choice D supplies the correct comparison but presents it as a consequence instead of an example.
+    Choice B reaches the supported inference, but For example presents it as an illustration even though the preceding study result supports it as a consequence. Choice C uses the consequence connective, but equal survival proportions do not show that a count fully describes drought effects; the reported difference in greening time shows otherwise. Choice D has the same unsupported interpretation, and For example does not express the conclusion relationship.
 distractors:
 - option: B
-  error: time-shift-for-example
-  note: The evidence supports the distinction, but Meanwhile signals an accompanying event rather than introducing an example.
+  error: example-for-consequence
+  note: The reported difference supports the inference, but For example frames the conclusion as an illustration.
 - option: C
-  error: ongoing-growth-for-dormancy
-  note: For instance introduces an example, but equal green-up rates do not illustrate a difference in recovery speed.
+  error: survival-count-overclaim
+  note: Equal survival proportions do not fully describe drought effects because the passage reports different recovery times.
 - option: D
-  error: consequence-for-example
-  note: The comparison is sound, but Therefore presents it as a consequence instead of an example.
+  error: example-for-overclaim
+  note: For example supplies the wrong relationship, and the claim that the count fully describes drought effects conflicts with the different recovery times.
