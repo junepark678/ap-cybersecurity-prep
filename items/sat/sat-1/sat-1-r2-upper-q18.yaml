@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edits by gpt-6-luna (openai) revised the distractors, explanation and sentence to test a colon introducing a noun phrase.
+    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised two non-key punctuation options, their explanations, and distractor order.
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: colon-before-explanation
@@ -30,30 +30,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the explanation for the second act's delay became clear ______ cast's unfamiliarity with the revolving set, which had been installed only the night before opening.
+  - After the premiere, the director could name only one reason the second act ______ actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', the'
-  B: '; the'
-  C: the
-  D: ': the'
+  A: 'dragged; because the'
+  B: dragged, the
+  C: dragged the
+  D: 'dragged: the'
 key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the blank form a complete clause, and the words after it are a noun phrase naming the explanation. A colon can introduce that explanatory phrase.
+  text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
 - type: paragraph
-  text: Choice A incorrectly places a comma between a complete clause and a noun phrase that is not an appositive. Choice B uses a semicolon, which must join independent clauses. Choice C leaves the noun phrase improperly attached without punctuation.
+  text: Choice A uses a semicolon before a clause that begins with because, so the words that follow cannot stand alone. Choice B joins the two independent clauses with only a comma, which makes a comma splice. Choice C uses no mark, so the clauses run together.
 distractors:
 - option: A
-  error: comma-before-nonappositive-explanation
-  note: The noun phrase names the explanation but does not rename a noun in the preceding clause, so a comma cannot introduce it as an appositive.
+  error: semicolon-before-dependent-clause
+  note: A semicolon must join independent clauses, but the words that follow begin with because and cannot stand alone.
 - option: B
-  error: semicolon-before-noun-phrase
-  note: A semicolon must join independent clauses, but the words after it are a noun phrase.
+  error: comma-splice
+  note: The comma joins the clause naming a reason to the clause that states it, creating a comma splice.
 - option: C
-  error: missing-boundary-punctuation
-  note: The noun phrase is not syntactically integrated as a clause complement, so it cannot follow the complete clause without punctuation.
+  error: run-on
+  note: Without a mark, the reason clause runs into the clause before it.
