@@ -30,10 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Although technicians calibrated the spectrometer before every session, astronomers checked the
-    faint spectral line against three nights of observations. Before comparing the star’s mineral
-    signature with distant measurements______ they confirmed that the instrument settings had remained
-    stable.
+  - The spectrometer recorded a faint spectral line on three consecutive nights, and the team logged
+    the instrument settings after each session. Before comparing the star’s mineral signature with
+    distant measurements______ they confirmed that the settings had remained stable.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to Standard English?
@@ -46,29 +45,32 @@ key: B
 support:
   quotes:
   - Before comparing the star’s mineral signature with distant measurements
-  - they confirmed that the instrument settings had remained stable
+  - they confirmed that the settings had remained stable
   convention: introductory-dependent-clause-comma
 rationale:
 - type: paragraph
-  text: Choice B is correct. The opening dependent clause ends before the independent clause begins,
-    so a comma closes the introductory clause.
+  text: Choice B is correct. The introductory dependent clause “Before comparing the star’s mineral
+    signature with distant measurements” must be followed by a comma before the independent clause
+    “they confirmed that the settings had remained stable.”
 - type: paragraph
-  text: Choice A is incorrect. A colon does not conventionally separate this introductory dependent
-    clause from its main clause.
+  text: Choice A is incorrect. A colon cannot separate this introductory dependent clause from its
+    main clause.
 - type: paragraph
   text: Choice C is incorrect. A semicolon cannot separate an introductory dependent clause from
     its main clause.
 - type: paragraph
-  text: Choice D is incorrect. A period would leave the following lowercase “they” as an incomplete
-    sentence start.
+  text: Choice D is incorrect. The period strands “Before comparing the star’s mineral signature
+    with distant measurements” as a fragment; the following lowercase “they” begins a complete main
+    clause and would also need capitalization after a period.
 distractors:
 - option: A
   error: colon-after-dependent-clause
-  note: A colon does not conventionally separate this introductory dependent clause from its main
-    clause.
+  note: A colon cannot separate this introductory dependent clause from its main clause.
 - option: C
   error: semicolon-after-dependent-clause
   note: A semicolon cannot separate an introductory dependent clause from its main clause.
 - option: D
   error: period-before-main-clause
-  note: A period would leave the following lowercase “they” as an incomplete sentence start.
+  note: The period strands “Before comparing the star’s mineral signature with distant measurements”
+    as a fragment; the following lowercase “they” begins a complete main clause and would also need
+    capitalization after a period.

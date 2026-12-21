@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: contrast-between-project-stages
+  concept: semicolon-with-conjunctive-adverb
   evidence_kind: syntax-and-connector-sense
   direction: contrast
 passage:
@@ -33,41 +33,44 @@ passage:
   - A municipal archive is digitizing council minutes about street lighting, market hours, and fountain
     repairs. The original volumes are too fragile for general circulation, but searchable scans
     can still help local researchers locate debates in the first decade of records. The archive
-    has indexed that decade, ______ staff have not yet scanned the remaining volumes.
+    has indexed that decade______ staff have not yet scanned the remaining volumes.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: but
-  B: so
-  C: and
-  D: or
+  A: ; however,
+  B: ', however,'
+  C: ': however,'
+  D: . However,
 key: A
 support:
   quotes:
   - The archive has indexed that decade
   - staff have not yet scanned the remaining volumes
-  convention: comma-coordinating-conjunction
+  convention: semicolon-with-conjunctive-adverb
 rationale:
 - type: paragraph
-  text: Choice A is correct. The indexed decade is available even as the remaining volumes are still
-    being scanned, so the clauses express a contrast.
+  text: Choice A is correct. A semicolon joins the two independent clauses, and the commas set off
+    the conjunctive adverb “however.” The remaining volumes have not yet been scanned.
 - type: paragraph
-  text: Choice B is incorrect. Ongoing scanning does not follow as a result of indexing the first
-    decade.
+  text: Choice B is incorrect. A comma alone cannot join these two independent clauses; “however”
+    does not make it a coordinating conjunction.
 - type: paragraph
-  text: Choice C is incorrect. The second clause contrasts the indexed decade with the unscanned
-    volumes rather than simply adding a parallel fact.
+  text: Choice C is incorrect. A colon does not introduce an explanation here; the second clause
+    is a contrasting independent clause.
 - type: paragraph
-  text: Choice D is incorrect. The clauses describe concurrent project conditions, not alternatives.
+  text: Choice D is incorrect. A period could end the first clause, but “staff” would need a capital
+    letter to begin the next sentence.
 distractors:
 - option: B
-  error: cause-effect
-  note: Ongoing scanning does not follow as a result of indexing the first decade.
+  error: comma-splice-with-conjunctive-adverb
+  note: A comma alone cannot join these two independent clauses; “however” does not make it a coordinating
+    conjunction.
 - option: C
-  error: addition
-  note: The second clause contrasts the indexed decade with the unscanned volumes rather than simply
-    adding a parallel fact.
+  error: colon-before-conjunctive-adverb
+  note: A colon does not introduce an explanation here; the second clause is a contrasting independent
+    clause.
 - option: D
-  error: alternative
-  note: The clauses describe concurrent project conditions, not alternatives.
+  error: lowercase-after-period
+  note: A period could end the first clause, but “staff” would need a capital letter to begin the
+    next sentence.
