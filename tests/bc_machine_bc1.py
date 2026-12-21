@@ -34,6 +34,8 @@ from typing import Any
 
 import yaml
 from apcy import bc_calc_expr, bc_items
+from bc_machine_forms import CheckFailure, bound, need
+from bc_machine_forms import inputs as form_inputs
 from bc_machine_lib import (
     agreement_text,
     bisect,
@@ -54,48 +56,21 @@ ITEMS = Path("items/calculus-bc/bc-1")
 PI = math.pi
 
 
-class CheckFailure(AssertionError):
-    """A recomputation disagrees with the item."""
-
-
-def need(condition: bool, message: str) -> None:
-    if not condition:
-        raise CheckFailure(message)
-
-
 def load(item: str) -> dict[str, Any]:
+    """BC-1 compatibility wrapper; shared form-aware loading lives in bc_machine_forms."""
+    import yaml
+
     return yaml.safe_load((ITEMS / f"{item}.yaml").read_text(encoding="utf-8"))
 
 
 def spec_of(item: dict[str, Any]) -> dict[str, Any]:
+    """BC-1 compatibility wrapper that honors the isolated pilot fixture directory."""
     return yaml.safe_load((ITEMS / item["figure"]["spec"]).read_text(encoding="utf-8"))
 
 
-Binding = tuple[str, str, str]
-
-
-def bound(kind: str, text: str, at: str = "") -> Binding:
-    return (kind, at, text)
-
-
-def inputs(item: dict[str, Any], *names: str, task: str, bindings: list[Binding]) -> list[Fraction]:
-    """The params `names` of the item, after the validator's own check of the params against the
-    stem and the figure (a number that is changed in one place and not the other fails here).
-
-    `task` and `bindings` are constants of the check: the operation the question asks for, and
-    the templates that give every number its role. The record must carry exactly these, so an
-    edit of the stem that is made consistently in its template (a task word, an equation moved
-    or exchanged, a unit, a direction, an extra binding) fails here and not only in the
-    validator (second review of #355)."""
-    problems = bc_items.param_problems(item, ITEMS)
-    need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
-    need(item["task"] == task, f"the task is {item['task']!r}, not {task!r}")
-    have = sorted((b["in"], b.get("at", ""), b["text"]) for b in item["bindings"])
-    need(have == sorted(bindings), f"the bindings differ from the ones this check reads: {have}")
-    values = bc_items.param_values(item)
-    missing = [n for n in names if n not in values]
-    need(not missing, f"{item['id']} has no param {', '.join(missing)}")
-    return [values[n] for n in names]
+def inputs(item: dict[str, Any], *names: str, task: str, bindings: list) -> list[Fraction]:
+    """Use the shared validator with the pilot's isolated fixture root when tests request it."""
+    return form_inputs(item, *names, task=task, bindings=bindings, items_root=ITEMS)
 
 
 def num(value: Fraction) -> str:

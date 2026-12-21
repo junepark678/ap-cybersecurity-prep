@@ -1,0 +1,24 @@
+schema_version: 1
+id: bc-2-mcq-a-q16
+kind: function-graph
+title: Graph of velocity v(t)
+describe: vertices
+window:
+  x: [-1, 7]
+  y: [-3, 3]
+grid:
+  step: 1
+scale: 50
+curves:
+  - id: velocity
+    data:
+      - [0, 2]
+      - [1, 0]
+      - [2, -2]
+      - [3, -2]
+      - [4, 0]
+      - [6, 2]
+    label:
+      text: v(t)
+      x: '5'
+      y: '1.75'

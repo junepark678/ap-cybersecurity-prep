@@ -1,0 +1,21 @@
+schema_version: 1
+id: bc-2-frq-b-q01
+kind: region
+title: Region R between y = 4 and y = x squared
+window: {x: [-3, 3], y: [-1, 5]}
+grid: {step: 1}
+scale: 46
+curves:
+  - id: upper
+    expr: '4'
+    domain: [-2, 2]
+    label: {text: 'y = 4', x: '1', y: '4.3'}
+  - id: lower
+    expr: 'x^2'
+    domain: [-2, 2]
+    label: {text: 'y = x²', x: '1.5', y: '2.5'}
+region: {upper: upper, lower: lower, from: -2, to: 2}
+points:
+  - {curve: upper, x: -2, y: 4, mark: filled}
+  - {curve: upper, x: 2, y: 4, mark: filled}
+  - {curve: lower, x: 0, y: 0, mark: filled}

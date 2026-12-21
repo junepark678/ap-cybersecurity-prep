@@ -1,0 +1,27 @@
+from __future__ import annotations
+
+import copy
+
+import bc2_mcq_b11 as machine
+import pytest
+from bc_machine_forms import CheckFailure, load
+
+
+def test_records_cover_the_two_requested_items() -> None:
+    records = machine.records()
+    assert set(records) == {"bc-2-mcq-b-q11", "bc-2-mcq-b-q12"}
+    assert all(row["result"] == "pass" for row in records.values())
+
+
+def test_q11_rejects_a_changed_stem_binding() -> None:
+    item = copy.deepcopy(load("bc-2-mcq-b-q11"))
+    item["bindings"][0]["text"] = item["bindings"][0]["text"].replace("<<shift>>", "4")
+    with pytest.raises(CheckFailure, match="binding"):
+        machine.check_q11(item)
+
+
+def test_q12_rejects_a_changed_calculator_integrand() -> None:
+    item = copy.deepcopy(load("bc-2-mcq-b-q12"))
+    item["calculator_path"][1]["expr"] = "0.5*(2+2*cos(x))^2"
+    with pytest.raises(CheckFailure, match="calculator path|binding"):
+        machine.check_q12(item)
