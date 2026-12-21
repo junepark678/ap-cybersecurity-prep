@@ -14,7 +14,7 @@ from apcy.blueprint_constants import EXAMS
 from apcy.drill_bank import SHEETS
 from apcy.framework_constants import LOS_PER_UNIT, TOPICS_PER_UNIT, UNITS
 from apcy.study import TAG, guide_files, parse_guide, split_ids
-from apcy.yamlio import LoadError, load_yaml
+from apcy.yamlio import LoadError, guide_stat, load_yaml, read_guide_text
 
 
 @dataclass
@@ -62,7 +62,10 @@ def _exam_links(root: Path) -> tuple[dict[str, list[str]], list[str]]:
 def _sections(path: Path) -> dict[str, str]:
     """Prefer the first detailed lesson to the topic overview. Ignore the unit title."""
     sections = {}
-    for heading in sorted(parse_guide(path).headings, key=lambda h: -h.level):
+    guide = parse_guide(path)
+    if guide.front_matter_error:
+        raise ValueError(f"{path}: {guide.front_matter_error.message}")
+    for heading in sorted(guide.headings, key=lambda h: -h.level):
         if heading.level > 1:
             for tag in TAG.finditer(heading.text):
                 for code in split_ids(tag[1]):
@@ -88,7 +91,7 @@ def _unit(root: Path, number: int, links: dict[str, list[str]]) -> Unit:
             raise ValueError(f"{path}: expected topic {topic_id}")
         worksheet = f"drills/unit-{number}/topic-{topic_id}/{SHEETS[0]}"
         sheet = root / "study" / worksheet
-        lines = sheet.read_text(encoding="utf-8").splitlines() if sheet.is_file() else []
+        lines = read_guide_text(sheet).splitlines()
         if lines[:1] != [f"# Topic {topic_id} practice"] or "## Question 1" not in lines:
             raise ValueError(f"{sheet}: missing or invalid worksheet, run apcy study drills")
         for letter, objective in enumerate(topic["learning_objectives"]):
@@ -168,7 +171,7 @@ def _plan(units: list[Unit], study: Path) -> str:
     for exam, unit in enumerate(ordered, 1):
         lines.append(f"- **Week {exam + 3}** — Mock Exam {exam}. Review {unit.link}.")
     lines.extend(["", "## Reference sheets", ""])
-    references = guide_files(study / "reference")
+    references = guide_files(study / "reference", missing_ok=True)
     if not references:
         raise ValueError("study/reference: missing reference sheets")
     for path in references:
@@ -193,7 +196,13 @@ def _entry(study: Path, units: list[Unit]) -> str:
         "README.md": "Study index (this page)",
     }
     lines = ["# Study materials", "", "Start with the plan and keep a copy of the checklist.", ""]
-    files = {path.relative_to(study).as_posix() for path in study.rglob("*") if path.is_file()}
+    files = set()
+    for path in study.rglob("*"):
+        if path.suffix == ".md" and path.name.lower() != "readme.md":
+            guide_stat(path)
+        elif not path.is_file():
+            continue
+        files.add(path.relative_to(study).as_posix())
     lines.extend(f"- [{label}]({name})" for name, label in pages.items())
     lines.extend(["", "## Unit guides", "", *(f"- {unit.link}" for unit in units)])
     files.difference_update(pages)
@@ -201,7 +210,7 @@ def _entry(study: Path, units: list[Unit]) -> str:
     for folder, heading in (("reference", "Reference sheets"), ("drills", "Drills and answers")):
         lines.extend(["", f"## {heading}", ""])
         # Keep each worksheet ahead of its answers, and source records below the study aids.
-        for path in sorted(guide_files(study / folder), key=_sheet_order):
+        for path in sorted(guide_files(study / folder, missing_ok=True), key=_sheet_order):
             name = path.relative_to(study).as_posix()
             label = path.stem.replace("-", " ").capitalize()
             if folder == "drills":
