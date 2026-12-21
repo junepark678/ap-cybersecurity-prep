@@ -285,6 +285,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         abs(numeric[3] - initial),
         ["critical-points-and-endpoints", "absolute-integral-deviation"],
     )
+    later_deviation = abs(analytic[2] - initial)
+    sample_after_later_zero = abs(temperature(8.0) - initial)
+    need(
+        rate(second_newton) < 0
+        and rate(hi) < 0
+        and sample_after_later_zero < later_deviation < abs(analytic[3] - initial),
+        "c: numerical check must catch the initial decrease in deviation after the later zero",
+    )
     runner_up = max(deviations[:3])
     result_c["claim"] = {"kind": "threshold", "direction": "above", "value": str(runner_up)}
     best_value, best_time = result_c["rounded"], num(values["end"])
@@ -304,6 +312,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "complete sign argument" in c3["examples"]["earning"]["verdict"]
         and "must be greatest" in c2["examples"]["not_earning"]["response"],
         "c: global justification acceptance and insufficient-argument example must be explicit",
+    )
+    c3_earning = c3["examples"]["earning"]["response"]
+    need(
+        "first decreases to zero" in c3_earning
+        and "between the endpoint temperatures" in c3_earning
+        and "without locating any return to 720" in c3_earning
+        and "the deviation increases there" not in c3_earning,
+        "c: earning example must use the endpoint bound, not claim deviation increases throughout",
     )
 
     # Part (d): compare analytic slopes against a numerical derivative and its average integral.

@@ -273,8 +273,14 @@ parts:
         methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
         examples:
           earning:
-            response: 'Because the rate is negative from the later zero through 14, the deviation increases there, so its largest value on that segment is at 14: \(|T(14)-720|=29.652\). Comparing the earlier candidates (0, 0.697, and 18.466) establishes the global maximum. Any return to 720 has zero deviation.'
-            verdict: 'Earned: a complete sign argument and necessary values establish the global maximum; zero-deviation times are ruled out.'
+            response: >-
+              After later zero, T decreases; deviation first decreases to zero if T returns to
+              720, then increases. Temperatures lie between the endpoint temperatures, so endpoints
+              bound deviation. At 14 the deviation is 29.652, above 18.466 at later zero.
+              Max is at 14 without locating any return to 720.
+            verdict: >-
+              Earned: a complete sign argument and endpoint bound establish the global maximum;
+              it does not need to locate any return to 720.
           not_earning:
             response: 'At \(t_2\approx7.435\), the temperature is greatest, so the greatest absolute deviation is \(18.466\) degrees Celsius.'
             verdict: 'Not earned: fails to compare the endpoint deviation of about 29.652 degrees and does not account for all candidates.'
