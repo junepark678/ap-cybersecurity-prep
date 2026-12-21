@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The two intercepts and the four equations are composed for this form from general knowledge of lines in the plane; no published, practice or public-domain question was consulted, quoted or adapted. The editor gpt-6-luna linked the givens and revised the explanation.
+  statement: "The two intercepts and the four equations are composed for this form from general knowledge of lines in the plane; no published, practice or public-domain question was consulted, quoted or adapted. The editor gpt-6-luna linked the givens and revised the explanation. Copy edit credit: gpt-6-luna (openai)."
 fingerprint:
   task_shape: write-line-from-two-intercepts
   concept: intercepts-to-standard-form
@@ -28,31 +28,31 @@ fingerprint:
   direction: write-equation
 stem:
 - type: paragraph
-  text: In the \(xy\)-plane, a line crosses the \(x\)-axis at a positive value \(a\) and the \(y\)-axis at a negative value \(b\). If \(a+b=2\) and \(a-b=14\), which of the following is an equation of the line?
+  text: In the \(xy\)-plane, a line crosses the \(x\)-axis at a positive value \(a\) and the \(y\)-axis at a negative value \(b\). If \(a+b=4\) and \(a-b=14\), which of the following is an equation of the line?
 options:
-  A: \(3x - 4y = 24\)
-  B: \(4x - 3y = 24\)
-  C: \(3x + 4y = 24\)
-  D: \(3x + 4y = -24\)
+  A: \(5x - 9y = 45\)
+  B: \(9x - 5y = 45\)
+  C: \(5x + 9y = 45\)
+  D: \(5x + 9y = -45\)
 key: A
 rationale:
 - type: paragraph
-  text: Choice A is correct. Adding the two equations gives \(2a=16\), so \(a=8\); then \(b=2-a=-6\). The intercepts give points \((8,0)\) and \((0,-6)\). Their slope is \(\frac{0-(-6)}{8-0}=\frac34\), so \(y=\frac34x-6\), or \(3x-4y=24\).
+  text: Choice A is correct. Adding the two equations gives \(2a=18\), so \(a=9\); then \(b=4-a=-5\). The intercepts give points \((9,0)\) and \((0,-5)\). Their slope is \(\frac{0-(-5)}{9-0}=\frac59\), so \(y=\frac59x-5\), or \(5x-9y=45\).
 - type: paragraph
-  text: Choice B interchanges the intercept magnitudes, giving \((6,-8)\) instead of \((8,-6)\). Choice C changes the ordinate to 6. Choice D changes the abscissa to \(-8\). The linked equations first determine the signed intercepts as 8 and \(-6\).
+  text: Choice B interchanges the intercept magnitudes, giving \((5,-9)\) instead of \((9,-5)\). Choice C changes the ordinate to 5. Choice D changes the abscissa to \(-9\). The linked equations first determine the signed intercepts as 9 and \(-5\).
 distractors:
 - option: B
   error: intercept-magnitudes-interchanged
-  note: Writes 4x - 3y = 24, whose intercepts are 24/4 = 6 and 24/(-3) = -8, the magnitudes 8 and 6 of the two intercepts of the line interchanged while each sign stays with its axis.
+  note: Writes 9x - 5y = 45, whose intercepts are 45/9 = 5 and 45/(-5) = -9, the magnitudes 9 and 5 of the two intercepts interchanged while each sign stays with its axis.
 - option: C
   error: y-intercept-sign-lost
-  note: Writes 3x + 4y = 24, whose y-intercept is 24/4 = 6 and not -6, so the sign of the y-intercept is lost.
+  note: Writes 5x + 9y = 45, whose y-intercept is 45/9 = 5 and not -5, so the sign of the y-intercept is lost.
 - option: D
   error: x-intercept-sign-lost
-  note: Writes 3x + 4y = -24, whose x-intercept is -24/3 = -8 and not 8, so the sign of the x-intercept is lost.
+  note: Writes 5x + 9y = -45, whose x-intercept is -45/5 = -9 and not 9, so the sign of the x-intercept is lost.
 skeleton: Solve the sum and difference equations for the signed intercepts, then use the two intercept points to form the line equation.
 params:
-  a_sum: 2
+  a_sum: 4
   a_difference: 14
 task: which of the following is an equation of the line?
 bindings:
