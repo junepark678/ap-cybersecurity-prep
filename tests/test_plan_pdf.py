@@ -104,6 +104,7 @@ def test_worked_key_keeps_each_criterion_as_its_own_unit():
     _key(doc, [item], {item["id"]: answer}, worked=True)
     source = _source(doc)
     assert source.count(r"\begin{unit}") == source.count(r"\end{unit}") == 4
+    assert source.count(r"\smallskip\begin{unit}") == 3
     assert source.index(r"\question{1}") < source.index("First solution paragraph.")
     assert source.index("a1 (1):") < source.index("a2 (1):")
     assert source.index(r"\end{unit}", source.index("First solution paragraph.")) < source.index(

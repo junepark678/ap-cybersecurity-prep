@@ -343,13 +343,15 @@ def _key(doc: PlanDocument, items: list[Record], answers: Record, *, worked: boo
                 doc.paragraph(paragraphs[0])
             doc.paragraph(f"Points available: {scoring['points']}")
             doc.line(r"\end{unit}")
-            for paragraph in paragraphs[1:]:
-                doc.line(r"\begin{unit}")
+            criteria = [
+                f"{criterion['id']} ({criterion['points']}): {criterion['text']}"
+                for criterion in scoring["criteria"]
+            ]
+            # The template stacks unit boxes without interline glue. Leave a
+            # discardable gap so tall formulas and descenders never touch.
+            for paragraph in paragraphs[1:] + criteria:
+                doc.line(r"\smallskip\begin{unit}")
                 doc.paragraph(paragraph)
-                doc.line(r"\end{unit}")
-            for criterion in scoring.get("criteria", []):
-                doc.line(r"\begin{unit}")
-                doc.paragraph(f"{criterion['id']} ({criterion['points']}): {criterion['text']}")
                 doc.line(r"\end{unit}")
         else:
             if rationale:
