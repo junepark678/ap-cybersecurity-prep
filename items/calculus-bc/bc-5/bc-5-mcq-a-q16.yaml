@@ -22,39 +22,39 @@ slot:
   fingerprint: {task_shape: compute, given: de, concept: partial-fractions-in-separable-solution}
 stem:
   - type: paragraph
-    text: 'A solution y of the differential equation \(\frac{dy}{dx}=\frac{y^2(y+1)}{y+2}\) satisfies \(y(0)=1\) and remains positive. What is y when x=\(\ln\frac{3+1}{3}-\ln\frac{1+1}{1}+\frac{4}{3}\)?'
+    text: 'A solution y of the differential equation \(\frac{dy}{dt}=(y+1)(y+4)\) satisfies \(y(0)=0\). Let T be the positive time when y=2. Which value of k satisfies \(kT=\ln 2\)?'
 options:
-  A: '\(0\)'
-  B: '\(2\)'
+  A: '\(-3\)'
+  B: '\(1\)'
   C: '\(3\)'
-  D: '\(7\)'
+  D: '\(5\)'
 key: C
 solution:
   - type: paragraph
-    text: 'Separate variables and use partial fractions: \(dx=\frac{y+2}{y^2(y+1)}dy=(-\frac1y+\frac2{y^2}+\frac1{y+1})dy\). An antiderivative is \(F(y)=\ln(y+1)-\ln y-\frac2y\). From y=1 at x=0 to y=3, the elapsed x is \(F(3)-F(1)=\ln\frac{2}{3}+\frac{4}{3}\). The right-hand side is positive for y>0, so y increases and reaches 3 at the stated x.'
+    text: 'Separate variables and use partial fractions: \(dt=\frac{dy}{(y+1)(y+4)}=\frac13(\frac1{y+1}-\frac1{y+4})dy\). Thus \(T=\frac13[\ln(y+1)-\ln(y+4)]_0^2=\frac13\ln\frac{3/6}{1/4}=\frac13\ln 2\), so \(k=3\).'
 methods:
   - name: separate-and-integrate
-    summary: Separate variables, decompose the rational expression, and integrate between the given initial state and target state.
+    summary: Separate variables, decompose the rational expression, and integrate from the initial value to the target value.
   - name: implicit-solution-difference
-    summary: Find the antiderivative after partial fraction decomposition and evaluate its change from y=1 to y=3.
+    summary: Use an antiderivative of the separated expression and evaluate its change between y=0 and y=2.
 distractors:
   - option: A
-    error: confuse-equilibrium-with-initial-value-solution
-    note: Sets the numerator of the differential equation equal to zero and reports the equilibrium y=0 without checking y(0)=1.
+    error: reverse-definite-integral-ratio
+    note: Reverses the endpoint ratio when evaluating the logarithmic change, obtaining T=-(1/3)ln 2 and k=-3.
   - option: B
-    error: copy-decomposition-coefficient-as-answer
-    note: Reads the coefficient 2 of 1/y² in the partial-fraction decomposition as the requested solution value, without integrating or applying the initial condition.
+    error: omit-partial-fraction-coefficient
+    note: Drops the factor 1/3 in the partial-fraction decomposition, obtaining T=ln 2 and k=1.
   - option: D
-    error: add-target-numerator-to-denominator
-    note: Misreads the target-time term 4/3 as 4+3, then reports that sum, 7, as the value of y.
-skeleton: Separate a rational differential equation, use partial fractions, and evaluate the elapsed independent-variable change between two solution values.
+    error: add-factor-offsets
+    note: Adds the offsets 1 and 4 from the two factors instead of taking their difference, obtaining k=1+4=5.
+skeleton: Separate a rational differential equation, use partial fractions, and evaluate the positive time to reach a specified solution value.
 params:
-  initial_x: 0
-  initial_y: 1
-  fraction_num: 4
-  denominator_offset: 2
-  target_y: 3
+  initial_t: 0
+  initial_y: 0
+  target_y: 2
+  first_offset: 1
+  second_offset: 4
 bindings:
-  - {in: stem, at: '0', text: 'A solution y of the differential equation \(\frac{dy}{dx}=\frac{y^2(y+1)}{y+<<denominator_offset>>}\) satisfies \(y(<<initial_x>>)=<<initial_y>>\) and remains positive.'}
-  - {in: stem, at: '0', text: 'What is y when x=\(\ln\frac{<<target_y>>+1}{<<target_y>>}-\ln\frac{<<initial_y>>+1}{<<initial_y>>}+\frac{<<fraction_num>>}{<<target_y>>}\)?'}
-task: What is y when x=\(\ln\frac{3+1}{3}-\ln\frac{1+1}{1}+\frac{4}{3}\)?
+  - {in: stem, at: '0', text: 'A solution y of the differential equation \(\frac{dy}{dt}=(y+<<first_offset>>)(y+<<second_offset>>)\) satisfies \(y(<<initial_t>>)=<<initial_y>>\).'}
+  - {in: stem, at: '0', text: 'Let T be the positive time when y=<<target_y>>. Which value of k satisfies \(kT=\ln 2\)?'}
+task: 'Which value of k satisfies \(kT=\ln 2\)?'

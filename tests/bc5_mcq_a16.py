@@ -18,69 +18,70 @@ Q18 = "bc-5-mcq-a-q18"
 
 def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     need(item["id"] == Q16, "q16 full item ID")
-    x0, y0, numerator, target, denominator_offset = inputs(
+    t0, y0, target, first_offset, second_offset = inputs(
         item,
-        "initial_x",
+        "initial_t",
         "initial_y",
-        "fraction_num",
         "target_y",
-        "denominator_offset",
-        task=r"What is y when x=\(\ln\frac{3+1}{3}-\ln\frac{1+1}{1}+\frac{4}{3}\)?",
+        "first_offset",
+        "second_offset",
+        task=r"Which value of k satisfies \(kT=\ln 2\)?",
         bindings=[
             bound(
                 "stem",
                 r"A solution y of the differential equation "
-                r"\(\frac{dy}{dx}=\frac{y^2(y+1)}{y+<<denominator_offset>>}\) satisfies "
-                r"\(y(<<initial_x>>)=<<initial_y>>\) and remains positive.",
+                r"\(\frac{dy}{dt}=(y+<<first_offset>>)(y+<<second_offset>>)\) satisfies "
+                r"\(y(<<initial_t>>)=<<initial_y>>\).",
                 "0",
             ),
             bound(
                 "stem",
-                r"What is y when x=\(\ln\frac{<<target_y>>+1}{<<target_y>>}"
-                r"-\ln\frac{<<initial_y>>+1}{<<initial_y>>}+\frac{<<fraction_num>>}{<<target_y>>}\)?",
+                r"Let T be the positive time when y=<<target_y>>. "
+                r"Which value of k satisfies \(kT=\ln 2\)?",
                 "0",
             ),
         ],
     )
     need(
-        (x0, y0, numerator, target, denominator_offset) == (0, 1, 4, 3, 2),
+        (t0, y0, target, first_offset, second_offset) == (0, 0, 2, 1, 4),
         "frozen initial state and target",
     )
-    # Route 1: partial fractions and an antiderivative.
-    need(Fraction(numerator, target) == Fraction(4, 3), "bound rational part of target time")
-    elapsed_by_integral = log((target + 1) / target) - log((y0 + 1) / y0) + 2 / y0 - 2 / target
-    # Route 2: evaluate F(y)=ln(y+1)-ln(y)-2/y at both endpoints and subtract.
-    implicit_solution_change = (
-        log((target + 1) / target)
-        - log((y0 + 1) / y0)
-        + Fraction(2, y0)
-        - Fraction(2, target)
+    # Route 1: partial fractions give (1/(y+1)-1/(y+4))/3.
+    partial_fraction_coefficient = Fraction(1, second_offset - first_offset)
+    elapsed_by_integral = partial_fraction_coefficient * log(
+        Fraction((target + first_offset) * (y0 + second_offset),
+                 (target + second_offset) * (y0 + first_offset))
+    )
+    # Route 2: evaluate F(y)=(ln(y+1)-ln(y+4))/3 at both endpoints.
+    implicit_solution_change = partial_fraction_coefficient * (
+        log(Fraction(target + first_offset, target + second_offset))
+        - log(Fraction(y0 + first_offset, y0 + second_offset))
     )
     need(
-        isclose(elapsed_by_integral, log(Fraction(2, 3)) + Fraction(numerator, target)),
+        isclose(elapsed_by_integral, log(2) / 3),
         "partial-fraction integral reaches stated x",
     )
     need(
-        isclose(implicit_solution_change, log(Fraction(2, 3)) + Fraction(numerator, target)),
+        isclose(implicit_solution_change, log(2) / 3),
         "implicit solution difference reaches the same x",
     )
     need(
-        item["options"] == {"A": r"\(0\)", "B": r"\(2\)", "C": r"\(3\)", "D": r"\(7\)"},
+        item["options"] == {"A": r"\(-3\)", "B": r"\(1\)", "C": r"\(3\)", "D": r"\(5\)"},
         "all value choices",
     )
-    keyed(item, ["C"] if target == 3 else [])
+    keyed(item, ["C"] if target == 2 else [])
     need(item["key"] == item["slot"]["planned_key"] == "C", "key and frozen plan")
     methods = {m["name"]: m["summary"] for m in item["methods"]}
     need(
         methods
         == {
             "separate-and-integrate": (
-                "Separate variables, decompose the rational expression, and integrate between "
-                "the given initial state and target state."
+                "Separate variables, decompose the rational expression, and integrate from the "
+                "initial value to the target value."
             ),
             "implicit-solution-difference": (
-                "Find the antiderivative after partial fraction decomposition and evaluate its "
-                "change from y=1 to y=3."
+                "Use an antiderivative of the separated expression and evaluate its change "
+                "between y=0 and y=2."
             ),
         },
         "both independently stated solution methods",
@@ -88,20 +89,20 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "confuse-equilibrium-with-initial-value-solution",
-            "B": "copy-decomposition-coefficient-as-answer",
-            "D": "add-target-numerator-to-denominator",
+            "A": "reverse-definite-integral-ratio",
+            "B": "omit-partial-fraction-coefficient",
+            "D": "add-factor-offsets",
         },
         "all distractor diagnoses",
     )
-    mistaken_values = {"A": 0, "B": 2, "D": numerator + target}
+    mistaken_values = {"A": -3, "B": 1, "D": first_offset + second_offset}
     need(
-        mistaken_values == {"A": 0, "B": 2, "D": 7},
+        mistaken_values == {"A": -3, "B": 1, "D": 5},
         "each distractor follows its stated calculation",
     )
     solution = item["solution"][0]["text"]
     need(
-        "y=3" in solution and r"\ln\frac{2}{3}+\frac{4}{3}" in solution,
+        "k=3" in solution and r"\frac13\ln 2" in solution,
         "rationale reaches the keyed value",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
