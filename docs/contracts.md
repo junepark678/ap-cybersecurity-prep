@@ -683,6 +683,10 @@ The `versioned-plan.schema.json` contract uses `schema_version: 2` and identifie
 `program`, `edition`, and `form`. The `profile` field selects a versioned policy record with
 a `subjects` taxonomy for each item's `subject`, choice `option_count`,
 `max_form_items`, permitted `policies`, and one scoring mode from `cyber-70-30`, `raw-tallies`, and `weighted-rubric`.
+A profile may also list `domains` (#373), each with an `id`, a descriptive `label` and its `skills`, each skill with an
+`id` and a `label`. Domain IDs are unique, and so are skill IDs across all domains; the compiler reports a repeat as
+`profile.invalid` and the app's profile generator refuses it. `sat/1` lists the eight domains and thirty skills of
+`specs/sat/blueprint.md` under their descriptive names.
 
 A plan's slots are `module`, `break`, or `route` records. Breaks set `skippable` to true. A route
 immediately follows its source and names its `lower` and `upper` modules. Its versioned
@@ -699,6 +703,16 @@ and a `label`, and `edges` with `from` and `to` node IDs. Authoring files under 
 item IDs to answer records. These records can carry a key, a `rationale`, and scoring points
 and `criteria`. Scored choice and numeric items require keys.
 Typed and paper rubrics may carry scoring criteria and rationales.
+
+An item may carry a `passage` (#373): a non-empty list of blocks in the stem's grammar, shown beside the question
+rather than above it. The compiler and loader check its formulas and diagrams as they check the stem's, with paths under
+`passage`. A paired text is one passage whose paragraphs are labelled `Text 1` and `Text 2`. An item may also carry a
+`domain` and a `skill`, IDs from its profile's `domains`. An unknown domain is `profile.domain`; a skill without the
+item's domain, or one its domain does not list, is `profile.skill`. Both are optional: an item without them is
+unclassified, not invalid. The manifest's item summaries carry `domain` and `skill` beside `id`, `kind`, `pretest` and
+`subject`, and `passage: true` on an item with a passage (its blocks stay in the question asset), so restore and import
+can check a passage highlight (ADR 0007) before any question loads. The loader refuses a question file whose items
+disagree with them.
 
 A `paper` item may be written in parts (ADR 0006, #360). Its `parts` list holds 1 to 26 records with a `part` letter
 and a `stem` of blocks. The letters run `a`, `b`, `c` and on, in order. Only `paper` items have parts. Any other use,
@@ -842,7 +856,52 @@ profile adds the practice composite: 50% of keyed correct over keyed total plus 
 points possible, as a percentage of the practice composite. It is worked out from exact integer counts, rounded only for
 display (half away from zero, one decimal), withheld until every criterion of every written question is judged, labelled a
 local practice estimate and never converted to a 1–5 score. A question's own points show as soon as its criteria are all
-judged. Feedback by subject uses each item's `subject`, because a v2 item carries no unit or skill.
+judged. Feedback by subject uses each item's `subject`, because a v2 item carries no unit; a `raw-tallies` breakdown
+adds its `domain` and `skill`, below.
+
+A timed SAT sitting (#373) runs each module on its own clock: 32 minutes for each Reading and Writing module and 35 for
+each Math module under standard timing, as the plan sets them, and an ended or expired module locks. Moving, review
+and Mark for Review stay inside the open module. The ten-minute break between the sections can be skipped. Math's
+calculator and reference sheet are offered only where the module's `tools` allow them, so a Reading and Writing
+module has neither. A prompt with a `passage` is drawn as two panes: the passage on the left, the question on the
+right, each scrolling on its own, with the DEC-39 divider: Left and Right move it five points between 30% and 70%,
+Home and End reach those limits and Enter restores equal halves. Its position is kept in memory for the open section only and is never saved. A choice prompt's bar has the
+Option Eliminator: the mode is kept for the sitting window only, while the eliminated options are saved with the
+item's response as before. Annotate stays deferred to #452.
+
+Each new v2 attempt records `state.times` (#373): for each timed module it locks, `{ used, endedBy }`. `used` is the
+time the module took in whole milliseconds: its allowed time under the attempt's timing less what was left on its clock
+when the student ended it (`endedBy: 'student'`), or all of it when its time ran out (`endedBy: 'timeUp'`). A clock
+that stopped while the student was away is not counted. An untimed module records nothing. A snapshot accepts
+`times` as absent, or as a record whose keys are locked timed modules, each with exactly those two members, `used`
+a whole number from 0 to the module's allowed time and equal to it for `timeUp`. A save that would change a recorded
+time, or add or remove `times`, is refused. An attempt saved before #373 has no `times`, records none for life and
+shows its times as not recorded. Neither the package hash nor the plan changes.
+
+A finished `raw-tallies` sitting shows raw diagnostics only. Its summary counts the modules the student sat, on the
+path its routes chose; the alternative a route did not choose is not part of any count. Each module's card gives
+correct, incorrect and omitted counts of its keyed questions and the number of unscored pretest questions. A routed
+module's card names the branch and the source module, and a source module's card gives its route's count against the
+local threshold. The time each module used, and whether its time ran out, comes from `state.times`. A table by domain
+and skill, in the profile's order and under its descriptive names, counts the keyed questions sat; an item with no
+domain goes to "Unclassified: no domain given" and one with a domain but no skill to that domain's "Unclassified: no
+skill given" row, never to a failure. The table by subject follows. A Question review tab lists each question of the
+modules sat, by module, with its outcome, category, the student's answer and the key, and opens its passage, stem,
+options and worked explanation, the passage and stem painting the student's saved highlights to read (ADR 0007); a
+pretest question is marked unscored and shows no key. A numeric question is worded by
+the attempt's own grader, so the review never disagrees with its outcome: under the shared grader the key names each
+distinct accepted value once, in a spelling the field accepts (the first listed form that fits, else the value's
+shortest exact decimal or its fraction in lowest terms, so a key listed as 0.4375 is named .4375), and, for a value
+whose decimal does not fit, the cut-off and rounded forms the grader also accepts (any that no entry can hold is left
+out); under routing v1 it names the listed forms only and says that spaces around the answer are ignored. The answer
+shows what the grader read, each white-space character drawn as a mark and read as "space": as typed under the shared
+grader, and trimmed under routing v1, which ignored the spaces around it. An entry the shared grader refuses says why in
+the response field's own words. The results never show a
+scaled, estimated or official score. They say why: a scaled score depends on how each question performed across many
+test takers and on how the modules were assembled, and a count of correct answers carries neither, so no score can be
+inferred from the counts. The local routing threshold is a practice rule, not an official cut. The counts of
+`exams/fixtures/fx-sat-routing` for every routing path are worked by hand in
+`app/e2e/fixtures/sat-routing-results.json`, and the unit and browser tests compare the results with that file.
 
 `app/scripts/gen.mjs` generates one named constant per profile, the full development profile map, and
 `profiles.development.json`, the ids outside the explicit release allowlist (`cyber/1` and `calculus-bc/1`).
@@ -889,7 +948,7 @@ array entries and object member values. Strings and object keys are capped at 64
 UTF-16 code units each. Numeric responses use the same limit and typed responses
 allow 20,000 UTF-16 code units. The limits include opaque calculator data and
 annotations. Imports and edits reserve room within the value and 2 MiB portable file
-budgets for the remaining plan's item records, locks, route decisions, and phase
+budgets for the remaining plan's item records, locks, route decisions, recorded times (#373), and phase
 and clock metadata.
 An item's `annotations` holds its highlights and notes (ADR 0007): `{ v: 1, scopes: { [surface]: Annotation[] } }`,
 with surfaces `stem`, `passage` (only on an item with a passage) and `choice:<letter>` (only on a choice item, for the
@@ -1001,7 +1060,7 @@ the earned and available points without conversion to a scaled score.
 
 The print renderer uses ADR 0005's math subset, the existing LuaLaTeX pipeline
 and TeX Live's Latin Modern Math. It handles text, math, tables and flow diagrams
-from v2. Plots and multi-panel artwork use the existing local SVG rendering for
+from v2. An item's `passage` (#373) prints above its stem, under a PASSAGE caption. Plots and multi-panel artwork use the existing local SVG rendering for
 legacy exam and study records. Versioned figure blocks come with #448.
 
 Versioned `print-plan.json` also records the renderer inputs and expected proof
