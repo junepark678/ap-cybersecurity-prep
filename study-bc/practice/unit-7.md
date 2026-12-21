@@ -1,0 +1,29 @@
+# Unit 7 practice worksheet
+
+Write a setup, a reason for the method and a check for each result. Give exact values unless you choose a decimal to check your work. Use a separate sheet for your calculations.
+
+[Unit 7 guide](../guides/unit-7.md) · [Open the separate answer key after attempting the worksheet](../answers/unit-7.md)
+
+## Slope fields
+
+For \(y'=2-x\), sketch or describe the slope marks at \(x=0,1,2\), and state the initial direction for \(y(0)=3\).
+
+## Verifying a solution of a differential equation
+
+Check whether \(y=4e^{-2x}\) solves \(y'=-2y\), \(y(0)=4\). Show both checks.
+
+## Separable differential equations
+
+Solve \(dy/dx=2xy\), \(y(0)=5\), and verify by differentiation.
+
+## Exponential growth and decay models
+
+A medicine amount is \(A(0)=80\) mg and decays with \(A'=-0.25A\) per hour. Find \(A(3)\) and state whether it is growth or decay.
+
+## Euler's method
+
+Use Euler's method with \(h=0.2\) for two steps on \(y'=y-x\), \(y(0)=2\).
+
+## Logistic models
+
+For \(P'=0.2P(1-P/60)\), identify the carrying capacity, equilibria, and whether a population of 15 is increasing.
