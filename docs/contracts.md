@@ -875,9 +875,15 @@ content band; a redraw of the same one, such as a timer tick, keeps the scroll. 
 Control + comma, then `]` or `[`) move focus through its regions as in a legacy sitting (#481): the header, the
 content band, the reference sheet and then the calculator where open, and the footer, or the annotation sheet that
 covers it, wrapping at either end. They act from a typing field without typing or taking any other key, do nothing
-behind a modal dialog, and are not bound on an intro, a break, the unscheduled break or the results. A control that a
-floating calculator lies over whole is passed over, and the calculator and the reference sheet end, as the content
-band does, at the top of an open annotation sheet. A section's intro, the scheduled break
+behind a modal dialog, and are not bound on an intro, a break, the unscheduled break, the results, or once a timed
+section's clock reaches 0 while a failed save waits for Retry. A control that a floating calculator lies over whole,
+or all but a sliver thinner than its ring, is passed over. Below the 960 × 540 floor, where the frame scrolls, a band
+whose part in the window lies all under the panel is scrolled on to the nearest part the panel leaves, from the band's
+own edge, so its ring shows. The calculator and the reference sheet end, as the content band does, at the top of an
+open annotation sheet. A floating calculator keeps the size the student chose, and one moved from the dock the dock's
+height, the band's whole height: a band shortened for a while (the annotation sheet, the five-minute notice) or a
+smaller window only draws it smaller, and only a resize along that axis changes it. A panel too short for its bar, its
+workspace and its grip scrolls, so each stays in reach. A section's intro, the scheduled break
 and the unscheduled break offer Export and Leave Attempt after their own Start, Skip Break or Resume Testing, which
 stay first; a section still loading or being routed offers Export only. Leave Attempt from the frame or the
 unscheduled break asks first, worded by the attempt's own clock policy as saved with it: a timed clock that keeps

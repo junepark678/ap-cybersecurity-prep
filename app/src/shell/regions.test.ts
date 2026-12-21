@@ -111,9 +111,75 @@ describe('region cycling under a floating calculator (#481)', () => {
     expect(focused()).toBe('pill');
   });
 
+  it('leaves no sliver thinner than a ring as uncovered: a band the panel lies over all but 3 px of is passed over', () => {
+    frame(SINGLE, { ...BANDS, panel: [0, 86, 1277, 639] });
+    expect(presses('directions', [1])).toEqual(['move']);
+    frame(SINGLE, { ...BANDS, panel: [0, 86, 1276, 639] });
+    expect(presses('directions', [1])).toEqual(['band']);
+  });
+
   it('has nowhere to go with no region drawn', () => {
     document.body.replaceChildren(...SINGLE());
     expect(hasRegions()).toBe(false);
     expect(cycleRegion(1)).toBeNull();
+  });
+});
+
+/**
+ * Below the 960 × 540 floor the frame keeps that size and scrolls, the panel with it: a window can show only the part
+ * of the band a panel lies over. `scrolled` is the frame's scroll offset as the reveal leaves it (jsdom moves nothing).
+ */
+function scrolling(window: Box, client: { width: number; height: number }, boxes: Record<string, Box>) {
+  const scrolled = { left: 0, top: 0 };
+  frame(() => [el('div', { id: 'frame', style: 'overflow-x: auto; overflow-y: auto' }, ...SINGLE())], { frame: window, ...boxes });
+  const scroller = document.getElementById('frame')!;
+  Object.defineProperties(scroller, {
+    clientWidth: { value: client.width }, clientHeight: { value: client.height },
+    scrollLeft: { get: () => scrolled.left, set: (value: number) => { scrolled.left = value; } },
+    scrollTop: { get: () => scrolled.top, set: (value: number) => { scrolled.top = value; } },
+  });
+  return scrolled;
+}
+
+describe('a band the window shows only under the panel, below the frame\'s floor (#481)', () => {
+  // The 960 × 540 frame: the band below the 84 px header, above the 75 px footer.
+  const FLOOR: Record<string, Box> = {
+    header: [0, 0, 960, 84], directions: [26, 48, 92, 24], band: [0, 86, 960, 379], answer: [380, 200, 200, 40],
+    layer: [0, 86, 960, 379], move: [5, 95, 32, 32], expression: [10, 150, 300, 30], footer: [0, 465, 960, 75], pill: [403, 485, 154, 37],
+  };
+
+  it('at 200% zoom, with the panel moved left and made 656 px wide, lands on the band and scrolls the frame to its uncovered right', () => {
+    for (const direction of [1, -1] as const) {
+      const scrolled = scrolling([0, 0, 640, 384], { width: 628, height: 372 }, { ...FLOOR, panel: [0, 86, 656, 379] });
+      expect(presses(direction === 1 ? 'directions' : 'move', [direction])).toEqual(['band']);
+      // The strip right of the panel, 304 px wide, fits: brought wholly in, the band's right edge and ring with it. The
+      // band already shows top to bottom of the window, so the frame does not scroll down.
+      expect(scrolled).toEqual({ left: 960 - 628, top: 0 });
+    }
+  });
+
+  it('in a 320 px window, with the 400 px panel moved left, brings in the band\'s right edge, where its ring is drawn', () => {
+    for (const direction of [1, -1] as const) {
+      const scrolled = scrolling([0, 0, 320, 420], { width: 308, height: 408 }, { ...FLOOR, panel: [0, 86, 400, 379] });
+      expect(presses(direction === 1 ? 'directions' : 'move', [direction])).toEqual(['band']);
+      expect(scrolled).toEqual({ left: 960 - 308, top: 0 });
+    }
+  });
+
+  it('leaves the frame where it is when an uncovered part of the band already shows, and still passes over a buried band', () => {
+    const scrolled = scrolling([0, 0, 640, 384], { width: 628, height: 372 }, { ...FLOOR, panel: [0, 86, 500, 379] });
+    expect(presses('directions', [1])).toEqual(['band']);
+    expect(scrolled).toEqual({ left: 0, top: 0 });
+    const still = scrolling([0, 0, 640, 384], { width: 628, height: 372 }, { ...FLOOR, panel: [0, 86, 960, 379] });
+    expect(presses('directions', [1, -1])).toEqual(['move', 'directions']);
+    expect(still).toEqual({ left: 0, top: 0 });
+  });
+
+  it('goes down to the strip below a panel moved high and short, where no other part shows', () => {
+    const scrolled = scrolling([0, 0, 320, 200], { width: 308, height: 188 }, { ...FLOOR, header: [0, -120, 960, 84], directions: [26, -72, 92, 24],
+      band: [0, -34, 960, 379], layer: [0, -34, 960, 379], panel: [0, -34, 960, 260], move: [5, -25, 32, 32], expression: [10, 30, 300, 30] });
+    expect(presses('directions', [1])).toEqual(['band']);
+    // Below the panel, 119 px of the band: brought in at the window's foot.
+    expect(scrolled).toEqual({ left: 0, top: 345 - 188 });
   });
 });

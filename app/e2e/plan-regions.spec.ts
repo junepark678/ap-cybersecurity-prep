@@ -31,6 +31,11 @@ test.beforeAll(async () => {
 
 const button = (scope: Page | Locator, name: string) => scope.getByRole('button', { name, exact: true });
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true });
+/**
+ * A section's intro heading. The loading page before it is headed with the section's name too, so a wait on the name
+ * alone can be met by the page the intro then replaces.
+ */
+const introHeading = (page: Page, name: string) => page.locator('.SectionIntro__title').filter({ hasText: new RegExp(`^${name}$`) });
 const calculatorOf = (page: Page) => page.getByRole('dialog', { name: words.calculator });
 const sheetOf = (page: Page) => page.getByRole('dialog', { name: referenceText.title });
 const expression = (page: Page, number: number) => calculatorOf(page).getByRole('textbox', { name: ct('expressionLabel', { number }), exact: true });
@@ -52,20 +57,20 @@ async function beginTimed(page: Page) {
 
 /** From Section 2's start, past the break, into Math module 1's first prompt. */
 async function intoMath(page: Page) {
-  await expect(heading(page, 'Section 2')).toBeFocused();
+  await expect(introHeading(page, 'Section 2')).toBeFocused();
   await startSection(page);
   await expect(promptPane(page)).toBeVisible();
   await endSection(page);
   await expect(heading(page, 'Section 2 is over. Take a short break.')).toBeFocused();
   await button(page, 'Skip Break').press('Enter');
-  await expect(heading(page, 'Section 3')).toBeFocused();
+  await expect(introHeading(page, 'Section 3')).toBeFocused();
   await startSection(page);
   await expect(promptPane(page)).toHaveAccessibleName('Question 1');
 }
 
 /** Through both Reading and Writing modules and the break, into Math module 1. */
 async function throughToMath(page: Page) {
-  await expect(heading(page, 'Section 1')).toBeFocused();
+  await expect(introHeading(page, 'Section 1')).toBeFocused();
   await startSection(page);
   await expect(promptPane(page)).toBeVisible();
   await endSection(page);
@@ -150,7 +155,7 @@ test('F6 and Shift+F6 visit the header, the prompt, each open panel and the foot
   test.slow();
   await open(page, appUrl, ROUTING);
   await beginPlan(page, ROUTING_TITLE);
-  await expect(heading(page, 'Section 1')).toBeFocused();
+  await expect(introHeading(page, 'Section 1')).toBeFocused();
   await startSection(page);
   await expect(promptPane(page)).toBeVisible();
   // Reading and Writing: no tool, and the prompt beside its passage, where the band takes no focus of its own (DEC-40):
@@ -275,11 +280,11 @@ test('behind a modal dialog F6, Shift+F6 and their fallback do nothing: the dial
   await inert(finish);
   // Time runs out with it still open: the section ends, and the next section's intro has no region and takes no key.
   await page.clock.fastForward(36 * 60_000);
-  await expect(heading(page, 'Section 4')).toBeFocused();
+  await expect(introHeading(page, 'Section 4')).toBeFocused();
   await expect(page.locator('[data-region]')).toHaveCount(0);
   for (const back of [false, true]) {
     await f6(page, back);
-    await expect(heading(page, 'Section 4')).toBeFocused();
+    await expect(introHeading(page, 'Section 4')).toBeFocused();
   }
 });
 
@@ -442,7 +447,7 @@ test('the keys act only while a section runs in the frame: not on an intro, a br
   test.slow();
   await open(page, appUrl, MATH);
   await beginPlan(page, MATH_TITLE);
-  await expect(heading(page, 'Section 1')).toBeFocused();
+  await expect(introHeading(page, 'Section 1')).toBeFocused();
   await expectNoRegionKeys(page);
   await startSection(page);
   await expect(promptPane(page)).toBeVisible();
@@ -482,6 +487,56 @@ test('the keys act only while a section runs in the frame: not on an intro, a br
   await expect(page.locator('[data-region]')).not.toHaveCount(0);
   await expectNoRegionKeys(page);
   await expect(button(page, text.directions)).toBeFocused();
+});
+
+/** Storage refuses the attempt's record (quota full), as plan-transitions.spec.ts and reference-sheet.spec.ts simulate it. */
+async function fillQuota(page: Page, full: boolean) {
+  await page.evaluate(on => {
+    const quota = window as Window & { quotaFull?: boolean; quotaHooked?: boolean };
+    quota.quotaFull = on;
+    if (quota.quotaHooked) return;
+    quota.quotaHooked = true;
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (quota.quotaFull && key.startsWith('apcy:v2:attempt:')) throw new DOMException('full', 'QuotaExceededError');
+      setItem.call(this, key, value);
+    };
+  }, full);
+}
+
+test('once time is up while a failed save waits for Retry, F6, Shift+F6 and their fallback do nothing', async ({ page, appUrl }) => {
+  test.slow();
+  await page.clock.install();
+  await open(page, appUrl, ROUTING);
+  await beginTimed(page);
+  await throughToMath(page);
+  await openSheet(page);
+  await openCalculator(page);
+  // While the part runs, the keys act.
+  await button(page, text.directions).focus();
+  await walk(page, ['content', 'reference']);
+  await fillQuota(page, true);
+  await page.clock.fastForward(35 * 60_000);
+  await expect(page.getByRole('alert')).toContainText('Could not save this attempt');
+  const retry = button(page, 'Retry');
+  await expect(retry).toBeVisible();
+  // Five seconds after 0:00, the frame still drawn behind the alert: the region keys are gone with the part.
+  await page.clock.fastForward(5_000);
+  await expect(page.locator('[data-region]')).not.toHaveCount(0);
+  await retry.focus();
+  await expectNoRegionKeys(page);
+  for (const key of ['BracketRight', 'BracketLeft']) {
+    await pressCode(page, 'Comma', ['Control']);
+    await pressCode(page, key);
+    await expect(retry, `Control + comma, then ${key}`).toBeFocused();
+  }
+  await f6(page, true);
+  await expect(retry).toBeFocused();
+  // Retry moves on, to an intro that takes no region key either.
+  await fillQuota(page, false);
+  await retry.press('Enter');
+  await expect(introHeading(page, 'Section 4')).toBeFocused();
+  await expectNoRegionKeys(page);
 });
 
 /** Moves the calculator panel by its handle, or resizes it by its grip, with Shift and an arrow `times` over. */
@@ -579,3 +634,119 @@ for (const [name, viewport, scale] of [
     });
   });
 }
+
+for (const [name, viewport, scale, width] of [
+  // ADR 0002: 200% webview zoom in a 1280 × 768 window, modelled by halving its CSS viewport; the panel made 656 px wide.
+  ['zoom-200', { width: 640, height: 384 }, 2, 656],
+  // The default 400 px panel in a 320 px window.
+  ['narrow-320', { width: 320, height: 420 }, 1, 400],
+] as const) {
+  test.describe(`a ${name} window with the calculator moved to the band's left`, () => {
+    test.use({ viewport, deviceScaleFactor: scale });
+
+    test('F6 and Shift+F6 land on the band where the window shows only the part under the panel, and bring in the part it leaves, ring and all', async ({ page, appUrl, shot }) => {
+      test.slow();
+      await open(page, appUrl, ROUTING);
+      await beginPlan(page, ROUTING_TITLE);
+      await throughToMath(page);
+      await openCalculator(page);
+      await nudge(page, 'move', 'ArrowLeft', 16);
+      if (width > 400) await nudge(page, 'resize', 'ArrowRight', (width - 400) / 64);
+      const [panel, under] = [await box(calculatorOf(page)), await box(band(page))];
+      expect(Math.round(panel.width)).toBe(width);
+      expect(panel.x).toBeLessThanOrEqual(under.x + 0.5);
+      expect(panel.x + panel.width).toBeLessThan(under.x + under.width - 100);
+      expect(await regionsShown(page)).toEqual(['header', 'content', 'calculator', 'footer']);
+      for (const back of [false, true]) {
+        // From the regions either side of the band, Directions and Move calculator, both at the frame's left: all the
+        // window shows of the band lies under the panel.
+        await (back ? button(calculatorOf(page), words.movePanel) : button(page, text.directions)).focus();
+        const frame = page.locator('.ExamFrame');
+        const shown = await frame.evaluate(element => element.clientWidth);
+        const [over, beneath] = [await box(calculatorOf(page)), await box(band(page))];
+        expect(Math.max(over.x, beneath.x), 'the panel starts where the band does').toBeLessThanOrEqual(Math.max(0, beneath.x) + 0.5);
+        expect(over.x + over.width, 'the window shows only the band under the panel').toBeGreaterThanOrEqual(shown);
+        await walk(page, ['content'], { back, shoot: () => shot(`left-${name}-content${back ? '-back' : ''}`, 'viewport') });
+        // The band's own right edge is in the window, its ring drawn along it.
+        const edge = await band(page).evaluate(element => {
+          const rect = element.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.right - 1.5, Math.max(rect.top, 0) + 40);
+          return !!hit && element.contains(hit);
+        });
+        expect(edge, 'the band\'s right edge shows').toBe(true);
+        await walk(page, back ? ['header', 'footer', 'calculator'] : ['calculator', 'footer', 'header'], { back });
+        await frame.evaluate(element => { element.scrollLeft = 0; });
+      }
+    });
+  });
+}
+
+test.describe('a 960 × 540 window, with the annotation sheet and the five-minute notice open', () => {
+  test.use({ viewport: { width: 960, height: 540 } });
+
+  test('a calculator moved while they shorten the band keeps the dock\'s height for when they close, and stays in reach while short', async ({ page, appUrl, shot }) => {
+    test.slow();
+    await page.clock.install();
+    await open(page, appUrl, ROUTING);
+    await beginTimed(page);
+    await throughToMath(page);
+    const whole = (await box(band(page))).height;
+    await openCalculator(page);
+    await expect(calculatorOf(page)).toHaveAttribute('data-placement', 'docked');
+    await button(calculatorOf(page), words.movePanel).focus();
+    await promptPane(page).locator('.QuestionPane__stem').evaluate(stem => {
+      const walker = document.createTreeWalker(stem, NodeFilter.SHOW_TEXT, { acceptNode: node => (node.textContent!.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+      const node = walker.nextNode() as Text;
+      document.getSelection()!.setBaseAndExtent(node, 0, node, Math.min(8, node.data.length));
+    });
+    await button(page, text.annotate).click();
+    await expect(page.locator('[data-region="sheet"]')).toBeVisible();
+    await page.clock.fastForward(30 * 60_000);
+    const notice = page.locator('.Timer__notice');
+    await expect(notice).toBeVisible();
+    const short = await box(calculatorOf(page));
+    expect(short.height).toBeLessThan(120);
+
+    // One step from the keyboard floats it, drawn as short as the band lets it be.
+    await button(calculatorOf(page), words.movePanel).focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(calculatorOf(page)).toHaveAttribute('data-placement', 'floating');
+    const moved = await box(calculatorOf(page));
+    expect(Math.abs(moved.height - short.height)).toBeLessThan(1);
+    // Too short for all of it, the panel scrolls: the bar, the workspace's expression and the grip each come into view,
+    // inside the panel and over nothing.
+    const scroll = calculatorOf(page).locator('.CalcPanel__scroll');
+    expect(await scroll.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
+    for (const control of [button(calculatorOf(page), words.movePanel), expression(page, 1), button(calculatorOf(page), words.resizePanel)]) {
+      await control.focus();
+      const [where, frame] = [await box(control), await box(calculatorOf(page))];
+      expect(where.y).toBeGreaterThanOrEqual(frame.y - 0.5);
+      expect(where.y + where.height).toBeLessThanOrEqual(frame.y + frame.height + 0.5);
+      expect(await control.evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return !!hit && element.contains(hit);
+      })).toBe(true);
+    }
+    await expression(page, 1).focus();
+    await page.keyboard.type('6*7');
+    await expect(expression(page, 1)).toHaveValue('6*7');
+    await shot('short-calculator-scrolls', 'viewport');
+
+    // The notice and the sheet closed, and the window made larger: the panel is drawn at the dock's height again, the
+    // band's whole height at 960 × 540, its workspace with room to use.
+    await notice.getByRole('button', { name: text.close }).click();
+    await page.locator('.AnnotationSheet__close').click();
+    await expect(page.locator('[data-region="sheet"]')).toHaveCount(0);
+    await expect(notice).toHaveCount(0);
+    await expect.poll(async () => Math.round((await box(calculatorOf(page))).height)).toBe(Math.round(whole));
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect.poll(async () => Math.round((await box(calculatorOf(page))).height)).toBe(Math.round(whole));
+    const body = await box(calculatorOf(page).locator('.CalcPanel__body'));
+    expect(body.height).toBeGreaterThan(218);
+    expect(await scroll.evaluate(element => element.scrollHeight <= element.clientHeight)).toBe(true);
+    await expect(expression(page, 1)).toBeInViewport({ ratio: 1 });
+    await expect(expression(page, 1)).toHaveValue('6*7');
+    await shot('restored-calculator-height', 'viewport');
+  });
+});
