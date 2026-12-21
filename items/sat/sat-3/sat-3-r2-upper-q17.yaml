@@ -24,58 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: coastal-sensor-introductory-modifier
+  concept: eelgrass-trial-coordinated-clause-boundary
   evidence_kind: sentence-structure
-  direction: introductory-modifier
+  direction: clause-boundary
 passage:
   kind: text
   paragraphs:
-  - At a coastal research station, technicians lower sensors from a floating platform to measure
-    salinity at several depths. Each sensor sends readings through a cable to a recorder secured
-    onshore, and a marker logs the platform's position. To see whether salt levels change as the
-    tide moves, the team samples water at fixed intervals over a complete cycle. Back at the station,
-    technicians align the time stamps and compare readings from shallow and deep water. They then
-    note whether the sharpest shifts occur during the incoming or outgoing tide. ______  The station
-    has repeated this procedure across several tides to avoid drawing conclusions from an unusual
-    reading. Researchers also label every sample with its depth, since water near the surface can
-    mix differently from water below. The resulting record lets the team make comparisons without
-    assuming that all depths change together.
+  - At a coastal research station, marine botanists cultivate eelgrass in shallow tanks to study
+    how young plants take root. They vary the spacing between shoots while keeping light and water
+    conditions steady. After six weeks, botanists count the shoots that have formed new roots in
+    each tank ______ they compare the results across spacing groups. The team will repeat the trial
+    before recommending a planting interval for restoration projects.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: By recording measurements every hour, the readings can be compared throughout the tidal cycle
-    by technicians.
-  B: By recording measurements every hour, technicians compares readings throughout the tidal cycle.
-  C: By recording measurements every hour, the technicians can compare readings throughout the tidal
-    cycle.
-  D: By recording measurements every hour, the technicians comparing readings throughout the tidal
-    cycle.
+  A: ; and
+  B: ','
+  C: ', and'
+  D: ' and'
 key: C
 support:
   quotes:
-  - By recording measurements every hour, the technicians can compare readings throughout the tidal
-    cycle.
-  convention: introductory-modifier
+  - After six weeks, botanists count the shoots that have formed new roots in each tank
+  - they compare the results across spacing groups
+  convention: comma-before-coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice C is correct. The introductory phrase names the technicians as the people recording;
-    the main clause then gives their complete action.
+  text: 'Choice C is correct. The comma and coordinating conjunction join the two independent clauses:
+    botanists count the rooted shoots, and they compare the results.'
 - type: paragraph
-  text: Choice A is incorrect. The grammatical subject readings cannot perform the action of recording
-    measurements.
+  text: Choice A is incorrect. A semicolon followed by and redundantly marks the boundary between
+    the independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. Plural technicians takes compare, not compares.
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice D is incorrect. Comparing is nonfinite here and leaves the clause without a main
-    verb.
+  text: Choice D is incorrect. Without a comma, the boundary between the two independent clauses
+    is not marked according to the convention tested.
 distractors:
 - option: A
-  error: dangling-modifier
-  note: The grammatical subject readings cannot perform the action of recording measurements.
+  error: double-clause-boundary
+  note: A semicolon followed by and redundantly marks the boundary between the independent clauses.
 - option: B
-  error: subject-verb-agreement
-  note: Plural technicians takes compare, not compares.
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
 - option: D
-  error: nonfinite-predicate
-  note: Comparing is nonfinite here and leaves the clause without a main verb.
+  error: missing-independent-clause-comma
+  note: Without a comma, the boundary between the two independent clauses is not marked according
+    to the convention tested.
