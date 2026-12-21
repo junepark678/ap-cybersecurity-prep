@@ -23,55 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: introductory-clause-punctuation
-  concept: parallel-infinitives-in-procedure
-  evidence_kind: punctuation
-  direction: comma-after-introductory-clause
+  task_shape: parallel-structure
+  concept: parallel-infinitives-in-correlative-checklist
+  evidence_kind: syntax
+  direction: match-correlative-verb-forms
 passage:
   kind: text
   paragraphs:
   - An ecology lab tested whether a new sensor housing reduced measurement drift during long field
-    deployments. Before the instruments went into the marsh, the protocol required each technician
-    to calibrate the sensors, record a baseline reading, and ______. The team then compared the
-    baseline with readings taken after each deployment.
+    deployments. Before deployment, technicians paired each sensor with a paper log. The checklist
+    required them not only to record the sensor’s serial number in the log but also ______. A final
+    review matched each log to its sensor.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: labeling the housing with its assigned station number
-  B: the housing was labeled with its assigned station number
-  C: labels the housing with its assigned station number
-  D: label the housing with its assigned station number
+  A: noting the marsh station where the sensor had been installed
+  B: the marsh station where the sensor had been installed
+  C: the station was noted where the sensor had been installed
+  D: to note the marsh station where the sensor had been installed
 key: D
 support:
-  convention: introductory-clause-comma
+  convention: parallel-structure
   quotes:
-  - the protocol required each technician to calibrate the sensors, record a baseline reading, and
-    label the housing with its assigned station number
+  - not only to record the sensor’s serial number in the log but also
+  - A final review matched each log to its sensor.
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The three actions governed by “required each technician to” are parallel
-    infinitives: calibrate, record, and label. The final action also fits the protocol’s need to
-    identify each housing by station.'
+  text: Choice D is correct. The correlative pair “not only to record ... but also” coordinates
+    two infinitive phrases. “To note” matches “to record” and supplies the second required log entry.
 - type: paragraph
-  text: Choice A is incorrect. Labeling changes the third infinitive action into a gerund, breaking
-    the parallel sequence after “to calibrate” and “record.”
+  text: Choice A is incorrect. “Noting” changes the second coordinated phrase to a gerund, breaking
+    the parallel “to record ... but also to note” construction.
 - type: paragraph
-  text: Choice B is incorrect. This introduces a finite passive clause where the sentence requires
-    a third action parallel to “calibrate” and “record.”
+  text: Choice B is incorrect. This noun phrase lacks the infinitive marker and verb needed to coordinate
+    with “to record.”
 - type: paragraph
-  text: Choice C is incorrect. Labels is a finite verb, not an action form parallel to the coordinated
-    infinitives “calibrate” and “record.”
+  text: Choice C is incorrect. This finite passive clause cannot complete the correlative pair “not
+    only to record ... but also” as a matching infinitive phrase.
 distractors:
 - option: A
-  error: nonparallel-gerund
-  note: Labeling changes the third infinitive action into a gerund, breaking the parallel sequence
-    after “to calibrate” and “record.”
+  error: gerund-after-correlative-infinitive
+  note: “Noting” changes the second coordinated phrase to a gerund, breaking the parallel “to record
+    ... but also to note” construction.
 - option: B
-  error: independent-clause-shift
-  note: This introduces a finite passive clause where the sentence requires a third action parallel
-    to “calibrate” and “record.”
+  error: noun-phrase-not-parallel
+  note: This noun phrase lacks the infinitive marker and verb needed to coordinate with “to record.”
 - option: C
-  error: finite-verb-in-list
-  note: Labels is a finite verb, not an action form parallel to the coordinated infinitives “calibrate”
-    and “record.”
+  error: finite-clause-not-parallel
+  note: This finite passive clause cannot complete the correlative pair “not only to record ...
+    but also” as a matching infinitive phrase.

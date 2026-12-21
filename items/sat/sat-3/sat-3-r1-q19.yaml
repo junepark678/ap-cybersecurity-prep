@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundaries
-  concept: interrupted-subject-semicolon-boundary
+  concept: semicolon-between-independent-ledger-clauses
   evidence_kind: syntax
   direction: sentence-boundary
 passage:
@@ -39,44 +39,42 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: were cross-checked against the dock receipts, the receipts showed which shipments had been
-    delayed
-  B: were cross-checked against the dock receipts because the receipts showed which shipments had
-    been delayed
-  C: were cross-checked against the dock receipts; showing which shipments had been delayed
+    delayed.
+  B: were cross-checked against the dock receipts; because the receipts showed which shipments had
+    been delayed.
+  C: were cross-checked against the dock receipts; showing which shipments had been delayed.
   D: were cross-checked against the dock receipts; the receipts showed which shipments had been
-    delayed
+    delayed.
 key: D
 support:
   convention: sentence-boundary
   quotes:
-  - The records list shipments in the order they arrived, but a clerk sometimes inserted a note
-    after reconciling a disputed tally.
-  - the entries for that week, after the clerk reconciled the tally, were cross-checked against
-    the dock receipts; the receipts showed which shipments had been delayed
+  - the entries for that week, after the clerk reconciled the tally
+  - the receipts showed which shipments had been delayed
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The completion gives two independent clauses: “the entries ... were
-    cross-checked” and “the receipts showed.” The semicolon correctly separates those clauses even
-    though the subject and verb in the first are interrupted by a modifier.'
+  text: 'Choice D is correct. The completion contains two independent clauses: “the entries ...
+    were cross-checked” and “the receipts showed.” The semicolon separates them, and the period
+    closes the sentence.'
 - type: paragraph
   text: Choice A is incorrect. A comma alone joins the independent clauses “the entries ... were
     cross-checked” and “the receipts showed.”
 - type: paragraph
-  text: Choice B is incorrect. Because makes the receipts clause dependent, so the completion has
-    no independent clause explaining what the entries did.
+  text: Choice B is incorrect. After the semicolon, “because the receipts showed...” is dependent,
+    so it cannot stand as the second clause after a semicolon.
 - type: paragraph
-  text: Choice C is incorrect. After the semicolon, “showing” is a participial phrase rather than
-    an independent clause, so it cannot follow the first independent clause this way.
+  text: Choice C is incorrect. After the semicolon, “showing which shipments...” is a participial
+    phrase, not an independent clause.
 distractors:
 - option: A
   error: comma-splice
   note: A comma alone joins the independent clauses “the entries ... were cross-checked” and “the
     receipts showed.”
 - option: B
-  error: fragmented-cause
-  note: Because makes the receipts clause dependent, so the completion has no independent clause
-    explaining what the entries did.
+  error: semicolon-before-dependent-clause
+  note: After the semicolon, “because the receipts showed...” is dependent, so it cannot stand as
+    the second clause after a semicolon.
 - option: C
-  error: dangling-participial-clause
-  note: After the semicolon, “showing” is a participial phrase rather than an independent clause,
-    so it cannot follow the first independent clause this way.
+  error: semicolon-before-participial-fragment
+  note: After the semicolon, “showing which shipments...” is a participial phrase, not an independent
+    clause.
