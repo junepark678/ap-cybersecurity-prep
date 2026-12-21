@@ -29,7 +29,15 @@ def reading() -> S.SolveModule:
 
 
 @pytest.mark.parametrize(
-    ("module", "count"), [("r2-lower", 27), ("r2-upper", 27), ("r1", 27), ("m1", 22)]
+    ("module", "count"),
+    [
+        ("r1", 27),
+        ("r2-lower", 27),
+        ("r2-upper", 27),
+        ("m1", 22),
+        ("m2-lower", 22),
+        ("m2-upper", 22),
+    ],
 )
 def test_packet_exposes_only_student_material(module: str, count: int, tmp_path: Path):
     source = S.SolveModule.load("sat-1", module)
@@ -56,14 +64,34 @@ def test_packet_exposes_only_student_material(module: str, count: int, tmp_path:
     )
     instructions = (output / "solver-instructions.md").read_text()
     for required in (
-        "packet_sha256", "elapsed_seconds", "measured", "estimated", "easy", "medium",
-        "hard", "7200", "ambiguity", "accessibility", "signature.blind: true",
+        "packet_sha256",
+        "elapsed_seconds",
+        "measured",
+        "estimated",
+        "easy",
+        "medium",
+        "hard",
+        "7200",
+        "ambiguity",
+        "accessibility",
+        "signature.blind: true",
     ):
         assert required in instructions
     assert "module, student, author, key" in instructions
     for path in manifest["files"]:
         data = (output / path).read_text()
-        for private in ("sat-1-", "pretest", "r2-lower", "r2-upper", "data-expr", "data-value"):
+        for private in (
+            "sat-1-",
+            "pretest",
+            "r2-lower",
+            "r2-upper",
+            "m2-lower",
+            "m2-upper",
+            "data-expr",
+            "data-value",
+            "item_hash",
+            "planned_key",
+        ):
             assert private not in data
     for q in source.questions:
         item = q.item
@@ -83,7 +111,7 @@ def test_packet_exposes_only_student_material(module: str, count: int, tmp_path:
             ]
         for letter, option in item.get("options", {}).items():
             assert f"**{letter}.** {option}" in questions
-    if module == "m1":
+    if module.startswith("m"):
         assert "offline scientific or graphing" in questions
         assert "Numeric response." in questions
         assert (output / "reference.md").is_file()

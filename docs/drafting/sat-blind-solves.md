@@ -2,19 +2,18 @@
 
 Run the commands from the repository root with the module's complete source records and current
 `drafts.yaml` rows. The packet follows the blueprint order and includes every reserved question.
-Use the same workflow for each completed module. The packet command refuses an incomplete module;
-at the tooling base, `r1`, `r2-lower`, `r2-upper` and `m1` are complete, while the two `m2` modules
-are still in progress.
+Use the same workflow for each of the six modules in the pilot. The packet command refuses an
+incomplete module. Cover `r1`, `r2-lower`, `r2-upper`, `m1`, `m2-lower` and `m2-upper` separately.
 
 ## Give each solver a separate packet
 
 Set `SAT_SOLVER_A` and `SAT_SOLVER_B` to the actual versioned model IDs from the shared model
-registry. Use two different lines from GPT Luna, Terra, Sol or Astra. Terra is available after the
-shared registry registers it. A solver's line must be different from every original and draft
+registry. Use two different eligible lines from GPT Luna, Terra, Sol or Astra.
+A solver's line must be different from every original and draft
 author line in that module.
 
 ```sh
-export TMPDIR="$(mktemp -d "/home/$(id -un)/sat-solves.XXXXXX")"
+export TMPDIR="$(mktemp -d "$HOME/sat-solves.XXXXXX")"
 uv run apcy blueprint sat packet sat-1 m1 --model "$SAT_SOLVER_A" -o "$TMPDIR/packet-a"
 uv run apcy blueprint sat packet sat-1 m1 --model "$SAT_SOLVER_B" -o "$TMPDIR/packet-b"
 ```
