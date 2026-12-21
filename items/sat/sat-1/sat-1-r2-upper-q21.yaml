@@ -33,30 +33,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The arguments in the philosopher Hana Seto's early essays are more technical than ______ in her later ones, which she revised for general readers after she began teaching; those revisions retained the essays' original examples. Her style changed only after she began to lecture at public libraries.
+  - The arguments in the philosopher Hana Seto's early essays are more technical than ______ for general readers after she began teaching; those revisions retained the essays' original examples. Her style changed only after she began to lecture at public libraries.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: that
-  B: them
-  C: which
-  D: those
+  A: 'those in her later ones, which was revised'
+  B: 'that in her later ones, which were revised'
+  C: 'that in her later ones, which was revised'
+  D: 'those in her later ones, which were revised'
 key: D
 support:
   convention: logical-comparison-with-plural-pronoun
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sentence compares the arguments in the early essays with the arguments in the later ones, so the pronoun must stand for that parallel set of plural arguments, and those does.
+  text: Choice D is correct. The comparison is between the arguments in the early essays and those in the later essays, so those supplies the plural parallel referent. The relative pronoun which refers to the plural later essays, requiring were; the singular teaching mentioned nearby does not control agreement.
 - type: paragraph
-  text: Choice A is singular and cannot stand for plural arguments. In the full phrase ‘them in her later ones,’ Choice B's object pronoun them can refer back to the early arguments, but it does not supply the parallel second set meant by ‘in her later ones’; it would leave the comparison without a distinct later set of arguments. Choice C is a relative pronoun and cannot complete the comparison. The sentence compares the arguments in the early essays with the arguments in the later essays; those correctly supplies the plural pronoun for the second set in that logical comparison.
+  text: 'Choice A uses was with the plural antecedent essays. Choice B uses singular that for the plural arguments and does not create the intended parallel comparison, though were agrees with essays. Choice C makes both errors: that fails to stand for plural arguments, and was disagrees with essays.'
 distractors:
 - option: A
-  error: singular-for-plural
-  note: Is singular, but the thing being compared is the plural arguments.
+  error: agreement-with-relative-antecedent
+  note: Correctly uses those for the plural comparison, but was disagrees with the plural antecedent essays of which.
 - option: B
-  error: wrong-referent
-  note: In ‘them in her later ones,’ them can point back to the early arguments, but that does not provide the parallel second set of arguments in the later essays; object case after than alone does not complete the intended comparison.
+  error: singular-comparison
+  note: Uses singular that for the plural arguments being compared; were correctly agrees with the plural antecedent essays.
 - option: C
-  error: relative-pronoun
-  note: Is a relative pronoun that introduces a clause, so the comparison has no noun phrase to stand against the arguments.
+  error: dual-comparison-and-agreement
+  note: Uses singular that for the plural argument sets and was with the plural antecedent essays.

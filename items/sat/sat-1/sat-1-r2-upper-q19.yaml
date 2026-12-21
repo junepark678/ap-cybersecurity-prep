@@ -33,30 +33,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Glassmakers at the invented Dunmoor Glassworks found a batch of crystal vases clouded after a day in the kiln. The firing record showed that the temperature had reached 640 degrees Celsius, above the model’s 600-degree threshold. Using that model to consider the completed firing, they calculated that if the temperature ______ held below 600 degrees throughout, every vase would have stayed clear.
+  - Glassmakers at the invented Dunmoor Glassworks found a batch of crystal vases clouded after a day in the kiln. The firing record showed that the temperature had reached 640 degrees Celsius, above the model’s 600-degree threshold. Using that model to consider the completed firing, they calculated that ______ clear.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: was
-  B: had been
-  C: would have been
-  D: has been
+  A: 'if the temperature, despite the fluctuating readings from several sensors, have remained below 600 degrees throughout, the vases would have stayed'
+  B: 'if the temperature, despite the fluctuating readings from several sensors, had remained below 600 degrees throughout, the vases would have stayed'
+  C: 'if the temperature, despite the fluctuating readings from several sensors, had remained below 600 degrees throughout, the vases would has stayed'
+  D: 'if the temperature, despite the fluctuating readings from several sensors, have remained below 600 degrees throughout, the vases would has stayed'
 key: B
 support:
   convention: past-unreal-conditional
 rationale:
 - type: paragraph
-  text: Choice B is correct. The record establishes that the temperature exceeded the threshold during the completed firing, while the result clause imagines that every vase would have stayed clear. For this unreal past condition, the if-clause needs the past perfect had been held; the intervening phrase Using that model does not alter the verb sequence.
+  text: Choice B is correct. The record establishes that the temperature exceeded the threshold during the completed firing, so the condition is counterfactual and takes had. The subject vases is plural, but the result construction is the fixed modal phrase would have stayed; the plural readings between the subject and blank do not change the singular subject temperature.
 - type: paragraph
-  text: Choice A uses the simple past, which presents the condition as an ordinary past event instead of an imagined one. Choice C places would have in the if-clause, but it belongs in the result clause. Choice D uses a present perfect, which does not fit a firing that is over.
+  text: 'Choice A uses have with the singular subject temperature, distracted by the intervening plural readings. Choice C incorrectly uses has after would, where the modal requires have. Choice D makes both errors: it uses have with the singular subject and has after would.'
 distractors:
 - option: A
-  error: simple-past-for-unreal
-  note: States the condition as an ordinary past event, but the model imagines a condition that did not occur, which the past perfect marks.
+  error: agreement-with-intervening-plural
+  note: Lets the intervening plural readings distract from the singular subject temperature; the counterfactual condition requires had.
 - option: C
-  error: would-in-if-clause
-  note: Places the would-form in the if-clause, but it belongs in the result clause, which the text already supplies.
+  error: modal-agreement
+  note: Uses has after would; the modal phrase requires have, regardless of the plural subject vases.
 - option: D
-  error: present-perfect-for-past
-  note: Uses a present perfect, which links a past event to the present, for a firing that is over and a condition that did not occur.
+  error: dual-agreement-errors
+  note: Uses have with singular temperature despite plural readings, and has after would instead of have.
