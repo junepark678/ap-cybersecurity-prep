@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q20
+slot:
+  number: 20
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the town and the two roads are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Haldane
+fingerprint:
+  task_shape: choose-word-form
+  concept: irregular-comparative
+  evidence_kind: comparison-form
+  direction: than-comparison
+passage:
+  kind: text
+  paragraphs:
+  - Travelers bound for the market town of Haldane in the 1800s could choose between two roads. The ridge road was steep and often icy in winter, while the river road ran level along the water, so most carters judged the river road to be ______ than the ridge road.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: good
+  B: best
+  C: better
+  D: more good
+key: C
+support:
+  convention: irregular-comparative
+rationale:
+- type: paragraph
+  text: Choice C is correct. The sentence compares the river road with the ridge road using than, and the comparative form of good is better.
+- type: paragraph
+  text: Choice A is the plain form and cannot be followed by than in a comparison. Choice B is the superlative, which does not take than to compare two things. Choice D makes the comparative with more, but good has its own comparative form.
+distractors:
+- option: A
+  error: positive-form-in-comparison
+  note: The plain form does not compare, and it cannot be followed by than.
+- option: B
+  error: superlative-before-than
+  note: The superlative names the top of a group and is not followed by than to compare two things.
+- option: D
+  error: nonstandard-comparative
+  note: Good has its own comparative form, better, and more good is not Standard English.
