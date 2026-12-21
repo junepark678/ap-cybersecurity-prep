@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: modifier-placement
-  concept: introductory-modifier-and-relative-clause-attachment
+  concept: modifier-attachment
   evidence_kind: syntax
   direction: modifier-attachment
 passage:
@@ -32,8 +32,8 @@ passage:
   paragraphs:
   - A local museum cataloged oral histories from workers at a riverside market that had operated
     for generations. One vendor described moving her stall twice in a season, and another speaker
-    recalled the flood that prompted the second move. The archive team indexed the recordings by
-    date and stall location. ______
+    recalled the flood that prompted the second move. The archive team indexed recordings by date
+    and stall location; the index contained no vendor names. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -44,39 +44,35 @@ options:
     of her name were located by archivists.
   C: Archivists located two permit files using the location index that listed the vendor’s stall
     under different spellings of her name.
-  D: To locate two permit files, the location index was consulted by archivists, which listed the
-    vendor’s stall under different spellings of her name.
+  D: Intent on locating two permit files, the location index was available to the archivists.
 key: A
 support:
   convention: modifier-attachment
   quotes:
-  - The archive team indexed the recordings by date and stall location.
-  - permit files that listed the vendor’s stall under different spellings of her name
+  - The archive team indexed recordings by date and stall location; the index contained no vendor
+    names.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The opening modifier “Using the location index” correctly describes
-    “archivists,” the subject who used it. The relative clause “that listed...” clearly modifies
-    “permit files.”
+  text: Choice A is correct. The introductory phrase correctly modifies “archivists,” and the relative
+    clause says what the permit files listed.
 - type: paragraph
-  text: Choice B is incorrect. The grammatical subject after the opener is “two permit files”; the
-    later “by archivists” phrase does not make the files the users of the index.
+  text: Choice B is incorrect. As written, the opening phrase attaches to “two permit files,” making
+    the files appear to use the index.
 - type: paragraph
-  text: Choice C is incorrect. Here “that listed...” immediately follows “location index,” making
-    the index appear to list the stall under alternate spellings; the files are what listed it.
+  text: Choice C is incorrect. The clause “that listed…” attaches to “location index,” but the passage
+    says the index contains no vendor names.
 - type: paragraph
-  text: Choice D is incorrect. The opening purpose phrase grammatically modifies “the location index,”
-    which cannot have that purpose, and “which listed...” also points to the index rather than the
-    files.
+  text: Choice D is incorrect. “Intent on locating” describes the index, which cannot have that
+    intention.
 distractors:
 - option: B
-  error: dangling-opening-modifier
-  note: The grammatical subject after the opener is “two permit files”; the later “by archivists”
-    phrase does not make the files the users of the index.
+  error: misattached-introductory-modifier
+  note: As written, the opening phrase attaches to “two permit files,” making the files appear to
+    use the index.
 - option: C
   error: misattached-relative-clause
-  note: Here “that listed...” immediately follows “location index,” making the index appear to list
-    the stall under alternate spellings; the files are what listed it.
+  note: The clause “that listed…” attaches to “location index,” but the passage says the index contains
+    no vendor names.
 - option: D
-  error: misattached-purpose-and-relative
-  note: The opening purpose phrase grammatically modifies “the location index,” which cannot have
-    that purpose, and “which listed...” also points to the index rather than the files.
+  error: modifier-without-agent
+  note: “Intent on locating” describes the index, which cannot have that intention.
