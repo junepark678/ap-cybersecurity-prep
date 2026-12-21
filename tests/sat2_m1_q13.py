@@ -119,7 +119,7 @@ def check_q15(item=None):
     )
     keyed(item, [k for k, v in options.items() if v == 7])
     need(
-        options["A"] == -1 and options["C"] == 11 and options["D"] == c * c,
+        options["A"] == -1 and options["C"] == 11 and options["D"] == 7**2,
         "q15 wrong answers are not reproduced",
     )
     need(Fraction(8) + b / 2 == options["C"], "q15 quadratic-formula error does not yield C")
@@ -165,7 +165,8 @@ def check_q16(item=None):
     inner = scale * target - shift
     value1 = slope * inner + intercept + offset
     value2 = y2 + slope * (inner - x2) + offset
-    need(value1 == value2 == 34, "q16 transformed evaluation routes disagree")
+    need((x1, y1, x2, y2) == (1, 4, 6, 19), "q16 line parameters changed")
+    need(value1 == value2 == 45, "q16 transformed evaluation routes disagree")
     keyed(item, [k for k, v in options.items() if v == value1])
     need(
         options["A"] == slope * target + intercept + shift

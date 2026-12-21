@@ -30,31 +30,31 @@ fingerprint:
   direction: evaluate-at-input
 stem:
 - type: paragraph
-  text: A linear function \(f\) satisfies \(f(2)=7\) and \(f(8)=19\). A second function is defined by \(g(x)=f(2x-1)+5\). What is \(g(7)\)?
+  text: A linear function \(f\) satisfies \(f(1)=4\) and \(f(6)=19\). A second function is defined by \(g(x)=f(2x-1)+5\). What is \(g(7)\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. The slope is (19 − 7)/(8 − 2) = 2, so f(x)=2x+3. The input to f in g(7) is 2(7)−1=13; hence g(7)=f(13)+5=29+5=34.
+  text: Choice D is correct. The slope is (19 − 4)/(6 − 1) = 3, so f(x)=3x+1. The input to f in g(7) is 2(7)−1=13; hence g(7)=f(13)+5=40+5=45.
 - type: paragraph
-  text: Choice A is incorrect. Evaluates f(7)=17 and adds the inner shift 1 instead of the outside addition 5, giving 18.
+  text: Choice A is incorrect. Evaluates f(7)=22 and adds the inner shift 1 instead of the outside addition 5, giving 23.
 - type: paragraph
-  text: Choice B is incorrect. Finds f(13)=29 but omits the outside addition of 5.
+  text: Choice B is incorrect. Finds f(13)=40 but omits the outside addition of 5.
 - type: paragraph
-  text: Choice C is incorrect. Uses the correct f(13)=29 but adds 3 rather than the stated 5, giving 32.
+  text: Choice C is incorrect. Uses the correct f(13)=40 but adds 3 rather than the stated 5, giving 43.
 distractors:
 - option: A
   error: skips-input-and-offset
-  note: Evaluates f(7)=17 and adds the inner shift 1 instead of the outside addition 5, giving 18.
+  note: Evaluates f(7)=22 and adds the inner shift 1 instead of the outside addition 5, giving 23.
 - option: B
   error: omits-outside-offset
-  note: Uses 2(7)−1=13 and f(13)=29 but omits the final addition of 5.
+  note: Uses 2(7)−1=13 and f(13)=40 but omits the final addition of 5.
 - option: C
   error: wrong-outside-offset
-  note: Uses the correct f(13)=29 but adds 3 rather than 5, giving 32.
+  note: Uses the correct f(13)=40 but adds 3 rather than 5, giving 43.
 skeleton: Determine a linear rule from two function values, transform an input, then evaluate an output rule.
 params:
-  x1: 2
-  y1: 7
-  x2: 8
+  x1: 1
+  y1: 4
+  x2: 6
   y2: 19
   target: 7
   scale: 2
@@ -65,8 +65,8 @@ bindings:
 - in: stem
   text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). A second function is defined by \(g(x)=f(<<scale>>x-<<shift>>)+<<offset>>\). What is \(g(<<target>>)\)?
 options:
-  A: '18'
-  B: '29'
-  C: '32'
-  D: '34'
+  A: '23'
+  B: '40'
+  C: '43'
+  D: '45'
 key: D
