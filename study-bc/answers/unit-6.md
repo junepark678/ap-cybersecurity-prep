@@ -61,3 +61,14 @@ Set u=x, dv=cos x dx. Then v=sin x and integral =x sin x−∫sin x dx=x sin x+c
 **Scope** BC-only extension.
 
 lim b→∞∫_2^b \(x^{-3}\)dx=lim(1/8−1/(2b²))=1/8. The finite limit establishes convergence.
+
+**Calculator lab — Net fluid accumulation**
+
+The displayed input is `integral(x-1,0,3)` and its numerical result is
+\(3/2=1.5\) liters. By hand,
+\[\int_0^3(t-1)\,dt=[t^2/2-t]_0^3=3/2.\]
+The rate is negative on \(0\le t<1\), so the tank loses
+\(\int_0^1(1-t)\,dt=1/2\) liter there. It is positive on \(1<t\le3\),
+adding \(\int_1^3(t-1)\,dt=2\) liters. The signed net is \(2-1/2=1.5\)
+liters; total fluid moved is \(2+1/2=2.5\) liters. The input rate is in
+liters per minute and the integration variable is in minutes, giving liters.
