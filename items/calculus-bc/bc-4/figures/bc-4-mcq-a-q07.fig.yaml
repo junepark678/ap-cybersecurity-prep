@@ -1,0 +1,14 @@
+schema_version: 1
+id: bc-4-mcq-a-q07
+kind: function-graph
+title: Graph of f
+describe: vertices
+window:
+  x: [-4, 4]
+  y: [0, 4]
+grid: {step: 1}
+scale: 48
+curves:
+- id: f
+  data: [[-3, 1], [-2, 2], [-1, 1], [0, 3], [1, 1], [2, 2], [3, 1]]
+  label: {text: y = f(x), x: '2.3', y: '3'}
