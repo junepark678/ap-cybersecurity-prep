@@ -14,10 +14,9 @@ slot:
   practice_points: [1, 1, 6, 1]
 stem:
   - type: paragraph
-    text: >-
-      Let (f(x)=e^x). The table gives selected values of (f) and its derivatives at (x=0).
+    text: 'Let \(f(x)=e^x\). The table gives selected values of \(f\) and its derivatives at \(x=0\).'
   - type: table
-    columns: ['Function', '\(f(0)\)', '\(f\prime(0)\)', '\(f\prime\prime(0)\)', '\(f\prime\prime\prime(0)\)']
+    columns: ['Function', '\(f(0)\)', '\(f^{\prime}(0)\)', '\(f^{\prime\prime}(0)\)', '\(f^{\prime\prime\prime}(0)\)']
     rows:
       - ['Value', '\(1\)', '\(1\)', '\(1\)', '\(1\)']
     alt: 'Table of values. Function = f(0), f′(0), f′′(0), f′′′(0); Value = 1, 1, 1, 1.'
@@ -26,9 +25,9 @@ bindings:
   - {in: stem, text: 'Let \(f(x)=e^x\). The table gives selected values of \(f\) and its derivatives at \(x=<<center>>\).'}
   - {in: stem, at: 1.columns.0, text: 'Function'}
   - {in: stem, at: 1.columns.1, text: '\(f(<<center>>)\)'}
-  - {in: stem, at: 1.columns.2, text: '\(f\prime(<<center>>)\)'}
-  - {in: stem, at: 1.columns.3, text: '\(f\prime\prime(<<center>>)\)'}
-  - {in: stem, at: 1.columns.4, text: '\(f\prime\prime\prime(<<center>>)\)'}
+  - {in: stem, at: 1.columns.2, text: '\(f^{\prime}(<<center>>)\)'}
+  - {in: stem, at: 1.columns.3, text: '\(f^{\prime\prime}(<<center>>)\)'}
+  - {in: stem, at: 1.columns.4, text: '\(f^{\prime\prime\prime}(<<center>>)\)'}
   - {in: stem, at: 1.rows.0.0, text: 'Value'}
   - {in: stem, at: 1.rows.0.1, text: '\(<<value>>\)'}
   - {in: stem, at: 1.rows.0.2, text: '\(<<value>>\)'}
@@ -63,7 +62,7 @@ parts:
     skeleton: Apply the Lagrange remainder bound using a maximum of the fourth derivative over the closed interval between center and target.
     params: {target: '0.5'}
     bindings: [{in: stem, text: 'Use the Lagrange error bound to give an upper bound for the error in using \(P_3(<<target>>)\) to approximate \(f(<<target>>)\)'}]
-    answer: {text: 'The error is at most \(e^{1/2}/384\).'}
+    answer: {text: 'The error is at most \(e^{1/2}/384\).', value: 'e^(1/2)/384'}
     solution:
       - {type: paragraph, text: 'For a degree-three Taylor polynomial, \(|R_3(x)|\le M|x|^4/4!\). Here \(f^{(4)}(x)=e^x\), whose maximum on \([0,1/2]\) is \(e^{1/2}\).'}
       - {type: math-display, tex: '|R_3(1/2)|\le\frac{e^{1/2}(1/2)^4}{4!}=\frac{e^{1/2}}{384}'}
