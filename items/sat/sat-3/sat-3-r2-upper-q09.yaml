@@ -23,53 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-dual-purpose-from-revision
-  concept: mentor-role-and-open-journey
-  evidence_kind: draft-and-publication-history
+  task_shape: infer-dual-purpose-from-display-design
+  concept: shared-date-comparison-with-route-identification
+  evidence_kind: proposal-survey-and-display-details
   direction: characterize-dual-purpose
 passage:
   kind: text
   paragraphs:
-  - In revising a historical novel, Mara Venn changed a final scene in which a cartographer packed
-    her maps for a journey. In the printed version, the cartographer instead stays to teach a younger
-    apprentice how to read the maps, but leaves the destination of their next expedition unnamed.
-    Venn’s notebook says she wanted the cartographer to pass on a skill she had learned alone; a
-    note to her editor says the open destination would let a later volume begin without repeating
-    the first book’s departure. The new ending gives the cartographer a role within the community,
-    while its final sentence names no destination.
+  - A conservator deciding how to display a set of field notebooks compared two proposals. In the
+    first, each notebook would be opened to a page chosen by its expedition leader; in the second,
+    all would be opened to the same calendar date. The museum’s correspondence says the leaders
+    chose pages showing different stages of their work, while a visitor survey found that people
+    often struggled to compare notebooks when their pages covered different periods. The curator
+    selected a common-date display, but added small labels naming each expedition leader. The labels
+    were requested by the education team, which wanted visitors to trace each team’s route after
+    making comparisons.
 stem:
 - type: paragraph
-  text: Which conclusion about the printed ending is best supported by the text?
+  text: Which conclusion about the curator’s display choice is best supported by the text?
 options:
-  A: It shows that the cartographer abandons mapmaking to settle permanently with the apprentice.
-  B: It indicates that the editor required Venn to remove the journey from the ending.
-  C: It joins the cartographer’s decision to teach with an unresolved prospect of travel.
-  D: It suggests that the apprentice, rather than the cartographer, will lead the next expedition.
+  A: It gives the education team control over which pages each expedition displays.
+  B: It suggests that visitors preferred reading notebooks in chronological order.
+  C: It supports comparison across expeditions while retaining a way to follow each team’s work.
+  D: It replaces the expedition leaders’ choices because their pages were considered unreliable.
 key: C
 support:
   quotes:
-  - wanted the cartographer to pass on a skill she had learned alone
-  - the open destination would let a later volume begin
+  - people often struggled to compare notebooks when their pages covered different periods
+  - added small labels naming each expedition leader
+  - trace each team’s route after making comparisons
 rationale:
 - type: paragraph
-  text: Choice C is correct. Venn’s notebook connects the changed scene to teaching, while the unnamed
-    destination keeps a later journey available.
+  text: Choice C is correct. The shared calendar date makes the notebooks easier to compare, and
+    the leader labels let visitors trace individual routes.
 - type: paragraph
-  text: Choice A is incorrect. The passage leaves a later expedition possible and says nothing about
-    settling permanently.
+  text: Choice A is incorrect. The common date determines the pages, while the labels identify leaders.
 - type: paragraph
-  text: Choice B is incorrect. The editor note describes an opportunity for a later volume, not
-    a requirement.
+  text: Choice B is incorrect. The survey reports difficulty comparing different periods, not a
+    preference for chronological reading.
 - type: paragraph
-  text: Choice D is incorrect. The apprentice learns to read maps, but the passage does not say
-    who will lead a later expedition.
+  text: Choice D is incorrect. The leaders’ selections show different work stages; the text gives
+    no concern about reliability.
 distractors:
 - option: A
-  error: unsupported-finality
-  note: The passage leaves a later expedition possible and says nothing about settling permanently.
+  error: wrong-page-selection
+  note: The common date determines the pages, while the labels identify leaders.
 - option: B
-  error: invented-editorial-demand
-  note: The editor note describes an opportunity for a later volume, not a requirement.
+  error: unsupported-survey-preference
+  note: The survey reports difficulty comparing different periods, not a preference for chronological
+    reading.
 - option: D
-  error: unsupported-role-assignment
-  note: The apprentice learns to read maps, but the passage does not say who will lead a later expedition.
+  error: invented-distrust
+  note: The leaders’ selections show different work stages; the text gives no concern about reliability.
