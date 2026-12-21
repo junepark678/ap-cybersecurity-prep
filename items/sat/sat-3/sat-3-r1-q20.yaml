@@ -23,52 +23,47 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: cause-effect
-  evidence_kind: catalog-method
-  direction: consequence
+  task_shape: sentence-boundary
+  concept: finite-verb-completion
+  evidence_kind: syntax
+  direction: completion
 passage:
   kind: text
   paragraphs:
-  - A textile group cataloged quilts made from fabric scraps saved by several households. Some pieces
-    retain faded labels; others show only stitching patterns. The catalog records each quilt's dimensions,
-    materials, and visible repairs. With those details in a consistent format, ______ the volunteers
-    can compare examples without relying on uncertain family recollections.
+  - A botany class tracked how quickly cut stems lost moisture under different conditions. Students
+    labeled each jar and recorded its starting mass before placing it near a window. Their notes
+    show that direct sun warmed some samples unevenly, complicating the comparison. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: By contrast,
-  B: As a result,
-  C: For example,
-  D: Meanwhile,
+  A: The team sealing the samples at noon.
+  B: The team sealed the samples at noon.
+  C: The team, sealed the samples at noon.
+  D: The team have sealed the samples at noon.
 key: B
 support:
-  convention: transition-logic
+  convention: subject-verb-agreement
   quotes:
-  - The catalog records each quilt's dimensions, materials, and visible repairs.
+  - Their notes show that direct sun warmed some samples unevenly
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. This introduces a consequence: the consistent records allow volunteers
-    to compare quilts.'
+  text: Choice B is correct. The singular collective subject team takes the finite past-tense verb
+    sealed.
 - type: paragraph
-  text: Choice A is incorrect. This signals a contrast, but the sentence describes how the catalog’s
-    consistent details aid comparison.
+  text: Choice A is incorrect. Sealing is a participle and leaves the sentence without a finite
+    verb.
 - type: paragraph
-  text: Choice C is incorrect. This would introduce a specific example, but no example follows;
-    the sentence describes the catalog’s general benefit.
+  text: Choice C is incorrect. A comma wrongly separates the subject from its verb.
 - type: paragraph
-  text: Choice D is incorrect. This signals simultaneous events, but the second clause gives a result
-    of consistent cataloging.
+  text: Choice D is incorrect. Have does not agree with the singular collective team.
 distractors:
 - option: A
-  error: contrast-mismatch
-  note: This signals a contrast, but the sentence describes how the catalog’s consistent details
-    aid comparison.
+  error: fragment
+  note: Sealing is a participle and leaves the sentence without a finite verb.
 - option: C
-  error: example-mismatch
-  note: This would introduce a specific example, but no example follows; the sentence describes
-    the catalog’s general benefit.
+  error: comma-boundary
+  note: A comma wrongly separates the subject from its verb.
 - option: D
-  error: sequence-mismatch
-  note: This signals simultaneous events, but the second clause gives a result of consistent cataloging.
+  error: subject-verb-agreement
+  note: Have does not agree with the singular collective team.

@@ -24,49 +24,47 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: transition-consequence
-  evidence_kind: punctuation
-  direction: set-off
+  concept: singular-subject-agreement
+  evidence_kind: syntax
+  direction: agreement
 passage:
   kind: text
   paragraphs:
-  - A municipal archive preserves plans for a 1912 granite bridge and a maintenance report from
-    1968. The plans show blocks fitted in alternating courses; the report describes replacing stones
-    after water entered open joints. The two records document different stages in the bridge's history.
-    ______ the archive files them together as complementary evidence.
+  - A county archive recently reorganized its files on a stone canal crossing. A survey map records
+    the arches before a major flood, while a later engineer’s notebook lists repairs after the water
+    receded. Staff gave both documents one catalog entry because together they trace the crossing’s
+    changes. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: For example,
-  B: Nevertheless,
-  C: Meanwhile,
-  D: Accordingly,
+  A: The archive, groups the plans and report by phase.
+  B: The archive grouping the plans and report by phase.
+  C: The archive group the plans and report by phase.
+  D: The archive groups the plans and report by phase.
 key: D
 support:
-  convention: relative-clause-punctuation
+  convention: subject-verb-agreement
   quotes:
-  - The two records document different stages in the bridge's history.
+  - A survey map records the arches before a major flood
+  - a later engineer’s notebook lists repairs after the water receded
 rationale:
 - type: paragraph
-  text: Choice D is correct. This suggests simultaneous events, while the sentence explains the
-    archive’s filing choice.
+  text: Choice D is correct. The present-tense singular verb groups agrees with the singular subject
+    archive.
 - type: paragraph
-  text: Choice A is incorrect. The sentence gives a general filing decision; it does not introduce
-    an example.
+  text: Choice A is incorrect. A comma separates the subject from its verb.
 - type: paragraph
-  text: Choice B is incorrect. This signals an unexpected contrast that the preceding distinction
-    does not establish.
+  text: Choice B is incorrect. The participle grouping does not form a finite predicate.
 - type: paragraph
-  text: Choice C is incorrect. The archive files related records together as a consequence of their
-    complementary value.
+  text: Choice C is incorrect. The plural verb group disagrees with singular archive.
 distractors:
 - option: A
-  error: contrast-mismatch
-  note: The sentence gives a general filing decision; it does not introduce an example.
+  error: comma-boundary
+  note: A comma separates the subject from its verb.
 - option: B
-  error: unsupported-consequence
-  note: This signals an unexpected contrast that the preceding distinction does not establish.
+  error: fragment
+  note: The participle grouping does not form a finite predicate.
 - option: C
-  error: meaning
-  note: The archive files related records together as a consequence of their complementary value.
+  error: subject-verb-agreement
+  note: The plural verb group disagrees with singular archive.

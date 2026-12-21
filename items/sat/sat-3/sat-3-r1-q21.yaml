@@ -23,53 +23,49 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: purpose-response
-  evidence_kind: experimental-control
-  direction: methodological-response
+  task_shape: introductory-clause-punctuation
+  concept: dependent-clause-comma
+  evidence_kind: punctuation
+  direction: comma-after-introductory-clause
 passage:
   kind: text
   paragraphs:
-  - A food lab compared cooling rice in a shallow tray with cooling it in its cooking pan. The tray
-    had twice the surface area of the pan, so the first trial changed both the cooling method and
-    the exposed area. ______ the researchers repeated the comparison using a tray and pan with equal
-    surface areas.
+  - An ecology lab installed temperature sensors beside a shallow stream to compare shaded and open
+    banks. The team first tested the probes in a bucket whose temperature was measured with a calibrated
+    thermometer. Several readings differed slightly, so the lab repeated the setup before collecting
+    field data. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Additionally,
-  B: For instance,
-  C: By contrast,
-  D: To address this,
+  A: Before the trial began the assistants checked each sensor.
+  B: Before the trial began, the assistants checks each sensor.
+  C: Before the trial began; the assistants checked each sensor.
+  D: Before the trial began, the assistants checked each sensor.
 key: D
 support:
-  convention: transition-logic
+  convention: introductory-clause-comma
   quotes:
-  - The tray had twice the surface area of the pan, so the first trial changed both the cooling
-    method and the exposed area.
+  - The team first tested the probes in a bucket whose temperature was measured with a calibrated
+    thermometer
 rationale:
 - type: paragraph
-  text: Choice D is correct. This introduces a response to the unequal areas, allowing the researchers
-    to compare cooling methods with that factor controlled.
+  text: Choice D is correct. A comma follows the introductory dependent clause, and plural assistants
+    agrees with checked.
 - type: paragraph
-  text: Choice A is incorrect. This would add a parallel point, but the equal-area repeat is specifically
-    a response to the first trial’s confound.
+  text: Choice A is incorrect. A comma is needed after the introductory dependent clause.
 - type: paragraph
-  text: Choice B is incorrect. This introduces an example of a prior claim; the repeated comparison
-    instead corrects the design.
+  text: Choice B is incorrect. Checks is singular and disagrees with plural assistants.
 - type: paragraph
-  text: Choice C is incorrect. This signals opposition, but equalizing the surface area addresses
-    the earlier difference.
+  text: Choice C is incorrect. A semicolon cannot separate an introductory dependent clause from
+    its main clause.
 distractors:
 - option: A
-  error: addition-mismatch
-  note: This would add a parallel point, but the equal-area repeat is specifically a response to
-    the first trial’s confound.
+  error: introductory-clause-comma
+  note: A comma is needed after the introductory dependent clause.
 - option: B
-  error: example-mismatch
-  note: This introduces an example of a prior claim; the repeated comparison instead corrects the
-    design.
+  error: subject-verb-agreement
+  note: Checks is singular and disagrees with plural assistants.
 - option: C
-  error: contrast-mismatch
-  note: This signals opposition, but equalizing the surface area addresses the earlier difference.
+  error: semicolon-boundary
+  note: A semicolon cannot separate an introductory dependent clause from its main clause.
