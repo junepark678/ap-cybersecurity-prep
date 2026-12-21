@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q26
+slot:
+  number: 26
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The notes and the village in them are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Orin Hollow
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: lamplighters-and-switch-box
+  evidence_kind: notes
+  direction: contrast-old-and-new
+passage:
+  kind: notes
+  lead: 'A student is writing about street lighting in a village and has taken the following notes:'
+  notes:
+  - In 1911, the village of Orin Hollow replaced its oil streetlamps with electric lights.
+  - Before 1911, two lamplighters walked the main road each evening to light about forty oil lamps by hand.
+  - The electric lights are switched on all at once from a single box at the village hall.
+  - The oil for the lamps had cost the village about thirty dollars a month.
+  - The village hall, built in 1898, also holds the town clerk's office.
+stem:
+- type: paragraph
+  text: The student wants to emphasize how the way the village's streetlights were switched on changed in 1911. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: In 1911, Orin Hollow replaced its oil streetlamps with electric lights, ending a lamp-oil bill of about thirty dollars a month for the village.
+  B: Before 1911, two lamplighters lit about forty oil lamps by hand each evening in Orin Hollow, and the lamp oil cost the village about thirty dollars a month.
+  C: Since 1911, Orin Hollow's streetlights have been electric, and a single box at the village hall switches them all on at once.
+  D: Before 1911, two lamplighters in Orin Hollow lit about forty oil lamps by hand each evening; now one box at the village hall switches the electric lights on all at once.
+key: D
+support:
+  notes:
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice D is correct. It joins note 2, which describes the lamplighters lighting about forty oil lamps by hand each evening, with note 3, which says the electric lights go on all at once from a single box, so it shows how the way of switching on the lights changed.
+- type: paragraph
+  text: Choice A draws on notes 1 and 4 and concerns the cost of oil, not how the lights were switched on. Choice B draws on notes 2 and 4 and describes only the old way, along with its cost. Choice C draws on notes 1 and 3 and describes only the new way, so it shows no change.
+distractors:
+- option: A
+  error: wrong-notes-cost
+  note: Uses the notes about the replacement and the cost of oil, which say nothing about how the lights were switched on.
+- option: B
+  error: old-method-only
+  note: Describes how the lamps were lit and what the oil cost but never says how the electric lights are switched on, so no change is shown.
+- option: C
+  error: new-method-only
+  note: Describes only the new way of switching on the lights, so it shows no contrast with the lamplighters' work.

@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the film club are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Linden Street Film Club
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: comma-in-simple-series
+  evidence_kind: series-of-items
+  direction: separate-items
+passage:
+  kind: text
+  paragraphs:
+  - The Linden Street Film Club meets every other Friday in the basement of the public library. Its autumn program includes silent ______ short documentaries, and animated films made by students in the district.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: comedies
+  B: comedies;
+  C: 'comedies:'
+  D: comedies,
+key: D
+support:
+  convention: comma-in-simple-series
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The sentence lists three kinds of film: silent comedies, short documentaries and animated films. The items are short and contain no commas of their own, so commas separate them. The comma after documentaries already marks the second boundary, and a comma after comedies marks the first.'
+- type: paragraph
+  text: Choice A leaves no mark between the first two items, so they run together. Choice B uses a semicolon, which is for items that already contain commas, and these do not. Choice C uses a colon, which would make the later items explain or list the silent comedies, but short documentaries and animated films are peer kinds of film in the same series, not parts of the first.
+distractors:
+- option: A
+  error: no-mark-between-series-items
+  note: No mark between the first and second items, so the two kinds of film run together in a series that needs commas.
+- option: B
+  error: semicolon-in-simple-series
+  note: Semicolons separate items that already contain commas, but these items are short, and the rest of the series uses commas.
+- option: C
+  error: colon-in-series
+  note: A colon would make the later items explain or list the silent comedies, but they are peer kinds of film in the same series, and the series continues with commas.
