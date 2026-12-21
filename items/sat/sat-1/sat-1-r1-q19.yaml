@@ -1,0 +1,58 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-verb-form
+  concept: agreement-with-intervening-noun
+  evidence_kind: subject-verb-agreement
+  direction: match-subject
+passage:
+  kind: text
+  paragraphs:
+  - The new community theater will open in October with a season of plays chosen by its members. The first production, a comedy about two rival bakers, ______ in rehearsal since June, and the cast promises that the audience will laugh from the very first scene.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: have been
+  B: were
+  C: has been
+  D: is
+key: C
+support:
+  convention: subject-verb-agreement-with-intervening-noun
+rationale:
+- type: paragraph
+  text: Choice C is correct. The subject is the singular noun production, so the verb must be singular, and since June calls for the present perfect has been. The phrase a comedy about two rival bakers only describes the production and does not change the subject.
+- type: paragraph
+  text: Choice A uses the plural have been, matching the nearby plural noun bakers rather than the subject production. Choice B is both plural and past, so it agrees with neither the subject nor the phrase since June. Choice D is singular but uses the simple present, which cannot be paired with since June.
+distractors:
+- option: A
+  error: agrees-with-nearest-noun
+  note: The plural verb agrees with the noun bakers, which is not the subject of the sentence.
+- option: B
+  error: wrong-number-and-tense
+  note: Plural and past, so it fails to agree with the singular subject and does not fit the phrase since June.
+- option: D
+  error: wrong-tense
+  note: Singular, but the simple present does not combine with since June, which requires the present perfect.

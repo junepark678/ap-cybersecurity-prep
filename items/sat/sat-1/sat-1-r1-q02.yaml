@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q02
+slot:
+  number: 2
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-text-with-word
+  concept: indirect-speech
+  evidence_kind: characterisation-clue
+  direction: obscure
+passage:
+  kind: text
+  paragraphs:
+  - The old ferryman answered every question about the river with such ______ that visitors often walked away unsure whether he had answered at all. He spoke in hints and half sentences, nodding toward the water as though the meaning were obvious, and he never once said plainly where the best crossing lay.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: bluntness
+  B: enthusiasm
+  C: precision
+  D: ambiguity
+key: D
+support:
+  quotes:
+  - He spoke in hints and half sentences, nodding toward the water
+rationale:
+- type: paragraph
+  text: Choice D is correct. The ferryman spoke in hints and half sentences and never said plainly where the best crossing lay, so visitors could not tell whether he had answered. Ambiguity, the quality of having more than one possible meaning or no clear one, fits that description.
+- type: paragraph
+  text: 'Choice A is the opposite: a blunt answer is plain and direct, and the visitors would not have been left unsure. Choice B names a feeling the text never mentions. Choice C is also the opposite, since precise answers would have told visitors exactly where to cross.'
+distractors:
+- option: A
+  error: opposite-directness
+  note: Bluntness means saying something directly, which contradicts the hints and half sentences the text describes.
+- option: B
+  error: unsupported-feeling
+  note: Enthusiasm is a feeling the text never gives the ferryman, and it would not explain why visitors were left unsure.
+- option: C
+  error: opposite-exactness
+  note: Precision means exactness, but visitors left unsure whether he had answered, so his answers were not exact.
