@@ -185,7 +185,30 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
+    answer: D
+    value: null
+    method: 'Product rule: (3x^2-2)cos x + (x^3-2x)(-sin x).'
+    seconds: 45
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
+    answer: D
+    value: null
+    method: Apply the product rule with derivatives 3x² − 2 and −sin x, retaining
+      the other factor in each term.
+    seconds: 35
+    agrees: true
   machine:
     kind: structural
     reference: D
@@ -230,7 +253,31 @@ rows:
     family: openai
   key: A
   key_value: '0.80'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
+    answer: A
+    value: '0.8'
+    method: 'Recognise (1/3) times the derivative of sqrt(25+24x) at 0: (1/3)(24/(2*5))
+      = 0.8 (or multiply by the conjugate).'
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
+    answer: A
+    value: '0.8'
+    method: Multiply by the conjugate and cancel x to obtain 8/(√(25+24x)+5), which
+      tends to 8/10.
+    seconds: 50
+    agrees: true
   machine:
     kind: exact
     reference: '0.8'
@@ -271,7 +318,29 @@ rows:
     family: openai
   key: B
   key_value: '126'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
+    answer: B
+    value: '126'
+    method: Antiderivative 2e^(3x); 2(e^(3 ln 4) - 1) = 2(64 - 1) = 126.
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
+    answer: B
+    value: '126'
+    method: Evaluate 2e^(3x) at the bounds to obtain 2(4³ − 1).
+    seconds: 40
+    agrees: true
   machine:
     kind: exact
     reference: '126'
@@ -312,7 +381,31 @@ rows:
     family: openai
   key: B
   key_value: '18.0'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
+    answer: B
+    value: '18.0'
+    method: 'Geometric series with first term 140(0.3)^2 = 12.6 and ratio 0.3: 12.6/0.7
+      = 18.'
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
+    answer: B
+    value: '18'
+    method: The first term is 140(0.3)² = 12.6. Divide by 1 − 0.3 for the geometric
+      sum.
+    seconds: 40
+    agrees: true
   machine:
     kind: exact
     reference: '18'
@@ -353,7 +446,32 @@ rows:
     family: claude
   key: C
   key_value: '3'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: cef086bbc66631b7281a2d20a457b047b957a098c01968fca034298bf6b7e094
+    answer: C
+    value: '3'
+    method: 'f has a relative maximum where f'' changes from positive to negative:
+      f'' > 0 on (0,3) and f'' < 0 on (3,5), so x = 3. At x = 5, f'' touches 0 without
+      changing sign.'
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: cef086bbc66631b7281a2d20a457b047b957a098c01968fca034298bf6b7e094
+    answer: C
+    value: '3'
+    method: Only at x = 3 does f′ cross from positive to negative. At 5 it touches
+      zero without changing sign.
+    seconds: 40
+    agrees: true
   machine:
     kind: exact
     reference: '3'
@@ -411,7 +529,29 @@ rows:
     family: openai
   key: C
   key_value: '77'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
+    answer: C
+    value: '77'
+    method: 'Chain rule: g''(3) = f''(f(3)) f''(3) = f''(8)*7 = 11*7 = 77.'
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
+    answer: C
+    value: '77'
+    method: By the chain rule, g′(3) = f′(8)f′(3) = 11·7.
+    seconds: 35
+    agrees: true
   machine:
     kind: exact
     reference: '77'
@@ -451,7 +591,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: B
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
+    answer: B
+    value: null
+    method: Slopes are zero along x = 0 and along y = 1, and are negative for x <
+      0, y > 1; this matches dy/dx = x(y-1). Steepness grows with |x| and |y-1|.
+    seconds: 90
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
+    answer: B
+    value: null
+    method: The slopes vanish all along x = 0 and y = 1, and they are positive for
+      x > 0 and y > 1. This matches x(y − 1).
+    seconds: 45
+    agrees: true
   machine:
     kind: structural
     reference: B
@@ -496,7 +660,30 @@ rows:
     family: openai
   key: D
   key_value: '4.00'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
+    answer: D
+    value: '4.0'
+    method: dy/dx = (dy/dt)/(dx/dt) = (7cos t + 13)/(2cos t + 3); at t = 0 this is
+      20/5 = 4.
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
+    answer: D
+    value: '4'
+    method: Divide dy/dt by dx/dt at zero to get (7 + 13)/(2 + 3).
+    seconds: 40
+    agrees: true
   machine:
     kind: exact
     reference: '4'
@@ -536,7 +723,29 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: B
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
+    answer: B
+    value: null
+    method: Substitution u = 1 - 3x^2, du = -6x dx, giving -(1/6) ln|1 - 3x^2|.
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
+    answer: B
+    value: null
+    method: Use u = 1 − 3x² and du = −6x dx to integrate −1/(6u) with respect to u.
+    seconds: 40
+    agrees: true
   machine:
     kind: structural
     reference: B
@@ -581,7 +790,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
+    answer: D
+    value: null
+    method: Terms n/(n^2+4) decrease for n >= 2 and tend to 0, so the alternating
+      series test gives convergence; limit comparison of |a_n| with 1/n shows the
+      absolute series diverges. Conditional convergence.
+    seconds: 100
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
+    answer: D
+    value: null
+    method: The magnitudes decrease for n > 2 and tend to zero, giving alternating
+      convergence. Their ratio to 1/n tends to 1, so absolute convergence fails.
+    seconds: 80
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -624,7 +858,31 @@ rows:
     family: openai
   key: C
   key_value: '10.00'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
+    answer: C
+    value: '10.0'
+    method: 'L''Hospital twice (or the series e^(10x) = 1 + 10x + 50x^2 + ...): 50x^2/(5x^2)
+      -> 10.'
+    seconds: 80
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
+    answer: C
+    value: '10'
+    method: The first surviving Maclaurin term in the numerator is (10x)²/2. Divide
+      by 5x² and take the limit.
+    seconds: 55
+    agrees: true
   machine:
     kind: exact
     reference: '10'
@@ -664,7 +922,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
+    answer: D
+    value: null
+    method: Left-hand limit is 3 (hollow point) and right-hand limit is 1 = f(2);
+      the one-sided limits differ, so the two-sided limit does not exist.
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
+    answer: D
+    value: null
+    method: The left limit is 3 and the right limit is 1, so the two-sided limit fails
+      to exist.
+    seconds: 35
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -709,7 +991,32 @@ rows:
     family: openai
   key: D
   key_value: '27'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
+    answer: D
+    value: '27'
+    method: 'Average of cos^2(3 pi x) and of sin^2(3 pi x) over [0,1] (three full
+      periods) is 1/2 each: 9 + 14/2 + 22/2 = 27. Equivalently write 14 + 8 sin^2
+      and integrate.'
+    seconds: 110
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
+    answer: D
+    value: '27'
+    method: Each squared trigonometric factor averages 1/2 over three full periods.
+      The mean is 9 + 7 + 11.
+    seconds: 60
+    agrees: true
   machine:
     kind: exact
     reference: '27'
@@ -750,7 +1057,30 @@ rows:
     family: openai
   key: B
   key_value: (5,\infty)
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: be48ecdcb85f7ff122ba636ee1dcc52289909e2085aa525c066b4fff57f90fc4
+    answer: B
+    value: null
+    method: f'(x) = (x-6)e^x, f''(x) = (x-5)e^x > 0 exactly when x > 5.
+    seconds: 90
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: be48ecdcb85f7ff122ba636ee1dcc52289909e2085aa525c066b4fff57f90fc4
+    answer: B
+    value: null
+    method: Differentiate twice to get f″(x) = (x − 5)e^x, which is positive exactly
+      for x > 5.
+    seconds: 45
+    agrees: true
   machine:
     kind: exact
     reference: (5,∞)
@@ -800,7 +1130,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: C
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
+    answer: C
+    value: null
+    method: 'Integrate each component and use the initial point: x = (3/2)e^(2t) +
+      C with x(0) = 1 gives C = -1/2; y = 2t^2 + 5.'
+    seconds: 80
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
+    answer: C
+    value: null
+    method: Integrate the components to get (3/2)e^(2t) and 2t² plus constants. The
+      initial position fixes the constants at −1/2 and 5.
+    seconds: 60
+    agrees: true
   machine:
     kind: structural
     reference: C
@@ -845,7 +1199,31 @@ rows:
     family: openai
   key: C
   key_value: '0.300'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
+    answer: C
+    value: '0.3'
+    method: 'The limit is (12/5) times the derivative of ln x at x = 8: (12/5)(1/8)
+      = 0.3.'
+    seconds: 80
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
+    answer: C
+    value: '0.3'
+    method: Set u = 12h. The limit is 12/5 times the derivative of ln x at 8, giving
+      12/40.
+    seconds: 45
+    agrees: true
   machine:
     kind: exact
     reference: '0.3'
@@ -885,7 +1263,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: A
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
+    answer: A
+    value: null
+    method: 'Integration by parts with u = x, dv = sin 3x dx: -(x/3)cos 3x + (1/3)
+      integral of cos 3x = -(x/3)cos 3x + (1/9) sin 3x + C.'
+    seconds: 100
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
+    answer: A
+    value: null
+    method: Use integration by parts with u = x and v = −cos(3x)/3. The remaining
+      integral contributes sin(3x)/9.
+    seconds: 65
+    agrees: true
   machine:
     kind: structural
     reference: A
@@ -929,7 +1331,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: B
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
+    answer: B
+    value: null
+    method: 'Ratio test: |2x+1|/3 < 1 gives -2 < x < 1. At x = 1 the series is the
+      harmonic series (diverges); at x = -2 it is the alternating harmonic series
+      (converges). Interval [-2, 1).'
+    seconds: 150
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
+    answer: B
+    value: null
+    method: The ratio test gives |2x + 1| < 3. At −2 the alternating harmonic series
+      converges, and at 1 the harmonic series diverges.
+    seconds: 85
+    agrees: true
   machine:
     kind: exact
     reference: '[-2, 1)'
@@ -973,7 +1400,30 @@ rows:
     family: openai
   key: A
   key_value: '-0.65'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
+    answer: A
+    value: '-0.65'
+    method: 'Implicit differentiation: 2x + 10y y'' + 7 = 0, so y'' = -(2x+7)/(10y)
+      = -13/20 at (3,2).'
+    seconds: 80
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
+    answer: A
+    value: '-0.65'
+    method: Implicit differentiation gives 2x + 10yy′ + 7 = 0, so y′ = −13/20 at (3,2).
+    seconds: 45
+    agrees: true
   machine:
     kind: exact
     reference: '-0.65'
@@ -1013,7 +1463,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: B
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
+    answer: B
+    value: '1.5'
+    method: 'Mean Value Theorem on [2,6]: (16-10)/(6-2) = 3/2, so some c in (2,6)
+      has f''(c) = 3/2. The other statements are not forced (average slope on [0,9]
+      is 3).'
+    seconds: 90
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
+    answer: B
+    value: '1.5'
+    method: On [2,6] the mean value theorem gives a derivative equal to (16 − 10)/(6
+      − 2) = 3/2.
+    seconds: 50
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1057,7 +1532,31 @@ rows:
     family: openai
   key: D
   key_value: '4.0'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
+    answer: D
+    value: '4.0'
+    method: 'Improper integral: antiderivative -500(x+5)^(-3); limit at infinity is
+      0, so the value is 500/125 = 4.'
+    seconds: 100
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
+    answer: D
+    value: '4'
+    method: Use the antiderivative −500/(x + 5)³. Its limit at infinity is 0, so the
+      integral equals 500/125.
+    seconds: 60
+    agrees: true
   machine:
     kind: exact
     reference: '4'
@@ -1097,7 +1596,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: A
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
+    answer: A
+    value: null
+    method: 'Separate variables: dP/P = cos 2t dt, ln P = (1/2) sin 2t + C, and P(0)
+      = 3 gives P = 3e^((1/2) sin 2t).'
+    seconds: 100
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
+    answer: A
+    value: null
+    method: Separate variables and integrate from 0 to t to obtain ln(P/3) = sin(2t)/2.
+      Exponentiate.
+    seconds: 60
+    agrees: true
   machine:
     kind: structural
     reference: A
@@ -1141,7 +1664,32 @@ rows:
     family: claude
   key: A
   key_value: '2.2'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
+    answer: A
+    value: '2.2'
+    method: 'Related rates with two right triangles. Cable: L^2 = 16^2 + h^2, L =
+      20, so 20(-1.5) = 12 h'', h'' = -2.5. Dolly to spotlight: D^2 = x^2 + h^2, D
+      = 15, so 15 D'' = 9(7) + 12(-2.5) = 33, D'' = 2.2.'
+    seconds: 210
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
+    answer: A
+    value: '2.2'
+    method: For cable length c = 20 and height h = 12, hh′ = cc′ = −30. The dolly
+      distance d = 15 satisfies dd′ = 9·7 + hh′, so d′ = 33/15 ft/s.
+    seconds: 140
+    agrees: true
   machine:
     kind: exact
     reference: '2.2'
@@ -1185,7 +1733,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: C
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
+    answer: C
+    value: null
+    method: 'Substitute -3t^2 into the series for e^u and integrate term by term from
+      0 to x: sum of (-3)^n x^(2n+1)/(n!(2n+1)).'
+    seconds: 110
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
+    answer: C
+    value: null
+    method: Substitute −3t² in the exponential series, then integrate each term from
+      0 to x to introduce x^(2n+1)/(2n+1).
+    seconds: 65
+    agrees: true
   machine:
     kind: structural
     reference: C
@@ -1229,7 +1801,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: A
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: ed33b105c8bf4414159ded8bd98cdbd9fd6504891e7aa1f09eac20509d1cb6e4
+    answer: A
+    value: null
+    method: 'Integrate with respect to y: right boundary is the line x = 3y, left
+      boundary is x = y^2, for 0 <= y <= 3, giving the integral of (3y - y^2) dy.'
+    seconds: 90
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: ed33b105c8bf4414159ded8bd98cdbd9fd6504891e7aa1f09eac20509d1cb6e4
+    answer: A
+    value: null
+    method: A horizontal slice for 0 ≤ y ≤ 3 runs from x = y² to x = 3y. Integrate
+      its width.
+    seconds: 55
+    agrees: true
   machine:
     kind: structural
     reference: A
@@ -1287,7 +1883,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: C
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
+    answer: C
+    value: null
+    method: 'Limit comparison with 1/n^2: the ratio n^3/(n^3-2) tends to 1 and the
+      p-series with p = 2 converges. The direct comparison in B has the inequality
+      backwards, since n/(n^3-2) > 1/n^2.'
+    seconds: 120
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
+    answer: C
+    value: '1'
+    method: The limit of the ratio to 1/n² is lim n³/(n³ − 2) = 1. Limit comparison
+      with the convergent p-series establishes convergence.
+    seconds: 60
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1330,7 +1951,31 @@ rows:
     family: openai
   key: A
   key_value: '-26'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
+    answer: A
+    value: '-26'
+    method: 'Areas from the graph: integral of f from -3 to 8 is 10 - 6 = 4; adding
+      2 over a width of 11 gives 4 + 22 = 26; reversing the limits gives -26.'
+    seconds: 130
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
+    answer: A
+    value: '-26'
+    method: The signed triangles from −3 to 8 contribute 10 − 6 = 4. Add 2·11 and
+      reverse the sign for the stated limits.
+    seconds: 80
+    agrees: true
   machine:
     kind: exact
     reference: '-26'
@@ -1371,7 +2016,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
+    answer: D
+    value: null
+    method: Taylor coefficient is f^(n)(2)/n! = (-1)^n (n+1)!/(3^n n!) = (-1)^n (n+1)/3^n,
+      multiplying (x-2)^n.
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
+    answer: D
+    value: null
+    method: Multiply the nth derivative at 2 by (x − 2)^n/n! and cancel (n+1)!/n!
+      to n+1.
+    seconds: 45
+    agrees: true
   machine:
     kind: structural
     reference: D
@@ -1416,7 +2085,32 @@ rows:
     family: openai
   key: A
   key_value: '-1.600'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
+    answer: A
+    value: '-1.6'
+    method: 'dy/dx = (r'' sin t + r cos t)/(r'' cos t - r sin t) with r = 13/sqrt(2),
+      r'' = 8cos t - 5 sin t = 3/sqrt(2) at t = pi/4: numerator 8, denominator -5,
+      slope -1.6.'
+    seconds: 170
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
+    answer: A
+    value: '-1.6'
+    method: Differentiate x = r cos θ and y = r sin θ. At π/4, r = 13/√2 and r′ =
+      3/√2, so dy/dx = (3+13)/(3−13).
+    seconds: 100
+    agrees: true
   machine:
     kind: exact
     reference: '-1.6'
@@ -1457,7 +2151,30 @@ rows:
     family: claude
   key: A
   key_value: '3.705'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
+    answer: A
+    value: '3.705'
+    method: f'(x) = e^(x/4)(1 + x/4); f'(3) = 1.75 e^0.75 = 3.705 (or numerical derivative
+      on the calculator).
+    seconds: 75
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
+    answer: A
+    value: '3.705'
+    method: The product rule gives f′(3) = (1 + 3/4)e^(3/4). Evaluate numerically.
+    seconds: 45
+    agrees: true
   machine:
     kind: numeric
     reference: '3.704750029072'
@@ -1502,7 +2219,31 @@ rows:
     family: openai
   key: D
   key_value: '111.5'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
+    answer: D
+    value: '111.5'
+    method: 'Trapezoidal sum with unequal widths: 4(18+13)/2 + 2(13+11)/2 + 3(11+6)/2
+      = 62 + 24 + 25.5 = 111.5 liters.'
+    seconds: 100
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
+    answer: D
+    value: '111.5'
+    method: Weight each endpoint mean by its time width to obtain [4(18+13) + 2(13+11)
+      + 3(11+6)]/2 liters.
+    seconds: 70
+    agrees: true
   machine:
     kind: exact
     reference: '111.5'
@@ -1543,7 +2284,32 @@ rows:
     family: claude
   key: D
   key_value: '9'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
+    answer: D
+    value: '9'
+    method: 'Graph f'' on (0,19) and count the zeros where f'' changes from negative
+      to positive: x = 1.03, 3.10, 5.16, 7.23, 9.29, 11.35, 13.42, 15.47, 17.53, nine
+      in all (there are eight sign changes from positive to negative).'
+    seconds: 150
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
+    answer: D
+    value: '9'
+    method: Scan the graph of x/6 − 4 sin(3x) on (0,19) and count only upward zero
+      crossings. There are nine, from about 1.033 to 17.529.
+    seconds: 115
+    agrees: true
   machine:
     kind: numeric
     reference: '9'
@@ -1587,7 +2353,32 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: A
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
+    answer: A
+    value: null
+    method: 'Intermediate Value Theorem: f changes sign on (0,2), (4,6) and (6,8),
+      so there are at least three solutions; more are possible, so ''exactly'' and
+      ''at most'' are not forced and four are not forced.'
+    seconds: 90
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
+    answer: A
+    value: '3'
+    method: Apply the intermediate value theorem on (0,2), (4,6) and (6,8). Joining
+      the data by segments shows three roots suffice.
+    seconds: 55
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1630,7 +2421,30 @@ rows:
     family: claude
   key: B
   key_value: '14.052'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
+    answer: B
+    value: '14.052'
+    method: 'Arc length: integral from 0 to 3 of sqrt((2t)^2 + (5cos t)^2) dt = 14.052
+      by numerical integration.'
+    seconds: 100
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
+    answer: B
+    value: '14.052'
+    method: Integrate speed √(4t² + 25 cos² t) numerically from 0 to 3.
+    seconds: 80
+    agrees: true
   machine:
     kind: numeric
     reference: '14.05222365231'
@@ -1673,7 +2487,31 @@ rows:
     model: claude-sonnet-5-5
     family: claude
   key: D
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
+    answer: D
+    value: null
+    method: R'(3) is the rate of change of the draining rate at t = 3; it is negative,
+      so the rate is decreasing by 2.4 thousand gallons per hour per hour.
+    seconds: 60
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
+    answer: D
+    value: null
+    method: The negative derivative measures a decrease in the drainage rate at hour
+      3, in thousands of gallons per hour per hour.
+    seconds: 35
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1717,7 +2555,32 @@ rows:
     family: claude
   key: C
   key_value: '6.452'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
+    answer: C
+    value: '6.452'
+    method: F'(x) = 4cos x - x/2 = 0 at x = 1.395, 5.464, 6.831. Compare F(0) = 3,
+      F(1.395) = 6.452, F(5.464) = -7.386, F(6.831) = -6.582, F(10) = -24.176; the
+      maximum is 6.452.
+    seconds: 170
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
+    answer: C
+    value: '6.452'
+    method: Solve 4 cos x − x/2 = 0 near 1.395, 5.464 and 6.831. Compare 3 + 4 sin
+      x − x²/4 there and at 0 and 10. The first critical point wins.
+    seconds: 135
+    agrees: true
   machine:
     kind: numeric
     reference: '6.451844551104'
@@ -1762,7 +2625,31 @@ rows:
     family: openai
   key: A
   key_value: '18'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
+    answer: A
+    value: '18'
+    method: Logistic growth is fastest at half the carrying capacity, A = 130/2 =
+      65; the increase from the initial 47 is 65 - 47 = 18.
+    seconds: 90
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
+    answer: A
+    value: '18'
+    method: The logistic rate peaks at half the carrying capacity. Subtract the initial
+      area to get 130/2 − 47 square millimeters.
+    seconds: 55
+    agrees: true
   machine:
     kind: exact
     reference: '18'
@@ -1803,7 +2690,31 @@ rows:
     family: claude
   key: C
   key_value: '232.802'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 2af05eae5a9f80951bd62b7bbbd9dceb1838d3e42ebe03280286b60603351d9b
+    answer: C
+    value: '232.802'
+    method: Washer method about y = -2. Curves meet at x = 2.5035. V = pi * integral
+      from 0 to 2.5035 of [(8 - x)^2 - (e^(x/2) + 2)^2] dx = 232.802.
+    seconds: 200
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 2af05eae5a9f80951bd62b7bbbd9dceb1838d3e42ebe03280286b60603351d9b
+    answer: C
+    value: '232.802'
+    method: Solve e^(x/2) = 6 − x for b ≈ 2.504. Integrate π[(8 − x)² − (e^(x/2) +
+      2)²] from 0 to the unrounded b using washers.
+    seconds: 130
+    agrees: true
   machine:
     kind: numeric
     reference: '232.8023274037'
@@ -1860,7 +2771,31 @@ rows:
     family: claude
   key: B
   key_value: '6.733'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
+    answer: B
+    value: '6.733'
+    method: f'(x) = 2x - 4 ln x - 4 = 0 at x = 5.357 in [3,8]; compare f(3) = 9.817,
+      f(5.357) = 6.733, f(8) = 11.458. Minimum value 6.733.
+    seconds: 150
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
+    answer: B
+    value: '6.733'
+    method: Solve 2x − 4 ln x − 4 = 0 at x ≈ 5.357. The function there is below its
+      endpoint values 9.817 and 11.458.
+    seconds: 105
+    agrees: true
   machine:
     kind: numeric
     reference: '6.732605524408'
@@ -1905,7 +2840,32 @@ rows:
     family: claude
   key: C
   key_value: '26.263'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: d18cf0075e7ad4f841d847e52cbd8d12a87439d805e621d30779a6bfac104d01
+    answer: C
+    value: '26.263'
+    method: Outer loop is traced while r >= 0, for -a <= theta <= a with a = arccos(-2/3)
+      = 2.3005. Area = (1/2) * integral from -a to a of (2 + 3cos theta)^2 d theta
+      = 26.263. (Inner loop alone is 0.441.)
+    seconds: 200
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: d18cf0075e7ad4f841d847e52cbd8d12a87439d805e621d30779a6bfac104d01
+    answer: C
+    value: '26.263'
+    method: The outer loop has r ≥ 0 for −α ≤ θ ≤ α with α = arccos(−2/3). By symmetry
+      its area is the integral of r² from 0 to α.
+    seconds: 115
+    agrees: true
   machine:
     kind: numeric
     reference: '26.26265778819'
@@ -1961,7 +2921,31 @@ rows:
     family: claude
   key: C
   key_value: '0.235'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
+    answer: C
+    value: '0.235'
+    method: 'Solve 3x + e^(x/2) = 8 numerically: x = 1.8331. Then g''(8) = 1/f''(1.8331)
+      = 1/(3 + 0.5 e^(0.9166)) = 0.235.'
+    seconds: 150
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
+    answer: C
+    value: '0.235'
+    method: Solve 3u + e^(u/2) = 8 to get u ≈ 1.833. Evaluate 1/(3 + e^(u/2)/2) at
+      the unrounded root.
+    seconds: 90
+    agrees: true
   machine:
     kind: numeric
     reference: '0.2352757529497'
@@ -2006,7 +2990,30 @@ rows:
     family: claude
   key: B
   key_value: '0.383'
-  solves: []
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
+    answer: B
+    value: '0.383'
+    method: P(x) = 2x - (2x)^3/6 = 2x - (4/3)x^3; P(1.1) = 0.42533, sin(2.2) = 0.80850,
+      so the error is 0.383.
+    seconds: 130
+    agrees: true
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
+    answer: B
+    value: '0.383'
+    method: Use P(x) = 2x − (2x)³/6. Evaluate |sin(2.2) − (2.2 − 2.2³/6)| in radians.
+    seconds: 70
+    agrees: true
   machine:
     kind: numeric
     reference: '0.3831630704863'
@@ -2054,11 +3061,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
+    answer: 106.472 tons (a net increase of about 106.472 tons)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 150
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
+    answer: 106.472 tons
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 105
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '106.4719291735'
@@ -2108,11 +3147,43 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
+    answer: Increasing, because L(7.7) - S(7.7) = 0.688 > 0
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 120
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
+    answer: Increasing
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 65
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '0.6879082038157'
@@ -2165,14 +3236,48 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
+    answer: 268.213 tons, attained at t = 7.785 hours
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 300
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
+    answer: 268.213 tons
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 230
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '268.2128920578'
@@ -2221,11 +3326,43 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
+    answer: 2.728 tons per hour per hour
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
+    answer: 2.728 tons per hour per hour
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 85
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '2.727892280477'
@@ -2274,11 +3411,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
+    answer: dy/dx = 5.210 at t = 4
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 120
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
+    answer: '5.210'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 75
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '5.21025115686'
@@ -2325,11 +3494,43 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
+    answer: Decreasing, because the derivative of the speed at t = 2 is -0.505 < 0
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 240
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
+    answer: Decreasing
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 155
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '-0.5045472059641'
@@ -2379,11 +3580,43 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
+    answer: 22.367 meters
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 150
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
+    answer: 22.367 meters
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 105
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '22.36728821307'
@@ -2430,14 +3663,48 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
+    answer: y(6) = 28.745 meters; the robot is above the guard rail
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
+    answer: 28.745 meters, above the guard rail
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 95
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: numeric
     reference: '28.74532152892'
@@ -2485,11 +3752,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
+    answer: g(-3) = -2 and g(4) = -4
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
+    answer: g(−3) = −2 and g(4) = −4
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 100
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: g(-3) = -2; g(4) = -4
@@ -2544,11 +3843,43 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
+    answer: x = 3
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 150
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
+    answer: x = 3
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 55
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: '3'
@@ -2603,11 +3934,43 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
+    answer: (-2, 0)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 120
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
+    answer: (−2, 0)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 40
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: (-2, 0)
@@ -2661,14 +4024,48 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
+    answer: The absolute minimum value is -2 (at x = 3)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 300
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
+    answer: −2 at x = 3
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 145
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: '-2'
@@ -2721,11 +4118,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
+    answer: dy/dx = (x - y)/(x - 3y), equivalently (y - x)/(3y - x)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
+    answer: dy/dx = (x − y)/(x − 3y)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 85
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: structural
     reference: \(\frac{dy}{dx} = \frac{y - x}{3y - x}\)
@@ -2773,11 +4202,44 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
+    answer: 'Tangent line: y - 2 = 2(x - 10), i.e. y = 2x - 18; the approximation
+      is y = 1.8 at x = 9.9'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
+    answer: y − 2 = 2(x − 10), with y(9.9) ≈ 1.800
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 80
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: 9/5
@@ -2826,14 +4288,48 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
+    answer: x = 6 (the point (6, 6))
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 240
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
+    answer: x = 6
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 100
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: '6'
@@ -2882,11 +4378,43 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
+    answer: Concave up, because d^2y/dx^2 = 9/4 > 0 at (10, 2)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 300
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
+    answer: Concave up
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 140
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: none
     reference: null
@@ -2943,11 +4471,43 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
+    answer: f(1) is approximately 255/64 = 3.984375 (about 3.984)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 180
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
+    answer: f(1) ≈ 255/64
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 105
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: 255/64
@@ -2997,11 +4557,43 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
+    answer: Greater than f(1) (the Euler approximation is an overestimate)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 240
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
+    answer: Greater than f(1)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 200
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: none
     reference: null
@@ -3058,17 +4650,53 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c4
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
+    answer: y = 12e^(2x)/(1 + 3e^(2x)), equivalently y = 12/(3 + e^(-2x))
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 360
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
+    answer: f(x) = 12/(3 + e^(−2x))
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 185
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: structural
     reference: \(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)
@@ -3115,8 +4743,38 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
+    answer: The limit is 4
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 120
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
+    answer: '4'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 40
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: none
     reference: null
@@ -3162,14 +4820,50 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
+    answer: x - 3x^3 + (81/5)x^5 - (729/7)x^7 + ...; general term (-1)^n 9^n x^(2n+1)/(2n+1)
+      for n >= 0
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 300
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
+    answer: x − 3x³ + 81x⁵/5 − 729x⁷/7 + …, with term (−9)^n x^(2n+1)/(2n+1) for n
+      ≥ 0
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 140
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: structural
     reference: f(x) = x - 3x^3 + (81/5)x^5 - (729/7)x^7 + ...; term (-9)^n x^(2n+1)
@@ -3218,14 +4912,48 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
+    answer: '[-1/3, 1/3], that is -1/3 <= x <= 1/3'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 360
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
+    answer: '[−1/3, 1/3]'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 145
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: '[-1/3, 1/3]'
@@ -3274,14 +5002,48 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
-  solves: []
+    solvers:
+    - true
+    - true
+  solves:
+  - solver:
+      model: claude-fable-5-2
+      family: claude
+    blind: true
+    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
+    answer: 'Error bound 1/2688 (about 0.000372): |f(1/6) - S_3| <= 1/2688'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 300
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
+    answer: Absolute error ≤ 1/2688
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 130
+    agrees: true
+    scorer:
+      model: claude-opus-5-5
+      family: claude
   machine:
     kind: exact
     reference: 1/2688
