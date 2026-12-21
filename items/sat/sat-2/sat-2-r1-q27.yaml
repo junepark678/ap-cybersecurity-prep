@@ -20,11 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
+    practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: goal-directed-synthesis
-  concept: greenhouse-activity-school-benefit
+  concept: student-activity-and-school-benefits
   evidence_kind: selected-notes
   direction: integrated-purpose
 passage:
@@ -32,24 +32,19 @@ passage:
   lead: 'A student is preparing a paragraph for a school science newsletter:'
   notes:
   - A rooftop greenhouse opened at the school in 2021.
-  - Students grow leafy greens there during the academic year.
-  - Collected rainwater supplies most greenhouse irrigation, reducing reliance on treated water throughout
-    the school year.
-  - Produce is served in the cafeteria twice each month.
+  - Students grow leafy greens in the greenhouse during the academic year.
+  - Collected rainwater supplies most irrigation, reducing the school’s reliance on treated water.
+  - Produce from the greenhouse is served in the cafeteria twice each month.
 stem:
 - type: paragraph
-  text: The student wants to highlight how the greenhouse combines student activity with a practical benefit
-    for the school. Which choice best uses relevant information from the notes to accomplish this goal?
+  text: The student wants to highlight how the greenhouse combines student activity with a practical benefit for
+    the school. Which choice best uses relevant information from the notes to accomplish this goal?
 options:
-  A: Students grow greens in a rooftop garden whose rainwater supplies most irrigation; its harvest reaches
-    the cafeteria twice monthly.
-  B: During the academic year, students grow leafy greens in the rooftop greenhouse, gaining regular experience
-    with planting and care.
-  C: Collected rainwater supplies most greenhouse irrigation, reducing reliance on treated water throughout
-    the school year.
-  D: The cafeteria serves greenhouse produce twice monthly, adding school-grown ingredients to meals for
-    students and staff.
-key: A
+  A: The school opened a rooftop greenhouse in 2021, and collected rainwater now supplies most irrigation there.
+  B: During the academic year, students tend leafy greens whose harvest cafeteria staff serve twice monthly.
+  C: Using collected rainwater for most watering reduces the school’s reliance on treated supplies.
+  D: Students tend greens; rainwater covers most irrigation, and the produce reaches cafeteria meals twice monthly.
+key: D
 support:
   notes:
   - 1
@@ -58,25 +53,21 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. This links student growing activity to two practical features: conserving
-    water and contributing produce to school meals.'
+  text: Choice D is correct. It connects student activity with water conservation and the regular use of greenhouse
+    produce in school meals.
 - type: paragraph
-  text: Choice B is incorrect. Growing greens shows student activity but omits practical benefits to the
-    school.
+  text: Choice A mentions the opening and water use but omits student participation and the cafeteria benefit.
 - type: paragraph
-  text: Choice C is incorrect. Rainwater use is practical, but this choice leaves out student participation
-    and cafeteria produce.
+  text: Choice B gives student activity and cafeteria use but omits the water conservation benefit.
 - type: paragraph
-  text: Choice D is incorrect. Cafeteria produce is a practical benefit, but the sentence omits student
-    growing activity and water use.
+  text: Choice C describes water conservation but omits student activity and produce served at school.
 distractors:
+- option: A
+  error: partial-growth-and-resource
+  note: This omits student activity and cafeteria use.
 - option: B
-  error: student-activity-only
-  note: Growing greens shows student activity but omits practical benefits to the school.
+  error: partial-activity-and-food
+  note: This omits water conservation.
 - option: C
   error: resource-only
-  note: Rainwater use is practical, but this choice leaves out student participation and cafeteria produce.
-- option: D
-  error: food-benefit-only
-  note: Cafeteria produce is a practical benefit, but the sentence omits student growing activity and
-    water use.
+  note: This omits student participation and cafeteria use.

@@ -20,54 +20,50 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
+    practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: standard-english
+  concept: parallel-independent-clauses
   evidence_kind: local-sentence-structure
-  direction: conventions
+  direction: coordinate-parallel-findings
 passage:
   kind: text
   paragraphs:
-  - A materials lab tested two coatings on wooden panels exposed to repeated dampness. Panels with the
-    wax-based coating absorbed less water during the first week, while those with the mineral coating
-    dried faster after each spray. The technicians repeated the cycle six times to see whether either
-    advantage lasted. By the final trial, the wax coating still limited absorption, but its panels took
-    longer to dry. ______
+  - In a small archive, a historian compared two versions of a port's customs ledger. One copy lists the fees charged
+    to incoming ships; the other records exemptions granted by the harbor council. Several entries appear in both
+    versions, but the totals differ. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The mineral-coated panels dried sooner after spraying, the wax-coated panels absorbed less water.
-  B: The mineral-coated panels dried sooner after spraying; the wax-coated panels absorbed less water.
-  C: 'The mineral-coated panels dried sooner after spraying: the wax-coated panels absorbed less water.'
-  D: The mineral-coated panels dried sooner after spraying, because the wax-coated panels absorbed less
-    water.
-key: B
+  A: The first ledger itemized the charges, the second documented the exemptions.
+  B: The first ledger itemized the charges; the second documented the exemptions.
+  C: The first ledger itemized the charges, and the second documented the exemptions.
+  D: The first ledger itemized the charges because the second documented the exemptions.
+key: C
 support:
   quotes:
   - A materials lab tested two coatings on wooden panels exposed to repeated dampness.
   convention: independent-clause-semicolon
 rationale:
 - type: paragraph
-  text: Choice B is correct. The semicolon correctly joins two closely related independent clauses without
-    adding an unsupported causal link.
+  text: Choice C is correct. The comma and coordinating conjunction join two independent clauses describing the
+    ledgers in parallel.
 - type: paragraph
-  text: Choice A is incorrect. The comma alone cannot join these two independent clauses.
+  text: Choice A is incorrect. A comma alone creates a comma splice.
 - type: paragraph
-  text: Choice C is incorrect. A colon after the first clause would incorrectly make the second clause
-    an explanation of that clause.
+  text: Choice B is incorrect. Although a semicolon can join independent clauses, the prompt’s parallel comparison
+    is most clearly expressed with the coordinating conjunction supplied in C.
 - type: paragraph
-  text: Choice D is incorrect. A comma between independent clauses requires a coordinating conjunction.
+  text: Choice D is incorrect. Because makes the second clause a cause, a relationship the passage does not establish.
 distractors:
 - option: A
   error: comma-splice
-  note: The comma alone cannot join these two independent clauses.
-- option: C
-  error: fragment
-  note: A colon after the first clause would incorrectly make the second clause an explanation of that
-    clause.
+  note: A comma alone cannot join the independent clauses.
+- option: B
+  error: coordination
+  note: The passage presents parallel ledger functions; the coordinating conjunction makes that relationship explicit.
 - option: D
-  error: conjunction-required
-  note: A comma between independent clauses requires a coordinating conjunction.
+  error: unsupported-causation
+  note: The second ledger’s function is not given as the cause of the first ledger’s contents.

@@ -20,49 +20,48 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
+    practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: semicolon-independent-clauses
-  evidence_kind: syntax-and-punctuation
+  concept: independent-clause-boundary
+  evidence_kind: two-clause-syntax
   direction: complete-sentence
 passage:
   kind: text
   paragraphs:
-  - When the observatory replaced its scratched eyepiece, the moon's edge appeared sharper ______ the
-    old lens had scattered light across the field of view.
+  - When an observatory replaced its scratched eyepiece, astronomers could distinguish the moon's edge more clearly
+    ______ the old lens had scattered light across the field of view.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to Standard English?
 options:
   A: ', the old lens'
-  B: ; because the old lens
-  C: ': because the old lens'
-  D: ; the old lens
-key: D
+  B: ; the old lens
+  C: ', because the old lens'
+  D: ', and the old lens'
+key: B
 support:
   quotes:
-  - When the observatory
+  - the moon's edge appeared sharper. The old lens had scattered light
   convention: semicolon-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice D is correct. The first clause is independent, and the second explains the cause; a semicolon
-    joins the clauses.
+  text: Choice B is correct. Both clauses are independent, and the semicolon joins the closely related observations.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join two independent clauses.
+  text: Choice A is incorrect. A comma alone creates a comma splice between the independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. Because makes the following clause dependent, so the semicolon is not appropriate.
+  text: Choice C is incorrect. Because makes the second clause dependent, leaving it without a complete main clause.
 - type: paragraph
-  text: Choice C is incorrect. The clause after the colon is dependent and does not explain a complete
-    clause in this construction.
+  text: Choice D is incorrect. A dash here does not provide the sentence boundary required between these complete
+    clauses.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join two independent clauses.
-- option: B
-  error: fragment-after-semicolon
-  note: Because makes the following clause dependent, so the semicolon is not appropriate.
+  note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: misused-colon
-  note: The clause after the colon is dependent and does not explain a complete clause in this construction.
+  error: fragment
+  note: Because makes the second clause dependent.
+- option: D
+  error: boundary-mismatch
+  note: The two independent observations require a conventional clause boundary.

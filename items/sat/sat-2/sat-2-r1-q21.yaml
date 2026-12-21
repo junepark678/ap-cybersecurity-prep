@@ -20,51 +20,51 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
+    practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: standard-english
-  evidence_kind: local-sentence-structure
+  concept: coordinating-independent-clauses
+  evidence_kind: clause-boundary-and-tense
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - A city library began lending small toolkits alongside books. At first, staff placed kits on an open
-    shelf near the entrance, where borrowers could inspect the contents before checking one out. The library
-    later moved the kits behind the service desk after several pieces were returned in the wrong cases.
-    Borrowers still requested the kits, but staff spent less time replacing missing parts. ______
+  - A theater archive preserves annotated scripts from productions staged over many decades. In one director's copy,
+    pencil marks alter pauses and entrances but leave the dialogue intact. The notes show how the director shaped
+    each scene without rewriting the playwright's words. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The new storage arrangement reduced losses, and it preserved borrowers’ access to the kits.
-  B: The new storage arrangement reduced losses, it preserved borrowers’ access to the kits.
-  C: The new storage arrangement reduce losses, and it preserved borrowers’ access to the kits.
-  D: The new storage arrangement reduced losses, and they preserved borrowers’ access to the kits.
+  A: The marginal cues refined the performance, and they left the text intact.
+  B: The marginal cues refined the performance; preserving the text.
+  C: The marginal cues refine the performance, and they preserved the text.
+  D: The marginal cues refined the performance, and the playwright revised them.
 key: A
 support:
   quotes:
-  - A city library began lending small toolkits alongside books.
+  - pencil marks alter pauses and entrances but leave the dialogue intact
   convention: coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice A is correct. The comma and coordinating conjunction correctly join two independent clauses,
-    and the pronoun refers clearly to the arrangement.
+  text: Choice A is correct. The conjunction joins two past-tense clauses, and they clearly refers to the marginal
+    cues.
 - type: paragraph
-  text: Choice B is incorrect. The comma alone would join two complete clauses without a conjunction.
+  text: Choice B is incorrect. A semicolon must be followed by an independent clause, not the participial phrase
+    preserving the text.
 - type: paragraph
-  text: Choice C is incorrect. The singular subject arrangement requires the singular verb reduces.
+  text: Choice C is incorrect. The present-tense refine conflicts with the past-tense account.
 - type: paragraph
-  text: Choice D is incorrect. A pronoun referring to staff would not match the stated reduction in lost
-    kit pieces.
+  text: Choice D is incorrect. The passage says the director left the playwright’s dialogue intact, not that the
+    playwright revised the cues.
 distractors:
 - option: B
-  error: comma-splice
-  note: The comma alone would join two complete clauses without a conjunction.
+  error: fragment-after-semicolon
+  note: The phrase after the semicolon is not an independent clause.
 - option: C
-  error: subject-verb-agreement
-  note: The singular subject arrangement requires the singular verb reduces.
+  error: tense-shift
+  note: The passage consistently describes the past production.
 - option: D
-  error: pronoun-ambiguity
-  note: A pronoun referring to staff would not match the stated reduction in lost kit pieces.
+  error: unsupported-agent
+  note: The passage attributes the marginal cues to the director, not the playwright.

@@ -20,53 +20,50 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
+    practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: standard-english
-  evidence_kind: local-sentence-structure
+  concept: synthesis-inference-transition
+  evidence_kind: historical-documents
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - Ecologist Nia tested whether a narrow strip of native grasses could slow runoff beside a sloped garden.
-    She placed collection trays below two equal plots and poured the same volume of water over each. The
-    planted plot released less soil into its tray, though both plots drained at similar rates. Nia then
-    repeated the test after trimming the grasses to half their height. The shorter plants still reduced
-    the amount of soil carried downhill. ______
+  - Historian Mara compared two town council petitions from different decades. The earlier petition asks that a
+    market square remain open on Sundays; the later one requests benches and a public clock there. Both documents
+    describe the square as a place where residents exchange news. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: However, Nia concluded that even a shortened grass strip could limit soil loss in the test.
-  B: For instance, Nia concluded that even a shortened grass strip could limit soil loss in the test.
-  C: Meanwhile, Nia concluded that even a shortened grass strip could limit soil loss in the test.
-  D: Therefore, Nia concluded that even a shortened grass strip could limit soil loss in the test.
+  A: For example, Mara argues that residents valued the square as a civic gathering place.
+  B: Meanwhile, Mara argues that residents valued the square as a civic gathering place.
+  C: However, Mara argues that residents valued the square as a civic gathering place.
+  D: Taken together, the petitions suggest that residents valued the square as a civic gathering place.
 key: D
 support:
   quotes:
-  - Ecologist Nia tested whether a narrow strip of native grasses could slow runoff beside a sloped garden.
+  - Both documents describe the square as a place where residents exchange news
   convention: conclusion-transition
 rationale:
 - type: paragraph
-  text: Choice D is correct. Therefore signals a conclusion drawn from the repeated observation that shorter
-    plants still reduced transported soil.
+  text: Choice D is correct. Taken together introduces an inference supported by the recurring descriptions across
+    both petitions.
 - type: paragraph
-  text: Choice A is incorrect. However signals a contrast, while the sentence draws a conclusion from
-    the test.
+  text: Choice A is incorrect. For example would introduce a specific instance, while this sentence draws a conclusion
+    from both documents.
 - type: paragraph
-  text: Choice B is incorrect. For instance would introduce an example, not state the study’s conclusion.
+  text: Choice B is incorrect. Meanwhile indicates simultaneous events rather than an inference from the records.
 - type: paragraph
-  text: Choice C is incorrect. Meanwhile suggests simultaneous events, but the sentence summarizes the
-    result.
+  text: Choice C is incorrect. However signals contrast, but the final sentence synthesizes the petitions.
 distractors:
 - option: A
-  error: contrast-mismatch
-  note: However signals a contrast, while the sentence draws a conclusion from the test.
-- option: B
   error: example-mismatch
-  note: For instance would introduce an example, not state the study’s conclusion.
-- option: C
+  note: The sentence draws a conclusion from both sources rather than supplying an example.
+- option: B
   error: chronology-mismatch
-  note: Meanwhile suggests simultaneous events, but the sentence summarizes the result.
+  note: No simultaneous events are being described.
+- option: C
+  error: contrast-mismatch
+  note: The final claim synthesizes the evidence instead of opposing it.
