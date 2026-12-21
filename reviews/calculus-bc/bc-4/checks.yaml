@@ -6,148 +6,148 @@ blueprint_sha256: be4f94e2fde918811039e1f1a33435b5b4a1757e3f4fd72fd1e992f59f4581
 inventory:
 - id: bc-4-mcq-a-q01
   slot_sha256: 355f27ab990bb4e1ac9c7f52df97591841fc03ba0dd6622ad6f8bc33b6b8c00d
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q02
   slot_sha256: 6679ba8047094b0c160fe1448b87f0c17b23333319085c196f3f6a2a94a187bd
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q03
   slot_sha256: 85244c8b8f289280ed32de18e89c19ec49ef77f2db2a9cad33830249d5bbf1eb
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q04
   slot_sha256: 8951dd0f7c7d0f97d7a4904159979d2fa80009468fb5c7452b66e32c260b5769
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q05
   slot_sha256: 857f58b5a828e9bdc4821c2bd664fafb437c541b0cd6c9f276ac8bcc6d81a333
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q06
   slot_sha256: da8e213f2b9b38f3da31cc0f95267a477bf86863e77240f063974ef5b8ed19b5
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q07
   slot_sha256: 838cf1afdfccaa4ec2eb2c55a91609d3364fdb21170e571a300e7a08bfe18a3e
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q08
   slot_sha256: 13cdbb8e486139987c8b053e06d43b31449614293bb1ae75577fb65b9615dc47
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q09
   slot_sha256: dc26b2613b40b65d3f791446a9f6497a8d919b27e89fa346626c9190c9386c67
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q10
   slot_sha256: 59153bd3b34777bff26063f97bd6dc91d8a992761477da72ab79ef2c16bf3502
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q11
   slot_sha256: 7447caa178c8a4ea1e39fb76a11eb046e0986306b811c6eea3f0b71bb758c57e
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q12
   slot_sha256: 366a79e31b1d22e0cdcc0d091b189da745a268b7da15e126b492693bc4a686df
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q13
   slot_sha256: 386143bebd5d48b163923364e9b8037fd563972035d5493bb3e5b4234bc149e5
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q14
   slot_sha256: 6551ada5a54e763c83ed6f82fb92bbc6ffe574da09d5f0ca6685ce27f418bf32
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q15
   slot_sha256: fe73b44e9708dccebd1dc9c94968ada7948e8b31d66e8db850268ef27b029473
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q16
   slot_sha256: 49ee0745f5644b340b620fc9a9f5b10668d8fbc98895f52f56d9a7818e13e750
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q17
   slot_sha256: 38e320265bbe518b166957f421653f98c1191013ac49d0cf9249cd2122c94f7d
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q18
   slot_sha256: b72207432c85493daf7c83cd40265634d185ee84d349fdd14074e3d112a7fddb
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q19
   slot_sha256: a377885b4a07483a624894e9c8f4ccb330bdcb02450bd78ee006fc302abd66a4
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q20
   slot_sha256: aefacda1b5ac6210d580b60f6c9891b8d7ef28211cecbeac0f23651f082f4c2d
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q21
   slot_sha256: 6ef0d4ddc8a325a2fab11c6f485cc896806e1a20700d3ae9fd47aae730670f08
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q22
   slot_sha256: 85b6a3521408480316833ff8943cbfd029eca35838ea76af1533d17b5ab25eb0
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q23
   slot_sha256: 8511010e2879c44a4a3bb053223f681e6009118a21ee6d9b065fcfb1cf745415
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q24
   slot_sha256: 81d4e5dc02df05df71891d0fa3e59e6065990139ff1470e59e3385a51a375b70
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q25
   slot_sha256: 189e3bdb863b25962452047b288d42df96353524c6136de8930d0f858f678242
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q26
   slot_sha256: 6adb741d50789fc01b7870567a2da7af1e37861d5a3b70fb8ca9f541ee710149
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q27
   slot_sha256: 42b1e4bc6a1357a815cf0c927e6b814009fbab7269f0b698b5778104487bdc33
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q28
   slot_sha256: 48306e2ae583a325d5bd69343627d24733ea3c09e22339badd68905b2942c974
-  state: drafted
+  state: checked
 - id: bc-4-mcq-a-q29
   slot_sha256: f0fbc6655412efeabff7166101b87f76c3cb3a82b8dbe8458f99b195855811ac
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q01
   slot_sha256: a666abb1bed5b70e0f402f28d21541fed5a24f72afabd19cfa0b3f5ecb959b6b
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q02
   slot_sha256: 341955b3ceb18815c13a051144b576d73dfb5e4f3ba937888ad709ff86fe9438
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q03
   slot_sha256: 5af0d9cd49a388db14c1d2276955e6076832b3a09f2f8d52a42fc60f8bfb6185
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q04
   slot_sha256: cdd065caebd8c08bc80cd7800f7201d5acbfaf3e45d2ad2053eeeab831d593bf
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q05
   slot_sha256: 0834804f81fca0ceea9aed7055ac54e478dfd8bc9c01971a5333d00eacc2130c
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q06
   slot_sha256: af493efeb82248073f13a22ce3a33576802058b6ec48835510bb2f672e3154e4
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q07
   slot_sha256: 95c496775c19e1e1a9c2610fc66bfd5eeae74c80931c4ee8e0923166bbe9bb14
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q08
   slot_sha256: 81da608483895b8b7e243d95a1f7eb22032ec4d32955b495b54491017bde873b
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q09
   slot_sha256: bab6e2758dc0b3c1fd8cf3e59c8eb46aea8b08349092a133e1afd7422529a394
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q10
   slot_sha256: 842a83d5a2280a605924b6bdac8e22f056d7af32bec589fe65fe29c2e47f40c9
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q11
   slot_sha256: 032c335ba26036824114db6bfb791fcc051f9d823e7f2e7a2015fd7e732248a3
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q12
   slot_sha256: 16a92f2f04ce143188c95f505295522f06fa487d6c44efb7c32f7688ec1fdf00
-  state: drafted
+  state: checked
 - id: bc-4-mcq-b-q13
   slot_sha256: 82f9858bc742d63fb51b997180d4ab5d090facd8d74501df4a08fa38035eece5
-  state: drafted
+  state: checked
 - id: bc-4-frq-a-q01
   slot_sha256: f4b6a33a8a7d32a2cad12453423a847be22326a0aa408db31328ba7fd62f1bfc
-  state: drafted
+  state: checked
 - id: bc-4-frq-a-q02
   slot_sha256: 12f96b7b074ffa67a6dd55bf00088c8940e4e0b89bd36bb37aea7e9ff8b40876
-  state: drafted
+  state: checked
 - id: bc-4-frq-b-q01
   slot_sha256: 51ef417f92adb1455a6faab6b599f50a2d48fb7cf3b773f188c8239d47718d3f
-  state: drafted
+  state: checked
 - id: bc-4-frq-b-q02
   slot_sha256: 1492278d0f0323d17d7261048229623a7d58076b6a0aae2a75cdb986795a50ce
-  state: drafted
+  state: checked
 - id: bc-4-frq-b-q03
   slot_sha256: c3f2668f1089c529bf5a3ca514227b3462a2c4bfb20ffbfb6190e7452374a089
-  state: drafted
+  state: checked
 - id: bc-4-frq-b-q04
   slot_sha256: 88071318e4b672b7d96fcb9b1157bcb2c072891f9659b92515605dfbf422598c
-  state: drafted
+  state: checked
 events:
 - id: bc-4-E001
   phase: plan
@@ -251,7 +251,7 @@ rows:
     rounded: '1.800'
     truncated: '1.799'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -270,10 +270,20 @@ rows:
       result: clear
       detail: Area by definite integral; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
-  status: agree
-  adjudication: null
+      result: clear
+      detail: Astra 11 s, Terra 9 s, planned 270 s. Timed model sessions only.
+  status: adjudicated
+  adjudication:
+    id: bc-4-A001
+    outcome: item-revised
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    rationale: The new region requires a numerical intersection and integrates a line
+      minus a quintic with a sinusoidal term. Both solvers used the new bounds. See
+      revision.md.
+    supersedes_hash: ac1a2c86d39dc57b2aff3e249ba1b5fe9ec8245b37a0abebfe825e677de21c21
+    superseded_dissenting_lines: []
   part: a
   reference_answer: The area is \(1.800\) square units.
   points:
@@ -337,7 +347,7 @@ rows:
     rounded: '13.874'
     truncated: '13.874'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -356,10 +366,21 @@ rows:
       result: clear
       detail: Volume of revolution fits AB-common scope.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
-  status: agree
-  adjudication: null
+      result: clear
+      detail: Astra 8 s, Terra 9 s, planned 270 s. Timed model sessions only.
+  status: adjudicated
+  adjudication:
+    id: bc-4-A002
+    outcome: item-revised
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    rationale: Terra doubled the original washer evaluation. The new problem uses
+      different radii and a numerical crossing. Both solvers earned all points. See
+      revision.md.
+    supersedes_hash: 1113ff2369094ca1b5e2024b6200e410880b3ebb6e5c296fd8c790deb8d06244
+    superseded_dissenting_lines:
+    - gpt-terra
   part: b
   reference_answer: The volume is \(13.874\) cubic units.
   points:
@@ -423,7 +444,7 @@ rows:
     rounded: '0.731'
     truncated: '0.731'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -442,10 +463,19 @@ rows:
       result: clear
       detail: Cross-sectional volume; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
-  status: agree
-  adjudication: null
+      result: clear
+      detail: Astra 10 s, Terra 8 s, planned 270 s. Timed model sessions only.
+  status: adjudicated
+  adjudication:
+    id: bc-4-A003
+    outcome: item-revised
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    rationale: The gap now forms a hypotenuse, so the square of the gap is divided
+      by four. Both solvers justified the area rule. See revision.md.
+    supersedes_hash: 6c18e70bfc331ffbaab53b9ef478ec0d230cd9d83c017a2120d24fe667f70c45
+    superseded_dissenting_lines: []
   part: c
   reference_answer: The volume is \(0.731\) cubic units.
   points:
@@ -525,8 +555,8 @@ rows:
       result: clear
       detail: Parametric first derivative; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 4 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: a
@@ -587,7 +617,7 @@ rows:
     rounded: '10.497'
     truncated: '10.497'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -603,8 +633,8 @@ rows:
       result: clear
       detail: Parametric arc length; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 8 s, Terra 8 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: b
@@ -665,7 +695,7 @@ rows:
     rounded: '0.711'
     truncated: '0.710'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -682,8 +712,8 @@ rows:
       result: clear
       detail: Parametric horizontal tangent and uniqueness; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 8 s, Terra 9 s, planned 270 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: c
@@ -749,7 +779,7 @@ rows:
     rounded: '0.909'
     truncated: '0.909'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -765,8 +795,8 @@ rows:
       result: clear
       detail: Parametric second derivative; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 10 s, Terra 7 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: d
@@ -843,8 +873,8 @@ rows:
       result: clear
       detail: Accumulation from a rate graph; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 5 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: a
@@ -922,8 +952,8 @@ rows:
       result: clear
       detail: Initial volume plus accumulated rate; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 4 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: b
@@ -1000,8 +1030,8 @@ rows:
       result: clear
       detail: Average value of a rate; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 5 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: c
@@ -1076,8 +1106,8 @@ rows:
       result: clear
       detail: Concavity and instantaneous change from rate graph; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 6 s, Terra 5 s, planned 270 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: d
@@ -1161,8 +1191,8 @@ rows:
       result: clear
       detail: Derivative and monotonicity on a restricted interval; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 6 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: a
@@ -1240,8 +1270,8 @@ rows:
       result: clear
       detail: Second derivative and domain-sensitive concavity; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 7 s, Terra 5 s, planned 270 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: b
@@ -1325,8 +1355,8 @@ rows:
       result: clear
       detail: Absolute minimum on a closed interval; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: c
@@ -1404,8 +1434,8 @@ rows:
       result: clear
       detail: Vertical asymptote via limit; AB-common fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 4 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: d
@@ -1483,8 +1513,8 @@ rows:
       result: clear
       detail: Logistic initial-value model and hitting time; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 6 s, Terra 6 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: a
@@ -1562,8 +1592,8 @@ rows:
       result: clear
       detail: Partial-fraction integration; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 6 s, Terra 4 s, planned 360 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: b
@@ -1649,8 +1679,8 @@ rows:
       result: clear
       detail: Maximize logistic growth rate; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 4 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: c
@@ -1728,8 +1758,8 @@ rows:
       result: clear
       detail: Long-run logistic behavior; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 6 s, Terra 4 s, planned 90 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: d
@@ -1804,10 +1834,20 @@ rows:
       result: clear
       detail: Higher derivatives and Taylor polynomial; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
-  status: agree
-  adjudication: null
+      result: clear
+      detail: Astra 7 s, Terra 6 s, planned 360 s. Timed model sessions only.
+  status: adjudicated
+  adjudication:
+    id: bc-4-A005
+    outcome: item-revised
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    rationale: The prior a2 deduction concerned the presentation of the center values.
+      The criterion now explicitly accepts the general formula evaluated at the center
+      in the coefficient calculation. See revision.md.
+    supersedes_hash: 150bf261ec6c4f3573f77008bb1ce9443542570273b529e3d1f20dffa4b717ba
+    superseded_dissenting_lines: []
   part: a
   reference_answer: \(f^{(n)}(x)=\frac{(-1)^{n-1}(n-1)!}{(1+x)^n}\) for \(n\ge 1\),
     and \(P_3(x)=x-\frac{x^2}{2}+\frac{x^3}{3}\).
@@ -1894,8 +1934,8 @@ rows:
       result: clear
       detail: Taylor-series radius and endpoint tests fit the BC series scope.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 6 s, Terra 4 s, planned 180 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: b
@@ -1973,8 +2013,8 @@ rows:
       result: clear
       detail: Fourth-derivative Taylor remainder bound; BC fits.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 6 s, Terra 8 s, planned 270 s. Timed model sessions only.
   status: agree
   adjudication: null
   part: c
@@ -2053,8 +2093,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 75 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: C
@@ -2115,8 +2155,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 3 s, Terra 3 s, planned 75 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -2178,8 +2218,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 75 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: C
@@ -2242,8 +2282,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -2308,8 +2348,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -2372,8 +2412,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -2438,8 +2478,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 3 s, planned 75 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -2502,8 +2542,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 3 s, Terra 3 s, planned 75 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -2565,8 +2605,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 3 s, Terra 4 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -2630,8 +2670,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 3 s, Terra 4 s, planned 75 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: C
@@ -2695,8 +2735,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 3 s, Terra 3 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -2758,8 +2798,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 75 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -2822,8 +2862,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -2887,8 +2927,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 170 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: C
@@ -2952,8 +2992,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 75 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -3015,8 +3055,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 3 s, planned 170 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -3083,8 +3123,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 4 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -3148,8 +3188,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 3 s, Terra 3 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: C
@@ -3214,8 +3254,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -3279,8 +3319,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -3344,10 +3384,20 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
-  status: agree
-  adjudication: null
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 120 s. Timed model sessions only.
+  status: adjudicated
+  adjudication:
+    id: bc-4-A004
+    outcome: item-revised
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    rationale: Terra omitted the lower sine contribution on the symmetric sector.
+      Both solvers obtained C for the new first-quadrant sector. See revision.md.
+    supersedes_hash: 35cffe5a47039565f2fa2f1b7404da7cde3a2de9e112ff887f4aa023d00de533
+    superseded_dissenting_lines:
+    - gpt-terra
   key: C
   key_value: '21'
 - item: bc-4-mcq-a-q22
@@ -3408,8 +3458,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 4 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -3472,8 +3522,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 4 s, planned 170 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -3537,8 +3587,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: C
@@ -3601,8 +3651,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 170 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -3665,8 +3715,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -3730,8 +3780,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -3794,8 +3844,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 5 s, Terra 5 s, planned 170 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -3857,8 +3907,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 170 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -3920,8 +3970,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 110 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -3968,7 +4018,7 @@ rows:
     rounded: null
     truncated: null
     margin_ok: null
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -3986,8 +4036,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 10 s, Terra 14 s, planned 160 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -4033,7 +4083,7 @@ rows:
     rounded: '5.307'
     truncated: '5.307'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -4050,8 +4100,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 8 s, Terra 7 s, planned 160 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -4097,7 +4147,7 @@ rows:
     rounded: '0.899'
     truncated: '0.899'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -4114,8 +4164,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 6 s, Terra 7 s, planned 160 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: C
@@ -4161,7 +4211,7 @@ rows:
     rounded: '0.362'
     truncated: '0.361'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -4178,8 +4228,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 8 s, Terra 7 s, planned 160 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -4242,8 +4292,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 4 s, planned 110 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -4289,7 +4339,7 @@ rows:
     rounded: '65.218'
     truncated: '65.217'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -4307,8 +4357,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 8 s, Terra 6 s, planned 160 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: C
@@ -4355,7 +4405,7 @@ rows:
     rounded: '2.484'
     truncated: '2.483'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -4372,8 +4422,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 9 s, Terra 8 s, planned 160 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -4419,7 +4469,7 @@ rows:
     rounded: '399.583'
     truncated: '399.583'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -4437,8 +4487,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 4 s, Terra 3 s, planned 160 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -4484,7 +4534,7 @@ rows:
     rounded: '0.815'
     truncated: '0.814'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -4501,8 +4551,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 7 s, Terra 6 s, planned 220 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: B
@@ -4566,8 +4616,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 3 s, Terra 4 s, planned 160 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: D
@@ -4612,7 +4662,7 @@ rows:
     rounded: '0.575'
     truncated: '0.575'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -4629,8 +4679,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 7 s, Terra 7 s, planned 220 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: A
@@ -4677,7 +4727,7 @@ rows:
     rounded: '1.194'
     truncated: '1.194'
     margin_ok: true
-    calc_path: pending
+    calc_path: verified
     result: pass
   screens:
     duplicate:
@@ -4696,10 +4746,30 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: n/a
-      detail: Blind pacing review follows drafting.
+      result: clear
+      detail: Astra 7 s, Terra 8 s, planned 220 s. Timed model sessions only.
   status: agree
   adjudication: null
   key: C
   key_value: '1.194'
-findings: []
+findings:
+- id: bc-4-F001
+  item: bc-4-frq-a-q01
+  kind: key
+  status: fixed
+  summary: The original washer setup was correct but one calculation doubled its value.
+    Replaced the entire region, checked all three methods and repeated both timed
+    sittings. See A001 to A003.
+- id: bc-4-F002
+  item: bc-4-mcq-a-q21
+  kind: key
+  status: fixed
+  summary: One response lost an endpoint term. Retired the symmetric problem, verified
+    a one-sided area by two methods and obtained two fresh agreeing solves. See A004.
+- id: bc-4-F003
+  item: bc-4-frq-b-q04
+  kind: rubric
+  status: fixed
+  summary: Both answers agreed with the key but a2 was withheld on one general coefficient
+    calculation. Clarified equivalent evidence. Both final responses earned the point.
+    See A005.
