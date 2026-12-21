@@ -3070,12 +3070,12 @@ def check_u04() -> dict[str, Any]:
         table["columns"] == U04_COLUMNS,
         "the table headers do not identify commuter types and modes",
     )
-    alt_rows = [f"{row[0]} = {', '.join(row[1:])}" for row in table["rows"]]
-    expected_alt = (
-        f"Table of values. {table['columns'][0]} = {', '.join(table['columns'][1:])}; "
-        + "; ".join(alt_rows)
-        + "."
-    )
+    alt_rows = [
+        f"{table['columns'][0]} {row[0]}, "
+        + ", ".join(f"{name} {value}" for name, value in zip(table["columns"][1:], row[1:]))
+        for row in table["rows"]
+    ]
+    expected_alt = ". ".join(alt_rows) + "."
     need(table["alt"] == expected_alt, "the table accessibility text does not match its cells")
     need(
         [[Fraction(cell) for cell in row[1:]] for row in table["rows"]] == grid,
