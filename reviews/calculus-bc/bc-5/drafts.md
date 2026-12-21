@@ -27,9 +27,9 @@ GPT-6 Luna drafted all 48 questions. E003 records original authorship.
 After incomplete drafts, GPT-6.2 Sol completed the following revisions
 and checks. Luna handled the other checks and subsequent item corrections.
 GPT-6.3 Astra integrated the drafts and evidence, applied the existing
-decimal-prefix rule to A01(c) and added the independent interval check in
-B13. GPT-6.1 Terra conducted
-the independent keyed reviews. All lines share one provider.
+decimal-prefix rule to A01(c), added the independent interval check in
+B13 and removed the conflicting follow-through instruction from B02(b).
+GPT-6.1 Terra conducted the independent keyed reviews. All lines share one provider.
 
 | Revised items | Sol commits |
 | --- | --- |
@@ -41,7 +41,7 @@ The review records are historical. Apply a decision to its stated hash.
 The [regression test](../../../tests/test_bc5_drafts.py) rebuilds all 65
 machine rows and requires evidence for every current hash. The final
 canonical inventory digest is
-`96ee908dce3f6625ee5bdb71fa63b06f1046ab0f6e0b90ee3c503beda8e3a57d`.
+`81d072c7c8093ff5516512a80a35535ccdcdb805f769980e459a9fd7f5ec6168`.
 
 - The [first hand review](editorial/terra-a.md) and [second pass](editorial/terra-a2.md)
   found multiple correct choices, a prompt giving away the slope signs
@@ -71,7 +71,10 @@ canonical inventory digest is
   reference decimals. The [pigment follow-up](editorial/terra-pigment.md)
   confirms the units prompt leaves the rate law for students to derive.
   Both direct substitution and the chain rule earn credit. A correct
-  product may remain unsimplified. The four practice totals count points
+  product may remain unsimplified. The [derivative recheck](editorial/terra-derivative.md)
+  confirms b2 requires a correct derivative. Simplifying a product that
+  omits a required factor in b1 does not earn b2.
+  The four practice totals count points
   by skill. The parts have three, two, three and one rubric criteria.
 - B13's numerical check now constructs consecutive partial sums using
   exact rational arithmetic and subtracts every pair of interval endpoints.
@@ -110,8 +113,8 @@ No new phrase match appeared.
 
 ## Print proof
 
-Source revision `d9bd5d9559e837a82116d16c9701e8b64b5cb150` compiled to
-plan `280225a53aebc1820a2b0c8668b1a93b23c772b3a56cd4e0a8426b87d394673f`.
+Source revision `879502d050fd8087f02924b495c31e3544e50927` compiled to
+plan `86d2bc7475d0cb567bf150277660f9e8c9a83864ef39af4823ab94951cc389cf`.
 All 64 [inventory hashes](proof.sha256) verified. Each paper size produced
 15 PDFs with 121 render checks and 108 separate checks, all passing.
 There are 68 A4 and 70 Letter pages.
@@ -123,8 +126,8 @@ removed a sparse page. We confirmed the running header on page 6.
 The host extracted a radical on a different line on the first MCQ B page
 in both sizes. All 138 final page text hashes matched when extracted with
 the same PDF tools as the renderer. Luna checked both paper sizes after the
-scenario and precision changes. The last edit changed only the written B
-question booklet and scoring guide in each size. The equation is absent
+scenario and precision changes. Among the PDFs, the final correction changed only
+the written B scoring guide in each size. The equation is absent
 from the units prompt, and both rate methods appear in the key. Physical
 print and assistive technology trials remain outside this draft review.
 

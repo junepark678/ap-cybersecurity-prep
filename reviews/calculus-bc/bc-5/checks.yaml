@@ -187,7 +187,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 96ee908dce3f6625ee5bdb71fa63b06f1046ab0f6e0b90ee3c503beda8e3a57d
+  source_sha256: 81d072c7c8093ff5516512a80a35535ccdcdb805f769980e459a9fd7f5ec6168
   verdict: pass
   report: reviews/calculus-bc/bc-5/drafts.md
   findings: []
@@ -835,7 +835,7 @@ rows:
     solvers: []
 - item: bc-5-frq-b-q02
   response_format: paper
-  item_hash: d64658733ced11da5098cf62c3e13b4622872c79bd21a397f87f9d2205f9032f
+  item_hash: 09e6fac154b80ce8c63c0e02cf9732fc42d7618b3c2d31149cfc93547784e94a
   author:
     model: gpt-6-luna
     family: openai
@@ -855,18 +855,19 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: BC-2 B02 uses shifted cooling; BC-4 A12 asks for a growth solution.
+      detail: 'Prior comparisons: BC-2 B02 uses shifted cooling; BC-4 A12 asks for
+        a growth solution.'
     clues:
       result: clear
-      detail: No identified prompt supplies the derivative; b1 and b2 accept direct
-        rate-law substitution.
+      detail: No identified prompt supplies the derivative; part a asks for the model.
     figure:
       result: n/a
       detail: No figure.
     scope:
       result: clear
-      detail: Correct derivative; both points accept the same correct unsimplified
-        product. No calculator; 180 seconds plausible, untimed.
+      detail: AB-common, no calculator; 180 seconds plausible, untimed. Both points
+        accept the correct unsimplified product or equivalent substitution; b2 requires
+        a correct derivative independently of b1.
     time:
       result: n/a
       detail: Blind pacing review follows drafting.

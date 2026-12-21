@@ -32,7 +32,18 @@ def _current_reviews() -> dict[str, tuple[str, str]]:
         decisions[item] = (digest, verdict.lower())
     assert len(decisions) == 29
     # Later reports give the ID and disposition on a heading and the hash in its body.
-    for name in ("b2", "frq3", "mcq4", "mcq5", "final", "last", "kiln", "context", "pigment"):
+    for name in (
+        "b2",
+        "frq3",
+        "mcq4",
+        "mcq5",
+        "final",
+        "last",
+        "kiln",
+        "context",
+        "pigment",
+        "derivative",
+    ):
         text = (reports / f"terra-{name}.md").read_text(encoding="utf-8")
         for section in re.split(r"(?m)(?=^#{1,2} )", text):
             heading, _, body = section.partition("\n")
