@@ -27,8 +27,8 @@ stem:
 figure:
   spec: figures/bc-5-mcq-b-q06.fig.yaml
   svg: figures/bc-5-mcq-b-q06.svg
-  alt: 'Graph of y = f′(x), crossing the x-axis at x = −2, 1, and 4.'
-  long_description: 'The graph of y = f′(x) rises from below the x-axis, crosses at x = −2, reaches a positive local maximum, then crosses downward through the x-axis at x = 1. It stays below the axis until x = 4, crosses upward there, and ends above the axis.'
+  alt: 'Graph of the curve y = f′(x) on the interval from x = −2.5 to 4.5, with 3 marked points.'
+  long_description: 'Reading from left to right, the curve y = f′(x) starts at (−2.5, about −0.38), rises to a high point at (about −0.73, about 0.35), falls to a low point at (about 2.73, about −0.35) and rises to (4.5, about 0.38). The curve y = f′(x) has the marked points (−2, 0), (1, 0) and (4, 0).'
 options:
   A: 'At (x=−2), because (f′) changes from negative to positive.'
   B: 'At (x=4), because (f′) changes from negative to positive.'
@@ -42,13 +42,13 @@ methods:
   - {name: first-derivative-test-from-graph, summary: 'Find where the derivative graph crosses from above the x-axis to below it.'}
   - {name: classify-critical-values-by-sign, summary: 'Compare the derivative sign on both sides of each zero.'}
 distractors:
-  - {option: A, error: select-minimum-sign-change, note: 'A negative-to-positive derivative change identifies a relative minimum.'}
-  - {option: B, error: select-minimum-sign-change, note: 'A negative-to-positive derivative change at x = 4 identifies a relative minimum.'}
+  - {option: A, error: select-minimum-at-sign-change, note: 'A negative-to-positive derivative change identifies a relative minimum.'}
+  - {option: B, error: select-minimum-at-sign-change, note: 'A negative-to-positive derivative change at x = 4 identifies a relative minimum.'}
   - {option: D, error: confuse-function-maximum-with-derivative-maximum, note: 'A peak of f′ describes a high rate of increase, not a maximum value of f.'}
 skeleton: Locate the positive-to-negative sign change in the graph of the derivative.
-params: {left_zero: -2, maximum_x: 1, right_zero: 4}
+params: {left_zero: -2, left_zero_abs: 2, maximum_x: 1, right_zero: 4, scale: 30}
 bindings:
   - {in: stem, text: 'At which value of (x) does (f) have a relative maximum?'}
-  - {in: figure, at: curves.fprime.expr, text: '-(x+2)*(x-1)*(x-4)/30'}
   - {in: figure, at: curves.fprime.label, text: 'y = f′(x)'}
+  - {in: figure, at: curves.fprime.expr, text: '(x+<<left_zero_abs>>)*(x-<<maximum_x>>)*(x-<<right_zero>>)/<<scale>>'}
 task: 'At which value of (x) does (f) have a relative maximum?'
