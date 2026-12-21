@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="318" height="334" viewBox="0 0 318 334" role="img" font-family="sans-serif" font-size="12">
-<title>Loading-bay ladder geometry</title>
-<desc>A solid segment runs right from A to B, labeled 9 ft. A solid segment runs up and left from B to C, labeled 15 ft. A solid segment runs up from A to C, labeled 12 ft.</desc>
-<rect width="318" height="334" fill="#ffffff"/>
-<line id="segment-floor" x1="82" y1="258" x2="190" y2="258" stroke="#111111" stroke-width="2.2"/>
-<line id="segment-ladder" x1="190" y1="258" x2="82" y2="114" stroke="#111111" stroke-width="2.2"/>
-<line id="segment-wall" x1="82" y1="258" x2="82" y2="114" stroke="#111111" stroke-width="2.2"/>
-<circle id="vertex-A" cx="82" cy="258" r="3" fill="#111111"/>
-<text x="82" y="249" text-anchor="middle">A</text>
-<circle id="vertex-B" cx="190" cy="258" r="3" fill="#111111"/>
-<text x="190" y="249" text-anchor="middle">B</text>
-<circle id="vertex-C" cx="82" cy="114" r="3" fill="#111111"/>
-<text x="82" y="105" text-anchor="middle">C</text>
-<text id="label-floor" x="136" y="276" text-anchor="middle">9 ft</text>
-<text id="label-ladder" x="144.4" y="174" text-anchor="middle">15 ft</text>
-<text id="label-wall" x="70" y="186" text-anchor="middle">12 ft</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="280" viewBox="0 0 306 280" role="img" font-family="sans-serif" font-size="12">
+<title>Ladder against the loading-bay wall</title>
+<desc>A solid segment runs right from A to B, labeled 9 ft. A solid segment runs up and left from B to C, labeled 15 ft. A solid segment runs up from A to C, labeled y.</desc>
+<rect width="306" height="280" fill="#ffffff"/>
+<line id="segment-floor" x1="91" y1="195" x2="241" y2="195" stroke="#111111" stroke-width="2.2"/>
+<line id="segment-ladder" x1="241" y1="195" x2="91" y2="75" stroke="#111111" stroke-width="2.2"/>
+<line id="segment-wall" x1="91" y1="195" x2="91" y2="75" stroke="#111111" stroke-width="2.2"/>
+<circle id="vertex-A" cx="91" cy="195" r="3" fill="#111111"/>
+<text x="91" y="212" text-anchor="middle">A</text>
+<circle id="vertex-B" cx="241" cy="195" r="3" fill="#111111"/>
+<text x="241" y="212" text-anchor="middle">B</text>
+<circle id="vertex-C" cx="91" cy="75" r="3" fill="#111111"/>
+<text x="91" y="66" text-anchor="middle">C</text>
+<text id="label-floor" x="166" y="213" text-anchor="middle">9 ft</text>
+<text id="label-ladder" x="181" y="120" text-anchor="middle">15 ft</text>
+<text id="label-wall" x="76" y="135" text-anchor="middle">y</text>
 </svg>
