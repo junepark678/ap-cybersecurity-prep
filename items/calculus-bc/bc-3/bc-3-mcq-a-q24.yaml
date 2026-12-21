@@ -1,0 +1,57 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q24
+slot:
+  number: 24
+  module: mcq-a
+  unit: 9
+  strand: u9-parametric-derivative
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: analyze, given: parametric, concept: parametric-horizontal-tangent-points}
+stem:
+- type: paragraph
+  text: >-
+    A curve is given parametrically by \(x=t^2-1\) and \(y=t^3-3t\). How many points on the curve have a horizontal tangent?
+options:
+  A: \(0\)
+  B: \(1\)
+  C: \(3\)
+  D: \(2\)
+key: D
+solution:
+- type: paragraph
+  text: >-
+    For a horizontal tangent, \(dy/dt=3t^2-3=0\), so \(t=\pm1\). At both values, \(dx/dt=2t\ne0\), so each gives a horizontal tangent. They produce the distinct points \((0,2)\) and \((0,-2)\), for a total of 2.
+methods:
+- name: parametric-slope-condition
+  summary: Set dy/dt equal to zero and confirm dx/dt is nonzero at each candidate parameter.
+- name: coordinate-check
+  summary: Evaluate the parametric coordinates at each valid horizontal-tangent parameter and count distinct points.
+distractors:
+- option: A
+  error: confuse-horizontal-with-vertical
+  note: Looks for zeros of dx/dt instead of zeros of dy/dt.
+- option: B
+  error: discard-negative-parameter
+  note: Keeps only the positive solution t=1 when solving dy/dt=0.
+- option: C
+  error: count-derivative-roots-with-singular-parameter
+  note: Counts t=0 as well as t=±1, overlooking that t=0 has dx/dt=0 and dy/dt≠0.
+skeleton: For a parametric curve, solve dy/dt=0 and check dx/dt is nonzero before counting points.
+task: 'How many points on the curve x=t^2-1, y=t^3-3t have a horizontal tangent?'
+
+params: {a: 1, b: 3}
+bindings:
+- {in: stem, at: '0', text: 'A curve is given parametrically by \\(x=t^2-<<a>>\\) and \\(y=t^3-<<b>>t\\). How many points on the curve have a horizontal tangent?'}
