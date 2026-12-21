@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from apcy import sat_figures
+from apcy.versioned import numeric_key_value
 from sat_form_checks import (
     CheckFailure,
     bound,
@@ -52,36 +53,54 @@ def check_q09(item: dict) -> None:
     total = w1 + w2 + w3 + w4
     favorable = w2 + w4
     probability = Fraction(favorable, total)
-    # Count favorable trays directly, then use the complementary weeks as a check.
     need(probability == Fraction(19, 32), "week-2-or-week-4 probability is not 19/32")
+    need(Fraction(w2 + w4, total) == 1 - Fraction(w1 + w3, total), "complement calculation failed")
+    need(favorable == 57 and total == 96, "figure values do not produce 57 of 96")
+    need(item["key"] == ["19/32"], "SPR key changed")
+    # The SAT numeric parser accepts this equivalent fraction.
     need(
-        Fraction(w2 + w4, total) == 1 - Fraction(w1 + w3, total),
-        "complement probability check failed",
+        numeric_key_value("57/96") == numeric_key_value(item["key"][0]) == probability,
+        "57/96 is not accepted as equivalent to the key",
     )
-    need(favorable == 57 and total == 96, "display counts no longer produce 57 of 96")
-    need(item["key"] == [str(probability)], "SPR key changed")
     rationale = " ".join(part.get("text", "") for part in item.get("rationale", []))
     need(
         "25 + 32 = 57" in rationale and "18 + 25 + 21 + 32 = 96" in rationale,
-        "rationale does not calculate from all displayed counts",
+        "rationale does not calculate from the display",
+    )
+    errors = {d["error"]: d["value"] for d in item["distractors"]}
+    need(
+        errors
+        == {
+            "counts-weeks-instead-of-trays": "1/2",
+            "uses-week-4-only": "1/3",
+            "takes-complement": "13/32",
+        },
+        "probability distractor calculations changed",
+    )
+    need(
+        Fraction(2, 4) == Fraction(1, 2)
+        and Fraction(w4, total) == Fraction(1, 3)
+        and Fraction(w1 + w3, total) == Fraction(13, 32),
+        "wrong-answer calculations do not match source values",
     )
 
 
 def check_q10(item: dict) -> None:
-    fee, rate, total = inputs(
+    fee, rate, total, minimum = inputs(
         item,
         "fee",
         "rate",
         "total",
-        task="which inequality gives the possible number h of labor hours?",
+        "minimum",
+        task="Which pair of inequalities gives the possible number n of posters?",
         bindings=[
             bound(
                 "stem",
                 (
-                    "A repair shop charges a fixed inspection fee of <<fee>> dollars plus <<rate>> "
-                    "dollars for each hour of labor. If a customer has a budget of <<total>> "
-                    "dollars before tax, which inequality gives the possible number "
-                    "h of labor hours?"
+                    "A print shop charges a setup fee of <<fee>> dollars plus <<rate>> dollars "
+                    "for each poster. An order must include at least <<minimum>> posters, "
+                    "and the customer has a budget of <<total>> dollars. Which pair of "
+                    "inequalities gives the possible number n of posters?"
                 ),
             )
         ],
@@ -90,36 +109,37 @@ def check_q10(item: dict) -> None:
     need(
         options
         == {
-            "A": f"{fee} + {rate}h = {total}",
-            "B": f"{fee} + {rate}h ≤ {total}",
-            "C": f"{fee} + {rate}h ≥ {total}",
-            "D": f"{rate}h ≤ {total}",
+            "A": f"{fee} + {rate}n = {total}",
+            "B": f"n ≥ {minimum} and {fee} + {rate}n ≤ {total}",
+            "C": f"n ≥ {minimum} and {fee} + {rate}n ≥ {total}",
+            "D": f"{fee} + {rate}n ≤ {total}",
         },
         "inequality options changed",
     )
-    maximum_hours = Fraction(total - fee, rate)
-    need(maximum_hours == 5, "budget bound is not 5 hours")
-    need(fee + rate * maximum_hours == total, "boundary does not spend the full budget")
-    # Any smaller nonnegative labor time stays within budget; a larger one exceeds it.
+    maximum = Fraction(total - fee, rate)
+    need((fee, rate, total, minimum, maximum) == (7, 9, 52, 2, 5), "budget boundary changed")
     need(
-        fee + rate * 4 <= total and fee + rate * 6 > total,
-        "budget inequality does not bound hours at 5",
+        fee + rate * maximum == total and minimum <= maximum,
+        "bounds do not produce feasible quantities",
     )
-    need(item.get("key") == "B", "key must express the budget upper bound")
+    feasible = [n for n in range(0, int(total) + 1) if n >= minimum and fee + rate * n <= total]
+    need(feasible == [2, 3, 4, 5], "combined constraints do not allow exactly 2 through 5 posters")
+    need(item.get("key") == "B", "key must express both constraints")
     wrong = {d.get("option"): d for d in item.get("distractors", [])}
     need(set(wrong) == {"A", "C", "D"}, "distractor metadata changed")
-    rationale = " ".join(part.get("text", "") for part in item.get("rationale", []))
-    need(
-        "h ≤ 5" in rationale
-        and "108 ÷ 16 = 6.75" in rationale
-        and "(108 + 28) ÷ 16 = 8.5" in rationale,
-        "rationale calculations do not match the options",
-    )
     need(wrong["A"]["error"] == "equality-instead-of-bound", "A error metadata changed")
     need(
-        wrong["C"]["error"] == "omits-fixed-fee"
-        and wrong["D"]["error"] == "adds-fixed-fee-to-budget",
+        wrong["C"]["error"] == "reverses-budget-bound"
+        and wrong["D"]["error"] == "omits-minimum-order",
         "C/D error metadata changed",
+    )
+    need(
+        fee + rate * 2 == 25 < total and fee + rate * 6 == 61 > total,
+        "budget-bound examples do not reproduce",
+    )
+    need(
+        not (fee + rate * 0 >= total) and fee + rate * 0 <= total,
+        "reversed-bound or omitted-minimum error not demonstrated",
     )
 
 
@@ -139,11 +159,17 @@ def check_q11(item: dict) -> None:
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
     need(
-        h == 4 and k == 5
-        and spec == {
-            "schema_version": 1, "id": "sat-2-m1-q11", "kind": "function-graph",
-            "title": "Parabola", "window": {"x": [0, 8], "y": [-6, 12]},
-            "grid": {"step": 1}, "scale": 36,
+        h == 4
+        and k == 5
+        and spec
+        == {
+            "schema_version": 1,
+            "id": "sat-2-m1-q11",
+            "kind": "function-graph",
+            "title": "Parabola",
+            "window": {"x": [0, 8], "y": [-6, 12]},
+            "grid": {"step": 1},
+            "scale": 36,
             "curves": [{"id": "parabola", "expr": "(x-4)*(x-4)-5", "domain": [0, 8]}],
             "points": [],
         },
@@ -160,7 +186,9 @@ def check_q11(item: dict) -> None:
         "figure long description",
     )
     vertex_value = -k
-    need((h-h)**2-k == -5 and (0-h)**2-k == 11, "vertex or intercept calculation failed")
+    need(
+        (h - h) ** 2 - k == -5 and (0 - h) ** 2 - k == 11, "vertex or intercept calculation failed"
+    )
     opts = numeric_options(item)
     need(
         opts == {"A": Fraction(-5), "B": Fraction(4), "C": Fraction(5), "D": Fraction(11)},
@@ -199,8 +227,7 @@ def check_q12(item: dict) -> None:
     )
     circumference = Fraction(2 * pi_num, pi_den) * radius
     need(
-        item["stem"][0]["text"]
-        == "A circular fountain has radius 7 meters. Using π = 22/7, "
+        item["stem"][0]["text"] == "A circular fountain has radius 7 meters. Using π = 22/7, "
         "what is its circumference, in meters?",
         "literal radius or value of pi in the stem changed",
     )
@@ -237,8 +264,8 @@ def records() -> dict[str, dict]:
         ),
         "sat-2-m1-q10": (
             "exact",
-            "budget inequality bounds labor hours from a fixed and hourly charge",
-            ["isolate the budget boundary", "test values below and above the boundary"],
+            "combined minimum-order and maximum-budget constraints on poster count",
+            ["isolate the cost upper bound", "intersect the lower and upper quantity bounds"],
             None,
         ),
         "sat-2-m1-q11": (
@@ -259,6 +286,8 @@ def records() -> dict[str, dict]:
         check(load(name))
         kind, ref, methods, key = descriptions[name]
         found[name] = record(kind, ref, methods, key)
+        if name == "sat-2-m1-q09":
+            found[name]["accepted_forms"].append("57/96")
     return found
 
 

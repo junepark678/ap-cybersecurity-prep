@@ -24,10 +24,10 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: mean-from-four-counts
-  concept: arithmetic-mean
+  task_shape: probability-union-from-four-counts
+  concept: probability-union
   evidence_kind: data-display
-  direction: calculate-average
+  direction: favorable-count-over-total-count
 stem:
 - type: paragraph
   text: A tray is selected at random from all trays sold in the four weeks shown. What is the probability that it was sold in week 2 or week 4? Give your answer as a fraction.
@@ -36,16 +36,16 @@ rationale:
 - type: paragraph
   text: The favorable counts are 25 + 32 = 57, and the total number of trays is 18 + 25 + 21 + 32 = 96. Thus the probability is 57/96 = 19/32. Equivalently, 57 of every 96 equally likely trays came from weeks 2 or 4, giving 57/96 before simplifying.
 distractors:
-- value: '96'
-  error: reports-total
-  note: Adds the four weekly counts but does not divide by the four weeks.
-- value: '23'
-  error: uses-median-instead
-  note: Uses the median, the average of the two middle values 21 and 25, instead of the mean.
-- value: '26'
-  error: omits-smallest-week
-  note: 'Leaves out the 18-tray week and averages 25, 21, and 32: their mean is 26.'
-skeleton: Divide the counts from the specified weeks by the total count and simplify.
+- value: '1/2'
+  error: counts-weeks-instead-of-trays
+  note: Counts the two selected weeks out of the four weeks, treating weeks rather than trays as equally likely.
+- value: '1/3'
+  error: uses-week-4-only
+  note: Uses only the 32 trays from week 4 and divides by the 96 trays overall.
+- value: '13/32'
+  error: takes-complement
+  note: Counts weeks 1 and 3, 18 + 21 = 39, then divides by 96 instead of selecting weeks 2 and 4.
+skeleton: Add the counts in the selected weeks, divide by the total count, and simplify.
 params:
   w1: 18
   w2: 25
