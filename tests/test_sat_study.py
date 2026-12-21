@@ -237,3 +237,12 @@ def test_rejects_empty_set_key(collection):
     (root / "answers/mixed.md").write_text("# Mixed key\n")
     with pytest.raises(ValueError, match="add task sections"):
         check_collection(root, profile)
+
+
+def test_accepts_equation_only_work_in_set_key(collection):
+    root, profile = collection
+    key = root / "answers/reference.md"
+    key.write_text(key.read_text().replace(
+        "Worked reasoning.", r"\(A=\frac{1}{2}bh=\frac{1}{2}(12)(5)=30\)"
+    ))
+    check_collection(root, profile)

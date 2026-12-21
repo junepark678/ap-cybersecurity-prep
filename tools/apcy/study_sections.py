@@ -60,7 +60,7 @@ def require_body(nodes: list[Node], where: str) -> None:
     def teaches(node: Node) -> bool:
         if node.type in {"link", "image"}:
             return False
-        if node.type in {"text", "code_inline"}:
+        if node.type in {"text", "code_inline", "print_math"}:
             return any(c.isalnum() for c in node.content)
         return any(teaches(child) for child in node.children)
 
