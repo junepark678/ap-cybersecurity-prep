@@ -94,46 +94,38 @@ def q20():
 
 def q21():
     item = load("sat-2-m1-q21")
-    boundv, n1, d1, n2, d2 = inputs(
+    base, given, coeff, other = inputs(
         item,
-        "bound",
-        "n1",
-        "d1",
-        "n2",
-        "d2",
-        task="which expression is equivalent",
+        "base",
+        "x_value",
+        "coeff",
+        "other",
+        task="what is the value of",
         bindings=[
             bound(
                 "stem",
-                r"For \(x> <<bound>>\), which expression is equivalent to \(\frac{<<n1>>}{x-<<d1>>}-\frac{<<n2>>}{x+<<d2>>}\)?",  # noqa: E501
+                r"If \(<<base>>^x=<<x_value>>\), what is the value of "
+                r"\(\frac{<<coeff>>\cdot <<base>>\cdot <<base>>^x+<<other>>\cdot <<base>>^x}{<<base>>^x}\)?",  # noqa: E501
             )
         ],
     )
-    # Numerator is n1(x+d2)-n2(x-d1).
-    coeff, const = n1 - n2, n1 * d2 + n2 * d1
-    options = item["options"]
-    keyed(
-        item,
-        [
-            k
-            for k, v in options.items()
-            if f"x+{int(const)}" in v and f"(x-{int(d1)})(x+{int(d2)})" in v
-        ],
-    )
-    # Independent evaluation at x=bound+1 checks the equivalent expression.
-    x = boundv + 1
-    value = n1 / (x - d1) - n2 / (x + d2)
-    need(value == (coeff * x + const) / ((x - d1) * (x + d2)), "q21 methods disagree")
+    by_factoring = coeff * base + other
+    by_cancellation = (coeff * base * given + other * given) / given
+    need(by_factoring == by_cancellation, "q21 methods disagree")
+    value = by_factoring
+    need(given == 4, "q21 substitution value changed")
+    options = numeric_options(item)
+    keyed(item, [k for k, v in options.items() if v == value])
     need(
-        "x+5" in options["A"]
-        and options["C"] == r"\(\frac{1}{(x-1)(x+2)}\)"
-        and "7x+5" in options["D"],
+        options["A"] == coeff + other
+        and options["C"] == coeff * base + (other + 2)
+        and options["D"] == coeff * base**2 + other,
         "q21 distractors do not reproduce",
     )
     return record(
         "exact",
-        f"numerator = {int(coeff)}x+{int(const)}",
-        ["common-denominator expansion", "evaluate original and simplified forms"],
+        f"{coeff}*{base}+{other} = {value}",
+        ["factor common exponential", "cancel denominator term by term"],
         None,
     )
 
