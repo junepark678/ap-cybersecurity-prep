@@ -1,4 +1,4 @@
-"""The machine checks of the two bc-1 free-response pilot questions, and their agreement with the
+"""The machine checks of the six bc-1 free-response questions, and their agreement with the
 ledger rows.
 
 `tests/bc_machine_frq.py` recomputes every part's answer by two distinct methods. These tests run
@@ -27,6 +27,10 @@ LEDGER = Path("reviews/calculus-bc/bc-1/checks.yaml")
 ITEMS = Path("items/calculus-bc")
 Q01 = "bc-1-frq-b-q01"
 Q02 = "bc-1-frq-a-q02"
+A01 = "bc-1-frq-a-q01"
+B02 = "bc-1-frq-b-q02"
+B03 = "bc-1-frq-b-q03"
+B04 = "bc-1-frq-b-q04"
 
 
 @pytest.fixture(scope="module")
@@ -42,7 +46,8 @@ def test_every_part_of_each_question_has_a_machine_record(
     free = sorted(i for i in items if "-frq-" in i)
     assert sorted(recomputed) == free == sorted(machine.CHECKS)
     for question, parts in recomputed.items():
-        assert sorted(parts) == ["a", "b", "c", "d"], question
+        assert sorted(parts) == sorted(p["part"] for p in items[question]["parts"]), question
+    assert sorted(len(parts) for parts in recomputed.values()) == [3, 4, 4, 4, 4, 4]
 
 
 def test_the_ledger_rows_are_the_recomputed_records(recomputed: dict[str, dict[str, dict]]) -> None:
@@ -76,8 +81,11 @@ def test_the_recorded_kind_follows_the_plan_check(recomputed: dict[str, dict[str
     for question, parts in recomputed.items():
         for letter, record in parts.items():
             plan = next(p for p in items[question]["parts"] if p["part"] == letter)["slot"]
-            assert record["kind"] == plan["check"], f"{question}/{letter}"
-            assert record["result"] == "pass"
+            editorial = plan["check"] == "editorial"  # a statement part has no machine value
+            assert record["kind"] == ("none" if editorial else plan["check"]), (
+                f"{question}/{letter}"
+            )
+            assert record["result"] == ("n/a" if editorial else "pass")
             active = plan["calculator"]["class"] == "active"
             assert record["calc_path"] == ("pending" if active else "n/a"), f"{question}/{letter}"
 
@@ -85,6 +93,9 @@ def test_the_recorded_kind_follows_the_plan_check(recomputed: dict[str, dict[str
 def test_each_record_names_two_distinct_methods(recomputed: dict[str, dict[str, dict]]) -> None:
     for question, parts in recomputed.items():
         for letter, record in parts.items():
+            if record["kind"] == "none":  # editorial: a sanity check, no machine key
+                assert record["methods"] == [] and record["agreement"] is None
+                continue
             assert len(set(record["methods"])) == 2, f"{question}/{letter}"
             assert record["agreement"] is not None
 
@@ -97,6 +108,16 @@ def test_the_three_decimal_parts_round_and_truncate_alike(
         assert q02[letter]["rounded"] == q02[letter]["truncated"] == value
         assert q02[letter]["margin_ok"] is True
     assert q02["b"]["rounded"] is None  # a statement part has no three-decimal key
+    a01 = recomputed[A01]
+    # the value and its truncation differ where the fourth decimal is 1 to 9 after a 0 to 4
+    for letter, rounded, truncated in (
+        ("a", "106.472", "106.471"),
+        ("c", "268.213", "268.212"),
+        ("d", "2.728", "2.727"),
+    ):
+        assert (a01[letter]["rounded"], a01[letter]["truncated"]) == (rounded, truncated), letter
+        assert a01[letter]["margin_ok"] is True
+    assert a01["b"]["rounded"] is None
 
 
 def test_the_script_prints_the_ledger_records(capsys: pytest.CaptureFixture[str]) -> None:
@@ -287,3 +308,151 @@ def test_a_task_changed_with_its_stem_fails_the_check(monkeypatch: pytest.Monkey
     monkeypatch.setattr(machine, "load", lambda name: copy.deepcopy(changed))
     with pytest.raises(machine.CheckFailure, match="task"):
         machine.check_q01()
+
+
+# -- the four questions drafted after the pilot -------------------------------------------------
+
+
+def edited(question: str, change: Callable[[dict[str, Any]], None]) -> dict[str, Any]:
+    """A copy of the committed question with `change` applied."""
+    item = copy.deepcopy(base_machine.load(question))
+    change(item)
+    return item
+
+
+def point(item: dict[str, Any], letter: str, ident: str) -> dict[str, Any]:
+    part = next(p for p in item["parts"] if p["part"] == letter)
+    return next(c for c in part["rubric"] if c["id"] == ident)
+
+
+def part_record(item: dict[str, Any], letter: str) -> dict[str, Any]:
+    return next(p for p in item["parts"] if p["part"] == letter)
+
+
+MUTANT_ANSWERS = [
+    pytest.param(
+        A01, lambda i: part_record(i, "a")["answer"].update(value="106.473"), id="a-q01 a value"
+    ),
+    pytest.param(
+        A01,
+        lambda i: point(i, "a", "a2")["rounding"].update(accepted=["106.472"]),
+        id="a-q01 truncated value dropped",
+    ),
+    pytest.param(
+        A01,
+        lambda i: point(i, "c", "c2")["rounding"].update(premature="268.211"),
+        id="a-q01 premature value invented",
+    ),
+    pytest.param(
+        A01,
+        lambda i: part_record(i, "c")["calculator_path"][1].update(to="7.7"),
+        id="a-q01 integral to a rounded root",
+    ),
+    pytest.param(
+        A01,
+        lambda i: part_record(i, "b")["answer"].update(text="Increasing: the rate is positive"),
+        id="a-q01 b the wrong direction",
+    ),
+    pytest.param(
+        A01,
+        lambda i: part_record(i, "d")["calculator_path"][0].update(
+            expr="(24+18*sin(x/3)-(24+18*sin(0/3)))/x"
+        ),
+        id="a-q01 d quotient without the width",
+    ),
+    pytest.param(
+        B02,
+        lambda i: part_record(i, "a")["answer"].update(
+            text=r"\(\frac{dy}{dx} = \frac{x - y}{3y - x}\)"
+        ),
+        id="b-q02 a the wrong sign",
+    ),
+    pytest.param(
+        B02,
+        lambda i: part_record(i, "a")["answer"].update(
+            text=r"\(\frac{dy}{dx} = \frac{y - x}{3y + x}\)"
+        ),
+        id="b-q02 a the wrong denominator",
+    ),
+    pytest.param(
+        B02, lambda i: part_record(i, "b")["answer"].update(value="11/5"), id="b-q02 b value"
+    ),
+    pytest.param(
+        B02, lambda i: part_record(i, "c")["answer"].update(value="-6"), id="b-q02 c value"
+    ),
+    pytest.param(
+        B02,
+        lambda i: part_record(i, "d")["answer"].update(text="Concave down: it is negative"),
+        id="b-q02 d the other direction",
+    ),
+    pytest.param(
+        B03, lambda i: part_record(i, "a")["answer"].update(value="9/2"), id="b-q03 a value"
+    ),
+    pytest.param(
+        B03,
+        lambda i: part_record(i, "c")["answer"].update(text=r"\(y = \frac{12e^{x}}{1 + 3e^{x}}\)"),
+        id="b-q03 c the wrong exponent",
+    ),
+    pytest.param(
+        B03,
+        lambda i: part_record(i, "c")["answer"].update(
+            text=r"\(y = \frac{12e^{2x}}{1 - 3e^{2x}}\)"
+        ),
+        id="b-q03 c the wrong sign",
+    ),
+    pytest.param(
+        B03,
+        lambda i: part_record(i, "b")["answer"].update(text="Less than f(1): concave up"),
+        id="b-q03 b the other direction",
+    ),
+    pytest.param(
+        B03,
+        lambda i: part_record(i, "d")["answer"].update(text="The limit is 3: it starts at 3"),
+        id="b-q03 d the limit",
+    ),
+    pytest.param(
+        B04,
+        lambda i: part_record(i, "a")["answer"].update(
+            text=r"\(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots = "
+            r"\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n}}{2n+1}\)"
+        ),
+        id="b-q04 a the exponent of the general term",
+    ),
+    pytest.param(
+        B04,
+        lambda i: part_record(i, "a")["answer"].update(
+            text=r"\(f(x) = x - 9x^3 + 81x^5 - 729x^7 + \cdots = "
+            r"\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)"
+        ),
+        id="b-q04 a terms not divided by the exponent",
+    ),
+    pytest.param(
+        B04,
+        lambda i: part_record(i, "b")["answer"].update(interval=["-1/3", "1/2"]),
+        id="b-q04 b interval",
+    ),
+    pytest.param(
+        B04, lambda i: part_record(i, "c")["answer"].update(value="1/480"), id="b-q04 c value"
+    ),
+]
+
+
+@pytest.mark.parametrize(("question", "change"), MUTANT_ANSWERS)
+def test_a_changed_answer_or_rubric_value_fails_the_check(
+    question: str, change: Callable[[dict[str, Any]], None], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    changed = edited(question, change)
+    monkeypatch.setattr(machine, "load", lambda name: copy.deepcopy(changed))
+    with pytest.raises(machine.CheckFailure):
+        machine.CHECKS[question]()
+
+
+def test_each_check_is_registered_under_the_id_of_its_record() -> None:
+    assert sorted(machine.CHECKS) == sorted([A01, Q02, Q01, B02, B03, B04])
+    items, _ = bc_items.load_form_items(ITEMS, "bc-1")
+    assert sorted(machine.CHECKS) == sorted(i for i in items if "-frq-" in i)
+
+
+def test_a_three_part_question_has_no_part_d() -> None:
+    parts = machine.records()[B04]
+    assert sorted(parts) == ["a", "b", "c"]

@@ -1,0 +1,523 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-frq-a-q01
+slot:
+  number: 1
+  module: frq-a
+  scope: ab-common
+  theme: accumulation
+  archetype: rate-in-rate-out
+  setting: applied
+  representations: [verbal, analytic]
+  figure: none
+  practice_points: [3, 1, 3, 2]
+scenario:
+  setting: harvest-day grain silo
+  objects: [grain silo, loading conveyor, shipping truck]
+stem:
+  - type: paragraph
+    text: >-
+      A farm cooperative stores harvested grain in a silo. For time \(t\) in hours,
+      \(0 \le t \le 10\), grain is loaded into the silo at the rate
+      \(L(t) = 24 + 18\sin\left(\frac{t}{3}\right)\) tons per hour and shipped out at the rate
+      \(S(t) = 10 + 3t\) tons per hour. At time \(t = 0\), the silo holds 150 tons of grain.
+params:
+  t_lo: 0
+  t_hi: 10
+  l_a: 24
+  l_b: 18
+  l_c: 3
+  s_a: 10
+  s_b: 3
+  a_init: 150
+bindings:
+  - in: stem
+    text: >-
+      For time \(t\) in hours, \(<<t_lo>> \le t \le <<t_hi>>\), grain is loaded into the silo at
+      the rate \(L(t) = <<l_a>> + <<l_b>>\sin\left(\frac{t}{<<l_c>>}\right)\) tons per hour and
+      shipped out at the rate \(S(t) = <<s_a>> + <<s_b>>t\) tons per hour
+  - {in: stem, text: 'At time \(t = <<t_lo>>\), the silo holds <<a_init>> tons of grain'}
+parts:
+  - part: a
+    slot:
+      strand: u8-net-change
+      calculator: {class: active, ops: [integral]}
+      answer_form: decimal-3
+      check: numeric
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 8
+      skill_groups: ["1.C-1.D", "4.A-4.E"]
+    stem:
+      - type: paragraph
+        text: >-
+          Find the net change in the amount of grain in the silo from time \(t = 0\) to time
+          \(t = 6\). Include units of measure in your answer, and give the answer to three decimal
+          places.
+    task: 'Find the net change in the amount of grain in the silo from time \(t = 0\) to time \(t = 6\)'
+    skeleton: >-
+      Find the net change of a stored quantity over a time interval as the integral of the loading
+      rate minus the shipping rate, evaluated on a calculator and stated with units.
+    params:
+      a_hi: 6
+    bindings:
+      - {in: stem, text: '\(t = <<t_lo>>\)'}
+      - {in: stem, text: '\(t = <<a_hi>>\)'}
+      - {in: path, text: '<<l_a>>+<<l_b>>*sin(x/<<l_c>>)-(<<s_a>>+<<s_b>>*x)'}
+    calculator_path:
+      - op: integral
+        expr: "24+18*sin(x/3)-(10+3*x)"
+        from: "0"
+        to: "6"
+        reads: the net change in tons from t = 0 to t = 6 (the variable x stands for t), 106.4719292 to 7 decimal places
+    answer:
+      text: '106.472 tons'
+      value: '106.472'
+    solution:
+      - type: paragraph
+        text: >-
+          The amount of grain changes at the rate \(L(t) - S(t)\) tons per hour, so the net change
+          from \(t = 0\) to \(t = 6\) is the integral of that rate.
+      - type: math-display
+        tex: '\int_0^6 \left(24 + 18\sin\left(\frac{t}{3}\right) - (10 + 3t)\right)dt \approx 106.472'
+      - type: paragraph
+        text: The amount of grain in the silo changes by about \(106.472\) tons.
+    methods:
+      - name: integral-of-net-rate
+        summary: >-
+          Enter the net rate L(t) − S(t) in the calculator and integrate it from t = 0 to t = 6;
+          the integrand and the limits are the whole setup.
+      - name: difference-of-integrals
+        summary: >-
+          Integrate L from 0 to 6 (about 220.472) and S from 0 to 6 (114), then subtract the
+          amount shipped from the amount loaded.
+    space:
+      pages: 1
+      fits: 'Two lines: the integral of the net rate and its value with units.'
+    rubric:
+      - id: a1
+        skill_group: 1.C-1.D
+        kind: setup
+        earns: >-
+          Writes the net change as the definite integral from 0 to 6 of the loading rate minus the
+          shipping rate, with the given \(L(t)\) and \(S(t)\) (or the difference of the integral of
+          \(L\) and the integral of \(S\) over the same limits).
+        not_earned: >-
+          The integral of \(L\) alone or of \(S\) alone, the sum \(L(t) + S(t)\), wrong limits, or
+          the integral with the starting 150 tons added (that is the amount of grain, not the net
+          change).
+        setup: >-
+          \(\int_0^6 \left(L(t) - S(t)\right)dt\) with the given \(L(t)\) and \(S(t)\) (the
+          expressions may be in terms of \(t\) or typed as a calculator would read them), or
+          \(\int_0^6 L(t)\,dt - \int_0^6 S(t)\,dt\).
+        methods: [integral-of-net-rate, difference-of-integrals]
+        examples:
+          earning:
+            response: >-
+              \(\int_0^6 \left(24 + 18\sin\left(\frac{t}{3}\right) - (10 + 3t)\right)dt\)
+            verdict: >-
+              Earned: the integrand is the loading rate minus the shipping rate and the limits are
+              0 and 6.
+          not_earning:
+            response: >-
+              \(\int_0^6 \left(24 + 18\sin\left(\frac{t}{3}\right) + (10 + 3t)\right)dt\)
+            verdict: >-
+              Not earned: the integrand is the sum of the two rates, not their difference.
+      - id: a2
+        skill_group: 4.A-4.E
+        kind: units
+        earns: >-
+          States \(106.472\) tons, with the integral of point a1 shown. The value is accepted
+          rounded (106.472) or truncated (106.471) to three places, and as a longer decimal that
+          agrees with it to three places, with the unit tons.
+        not_earned: >-
+          A bare value with no integral shown, a correct value without units or with units that are
+          not an amount of grain (hours, or tons per hour), or any other value, including 220.472
+          (the grain loaded, with the grain shipped out left out) and 106.47 (two places).
+        units: tons
+        rounding:
+          accepted: ['106.472', '106.471']
+          premature: null
+        depends: {rule: requires, point: a1}
+        methods: [integral-of-net-rate, difference-of-integrals]
+        examples:
+          earning:
+            response: >-
+              \(\int_0^6 \left(24 + 18\sin\left(\frac{t}{3}\right) - (10 + 3t)\right)dt = 106.472\)
+              tons
+            verdict: >-
+              Earned: the integral is shown, the value is correct to three places and the unit is
+              an amount of grain.
+          not_earning:
+            response: >-
+              \(\int_0^6 \left(24 + 18\sin\left(\frac{t}{3}\right)\right)dt = 220.472\) tons
+            verdict: >-
+              Not earned: only the loading rate is integrated, so the value is the grain loaded,
+              not the net change.
+  - part: b
+    slot:
+      strand: u4-rate-meaning
+      calculator: {class: active, ops: [evaluate]}
+      answer_form: statement
+      check: numeric
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 4
+      skill_groups: ["2.A-2.B", "3.E-3.G"]
+    stem:
+      - type: paragraph
+        text: >-
+          Is the amount of grain in the silo increasing or decreasing at time \(t = 9\)? Give a
+          reason for your answer.
+    task: 'Is the amount of grain in the silo increasing or decreasing at time \(t = 9\)'
+    skeleton: >-
+      Decide whether a stored amount is rising or falling at one time from the sign of the loading
+      rate minus the shipping rate at that time.
+    params:
+      b_t: 9
+    bindings:
+      - {in: stem, text: '\(t = <<b_t>>\)'}
+      - {in: path, text: '<<l_a>>+<<l_b>>*sin(x/<<l_c>>)-(<<s_a>>+<<s_b>>*x)'}
+    calculator_path:
+      - op: evaluate
+        expr: "24+18*sin(x/3)-(10+3*x)"
+        at: "9"
+        reads: the rate of change of the amount of grain at t = 9 (the variable x stands for t), −10.4598399 to 7 decimal places
+    answer:
+      text: 'Decreasing: the rate of change of the amount of grain at t = 9 is −10.460 tons per hour, which is negative'
+      value: '-10.460'
+    solution:
+      - type: paragraph
+        text: >-
+          The rate of change of the amount of grain is \(L(t) - S(t)\). At \(t = 9\),
+          \(L(9) \approx 26.540\) and \(S(9) = 37\).
+      - type: math-display
+        tex: 'L(9) - S(9) \approx 26.540 - 37 = -10.460'
+      - type: paragraph
+        text: >-
+          The rate of change of the amount of grain is negative at \(t = 9\), so the amount of
+          grain in the silo is decreasing then.
+    methods:
+      - name: net-rate-at-the-time
+        summary: >-
+          Evaluate L(9) − S(9) with the calculator (about −10.460) and read its sign.
+      - name: compare-the-two-rates
+        summary: >-
+          Evaluate L(9) (about 26.540) and S(9) (37) separately and say the loading rate is less
+          than the shipping rate.
+    space:
+      pages: 1
+      fits: 'Two lines: the two rates or their difference at the time, and the conclusion.'
+    rubric:
+      - id: b1
+        skill_group: 2.A-2.B
+        kind: procedure
+        earns: >-
+          Finds the rate of change of the amount of grain at \(t = 9\): the difference
+          \(L(9) - S(9) \approx -10.460\), or both rates, \(L(9) \approx 26.540\) and \(S(9) = 37\),
+          taken together.
+        not_earned: >-
+          \(L(9)\) alone or \(S(9)\) alone with no comparison, the derivative of \(L(t) - S(t)\) at
+          \(t = 9\) (about \(-8.940\)) used as the rate of change of the amount, or the amount of
+          grain itself.
+        methods: [net-rate-at-the-time, compare-the-two-rates]
+        examples:
+          earning:
+            response: >-
+              \(L(9) - S(9) = 26.540 - 37 = -10.460\)
+            verdict: >-
+              Earned: the rate of change of the amount of grain at \(t = 9\) is found as the loading
+              rate minus the shipping rate.
+          not_earning:
+            response: >-
+              The derivative of \(L(t) - S(t)\) at \(t = 9\) is \(-8.940\).
+            verdict: >-
+              Not earned: the derivative of the net rate is not the rate of change of the amount.
+      - id: b2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Concludes that the amount of grain is decreasing at \(t = 9\) because the rate of change
+          of the amount, \(L(9) - S(9)\), is negative (equivalently, the loading rate is less than
+          the shipping rate).
+        not_earned: >-
+          A conclusion with no reason about the rates, a reason about the loading rate alone (for
+          example that \(L\) is decreasing), or the wrong conclusion.
+        methods: [net-rate-at-the-time, compare-the-two-rates]
+        depends: {rule: requires, point: b1}
+        examples:
+          earning:
+            response: >-
+              The amount of grain is decreasing because \(L(9) - S(9) = -10.460\) is negative: the
+              shipping rate is greater than the loading rate.
+            verdict: >-
+              Earned: the sign of the rate of change of the amount is the stated reason.
+          not_earning:
+            response: >-
+              The amount of grain is decreasing because the loading rate \(L\) is decreasing at
+              \(t = 9\).
+            verdict: >-
+              Not earned: the reason is about the loading rate alone, not the rate of change of the
+              amount.
+  - part: c
+    slot:
+      strand: u5-evt-critical
+      calculator: {class: active, ops: [root, integral]}
+      answer_form: decimal-3
+      check: numeric
+      method_named: false
+      seconds: 270
+    tags:
+      unit: 5
+      skill_groups: ["1.C-1.D", "1.E-1.F", "3.B-3.D"]
+    stem:
+      - type: paragraph
+        text: >-
+          Find the greatest amount of grain in the silo during the time interval
+          \(0 \le t \le 10\). Justify your answer. Give your answer to three decimal places.
+    task: 'Find the greatest amount of grain in the silo during the time interval \(0 \le t \le 10\)'
+    skeleton: >-
+      Find the greatest value of a stored amount on a closed interval from the zero of its rate of
+      change, the amount there as the starting value plus an integral, and the sign change of the
+      rate.
+    bindings:
+      - {in: stem, text: '\(<<t_lo>> \le t \le <<t_hi>>\)'}
+      - {in: path, text: '<<l_a>>+<<l_b>>*sin(x/<<l_c>>)-(<<s_a>>+<<s_b>>*x)'}
+    calculator_path:
+      - op: root
+        expr: "24+18*sin(x/3)-(10+3*x)"
+        interval: ["0", "10"]
+        reads: the time when the loading rate equals the shipping rate (the variable x stands for t), 7.7851266 to 7 decimal places
+      - op: integral
+        expr: "24+18*sin(x/3)-(10+3*x)"
+        from: "0"
+        to: "7.7851266"
+        reads: the net change in tons from t = 0 to the time found, 118.2128921 to 7 decimal places; adding the starting 150 tons gives the answer
+    answer:
+      text: '268.213 tons, at time t = 7.785'
+      value: '268.213'
+    solution:
+      - type: paragraph
+        text: >-
+          The rate of change of the amount of grain, \(A'(t) = L(t) - S(t)\), is zero where
+          \(L(t) = S(t)\). The calculator finds the only solution in \([0, 10]\),
+          \(t \approx 7.785\).
+      - type: paragraph
+        text: >-
+          \(L(t) - S(t)\) is positive for \(0 \le t < 7.785\) (for example it is 14 at \(t = 0\)) and
+          negative for \(7.785 < t \le 10\) (it is about \(-19.430\) at \(t = 10\)), so the amount
+          of grain increases and then decreases, and its greatest value is at \(t \approx 7.785\).
+      - type: math-display
+        tex: 'A(7.785) = 150 + \int_0^{7.785} \left(L(t) - S(t)\right)dt \approx 150 + 118.213 = 268.213'
+      - type: paragraph
+        text: The greatest amount of grain is about \(268.213\) tons.
+    methods:
+      - name: sign-change-of-the-net-rate
+        summary: >-
+          Solve L(t) = S(t) with the calculator, show that L(t) − S(t) changes from positive to
+          negative there, and find the amount as 150 plus the integral of the net rate.
+      - name: candidates-test
+        summary: >-
+          Compare the amounts at t = 0 (150), at the solution of L(t) = S(t) (about 268.213) and at
+          t = 10 (about 247.010), each found with an integral, and take the greatest.
+    space:
+      pages: 1
+      fits: 'Four short lines: the equation and its solution, the sign change and the amount.'
+    rubric:
+      - id: c1
+        skill_group: 1.C-1.D
+        kind: setup
+        earns: >-
+          Sets the rate of change of the amount of grain equal to zero, \(L(t) = S(t)\) (or
+          \(L(t) - S(t) = 0\)) with the given rates, and finds the solution \(t = 7.785\) in
+          \([0, 10]\) (agreeing to three places).
+        not_earned: >-
+          An equation that sets the amount of grain, \(L\) or \(S\) alone equal to zero, or that
+          equates an integral of the rates, or a solution that is not the one in \([0, 10]\).
+        setup: >-
+          \(L(t) = S(t)\), or \(L(t) - S(t) = 0\), written with the given expressions (typed as a
+          calculator would read them or in terms of \(t\)), and its solution
+          \(t \approx 7.785\).
+        methods: [sign-change-of-the-net-rate, candidates-test]
+        examples:
+          earning:
+            response: >-
+              \(L(t) = S(t)\) gives \(t = 7.785\)
+            verdict: >-
+              Earned: the rate of change of the amount is set to zero and the solution is found.
+          not_earning:
+            response: >-
+              \(L(t) = 0\) gives no solution, so the amount is greatest at \(t = 10\).
+            verdict: >-
+              Not earned: the loading rate alone is set to zero instead of the net rate.
+      - id: c2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Finds the amount of grain at the time of point c1 as the starting 150 tons plus the
+          integral of the net rate from 0 to that time, and obtains \(268.213\) (accepted rounded,
+          268.213, or truncated, 268.212, and as a longer decimal that agrees with it to three
+          places).
+        not_earned: >-
+          The integral alone without the starting 150 tons (118.213), the integral of \(L\) or of
+          \(S\) alone, an amount found at another time such as \(t = 10\) (247.010), or any other
+          value.
+        rounding:
+          accepted: ['268.213', '268.212']
+          premature: null
+        depends: {rule: requires, point: c1}
+        methods: [sign-change-of-the-net-rate, candidates-test]
+        examples:
+          earning:
+            response: >-
+              \(A(7.785) = 150 + \int_0^{7.785} \left(L(t) - S(t)\right)dt = 268.213\)
+            verdict: >-
+              Earned: the starting amount and the integral of the net rate are shown and the value
+              is correct to three places.
+          not_earning:
+            response: >-
+              \(\int_0^{7.785} \left(L(t) - S(t)\right)dt = 118.213\)
+            verdict: >-
+              Not earned: the starting 150 tons is missing, so the value is the net change, not
+              the amount.
+      - id: c3
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Justifies that the amount is greatest at \(t = 7.785\): the net rate \(L(t) - S(t)\) is
+          positive before it and negative after it on \([0, 10]\) (the amount increases and then
+          decreases), or the amounts at the end points \(t = 0\) and \(t = 10\) are found and are
+          less than the amount at \(t = 7.785\).
+        not_earned: >-
+          A conclusion that rests only on the equation \(L(t) = S(t)\), a sign change of \(L\)
+          or of \(S\) alone, a claim that the amount is greatest at \(t = 10\) with no comparison,
+          or a sign chart that does not use the net rate.
+        methods: [sign-change-of-the-net-rate, candidates-test]
+        depends: {rule: requires, point: c1}
+        examples:
+          earning:
+            response: >-
+              \(L(t) - S(t)\) is positive for \(0 \le t < 7.785\) and negative for
+              \(7.785 < t \le 10\), so the amount of grain is greatest at \(t = 7.785\).
+            verdict: >-
+              Earned: the sign change of the net rate from positive to negative is stated and used.
+          not_earning:
+            response: >-
+              The amount is greatest at \(t = 7.785\) because that is where \(L(t) = S(t)\).
+            verdict: >-
+              Not earned: the equation alone does not show a greatest value rather than a least one.
+  - part: d
+    slot:
+      strand: u2-average-vs-instant
+      calculator: {class: active, ops: [evaluate]}
+      answer_form: decimal-3
+      check: numeric
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 2
+      skill_groups: ["3.E-3.G", "4.A-4.E"]
+    stem:
+      - type: paragraph
+        text: >-
+          Find the average rate of change of the loading rate \(L\) over the time interval
+          \(0 \le t \le 6\). Using correct units, explain the meaning of this value in the context
+          of the problem. Give the value to three decimal places.
+    task: 'Find the average rate of change of the loading rate \(L\) over the time interval \(0 \le t \le 6\)'
+    skeleton: >-
+      Find the average rate of change of a given rate over an interval as a difference quotient of
+      its values at the end points, and say what the value means in the context with its units.
+    params:
+      d_hi: 6
+    bindings:
+      - {in: stem, text: '\(<<t_lo>> \le t \le <<d_hi>>\)'}
+      - {in: path, text: '(<<l_a>>+<<l_b>>*sin(x/<<l_c>>)-(<<l_a>>+<<l_b>>*sin(<<t_lo>>/<<l_c>>)))/(x-<<t_lo>>)'}
+    calculator_path:
+      - op: evaluate
+        expr: "(24+18*sin(x/3)-(24+18*sin(0/3)))/(x-0)"
+        at: "6"
+        reads: the average rate of change of the loading rate from t = 0 to t = 6 (the variable x stands for the upper time), 2.7278923 to 7 decimal places
+    answer:
+      text: '2.728 tons per hour per hour'
+      value: '2.728'
+    solution:
+      - type: paragraph
+        text: >-
+          The average rate of change of \(L\) over \(0 \le t \le 6\) is the difference quotient of
+          its end point values.
+      - type: math-display
+        tex: '\frac{L(6) - L(0)}{6 - 0} = \frac{40.367 - 24}{6} \approx 2.728'
+      - type: paragraph
+        text: >-
+          The loading rate is measured in tons per hour and time in hours, so the value is
+          \(2.728\) tons per hour per hour: on average, the loading rate rises by about \(2.728\)
+          tons per hour in each hour of the first six hours.
+    methods:
+      - name: difference-quotient-of-the-rate
+        summary: >-
+          Evaluate L(6) and L(0) (about 40.367 and 24) and divide their difference by 6 − 0.
+      - name: integral-of-the-slope
+        summary: >-
+          Take the integral of L'(t) from 0 to 6 on the calculator and divide by 6, which is the
+          same quotient.
+    space:
+      pages: 1
+      fits: 'Two lines: the difference quotient with its value and units, and the meaning.'
+    rubric:
+      - id: d1
+        skill_group: 3.E-3.G
+        kind: interpretation
+        earns: >-
+          Writes the average rate of change of \(L\) as the difference quotient
+          \(\frac{L(6) - L(0)}{6 - 0}\) and says, in the context, that it is the average change in
+          the loading rate, per hour, over the first six hours.
+        not_earned: >-
+          The average value of \(L\) (the integral of \(L\) divided by 6), the difference
+          \(L(6) - L(0)\) with no division, a meaning about the amount of grain loaded or stored, or
+          a meaning that has no time interval.
+        methods: [difference-quotient-of-the-rate, integral-of-the-slope]
+        examples:
+          earning:
+            response: >-
+              \(\frac{L(6) - L(0)}{6 - 0}\) is the average rate of change of the loading rate: how
+              much, on average, the loading rate changes in each hour from \(t = 0\) to \(t = 6\).
+            verdict: >-
+              Earned: the difference quotient is written and its meaning is the average change in
+              the loading rate per hour.
+          not_earning:
+            response: >-
+              \(\frac{1}{6}\int_0^6 L(t)\,dt\) is the average amount of grain loaded each hour.
+            verdict: >-
+              Not earned: this is the average value of \(L\), not the average rate of change of \(L\).
+      - id: d2
+        skill_group: 4.A-4.E
+        kind: units
+        earns: >-
+          States \(2.728\) tons per hour per hour for the quotient of point d1. The value is
+          accepted rounded (2.728) or truncated (2.727) to three places, and as a longer decimal
+          that agrees with it to three places, with the unit tons per hour per hour.
+        not_earned: >-
+          A bare value with no quotient shown, a correct value with units of tons, or tons per
+          hour only, or any other value, including 16.367 (the difference without the division).
+        units: tons per hour per hour
+        rounding:
+          accepted: ['2.728', '2.727']
+          premature: null
+        depends: {rule: requires, point: d1}
+        methods: [difference-quotient-of-the-rate, integral-of-the-slope]
+        examples:
+          earning:
+            response: >-
+              \(\frac{L(6) - L(0)}{6 - 0} = 2.728\) tons per hour per hour
+            verdict: >-
+              Earned: the quotient is shown, the value is correct to three places and the unit is a
+              rate per hour.
+          not_earning:
+            response: >-
+              \(L(6) - L(0) = 16.367\) tons per hour
+            verdict: >-
+              Not earned: the difference was not divided by 6, so the value is 16.367, and the unit
+              is not per hour per hour.

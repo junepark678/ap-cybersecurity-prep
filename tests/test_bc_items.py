@@ -718,12 +718,14 @@ def test_the_projection_conforms_with_only_the_missing_slot_warning(
     assert code == 0, err
     mcq = [i for i in items.values() if "-frq-" not in i["id"]]
     free = len(items) - len(mcq)
-    assert f"{48 - len(items)} of 48 slots have no item" in out + err
+    if len(items) < 48:  # no warning once every slot has its item
+        assert f"{48 - len(items)} of 48 slots have no item" in out + err
     code, out, err = run(capsys, "keys", str(path))
     assert code == 0, err
     if len(mcq) < 42:  # no warning once every multiple-choice key is drafted
         assert f"{len(mcq)} of 42 keys drafted" in out + err
-    assert f"{free} of 6 free-response questions drafted" in out + err
+    if 0 < free < 6:  # no warning once every free-response question is drafted
+        assert f"{free} of 6 free-response questions drafted" in out + err
 
 
 def test_the_projection_keys_are_the_planned_keys(
@@ -799,8 +801,14 @@ def test_the_plan_source_carries_each_figure_as_a_figure_block(
     entries = {entry["id"]: entry for module in plan["modules"] for entry in module["items"]}
     with_figures = sorted(name for name, item in items.items() if "figure" in item)
     assert with_figures == [
-        "bc-1-frq-b-q01", "bc-1-mcq-a-q05", "bc-1-mcq-a-q07", "bc-1-mcq-a-q12", "bc-1-mcq-a-q25",
-        "bc-1-mcq-a-q27", "bc-1-mcq-b-q09", "bc-1-mcq-b-q11",
+        "bc-1-frq-b-q01",
+        "bc-1-mcq-a-q05",
+        "bc-1-mcq-a-q07",
+        "bc-1-mcq-a-q12",
+        "bc-1-mcq-a-q25",
+        "bc-1-mcq-a-q27",
+        "bc-1-mcq-b-q09",
+        "bc-1-mcq-b-q11",
     ]
     inventory = {}
     for name, item in items.items():
