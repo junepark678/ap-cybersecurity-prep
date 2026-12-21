@@ -144,6 +144,19 @@
           "kind": "paper",
           "number": 4,
           "subject": "synthetic",
+          "passage": [
+            {
+              "type": "paragraph",
+              "text": "A sign chart records where the velocity of the particle is positive and where it is negative."
+            },
+            {
+              "type": "figure",
+              "src": "figures/sign-chart.svg",
+              "sha256": "a33207865e44f316c48f55529c0d1fa2176d435f29250bd177cdcd83d98eca9a",
+              "alt": "Sign chart of v(t) on a number line from 0 to 8: plus from 0 to 7 and minus from 7 to 8.",
+              "long_description": "A number line for t from 0 to 8 seconds, marked at 0, 7 and 8.\nA plus sign stands above the interval from 0 to 7, where the velocity is positive, and a minus sign above the interval from 7 to 8, where it is negative."
+            }
+          ],
           "stem": [
             {
               "type": "paragraph",

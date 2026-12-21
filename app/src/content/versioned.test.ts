@@ -316,11 +316,14 @@ describe('compiled classic-script versioned packages', () => {
     const loaded = await loader.open(entry);
     const inventory = loaded.manifest.figures!;
     expect(Object.keys(inventory)).toEqual(
-      ['figures/data-two-panel.svg', 'figures/graph-panels.svg', 'figures/graph-single.svg', 'figures/part-velocity.svg']);
+      ['figures/data-two-panel.svg', 'figures/graph-panels.svg', 'figures/graph-single.svg', 'figures/part-velocity.svg',
+        'figures/sign-chart.svg']);
     const [first] = (await loaded.questions('m1')).items;
     expect(first.stem[1]).toMatchObject({ type: 'figure', src: 'figures/graph-single.svg', sha256: inventory['figures/graph-single.svg'] });
     const [paper] = (await loaded.questions('m2')).items;
     expect(paper.parts![0].stem.map(block => block.type)).toEqual(['paragraph', 'figure']);
+    // A written question's passage (#373) carries a figure too.
+    expect(paper.passage![1]).toMatchObject({ type: 'figure', src: 'figures/sign-chart.svg', sha256: inventory['figures/sign-chart.svg'] });
   });
 
   it.each([

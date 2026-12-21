@@ -838,9 +838,9 @@ def _figure_words(doc):
 
 def test_figures_print_in_the_question_booklet_only_at_their_own_size():
     manifest, assets, _, books = _figure_documents()
-    single, panels, data, part = (
+    single, panels, data, part, chart = (
         "figures/graph-single.svg", "figures/graph-panels.svg",
-        "figures/data-two-panel.svg", "figures/part-velocity.svg",
+        "figures/data-two-panel.svg", "figures/part-velocity.svg", "figures/sign-chart.svg",
     )
     # 0.75 pt per user unit; the caption goes in the same box as the drawing.
     first, second = _figure_latex(books["booklet-m1"]), _figure_latex(books["booklet-m2"])
@@ -848,9 +848,12 @@ def test_figures_print_in_the_question_booklet_only_at_their_own_size():
     assert captioned in first
     assert r"\planfigure{figures/graph-panels.svg.pdf}{360.000}{285.000}{}" in first
     assert r"\planfigure{figures/part-velocity.svg.pdf}{300.000}{234.000}{}" in second
+    # A small drawing prints at its own size too, never scaled up.
+    assert r"\planfigure{figures/sign-chart.svg.pdf}{120.000}{48.000}{}" in second
     assert books["booklet-m1"].figures == {single, panels, data}
-    # The written question's figure, and the included prompts' figures under "Earlier prompts".
-    assert books["booklet-m2"].figures == {single, panels, data, part}
+    # The written question's passage and part figures, and the included prompts' figures under
+    # "Earlier prompts".
+    assert books["booklet-m2"].figures == {single, panels, data, part, chart}
     for name, doc in books.items():
         if not name.startswith("booklet-"):
             assert doc.figures == set() and r"\planfigure" not in _figure_latex(doc), name
@@ -873,18 +876,22 @@ def test_figures_print_in_the_question_booklet_only_at_their_own_size():
                 assert paragraph not in words
     assert "Figure 1. The graph of f" in _figure_words(books["booklet-m1"])
     assert "Figure 1. The graph of f" in books["booklet-m1"].sources
-    assert sorted(manifest["figures"]) == sorted({single, panels, data, part})
+    assert sorted(manifest["figures"]) == sorted({single, panels, data, part, chart})
 
 
-def test_a_figure_in_a_passage_prints_above_the_question():
-    """#373 prints a passage above its question; the data graphic in fx-figure's third
-    question's passage prints in place, between the two captions."""
+@pytest.mark.parametrize(
+    "book, number, src",
+    [("booklet-m1", 3, "data-two-panel"), ("booklet-m2", 4, "sign-chart")],
+)
+def test_a_figure_in_a_passage_prints_above_the_question(book, number, src):
+    """#373 prints a passage above its question; the data graphic in fx-figure's third question
+    and the sign chart in its written question print in place, between the two captions."""
     _, _, _, books = _figure_documents()
-    latex = _figure_latex(books["booklet-m1"])
-    third = latex.index(r"\question{3}")
-    passage = latex.index(r"\capline{PASSAGE}", third)
-    figure = latex.index(r"\planfigure{figures/data-two-panel.svg.pdf}", third)
-    assert passage < figure < latex.index(r"\capline{QUESTION}", third)
+    latex = _figure_latex(books[book])
+    question = latex.index(rf"\question{{{number}}}")
+    passage = latex.index(r"\capline{PASSAGE}", question)
+    figure = latex.index(rf"\planfigure{{figures/{src}.svg.pdf}}", question)
+    assert passage < figure < latex.index(r"\capline{QUESTION}", question)
 
 
 def test_a_figure_without_a_checked_size_does_not_print():

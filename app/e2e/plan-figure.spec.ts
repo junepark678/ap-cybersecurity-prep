@@ -11,8 +11,8 @@ import {
 /**
  * v2 figure blocks (#448, ADR 0008) in the built app over HTTP, in Chromium and WebKit. The form is the compiled
  * fixture fx-figure: a single graph with a caption, a four-panel figure lettered A to D whose choices read "Graph A",
- * a two-panel data graphic in a passage beside its question (#373), and a graph in a handwritten question's written
- * part, all our own synthetic drawings.
+ * a two-panel data graphic in a passage beside its question (#373), and a handwritten question with a small sign chart
+ * in its passage and a graph in a written part, all our own synthetic drawings.
  * Each figure is an image of the package's own file, with its long description in a disclosure closed until opened;
  * one that cannot be shown leaves a box with its alt text; none of it is text a highlight can take. Each state is
  * captured; with APCY_SHOTS_448 set, the captures are also copied there, one folder per engine.
@@ -25,9 +25,10 @@ const ALT = {
   panels: 'Four graphs lettered A to D in a two-by-two grid, each showing one curve.',
   data: 'Two panels: a bar graph of weekly visitors and a line graph of average visit length, for weeks 1 to 4.',
   part: 'Graph of the velocity v(t) for t from 0 to 8 seconds: four marked points joined by straight segments.',
+  chart: 'Sign chart of v(t) on a number line from 0 to 8: plus from 0 to 7 and minus from 7 to 8.',
 } as const;
 /** Each figure file's own width and height, in CSS pixels. */
-const SIZE = { single: [360, 320], panels: [480, 380], data: [600, 270], part: [400, 312] } as const;
+const SIZE = { single: [360, 320], panels: [480, 380], data: [600, 270], part: [400, 312], chart: [160, 64] } as const;
 const itemId = (number: number) => number <= 3 ? `fx-figure-m1-q0${number}` : 'fx-figure-m2-q01';
 
 let entry: PlanEntry;
@@ -149,6 +150,9 @@ test('a figure in a written part, an included prompt\'s figure and a prompt reop
   await confirmEnd(page);
   await startSection(page);
   await expect(promptPane(page)).toHaveAttribute('data-item', itemId(4));
+  // The written question's passage (#373) holds a small figure, drawn at its own size beside the question.
+  await expect(passagePane(page)).toHaveAttribute('data-passage', itemId(4));
+  await expectDrawn(figureIn(passagePane(page)), 'chart');
   const part = page.locator('.PaperPart[data-part="a"]');
   const velocity = figureIn(part);
   await expectDrawn(velocity, 'part');
@@ -163,20 +167,55 @@ test('a figure in a written part, an included prompt\'s figure and a prompt reop
   keep(await shot('included-prompt', 'viewport'), browserName);
 });
 
-test('the results draw the written question\'s figure for marking', async ({ page, appUrl, shot, browserName }) => {
+test('the results draw the written question\'s passage and part figures for marking, its highlight painted to read', async ({ page, appUrl, shot, browserName }) => {
   await open(page, appUrl);
   await begin(page);
   await endSection(page);
   await startSection(page);
+  await expect(promptPane(page)).toHaveAttribute('data-item', itemId(4));
+  // Highlight "sign chart" in the passage's paragraph while sitting (ADR 0007).
+  const surface = `P:${itemId(4)}:passage`;
+  await page.evaluate(surface => {
+    const words = document.querySelector(`[data-apcy-annotations="${surface}"] [data-apcy-block="0"] .Blocks__text`)!.firstChild as Text;
+    const range = document.createRange();
+    range.setStart(words, 2);
+    range.setEnd(words, 12);
+    getSelection()!.removeAllRanges();
+    getSelection()!.addRange(range);
+  }, surface);
+  await page.getByRole('button', { name: text.annotate, exact: true }).click();
+  await expect(page.locator('.AnnotationSheet')).toBeVisible();
+  await page.getByRole('button', { name: text.save, exact: true }).click();
+  await expect(page.locator('.AnnotationSheet')).toHaveCount(0);
   await endSection(page);
   await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeFocused();
   await page.getByRole('tab', { name: 'Mark written questions', exact: true }).click();
   const mark = page.locator('.PlanMark').first();
+
+  // The passage comes first, as in the question review, with its figure and the figure's description.
+  const passage = mark.locator('.PlanMark__passage');
+  await expect(passage.getByRole('heading', { name: text.planReviewPassage, exact: true })).toBeVisible();
+  const chart = figureIn(passage);
+  await chart.scrollIntoViewIfNeeded();
+  await expectDrawn(chart, 'chart');
+  await expect(description(chart)).not.toHaveAttribute('open');
+  await summary(chart).focus();
+  await page.keyboard.press('Enter');
+  await expect(description(chart).locator('p').first()).toHaveText(/^A number line for t from 0 to 8 seconds/);
+  // The passage's highlight is painted to read only: no keyboard stop, and a click opens no note.
+  const painted = passage.locator(`[data-apcy-annotations="${surface}"]`);
+  await expect.poll(async () => (await painted.locator('mark').allTextContents()).join('')).toBe('sign chart');
+  await expect(painted.locator('[tabindex="0"]')).toHaveCount(0);
+  await painted.locator('mark').first().click();
+  await expect(page.locator('.AnnotationSheet')).toHaveCount(0);
+  await expect(figureIn(passage).locator('mark')).toHaveCount(0);
+  keep(await shot('results-marking-passage', passage), browserName);
+
   const velocity = figureIn(mark.locator('.PlanMark__part[data-part="a"]'));
   await velocity.scrollIntoViewIfNeeded();
   await expectDrawn(velocity, 'part');
   await expect(description(velocity)).not.toHaveAttribute('open');
-  keep(await shot('results-marking', mark), browserName);
+  keep(await shot('results-marking', mark.locator('.PlanMark__part[data-part="a"]')), browserName);
 });
 
 test('a figure that cannot be shown leaves a box with its alt text, and its description still opens', async ({ page, appUrl, shot, browserName }) => {
@@ -311,4 +350,23 @@ test('a column narrower than 15rem scrolls the figure sideways in a focusable re
   await expect(region).toHaveAttribute('data-overflow', 'start');
   const metrics = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
   expect(metrics.width).toBe(metrics.viewport);
+});
+
+test('a figure smaller than 15rem keeps its own size in a narrow column and is never a scroll stop', async ({ page, appUrl, shot, browserName }) => {
+  // ADR 0008 section 4: the floor is the lesser of the image's own width and 15rem, so a small drawing is never scaled
+  // up, and in a 200 px column it still fits.
+  await open(page, appUrl);
+  await begin(page);
+  await endSection(page);
+  await startSection(page);
+  await expect(promptPane(page)).toHaveAttribute('data-item', itemId(4));
+  await passagePane(page).evaluate((element: HTMLElement) => { element.style.width = '200px'; });
+  const chart = figureIn(passagePane(page));
+  await expectDrawn(chart, 'chart');
+  expect(await chart.locator('img').evaluate(element => element.getBoundingClientRect().width)).toBeCloseTo(160, 0);
+  const box = chart.locator('.PlanFigure__scroll');
+  await expect(box).not.toHaveAttribute('tabindex');
+  await expect(box).not.toHaveAttribute('role');
+  expect(await box.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+  keep(await shot('small-figure-narrow', passagePane(page)), browserName);
 });

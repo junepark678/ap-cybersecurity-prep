@@ -70,8 +70,14 @@ function Question({ frq, prompt, figures, onJudge, shown, saving, highlights }: 
     <p class="PlanMark__subject">{frq.item.subject === null ? text.planMarkNoSubject : t('planMarkSubject', { subject: frq.item.subject })}</p>
     <section class="PlanMark__block" aria-labelledby={domId('mark-prompt', key)}>
       <h4 id={domId('mark-prompt', key)}>{text.planMarkPrompt}</h4>
-      {/* The prompt's saved highlights, painted to read: nothing reopens them here (ADR 0007). A written part's stem
+      {/* The prompt's saved highlights, painted to read: nothing reopens them here (ADR 0007). A passage (#373) comes
+          first, as in the review, with its figures (ADR 0008) and its own surface's highlights. A written part's stem
           (#360) is drawn outside the stem surface, so it has none; the rubric and the worked answer are not annotatable. */}
+      {prompt?.passage ? <div class="PlanMark__passage" data-passage={key}>
+        <h5 class="PlanMark__partTitle">{text.planReviewPassage}</h5>
+        <PlanBlocks blocks={prompt.passage} scope={domId('mark-passage', key)} figures={figures}
+          annotations={{ ...annotationsFor(highlights, planScope(key, planSurface.passage)), reopen: false }} />
+      </div> : null}
       {prompt ? <PlanBlocks blocks={prompt.stem} scope={domId('mark-stem', key)} figures={figures}
         annotations={{ ...annotationsFor(highlights, planScope(key, planSurface.stem)), reopen: false }} /> : null}
       {prompt?.parts?.map(part => <div class="PlanMark__part" key={part.part} data-part={part.part}>
