@@ -30,30 +30,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - During restoration of a theater's painted ceiling, the conservators, after comparing pigment samples from several panels with notes in the original production ledger, settled on one explanation for the fading ______ the lamps had burned hotter than the records specified, and the heat had altered the blue pigment.
+  - After the premiere of the theater's new production, the director reviewed the rehearsal logs and considered why the second act had dragged. In interviews, the actors recalled spending three weeks rehearsing on a bare stage before the set was finished. The director could ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: 'of the central panel: the lamps had burned hotter than the records specified, and the heat had altered the blue pigment.'
-  B: 'of the central panel: the lamps had burned hotter than the records specified and the heat had altered the blue pigment.'
-  C: 'of: the central panel, the lamps had burned hotter than the records specified, and the heat had altered the blue pigment.'
-  D: 'of: the central panel, the lamps had burned hotter than the records specified and the heat had altered the blue pigment.'
-key: A
+  A: 'name: only one reason—the only rehearsal with the painted backdrops was canceled.'
+  B: 'name: only one reason—the only rehearsal with the painted backdrops were canceled.'
+  C: 'name only one reason the second act dragged: the only rehearsal with the painted backdrops were canceled.'
+  D: 'name only one reason the second act dragged: the only rehearsal with the painted backdrops was canceled.'
+key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice A is correct. The long opening phrase ends with the complete main clause “the conservators ... settled on one explanation for the fading of the central panel.” The colon introduces the explanation, which consists of two independent clauses joined by “and” and separated by a comma.
+  text: Choice D is correct. The colon follows the complete main clause “the director could name only one reason the second act dragged” and introduces the explanation. In “the only rehearsal with the painted backdrops was canceled,” the singular subject “rehearsal” takes the singular verb “was”; the restrictive modifier separates them.
 - type: paragraph
-  text: Choice B omits the comma before “and,” which joins two independent clauses. Choices C and D place the colon inside the noun phrase “the fading of the central panel,” before the main clause is complete; the colon must follow the complete clause about the conservators’ explanation. Choice D also omits the comma required before “and.”
+  text: Choice A puts a colon between the verb “name” and its object. Choices B and C use the plural verb “were” with the singular subject “rehearsal”; B also puts the colon between “name” and its object.
 distractors:
+- option: A
+  error: colon-between-verb-and-object
+  note: Puts a colon between the verb “name” and its object.
 - option: B
-  error: missing-comma-before-coordinating-conjunction
-  note: Omits the comma before “and,” which joins two independent clauses.
+  error: colon-and-subject-verb-agreement
+  note: Puts a colon between “name” and its object and uses “were” with the singular subject “rehearsal.”
 - option: C
-  error: colon-before-complete-clause
-  note: Places the colon inside a noun phrase, before the main clause is complete.
-- option: D
-  error: early-colon-and-missing-comma
-  note: Places the colon inside a noun phrase and omits the comma between independent clauses.
+  error: subject-verb-agreement
+  note: Uses “were” with the singular subject “rehearsal.”

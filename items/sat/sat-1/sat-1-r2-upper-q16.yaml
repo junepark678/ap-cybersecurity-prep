@@ -35,30 +35,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Astronomers at the invented Corvane Observatory tracked the comet Aldane through the winter and reported that its brightness changed in an unexpected way. The comet ______.
+  - Astronomers at the invented Corvane Observatory tracked the comet Aldane through the winter and reported that its brightness changed in an unexpected way. The comet______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: —a ball of ice and dust barely three kilometers across brightened—sharply in March as it neared the Sun, and it dimmed again by April
-  B: —a ball of ice and dust barely three kilometers across—brightened sharply in March as it neared the Sun, and it dimmed again by April
-  C: —a ball of ice and dust barely three kilometers across—brightened sharply in March as it neared the Sun and it dimmed again by April
-  D: —a ball of ice and dust barely three kilometers across brightened—sharply in March as it neared the Sun and it dimmed again by April
-key: B
+  A: —a ball of ice, dust, and frozen gas barely three kilometers across—brightened sharply in March as it neared the Sun, it then faded again within days.
+  B: —a ball of ice, dust, and frozen gas barely three kilometers across brightened—sharply in March as it neared the Sun. It then faded again within days.
+  C: —a ball of ice, dust, and frozen gas barely three kilometers across brightened—sharply in March as it neared the Sun, it then faded again within days.
+  D: —a ball of ice, dust, and frozen gas barely three kilometers across—brightened sharply in March as it neared the Sun. It then faded again within days.
+key: D
 support:
   convention: paired-dashes-around-interruption
 rationale:
 - type: paragraph
-  text: Choice B is correct. The matching dash closes the description after “across,” leaving the main verb “brightened” outside the interruption. A comma and “and” join the two independent clauses about the comet brightening and dimming.
+  text: Choice D is correct. The paired dashes enclose the appositive description, including its list, before the main verb brightened. A full stop separates the complete sentence ending with Sun from the complete sentence beginning It then faded.
 - type: paragraph
-  text: Choice A closes the interruption after “brightened,” incorrectly enclosing the main verb. Choice C closes the interruption correctly but omits the comma needed before “and” when it joins two independent clauses. Choice D makes both errors.
+  text: >-
+    Choice A uses a comma splice between the complete thoughts. Choice B closes the interruption after the main verb brightened. Choice C both closes the interruption after brightened and uses a comma splice.
 distractors:
 - option: A
+  error: comma-splice
+  note: Joins two complete sentences with a comma.
+- option: B
   error: dash-closes-too-late
-  note: Closes the interruption after the main verb “brightened.”
+  note: Closes the interruption after the main verb brightened and has a valid full stop.
 - option: C
-  error: missing-comma-before-coordinating-conjunction
-  note: Omits the comma before “and,” which joins two independent clauses.
-- option: D
-  error: late-dash-and-missing-comma
-  note: Closes the interruption after the main verb and omits the comma between independent clauses.
+  error: late-dash-and-comma-splice
+  note: Closes the interruption after brightened and joins two complete sentences with a comma.
