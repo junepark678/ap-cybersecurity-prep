@@ -159,7 +159,7 @@ parts:
       - id: c2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Evaluates the correct cross-section volume integral as 1.067 to three decimal places. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 1.066.'
+        earns: 'Evaluates the correct cross-section volume integral as 1.067 rounded or 1.066 truncated to three decimal places. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 1.066.'
         not_earned: 'Gives an incorrect volume or reports a value unsupported by the correct integral.'
         depends: {rule: requires, point: c1}
         rounding: {accepted: ['1.067', '1.066'], premature: null}

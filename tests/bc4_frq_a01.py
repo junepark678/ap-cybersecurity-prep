@@ -130,6 +130,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     c2 = part_of(item, "c")["rubric"][1]
     need(
         {"1.066", "1.067"}.issubset(set(c2["rounding"]["accepted"]))
+        and "1.067 rounded or 1.066 truncated" in c2["earns"]
         and "truncated" in c2["examples"]["earning"]["verdict"].lower(),
         "c2 must explicitly accept three-place truncation and rounding",
     )
