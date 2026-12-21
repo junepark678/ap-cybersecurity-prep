@@ -24,50 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: inference-from-test-record
-  concept: instrument-reliability
+  concept: repeatability-under-constant-pressure
   evidence_kind: controlled-setting-and-comparison
   direction: infer-measurement-reliability
 passage:
   kind: text
   paragraphs:
-  - A materials scientist compares two batches of a new ceramic in a pressure chamber. In the first
-    trial, the chamber's gauge drifts upward even after the pressure setting is held steady; a second
-    gauge, calibrated against a reference instrument, stays stable. The scientist records both traces
-    but bases the reported fracture threshold on the stable gauge, noting that the drifting instrument
-    may have overstated the pressure. What can most reasonably be inferred about the first gauge?
+  - A materials scientist checks two pressure gauges before using them to study a ceramic's fracture
+    point. With the chamber set to a constant pressure, the first gauge's reading climbs during
+    repeated runs. A second gauge, checked against a reference instrument before the runs, stays
+    near the same value each time. Because the chamber setting did not change, the scientist uses
+    the second gauge when comparing the ceramic batches. The records do not establish how far the
+    first gauge's readings depart from the true pressure.
 stem:
 - type: paragraph
   text: What can most reasonably be inferred about the first gauge?
 options:
-  A: It was designed to measure fracture thresholds more precisely than a comparison gauge.
-  B: It measured a higher fracture threshold than the ceramic actually had.
-  C: It was unreliable for setting the threshold because it rose despite steady pressure.
-  D: Its upward drift confirms that pressure in the chamber was increasing.
+  A: It may have been designed to detect the pressure at which the ceramic fractures.
+  B: It may report pressure above the true value, though by an unknown amount.
+  C: Its readings may vary even when the pressure being measured is held constant.
+  D: It may be more reliable than the second gauge for comparing the ceramic batches.
 key: C
 support:
   quotes:
-  - gauge drifts upward even after the pressure setting is held steady
-  - may have overstated the pressure
+  - With the chamber set to a constant pressure, the first gauge's reading climbs during repeated
+    runs
+  - A second gauge, checked against a reference instrument before the runs, stays near the same
+    value each time
 rationale:
 - type: paragraph
-  text: Choice C is correct. The first gauge rose even though the pressure setting stayed steady,
-    and the scientist notes that it may have overstated pressure.
+  text: Choice C is correct. Across repeated runs at an unchanged chamber setting, the first gauge
+    climbs while the checked comparison gauge remains stable, suggesting the first gauge may not
+    give consistent readings.
 - type: paragraph
-  text: Choice A is incorrect. The passage describes no design purpose for either gauge.
+  text: Choice A is incorrect. The passage gives no design purpose for the first gauge.
 - type: paragraph
-  text: Choice B is incorrect. The text says it may have overstated pressure, not that the material’s
-    threshold was measured or established with it.
+  text: Choice B is incorrect. The records do not establish the first gauge’s error amount or a
+    fixed offset.
 - type: paragraph
-  text: Choice D is incorrect. The setting was held steady and a calibrated comparison gauge stayed
-    stable.
+  text: Choice D is incorrect. The scientist uses the stable second gauge, while the first gauge’s
+    reading climbs across repeated runs.
 distractors:
 - option: A
   error: invented-purpose
-  note: The passage describes no design purpose for either gauge.
+  note: The passage gives no design purpose for the first gauge.
 - option: B
-  error: overstates-consequence
-  note: The text says it may have overstated pressure, not that the material’s threshold was measured
-    or established with it.
+  error: unsupported-precision
+  note: The records do not establish the first gauge’s error amount or a fixed offset.
 - option: D
-  error: mistakes-error-for-signal
-  note: The setting was held steady and a calibrated comparison gauge stayed stable.
+  error: reverses-evidence
+  note: The scientist uses the stable second gauge, while the first gauge’s reading climbs across
+    repeated runs.
