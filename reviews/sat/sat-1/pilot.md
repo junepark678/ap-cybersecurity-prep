@@ -54,7 +54,7 @@ Complete package conformance passed. Each scored answer file contains the 25 or 
 
 GPT-6 Luna verified all 3,603 tracked paths at the pinned source and all 108 [artifact hashes](proof.sha256). Visual comparison covered the changed lower Reading and upper Math booklet and review pages in both sizes. The Letter upper Math booklet grew from nine to ten pages. No clipping or answer leakage was observed. Each size passed 177 render checks. Physical printing remains untested.
 
-- Source plan `381f84f91896f0ea3bd9adcf8d69b1c4361be1f8498fd3a4d4bdd487e17a5b8a`
+- Source plan `2eccf18f6e8f9c883aacbc2766e2b2c46fb9e080f921c3de24336f0bf7dc962a`
 - Compiled plan `7c67d7d0d17bb3b2d99a1c4f9c2ca78c50e065c84133cac32be1fff35b9900e6`
 - Manifest `7373943bfb471669c4003cce083fefd72a1f862b80063ce559f0f5463649855a`
 - Inventory `88a3269b6e62593ef6098299fa800f294c467c3d7e7524fbfde52190b7ac82f8`

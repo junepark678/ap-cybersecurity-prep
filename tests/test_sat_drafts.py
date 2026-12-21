@@ -4,6 +4,7 @@ and the editorial events."""
 from __future__ import annotations
 
 import copy
+import hashlib
 from pathlib import Path
 from typing import Any
 
@@ -375,3 +376,15 @@ def test_pilot_observed_branch_separation(world: Any, section: str, scored: bool
     lower, first, upper = means
     assert lower < first < upper
     assert upper - lower >= 0.5
+
+
+def test_pilot_proof_references_match_the_archived_inventory() -> None:
+    proof = LEDGER.with_name("proof.sha256")
+    report = LEDGER.with_name("pilot.md").read_text(encoding="utf-8")
+    hashes = {
+        path: digest
+        for digest, path in (line.split("  ", 1) for line in proof.read_text().splitlines())
+    }
+    assert len(hashes) == 108
+    assert f"Source plan `{hashes['source/plan.json']}`" in report
+    assert f"Inventory `{hashlib.sha256(proof.read_bytes()).hexdigest()}`" in report
