@@ -35,13 +35,13 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that, in the first season after the rail halt opened there in 1894, most freight loaded was dairy, measured by weight. To make his case, he quotes from the logbook of the halt's first stationmaster.
+  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that, in the first season after the rail halt opened there in 1894, most freight loaded was dairy, measured by weight. To make his case, he quotes from the logbook of the halt's first stationmaster, which divides the season into two periods of unequal total tonnage.
 stem:
 - type: paragraph
   text: Which quotation from the logbook would most directly support Perrin's claim?
 options:
   A: “During the first season, seven of every ten incoming freight consignments included dairy goods.”
-  B: “Across the first season, cream made up 34 percent and butter 22 percent of all freight loaded here, by weight.”
+  B: “The first four months had 600 tons, 60 percent dairy. The next eight had 400 tons, 40 percent.”
   C: “During the first week of June, dairy made up three quarters of all freight loaded here, by weight.”
   D: “Across the first season, dairy made up three quarters of the perishable freight loaded here, by weight.”
 key: B
@@ -50,9 +50,9 @@ support:
   - in the first season after the rail halt opened there in 1894, most freight loaded was dairy, measured by weight
 rationale:
 - type: paragraph
-  text: Choice B is correct. Cream is 34 percent and butter 22 percent, each less than half; together they account for 56 percent of all freight loaded by weight during the first season, so dairy exceeded half of the total. The denominator and time span match Perrin's claim.
+  text: Choice B is correct. The first period had 600 tons, of which 60 percent, or 360 tons, was dairy. The second had 400 tons, of which 40 percent, or 160 tons, was dairy. Together, 520 of the season's 1,000 tons were dairy, a majority by weight across the whole season.
 - type: paragraph
-  text: Choice A counts incoming consignments containing dairy, not the weight of freight loaded at Lowmere; a large share of shipments does not establish a majority of total freight by weight. Choice C covers only one week, not the first season. Choice D measures only perishable freight, not all freight loaded, so it cannot establish that dairy was most of the total.
+  text: Choice A counts incoming consignments containing dairy, not the weight of freight loaded at Lowmere; a large share of shipments does not establish a majority by weight. Choice C gives a majority for one week, not for the first season. Choice D gives a majority within perishable freight only, not within all freight loaded.
 distractors:
 - option: A
   error: shipment-count-denominator
