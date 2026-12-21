@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 from apcy.bc_frq import check_frq
 from apcy.yamlio import load_yaml
-from bc_machine_bc1 import record
+from bc_machine_bc1 import numeric_record
 from bc_machine_forms import CheckFailure, _form_items, bound, need
 from bc_machine_frq import part_of, values_of
 from bc_machine_lib import gauss_kronrod, romberg, rounded_text
@@ -156,10 +156,10 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "all nine scoring points must be present",
     )
     return {
-        f"{ID}/a": record("numeric", "1.333", ["exact-antiderivative", "gauss-kronrod"], "0.001"),
-        f"{ID}/b": record("numeric", "13.404", ["washer-antiderivative", "romberg"], "0.001"),
-        f"{ID}/c": record(
-            "numeric", "1.067", ["polynomial-antiderivative", "gauss-kronrod"], "0.001"
+        f"{ID}/a": numeric_record(float(area), area_num, ["area-antiderivative", "gauss-kronrod"]),
+        f"{ID}/b": numeric_record(float(washer), washer_num, ["washer-antiderivative", "romberg"]),
+        f"{ID}/c": numeric_record(
+            float(square), square_num, ["square-antiderivative", "gauss-kronrod"]
         ),
     }
 
