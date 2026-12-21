@@ -46528,3 +46528,2722 @@ rounds:
     reviewer_model: gpt-6.2-sol
     date: '2026-12-22'
     supersedes: sat-d-2604
+- revision: 8
+  date: '2026-12-22'
+  reviewer_model: gpt-6.3-astra
+  inventory_hash: 99a55352dba32322b5cb2a93c2112859029a05aa2e9122f0d7d3572a5fb19cdf
+  items:
+  - id: sat-1-m1-q01
+    hash: 12f7c2c8785efac4bbb87817ab0461fd41ed750fae74e693e8d74f75d2d7bd5f
+  - id: sat-1-m1-q02
+    hash: dfccbfc19d97141cb5d8dcff91bf0c0cfdd6207043fbe1ebe1021c4222ca986c
+  - id: sat-1-m1-q03
+    hash: 9ea2d5df9d1abe43c28530d4761bfd9e8a481dffb8f9bb90e39f16c67b357ad3
+  - id: sat-1-m1-q04
+    hash: f65c5ad9a6e0c308c11e71d8312fed805153e2fab459f1723807427c769478cb
+  - id: sat-1-m1-q05
+    hash: 9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48
+  - id: sat-1-m1-q06
+    hash: 19442ef670ed81d44585fdffec7b0a83642a5b23ee8bcc67a995b0b88faa0449
+  - id: sat-1-m1-q07
+    hash: 7d4a65a73c6997ddd7060ca96991161ee0a8685b3feee6162431d86e45a3579e
+  - id: sat-1-m1-q08
+    hash: 321689bb14428d72678bdc0d1ff1c329d374b50f71b67ac3022d39d00f40c22d
+  - id: sat-1-m1-q09
+    hash: 092ad6f59d26ace6059d4754e99e5718d7605dd45404f2b93a411d9d1f5f312d
+  - id: sat-1-m1-q10
+    hash: 8229fd2642668982495730f4136185de2071f0565085854b2f5019a2e29dc89a
+  - id: sat-1-m1-q11
+    hash: 172a61f8d121654c2ea667bf2e27edeb292a76a90fe532a24ca725b93d8dab2a
+  - id: sat-1-m1-q12
+    hash: d93ae7989712b6fc89a4a4bc2327fff3c9bf2b0b57c3b96c25ef0dc964732cfc
+  - id: sat-1-m1-q13
+    hash: 5c6eb09f15888acfdb20d6a6c8a62cbb5e955ce52aff77a1b15b14ec79644fdb
+  - id: sat-1-m1-q14
+    hash: 192eacbeb6cad26ba9de8b5bcac413ae01f8f596022f429bd5ba738ed420571b
+  - id: sat-1-m1-q15
+    hash: 0cc793f320989b2eae9342c09597bad0507fed51e97ac896545b9f09b51d0d48
+  - id: sat-1-m1-q16
+    hash: 879d4039973e8ccb618fc355311ed475047c1ce71e67609f689960056d24d406
+  - id: sat-1-m1-q17
+    hash: 6239deed285d5d90f1035e306942ab680eed51381416e119f5dc16f10c1cbb7b
+  - id: sat-1-m1-q18
+    hash: 7ddb9e27467edb39c5eeb5db6951caeae46a064aef2f7ae6de2c1a2a6b6e03d0
+  - id: sat-1-m1-q19
+    hash: 2a56c5537871b95ca38192d610da6b10a5e98f5457477c73e5a9e033bb9ac02a
+  - id: sat-1-m1-q20
+    hash: b0a3088461ec4e349c9d1deac9a8a4df69280f06155e1822fe7f9331ad9b5fff
+  - id: sat-1-m1-q21
+    hash: 81d2b0e6617d3815d0c7e9c3f7516483209eb814285888c856399403d7d3089a
+  - id: sat-1-m1-q22
+    hash: 3de3e15ca0214cd2fda45bfb4767ac5bb805451729fee1d2b9f5ebaf07ad08d4
+  - id: sat-1-m2-lower-q01
+    hash: cf3165e48efd60734935acbdb3c8766d97e71dc0d5981b5c693ed988712db10c
+  - id: sat-1-m2-lower-q02
+    hash: 37bd5765e78702f7988488cd529749e30f21f56435dde83d54d4bfe5d0b4fa90
+  - id: sat-1-m2-lower-q03
+    hash: 73b7d86827133389be251bd4324b74909a381eecf334693393563d09b94901a4
+  - id: sat-1-m2-lower-q04
+    hash: 6748d88c1dcaf84f9350141d43b9c68a18a279f54cb125daa28fa0f0d2873f11
+  - id: sat-1-m2-lower-q05
+    hash: ee210a2ae1fdefdada3e126558156ea34c1005962d49060fe4035f8bc6e80b75
+  - id: sat-1-m2-lower-q06
+    hash: 987152b0f8869337fd5acfac0a4f998be0c4a2c1664d1b8a6ab879e844d47ecd
+  - id: sat-1-m2-lower-q07
+    hash: 326024b74bcfb5848ba7d7e7697123281670068034ae236b588e06eb2bc6f180
+  - id: sat-1-m2-lower-q08
+    hash: a9cd3ed35afdedc77020eb111fc97958ae9617c253193b6b1f227d55864dbba7
+  - id: sat-1-m2-lower-q09
+    hash: 165172060146fc4efc2d4a15a49609ffdfd2dceced567a99bcbc85d5502a937a
+  - id: sat-1-m2-lower-q10
+    hash: 44ab59a8d35ea1c53019ec4edffc6fcf709462b4a77c031d3cff0c0c46640c05
+  - id: sat-1-m2-lower-q11
+    hash: cdb94ea2d7263adbd95ae9b126c9ea83b780ae02ce22b72538cb9afc50f8a4dc
+  - id: sat-1-m2-lower-q12
+    hash: 6d65ab3b1fedccde59a033628f448fb709ff3e8b42de6687f7a583f19a17be1f
+  - id: sat-1-m2-lower-q13
+    hash: 7b75b854bd67b4f99b333c42c3ffa98802ba0c8111c4c7797c30e53cfb1c619d
+  - id: sat-1-m2-lower-q14
+    hash: c792102c73a48993e6216066b076ff4b8dc7fba2f8e81607575a24294b35a5ad
+  - id: sat-1-m2-lower-q15
+    hash: 6aa8b5510812a3f22d16c14f138f369c47f5daa83c26d3e3322585a8639ce1d3
+  - id: sat-1-m2-lower-q16
+    hash: c4211daf40f3fe499418e40a83c036fc77214bd15084c76b514ed0b5fb281d0d
+  - id: sat-1-m2-lower-q17
+    hash: 5a862450d76a7f7d721840ea6ad5fe8435677eda7a6ca2023d4219c603e142a5
+  - id: sat-1-m2-lower-q18
+    hash: f43e7b49704336f9f3b85b9a8a9a8361a11a4924df82fc8b851a13911030bb0e
+  - id: sat-1-m2-lower-q19
+    hash: c3c5471487b6ca1f53efff8678f0ca6884306891213f8fb57d0614c798af1db7
+  - id: sat-1-m2-lower-q20
+    hash: ea928894e04521bb1eaf28ac07d9c47da6339d08df4363eb797f0e0617122adf
+  - id: sat-1-m2-lower-q21
+    hash: 9628e6e76d3ad9529b05bceba9447575e322a9f35a290b9e42f7d0840fa65e70
+  - id: sat-1-m2-lower-q22
+    hash: 2cb761fcfcf92e24a3b9a8638cadf90c6b2a1f7a739d5beb787c2c1b98933b3d
+  - id: sat-1-m2-upper-q01
+    hash: 0670455ec051913be215a035df546f6d914dad7c489c32d5c97e08ddca053bb8
+  - id: sat-1-m2-upper-q02
+    hash: 424db4c584a508735d0851c689a13b58465aba4a537fc4b4a6d8e09811a6d033
+  - id: sat-1-m2-upper-q03
+    hash: 40ef98d23b0920805383d699516e32fe2d166acc92ba8a9a25ddb871aeb7bf24
+  - id: sat-1-m2-upper-q04
+    hash: 21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3
+  - id: sat-1-m2-upper-q05
+    hash: 15247fd34b47befd5dfc53a69ef0c37879231684fa4be1e47bcf8c1279825ee2
+  - id: sat-1-m2-upper-q06
+    hash: c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd
+  - id: sat-1-m2-upper-q07
+    hash: 381c84df4e7c23e77799abd947e413b802d0126de0945f247fe52eb503891e04
+  - id: sat-1-m2-upper-q08
+    hash: ddd7ecbc85e0f0530accc62c0d07d81f2bf1a0faf9d48b8f82024ba4d15d292b
+  - id: sat-1-m2-upper-q09
+    hash: 3583d54d315154f1f16761a8648e7595b0325f6205252c19f2db3a6de122d57d
+  - id: sat-1-m2-upper-q10
+    hash: cea644a689a80be0832eab04113f32c94f80966b0afefa62ef528e60ae6c6b48
+  - id: sat-1-m2-upper-q11
+    hash: 25742673c7dd4af6c7fbaece987d9155e7c34c9c5a432055b0570d7030bd8eb4
+  - id: sat-1-m2-upper-q12
+    hash: 85c2224e2d54fd9b72a5ba966fe8aaa28002f32d1435c6ec07504b0bc97d0e8e
+  - id: sat-1-m2-upper-q13
+    hash: d724c4be14a9fb3a2f8ea546c59a19ee67f89e423d72a4d2c7e84f2981f32bb4
+  - id: sat-1-m2-upper-q14
+    hash: 1e022c8e47a301117b7aa4b649080e2b299b77599e044f97676b9ef0b1703939
+  - id: sat-1-m2-upper-q15
+    hash: 5549a059f5a8129486c228fa01936383d3b4df4752223cd0fe4234ac727d0be2
+  - id: sat-1-m2-upper-q16
+    hash: f89d37635990da0d1022af42c364adbdc2a435ac2db9200727dd92c789c07dcc
+  - id: sat-1-m2-upper-q17
+    hash: db3d9d1d55910381b8608f6102ec72179dd5f9965c323ca606f1e9e62df5688c
+  - id: sat-1-m2-upper-q18
+    hash: 39048a2699a1aabfc2176e150894e974a068f3f2e4a66377f52e3bda022702ff
+  - id: sat-1-m2-upper-q19
+    hash: ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31
+  - id: sat-1-m2-upper-q20
+    hash: c5c331a0cfd26cd2de4a6d4c9c8ec62647a9a7713608d4faed7d885fe9e014f0
+  - id: sat-1-m2-upper-q21
+    hash: fbdf80174cb2eda2d5a2050c2116464931cc85ec6edc13dd63756a1e07d3dc69
+  - id: sat-1-m2-upper-q22
+    hash: c0d6a4e2ef34029d9c5e076af804984a02d97675d85508cdea248b44c1329982
+  - id: sat-1-r1-q01
+    hash: 5fc7aa83cb7daeb3c5e6d438739d184b0f19ee3b1ad6a265802751863790c888
+  - id: sat-1-r1-q02
+    hash: 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+  - id: sat-1-r1-q03
+    hash: 29f6f0f82d475da347da028a8609f776f5b82a7cec0944d80cbaf4cba76ef59f
+  - id: sat-1-r1-q04
+    hash: 9db3e702b052adc5862e83fee7a9d0404f1aa9e4c9ab312fbcb55c5e3bbf50e4
+  - id: sat-1-r1-q05
+    hash: c9e211c8e0f37890007ac60ac147622307d6296cb4504783dbcad17270a7059f
+  - id: sat-1-r1-q06
+    hash: 5d45695fcd8b845fde659351e69ab1ea6d54b7caf4797a78b5f40585ff800ff4
+  - id: sat-1-r1-q07
+    hash: a48fecd2aac46bea2c072b38e84269a84d33d9fa39d9a3d79339b278395cac63
+  - id: sat-1-r1-q08
+    hash: 57465fdca97ef963a66678af19a80165454961275f80036630cc600c247b7116
+  - id: sat-1-r1-q09
+    hash: 5ca033d49354d3572df43e6cd6b61487b4856c386cc83c66bcc15ae020084c94
+  - id: sat-1-r1-q10
+    hash: 81f043afec48570758bde2153deb2c8bc780fca2d42d33023d36062c24a9a5b0
+  - id: sat-1-r1-q11
+    hash: bfb9d4ee922488340b481bc6eab7b61b580dee82436cd7c252f23f2a03fc348b
+  - id: sat-1-r1-q12
+    hash: 38ece21711280e607d44d26f88c7037ed7a9f370e771c499af6ca1d49aa813be
+  - id: sat-1-r1-q13
+    hash: e8f30e71c2dccaec04cc5f65364597bf00f1f27426a9e9a6c9566bc66bf5ce35
+  - id: sat-1-r1-q14
+    hash: 815cab4ed599777c31665d02cccb1fac3c9354cea77932b2f3507e55eee49c95
+  - id: sat-1-r1-q15
+    hash: 75b0fe30e1fe42fbad66cddbd30fbe9a5baf3dd9da54f4336ec50fc465188dc6
+  - id: sat-1-r1-q16
+    hash: 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+  - id: sat-1-r1-q17
+    hash: 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+  - id: sat-1-r1-q18
+    hash: 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+  - id: sat-1-r1-q19
+    hash: 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+  - id: sat-1-r1-q20
+    hash: 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+  - id: sat-1-r1-q21
+    hash: 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+  - id: sat-1-r1-q22
+    hash: 5e74017701a0f23ce8156b5c15d46d6f17973733e2dbd25c991e528901c1caa0
+  - id: sat-1-r1-q23
+    hash: 8456f961bea10917dabd08029c52348354ca751cbb887953ea30279240250dcb
+  - id: sat-1-r1-q24
+    hash: 10f26b04caa16da0ef58261635b7a0a88b71374e1edcf3be03742b7634626a5b
+  - id: sat-1-r1-q25
+    hash: 1357d6e236707c63c503bd83fbb5562b693f333eba5537ac8a29b0196b60fae7
+  - id: sat-1-r1-q26
+    hash: b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+  - id: sat-1-r1-q27
+    hash: 804128ec59926937b304c45c3aa27aca4125066f46e9a1ed3f36dd75186e4c7b
+  - id: sat-1-r2-lower-q01
+    hash: 33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438
+  - id: sat-1-r2-lower-q02
+    hash: 8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393
+  - id: sat-1-r2-lower-q03
+    hash: 79e99aa71aa9f5f9149615f9894d033f67a7ca0c0ba2aa27b2c76944dd2c1522
+  - id: sat-1-r2-lower-q04
+    hash: b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168
+  - id: sat-1-r2-lower-q05
+    hash: 5e0bec3ebf911538ecdd2d210a0ff1e694f7729875efe807c0564bbb5bf34d48
+  - id: sat-1-r2-lower-q06
+    hash: 298bae6dcea73cd6074535775fa2e86bdfd9709199849e7b4611f0bcd8c43382
+  - id: sat-1-r2-lower-q07
+    hash: 76afe4e4760ad623a0181e1d85e08ee53ea80b6105b71a16de88e803c2847146
+  - id: sat-1-r2-lower-q08
+    hash: 473f522406baf146e932d54cf0f54f4f1e29e7b671cccf004da987a2ca4d4451
+  - id: sat-1-r2-lower-q09
+    hash: 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+  - id: sat-1-r2-lower-q10
+    hash: f0bb5bbcbbb1819eb9b2c73973347ca306e2a57006542ec44e4480bdaca8aa85
+  - id: sat-1-r2-lower-q11
+    hash: 790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4
+  - id: sat-1-r2-lower-q12
+    hash: 1304f9d9f9d35e30d2c07cad8952e386fa98659fe0b00bbc1465fdb9bd41c9d7
+  - id: sat-1-r2-lower-q13
+    hash: 81a094d1270b1081296f9526e68c4577cca84ca3d5f6f91989fc3b3e20cdaa2d
+  - id: sat-1-r2-lower-q14
+    hash: 00515fa6145a13a15e39b9374bc142b54ba9188b6811db008aa24158d3ce178b
+  - id: sat-1-r2-lower-q15
+    hash: 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+  - id: sat-1-r2-lower-q16
+    hash: 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+  - id: sat-1-r2-lower-q17
+    hash: fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+  - id: sat-1-r2-lower-q18
+    hash: 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+  - id: sat-1-r2-lower-q19
+    hash: 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+  - id: sat-1-r2-lower-q20
+    hash: 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+  - id: sat-1-r2-lower-q21
+    hash: bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+  - id: sat-1-r2-lower-q22
+    hash: de4330488e6d815341dae9d6f6ccfb8bbc5086d5f13abac05386c84826f5395a
+  - id: sat-1-r2-lower-q23
+    hash: 6a1916b784cd63eaebcd74935b90cdf0a1a769c4e4e6a29a9c0753ecfa2a3050
+  - id: sat-1-r2-lower-q24
+    hash: 3441594c2b89224176338bb45f662902c18200b247b38bd1e6a26d46ee62540c
+  - id: sat-1-r2-lower-q25
+    hash: 4830e8569d9eae50a9fe10e69cb29f2309818b594fbd0f3245765bd64e517c50
+  - id: sat-1-r2-lower-q26
+    hash: 9ec24dcd5b3e9d0a073392e7fddba47fe600620a08992093c560082144879fad
+  - id: sat-1-r2-lower-q27
+    hash: 07b9fd81f009c04a851e393b5e89466c793fb2792fadcbc0986704c28a8c0322
+  - id: sat-1-r2-upper-q01
+    hash: 0e4590889f5b8c39faf9ea3cc1aa4109e6e70702c4da51ac96a09db5e13a9a5a
+  - id: sat-1-r2-upper-q02
+    hash: 4ba60275c1f48c46b5bb8f6df9d0fe92174a37fe146719b17c6bd60e6531cf17
+  - id: sat-1-r2-upper-q03
+    hash: 31941eccae31049b237ecabca260f94acc199734c9357dc0bffbf158a2164c1b
+  - id: sat-1-r2-upper-q04
+    hash: 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+  - id: sat-1-r2-upper-q05
+    hash: ad50a2997ac07e12011190081c90c33e7ff39ce38e2cf165bd13e22626cdaab0
+  - id: sat-1-r2-upper-q06
+    hash: 6e27e3fc5ba090ad70bbf22c38322f7e24a0c577e945b00181b83aa3759d4da6
+  - id: sat-1-r2-upper-q07
+    hash: 98f71eef5071332b219d4384ba5b9a6fad639383c16ae6b69940a50f86e96c90
+  - id: sat-1-r2-upper-q08
+    hash: 48a2f68d9d6f4b1845b834852db545ffa8ec1f8e542b26d8767cad6f26245a63
+  - id: sat-1-r2-upper-q09
+    hash: 25aecfdae0d037cad6bac899a18ad4313f8887eced4eeb8e2f8b653c3e3a6752
+  - id: sat-1-r2-upper-q10
+    hash: 29ed139592b425613c2de17e96081347bedf648a62a13b4b5d773abd0c4fd220
+  - id: sat-1-r2-upper-q11
+    hash: 9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b
+  - id: sat-1-r2-upper-q12
+    hash: cdce17fd231c54c0424ad1633467fbd24589cb5fc38d7bdd998ac9eb5761caaf
+  - id: sat-1-r2-upper-q13
+    hash: faa498b5ca43181470c49a59920a492de3e03409d59b18e747742456ef5f7290
+  - id: sat-1-r2-upper-q14
+    hash: 8f292e2ef8b3146e5a576e698c2f694e950d8010a4046816d98d4950e5ced7d9
+  - id: sat-1-r2-upper-q15
+    hash: c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+  - id: sat-1-r2-upper-q16
+    hash: 72e43f9e2ad43fba922f439640cb3d7067f18d3cc8b55c8b9842a44a7ee1bd9a
+  - id: sat-1-r2-upper-q17
+    hash: a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+  - id: sat-1-r2-upper-q18
+    hash: 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+  - id: sat-1-r2-upper-q19
+    hash: e10f81593e8f2936a269380486ec7b6819b9c631e99574dc48090d92e986fb93
+  - id: sat-1-r2-upper-q20
+    hash: 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+  - id: sat-1-r2-upper-q21
+    hash: a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+  - id: sat-1-r2-upper-q22
+    hash: 69441ec7632b32d1f4ac2e76fc6797de8dffd233daee9ef0ab703edf4f28caab
+  - id: sat-1-r2-upper-q23
+    hash: 617ab3e61b49f1fa2229f5dc3f1cfdfd36ec1d9671c85d77154f995969eea6b8
+  - id: sat-1-r2-upper-q24
+    hash: 4d736fc794f44b4a0b830cc1d9056a70441a0c54d4af3389200485028c13dd78
+  - id: sat-1-r2-upper-q25
+    hash: 26d0d282998f40b28fd3fe78ca10721ff3022955237d99505b84125798c26ef6
+  - id: sat-1-r2-upper-q26
+    hash: 4f76d2ddcc1cb8c9a9ac2c4348f55c4694df550114031e20a189a23c77144c18
+  - id: sat-1-r2-upper-q27
+    hash: 014d198e32c6399e9a082932afb93b4221ce3feef908dc089ffb19d9ee9b4f1c
+  pair_count: 10731
+  detector_version: 1
+  report: reviews/sat/batch/sat1-screen.md
+  adjudications:
+  - id: sat-d-2606
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q18
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"three weeks"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2607
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q18
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2606.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: “Three weeks” describes the engineers’ survey and the actors’ rehearsal. Neither duration determines who
+      did the surveying or where the theater’s colon goes.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2606
+  - id: sat-d-2608
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q26
+    - sat-1-r2-upper-q25
+    hashes:
+    - b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+    - 26d0d282998f40b28fd3fe78ca10721ff3022955237d99505b84125798c26ef6
+    evidence: '{"matches":[{"kind":"short-phrase","source":"key","target":"stimulus","text":"degrees celsius"},{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"degrees
+      celsius"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2609
+    rule: answer-phrase
+    items:
+    - sat-1-r1-q26
+    - sat-1-r2-upper-q25
+    hashes:
+    - b7440e874006c5c76de2371c0a28e714fe2cae32cd0bbed224dee6d351a8610b
+    - 26d0d282998f40b28fd3fe78ca10721ff3022955237d99505b84125798c26ef6
+    evidence: Reviewed both source records at the listed hashes for sat-d-2608.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: “Degrees Celsius” is a temperature unit shared by unrelated notes. The rooftop key requires a runoff fraction
+      and the storm date; the roof temperature is irrelevant to that goal.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2608
+  - id: sat-d-2610
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q09
+    - sat-1-r1-q10
+    hashes:
+    - 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+    - 81f043afec48570758bde2153deb2c8bc780fca2d42d33023d36062c24a9a5b0
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stem","text":"main idea"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2611
+    rule: answer-phrase
+    items:
+    - sat-1-r2-lower-q09
+    - sat-1-r1-q10
+    hashes:
+    - 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+    - 81f043afec48570758bde2153deb2c8bc780fca2d42d33023d36062c24a9a5b0
+    evidence: Reviewed both source records at the listed hashes for sat-d-2610.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: “Main idea” names the reading task. The kelp rationale’s ecological chain supplies no evidence about which
+      parts of warbler song depend on hearing adults.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2610
+  - id: sat-d-2612
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q04
+    - sat-1-r1-q13
+    hashes:
+    - 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+    - e8f30e71c2dccaec04cc5f65364597bf00f1f27426a9e9a6c9566bc66bf5ce35
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"option A","text":"species counts"},{"kind":"short-phrase","source":"rationale","target":"option
+      B","text":"species counts"},{"kind":"short-phrase","source":"rationale","target":"option C","text":"species
+      counts"},{"kind":"short-phrase","source":"rationale","target":"option D","text":"species counts"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2613
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q04
+    - sat-1-r1-q13
+    hashes:
+    - 8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19
+    - e8f30e71c2dccaec04cc5f65364597bf00f1f27426a9e9a6c9566bc66bf5ce35
+    evidence: Reviewed both source records at the listed hashes for sat-d-2612.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: “Species counts” occurs in all four reef options. An apparent salinity effect in cave ponds gives neither
+      the reef values nor the protection-by-size differences.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2612
+  - id: sat-d-2614
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r1-q02
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"never once"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2615
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r1-q02
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - 6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03
+    evidence: Reviewed both source records at the listed hashes for sat-d-2614.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: “Never once” describes a missed rehearsal and the ferryman’s failure to give a direct answer. The theater
+      explanation supplies no evidence for the ferryman’s word choice.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2614
+  - id: sat-d-2616
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r1-q21
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"stimulus","text":"three weeks"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2617
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r1-q21
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    evidence: Reviewed both source records at the listed hashes for sat-d-2616.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The rehearsal’s “three weeks” describes an incidental duration. The seawall key depends on placing the
+      engineers after the modifier so that they are the surveyors.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2616
+  - id: sat-d-2618
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q21
+    - sat-1-r2-upper-q14
+    hashes:
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    - 8f292e2ef8b3146e5a576e698c2f694e950d8010a4046816d98d4950e5ced7d9
+    evidence: '{"matches":[{"kind":"short-phrase","source":"rationale","target":"option D","text":"even though"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2619
+    rule: answer-phrase
+    items:
+    - sat-1-r2-upper-q21
+    - sat-1-r2-upper-q14
+    hashes:
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    - 8f292e2ef8b3146e5a576e698c2f694e950d8010a4046816d98d4950e5ced7d9
+    evidence: Reviewed both source records at the listed hashes for sat-d-2618.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: “Even though” describes a concession in an essay distractor explanation and appears inside a salt-tax
+      distractor. It gives no evidence about the guild’s pricing or the tax’s causal effect.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2618
+  - id: sat-d-2620
+    rule: key-leak
+    items:
+    - sat-1-r2-upper-q12
+    - sat-1-r2-upper-q25
+    hashes:
+    - cdce17fd231c54c0424ad1633467fbd24589cb5fc38d7bdd998ac9eb5761caaf
+    - 26d0d282998f40b28fd3fe78ca10721ff3022955237d99505b84125798c26ef6
+    evidence: '{"matches":[{"kind":"value-with-unit","source":"key","target":"option B","text":"30 percent"},{"kind":"value-with-unit","source":"key","target":"option
+      C","text":"30 percent"},{"kind":"value-with-unit","source":"key","target":"option D","text":"30 percent"},{"kind":"value-with-unit","source":"rationale","target":"option
+      B","text":"30 percent"},{"kind":"value-with-unit","source":"rationale","target":"option C","text":"30 percent"},{"kind":"value-with-unit","source":"rationale","target":"option
+      D","text":"30 percent"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2621
+    rule: key-leak
+    items:
+    - sat-1-r2-upper-q12
+    - sat-1-r2-upper-q25
+    hashes:
+    - cdce17fd231c54c0424ad1633467fbd24589cb5fc38d7bdd998ac9eb5761caaf
+    - 26d0d282998f40b28fd3fe78ca10721ff3022955237d99505b84125798c26ef6
+    evidence: Reviewed both source records at the listed hashes for sat-d-2620.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Thirty percent is a glass-mixture input in the road table. In the rooftop choices it must be calculated
+      from runoff volumes, and the shared value cannot identify the correct storm or scope.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2620
+  - id: sat-d-2622
+    rule: key-leak
+    items:
+    - sat-1-r2-upper-q25
+    - sat-1-r2-upper-q12
+    hashes:
+    - 26d0d282998f40b28fd3fe78ca10721ff3022955237d99505b84125798c26ef6
+    - cdce17fd231c54c0424ad1633467fbd24589cb5fc38d7bdd998ac9eb5761caaf
+    evidence: '{"matches":[{"kind":"value-with-unit","source":"key","target":"option A","text":"30 percent"},{"kind":"value-with-unit","source":"key","target":"option
+      B","text":"30 percent"},{"kind":"value-with-unit","source":"rationale","target":"option A","text":"30 percent"},{"kind":"value-with-unit","source":"rationale","target":"option
+      B","text":"30 percent"}]}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2623
+    rule: key-leak
+    items:
+    - sat-1-r2-upper-q25
+    - sat-1-r2-upper-q12
+    hashes:
+    - 26d0d282998f40b28fd3fe78ca10721ff3022955237d99505b84125798c26ef6
+    - cdce17fd231c54c0424ad1633467fbd24589cb5fc38d7bdd998ac9eb5761caaf
+    evidence: Reviewed both source records at the listed hashes for sat-d-2622.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The garden’s 30 percent is a runoff ratio. The road’s 30 percent is a supplied mix level shared by the
+      two options that compare it to the baseline; the asphalt crack counts distinguish them.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2622
+  - id: sat-d-2624
+    rule: stem-identical
+    items:
+    - sat-1-r1-q09
+    - sat-1-r1-q10
+    hashes:
+    - 5ca033d49354d3572df43e6cd6b61487b4856c386cc83c66bcc15ae020084c94
+    - 81f043afec48570758bde2153deb2c8bc780fca2d42d33023d36062c24a9a5b0
+    evidence: '{"stem":"which choice best states the main idea of the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2625
+    rule: stem-identical
+    items:
+    - sat-1-r1-q09
+    - sat-1-r1-q10
+    hashes:
+    - 5ca033d49354d3572df43e6cd6b61487b4856c386cc83c66bcc15ae020084c94
+    - 81f043afec48570758bde2153deb2c8bc780fca2d42d33023d36062c24a9a5b0
+    evidence: Reviewed both source records at the listed hashes for sat-d-2624.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The bakery passage asks why Lucia keeps sweeping; the warbler passage asks which elements of song develop
+      with and without adult models.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2624
+  - id: sat-d-2626
+    rule: stem-identical
+    items:
+    - sat-1-r1-q10
+    - sat-1-r2-lower-q09
+    hashes:
+    - 81f043afec48570758bde2153deb2c8bc780fca2d42d33023d36062c24a9a5b0
+    - 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+    evidence: '{"stem":"which choice best states the main idea of the text ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2627
+    rule: stem-identical
+    items:
+    - sat-1-r1-q10
+    - sat-1-r2-lower-q09
+    hashes:
+    - 81f043afec48570758bde2153deb2c8bc780fca2d42d33023d36062c24a9a5b0
+    - 7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2626.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The warbler key distinguishes song components under different rearing conditions; the kelp key summarizes
+      a trophic cascade through decline and recovery.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2626
+  - id: sat-d-2628
+    rule: stem-identical
+    items:
+    - sat-1-r1-q16
+    - sat-1-r2-upper-q17
+    hashes:
+    - 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2629
+    rule: stem-identical
+    items:
+    - sat-1-r1-q16
+    - sat-1-r2-upper-q17
+    hashes:
+    - 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2628.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The museum item needs a semicolon and a comma around a conjunctive adverb; the sister item identifies
+      Odile and closes a supplemental relative clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2628
+  - id: sat-d-2630
+    rule: stem-identical
+    items:
+    - sat-1-r1-q16
+    - sat-1-r2-upper-q18
+    hashes:
+    - 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2631
+    rule: stem-identical
+    items:
+    - sat-1-r1-q16
+    - sat-1-r2-upper-q18
+    hashes:
+    - 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2630.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The museum joins contrasting independent clauses with a conjunctive adverb; the theater places a colon
+      before an explanation of the stated reason.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2630
+  - id: sat-d-2632
+    rule: stem-identical
+    items:
+    - sat-1-r1-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2633
+    rule: stem-identical
+    items:
+    - sat-1-r1-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2632.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The museum punctuates a conjunctive adverb at a clause boundary; the essay item needs plural substitutes
+      and relative-clause agreement.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2632
+  - id: sat-d-2634
+    rule: stem-identical
+    items:
+    - sat-1-r1-q17
+    - sat-1-r2-upper-q17
+    hashes:
+    - 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2635
+    rule: stem-identical
+    items:
+    - sat-1-r1-q17
+    - sat-1-r2-upper-q17
+    hashes:
+    - 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2634.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The plateau item joins complete clauses with a comma and a coordinating conjunction; the sister item closes
+      a relative clause before the main verb.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2634
+  - id: sat-d-2636
+    rule: stem-identical
+    items:
+    - sat-1-r1-q17
+    - sat-1-r2-upper-q18
+    hashes:
+    - 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2637
+    rule: stem-identical
+    items:
+    - sat-1-r1-q17
+    - sat-1-r2-upper-q18
+    hashes:
+    - 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2636.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The plateau needs a coordinating conjunction rather than a colon with “and”; the theater places a colon
+      at the end of a complete clause introducing an explanation.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2636
+  - id: sat-d-2638
+    rule: stem-identical
+    items:
+    - sat-1-r1-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2639
+    rule: stem-identical
+    items:
+    - sat-1-r1-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2638.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The plateau tests how to join two complete clauses; the essay item tests the noun-phrase comparison and
+      relative-clause agreement.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2638
+  - id: sat-d-2640
+    rule: stem-identical
+    items:
+    - sat-1-r1-q18
+    - sat-1-r2-upper-q17
+    hashes:
+    - 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2641
+    rule: stem-identical
+    items:
+    - sat-1-r1-q18
+    - sat-1-r2-upper-q17
+    hashes:
+    - 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2640.
+    score_ppm: null
+    status: disputed
+    decision: rewrite
+    reason: Both blanks close a supplemental relative clause with a comma immediately before the main verb. Both offer
+      omission and a semicolon as distractors, so Odile’s identifying name adds a check without replacing the repeated
+      decision.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2640
+  - id: sat-d-2642
+    rule: stem-identical
+    items:
+    - sat-1-r1-q18
+    - sat-1-r2-upper-q18
+    hashes:
+    - 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: sat-d-2411
+  - id: sat-d-2643
+    rule: stem-identical
+    items:
+    - sat-1-r1-q18
+    - sat-1-r2-upper-q18
+    hashes:
+    - 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2642.
+    score_ppm: null
+    status: fixed
+    decision: rechecked
+    reason: The accord item supplies the comma that closes a supplemental relative clause. The theater item moves
+      a colon to the end of a complete clause before an explanation; the relative clause is already punctuated. The
+      accord still requires a closing comma before “remains.” The theater’s paired commas are supplied, and all four
+      choices place a colon at different points. Only one early-colon distractor still splits a subject from its verb.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2642
+  - id: sat-d-2644
+    rule: stem-identical
+    items:
+    - sat-1-r1-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2645
+    rule: stem-identical
+    items:
+    - sat-1-r1-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2644.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The accord item closes a supplemental clause with a comma; the essay item holds punctuation fixed and
+      varies plural reference and verb agreement.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2644
+  - id: sat-d-2646
+    rule: stem-identical
+    items:
+    - sat-1-r1-q19
+    - sat-1-r2-upper-q17
+    hashes:
+    - 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2647
+    rule: stem-identical
+    items:
+    - sat-1-r1-q19
+    - sat-1-r2-upper-q17
+    hashes:
+    - 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2646.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The production item chooses present-perfect singular agreement; the sister item keeps the verb fixed and
+      tests punctuation around a name and relative clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2646
+  - id: sat-d-2648
+    rule: stem-identical
+    items:
+    - sat-1-r1-q19
+    - sat-1-r2-upper-q18
+    hashes:
+    - 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2649
+    rule: stem-identical
+    items:
+    - sat-1-r1-q19
+    - sat-1-r2-upper-q18
+    hashes:
+    - 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2648.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The production item uses the subject and “since June” to select “has been”; the premiere item asks where
+      a colon can introduce an explanation.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2648
+  - id: sat-d-2650
+    rule: stem-identical
+    items:
+    - sat-1-r1-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2651
+    rule: stem-identical
+    items:
+    - sat-1-r1-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - 10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2650.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The production item combines subject–verb agreement with a duration cue; the essay item matches plural
+      arguments and plural essays to two different grammatical forms.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2650
+  - id: sat-d-2652
+    rule: stem-identical
+    items:
+    - sat-1-r1-q20
+    - sat-1-r2-upper-q17
+    hashes:
+    - 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2653
+    rule: stem-identical
+    items:
+    - sat-1-r1-q20
+    - sat-1-r2-upper-q17
+    hashes:
+    - 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2652.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The beekeeper item needs a possessive relative pronoun before “hives”; the sister item fixes the relative
+      pronoun and varies punctuation.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2652
+  - id: sat-d-2654
+    rule: stem-identical
+    items:
+    - sat-1-r1-q20
+    - sat-1-r2-upper-q18
+    hashes:
+    - 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2655
+    rule: stem-identical
+    items:
+    - sat-1-r1-q20
+    - sat-1-r2-upper-q18
+    hashes:
+    - 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2654.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The beekeeper key marks possession before “hives”; the theater key separates a complete clause from the
+      explanation that follows.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2654
+  - id: sat-d-2656
+    rule: stem-identical
+    items:
+    - sat-1-r1-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2657
+    rule: stem-identical
+    items:
+    - sat-1-r1-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2656.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: “Whose” marks the beekeeper’s possession, whereas “those” replaces plural arguments and “were” agrees
+      with later essays.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2656
+  - id: sat-d-2658
+    rule: stem-identical
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q17
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2659
+    rule: stem-identical
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q17
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2658.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The seawall sentence needs the engineers as the doer of a fronted participial phrase; the sister item
+      needs punctuation around identifying and supplemental material.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2658
+  - id: sat-d-2660
+    rule: stem-identical
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q18
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2661
+    rule: stem-identical
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q18
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2660.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The seawall key repairs a dangling modifier by naming the engineers; the theater key locates a colon before
+      a causal explanation.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2660
+  - id: sat-d-2662
+    rule: stem-identical
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q21
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2663
+    rule: stem-identical
+    items:
+    - sat-1-r1-q21
+    - sat-1-r2-upper-q21
+    hashes:
+    - 367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2662.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The seawall task identifies who carried out the surveying; the essay task identifies two plural referents
+      for a comparison and relative clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2662
+  - id: sat-d-2664
+    rule: stem-identical
+    items:
+    - sat-1-r1-q22
+    - sat-1-r2-upper-q17
+    hashes:
+    - 5e74017701a0f23ce8156b5c15d46d6f17973733e2dbd25c991e528901c1caa0
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2665
+    rule: stem-identical
+    items:
+    - sat-1-r1-q22
+    - sat-1-r2-upper-q17
+    hashes:
+    - 5e74017701a0f23ce8156b5c15d46d6f17973733e2dbd25c991e528901c1caa0
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2664.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The crate key agrees with two postposed subjects; the sister key closes a supplemental clause before a
+      main verb that stays fixed.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2664
+  - id: sat-d-2666
+    rule: stem-identical
+    items:
+    - sat-1-r1-q22
+    - sat-1-r2-upper-q18
+    hashes:
+    - 5e74017701a0f23ce8156b5c15d46d6f17973733e2dbd25c991e528901c1caa0
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2667
+    rule: stem-identical
+    items:
+    - sat-1-r1-q22
+    - sat-1-r2-upper-q18
+    hashes:
+    - 5e74017701a0f23ce8156b5c15d46d6f17973733e2dbd25c991e528901c1caa0
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2666.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The crate item selects past verbs for two inverted subjects; the theater item chooses a colon after a
+      complete clause before explanatory evidence.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2666
+  - id: sat-d-2668
+    rule: stem-identical
+    items:
+    - sat-1-r1-q22
+    - sat-1-r2-upper-q21
+    hashes:
+    - 5e74017701a0f23ce8156b5c15d46d6f17973733e2dbd25c991e528901c1caa0
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2669
+    rule: stem-identical
+    items:
+    - sat-1-r1-q22
+    - sat-1-r2-upper-q21
+    hashes:
+    - 5e74017701a0f23ce8156b5c15d46d6f17973733e2dbd25c991e528901c1caa0
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2668.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The crate item checks verb number against inverted subjects and past tense; the essay item instead checks
+      a plural substitute and agreement with an antecedent.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2668
+  - id: sat-d-2670
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q15
+    - sat-1-r2-upper-q17
+    hashes:
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2671
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q15
+    - sat-1-r2-upper-q17
+    hashes:
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2670.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The film item inserts a comma between simple list members; the sister item closes a relative clause and
+      leaves the identifying name unseparated.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2670
+  - id: sat-d-2672
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q15
+    - sat-1-r2-upper-q18
+    hashes:
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2673
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q15
+    - sat-1-r2-upper-q18
+    hashes:
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2672.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The film item separates peer list members with a comma; the theater item introduces the reason with a
+      colon after a complete clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2672
+  - id: sat-d-2674
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q15
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2675
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q15
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2674.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The film item supplies punctuation within a list; the essay item tests plural noun substitution and relative-clause
+      agreement.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2674
+  - id: sat-d-2676
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q16
+    - sat-1-r2-upper-q17
+    hashes:
+    - 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2677
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q16
+    - sat-1-r2-upper-q17
+    hashes:
+    - 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2676.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The island item separates an introductory “although” clause from the main clause; the sister item delimits
+      a supplemental relative clause inside the main clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2676
+  - id: sat-d-2678
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q16
+    - sat-1-r2-upper-q18
+    hashes:
+    - 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2679
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q16
+    - sat-1-r2-upper-q18
+    hashes:
+    - 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2678.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The island key closes an introductory dependent clause with a comma; the theater key places a colon after
+      a complete clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2678
+  - id: sat-d-2680
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2681
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2680.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The island item supplies a comma after a fronted concession; the essay item resolves plural references
+      and verb agreement.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2680
+  - id: sat-d-2682
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q17
+    - sat-1-r2-upper-q17
+    hashes:
+    - fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2683
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q17
+    - sat-1-r2-upper-q17
+    hashes:
+    - fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2682.
+    score_ppm: null
+    status: disputed
+    decision: rewrite
+    reason: Both put the blank at the end of a subject’s relative clause just before its main verb and contrast a
+      comma, a semicolon and no mark. The restrictive and supplemental versions reuse the same boundary decision across
+      routes.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2682
+  - id: sat-d-2684
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q17
+    - sat-1-r2-upper-q18
+    hashes:
+    - fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2685
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q17
+    - sat-1-r2-upper-q18
+    hashes:
+    - fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2684.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The dam item leaves the restrictive subject–verb boundary unpunctuated. The theater item places a colon
+      after a complete clause; its subject–verb split is one of three early-colon distractors.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2684
+  - id: sat-d-2686
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2687
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2686.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The dam item asks whether any mark can split the restricted subject from “sold”; the essay item varies
+      only the forms for plural argument reference and agreement.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2686
+  - id: sat-d-2688
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q18
+    - sat-1-r2-upper-q17
+    hashes:
+    - 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2689
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q18
+    - sat-1-r2-upper-q17
+    hashes:
+    - 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2688.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The festival item uses semicolons between list members with internal punctuation; the sister item uses
+      commas to enclose one supplemental relative clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2688
+  - id: sat-d-2690
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q18
+    - sat-1-r2-upper-q18
+    hashes:
+    - 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2691
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q18
+    - sat-1-r2-upper-q18
+    hashes:
+    - 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2690.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The festival colon is supplied and the blank tests separators in a complex series; the theater blank tests
+      when a colon may introduce a clause explaining a reason.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2690
+  - id: sat-d-2692
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2693
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2692.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The festival key groups stages and their descriptions in a list; the essay key resolves plural references
+      in a comparison.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2692
+  - id: sat-d-2694
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q19
+    - sat-1-r2-upper-q17
+    hashes:
+    - 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2695
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q19
+    - sat-1-r2-upper-q17
+    hashes:
+    - 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2694.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The ice item marks the break as prior to the helicopter landing with the past perfect; the sister item
+      supplies punctuation before the fixed verb “kept.”
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2694
+  - id: sat-d-2696
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q19
+    - sat-1-r2-upper-q18
+    hashes:
+    - 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2697
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q19
+    - sat-1-r2-upper-q18
+    hashes:
+    - 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2696.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The ice key uses past-perfect tense to order past events; the theater key locates the punctuation introducing
+      an explanation.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2696
+  - id: sat-d-2698
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2699
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - 6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2698.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The ice item orders two completed past events; the essay item checks plural pronoun reference and agreement
+      with the antecedent of “which.”
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2698
+  - id: sat-d-2700
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q20
+    - sat-1-r2-upper-q17
+    hashes:
+    - 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2701
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q20
+    - sat-1-r2-upper-q17
+    hashes:
+    - 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2700.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The road item needs the irregular comparative “better”; the sister item punctuates an essential name and
+      a supplemental relative clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2700
+  - id: sat-d-2702
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q20
+    - sat-1-r2-upper-q18
+    hashes:
+    - 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2703
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q20
+    - sat-1-r2-upper-q18
+    hashes:
+    - 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2702.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The road item needs an irregular comparative after “judged”; the theater item locates a colon at the end
+      of the introductory assertion.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2702
+  - id: sat-d-2704
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2705
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2704.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The road item forms the comparative of “good”; the essay item already supplies the comparison marker and
+      asks what is being compared and which verb agrees.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2704
+  - id: sat-d-2706
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q21
+    - sat-1-r2-upper-q17
+    hashes:
+    - bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2707
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q21
+    - sat-1-r2-upper-q17
+    hashes:
+    - bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2706.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The dance item matches two infinitives in a “not only … but also” construction; the sister item punctuates
+      a name and a relative clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2706
+  - id: sat-d-2708
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q21
+    - sat-1-r2-upper-q18
+    hashes:
+    - bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2709
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q21
+    - sat-1-r2-upper-q18
+    hashes:
+    - bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2708.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The dance item supplies a parallel infinitive; the theater item chooses where a colon can follow a complete
+      clause.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2708
+  - id: sat-d-2710
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q21
+    - sat-1-r2-upper-q21
+    hashes:
+    - bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2711
+    rule: stem-identical
+    items:
+    - sat-1-r2-lower-q21
+    - sat-1-r2-upper-q21
+    hashes:
+    - bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2710.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The dance key matches the grammatical form of two infinitives; the essay key uses plural noun substitution
+      and makes the relative verb agree with plural essays.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2710
+  - id: sat-d-2712
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q15
+    - sat-1-r2-upper-q17
+    hashes:
+    - c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2713
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q15
+    - sat-1-r2-upper-q17
+    hashes:
+    - c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2712.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The studio item uses a semicolon to join independent seasonal clauses; the sister item closes a nonessential
+      clause with a comma before the main verb.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2712
+  - id: sat-d-2714
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q15
+    - sat-1-r2-upper-q18
+    hashes:
+    - c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2715
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q15
+    - sat-1-r2-upper-q18
+    hashes:
+    - c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2714.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The studio’s second clause provides a seasonal counterpart joined by a semicolon; the theater’s second
+      clause explains the first and follows a colon.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2714
+  - id: sat-d-2716
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q15
+    - sat-1-r2-upper-q21
+    hashes:
+    - c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2717
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q15
+    - sat-1-r2-upper-q21
+    hashes:
+    - c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2716.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The studio item marks the boundary between complete clauses; the essay item sets plural argument reference
+      and relative-clause agreement.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2716
+  - id: sat-d-2718
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q16
+    - sat-1-r2-upper-q17
+    hashes:
+    - 72e43f9e2ad43fba922f439640cb3d7067f18d3cc8b55c8b9842a44a7ee1bd9a
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2719
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q16
+    - sat-1-r2-upper-q17
+    hashes:
+    - 72e43f9e2ad43fba922f439640cb3d7067f18d3cc8b55c8b9842a44a7ee1bd9a
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2718.
+    score_ppm: null
+    status: disputed
+    decision: rewrite
+    reason: Both require the learner to close parenthetical material immediately before the main verb and reject a
+      closure that fails to isolate that material. The comet uses dashes and adds a complement check; the sister uses
+      commas and adds name identification.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2718
+  - id: sat-d-2720
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q16
+    - sat-1-r2-upper-q18
+    hashes:
+    - 72e43f9e2ad43fba922f439640cb3d7067f18d3cc8b55c8b9842a44a7ee1bd9a
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2721
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q16
+    - sat-1-r2-upper-q18
+    hashes:
+    - 72e43f9e2ad43fba922f439640cb3d7067f18d3cc8b55c8b9842a44a7ee1bd9a
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2720.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The comet key closes an interruption before the main verb and preserves a verb–complement unit; the theater
+      key ends a complete clause with an explanatory colon.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2720
+  - id: sat-d-2722
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 72e43f9e2ad43fba922f439640cb3d7067f18d3cc8b55c8b9842a44a7ee1bd9a
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2723
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q16
+    - sat-1-r2-upper-q21
+    hashes:
+    - 72e43f9e2ad43fba922f439640cb3d7067f18d3cc8b55c8b9842a44a7ee1bd9a
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2722.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The comet item positions a closing dash and preserves a verb’s complement; the essay item keeps punctuation
+      fixed and checks two plural referents.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2722
+  - id: sat-d-2724
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q18
+    hashes:
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2725
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q18
+    hashes:
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    evidence: Reviewed both source records at the listed hashes for sat-d-2724.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The sister’s missing punctuation closes a supplemental clause; the theater already encloses its supplemental
+      clause and varies the position of an explanatory colon.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2724
+  - id: sat-d-2726
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q19
+    hashes:
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    - e10f81593e8f2936a269380486ec7b6819b9c631e99574dc48090d92e986fb93
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2727
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q19
+    hashes:
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    - e10f81593e8f2936a269380486ec7b6819b9c631e99574dc48090d92e986fb93
+    evidence: Reviewed both source records at the listed hashes for sat-d-2726.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The sister’s relative clause needs closing punctuation; the kiln’s punctuation is fixed while conditional
+      tense and agreement inside its relative clause vary.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2726
+  - id: sat-d-2728
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q20
+    hashes:
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    - 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2729
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q20
+    hashes:
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    - 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+    evidence: Reviewed both source records at the listed hashes for sat-d-2728.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The sister item closes a supplemental relative clause before “kept”; the historian item selects the finite
+      verb inside a relative clause whose plural subject precedes an interruption.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2728
+  - id: sat-d-2730
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2731
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q17
+    - sat-1-r2-upper-q21
+    hashes:
+    - a4e8a1ddbb8240b7bce9a8b9a7ecd4421c83d8c673dec8b62bc4a9058ad8bb5e
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2730.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The sister item must decide which material needs commas; the essay item fixes the commas and tests plural
+      forms for two distinct antecedents.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2730
+  - id: sat-d-2732
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r2-upper-q19
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - e10f81593e8f2936a269380486ec7b6819b9c631e99574dc48090d92e986fb93
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2733
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r2-upper-q19
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - e10f81593e8f2936a269380486ec7b6819b9c631e99574dc48090d92e986fb93
+    evidence: Reviewed both source records at the listed hashes for sat-d-2732.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The theater item locates a colon before an explanation; the kiln item interprets a completed counterfactual
+      and checks singular “sensor” against its verb.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2732
+  - id: sat-d-2734
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r2-upper-q20
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2735
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r2-upper-q20
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+    evidence: Reviewed both source records at the listed hashes for sat-d-2734.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The theater item places a colon after a complete clause; the historian item tracks the plural antecedent
+      of “who” across an intervening phrase.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2734
+  - id: sat-d-2736
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2737
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q18
+    - sat-1-r2-upper-q21
+    hashes:
+    - 54af834c9682b1370b11b51360dc5c70cebb0bcb6b6356eaf1c5abd018092797
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2736.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The theater key completes an independent clause before a colon; the essay key selects plural forms with
+      the clause punctuation supplied.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2736
+  - id: sat-d-2738
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - e10f81593e8f2936a269380486ec7b6819b9c631e99574dc48090d92e986fb93
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2739
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q19
+    - sat-1-r2-upper-q21
+    hashes:
+    - e10f81593e8f2936a269380486ec7b6819b9c631e99574dc48090d92e986fb93
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2738.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The kiln item checks conditional tense and agreement with “sensor” inside a relative clause; the essay
+      item checks plural substitution and relative agreement with “essays.”
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2738
+  - id: sat-d-2740
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: '{"stem":"which choice completes the text so that it conforms to the conventions of standard english
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2741
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q20
+    - sat-1-r2-upper-q21
+    hashes:
+    - 7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5
+    - a0812eae5d355c91981e3960d8283de9e846ab84ef94ef622690fc7c6746fe4e
+    evidence: Reviewed both source records at the listed hashes for sat-d-2740.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The historian key tracks “who” back to “historians” across an interruption and keeps the verb finite;
+      the essay key checks plural substitution and agreement with adjacent “essays.”
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2740
+  - id: sat-d-2742
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q22
+    - sat-1-r2-upper-q23
+    hashes:
+    - 69441ec7632b32d1f4ac2e76fc6797de8dffd233daee9ef0ab703edf4f28caab
+    - 617ab3e61b49f1fa2229f5dc3f1cfdfd36ec1d9671c85d77154f995969eea6b8
+    evidence: '{"stem":"which choice completes the text with the most logical transition and supporting inference
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2743
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q22
+    - sat-1-r2-upper-q23
+    hashes:
+    - 69441ec7632b32d1f4ac2e76fc6797de8dffd233daee9ef0ab703edf4f28caab
+    - 617ab3e61b49f1fa2229f5dc3f1cfdfd36ec1d9671c85d77154f995969eea6b8
+    evidence: Reviewed both source records at the listed hashes for sat-d-2742.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The moss completion illustrates survival followed by renewed growth; the council minutes overturn a causal
+      attribution and call for a concessive transition.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2742
+  - id: sat-d-2744
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q22
+    - sat-1-r2-upper-q24
+    hashes:
+    - 69441ec7632b32d1f4ac2e76fc6797de8dffd233daee9ef0ab703edf4f28caab
+    - 4d736fc794f44b4a0b830cc1d9056a70441a0c54d4af3389200485028c13dd78
+    evidence: '{"stem":"which choice completes the text with the most logical transition and supporting inference
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2745
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q22
+    - sat-1-r2-upper-q24
+    hashes:
+    - 69441ec7632b32d1f4ac2e76fc6797de8dffd233daee9ef0ab703edf4f28caab
+    - 4d736fc794f44b4a0b830cc1d9056a70441a0c54d4af3389200485028c13dd78
+    evidence: Reviewed both source records at the listed hashes for sat-d-2744.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: The moss completion supplies an example that distinguishes dormant survival from regrowth; the dictionary
+      completion derives an outcome from two explicit rules.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2744
+  - id: sat-d-2746
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q23
+    - sat-1-r2-upper-q24
+    hashes:
+    - 617ab3e61b49f1fa2229f5dc3f1cfdfd36ec1d9671c85d77154f995969eea6b8
+    - 4d736fc794f44b4a0b830cc1d9056a70441a0c54d4af3389200485028c13dd78
+    evidence: '{"stem":"which choice completes the text with the most logical transition and supporting inference
+      ?"}'
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The new item hashes require review of this detector hit.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-2747
+    rule: stem-identical
+    items:
+    - sat-1-r2-upper-q23
+    - sat-1-r2-upper-q24
+    hashes:
+    - 617ab3e61b49f1fa2229f5dc3f1cfdfd36ec1d9671c85d77154f995969eea6b8
+    - 4d736fc794f44b4a0b830cc1d9056a70441a0c54d4af3389200485028c13dd78
+    evidence: Reviewed both source records at the listed hashes for sat-d-2746.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Both vary transition and inference in the options. The council minutes overturn a causal attribution and
+      warrant “Even so”; applying the dictionary rules gives a consequence, where that transition misstates the relation.
+    reviewer_model: gpt-6.2-sol
+    date: '2026-12-22'
+    supersedes: sat-d-2746

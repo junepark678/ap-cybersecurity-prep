@@ -6653,6 +6653,32 @@ editorial:
   - sat-1-F085
   - sat-1-F086
   - sat-1-F087
+- id: sat-1-E013
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q10
+  - sat-1-r1-q13
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q21
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q24
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  source_sha256: 74447e3df9efc767fc59d480ab04973c324e150ddc78eb6503346423b6a216ae
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-eight.md
+  findings:
+  - sat-1-F088
+  - sat-1-F089
+  - sat-1-F090
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7102,7 +7128,7 @@ findings:
 - id: sat-1-F068
   item: sat-1-r2-upper-q21
   kind: rationale
-  status: open
+  status: fixed
   summary: "\u201CThose revisions\u201D appears later and concerns editing the essays. The explanation\
     \ misleadingly calls it a nearer plural phrase. Explain the parallel comparison of arguments directly."
 - id: sat-1-F069
@@ -7121,7 +7147,7 @@ findings:
 - id: sat-1-F071
   item: sat-1-r1-q10
   kind: rationale
-  status: open
+  status: fixed
   summary: Both the rationale and the D alternative note discuss an accuracy comparison. D instead claims
     isolated birds acquire local phrases from their parents, which the controlled observations do not
     support.
@@ -7142,7 +7168,7 @@ findings:
 - id: sat-1-F074
   item: sat-1-r2-upper-q21
   kind: rationale
-  status: open
+  status: fixed
   summary: "The rationale and B alternative note say \u201Cthem\u201D points to the early arguments, creating\
     \ a self-comparison. This explanation drops \u201Cin her later ones\u201D from the completed phrase.\
     \ Explain that the demonstrative supplies a parallel second set of arguments in the later essays.\
@@ -7156,34 +7182,34 @@ findings:
 - id: sat-1-F076
   item: sat-1-r2-upper-q26
   kind: rationale
-  status: open
+  status: fixed
   summary: "The rationale says D alone reports the total and category counts for the full period. All\
     \ four choices give those same counts for 1890\u20131910. D is uniquely supported because A, B and\
     \ C append claims about unique borrowers, a shorter period or dollar value that the notes do not establish."
 - id: sat-1-F077
   item: sat-1-r1-q10
   kind: scope
-  status: open
+  status: fixed
   summary: Choice A says the basic pattern is inherited. The controlled contrast only establishes that
     hearing adult songs is unnecessary for the rough backbone.
 - id: sat-1-F078
   item: sat-1-r1-q10
   kind: rationale
-  status: open
+  status: fixed
   summary: The explanation says only birds near adult singers added distinctive phrases. The text describes
     which phrases the exposed birds sang and gives no explicit result about phrase production for the
     unexposed birds.
 - id: sat-1-F079
   item: sat-1-r1-q13
   kind: duplicate
-  status: open
+  status: fixed
   summary: A12 and A13 are adjacent RW-I-03 items. Both subtract the two condition values within categories
     and compare the resulting gaps to establish a varying effect. A13 adds a third category and successive
     gap changes.
 - id: sat-1-F080
   item: sat-1-r2-upper-q08
   kind: rationale
-  status: open
+  status: fixed
   summary: Both explanations for B say that it pairs the blurred border with output. B instead raises
     a possible lack of capacity because the sample gives no throughput measurement. Explain that the sample
     demonstrates a pattern risk and supplies no evidence of insufficient capacity.
@@ -7197,28 +7223,28 @@ findings:
 - id: sat-1-F082
   item: sat-1-r2-upper-q18
   kind: rationale
-  status: open
+  status: fixed
   summary: In the completed sentence, 'the second act dragged' is embedded after 'reason.' The colon follows
     the complete statement ending 'could name only one reason the second act dragged.' Explain the boundary
     using the complete statement.
 - id: sat-1-F083
   item: sat-1-r2-upper-q21
   kind: ambiguity
-  status: open
+  status: fixed
   summary: In B, 'that' can stand for one argument shared by the later essays, and 'which were revised'
     can still refer to the plural essays. The context does not establish multiple arguments on the later
     side, so number alone does not exclude B.
 - id: sat-1-F084
   item: sat-1-r2-upper-q22
   kind: rationale
-  status: open
+  status: fixed
   summary: The text says drought 'can halt' growth. The explanation says the text rules out continued
     growth. C and D fail because ongoing growth does not illustrate survival through dormancy and resumption
     afterward. The distractor labels also misidentify C as a result and D as likeness.
 - id: sat-1-F085
   item: sat-1-r2-upper-q24
   kind: scope
-  status: open
+  status: fixed
   summary: The keyed choice moves from meeting an evidence requirement to an actual acceptance and return
     in 1986. State which entries qualified as submitted and which required quotations, or supply a policy
     that establishes those administrative actions.
@@ -7231,7 +7257,25 @@ findings:
 - id: sat-1-F087
   item: sat-1-r2-upper-q26
   kind: clue
-  status: open
+  status: fixed
   summary: Every option gives 268 of 412, and only D explicitly echoes the prompt's restriction on claims
     about individual borrowers. The period alone resolves the remaining plausible alternative without
     requiring students to use the component counts.
+- id: sat-1-F088
+  item: sat-1-r2-upper-q17
+  kind: clue
+  status: open
+  summary: Every distractor omits the closing comma after abroad. None pairs a correctly closed relative
+    clause with an erroneous comma before Odile, so the intended restrictive-name decision is avoidable.
+- id: sat-1-F089
+  item: sat-1-r2-upper-q17
+  kind: duplicate
+  status: open
+  summary: As offered, C17 reduces to choosing the closing comma before the main verb after a nonessential
+    relative clause, the same decisive operation already tested by A18.
+- id: sat-1-F090
+  item: sat-1-r2-upper-q25
+  kind: clue
+  status: open
+  summary: The only 40 percent option also gives the wrong storm year. Checking year and scope eliminates
+    every distractor without distinguishing the 30 percent runoff share from the 40 percent area share.

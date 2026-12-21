@@ -115,3 +115,13 @@ unchanged dispositions. GPT-6.2 Sol cleared 118 of 119 new stem matches
 and all 14 other candidates. Both question 18s on the upper route test
 closing a relative clause and rejecting a colon between a subject and its
 verb. That pair remains disputed pending a new set of distractors.
+
+## Revised pilot at 647cfc49
+
+Inventory `99a55352dba32322b5cb2a93c2112859029a05aa2e9122f0d7d3572a5fb19cdf`
+covers the same 147 slots and 10,731 pairs. Of 462 hits, 391 retained their
+previous decisions. GPT-6.2 Sol cleared 59 of 62 new stem matches and all
+nine other candidates. The new theater item resolves the objection to the
+two question 18s. Upper Reading 17 still repeats the placement of a closing
+mark before the main verb with first Reading 18, lower Reading 17 and
+upper Reading 16. All three objections remain open at this revision.
