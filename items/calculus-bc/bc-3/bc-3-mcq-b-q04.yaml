@@ -1,0 +1,63 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q04
+slot:
+  number: 33
+  module: mcq-b
+  unit: 6
+  strand: u6-ftc-evaluate
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: easy
+  seconds: 110
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: formula, concept: definite-integral-nonelementary}
+stem:
+  - type: paragraph
+    text: 'Use a calculator to evaluate \(\int_0^2\ln(1+x^2)\,dx\). Give your answer to the nearest thousandth.'
+options:
+  A: '\(0.264\)'
+  B: '\(1.000\)'
+  C: '\(0.693\)'
+  D: '\(1.432\)'
+key: D
+solution:
+  - type: paragraph
+    text: 'A calculator evaluates the definite integral directly as approximately 1.432. As a check, integration by parts gives the antiderivative x ln(1+x²) − 2x + 2 arctan(x), whose change from 0 to 1 is ln(2) − 2 + π/2.'
+  - type: math-display
+    tex: '\int_0^2\ln(1+x^2)\,dx=\ln 2-2+\frac{\pi}{2}\approx1.432'
+methods:
+  - name: numerical-definite-integral
+    summary: Enter the logarithmic integrand and evaluate the definite integral on the given interval.
+  - name: integration-by-parts-check
+    summary: Apply integration by parts and evaluate the resulting elementary antiderivative.
+distractors:
+  - option: A
+    error: use-half-log-value
+    note: 'Use ln(1+x) evaluated at a mistakenly halved endpoint, giving an unrelated small logarithm estimate.'
+  - option: B
+    error: substitute-midpoint
+    note: 'Approximate the entire integral by the integrand value at x=0.5 times the interval width.'
+  - option: C
+    error: evaluate-only-at-upper-bound
+    note: 'Report ln(1+1²)=ln 2 without integrating over the interval.'
+calculator_path:
+  - op: integral
+    expr: ln(1+x^2)
+    from: '0'
+    to: '2'
+    reads: 'The definite integral is approximately 1.432.'
+skeleton: Numerically evaluate a definite integral with a logarithmic integrand.
+params: {lower: 0, upper: 2, power: 2}
+bindings:
+  - {in: stem, at: '0', text: 'Use a calculator to evaluate \(\int_<<lower>>^<<upper>>\ln(1+x^2)\,dx\). Give your answer to the nearest thousandth.'}
+  - {in: path, text: 'ln(1+x^2)'}
+task: 'Give your answer to the nearest thousandth.'

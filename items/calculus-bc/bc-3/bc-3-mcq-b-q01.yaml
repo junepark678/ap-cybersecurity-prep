@@ -1,0 +1,61 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q01
+slot:
+  number: 30
+  module: mcq-b
+  unit: 1
+  strand: u1-limit-graph-table
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [table]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: easy
+  seconds: 110
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: estimate, given: formula, concept: limit-estimate-by-table}
+stem:
+  - type: paragraph
+    text: 'Use a calculator table to estimate \(\lim_{x\to 0}\frac{\sin(3x)}{3x}\). Choose values of \(x\) close to 0 from both sides. Give the estimate to the nearest thousandth.'
+options:
+  A: '\(0.000\)'
+  B: '\(0.731\)'
+  C: '\(1.000\)'
+  D: '\(2.718\)'
+key: C
+solution:
+  - type: paragraph
+    text: 'For nonzero \(x\), set \(u=3x\). As \(x\) approaches 0 from either side, \(u\) also approaches 0, and the standard limit \(\sin u/u=1\) applies. Calculator table values close to 0 from the left and right approach 1.'
+  - type: math-display
+    tex: '\lim_{x\to 0}\frac{\sin(3x)}{3x}=1.000'
+methods:
+  - name: two-sided-table-estimate
+    summary: Compare calculator values at small negative and positive inputs approaching zero.
+  - name: standard-sine-limit
+    summary: Substitute u = 3x and apply the standard sine limit.
+distractors:
+  - option: A
+    error: substitute-the-limit-point
+    note: 'Substitute x=0 directly and treat the undefined quotient as 0.'
+  - option: B
+    error: use-sine-of-three-as-numerator-limit
+    note: 'Evaluate sin(3x) as though its limiting value were sin(1), then compare it with a denominator treated as 2; this fails to track both factors approaching zero.'
+  - option: D
+    error: omit-the-denominator-factor
+    note: 'Use the small-angle approximation sin(3x)≈3x but omit division by 3x, reporting the e.'
+calculator_path:
+  - op: table
+    expr: sin(3*x)/(3*x)
+    reads: Values on both sides of zero approach 1.000.
+skeleton: Estimate a two-sided trigonometric limit by tabulating nearby inputs.
+params: {factor: 3, point: 0}
+bindings:
+  - {in: stem, at: '0', text: 'Use a calculator table to estimate \(\lim_{x\to <<point>>}\frac{\sin(<<factor>>x)}{<<factor>>x}\). Choose values of \(x\) close to 0 from both sides. Give the estimate to the nearest thousandth.'}
+  - {in: path, text: 'sin(<<factor>>*x)/(<<factor>>*x)'}
+task: 'Give the estimate to the nearest thousandth.'
