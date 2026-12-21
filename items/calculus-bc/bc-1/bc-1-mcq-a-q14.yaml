@@ -27,7 +27,7 @@ slot:
     concept: concavity-intervals-exponential-product
 stem:
 - type: paragraph
-  text: What are all values of \(x\) for which the graph of \(f(x)=(x-7)e^x\) concave up?
+  text: What are all values of \(x\) for which the graph of \(f(x)=(x-7)e^x\) is concave up?
 options:
   A: \((-\infty,5)\)
   B: \((5,\infty)\)
@@ -58,5 +58,5 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: What are all values of \(x\) for which the graph of \(f(x)=(x-<<shift>>)e^x\) concave up?
+  text: What are all values of \(x\) for which the graph of \(f(x)=(x-<<shift>>)e^x\) is concave up?
 task: concave up?

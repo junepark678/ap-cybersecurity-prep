@@ -143,7 +143,7 @@ parts:
         text: >-
           Euler's method, starting at \(x = 0\) with two steps of equal size, is used to approximate
           \(f(1)\). Is the approximation less than \(f(1)\) or greater than \(f(1)\)? Give a reason
-          for your answer.
+          for your answer that accounts for both steps.
     task: "Is the approximation less than \\(f(1)\\) or greater than \\(f(1)\\)"
     skeleton: >-
       Decide whether a two-step Euler approximation is an underestimate or an overestimate from the
@@ -197,6 +197,12 @@ parts:
           above 2 and dy/dx stays positive, so f is concave down; then follow the two steps: the
           first ends above the graph, and the step map T(y) = 2y − y²/4 is strictly increasing on [3, 4] (T′ = 2 − y/2 > 0 on [3, 4)), so
           the second ends above the graph too.
+      - name: solution-through-the-euler-point
+        summary: >-
+          The Euler points (0, 3) and (1/2, 15/4) lie in 2 < y < 4, where every solution is
+          increasing and concave down. The first step is tangent to f, so 15/4 > f(1/2); the second
+          is tangent to the solution through (1/2, 15/4), so it ends above that solution, which
+          stays above f because solutions do not cross.
       - name: explicit-solution-comparison
         summary: >-
           Use the solution of part (c): f(1) = 12e²/(1 + 3e²) is less than 255/64 because
@@ -235,18 +241,18 @@ parts:
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Concludes that the approximation is greater than \(f(1)\), with a reason for both steps:
-          \(f\) is concave down (\(y > 2\), \(\frac{dy}{dx} > 0\)), and the second step, which starts
-          above the graph, still ends above it because the new value is strictly increasing in the
-          start on \([3, 4]\) (derivative positive on \([3, 4)\)). The explicit comparison with
-          \(f(1)\) (\(e^2 < 85\)) is equally valid. A conclusion that follows from the student's own
-          b1 earns the point.
+          Greater than \(f(1)\), with a reason for both steps: \(f\) is concave down
+          (\(2 < y < 4\), \(\frac{dy}{dx} > 0\)), so step 1 ends above the graph, and step 2, which
+          starts above it, ends above \(f(1)\) as \(2y - \frac{y^2}{4}\) increases on \([3, 4]\),
+          or as it is tangent to the solution through \(\left(\frac{1}{2}, \frac{15}{4}\right)\)
+          (concave down, \(2 < \frac{15}{4} < 4\)), above \(f\) as solutions do not cross. Part (c)
+          with \(e^2 < 85\) also earns. It may follow the student's b1.
         not_earned: >-
-          A conclusion with no reason, concavity of \(f\) alone with no account of the second step
-          (which starts off the graph), a reason that says only that the solution is increasing, a
-          sign of the second derivative at \((0, 3)\) only, or a conclusion that disagrees with the
-          student's own point b1.
-        methods: [sign-of-the-second-derivative, explicit-solution-comparison]
+          No reason; concavity of \(f\) alone with no account of the second step (which starts off
+          the graph); a second step said to end above "the solution curve" with no reason that the
+          curve stays above \(f\); only that the solution is increasing; the sign of the second
+          derivative at \((0, 3)\) only; or a conclusion that disagrees with the student's b1.
+        methods: [sign-of-the-second-derivative, solution-through-the-euler-point, explicit-solution-comparison]
         depends: {rule: follows, point: b1}
         examples:
           earning:

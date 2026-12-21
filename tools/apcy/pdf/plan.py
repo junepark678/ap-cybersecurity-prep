@@ -6,6 +6,7 @@ import re
 import string
 from itertools import batched
 
+from apcy import bc_blueprint_constants as bc
 from apcy.mathprint import print_math
 from apcy.mathtex import MathProblem, split_math
 from apcy.pdf.blocks import Document, Record, text
@@ -334,17 +335,42 @@ def _key(doc: PlanDocument, items: list[Record], answers: Record, *, worked: boo
         if key is not None:
             value = " / ".join(key) if isinstance(key, list) else key
             doc.line(text("Answer: " + value), r"\par")
-        if worked and "rationale" in answer:
-            doc.paragraph(answer["rationale"])
-        if worked and (scoring := _rubric(item, answer)):
+        scoring = _rubric(item, answer) if worked else None
+        rationale = answer.get("rationale", "") if worked else ""
+        if scoring:
+            paragraphs = [part for part in rationale.split("\n\n") if part]
+            if paragraphs:
+                doc.paragraph(paragraphs[0])
             doc.paragraph(f"Points available: {scoring['points']}")
-            for criterion in scoring.get("criteria", []):
-                doc.paragraph(f"{criterion['id']} ({criterion['points']}): {criterion['text']}")
-        doc.line(r"\end{unit}")
+            doc.line(r"\end{unit}")
+            criteria = [
+                f"{criterion['id']} ({criterion['points']}): {criterion['text']}"
+                for criterion in scoring["criteria"]
+            ]
+            # The template stacks unit boxes without interline glue. Leave a
+            # discardable gap so tall formulas and descenders never touch.
+            for paragraph in paragraphs[1:] + criteria:
+                doc.line(r"\smallskip\begin{unit}")
+                doc.paragraph(paragraph)
+                doc.line(r"\end{unit}")
+        else:
+            if rationale:
+                doc.paragraph(rationale)
+            doc.line(r"\end{unit}")
 
 
-def _worksheet(doc: PlanDocument, slots: list[Record], denominators: dict) -> None:
-    doc.paragraph("Record earned points for each module taken. Add only those modules’ points.")
+def _worksheet(
+    doc: PlanDocument, slots: list[Record], denominators: dict,
+    *, keyed_total: int | None = None, rubric_total: int | None = None,
+) -> None:
+    composite = keyed_total is not None and rubric_total is not None
+    if composite:
+        doc.paragraph(
+            "Record the points earned in each module. Add the two choice modules together "
+            "and the two written modules separately."
+        )
+    else:
+        doc.paragraph("Record earned points for each module taken. Add only those modules’ points.")
     for slot in slots:
         match slot["type"]:
             case "module":
@@ -358,7 +384,18 @@ def _worksheet(doc: PlanDocument, slots: list[Record], denominators: dict) -> No
                     doc.paragraph(f"[ ] {mid}: ______ / {denominators[mid]}")
             case "break":
                 doc.paragraph(f"Optional break: {slot['minutes']} minutes")
-    doc.paragraph("Local practice tally: ______ earned / ______ available on this path")
+    if composite:
+        doc.paragraph(f"Choice modules together: ______ / {keyed_total}")
+        doc.paragraph(f"Written modules together: ______ / {rubric_total}")
+        doc.paragraph(
+            "After judging every written criterion, give each section half the weight. "
+            f"Calculate 50 × (choice points / {keyed_total}) "
+            f"+ 50 × (written points / {rubric_total}). "
+            "Round only the final result to the nearest tenth, with ties rounded up."
+        )
+        doc.paragraph("Local practice estimate: ______%")
+    else:
+        doc.paragraph("Local practice tally: ______ earned / ______ available on this path")
 
 
 def documents(
@@ -370,6 +407,7 @@ def documents(
     questions = assets["questions"]
     output = {}
     denominators = {}
+    module_counts = {}
     withheld = _withheld({
         iid: answer
         for asset in assets["answers"].values()
@@ -396,6 +434,7 @@ def documents(
         key = output[f"review-{mid}"] = PlanDocument(plan["title"], section, "Answers and scoring")
         _key(key, items, answers, worked=True)
         denominators[mid] = sum(_points(item, answers.get(item["id"], {})) for item in items)
+        module_counts[mid] = len(items)
     for slot in plan["slots"]:
         if slot["type"] != "route":
             continue
@@ -413,5 +452,16 @@ def documents(
         )
     sheet = PlanDocument(plan["title"], plan["form"], "Local practice tally")
     output["local-tally"] = sheet
-    _worksheet(sheet, plan["slots"], denominators)
+    complete_bc = (
+        plan.get("profile") == "calculus-bc/1"
+        and module_counts == {mid: spec["count"] for mid, spec in bc.MODULES.items()}
+    )
+    if complete_bc:
+        _worksheet(
+            sheet, plan["slots"], denominators,
+            keyed_total=sum(denominators[mid] for mid in bc.MCQ_MODULES) or None,
+            rubric_total=sum(denominators[mid] for mid in bc.FRQ_MODULES) or None,
+        )
+    else:
+        _worksheet(sheet, plan["slots"], denominators)
     return output
