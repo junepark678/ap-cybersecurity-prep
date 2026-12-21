@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
   registered:
     people:
     - Ilse Torrance
@@ -33,7 +34,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The explorer Ilse Torrance had three sisters, and all of them kept travel journals. Her sister ______ kept hers for fifty years, and historians quote it more often than the other two journals combined.
+  - The explorer Ilse Torrance had three sisters, and all of them kept travel journals. Her sister ______ whose journal, unlike the two others, survived in a complete set of letters kept hers for fifty years, and historians quote it more often than the other two journals combined.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -47,9 +48,9 @@ support:
   convention: restrictive-appositive-no-commas
 rationale:
 - type: paragraph
-  text: Choice C is correct. The explorer had three sisters, so the words her sister do not say which one is meant, and the name Odile is needed to identify her. A name that is needed for identification takes no commas, and no comma separates the subject from its verb kept.
+  text: Choice C is correct. Because Ilse had three sisters, Odile identifies which sister is meant and cannot be treated as optional information. The following whose clause further describes that sister but does not replace the need for her name; the complete subject is Her sister Odile, and its verb kept follows the dependent clause without a separating comma.
 - type: paragraph
-  text: Choice A sets the name off with two commas as if it were extra information, but with three sisters the name is needed. Choice B puts a comma between the subject and its verb. Choice D puts a single comma before the name, which splits the noun from the name that identifies it.
+  text: Choice A wrongly brackets Odile as optional even though it identifies one of three sisters. Choice B inserts a comma after the identifying name, separating the full subject from its verb after the intervening whose clause. Choice D inserts a comma before the identifying name, splitting sister from the name that specifies her.
 distractors:
 - option: A
   error: commas-around-needed-name

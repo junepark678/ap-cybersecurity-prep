@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
 fingerprint:
   task_shape: identify-main-idea
   concept: inherited-template-and-learning
@@ -34,10 +35,10 @@ stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
-  A: Warblers appear to be born with the outline of their song, and hearing other singers supplies the local detail.
+  A: Warblers inherit a basic song pattern, while hearing other singers adds local phrases.
   B: Warblers learn their songs entirely from other singers, and the rough version in silent birds is only practice.
   C: The warbler's song is fixed at birth, and hearing neighbors has no effect on what the birds sing.
-  D: Isolated warblers sing less accurately than their neighbors, so inherited song templates are unreliable.
+  D: Warblers raised in silence retain a basic song, while neighbors add local phrases without changing that inherited pattern.
 key: A
 support:
   quotes:
@@ -45,9 +46,9 @@ support:
   - added those phrases to their own songs, while isolated birds never did
 rationale:
 - type: paragraph
-  text: Choice A is correct. The first observation, that birds raised in silence still produced a rough version of the adult song, points to something inborn. The second, that birds near neighbors added local phrases while isolated birds never did, shows that hearing other singers matters too. Only A accounts for both observations.
+  text: 'Choice A is correct. The first observation, that birds raised in silence still produced a rough version of the adult song, points to something inborn. The second, that birds near neighbors added local phrases while isolated birds never did, shows that hearing other singers matters too. A accounts for both observations: the rough song persists without exposure, while local phrases appear among birds raised near distinctive singers.'
 - type: paragraph
-  text: 'Choice B accounts for the second observation but contradicts the first: birds raised in silence heard no singers, yet they still produced a rough version of the song. Choice C is the earlier assumption, which the later recordings contradict, since local phrases appeared only in birds that heard neighbors. Choice D compares the accuracy of isolated and neighboring birds, which the text never measures.'
+  text: 'Choice B accounts for the second observation but contradicts the first: birds raised in silence heard no singers, yet they still produced a rough version of the song. Choice C is the earlier assumption, which the later recordings contradict, since local phrases appeared only in birds that heard neighbors. Choice D captures both the basic song and local phrases but wrongly says neighbors do not change the inherited pattern; the text says birds near distinctive singers added phrases to their songs.'
 distractors:
 - option: B
   error: ignores-silent-birds

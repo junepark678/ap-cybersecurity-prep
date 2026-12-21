@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the Dunmoor Glassworks, its glassmakers and the kiln record are invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted.
+  statement: >-
+    The passage, the Dunmoor Glassworks, its glassmakers and the kiln record are invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
   registered:
     settings:
     - Dunmoor Glassworks
@@ -32,7 +33,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Glassmakers at the invented Dunmoor Glassworks found a batch of crystal vases clouded after a day in the kiln. The firing record showed that the temperature had reached 640 degrees Celsius. Using a model of that batch, they calculated that if the temperature ______ held below 600 degrees Celsius throughout the firing, every vase would have stayed clear.
+  - Glassmakers at the invented Dunmoor Glassworks found a batch of crystal vases clouded after a day in the kiln. The firing record showed that the temperature had reached 640 degrees Celsius, above the model’s 600-degree threshold. Using that model to consider the completed firing, they calculated that if the temperature ______ held below 600 degrees throughout, every vase would have stayed clear.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,7 +47,7 @@ support:
   convention: past-unreal-conditional
 rationale:
 - type: paragraph
-  text: Choice B is correct. The record shows that the temperature reached 640 degrees, so the sentence imagines a past condition that did not occur, with the result clause every vase would have stayed clear. In that construction the if-clause takes the past perfect, had been held.
+  text: Choice B is correct. The record establishes that the temperature exceeded the threshold during the completed firing, while the result clause imagines that every vase would have stayed clear. For this unreal past condition, the if-clause needs the past perfect had been held; the intervening phrase Using that model does not alter the verb sequence.
 - type: paragraph
   text: Choice A uses the simple past, which presents the condition as an ordinary past event instead of an imagined one. Choice C places would have in the if-clause, but it belongs in the result clause. Choice D uses a present perfect, which does not fit a firing that is over.
 distractors:
