@@ -690,17 +690,7 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
                 found.append(Violation("item figure", where, "a graphic", "none for this slot"))
             return found
         if graphic == "data-display" and figure is None and table_in_stem and not markers:
-            for index, block in enumerate(item["stem"]):
-                if block["type"] == "table" and block["alt"] != bc.table_alt(block):
-                    found.append(
-                        Violation(
-                            "item figure",
-                            f"{where} stem[{index}].alt",
-                            f"text that differs from the table: {block['alt'][:60]!r}",
-                            f"the text generated from the cells: {bc.table_alt(block)}",
-                        )
-                    )
-            return found
+            return bc.stem_table_rules(item)
         if figure is None or markers != 1:
             return [
                 Violation(

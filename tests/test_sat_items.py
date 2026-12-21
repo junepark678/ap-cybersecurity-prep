@@ -377,6 +377,13 @@ def test_a_table_alt_that_is_not_the_generated_one_is_found(
     assert rules(check(record, item)) & {"item passage", "item figure"}
 
 
+def test_math_table_width_is_checked_before_generating_alt_text(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    item = mutate(items, "sat-1-m2-upper-q04", lambda i: i["stem"][1]["rows"][0].pop())
+    assert any(v.where == "sat-1-m2-upper-q04 stem[1].rows[0]" for v in check(record, item))
+
+
 def test_an_unregistered_name_is_found(items: dict[str, dict[str, Any]], tmp_path: Path) -> None:
     registry = tmp_path / "scenarios.yaml"
     data = load_yaml(I.REGISTRY_PATH)

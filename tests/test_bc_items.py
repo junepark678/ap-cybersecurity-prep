@@ -967,3 +967,23 @@ def test_table_alt_names_columns_for_numeric_first_cells() -> None:
         "rows": [[r"\(n=1\)", r"\(2\)"], [r"\(n=2\)", r"\(4\)"]],
     }
     assert bc_items.table_alt(row_header) == "Table of values. n = a_n; n=1 = 2; n=2 = 4."
+
+
+@pytest.mark.parametrize("command", ["frac", "tfrac", "dfrac"])
+def test_table_alt_reads_tex_fractions_with_their_column_names(command: str) -> None:
+    table = {
+        "columns": [r"\(x\)", r"\(f(x)\)"],
+        "rows": [[rf"\(-\{command}{{1}}{{2}}\)", "2"], ["1", r"\(\frac{3}{4}\)"]],
+    }
+    assert bc_items.table_alt(table) == "Table of values. x = −1/2, f(x) = 2; x = 1, f(x) = 3/4."
+
+
+def test_numeric_table_width_errors_locate_each_bad_row(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    item = mutated(items, "bc-1-mcq-b-q04")
+    item["stem"][1].update(columns=["x", "f(x)"], rows=[["1"], ["2", "3"], ["3", "4", "5"]])
+    assert [v.where for v in check(form, item) if v.rule == "item figure"] == [
+        "bc-1-mcq-b-q04 stem[1].rows[0]",
+        "bc-1-mcq-b-q04 stem[1].rows[2]",
+    ]

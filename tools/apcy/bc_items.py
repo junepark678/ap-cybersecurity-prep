@@ -266,7 +266,7 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += param_problems(item, base)
     found += _figure_rules(item, slot, base)
     found += _figure_disclosure(item)
-    found += _table_rules(item)
+    found += stem_table_rules(item)
     found += _calculator_rules(item, slot)
     found += _scenario_rules(item, slot)
     return found
@@ -983,7 +983,11 @@ def table_alt(block: dict[str, Any]) -> str:
     """The alt text of a table, read from its cells: every row, headers first."""
 
     def cell(text: str) -> str:
-        plain = plain_option(text)
+        plain = re.sub(
+            r"\\[dt]?frac\s*\{\s*([+-]?\d+)\s*\}\s*\{\s*(\d+)\s*\}",
+            r"\1/\2",
+            plain_option(text),
+        )
         return "\u2212" + plain[1:] if plain.startswith("-") else plain
 
     head = [cell(c) for c in block["columns"]]
@@ -999,16 +1003,35 @@ def table_alt(block: dict[str, Any]) -> str:
     return "Table of values. " + "; ".join(lines) + "."
 
 
-def _table_rules(item: dict[str, Any]) -> list[Violation]:
+def stem_table_rules(item: dict[str, Any]) -> list[Violation]:
+    """Check dimensions before generating each BC or SAT Math table description."""
     found = []
     for index, block in enumerate(item["stem"]):
-        if block["type"] == "table" and block["alt"] != table_alt(block):
+        if block["type"] != "table":
+            continue
+        where = f"{item['id']} stem[{index}]"
+        width = len(block["columns"])
+        errors = [
+            Violation(
+                "item figure",
+                f"{where}.rows[{i}]",
+                f"{len(row)} cells",
+                f"{width} cells matching the table columns",
+            )
+            for i, row in enumerate(block["rows"])
+            if len(row) != width
+        ]
+        if errors:
+            found.extend(errors)
+            continue
+        expected = table_alt(block)
+        if block["alt"] != expected:
             found.append(
                 Violation(
                     "item figure",
-                    f"{item['id']} stem[{index}].alt",
+                    f"{where}.alt",
                     f"text that differs from the table: {block['alt'][:60]!r}",
-                    f"the text generated from the cells: {table_alt(block)}",
+                    f"the text generated from the cells: {expected}",
                 )
             )
     return found
