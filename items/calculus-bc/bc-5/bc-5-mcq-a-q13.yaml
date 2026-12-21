@@ -1,0 +1,52 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q13
+slot:
+  number: 13
+  module: mcq-a
+  unit: 7
+  strand: u7-logistic
+  skill_group: "2.A-2.B"
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: analyze, given: graph-f, concept: logistic-parameters-from-solution-graph}
+stem:
+- {type: paragraph, text: 'The graph of the solution \(P\) to the logistic differential equation \(\frac{dP}{dx}=0.25P\left(1-\frac{P}{12}\right)\) is shown for \(x\geq 0\). What population value does the graph approach as \(x\) increases?'}
+- {type: figure}
+figure:
+  spec: figures/bc-5-mcq-a-q13.fig.yaml
+  svg: figures/bc-5-mcq-a-q13.svg
+  alt: Graph of the curve y = P(x) on the interval from x = 0 to 8, with 1 marked point.
+  long_description: Reading from left to right, the curve y = P(x) starts at (0, 3), rises to (8, about 8.53). The curve y = P(x) has the marked points (0, 3).
+options:
+  A: '\(3\)'
+  B: '\(8\)'
+  C: '\(12\)'
+  D: '\(18\)'
+key: C
+solution:
+- {type: paragraph, text: 'The positive equilibrium of \(\frac{dP}{dx}=0.25P(1-P/12)\) occurs when \(1-P/12=0\), so \(P=12\). The curve levels toward this carrying capacity as \(x\) increases; choice C is correct.'}
+methods:
+- {name: read-carrying-capacity, summary: Read the horizontal limiting population from the logistic equation and confirm it on the graph.}
+- {name: solve-equilibrium, summary: Set the right side of the differential equation equal to zero and identify the positive equilibrium.}
+distractors:
+- {option: A, error: use-initial-population-as-limit, note: 'Reads the marked starting population (P(0)=3) as the long-term population.'}
+- {option: B, error: confuse-intermediate-height-with-limit, note: 'Reads an intermediate graph height of 8 as the eventual horizontal level, rather than following the curve to its limiting value 12.'}
+- {option: D, error: add-half-capacity, note: 'Takes the capacity 12 and adds half of it, giving 18, instead of using the capacity itself as the limit.'}
+skeleton: Infer the carrying capacity of a logistic solution from its equation and leveling graph.
+params: {growth_factor: 0.25, capacity: 12, initial: 3, start_time: 0, unit_factor: 1}
+bindings:
+- {in: stem, at: '0', text: 'The graph of the solution \(P\) to the logistic differential equation \(\frac{dP}{dx}=<<growth_factor>>P\left(1-\frac{P}{<<capacity>>}\right)\) is shown for \(x\geq <<start_time>>\). What population value does the graph approach as \(x\) increases?'}
+- {in: figure, at: curves.p.expr, text: '<<capacity>>/(1+((<<capacity>>/<<initial>>)-<<unit_factor>>)*exp(-<<growth_factor>>*x))'}
+- {in: figure, at: curves.p.label, text: 'y = P(x)'}
+task: What population value does the graph approach as \(x\) increases?
