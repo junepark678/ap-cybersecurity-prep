@@ -1,6 +1,5 @@
 """Independent machine checks for SAT-2 module 1 questions 19–22."""
 
-from fractions import Fraction
 
 import pytest
 import sat_form_checks as checks
@@ -31,8 +30,10 @@ def q19(item=None):
     need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
     pts = {p["id"]: (p["x"], p["y"]) for p in spec["points"]}
     A, B, C, D, E = (pts[x] for x in "ABCDE")
+
     def collinear(p, q, r):
         return (q[0] - p[0]) * (r[1] - p[1]) == (q[1] - p[1]) * (r[0] - p[0])
+
     need(collinear(A, B, D) and collinear(A, C, E), "D or E is not on its stated side")
     de = (E[0] - D[0], E[1] - D[1])
     bc = (C[0] - B[0], C[1] - B[1])
@@ -60,40 +61,42 @@ def q19(item=None):
     )
 
 
-def q20():
-    item = load("sat-2-m1-q20")
-    boxes, bolts, extra = inputs(
+def q20(item=None):
+    item = load("sat-2-m1-q20") if item is None else item
+    final, discount, tax = inputs(
         item,
-        "boxes",
-        "bolts",
-        "extra",
-        task="How many bolts are in each box afterward?",
+        "final",
+        "discount",
+        "tax",
+        task="What was the price in cents before the discount?",
         bindings=[
             bound(
                 "stem",
-                "A workshop packs <<boxes>> identical boxes with a total of <<bolts>> bolts, distributing them equally. Each box is then given <<extra>> additional bolts. How many bolts are in each box afterward?",  # noqa: E501
+                "A jacket's price is reduced by <<discount>>% and then increased "
+                "by <<tax>>% tax. The final price is <<final>> cents. What was the price "
+                "in cents before the discount?",
             ),
-            bound("path", "<<bolts>>/<<boxes>>"),
-            bound("path", "<<bolts>>/<<boxes>>+<<extra>>"),
+            bound("path", "<<final>>/((1-<<discount>>/100)*(1+<<tax>>/100))"),
         ],
     )
-    share = bolts / boxes
-    value = share + extra
+    original = final / ((1 - discount / 100) * (1 + tax / 100))
+    need(original == 10000, "q20 substituted price is not 10000 cents")
     need(
-        Fraction(bolts // boxes) + extra == value and (bolts + boxes * extra) / boxes == value,
-        "q20 methods disagree",
+        (original * (1 - discount / 100) * (1 + tax / 100)) == final, "q20 forward changes disagree"
     )
     opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == value])
+    keyed(item, [k for k, v in opts.items() if v == original])
     need(
-        opts["A"] == share - extra and opts["B"] == share and opts["D"] == share + 2 * extra,
+        opts["A"] == final / (1 + tax / 100)
+        and opts["B"] == final
+        and opts["D"] == final / (1 - discount / 100),
         "q20 distractors do not reproduce",
     )
     return record(
         "exact",
-        f"{bolts}/{boxes} + {extra} = {value}",
-        ["divide then add", "distribute total over boxes"],
-        [value],
+        f"{final}/((1-{discount}/100)*(1+{tax}/100)) = {original}",
+        ["reverse discount and tax multipliers", "verify by applying both changes"],
+        [original],
     )
 
 
@@ -135,8 +138,8 @@ def q21():
     )
 
 
-def q22():
-    item = load("sat-2-m1-q22")
+def q22(item=None):
+    item = load("sat-2-m1-q22") if item is None else item
     a, b, rhs, ycoef = inputs(
         item,
         "a",
@@ -161,9 +164,7 @@ def q22():
     keyed(item, [k for k, v in options.items() if v == val])
     wrong_c = rhs - b
     need(
-        options["B"] == k * wrong_c
-        and options["C"] == a * b
-        and options["D"] == a * a + c,
+        options["B"] == k * wrong_c and options["C"] == a * b and options["D"] == a * a + c,
         "q22 distractors do not reproduce",
     )
     return record(
@@ -206,23 +207,9 @@ def test_q19_changed_key_is_rejected():
         q19(item)
 
 
-def test_changed_parameter_is_rejected():
-    item = load("sat-2-m1-q22")
-    item["params"]["a"] += 1
+@pytest.mark.parametrize(("checker", "param"), [(q20, "tax"), (q22, "a")])
+def test_changed_parameter_is_rejected(checker, param):
+    item = load(f"sat-2-m1-{checker.__name__}")
+    item["params"][param] += 1
     with pytest.raises(checks.CheckFailure):
-        inputs(
-            item,
-            "a",
-            "b",
-            "rhs",
-            "ycoef",
-            task=r"What is the value of \(kc\)?",
-            bindings=[
-                bound(
-                    "stem",
-                    r"The system \(<<a>>x+<<b>>y=<<rhs>>\) and "
-                    r"\(kx+<<ycoef>>y=c\) has infinitely many solutions, where "
-                    r"\(k\) and \(c\) are constants. What is the value of \(kc\)?",
-                ),
-            ],
-        )
+        checker(item)
