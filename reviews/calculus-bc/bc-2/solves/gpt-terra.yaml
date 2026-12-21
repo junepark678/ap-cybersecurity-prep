@@ -1,0 +1,387 @@
+form: bc-2
+solver: gpt-terra
+answers:
+- item: bc-2-mcq-a-q01
+  item_hash: 8c4ad7a98a8077031ad04622dcc7faa1eb0aa6b4c81e6c8341ef60d6baf102ec
+  answer: B
+  value: null
+  method: f is differentiable and f prime is positive on (3,6) and (6,8), so f increases across 6 on (3,8); outside this interval f prime is negative. Thus B.
+  seconds: 4
+- item: bc-2-mcq-a-q02
+  item_hash: 356951c2942022c691b9fc8f1b167e80579db38cf6261634e7a80afd0ef24454
+  answer: B
+  value: null
+  method: 'The remaining mass is 18-m grams, so a rate proportional to that amount is dm/dt=k(18-m), with k positive: B.'
+  seconds: 4
+- item: bc-2-mcq-a-q03
+  item_hash: b8b233e57f043adbea6d694dfd3f98442ef431c07d1dea41e574fc4548f3566b
+  answer: A
+  value: null
+  method: 'Differentiate: f prime(x)=6x²-15/x, so f prime(3)=54-5=49, choice A.'
+  seconds: 4
+- item: bc-2-mcq-a-q04
+  item_hash: 6496ef15834f21c0849274bf06a9265707ea9db6a616f97597edf875247bbb98
+  answer: C
+  value: null
+  method: Set u=1+2cos x, du=-2sin x dx. The integral is 3 integral from 1 to 3 of u² du = [u³] from 1 to 3 =26, choice C.
+  seconds: 4
+- item: bc-2-mcq-a-q05
+  item_hash: a7f80f4aa1055249be1435600559a9589b2215caf0ea66d44c4eece37c32bced
+  answer: A
+  value: null
+  method: 'Euler uses left endpoint slopes at 1, 3, 5: y(7)≈23+2(3-5+1)=21, choice A.'
+  seconds: 3
+- item: bc-2-mcq-a-q06
+  item_hash: 55f007deef12818dd64b11bdd5357f5b28a38d182f7246f0ff1accae2043f238
+  answer: B
+  value: null
+  method: Both bounds tend to 5 as x→0, so the squeeze theorem gives 2f(x)-1→5 and f(x)→3, choice B.
+  seconds: 3
+- item: bc-2-mcq-a-q07
+  item_hash: 45e1be2130685054d38199b849557f10ee568841026980b77b71fea07d174bb4
+  answer: A
+  value: null
+  method: With p=3x²-4x+7, f double prime=e^(2x)(p double prime+4p prime+4p). At 0 this is 6-16+28=18, choice A.
+  seconds: 4
+- item: bc-2-mcq-a-q08
+  item_hash: e7b8b4d153a0e40c4bbbdb40f130d02a2c874ce0c7c90bfc5e58394f4d20b423
+  answer: D
+  value: null
+  method: The p-series criterion requires exponent 2p>1. Hence p>1/2, choice D.
+  seconds: 4
+- item: bc-2-mcq-a-q09
+  item_hash: 5f1a033d33a874a85dd5743164f72f2929dc6efbc713b96ae6e3b9d9aae6bd93
+  answer: D
+  value: null
+  method: Integrating to b gives [-3e^(4-2x)] from 2 to b =3-3e^(4-2b), which tends to 3 as b→∞, choice D.
+  seconds: 4
+- item: bc-2-mcq-a-q10
+  item_hash: 51581a058e5e775bb2bae3f9707fcd17bd91ab58f80b7557450655c5220a8633
+  answer: C
+  value: null
+  method: The linearization is L(x)=6+4(x-2); L(2.3)=6+1.2=7.2, choice C.
+  seconds: 3
+- item: bc-2-mcq-a-q11
+  item_hash: 08f8a506e7147a95cc0e64579be9ad54794f3969615cc1f32724cc2b9772a38b
+  answer: A
+  value: null
+  method: As x→∞ divide by e^x to get 12/4=3; as x→-∞ the limit is 52/4=13. The smaller is 3, choice A.
+  seconds: 4
+- item: bc-2-mcq-a-q12
+  item_hash: 77d7897368a4586b41e53777f5e580a2ed1dca5d9641b648d7ecf7ad291837ce
+  answer: C
+  value: null
+  method: The terms 3n/(n+1) tend to 3, not 0; the nth-term test therefore shows divergence, choice C.
+  seconds: 3
+- item: bc-2-mcq-a-q13
+  item_hash: 64fcd81171f96fbcf28e969edae6e3fa00400120372861dd2a0262e2e4e164a8
+  answer: B
+  value: null
+  method: The secant slope is (1298-2)/9=144. Set f prime(c)=3c²-3=144, giving c=7 in (2,11), choice B.
+  seconds: 4
+- item: bc-2-mcq-a-q14
+  item_hash: 31b37a43e0c577ba301dd6e3622f195d8fc97e4fff1de49db8bdd8412b9632b7
+  answer: A
+  value: null
+  method: The left-hand limit is -4 and the right-hand limit is 3, so their difference is -4-3=-7, choice A.
+  seconds: 4
+- item: bc-2-mcq-a-q15
+  item_hash: 5db45183f01f51e03d8262340e51796e7ee57f9dd9ed4b8dba357609120c5d0c
+  answer: C
+  value: null
+  method: 'Magnitudes equal 1/[n(√(1+1/n)+1)], decrease to 0 and are asymptotic to 1/(2n). Alternating series converges, absolute series diverges by comparison: C.'
+  seconds: 4
+- item: bc-2-mcq-a-q16
+  item_hash: 1829a62e9ed8cc8f322fb5e9d9dc47ee9d4f490b3690625b608652a1f24f8e86
+  answer: A
+  value: null
+  method: 'Total distance is the area under |v|: triangles of areas 1, 1, 1, 2 and a rectangle of area 2 sum to 7, choice A.'
+  seconds: 4
+- item: bc-2-mcq-a-q17
+  item_hash: a91fc89d8c617c06ffa2aa4ab8b5c69bc00b81b58e24a9cad9d8931cb079dbb2
+  answer: B
+  value: null
+  method: Continuity requires a+b=7; equality of derivatives requires 2a+b=8. Subtracting yields a=1, choice B.
+  seconds: 4
+- item: bc-2-mcq-a-q18
+  item_hash: 777a0e777bc864dc8cc86879b2c0cd929ddc0db350bba308e333813a130f408f
+  answer: D
+  value: null
+  method: Here Δx=3/n and right endpoints x_i=1+3i/n cover [1,4], with integrand x². Thus the integral is ∫₁⁴x² dx, choice D.
+  seconds: 4
+- item: bc-2-mcq-a-q19
+  item_hash: 4fa6cf8ac8d9eda87fa76958b3231798f8652241ba1f66603e9b449e76393fa7
+  answer: A
+  value: null
+  method: 'dy/dx=(5t⁴+9t²)/(2t)=(5t³+9t)/2. Differentiate in t and divide by dx/dt=2t to get (15t²+9)/(4t): B.'
+  seconds: 4
+- item: bc-2-mcq-a-q20
+  item_hash: 75d4a44a436536a07220ee6e7c83eea7008b2d2482e9911e5e2bf7d7a693ea2d
+  answer: D
+  value: null
+  method: a_(n+1)/a_n=2(n+1)/[(2n+2)(2n+1)]=1/(2n+1)→0<1, so the series converges, choice D.
+  seconds: 4
+- item: bc-2-mcq-a-q21
+  item_hash: cc4d1ba6335fe7c6d20dbb335dd4dd9becb8096765a10bba62eea70411944f1e
+  answer: D
+  value: null
+  method: Partial fractions give 1/2·[1/(x+1)-1/(x+3)] since the numerator difference is 2; this is choice D.
+  seconds: 3
+- item: bc-2-mcq-a-q22
+  item_hash: 5979da15dd33833d7a1e84b28200522f3a8148df017b5910d45d5f0d5aa48c97
+  answer: B
+  value: null
+  method: The ratio of consecutive absolute terms tends to |x-2|/5, so convergence holds for |x-2|<5 and the radius is 5, choice B.
+  seconds: 4
+- item: bc-2-mcq-a-q23
+  item_hash: 72f6cb95e8ca6865d5a2e30d340d47703ffa5a1638a8fa378bf7b995c3d3c877
+  answer: B
+  value: null
+  method: Each square has side 9-x² and area (9-x²)²; x ranges from -3 to 3. Volume is ∫₋₃³(9-x²)² dx, choice B.
+  seconds: 4
+- item: bc-2-mcq-a-q24
+  item_hash: 982ccb61768297ca6f0b8ac4d0e71cc65be4f8cbcf6201ca67a9c7f2fb12558d
+  answer: C
+  value: null
+  method: Let x be each perpendicular side and y=36-2x the third side. A=36x-2x² is maximal at x=9, y=18, giving 162 m², choice C.
+  seconds: 4
+- item: bc-2-mcq-a-q25
+  item_hash: d4a2a7cf2dfa2640faa969c9b31e011e7ae743d024acee3e8cb40d94c6444e9b
+  answer: D
+  value: null
+  method: The velocity is ⟨32/(t+2),15⟩, so at t=2 its magnitude is √(8²+15²)=17, choice D.
+  seconds: 3
+- item: bc-2-mcq-a-q26
+  item_hash: f7d3c907e609fabf39497e566bc1532fac6cc9113f7284db54b41ed924406b40
+  answer: C
+  value: null
+  method: ln(3x+1)=ln 7+ln(1+3(x-2)/7). The cubic term of ln(1+u) is u³/3, giving 9(x-2)³/343, choice C.
+  seconds: 4
+- item: bc-2-mcq-a-q27
+  item_hash: edf640407924b0d7a08ec4bbc3caa5a771e6f6ef5cff4e5f5395c49b9ec2f168
+  answer: C
+  value: null
+  method: By the chain rule, u=3sin(2x), u prime=6cos(2x), and f prime=u prime/(1+u²)=6cos(2x)/(1+9sin²(2x)), choice C.
+  seconds: 4
+- item: bc-2-mcq-a-q28
+  item_hash: 75bad4dac5e9ae7e2c2d70aa8a00b44951847f283583646f835ad5e59b905674
+  answer: A
+  value: null
+  method: The upper petal is traced with negative r from θ=4π/3 to 5π/3, where r vanishes at both ends. Polar area is (1/2)∫r² dθ over that interval, choice A.
+  seconds: 6
+- item: bc-2-mcq-a-q29
+  item_hash: bd1f1decd2ae4bf2706a3055010935b122c7ee8a34a5d0a0df1c90d3feb5357d
+  answer: D
+  value: null
+  method: Implicit differentiation gives y prime=(24y-50x)/(32y-24x). A vertical tangent requires y=3x/4; substitution gives 16x²=6400, so x=20, choice D.
+  seconds: 4
+- item: bc-2-mcq-b-q01
+  item_hash: 31abaee19de45bd69f6e1840d08bb58fe5ef812725a9d70b71d4683f0d85129d
+  answer: C
+  value: null
+  method: Arc length is ∫₀²√(1+x²) dx = √5+(1/2)ln(2+√5)≈2.958, choice C.
+  seconds: 5
+- item: bc-2-mcq-b-q02
+  item_hash: 365ae17475d3d991667a4493139b9d38741c0b4b06d9cdd00aa8d359d86962d3
+  answer: D
+  value: null
+  method: By linearity, ∫(2f-3g)=2(7)-3(-3)=23, choice D.
+  seconds: 4
+- item: bc-2-mcq-b-q03
+  item_hash: 9910cbbcb67ad2a6a3dd750adaa8fe139b98c5da5b7c77d2d8baa2553c5dcead
+  answer: C
+  value: null
+  method: The secant slope is 2/π. Solve cos x=2/π to get x=arccos(2/π)≈0.881, choice C.
+  seconds: 4
+- item: bc-2-mcq-b-q04
+  item_hash: 3cc1654917b24e81b2d9460e6296e65405c4771e9fb611fdf2e9c2e56c802d68
+  answer: D
+  value: null
+  method: By the fundamental theorem, f(π/2)=2+[(1/2)sin(2x)+x²/2]₀^(π/2)=2+π²/8≈3.234, choice D.
+  seconds: 4
+- item: bc-2-mcq-b-q05
+  item_hash: 57cd59e3960e8688d11072c391c8d34f264f7b667e1598b0cc4af2928317d19f
+  answer: B
+  value: null
+  method: Velocity v(t)=cos t+1/5 first crosses zero from positive to negative at t=arccos(-0.2)≈1.772, choice B.
+  seconds: 3
+- item: bc-2-mcq-b-q06
+  item_hash: 6f4fe818340f333806ed58c5bb91c088789e0cf42437d62f3fd8cf2fa8900205
+  answer: A
+  value: null
+  method: The path length is ∫₀^(π/5)√(4sin²t+9cos²t) dt≈1.819, choice A.
+  seconds: 3
+- item: bc-2-mcq-b-q07
+  item_hash: 54febb178ffac0ef1a6f94ae8f142379cf54e08e39c3b9d6b354545693d38ea0
+  answer: B
+  value: null
+  method: The quotient rule gives (f prime g-f g prime)/g²=(4·2-3·1)/2²=5/4=1.25, choice B.
+  seconds: 3
+- item: bc-2-mcq-b-q08
+  item_hash: 28820934fd5782635e78b87eaa4095beb819c957c9b224769c315709d89ee27a
+  answer: D
+  value: null
+  method: 'Solve 240(0.82)^t=102: t=ln(102/240)/ln(0.82)≈4.312 hours, choice D.'
+  seconds: 3
+- item: bc-2-mcq-b-q09
+  item_hash: 819c7fbc1ca5d22682829f4bb187b2e33ed300099b8b7b4991d4512167f8ec5c
+  answer: D
+  value: null
+  method: After N terms the error is ≤1/(2N+1)². For N=17 this is 1/1225>0.00075; for N=18 it is 1/1369<0.00075, so D.
+  seconds: 4
+- item: bc-2-mcq-b-q10
+  item_hash: 978665b7c0cb588efedf5d877c8594edb658169779e01d2b5980788733ed7163
+  answer: C
+  value: null
+  method: Integrating and using f(0)=2 gives f=2-e^(-x)+e^(-2x). Its minimum is at x=ln 2, where f=1.75, matching graph C.
+  seconds: 3
+- item: bc-2-mcq-b-q11
+  item_hash: 96ca3d29d9cc1b5fcb35118fcda76d8a9dc83215b6f3262c70196cf96a40b765
+  answer: B
+  value: null
+  method: The fundamental theorem and chain rule give G prime=e^(x²+3)·2x, choice B.
+  seconds: 4
+- item: bc-2-mcq-b-q12
+  item_hash: e3075e3b18acaf236d6320a0422d2c22a1761de057ddf3b2afb7385051e0917c
+  answer: A
+  value: null
+  method: The curves cross at θ=±π/3. By symmetry common area is ∫₀^(π/3)9 dθ + ∫_(π/3)^π(2+2cos θ)² dθ ≈14.197, choice A.
+  seconds: 4
+- item: bc-2-mcq-b-q13
+  item_hash: 34b262069430dfc803bebbb6d733e30b11de675b06461d62d6f9e6d5a40e60a6
+  answer: A
+  value: null
+  method: For x=LP, total length is √(x²+12²)+√((12-x)²+24²). At x=5 and x prime=325, derivative is 325(5/13-7/25)=34 cm/min, choice A.
+  seconds: 4
+- item: bc-2-frq-a-q01
+  part: a
+  item_hash: ddb50e7ffed878fbe455e71e62add435c0492d762a111435e8af759dd0357f0b
+  answer: 125.908 kg
+  solution: 'Use a left Riemann sum with Δt=2 minutes: 2[8+13.438+18.524+22.992]=125.908 kg. Rate in kg/min multiplied by minutes gives kilograms.'
+  seconds: 4
+- item: bc-2-frq-a-q01
+  part: b
+  item_hash: 5f0122815e145f5c8d536596ea621af19e5e6b6e8831b58796e7fc88e280cbf4
+  answer: 144.994 kg
+  solution: The amount is ∫₀⁸M(t)dt=[8t+t²-12cos(t/4)]₀⁸=128+12(1-cos 2)≈144.994 kg. Integrating kg/min over minutes yields kg.
+  seconds: 5
+- item: bc-2-frq-a-q01
+  part: c
+  item_hash: ba11584e5db5a72e3005bd815a23c754465dcea886c140fd159dde4f64e6035b
+  answer: 18.524 kg/min at t=4 min
+  solution: Four minutes after the belt starts, rice is entering the hopper at an instantaneous rate of approximately 18.524 kilograms per minute.
+  seconds: 3
+- item: bc-2-frq-a-q01
+  part: d
+  item_hash: 7f84d96e7500133d3dde602ba45b3a240d7ba4e8b83c08478569468295131bfe
+  answer: Increasing; M prime(3)≈2.549 kg/min²
+  solution: M prime(t)=2+(3/4)cos(t/4). At t=3, M prime(3)=2+0.75cos(0.75)≈2.549 kg/min²>0, so the inflow rate is increasing.
+  seconds: 4
+- item: bc-2-frq-a-q02
+  part: a
+  item_hash: fbe7e5a797dd86bcd9d8c3e12451691d186dab235098fdc9bf5711016fdb4e6f
+  answer: 2.393 cm²
+  solution: On 0≤θ≤π, r≥2 exactly for 0≤θ≤π/2. Area = (1/2)∫₀^(π/2)[(2+cos θ)²-4]dθ = 2+π/8≈2.393 cm².
+  seconds: 6
+- item: bc-2-frq-a-q02
+  part: b
+  item_hash: a9f191cd1f0fcf6643db0b6b0bf82a9d029ebdc9162bb918f2b24632adc6e800
+  answer: 0.666 cm²/s
+  solution: At θ=π/4 the outer radius exceeds 2, so dA/dθ=1/2[(2+cos θ)²-4]. By the chain rule dA/dt=(√2+1/4)(0.4)≈0.666 cm²/s.
+  seconds: 5
+- item: bc-2-frq-a-q02
+  part: c
+  item_hash: 321e18caf8a67e5e64134567824aa4579d9cc8199e121eeebe58120e82069568
+  answer: Decreasing
+  solution: For θ<π/2, dA/dt=0.2[(2+cos θ)²-4]. Its derivative with respect to θ is -0.4(2+cos θ)sin θ, equal to -√3/2<0 at π/3. Therefore the time rate decreases as θ increases.
+  seconds: 4
+- item: bc-2-frq-a-q02
+  part: d
+  item_hash: ef02faf2c8889a00ee7b8376dd5976d2d06993330a4a5149b9b7f1b80e100709
+  answer: Closer to the pole
+  solution: The distance from the pole is r=2+cos θ, positive throughout the interval. Since dr/dθ=-sin θ<0 for 0<θ<π, the distance decreases and the point moves closer.
+  seconds: 4
+- item: bc-2-frq-b-q01
+  part: a
+  item_hash: 250abb3317d2d60ca498584541fdead9b233319bf8b5c94257f118adce7cdcb6
+  answer: 32/3 square units
+  solution: The intersections satisfy x²=4, giving x=±2. The line is above the parabola, so area = ∫₋₂²(4-x²) dx = [4x-x³/3]₋₂² = 32/3 square units.
+  seconds: 4
+- item: bc-2-frq-b-q01
+  part: b
+  item_hash: ca532d49e10d65d8d1cf32f1395f932e19733c8065a51f178585ec2493e5c845
+  answer: 256π/5 cubic units
+  solution: A washer at x has outer radius 4 and inner radius x². Thus V=π∫₋₂²(16-x⁴)dx=π[16x-x⁵/5]₋₂²=256π/5 cubic units.
+  seconds: 4
+- item: bc-2-frq-b-q01
+  part: c
+  item_hash: 6a5da72c48352fdcfbfb9836aae6169ee1d28f692ec5a34f45d733286e519d75
+  answer: Such c exists by the IVT (c=-√2)
+  solution: The height h(x)=4-x² is continuous on [-2,0]. Since h(-2)=0 and h(0)=4, 2 lies strictly between these values; the Intermediate Value Theorem guarantees c in (-2,0) with h(c)=2. In fact c=-√2.
+  seconds: 4
+- item: bc-2-frq-b-q02
+  part: a
+  item_hash: 614713fc4cf4275dbfa9868db61b52605d18c8a9498a427134c03570c3d32304
+  answer: Decreasing above 20°C; equilibrium 20°C is stable
+  solution: If T>20°C, dT/dt=-(T-20)/10<0, including above the plotted range. At T=20°C the slope is zero. Below 20°C the slope is positive and above it negative, so nearby solutions move toward 20°C and their distance decreases; the equilibrium is stable.
+  seconds: 5
+- item: bc-2-frq-b-q02
+  part: b
+  item_hash: aaa70aaa2cadfbe3b9be28ffef5e058bfbc870ccd184d326a57eb7de78cb53e6
+  answer: T=80-6t (°C)
+  solution: At t=0, T=80°C, so T prime(0)=-(80-20)/10=-6°C/hour. The tangent line through (0,80) is T=80-6t, with t in hours and T in °C.
+  seconds: 4
+- item: bc-2-frq-b-q02
+  part: c
+  item_hash: 286cdae46688e4d0c32dedb7c6be3ac4d6464832b1425a560bfcea280c2e0468
+  answer: T(t)=20+60e^(-t/10) °C
+  solution: 'Separate: dT/(T-20)=-dt/10, so ln|T-20|=-t/10+C and T=20+Ce^(-t/10). T(0)=80 gives C=60. Then T prime=-6e^(-t/10)=-(T-20)/10, and T(0)=20+60=80°C, verifying both conditions.'
+  seconds: 7
+- item: bc-2-frq-b-q02
+  part: d
+  item_hash: d948453d33130529b143c365b66dcdce6fd629ea2beef1e6369a3b7738e6f4d5
+  answer: D=60°C
+  solution: From T(t)=20+60e^(-t/10), D(t)=80-T(t)=60(1-e^(-t/10)). As t→∞, e^(-t/10)→0, so D→60°C. The total cooling approaches 60°C as the tank approaches the 20°C room temperature.
+  seconds: 5
+- item: bc-2-frq-b-q03
+  part: a
+  item_hash: bdced1cb0e336ce2003904434d7e65f6f2b23a4a6b01686a1946e26512108bdb
+  answer: -(ln x+1)/x+C
+  solution: Set u=ln x and dv=x^(-2)dx, so du=dx/x and v=-1/x. Integration by parts gives ∫ln(x)/x² dx=-(ln x)/x+∫x^(-2)dx=-(ln x+1)/x+C.
+  seconds: 5
+- item: bc-2-frq-b-q03
+  part: b
+  item_hash: d6b95693823c29dd3dc9d53f2232143f62400fb97bea2e85b6a43a9fd7a04d7d
+  answer: Converges to 1
+  solution: Using the antiderivative -(ln x+1)/x, ∫₁ᵇf(x)dx=1-(ln b+1)/b. Since ln b/b→0 and 1/b→0, the limit as b→∞ is 1, so the improper integral converges to 1.
+  seconds: 4
+- item: bc-2-frq-b-q03
+  part: c
+  item_hash: be25589da727c34e3a7c9aed6263badb1f222a9f45ed42ebb31baae0be7dea21
+  answer: Diverges to infinity
+  solution: For b>1, ∫₁ᵇ(1/x)dx=ln b-ln 1=ln b. As b→∞, ln b→∞, so the improper integral diverges.
+  seconds: 4
+- item: bc-2-frq-b-q04
+  part: a
+  item_hash: 640b84cb6c67f39cdd38b8097ed26344fc944838136a95ea4986699437056ef7
+  answer: 1+x+x²/2+x³/6
+  solution: The Taylor formula gives P₃(x)=f(0)+f prime(0)x+f double prime(0)x²/2!+f triple prime(0)x³/3!. Each derivative value is 1, hence P₃=1+x+x²/2+x³/6.
+  seconds: 5
+- item: bc-2-frq-b-q04
+  part: b
+  item_hash: aff54ab130455ea1c7ca60662394320c5835d100e48974d9b83db93282441b22
+  answer: Error ≤ 1/192
+  solution: On [0,1/2], |f⁽⁴⁾(x)|=e^x≤e^(1/2)<2. Taylor remainder gives |f(1/2)-P(1/2)|≤2(1/2)^4/4!=1/192. Thus 2 is a valid derivative bound and 1/192 an error bound.
+  seconds: 5
+- item: bc-2-frq-b-q04
+  part: c
+  item_hash: 68717fbbdce0b67222ccde2abd4ffb8b7958889e70d084ec2d93aabbdfbcbae3
+  answer: Σₙ₌₀∞ (-1)ⁿ/n! = e⁻¹
+  solution: All derivatives of e^x at 0 equal 1, giving Σₙ₌₀∞xⁿ/n!, hence at x=-1 the series is Σ(-1)ⁿ/n!. On [-1,0], all derivative magnitudes are ≤1, so |Rₙ(-1)|≤1/(n+1)!→0. Therefore its sum equals f(-1)=e⁻¹.
+  seconds: 5
+- item: bc-2-frq-b-q04
+  part: d
+  item_hash: 066bdabb5e5106a6f923c8562a5d76fba1368c49910411789f0d40195e6e21bb
+  answer: (-∞,∞)
+  solution: For Σxⁿ/n!, the absolute ratio of consecutive terms is |x|/(n+1)→0<1 for every real x. Thus it converges absolutely for all real x, giving interval (-∞,∞); there are no finite endpoints requiring separate tests.
+  seconds: 4
