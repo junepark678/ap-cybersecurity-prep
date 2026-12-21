@@ -1,0 +1,63 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q27
+slot:
+  number: 27
+  module: mcq-a
+  unit: 3
+  strand: u3-inverse-trig
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: derivative-arctan-composite
+stem:
+  - type: paragraph
+    text: >-
+      Let \(f(x)=\arctan(3\sin(2x))\). What is \(f'(x)\)?
+options:
+  A: '\(\frac{3\cos(2x)}{1+9(\sin(2x))^2}\)'
+  B: '\(\frac{6\cos(2x)}{1+3(\sin(2x))^2}\)'
+  C: '\(\frac{6\cos(2x)}{1+9(\sin(2x))^2}\)'
+  D: '\(\frac{6\cos(2x)}{1+9(\cos(2x))^2}\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      For \(u=3\sin(2x)\), the chain rule gives
+      \(\frac{d}{dx}\arctan(u)=\frac{u'}{1+u^2}\).
+      Since \(u'=6\cos(2x)\), the derivative is
+      \(\frac{6\cos(2x)}{1+9(\sin(2x))^2}\).
+methods:
+  - name: arctangent-chain-rule
+    summary: Differentiate the outer arctangent and the inner scaled sine with the chain rule.
+  - name: differentiate-the-inverse-relation
+    summary: Differentiate the equation obtained by taking the tangent of both sides, then use the tangent and secant identity to isolate the derivative.
+distractors:
+  - option: A
+    error: drop-inner-angle-factor
+    note: Differentiated the sine without multiplying by the derivative of its angle.
+  - option: B
+    error: square-only-the-sine
+    note: Squared the sine in the arctangent denominator while leaving its amplitude unsquared.
+  - option: D
+    error: square-cosine-in-the-denominator
+    note: Replaced the sine by the cosine from differentiation when squaring the argument in the denominator.
+skeleton: Differentiate an arctangent of a scaled sine and simplify the square of the original inner function.
+params: {amplitude: 3, frequency: 2}
+bindings:
+  - {in: stem, at: '0', text: 'Let \(f(x)=\arctan(<<amplitude>>\sin(<<frequency>>x))\).'}
+  - {in: stem, at: '0', text: 'What is \(f''(x)\)?'}
+task: What is \(f'(x)\)?

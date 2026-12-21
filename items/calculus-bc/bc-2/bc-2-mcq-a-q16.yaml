@@ -1,0 +1,99 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q16
+slot:
+  number: 16
+  module: mcq-a
+  unit: 8
+  strand: u8-motion-integral
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: graph-f
+    concept: distance-from-velocity-graph
+stem:
+- type: paragraph
+  text: The graph shows the velocity \(v(t)\) of a particle for \(0\le t\le 6\), with time \(t\) on the horizontal axis. What total distance does the particle travel?
+- type: figure
+options:
+  A: \(7\)
+  B: \(8\)
+  C: \(9\)
+  D: \(12\)
+key: A
+solution:
+- type: paragraph
+  text: >-
+    Total distance is the area between the velocity graph and the horizontal axis, with all areas counted
+    as positive. The triangles above the axis on \([0,1]\) and \([4,6]\) have areas \(1\) and \(2\).
+    The trapezoid below the axis has parallel sides of lengths \(3\) and \(1\) and height \(2\),
+    so its area is \(4\). The total distance is \(1+4+2=7\).
+methods:
+- name: geometric-area
+  summary: Add the two triangular areas and the trapezoidal area as positive quantities.
+- name: piecewise-linear-integration
+  summary: Find the linear velocity rule on each segment and integrate its absolute value, splitting at the zeros.
+distractors:
+- option: B
+  error: use-vertical-change
+  note: Treat the graph as position and add the magnitudes of its vertical changes across the segments.
+- option: C
+  error: rectangularize-negative-lobe
+  note: Use maximum speed times duration for the interval below the axis, treating its trapezoid as a rectangle.
+- option: D
+  error: assume-constant-maximum-speed
+  note: Multiply the full travel time by the maximum speed, treating the speed as constant throughout.
+skeleton: Add the areas of the triangles above the velocity axis and the trapezoid below it to find total distance.
+params:
+  lo: 0
+  hi: 6
+  first_zero: 1
+  plateau_start: 2
+  plateau_end: 3
+  second_zero: 4
+  speed: 2
+  zero_velocity: 0
+bindings:
+- in: stem
+  at: '0'
+  text: The graph shows the velocity \(v(t)\) of a particle for \(<<lo>>\le t\le <<hi>>\), with time \(t\) on the horizontal axis.
+- in: stem
+  at: '0'
+  text: What total distance does the particle travel?
+- {in: figure, at: curves.velocity.data.0.0, text: '<<lo>>'}
+- {in: figure, at: curves.velocity.data.0.1, text: '<<speed>>'}
+- {in: figure, at: curves.velocity.data.1.0, text: '<<first_zero>>'}
+- {in: figure, at: curves.velocity.data.1.1, text: '<<zero_velocity>>'}
+- {in: figure, at: curves.velocity.data.2.0, text: '<<plateau_start>>'}
+- {in: figure, at: curves.velocity.data.2.1, text: '-<<speed>>'}
+- {in: figure, at: curves.velocity.data.3.0, text: '<<plateau_end>>'}
+- {in: figure, at: curves.velocity.data.3.1, text: '-<<speed>>'}
+- {in: figure, at: curves.velocity.data.4.0, text: '<<second_zero>>'}
+- {in: figure, at: curves.velocity.data.4.1, text: '<<zero_velocity>>'}
+- {in: figure, at: curves.velocity.data.5.0, text: '<<hi>>'}
+- {in: figure, at: curves.velocity.data.5.1, text: '<<speed>>'}
+- {in: figure, at: curves.velocity.label, text: 'v(t)'}
+task: What total distance does the particle travel?
+figure:
+  spec: figures/bc-2-mcq-a-q16.fig.yaml
+  svg: figures/bc-2-mcq-a-q16.svg
+  alt: Graph of the curve v(t) on the interval from x = 0 to 6, with no marked points.
+  long_description: >-
+    The curve v(t) is drawn through the points (0, 2), (1, 0), (2, −2), (3, −2), (4,
+    0) and (6, 2). Between neighbouring points the curve v(t) is a line segment: it falls from (0,
+    2) to (1, 0), falls from (1, 0) to (2, −2), stays level from (2, −2) to (3, −2), rises from (3,
+    −2) to (4, 0) and rises from (4, 0) to (6, 2).

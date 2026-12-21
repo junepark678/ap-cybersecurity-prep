@@ -1,0 +1,81 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q19
+slot:
+  number: 19
+  module: mcq-a
+  unit: 9
+  strand: u9-parametric-second
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: parametric
+    concept: parametric-second-derivative
+stem:
+- type: paragraph
+  text: A curve is given by the parametric equations below. What is the second derivative of \(y\) with respect to \(x\), in terms of \(t\)?
+- type: math-display
+  tex: x=t^{2}+1,\qquad y=t^{5}+3t^{3},\qquad t>0
+options:
+  A: \(\frac{15t^2+9}{2}\)
+  B: \(\frac{15t^2+9}{4t}\)
+  C: \(\frac{5t^2+9}{4}\)
+  D: \(\frac{20t^2+18}{4t}\)
+key: B
+solution:
+- type: paragraph
+  text: >-
+    The first derivative is \(\frac{dy}{dx}=\frac{5t^4+9t^2}{2t}=\frac{5t^3+9t}{2}\).
+    Its derivative with respect to \(t\) is \(\frac{15t^2+9}{2}\).
+    Divide by \(\frac{dx}{dt}=2t\) to differentiate with respect to \(x\), giving
+    \(\frac{d^2y}{dx^2}=\frac{15t^2+9}{4t}\).
+methods:
+- name: differentiate-parametric-slope
+  summary: Compute the first derivative, differentiate it with respect to the parameter, and divide by \(\frac{dx}{dt}\).
+- name: eliminate-the-parameter
+  summary: >-
+    Solve for \(t=\sqrt{x-1}\), differentiate the resulting function of \(x\) twice,
+    and substitute \(x=t^2+1\).
+distractors:
+- option: A
+  error: omit-final-chain-rule-division
+  note: Stop at the derivative of the first derivative with respect to \(t\).
+- option: C
+  error: divide-slope-without-differentiating
+  note: Divide \(\frac{dy}{dx}\) by \(\frac{dx}{dt}\) again without first differentiating the slope.
+- option: D
+  error: treat-horizontal-velocity-as-constant
+  note: Divide the second derivative of \(y\) with respect to \(t\) by \((\frac{dx}{dt})^2\), overlooking that \(\frac{dx}{dt}\) changes.
+skeleton: Differentiate the parametric first derivative with respect to the parameter and divide by the first derivative of x.
+params:
+  x_power: 2
+  x_offset: 1
+  high_power: 5
+  low_coefficient: 3
+  low_power: 3
+  lower_parameter: 0
+bindings:
+- in: stem
+  at: '0'
+  text: A curve is given by the parametric equations below.
+- in: stem
+  at: '0'
+  text: What is the second derivative of \(y\) with respect to \(x\), in terms of \(t\)?
+- in: stem
+  at: '1'
+  text: \[x=t^{<<x_power>>}+<<x_offset>>,\qquad y=t^{<<high_power>>}+<<low_coefficient>>t^{<<low_power>>},\qquad t><<lower_parameter>>\]
+task: What is the second derivative of \(y\) with respect to \(x\), in terms of \(t\)?

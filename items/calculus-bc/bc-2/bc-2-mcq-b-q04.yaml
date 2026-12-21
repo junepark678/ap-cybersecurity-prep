@@ -1,0 +1,70 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q04
+slot:
+  number: 33
+  module: mcq-b
+  unit: 6
+  strand: u6-ftc-evaluate
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: derivative-formula, concept: value-from-derivative-and-initial-value}
+stem:
+  - type: paragraph
+    text: >-
+      A differentiable function \(f\) satisfies \(f(0)=2\) and \(f'(x)=\cos(2x)+x\).
+      What is \(f(\pi/2)\), to the nearest thousandth?
+options:
+  A: '\(1.234\)'
+  B: '\(2.234\)'
+  C: '\(2.571\)'
+  D: '\(3.234\)'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      By the Fundamental Theorem of Calculus, add the integral of \(f'\) to the known value \(f(0)\).
+      The calculator gives a net change of approximately \(1.233701\).
+  - type: math-display
+    tex: 'f(\pi/2)=2+\int_0^{\pi/2}(\cos(2x)+x)\,dx\approx 3.234'
+methods:
+  - name: ftc-with-initial-value
+    summary: Add the definite integral of the derivative to the known initial value.
+  - name: antiderivative-evaluation
+    summary: Find \(f(x)=\frac{\sin(2x)}{2}+\frac{x^2}{2}+C\), determine \(C\) from \(f(0)\), and substitute \(x=\pi/2\).
+distractors:
+  - option: A
+    error: omit-the-initial-value
+    note: Report only the net change, \(\pi^2/8\approx 1.234\).
+  - option: B
+    error: retain-cosine-in-the-antiderivative
+    note: Use \(\frac{\cos(2x)}{2}\) as the antiderivative of \(\cos(2x)\), giving \(2-1+\pi^2/8\approx 2.234\).
+  - option: C
+    error: add-the-final-derivative
+    note: Add \(f'(\pi/2)\) to the initial value and obtain \(2-1+\pi/2\approx 2.571\).
+calculator_path:
+  - op: integral
+    expr: "cos(2*x)+x"
+    from: "0"
+    to: "pi/2"
+    reads: The net change is approximately 1.233701. Add the initial value 2 to obtain 3.234 after rounding.
+skeleton: >-
+  Recover a function value from an initial value by integrating a trigonometric-polynomial derivative
+  over the interval.
+params: {initial_value: 2, lower: 0, frequency: 2, half_pi_denominator: 2}
+bindings:
+  - {in: stem, at: '0', text: 'A differentiable function \(f\) satisfies \(f(<<lower>>)=<<initial_value>>\) and \(f''(x)=\cos(<<frequency>>x)+x\).'}
+  - {in: stem, at: '0', text: 'What is \(f(\pi/<<half_pi_denominator>>)\), to the nearest thousandth?'}
+  - {in: path, text: 'cos(<<frequency>>*x)+x'}
+task: 'What is \(f(\pi/2)\), to the nearest thousandth?'

@@ -64,7 +64,7 @@ def test_frozen_bc_plan_can_adopt_v3(number: int, tmp_path: Path, capsys) -> Non
     assert bc_main(["ledger-init", name, "--protocol", "bc-checks/3"]) == 0
     draft = load_yaml_text(capsys.readouterr().out)
     assert draft["protocol"] == "bc-checks/3"
-    assert draft["inventory"] == locked["inventory"]
+    assert draft["inventory"] == [{**row, "state": "planned"} for row in locked["inventory"]]
     assert draft["blueprint_sha256"] == locked["blueprint_sha256"]
     path = tmp_path / "checks.yaml"
     path.write_bytes(bc_solves.yaml_bytes({**locked, "protocol": "bc-checks/3"}))
@@ -77,9 +77,11 @@ def bc_review():
     form, broken = bc.load_form(path)
     strands, broken_strands = bc.load_strands(BC / "strands.yaml")
     assert not broken and not broken_strands
-    ledger = load_yaml(Path("reviews/calculus-bc/bc-2/checks.yaml"))
-    ledger["protocol"] = "bc-checks/3"
-    return form, strands, ledger, bc.file_sha256(path)
+    locked = load_yaml(Path("reviews/calculus-bc/bc-2/checks.yaml"))
+    plan_hash = bc.file_sha256(path)
+    ledger = bc_ledger.skeleton_ledger(form, strands, plan_hash, protocol="bc-checks/3")
+    ledger["events"] = [event for event in locked["events"] if event["phase"] == "plan"]
+    return form, strands, ledger, plan_hash
 
 
 def test_bc_model_line_solves_and_adjudication(bc_review) -> None:

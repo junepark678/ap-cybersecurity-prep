@@ -46,6 +46,7 @@ import re
 import sys
 from collections.abc import Callable
 from fractions import Fraction
+from pathlib import Path
 from typing import Any
 
 import bc_machine_lib as lib
@@ -79,11 +80,11 @@ PartConstants = dict[str, tuple[str, list[Binding]]]
 
 
 def values_of(
-    item: dict[str, Any], shared: list[Binding], parts: PartConstants
+    item: dict[str, Any], shared: list[Binding], parts: PartConstants, *, base: Path | None = None
 ) -> dict[str, Fraction]:
     """Every param of the question, after the validator's own check and the constants of this
     check: the shared bindings, and each part's task phrase and bindings."""
-    problems = bc_frq.param_problems(item, ITEMS)
+    problems = bc_frq.param_problems(item, ITEMS if base is None else base)
     need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
     have = sorted((b["in"], b.get("at", ""), b["text"]) for b in item["bindings"])
     need(have == sorted(shared), f"the shared bindings differ from the ones read here: {have}")
