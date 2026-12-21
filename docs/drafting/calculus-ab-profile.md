@@ -15,7 +15,16 @@ uv run apcy validate exams/fixtures/fx-ab-score
 uv run apcy compile-plan exams/fixtures/fx-ab-score -o build/fx-ab-score
 ```
 
-An item tagged with an existing AB strand such as `u1-squeeze` is accepted. Missing strands, unknown IDs, and BC-only strands such as `u9-parametric` are rejected. The profile must be paired with `program: calculus-ab`; pairing it with `calculus-bc` or changing the profile to `calculus-bc/1` is rejected.
+An item tagged with an existing AB strand such as `u1-squeeze` is accepted. Missing strands, unknown IDs, and BC-only strands such as `u9-parametric-derivative` are rejected. The profile must be paired with `program: calculus-ab`; pairing it with `calculus-bc` or changing the profile to `calculus-bc/1` is rejected.
+
+## Rule ownership
+
+| Owner | Rule | Verification |
+| --- | --- | --- |
+| Shared strand registry and plan compiler | Only AB strands may enter this profile. An AB plan cannot substitute the generic paper profile to avoid this check. | Compile the fixture and change its first strand from `u1-squeeze` to `u9-parametric-derivative`. Expect `profile.strand`. |
+| Plan engine and calculator session | The active module controls access. The fixture uses off, graphing, graphing, off. | Run both calculus fixtures through the calculator and scoring tests. |
+| Attempt store | Program, edition, form and package hash must match. | An exported attempt fails import into the other program even if every other field matches. Import into its own program succeeds. |
+| Results and print composers | Use actual rubric totals. Withhold the estimate until every criterion is judged. | Compare 42 keyed and 19 written points on the worksheet and in the scoring test. |
 
 ## Compatibility and release
 

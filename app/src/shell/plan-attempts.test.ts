@@ -21,7 +21,7 @@ const snapshotValidation = { inspect: inspectPlanSnapshot, fits: fitsPlanSnapsho
 const options: PlanOptions = { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'freezes' };
 const clock = { now: () => 1000 };
 
-it('keeps same-named AB and BC synthetic forms in separate save and import identities', () => {
+it('keeps AB and BC synthetic forms in separate save and import identities', () => {
   const ab = planFixture('fx-ab-score').exam;
   const bc = planFixture('fx-bc-score').exam;
   expect(planIdentity(ab)).toBe('calculus-ab/may-2027/fx-ab-score');
@@ -167,16 +167,19 @@ it('isolates two q01 items and rejects an exact-hash snapshot offered to a diffe
 it.each([['fx-ab-score', 'fx-bc-score'], ['fx-bc-score', 'fx-ab-score']])(
   'rejects importing %s into %s with a matching local item id and hash', async (sourceForm, targetForm) => {
     const source = fixture(sourceForm);
-    const target = fixture(targetForm);
-    source.manifest.plan.modules[0].items[0].id = target.manifest.plan.modules[0].items[0].id = 'q01';
-    source.manifest.plan_hash = target.manifest.plan_hash = 'same-hash';
+    // Deliberately collide on the edition, form, all item IDs and the package hash.
+    const target = fixture(sourceForm);
+    target.manifest.plan.program = fixture(targetForm).manifest.plan.program;
+    const id = source.manifest.plan.modules[0].items[0].id;
     const store = createPlanAttempts(snapshotValidation, null);
     const from = start(source, store);
     await from.ready;
     await from.dispatch({ type: 'begin' });
-    await from.dispatch({ type: 'respond', id: 'q01', value: 'A' });
+    await from.dispatch({ type: 'respond', id, value: 'A' });
     const file = parsePlanFile(store.export(source, 'first'));
-    await expect(store.import(target, { ...file, id: 'new' })).rejects.toThrow();
+    expect(file.state.items[id].response).toBe('A');
+    await expect(store.import(target, { ...file, id: 'new' })).rejects.toThrow('Invalid attempt file');
+    await store.import(source, { ...file, id: 'new' });
   }
 );
 

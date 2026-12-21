@@ -238,11 +238,9 @@ def _profile(plan: dict, errors: list[Diagnostic]) -> dict | None:
         checks.append(("profile.invalid", "$/id", f"profile ID disagrees with {name}"))
     if isinstance(profile, dict):
         checks.extend(_category_errors(profile.get("domains")))
-        if "calculus_strand_scope" in profile and profile["calculus_strand_scope"] not in {
-            "ab", "ab-and-bc"
-        }:
+        if name == "calculus-ab/1" and profile.get("calculus_strand_scope") != "ab":
             checks.append(
-                ("profile.invalid", "$/calculus_strand_scope", "unsupported strand scope")
+                ("profile.invalid", "$/calculus_strand_scope", "Calculus AB requires AB scope")
             )
     diagnostics = _collect(profile, checks)
     errors.extend(
@@ -398,16 +396,15 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
 
     profile = _object(profile)
     profile_id = profile.get("id")
-    expected_program = {
-        "calculus-ab/1": "calculus-ab",
-        "calculus-bc/1": "calculus-bc",
-    }.get(profile_id)
-    if expected_program and plan.get("program") != expected_program:
-        report(
-            "profile.program",
-            "$/program",
-            f"{profile_id} requires program {expected_program}",
-        )
+    program = plan.get("program")
+    for course in ("calculus-ab", "calculus-bc"):
+        if (program == course) != (profile_id == f"{course}/1"):
+            report(
+                "profile.program",
+                "$/program",
+                f"{course}/1 must be paired with program {course}",
+            )
+            break
     max_items = profile.get("max_form_items")
     option_count = profile.get("option_count")
     subjects = profile.get("subjects")
@@ -416,11 +413,11 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
     categories = _categories(profile)
     strand_scope = profile.get("calculus_strand_scope")
     allowed_strands = None
-    if strand_scope in {"ab", "ab-and-bc"}:
+    if strand_scope == "ab":
         registry = load_yaml(ROOT / "blueprints/calculus-bc/strands.yaml")
         allowed_strands = {
             row["id"] for row in registry.get("strands", [])
-            if row.get("scope") == "ab" or strand_scope == "ab-and-bc"
+            if row.get("scope") == "ab"
         }
 
     module_rows = _array(plan.get("modules"))
@@ -563,7 +560,7 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                 )
             if allowed_strands is not None:
                 strand = item.get("strand")
-                if strand not in allowed_strands:
+                if not isinstance(strand, str) or strand not in allowed_strands:
                     report(
                         "profile.strand",
                         f"{item_path}/strand",

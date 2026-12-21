@@ -322,7 +322,7 @@ export function rawTallies(input: PlanScoreInput): ScoreBreakdown {
 
 /**
  * The weights, in percent, of the profiles that combine their keyed questions and rubric points into one practice
- * composite (#361): Calculus BC gives each half. A profile not named here shows no composite, as before.
+ * composite (#361): Calculus AB and BC give each half. A profile not named here shows no composite, as before.
  */
 const COMPOSITE_WEIGHTS: Readonly<Record<string, { keyed: number; rubric: number }>> = {
   'calculus-ab/1': { keyed: 50, rubric: 50 },
