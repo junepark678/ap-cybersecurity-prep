@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="380" viewBox="0 0 480 380" role="img" font-family="sans-serif" font-size="12">
+<title>Four graphs lettered A to D</title>
+<rect width="480" height="380" fill="#ffffff"/>
+<defs><clipPath id="panel"><rect x="0" y="0" width="160" height="120"/></clipPath></defs>
+<g class="panel" data-panel="A" transform="translate(40 40)">
+<text x="-8" y="-14" font-size="14" font-weight="bold" fill="#111111">Graph A</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="0" y1="0" x2="0" y2="120"/>
+<line x1="40" y1="0" x2="40" y2="120"/>
+<line x1="80" y1="0" x2="80" y2="120"/>
+<line x1="120" y1="0" x2="120" y2="120"/>
+<line x1="160" y1="0" x2="160" y2="120"/>
+<line x1="0" y1="0" x2="160" y2="0"/>
+<line x1="0" y1="40" x2="160" y2="40"/>
+<line x1="0" y1="80" x2="160" y2="80"/>
+<line x1="0" y1="120" x2="160" y2="120"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none"><line x1="0" y1="120" x2="160" y2="120"/><line x1="0" y1="0" x2="0" y2="120"/></g>
+<g clip-path="url(#panel)"><path class="curve" d="M 0 120 Q 120 120 160 0" fill="none" stroke="#111111" stroke-width="2.2"/></g>
+<text x="170" y="124" font-style="italic" fill="#111111">x</text>
+<text x="-4" y="-2" text-anchor="end" font-style="italic" fill="#111111">y</text>
+</g>
+<g class="panel" data-panel="B" transform="translate(280 40)">
+<text x="-8" y="-14" font-size="14" font-weight="bold" fill="#111111">Graph B</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="0" y1="0" x2="0" y2="120"/>
+<line x1="40" y1="0" x2="40" y2="120"/>
+<line x1="80" y1="0" x2="80" y2="120"/>
+<line x1="120" y1="0" x2="120" y2="120"/>
+<line x1="160" y1="0" x2="160" y2="120"/>
+<line x1="0" y1="0" x2="160" y2="0"/>
+<line x1="0" y1="40" x2="160" y2="40"/>
+<line x1="0" y1="80" x2="160" y2="80"/>
+<line x1="0" y1="120" x2="160" y2="120"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none"><line x1="0" y1="120" x2="160" y2="120"/><line x1="0" y1="0" x2="0" y2="120"/></g>
+<g clip-path="url(#panel)"><path class="curve" d="M 0 120 Q 40 0 160 0" fill="none" stroke="#111111" stroke-width="2.2"/></g>
+<text x="170" y="124" font-style="italic" fill="#111111">x</text>
+<text x="-4" y="-2" text-anchor="end" font-style="italic" fill="#111111">y</text>
+</g>
+<g class="panel" data-panel="C" transform="translate(40 230)">
+<text x="-8" y="-14" font-size="14" font-weight="bold" fill="#111111">Graph C</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="0" y1="0" x2="0" y2="120"/>
+<line x1="40" y1="0" x2="40" y2="120"/>
+<line x1="80" y1="0" x2="80" y2="120"/>
+<line x1="120" y1="0" x2="120" y2="120"/>
+<line x1="160" y1="0" x2="160" y2="120"/>
+<line x1="0" y1="0" x2="160" y2="0"/>
+<line x1="0" y1="40" x2="160" y2="40"/>
+<line x1="0" y1="80" x2="160" y2="80"/>
+<line x1="0" y1="120" x2="160" y2="120"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none"><line x1="0" y1="120" x2="160" y2="120"/><line x1="0" y1="0" x2="0" y2="120"/></g>
+<g clip-path="url(#panel)"><path class="curve" d="M 0 0 Q 120 0 160 120" fill="none" stroke="#111111" stroke-width="2.2"/></g>
+<text x="170" y="124" font-style="italic" fill="#111111">x</text>
+<text x="-4" y="-2" text-anchor="end" font-style="italic" fill="#111111">y</text>
+</g>
+<g class="panel" data-panel="D" transform="translate(280 230)">
+<text x="-8" y="-14" font-size="14" font-weight="bold" fill="#111111">Graph D</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="0" y1="0" x2="0" y2="120"/>
+<line x1="40" y1="0" x2="40" y2="120"/>
+<line x1="80" y1="0" x2="80" y2="120"/>
+<line x1="120" y1="0" x2="120" y2="120"/>
+<line x1="160" y1="0" x2="160" y2="120"/>
+<line x1="0" y1="0" x2="160" y2="0"/>
+<line x1="0" y1="40" x2="160" y2="40"/>
+<line x1="0" y1="80" x2="160" y2="80"/>
+<line x1="0" y1="120" x2="160" y2="120"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none"><line x1="0" y1="120" x2="160" y2="120"/><line x1="0" y1="0" x2="0" y2="120"/></g>
+<g clip-path="url(#panel)"><path class="curve" d="M 0 0 Q 40 120 160 120" fill="none" stroke="#111111" stroke-width="2.2"/></g>
+<text x="170" y="124" font-style="italic" fill="#111111">x</text>
+<text x="-4" y="-2" text-anchor="end" font-style="italic" fill="#111111">y</text>
+</g>
+</svg>

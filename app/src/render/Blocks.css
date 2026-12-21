@@ -170,6 +170,47 @@
   .Figure .Blocks__caption { margin: 6px 0 0; }
   .Figure__missing { padding: var(--block-pad); border: 1px dashed var(--colour-rule); font-family: var(--font-ui); font-size: var(--type-caption); }
 
+  /*
+   * v2 figures (ADR 0008): the image at its own size, never wider than the column, never narrower than 15rem when it
+   * has to shrink; a column narrower than that scrolls the image sideways in its own box, with the hidden edge shaded
+   * (as a formula's box, ADR 0005 section 6), so the page never grows wider. The caption sits under the image and the
+   * long description opens below both.
+   */
+  .PlanFigure__scroll {
+    --formula-edge: color-mix(in srgb, var(--colour-ink) 45%, transparent);
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: calc(var(--focus-width) + 1px);
+  }
+  .PlanFigure__scroll:focus-visible { outline-offset: calc(-1 * var(--focus-width)); border-radius: var(--focus-radius); }
+  .PlanFigure__scroll[data-overflow="end"] { box-shadow: inset -14px 0 10px -10px var(--formula-edge); }
+  .PlanFigure__scroll[data-overflow="start"] { box-shadow: inset 14px 0 10px -10px var(--formula-edge); }
+  .PlanFigure__scroll[data-overflow="start end"] {
+    box-shadow: inset 14px 0 10px -10px var(--formula-edge), inset -14px 0 10px -10px var(--formula-edge);
+  }
+  .PlanFigure__image { display: block; max-width: max(100%, 15rem); height: auto; }
+  .PlanFigure__missing {
+    max-width: 40rem;
+    padding: var(--block-pad);
+    border: 1px dashed var(--colour-rule);
+    font-family: var(--font-ui);
+    font-size: var(--type-caption);
+    line-height: 20px;
+  }
+  .PlanFigure__caption {
+    margin-top: 4px;
+    font-family: var(--font-ui);
+    font-size: var(--type-caption);
+    font-weight: var(--weight-medium);
+    line-height: 20px;
+  }
+  .PlanFigure__description { margin-top: 6px; font-family: var(--font-ui); font-size: var(--type-caption); line-height: 20px; }
+  .PlanFigure__summary { width: fit-content; padding: 2px 4px; cursor: pointer; text-decoration: underline; }
+  .PlanFigure__summary:focus-visible { border-radius: var(--focus-radius); }
+  .PlanFigure__text { margin-top: 4px; padding-left: var(--block-pad); border-left: 3px solid var(--colour-rule); }
+  .PlanFigure__text > * + * { margin-top: 6px; }
+
   /* Messages: header fields above the body. */
   .Message { border: 1px solid var(--colour-rule); }
   .Message__headers {

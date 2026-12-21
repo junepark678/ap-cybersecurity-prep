@@ -1,6 +1,6 @@
 // Map a single DOM range to the renderer's text model, including after marks split a run.
 import {
-  ANNOTATIONS_ATTRIBUTE, BLOCK_ATTRIBUTE, SCOPE_ATTRIBUTE, pointAt, rangeFor, rangeOffsets, runsOf, scopeOf,
+  ANNOTATIONS_ATTRIBUTE, BLOCK_ATTRIBUTE, FIGURE_ATTRIBUTE, SCOPE_ATTRIBUTE, pointAt, rangeFor, rangeOffsets, runsOf, scopeOf,
   validTextRange, type Anchor,
 } from '../render/dom-contract';
 
@@ -10,6 +10,16 @@ const editor = 'textarea, input, select, [role="textbox"], [contenteditable]:not
 const excluded = editor + ', button, [data-apcy-no-annotate]';
 const elementOf = (node: Node) => node.nodeType === 1 ? node as Element : node.parentElement;
 const blockOf = (node: Node) => elementOf(node)?.closest('[' + BLOCK_ATTRIBUTE + ']')?.getAttribute(BLOCK_ATTRIBUTE);
+
+/**
+ * Whether a boundary point lies inside a figure: on its image, in its caption or in its description (ADR 0008). Its
+ * words are not text of the scope, so a selection with an end there is refused. A point on the figure's own edge,
+ * just before or after everything it holds, is beside it and not inside.
+ */
+function inFigure(node: Node, offset: number): boolean {
+  const figure = elementOf(node)?.closest('[' + FIGURE_ATTRIBUTE + ']');
+  return !!figure && !(node === figure && (offset === 0 || offset === figure.childNodes.length));
+}
 
 /**
  * DEC-47, DEC-53. In document order, clip to the start scope, falling back to the end scope
@@ -23,6 +33,7 @@ export function captureSelection(selection: Selection | null): AnnotationTarget 
   // Text fields can retain a stale document selection while their own text is selected.
   if (startContainer.ownerDocument?.activeElement?.closest(editor) ||
       elementOf(startContainer)?.closest(excluded) || elementOf(endContainer)?.closest(excluded)) return null;
+  if (inFigure(startContainer, range.startOffset) || inFigure(endContainer, range.endOffset)) return null;
 
   for (const element of new Set([scopeOf(startContainer), scopeOf(endContainer)])) {
     const scope = element?.getAttribute(ANNOTATIONS_ATTRIBUTE);

@@ -60,10 +60,13 @@
         "stem": { "$ref": "#/$defs/blocks" }
       }, "additionalProperties": false }
     },
+    "figureSrc": { "type": "string", "pattern": "^figures/[a-z0-9][a-z0-9._-]*\\.svg(?![\\s\\S])" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])" },
     "blocks": { "type": "array", "minItems": 1, "items": { "oneOf": [
       { "type": "object", "required": ["type", "text"], "properties": { "type": { "const": "paragraph" }, "text": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
       { "type": "object", "required": ["type", "tex"], "properties": { "type": { "enum": ["math-inline", "math-display"] }, "tex": { "type": "string", "minLength": 1 }, "alt": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
       { "type": "object", "required": ["type", "columns", "rows"], "properties": { "type": { "const": "table" }, "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }, "rows": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 1, "items": { "type": "string" } } }, "alt": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
+      { "type": "object", "required": ["type", "src", "sha256", "alt", "long_description"], "properties": { "type": { "const": "figure" }, "src": { "$ref": "#/$defs/figureSrc" }, "sha256": { "$ref": "#/$defs/sha256" }, "alt": { "type": "string", "minLength": 1, "maxLength": 300 }, "long_description": { "type": "string", "minLength": 1, "maxLength": 4000 }, "caption": { "type": "string", "minLength": 1, "maxLength": 200 } }, "additionalProperties": false },
       {"type": "object", "required": ["type", "kind", "alt", "data"], "properties": {"type": {"const": "diagram"}, "kind": {"const": "flow"}, "alt": {"type": "string", "minLength": 1}, "data": {"type": "object", "required": ["nodes", "edges"], "properties": {"nodes": {"type": "array", "items": {"type": "object", "required": ["id", "label"], "properties": {"id": {"type": "string", "minLength": 1}, "label": {"type": "string", "minLength": 1}}, "additionalProperties": false}}, "edges": {"type": "array", "items": {"type": "object", "required": ["from", "to"], "properties": {"from": {"type": "string", "minLength": 1}, "to": {"type": "string", "minLength": 1}}, "additionalProperties": false}}}, "additionalProperties": false}}, "additionalProperties": false}
     ] } }
   },

@@ -1,6 +1,8 @@
-import { resolve } from 'node:path';
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import developmentProfiles from '../src/content/generated/profiles.development.json';
 import { readPlanCatalogue } from '../src/content/plan-catalogue';
 import { homeModel } from '../src/screens/home/model';
@@ -96,5 +98,55 @@ describe('the build-generated plan catalogue (#435)', () => {
     expect(script).toMatch(/^[\x00-\x7f]*$/);
     expect(scriptJson(plans)).not.toContain('<');
     expect(run(script)).toEqual({ catalog: { schema_version: 1, exams: [] }, planCatalogue: plans });
+  });
+});
+
+describe('figure files of a compiled plan (#448, ADR 0008)', () => {
+  const made: string[] = [];
+  afterEach(() => { for (const directory of made.splice(0)) rmSync(directory, { recursive: true, force: true }); });
+  /** A copy of the compiled fx-figure plan to change. */
+  const copy = () => {
+    const work = mkdtempSync(join(tmpdir(), 'apcy-figures-'));
+    made.push(work);
+    const directory = join(work, 'fx-figure');
+    cpSync(resolve(fixtures, 'fx-figure'), directory, { recursive: true });
+    return directory;
+  };
+
+  it('reads a plan whose figure files match the manifest digests', async () => {
+    const entry = await readCompiledPlan(resolve(fixtures, 'fx-figure'), 'exams/fx-figure');
+    expect(entry).toMatchObject({ id: 'calculus-bc/may-2027/fx-figure', directory: 'exams/fx-figure', sections: 2 });
+  });
+
+  it.each([
+    ['a changed byte', (directory: string) => appendFileSync(join(directory, 'figures/graph-single.svg'), ' '), /has SHA-256 [a-f0-9]{64}; the manifest names/],
+    ['a missing file', (directory: string) => rmSync(join(directory, 'figures/graph-panels.svg')), /figures holds .*; the manifest lists/],
+    ['a file it does not list', (directory: string) => writeFileSync(join(directory, 'figures/extra.svg'), '<svg/>'), /figures holds .*extra\.svg/],
+    ['a symbolic link in place of a file', (directory: string) => {
+      const target = join(directory, '..', 'graph-single.svg');
+      cpSync(join(directory, 'figures/graph-single.svg'), target);
+      rmSync(join(directory, 'figures/graph-single.svg'));
+      symlinkSync(target, join(directory, 'figures/graph-single.svg'));
+    }, /graph-single\.svg must be a regular file/],
+    ['a symbolic link in place of the directory', (directory: string) => {
+      const target = join(directory, '..', 'elsewhere');
+      cpSync(join(directory, 'figures'), target, { recursive: true });
+      rmSync(join(directory, 'figures'), { recursive: true });
+      symlinkSync(target, join(directory, 'figures'));
+    }, /figures must be a directory, not a link or a file/],
+  ])('refuses %s', async (_name, change, message) => {
+    const directory = copy();
+    change(directory);
+    await expect(readCompiledPlan(directory, 'exams/fx-figure')).rejects.toThrow(message);
+  });
+
+  it('refuses a figures directory beside a plan that lists none', async () => {
+    const work = mkdtempSync(join(tmpdir(), 'apcy-figures-'));
+    made.push(work);
+    const directory = join(work, 'fx-math');
+    cpSync(resolve(fixtures, 'fx-math'), directory, { recursive: true });
+    await expect(readCompiledPlan(directory, 'exams/fx-math')).resolves.toMatchObject({ id: 'cyber/1/fx-math' });
+    mkdirSync(join(directory, 'figures'));
+    await expect(readCompiledPlan(directory, 'exams/fx-math')).rejects.toThrow(/figures must not exist/);
   });
 });

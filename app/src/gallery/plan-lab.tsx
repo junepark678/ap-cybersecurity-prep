@@ -53,7 +53,7 @@ function IncludedParts({ form, part }: { form: LabForm; part: SubjectPart }) {
     return <section key={id} class="PlanLab__included" aria-label={label} data-included={id}>
       <h2 class="PlanLab__includedTitle">{label}</h2>
       {included.items.map(item => <PlanBlocks key={item.id} blocks={form.items.get(item.id)!.stem}
-        scope={['included', item.id].join('-')} exam={form.id} />)}
+        scope={['included', item.id].join('-')} />)}
     </section>;
   })}</>;
 }
@@ -128,7 +128,7 @@ function ItemPane({ form, part, entry, work, read, update }: {
         </span> : null}
       </div>
       <Separator placement="bar" />
-      <div class="QuestionPane__stem"><PlanBlocks blocks={item.stem} scope={['stem', item.id].join('-')} exam={form.id} /></div>
+      <div class="QuestionPane__stem"><PlanBlocks blocks={item.stem} scope={['stem', item.id].join('-')} /></div>
       <Response key={item.id} form={form} item={item} number={subjectItem.number} work={work} read={read} update={update} readOnly={!writable} />
     </section>
   </div>;

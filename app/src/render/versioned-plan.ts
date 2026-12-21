@@ -16,7 +16,18 @@ export interface PlannedVDiagram extends Planned<'diagram'> {
   nodes: { id: string; label: Run[] }[];
   edges: { from: string; to: string }[];
 }
-export type PlannedVBlock = PlannedVParagraph | PlannedVFormula | PlannedVTable | PlannedVDiagram;
+/**
+ * A figure (ADR 0008): an SVG file of the package, its alt text, its long description as paragraphs and its caption. It
+ * has no runs: none of its words are text of the scope, so it takes no offsets and no highlight.
+ */
+export interface PlannedVFigure extends Planned<'figure'> {
+  src: string;
+  sha256: string;
+  alt: string;
+  description: string[];
+  caption?: string;
+}
+export type PlannedVBlock = PlannedVParagraph | PlannedVFormula | PlannedVTable | PlannedVDiagram | PlannedVFigure;
 
 class Cursor {
   at = 0;
@@ -77,6 +88,10 @@ export function planVersioned(blocks: readonly VersionedBlock[]): PlannedVBlock[
         const nodes = block.data.nodes.map(node => ({ id: node.id, label: planString(node.label, cursor) }));
         return { type: 'diagram', path, alt: block.alt, nodes, edges: block.data.edges.map(edge => ({ ...edge })) };
       }
+      case 'figure': {
+        const { src, sha256, alt, long_description: description, caption } = block;
+        return { type: 'figure', path, src, sha256, alt, description: description.split('\n'), ...(caption === undefined ? {} : { caption }) };
+      }
     }
   });
 }
@@ -93,6 +108,7 @@ export function visitVersionedRuns(plan: readonly PlannedVBlock[], accept: (run:
       case 'formula': accept(block.run, block.path); break;
       case 'table': block.columns.forEach(take); block.rows.forEach(row => row.forEach(take)); break;
       case 'diagram': block.nodes.forEach(node => take(node.label)); break;
+      case 'figure': break;
     }
   }
 }

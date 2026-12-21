@@ -59,6 +59,7 @@
   .PlanReview__mark { font-size: .875rem; font-weight: 600; }
   /* A handwritten question's written parts (#360): each part's heading and stem, and each part's completion mark. */
   .PlanMark__part { margin-block-start: .75rem; }
+  .PlanMark__passage { margin-block-end: .75rem; }
   .PlanMark__partTitle { margin: 0 0 .25rem; font-size: 1rem; }
   .PlanMark__parts { margin: 0; padding-inline-start: 1.25rem; }
 }

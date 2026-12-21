@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="320" viewBox="0 0 360 320" role="img" font-family="sans-serif" font-size="12">
+<title>The graph of f on the interval from 0 to 6</title>
+<rect width="360" height="320" fill="#ffffff"/>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="50" y1="24" x2="50" y2="264"/>
+<line x1="98" y1="24" x2="98" y2="264"/>
+<line x1="146" y1="24" x2="146" y2="264"/>
+<line x1="194" y1="24" x2="194" y2="264"/>
+<line x1="242" y1="24" x2="242" y2="264"/>
+<line x1="290" y1="24" x2="290" y2="264"/>
+<line x1="338" y1="24" x2="338" y2="264"/>
+<line x1="50" y1="264" x2="338" y2="264"/>
+<line x1="50" y1="224" x2="338" y2="224"/>
+<line x1="50" y1="184" x2="338" y2="184"/>
+<line x1="50" y1="144" x2="338" y2="144"/>
+<line x1="50" y1="104" x2="338" y2="104"/>
+<line x1="50" y1="64" x2="338" y2="64"/>
+<line x1="50" y1="24" x2="338" y2="24"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="50" y1="184" x2="338" y2="184"/>
+<line x1="50" y1="264" x2="50" y2="24"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="50" y="280">0</text>
+<text x="98" y="280">1</text>
+<text x="146" y="280">2</text>
+<text x="194" y="280">3</text>
+<text x="242" y="280">4</text>
+<text x="290" y="280">5</text>
+<text x="338" y="280">6</text>
+<text x="42" y="268" text-anchor="end">−2</text>
+<text x="42" y="228" text-anchor="end">−1</text>
+<text x="42" y="188" text-anchor="end">0</text>
+<text x="42" y="148" text-anchor="end">1</text>
+<text x="42" y="108" text-anchor="end">2</text>
+<text x="42" y="68" text-anchor="end">3</text>
+<text x="42" y="28" text-anchor="end">4</text>
+</g>
+<text x="194" y="298" text-anchor="middle" font-style="italic" fill="#111111">x</text>
+<text x="20" y="18" text-anchor="start" font-style="italic" fill="#111111">y</text>
+<polyline class="curve" points="50,144 146,64 194,64 290,224 338,184" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" cx="50" cy="144" r="3.6" fill="#111111"/>
+<circle class="mark" cx="146" cy="64" r="3.6" fill="#111111"/>
+<circle class="mark" cx="194" cy="64" r="3.6" fill="#111111"/>
+<circle class="mark" cx="290" cy="224" r="3.6" fill="#111111"/>
+<circle class="mark" cx="338" cy="184" r="3.6" fill="#111111"/>
+<text x="213.2" y="48" fill="#111111" font-style="italic">y = f(x)</text>
+</svg>

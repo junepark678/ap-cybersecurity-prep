@@ -1,0 +1,20 @@
+{
+  "fx-figure-m2-q01": {
+    "rationale": "The displacement is the signed area under the velocity graph: 4 plus 12 plus 4 minus 1, which is 19 meters. On the last segment the slope is \\(-2\\), so the acceleration is \\(-2\\) meters per second per second.",
+    "scoring": {
+      "points": 2,
+      "criteria": [
+        {
+          "id": "displacement",
+          "text": "Finds the signed area under the graph, 19 meters.",
+          "points": 1
+        },
+        {
+          "id": "acceleration",
+          "text": "Reads the slope of the last segment as the acceleration, with units.",
+          "points": 1
+        }
+      ]
+    }
+  }
+}

@@ -4,7 +4,7 @@ import { Disclosure, Tabs, tabPanel } from '../../components';
 import type { SubjectDomain } from '../../content/subject';
 import type { VersionedQuestions } from '../../content/types';
 import type { NumericGrader } from '../../engine/plan';
-import { PlanBlocks } from '../../render';
+import { PlanBlocks, type FigureSource } from '../../render';
 import { paragraphs } from '../../render/versioned-plan';
 import { t, text } from '../../text/catalogue';
 import { numericKeyText, shownEntry } from './numeric-review';
@@ -69,9 +69,9 @@ function Key({ entry, grader }: { entry: ReviewItem; grader: NumericGrader }) {
   </>;
 }
 
-function Entry({ entry, question, letters, domains, grader, exam, highlights }: {
+function Entry({ entry, question, letters, domains, grader, figures, highlights }: {
   entry: ReviewItem; question: Question | undefined; letters: readonly string[]; domains: readonly SubjectDomain[];
-  grader: NumericGrader; exam: string; highlights: AnnotationStore;
+  grader: NumericGrader; figures?: FigureSource; highlights: AnnotationStore;
 }) {
   const [open, setOpen] = useState(false);
   const { id, number } = entry.item;
@@ -95,19 +95,19 @@ function Entry({ entry, question, letters, domains, grader, exam, highlights }: 
       {open && question ? <>
         {question.passage ? <section class="PlanReview__block" aria-labelledby={domId('review-passage', id)}>
           <h5 id={domId('review-passage', id)}>{text.planReviewPassage}</h5>
-          <PlanBlocks blocks={question.passage} scope={domId('review-passage-blocks', id)} exam={exam}
+          <PlanBlocks blocks={question.passage} scope={domId('review-passage-blocks', id)} figures={figures}
             annotations={saved(planSurface.passage)} />
         </section> : null}
         <section class="PlanReview__block" aria-labelledby={domId('review-question', id)}>
           <h5 id={domId('review-question', id)}>{text.planReviewQuestionHeading}</h5>
-          <PlanBlocks blocks={question.stem} scope={domId('review-stem', id)} exam={exam} annotations={saved(planSurface.stem)} />
+          <PlanBlocks blocks={question.stem} scope={domId('review-stem', id)} figures={figures} annotations={saved(planSurface.stem)} />
           {question.options ? <ol class="PlanReview__options">{question.options.map((option, index) => {
             const letter = letters[index];
             const chosen = entry.response === letter;
             const keyed = entry.key === letter;
             return <li key={letter} class="PlanReview__option" {...data('option', letter)} {...data('chosen', String(chosen))} {...data('keyed', String(keyed))}>
               <span class="PlanReview__letter">{letter}</span>
-              <PlanBlocks blocks={paragraphs([option])} scope={domId('review-option', id, letter)} exam={exam} />
+              <PlanBlocks blocks={paragraphs([option])} scope={domId('review-option', id, letter)} />
               {keyed ? <span class="PlanReview__mark">{text.planReviewKeyMark}</span> : null}
               {chosen ? <span class="PlanReview__mark">{text.planReviewChosenMark}</span> : null}
             </li>;
@@ -116,16 +116,18 @@ function Entry({ entry, question, letters, domains, grader, exam, highlights }: 
         <section class="PlanReview__block" aria-labelledby={domId('review-worked', id)}>
           <h5 id={domId('review-worked', id)}>{text.planReviewWorked}</h5>
           {entry.worked === null ? <p>{text.planReviewNoWorked}</p>
-            : <PlanBlocks blocks={paragraphs([entry.worked])} scope={domId('review-worked-blocks', id)} exam={exam} class="PlanMark__answer" />}
+            : <PlanBlocks blocks={paragraphs([entry.worked])} scope={domId('review-worked-blocks', id)} class="PlanMark__answer" />}
         </section>
       </> : null}
     </div>
   </li>;
 }
 
-export function QuestionReview({ parts, questions, letters, domains, grader, exam, highlights }: {
+export function QuestionReview({ parts, questions, letters, domains, grader, figures, highlights }: {
   parts: readonly ReviewPart[]; questions: ReadonlyMap<string, VersionedQuestions>; letters: readonly string[];
-  domains: readonly SubjectDomain[]; grader: NumericGrader; exam: string;
+  domains: readonly SubjectDomain[]; grader: NumericGrader;
+  /** The package the prompts' figures come from (ADR 0008). */
+  figures?: FigureSource;
   /** The attempt's highlights and notes, painted to read (ADR 0007). */
   highlights: AnnotationStore;
 }) {
@@ -137,7 +139,7 @@ export function QuestionReview({ parts, questions, letters, domains, grader, exa
       tabs={parts.map(part => ({ id: part.module, label: t('sectionTitle', { label: part.label }) }))} />
     {parts.map(part => <div key={part.module} {...tabPanel(PARTS, part.module, selected)} {...data('section', part.label)}>
       {part.module === selected ? <ol class="PlanReview__list">{part.items.map(entry =>
-        <Entry key={entry.item.id} entry={entry} letters={letters} domains={domains} grader={grader} exam={exam} highlights={highlights}
+        <Entry key={entry.item.id} entry={entry} letters={letters} domains={domains} grader={grader} figures={figures} highlights={highlights}
           question={questions.get(part.module)?.items.find(item => item.id === entry.item.id)} />)}</ol> : null}
     </div>)}
   </div>;

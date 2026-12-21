@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" role="img" font-family="sans-serif" font-size="12">
+<title>Sign of the velocity v(t) for t from 0 to 8 seconds</title>
+<rect width="160" height="64" fill="#ffffff"/>
+<g class="line" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="12" y1="36" x2="148" y2="36"/>
+<line x1="12" y1="31" x2="12" y2="41"/>
+<line x1="131" y1="31" x2="131" y2="41"/>
+<line x1="148" y1="31" x2="148" y2="41"/>
+</g>
+<g class="signs" fill="#111111" text-anchor="middle" font-size="16">
+<text x="71.5" y="24">+</text>
+<text x="139.5" y="24">−</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="12" y="56">0</text>
+<text x="131" y="56">7</text>
+<text x="148" y="56">8</text>
+</g>
+</svg>

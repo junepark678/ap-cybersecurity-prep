@@ -1,7 +1,7 @@
 import type { VersionedQuestions } from '../content/generated/versioned-questions';
 import type { BlocksVariant } from './Blocks';
 import type { AnnotationLayer } from './dom-contract';
-import { VersionedBlocks } from './VersionedBlocks';
+import { VersionedBlocks, type FigureSource } from './VersionedBlocks';
 import './PlanBlocks.css';
 
 /** A v2 item's stem block (ADR 0003 section 4). */
@@ -13,12 +13,14 @@ export type PlanBlock = VersionedQuestions['items'][number]['stem'][number];
  * source), and flow diagrams as ordered steps. The plan lab, the framed plan sitting (#435) and its results all draw
  * plan content through this one component, so a formula reads, scrolls and highlights the same wherever it appears.
  *
- * `exam` is kept for the callers' symmetry with the legacy `Blocks`: v2 content has no figures to resolve against it.
+ * `figures` is the package a stem's figures come from (ADR 0008): its catalogue directory and figure inventory, passed
+ * down from the catalogue entry that opened it. Content without figures needs none.
  */
-export function PlanBlocks({ blocks, scope, annotations, variant, class: extra }: {
-  blocks: readonly PlanBlock[]; scope: string; exam?: string; annotations?: AnnotationLayer; variant?: BlocksVariant; class?: string;
+export function PlanBlocks({ blocks, scope, annotations, variant, class: extra, figures }: {
+  blocks: readonly PlanBlock[]; scope: string; annotations?: AnnotationLayer; variant?: BlocksVariant; class?: string;
+  figures?: FigureSource;
 }) {
   return <div class="PlanBlocks">
-    <VersionedBlocks blocks={blocks} scope={scope} annotations={annotations} variant={variant} class={extra} />
+    <VersionedBlocks blocks={blocks} scope={scope} annotations={annotations} variant={variant} class={extra} figures={figures} />
   </div>;
 }
