@@ -186,7 +186,7 @@ def _clues(text: Text) -> set[Clue]:
         for lhs, rhs in pairwise(sides):
             if lhs and rhs and any(is_number(t) or t in "+-*/^" for t in (*lhs, *rhs)):
                 clues.add(("worked-equation", (*lhs, "=", *rhs)))
-    for match in _VALUE_UNIT.finditer(" ".join(tokens)):
+    for match in _VALUE_UNIT.finditer(text.quantity_text):
         value = (match["value"] or (match["sign"] or "") + match["amount"]).translate(
             _QUANTITY_PUNCTUATION
         )

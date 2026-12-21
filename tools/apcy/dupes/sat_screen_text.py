@@ -14,6 +14,7 @@ from apcy.sat_items import passage_blocks, stem_blocks
 
 _FORMULA = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
 _TEX_TEXT = re.compile(r"\\(?:text|mathrm)\{([^{}]+)\}")
+_GROUPED_NUMBER = re.compile(r"(?<![\d.])\d{1,3}(?:(?:,|\{,\})\d{3})+(?!\d)")
 NUMBER = r"(?:\d+(?:\.\d+)?|\.\d+)"
 _NUMBER_TOKEN = re.compile(NUMBER)
 _WORD = r"[^\W\d_][\w]*(?:['’][^\W\d_][\w]*)*"
@@ -68,14 +69,18 @@ def is_number(token: str) -> bool:
     return _NUMBER_TOKEN.fullmatch(token) is not None
 
 
-def _math(source: str, *, masked: bool = False) -> tuple[str, ...]:
+def _math(
+    source: str, *, masked: bool = False, masks: RegistryMasks | None = None
+) -> tuple[str, ...]:
     # TeX text in a formula can be a unit or an axis label. Read it as text.
     parts = _TEX_TEXT.split(source)
     return tuple(
         _MATH_SYMBOL.get(t, t)
         for index, part in enumerate(parts)
         for t in (
-            _prose(part, masked=masked) if index % 2 else formula_tokens(part, literal=not masked)
+            _prose(part, masked=masked, masks=masks)
+            if index % 2
+            else formula_tokens(part, literal=not masked)
         )
     )
 
@@ -86,6 +91,7 @@ class Text:
     masked: tuple[str, ...]
     templates: tuple[tuple[str, ...], ...]
     equations: tuple[tuple[str, ...], ...]
+    quantity_text: str
 
 
 def tokenize(text: str, masks: RegistryMasks | None) -> Text:
@@ -94,23 +100,32 @@ def tokenize(text: str, masks: RegistryMasks | None) -> Text:
     masked: list[str] = []
     templates: list[tuple[str, ...]] = []
     equations: list[tuple[str, ...]] = []
+    quantities: list[str] = []
     for index, part in enumerate(_FORMULA.split(_fold(text))):
         if part is None:  # one capture for each TeX delimiter pair
             continue
         if index % 3:
             expression = _math(part)
-            template = _math(part, masked=True)
-            literal.extend(expression)
+            template = _math(part, masked=True, masks=masks)
             masked.extend(template)
             if template:
                 templates.append(template)
             if "=" in expression:
                 equations.append(expression)
         else:
-            literal.extend(_prose(part))
+            expression = _prose(part)
             masked.extend(_prose(part, masked=True, masks=masks))
             equations.extend(_math(match[0]) for match in _PLAIN_EQUATION.finditer(part))
-    return Text(tuple(literal), tuple(masked), tuple(templates), tuple(equations))
+        literal.extend(expression)
+        # Only quantities ignore digit grouping. Keep list punctuation, including
+        # the difference between "12,000" and "12, 000", in the other streams.
+        digits = _GROUPED_NUMBER.sub(lambda m: re.sub(r"\D", "", m[0]), part)
+        if digits != part:
+            expression = _math(digits) if index % 3 else _prose(digits)
+        quantities.extend(expression)
+    return Text(
+        tuple(literal), tuple(masked), tuple(templates), tuple(equations), " ".join(quantities)
+    )
 
 
 Line = tuple[str, str]

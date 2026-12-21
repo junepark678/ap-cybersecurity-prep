@@ -324,3 +324,38 @@ def test_unreadable_inventory_and_repeated_ids_fail(tmp_path: Path) -> None:
     duplicate.write_text("schema_version: 1\n", encoding="utf-8")
     with pytest.raises(ValueError, match="item schema"):
         screen(root, tmp_path / "registry.yaml")
+
+
+@pytest.mark.parametrize("command", ["text", "mathrm"])
+def test_registered_names_in_tex_text(tmp_path: Path, command: str) -> None:
+    report = audit(
+        tmp_path,
+        item(A, rf"Find \(P(\{command}{{Alder Pond}})\)."),
+        item(B, rf"Find \(P(\{command}{{Birch Pond}})\)."),
+        registry={"namespaces": {"sat-1": {"settings": ["Alder Pond", "Birch Pond"]}}},
+    )
+    hit = rows(report, "prompt-similarity")[A, B]
+    assert hit["score_ppm"] == 1_000_000
+    assert hit["evidence"]["stream"] == "masked"
+    assert set(rows(report, "math-template")) == {(A, B)}
+    assert not rows(report, "stem-identical")
+
+
+@pytest.mark.parametrize(
+    ("key", "equivalent", "different", "expected"),
+    [
+        ("12,000 feet", "12000 feet", "17,000 feet", "12000 feet"),
+        (r"\(12{,}000\) feet", "12000 feet", "0 feet", "12000 feet"),
+        ("$1,234,567.50", "1234567.5 dollars", "$1,234", "2469135/2 dollars"),
+        ("10, 500 feet", "500 feet", "10500 feet", "500 feet"),
+    ],
+)
+def test_grouped_quantity_clues(
+    tmp_path: Path, key: str, equivalent: str, different: str, expected: str
+) -> None:
+    a = item(A, "Pick the distance.", options=[key, "7", "8", "9"])
+    found = rows(audit(tmp_path, a, item(B, equivalent), item(C, different)), "key-leak")
+    assert set(found) == {(A, B)}
+    assert found[A, B]["evidence"]["matches"] == [
+        {"kind": "value-with-unit", "source": "key", "target": "stem", "text": expected}
+    ]
