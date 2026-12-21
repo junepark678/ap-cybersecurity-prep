@@ -30,15 +30,15 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. ______ high-desert moss can survive months dried out, then green after rain.
+  - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. Researchers distinguish those states when assessing recovery after drought. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "For instance, the moss remains alive while dried, then resumes growth after rain."
-  B: "Meanwhile, the moss continues growing while dried, then resumes growth after rain."
-  C: "Therefore, the moss remains alive while dried, so it must have grown throughout the drought."
-  D: "Similarly, rain reveals the moss endured dry months, with green color marking uninterrupted growth."
+  A: "For instance, high-desert moss survives months dried out, then greens after rain."
+  B: "Meanwhile, high-desert moss continues growing while dried, then greens after rain."
+  C: "Therefore, high-desert moss must have grown throughout the drought before greening after rain."
+  D: "Similarly, high-desert moss greens after rain, revealing that growth continued during the dry months."
 key: A
 support:
   quotes:
@@ -46,7 +46,7 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The prior claims distinguish survival during dormancy from the return of growth after rain. The example supports both parts: the moss remains alive while dried, and greening marks renewed activity. For instance introduces a case illustrating that distinction. Choice B uses the right relation but wrongly says growth continues during dormancy; C gives the appropriate inference about survival but claims growth continued; D correctly notes survival but wrongly treats the rain as merely revealing ongoing growth.
+    Choice A is correct. The prior claims distinguish survival during dormancy from the return of growth after rain. Choice A supplies a high-desert example that supports both parts: the moss survives while dried, and greening marks renewed activity. For instance introduces that illustration. Choice B uses the right relation but wrongly says growth continues during dormancy; C wrongly infers that growth continued; D correctly notes survival but wrongly treats the rain as merely revealing ongoing growth.
 - type: paragraph
   text: >-
     Choice B's transition suits an accompanying event, but its claim that growth continues while dried contradicts dormancy. Choice C wrongly presents continued growth as a consequence, despite correctly recognizing survival. Choice D's comparison is not the needed example, and its claim that green color marks uninterrupted growth confuses resumed activity with growth during dormancy.
@@ -59,4 +59,4 @@ distractors:
   note: The survival inference is sound, but the sentence incorrectly says the moss grew throughout the drought.
 - option: D
   error: likeness-for-example
-  note: The sentence correctly implies survival through dry months, but wrongly says growth was uninterrupted.
+  note: The sentence wrongly says growth continued during the dry months instead of resuming after rain.
