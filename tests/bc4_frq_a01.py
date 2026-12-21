@@ -118,7 +118,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "b1 non-earning example must identify the omitted outer disk",
     )
     for part_id, prefix in (("a", "1.333"), ("b", "13.404"), ("c", "1.066")):
-        earns = part_of(item, part_id)["rubric"][1]["earns"].lower()
+        point = part_of(item, part_id)["rubric"][1]
+        earns = point["earns"].lower()
         need(
             "longer decimal answer earns credit" in earns
             and "first three digits after the decimal point agree with the unrounded reference"
@@ -126,6 +127,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
             and "regardless of later digits" in earns
             and f"accepted longer answers begin {prefix}" in earns,
             f"{part_id}2 must specify the exact longer-decimal rule and permitted prefix",
+        )
+        need(
+            "equivalent exact evaluated value" in earns
+            and "without the requested decimal" in earns
+            and "correct" in earns
+            and "setup is shown" in earns
+            and "setup alone does not earn" in earns,
+            f"{part_id}2 must award exact values only with setup and evaluation",
         )
     c2 = part_of(item, "c")["rubric"][1]
     need(
