@@ -5,6 +5,10 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { distDir } from './support/paths.ts';
+import {
+  assistiveClick, characterMiddle, collected, countedClick, doubleClickReleasedAt, drag, holdWeakly, onePixelDrag, outside, pressEnterOn,
+  scriptedClickInside, selectedText, selectionReaches, shiftClick,
+} from './support/choice-gestures.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
 /**
@@ -202,6 +206,228 @@ test('choice items draw the profile\'s four letters as one radio group, and mark
   await expect(cells.first()).toHaveClass(/QuestionCell--marked/);
   await expect(cells.nth(1)).toHaveClass(/QuestionCell--blank/);
   await shot('review-choice', 'viewport');
+});
+
+test.describe('a gesture that selects text in a choice changes nothing (#447, ADR 0005 section 5)', () => {
+  // fx-branch question 1: each option's text is its letter.
+  const ITEM = 'fx-branch-r1-q01';
+  const choice = (page: Page, letter: string) => page.locator(`.PlanLab__choices .Choice[data-option="${letter}"]`);
+  const words = (page: Page, letter: string) => choice(page, letter).locator('.Choice__text');
+  const savedChoice = async (page: Page) => (JSON.parse(await labRecord(page, 'fx-branch') ?? '{}') as { choices?: Record<string, string> }).choices?.[ITEM] ?? null;
+  /** C chosen and saved: where each gesture starts. */
+  async function chosenC(page: Page, appUrl: string) {
+    await openLab(page, appUrl, 'form=fx-branch');
+    await choice(page, 'C').click();
+    await expect.poll(() => savedChoice(page)).toBe('C');
+  }
+  /** The answer on screen and as saved; the plan lab draws no strikes. */
+  async function expectState(page: Page, selected: string | null) {
+    for (const letter of ['A', 'B', 'C', 'D']) await expect(choice(page, letter), `${letter} checked`).toHaveAttribute('aria-checked', String(letter === selected));
+    await expect(page.locator('.PlanLab__choices .Choice--eliminated')).toHaveCount(0);
+    await expect.poll(() => savedChoice(page)).toBe(selected);
+  }
+  async function expectAfterReload(page: Page, selected: string | null) {
+    await page.reload();
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    await expect(page.locator('.PlanLab__choices')).toBeVisible();
+    await expectState(page, selected);
+  }
+  /** The middle of B's text, and a point in the gap between B and C, outside every choice. */
+  async function points(page: Page) {
+    const middle = await characterMiddle(words(page, 'B'), 0);
+    const [b, c] = [await choice(page, 'B').boundingBox(), await choice(page, 'C').boundingBox()];
+    const gap = { x: Math.round(middle.x), y: Math.round((b!.y + b!.height + c!.y) / 2) };
+    expect(await outside(page, gap, '.Choice'), 'the gap is outside every choice').toBe(true);
+    return { text: { x: Math.round(middle.x), y: middle.y }, gap };
+  }
+
+  test('a double or triple click, with the second press released on the choice or in the gap below it, after a reload too (R19)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    await words(page, 'B').dblclick();
+    await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s text').toBe(true);
+    await words(page, 'B').click({ clickCount: 3 });
+    await expectState(page, 'C');
+    const { text, gap } = await points(page);
+    await doubleClickReleasedAt(page, text, gap);
+    await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B'))).toBe(true);
+    await expectAfterReload(page, 'C');
+    // A single click still chooses at once, and so does the keyboard.
+    await words(page, 'B').click();
+    await expect(choice(page, 'B'), 'no wait for a second click').toHaveAttribute('aria-checked', 'true', { timeout: 250 });
+    await expectState(page, 'B');
+    await choice(page, 'D').focus();
+    await page.keyboard.press('Space');
+    await expectState(page, 'D');
+  });
+
+  test('a 1 px drag across a character, after a reload too (R20)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    await onePixelDrag(page, words(page, 'B'), 0);
+    await expectState(page, 'C');
+    expect(await selectedText(page), 'the one character').toBe('B');
+    await expectAfterReload(page, 'C');
+  });
+
+  test('a Shift-click that extends a selection in the chosen choice does not clear it, after a reload too (R20)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    // B chosen by a plain click, which leaves the caret before its letter; a Shift-click past the letter extends the
+    // selection over it and must not clear B (DEC-33).
+    const middle = await characterMiddle(words(page, 'B'), 0);
+    const box = (await words(page, 'B').boundingBox())!;
+    await page.mouse.click(Math.round(box.x + 1), middle.y);
+    await expectState(page, 'B');
+    await shiftClick(page, { x: Math.round(middle.x) + 3, y: middle.y });
+    await expectState(page, 'B');
+    expect(await selectedText(page), 'the Shift-click selected the letter').toBe('B');
+    await expectAfterReload(page, 'B');
+  });
+
+  test('assistive technology chooses even after a drag left text selected in the choice, after a reload too (R22)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const { text, gap } = await points(page);
+    await drag(page, { x: text.x - 3, y: text.y }, gap);
+    await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B'))).toBe(true);
+    await assistiveClick(choice(page, 'B'));
+    await expectState(page, 'B');
+    await expectAfterReload(page, 'B');
+  });
+
+  for (const [name, key, start] of [['Enter', 'Enter', 'C'], ['Space', 'Space', null]] as const) {
+    test(`${name} on the choice while a press that selects its text is held keeps that answer, after a reload too (R24)`, async ({ page, appUrl }) => {
+      // From C chosen, or (Space) from no answer at all.
+      if (start) await chosenC(page, appUrl);
+      else await openLab(page, appUrl, 'form=fx-branch');
+      await expectState(page, start);
+      // A press on B's letter held after a 1 px move across its middle, which selects it.
+      const middle = await characterMiddle(words(page, 'B'), 0);
+      await page.mouse.move(Math.floor(middle.x), middle.y);
+      await page.mouse.down();
+      await page.mouse.move(Math.floor(middle.x) + 1, middle.y);
+      expect(await selectedText(page), 'the held press selects B\'s letter').toBe('B');
+      await expect(choice(page, 'B'), 'the press focused B').toBeFocused();
+      await page.keyboard.press(key);
+      await expectState(page, 'B');
+      // The release ends a press begun before that answer: it puts nothing back.
+      await page.mouse.up();
+      await expectState(page, 'B');
+      await expectAfterReload(page, 'B');
+    });
+  }
+
+  test('assistive technology choosing between the clicks of a double click keeps its answer, after a reload too (R25)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const { text } = await points(page);
+    await page.mouse.click(text.x, text.y);
+    await expectState(page, 'B');
+    await assistiveClick(choice(page, 'A'));
+    await expectState(page, 'A');
+    await countedClick(page, 2);
+    await expectState(page, 'A');
+    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s letter').toBe(true);
+    await expectAfterReload(page, 'A');
+  });
+
+  test('assistive technology choosing during the second press keeps its answer through a third click, after a reload too (R25)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const { text } = await points(page);
+    await page.mouse.click(text.x, text.y);
+    await expectState(page, 'B');
+    await page.mouse.down({ clickCount: 2 });
+    await assistiveClick(choice(page, 'A'));
+    await expectState(page, 'A');
+    await page.mouse.up({ clickCount: 2 });
+    await expectState(page, 'A');
+    await countedClick(page, 3);
+    await expectState(page, 'A');
+    expect(await selectionReaches(choice(page, 'B')), 'the triple click selected B\'s text').toBe(true);
+    await expectAfterReload(page, 'A');
+  });
+
+  test('assistive technology chooses while a press that selects text is held, and that press then chooses nothing (R22)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const d = await characterMiddle(words(page, 'D'), 0);
+    await page.mouse.move(Math.floor(d.x), d.y);
+    await page.mouse.down();
+    await page.mouse.move(Math.floor(d.x) + 40, d.y, { steps: 4 });
+    expect(await selectionReaches(choice(page, 'D')), 'the held press selects D\'s letter').toBe(true);
+    await assistiveClick(choice(page, 'A'));
+    await expectState(page, 'A');
+    await page.mouse.up();
+    await expectState(page, 'A');
+    await expectAfterReload(page, 'A');
+  });
+
+  test('a script clicking the choice inside the first click keeps its change, after a reload too (R29)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const { text } = await points(page);
+    // Inside the first click's dispatch a script clicks B again, which clears it (DEC-33).
+    await scriptedClickInside(page, '.PlanLab__choices .Choice[data-option="B"]', '.PlanLab__choices .Choice[data-option="B"]');
+    await page.mouse.click(text.x, text.y);
+    await expectState(page, null);
+    await countedClick(page, 2);
+    await expectState(page, null);
+    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s letter').toBe(true);
+    await expectAfterReload(page, null);
+  });
+
+  test('Enter on an unrelated control between the clicks of a double click still lets it put the answer back (R30)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const start = await points(page);
+    await page.mouse.click(start.text.x, start.text.y);
+    await expectState(page, 'B');
+    // Mark for Review, from the keyboard: a click with no count that changes no answer.
+    const mark = page.getByRole('button', { name: text.markForReview, exact: true });
+    await pressEnterOn(mark);
+    await expect(mark).toHaveAttribute('aria-pressed', 'true');
+    await expectState(page, 'B');
+    const again = await points(page);
+    await page.mouse.move(again.text.x, again.text.y);
+    await countedClick(page, 2);
+    await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s letter').toBe(true);
+    await expectAfterReload(page, 'C');
+  });
+
+  for (const [name, start, control] of [['Next', 1, 'next'], ['Back', 2, 'back']] as const) {
+    test(`a press held on a choice while ${name} opens another prompt chooses nothing there, after a reload too (R34)`, async ({ page, appUrl }) => {
+      const item = (n: number) => page.locator(`.QuestionPane[data-item="fx-branch-r1-q0${n}"]`);
+      const saved = async () => (JSON.parse(await labRecord(page, 'fx-branch') ?? '{}') as { choices?: Record<string, string> }).choices ?? {};
+      /** Nothing chosen on screen, and no prompt saved with an answer. */
+      const expectBlank = async () => {
+        await expect(page.locator('.PlanLab__choices .Choice[aria-checked="true"]'), 'nothing chosen on screen').toHaveCount(0);
+        await expect.poll(saved).toEqual({});
+      };
+      await openLab(page, appUrl, 'form=fx-branch');
+      if (start === 2) await frame(page).next.click();
+      await expect(item(start)).toBeVisible();
+      const { text: point } = await points(page);
+      await page.mouse.move(point.x, point.y);
+      await page.mouse.down();
+      await pressEnterOn(frame(page)[control]);
+      await expect(item(3 - start)).toBeVisible();
+      expect(await outside(page, point, '.Choice[data-option="B"]'), 'the release lands on the other prompt\'s B').toBe(false);
+      await page.mouse.up();
+      await expectBlank();
+      await page.reload();
+      await expect(item(3 - start)).toBeVisible();
+      await expectBlank();
+    });
+  }
+
+  test('keeps nothing of a prompt left with a gesture unfinished (R26)', async ({ page, appUrl, browserName }) => {
+    await chosenC(page, appUrl);
+    await holdWeakly(choice(page, 'B'), 'B');
+    const { text } = await points(page);
+    // One click, which a second could still join, then Next from the keyboard.
+    await page.mouse.click(text.x, text.y);
+    await pressEnterOn(frame(page).next);
+    await expect(page.locator(`.QuestionPane[data-item="${ITEM}"]`)).toHaveCount(0);
+    await page.mouse.move(5, 5);
+    await expect.poll(collected(page, browserName, 'B'), { timeout: 15_000 }).toBe(true);
+  });
 });
 
 test('a five-option profile draws five choices in one column, the fifth under the fourth at full width (R1)', async ({ page, appUrl, shot }) => {
