@@ -40,10 +40,10 @@ stem:
 - type: paragraph
   text: Which inference best accounts for both the graph’s pattern and the historian’s caution?
 options:
-  A: The program caused the equal increase in both districts.
-  B: Old-name shares rose by 36 points in each district.
-  C: Both new-name shares rose 36 points; form change clouds attribution.
-  D: District B ended 3 points above A, preventing comparison.
+  A: New-name shares rose 34 points in A and 36 in B; the form change clouds attribution.
+  B: New-name shares rose 36 points in A and 34 in B; the form change clouds attribution.
+  C: New-name shares rose 36 points in both districts; the form change clouds attribution.
+  D: Old-name shares fell 34 points in A and 36 in B; the form change clouds attribution.
 key: C
 support:
   quotes:
@@ -52,29 +52,31 @@ support:
   - the graph tracks petition wording
 rationale:
 - type: paragraph
-  text: Choice C is correct. The graph shows 32% to 68% in A and 35% to 71% in B; the simultaneous
-    form change prevents isolating the program’s effect.
+  text: Choice C is correct. The graph gives 68 − 32 = 36 points for A and 71 − 35 = 36 for B. Because
+    the redesigned form also printed official names, the graph cannot isolate the renaming program’s
+    effect.
 - type: paragraph
-  text: Choice A is incorrect. The increases coincide with the program, but the redesigned form
-    also printed official names, so the graph cannot isolate the cause.
+  text: Choice A is incorrect. District A’s new-name share rose 36 points (68 − 32), not 34; B rose
+    36 points. The simultaneous form change still limits attribution.
 - type: paragraph
-  text: Choice B is incorrect. Old-name shares are complements of the plotted values, so they fell
-    by 36 points in each district.
+  text: Choice B is incorrect. District B’s new-name share rose 36 points (71 − 35), not 34; A also
+    rose 36 points. The simultaneous form change still limits attribution.
 - type: paragraph
-  text: 'Choice D is incorrect. The after values remain comparable: the graph shows 68% in A and
-    71% in B.'
+  text: 'Choice D is incorrect. Old-name shares are the complements: they fell 36 points in A (68
+    − 32) and 36 in B (65 − 29), not 34 and 36. The simultaneous form change still limits attribution.'
 distractors:
 - option: A
-  error: causal-and-population-overreach
-  note: The increases coincide with the program, but the redesigned form also printed official names,
-    so the graph cannot isolate the cause.
+  error: miscalculates-district-a-change
+  note: District A’s new-name share rose 36 points (68 − 32), not 34; B rose 36 points. The simultaneous
+    form change still limits attribution.
 - option: B
-  error: reverses-trend
-  note: Old-name shares are complements of the plotted values, so they fell by 36 points in each
-    district.
+  error: miscalculates-district-b-change
+  note: District B’s new-name share rose 36 points (71 − 35), not 34; A also rose 36 points. The
+    simultaneous form change still limits attribution.
 - option: D
-  error: misreads-baseline
-  note: 'The after values remain comparable: the graph shows 68% in A and 71% in B.'
+  error: miscalculates-complement-changes
+  note: 'Old-name shares are the complements: they fell 36 points in A (68 − 32) and 36 in B (65
+    − 29), not 34 and 36. The simultaneous form change still limits attribution.'
 figure:
   spec: figures/sat-2-r2-upper-q12.fig.yaml
   svg: figures/sat-2-r2-upper-q12.svg
