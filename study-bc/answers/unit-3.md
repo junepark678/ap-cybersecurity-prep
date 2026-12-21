@@ -25,5 +25,5 @@ The inverse derivative is \(1/f'(2)=-1/4\). The condition is \(f'(2)\ne0\), alon
 ## Choosing among differentiation rules
 
 Use quotient and chain rules. The numerator derivative is \(-2x\sin(x^2)\), so
-[s'\(x\)=\frac{-2x\(x+1\)\sin\(x^2\)-\cos\(x^2\)}{\(x+1\)^2}.]
+\[s'(x)=\frac{-2x(x+1)\sin(x^2)-\cos(x^2)}{(x+1)^2}.\]
 At \(x=1\), this is \((-4\sin1-\cos1)/4\). The denominator remains positive near \(1\), and the negative value agrees with both numerator and denominator contributions decreasing the quotient there.

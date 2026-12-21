@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300">
-<title id="title">Slope field for y prime equals 2 minus x</title>
-<desc id="desc">At each of x equals 0, 1, and 2, slope marks are respectively positive 2, positive 1, and zero at every height.</desc>
-<rect width="420" height="300" fill="#ffffff"/><path d="M55 245H390M75 265V35" stroke="#222" stroke-width="2"/><g stroke="#555555" stroke-width="3" stroke-linecap="round">
-<path d="M120 222l24-28M120 172l24-28M120 122l24-28M120 72l24-28"/>
-<path d="M220 208l24-24M220 158l24-24M220 108l24-24M220 58l24-24"/>
-<path d="M320 208h32M320 158h32M320 108h32M320 58h32"/>
-</g><g font-family="sans-serif" font-size="16" fill="#222"><text x="112" y="270">x=0</text><text x="212" y="270">x=1</text><text x="312" y="270">x=2</text><text x="380" y="250">x</text><text x="55" y="45">y</text></g></svg>
+<title id="title">Slope field for y prime equals x minus y</title>
+<desc id="desc">At coordinates x and y equal to minus 1, 0, and 1, each short segment has slope x minus y. Horizontal and vertical coordinate scales are equal.</desc>
+<rect width="420" height="300" fill="#ffffff"/>
+<path d="M45 150H375M210 270V30" stroke="#222" stroke-width="2"/>
+<g stroke="#555555" stroke-width="3" stroke-linecap="round">
+<path d="M94 64l12 24M204 64l12 12M314 64h16"/>
+<path d="M94 144l12 12M204 150h16M314 156l12-12"/>
+<path d="M94 224h16M204 236l12-12M314 236l12-24"/>
+</g>
+<g font-family="sans-serif" font-size="14" fill="#222">
+<text x="84" y="285">x=−1</text><text x="200" y="285">x=0</text><text x="310" y="285">x=1</text>
+<text x="22" y="69">y=1</text><text x="22" y="155">y=0</text><text x="22" y="241">y=−1</text>
+<text x="378" y="155">x</text><text x="214" y="24">y</text>
+</g></svg>

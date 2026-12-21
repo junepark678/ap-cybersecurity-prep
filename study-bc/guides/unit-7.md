@@ -14,11 +14,11 @@ A slope field assigns the slope \(dy/dx\) at points \(x,y\). A solution curve fo
 
 ### Worked example
 
-For \(y' = x-y\), (y\(0\)=1), the field slope at (\(0,1\)) is \(-1\), at (\(1,1\)) it is \(0\), and at (\(1,0\)) it is \(1\). The solution therefore initially falls, and it is horizontal wherever it crosses \(y=x\).
+For \(y'=x-y\), the slope at each point is its x-coordinate minus its y-coordinate. At \((-1,1)\) it is \(-2\), at \((0,0)\) it is \(0\), and at \((1,-1)\) it is \(2\). The field below shows slopes at x and y values −1, 0, and 1, using equal x and y scales.
 
-![Slope marks for y prime equals 2 minus x. At x equals 0 they rise steeply, at x equals 1 they rise at 45 degrees, and at x equals 2 they are horizontal.](../assets/unit-7-slope-field.svg)
+![Slope field for y prime equals x minus y, with equal x and y scales. At (minus 1, 1), (0, 0), and (1, minus 1), the segments have slopes minus 2, 0, and 2; slope equals x minus y at every point.](../assets/unit-7-slope-field.svg)
 
-Read the three columns by their x labels. Every mark in a column has the same slope. Thus the slope is 2 at x=0, 1 at x=1, and 0 at x=2, independent of y. The text gives the same information as the diagram.
+At (−1,1) the segment falls two units for each unit right; at (0,0) it is horizontal; at (1,−1) it rises two units for each unit right. These values of x−y match the text and diagram.
 
 ### Why it works
 
@@ -62,8 +62,7 @@ Separation gathers all dependence on \(y\) with \(dy\), and all dependence on \(
 
 ### Error check
 
-The solution is positive, consistent with the initial value and exponential form. Differentiating gives \(y'=xy\). Dividing by \(y\) assumes (y
-e0), so check any constant solution \(y=0\) separately when relevant.
+The solution is positive, consistent with the initial value and exponential form. Differentiating gives \(y'=xy\). Dividing by \(y\) assumes \(y\ne0\), so check any constant solution \(y=0\) separately when relevant.
 
 [Practice separable differential equations](../practice/unit-7.md#separable-differential-equations)
 
