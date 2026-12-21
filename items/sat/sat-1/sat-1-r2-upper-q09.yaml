@@ -32,15 +32,15 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At the invented Maddox Memory Laboratory, psychologists had volunteers learn forty pairs of unrelated words. Half then slept for eight hours; half stayed awake. At the end of the session, each volunteer marked the pairs they could already recall with confidence. The next day, the sleepers recalled a larger share of pairs overall. Among pairs marked as confidently recalled, the two groups' shares were nearly equal; among the rest, the sleepers recalled about three quarters and the others about half.
+  - At the invented Maddox Memory Laboratory, psychologists had volunteers learn forty pairs of unrelated words. Right after learning, each volunteer marked the pairs they could already recall with confidence. Half then slept for eight hours; half stayed awake. The next day, the sleepers recalled a larger share of pairs overall. Among pairs marked as confidently recalled, the two groups' shares were nearly equal; among the rest, the sleepers recalled about three quarters and the others about half.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
   A: The sleepers' higher recall overall shows that sleep improves memory for any pair that was learned earlier in the day.
-  B: In this experiment, the sleepers' advantage appeared among the pairs they were confident of, not among the pairs they were unsure of.
-  C: The volunteers who stayed awake forgot most of the pairs they had not been confident of at the end of the learning session.
-  D: In this experiment, the sleepers' advantage appeared among pairs they were unsure of at the end of learning, not among pairs they were confident of.
+  B: In this experiment, the sleepers' clear advantage came from the pairs they had been confident of, not the pairs they had not been confident of.
+  C: The volunteers who stayed awake forgot most of the pairs they had not been confident of right after learning.
+  D: In this experiment, the sleepers' clear advantage came from the pairs they had not been confident of, not the pairs they had been confident of.
 key: D
 support:
   quotes:
@@ -48,16 +48,16 @@ support:
   - among the rest, the sleepers recalled about three quarters and the others about half
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sleepers recalled a larger share overall, but the text says that the two groups' shares were nearly equal for the pairs marked as confidently recalled and differed only for the pairs not so marked, where the sleepers recalled about three quarters and the others about half.
+  text: Choice D is correct. The sleepers recalled a larger share overall, but the text says that the two groups' shares were nearly equal for the pairs marked as confidently recalled and that the clear difference appeared among the pairs not so marked, where the sleepers recalled about three quarters and the others about half.
 - type: paragraph
-  text: Choice A rests on the overall difference and overlooks the equal shares for the confidently recalled pairs. Choice B reverses which pairs showed a difference. Choice C says that most of the unsure pairs were forgotten, but the text reports that about half were recalled, and failing to recall a pair at the test does not show that it had been recalled before.
+  text: Choice A rests on the overall difference and overlooks that the shares for the confidently recalled pairs were nearly equal. Choice B reverses which pairs showed a difference. Choice C says that most of the unsure pairs were forgotten, but the text reports that about half were recalled, and failing to recall a pair at the test does not show that it had been recalled before.
 distractors:
 - option: A
   error: aggregate-overgeneralized
-  note: Rests on the overall difference alone and ignores that the groups did equally well on the confidently recalled pairs.
+  note: Rests on the overall difference alone and ignores that the two groups' shares were nearly equal for the confidently recalled pairs.
 - option: B
   error: reverses-groups
-  note: Reverses which pairs showed a difference, since the confidently recalled pairs were recalled in nearly equal shares.
+  note: Reverses which pairs showed the difference, since the confidently recalled pairs were recalled in nearly equal shares.
 - option: C
   error: unsupported-forgetting
   note: Says that most of these pairs were lost, but the text reports that about half were recalled, and not recalling a pair does not show it had been recalled before.

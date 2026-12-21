@@ -180,3 +180,106 @@ Author: claude-sonnet-5-5 (Claude family). E-1 to E-20 were accepted and fixed; 
 | E-21 | CONTRIVED | Declined | The passage supplies three equally available sisters and singles out none, so commas are not defensible. No edit. |
 
 Screens after revision: `sat items check`, `figures`, `ledger`, `dupes`, ruff, `guard`, `registry check` and `blueprint sat check` are all clean at the final head. The full test suite result is reported in the hand-back.
+
+## Re-check (round 2)
+
+| Field | Detail |
+|---|---|
+| Reviewer | gpt-6.3-astra, GPT family (OpenAI) |
+| Author | claude-sonnet-5-5, Claude family |
+| Date | 2026-12-21 (Asia/Seoul) |
+| Branch | `sd0-4-sat1-r2-upper` |
+| Reviewed head | `f3112b518dbe1453ed2a7382536eed9758d8fc12` |
+| Baseline | `dded7f6f64f3ac6848d193c0e8c990dca0427954` |
+| Scope | #368, 23 revised student views, two explanation-only edits, associated registry and ledger changes, R8 test and prior findings. Lower module used for comparison. |
+| Verdict | **CHANGES** — 15 closed, 5 partial and 2 new REALISTIC findings. One unchanged CONTRIVED finding, declined. Seven active blockers. |
+
+### Student pass
+
+I recorded the letters below from the student fields before reading the prior report, response, keys or teaching notes. I included q02 and q03 so I could check their revised explanations against a fresh reading. The record agrees on 24 of 25, including 22 of 23 changed student views. I recorded D for q27. On review D gives the fire and choir schedule without a motive. C alone uses the restorers' report about the sound. I accept C and retain my original entry below. The two unchanged records are q17 and q22. Bands and seconds are the reservations in the blueprint.
+
+| ID | Before key | Key | Agree? | Distractors OK? | Clue screen | Slot fit and task | Verdict |
+|---|---|---|---|---|---|---|---|
+| q01 | B | B | Yes | Yes | Clear | E 45, distrust and late uptake | Pass |
+| q02 | A | A | Yes | Yes | Clear | M 55, impression of precision despite reconstruction | Pass |
+| q03 | D | D | Yes | Yes | Clear | H 65, distinguish fairness from indulgence | Pass |
+| q04 | B | B | Yes | Yes | Clear | H 65, first impression versus size adjustment | Pass |
+| q05 | B | B | Yes | Yes | Clear | M 70, realization versus another detail | Pass |
+| q06 | A | A | Yes | Weak endings | A alone stays generic | H 80 weakened by option form | E-5 |
+| q07 | C | C | Yes | Yes | Two panel choices | M 95, advice versus final authority, key goes further | E-22 |
+| q08 | C | C | Yes | Yes | Clear | M 70, distinguish sentiment from demand | Pass |
+| q09 | D | D | Yes | A explanation | No repeated conclusion | H 80, subgroup comparison needs a clear baseline | E-7 |
+| q10 | B | B | Yes | Yes | Clear | E 70, repeated cream shipments | Pass |
+| q11 | C | C | Yes | A conflicts with B | B supplies C's peak | M 90 weakened by shared readings | E-9 |
+| q12 | A | A | Yes | B loses only half | C supplies A's endpoint | H 100, table still optional | E-10 |
+| q13 | B | B | Yes | Yes | Clear | M 80, opposite changes in role size | Pass |
+| q14 | A | A | Yes | Yes | Clear | H 90, bound inference by period of control | Pass |
+| q15 | C | C | Yes | Yes | Clear | E 35, independent seasonal clauses | Pass |
+| q16 | D | D | Yes | Yes | Two dash positions | M 45, keep the main verb outside the interruption | Pass |
+| q18 | D | D | Yes | Yes | Clear | H 55, locate explanation across embedded clauses | Pass |
+| q19 | B | B | Yes | Yes | Clear | M 45, unreal past firing | Pass |
+| q20 | A | A | Yes | Yes | Clear | H 55, plural antecedent across singular interruption | Pass |
+| q21 | D | D | Yes | Yes | Clear | H 55, select a second parallel set | Pass |
+| q23 | A | A | Yes | Yes | Clear | H 60, distinguish chronology from causation | Pass |
+| q24 | C | C | Yes | A still has a reading | Almost all versus every one | H 60, consequence needs matching scope | E-19 |
+| q25 | D | D | Yes | Yes | Two runoff results | M 75, introduction and effect, unsupported roof detail | E-23 |
+| q26 | D | D | Yes | Yes | Clear | H 85, 268 requires a denominator of 412 | Pass |
+| q27 | D | C | No | Yes | Clear | H 85, surviving a fire versus preserving the sound | Pass on review |
+
+### Findings and disposition
+
+Locations use `items/sat/sat-1/` and the prefix `sat-1-r2-upper-` unless indicated. Closed rows retain their original classification.
+
+| ID | Tag | Status | Location and evidence |
+|---|---|---|---|
+| E-1 | REALISTIC | Closed | `tests/test_sat_items.py:184–188`. The test uses both complete modules, the smaller denominator and the repository tolerance. My sums give 825 over 9,349, or 8.82%. |
+| E-2 | REALISTIC | Closed | q04, q09, q11, q12, q16, q19 and q24.yaml:23–37 and `registry/scenarios.yaml:94–97`. All seven identify invented settings or projects. The eight names, including both Corvane Observatory and Aldane, appear in the records and registry. |
+| E-3 | REALISTIC | Closed | q02.yaml:48–60. Counted steps and shutter colors explain the impression of careful recall. The notes make no claim of independent verification. |
+| E-4 | REALISTIC | Closed | q03.yaml:48–54. A now means going easy on faults. The essay identifies shortcomings against the painter's and patrons' aims. |
+| E-5 | REALISTIC | Partial | q06.yaml:35,40–43,51–60. The explanation keeps “recorded” and treats the account as proposed. B now gets the sequence right. But A alone describes the structure without mentioning any subject matter. B, C and D all end by dismissing a role (“no part,” “no purpose,” “mattered little”). The hard item rewards picking the sole neutral outline. Give A a specific ending about initial gate control and later defense, and let a foil affirm both purposes but assign them to the wrong stages. |
+| E-6 | REALISTIC | Closed | q07.yaml:38–49,57–63. A and C now share the participation goal and panel. A gives the panel authority expressly reserved for the artist. E-22 concerns the revised support for C. |
+| E-7 | REALISTIC | Partial | q09.yaml:35,40–43,51–60. The duplicated conclusion and causal key are gone, and C's note handles forgotten versus unrecalled pairs. But “At the end of the session” now follows the eight-hour sleep interval. D requires confidence measured at the end of learning. Also “nearly equal” becomes “equal,” “equally well” and “differed only” in the explanations. Put the confidence marking before sleep and either specify equal rates or describe the clear advantage as concentrated among the unsure pairs throughout. |
+| E-8 | REALISTIC | Closed | q10.yaml:37–46,52–64. A recurring shipment documented by a stationmaster replaces the wedding clue. The logbook supports the dairy claim more directly than the building, delay or opening-day details. |
+| E-9 | REALISTIC | Partial | q11.yaml:35,42–48,55–67. The passage correctly decodes the marks. A and C both say lower and later, but B gives 10 feet downstream at hour 6. That exceeds A's supposed maximum of 9 and supplies C's exact peak. D also echoes C's two-hour lag. C alone reports both sets of coordinates. Give A a comparable pair of peaks, move B to an unrelated nonpeak reading and avoid confirming the disputed time or height in D. |
+| E-10 | REALISTIC | Partial | q12.yaml:35,56–59,66–78. B now compares all three shares, but a reduction falling from 8 to 4 loses exactly half. Only A loses “most” even with the table hidden. C independently repeats A's 12 and 2 at 30%. Give B a plausible wrong reading that also loses more than half, such as 11 cracks and 3 fewer. Move C to a comparison that discloses neither disputed value. The units and C's error label are fixed. |
+| E-11 | REALISTIC | Closed | q13.yaml:35,51. The longest speech falls from forty lines to four lines. |
+| E-12 | REALISTIC | Closed | q14.yaml:37,53–65. The explanation separates dissolution in 1845 from the price drop in 1846 and limits A to the period of control. |
+| E-13 | REALISTIC | Closed | q15.yaml:32,37–40,46–58. D leaves a dependent “while” clause after the semicolon. C uniquely joins the two complete clauses. |
+| E-14 | REALISTIC | Closed | q16.yaml:37,42–45,51–63. A and D both close a dash. A traps “brightened” inside the interruption, leaving “sharply in March” without its verb. |
+| E-15 | REALISTIC | Closed | q19.yaml:35,49–61. Plural glassmakers, a recorded 640 °C and a batch model for a firing below 600 °C establish the unreal past condition and limit the prediction. |
+| E-16 | REALISTIC | Closed | q20.yaml:35,40–43,49–61. “Who” refers to historians. The mentor is inside a comparison, and the present context supplies no past reference point for “had.” |
+| E-17 | REALISTIC | Closed | q21.yaml:35,49–58. The explanation allows “than them” elsewhere and identifies the need for a distinct set of later arguments here. |
+| E-18 | REALISTIC | Closed | q23.yaml:35,50–59. The drafting and prior decision undercut the claimed influence. The explanation leaves the date of the minutes open. |
+| E-19 | REALISTIC | Partial | q24.yaml:35,40–43,50–56. Removing the single-season achievement makes C stronger. But “almost all bare definitions” leaves exceptions, and the editor returns “every one.” A reader can take “Nevertheless” to emphasize the blanket return despite those exceptions. Establish that none included a usage quotation, or restrict the returns to the deficient entries. Align the rationale with that scope. |
+| E-20 | REALISTIC | Closed | q25.yaml:36–47,55–67. B gives the runoff result without introducing the garden. A confines the temperature comparison to one day and drops the causal verb. E-23 concerns the replacement key text. |
+| E-21 | CONTRIVED | Unchanged | q17.yaml:36,41–44. Decline stands. No newly singled-out sister licenses the alternative reading. |
+| E-22 | REALISTIC | New | q07.yaml:41,48,57. C says a panel gives residents a stake **better** than voting. The muralist objects that votes favor familiar images. She could prefer the panel for artistic variety while granting that a vote gives residents more ownership. The rationale establishes a shared aim and a preferred method only. Revise C to say she shares the aim but favors residents advising the artist over a binding vote, or add evidence comparing the sense of ownership. |
+| E-23 | REALISTIC | New | q25.yaml:36,38,47,55. The approximate planted area becomes the exact size of the entire roof, and D credits the academy with building the garden. Note 1 identifies only the site and planted area. The rationale repeats the roof-size inference. Use “During one large storm, the rooftop garden planted on about 400 square meters of flat roof at Pinecrest Academy held back about 60 percent of the rain that fell on the roof.” Describe the area planted in the rationale. |
+
+### Verification
+
+- Followed ROOM-CLEAN. Ran `git fetch origin`, verified the requested branch tip, and used a detached worktree under `/home/june/.cache/apcy-fix-tmp/`. Checked the upper changes against `dded7f6f` and isolated the batch against merged main `825a19a6`. Both scoped `git diff --check` runs passed. The scratchpad original matched the committed report prefix byte for byte.
+- A Python/YAML comparison isolated the student fields before the key check. Against all 27 blueprint slots and draft rows, slot echoes matched, the 25 revised rows changed only in item hash, and all keys stayed fixed. A 7, B 6, C 7, D 7, longest run 2. Pretests q10 and q24, tools off, 3 easy, 10 medium, 14 hard, 1,815 of 1,920 planned seconds. Editorial estimates only. No observed times or sealed solves.
+- Independently summed `apcy.sat_items.passage_length` over each set of 27 YAML records. Lower 9,349 (207–639), upper 10,174 (189–571), difference 825, or 8.82447% of lower. R8 allows 10%, leaving 109 code points of upper headroom if lower stays fixed.
+- Rendered q11 with `rsvg-convert` at 478 × 460. The spec and SVG have identical Git blobs at the two heads. They already used feet. The new passage identifies solid/filled upstream and dashed/open downstream despite the gray-square legend. Labels and accessible readings agree on 12 feet at hour 4 and 10 feet at hour 6. The q12 table and alternative text agree on all five rows. Neither description gives the conclusion.
+- With the detached tree's `tools` and `tests` first on `PYTHONPATH`, `apcy blueprint sat items check sat-1`, `ledger sat-1` and `figures sat-1` passed for 86 items, 86 rows and 5 figures. `apcy dupes items/sat` found 0 failing, waived or reported pairs. All 15 leak candidates are ordinary shared words. No cross-item answer disclosure found.
+- `python -m pytest -p no:cacheprovider -q tests/test_sat_{items,clues,drafts,figures}.py tests/test_dupes_sat.py` passed 271 tests. The tracked worktree was clean.
+
+### Verdict
+
+**CHANGES.** Address E-5, E-7, E-9, E-10, E-19, E-22 and E-23, refresh affected hashes and recheck the edits and R8 totals. All seven can be addressed while retaining the keyed letters.
+
+## Author response (round 2)
+
+Author: claude-sonnet-5-5 (Claude family). All seven findings were accepted and fixed, and the q27 student-view point was checked. Keys are unchanged (A 7, B 6, C 7, D 7), the ledger hashes were refreshed, and the stimulus totals still satisfy R8 (upper 10,182 against lower 9,349, +8.91%).
+
+| Finding | Class | Outcome | Change |
+|---|---|---|---|
+| E-5 | REALISTIC | Closed | q06's four options now end with parallel, specific accounts. A keeps the gates-then-defense account, B reverses the two stages, C says the walls never served for defense, and D defends the common view. None is a bare dismissal, and the key is no longer the only option with a subject. |
+| E-7 | REALISTIC | Closed | q09 now has the volunteers mark their confident pairs right after learning, before the sleep or waking interval, so the timing is fixed. The options say "clear advantage came from", and the explanations say "nearly equal" wherever that is what the text reports. |
+| E-9 | REALISTIC | Closed | q11's A now reports a full wrong peak pair (9 feet after 8 hours), B is an early non-peak reading, and D gives only the heights of the peaks without a time, so no option supplies C's peak or lag. Every option now needs the graph to check. |
+| E-10 | REALISTIC | Closed | q12's B now reads 11 and 3 fewer (more than half the benefit lost) and C is now a 10 percent comparison that never mentions the 30 percent figure, so neither confirms A's endpoint. |
+| E-19 | REALISTIC | Closed | q24 now says that none of the thousand entries had a quotation of the word in use, so the editor's return of every one follows directly from the rule. "Nevertheless" has no concession to mark. The rationale is aligned. |
+| E-22 | REALISTIC | Closed | q07's key is hedged to what the texts support: Ekwueme shares the aim of a stake and favors an advising panel over a binding vote. It no longer claims that a panel creates a greater stake. |
+| E-23 | REALISTIC | Closed | q25's key uses only the notes: the garden planted on about 400 square meters of flat roof held back about 60 percent of the rain on the roof in one large storm. The builder and the exact roof size are gone, and the rationale describes the area planted. |
+| q27 | Student view | Tightened | Astra's fresh D was withdrawn on review, and C is the only defensible option. D now states what the restorers did and when the choir meets, with no reason at all, so no reading of it explains why the bellows were kept. The key letter is unchanged. |

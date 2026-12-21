@@ -37,10 +37,10 @@ stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It gives a common explanation, notes evidence that does not fit it, and offers a revised account that fits that evidence.
-  B: It gives a common explanation, notes evidence that does not fit it, and offers a revised account in which the raiders played no part in the walls' later use.
-  C: It gives a common explanation, notes evidence that does not fit it, and concludes that the walls had no purpose before the raiders came.
-  D: It gives a common explanation, defends it against a challenge from the city's accounts, and concludes that the toll dispute mattered little.
+  A: It gives a common explanation, notes evidence that does not fit it, and offers a revised account in which the walls first asserted control of the gates and later served for defense.
+  B: It gives a common explanation, notes evidence that does not fit it, and offers a revised account in which the walls first served for defense and later asserted control of the gates.
+  C: It gives a common explanation, notes evidence that does not fit it, and offers a revised account in which the walls asserted control of the gates and never served for defense.
+  D: It gives a common explanation, defends it against the evidence of the city's accounts, and concludes that the walls were built to meet the raiders and to defend the gates.
 key: A
 support:
   quotes:
@@ -50,14 +50,14 @@ rationale:
 - type: paragraph
   text: Choice A is correct. The text starts with the common explanation that the walls answered the raiders, notes that work began more than a decade before the first recorded raid, and then offers a reading in which the walls first asserted control of the gates and only later served for defense. The reading is proposed to fit the accounts, not proved.
 - type: paragraph
-  text: Choice B follows the right sequence but denies the raiders any later role, whereas the text says they later gave the walls their defensive purpose. Choice C says the early walls had no purpose, but on the revised reading they were a claim about the gates. Choice D has the text defend the common view against the accounts, which it does not.
+  text: 'Choice B follows the right sequence of explanation, evidence and revision but reverses the stages: on the revised reading the walls first asserted control of the gates and only later served for defense. Choice C says the walls never served for defense, but the text says the raiders later gave them a defensive purpose. Choice D has the text defend the common view against the accounts, which it does not.'
 distractors:
 - option: B
-  error: wrong-later-role
-  note: Follows the right sequence but misstates the revised account, in which the raiders later gave the walls their defensive purpose.
+  error: reversed-stages
+  note: Follows the right sequence of explanation, evidence and revision, but assigns the two purposes to the wrong stages of the walls' history.
 - option: C
   error: overstated-conclusion
-  note: Overstates the revised account, which gives the early walls a purpose, a claim about who controlled the gates.
+  note: Overstates the revised account, in which the raiders later gave the walls a defensive purpose.
 - option: D
   error: reverses-conclusion
   note: Has the text defend the common view, when the text instead sets aside the raiders as the first reason and gives weight to the toll dispute.

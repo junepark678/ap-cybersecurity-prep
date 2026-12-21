@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The editor of the invented Fenrow Regional Dictionary held that no word should be defined without a quotation showing how people actually used it. In 1986, volunteers submitted a thousand new entries, almost all bare definitions. ______ the editor sent every one back to the contributors with a request for a sentence in which the word appeared in ordinary speech.
+  - The editor of the invented Fenrow Regional Dictionary held that no word should be defined without a quotation showing how people actually used it. In 1986, volunteers submitted a thousand new entries, none with a quotation of the word in use. ______ the editor sent every one back to the contributors with a request for a sentence in which the word appeared in ordinary speech.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -47,7 +47,7 @@ support:
   - no word should be defined without a quotation showing how people actually used it
 rationale:
 - type: paragraph
-  text: Choice C is correct. The first sentence states the editor's rule that every word needs a quotation of actual use, the second says that almost all the new entries had none, and the last describes the editor sending every entry back for such a sentence. The action follows from the rule, and Accordingly introduces a consequence.
+  text: Choice C is correct. The first sentence states the editor's rule that every word needs a quotation of actual use, the second says that none of the new entries had one, and the last describes the editor sending every entry back for such a sentence. The action follows from the rule, and Accordingly introduces a consequence.
 - type: paragraph
   text: Choice A would signal that the editor acted despite the rule or the entries, but the editor acts because of them. Choice B would put the action before the entries were submitted, but the entries had to arrive first. Choice D would set the editor's action against what the volunteers did, though it carries out the editor's belief.
 distractors:

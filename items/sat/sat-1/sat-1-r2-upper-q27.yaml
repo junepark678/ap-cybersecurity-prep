@@ -45,7 +45,7 @@ options:
   A: Because a fire in 1955 left the pipes and bellows of the organ at St. Aldric's Chapel intact, the restorers kept the hand-pumped bellows in 2018 and added no electric blower.
   B: The organ at St. Aldric's Chapel was built in 1871 by a local joiner, and the chapel's choir meets to sing there every Thursday evening.
   C: The restorers kept the hand-pumped bellows of the organ at St. Aldric's Chapel because, they wrote, hand pumping gives the pipes a slightly uneven air supply that was part of the original sound.
-  D: A fire in 1955 damaged the case of the organ in St. Aldric's Chapel but left its pipes and bellows intact, and the chapel's choir meets to sing every Thursday evening.
+  D: In 2018 the restorers of the organ at St. Aldric's Chapel kept the hand-pumped bellows and added no electric blower, and the chapel's choir meets to sing there every Thursday evening.
 key: C
 support:
   notes:
@@ -55,7 +55,7 @@ rationale:
 - type: paragraph
   text: 'Choice C is correct. It joins note 3, which says that the restorers kept the hand-pumped bellows and added no electric blower, with note 4, which gives the reason the restorers wrote in their report: uneven air supply that they believed was part of the original sound.'
 - type: paragraph
-  text: Choice A draws on notes 2 and 3 and offers the intact bellows as the reason, but the notes give the restorers' own reason in note 4 and never link the fire to the decision. Choice B draws on notes 1 and 5 and gives background only. Choice D draws on notes 2 and 5 and gives the fire and the choir, but no reason.
+  text: Choice A draws on notes 2 and 3 and offers the intact bellows as the reason, but the notes give the restorers' own reason in note 4 and never link the fire to the decision. Choice B draws on notes 1 and 5 and gives background only. Choice D draws on notes 3 and 5 and reports what the restorers did and when the choir meets, but gives no reason.
 distractors:
 - option: A
   error: reason-not-in-notes
@@ -64,5 +64,5 @@ distractors:
   error: background-without-reason
   note: Gives the builder, the date and the choir's meetings, but says nothing about the restorers or their reason for keeping the bellows.
 - option: D
-  error: history-without-reason
-  note: Reports the fire and the choir's meetings, but gives no reason for keeping the bellows.
+  error: decision-without-reason
+  note: Reports what the restorers did and the choir's meetings, but gives no reason for keeping the bellows.
