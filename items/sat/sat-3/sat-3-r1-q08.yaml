@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q08
+slot:
+  number: 8
+  module: r1
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-claim-synthesis
+  concept: pilot-evaluation
+  evidence_kind: survey-and-analogy
+  direction: conditional-agreement
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - A council is considering restoring a disused canal towpath as a walking route. One planner argues
+      that restoration would reconnect two neighborhoods separated by a fenced industrial parcel. She
+      points to a survey in which residents of both neighborhoods named the canal corridor as a potential
+      direct route, though the survey did not ask whether they would walk there regularly. In her view,
+      the connection itself merits a pilot even before likely usage is known.
+  - label: Text 2
+    paragraphs:
+    - A transport researcher agrees that the proposed route would be shorter on a map, but cautions that
+      distance alone may not make it useful. In a study elsewhere, residents rarely used a shortcut with
+      unsafe crossings; use rose after a crossing was redesigned. The researcher recommends evaluating
+      the canal route with a limited opening and tracking both repeat use and reported safety.
+stem:
+- type: paragraph
+  text: How would the planner most likely respond to the researcher's recommendation?
+options:
+  A: Because residents identified the corridor, the route's safety and repeat use need not be measured.
+  B: A pilot could test the connection while tracking repeat use and safety.
+  C: The earlier study shows that the canal route will be unsafe until its crossing is redesigned.
+  D: A pilot should wait until a survey proves residents will use the path regularly.
+key: B
+support:
+  quotes:
+  - the connection itself merits a pilot
+  - limited opening and tracking both repeat use and reported safety
+rationale:
+- type: paragraph
+  text: Choice B is correct. The planner already favors a pilot despite uncertain usage; the researcher’s
+    safety and repeat-use measures would assess its practical value.
+- type: paragraph
+  text: Choice A is incorrect. The researcher specifically argues that safety and distance affect usefulness
+    and recommends tracking both safety and repeat use.
+- type: paragraph
+  text: Choice C is incorrect. The other path's crossing problem does not establish that the canal route
+    has the same condition.
+- type: paragraph
+  text: Choice D is incorrect. The planner says the connection merits a pilot before regular usage is
+    known.
+distractors:
+- option: A
+  error: ignores-researcher-evidence
+  note: The researcher specifically argues that safety and distance affect usefulness and recommends tracking
+    both safety and repeat use.
+- option: C
+  error: overgeneralizes-analogy
+  note: The other path's crossing problem does not establish that the canal route has the same condition.
+- option: D
+  error: reverses-planner-position
+  note: The planner says the connection merits a pilot before regular usage is known.

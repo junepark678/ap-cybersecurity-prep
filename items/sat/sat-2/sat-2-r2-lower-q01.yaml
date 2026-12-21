@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q01
+slot:
+  number: 1
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: catalog-search
+  evidence_kind: stated-limitations
+  direction: qualified-utility
+passage:
+  kind: text
+  paragraphs:
+  - 'A city archive''s new catalog lets researchers search letters by subject, date, and recipient. The
+    archivist cautions that the system is not a complete account of the collection: several boxes remain
+    uncataloged, and older records sometimes use inconsistent names. Still, she says the catalog is ______
+    for locating correspondence that has already been entered, because its filters narrow a large set
+    of records to a manageable group.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: useful
+  B: comprehensive
+  C: redundant
+  D: arbitrary
+key: A
+support:
+  quotes:
+  - its filters narrow a large set of records to a manageable group
+rationale:
+- type: paragraph
+  text: Choice A is correct. Although the catalog has gaps, its filters do help researchers locate entered
+    letters, so useful fits the limited claim.
+- type: paragraph
+  text: Choice B is incorrect. The uncataloged boxes and inconsistent records prevent the catalog from
+    covering the whole collection.
+- type: paragraph
+  text: Choice C is incorrect. The passage says the filters narrow the records, not that they duplicate
+    another tool.
+- type: paragraph
+  text: Choice D is incorrect. The archive's limitations do not suggest that its searchable entries were
+    chosen at random.
+distractors:
+- option: B
+  error: scope
+  note: The uncataloged boxes and inconsistent records prevent the catalog from covering the whole collection.
+- option: C
+  error: opposite-function
+  note: The passage says the filters narrow the records, not that they duplicate another tool.
+- option: D
+  error: evaluation
+  note: The archive's limitations do not suggest that its searchable entries were chosen at random.

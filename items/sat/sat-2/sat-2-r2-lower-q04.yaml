@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: infrastructure-feasibility
+  evidence_kind: explicit-conditions
+  direction: conditional-value
+passage:
+  kind: text
+  paragraphs:
+  - When a regional council debated whether to restore a disused canal, supporters cited its potential
+    for freight and recreation. The council's engineer found that the route could carry small cargo boats,
+    but only if several locks were repaired and the water supply remained dependable through dry months.
+    The canal's commercial value was therefore ______ on costly work and a condition the council could
+    not fully control.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: independent
+  B: inevitable
+  C: irrelevant
+  D: contingent
+key: D
+support:
+  quotes:
+  - only if several locks were repaired and the water supply remained dependable
+rationale:
+- type: paragraph
+  text: Choice D is correct. The passage makes the canal's commercial value dependent on both repairs
+    and a dependable water supply, so contingent is exact.
+- type: paragraph
+  text: Choice A is incorrect. The value depends on repairs and reliable water, rather than standing apart
+    from them.
+- type: paragraph
+  text: Choice B is incorrect. The conditions are uncertain and include costly work, so commercial success
+    is not assured.
+- type: paragraph
+  text: Choice C is incorrect. The text does not dismiss commercial value; it describes conditions required
+    for it.
+distractors:
+- option: A
+  error: dependency-reversal
+  note: The value depends on repairs and reliable water, rather than standing apart from them.
+- option: B
+  error: certainty-inflation
+  note: The conditions are uncertain and include costly work, so commercial success is not assured.
+- option: C
+  error: claim-overreach
+  note: The text does not dismiss commercial value; it describes conditions required for it.

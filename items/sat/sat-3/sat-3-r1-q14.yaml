@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: unstated-character-trait
+  concept: craft-standards
+  evidence_kind: decision-and-outcome
+  direction: prioritize-quality-over-speed
+passage:
+  kind: text
+  paragraphs:
+  - In a story, a ceramics apprentice is asked to glaze a set of bowls for a market. She notices that
+    the workshop’s kiln has been cooling unevenly, leaving the test tiles pale on one side. Although the
+    master potter says the bowls can still be sent, the apprentice keeps them overnight and runs another
+    firing after adjusting the shelf positions. At dawn she finds the colors even, then places the bowls
+    in the market crate without mentioning the delay.
+stem:
+- type: paragraph
+  text: What can most reasonably be inferred about the apprentice?
+options:
+  A: She believes the master potter cannot operate the kiln correctly.
+  B: She puts the quality of her work ahead of finishing on schedule.
+  C: She hopes the market buyers will recognize her personal contribution.
+  D: She plans to leave the workshop because her ideas are ignored.
+key: B
+support:
+  quotes:
+  - keeps them overnight and runs another firing
+rationale:
+- type: paragraph
+  text: Choice B is correct. She reruns the firing despite permission to ship, and the even result suggests
+    she values the finished work’s quality.
+- type: paragraph
+  text: Choice A is incorrect. She adjusts the shelf positions but never criticizes the master’s ability.
+- type: paragraph
+  text: Choice C is incorrect. She does not mention the delay or seek credit for the improved bowls.
+- type: paragraph
+  text: Choice D is incorrect. Nothing indicates that she intends to leave or feels ignored.
+distractors:
+- option: A
+  error: unsupported-judgment
+  note: She adjusts the shelf positions but never criticizes the master’s ability.
+- option: C
+  error: unsupported-recognition
+  note: She does not mention the delay or seek credit for the improved bowls.
+- option: D
+  error: invented-intention
+  note: Nothing indicates that she intends to leave or feels ignored.

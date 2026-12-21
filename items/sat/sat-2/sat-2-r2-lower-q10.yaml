@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q10
+slot:
+  number: 10
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-selection
+  concept: plant-physiology
+  evidence_kind: temporal-measurements
+  direction: support-delayed-effect
+passage:
+  kind: text
+  paragraphs:
+  - At a university greenhouse, researchers moved one group of seedlings from a dry chamber to a humid
+    one halfway through a monthlong trial. A second group stayed in the dry chamber. Both groups received
+    the same amount of light and water, and the researchers measured leaf area every week. The moved seedlings
+    showed little change in leaf area during their first week in humidity, then expanded more quickly
+    in the next two measurements. The comparison helps separate a delayed response to the new air conditions
+    from a steady difference between groups.
+stem:
+- type: paragraph
+  text: Which finding, if true, would most directly support the researchers' interpretation of a delayed
+    response to humidity?
+options:
+  A: Faster leaf growth began after a week in the humid chamber.
+  B: The moved seedlings were larger than the other group before the trial began.
+  C: Both groups received equal light and water throughout the month.
+  D: The seedlings in the dry chamber had leaves of several different shapes.
+key: A
+support:
+  quotes:
+  - The moved seedlings showed little change in leaf area during their first week in humidity, then expanded
+    more quickly in the next two measurements.
+rationale:
+- type: paragraph
+  text: Choice A is correct. That timing matches the claimed delay after transfer and distinguishes the
+    response from an immediate change.
+- type: paragraph
+  text: Choice B is incorrect. An initial size difference does not support a response that begins after
+    transfer.
+- type: paragraph
+  text: Choice C is incorrect. This confirms controlled conditions but does not show the predicted delayed
+    growth pattern.
+- type: paragraph
+  text: Choice D is incorrect. Leaf shape variation in the comparison group does not establish a delayed
+    response to humidity.
+distractors:
+- option: B
+  error: baseline-confound
+  note: An initial size difference does not support a response that begins after transfer.
+- option: C
+  error: control-not-response
+  note: This confirms controlled conditions but does not show the predicted delayed growth pattern.
+- option: D
+  error: irrelevant-variation
+  note: Leaf shape variation in the comparison group does not establish a delayed response to humidity.

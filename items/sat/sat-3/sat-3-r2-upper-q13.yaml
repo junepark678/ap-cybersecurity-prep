@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q13
+slot:
+  number: 13
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-purpose-from-response
+  concept: repair-judgment-depends-on-interior-view
+  evidence_kind: customer-reaction-and-tool-use
+  direction: make-flaw-visible-before-decision
+passage:
+  kind: text
+  paragraphs:
+  - While repairing a cracked ceramic bowl, Mara matched the glaze on the visible outer surface but left
+    the interior seam unpainted. At the next market, she placed the bowl with its opening turned toward
+    the aisle. Visitors praised the vivid exterior, yet several noticed the pale line inside and asked
+    whether the bowl was unfinished. Mara began carrying a small mirror to show customers how the seam
+    looked from above before they decided whether to buy it. This suggests that Mara recognized ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: buyers' view of the bowl from above could affect their judgment of the repair.
+  B: the bowl's exterior glaze was too vivid for visitors to assess.
+  C: customers could not see the bowl's opening while it faced the aisle.
+  D: the mirror would conceal the seam until after each purchase.
+key: A
+support:
+  quotes:
+  - Mara began carrying a small mirror to show customers how the seam looked from above before they decided
+    whether to buy it.
+rationale:
+- type: paragraph
+  text: Choice A is correct. The mirror lets customers inspect the interior seam, and their questions
+    show that the visible pale line influenced whether they thought the work was complete.
+- type: paragraph
+  text: Choice B is incorrect. Visitors praised the exterior; their questions focused on the pale interior
+    seam.
+- type: paragraph
+  text: Choice C is incorrect. The passage says the opening faced the aisle; the mirror was used to show
+    the seam from above.
+- type: paragraph
+  text: Choice D is incorrect. Mara used the mirror to show the seam before customers decided whether
+    to buy.
+distractors:
+- option: B
+  error: mislocated-concern
+  note: Visitors praised the exterior; their questions focused on the pale interior seam.
+- option: C
+  error: reversed-visibility
+  note: The passage says the opening faced the aisle; the mirror was used to show the seam from above.
+- option: D
+  error: opposite-purpose
+  note: Mara used the mirror to show the seam before customers decided whether to buy.

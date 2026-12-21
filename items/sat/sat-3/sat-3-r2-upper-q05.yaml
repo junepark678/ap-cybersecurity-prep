@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-organization
+  concept: chronological-case-to-qualification
+  evidence_kind: paragraph-progression
+  direction: technology-limitation
+passage:
+  kind: text
+  paragraphs:
+  - In the first part of her essay, a cartographer describes how a river shifted course after a flood,
+    forcing residents to redraw property maps. She then recounts how a later survey used stone markers
+    to restore a stable boundary. The essay's closing section turns to current mapping software, which
+    can update a boundary quickly but cannot decide whose account of an old marker is trustworthy. By
+    moving from a physical change, to a historical remedy, to a modern tool's limits, the essay shows
+    that accurate maps depend on both measurement and judgment.
+stem:
+- type: paragraph
+  text: Which choice best describes the organization of the text?
+options:
+  A: It presents a sequence of increasingly precise measurement techniques and endorses the latest one.
+  B: It contrasts two rivers to show that natural changes make property maps unreliable.
+  C: It follows a boundary problem across time, ending by identifying a limit that technology alone cannot
+    resolve.
+  D: It introduces a modern mapping dispute and then supplies historical details that settle it.
+key: C
+support:
+  quotes:
+  - By moving from a physical change, to a historical remedy, to a modern tool's limits
+rationale:
+- type: paragraph
+  text: Choice C is correct. The passage moves from flood-related boundary change to a historical remedy
+    and then to a current tool whose limitation leads to the concluding point about judgment.
+- type: paragraph
+  text: Choice A is incorrect. The essay does not rank or endorse techniques; it notes a limitation of
+    current software.
+- type: paragraph
+  text: Choice B is incorrect. Only one river is discussed, and the focus is how a boundary was mapped
+    over time.
+- type: paragraph
+  text: Choice D is incorrect. The historical account precedes the modern tool discussion, and the old-marker
+    question remains unresolved by software.
+distractors:
+- option: A
+  error: unsupported
+  note: The essay does not rank or endorse techniques; it notes a limitation of current software.
+- option: B
+  error: wrong-structure
+  note: Only one river is discussed, and the focus is how a boundary was mapped over time.
+- option: D
+  error: reversal
+  note: The historical account precedes the modern tool discussion, and the old-marker question remains
+    unresolved by software.

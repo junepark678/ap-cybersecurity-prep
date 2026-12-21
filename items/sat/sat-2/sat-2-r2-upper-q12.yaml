@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-before-after-concurrent-change
+  concept: petition-name-usage
+  evidence_kind: two-district-bar-graph
+  direction: trend-with-attribution-limit
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian examined whether a street-renaming program affected how often residents used
+    old and new names in council petitions. The graph compares two districts before and after the program;
+    A0 and B0 are before, A1 and B1 after. The districts had similar starting shares, but the program
+    was introduced alongside a new petition form that printed the official street names. The historian
+    cautions that the graph tracks wording in petitions, not residents’ speech outside the council process.
+stem:
+- type: paragraph
+  text: Which inference is best supported by the graph and passage?
+options:
+  A: The program alone caused residents throughout the city to adopt the new names.
+  B: Old-name use increased in both districts after the program.
+  C: New-name use rose in both districts, but the concurrent form change clouds attribution.
+  D: The districts had different starting shares, so their later values cannot be compared.
+key: C
+support:
+  quotes:
+  - tracks wording in petitions, not residents’ speech outside the council process
+rationale:
+- type: paragraph
+  text: Choice C is supported by the rise in both districts. The new form changed at the same time, so
+    the graph cannot isolate the program’s effect; petition wording also does not establish everyday speech.
+- type: paragraph
+  text: Choice A is incorrect. The concurrent form change and petition-only measure block that broad causal
+    conclusion.
+- type: paragraph
+  text: Choice B is incorrect. The graph shows the new-name share increasing, so the old-name share falls.
+- type: paragraph
+  text: Choice D is incorrect. The passage states that starting shares were similar.
+distractors:
+- option: A
+  error: causal-population-overreach
+  note: The concurrent form change and petition-only measure block that broad causal conclusion.
+- option: B
+  error: trend-reversal
+  note: The graph shows the new-name share increasing, so the old-name share falls.
+- option: D
+  error: misreads-baseline
+  note: The passage states that starting shares were similar.
+figure:
+  spec: figures/sat-2-r2-upper-q12.fig.yaml
+  svg: figures/sat-2-r2-upper-q12.svg
+  alt: 'Bar graph: Petitions using new street names. The horizontal axis shows District and period, with
+    the categories A0, A1, B0 and B1; the vertical axis shows Share of petitions (%) from 0 to 100. It
+    shows New name and Old name.'
+  long_description: 'New name by district and period: A0: 32; A1: 68; B0: 35; B1: 71. Old name by district
+    and period: A0: 68; A1: 32; B0: 65; B1: 29.'

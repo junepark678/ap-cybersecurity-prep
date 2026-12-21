@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q10
+slot:
+  number: 10
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: historical-account
+  concept: access-change
+  evidence_kind: records-and-notices
+  direction: expanded-participation
+passage:
+  kind: text
+  paragraphs:
+  - In 1938, a coastal town moved its weekly market from the courthouse square to a covered hall near
+    the rail depot. Some shopkeepers objected that the new site was farther from the main street. Yet
+    freight records show that deliveries of produce became more regular, and market notices soon listed
+    vendors from three neighboring towns. The council minutes mention no formal campaign to attract those
+    sellers; the hall simply gave them a dry place to unload and a predictable schedule for trading.
+stem:
+- type: paragraph
+  text: Which choice best states the central idea of the passage?
+options:
+  A: The council may have moved the market mainly to make the courthouse square quieter.
+  B: Shopkeepers may have persuaded the council to return the market to the main street.
+  C: Rail deliveries may have replaced local growers who once sold produce at the weekly market.
+  D: The hall drew regional vendors with sheltered unloading and a predictable trading schedule.
+key: D
+support:
+  quotes:
+  - vendors from three neighboring towns
+  - Some shopkeepers objected
+rationale:
+- type: paragraph
+  text: Choice D is correct. The new hall offered regular, sheltered unloading, and notices soon included
+    sellers from nearby towns, even as some shopkeepers objected.
+- type: paragraph
+  text: Choice A is incorrect. The passage gives no evidence that reducing noise motivated the move.
+- type: paragraph
+  text: Choice B is incorrect. No return to the main street is described; the market remained in the hall
+    in the account.
+- type: paragraph
+  text: Choice C is incorrect. The records indicate more regular deliveries, while notices show additional
+    vendors, not replacement of growers.
+distractors:
+- option: A
+  error: regional-access
+  note: The passage gives no evidence that reducing noise motivated the move.
+- option: B
+  error: unsupported-motive
+  note: No return to the main street is described; the market remained in the hall in the account.
+- option: C
+  error: invented-reversal
+  note: The records indicate more regular deliveries, while notices show additional vendors, not replacement
+    of growers.

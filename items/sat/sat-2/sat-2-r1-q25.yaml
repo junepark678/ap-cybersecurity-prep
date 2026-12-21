@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q25
+slot:
+  number: 25
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: goal-directed-synthesis
+  concept: garden-network-growth-relevance
+  evidence_kind: selected-notes
+  direction: integrated-purpose
+passage:
+  kind: notes
+  lead: 'A student is preparing a brief introduction to a report on public gardens:'
+  notes:
+  - The first public garden in the city opened in 1912 on a former market lot.
+  - Today, the city maintains 18 public gardens across five districts.
+  - A 2024 survey found that 62 percent of nearby residents visit a public garden at least monthly, indicating
+    that these spaces have become part of many residents’ routines.
+stem:
+- type: paragraph
+  text: The student wants to introduce the report by showing both the growth of the garden network and
+    its current relevance to residents. Which choice best uses relevant information from the notes to
+    accomplish this goal?
+options:
+  A: The first garden opened in 1912 on a former market lot, and the city now maintains 18 gardens across
+    five districts, illustrating the network’s long history.
+  B: The city maintains 18 public gardens across five districts, a broad network that offers residents
+    nearby places to spend time outdoors.
+  C: A 2024 survey found that 62 percent of nearby residents visit a public garden at least monthly, indicating
+    that these spaces have become part of many residents’ routines.
+  D: A citywide network that began with a single garden in 1912 now spans 18 sites in five districts;
+    a recent survey found monthly visits by 62 percent of nearby residents.
+key: D
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice D is correct. This sentence uses the founding date and current count to show growth, then
+    gives the survey result to establish present relevance.
+- type: paragraph
+  text: Choice A is incorrect. This mentions the first garden but omits the network’s growth and residents’
+    current use.
+- type: paragraph
+  text: Choice B is incorrect. The current number and districts show the network’s scale but say nothing
+    about residents’ relevance.
+- type: paragraph
+  text: Choice C is incorrect. The survey indicates current use but omits how the garden network developed
+    and expanded.
+distractors:
+- option: A
+  error: history-only
+  note: This mentions the first garden but omits the network’s growth and residents’ current use.
+- option: B
+  error: count-without-impact
+  note: The current number and districts show the network’s scale but say nothing about residents’ relevance.
+- option: C
+  error: survey-only
+  note: The survey indicates current use but omits how the garden network developed and expanded.
