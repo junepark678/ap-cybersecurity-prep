@@ -28,10 +28,10 @@ provenance:
     objects:
     - Maddox Memory Laboratory
 fingerprint:
-  task_shape: main-idea
+  task_shape: compare-between-group-details
   concept: sleep-benefit-by-subgroup
   evidence_kind: experiment-summary
-  direction: aggregate-versus-subgroup
+  direction: comparing-between-group-details
 passage:
   kind: text
   paragraphs:
@@ -62,8 +62,7 @@ rationale:
     caused it.
 - type: paragraph
   text: >-
-    Choice A reverses the comparison for marked pairs; the groups' shares there were nearly equal, not
-    higher for the awake group. Choice B incorrectly extends the sleep group's advantage to marked pairs,
+    Choice A invents an awake-group advantage for marked pairs; the groups' shares there were nearly equal. Choice B incorrectly extends the sleep group's advantage to marked pairs,
     overlooking their nearly equal shares. Choice C compares marked with unmarked pairs within each group
     instead of comparing the two groups for both classes, and its claim about the awake group's within-group
     shares is unsupported. D alone gives the reported group comparison for both classes.
@@ -71,7 +70,7 @@ distractors:
 - option: A
   error: reverses-groups
   note: >-
-    Reverses the comparison for marked pairs: the text reports nearly equal shares in the two groups.
+    Invents an awake-group advantage for marked pairs; the text reports nearly equal shares in the two groups.
 - option: B
   error: aggregate-overgeneralized
   note: Incorrectly extends the sleep group's advantage to marked pairs, where the groups recalled nearly equal shares.

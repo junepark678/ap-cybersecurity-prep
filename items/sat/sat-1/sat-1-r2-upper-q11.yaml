@@ -27,10 +27,10 @@ provenance:
     settings:
     - Kinnet River
 fingerprint:
-  task_shape: choose-data-to-support-hypothesis
+  task_shape: evaluate-two-threshold-claim
   concept: wetland-lowers-and-delays-peak
   evidence_kind: line-graph
-  direction: support-claim
+  direction: evaluate-both-thresholds
 passage:
   kind: text
   paragraphs:
