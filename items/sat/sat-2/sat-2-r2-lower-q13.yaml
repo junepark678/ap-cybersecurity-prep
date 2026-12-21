@@ -51,27 +51,26 @@ support:
   - The narrator never says whether the family approves
 rationale:
 - type: paragraph
-  text: Choice C is correct. Although she initially refuses the expected melody, she later asks
-    to learn her brother’s altered version and practices it. Her actions suggest that she is choosing
-    how to carry the family tradition forward.
+  text: Choice C is correct. She first refuses the expected melody, then chooses to learn and practice
+    her brother’s altered version, suggesting a personal way to continue the tradition.
 - type: paragraph
-  text: Choice A is incorrect. She engages with a changed version of a family melody, so abandoning
-    all family music is not supported.
+  text: Choice A is incorrect. She responds by learning a changed family melody, so the passage
+    does not support rejecting all music connected to her family.
 - type: paragraph
-  text: Choice B is incorrect. Nothing in the passage suggests that her brother meant to embarrass
-    her; she asks him to teach her version.
+  text: Choice B is incorrect. Nothing suggests an intent to humiliate her; she asks her brother
+    to teach her the altered version he played.
 - type: paragraph
   text: Choice D is incorrect. The narrator leaves the family’s response unstated, so its approval
     cannot be inferred.
 distractors:
 - option: A
   error: overgeneralized-rejection
-  note: She engages with a changed version of a family melody, so abandoning all family music is
-    not supported.
+  note: She responds by learning a changed family melody, so the passage does not support rejecting
+    all music connected to her family.
 - option: B
   error: invented-motive
-  note: Nothing in the passage suggests that her brother meant to embarrass her; she asks him to
-    teach her version.
+  note: Nothing suggests an intent to humiliate her; she asks her brother to teach her the altered
+    version he played.
 - option: D
   error: unresolved-outcome-as-fact
   note: The narrator leaves the family’s response unstated, so its approval cannot be inferred.

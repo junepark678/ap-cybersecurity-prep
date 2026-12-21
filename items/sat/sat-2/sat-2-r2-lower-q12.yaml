@@ -31,10 +31,10 @@ passage:
   kind: text
   paragraphs:
   - A town introduced smaller buses that could be requested by phone in several outlying neighborhoods
-    while retaining fixed-route service in the center. Planners recorded monthly rides in both areas
-    before and during the pilot; the bar graph compares those counts. The pilot lasted the same
-    number of months in each period. Because the records count rides rather than unique riders,
-    they show service use, not how many residents benefited.
+    while retaining fixed-route service in the center. Planners compared monthly ride counts from
+    equal-length observation windows before and during the pilot. The bar graph reports those counts
+    for both areas. Because the records count rides rather than unique riders, they show service
+    use, not how many residents benefited.
 stem:
 - type: paragraph
   text: Based on the graph, which comparison best supports the claim that monthly rides increased
@@ -47,7 +47,7 @@ options:
 key: B
 support:
   quotes:
-  - the bar graph compares those counts
+  - monthly ride counts from equal-length observation windows before and during the pilot
 rationale:
 - type: paragraph
   text: Choice B is correct. The graph shows center rides rising from 120 to 140, an increase of
@@ -80,6 +80,6 @@ figure:
   svg: figures/sat-2-r2-lower-q12.svg
   alt: 'Bar graph: Monthly bus rides before and during pilot. The horizontal axis shows Area, with
     the categories Center and Outlying; the vertical axis shows Monthly rides (tens) from 0 to 16.
-    It shows Before pilot and During pilot.'
-  long_description: 'Before pilot by area: Center: 12; Outlying: 4. During pilot by area: Center:
-    14; Outlying: 12.'
+    It shows Before pilot (tens of rides) and During pilot (tens of rides).'
+  long_description: 'Before pilot (tens of rides) by area: Center: 12; Outlying: 4. During pilot
+    (tens of rides) by area: Center: 14; Outlying: 12.'
