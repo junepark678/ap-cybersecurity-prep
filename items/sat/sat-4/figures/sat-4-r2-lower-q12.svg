@@ -31,11 +31,11 @@
 <text x="202" y="464">3</text>
 <text x="258" y="464">4</text>
 </g>
-<polyline class="series" data-series="alder" fill="none" stroke="#111111" stroke-width="2.2" points="90,254 146,206 202,158 258,110"/>
+<polyline class="series" data-series="alder" fill="none" stroke="#111111" stroke-width="2.2" points="90,254 146,190 202,158 258,110"/>
 <circle class="mark" data-series="alder" data-category="1" data-value="12" cx="90" cy="254" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="90" y="245" text-anchor="middle" fill="#111111">12</text>
-<circle class="mark" data-series="alder" data-category="2" data-value="15" cx="146" cy="206" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="197" text-anchor="middle" fill="#111111">15</text>
+<circle class="mark" data-series="alder" data-category="2" data-value="16" cx="146" cy="190" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="181" text-anchor="middle" fill="#111111">16</text>
 <circle class="mark" data-series="alder" data-category="3" data-value="18" cx="202" cy="158" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="202" y="149" text-anchor="middle" fill="#111111">18</text>
 <circle class="mark" data-series="alder" data-category="4" data-value="21" cx="258" cy="110" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>

@@ -24,17 +24,17 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-precision
-  concept: signal-observation-pattern
-  evidence_kind: contrast-between-survival-and-reproduction
-  direction: repeatable-under-condition
+  concept: repeatable-position-response
+  evidence_kind: repeated-condition-response
+  direction: consistent-effect-despite-unknown-source
 passage:
   kind: text
   paragraphs:
   - 'A high-altitude survey station records brief radio bursts from a ridge during clear weather.
-    The bursts stop when the station’s receiver is moved behind a metal panel, then return when
-    it is moved back into the open. Because the station has not yet compared readings from other
-    receivers or weather conditions, the team calls the ridge signal ______: the repeated interruption
-    points to a real pattern, but its source remains uncertain.'
+    Each time its receiver is moved behind a metal panel, the bursts stop; each time it is returned
+    to the open, they resume. The team has not compared other receivers or weather conditions, so
+    it calls the receiver-position effect ______: the response repeats, but the signal’s source
+    remains uncertain.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -46,30 +46,33 @@ options:
 key: D
 support:
   quotes:
-  - The bursts stop when the station’s receiver is moved behind a metal panel, then return when
-    it is moved back into the open
-  - its source remains uncertain
+  - Each time its receiver is moved behind a metal panel, the bursts stop; each time it is returned
+    to the open, they resume.
+  - The team has not compared other receivers or weather conditions
 rationale:
 - type: paragraph
-  text: Choice D is correct. The burst’s disappearance behind the panel and return in the open recur
-    as a pattern, though the team has not established what causes it.
+  text: Choice D is correct. Each time the receiver moves behind the panel the bursts stop, and
+    each time it returns to the open the bursts return. That repeated relationship is consistent
+    even though reception is interrupted and the source is unknown.
 - type: paragraph
-  text: Choice A is incorrect. The signal was not described as appearing at irregular intervals;
-    the change tracks the receiver’s position.
+  text: Choice A is incorrect. The bursts are interrupted, but the blank describes the repeatable
+    relationship between receiver position and reception.
 - type: paragraph
-  text: Choice B is incorrect. The observations establish a repeated pattern, but the source remains
-    uncertain.
+  text: Choice B is incorrect. The repeated observation does not establish the signal’s source;
+    the team has not compared other receivers or weather conditions.
 - type: paragraph
-  text: Choice C is incorrect. The station records the bursts; the passage gives no indication that
-    they cannot be heard.
+  text: Choice C is incorrect. The station records the bursts, and the passage gives no evidence
+    about whether people can hear them.
 distractors:
 - option: A
-  error: misreads-pattern
-  note: The signal was not described as appearing at irregular intervals; the change tracks the
-    receiver’s position.
+  error: confuses-observation-with-relationship
+  note: The bursts are interrupted, but the blank describes the repeatable relationship between
+    receiver position and reception.
 - option: B
   error: overstates-evidence
-  note: The observations establish a repeated pattern, but the source remains uncertain.
+  note: The repeated observation does not establish the signal’s source; the team has not compared
+    other receivers or weather conditions.
 - option: C
   error: wrong-property
-  note: The station records the bursts; the passage gives no indication that they cannot be heard.
+  note: The station records the bursts, and the passage gives no evidence about whether people can
+    hear them.

@@ -75,5 +75,5 @@ figure:
   alt: 'Line graph: Nesting pairs at restored marshes. The horizontal axis shows Spring count, with
     the categories 1, 2, 3 and 4; the vertical axis shows Nesting pairs from 0 to 24. It shows Alder
     and Birch.'
-  long_description: 'Alder by spring count: 1: 12; 2: 15; 3: 18; 4: 21. Birch by spring count: 1:
+  long_description: 'Alder by spring count: 1: 12; 2: 16; 3: 18; 4: 21. Birch by spring count: 1:
     12; 2: 14; 3: 16; 4: 19.'

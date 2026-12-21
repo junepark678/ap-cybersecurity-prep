@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-sentence-word-choice
-  concept: institutional-change
-  evidence_kind: replacement-timeline
-  direction: older-method-displaced
+  concept: overlapping-record-methods
+  evidence_kind: coexisting-methods
+  direction: delayed-replacement
 passage:
   kind: text
   paragraphs:
@@ -49,28 +49,27 @@ support:
   - Only after the new columns proved reliable did the archive stop making duplicates.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The handwritten copies remained in use for several years as clerks
-    checked the printed totals, and only later did the archive stop making duplicates. The new ledger
-    therefore did not immediately replace the older method.
+  text: Choice D is correct. The handwritten copies continued alongside the printed ledger for several
+    years, so the new ledger did not immediately replace the older method.
 - type: paragraph
-  text: Choice A is incorrect. The archive eventually stopped making handwritten duplicates, so
-    the printed ledger did not keep the older method in place permanently.
+  text: Choice A is incorrect. The handwritten copies remained in use during the transition; the
+    change did not immediately keep the older method in use.
 - type: paragraph
-  text: Choice B is incorrect. The passage describes checking the two records side by side, not
-    making the copying process faster.
+  text: Choice B is incorrect. Clerks checked printed totals against handwritten copies; the passage
+    does not say that copying became faster.
 - type: paragraph
-  text: Choice C is incorrect. A ledger records tax information; the blank concerns whether it took
-    the place of the handwritten method.
+  text: Choice C is incorrect. A ledger records tax information, while the blank concerns whether
+    the new method replaced the old one.
 distractors:
 - option: A
-  error: opposite-change
-  note: The archive eventually stopped making handwritten duplicates, so the printed ledger did
-    not keep the older method in place permanently.
+  error: opposite-effect
+  note: The handwritten copies remained in use during the transition; the change did not immediately
+    keep the older method in use.
 - option: B
   error: wrong-effect
-  note: The passage describes checking the two records side by side, not making the copying process
-    faster.
+  note: Clerks checked printed totals against handwritten copies; the passage does not say that
+    copying became faster.
 - option: C
   error: wrong-function
-  note: A ledger records tax information; the blank concerns whether it took the place of the handwritten
-    method.
+  note: A ledger records tax information, while the blank concerns whether the new method replaced
+    the old one.
