@@ -264,7 +264,8 @@ export function* sampleFunction(
     const diverging = (ya > above && yb > above) || (ya < below && yb < below);
     if (!diverging && Math.abs(pixel(yb) - pixel(ya)) <= SAMPLING.jumpPx) return { ...interval, tag: 'ok' };
     const step = yb - ya;
-    if (fn.rounding && !diverging && Math.max(Math.abs(ya), Math.abs(yb)) <= 2 * Math.abs(step)) {
+    const visible = Math.max(ya, yb) >= view.yMin && Math.min(ya, yb) <= view.yMax;
+    if (fn.rounding && visible && !diverging && Number.isFinite(step) && step !== 0) {
       const width = interval.xb - interval.xa;
       const a = interval.xa + width / 4;
       const b = interval.xb - width / 4;
@@ -275,7 +276,7 @@ export function* sampleFunction(
         const rest = right === undefined ? NaN : (right - ya) / step;
         // An odd root can still be steep at the depth limit. A real step cannot account for
         // a significant part of the change in each of three disjoint subintervals.
-        if (part > 0.02 && rest - part > 0.02 && rest < 0.98) return { ...interval, tag: 'ok' };
+        if (Math.min(part, rest - part, 1 - rest) > 1 / 256) return { ...interval, tag: 'ok' };
       }
     }
     return { ...interval, tag: 'jump' };
@@ -976,7 +977,10 @@ export function* sampleFunction(
             const slope = f01 + c * (x1 - x0);
             const vertex = c > 0 ? a1 - slope * slope / (4 * c) : a1;
             const near = a1 * scale <= 1.5 || (c > 0 && vertex <= 0.25 * a1 && Math.abs(slope / (2 * c)) <= x2 - x0);
-            if (near && !roots.some(root => Math.abs(root - x1) <= 2 * dx)) {
+            // A steep corner can look like two straight sides whose extrapolated intersection
+            // is near zero even when a quadratic through the samples has a high minimum.
+            const corner = Math.min(-f01, f12) * Math.min(x1 - x0, x2 - x1) >= 0.25 * a1;
+            if ((near || corner) && !roots.some(root => Math.abs(root - x1) <= 2 * dx)) {
               touches += 1;
               const found = yield* guarded(lowest(x0, x2), x1);
               const limit = found ? yield* guarded(touchLimit(found), found.x) : null;

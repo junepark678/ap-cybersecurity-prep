@@ -22,7 +22,8 @@ type Point = { kinds: string[]; ids: (string | number)[]; touch?: boolean;
 type RecordRow = {
   name: string; rows: string[]; points: Point[]; view?: typeof pointCorpus.defaults.view;
   columns?: number; height?: number; inside?: { in: number[]; out: number[] }[];
-  unsupported?: number[]; overlap?: { found: boolean };
+  notes: { kind: string; ids: (string | number)[]; from?: string; to?: string; y?: string; at?: string }[];
+  malformed?: string[]; unsupported?: number[]; overlap?: { found: boolean };
 };
 
 const oracle = () => JSON.parse(readFileSync(process.env.APCY_ME17_ORACLE!, 'utf8')) as {
@@ -31,6 +32,7 @@ const oracle = () => JSON.parse(readFileSync(process.env.APCY_ME17_ORACLE!, 'utf
   points: Record<string, Record<Axis, string>[]>;
   relations: Record<string, Record<Axis, string>[]>;
   samples: Record<string, Sample[]>;
+  noteCoordinates: Record<string, Record<string, number>[]>;
 };
 
 // Playwright serializes its callback. Only the local bundle below installs this global.
@@ -137,7 +139,7 @@ async function calculus(page: Page, info: TestInfo) {
   await attach(info, 'calculus', { results, errors, worst: maxima(errors) });
 }
 
-async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations') {
+async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations', dropFloorNote = false) {
   const corpus = suite === 'points' ? pointCorpus : relationCorpus;
   const independent = oracle();
   const errors: ReturnType<typeof error>[] = [];
@@ -145,9 +147,37 @@ async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations') 
   for (const row of corpus.records as RecordRow[]) {
     const spec = { ...corpus.defaults, view: row.view ?? corpus.defaults.view,
       columns: row.columns ?? corpus.defaults.columns, height: row.height ?? corpus.defaults.height };
-    const actual = await page.evaluate(({ rows, spec, samples }) =>
-      window.qualificationEngine.graph(rows, spec, 'radians', samples),
-    { rows: row.rows, spec, samples: independent.samples[row.name] ?? [] });
+    const mutate = dropFloorNote && row.rows.length === 1 && row.rows[0] === 'floor(x)';
+    const actual = await page.evaluate(async ({ rows, spec, samples, mutate }) => {
+      const result = await window.qualificationEngine.graph(rows, spec, 'radians', samples);
+      return mutate ? { ...result, notes: result.notes.filter(note => note.kind !== 'zero') } : result;
+    }, { rows: row.rows, spec, samples: independent.samples[row.name] ?? [], mutate });
+    const expectedNotes = row.notes.map(({ from: _from, to: _to, y: _y, at: _at, ids, ...printed }) => ({
+      ...printed, ids: ids.map(id => typeof id === 'number' ? `r${id + 1}` : id),
+    }));
+    const observedNotes = actual.notes.map(note => ({
+      kind: note.kind, ids: 'ids' in note ? note.ids : [],
+      ...(suite === 'points' && note.kind === 'notDrawn' && note.failure ? { code: note.failure.code } : {}),
+      ...(suite === 'points' && (note.kind === 'zero' || note.kind === 'level') ? { fromText: note.fromText, toText: note.toText } : {}),
+      ...(suite === 'points' && note.kind === 'gap' ? { atText: note.atText } : {}),
+    }));
+    expect.soft(observedNotes, `${row.name}: notes`).toEqual(expectedNotes);
+    if (suite === 'points') {
+      actual.notes.forEach((note, index) => {
+        const want = independent.noteCoordinates[row.name][index];
+        if (!want) return;
+        for (const [key, value] of Object.entries(want)) {
+          const got = (note as unknown as Record<string, unknown>)[key];
+          expect.soft(typeof got === 'number' ? Math.abs(got - value) : Infinity, `${row.name}: ${note.kind} ${key}`)
+            .toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(value)));
+        }
+      });
+      for (const id of row.malformed ?? []) {
+        expect.soft(actual.points.some(point => point.ids.includes(id)), `${row.name}: malformed row ${id}`).toBe(false);
+        expect.soft(actual.diagnostics[Number(id.slice(1)) - 1], `${row.name}: malformed row diagnostic`)
+          .toMatchObject({ drawn: false, failure: { code: 'syntax' } });
+      }
+    }
     results.push({ name: row.name, ...actual });
     const coordinates = independent[suite][row.name];
     expect.soft(actual.points, `${row.name}: point count`).toHaveLength(row.points.length);
@@ -177,6 +207,12 @@ async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations') 
     });
     if (suite === 'relations') {
       expect.soft(actual.unsupported, row.name).toEqual(row.unsupported ?? []);
+      for (const index of row.unsupported ?? []) {
+        const diagnostic = actual.diagnostics[index];
+        expect.soft(diagnostic, `${row.name}: unsupported row ${index}`)
+          .toMatchObject({ reason: 'unsupported', drawn: false });
+        expect.soft(diagnostic?.failure?.message, row.name).toMatch(/not graphed|nothing to graph/);
+      }
       row.inside?.forEach((sample, index) => {
         expect.soft(actual.inside[index], row.name).toEqual(sample.in);
         for (const outside of sample.out) expect.soft(actual.inside[index], row.name).not.toContain(outside);
@@ -200,7 +236,7 @@ for (const host of ['standalone', 'timed'] as const) {
       test.setTimeout(90_000);
       await open(page, appUrl, host);
       await page.addScriptTag({ url: new URL('calculator-qualification-engine.js', appUrl).href });
-      await graph(page, info, suite);
+      await graph(page, info, suite, host === 'standalone' && process.env.APCY_ME17_SEED === 'notes');
     });
   }
 
@@ -322,6 +358,12 @@ test('ME1.7 expanded multiple roots probe', async ({ page, appUrl }, info) => {
     { expression: 'x^3-9*x^2+27*x-27', root: 3,
       spec: { view: { xMin: 2.99, xMax: 3.01, yMin: -10, yMax: 10 }, columns: 426, height: 400 } },
   ];
+  for (const columns of [160, 305, 599, 601, 801]) {
+    probes.push(
+      { ...probes[0], spec: { ...probes[0].spec, columns, view: { xMin: 0.5, xMax: 1.5, yMin: -10, yMax: 10 } } },
+      { expression: 'x^3-3*x^2+3*x-1', root: 1, spec: { columns, height: 400, view: { xMin: 0.99, xMax: 1.01, yMin: -10, yMax: 10 } } },
+    );
+  }
   const results = [];
   for (const probe of probes) {
     const result = await page.evaluate(({ expression, spec }) => window.qualificationEngine.graph([expression], spec), probe);
@@ -335,7 +377,7 @@ test('ME1.7 expanded multiple roots probe', async ({ page, appUrl }, info) => {
         `${probe.expression}: an uncertain crossing must be unresolved`).toBe(true);
     } else {
       expect.soft(roots, `${probe.expression}: one crossing root`).toHaveLength(1);
-      expect.soft(Math.abs(roots[0].x - probe.root), probe.expression).toBeLessThanOrEqual(roots[0].xError + 1e-6);
+      expect.soft(Math.abs(roots[0].x - probe.root), probe.expression).toBeLessThanOrEqual(roots[0].xError + 1e-12);
     }
   }
   await attach(info, 'expanded-multiple-roots', results);

@@ -39,6 +39,9 @@ async function graph(rows: string[], spec: SampleSpec, angle: Angle = 'radians',
     ...points, plotMs, totalMs: performance.now() - start, overlap,
     breaks: entries.map(entry => entry.curve?.breaks ?? []),
     unresolved: entries.map(entry => entry.curve?.unresolved ?? []),
+    diagnostics: entries.map(entry => ({
+      reason: entry.reason, failure: entry.failure, drawn: Boolean(entry.curve || entry.relation),
+    })),
     unsupported: compiled.flatMap((fn, index) => !fn.ok && !fn.relation ? [index] : []),
     inside: samples.map(({ x, y }) => entries.flatMap((entry, index) => {
       const shape = entry.relation;

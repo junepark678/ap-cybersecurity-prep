@@ -14,6 +14,9 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], out
   // WOFF2 face whose bytes match the manifest. APCY_FONT_MANIFEST names another manifest (the seeded-failure test).
   const fonts = checkFonts(readManifest().manifest, { release });
   for (const problem of fonts.problems) console.warn(`build: font warning: ${problem}`);
+  if (release) execFileSync(process.execPath, [resolve(import.meta.dirname, 'calculator-qualification-budget.mjs')], {
+    cwd: resolve(import.meta.dirname, '..'), stdio: 'inherit',
+  });
   const { packages, figures, define } = await loadExams();
 
   await rm(dist, { recursive: true, force: true });

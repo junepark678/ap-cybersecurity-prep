@@ -347,3 +347,24 @@ it.each([
   expect(curve.breaks).toEqual([]);
   expect(near(curve.roots, root, dx) || near(curve.unresolved, root, dx)).toBe(true);
 });
+
+it.each([3, 5, 7])('keeps odd root %i continuous after vertical scaling and translation', degree => {
+  for (const columns of [175, 321, 601, 800]) {
+    for (const [text, half, root] of [
+      [`nthroot(x-2,${degree})`, 1, 2],
+      [`10*nthroot(x-2,${degree})`, 10, 2],
+      [`nthroot(x-2,${degree})+1`, 10, 1],
+    ] as const) {
+      const { curve } = sample(text, { ...DEFAULT, yMin: -half, yMax: half }, columns);
+      expect(curve.breaks, `${text} at ${columns}, y ±${half}`).toEqual([]);
+      expect(curve.roots, `${text} at ${columns}, y ±${half}`).toEqual([root]);
+    }
+  }
+});
+
+it.each([321, 800])('finds steep absolute-value roots at %i columns', columns => {
+  const { curve } = sample('1000*abs(x^2-2)', DEFAULT, columns);
+  expect(curve.roots).toHaveLength(2);
+  expect(curve.roots[0]).toBeCloseTo(-Math.SQRT2, 6);
+  expect(curve.roots[1]).toBeCloseTo(Math.SQRT2, 6);
+});

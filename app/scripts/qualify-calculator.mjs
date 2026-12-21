@@ -41,14 +41,14 @@ function positivePassed({ exit, report }, count) {
   return exit === 0 && expected === count && unexpected === 0 && skipped === 0 && flaky === 0;
 }
 
-function negativeFailed({ exit, report }) {
+function negativeFailed({ exit, report }, title, checksMessage) {
   const { expected, unexpected, skipped, flaky } = report.stats;
   if (exit !== 1 || expected !== 0 || unexpected !== 1 || skipped !== 0 || flaky !== 0) return false;
   const spec = report.suites[0]?.specs[0];
   const result = spec?.tests[0]?.results[0];
-  if (spec?.title !== 'ME1.7 standalone scalar corpus' || result?.status !== 'failed' || result.errors.length !== 1) return false;
+  if (spec?.title !== title || result?.status !== 'failed' || result.errors.length !== 1) return false;
   const message = stripVTControlCharacters(result.errors[0].message);
-  return message.startsWith('Error: ME1.7 seeded numeric assertion\n') && /Received:\s+1(?:\s|$)/.test(message);
+  return checksMessage(message);
 }
 
 const config = ['-c', 'playwright.calculator-qualification.config.ts'];
@@ -59,8 +59,13 @@ if (!positivePassed(positive, 18)) {
   process.exitCode = 1;
 } else {
   const negative = run('negative', [spec, ...config, '--project=chromium-file', '--grep=standalone scalar', '--workers=1'], 'standalone');
-  if (!negativeFailed(negative)) {
-    console.error('FAIL: negative control did not fail on the seeded numeric assertion');
+  const notesNegative = run('negative-notes', [spec, ...config, '--project=chromium-file', '--grep=standalone points', '--workers=1'], 'notes');
+  const numericFailed = negativeFailed(negative, 'ME1.7 standalone scalar corpus', message =>
+    message.startsWith('Error: ME1.7 seeded numeric assertion\n') && /Received:\s+1(?:\s|$)/.test(message));
+  const notesFailed = negativeFailed(notesNegative, 'ME1.7 standalone points corpus', message =>
+    message.startsWith('Error: a step function: zero on a stretch, not at a point: notes\n') && message.includes('Array []') && message.includes('"kind": "zero"'));
+  if (!numericFailed || !notesFailed) {
+    console.error('FAIL: negative control did not fail on the expected assertion');
     process.exitCode = 1;
   } else {
     const probes = run('probes', [spec, ...config, '--grep=expanded multiple roots', '--workers=2']);

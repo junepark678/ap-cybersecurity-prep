@@ -34,6 +34,17 @@ def main():
                 ]
                 for row in records
             }
+    with localcontext() as ctx:
+        ctx.prec = 60
+        records = json.loads(points.CORPUS.read_text(encoding="utf-8"))["records"]
+        data["noteCoordinates"] = {
+            row["name"]: [
+                {key: float(points.closed(note[key])) for key in ("from", "to", "y", "at")
+                 if key in note}
+                for note in row["notes"]
+            ]
+            for row in records
+        }
     records = json.loads(relations.CORPUS.read_text(encoding="utf-8"))["records"]
     data["samples"] = {
         row["name"]: [
