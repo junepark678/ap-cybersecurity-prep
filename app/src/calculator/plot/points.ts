@@ -299,7 +299,13 @@ export function* pointsJob(
       if (!(error instanceof Exhausted)) throw error;
       finished = false;
     }
-    if (!finished) found.notes.push({ kind: 'unfinished', ids: [fn.id] });
+    if (!finished) {
+      const missing = curve.roots.filter(x => !points.some(point =>
+        point.ids[0] === fn.id && point.kinds.includes('root') &&
+        Math.abs(point.x - x) <= Math.max(point.xError, context.dx / 8)));
+      if (missing.length) found.notes.push({ kind: 'unresolved', ids: [fn.id], at: missing });
+      found.notes.push({ kind: 'unfinished', ids: [fn.id] });
+    }
     spend(budget, granted);
     notes.push(...found.notes);
   }
@@ -1037,9 +1043,10 @@ function* zerosBeside(
 
 function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, budget: Budget, found: Found): Generator<void> {
   const ids = [fn.id];
-  if (curve.unresolved.length) found.notes.push({ kind: 'unresolved', ids, at: curve.unresolved });
   // Stretches zero to within rounding, with every root, turn and level of the rounding inside them left out.
   const flats = yield* zeroStretches(fn, [fn], curve, ids, context, budget, found);
+  const unresolved = curve.unresolved.filter(x => !inFlat(flats.flats, x, context));
+  if (unresolved.length) found.notes.push({ kind: 'unresolved', ids, at: unresolved });
   if (moreThanListed(curve, flats, context)) found.notes.push({ kind: 'more', ids, what: 'roots' });
 
   // Roots: the sampler's, each checked again, and the ones it joined with a neighbour found again.

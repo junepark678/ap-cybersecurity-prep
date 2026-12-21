@@ -64,12 +64,20 @@ if (!positivePassed(positive, 18)) {
     process.exitCode = 1;
   } else {
     const probes = run('probes', [spec, ...config, '--grep=expanded multiple roots', '--workers=2']);
-    const budget = spawnSync(process.execPath, ['scripts/calculator-qualification-budget.mjs'], {
-      cwd: join(repo, 'app'), encoding: 'utf8',
-    });
-    writeFileSync(join(out, 'budget.json'), budget.stdout ?? '');
-    writeFileSync(join(out, 'budget.log'), budget.stderr ?? '');
-    const passed = positivePassed(probes, 2) && budget.status === 0;
+    const budget = (name, args) => {
+      const result = spawnSync(process.execPath, ['scripts/calculator-qualification-budget.mjs', ...args], {
+        cwd: join(repo, 'app'), encoding: 'utf8',
+      });
+      if (result.error) throw result.error;
+      writeFileSync(join(out, name + '.json'), result.stdout);
+      writeFileSync(join(out, name + '.log'), result.stderr);
+      writeFileSync(join(out, name + '.exit'), String(result.status) + '\n');
+      return { exit: result.status, ...JSON.parse(result.stdout) };
+    };
+    const measured = budget('budget', []);
+    const overCap = budget('budget-negative', ['--seed-over-cap']);
+    const passed = positivePassed(probes, 2) && measured.exit === 0 && overCap.exit === 1 &&
+      overCap.total > overCap.limit && overCap.developmentInputs.length === 0;
     console.log(passed ? 'PASS: calculator browser qualification' : 'FAIL: calculator probes or integrated bundle budget');
     if (!passed) process.exitCode = 1;
   }

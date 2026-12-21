@@ -225,9 +225,9 @@ cannot detect.
   there), is not probed: it costs at most the step times the 2.73e-5 gap. A singular-slope end with a jump
   (`floor(x + 0.000005) + sqrt(1 - x)` on [0, 1] is 0.6666667 for 0.6666717) is the known case (R19), left to #351.
   Split the interval at the jump.
-* **Finite outer resolution.** The outer probe is 2^-30 of the outer gap from the limit (about 2.5e-14 of the
+* **Finite outer resolution.** The outer probe is 2^-30 of the outer gap from the limit (approximately 2.54e-14 of the
   interval for a gap of 2.7e-5), and a jump nearer a limit than that falls between the limit and the probe:
-  `integral(floor(x + 1e-14), 0, 1)` is 0 for 1e-14 (the missed area is at most the step times 2.5e-14). Between
+  `integral(floor(x + 1e-14), 0, 1)` is 0 for 1e-14 (the missed area is at most the step times approximately 2.54e-14). Between
   about 1e-10 and 1e-8 of a limit the plain jump is `notConverged` or accurate (the jump is found, but its
   area is not resolved within the leaf limits for every scale: of the 36 scaled cases of
   `floor(x+2e-8)`, `floor(x+0.99999998)` and the same with `+ x`, 27 are accurate and 9 are `notConverged`),
@@ -297,3 +297,13 @@ cmp "$OUT/worktree.json" "$OUT/clean.json" && echo identical
 `unshare` (a kernel without user namespaces), disconnect the machine instead; the tests themselves open no sockets.
 The fixture output covers the pinned calculus records, the examples of this document and every row of the frozen
 corpus.
+
+## Graph sampling limitations recorded in ME1.7
+
+These limits concern the bounded numerical plot at a particular viewport. Zoom changes its sampling grid.
+
+- Rapid oscillation around a single undefined point can alias at particular widths. Examples include `sin(1/x)` at 943 or 1,885 columns, `cos(1/x)` at the widths named in `sweep.test.ts`, and `x*sin(1/x)` at 171 columns over [−1, 1]. A caveat may be absent or a single chord may cross the unresolved point. Even with a caveat, individual chords near such a point may be inaccurate.
+- Very wide trigonometric plots, such as `tan(x)` at ±1e8 and `tan(x)` or `sin(x)` at ±5e8 or ±1e9, can alias or miss the small region where argument reduction is trustworthy. The ill-conditioned location uses the boundary nearest trustworthy samples when the grid finds them. A trustworthy region smaller than a column can be missed.
+- At extreme amplitude or offsets, the last few bits can hide a step or make a strictly positive corner look like a touch. Examples are the 2e-15 jump in a scaled step and `100*abs(x-9)+1e-14`. Large functions drawn in the default y range can omit roots at the edge of visible steep segments, including million-scale absolute-value functions. Fitting the y range recovers the tested million-scale examples.
+- The root list is capped at 32 per function. Beyond the cap, a sign-changing jump beneath the sampling residual can remain visually uncut. Unresolved locations currently summarize runs as points rather than bounding every unresolved interval.
+- Sampling a derivative or an integral can fail numerically even where the exact graph is smooth. For example, `derivative(sin(x),x)` near a zero of cos and `integral(2,1,x)` near 1 can be unresolved. `derivative(x^3-3*x,x)` can exhaust the plot budget at 800 columns. The graph withholds the unavailable values.

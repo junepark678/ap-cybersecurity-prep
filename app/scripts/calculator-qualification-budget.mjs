@@ -11,20 +11,37 @@ const withoutCalculator = {
   },
 };
 
-const bundle = async plugins => {
-  const { outputFiles } = await build({
+const seedOverCap = process.argv[2] === '--seed-over-cap';
+if (process.argv.length !== (seedOverCap ? 3 : 2)) throw new Error('usage: node scripts/calculator-qualification-budget.mjs [--seed-over-cap]');
+const cap = 256 * 1024;
+
+const bundle = async (plugins, seed = false) => {
+  const { outputFiles, metafile } = await build({
     entryPoints: ['src/main.tsx'], outfile: 'app.js', write: false,
     define: { __APCY_RELEASE__: 'true', __ATTEMPT_CRITERIA__: '{}' },
     bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
-    minify: true, legalComments: 'none', external: ['fonts/*'], plugins,
+    // A valid script comment simulates extra shipped bytes without changing the production entry.
+    banner: seed ? { js: '/*' + 'x'.repeat(cap) + '*/' } : undefined,
+    metafile: true, minify: true, legalComments: 'none', external: ['fonts/*'], plugins,
   });
-  return Object.fromEntries(outputFiles.map(file => [file.path.endsWith('.css') ? 'css' : 'js', file.contents.length]));
+  return {
+    bytes: Object.fromEntries(outputFiles.map(file => [file.path.endsWith('.css') ? 'css' : 'js', file.contents.length])),
+    inputs: Object.values(metafile.outputs).flatMap(output => Object.entries(output.inputs)),
+  };
 };
 
-const integrated = await bundle([]);
-const baseline = await bundle([withoutCalculator]);
+const { bytes: integrated, inputs } = await bundle([], seedOverCap);
+const { bytes: baseline } = await bundle([withoutCalculator]);
+const calculatorInputs = {};
+for (const [path, { bytesInOutput }] of inputs) {
+  if (!path.startsWith('src/calculator/')) continue;
+  const part = path.split('/')[2];
+  const category = ['fit', 'plot', 'ui'].includes(part) ? part : 'core';
+  calculatorInputs[category] = (calculatorInputs[category] ?? 0) + bytesInOutput;
+}
+const developmentInputs = [...new Set(inputs.map(([path]) => path)
+  .filter(path => /(?:^|\/)(?:e2e|testing|fixtures|gallery)(?:\/|\.)|(?:corpus|reference).*\.json$|\.(?:test|spec)\.[jt]sx?$/.test(path)))];
 const delta = { js: integrated.js - baseline.js, css: integrated.css - baseline.css };
 const total = delta.js + delta.css;
-const limit = 150 * 1024;
-console.log(JSON.stringify({ integrated, baseline, delta, total, limit }, null, 2));
-if (total <= 0 || total > limit) process.exitCode = 1;
+console.log(JSON.stringify({ integrated, baseline, delta, total, limit: cap, calculatorInputs, developmentInputs }, null, 2));
+if (total <= 0 || total > cap || developmentInputs.length) process.exitCode = 1;

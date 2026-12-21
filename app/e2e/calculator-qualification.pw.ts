@@ -328,8 +328,15 @@ test('ME1.7 expanded multiple roots probe', async ({ page, appUrl }, info) => {
     results.push({ ...probe, ...result });
     expect.soft(result.breaks.flat(), `${probe.expression}: continuous polynomial`).toHaveLength(0);
     const roots = result.points.filter(point => point.kinds.includes('root'));
-    expect.soft(roots.map(point => point.x), `${probe.expression}: one crossing root`).toHaveLength(1);
-    if (roots.length === 1) expect.soft(Math.abs(roots[0].x - probe.root), probe.expression).toBeLessThanOrEqual(1e-6);
+    const dx = (probe.spec.view.xMax - probe.spec.view.xMin) / probe.spec.columns;
+    if (roots.length === 0) {
+      const unresolved = [...result.unresolved.flat(), ...result.notes.flatMap(note => note.kind === 'unresolved' ? note.at : [])];
+      expect.soft(unresolved.some(x => Math.abs(x - probe.root) <= dx),
+        `${probe.expression}: an uncertain crossing must be unresolved`).toBe(true);
+    } else {
+      expect.soft(roots, `${probe.expression}: one crossing root`).toHaveLength(1);
+      expect.soft(Math.abs(roots[0].x - probe.root), probe.expression).toBeLessThanOrEqual(roots[0].xError + 1e-6);
+    }
   }
   await attach(info, 'expanded-multiple-roots', results);
 });

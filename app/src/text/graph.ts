@@ -20,6 +20,7 @@ export const graphText = {
   rootsChecking: 'Checking its roots…',
   noRoots: 'No sign change or touch of zero found in view.',
   noRootsFound: 'No roots found in the parts that could be read.',
+  illConditionedAt: 'Ill-conditioned near x = {list}; values there cannot be trusted.',
   unresolvedAt: 'Too fine to resolve near x = {list}; nothing is drawn across it.',
   tooCoarse: 'Too coarse to read at this zoom: the sampling cannot follow this curve, so no roots or breaks are listed. Zoom in.',
   blankRow: 'Empty row.',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { finish } from '../scheduler';
 import { compileFunction } from './compile';
+import { pointsJob } from './points';
 import { sampleFunction, type Curve } from './sampler';
 import type { Viewport } from './viewport';
 
@@ -41,16 +42,9 @@ describe('C1: continuous roots are not cut (every width)', () => {
     ['x^3-3x^2+3x-1', 1], ['x^3-6x^2+12x-8', 2], ['x^3+3x^2+3x+1', -1], ['8x^3-12x^2+6x-1', 0.5], ['x^3-9x^2+27x-27', 3],
     ['x^5-5x^4+10x^3-10x^2+5x-1', 1], ['exp(x)-1-x-x^2/2', 0], ['nthroot(x-0.3,3)', 0.3], ['(x-1)^(1/3)', 1]
   ];
-  /**
-   * Vertical tangents at the root: the middle of the interval around it is the root itself, so the midpoint matches the chord by
-   * symmetry, and the off-centre look that exposes it flags the interval as unresolved. The root is not listed, and the legend
-   * says so. Not fixed in round 5 (it needs intervals to be refined again once they fail the look: a new mechanism): #351.
-   */
-  const UNRESOLVED_AT: Record<string, readonly number[]> = { 'nthroot(x-0.3,3)': [175], '(x-1)^(1/3)': [305, 355] };
   for (const [text, root] of cases) {
     it(`${text} is one piece through its root at ${root}, lists it, and has no break there`, () => {
-      const widths = EVERY.filter(width => !UNRESOLVED_AT[text]?.includes(width));
-      const problems = sweep(text, DEFAULT, widths, [400], ({ curve, dx }) => {
+      const problems = sweep(text, DEFAULT, EVERY, [400], ({ curve, dx }) => {
         if (!near(curve.roots, root, dx)) return `root ${root} not listed: ${curve.roots}`;
         if (near(curve.breaks, root, 2 * dx)) return `breaks at the root: ${curve.breaks}`;
         if (curve.coarse) return 'coarse';
@@ -59,10 +53,6 @@ describe('C1: continuous roots are not cut (every width)', () => {
       expect(problems.slice(0, 12)).toEqual([]);
     }, 300_000);
   }
-});
-
-describe('C1 follow-up', () => {
-  it.todo('nthroot(x-0.3,3) at 175 columns and (x-1)^(1/3) at 305 and 355 carry a caveat but do not list their root (#351)');
 });
 
 describe('C2: corner touches are found (every width)', () => {
@@ -301,4 +291,59 @@ describe('C13: a touch whose residual is the same at every double beside it, and
     const none = ({ curve }: Result): string | null => (curve.roots.length ? `roots ${curve.roots}` : null);
     expect([...sweep('x^2-6*x+9.0001', DEFAULT, range(160, 1300, 7), [400], none), ...sweep('x^2-6*x+9+1e-14', DEFAULT, range(160, 1300, 7), [400], none)].slice(0, 12)).toEqual([]);
   }, 300_000);
+});
+
+describe('ME1.7 crossing probes', () => {
+  // Odd roots are continuous and zero exactly where their radicand is zero.
+  it.each([
+    ['nthroot(x-0.3,3)', 0.3, [175], 10],
+    ['(x-1)^(1/3)', 1, [305, 355, 370], 20],
+    ['nthroot(x-0.7,3)', 0.7, [825, 850], 10],
+    ['nthroot(x-0.3,5)', 0.3, range(160, 1300, 7), 10],
+    ['nthroot(x,5)', 0, range(160, 1300, 7), 10],
+    ['nthroot(x-2,7)', 2, range(160, 1300, 7), 10],
+  ] as const)('%s has one root and no break', (text, root, widths, xMax) => {
+    const problems = sweep(text, { ...DEFAULT, xMin: -xMax, xMax }, widths, [400], ({ curve }) =>
+      curve.breaks.length || curve.roots.length !== 1 || Math.abs(curve.roots[0]! - root) > 1e-6
+        ? `roots ${curve.roots}; breaks ${curve.breaks}` : null);
+    expect(problems.slice(0, 12)).toEqual([]);
+  });
+
+  it.each([
+    [1e-8, 10, 800],
+    [1e-5, 250, 174],
+  ])('does not report a root across a jump of %s', (jump, halfWidth, columns) => {
+    // For t=x-0.3, t + jump*floor(t) + jump/2 is negative on t<0 and positive on t>=0.
+    const { curve, dx } = sample(`x-0.3+${jump}*floor(x-0.3)+${jump / 2}`, {
+      xMin: -halfWidth, xMax: halfWidth, yMin: -4 * halfWidth, yMax: 4 * halfWidth,
+    }, columns);
+    expect(curve.roots).toEqual([]);
+    expect(near(curve.breaks, 0.3, 2 * dx)).toBe(true);
+  });
+});
+
+it('lists the crossing on a chord kept when the refinement share runs out', () => {
+  // (x - 5/4)^3 changes sign exactly once. The first pass runs short of steps near the root.
+  const text = '(x-1.25)^3';
+  const fn = compileFunction({ id: 'f', text }, 0, 'radians');
+  if (!fn.ok) throw new Error('compile');
+  const spec = { view: DEFAULT, columns: 65, height: 400 };
+  const curve = finish(sampleFunction(fn, spec, { remaining: 3055 }));
+  expect(curve.unresolved.length).toBeGreaterThan(0);
+  expect(curve.segments.some(piece => piece[0]! < 1.25 && piece[piece.length - 2]! > 1.25)).toBe(true);
+  expect(curve.roots).toEqual([1.25]);
+  const listed = finish(pointsJob([fn], [{
+    id: fn.id, label: fn.label, text, curve, relation: null, failure: null, reason: 'plotted',
+  }], spec));
+  expect(listed.points.filter(point => point.kinds.includes('root')).map(point => point.x)).toEqual([1.25]);
+});
+
+it.each([
+  ['derivative(sin(x),x)', 801, Math.PI / 2],
+  ['integral(2,1,x)', 601, 1],
+])('reports numerical uncertainty where %s is continuous', (text, columns, root) => {
+  // The exact functions are cos(x) and 2(x - 1), so neither has a break.
+  const { curve, dx } = sample(text, DEFAULT, columns);
+  expect(curve.breaks).toEqual([]);
+  expect(near(curve.roots, root, dx) || near(curve.unresolved, root, dx)).toBe(true);
 });
