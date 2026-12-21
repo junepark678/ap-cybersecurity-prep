@@ -20,62 +20,69 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes
-  concept: process-improvement
+  concept: reduce-waste-preserve-useful-trials
   evidence_kind: multiple-notes
   direction: introduces-balanced-benefit
 passage:
   kind: notes
-  lead: 'A local museum wants to introduce a short exhibit panel about how a printmaking workshop reduced
-    wasted paper while preserving useful trial impressions:'
+  lead: 'A local museum wants to introduce a short exhibit panel about how a printmaking workshop
+    reduced wasted paper while preserving useful trial impressions:'
   notes:
   - The workshop tested a reusable registration sheet to align each print.
   - Artists had previously discarded many misaligned trial impressions.
-  - The registration sheet reduced alignment errors, but some trial impressions still helped artists adjust
-    ink density.
+  - The registration sheet reduced alignment errors, but some trial impressions still helped artists
+    adjust ink density.
   - The museum plans to collect selected trial impressions in a labeled study folder.
 stem:
 - type: paragraph
   text: Which choice best uses the notes to meet the museum's goal?
 options:
-  A: A reusable sheet reduced alignment errors and waste; selected impressions still helped adjust ink
-    density and were kept in a labeled folder.
-  B: The sheet reduced alignment errors, though it did not eliminate them; some useful impressions were
-    still kept for study.
-  C: Artists discarded many misaligned impressions before testing the sheet, although some trials helped
-    assess ink density.
-  D: The museum kept selected impressions in a labeled folder, while artists used the registration sheet
-    to align prints.
+  A: The sheet cut alignment errors and waste; selected trials useful for adjusting ink density
+    are planned for the museum folder.
+  B: The sheet eliminated misalignment, and artists stopped using trial impressions to adjust the
+    density of each new print.
+  C: Before the sheet was tested, artists discarded every misaligned trial, including those useful
+    for checking ink density.
+  D: The study folder aligned each print, while the reusable registration sheet will store selected
+    impressions for later study.
 key: A
 support:
   notes:
   - 1
   - 2
   - 3
+  - 4
+  quotes:
+  - The registration sheet reduced alignment errors, but some trial impressions still helped artists
+    adjust ink density.
+  - The museum plans to collect selected trial impressions in a labeled study folder.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The goal asks for both reduced waste and continuing value of some trials.
-    The first choice connects the sheet to fewer errors while noting that useful impressions were retained;
-    each distractor contradicts or misassigns a note.
+  text: Choice A is correct. This links fewer alignment errors to less waste, preserves the useful
+    role of some trials, and states that their collection is planned.
 - type: paragraph
-  text: Choice B is incorrect. The sheet reduced errors, but the notes do not say it eliminated them or
-    made every trial useless.
+  text: Choice B is incorrect. The notes say errors were reduced, not eliminated, and some impressions
+    still helped with ink density.
 - type: paragraph
-  text: Choice C is incorrect. Some trial impressions helped artists adjust ink density; they were not
-    all discarded as useless.
+  text: Choice C is incorrect. Some trial impressions remained useful for adjusting ink density,
+    so the notes do not say all were discarded.
 - type: paragraph
-  text: Choice D is incorrect. The folder collected selected impressions; the registration sheet aligned
-    each print.
+  text: Choice D is incorrect. The registration sheet aligns prints; the folder is where the museum
+    plans to collect selected impressions.
 distractors:
 - option: B
   error: overstates-elimination
-  note: The sheet reduced errors, but the notes do not say it eliminated them or made every trial useless.
+  note: The notes say errors were reduced, not eliminated, and some impressions still helped with
+    ink density.
 - option: C
   error: reverses-use
-  note: Some trial impressions helped artists adjust ink density; they were not all discarded as useless.
+  note: Some trial impressions remained useful for adjusting ink density, so the notes do not say
+    all were discarded.
 - option: D
   error: confuses-artifact-role
-  note: The folder collected selected impressions; the registration sheet aligned each print.
+  note: The registration sheet aligns prints; the folder is where the museum plans to collect selected
+    impressions.

@@ -20,63 +20,68 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes
-  concept: schedule-change
+  concept: market-access-schedule-change
   evidence_kind: individual-testimony-and-total
   direction: illustrates-redistribution
 passage:
   kind: notes
-  lead: 'A regional history society wants to illustrate how a new ferry schedule changed access to a weekly
-    market, using a brief account of one resident''s experience:'
+  lead: 'A regional history society wants to illustrate how a new ferry schedule changed access
+    to a weekly market, using a brief account of one resident''s experience:'
   notes:
   - The ferry formerly made two crossings on market day, both before noon.
   - A revised schedule added an afternoon crossing but removed one morning crossing.
-  - A resident who worked mornings said the new afternoon trip let her visit the market after her shift.
+  - A resident who worked mornings said the new afternoon trip let her visit the market after her
+    shift.
   - The society's records show that total weekly ferry crossings stayed the same.
 stem:
 - type: paragraph
-  text: Which choice best uses the notes to illustrate the schedule's effect without overstating it?
+  text: Which choice best uses the notes to illustrate the schedule's effect without overstating
+    it?
 options:
-  A: One morning-shift worker could visit the market after work on the added afternoon trip, although
-    weekly crossings did not increase.
-  B: The resident used the added afternoon crossing after her shift, not the removed morning crossing
-    before work.
-  C: For one morning-shift worker, an afternoon crossing made a post-work market visit possible; weekly
-    crossings stayed level.
-  D: The schedule moved one crossing to afternoon and kept the weekly total unchanged; market busyness
-    was not reported.
+  A: Morning-shift workers could visit the weekly market after work, and total weekly ferry service
+    increased.
+  B: The resident used the added afternoon crossing after her shift and stopped taking the removed
+    morning trip.
+  C: For one morning-shift worker, the added afternoon trip made a post-work market visit possible;
+    weekly crossings stayed level.
+  D: The schedule kept the same weekly crossing total, which made the market busier during the afternoon.
 key: C
 support:
   notes:
-  - 1
   - 2
   - 3
+  - 4
+  quotes:
+  - A resident who worked mornings said the new afternoon trip let her visit the market after her
+    shift.
+  - The society's records show that total weekly ferry crossings stayed the same.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The requested individual example is the resident's after-shift visit. The
-    total number of weekly crossings stayed constant, so the change redistributed access rather than increasing
-    service for everyone or traffic overall.
+  text: Choice C is correct. This gives the individual example supported by the resident’s account
+    and includes the unchanged weekly total without generalizing.
 - type: paragraph
-  text: Choice A is incorrect. The notes give one resident's experience and say total crossings stayed
-    the same, not that everyone gained service.
+  text: Choice A is incorrect. The notes describe one resident, not workers generally, and say the
+    number of weekly crossings stayed the same.
 - type: paragraph
-  text: Choice B is incorrect. The resident used the new afternoon trip after her morning shift; the removed
-    crossing was in the morning.
+  text: Choice B is incorrect. The notes say the trip let her visit after work; they do not report
+    which crossings she actually took.
 - type: paragraph
-  text: Choice D is incorrect. Total weekly crossings stayed the same; the notes say nothing about market
-    busyness.
+  text: Choice D is incorrect. The total stayed the same, but the notes provide no information about
+    how busy the market became.
 distractors:
 - option: A
   error: generalizes-one-case
-  note: The notes give one resident's experience and say total crossings stayed the same, not that everyone
-    gained service.
+  note: The notes describe one resident, not workers generally, and say the number of weekly crossings
+    stayed the same.
 - option: B
   error: wrong-direction
-  note: The resident used the new afternoon trip after her morning shift; the removed crossing was in
-    the morning.
+  note: The notes say the trip let her visit after work; they do not report which crossings she
+    actually took.
 - option: D
   error: contradicts-total
-  note: Total weekly crossings stayed the same; the notes say nothing about market busyness.
+  note: The total stayed the same, but the notes provide no information about how busy the market
+    became.

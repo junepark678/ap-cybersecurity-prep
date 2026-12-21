@@ -20,59 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: choose-transition
-  concept: qualified-conclusion
-  evidence_kind: provenance-evidence
-  direction: limits-attribution
+  task_shape: integrate-evidence
+  concept: artifact-origin-authorship
+  evidence_kind: material-match-and-nonexclusive-vocabulary
+  direction: limits-authorship-inference
 passage:
   kind: text
   paragraphs:
-  - A city archive's catalog lists a set of letters as correspondence from a shipbuilder to a harbor inspector.
-    The catalog relied on a donor's label, written decades after the letters were found. Recently, archivists
-    compared the paper's watermark and ink with dated records from the same office. Both features match
-    materials used there, but neither identifies the writer. The letters also contain technical terms
-    common among several harbor workers. ______
+  - A city archive's catalog lists a set of letters as correspondence from a shipbuilder to a harbor
+    inspector. The catalog relied on a donor's label, written decades after the letters were found.
+    Recently, archivists compared the paper's watermark and ink with dated records from the same
+    office. Both features match materials used there, but neither identifies the writer. The letters
+    also contain technical terms common among several harbor workers. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The watermark and ink match office materials, but they cannot establish that the shipbuilder wrote
-    the letters.
-  B: The terms were common among harbor workers, so their use cannot date the letters to a later decade.
-  C: The evidence supports an office origin, while the writer remains uncertain because several workers
-    used those terms.
-  D: The donor’s later label prompted the comparison, but the physical evidence is more informative about
-    origin.
+  A: The watermark and ink establish that the shipbuilder wrote the letters to the harbor inspector.
+  B: The common technical terms show that the letters were written after the donor found them.
+  C: The materials are consistent with an office source, but the shared vocabulary leaves the writer
+    unresolved.
+  D: The donor’s label is more reliable than the dated office records because it identifies both
+    correspondents.
 key: C
 support:
   quotes:
-  - Both features match materials used there, but neither identifies the writer
-  - technical terms common among several harbor workers
+  - Both features match materials used there, but neither identifies the writer.
+  - The letters also contain technical terms common among several harbor workers.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The physical features support the office as the source but cannot distinguish
-    an individual; vocabulary is shared. The alternatives treat nonindividual evidence as proof of authorship,
-    dating, or superior labeling.
+  text: Choice C is correct. This combines the limited evidence about materials with the passage’s
+    reason authorship remains uncertain.
 - type: paragraph
-  text: Choice A is incorrect. The watermark and ink match office materials but do not identify the person
-    who used them.
+  text: Choice A is incorrect. The office materials match, but neither feature identifies a writer;
+    this choice treats them as proof of authorship.
 - type: paragraph
-  text: Choice B is incorrect. Common technical terms do not establish a later decade, and the passage
-    gives no such date.
+  text: Choice B is incorrect. The terms were common among several workers and do not establish
+    when the letters were written.
 - type: paragraph
-  text: Choice D is incorrect. The label was written decades after discovery and is the basis being checked,
-    not evidence described as more reliable.
+  text: Choice D is incorrect. The label names correspondents, but it was written decades later
+    and is not corroborated as to authorship.
 distractors:
 - option: A
   error: overstates-authorship
-  note: The watermark and ink match office materials but do not identify the person who used them.
+  note: The office materials match, but neither feature identifies a writer; this choice treats
+    them as proof of authorship.
 - option: B
   error: unsupported-dating
-  note: Common technical terms do not establish a later decade, and the passage gives no such date.
+  note: The terms were common among several workers and do not establish when the letters were written.
 - option: D
   error: reverses-evidence
-  note: The label was written decades after discovery and is the basis being checked, not evidence described
-    as more reliable.
+  note: The label names correspondents, but it was written decades later and is not corroborated
+    as to authorship.

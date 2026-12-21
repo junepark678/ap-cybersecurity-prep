@@ -20,56 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: choose-transition
-  concept: contrast-and-synthesis
-  evidence_kind: method-limit
-  direction: combines-complementary-methods
+  task_shape: infer-procedure
+  concept: sequenced-cleaning-methods
+  evidence_kind: complementary-methods-and-material-risk
+  direction: combines-methods-with-limited-exposure
 passage:
   kind: text
   paragraphs:
-  - A conservator compared two methods for removing soot from a painted wooden panel. A dry sponge lifted
-    loose particles without disturbing pigment, but it left oily residue untouched. A mild solvent removed
-    that residue, yet tests showed that prolonged contact softened the paint binder. Because the panel's
-    darkened areas contained both soot and oil, neither method alone could clean them safely. ______
+  - A conservator compared two methods for removing soot from a painted wooden panel. A dry sponge
+    lifted loose particles without disturbing pigment, but it left oily residue untouched. A mild
+    solvent removed that residue, yet tests showed that prolonged contact softened the paint binder.
+    Because the panel's darkened areas contained both soot and oil, neither method alone could clean
+    them safely. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The panel was wooden, which gave the conservator a stable surface for testing the two cleaning methods.
-  B: 'The conservator tested a sequence: brief dry cleaning, then carefully limited solvent use on the
-    oily residue.'
-  C: The dry sponge lifted loose soot but left the oily residue that the mild solvent could remove.
-  D: The solvent was tested carefully because prolonged contact could soften the panel’s paint binder.
+  A: Because the panel was wooden, the conservator could test both methods on a stable surface.
+  B: The conservator therefore used the sponge first and applied solvent briefly only where oily
+    residue remained.
+  C: The sponge removed oily residue, whereas the solvent lifted loose soot without disturbing pigment.
+  D: The conservator avoided the sponge because it softened the paint binder during prolonged contact.
 key: B
 support:
   quotes:
-  - A dry sponge lifted loose particles without disturbing pigment
-  - prolonged contact softened the paint binder
+  - A dry sponge lifted loose particles without disturbing pigment, but it left oily residue untouched.
+  - A mild solvent removed that residue, yet tests showed that prolonged contact softened the paint
+    binder.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The first sentence introduces two methods and their distinct limits; the
-    conclusion combines them in a controlled sequence. The other statements either repeat incidental information
-    or reverse the test results.
+  text: Choice B is correct. The sponge can lift loose soot, and limited solvent contact can address
+    oil while reducing the stated binder risk.
 - type: paragraph
-  text: Choice A is incorrect. The panel's wooden support is background; it does not resolve the problem
-    posed by the two cleaning methods.
+  text: Choice A is incorrect. Wood is mentioned, but the passage gives no reason that the panel
+    material made the cleaning methods safe.
 - type: paragraph
-  text: Choice C is incorrect. The passage says the dry sponge left oily residue, while the solvent removed
-    it.
+  text: 'Choice C is incorrect. This reverses the materials each method removed: the sponge left
+    oil, and the solvent removed it.'
 - type: paragraph
-  text: Choice D is incorrect. Prolonged solvent contact softened the binder, so longer contact was not
-    shown to be safe.
+  text: Choice D is incorrect. The passage attributes binder softening to prolonged solvent contact,
+    not to the sponge.
 distractors:
 - option: A
   error: panel-material
-  note: The panel's wooden support is background; it does not resolve the problem posed by the two cleaning
-    methods.
+  note: Wood is mentioned, but the passage gives no reason that the panel material made the cleaning
+    methods safe.
 - option: C
   error: reversed-efficacy
-  note: The passage says the dry sponge left oily residue, while the solvent removed it.
+  note: 'This reverses the materials each method removed: the sponge left oil, and the solvent removed
+    it.'
 - option: D
   error: reversed-risk
-  note: Prolonged solvent contact softened the binder, so longer contact was not shown to be safe.
+  note: The passage attributes binder softening to prolonged solvent contact, not to the sponge.
