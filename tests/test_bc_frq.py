@@ -1115,3 +1115,27 @@ def test_the_figures_command_renders_the_free_response_figure(
         capsys, "items", "figures", "bc-1", "--items", str(tmp_path / "items"), "--write"
     )
     assert code == 0, err
+
+
+@pytest.mark.parametrize(
+    ("rounded", "truncated"),
+    [("1.067", "1.066"), ("0.711", "0.710"), ("-1.235", "-1.234"), ("2.000", "1.999")],
+)
+def test_longer_decimals_extend_only_the_unrounded_prefix(rounded: str, truncated: str) -> None:
+    accepted = [rounded, truncated]
+    response = f"{rounded} {truncated} {rounded}2 {truncated}9"
+    assert bc_frq._states(response, accepted) == [  # noqa: SLF001
+        rounded,
+        truncated,
+        truncated + "9",
+    ]
+    text = bc_frq.criterion_text(
+        {
+            "earns": "Correct value.",
+            "not_earned": "Incorrect value.",
+            "rounding": {"accepted": accepted, "premature": None},
+        }
+    )
+    assert f"Accepted: {rounded} or {truncated}." in text
+    assert f"Longer decimals must begin with {truncated}." in text
+    assert "agrees with it" not in text

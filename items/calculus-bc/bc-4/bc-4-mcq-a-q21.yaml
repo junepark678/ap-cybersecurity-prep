@@ -1,0 +1,69 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q21
+slot:
+  number: 21
+  module: mcq-a
+  unit: 9
+  strand: u9-polar-area
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: polar, concept: polar-area-exact-circle-sector}
+stem:
+- type: paragraph
+  text: >-
+    A region is bounded by the polar curve \(r=6\cos\theta\) and the rays
+    \(\theta=-\frac{\pi}{3}\) and \(\theta=\frac{\pi}{3}\).
+- type: paragraph
+  text: If the area is \(a\pi+b\sqrt{3}\) with \(a\) and \(b\) rational, what is \(a+b\)?
+options:
+  A: \(1.50\)
+  B: \(8.25\)
+  C: \(10.50\)
+  D: \(13.50\)
+key: C
+solution:
+- type: paragraph
+  text: The polar area is one half the integral of the squared radius over the indicated angles.
+- type: math-display
+  tex: '\frac12\int_{-\pi/3}^{\pi/3}(6\cos\theta)^2\,d\theta=9\left[\theta+\frac12\sin(2\theta)\right]_{-\pi/3}^{\pi/3}=6\pi+\frac{9\sqrt{3}}{2}'
+- type: paragraph
+  text: 'Thus \(a+b=6+\frac{9}{2}=10.50\).'
+methods:
+- name: polar-area-integral
+  summary: Integrate half the squared radius using the cosine power-reduction identity, then add the two coefficients.
+- name: circle-sector-and-triangles
+  summary: Convert to a circle and decompose the region into a major sector about its center and two triangles with the center and the pole as vertices.
+distractors:
+- option: A
+  error: reverse-the-sine-endpoints
+  note: Evaluates the angular term correctly but subtracts the upper sine value from the lower sine value.
+- option: B
+  error: use-only-upper-sine-value
+  note: Uses the upper endpoint in the sine term but omits the lower endpoint's contribution.
+- option: D
+  error: use-the-full-circle-for-the-sector
+  note: Adds the two triangle areas to the entire disk's area instead of the area of the major sector.
+skeleton: Integrate half the squared polar radius over a symmetric angular interval and combine the resulting area coefficients.
+params: {radius_coefficient: 6, theta_magnitude_den: 3, radical: 3}
+bindings:
+- in: stem
+  at: '0'
+  text: >-
+    A region is bounded by the polar curve \(r=<<radius_coefficient>>\cos\theta\) and the rays
+    \(\theta=-\frac{\pi}{<<theta_magnitude_den>>}\) and \(\theta=\frac{\pi}{<<theta_magnitude_den>>}\).
+- in: stem
+  at: '1'
+  text: If the area is \(a\pi+b\sqrt{<<radical>>}\) with \(a\) and \(b\) rational, what is \(a+b\)?
+task: 'what is \(a+b\)?'

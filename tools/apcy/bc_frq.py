@@ -397,13 +397,14 @@ NUMBER_TOKEN = re.compile(r"(?<![\d.])[-\u2212]?\d+(?:\.\d+)?(?!\d)")
 
 
 def _states(response: str, accepted: list[str]) -> list[str]:
-    """The numbers of a response that state an accepted value: the same signed number, or a
-    longer decimal that agrees with it to its three places (5.2103 for 5.210). A different sign
-    or a different leading digit is a different number."""
+    """Accept either three-place answer. Extra digits must extend the truncation."""
+    # BC-A4 lists the rounded value first and the truncated value last, or one
+    # value when they coincide. A carry in rounding changes the permitted prefix.
+    truncated = accepted[-1]
     found = []
     for token in NUMBER_TOKEN.findall(response):
         value = token.replace("\u2212", "-")
-        if any(value == a or (value.startswith(a) and value[len(a)].isdigit()) for a in accepted):
+        if value in accepted or (value.startswith(truncated) and value[len(truncated) :].isdigit()):
             found.append(value)
     return found
 
@@ -878,10 +879,15 @@ def criterion_text(crit: dict[str, Any]) -> str:
     if "units" in crit:
         text.append(f"Units: {crit['units']}.")
     if "rounding" in crit:
-        accepted = " or ".join(crit["rounding"]["accepted"])
-        line = (
-            f"Accepted: {accepted}, or a longer decimal that agrees with it in those three places."
-        )
+        values = crit["rounding"]["accepted"]
+        accepted = " or ".join(values)
+        if len(values) > 1:
+            line = f"Accepted: {accepted}. Longer decimals must begin with {values[-1]}."
+        else:
+            line = (
+                f"Accepted: {accepted}, or a longer decimal that agrees with it "
+                "in those three places."
+            )
         premature = crit["rounding"]["premature"]
         if premature is not None:
             line += (
