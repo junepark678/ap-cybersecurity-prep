@@ -22,12 +22,17 @@ if (process.env.APCY_STUDY_SAT === '1') test('untimed SAT-1 study: reference, gr
   await startSection(page);
   await page.getByRole('button', button('Reference')).press('Enter');
   await expect(page.getByRole('heading', { name: 'Reference Sheet' })).toBeVisible();
-  await expect(page.locator('[data-entry="pythagorean"]')).toContainText('c');
-  await expect(page.locator('[data-entry="pythagorean"]')).toContainText('a');
-  await expect(page.locator('[data-entry="pythagorean"]')).toContainText('b');
-  await expect(page.locator('[data-entry="triangle"]')).toBeVisible();
-  await expect(page.locator('[data-entry="cylinder"]')).toContainText('πr');
-  await expect(page.locator('[data-entry="cone"]')).toContainText('πr');
+  const formulas = {
+    pythagorean: 'a squared plus b squared equals c squared',
+    triangle: 'capital A equals 1 over 2 b h',
+    cylinder: 'capital V equals pi r squared h',
+    cone: 'capital V equals 1 over 3 pi r squared h',
+  };
+  for (const [id, formula] of Object.entries(formulas)) {
+    const math = page.locator(`[data-entry="${id}"] .RefSheet__formula math`).first();
+    await expect(math).toBeVisible();
+    await expect(math).toHaveAttribute('aria-label', formula);
+  }
   await page.getByRole('button', button('Close reference sheet')).press('Enter');
 
   await page.getByRole('button', button('Calculator')).press('Enter');

@@ -85,6 +85,11 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
     if not set_paths or not set_paths <= targets:
         raise ValueError("plan.md: link all registered sets")
 
+    # The print renderer flattens headings, so links there are missing from doc.links.
+    for (source,) in books.values():
+        for block in page(root, source, include_title=True):
+            if any(child.type == "heading" and links([child]) for child in block.walk()):
+                raise ValueError(f"{source}: put links in the body, outside headings")
     docs = documents(root, books, keep_sections=True)
     covered = 0
     for domain in domains:
@@ -177,16 +182,14 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
         final = inline.children[-1]
         if final.type != "link" or final.attrs.get("href") != answer:
             raise ValueError(f"{source}: matching worked key link must be at the end")
-        _, sections = split_sections(nodes, "h2", source)
-        if not sections:
-            raise ValueError(f"{source}: add task sections")
-        for title, body in sections.items():
-            _, tasks = split_sections(body, "h3", source)
-            if tasks:
-                if any(not part for part in tasks.values()):
-                    raise ValueError(f"{source}: task sections need content")
-            elif not body:
-                raise ValueError(f"{source} / {title}: add content")
+        for path in (source, Path("answers", f"{slug}.md")):
+            _, sections = split_sections(page(root, path), "h2", path)
+            if not sections:
+                raise ValueError(f"{path}: add task sections")
+            for title, body in sections.items():
+                _, tasks = split_sections(body, "h3", path)
+                for label, content in (tasks or {title: body}).items():
+                    require_body(content, f"{path} / {label}")
 
     for name, doc in docs.items():
         for target, _ in doc.links:

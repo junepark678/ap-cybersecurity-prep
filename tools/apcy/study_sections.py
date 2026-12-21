@@ -44,7 +44,7 @@ def split_sections(
     return intro, parts
 
 
-def page(root: Path, source: Path) -> list[Node]:
+def page(root: Path, source: Path, *, include_title: bool = False) -> list[Node]:
     nodes = Node(MARKDOWN.parse(read_guide_text(root / source))).children
     if not nodes or nodes[0].tag != "h1" or any(node.tag == "h1" for node in nodes[1:]):
         raise ValueError(f"{source}: expected one opening title")
@@ -53,7 +53,7 @@ def page(root: Path, source: Path) -> list[Node]:
             raise ValueError(f"{source}: math command in prose requires math delimiters")
         if node.type == "image" and not node.content.strip():
             raise ValueError(f"{source}: diagram needs alternative text")
-    return nodes[1:]
+    return nodes if include_title else nodes[1:]
 
 
 def require_body(nodes: list[Node], where: str) -> None:

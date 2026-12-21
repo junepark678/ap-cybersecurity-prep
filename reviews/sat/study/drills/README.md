@@ -6,7 +6,7 @@ Reading and Writing and 195 seconds for Math. Students keep lab answers
 on paper while using an untimed Math module. The [domain review](../README.md)
 records the 30 worked examples and practice links from #406. Its print
 and source inventories describe that earlier collection at `f9cd6be7`.
-Use the [new sources](sources.sha256) at `d4e6e530` for the combined collection.
+Use the [new sources](sources.sha256) for the combined collection after review.
 
 ## Selection and authorship
 
@@ -43,6 +43,10 @@ disabled outside the container. The qualification build came from
 `a6e8f488`. The only subsequent change under the app directory was
 the opt-in study test. The SAT-1 source plan digest was
 `7c67d7d0d17bb3b2d99a1c4f9c2ca78c50e065c84133cac32be1fff35b9900e6`.
+Review tightened the formula checks to include exponents and fractional
+factors. The worksheet validator counts links even in Markdown headings
+and requires content beyond navigation on student and answer pages.
+
 The test checks the reference formulas, intersection (6, 42), regression
 coefficients 0.75 and 1.5, and predictions 4.125 and 4.5. The usual
 SAT pilot still lists 15 cases with the study flag unset.
@@ -65,7 +69,7 @@ passed rendering and reinspection. The five new student sheets and
 their keys were visually inspected separately at both sizes. The
 [archive inventory](print.sha256) includes all 146 files. On a fresh
 build compare the 76 PDFs and JSON files because TeX logs vary with the
-font cache. The subsequent validator changes at `d4e6e530` leave the
+font cache. The subsequent validation and replay changes leave the
 print sources unchanged. No physical print or assistive technology trial
 was performed.
 

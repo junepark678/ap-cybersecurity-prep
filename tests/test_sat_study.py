@@ -211,3 +211,29 @@ def test_rejects_set_key_link_from_another_key(collection):
     key.write_text(key.read_text() + "\n[Other](graphing.md)\n")
     with pytest.raises(ValueError, match="only from its matching worksheet"):
         check_collection(root, profile)
+
+
+@pytest.mark.parametrize("title", ["# Mixed", "## Tasks", "### Task 1"])
+def test_rejects_key_link_hidden_in_heading(collection, title):
+    root, profile = collection
+    sheet = root / "sets/mixed.md"
+    sheet.write_text(sheet.read_text().replace(title, title + " [Key](../answers/mixed.md)"))
+    with pytest.raises(ValueError, match="outside headings"):
+        check_collection(root, profile)
+
+
+@pytest.mark.parametrize("role", ["sets", "answers"])
+def test_rejects_navigation_only_task(collection, role):
+    root, profile = collection
+    path = root / role / "mixed.md"
+    target = "../answers/mixed.md" if role == "sets" else "../sets/mixed.md"
+    path.write_text(f"# Mixed\n\n## Tasks\n\n[Next]({target})\n")
+    with pytest.raises(ValueError, match="add content"):
+        check_collection(root, profile)
+
+
+def test_rejects_empty_set_key(collection):
+    root, profile = collection
+    (root / "answers/mixed.md").write_text("# Mixed key\n")
+    with pytest.raises(ValueError, match="add task sections"):
+        check_collection(root, profile)
