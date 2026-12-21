@@ -22,31 +22,39 @@ slot:
   fingerprint: {task_shape: compute, given: formula, concept: displacement-versus-distance-numerical}
 stem:
 - type: paragraph
-  text: 'A particle moves along a line with velocity equal to cosine of t to the power 2 from time 0 to time 1.5. What is its displacement over this interval, to the nearest thousandth?'
+  text: >-
+    A particle moves along a line with velocity \(v(t)=\cos(t^2)\) for \(0\le t\le 1.5\).
+    What is its displacement over this interval, to the nearest thousandth?
 options:
-  A: '\(0.977\)'
-  B: '\(0.821\)'
+  A: '\(0.279\)'
+  B: '\(0.785\)'
   C: '\(0.899\)'
   D: '\(1.056\)'
 key: C
 solution:
 - type: paragraph
-  text: 'Displacement is the signed integral of velocity, so evaluate (int_0^{1.5}cos(t^2),dt). A calculator gives approximately (0.899185), which rounds to (0.899). Distance would instead integrate the absolute value of velocity.'
+  text: >-
+    The velocity changes sign at \(t\approx 1.253314\). Integrating velocity before and
+    after that time gives signed contributions of about \(0.977451\) and \(-0.078267\).
+    Their sum is the displacement, about \(0.899\). The total distance would instead add
+    the magnitudes of the two contributions.
 methods:
 - name: signed-velocity-integral
-  summary: Evaluate the definite integral of velocity over the time interval, preserving the sign of velocity.
-- name: net-change
-  summary: Use the net-change theorem to find final position minus initial position from the velocity function.
+  summary: Integrate velocity over the full interval to obtain the net change in position.
+- name: signed-pieces
+  summary: Locate the reversal, then add the signed integrals before and after it.
 distractors:
-- {option: A, error: omit-negative-velocity, note: Treats the portion where velocity is negative as negative distance and subtracts it from the positive distance.}
-- {option: B, error: omit-partial-negative-lobe, note: Uses an incorrect sign-change cutoff and subtracts too much of the negative-velocity contribution.}
-- {option: D, error: total-distance-instead, note: Integrates the absolute value of velocity and reports total distance traveled instead of displacement.}
+- {option: A, error: use-mean-endpoint-velocity, note: Multiplies the arithmetic mean of the two endpoint velocities by elapsed time as though velocity were linear.}
+- {option: B, error: square-cosine-instead-of-time, note: Integrates the square of cosine of time instead of taking cosine of squared time.}
+- {option: D, error: total-distance-instead, note: Adds the magnitudes of the two signed contributions and reports total distance.}
 calculator_path:
-- {op: root, expr: cos(x^2), interval: ['0', '1.5'], reads: 'The velocity changes sign at approximately 1.253.'}
+- {op: root, expr: cos(x^2), interval: ['0', '1.5'], reads: 'The velocity changes sign at approximately 1.253314.'}
 - {op: integral, expr: cos(x^2), from: '0', to: '1.5', reads: 'The signed displacement is approximately 0.899185.'}
-skeleton: Integrate an oscillating velocity over a stated time interval to find signed displacement.
+skeleton: Integrate a trigonometric velocity across a reversal to find signed displacement.
 params: {time_start: 0, time_end: '1.5', power: 2}
 bindings:
-- {in: stem, at: '0', text: 'A particle moves along a line with velocity equal to cosine of t to the power 2 from time <<time_start>> to time <<time_end>>.'}
+- in: stem
+  at: '0'
+  text: 'A particle moves along a line with velocity \(v(t)=\cos(t^<<power>>)\) for \(<<time_start>>\le t\le <<time_end>>\).'
 - {in: path, text: 'cos(x^<<power>>)'}
 task: What is its displacement over this interval, to the nearest thousandth?

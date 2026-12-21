@@ -1,233 +1,349 @@
-"""Frozen checks for Calculus BC form 4 Part B q01–q03."""
+"""Author-side checks for Calculus BC form 4 Part B q01–q03."""
 
 from __future__ import annotations
 
 import math
 from copy import deepcopy
+from fractions import Fraction
 from typing import Any
 
 import yaml
-from apcy import bc_items
-from bc_machine_bc1 import keyed, record
-from bc_machine_bc1_n import compiled, named_options, option_text, path_steps, premature
+from apcy import bc_figures, bc_items
+from bc_machine_bc1 import keyed, numeric_options, numeric_record, record
+from bc_machine_bc1_n import (
+    compiled,
+    golden_minimum,
+    key_matches,
+    named_options,
+    path_steps,
+    premature,
+)
 from bc_machine_forms import CheckFailure, bound, inputs, load, need, spec_of
-from bc_machine_lib import gauss_kronrod, romberg, round_half, rounded_text
+from bc_machine_lib import bisect, gauss_kronrod, romberg, round_half
 
 Q01, Q02, Q03 = (f"bc-4-mcq-b-q{i:02}" for i in range(1, 4))
+number = bc_items.number_text
+
+
+def check_error_names(item: dict[str, Any], expected: dict[str, str]) -> None:
+    distractors = item["distractors"]
+    need(
+        len(distractors) == len(expected)
+        and {d["option"]: d["error"] for d in distractors} == expected,
+        "the distractor labels match the recomputed errors",
+    )
 
 
 def check_q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = item or load(Q01)
+    item = load(Q01) if item is None else item
+    branch = "<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)"
     horizontal, vertical = inputs(
         item,
         "horizontal",
         "vertical",
-        task="Which statement about its asymptotes is true?",
+        task="Which asymptote is suggested by the graph?",
         bindings=[
-            bound(
-                "figure",
-                "<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)",
-                "curves.f-left.expr",
-            ),
-            bound("figure", "y = f(x)", "curves.f-left.label"),
-            bound(
-                "figure",
-                "<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)",
-                "curves.f-right.expr",
-            ),
+            bound("figure", branch, "curves.f-left.expr"),
+            bound("figure", "Left branch of f", "curves.f-left.label"),
+            bound("figure", branch, "curves.f-right.expr"),
+            bound("figure", "Right branch of f", "curves.f-right.label"),
         ],
     )
-    h, v = float(horizontal), float(vertical)
     spec = spec_of(item)
-    h_text, v_text = bc_items.number_text(horizontal), bc_items.number_text(vertical)
-    expr = f"{h_text}+({h_text}-{v_text})/(x-{v_text})"
-    need(spec["kind"] == "function-graph", "the figure must be a function graph")
+    need(spec["id"] == Q01 and spec["kind"] == "function-graph", "the two-branch figure")
+    expr = bc_items.render_binding(branch, {"horizontal": horizontal, "vertical": vertical})
+    need([c["expr"] for c in spec["curves"]] == [expr, expr], "both branches have the same law")
+    (left, top_edge), (bottom_edge, right) = [
+        tuple(Fraction(str(v)) for v in curve["domain"]) for curve in spec["curves"]
+    ]
     need(
-        [c["expr"] for c in spec["curves"]] == [expr, expr],
-        "both branches must match the bound rational function",
+        left < 0 < top_edge < vertical < bottom_edge < right,
+        "the plotted branches straddle the asymptote and show the vertical axis",
     )
+    need([left, right] == spec["window"]["x"], "the branches reach both side edges")
+
+    # The displayed formula has a nonzero reciprocal term. Its two limbs head
+    # to opposite vertical edges, and the tails approach the constant height.
+    coefficient = horizontal - vertical
+    need(coefficient < 0 and horizontal > 0, "upward left branch and downward right branch")
+
+    def f(x: Fraction) -> Fraction:
+        return horizontal + coefficient / (x - vertical)
+
     need(
-        [c["domain"] for c in spec["curves"]]
-        == [[-4, float(vertical) - 0.2], [float(vertical) + 0.2, 6]],
-        "branches must straddle the vertical asymptote",
+        [f(bottom_edge), f(top_edge)] == spec["window"]["y"],
+        "the curve continues through the bottom and top edges",
     )
-    need(
-        item["key"] == item["slot"]["planned_key"] == "D",
-        "the editorial key must match the frozen key",
-    )
+    need(f(left) > horizontal > f(right) > 0, "the tails approach a height above the x-axis")
+    x_intercept = vertical - coefficient / horizontal
+    need(bottom_edge < x_intercept < right and f(x_intercept) == 0, "visible right intercept")
     expected = {
-        "A": "The graph has a horizontal asymptote at \\(y=0\\).",
-        "B": "The graph has a vertical asymptote at \\(x=1\\).",
-        "C": "The graph has a horizontal asymptote at \\(x=2\\).",
-        "D": f"The graph has a vertical asymptote at \\(x={bc_items.number_text(vertical)}\\).",
+        "A": r"The line \(y=0\) is a horizontal asymptote.",
+        "B": rf"The line \(x={number(x_intercept)}\) is a vertical asymptote.",
+        "C": rf"The line \(y={number(f(Fraction(0)))}\) is a horizontal asymptote.",
+        "D": rf"The line \(x={number(vertical)}\) is a vertical asymptote.",
     }
-    need(
-        item["options"] == expected, "options must encode the bound asymptotes and the named errors"
+    need(item["options"] == expected, "choices give the pole, axis, and two intercepts")
+    check_error_names(
+        item,
+        {
+            "A": "assume-the-axis-is-an-asymptote",
+            "B": "use-an-x-intercept",
+            "C": "use-the-y-intercept",
+        },
     )
-    need((h, v) == (1, 2), "unexpected graph parameters")
-    for x in (v - 0.5, v + 0.5):
-        y = h + (h - v) / (x - v)
-        need(math.isfinite(y), "branch is finite away from x=vertical")
-    need(item["slot"]["check"] == "editorial", "q01 is frozen as editorial")
+    graph = bc_figures.normalize(spec)
+    need(item["figure"]["alt"] == bc_figures.describe_alt(graph), "figure alt text")
+    need(
+        item["figure"]["long_description"] == bc_figures.describe_long(graph),
+        "figure long description",
+    )
+    need(item["key"] == item["slot"]["planned_key"] == "D", "the frozen editorial key")
+    need(item["slot"]["check"] == "editorial", "q01 is an editorial item")
     return record("none")
 
 
-Q02_TASK = "How many points of inflection does the graph of \\(f\\) have?"
+Q02_TASK = r"At how many points of inflection of \(f\) on this interval is \(f'(x)<-0.08\)?"
+Q02_EXPR = "exp(-(x-<<center>>)^<<square>>)*x^<<square>>*(x^<<square>>-<<offset>>)^<<cube>>"
 Q02_BINDINGS = [
     bound(
         "stem",
-        r"The derivative of a function is \(f'(x)=e^x(x-<<linear_root_a>>)(x-<<linear_root_b>>)\).",
+        r"On the interval \([<<lower>>,<<upper>>]\), a function \(f\) has derivative "
+        r"\(f'(x)=e^{-(x-<<center>>)^<<square>>}x^<<square>>(x^<<square>>-<<offset>>)^<<cube>>\).",
         "0",
     ),
-    bound("stem", Q02_TASK, "0"),
+    bound(
+        "stem",
+        r"At how many points of inflection of \(f\) on this interval is \(f'(x)<<<cutoff>>\)?",
+        "0",
+    ),
+    bound("path", Q02_EXPR),
 ]
 
 
 def check_q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = item or load(Q02)
-    (a, b) = inputs(item, "linear_root_a", "linear_root_b", task=Q02_TASK, bindings=Q02_BINDINGS)
-    need(a < b, "linear roots must be ordered")
-    af, bf = float(a), float(b)
-
-    # f'' = e^x ((x-a)(x-b)+(2x-a-b)); positive exponential leaves this quadratic's signs.
-    def q(x: float) -> float:
-        return (x - af) * (x - bf) + 2 * x - af - bf
-
-    disc = (af + bf - 2) ** 2 - 4 * (af * bf - af - bf)
-    need(disc > 0, "second derivative must have two distinct real zeros")
-    roots = ((af + bf - 2 - math.sqrt(disc)) / 2, (af + bf - 2 + math.sqrt(disc)) / 2)
-    count = sum(q(x) * q(x + 1e-4) < 0 or q(x - 1e-4) * q(x) < 0 for x in roots)
-    exact_count = 2
-    need(count == exact_count, "second derivative sign changes at both roots")
-    samples = [q(x) for x in (roots[0] - 1, (roots[0] + roots[1]) / 2, roots[1] + 1)]
-    need(samples[0] > 0 > samples[1] and samples[2] > 0, "independent sign chart must alternate")
-    keyed(item, [k for k, v in item["options"].items() if int(v.strip("\\() ")) == exact_count])
-    need(item["key"] == item["slot"]["planned_key"] == "A", "key differs from frozen key")
-    need(
-        {k: int(v.strip("\\() ")) for k, v in item["options"].items()}
-        == {"A": 2, "B": 0, "C": 1, "D": 4},
-        "options must reproduce the keyed count and each distractor count",
+    item = load(Q02) if item is None else item
+    lo, hi, center, square, offset, cube, cutoff = inputs(
+        item,
+        "lower",
+        "upper",
+        "center",
+        "square",
+        "offset",
+        "cube",
+        "cutoff",
+        task=Q02_TASK,
+        bindings=Q02_BINDINGS,
     )
-    plot, ext = path_steps(item, ["plot", "extremum"])
+    need(square == 2 and cube == 3 and offset > 0 and cutoff < 0, "the factored derivative")
+    left, right, shift, level = map(float, (lo, hi, center, cutoff))
+    a, m = float(offset), int(cube)
+    r = math.sqrt(a)
+    need(left < -r < 0 < r < right, "all three intercepts are inside the domain")
+
+    def first_derivative(x: float) -> float:
+        return math.exp(-((x - shift) ** 2)) * x**2 * (x * x - a) ** m
+
+    # The second derivative factors into 2 exp(-(x-c)^2) x (x^2-a)^2
+    # times a quartic. Four disjoint sign brackets account for every quartic root.
+    def quartic(x: float) -> float:
+        return (1 - x * (x - shift)) * (x * x - a) + m * x * x
+
+    marks = [left, -r, 0.0, r, right]
+    brackets = list(zip(marks[:-1], marks[1:], strict=True))
     need(
-        plot["expr"]
-        == ext["expr"]
-        == f"e^x*(x-{bc_items.number_text(a)})*(x-{bc_items.number_text(b)})",
-        "calculator path must type f' exactly",
+        all(quartic(lower) * quartic(upper) < 0 for lower, upper in brackets),
+        "four simple quartic roots",
     )
-    need(ext["interval"] == ["-5", "5"], "extremum search interval differs")
-    need(item["slot"]["check"] == "numeric", "q02 is frozen as numeric")
+    roots = [bisect(quartic, lower, upper) for lower, upper in brackets]
+    turning_points = [*roots, 0.0]
+    count = sum(first_derivative(x) < level for x in turning_points)
+
+    # Independently sample the given first derivative and refine its plotted
+    # extrema using function values alone. No second-derivative roots enter this check.
+    plot, extremum = path_steps(item, ["plot", "extremum"])
+    expression = bc_items.render_binding(Q02_EXPR, bc_items.param_values(item))
+    need(plot["expr"] == extremum["expr"] == expression, "plot and minimise the first derivative")
+    typed = compiled(plot["expr"])
+    xs = [left + (right - left) * i / 1200 for i in range(1201)]
+    ys = [typed(x) for x in xs]
+    plot_minima = [
+        golden_minimum(typed, xs[i - 1], xs[i + 1])
+        for i in range(1, len(xs) - 1)
+        if ys[i - 1] > ys[i] < ys[i + 1]
+    ]
+    from_plot = sum(typed(x) < level for x in plot_minima)
+    need(count == from_plot, "factored derivative and numerical extrema give the same count")
+    options = numeric_options(item)
+    keyed(item, [k for k, v in options.items() if v == count])
+    need(
+        all(abs(first_derivative(x) - level) > 0.001 for x in turning_points),
+        "the height cutoff is clear at the precision of the graph readout",
+    )
+    interval = list(map(float, extremum["interval"]))
+    need(interval == [0, r], "bracket the right trough")
+    left_min = typed(golden_minimum(typed, -r, 0))
+    right_min = typed(golden_minimum(typed, *interval))
+    left_display, right_display = (f"{v:.6f}".replace("-", "−") for v in (left_min, right_min))
+    need(left_min > level > right_min, "only the right trough qualifies")
+    need(
+        extremum["reads"]
+        == (
+            f"The right trough reaches approximately {right_display}. The left trough reaches "
+            f"approximately {left_display} using the same minimum operation "
+            "on the reflected interval."
+        ),
+        "minimum calculator readouts",
+    )
+    need(
+        {k: options[k] for k in "BCD"}
+        == {"B": len(marks[1:-1]), "C": len(turning_points), "D": len(roots) + len(marks[1:-1])},
+        "distractors count the intercepts, all turns, and all stationary points respectively",
+    )
+    check_error_names(
+        item,
+        {
+            "B": "count-first-derivative-zeros",
+            "C": "omit-the-height-condition",
+            "D": "count-all-second-derivative-zeros",
+        },
+    )
+    need(item["key"] == item["slot"]["planned_key"] == "A", "the frozen key")
+    need(item["slot"]["check"] == "numeric", "q02 is a numeric check")
     return record(
         "numeric",
-        reference="quadratic-sign-change-count",
-        methods=["differentiate-and-solve-quadratic", "second-derivative-sign-chart"],
-        agreement="exact",
-        rounded="2",
-        truncated="2",
-        margin_ok=True,
-        calc_path="pass",
+        str(count),
+        ["factored-second-derivative-root-count", "first-derivative-grid-and-golden-minima"],
+        "0",
+        active=True,
     )
 
 
 Q03_TASK = (
-    "What distance does the cart travel during this minute, to the nearest thousandth of a meter?"
+    r"What distance does the cart travel from \(t=0\) to \(t=1\), "
+    "to the nearest thousandth of a meter?"
 )
 Q03_BINDINGS = [
     bound(
         "stem",
-        r"Its horizontal position is x(t)=<<horizontal_rate>>t meters and its height is "
-        r"y(t)=e^t meters for <<time_start>>≤t≤<<time_end>> minute.",
+        r"After \(t\) minutes, it has moved \(<<horizontal_rate>>t\) meters horizontally and is "
+        r"\(e^t\) meters above the corridor floor.",
         "0",
     ),
-    bound("stem", Q03_TASK, "0"),
+    bound(
+        "stem",
+        r"What distance does the cart travel from \(t=<<time_start>>\) to \(t=<<time_end>>\), "
+        "to the nearest thousandth of a meter?",
+        "0",
+    ),
 ]
 
 
 def check_q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = item or load(Q03)
+    item = load(Q03) if item is None else item
     rate, start, end = inputs(
         item, "horizontal_rate", "time_start", "time_end", task=Q03_TASK, bindings=Q03_BINDINGS
     )
-    need(rate > 0 and start < end, "positive horizontal speed and ordered times required")
+    need(rate > 0 and start < end, "positive horizontal speed and ordered times")
+    a, lo, hi = map(float, (rate, start, end))
 
     def speed(t: float) -> float:
-        return math.hypot(float(rate), math.exp(t))
+        return math.hypot(a, math.exp(t))
 
-    value = gauss_kronrod(speed, float(start), float(end))
-    second = romberg(speed, float(start), float(end))
-    need(abs(value - second) < 1e-9, "independent quadrature methods disagree")
-    result = record(
-        "numeric",
-        reference=f"{value:.12g}",
-        methods=["parametric-speed-gauss-kronrod", "parametric-speed-romberg"],
-        agreement="<1e-9",
-        rounded=rounded_text(value),
-        truncated=f"{math.trunc(value * 1000) / 1000:.3f}",
-        margin_ok=True,
-    )
+    value = gauss_kronrod(speed, lo, hi)
+    # Reparameterise the same track by horizontal position x, so y = exp(x/a).
+    second = romberg(lambda x: math.sqrt(1 + (math.exp(x / a) / a) ** 2), a * lo, a * hi)
+    result = numeric_record(value, second, ["parametric-speed", "arc-length-in-x"])
+    key_matches(item, value)
     (step,) = path_steps(item, ["integral"])
-    expected_expr = f"sqrt({bc_items.number_text(rate**2)}+e^(2*x))"
     need(
-        step["expr"] == expected_expr
-        and step["from"] == bc_items.number_text(start)
-        and step["to"] == bc_items.number_text(end),
-        "calculator integral differs from parametric speed",
+        step["expr"] == f"sqrt({number(rate**2)}+exp(2*x))"
+        and step["from"] == number(start)
+        and step["to"] == number(end),
+        "calculator integrates the speed over the stated times",
     )
-    typed = gauss_kronrod(compiled(step["expr"]), float(start), float(end))
-    need(
-        rounded_text(typed) == option_text(item, item["key"]),
-        "calculator path rounds to a different option",
-    )
-    keyed(item, [k for k in item["options"] if option_text(item, k) == rounded_text(value)])
-    need(item["key"] == item["slot"]["planned_key"] == "A", "key differs from frozen key")
+    typed = gauss_kronrod(compiled(step["expr"]), float(step["from"]), float(step["to"]))
+    key_matches(item, typed)
+    need(step["reads"] == f"The integral of speed is approximately {typed:.6f} meters.", "readout")
     named_options(
         item,
         {
-            "B": speed(float(end)) * (float(end) - float(start)),
-            "C": float(rate) * (float(end) - float(start))
-            + math.exp(float(end))
-            - math.exp(float(start)),
-            "D": gauss_kronrod(
-                lambda t: float(rate) ** 2 + math.exp(2 * t), float(start), float(end)
-            ),
+            "B": (speed(lo) + speed(hi)) / 2 * (hi - lo),
+            "C": speed(hi) * (hi - lo),
+            "D": a * (hi - lo) + math.exp(hi) - math.exp(lo),
         },
     )
-    premature(
-        gauss_kronrod(
-            lambda t: math.hypot(round_half(float(rate)), round_half(math.exp(t))),
-            float(start),
-            float(end),
-        ),
+    check_error_names(
         item,
+        {
+            "B": "treat-speed-as-linear",
+            "C": "final-speed-rectangle",
+            "D": "add-component-displacements",
+        },
     )
-    need(item["slot"]["check"] == "numeric", "q03 is frozen as numeric")
+    # A midpoint sum handles the discontinuities introduced by rounding a rate.
+    width = (hi - lo) / 4096
+    rounded_speeds = [
+        round_half(math.hypot(round_half(a), round_half(math.exp(lo + (i + 0.5) * width))))
+        for i in range(4096)
+    ]
+    premature(width * math.fsum(rounded_speeds), item)
+    need(item["key"] == item["slot"]["planned_key"] == "A", "the frozen key")
+    need(item["slot"]["check"] == "numeric", "q03 is a numeric check")
     return result
 
 
-def mutation_checks() -> None:
-    for item_id, checker in ((Q01, check_q01), (Q02, check_q02), (Q03, check_q03)):
-        original = load(item_id)
-        mutant = deepcopy(original)
-        mutant["key"] = "A" if original["key"] != "A" else "B"
-        try:
-            checker(mutant)
-        except (CheckFailure, AssertionError, ValueError):
-            pass
-        else:
-            raise AssertionError(f"{item_id} accepted a changed key")
-    for field in ("linear_root_a", "horizontal_rate"):
-        item_id, checker = (Q02, check_q02) if field == "linear_root_a" else (Q03, check_q03)
-        mutant = deepcopy(load(item_id))
-        mutant["params"][field] += 1
-        try:
-            checker(mutant)
-        except (CheckFailure, AssertionError, ValueError):
-            pass
-        else:
-            raise AssertionError(f"{item_id} accepted changed parameter {field}")
-
-
 CHECKS = {Q01: check_q01, Q02: check_q02, Q03: check_q03}
+
+
+def mutation_checks() -> None:
+    for item_id, parameter in ((Q01, "vertical"), (Q02, "center"), (Q03, "horizontal_rate")):
+        original = load(item_id)
+        wrong_key = original["distractors"][0]["option"]
+        variants = [
+            {**original, "key": wrong_key},
+            {**original, "params": {**original["params"], parameter: 9}},
+            *[
+                {**original, "options": {**original["options"], letter: r"\(99\)"}}
+                for letter in original["options"]
+            ],
+        ]
+        changed = deepcopy(original)
+        changed["distractors"][0]["error"] = "unrelated-error"
+        variants.append(changed)
+        if "calculator_path" in original:
+            changed = deepcopy(original)
+            changed["calculator_path"][-1]["reads"] = "Incorrect calculator readout."
+            variants.append(changed)
+            changed = deepcopy(original)
+            step = changed["calculator_path"][-1]
+            if step["op"] == "extremum":
+                step["interval"] = ["-1", "0"]
+            else:
+                step["to"] = "2"
+            variants.append(changed)
+        for changed in variants:
+            try:
+                CHECKS[item_id](changed)
+            except CheckFailure:
+                continue
+            raise AssertionError(
+                f"{item_id} accepted a changed key, choice, input or calculator step"
+            )
+
+    # The changed formula and path still fit their bindings. The recomputed
+    # inflection count is what rejects the stale choices.
+    changed = load(Q02)
+    changed["params"]["center"] = 0
+    changed["stem"][0]["text"] = changed["stem"][0]["text"].replace("x-0.25", "x-0")
+    for step in changed["calculator_path"]:
+        step["expr"] = step["expr"].replace("x-0.25", "x-0")
+    try:
+        check_q02(changed)
+    except CheckFailure as error:
+        need("the keyed option" in str(error), "the changed derivative reaches the calculation")
+    else:
+        raise AssertionError(f"{Q02} accepted the stale options after a bound formula change")
 
 
 def records() -> dict[str, dict[str, Any]]:

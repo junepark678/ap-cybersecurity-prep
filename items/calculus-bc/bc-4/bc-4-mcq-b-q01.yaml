@@ -22,41 +22,40 @@ slot:
   fingerprint: {task_shape: interpret, given: graph-f, concept: asymptote-statements-from-graph}
 stem:
 - type: paragraph
-  text: The graph of the function \(f\) is shown. Which statement about its asymptotes is true?
+  text: The graph of a function \(f\) is shown. Both branches extend beyond the viewing window. Which asymptote is suggested by the graph?
 - type: figure
 figure:
   spec: figures/bc-4-mcq-b-q01.fig.yaml
   svg: figures/bc-4-mcq-b-q01.svg
-  alt: Graph of the curves y = f(x) and f-right on the interval from x = −4 to 6, with no marked points.
-  long_description: Reading from left to right, the curve y = f(x) starts at (−4, about 1.17), rises to (1.8, 6). Reading from left to right, the curve f-right starts at (2.2, −4), rises to (6, 0.75). The curve f-right crosses the x-axis from below to above at x = 3.
+  alt: Graph of the curves Left branch of f and Right branch of f on the interval from x = −4 to 6, with no marked points.
+  long_description: Reading from left to right, the curve Left branch of f starts at (−4, about 1.17), rises to (1.8, 6). Reading from left to right, the curve Right branch of f starts at (2.2, −4), rises to (6, 0.75). The curve Right branch of f crosses the x-axis from below to above at x = 3.
 options:
-  A: The graph has a horizontal asymptote at \(y=0\).
-  B: The graph has a vertical asymptote at \(x=1\).
-  C: The graph has a horizontal asymptote at \(x=2\).
-  D: The graph has a vertical asymptote at \(x=2\).
+  A: The line \(y=0\) is a horizontal asymptote.
+  B: The line \(x=3\) is a vertical asymptote.
+  C: The line \(y=1.5\) is a horizontal asymptote.
+  D: The line \(x=2\) is a vertical asymptote.
 key: D
 solution:
 - type: paragraph
-  text: As \(x\) approaches 2 from either side, the function values grow without bound in magnitude, so \(x=2\) is a vertical asymptote. As \(x\) tends to either infinity, the graph approaches 1, giving the horizontal asymptote \(y=1\).
+  text: As \(x\) approaches \(2\) from the left, the graph rises steeply. As \(x\) approaches \(2\) from the right, the graph drops steeply. This behavior indicates a vertical asymptote at \(x=2\).
 methods:
-- name: inspect-end-behavior
-  summary: Read the unbounded behavior near the vertical line and the limiting height at both ends of the graph.
-- name: rational-function-limits
-  summary: Evaluate the one-sided limits at the denominator zero and the end behavior as x tends to either infinity.
+- name: read-the-two-branches
+  summary: Locate the vertical line that both branches approach as their heights grow without bound in magnitude.
 distractors:
 - option: A
-  error: confuse-axis-with-limit
-  note: Assumes the x-axis is the horizontal asymptote without reading the end behavior.
+  error: assume-the-axis-is-an-asymptote
+  note: Uses the horizontal axis as the limiting height even though the tails level off above it.
 - option: B
-  error: shift-vertical-asymptote
-  note: Reads the nearby tick mark instead of the line where both branches diverge.
+  error: use-an-x-intercept
+  note: Uses the right branch's intercept at \(x=3\) as the location where the graph diverges.
 - option: C
-  error: swap-asymptote-orientations
-  note: Names a vertical line as a horizontal asymptote.
+  error: use-the-y-intercept
+  note: Uses the height where the graph crosses the vertical axis as the limiting height.
 skeleton: Read the end behavior of a two-branch rational graph to identify its asymptotes.
 params: {vertical: 2, horizontal: 1}
 bindings:
 - {in: figure, at: curves.f-left.expr, text: '<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)'}
-- {in: figure, at: curves.f-left.label, text: 'y = f(x)'}
+- {in: figure, at: curves.f-left.label, text: 'Left branch of f'}
 - {in: figure, at: curves.f-right.expr, text: '<<horizontal>>+(<<horizontal>>-<<vertical>>)/(x-<<vertical>>)'}
-task: Which statement about its asymptotes is true?
+- {in: figure, at: curves.f-right.label, text: 'Right branch of f'}
+task: Which asymptote is suggested by the graph?

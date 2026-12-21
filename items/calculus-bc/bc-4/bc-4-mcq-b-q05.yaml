@@ -22,32 +22,43 @@ slot:
   fingerprint: {task_shape: estimate, given: formula, concept: trapezoid-error-against-exact-value}
 stem:
 - type: paragraph
-  text: 'For f(x)=e^x on the interval from 0 to 1, the trapezoidal rule with 4 equal subintervals approximates the integral of e^x from 0 to 1. What is the absolute error of this approximation, to the nearest thousandth?'
+  text: >-
+    The trapezoidal rule with \(4\) equal subintervals is used to approximate
+    \(\int_0^{2.5} e^x\,dx\). What is the absolute error of this approximation, to the nearest thousandth?
 options:
-  A: '\(-0.009\)'
-  B: '\(0.009\)'
-  C: '\(0.018\)'
-  D: '\(0.141\)'
+  A: '\(0.180\)'
+  B: '\(0.362\)'
+  C: '\(3.133\)'
+  D: '\(5.296\)'
 key: B
 solution:
 - type: paragraph
-  text: 'With width one quarter, the trapezoidal estimate is approximately 1.727222. The exact integral is approximately 1.718282. Their absolute difference is approximately 0.008940, which rounds to 0.009.'
+  text: >-
+    The subinterval width is \(0.625\). Multiply that width by the sum of the three interior
+    function values and half of each endpoint value. The trapezoidal estimate is about
+    \(11.544159\), and the definite integral is about \(11.182494\).
+    The absolute error is about \(0.361665\), which rounds to \(0.362\).
 methods:
-- name: trapezoid-and-exact-integral
-  summary: Compute the four-panel trapezoidal estimate, evaluate the integral exactly, and take the absolute difference.
-- name: calculator-comparison
-  summary: Use a calculator for the trapezoidal sum and for the definite integral, then subtract the two results in absolute value.
+- name: compare-estimate-with-integral
+  summary: Evaluate the composite trapezoidal sum and the definite integral, then find the magnitude of the discrepancy.
+- name: compare-estimate-with-antiderivative
+  summary: Add the four trapezoid areas and compare their sum with the change in the exponential antiderivative.
 distractors:
-- {option: A, error: reverse-subtraction-order, note: 'Subtracts the trapezoidal estimate from the exact integral in the wrong order, producing the negative signed error.'}
-- {option: C, error: double-the-error, note: Doubles the absolute difference after computing the trapezoidal estimate.}
-- {option: D, error: coarse-one-panel-trapezoid, note: Uses the one-panel trapezoidal estimate instead of four panels.}
+- {option: A, error: use-midpoint-rule, note: Compares the four-panel midpoint estimate with the integral.}
+- {option: C, error: use-left-endpoint-rule, note: Compares the four-panel left Riemann sum with the integral.}
+- {option: D, error: use-one-trapezoid, note: Uses only the two outer endpoint values to form one trapezoid for the entire interval.}
 calculator_path:
-- {op: integral, expr: exp(x), from: '0', to: '1', reads: 'The exact integral is approximately 1.718282.'}
-- {op: evaluate, expr: (1/4)*((1+exp(1))/2+exp(1/4)+exp(1/2)+exp(3/4)), reads: 'The four-panel trapezoidal estimate is approximately 1.727222.'}
+- {op: integral, expr: exp(x), from: '0', to: '2.5', reads: 'The definite integral is approximately 11.182494.'}
+- op: evaluate
+  expr: 0.625*((exp(0)+exp(2.5))/2+exp(0.625)+exp(1.25)+exp(1.875))
+  reads: The four-panel trapezoidal estimate is approximately 11.544159.
 skeleton: Compare a composite trapezoidal estimate for an exponential with its exact definite integral.
-params: {lower: 0, upper: 1, panels: 4}
+params: {lower: 0, upper: '2.5', panels: 4}
 bindings:
-- {in: stem, at: '0', text: 'For f(x)=e^x on the interval from <<lower>> to <<upper>>, the trapezoidal rule with <<panels>> equal subintervals approximates the integral of e^x from <<lower>> to <<upper>>. What is the absolute error of this approximation, to the nearest thousandth?'}
-- {in: path, text: '(1/<<panels>>)*((1+exp(1))/2+exp(1/4)+exp(1/2)+exp(3/4))'}
+- in: stem
+  at: '0'
+  text: >-
+    The trapezoidal rule with \(<<panels>>\) equal subintervals is used to approximate
+    \(\int_<<lower>>^{<<upper>>} e^x\,dx\).
 - {in: path, text: 'exp(x)'}
 task: What is the absolute error of this approximation, to the nearest thousandth?

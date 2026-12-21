@@ -1,40 +1,28 @@
-"""Independent checks for Calculus BC form 4 Part B q04–q06."""
+"""Author-side checks for Calculus BC form 4 Part B q04–q06."""
 
 from __future__ import annotations
 
 import math
 from copy import deepcopy
-from fractions import Fraction
 from typing import Any
 
 import yaml
 from apcy import bc_items
-from bc_machine_bc1 import keyed, numeric_options, record
+from bc4_mcq_b01 import check_error_names
+from bc_machine_bc1 import keyed, numeric_options, numeric_record, record
+from bc_machine_bc1_n import compiled, key_matches, named_options, path_steps, premature
 from bc_machine_forms import CheckFailure, bound, inputs, load, need
-from bc_machine_lib import gauss_kronrod, rounded_text, rounds_stably
+from bc_machine_lib import bisect, gauss_kronrod, romberg, round_half
 
-Q04 = "bc-4-mcq-b-q04"
-Q05 = "bc-4-mcq-b-q05"
-Q06 = "bc-4-mcq-b-q06"
+Q04, Q05, Q06 = (f"bc-4-mcq-b-q{i:02}" for i in range(4, 7))
+number = bc_items.number_text
 T04 = "What is its displacement over this interval, to the nearest thousandth?"
 T05 = "What is the absolute error of this approximation, to the nearest thousandth?"
-T06 = "What was the average rate of change in the number of young trees over the recorded interval, in trees per hour?"
-
-
-def checked_inputs(
-    item: dict[str, Any],
-    names: tuple[str, ...],
-    task: str,
-    stem: str,
-    path: list[str] | None = None,
-) -> list[Fraction]:
-    bindings = [bound("stem", stem, "0")]
-    bindings.extend(bound("path", expr) for expr in (path or []))
-    return inputs(item, *names, task=task, bindings=bindings)
+T06 = "What is the estimate, in trees per hour?"
 
 
 def check_q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = item or load(Q04)
+    item = load(Q04) if item is None else item
     start, end, power = inputs(
         item,
         "time_start",
@@ -44,73 +32,80 @@ def check_q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             bound(
                 "stem",
-                "A particle moves along a line with velocity equal to cosine of t to the power 2 from time <<time_start>> to time <<time_end>>.",
+                r"A particle moves along a line with velocity \(v(t)=\cos(t^<<power>>)\) "
+                r"for \(<<time_start>>\le t\le <<time_end>>\).",
                 "0",
             ),
             bound("path", "cos(x^<<power>>)"),
         ],
     )
-    need((start, end, power) == (0, Fraction(3, 2), 2), "bound particle motion parameters")
-    need(
-        item["slot"]["check"] == "numeric" and item["key"] == item["slot"]["planned_key"] == "C",
-        "frozen numeric check and key",
-    )
     a, b = float(start), float(end)
-    f = lambda x: math.cos(x ** int(power))
-    value = gauss_kronrod(f, a, b)
-    # Fresnel C gives an independent special-function evaluation via adaptive integration after t²=u.
-    transformed = gauss_kronrod(
-        lambda u: math.cos(u) / (2 * math.sqrt(u)), 1e-12, b**2
-    ) + math.sqrt(1e-12)
-    path = item["calculator_path"]
-    root = math.sqrt(math.pi / 2)
-    need(path[0]["expr"] == "cos(x^2)" and path[0]["op"] == "root", "root calculator path")
     need(
-        path[0]["reads"] == f"The velocity changes sign at approximately {root:.3f}.",
-        "root readout",
+        power > 0 and 0 <= a < b and a**power < math.pi / 2 < b**power < 3 * math.pi / 2,
+        "exactly one reversal from positive to negative velocity",
     )
-    need(
-        path[1]["expr"] == "cos(x^2)" and path[1]["from"] == "0" and path[1]["to"] == "1.5",
-        "integral calculator path",
+
+    def velocity(t: float) -> float:
+        return math.cos(t**power)
+
+    value = gauss_kronrod(velocity, a, b)
+    # Use an analytic reversal and independently integrate each signed part with Romberg.
+    reversal = (math.pi / 2) ** (1 / power)
+    positive = romberg(velocity, a, reversal)
+    negative = romberg(velocity, reversal, b)
+    result = numeric_record(
+        value, positive + negative, ["gauss-kronrod-on-whole-interval", "romberg-on-signed-pieces"]
     )
+    key_matches(item, value)
+    named_options(
+        item,
+        {
+            "A": (b - a) * (velocity(a) + velocity(b)) / 2,
+            "B": gauss_kronrod(lambda t: math.cos(t) ** power, a, b),
+            "D": positive - negative,
+        },
+    )
+    check_error_names(
+        item,
+        {
+            "A": "use-mean-endpoint-velocity",
+            "B": "square-cosine-instead-of-time",
+            "D": "total-distance-instead",
+        },
+    )
+    root, integral = path_steps(item, ["root", "integral"])
     need(
-        path[1]["reads"] == f"The signed displacement is approximately {value:.6f}.",
+        root["expr"] == integral["expr"] == f"cos(x^{number(power)})",
+        "calculator uses the bound velocity",
+    )
+    need(root["interval"] == [number(start), number(end)], "root search uses the motion interval")
+    need(
+        integral["from"] == number(start) and integral["to"] == number(end),
+        "integration uses the motion interval",
+    )
+    typed = compiled(integral["expr"])
+    found = bisect(typed, *map(float, root["interval"]))
+    need(abs(found - reversal) < 1e-9, "calculator root and analytic reversal agree")
+    need(
+        root["reads"] == f"The velocity changes sign at approximately {found:.6f}.", "root readout"
+    )
+    computed = gauss_kronrod(typed, float(integral["from"]), float(integral["to"]))
+    key_matches(item, computed)
+    need(
+        integral["reads"] == f"The signed displacement is approximately {computed:.6f}.",
         "integral readout",
     )
-    options = numeric_options(item)
-    keyed(
-        item,
-        [
-            k
-            for k, v in options.items()
-            if rounded_text(value) == bc_items.plain_option(item["options"][k])
-        ],
+    split = round_half(found)
+    premature(
+        round_half(romberg(velocity, a, split)) + round_half(romberg(velocity, split, b)), item
     )
-    positive = gauss_kronrod(f, 0, root)
-    negative_magnitude = gauss_kronrod(lambda x: -f(x), root, b)
-    errors = {
-        "A": positive,
-        "B": positive - 2 * negative_magnitude,
-        "D": positive + negative_magnitude,
-    }
-    for key, calc in errors.items():
-        need(
-            rounded_text(calc) == bc_items.plain_option(item["options"][key]),
-            f"q04 distractor {key} method",
-        )
-    need(rounds_stably(value), "q04 rounding is stable")
-    need(abs(value - transformed) < 2e-8, "direct and transformed integrals disagree")
-    return record(
-        "numeric",
-        f"{value:.9f}",
-        ["adaptive-signed-integral", "square-substitution-integral"],
-        "stable",
-        active=True,
-    )
+    need(item["key"] == item["slot"]["planned_key"] == "C", "the frozen numeric key")
+    need(item["slot"]["check"] == "numeric", "q04 is a numeric check")
+    return result
 
 
 def check_q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = item or load(Q05)
+    item = load(Q05) if item is None else item
     lo, hi, panels = inputs(
         item,
         "lower",
@@ -120,56 +115,97 @@ def check_q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             bound(
                 "stem",
-                "For f(x)=e^x on the interval from <<lower>> to <<upper>>, the trapezoidal rule with <<panels>> equal subintervals approximates the integral of e^x from <<lower>> to <<upper>>. What is the absolute error of this approximation, to the nearest thousandth?",
+                r"The trapezoidal rule with \(<<panels>>\) equal subintervals "
+                r"is used to approximate \(\int_<<lower>>^{<<upper>>} e^x\,dx\).",
                 "0",
             ),
-            bound("path", "(1/<<panels>>)*((1+exp(1))/2+exp(1/4)+exp(1/2)+exp(3/4))"),
             bound("path", "exp(x)"),
         ],
     )
-    need((lo, hi, panels) == (0, 1, 4), "bound trapezoid parameters")
+    need(lo < hi and panels.denominator == 1 and panels > 1, "at least two equal panels")
+    width = (hi - lo) / panels
+    nodes = [lo + i * width for i in range(int(panels) + 1)]
+    points = [float(x) for x in nodes]
+    edges = list(zip(points[:-1], points[1:], strict=True))
+    w = float(width)
+    heights = [math.exp(x) for x in points]
+    trapezoid = w * ((heights[0] + heights[-1]) / 2 + math.fsum(heights[1:-1]))
+    exact = math.exp(float(hi)) - math.exp(float(lo))
+    error = abs(trapezoid - exact)
+
+    # Integrate each secant's pointwise error. This route does not use a
+    # trapezoidal sum or subtract the exponential antiderivative values.
+    def gap(left: float, right: float) -> float:
+        left_height = math.exp(left)
+        slope = left_height * math.expm1(right - left) / (right - left)
+        return gauss_kronrod(lambda x: left_height + slope * (x - left) - math.exp(x), left, right)
+
+    integrated_gap = math.fsum(gap(left, right) for left, right in edges)
+    result = numeric_record(error, integrated_gap, ["sum-minus-integral", "integrated-secant-gap"])
+    key_matches(item, error)
+    midpoint_sum = w * math.fsum(math.exp((a + b) / 2) for a, b in edges)
+    left_sum = w * math.fsum(heights[:-1])
+    one_trapezoid = float(hi - lo) * (heights[0] + heights[-1]) / 2
+    named_options(
+        item,
+        {
+            "A": abs(midpoint_sum - exact),
+            "C": abs(left_sum - exact),
+            "D": abs(one_trapezoid - exact),
+        },
+    )
+    check_error_names(
+        item, {"A": "use-midpoint-rule", "C": "use-left-endpoint-rule", "D": "use-one-trapezoid"}
+    )
+    integral, evaluate = path_steps(item, ["integral", "evaluate"])
     need(
-        item["slot"]["check"] == "numeric" and item["key"] == item["slot"]["planned_key"] == "B",
-        "frozen numeric check and key",
+        integral["expr"] == "exp(x)"
+        and integral["from"] == number(lo)
+        and integral["to"] == number(hi),
+        "calculator integrates the specified function and bounds",
     )
-    exact = math.expm1(1)
-    width = float(hi - lo) / int(panels)
-    trap = width * (
-        (math.exp(float(lo)) + math.exp(float(hi))) / 2
-        + sum(math.exp(float(lo) + i * width) for i in range(1, int(panels)))
-    )
-    error = abs(trap - exact)
-    path = item["calculator_path"]
+    inner_nodes = "+".join(f"exp({number(x)})" for x in nodes[1:-1])
     need(
-        path[0]["expr"] == "exp(x)"
-        and path[0]["reads"] == f"The exact integral is approximately {exact:.6f}.",
-        "exact integral readout",
+        evaluate["expr"]
+        == f"{number(width)}*((exp({number(lo)})+exp({number(hi)}))/2+{inner_nodes})",
+        "calculator uses the actual width, nodes, and endpoint weights",
+    )
+    typed_integral = romberg(
+        compiled(integral["expr"]), float(integral["from"]), float(integral["to"])
+    )
+    typed_trapezoid = compiled(evaluate["expr"])(0)
+    key_matches(item, abs(typed_trapezoid - typed_integral))
+    need(
+        integral["reads"] == f"The definite integral is approximately {typed_integral:.6f}.",
+        "integral readout",
     )
     need(
-        path[1]["expr"] == "(1/4)*((1+exp(1))/2+exp(1/4)+exp(1/2)+exp(3/4))"
-        and path[1]["reads"] == f"The four-panel trapezoidal estimate is approximately {trap:.6f}.",
-        "trapezoid readout",
+        evaluate["reads"]
+        == f"The four-panel trapezoidal estimate is approximately {typed_trapezoid:.6f}.",
+        "trapezoidal estimate readout",
     )
-    opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == Fraction(9, 1000)])
-    distractors = {"A": -error, "C": 2 * error, "D": abs((1 + math.exp(1)) / 2 - exact)}
-    for key, calc in distractors.items():
-        need(
-            rounded_text(calc) == bc_items.plain_option(item["options"][key]),
-            f"q05 distractor {key} method",
+    rounded_heights = [round_half(height) for height in heights]
+    rounded_sum = round_half(
+        round_half(w)
+        * (
+            round_half((rounded_heights[0] + rounded_heights[-1]) / 2)
+            + math.fsum(rounded_heights[1:-1])
         )
-    need(rounds_stably(error) and abs(error - 0.008940076) < 1e-9, "absolute error rounding")
-    return record(
-        "numeric",
-        f"{error:.9f}",
-        ["composite-trapezoid-and-antiderivative", "calculator-node-sum-and-integral"],
-        "stable",
-        active=True,
     )
+    premature(abs(rounded_sum - round_half(typed_integral)), item)
+    need(item["key"] == item["slot"]["planned_key"] == "B", "the frozen numeric key")
+    need(item["slot"]["check"] == "numeric", "q05 is a numeric check")
+    return result
+
+
+ESTIMATE = (
+    "Use the average rate of change over the recorded interval to estimate how fast the number "
+    "of young trees was increasing halfway through that interval."
+)
 
 
 def check_q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = item or load(Q06)
+    item = load(Q06) if item is None else item
     t0, t1, c0, c1 = inputs(
         item,
         "time_start",
@@ -178,6 +214,7 @@ def check_q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "count_end",
         task=T06,
         bindings=[
+            bound("stem", ESTIMATE, "2"),
             bound("stem", "Time (hours)", "1.columns.0"),
             bound("stem", "<<time_start>>", "1.columns.1"),
             bound("stem", "<<time_end>>", "1.columns.2"),
@@ -186,58 +223,93 @@ def check_q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
             bound("stem", "<<count_end>>", "1.rows.0.2"),
         ],
     )
-    need((t0, t1, c0, c1) == (2, 5, 140, 230), "bound table values")
-    need(
-        item["slot"]["check"] == "exact" and item["key"] == item["slot"]["planned_key"] == "B",
-        "frozen exact check and key",
-    )
+    table = item["stem"][1]
+    need(table["alt"] == bc_items.table_alt(table), "table description matches measured values")
+    need(0 < t0 < t1 and 0 <= c0 < c1, "chronological measurements of an increasing count")
     rate = (c1 - c0) / (t1 - t0)
-    # Secant slope and constant-rate reconstruction are independent interpretations.
-    reconstructed = c0 + rate * (t1 - t0)
+
+    # Solve the normal equation for the best-fit line on the actual observations.
+    # With two distinct times its secant and midpoint rate agree exactly.
+    times, counts = (t0, t1), (c0, c1)
+    mean_time, mean_count = sum(times) / len(times), sum(counts) / len(counts)
+    covariance = sum((t - mean_time) * (c - mean_count) for t, c in zip(times, counts, strict=True))
+    spread = sum((t - mean_time) ** 2 for t in times)
+    need(covariance / spread == rate, "exact secant and fitted line rates agree")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == rate])
-    expected = {
-        "A": Fraction(c1 - c0, t1),
-        "C": Fraction(c0 + c1, 2),
-        "D": Fraction((c1 - c0) * (t1 - t0)),
-    }
-    for k, value in expected.items():
-        need(opts[k] == value, f"q06 distractor {k} method")
-    need(reconstructed == c1, "constant-rate reconstruction")
-    return record("exact", str(rate), ["secant-slope-quotient", "constant-rate-reconstruction"])
+    expected = {"A": (c1 - c0) / t1, "C": (c0 / t0 + c1 / t1) / 2, "D": c1 - c0}
+    need({k: opts[k] for k in expected} == expected, "the three wrong table calculations")
+    check_error_names(
+        item,
+        {
+            "A": "divide-by-total-time",
+            "C": "average-count-to-time-ratios",
+            "D": "use-total-increase",
+        },
+    )
+    need(item["key"] == item["slot"]["planned_key"] == "B", "the frozen exact key")
+    need(item["slot"]["check"] == "exact", "q06 is an exact check")
+    return record(
+        "exact", str(rate), ["secant-slope-quotient", "centered-least-squares-slope"], "0"
+    )
 
 
 CHECKS = {Q04: check_q04, Q05: check_q05, Q06: check_q06}
 
 
 def mutation_checks() -> None:
-    for item_id, check, parameter in (
-        (Q04, check_q04, "time_end"),
-        (Q05, check_q05, "panels"),
-        (Q06, check_q06, "count_end"),
-    ):
+    for item_id, parameter in ((Q04, "time_end"), (Q05, "panels"), (Q06, "count_end")):
         original = load(item_id)
+        wrong_key = original["distractors"][0]["option"]
+        variants = [
+            {**original, "key": wrong_key},
+            {**original, "params": {**original["params"], parameter: 9}},
+            *[
+                {**original, "options": {**original["options"], letter: r"\(99\)"}}
+                for letter in original["options"]
+            ],
+        ]
         changed = deepcopy(original)
-        changed["key"] = "A" if original["key"] != "A" else "B"
-        try:
-            check(changed)
-        except CheckFailure:
-            pass
-        else:
-            raise AssertionError(f"{item_id} accepted a changed key")
-        changed = deepcopy(original)
-        changed["params"][parameter] = Fraction(str(changed["params"][parameter])) + 1
-        try:
-            check(changed)
-        except CheckFailure:
-            pass
-        else:
-            raise AssertionError(f"{item_id} accepted a changed parameter")
+        changed["distractors"][0]["error"] = "unrelated-error"
+        variants.append(changed)
+        if "calculator_path" in original:
+            changed = deepcopy(original)
+            changed["calculator_path"][-1]["reads"] = "Incorrect calculator readout."
+            variants.append(changed)
+            changed = deepcopy(original)
+            step = changed["calculator_path"][-1]
+            if step["op"] == "integral":
+                step["to"] = "2"
+            else:
+                step["expr"] = "exp(2.5)"
+            variants.append(changed)
+        for changed in variants:
+            try:
+                CHECKS[item_id](changed)
+            except CheckFailure:
+                continue
+            raise AssertionError(
+                f"{item_id} accepted a changed key, choice, input or calculator step"
+            )
+
+    # Propagate the input change all the way to the printed value and its table
+    # description. It must reach the arithmetic check with valid bindings.
+    changed = load(Q06)
+    changed["params"]["count_end"] = 239
+    table = changed["stem"][1]
+    table["rows"][0][2] = "239"
+    table["alt"] = bc_items.table_alt(table)
+    try:
+        check_q06(changed)
+    except CheckFailure as error:
+        need("the keyed option" in str(error), "the changed table reaches the arithmetic")
+    else:
+        raise AssertionError(f"{Q06} accepted a stale key after a bound measurement change")
 
 
 def records() -> dict[str, dict[str, Any]]:
     mutation_checks()
-    return {item_id: check() for item_id, check in CHECKS.items()}
+    return {item_id: checker() for item_id, checker in CHECKS.items()}
 
 
 if __name__ == "__main__":

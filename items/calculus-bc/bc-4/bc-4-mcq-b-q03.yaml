@@ -22,44 +22,46 @@ slot:
   fingerprint: {task_shape: compute, given: words, concept: path-length-of-described-motion}
 stem:
 - type: paragraph
-  text: A small inspection cart moves in a straight horizontal corridor at a constant rate while its height changes. Its horizontal position is x(t)=2t meters and its height is y(t)=e^t meters for 0≤t≤1 minute. What distance does the cart travel during this minute, to the nearest thousandth of a meter?
+  text: >-
+    A small inspection cart follows a rising track in a narrow inspection corridor.
+    After \(t\) minutes, it has moved \(5t\) meters horizontally and is \(e^t\) meters
+    above the corridor floor. What distance does the cart travel from \(t=0\) to \(t=1\),
+    to the nearest thousandth of a meter?
 options:
-  A: \(2.663\)
-  B: \(3.375\)
-  C: \(3.718\)
-  D: \(7.195\)
+  A: '\(5.307\)'
+  B: '\(5.395\)'
+  C: '\(5.691\)'
+  D: '\(6.718\)'
 key: A
 solution:
 - type: paragraph
-  text: The speed is \(\sqrt{(dx/dt)^2+(dy/dt)^2}=\sqrt{4+e^{2t}}\). The distance is the integral of this speed from 0 to 1, approximately 2.663 meters.
+  text: >-
+    The horizontal and vertical rates are \(5\) and \(e^t\) meters per minute.
+    The cart's speed is \(\sqrt{25+e^{2t}}\) meters per minute, so the distance is
+    \(\int_0^1 \sqrt{25+e^{2t}}\,dt\approx 5.307\) meters.
 methods:
 - name: parametric-speed-integral
-  summary: Differentiate each coordinate, form the speed, and numerically integrate over the time interval.
-- name: arc-length-formula
-  summary: Apply the arc-length formula to the parametric path and evaluate the definite integral numerically.
+  summary: Use the horizontal and vertical rates to set up and evaluate the integral of the speed.
+- name: arc-length-in-horizontal-position
+  summary: Express height as a function of horizontal position and integrate the resulting arc length.
 distractors:
-- option: B
-  error: final-speed-rectangle
-  note: Uses the final speed as a constant across the full interval.
-- option: C
-  error: add-component-displacements
-  note: Adds horizontal and vertical displacements instead of integrating speed.
-- option: D
-  error: integrate-squared-speed
-  note: Integrates the sum of squared component rates instead of its square root.
+- {option: B, error: treat-speed-as-linear, note: Uses the mean of the initial and final speeds as the average speed over the interval.}
+- {option: C, error: final-speed-rectangle, note: Uses the final speed as a constant across the full interval.}
+- {option: D, error: add-component-displacements, note: Adds the horizontal and vertical displacements as if the cart traveled each in turn.}
 skeleton: Integrate the speed of a parametric exponential path over a fixed time interval.
 scenario: {setting: narrow inspection corridor, objects: [small inspection cart, corridor floor]}
-params: {horizontal_rate: 2, time_start: 0, time_end: 1}
+params: {horizontal_rate: 5, time_start: 0, time_end: 1}
 bindings:
 - in: stem
   at: '0'
   text: >-
-    Its horizontal position is x(t)=<<horizontal_rate>>t meters and its height is y(t)=e^t meters for <<time_start>>≤t≤<<time_end>> minute.
-- {in: stem, at: '0', text: 'What distance does the cart travel during this minute, to the nearest thousandth of a meter?'}
-task: What distance does the cart travel during this minute, to the nearest thousandth of a meter?
+    After \(t\) minutes, it has moved \(<<horizontal_rate>>t\) meters horizontally and is \(e^t\) meters
+    above the corridor floor.
+- in: stem
+  at: '0'
+  text: >-
+    What distance does the cart travel from \(t=<<time_start>>\) to \(t=<<time_end>>\),
+    to the nearest thousandth of a meter?
+task: What distance does the cart travel from \(t=0\) to \(t=1\), to the nearest thousandth of a meter?
 calculator_path:
-- op: integral
-  expr: sqrt(4+e^(2*x))
-  from: '0'
-  to: '1'
-  reads: The definite integral is approximately 2.663 meters.
+- {op: integral, expr: 'sqrt(25+exp(2*x))', from: '0', to: '1', reads: 'The integral of speed is approximately 5.307235 meters.'}
