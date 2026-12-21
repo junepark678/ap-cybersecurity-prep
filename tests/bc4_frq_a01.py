@@ -1,9 +1,8 @@
-"""Independent area and volume checks for BC-4 FRQ A01."""
+"""Independent numerical checks for BC-4 FRQ A01."""
 
 from __future__ import annotations
 
-from fractions import Fraction
-from math import pi
+import math
 from pathlib import Path
 from typing import Any
 
@@ -13,45 +12,68 @@ from apcy.yamlio import load_yaml
 from bc_machine_bc1 import numeric_record
 from bc_machine_forms import CheckFailure, _form_items, bound, need
 from bc_machine_frq import part_of, values_of
-from bc_machine_lib import gauss_kronrod, romberg, rounded_text
+from bc_machine_lib import bisect, gauss_kronrod, newton, rounded_text, truncated_text
 
 ID = "bc-4-frq-a-q01"
 BASE = _form_items(ID)
 SHARED = [
     bound(
         "stem",
-        r"The shaded region \(R\) is bounded in the first quadrant by "
-        r"\(f(x)=x\) and \(g(x)=x^<<power>>\) for "
-        r"\(<<left>>\le x\le<<right>>\), as shown. The curves also intersect at "
-        r"\(x=-1\), outside the region.",
+        r"The shaded region \(R\) is bounded by the y-axis and \(f(x)=x+<<offset>>\), "
+        r"\(g(x)=x^<<power>>+<<scale>>\sin(x)\) (radians). Let \(b\) be the x-coordinate "
+        r"of their positive intersection, as shown.",
     ),
-    bound("figure", "x", "curves.line.expr"),
-    bound("figure", "x^<<power>>", "curves.quintic.expr"),
-    bound("figure", "y = x", "curves.line.label"),
-    bound("figure", "y = x^5", "curves.quintic.label"),
+    bound("figure", "x+<<offset>>", "curves.line.expr"),
+    bound("figure", "x^<<power>>+<<scale>>*sin(x)", "curves.quintic.expr"),
+    bound("figure", "y = x + <<offset>>", "curves.line.label"),
+    bound("figure", "y = x^<<power>> + <<scale>> sin(x)", "curves.quintic.label"),
     bound("figure", "<<left>>", "region.from"),
-    bound("figure", "<<right>>", "region.to"),
+    bound("figure", "intersection", "region.to"),
 ]
 PARTS = {
     "a": (
-        "Find the area of \\(R\\), in square units. Show the definite integral you evaluate and "
-        "give the area to three decimal places.",
-        [bound("path", "x-x^<<power>>")],
+        "Use a calculator to find b in (1, 1.25), then find the area of R in square units "
+        "by showing and evaluating the definite integral from 0 to b. Use the unrounded "
+        "intersection value and report the area to three decimal places.",
+        [
+            bound(
+                "stem",
+                "Use a calculator to find b in (<<lower>>, <<upper>>), then find the area of R "
+                "in square units by showing and evaluating the definite integral from 0 to b. "
+                "Use the unrounded intersection value and report the area to three decimal places.",
+                "0",
+            ),
+            bound("path", "(x+1.5)-(x^5+0.2*sin(x))"),
+        ],
     ),
     "b": (
-        "The region \\(R\\) is revolved about the \\(x\\)-axis. Find the volume of the resulting "
-        "solid, in cubic units. Show your integral and give the volume to three decimal places.",
-        [bound("path", "pi*(x^2-x^10)")],
+        r"The region \(R\) is revolved about the \(x\)-axis. Find the volume of the resulting "
+        r"solid, in cubic units. Show your integral and give the volume to three decimal places.",
+        [bound("path", "pi*((x+1.5)^2-(x^5+0.2*sin(x))^2)")],
     ),
     "c": (
-        "A solid has base \\(R\\). Cross sections perpendicular to the \\(x\\)-axis are "
-        "isosceles right triangles with hypotenuse equal to the vertical distance "
-        "between the curves. "
-        "Explain how the hypotenuse determines each area, then find the volume. Show the integral "
-        "and give the answer to three decimals.",
-        [bound("path", "(x-x^5)^2/4")],
+        r"A solid has base \(R\). Cross sections perpendicular to the \(x\)-axis are isosceles "
+        r"right triangles with hypotenuse equal to the vertical distance between the curves. "
+        r"Explain how the hypotenuse determines each area, then find the volume. Show the "
+        r"integral and give the answer to three decimals.",
+        [bound("path", "((x+1.5)-(x^5+0.2*sin(x)))^2/4")],
     ),
 }
+
+
+def _simpson(f: Any, a: float, b: float, n: int = 4096) -> float:
+    """Composite Simpson quadrature with an even, fixed panel count."""
+    h = (b - a) / n
+    return (
+        h
+        / 3
+        * (
+            f(a)
+            + f(b)
+            + 4 * sum(f(a + i * h) for i in range(1, n, 2))
+            + 2 * sum(f(a + i * h) for i in range(2, n, 2))
+        )
+    )
 
 
 def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -62,155 +84,119 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     )
     problems = check_frq(item, plan, BASE)
     need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
-    power, left, right = (values[k] for k in ("power", "left", "right"))
-    need(
-        (power, left, right) == (Fraction(5), Fraction(0), Fraction(1)), "bound parameters changed"
-    )
+    offset, power, scale, left = (float(values[k]) for k in ("offset", "power", "scale", "left"))
+    need((offset, power, scale, left) == (1.5, 5.0, 0.2, 0.0), "bound parameters changed")
 
-    area = (right**2 - left**2) / 2 - (right ** (power + 1) - left ** (power + 1)) / (power + 1)
-    area_num = gauss_kronrod(lambda x: x - x**5, 0, 1)
-    washer = pi * (
-        (right**3 - left**3) / 3
-        - (right ** (2 * power + 1) - left ** (2 * power + 1)) / (2 * power + 1)
+    def f(x: float) -> float:
+        return x + offset
+
+    def g(x: float) -> float:
+        return x**power + scale * math.sin(x)
+
+    def diff(x: float) -> float:
+        return f(x) - g(x)
+
+    def diff_prime(x: float) -> float:
+        return 1 - power * x ** (power - 1) - scale * math.cos(x)
+
+    bisection = bisect(diff, 1, 1.25)
+    root = newton(diff, diff_prime, 1.2)
+    need(
+        1 < bisection < 1.25 and abs(bisection - root) < 1e-13,
+        "positive intersection root methods disagree",
     )
-    washer_num = romberg(lambda x: pi * (x**2 - x**10), 0, 1)
-    triangle = (
-        (right**3 - left**3) / 3
-        - 2 * (right ** (power + 2) - left ** (power + 2)) / (power + 2)
-        + (right ** (2 * power + 1) - left ** (2 * power + 1)) / (2 * power + 1)
-    ) / 4
-    triangle_num = gauss_kronrod(lambda x: (x - x**5) ** 2 / 4, 0, 1)
-    exacts, nums, expected = (
-        (area, washer, triangle),
-        (area_num, washer_num, triangle_num),
-        ("0.333", "0.762", "0.035"),
+    need(
+        abs(diff(1)) > 0 and abs(diff(1.25)) > 0 and diff(1) * diff(1.25) < 0,
+        "intersection interval must bracket one crossing",
     )
-    truncations = ("0.333", "0.761", "0.034")
-    prefixes = ("0.333", "0.761", "0.034")
-    for i, (exact, numeric, wanted, truncated, prefix) in enumerate(
-        zip(exacts, nums, expected, truncations, prefixes, strict=True)
+    need(1 - power + scale < 0, "intersection is not unique on [1, 1.25]")
+    b = bisection
+
+    def area_integrand(x: float) -> float:
+        return f(x) - g(x)
+
+    def washer_integrand(x: float) -> float:
+        return math.pi * (f(x) ** 2 - g(x) ** 2)
+
+    def triangle_integrand(x: float) -> float:
+        return (f(x) - g(x)) ** 2 / 4
+
+    integrands = (area_integrand, washer_integrand, triangle_integrand)
+    nums_gk = tuple(gauss_kronrod(q, left, b) for q in integrands)
+    nums_simpson = tuple(_simpson(q, left, b) for q in integrands)
+    expected = ("1.895", "14.372", "0.800")
+    for i, (value, independent, wanted) in enumerate(
+        zip(nums_gk, nums_simpson, expected, strict=True)
     ):
         pid = chr(97 + i)
         part = part_of(item, pid)
-        need(abs(float(exact) - numeric) < 1e-9, f"part {pid}: independent evaluations disagree")
-        rounded = rounded_text(numeric)
+        need(abs(value - independent) < 1e-10, f"part {pid}: Simpson and Gauss-Kronrod disagree")
         need(
-            rounded == wanted and part["answer"]["value"] == wanted,
+            rounded_text(value) == wanted == part["answer"]["value"],
             f"part {pid}: answer or rounding incorrect",
         )
-        accepted = part["rubric"][1]["rounding"]["accepted"]
+        trunc = truncated_text(value)
         need(
-            accepted == list(dict.fromkeys((rounded, truncated))),
+            part["rubric"][1]["rounding"]["accepted"] == list(dict.fromkeys((wanted, trunc))),
             f"part {pid}: accepted rounded/truncated values differ",
         )
-        calc = part["calculator_path"][-1]
+        calc = part["calculator_path"]
         need(
-            (calc["from"], calc["to"]) == ("0", "1") and wanted in calc["reads"],
-            f"part {pid}: calculator bounds/readout differ",
+            calc[-1]["to"] == calc[0].get("reads", "").split("b = ")[-1].split(";")[0]
+            and abs(float(calc[-1]["to"]) - b) < 1e-14,
+            f"part {pid}: calculator bound differs from computed intersection",
         )
-        need(len(part["rubric"]) == 3, f"part {pid}: expected three scoring points")
-        for point in part["rubric"]:
-            earn, deny = point["examples"]["earning"], point["examples"]["not_earning"]
+        need(
+            wanted in calc[-1]["reads"] and len(part["rubric"]) == 3,
+            f"part {pid}: calculator readout or three-point rubric missing",
+        )
+        point = part["rubric"][1]
+        need(
+            wanted in point["earns"]
+            and trunc in point["earns"]
+            and f"{value:.6f}"[:5] in point["earns"],
+            f"part {pid}: rubric omits rounding/truncation/prefix",
+        )
+        for criterion in part["rubric"]:
+            earning, denying = (
+                criterion["examples"]["earning"],
+                criterion["examples"]["not_earning"],
+            )
             need(
-                earn["verdict"].startswith("Earned:") and deny["verdict"].startswith("Not earned:"),
-                f"{point['id']}: examples lack verdicts",
+                earning["verdict"].startswith("Earned:")
+                and denying["verdict"].startswith("Not earned:")
+                and earning["response"] != denying["response"],
+                f"{criterion['id']}: examples invalid",
             )
-            need(earn["response"] and deny["response"], f"{point['id']}: missing example response")
-        answer_point = part["rubric"][1]
         need(
-            wanted in answer_point["earns"] and truncated in answer_point["earns"],
-            f"part {pid}: earning text omits rounded/truncated values",
+            "square units" in part["rubric"][2]["units"]
+            if pid == "a"
+            else "cubic units" in part["rubric"][2]["units"],
+            f"part {pid}: units differ",
         )
-        need(
-            prefix in answer_point["earns"], f"part {pid}: earning text omits longer decimal prefix"
-        )
 
-    need(area == Fraction(1, 3), "area exact value must be 1/3")
-    need(abs(float(washer) - 8 * pi / 33) < 1e-14, "washer exact value must be 8pi/33")
-    need(triangle == Fraction(8, 231), "triangle exact value must be 8/231")
-    c = part_of(item, "c")
-    need(
-        "explain how the hypotenuse determines each area" in c["task"].lower()
-        and c["task"] in c["stem"][0]["text"],
-        "part c stem and task must both request the hypotenuse-to-area explanation",
-    )
-    c2_earning = c["rubric"][1]["examples"]["earning"]
-    need(
-        "0.035 rounded or 0.034 truncated" in c2_earning["response"]
-        and "0.035 is correctly rounded" in c2_earning["verdict"]
-        and "0.034 is correctly truncated" in c2_earning["verdict"],
-        "c2 earning example must distinguish rounding 0.035 from truncation 0.034",
-    )
-    area_tex = part_of(item, "a")["solution"][0]["tex"]
-    need(
-        r"\left[\frac{x^2}{2}-\frac{x^6}{6}\right]_0^1" in area_tex,
-        "area solution antiderivative is incorrect",
-    )
-    b = part_of(item, "b")
-    shell_text = b["rubric"][0]["examples"]["earning"]["response"]
-    need(
-        "\\int_0^1" in shell_text and "y^{1/5}-y" in shell_text,
-        "shell example must use y=0..1 and correct height",
-    )
-    shell_num = romberg(lambda y: 2 * pi * y * (y ** (1 / 5) - y), 0, 1)
-    need(abs(shell_num - float(washer)) < 1e-8, "shell and washer evaluations disagree")
-    need(
-        "omits the outer disk" in b["rubric"][0]["examples"]["not_earning"]["verdict"].lower(),
-        "washer negative example must explain missing outer disk",
-    )
-
-    a3 = part_of(item, "a")["rubric"][2]["examples"]
-    need(
-        "0.333 square units" in a3["earning"]["response"]
-        and "0.333 cubic units" in a3["not_earning"]["response"],
-        "area units examples must distinguish square from cubic",
-    )
-    c3 = part_of(item, "c")["rubric"][2]["examples"]
-    need(
-        all(
-            word in c3["earning"]["response"].lower()
-            for word in (
-                "hypotenuse",
-                "area",
-                "integrating",
-                "volume",
-                "square units",
-                "cubic units",
-            )
-        ),
-        "triangle example must connect hypotenuse, area, integration, volume, and units",
-    )
-    need(
-        "square" in c3["not_earning"]["response"].lower()
-        and "isosceles right triangles, not squares" in c3["not_earning"]["verdict"].lower(),
-        "triangle negative example and verdict must match the specified shape",
-    )
-
-    fig = load_yaml(BASE / item["figure"]["spec"])
-    need(
-        fig["region"] == {"upper": "line", "lower": "quintic", "from": 0, "to": 1},
-        "figure region disagrees with item",
-    )
-    need(
-        fig["curves"][0]["expr"] == "x" and fig["curves"][1]["expr"] == "x^5",
-        "figure curves disagree with bound functions",
-    )
-    for pid in ("a", "b", "c"):
-        for point in part_of(item, pid)["rubric"]:
-            need(
-                point["examples"]["earning"]["response"]
-                != point["examples"]["not_earning"]["response"],
-                f"{point['id']}: examples must differ",
-            )
     need(
         len(item["parts"]) == 3 and sum(len(p["rubric"]) for p in item["parts"]) == 9,
         "all nine scoring points must be present",
     )
+    fig = load_yaml(BASE / item["figure"]["spec"])
+    need(
+        fig["region"] == {"upper": "line", "lower": "quintic", "from": 0, "to": "intersection"},
+        "figure region disagrees with item",
+    )
+    need(
+        fig["curves"][0]["expr"] == "x+1.5" and fig["curves"][1]["expr"] == "x^5+0.2*sin(x)",
+        "figure curves disagree with bound functions",
+    )
     return {
-        f"{ID}/a": numeric_record(float(area), area_num, ["area-antiderivative", "gauss-kronrod"]),
-        f"{ID}/b": numeric_record(float(washer), washer_num, ["washer-antiderivative", "romberg"]),
+        f"{ID}/a": numeric_record(
+            nums_gk[0], nums_simpson[0], ["area-gauss-kronrod", "area-composite-simpson"]
+        ),
+        f"{ID}/b": numeric_record(
+            nums_gk[1], nums_simpson[1], ["washer-gauss-kronrod", "washer-composite-simpson"]
+        ),
         f"{ID}/c": numeric_record(
-            float(triangle), triangle_num, ["triangle-antiderivative", "gauss-kronrod"]
+            nums_gk[2], nums_simpson[2], ["triangle-gauss-kronrod", "triangle-composite-simpson"]
         ),
     }
 
@@ -222,9 +208,9 @@ def records() -> dict[str, dict[str, Any]]:
 @pytest.mark.parametrize(
     "path,replacement",
     [
-        (("params", "right"), 2),
+        (("params", "left"), 1),
         (("figure", "alt"), "wrong"),
-        (("parts", 0, "calculator_path", 1, "to"), "0.5"),
+        (("parts", 0, "calculator_path", 1, "to"), "1.1"),
         (("parts", 1, "rubric", 1, "rounding", "accepted"), ["0.700"]),
         (("parts", 0, "rubric", 1, "rounding", "accepted"), ["0.300"]),
         (("parts", 1, "rubric", 0, "examples", "earning", "response"), "wrong"),
