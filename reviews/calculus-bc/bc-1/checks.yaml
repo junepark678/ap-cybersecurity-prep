@@ -413,8 +413,8 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
-        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
+        fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: Options are plain numbers in ascending order; the key is the smallest and no other option
@@ -433,7 +433,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q03
   response_format: choice-4
-  item_hash: 4a5cce8a28ee6f5a4f51a2c01e8dca3a6dfa6fb8e0481445a78104a39ae83afc
+  item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -455,8 +455,8 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
-        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
+        fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: Options are four counts with no sum, difference, half or double of another, so the options
@@ -515,7 +515,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q05
   response_format: choice-4
-  item_hash: a79617653633779b072ca5ace91fd5d2b3f547cb476485e368dba624d6852eea
+  item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -537,8 +537,8 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
-        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
+        fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: Options are plain numbers in ascending order; the key is not the first or last, none is
@@ -557,7 +557,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q07
   response_format: choice-4
-  item_hash: b2927fbdc805c043d5f4dc5c69807a2585e23a623422bf42abebde95b2ffc64f
+  item_hash: 9939bac91467959c5f59f1b6af09f907518e6a13f6876dff6ec4046d92e2b408
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -569,8 +569,8 @@ rows:
     reference: '6.451844551104'
     methods:
     - zeros-of-the-integrand-gauss-kronrod
-    - antiderivative-newton
-    agreement: '0'
+    - antiderivative-grid-search
+    agreement: '1.4e-16'
     rounded: '6.452'
     truncated: '6.451'
     margin_ok: true
@@ -579,14 +579,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
-        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
+        fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: Options are plain numbers in ascending order; the key is the third, none is printed in the
-        stem, and each other option is a named error (the right end point, the constant left out, the
-        cosine term alone); the key and the left-out-constant option differ by the stem's 3, as such a
-        pair always does.
+        stem, and each other option is a named error (the right end point, the last relative maximum,
+        the cosine term alone). No two options differ by a number printed in the stem.
     figure:
       result: n/a
       detail: no figure
@@ -642,7 +641,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q10
   response_format: choice-4
-  item_hash: 29341e6541e1dc3d1260b267d4a640ec997e9f39138b7e0b1eb507d3cf19c607
+  item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -664,8 +663,8 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
-        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
+        fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: Options are plain numbers in ascending order; the key is the second, none is printed in
@@ -726,7 +725,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q12
   response_format: choice-4
-  item_hash: 918ba72d072838b3fd47e93da337201c140b6db8a14415ea9cfca9e2194b357b
+  item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -748,13 +747,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
-        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
+        fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: Options are plain numbers in ascending order; the key is the third, none is printed in the
-        stem, and each other option is a named error (f' at c, the squared reciprocal, no reciprocal),
-        so none is a rounding variant of the key.
+        stem, and each other option is a named error (f' at c, the exponential's chain-rule factor dropped,
+        g(c) itself). No option is the reciprocal or a power of another.
     figure:
       result: n/a
       detail: no figure
@@ -790,8 +789,8 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the fifteen drafted bc-1 items (stems, options and solutions loaded from
-        the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
+      detail: apcy dupes over the drafted bc-1 items (stems, options and solutions loaded from the BC
+        fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: Options are plain numbers in ascending order; the key is the second, none is printed in

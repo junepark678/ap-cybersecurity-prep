@@ -9,7 +9,10 @@ from __future__ import annotations
 
 import copy
 import math
+import os
 import shutil
+import subprocess
+import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -36,6 +39,36 @@ def test_every_pilot_item_has_a_machine_record(recomputed: dict[str, dict]) -> N
     items, problems = bc_items.load_form_items(ITEMS, "bc-1")
     assert problems == []
     assert sorted(recomputed) == sorted(items) == sorted(machine.CHECKS)
+
+
+def test_the_check_registries_are_disjoint_and_cover_every_drafted_item() -> None:
+    """The pilot's registry and each batch's are disjoint, and together they are exactly the
+    drafted item records and the rows of the ledger (nothing drafted without a check, no check
+    without an item)."""
+    registries = machine.registries()
+    assert "pilot" in registries and len(registries) >= 2
+    ids = [item for registry in registries.values() for item in registry]
+    assert len(ids) == len(set(ids)), "an item is registered twice"
+    records = {path.stem for path in (ITEMS / "bc-1").glob("*.yaml")}
+    rows = {row["item"] for row in load_yaml(LEDGER)["rows"]}
+    assert set(ids) == records == rows
+    assert machine.fold_in_batches() == machine.CHECKS
+
+
+@pytest.mark.parametrize("first", ["bc_machine_bc1", "bc_machine_bc1_n"])
+def test_the_registries_do_not_depend_on_the_import_order(first: str) -> None:
+    """Importing a batch module before the pilot module (or after) registers every check."""
+    other = "bc_machine_bc1_n" if first == "bc_machine_bc1" else "bc_machine_bc1"
+    code = (
+        f"import {first}, {other}, bc_machine_bc1 as m\nprint(len(m.CHECKS), len(m.registries()))\n"
+    )
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(["tools", "tests"])}
+    done = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, env=env, check=False
+    )
+    assert done.returncode == 0, done.stderr
+    expected = f"{len(machine.CHECKS)} {len(machine.registries())}"
+    assert done.stdout.strip() == expected
 
 
 def test_the_ledger_rows_are_the_recomputed_records(recomputed: dict[str, dict]) -> None:

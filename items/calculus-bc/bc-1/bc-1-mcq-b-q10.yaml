@@ -37,12 +37,18 @@ key: B
 solution:
   - type: paragraph
     text: >-
-      By the Extreme Value Theorem the absolute minimum on a closed interval is the least of the
-      values of \(f\) at the endpoints and at the critical points inside it. Here \(f'(x) = 2x -
-      4\ln x - 4\) is negative at \(x = 3\) and positive at \(x = 8\), and it has one zero in the
-      interval, at \(x \approx 5.3567\), where \(f\) has its relative minimum (the calculator's
-      extremum). Then \(f(5.3567) \approx 6.733\), \(f(3) \approx 9.817\) and \(f(8) \approx
-      11.458\), so the absolute minimum value is \(6.733\).
+      The function \(f\) is continuous on \([3, 8]\), so by the Extreme Value Theorem it has an
+      absolute minimum there. By Fermat's theorem that minimum is at an endpoint or at a critical
+      point inside the interval, so the candidates are \(f(3)\), \(f(8)\) and the values at the
+      zeros of \(f'(x) = 2x - 4\ln x - 4\). Since \(f''(x) = 2 - \frac{4}{x} > 0\) for \(x > 2\),
+      \(f'\) is increasing on \([3, 8]\); it is negative at \(x = 3\) and positive at \(x = 8\), so it
+      has exactly one zero, \(x \approx 5.3567\), where \(f\) has a relative minimum (the
+      calculator's extremum).
+  - type: paragraph
+    text: >-
+      Evaluating gives \(f(5.3567) \approx 6.733\), \(f(3) \approx 9.817\) (the calculator's evaluate
+      at \(x = 3\)) and, repeating the evaluation at \(x = 8\), \(f(8) \approx 11.458\). The least
+      of the three is \(f(5.3567) \approx 6.733\), the absolute minimum value.
 methods:
   - name: critical-point-and-endpoint-values
     summary: >-
@@ -72,7 +78,7 @@ calculator_path:
   - op: evaluate
     expr: "x^2-4*x*ln(x)+14"
     at: "3"
-    reads: the value at the left endpoint, 9.8167 to 4 decimal places, which is greater than the minimum
+    reads: the value at the left endpoint, 9.8167 to 4 decimal places, which is greater than the minimum; the same evaluation at 8 gives 11.4579
 skeleton: >-
   Find the interior critical point of a function with a power term and a logarithmic term
   numerically and compare its value with the values at both endpoints of a closed interval to

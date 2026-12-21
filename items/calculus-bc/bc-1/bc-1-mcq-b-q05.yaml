@@ -68,7 +68,7 @@ calculator_path:
     expr: "sqrt((2*x)^2+(5*cos(x))^2)"
     from: "0"
     to: "3"
-    reads: the integral of the speed from t = 0 to t = 3, 14.0521 to 4 decimal places
+    reads: the integral of the speed from t = 0 to t = 3, 14.0522 to 4 decimal places
 skeleton: >-
   Differentiate each component of a parametric position, then integrate the speed over a time
   interval to find the total distance traveled, using the calculator's definite integral.

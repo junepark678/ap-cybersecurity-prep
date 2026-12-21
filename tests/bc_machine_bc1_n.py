@@ -6,8 +6,8 @@ The checks follow `tests/bc_machine_bc1.py` (the pilot) and reuse its helpers (`
 from the `bc_machine_bc1` module at call time, so the generic mutation guard of
 `test_bc_machine_bc1.py`, which patches `machine.load` and `machine.ITEMS`, reaches these
 checks too.
-`bc_machine_bc1.py` folds `CHECKS` of every `bc_machine_bc1_<batch>.py` into its own, so
-`python tests/bc_machine_bc1.py` prints the records of all drafted items.
+`bc_machine_bc1.py` finds `CHECKS` of every `bc_machine_bc1_<batch>.py` on demand (in either
+import order), so `python tests/bc_machine_bc1.py` prints the records of all drafted items.
 
 Each check takes its inputs from the record's `params` (decision D3), rebuilds the stem's formulas
 and the calculator-path strings from them, computes the answer by two methods that share no code,
@@ -153,8 +153,8 @@ B03_BINDINGS = [
     base.bound(
         "stem",
         r"The derivative of a function \(f\) is given by \(f'(x) = "
-        r"\frac{x}{<<slope_divisor>>} - <<amplitude>>\sin(<<frequency>>x)\) for all real numbers "
-        r"\(x\).",
+        r"\frac{x}{<<slope_divisor>>} - <<amplitude>>\sin(<<frequency>>x)\) for "
+        r"\(<<lower>> \le x \le <<upper>>\).",
     ),
     base.bound("stem", r"Consider the open interval \((<<lower>>, <<upper>>)\)."),
     base.bound("path", "x/<<slope_divisor>>-<<amplitude>>*sin(<<frequency>>*x)"),
@@ -407,15 +407,24 @@ def check_b_q07() -> dict[str, Any]:
     base.need(ranked[-1] - ranked[-2] > 0.5, "the maximum is too close to another candidate")
     first = tops[0]
 
-    # Method 2: F from its antiderivative, F(x) = k + a sin x - x^2/(2d), the zero by Newton.
+    # Method 2: F from its antiderivative, F(x) = k + a sin x - x^2/(2d), searched over the whole
+    # interval on its own: the largest of 200001 samples, refined by golden-section search around
+    # it. It uses none of the zeros, candidates or values of method 1.
     def antiderivative(x: float) -> float:
         return kf + af * math.sin(x) - x * x / (2 * df)
 
-    second = newton(g, lambda t: -af * math.sin(t) - 1 / df, first + 0.05)
+    step = (hif - lof) / 200000
+    samples = [antiderivative(lof + i * step) for i in range(200001)]
+    top = max(range(len(samples)), key=lambda i: samples[i])
+    base.need(0 < top < 200000, "the largest sample is at an end of the interval")
+    peak = golden_minimum(
+        lambda x: -antiderivative(x), lof + (top - 1) * step, lof + (top + 1) * step
+    )
+    base.need(abs(peak - first) < 1e-6, f"the search peaks at {peak}, not at the first zero")
     result = base.numeric_record(
         values[best],
-        antiderivative(second),
-        ["zeros-of-the-integrand-gauss-kronrod", "antiderivative-newton"],
+        antiderivative(peak),
+        ["zeros-of-the-integrand-gauss-kronrod", "antiderivative-grid-search"],
     )
 
     typed = base.calculator_path_value(
@@ -429,11 +438,11 @@ def check_b_q07() -> dict[str, Any]:
         "the path plus the initial value gives another key",
     )
 
-    # The distractors reproduce their named errors: the value at the right end, the integral with
-    # no initial value, and the integral of only the cosine term, plus the initial value.
+    # The distractors reproduce their named errors: the value at the right end, the value at the
+    # last zero where g falls, and the integral of only the cosine term, plus the initial value.
     named = {
         "A": values["right end"],
-        "B": values["zero 0"] - kf,
+        "B": values[f"zero {len(tops) - 1}"],
         "D": kf + af * math.sin(first),
     }
     named_options(item, named)
@@ -594,12 +603,12 @@ def check_b_q12() -> dict[str, Any]:
     typed = 1 / derivative(compiled(deriv["expr"]), float(deriv["at"]))
     base.need(rounded_text(typed) == option_text(item, item["key"]), "the path gives another key")
 
-    # The distractors reproduce their named errors: f' at c instead of at g(c), the square of
-    # f'(g(c)) in the reciprocal, and f'(g(c)) itself.
+    # The distractors reproduce their named errors: f' at c instead of at g(c), f' without the
+    # chain-rule factor 1/b of the exponential, and g(c) itself.
     named = {
         "A": 1 / fprime(cf),
-        "B": 1 / fprime(preimage) ** 2,
-        "D": fprime(preimage),
+        "B": 1 / (af + math.exp(preimage / bf)),
+        "D": preimage,
     }
     named_options(item, named)
     key_matches(item, by_formula)

@@ -26,9 +26,9 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      The derivative of a function \(f\) is given by \(f'(x) = \frac{x}{6} - 4\sin(3x)\) for all
-      real numbers \(x\). Consider the open interval \((0, 19)\). How many relative minima does
-      \(f\) have on this interval?
+      The derivative of a function \(f\) is given by \(f'(x) = \frac{x}{6} - 4\sin(3x)\) for \(0
+      \le x \le 19\). Consider the open interval \((0, 19)\). How many relative minima does \(f\)
+      have on this interval?
 options:
   A: '\(2\)'
   B: '\(5\)'
@@ -87,7 +87,7 @@ params:
   lower: 0
   upper: 19
 bindings:
-  - {in: stem, text: 'The derivative of a function \(f\) is given by \(f''(x) = \frac{x}{<<slope_divisor>>} - <<amplitude>>\sin(<<frequency>>x)\) for all real numbers \(x\).'}
+  - {in: stem, text: 'The derivative of a function \(f\) is given by \(f''(x) = \frac{x}{<<slope_divisor>>} - <<amplitude>>\sin(<<frequency>>x)\) for \(<<lower>> \le x \le <<upper>>\).'}
   - {in: stem, text: 'Consider the open interval \((<<lower>>, <<upper>>)\).'}
   - {in: path, text: 'x/<<slope_divisor>>-<<amplitude>>*sin(<<frequency>>*x)'}
 task: 'How many relative minima does \(f\) have on this interval?'

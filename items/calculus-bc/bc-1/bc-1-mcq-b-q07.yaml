@@ -31,7 +31,7 @@ stem:
       interval?
 options:
   A: '\(-24.176\)'
-  B: '\(3.452\)'
+  B: '\(-6.582\)'
   C: '\(6.452\)'
   D: '\(6.939\)'
 key: C
@@ -39,18 +39,31 @@ solution:
   - type: paragraph
     text: >-
       By the Fundamental Theorem of Calculus, \(F'(x) = 4\cos x - \frac{x}{2}\). On \(0 \le x \le
-      10\) this is zero at \(x \approx 1.3955\), \(5.4643\) and \(6.8307\), and \(F'\) changes from
-      positive to negative at the first and the last. The candidates for the maximum are the
-      endpoints and these two points: \(F(0) = 3\), \(F(1.3955) \approx 6.452\), \(F(6.8307)
-      \approx -6.582\) and \(F(10) \approx -24.176\). The maximum value is \(F(1.3955)\).
+      10\) the equation \(F'(x) = 0\) has three solutions, \(r_1 \approx 1.3955\), \(r_2 \approx
+      5.4643\) and \(r_3 \approx 6.8307\), found with the calculator's root. \(F'\) changes from
+      positive to negative at \(r_1\) and \(r_3\), so these are the relative maxima, and the
+      maximum value of \(F\) on the closed interval is the greatest of \(F(0)\), \(F(r_1)\),
+      \(F(r_3)\) and \(F(10)\).
+  - type: paragraph
+    text: >-
+      Because \(F'(r_1) = 0\), the value \(F(r_1)\) hardly changes when \(r_1\) is rounded, but it
+      is still written with an approximation sign: \(F(r_1) = 3 + \int_0^{r_1} \left(4\cos t -
+      \frac{t}{2}\right) dt \approx 3 + 3.4518 \approx 6.452\). The calculator's integral from 0 to
+      the displayed zero gives \(3.4518\); the same two steps at \(r_3\) (root interval from 6 to
+      7.5) give \(F(r_3) \approx -6.582\). The other candidates are \(F(0) = 3\) and \(F(10) \approx
+      -24.176\), so the maximum value is \(F(r_1) \approx 6.452\).
   - type: math-display
-    tex: 'F(1.3955) = 3 + \int_0^{1.3955} \left(4\cos t - \frac{t}{2}\right) dt \approx 3 + 3.452 = 6.452'
+    tex: 'F(x) = 3 + 4\sin x - \frac{x^2}{4}, \quad F(r_1) = 3 + 4\sin r_1 - \frac{r_1^2}{4} \approx 6.452'
 methods:
   - name: zeros-of-the-integrand-and-candidates
     summary: >-
       Find where the integrand, which is \(F'\), changes sign with the calculator, evaluate
       \(F\) at each such point and at the endpoints with the calculator's integral, and add the
       initial value.
+  - name: antiderivative-and-candidate-comparison
+    summary: >-
+      Integrate by hand to get \(F(x) = 3 + 4\sin x - \frac{x^2}{4}\), then compare its values at
+      the endpoints and at the zeros of \(F'\) found with the calculator's root.
 distractors:
   - option: A
     error: evaluated-at-the-right-endpoint
@@ -58,15 +71,15 @@ distractors:
       Evaluated \(F(10)\), the value at the right endpoint, instead of the value where \(F'\)
       changes from positive to negative.
   - option: B
-    error: left-out-the-initial-value
+    error: used-the-last-relative-maximum
     note: >-
-      Found the right zero and the integral from 0 to it, 3.452, but did not add the constant 3
-      in the definition of \(F\).
+      Took the last zero where \(F'\) changes from positive to negative, \(r_3 \approx 6.8307\),
+      as the place of the maximum and gave \(F(r_3)\), without comparing it with \(F(r_1)\).
   - option: D
     error: integrated-only-the-cosine-term
     note: >-
-      Integrated only \(4\cos t\) from 0 to the zero, \(4\sin(1.3955)\), and added 3, leaving out
-      the term \(-\frac{t}{2}\).
+      Integrated only \(4\cos t\) from 0 to the zero, \(4\sin(1.3954661)\), and added 3, leaving
+      out the term \(-\frac{t}{2}\).
 calculator_path:
   - op: root
     expr: "4*cos(x)-x/2"
@@ -76,7 +89,7 @@ calculator_path:
     expr: "4*cos(x)-x/2"
     from: "0"
     to: "1.3954661"
-    reads: the integral from 0 to the zero, 3.4518 to 4 decimal places; adding the 3 gives F at the zero
+    reads: the integral from 0 to the zero, 3.4518 to 4 decimal places; adding the 3 gives F at the zero. The same two steps from the root interval 6 to 7.5 give F at the last zero
 skeleton: >-
   Find the zeros of the integrand of an accumulation function, compare the value at the zero where
   it changes from positive to negative with the values at the other zeros and the endpoints, and

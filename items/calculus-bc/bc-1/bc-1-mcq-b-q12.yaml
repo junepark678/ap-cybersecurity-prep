@@ -31,17 +31,18 @@ stem:
       \(g'(c)\)?
 options:
   A: '\(0.033\)'
-  B: '\(0.055\)'
+  B: '\(0.182\)'
   C: '\(0.235\)'
-  D: '\(4.250\)'
+  D: '\(1.833\)'
 key: C
 solution:
   - type: paragraph
     text: >-
       Since \(f'(x) = 3 + \frac{1}{2}e^{x/2} > 0\), \(f\) is one-to-one and the derivative of its
       inverse is \(g'(c) = \frac{1}{f'(g(c))}\). The number \(g(8)\) is the solution of \(f(x) =
-      8\), which the calculator finds as \(x \approx 1.8331\). Then \(f'(1.8331) \approx 4.2503\),
-      so \(g'(8) = \frac{1}{4.2503} \approx 0.235\).
+      8\), which the calculator finds as \(x \approx 1.8331\). Then \(g'(8) =
+      \frac{1}{3 + \frac{1}{2}e^{g(8)/2}}\), and \(f'(1.8331) \approx 4.2503\), so \(g'(8) \approx
+      \frac{1}{4.2503} \approx 0.235\).
 methods:
   - name: inverse-derivative-formula-with-a-numerical-preimage
     summary: >-
@@ -53,14 +54,14 @@ distractors:
     note: >-
       Evaluated \(f'\) at \(c = 8\) instead of at \(g(8)\), giving \(\frac{1}{f'(8)}\).
   - option: B
-    error: squared-the-derivative-in-the-reciprocal
+    error: dropped-the-chain-rule-factor
     note: >-
-      Used \(\frac{1}{(f'(g(c)))^2}\), mixing the formula for the inverse with the rule for the
-      derivative of a reciprocal.
+      Differentiated \(e^{x/2}\) as \(e^{x/2}\) with no factor of \(\frac{1}{2}\), so
+      \(f'(x) = 3 + e^{x/2}\), and gave \(\frac{1}{f'(g(c))}\) with that derivative.
   - option: D
-    error: forgot-the-reciprocal
+    error: value-of-the-inverse-instead-of-its-derivative
     note: >-
-      Gave \(f'(g(c))\) and forgot that \(g'(c)\) is its reciprocal.
+      Gave \(g(8)\), the solution of \(f(x) = 8\), instead of \(g'(8)\).
 calculator_path:
   - op: root
     expr: "3*x+exp(x/2)-8"
