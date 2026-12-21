@@ -213,6 +213,7 @@ def _run(
     report: Report,
     sources: dict[str, tuple[Path, ...]],
     versioned: tuple[dict, dict[str, plan.PlanDocument], dict[str, bytes]] | None = None,
+    *, keep_study_sections: bool = False,
 ) -> list[dict]:
     projections = {}
     staged: dict[str, bytes] = {}
@@ -239,7 +240,7 @@ def _run(
         canonical = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
         evidence = proof / "print-plan.json"
     elif sources:
-        books = study.documents(root, sources)
+        books = study.documents(root, sources, keep_sections=keep_study_sections)
         figures = {figure for doc in books.values() for figure in doc.figures}
         inputs = {source for paths in sources.values() for source in paths}
         inputs.update(map(Path, figures))
@@ -300,14 +301,19 @@ def _run(
     return pages
 
 
-def render(root: Path, output: Path, paper: str, check: bool) -> int:
+def render(
+    root: Path, output: Path, paper: str, check: bool,
+    *, study_sources: dict[str, tuple[Path, ...]] | None = None,
+) -> int:
     """Publish only checked proofs, with pages.json as the final completion marker."""
     report = Report()
     proof = output if check else output / "failed"
     print(f"{'Checking' if check else 'Rendering'} {root} ({paper}) in {output}", flush=True)
     try:
         discovery_errors: list[LoadError | OSError] = []
-        sources = study.inventory(root, errors=discovery_errors) if is_study(root) else {}
+        sources = study_sources
+        if sources is None:
+            sources = study.inventory(root, errors=discovery_errors) if is_study(root) else {}
         is_plan = (root / "plan.json").is_file() and not sources
         evidence = "print-plan.json" if is_plan else "sources.json" if sources else "key.csv"
         outputs = [evidence]
@@ -331,7 +337,10 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
                     books = plan.documents(manifest, assets, sizes)
                     outputs.extend(name + ext for name in books for ext in (".log", ".pdf"))
                     versioned = manifest, books, staged
-                pages = _run(root, proof, paper, check, report, sources, versioned)
+                pages = _run(
+                    root, proof, paper, check, report, sources, versioned,
+                    keep_study_sections=study_sources is not None,
+                )
             except ERRORS as error:
                 report.record("input", str(root), error)
         if not check:
