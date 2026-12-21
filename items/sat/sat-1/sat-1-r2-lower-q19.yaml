@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the survey team are invented for this form and written from the author's own ideas; no report or published text was consulted, quoted or adapted.
+  statement: The passage and the survey team are invented for this form and written from the author's own ideas; no report or published text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
 fingerprint:
   task_shape: choose-verb-form
   concept: past-perfect-sequence
@@ -29,7 +29,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A survey team flew to the edge of a polar ice shelf to measure a crack that had been growing for months. By the time the helicopter landed, a block of ice the size of a city park ______ free of the shelf and was drifting out into open water.
+  - A survey team flew to the edge of a polar ice shelf to measure a crack that had been growing for months. By the time the helicopter landed, a block of ice the size of a city park ______ free of the shelf and was drifting out into open water. The team planned visits because changes along the shelf's edge can be hard to judge from one view.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?

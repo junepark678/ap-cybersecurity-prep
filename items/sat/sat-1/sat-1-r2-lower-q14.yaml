@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the two towns and every figure in it are invented for this form; no census, study or published text was consulted, quoted or adapted, and no real towns are described.
+  statement: >-
+    The passage, the two towns and every figure in it are invented for this form; no census, study or published text was consulted, quoted or adapted, and no real towns are described. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
   registered:
     settings:
     - Harrow Bend
@@ -39,7 +40,7 @@ stem:
   text: Which choice most logically completes the text?
 options:
   A: a rise in the number of children born in the towns each year.
-  B: families that had moved in from outside the county, not from a rise in births.
+  B: households headed by people who moved in from outside the county, not births.
   C: adult children of local families setting up households of their own.
   D: census takers recording households more fully than they recorded births.
 key: B
@@ -48,7 +49,7 @@ support:
   - most of the heads of the households added since then gave a place outside the county
 rationale:
 - type: paragraph
-  text: Choice B is correct. Households rose by about half while births stayed almost the same, and most of the heads of the added households had lived outside the county in 1880. Together these facts point to families moving in from elsewhere during those years as the main source of the increase.
+  text: Choice B is correct. Households rose by about half while births stayed almost the same, and most of the heads of the added households had lived outside the county in 1880. Together these facts point to households headed by people who moved in from elsewhere as the main source of the increase.
 - type: paragraph
   text: Choice A conflicts with the birth figures, which stayed almost the same. Choice C conflicts with the evidence that most of the added households were headed by people who lived outside the county in 1880. Choice D offers a reason about how the counting was done, which nothing in the text supports.
 distractors:

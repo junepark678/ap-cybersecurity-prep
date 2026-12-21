@@ -20,7 +20,9 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and its weaver are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage and its weaver are invented for this form and written from the author''s own
+    ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna
+    (openai) revised the stem to avoid asserting an unshown refusal. Editorial revision: gpt-6-luna (openai).'
   registered:
     people:
     - Teodor
@@ -28,36 +30,48 @@ fingerprint:
   task_shape: detail-reason
   concept: loom-and-pattern
   evidence_kind: narrative-detail
-  direction: tradition-over-speed
+  direction: border-legibility-under-uncertainty
 passage:
   kind: text
   paragraphs:
-  - 'The offer from the cooperative was generous: a newer loom with a faster shuttle and a frame that would not need adjusting every spring. Teodor thanked the visitors and said he would think about it, though everyone knew he had already decided. His loom had belonged to his mother, and the left treadle still held the groove her foot had worn into it. A faster shuttle would weave more cloth, he thought, but not anything a stranger could recognize as his mother''s pattern, and that pattern was what the village still came to him to buy.'
+  - The village's current orders specified the pattern woven on his mother's loom. The cooperative offered Teodor a loom with a faster shuttle and a frame that would not need yearly adjustment; its trial sample blurred a small border. The border marked the commissioned pattern, although a sample from his mother's loom also showed a faint edge where dye had pooled. Her loom's left treadle still carried the groove of her foot. Teodor conceded that the new shuttle could make more cloth per day.
 stem:
 - type: paragraph
-  text: According to the text, why does Teodor decline the cooperative's offer?
+  text: Which concern about the new loom is best supported by the sample, given the order and the comparison cloth?
 options:
-  A: He doubts that the newer loom would really weave cloth faster than his own loom does, whatever the cooperative claims.
-  B: He cannot bear to part with the treadle his mother's foot wore down, and his reason is purely sentimental.
-  C: He believes a newer loom could not weave his mother's pattern, which the village still comes to him to buy.
-  D: He dislikes that the newer loom would need its frame adjusted every spring, as his own loom does.
+  A: The comparison sample's faint edge may reflect dye pooling, though the passage does not say whether its commissioned border is distinct.
+  B: Since the new loom's sample shows a blur, the comparison sample must have been woven under easier conditions.
+  C: The new loom's sample raises concern about whether it shows the commissioned border distinctly, though the soft edge alone does not establish why.
+  D: Because both samples have softened edges, the new loom's sample shows that its border is as legible as the comparison cloth's.
 key: C
 support:
   quotes:
-  - that pattern was what the village still came to him to buy
-  - not anything a stranger could recognize as his mother's pattern
+  - its trial sample blurred a small border
+  - The border marked the commissioned pattern, although a sample from his mother's loom also showed a faint edge where dye had pooled
 rationale:
 - type: paragraph
-  text: Choice C is correct. The text says that a faster shuttle would not weave anything a stranger could recognize as his mother's pattern, and that this pattern is what the village still comes to him to buy.
+  text: >-
+    Choice C is correct. The order requires the pattern marked by the border, and
+    the new loom's trial sample blurs that border. The comparison cloth also has a
+    faint edge where dye pooled, but that detail does not establish whether its
+    commissioned border is distinct. The new loom's sample therefore raises a
+    concern about whether it shows the commissioned border distinctly, without
+    establishing the cause of the blur. The faster shuttle and frame that
+    would not need yearly adjustment offer production advantages.
 - type: paragraph
-  text: Choice A says he doubts the loom is faster, but the text says he thinks a faster shuttle would weave more cloth. Choice B uses the detail of the worn treadle and calls his reason purely sentimental, but the text ends with the demand for the pattern. Choice D reverses the offer, since the newer frame would not need adjusting every spring.
+  text: >-
+    Choice A addresses only the comparison sample: its faint edge may reflect dye
+    pooling, and the passage does not establish whether its commissioned border is
+    distinct. Choice B invents a difference in weaving conditions; none is
+    given. Choice D treats two softened edges as proof of equal legibility, though
+    the samples do not establish that the borders are equally clear.
 distractors:
 - option: A
-  error: contradicts-text
-  note: States a doubt that the text rules out, since Teodor accepts that a faster shuttle would weave more cloth.
+  error: wrong-sample
+  note: Addresses only the comparison sample's faint edge, which may reflect dye pooling; the passage does not establish whether its commissioned border is distinct.
 - option: B
-  error: partial-detail-overstated
-  note: Uses a true detail about the treadle but calls the reason purely sentimental, though the text gives the village's demand for the pattern as the reason.
+  error: invents-condition-difference
+  note: The passage gives no difference in conditions between the two samples, so the new loom's blur does not show that the comparison cloth was woven more easily.
 - option: D
-  error: reverses-detail
-  note: Reverses the offer, since the text says the newer loom would not need adjusting every spring.
+  error: overstates-comparison
+  note: Both samples have a softened edge, but the passage does not show that their borders are equally legible.

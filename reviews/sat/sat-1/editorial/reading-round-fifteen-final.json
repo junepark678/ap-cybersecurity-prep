@@ -1,0 +1,132 @@
+[
+  {
+    "id": "B01",
+    "item": "sat-1-r2-lower-q01",
+    "item_hash": "c541036346506598dcf80c6f2bb1a36ae58d05fe740917bf16ea0f4b83737ed1",
+    "slot_hash": "6b103da362a2e6dad370296208703a0c9e2c259fd76f3b7a2cfca792b2ee0db3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Exact weekly arrival supports punctual, and the other options describe unrelated or incompatible traits.",
+    "findings": []
+  },
+  {
+    "id": "B02",
+    "item": "sat-1-r2-lower-q02",
+    "item_hash": "492c4b1fba9739fb16da9464bdc90237498d7836d454586034ed6962ddd5b63c",
+    "slot_hash": "44ac89697673ed9699c3982ef09a1bffacf23322cfbf54eeca3792b78d05448d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "Determination is supported. The explanation for D should use the passage’s account of her conduct.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The rationale and distractor note for D say the player accepts lessons. The passage says the older players teach her openings and does not describe her response. Ground the rejection of arrogance in the absence of boastful conduct and the evidence of persistence."
+      }
+    ]
+  },
+  {
+    "id": "B03",
+    "item": "sat-1-r2-lower-q03",
+    "item_hash": "4daa261cd5c646237e9bff60259274616dab755602dcfa839a955b07d8d04c31",
+    "slot_hash": "6ebc24ee5ff30a333fbdcd244fdb61350de5086b076800bbe4f17d5594189400",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The architect tests multiple designs and requests comparison, which supports exploratory.",
+    "findings": []
+  },
+  {
+    "id": "B05",
+    "item": "sat-1-r2-lower-q05",
+    "item_hash": "c13f1f1b6d66be18ad2bba23ad3d4d746a804b59b261353f452c4498fff284de",
+    "slot_hash": "550246020e18b2279e275a374429250c7ab2e79084abe1d8416729a36f30338a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The mishap and change in delivery support C. The explanation for B overstates what a week of rehearsal establishes.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The rationale and distractor note for B treat rehearsing for a week as proof of adequate preparation. The text establishes effort and gives a specific cause for the change in delivery. Explain that it gives no evidence that insufficient preparation caused the shift."
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "item": "sat-1-r2-lower-q06",
+    "item_hash": "4915c123e31a3b2a53e2fae573fd0200caf7687126c73b17e075c114d7b31877",
+    "slot_hash": "8689f001447fe8a69f6eeef4fc8ca760418eccf57aec50cde313c8d3734a7eb0",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The detail extends the fountain’s usefulness to newcomers who need directions.",
+    "findings": []
+  },
+  {
+    "id": "B08",
+    "item": "sat-1-r2-lower-q08",
+    "item_hash": "872324bcc1bf8ebcbb31f51199ca92010dd6de4ad46829d27270f9b5111425af",
+    "slot_hash": "c791500dc777fe9218cc40c9bfc28e1a1ea5c8fabc2d10eb432d16b900d95185",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The clock’s stopped hands recall the uncle’s closing time and their walks home.",
+    "findings": []
+  },
+  {
+    "id": "B09",
+    "item": "sat-1-r2-lower-q09",
+    "item_hash": "e0e72b07e3877813b3c195d836f4401d16990e97db48b432b8c7ef8790da7e53",
+    "slot_hash": "ab7711c5f747fb9c5b360945c1bc162c0ff21b90a504fd877d285b45081de09a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C accounts for both the decline and recovery of the kelp. D captures only the feeding relationships.",
+    "findings": []
+  },
+  {
+    "id": "B10",
+    "item": "sat-1-r2-lower-q10",
+    "item_hash": "9a0e8cd54f69c993665d20c97dfcbda1765da38506ef9f327721c34bb1ca495b",
+    "slot_hash": "47496104ada1f4959f553c817508fcbe0f17d120b99d2ea21b38c88446135bbe",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D describes both meeting friends and making a purchase, directly supporting the historian’s claim.",
+    "findings": []
+  },
+  {
+    "id": "B15",
+    "item": "sat-1-r2-lower-q15",
+    "item_hash": "a638dab0891f43c5b7ce441a15af75563df9af4010a91e4255df5becdb659ee7",
+    "slot_hash": "617581c9d78a3ed45738bc9e0e7a1caa3e37ff88f164bf171f8ab61bccfcfc47",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A comma after comedies separates the first two entries in the three-part list.",
+    "findings": []
+  },
+  {
+    "id": "B16",
+    "item": "sat-1-r2-lower-q16",
+    "item_hash": "3516169751dd0086a6f87a9a5c3e6f7a6ecec3fe66e0cd2298b9e8844f3f7099",
+    "slot_hash": "032b6e928cf27b043da6c88f900f6f9060c292d102d733370c01f20f93ec8347",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A comma closes the introductory although clause before the main clause begins.",
+    "findings": []
+  },
+  {
+    "id": "B19",
+    "item": "sat-1-r2-lower-q19",
+    "item_hash": "780f36e820be4fb8752999e8e7e1ccd0515f109040ed3bdf43c8d44612cfecae",
+    "slot_hash": "8eb61ba766d3fadcad48e6392975d4662574d32858e1d9e77ebbea852a727027",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The break occurred before the past landing, so had broken fits the sequence.",
+    "findings": []
+  },
+  {
+    "id": "B20",
+    "item": "sat-1-r2-lower-q20",
+    "item_hash": "859f3c3e50dc13350a6f5b62cd8d2a899326e791b64c81324fe19620679dc582",
+    "slot_hash": "76885aa2ee4ac7ca048eb38b95d35051e3da9d5d35843d5875b920365f0eef7c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Better is the irregular comparative of good required by the comparison with than.",
+    "findings": []
+  }
+]

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "A05",
+    "item": "sat-1-r1-q05",
+    "item_hash": "78b26aebd73c68c4262f3f19377ee842b1303123748d030145239fca47f4e197",
+    "slot_hash": "32dbbd01ec0bfb2e41b6464583bdb60c40c1932e49114450bc132c3fe27bc30d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The final contrast makes intermittent reception the most precise description, even though pulse timing is predictable.",
+    "findings": []
+  },
+  {
+    "id": "A10",
+    "item": "sat-1-r1-q10",
+    "item_hash": "6e87c5b94bf118899e18b3c141e67ea151ab1e4af4c46c4c153d6a4ffee95aaf",
+    "slot_hash": "467a6d92e3af3c6356cc15634138803911700578f6bf7108f8a35c38ba608463",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A covers the unlearned basic song and learned local phrases. D also makes an unsupported claim about what happens to the inherited pattern.",
+    "findings": []
+  },
+  {
+    "id": "A13",
+    "item": "sat-1-r1-q13",
+    "item_hash": "1b88a00acc1f939a33987d3594fa94e110ecb1a69e9645dfae64985505c29289",
+    "slot_hash": "8115ea41ecdd633cb4de6d0a8c38734cd2401f20b2c7edac77c62f2dd25bd9f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "D gives all three matched differences. The explanation for A should acknowledge the two matched comparisons it already supplies.",
+    "findings": [
+      {
+        "kind": "distractor-explanation",
+        "summary": "The distractor note says A does not compare matched sizes, but A gives matched counts at both the small and large endpoints. Its implied gaps of 1 and 12 already support the hypothesis. D is stronger because it also gives the medium result and states all three gaps explicitly."
+      }
+    ]
+  },
+  {
+    "id": "A27",
+    "item": "sat-1-r1-q27",
+    "item_hash": "8d95325fee3bc608b3c3c2d30cd43dc1d7ff0ef2ddb789111e2879100496443a",
+    "slot_hash": "54f851903a766360fca17155275ae3b3ee4ef0f8ecb0a41a2f5f468df757f274",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C gives the strongest evidence for the bridge as a likely reason. The explanation should distinguish the endpoint comparison from when growth began.",
+    "findings": [
+      {
+        "kind": "distractor-explanation",
+        "summary": "B invents a motive for building the bridge. The 1893 and 1900 shipment rates do not establish when growth began, so the rationale and distractor note cannot rule out growth before the bridge opened simply by calling growth the later event."
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "item": "sat-1-r2-upper-q05",
+    "item_hash": "ad50a2997ac07e12011190081c90c33e7ff39ce38e2cf165bd13e22626cdaab0",
+    "slot_hash": "fdecf7f39acb9d8f7118473d2e392e326a8ef91578519428417a3f54ee561daf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "B explains how the closing contrast connects the accurate layout to the missing landmark. A and C each describe only one side.",
+    "findings": []
+  },
+  {
+    "id": "C06",
+    "item": "sat-1-r2-upper-q06",
+    "item_hash": "ce463c00e965b0a947c3eaf82cea8d1120ed256d5b04cfcdd05b725fa6ee7070",
+    "slot_hash": "661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A gets the two uses in order. The explanation for C should address its unsupported claim that gate control continued.",
+    "findings": [
+      {
+        "kind": "distractor-explanation",
+        "summary": "C says gate control continued after the raids began. It does not explicitly rule out a defensive use, as the rationale and distractor note claim. The passage explicitly introduces a later defensive purpose and does not establish continued gate control."
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "item": "sat-1-r2-upper-q07",
+    "item_hash": "98f71eef5071332b219d4384ba5b9a6fad639383c16ae6b69940a50f86e96c90",
+    "slot_hash": "dacd87d67ede93bd9d1876d16ccd9e35ee7c88f51b61e738642d2e96e2e6323a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The canal-and-market design supports A because resident advice and the wall’s location both informed the artist’s choice.",
+    "findings": []
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "aef17bc413353544531a6cae5fa45660ddf6629c2c86540e49461fd096dcf033",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C gives the strongest practical reason, but A also answers the broad question about why Teodor might hesitate.",
+    "findings": [
+      {
+        "kind": "answer-ambiguity",
+        "summary": "The worn treadle suggests attachment to his mother’s loom. The open-ended stem accepts a possible reason, and neither the stem nor the text requires that reason to account for the village’s orders. Asking about fulfilling current orders would distinguish C."
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "item": "sat-1-r2-upper-q09",
+    "item_hash": "c0a243dbb880851ccfe1d26fe02ed4abda4746d886255ceda339ce9b3ddb9703",
+    "slot_hash": "d32ca4bdec478a371546e9d240090b06736d36363b0dfdb8769c61db3077bc12",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The data locate the sleep–wake recall gap among initially unconfident pairs. D describes higher recall as linked to those pairs overall.",
+    "findings": [
+      {
+        "kind": "unsupported-key",
+        "summary": "D does not identify which condition had higher recall for initially unconfident pairs. The passage supplies no absolute rates for confident pairs, so it cannot show that initially unconfident pairs had higher recall overall."
+      },
+      {
+        "kind": "answer-ambiguity",
+        "summary": "The stem does not require a comparison across both sets of pairs. A accurately describes the similarity for confident pairs without a causal claim. B’s phrase “sleep-related difference” can also be read as a difference between the two groups."
+      },
+      {
+        "kind": "study-description",
+        "summary": "The final sentence says volunteers were assigned to subgroups using confidence, but confidence was recorded for each word pair. The two sleep conditions group volunteers and the confidence marks classify their pairs."
+      }
+    ]
+  },
+  {
+    "id": "C11",
+    "item": "sat-1-r2-upper-q11",
+    "item_hash": "8a7a3152b051679eebc0287c5def6246d74efccf21d26309556256be856a0fc6",
+    "slot_hash": "b36a8e12ab0b7ac67cc2a647fdeb47e7cb6aa0f950377c2116066e21b6f2ddd1",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The downstream peak is 10 feet at 6 hours and the upstream peak is 12 feet at 4 hours. Only A gets both comparisons right.",
+    "findings": []
+  },
+  {
+    "id": "C12",
+    "item": "sat-1-r2-upper-q12",
+    "item_hash": "cdce17fd231c54c0424ad1633467fbd24589cb5fc38d7bdd998ac9eb5761caaf",
+    "slot_hash": "39e00ce0eafb1be7f560a1b0a0dceff203c912d898ee21104af19c0b88b40de7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A uses the zero-glass baseline to show an 8-crack reduction at 10 percent and a smaller 2-crack reduction at 30 percent.",
+    "findings": []
+  },
+  {
+    "id": "C13",
+    "item": "sat-1-r2-upper-q13",
+    "item_hash": "da58b5fa25fad74582f06575333cb896eb07d6bd22568bda4b86ebfdc0fee4b6",
+    "slot_hash": "6b35f8b1fb647c7a0d561914952ffbddf9b2448b0d4e74888e6bc85dd7f0eadc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The gardener’s expanding role and plot-changing line support B. The other choices do not explain the pattern of revisions.",
+    "findings": []
+  },
+  {
+    "id": "C14",
+    "item": "sat-1-r2-upper-q14",
+    "item_hash": "0ece1cc368dd03e0f5579b2f5083c87121f23fc07cf8dd71eb4c4a7ad2aa7f13",
+    "slot_hash": "14c54526bf1e7cb2b1b7a57544f74ec7a35557b75e31d990ea56ec34205b47cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "A matches the timeline and the limits of the evidence. The explanation for D should address the removal of the tax.",
+    "findings": [
+      {
+        "kind": "distractor-explanation",
+        "summary": "Completing the sentence with D says the tax change enabled the guild to keep prices high. The rationale and distractor note instead discuss whether the tax itself enabled high prices. The evidence does not connect the repeal to the guild’s ability to maintain its posted price."
+      }
+    ]
+  },
+  {
+    "id": "C16",
+    "item": "sat-1-r2-upper-q16",
+    "item_hash": "83aebc07b2d69d0df658d6f512e6f22b5d14e66ad15ecfefb9c532e0fb0e6c2b",
+    "slot_hash": "128ce992489ac3f6b1ffbdaee5508b41370005f50e6d85c57fca5618cda8a377",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The second dash closes the descriptive phrase before the main verb brightened.",
+    "findings": []
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-r2-upper-q17",
+    "item_hash": "3c80b25c81422eb1885c90abe126cd7a2e459f7492866bba610812c9b3c043e9",
+    "slot_hash": "9767c53c8bf3641d8867514e18722bfbfd6acf720ba4ac22df39b0b3a6ea053b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Odile identifies one of three sisters, so no commas set off the name.",
+    "findings": []
+  },
+  {
+    "id": "C18",
+    "item": "sat-1-r2-upper-q18",
+    "item_hash": "3eb6eb8c2bdf219cdc74e1a818cfca3e4503f5ad4be67066ed4af18f6738b42f",
+    "slot_hash": "585e4ebcc0b14aad6a4e78312b05edceb693aa03a5ad311d1c4a0f1b9e3f4e9a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D places the colon after the complete clause and before the explanation of why the act dragged.",
+    "findings": []
+  },
+  {
+    "id": "C25",
+    "item": "sat-1-r2-upper-q25",
+    "item_hash": "7486c75bad3373a48d194e5ecfd0a116124e76ed58a4f0accd270b5b8db3ecd3",
+    "slot_hash": "5d7d9e9156ff7690476bfd4a5a4291d63add5cf84bba4f2ba9f98542e91d3cb8",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "D clearly identifies the rooftop garden and the measured runoff result. The stated goal does not require the planting year.",
+    "findings": [
+      {
+        "kind": "distractor-explanation",
+        "summary": "The rationale and distractor note reject C for omitting the planting year, which D also omits. C gives the storm year and measurement but does not explicitly identify the garden as rooftop, specify that the area is roof area, or identify roof rainfall as the denominator."
+      }
+    ]
+  },
+  {
+    "id": "C26",
+    "item": "sat-1-r2-upper-q26",
+    "item_hash": "da57678693198cbdac13ce0d7f9794cd0d514339b2a36021e21eb4ed4cdb85eb",
+    "slot_hash": "7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "D gives the loan counts for 1890–1910. The alternatives change the period or infer a majority of borrowers or dollars.",
+    "findings": []
+  },
+  {
+    "id": "C27",
+    "item": "sat-1-r2-upper-q27",
+    "item_hash": "e420e42f8485c2d110ec13834ba6916915925a563bef566784f958289a1b3e5a",
+    "slot_hash": "28209e01afac64b3574b0f628c01c324ec5a508705f7bde000228536da03e84b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "C preserves the restorers’ belief but omits the required report attribution. D attributes the claim but overstates the evidence.",
+    "findings": [
+      {
+        "kind": "no-complete-answer",
+        "summary": "The stem explicitly requires attribution to the report. C attributes the belief to the restorers without mentioning the report, contrary to its rationale. D says the report established what the notes present as a belief. A changes the belief to a claim about construction, and B substitutes the fire as the cause."
+      }
+    ]
+  }
+]

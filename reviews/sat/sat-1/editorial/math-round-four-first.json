@@ -1,0 +1,7 @@
+{
+  "A16": "Backsolve 3x − 5 = 4 and 3x − 5 = 10 to get inputs 3 and 5. The composition gives 19 and 31, whose sum is 50. Choice 31 rewards stopping after the second evaluation; no wording or layout gives away the sum.",
+  "C04": "The Bicycle column gives 27 students out of 60 cyclists, so 0.45 fits the response limit. The flattened duplicate labels Bus, Bicycle, Car as values of Commuter type and leaves each row's counts unlabeled by mode.",
+  "C09": "The corresponding sides are 6 and 10, so squaring the scale factor 10/6 gives area 75. Choice 45 catches using the linear factor, and the explicit vertex correspondence removes any need for a diagram.",
+  "C17": "Distributing and combining constants gives 3x − 9. The matching x-terms leave c = −9. Choices −21 and −15 track errors with the +6 and 9 drops the sign. The symbolic prompt is self-contained.",
+  "C21": "Subtracting 4x from both bounds leaves the open interval from −3 to 3k − 12, which exists only for k > 3. The strict and inclusive options share the same threshold, so the inequality signs matter."
+}

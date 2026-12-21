@@ -91,6 +91,19 @@ def test_the_committed_pilot_passes_every_rule(
     assert I.check_form(record, items, BASE) == []
 
 
+def test_math_table_alt_names_each_row_and_column_value() -> None:
+    table = {
+        "columns": ["Commuter type", "Bus", "Bicycle", "Car"],
+        "rows": [["Student", "18", "27", "13"], ["Employee", "22", "21", "37"]],
+    }
+    assert I.math_table_alt(table) == (
+        "Commuter type Student, Bus 18, Bicycle 27, Car 13. "
+        "Commuter type Employee, Bus 22, Bicycle 21, Car 37."
+    )
+    table["rows"][0][2] = "28"
+    assert I.math_table_alt(table).startswith("Commuter type Student, Bus 18, Bicycle 28, Car 13.")
+
+
 @pytest.mark.parametrize("name", DRAFTED)
 def test_every_record_matches_its_blueprint_slot(
     name: str, record: dict[str, Any], items: dict[str, dict[str, Any]]
@@ -375,6 +388,13 @@ def test_a_table_alt_that_is_not_the_generated_one_is_found(
 ) -> None:
     item = mutate(items, "sat-1-r1-q12", lambda i: i["passage"]["table"].update(alt="A table."))
     assert rules(check(record, item)) & {"item passage", "item figure"}
+
+
+def test_math_table_width_is_checked_before_generating_alt_text(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    item = mutate(items, "sat-1-m2-upper-q04", lambda i: i["stem"][1]["rows"][0].pop())
+    assert any(v.where == "sat-1-m2-upper-q04 stem[1].rows[0]" for v in check(record, item))
 
 
 def test_an_unregistered_name_is_found(items: dict[str, dict[str, Any]], tmp_path: Path) -> None:

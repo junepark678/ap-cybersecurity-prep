@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the architect and the town hall are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The passage, the architect and the town hall are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
 fingerprint:
   task_shape: complete-text-with-word
   concept: unfinished-design-options
@@ -29,7 +29,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The architect's first drawings for the new town hall were deliberately ______. Rather than settle on a single design, she sketched four quite different versions of the entrance, from a plain wooden door to a wide stone arch, and asked the town council to compare them before she drew anything further.
+  - The architect's first drawings for the new town hall were deliberately ______. She spread the sheets out on the broad table. Rather than settle on a single design, she sketched four quite different versions of the entrance, from a plain wooden door to a wide stone arch, and asked the town council to compare them before she drew anything further. One showed a narrow doorway; another made the entrance larger.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?

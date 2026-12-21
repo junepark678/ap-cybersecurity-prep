@@ -1,0 +1,227 @@
+[
+  {
+    "id": "C01",
+    "item": "sat-1-m2-upper-q01",
+    "item_hash": "0670455ec051913be215a035df546f6d914dad7c489c32d5c97e08ddca053bb8",
+    "slot_hash": "3a00f33c07ccfb8072e71b69c7b66a64d6b53c53d20a7fdb5ef5bb31a9f0812e",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The crossings are at −1 and 5, so the horizontal distance is 6. The SVG and description agree.",
+    "findings": []
+  },
+  {
+    "id": "C02",
+    "item": "sat-1-m2-upper-q02",
+    "item_hash": "424db4c584a508735d0851c689a13b58465aba4a537fc4b4a6d8e09811a6d033",
+    "slot_hash": "62781eaa2ab9d1a76687265ad95523fe4d54e137c96679384a015ec8e840c96f",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Undoing the fractional multiplier and then the shift gives 28.",
+    "findings": []
+  },
+  {
+    "id": "C03",
+    "item": "sat-1-m2-upper-q03",
+    "item_hash": "40ef98d23b0920805383d699516e32fe2d166acc92ba8a9a25ddb871aeb7bf24",
+    "slot_hash": "3767844400b2b5cc436b90a03ac9f3d049b06c8e3ac55bcc18c44d1e1c1c3c56",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The rectangle contributes 80 square inches and the triangle contributes 60.",
+    "findings": []
+  },
+  {
+    "id": "C04",
+    "item": "sat-1-m2-upper-q04",
+    "item_hash": "21a8a4a7d71dc24dd85296d1b00182e18c1c43aea8df68bf7748e08e9116e2a3",
+    "slot_hash": "e7cff123b07eb94fbf8385d821ed638ba1fe4cdd24dfb9088429f466ff368cc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The 27 students are counted out of 60 bicycle commuters, giving 9/20.",
+    "findings": []
+  },
+  {
+    "id": "C05",
+    "item": "sat-1-m2-upper-q05",
+    "item_hash": "15247fd34b47befd5dfc53a69ef0c37879231684fa4be1e47bcf8c1279825ee2",
+    "slot_hash": "e637afbd4df9a29bcb0195319d3849e51b625e00e8559f54928e9981fa1f9da8",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The height is zero at 8 seconds and at a negative time outside the model’s context.",
+    "findings": []
+  },
+  {
+    "id": "C06",
+    "item": "sat-1-m2-upper-q06",
+    "item_hash": "c0951b96e52a6c223a7029fc28808ecffb0998f5d09a669a9fbbdad9c2188dfd",
+    "slot_hash": "930b2c8f5494a29f03d1bd0200b671cfa7627377e5949e7cf95f481dde5b419c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The marked points give a rate of 3 dollars per hour and a fixed fee of 6 dollars.",
+    "findings": []
+  },
+  {
+    "id": "C07",
+    "item": "sat-1-m2-upper-q07",
+    "item_hash": "3d16e88f7e06b3fb7675436185853a7e363eb72e138789b0314f10fd41ef815c",
+    "slot_hash": "1246652287b899e3eb53f1d6b0103bcecc307e32731f1c09ab86590be6511052",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The two valid intersection heights sum to 52/3.",
+    "findings": []
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-m2-upper-q08",
+    "item_hash": "adb7b416e6e83da62a5d8f2cf21d1720bd87d458c829818f95064307d67127a5",
+    "slot_hash": "68a39714272488295ba1529a035c043d2a1536cbc2a663e9d82fdcfd43ccced7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The solved intercepts (9, 0) and (0, −5) identify choice A.",
+    "findings": []
+  },
+  {
+    "id": "C09",
+    "item": "sat-1-m2-upper-q09",
+    "item_hash": "3583d54d315154f1f16761a8648e7595b0325f6205252c19f2db3a6de122d57d",
+    "slot_hash": "7914c3f44dc46ab06d1702cf9ade250fdf7ff748c941f62842cf7381c4fcc7b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The side ratio is 5/3 and the area multiplier is 25/9, giving 75.",
+    "findings": []
+  },
+  {
+    "id": "C10",
+    "item": "sat-1-m2-upper-q10",
+    "item_hash": "cea644a689a80be0832eab04113f32c94f80966b0afefa62ef528e60ae6c6b48",
+    "slot_hash": "b911a43347c0cc3cc99050fda155b17c416f5288f9cccc53c9c37d3cbc3c48ac",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The numerator cubes to 27x⁶y³ and division leaves 3x⁵y.",
+    "findings": []
+  },
+  {
+    "id": "C11",
+    "item": "sat-1-m2-upper-q11",
+    "item_hash": "25742673c7dd4af6c7fbaece987d9155e7c34c9c5a432055b0570d7030bd8eb4",
+    "slot_hash": "ffa31262a6d4bb8cc4683b359a3bc4fae021cb300fa9671c046003a7fdcb0167",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key is 7.2 kg. A10 repeats the total-plus-weighted-total setup, elimination, and requested component.",
+    "findings": [
+      {
+        "kind": "duplicate",
+        "summary": "A10 and C11 both give the total amount and two per-unit weights, use the weighted total to solve for one component, and ask for the lower-weight component in A10 and higher-weight component in C11. The percentage-to-mass conversion adds arithmetic while preserving the same reasoning."
+      }
+    ]
+  },
+  {
+    "id": "C12",
+    "item": "sat-1-m2-upper-q12",
+    "item_hash": "85c2224e2d54fd9b72a5ba966fe8aaa28002f32d1435c6ec07504b0bc97d0e8e",
+    "slot_hash": "78d410c1659ae1905a0376484d18091473d5038925c50f16cea6b226400968b4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The half-width is 1.4 mm and refers to the field population mean. B12 asks students to construct an interval from a given margin.",
+    "findings": []
+  },
+  {
+    "id": "C13",
+    "item": "sat-1-m2-upper-q13",
+    "item_hash": "d724c4be14a9fb3a2f8ea546c59a19ee67f89e423d72a4d2c7e84f2981f32bb4",
+    "slot_hash": "bb57e6d2469f765e587156d0c1f46f9772050136c248775a877947e68c8d0d7c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The composed expression gives inputs 5 and −2, which sum to 3.",
+    "findings": []
+  },
+  {
+    "id": "C14",
+    "item": "sat-1-m2-upper-q14",
+    "item_hash": "1e022c8e47a301117b7aa4b649080e2b299b77599e044f97676b9ef0b1703939",
+    "slot_hash": "baad52d221e71bc202ea2f65621e74c43c0240b9ea1281a9e4bb58561419ea1d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The area of ADC is 90 and its bounding sides at A are 17 and 25, giving sine 36/85.",
+    "findings": []
+  },
+  {
+    "id": "C15",
+    "item": "sat-1-m2-upper-q15",
+    "item_hash": "5549a059f5a8129486c228fa01936383d3b4df4752223cd0fe4234ac727d0be2",
+    "slot_hash": "27ba7e3a15af38c297b5edf22db107413c0b2d4b2e823ac68b1c113de493b3bf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The two conditions give −5 ≤ k < −3, leaving one listed value.",
+    "findings": []
+  },
+  {
+    "id": "C16",
+    "item": "sat-1-m2-upper-q16",
+    "item_hash": "f89d37635990da0d1022af42c364adbdc2a435ac2db9200727dd92c789c07dcc",
+    "slot_hash": "c2ab0d4fc6933cf8ee2c84581fa55dcbd53ef0727369d54f75c9a3651a5819ae",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The two quadratic cases have four distinct real roots with case products −5 and 5.",
+    "findings": []
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-m2-upper-q17",
+    "item_hash": "db3d9d1d55910381b8608f6102ec72179dd5f9965c323ca606f1e9e62df5688c",
+    "slot_hash": "c62d8ac35e7fe4d07f226520156f28f229406106c0d87ab4ccb40cf2666530d7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Matching both terms gives a = 4 and b = −11. B17 supplies matching x coefficients and asks for one constant.",
+    "findings": []
+  },
+  {
+    "id": "C18",
+    "item": "sat-1-m2-upper-q18",
+    "item_hash": "39048a2699a1aabfc2176e150894e974a068f3f2e4a66377f52e3bda022702ff",
+    "slot_hash": "b362531311e43f0bd9ef1317e15002f6fbd1164d8300b97b8cb196b16a7e88c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Converting the radicals into powers gives 5k/4 − 5/2 = 5/6, hence k = 8/3.",
+    "findings": []
+  },
+  {
+    "id": "C19",
+    "item": "sat-1-m2-upper-q19",
+    "item_hash": "ce51e93b58c99499e5c3c379c7fde66e8534e66e672aba86b631e484451adc31",
+    "slot_hash": "4acfe324322e0b270ff6f658e0e393cb7b0889ee5d4ada5585cf2f700fbf31ae",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The random sample supports a district-wide association, and the voluntary app use leaves causation unresolved.",
+    "findings": []
+  },
+  {
+    "id": "C20",
+    "item": "sat-1-m2-upper-q20",
+    "item_hash": "c5c331a0cfd26cd2de4a6d4c9c8ec62647a9a7713608d4faed7d885fe9e014f0",
+    "slot_hash": "293514dfc4172401900a143ab8db510c048f039fd6bf123f55a4d49b961fdeb6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The radius is 13 and the line is 5 units from the center, so the chord is 24.",
+    "findings": []
+  },
+  {
+    "id": "C21",
+    "item": "sat-1-m2-upper-q21",
+    "item_hash": "fbdf80174cb2eda2d5a2050c2116464931cc85ec6edc13dd63756a1e07d3dc69",
+    "slot_hash": "c94fe1d48ee9a0e5014fc7433bbb550986da25cf78484f6f2e8deac42ac170cf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The upper bound is 42 and is attained at the feasible point (6, 4).",
+    "findings": []
+  },
+  {
+    "id": "C22",
+    "item": "sat-1-m2-upper-q22",
+    "item_hash": "c0d6a4e2ef34029d9c5e076af804984a02d97675d85508cdea248b44c1329982",
+    "slot_hash": "7f1652615b1f6b73e1503e78e081b08151886928543766e135c7adecbdbd28db",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The output falls by a factor of 9 every two input units, so stepping back from f(1) gives 162.",
+    "findings": []
+  }
+]

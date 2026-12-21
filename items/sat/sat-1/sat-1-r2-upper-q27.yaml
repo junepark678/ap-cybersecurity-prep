@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The notes, the chapel, the organ and its restorers are invented for this form and written from the author's own ideas; no published text, restoration report or reference was consulted, quoted or adapted.
+  statement: >-
+    The notes, the chapel, the organ and its restorers are invented for this form and written from the author's own ideas; no published text, restoration report or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the task goal, choices and explanations to require evidence selection against explicit constraints.
   registered:
     settings:
     - St. Aldric's Chapel
@@ -33,36 +34,37 @@ passage:
   kind: notes
   lead: 'A student is writing about the restoration of an invented pipe organ and has taken the following notes:'
   notes:
-  - The organ in St. Aldric's Chapel was built in 1871 by a local joiner.
-  - A fire in 1955 damaged the organ's case but left its pipes and bellows intact.
-  - In 2018 the restorers kept the hand-pumped bellows and added no electric blower.
-  - Their report says hand pumping gives the pipes a slightly uneven supply of air, which they believed was part of the organ's original sound.
-  - The chapel's choir meets to sing every Thursday evening.
+  - In 2016 an early restoration proposal for St. Aldric's Chapel recommended replacing the hand-pumped bellows with an electric blower.
+  - The proposal said a blower's steadier air supply would make the organ easier to use during routine services.
+  - In 2018 the restoration team kept the hand-pumped bellows and installed no electric blower.
+  - The team's report said its members believed hand pumping's slightly uneven air supply was part of the organ's original sound; this was their reason for keeping the bellows.
 stem:
 - type: paragraph
-  text: The student wants to explain why the restorers kept the hand-pumped bellows. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants one sentence that distinguishes the 2016 proposal from the 2018 restoration team's action and explains why the team kept the hand-pumped bellows. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Because a fire in 1955 left the pipes and bellows of the organ at St. Aldric's Chapel intact, the restorers kept the hand-pumped bellows in 2018 and added no electric blower.
-  B: The organ at St. Aldric's Chapel was built in 1871 by a local joiner, and the chapel's choir meets to sing there every Thursday evening.
-  C: The restorers kept the hand-pumped bellows of the organ at St. Aldric's Chapel because, they wrote, hand pumping gives the pipes a slightly uneven air supply that was part of the original sound.
-  D: In 2018 the restorers of the organ at St. Aldric's Chapel kept the hand-pumped bellows and added no electric blower, and the chapel's choir meets to sing there every Thursday evening.
+  A: The 2016 proposal favored keeping the hand-pumped bellows for easier routine use, but in 2018 the team kept those bellows because members believed, according to the team's report, that the uneven airflow was part of the organ's original sound.
+  B: The 2016 proposal favored an electric blower because its steadier airflow was believed to preserve the organ's original sound, but in 2018 the team kept the hand-pumped bellows for easier routine use.
+  C: The 2016 proposal favored an electric blower for easier routine use, and in 2018 the team kept the hand-pumped bellows because members believed, according to the team's report, that the uneven airflow was part of the organ's original sound.
+  D: The 2016 proposal favored an electric blower for easier routine use, but in 2018 the team kept the hand-pumped bellows because its report established that the uneven airflow was part of the organ's original sound.
 key: C
 support:
   notes:
+  - 1
+  - 2
   - 3
   - 4
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. It joins note 3, which says that the restorers kept the hand-pumped bellows and added no electric blower, with note 4, which gives the reason the restorers wrote in their report: uneven air supply that they believed was part of the original sound.'
+  text: "Choice C is correct. It distinguishes the 2016 proposal and its convenience rationale (notes 1–2) from the team's 2018 decision (note 3), then attributes the sound-based reason to the team's report (note 4). It preserves the report's description as the team's belief rather than presenting it as established fact."
 - type: paragraph
-  text: Choice A draws on notes 2 and 3 and offers the intact bellows as the reason, but the notes give the restorers' own reason in note 4 and never link the fire to the decision. Choice B draws on notes 1 and 5 and gives background only. Choice D draws on notes 3 and 5 and reports what the restorers did and when the choir meets, but gives no reason.
+  text: "Choice A misstates the earlier proposal's feature: it recommended an electric blower, not keeping the hand-pumped bellows. Choice B assigns the sound-based rationale to the earlier proposal and the convenience rationale to the team's later action. Choice D correctly identifies the proposal and later action but turns the team's reported belief into an established fact. Choice C correctly distinguishes the proposal from the team's action and preserves the report's attributed reason."
 distractors:
 - option: A
-  error: reason-not-in-notes
-  note: Gives the fire as the reason for the decision, but the notes give a different reason in the restorers' own report and never link the fire to the choice.
+  error: proposal-feature-misstated
+  note: The 2016 proposal recommended an electric blower; it did not recommend keeping the hand-pumped bellows.
 - option: B
-  error: background-without-reason
-  note: Gives the builder, the date and the choir's meetings, but says nothing about the restorers or their reason for keeping the bellows.
+  error: proposal-and-action-rationales-swapped
+  note: The notes attach routine convenience to the 2016 proposal and the team's belief about original sound to its 2018 decision, not the reverse.
 - option: D
-  error: decision-without-reason
-  note: Reports what the restorers did and the choir's meetings, but gives no reason for keeping the bellows.
+  error: belief-stated-as-fact
+  note: The report attributes the sound claim to the team's belief; it does not establish the claim as fact.

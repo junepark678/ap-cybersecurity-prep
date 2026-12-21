@@ -24,7 +24,10 @@ REPORTS = {
     "reviews/sat/blueprint-freeze-r1-review.md",
 }
 REVIEWER_FIELDS = ("date", "reviewer_model", "report")
-GATE = "uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat"
+GATE = (
+    "uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat "
+    "--require-freeze"
+)
 
 
 def run(capsys: pytest.CaptureFixture[str], *argv: str) -> tuple[int, str, str]:
@@ -86,22 +89,40 @@ def test_the_freeze_check_passes_on_the_committed_evidence(capsys) -> None:
     assert (status, err) == (0, "") and "ok (5 form(s))" in out
 
 
-def test_the_five_freeze_files_and_the_batch_screen_exist() -> None:
+def test_all_eleven_strict_freeze_files_and_the_batch_screen_exist() -> None:
     for name in FORMS:
         assert (REVIEWS / name / "blueprint.yaml").is_file(), name
     screen = load_yaml(REVIEWS / "batch" / "screen.yaml")
-    assert screen == {"schema_version": 1, "rounds": []}
     assert E.check_screen(screen) == []
-    # The draft-stage records are the drafting issues' (#368 to #370), not this freeze's.
-    assert not list(REVIEWS.glob("*/checks.yaml"))
+    first = screen["rounds"][0]
+    assert len(first["items"]) == 147
+    assert first["pair_count"] == 10_731
+    assert (
+        first["inventory_hash"]
+        == "387ef70cc82ff07e7685448c794db0314e151c7514ea1c23d748e7b67969f8ab"
+    )
+    assert (ROOT / first["report"]).is_file()
+    events = first["adjudications"]
+    assert events
+    for name in FORMS:
+        checks = load_yaml(REVIEWS / name / "checks.yaml")
+        assert E.check_checks(load_yaml(MANIFESTS / f"{name}.yaml"), checks) == []
+        if name == "sat-1":
+            current = checks["rounds"][-1]
+            assert len(current["covered_items"]) == 147
+            inventory = {row["id"]: row["hash"] for row in screen["rounds"][-1]["items"]}
+            assert all(inventory[row["id"]] == row["hash"] for row in current["covered_items"])
+            assert (ROOT / current["report"]).is_file()
+        else:
+            assert checks == {"schema_version": 1, "form": name, "rounds": []}
 
 
 def test_committed_evidence_is_exactly_what_the_tooling_writes(evidence) -> None:
     """Every row and byte follows from the manifest; only date, reviewer and report are free."""
     for name, record in B.generate_all().items():
         rounds = evidence[name]["rounds"]
-        assert len(rounds) == 1
-        assert generated_fields_match(record, rounds[0])
+        assert rounds
+        assert generated_fields_match(record, rounds[-1])
         assert (REVIEWS / name / "blueprint.yaml").read_text(encoding="utf-8") == E.dump_evidence(
             evidence[name]
         )
@@ -110,7 +131,7 @@ def test_committed_evidence_is_exactly_what_the_tooling_writes(evidence) -> None
 
 def test_the_freeze_rows_cover_every_slot_and_the_four_paths(evidence) -> None:
     for name, record in B.generate_all().items():
-        entry = evidence[name]["rounds"][0]
+        entry = evidence[name]["rounds"][-1]
         assert entry["revision"] == record["blueprint_version"] == 1
         assert entry["blueprint_hash"] == E.blueprint_hash(record)
         assert len(entry["slots"]) == 147

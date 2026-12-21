@@ -1,0 +1,57 @@
+[
+  {
+    "id": "A16",
+    "item": "sat-1-m1-q16",
+    "item_hash": "879d4039973e8ccb618fc355311ed475047c1ce71e67609f689960056d24d406",
+    "slot_hash": "2b621ce51a0f0948d65173700809a3fe5cc98f4b9001172195a2d7b5fbb27e3d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The two preimages give 19 and 31, so C is unique. Deriving g(u) = 2u + 11 gives the same result.",
+    "findings": []
+  },
+  {
+    "id": "C04",
+    "item": "sat-1-m2-upper-q04",
+    "item_hash": "e313bc73f53a0f2d253ab17bb9bc1c2e38d58ca3c44a83a9266e3ed464cf6785",
+    "slot_hash": "e7cff123b07eb94fbf8385d821ed638ba1fe4cdd24dfb9088429f466ff368cc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The bicycle column gives 27/60. Label each count by commute mode in the text version of the table.",
+    "findings": [
+      {
+        "kind": "accessibility",
+        "summary": "The text fallback presents Bus, Bicycle, and Car as values of Commuter type, then lists three unlabeled counts per group. Identify the modes as column headers and pair each count with its mode."
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "item": "sat-1-m2-upper-q09",
+    "item_hash": "3583d54d315154f1f16761a8648e7595b0325f6205252c19f2db3a6de122d57d",
+    "slot_hash": "7914c3f44dc46ab06d1702cf9ade250fdf7ff748c941f62842cf7381c4fcc7b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The corresponding sides are 6 and 10. The squared ratio gives 75, and each distractor matches its stated error.",
+    "findings": []
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-m2-upper-q17",
+    "item_hash": "db3d9d1d55910381b8608f6102ec72179dd5f9965c323ca606f1e9e62df5688c",
+    "slot_hash": "c62d8ac35e7fe4d07f226520156f28f229406106c0d87ab4ccb40cf2666530d7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Matching the coefficients and constants gives a = 4 and b = −11. The three distractors test distinct errors in reporting b − a.",
+    "findings": []
+  },
+  {
+    "id": "C21",
+    "item": "sat-1-m2-upper-q21",
+    "item_hash": "fbdf80174cb2eda2d5a2050c2116464931cc85ec6edc13dd63756a1e07d3dc69",
+    "slot_hash": "c94fe1d48ee9a0e5014fc7433bbb550986da25cf78484f6f2e8deac42ac170cf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The constraints bound x + 9y by 42, and (6, 4) attains that bound. The other choices match the stated feasible or infeasible evaluations.",
+    "findings": []
+  }
+]

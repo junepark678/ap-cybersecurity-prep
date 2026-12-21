@@ -1,0 +1,226 @@
+[
+  {
+    "id": "A07",
+    "item": "sat-1-r1-q07",
+    "item_hash": "a48fecd2aac46bea2c072b38e84269a84d33d9fa39d9a3d79339b278395cac63",
+    "slot_hash": "b871d2ab32637acddd794d8ac8bcdd79ea57067797be473d437cf72ea0185731",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The opening sentence establishes the inconsistent weighing that prompts the dispute and the inspection rule.",
+    "findings": []
+  },
+  {
+    "id": "A10",
+    "item": "sat-1-r1-q10",
+    "item_hash": "55f3f8ec5b1a0a49d1e0b29a186a3121e8e2cb551e050e7baef62a526545554d",
+    "slot_hash": "467a6d92e3af3c6356cc15634138803911700578f6bf7108f8a35c38ba608463",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The study supports a backbone that develops without adult songs. The key states inheritance more strongly than the evidence supports.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "Choice A says the basic pattern is inherited. The controlled contrast only establishes that hearing adult songs is unnecessary for the rough backbone."
+      },
+      {
+        "kind": "rationale",
+        "summary": "The explanation says only birds near adult singers added distinctive phrases. The text describes which phrases the exposed birds sang and gives no explicit result about phrase production for the unexposed birds."
+      }
+    ]
+  },
+  {
+    "id": "A13",
+    "item": "sat-1-r1-q13",
+    "item_hash": "3436a455e793ff2a55f0f3c19eea7409b7ee86f604a2e261f650de1ff4ea773e",
+    "slot_hash": "8115ea41ecdd633cb4de6d0a8c38734cd2401f20b2c7edac77c62f2dd25bd9f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The chart and keyed gap calculations agree. The preceding item repeats the central comparison of treatment gaps across categories.",
+    "findings": [
+      {
+        "kind": "duplicate",
+        "summary": "A12 and A13 are adjacent RW-I-03 items. Both subtract the two condition values within categories and compare the resulting gaps to establish a varying effect. A13 adds a third category and successive gap changes."
+      }
+    ]
+  },
+  {
+    "id": "A22",
+    "item": "sat-1-r1-q22",
+    "item_hash": "5e74017701a0f23ce8156b5c15d46d6f17973733e2dbd25c991e528901c1caa0",
+    "slot_hash": "b1405f42090c743e311eab395dbfbe35598166ae014662569bad3a62ae513c73",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The first inverted clause has a plural compound subject, and the second has a singular subject. The past-tense verbs match both.",
+    "findings": []
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "af797bf63f5ba0fa39d1a08a1fc161420102a6969fb98285c88596037555a6c9",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The required pattern and blurred border support the key. The explanation misdescribes option B.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "Both explanations for B say that it pairs the blurred border with output. B instead raises a possible lack of capacity because the sample gives no throughput measurement. Explain that the sample demonstrates a pattern risk and supplies no evidence of insufficient capacity."
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "item": "sat-1-r2-upper-q13",
+    "item_hash": "faa498b5ca43181470c49a59920a492de3e03409d59b18e747742456ef5f7290",
+    "slot_hash": "6b35f8b1fb647c7a0d561914952ffbddf9b2448b0d4e74888e6bc85dd7f0eadc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The changed response to the gardener's warning supports increased influence. The shorter speech supplies context without establishing who causes the delay.",
+    "findings": []
+  },
+  {
+    "id": "C14",
+    "item": "sat-1-r2-upper-q14",
+    "item_hash": "8f292e2ef8b3146e5a576e698c2f694e950d8010a4046816d98d4950e5ced7d9",
+    "slot_hash": "14c54526bf1e7cb2b1b7a57544f74ec7a35557b75e31d990ea56ec34205b47cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The posted price holds after repeal and falls after multiple later changes. The evidence supports the qualified causal conclusion.",
+    "findings": []
+  },
+  {
+    "id": "C16",
+    "item": "sat-1-r2-upper-q16",
+    "item_hash": "72e43f9e2ad43fba922f439640cb3d7067f18d3cc8b55c8b9842a44a7ee1bd9a",
+    "slot_hash": "128ce992489ac3f6b1ffbdaee5508b41370005f50e6d85c57fca5618cda8a377",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The matching dash closes the description before the main verb, and the verb 'neared' remains connected to its object.",
+    "findings": []
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-r2-upper-q17",
+    "item_hash": "b9958de8b72fec5be238d101a9e04fffb9b8dfa993f54bf57f9f4e6aa344a023",
+    "slot_hash": "9767c53c8bf3641d8867514e18722bfbfd6acf720ba4ac22df39b0b3a6ea053b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The keyed punctuation naturally identifies one of three sisters. The fully punctuated distractor also allows a supplementary reading.",
+    "findings": [
+      {
+        "kind": "ambiguity",
+        "summary": "B can introduce the sister under discussion by supplementary apposition in 'Her sister, Odile, who lived abroad, kept hers for fifty years.' The number of sisters favors the integrated reading in C, but it does not make B ungrammatical."
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "item": "sat-1-r2-upper-q18",
+    "item_hash": "f139b7d2191ac21d93bffbd3d404e6fcf7ef7bde985e9aab643fa80e23eb6b6f",
+    "slot_hash": "585e4ebcc0b14aad6a4e78312b05edceb693aa03a5ad311d1c4a0f1b9e3f4e9a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key has the right colon and paired commas. The colon explanation identifies the wrong clause as its grammatical basis.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "In the completed sentence, 'the second act dragged' is embedded after 'reason.' The colon follows the complete statement ending 'could name only one reason the second act dragged.' Explain the boundary using the complete statement."
+      }
+    ]
+  },
+  {
+    "id": "C19",
+    "item": "sat-1-r2-upper-q19",
+    "item_hash": "e10f81593e8f2936a269380486ec7b6819b9c631e99574dc48090d92e986fb93",
+    "slot_hash": "a8d6b502aacdadb805d782d6455fff1d33e7d512fd8768fa8f24d44e087247be",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The completed past counterfactual requires 'had shown,' and the singular sensor takes 'records' in the relative clause.",
+    "findings": []
+  },
+  {
+    "id": "C21",
+    "item": "sat-1-r2-upper-q21",
+    "item_hash": "663a7307e6a647543d6b7df957c212ce1cb0b899278c88c1f23143a62f154120",
+    "slot_hash": "aab3b9bf59ad3fe6de6131c83f6952bd442ceffff8a4a63cc55925d174bdeabc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key expresses a plural-to-plural comparison, but option B can make a grammatical comparison to a single later argument.",
+    "findings": [
+      {
+        "kind": "ambiguity",
+        "summary": "In B, 'that' can stand for one argument shared by the later essays, and 'which were revised' can still refer to the plural essays. The context does not establish multiple arguments on the later side, so number alone does not exclude B."
+      }
+    ]
+  },
+  {
+    "id": "C22",
+    "item": "sat-1-r2-upper-q22",
+    "item_hash": "9e8d9667c95ef3b435bdec22af443e7f81882f640aadf00b0348340e2d6c8835",
+    "slot_hash": "23325aaf2ed1fb301d11b396c7f67963f7a92a7ecd932c4d52181546e8a2daf6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key illustrates survival followed by renewed growth. The explanation overstates the passage's claim about drought.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The text says drought 'can halt' growth. The explanation says the text rules out continued growth. C and D fail because ongoing growth does not illustrate survival through dormancy and resumption afterward. The distractor labels also misidentify C as a result and D as likeness."
+      }
+    ]
+  },
+  {
+    "id": "C23",
+    "item": "sat-1-r2-upper-q23",
+    "item_hash": "617ab3e61b49f1fa2229f5dc3f1cfdfd36ec1d9671c85d77154f995969eea6b8",
+    "slot_hash": "0497c3ae724917acab304a10165a6b3675f9674b3d53004aaa55ffc3de3c54c4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The minutes counter the inference from the apparent sequence of events. The keyed transition and inference express that relation.",
+    "findings": []
+  },
+  {
+    "id": "C24",
+    "item": "sat-1-r2-upper-q24",
+    "item_hash": "483840eb8ee1f305d148fcf13e5f07b6b623d7f59caaa498c234e11241e3ba3c",
+    "slot_hash": "e5e28b2715a3f77a1471763e8de8e05a6b102f956f0b0453e830f527c54b8f73",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The rule establishes which entries qualify. The passage supplies no record of the editor accepting or returning the submitted entries.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The keyed choice moves from meeting an evidence requirement to an actual acceptance and return in 1986. State which entries qualified as submitted and which required quotations, or supply a policy that establishes those administrative actions."
+      }
+    ]
+  },
+  {
+    "id": "C25",
+    "item": "sat-1-r2-upper-q25",
+    "item_hash": "2ee9df178e39195ca603865741ab87648776bb3cdbb8ab1263c1a80bd98295d0",
+    "slot_hash": "5d7d9e9156ff7690476bfd4a5a4291d63add5cf84bba4f2ba9f98542e91d3cb8",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key gets the share, dates and storm scope right. Every choice drops the approximation on the garden's area.",
+    "findings": [
+      {
+        "kind": "scope",
+        "summary": "The notes give 'about 400 square meters' while every option and the key rationale give a bare 400. Preserve the qualifier or omit the unnecessary area claim."
+      }
+    ]
+  },
+  {
+    "id": "C26",
+    "item": "sat-1-r2-upper-q26",
+    "item_hash": "639fca0cde00f21df48ac26bd97f15c6f0489b2943f2d8f6e0eafa419de070c2",
+    "slot_hash": "7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The majority claim is supported. The answer choices supply the arithmetic and make the keyed scope conspicuous.",
+    "findings": [
+      {
+        "kind": "clue",
+        "summary": "Every option gives 268 of 412, and only D explicitly echoes the prompt's restriction on claims about individual borrowers. The period alone resolves the remaining plausible alternative without requiring students to use the component counts."
+      }
+    ]
+  }
+]

@@ -14,7 +14,7 @@ from bc_machine_forms import bound, inputs, load, need, spec_of
 Q01 = "bc-4-mcq-a-q01"
 Q02 = "bc-4-mcq-a-q02"
 Q01_TASK = "Which statement describes the solution for x>0?"
-Q02_TASK = "Based on the pattern, what is the limit of the sequence of partial sums?"
+Q02_TASK = "What is the limit of the sequence of partial sums shown in the table?"
 Q01_BINDINGS = [
     bound(
         "stem",
@@ -90,6 +90,11 @@ def check_q02() -> dict[str, Any]:
     problems = bc_items.param_problems(item, Path("items/calculus-bc/bc-4"))
     need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
     need(item["task"] == Q02_TASK, "the bound task text must match")
+    need(
+        "Each new term after the first is half the preceding term, for every index."
+        in item["stem"][0]["text"],
+        "the stem must define the term rule for every index",
+    )
     params = bc_items.param_values(item)
     bound_inputs = [params[name] for name in names]
     n_values = bound_inputs[:4]
@@ -115,6 +120,10 @@ def check_q02() -> dict[str, Any]:
         "D": "The partial sums approach 3/4.",
     }
     need(item["options"] == options, "all four options must agree with their tested limits")
+    need(
+        "geometric with first term 1/2 and common ratio 1/2" in item["solution"][0]["text"],
+        "the rationale must use the stated geometric rule",
+    )
     keyed(item, ["A"])
     need(item["key"] == item["slot"]["planned_key"] == "A", "the key must match the planned key")
     errors = {
