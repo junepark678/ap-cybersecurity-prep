@@ -143,6 +143,6 @@ The [versioned print contract](contracts.md#versioned-print-materials) describes
 the module booklets, answer sheets, routing pages and local tally. LuaLaTeX
 uses `amsmath`, `unicode-math` and Latin Modern Math for these PDFs. To put
 a formula in study Markdown, write `\(…\)` for inline math or `\[…\]` for a
-display, using the subset in ADR 0005. Math spans can cross blank lines. Markdown
-escapes outside formulas follow Markdown rules, and code spans and fences remain
-literal.
+display, using the subset in ADR 0005. Keep each math span on one line inside
+a blockquote or list item. Elsewhere, math spans can cross blank lines. Escapes
+outside formulas follow Markdown rules, and code spans and fences remain literal.

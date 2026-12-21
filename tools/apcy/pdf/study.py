@@ -50,6 +50,7 @@ def _protect_math(state: StateCore) -> None:
     offsets = [0, *(i + 1 for i, char in enumerate(source) if char == "\n"), len(source)]
     line_ends = offsets[1:]
     literal_blocks = {}
+    container_lines = set()
     for token in preliminary:
         if token.map is None:
             continue
@@ -57,6 +58,8 @@ def _protect_math(state: StateCore) -> None:
         if token.type in _LITERAL_BLOCK_TYPES:
             bounds = (offsets[first], offsets[last])
             literal_blocks.update(dict.fromkeys(range(first, last), bounds))
+        elif token.type in {"blockquote_open", "list_item_open"}:
+            container_lines.update(range(first, last))
         elif token.type == "inline":
             line_ends[first:last] = [offsets[last]] * (last - first)
 
@@ -65,6 +68,7 @@ def _protect_math(state: StateCore) -> None:
     while prefix in source:
         prefix += "X"
     spans = {}
+    span_keys = {}
     parts = []
     at = copied = 0
     while candidate := _MATH_CANDIDATE.search(source, at):
@@ -88,8 +92,19 @@ def _protect_math(state: StateCore) -> None:
             escaped = at + 1 < len(source) and source[at + 1] in punctuation
             at += 2 if escaped else 1
             continue
-        key = f"{prefix}{len(spans)}"
-        spans[key] = span
+        key = None
+        if not isinstance(span, MathProblem):
+            display, tex, _ = span
+            if line in container_lines and "\n" in tex:
+                raise ValueError("math.delimiter: keep math on one line in quotes and lists")
+            # Markdown compares the source of reference labels and definitions.
+            # Identical formulas must leave identical text on both sides.
+            key = span_keys.get((display, tex))
+        if key is None:
+            key = f"{prefix}{len(spans)}"
+            spans[key] = span
+            if not isinstance(span, MathProblem):
+                span_keys[(display, tex)] = key
         parts.extend((source[copied:at], rf"\({key}\)"))
         at = copied = at + 2 if isinstance(span, MathProblem) else span[2]
 
