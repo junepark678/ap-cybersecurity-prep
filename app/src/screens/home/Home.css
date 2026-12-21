@@ -38,6 +38,8 @@
   .ExamCard__error { margin: 12px 0 0; color: var(--colour-timer-warning); font-size: var(--type-control); }
   .ExamCard__finished { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--colour-chip); }
   .ExamCard__subhead { margin: 0 0 8px; font-size: var(--type-control); font-weight: var(--weight-bold); line-height: 20px; }
+  /* A versioned form's saved attempts (#435): one Resume each, wrapping at a narrow width. */
+  .ExamCard__plans { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0; padding: 0; list-style: none; }
   .ExamCard .Attempt { border-color: var(--colour-chip); }
 
   .Attempt { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px;

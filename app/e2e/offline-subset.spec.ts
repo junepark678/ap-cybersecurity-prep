@@ -32,6 +32,10 @@ const requestsOf = (page: Page) => {
   page.on('request', request => urls.push(request.url()));
   return urls;
 };
+/** The legacy fixture cards: a development build also lists its fixture plan forms after them (#435). */
+const LEGACY_CARDS = '.ExamCard:not(.ExamCard--plan)';
+/** What catalog.js registers at boot: the legacy catalogue and, beside it, the build-generated plan catalogue (#435). */
+const BOOT_KEYS = ['catalog', 'planCatalogue'];
 const dataKeys = (page: Page) => page.evaluate(() => Object.keys((window as unknown as { APCY_DATA?: object }).APCY_DATA ?? {}));
 const scriptsFor = (urls: string[], kind: 'questions' | 'answers') => urls.filter(url => new RegExp(`\\.${kind}\\.js(\\?|$)`).test(url));
 
@@ -41,7 +45,7 @@ test.describe('offline subset', () => {
       await page.setViewportSize(viewport);
       await boot(page, appUrl);
       await expect(page).toHaveTitle(TITLE);
-      await expect(page.locator('.ExamCard')).toHaveCount(2);
+      await expect(page.locator(LEGACY_CARDS)).toHaveCount(2);
       await shot(`boot-${viewport.width}x${viewport.height}`);
     }
     await expect(page.getByRole('alert')).toHaveCount(0);
@@ -81,7 +85,7 @@ test.describe('offline subset', () => {
     expect(dist.map(entry => ({ id: entry.id, title: entry.title, hash: entry.hash, count: entry.question_count })))
       .toEqual(fixtures.map(fixture => ({ id: fixture.id, title: fixture.title, hash: fixture.hash, count: fixture.questionCount })));
     await boot(page, appUrl);
-    const items = page.locator('.ExamCard');
+    const items = page.locator(LEGACY_CARDS);
     await expect(items).toHaveCount(fixtures.length);
     for (const [index, fixture] of fixtures.entries()) {
       await expect(items.nth(index).getByRole('heading', { level: 3 })).toHaveText(fixture.title);
@@ -96,7 +100,7 @@ test.describe('offline subset', () => {
     const [entry] = readDistCatalogue();
     const fixture = readFixture(entry.id);
     expect(scriptsFor(requested, 'questions'), 'no questions script is requested at boot').toEqual([]);
-    expect(await dataKeys(page)).toEqual(['catalog']);
+    expect(await dataKeys(page)).toEqual(BOOT_KEYS);
 
     // Choose on home (#90) has the app's loader inject the one questions script.
     await choose(page, entry);
@@ -107,7 +111,7 @@ test.describe('offline subset', () => {
     expect(envelope.payload.section1.questions.map(question => question.id)).toEqual(fixture.questionIds);
     expect(envelope.payload.section1.questions).toHaveLength(8);
     expect(scriptsFor(requested, 'questions')).toHaveLength(1);
-    expect(await dataKeys(page)).toEqual(['catalog', `${entry.id}/questions`]);
+    expect(await dataKeys(page)).toEqual([...BOOT_KEYS, `${entry.id}/questions`]);
   });
 
   test('4 answers are not loaded before results', { tag: '@file' }, async ({ page, appUrl }) => {

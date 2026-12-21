@@ -537,7 +537,7 @@ describe('the totals while a judgment is still being saved', () => {
       const session = await oneLeft();
       const { held, paint } = await show(session);
       await act(() => { tab('Mark').click(); });
-      await act(() => { tab('Part 4, question 4').click(); });
+      await act(() => { tab('Section 4, question 4').click(); });
       expect(live()).toBe('');
       await choose(F, 'point-b', 'earned');
       expect(live()).toBe(text.planResultsPending);
@@ -570,7 +570,7 @@ describe('the totals while a judgment is still being saved', () => {
       const session = await oneLeft();
       const { held, paint } = await show(session);
       await act(() => { tab('Mark').click(); });
-      await act(() => { tab('Part 4, question 4').click(); });
+      await act(() => { tab('Section 4, question 4').click(); });
       await choose(F, 'point-b', 'earned');
       expect(live()).toBe(text.planResultsPending);
       held[0].resolve(false);
@@ -595,7 +595,7 @@ describe('the totals while a judgment is still being saved', () => {
       expect(await judge(session, F, 'point-b', null)).toBe(true);
       const { held, paint } = await show(session);
       await act(() => { tab('Mark').click(); });
-      await act(() => { tab('Part 4, question 4').click(); });
+      await act(() => { tab('Section 4, question 4').click(); });
       failing = true;
       await choose(F, 'point-b', 'earned');
       const done = await held[0].run().catch(() => false);
@@ -611,7 +611,7 @@ describe('the totals while a judgment is still being saved', () => {
       const session = await oneLeft();
       const { held, paint } = await show(session);
       await act(() => { tab('Mark').click(); });
-      await act(() => { tab('Part 4, question 4').click(); });
+      await act(() => { tab('Section 4, question 4').click(); });
       await choose(F, 'point-b', 'earned');
       await choose(F, 'point-a', 'not');
       expect(held).toHaveLength(2);

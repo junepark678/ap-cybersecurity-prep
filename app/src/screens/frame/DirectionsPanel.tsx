@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ContentBlock } from '../../content/types';
 import { Pill, Scrim } from '../../components';
@@ -15,6 +16,8 @@ export interface DirectionsPanelProps {
   title: string;
   exam: string;
   blocks: readonly ContentBlock[];
+  /** Drawn in place of `blocks`: a plan part's directions, which are v2 content with formulas (#435, ADR 0005). */
+  content?: ComponentChildren;
   onClose: () => void;
 }
 
@@ -26,7 +29,7 @@ export interface DirectionsPanelProps {
  * the header stays operable, DEC-21): Tab and Shift+Tab cycle through the header's controls, and focus that lands
  * outside it comes back to the text. Escape and Close call `onClose`; when the panel goes, focus returns to the toggle.
  */
-export function DirectionsPanel({ section, title, exam, blocks, onClose }: DirectionsPanelProps) {
+export function DirectionsPanel({ section, title, exam, blocks, content, onClose }: DirectionsPanelProps) {
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
@@ -72,7 +75,7 @@ export function DirectionsPanel({ section, title, exam, blocks, onClose }: Direc
     <span class="DirectionsPanel__caret" aria-hidden="true" />
     <div class="DirectionsPanel__inner">
       <div ref={body} class="DirectionsPanel__text" tabIndex={0} role="region" aria-label={t('directionsText', { section: title })}>
-        <Blocks blocks={blocks} scope={directionsScope('panel', section)} exam={exam} variant="directions" class="Directions__blocks" />
+        {content ?? <Blocks blocks={blocks} scope={directionsScope('panel', section)} exam={exam} variant="directions" class="Directions__blocks" />}
       </div>
       <div class="DirectionsPanel__actions">
         <Pill variant="attention" size="close" onClick={() => close.current()}>{text.close}</Pill>

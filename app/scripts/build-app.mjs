@@ -5,6 +5,7 @@ import { copyFile, cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'nod
 import { runInNewContext } from 'node:vm';
 import { dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
+import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
 
 export async function buildApp({ release, loadExams }) {
   // APCY_BUILD_OUT builds elsewhere (the build tests write a release build to a temporary directory).
@@ -49,6 +50,13 @@ export async function buildApp({ release, loadExams }) {
     if (policy(labHtml) !== policy(indexHtml)) throw new Error('gallery-editor.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-editor.html'), labHtml);
     await bundle('src/gallery/editor-lab.tsx', 'gallery-editor.js');
+    // The graph lab (#348): the calculator's graph panel on its own, for the browser tests.
+    const graphHtml = await readFile('gallery-graph.html', 'utf8');
+    if (policy(graphHtml) !== policy(indexHtml)) throw new Error('gallery-graph.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-graph.html'), graphHtml);
+    await bundle('src/gallery/graph-lab.tsx', 'gallery-graph.js');
+
+
     // The formula lab (#342): the synthetic formula exam, as compiled into e2e/fixtures/plans/fx-math by
     // `apcy compile-plan`, opened by the versioned loader and drawn by the v2 renderer. Development builds only too.
     const mathHtml = await readFile('gallery-math.html', 'utf8');
@@ -103,8 +111,21 @@ export async function buildApp({ release, loadExams }) {
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, bytes);
   }
-  const catalogueJson = JSON.stringify({ schema_version: 1, exams }).replace(/</g, '\\u003c').replace(/[\u007f-\uffff]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
-  await writeFile(resolve(dist, 'exams/catalog.js'), `(function(r){r.catalog=JSON.parse(${JSON.stringify(catalogueJson)});})(self.APCY_DATA=self.APCY_DATA||{});\n`);
+  // Versioned forms (#435): a development build installs the compiled fixture plans under exams/ and lists them in the
+  // plan catalogue, named by their display input; a release installs none yet, and lists only plans whose profile is
+  // release-allowlisted (#446).
+  const compiled = [];
+  if (!release) {
+    const display = await readPlanDisplay(resolve(FIXTURE_DISPLAY));
+    for (const form of FIXTURE_PLANS) {
+      await cp(resolve('e2e/fixtures/plans', form), resolve(dist, 'exams', form), { recursive: true });
+      compiled.push(await readCompiledPlan(resolve(dist, 'exams', form), `exams/${form}`, display));
+    }
+  }
+  const developmentProfiles = JSON.parse(await readFile(resolve(import.meta.dirname, '../src/content/generated/profiles.development.json'), 'utf8'));
+  const { listed: plans, dropped } = planCatalogue(compiled, { release, developmentProfiles });
+  for (const plan of dropped) console.warn(`build: plan ${plan.id} left out of the release catalogue: profile ${plan.profile} is not release-allowlisted`);
+  await writeFile(resolve(dist, 'exams/catalog.js'), catalogueScript({ schema_version: 1, exams }, plans));
 
   const allowedLicences = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', '0BSD']);
   const { createRequire } = await import('node:module');

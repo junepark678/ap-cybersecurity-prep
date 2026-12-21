@@ -1,24 +1,19 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { runInNewContext } from 'node:vm';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { appRoot } from './support/paths';
+import { beginPlan, endSection, exportFromMore, leavePlan, openReview, planEntry, planFixtures, promptPane, resumeButton } from './support/plan-flow';
 import type { PlanSnapshot } from '../src/engine/plan-snapshot';
 
 const form = 'fx-sat-routing';
 const title = 'Synthetic SAT Routing';
 const directory = `exams/${form}`;
-const fixture = join(appRoot, 'e2e', 'fixtures', 'plans', form);
-const id = `sat/1/${form}`;
+const fixture = join(planFixtures, form);
 
 async function open(page: Page, appUrl: string) {
-  const registry: Record<string, { exam_hash: string; payload: { manifest_hash: string } }> = {};
-  runInNewContext(await readFile(join(fixture, 'plan.js'), 'utf8'), { self: { APCY_DATA: registry } });
-  const { exam_hash: hash, payload } = registry[id + '/plan'];
+  const entry = await planEntry(form);
   await page.route('**/exams/catalog.js', route => route.fulfill({
-    contentType: 'application/javascript',
-    body: `self.APCY_DATA={planCatalogue:${JSON.stringify([{ id, directory, hash, title, manifestHash: payload.manifest_hash }])}};`
+    contentType: 'application/javascript', body: `self.APCY_DATA={planCatalogue:${JSON.stringify([entry])}};`
   }));
   const requests: string[] = [];
   await page.route(/\/exams\/fx-sat-routing\/.+\.js$/, route => {
@@ -27,35 +22,29 @@ async function open(page: Page, appUrl: string) {
     return route.fulfill({ contentType: 'application/javascript', path: join(fixture, path) });
   });
   await page.goto(appUrl);
-  await page.getByLabel('Timing').selectOption('untimed');
   return requests;
 }
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true });
-const launch = (page: Page) => button(page, `Start ${title}`).press('Enter');
-const resume = (page: Page, n = 1) => button(page, `Resume ${title} (${n})`).press('Enter');
-
-async function finish(page: Page) {
-  await button(page, 'Review').press('Enter');
-  await expect(heading(page, 'Review')).toBeFocused();
-  await button(page, 'End Part').press('Enter');
-  await button(page, 'Confirm End Part').press('Enter');
-}
+const launch = (page: Page) => beginPlan(page, title);
+const resume = (page: Page, n = 1) => resumeButton(page, title, n).press('Enter');
+const choose = (page: Page) => page.getByRole('button', { name: `Choose ${title}`, exact: true });
+const finish = endSection;
 
 async function respond(page: Page, mid: string, count: number, spr?: string) {
   await button(page, 'Start').press('Enter');
   for (let at = 0; at < count; at++) {
-    await expect(heading(page, `Question ${at + 1}`)).toBeFocused();
+    await expect(promptPane(page)).toHaveAccessibleName(`Question ${at + 1}`);
     await answer(page, mid, at + 1, at === 0 ? spr : undefined);
     await button(page, 'Next').press('Enter');
-    await expect(heading(page, `Question ${at + 2}`)).toBeFocused();
+    await expect(promptPane(page)).toHaveAccessibleName(`Question ${at + 2}`);
   }
 }
 
 async function answer(page: Page, mid: string, number: number, spr?: string) {
   if (spr !== undefined) await page.getByRole('textbox').fill(spr);
-  else await page.getByRole('radio', { name: 'A', exact: true }).check();
+  else await page.locator('[role="radio"][data-option="A"]').check();
   const key = `${form}-${mid}-q${String(number).padStart(2, '0')}`;
   await expect.poll(async () => (await saved(page)).some(row => !row.snapshot.state.left && row.snapshot.state.items[key]?.response === (spr ?? 'A'))).toBe(true);
 }
@@ -71,12 +60,12 @@ for (const rw of [14, 15]) {
       const requests = await open(page, appUrl);
       await launch(page);
       await respond(page, 'r1', rw);
-      await button(page, 'Review').press('Enter');
-      await page.getByRole('button', { name: /^Part 1, Question 26,/ }).press('Enter');
-      await expect(heading(page, 'Question 26')).toBeFocused();
+      await openReview(page);
+      await page.getByRole('button', { name: /^Question 26,/ }).press('Enter');
+      await expect(promptPane(page)).toHaveAccessibleName('Question 26');
       await answer(page, 'r1', 26);
       await finish(page);
-      await expect(heading(page, 'Part 2')).toBeFocused();
+      await expect(heading(page, 'Section 2')).toBeFocused();
       await expect(page.getByText(/^A local practice rule/)).toBeVisible();
 
       const reading = rw === 15 ? 'upper' : 'lower';
@@ -86,7 +75,9 @@ for (const rw of [14, 15]) {
       // The shared grader (#372) counts the unlisted equivalent 2/4, and rejects the spaces routing v1 trimmed away.
       await respond(page, 'm1', 12, math === 12 ? '2/4' : ' 1/2 ');
       await finish(page);
-      await expect(heading(page, 'Part 4')).toBeFocused();
+      // The routing and loading pages carry the section's heading too (#435): the intro's Start marks the module loaded.
+      await expect(button(page, 'Start')).toBeVisible();
+      await expect(heading(page, 'Section 4')).toBeFocused();
 
       const maths = math === 12 ? 'upper' : 'lower';
       expect(requests).toEqual(['plan.js', 'questions/r1.js', 'route-keys/r1.js', `questions/r2-${reading}.js`,
@@ -106,17 +97,17 @@ test.describe('SAT module transition at 200% effective zoom', () => {
     const requests = await open(page, appUrl);
     await launch(page);
     await respond(page, 'r1', 15);
-    await expect(heading(page, 'Question 16')).toBeFocused();
+    await expect(promptPane(page)).toHaveAccessibleName('Question 16');
     const during = (await saved(page))[0].snapshot;
-    await button(page, 'Leave Attempt').press('Enter');
+    await leavePlan(page);
     await page.reload();
     await resume(page);
-    await expect(heading(page, 'Question 16')).toBeFocused();
+    await expect(promptPane(page)).toHaveAccessibleName('Question 16');
     expect((await saved(page))[0].snapshot.state.items).toEqual(during.state.items);
 
     await page.route('**/route-keys/r1.js', route => route.abort(), { times: 1 });
     await finish(page);
-    await expect(page.getByRole('alert')).toContainText('Could not prepare this part');
+    await expect(page.getByRole('alert')).toContainText('Could not prepare this section');
     const pending = (await saved(page))[0].snapshot;
     expect(pending.state).toMatchObject({ phase: { kind: 'routePending', source: 'r1' }, locked: ['r1'], routes: {} });
     expect(pending.state.items).toEqual(during.state.items);
@@ -125,7 +116,7 @@ test.describe('SAT module transition at 200% effective zoom', () => {
     await page.reload();
     await page.route('**/questions/r2-upper.js', route => route.abort(), { times: 1 });
     await resume(page);
-    await expect(page.getByRole('alert')).toContainText('Could not prepare this part');
+    await expect(page.getByRole('alert')).toContainText('Could not prepare this section');
     const committed = (await saved(page))[0].snapshot;
     expect(committed.state).toMatchObject({ phase: pending.state.phase, locked: ['r1'], routes: { r1: { branch: 'upper' } } });
     expect(committed.state.items).toEqual(pending.state.items);
@@ -134,7 +125,8 @@ test.describe('SAT module transition at 200% effective zoom', () => {
     await page.reload();
     requests.length = 0;
     await resume(page);
-    await expect(heading(page, 'Part 2')).toBeFocused();
+    await expect(button(page, 'Start')).toBeVisible();
+    await expect(heading(page, 'Section 2')).toBeFocused();
     expect(requests).toEqual(['plan.js', 'questions/r2-upper.js']);
     await page.keyboard.press('Tab');
     await expect(button(page, 'Start')).toBeFocused();
@@ -145,37 +137,37 @@ test.describe('SAT module transition at 200% effective zoom', () => {
       await mkdir(shots, { recursive: true });
       await page.screenshot({ path: join(shots, `${info.project.name}-module-transition.png`) });
     }
-    await page.keyboard.press('Tab');
-    await expect(button(page, 'Export')).toBeFocused();
-    const download = page.waitForEvent('download');
     await page.keyboard.press('Enter');
+    await expect(promptPane(page)).toHaveAccessibleName('Question 1');
+    const download = page.waitForEvent('download');
+    await exportFromMore(page);
     const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8'));
 
-    await button(page, 'Leave Attempt').press('Enter');
-    await expect(button(page, `Start ${title}`)).toBeVisible();
+    await leavePlan(page);
+    await expect(choose(page)).toBeVisible();
     const original = (await saved(page))[0];
     await launch(page);
     await respond(page, 'r1', 1);
-    await button(page, 'Leave Attempt').press('Enter');
-    await expect(button(page, `Start ${title}`)).toBeVisible();
+    await leavePlan(page);
+    await expect(choose(page)).toBeVisible();
     const other = (await saved(page)).find(row => row.snapshot.id !== original.snapshot.id);
     expect(other).toBeDefined();
 
     await resume(page);
-    await expect(heading(page, 'Part 2')).toBeFocused();
+    await expect(promptPane(page)).toHaveAccessibleName('Question 1');
     expect((await saved(page)).find(row => row.snapshot.id === other!.snapshot.id)).toEqual(other);
     const reopened = (await saved(page)).find(row => row.snapshot.id === original.snapshot.id)!.snapshot.state;
     expect(reopened).toEqual({ ...original.snapshot.state, left: false, now: reopened.now });
-    await button(page, 'Leave Attempt').press('Enter');
+    await leavePlan(page);
 
-    await page.getByLabel('Import an attempt file').setInputFiles({
+    await page.locator('.Home__file').setInputFiles({
       name: 'sat-attempt.json', mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify({ ...exported, snapshot: { ...exported.snapshot, id: 'sat-imported' } }))
     });
     await expect(page.getByText('The attempt file was imported.')).toBeVisible();
     requests.length = 0;
     await resume(page, 3);
-    await expect(heading(page, 'Part 2')).toBeFocused();
+    await expect(promptPane(page)).toHaveAccessibleName('Question 1');
     expect(requests).not.toContain('route-keys/r1.js');
     expect((await saved(page)).find(row => row.snapshot.id === 'sat-imported')!.snapshot.state.routes).toEqual(committed.state.routes);
     expect((await saved(page)).find(row => row.snapshot.id === other!.snapshot.id)).toEqual(other);

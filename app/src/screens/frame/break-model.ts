@@ -17,6 +17,14 @@ export interface BreakModel {
   ended: boolean;
   /** Shown at the bottom left (UI-BRK-01, practice-and-results: Student name). */
   studentName: string;
+  /**
+   * A plan's break (#435) names its own parts: "Section 2 is over." and the part that follows. Left out, the legacy
+   * break's words stand, unchanged.
+   */
+  over?: string;
+  note?: string;
+  /** The five lines of break guidance, for a plan whose sections are not Sections I and II (#435). */
+  tips?: readonly string[];
 }
 
 export function breakModel(state: EngineState): BreakModel | null {

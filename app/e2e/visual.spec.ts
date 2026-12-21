@@ -14,10 +14,12 @@ for (const { width, height } of VIEWPORTS) {
     await expect(heading).toBeVisible();
     expect(await page.evaluate(() => [window.innerWidth, window.innerHeight])).toEqual([width, height]);
 
+    // The two legacy fixtures first, then the development build's fixture plan forms in this program (#435).
+    await expect(page.locator('.ExamCard:not(.ExamCard--plan)')).toHaveCount(2);
     const items = page.locator('.ExamCard');
-    await expect(items).toHaveCount(2);
+    const count = await items.count();
     await expectNoHorizontalOverflow(page);
-    for (let index = 0; index < 2; index += 1) {
+    for (let index = 0; index < count; index += 1) {
       await expectInside(items.nth(index), page.locator('.Home__main'));
       const box = await measure(items.nth(index));
       expect(box.x, `item ${index} starts inside the viewport`).toBeGreaterThanOrEqual(0);

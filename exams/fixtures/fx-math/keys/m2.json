@@ -1,6 +1,6 @@
 {
   "fx-math-m2-q01": {
-    "rationale": "The quotient is an average of \\(f\\) on \\([x, x + h]\\), which tends to \\(f(x)\\).",
+    "rationale": "The quotient is an average of \\(f\\) on \\([x, x + h]\\):\n    it lies between \\(\\min f\\) and \\(\\max f\\) there,\nso it tends to \\(f(x)\\) as \\(h \\to 0\\).",
     "scoring": {
       "points": 3,
       "criteria": [
