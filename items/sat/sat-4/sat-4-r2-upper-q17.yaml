@@ -20,53 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: conjunctive-adverb
+  concept: singular-pronoun-reference
   evidence_kind: independent-clauses
   direction: conclusion-after-evidence
 passage:
   kind: text
   paragraphs:
-  - A coastal council's archive includes handwritten tide logs from several villages. The logs often record
-    unusual high-water marks, but their authors used different local reference points, so an entry of
-    3 meters in one village may not be directly comparable with the same figure elsewhere. A recent catalog
-    preserves each village's original labels and adds a shared datum where survey notes make conversion
-    possible.______
+  - A city archive is digitizing handwritten notices posted at old ferry terminals. Curators scan
+    each sheet beside a scale, then record the paper, ink, and dimensions in a shared catalog. Because
+    some notices survive only as fragments, a scan must show the whole sheet whenever possible.
+    In the catalog, each image is linked to the terminal and date named on ______ label.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The catalog therefore keeps the local measurements, identifying which entries can be compared.
-  B: The catalog therefore keeps the local measurements while identifying which entries can be compared.
-  C: The catalog, therefore keeps the local measurements while identifying which entries can be compared.
-  D: The catalog; therefore, keeps the local measurements while identifying which entries can be compared.
+  A: their
+  B: its
+  C: it’s
+  D: it
 key: B
 support:
   quotes:
-  - A coastal council's archive includes handwritten tide logs from several villages
-  convention: independent-clause-boundary
+  - each image is linked to the terminal and date named on
+  convention: pronoun-antecedent-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. A period separates two complete sentences; therefore properly introduces
-    the conclusion in the second.
+  text: Choice B is correct. The singular pronoun 'its' refers to the singular noun 'each image'
+    and correctly shows that the label belongs to that image.
 - type: paragraph
-  text: Choice A is incorrect. The comma joins the complete preceding sentence to another independent
-    clause without a conjunction.
+  text: Choice A is incorrect. 'Their' is plural, while its antecedent 'each image' is singular.
 - type: paragraph
-  text: Choice C is incorrect. The inserted conjunctive adverb therefore needs a comma after it as well
-    as before it.
+  text: Choice C is incorrect. 'It’s' means 'it is' or 'it has'; the sentence needs a possessive
+    pronoun before 'label.'
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot separate the subject The catalog from its verb keeps.
+  text: Choice D is incorrect. 'It' is a subject or object pronoun, not the possessive form required
+    before 'label.'
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma joins the complete preceding sentence to another independent clause without a conjunction.
+  error: number-disagreement
+  note: '''Their'' is plural, while its antecedent ''each image'' is singular.'
 - option: C
-  error: missing-pair-comma
-  note: The inserted conjunctive adverb therefore needs a comma after it as well as before it.
+  error: apostrophe-error
+  note: '''It’s'' means ''it is'' or ''it has''; the sentence needs a possessive pronoun before
+    ''label.'''
 - option: D
-  error: semicolon-in-clause
-  note: A semicolon cannot separate the subject The catalog from its verb keeps.
+  error: case-error
+  note: '''It'' is a subject or object pronoun, not the possessive form required before ''label.'''

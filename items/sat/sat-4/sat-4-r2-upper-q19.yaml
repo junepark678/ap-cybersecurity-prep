@@ -20,51 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: punctuation-within-clause
-  concept: conjunctive-adverb
-  evidence_kind: inserted-adverb
-  direction: bracket-interruption
+  task_shape: complement-form
+  concept: infinitive-complement-after-recommend
+  evidence_kind: purpose-clause
+  direction: select-required-complement
 passage:
   kind: text
   paragraphs:
-  - Particle physicists estimate a particle's momentum from the curvature of its track inside a magnetic
-    field. A stronger field bends the track more sharply, while a particle with greater momentum bends
-    less under the same field. The detector team calibrated its field before comparing tracks from different
-    runs.______
+  - A materials lab tests paper labels intended for outdoor equipment. Researchers coat half the
+    labels with a clear sealant and leave the others untreated. They place both groups outside for
+    a month, recording how much of each printed instruction remains legible after rain and sun.
+    At the end of the trial, the treated labels retain more ink, while the untreated labels fade.
+    The team recommends ______ a clear coating to keep printed instructions legible during routine
+    exposure.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The calibration, therefore made the comparisons more reliable.
-  B: The calibration; therefore made the comparisons more reliable.
-  C: The calibration, therefore, made the comparisons more reliable,
-  D: The calibration, therefore, made the comparisons more reliable.
+  A: to apply
+  B: apply
+  C: applied
+  D: applying
 key: D
 support:
   quotes:
-  - Particle physicists estimate a particle's momentum from the curvature of its track inside a magnetic
-    field
-  convention: paired-commas-around-conjunctive-adverb
+  - The team recommends
+  - a clear coating to keep printed instructions legible during routine exposure
+  convention: gerund-complement-after-recommend
 rationale:
 - type: paragraph
-  text: Choice D is correct. Commas correctly bracket the inserted conjunctive adverb therefore within
-    the independent clause.
+  text: Choice D is correct. 'Recommends' takes the gerund 'applying' as its complement, and the
+    following infinitive phrase states the coating's purpose.
 - type: paragraph
-  text: Choice A is incorrect. The inserted therefore needs a closing comma before the verb phrase.
+  text: Choice A is incorrect. In this construction, 'recommend' takes a gerund or a that-clause;
+    the infinitive 'to apply' does not complete it.
 - type: paragraph
-  text: Choice B is incorrect. The semicolon separates the subject The calibration from its predicate.
+  text: Choice B is incorrect. The bare verb 'apply' cannot serve as the complement of 'recommends.'
 - type: paragraph
-  text: Choice C is incorrect. The final comma leaves the completed independent clause improperly open.
+  text: Choice C is incorrect. The past-tense or participial form 'applied' cannot complete the
+    verb phrase after 'recommends.'
 distractors:
 - option: A
-  error: missing-closing-comma
-  note: The inserted therefore needs a closing comma before the verb phrase.
+  error: infinitive-complement
+  note: In this construction, 'recommend' takes a gerund or a that-clause; the infinitive 'to apply'
+    does not complete it.
 - option: B
-  error: semicolon-before-verb
-  note: The semicolon separates the subject The calibration from its predicate.
+  error: bare-verb-complement
+  note: The bare verb 'apply' cannot serve as the complement of 'recommends.'
 - option: C
-  error: dangling-comma
-  note: The final comma leaves the completed independent clause improperly open.
+  error: past-form-complement
+  note: The past-tense or participial form 'applied' cannot complete the verb phrase after 'recommends.'
