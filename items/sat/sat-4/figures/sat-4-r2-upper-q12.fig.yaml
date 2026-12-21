@@ -29,7 +29,7 @@ series:
   - 28
 y:
   min: 24
-  max: 30
+  max: 32
   step: 1
 scale: 24
 value_labels: true
