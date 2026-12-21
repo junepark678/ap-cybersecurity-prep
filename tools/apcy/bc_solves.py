@@ -206,7 +206,9 @@ def packet(source: SolveForm, line: str, output: Path) -> Path:
     _, rows = source.ledger()
     require_independent(line, rows, "solver")
     files = student_view(source)
-    files["answers.yaml"] = yaml_bytes(source.answers)
+    files["answers.yaml"] = yaml_bytes(
+        {"form": source.name, "solver": line, "answers": source.answers}
+    )
     item_hashes = [
         {
             "item": item,
@@ -252,10 +254,17 @@ def _short_text(value: object, limit: int) -> bool:
     return isinstance(value, str) and bool(value.strip()) and len(value) <= limit
 
 
-def checked_answers(source: SolveForm, path: Path, data: bytes) -> dict[str, dict]:
-    entries = load_yaml_text(data.decode("utf-8"), path)
-    if not isinstance(entries, list):
-        raise SolveError(f"{path}: expected a list of answers")
+def checked_answers(source: SolveForm, path: Path, data: bytes, line: str) -> dict[str, dict]:
+    table = load_yaml_text(data.decode("utf-8"), path)
+    if (
+        not isinstance(table, dict)
+        or set(table) != {"form", "solver", "answers"}
+        or not isinstance(table["answers"], list)
+    ):
+        raise SolveError(f"{path}: expected the packet's form, solver and answer list")
+    if table["form"] != source.name or table["solver"] != line:
+        raise SolveError(f"{path}: answer table must be for {source.name} and solver line {line}")
+    entries = table["answers"]
     expected = {label(row): row for row in source.answers}
     answers = {}
     for entry in entries:
@@ -298,6 +307,7 @@ def _seals(path: Path, data: bytes) -> dict[str, dict]:
     if not isinstance(records, list):
         raise SolveError(f"{path}: expected a list of seals")
     seals = {}
+    seen_digests = set()
     for entry in records:
         if not isinstance(entry, dict) or set(entry) != {"line", "model", "date", "sha256"}:
             raise SolveError(f"{path}: invalid seal fields")
@@ -315,6 +325,9 @@ def _seals(path: Path, data: bytes) -> dict[str, dict]:
                 raise ValueError
         except (ValueError, TypeError) as error:
             raise SolveError(f"{path}: {line}: invalid seal date or digest") from error
+        if entry["sha256"] in seen_digests:
+            raise SolveError(f"{path}: duplicate answer table digest across solver lines")
+        seen_digests.add(entry["sha256"])
         seals[line] = entry
     return seals
 
@@ -327,13 +340,16 @@ def seal(source: SolveForm, answers: Path, line: str, model: str) -> Path:
         _, rows = source.ledger()
         require_independent(line, rows, "solver")
         data = answers.read_bytes()
-        checked_answers(source, answers, data)
+        sha256 = digest(data)
         record_path = source.review / "seals.yaml"
         seals = _seals(record_path, record_path.read_bytes()) if record_path.exists() else {}
+        if any(record["sha256"] == sha256 for other, record in seals.items() if other != line):
+            raise SolveError(f"{answers}: duplicate answer table digest across solver lines")
+        checked_answers(source, answers, data, line)
         target = source.review / "solves" / f"{line}.yaml"
         if line in seals:
             if (
-                seals[line]["sha256"] == digest(data)
+                seals[line]["sha256"] == sha256
                 and seals[line]["model"] == model
                 and target.read_bytes() == data
             ):
@@ -347,7 +363,7 @@ def seal(source: SolveForm, answers: Path, line: str, model: str) -> Path:
             "line": line,
             "model": model,
             "date": date.today().isoformat(),
-            "sha256": digest(data),
+            "sha256": sha256,
         }
         atomic_write(target, data)
         atomic_write(record_path, yaml_bytes([seals[key] for key in sorted(seals)]))
@@ -394,7 +410,7 @@ def _verified_tables(source: SolveForm, rows: dict) -> list[tuple[dict, dict]]:
         data = path.read_bytes()
         if digest(data) != record["sha256"]:
             raise SolveError(f"{path}: seal does not verify")
-        answers = checked_answers(source, path, data)
+        answers = checked_answers(source, path, data, line)
         _committed(source, revision, path, data)
         tables.append((record, answers))
     _committed(source, revision, record_path, seal_bytes)

@@ -604,9 +604,33 @@ def _adjudication_rules(where: str, row: dict[str, Any]) -> list[Violation]:
     author = actor_line(row["author"])
     dissent = [s for s in solves if not s["agrees"]]
     dissenting_lines = {actor_line(s["solver"]) for s in dissent}
+    replaced = outcome in K.REVISING_OUTCOMES
+    original_dissenters = adjudication.get("superseded_dissenting_lines")
+    if replaced:
+        if original_dissenters is None or any(
+            line not in MODEL_LINES for line in original_dissenters
+        ):
+            found.append(
+                Violation(
+                    "ledger outcome",
+                    at,
+                    str(original_dissenters),
+                    "the registered dissenting lines from the superseded evidence (empty if none)",
+                )
+            )
+    elif original_dissenters is not None:
+        found.append(
+            Violation(
+                "ledger outcome",
+                at,
+                str(original_dissenters),
+                "superseded dissenting lines only for revising outcomes",
+            )
+        )
+    excluded = dissenting_lines | {author} | set(original_dissenters or [])
     for model in adjudication["by"]:
         identity = model_identity(model)
-        if identity is None or identity[0] in dissenting_lines | {author}:
+        if identity is None or identity[0] in excluded:
             found.append(
                 Violation(
                     "ledger outcome",
@@ -615,7 +639,6 @@ def _adjudication_rules(where: str, row: dict[str, Any]) -> list[Violation]:
                     "an adjudicator line distinct from the author and dissenters",
                 )
             )
-    replaced = outcome in K.REVISING_OUTCOMES
     old = adjudication["supersedes_hash"]
     if replaced:
         if old is None or old == row["item_hash"]:

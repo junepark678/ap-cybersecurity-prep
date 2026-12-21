@@ -382,11 +382,12 @@ prints the map `bc ledger --hashes` compares with the ledger rows.
 
 A pilot slot is `drafted` in the inventory and has an author-side row: the `machine` record, the five
 screens (`duplicate`, `clues`, `figure` where the plan has a figure, otherwise `n/a`; `scope` and
-`time` are `n/a` before the solves) and `solves: []`. A `drafted` row is judged like any other, with one exception, the solve count (decision D1 of
-#336, 2026-12-21; the text is in `calculus-bc-blueprint-rules.md`): a `drafted` item may have no solve
-yet, and the rule that asks for one solve (two from two other families for a hard or editorial slot)
-applies from `checked` on. Every other solve and ledger rule holds for a drafted row: the status and
-adjudication agree, a disputed or adjudicated row has its records, the hashes are current. A form is
+`time` are `n/a` before the solves) and `solves: []`. Decision D1 of #336 (2026-12-21) exempts a
+drafted row with zero solves from the solve-count rule. Once the row has a solve, the normal
+requirements apply immediately. Every solved row needs a line from another family, and every
+solver line must differ from the author's. Hard slots, editorial checks, free-response parts and
+disputed or revised rows require two distinct lines. The other ledger rules apply throughout
+drafting, including status, adjudication and current hashes. A form is
 complete only when no slot is `planned` or `drafted`: `bc ledger FILE --hashes MAP --complete` fails
 until every slot is `checked` or `accepted`, and it is the gate a release reads.
 

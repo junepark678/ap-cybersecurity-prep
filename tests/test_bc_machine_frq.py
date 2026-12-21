@@ -72,10 +72,11 @@ def test_the_ledger_rows_hold_the_reference_and_every_point(
             continue
         record = next(p for p in items[row["item"]]["parts"] if p["part"] == row["part"])
         assert row["reference_answer"] == record["answer"]["text"]
-        assert row["points"] == [
-            {"id": c["id"], "reference": True, "solvers": []} for c in record["rubric"]
-        ]
-        assert row["solves"] == [] and row["status"] == "agree"
+        assert [p["id"] for p in row["points"]] == [c["id"] for c in record["rubric"]]
+        for point in row["points"]:
+            assert point["reference"] is True
+            assert len(point["solvers"]) == len(row["solves"])
+            assert all(type(earned) is bool for earned in point["solvers"])
         assert row["item_hash"] == hashes[f"{row['item']}/{row['part']}"]
         assert row["author"]["family"] == "claude"
 

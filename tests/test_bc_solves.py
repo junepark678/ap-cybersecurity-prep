@@ -65,7 +65,9 @@ def test_packet_student_view_is_allowlisted(bc1: bc_solves.SolveForm, tmp_path: 
         for p in path.rglob("*")
         if p.is_file() and p.name != "manifest.json"
     }
-    assert all(entry["answer"] is None for entry in load_yaml(path / "answers.yaml"))
+    table = load_yaml(path / "answers.yaml")
+    assert table["form"] == "bc-1" and table["solver"] == "gpt-astra"
+    assert all(entry["answer"] is None for entry in table["answers"])
     with pytest.raises(bc_solves.SolveError, match="empty"):
         bc_solves.packet(bc1, "gpt-astra", path)
     with pytest.raises(bc_solves.SolveError, match="outside"):
@@ -90,36 +92,65 @@ def test_seal_score_import_smoke(
 ) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
-    for directory in (bc1.base, bc1.review):
-        shutil.copytree(directory, repo / directory.relative_to(bc1.repo))
+    shutil.copytree(bc1.base, repo / bc1.base.relative_to(bc1.repo))
+    review = bc1.review.relative_to(bc1.repo)
+    (repo / review).mkdir(parents=True)
+    ledger = load_yaml(bc1.review / "checks.yaml")
+    ledger["findings"] = []
+    for row in ledger["rows"]:
+        row.update(solves=[], status="agree", adjudication=None)
+        for point in row.get("points", []):
+            point["solvers"] = []
+    drafted = {row["item"] for row in ledger["rows"]}
+    for item in ledger["inventory"]:
+        item["state"] = "drafted" if item["id"] in drafted else "planned"
+    checks = review / "checks.yaml"
+    (repo / checks).write_bytes(bc_solves.yaml_bytes(ledger))
     blueprint = Path("blueprints/calculus-bc")
     (repo / blueprint).mkdir(parents=True)
     for file in ("bc-1.yaml", "strands.yaml"):
         shutil.copyfile(bc1.repo / blueprint / file, repo / blueprint / file)
     monkeypatch.chdir(repo)
     subprocess.run(["git", "init", "-q"], check=True)
-    review = bc1.review.relative_to(bc1.repo)
-    checks = review / "checks.yaml"
     before = load_yaml(checks)
     packet = tmp_path / "packet"
     assert bc_main(["packet", "bc-1", "--solver", "gpt-astra", "--out", str(packet)]) == 0
     table = packet / "answers.yaml"
-    answers = load_yaml(table)
+    original = load_yaml(table)
+    answers = original["answers"]
     for entry in answers:
         entry.update(answer="dummy" if "part" in entry else "A", seconds=1)
         entry["solution" if "part" in entry else "method"] = "Dummy evidence"
     answers[0]["seconds"] = 1000
-    valid = bc_solves.yaml_bytes(answers)
+    valid = bc_solves.yaml_bytes(original)
     seal = ["seal", "bc-1", str(table)]
     astra = ["--solver", "gpt-astra", "--model", "gpt-6-3-astra"]
-    table.write_bytes(bc_solves.yaml_bytes([{**answers[0], "item_hash": "0" * 64}, *answers[1:]]))
+    stale = bc_solves.yaml_bytes(
+        {**original, "answers": [{**answers[0], "item_hash": "0" * 64}, *answers[1:]]}
+    )
+    table.write_bytes(stale)
     assert bc_main([*seal, *astra]) == 1
     assert "stale" in capsys.readouterr().err
     table.write_bytes(valid)
     assert bc_main([*seal, "--solver", "claude-sonnet", "--model", "claude-sonnet-6-1"]) == 1
     assert "author line" in capsys.readouterr().err
     assert bc_main([*seal, *astra]) == 0
-    assert bc_main([*seal, "--solver", "claude-fable", "--model", "claude-fable-5-2"]) == 0
+    fable = ["--solver", "claude-fable", "--model", "claude-fable-5-2"]
+    assert bc_main([*seal, *fable]) == 1
+    assert "duplicate answer table digest" in capsys.readouterr().err
+    table.write_bytes(valid + b"\n")
+    assert bc_main([*seal, *fable]) == 1
+    assert "solver line claude-fable" in capsys.readouterr().err
+
+    second_packet = tmp_path / "fable"
+    assert bc_main(["packet", "bc-1", "--solver", "claude-fable", "--out", str(second_packet)]) == 0
+    second_table = second_packet / "answers.yaml"
+    second = load_yaml(second_table)
+    for index, entry in enumerate(second["answers"]):
+        entry.update(answers[index], seconds=answers[index]["seconds"] + 1)
+        entry["solution" if "part" in entry else "method"] = "Independent fixture evidence"
+    second_table.write_bytes(bc_solves.yaml_bytes(second))
+    assert bc_main(["seal", "bc-1", str(second_table), *fable]) == 0
     imported = ["import-solves", "bc-1"]
     assert bc_main(imported) == 1
     assert "commit the seal" in capsys.readouterr().err
@@ -147,7 +178,12 @@ def test_seal_score_import_smoke(
     seals_path = review / "seals.yaml"
     seals_bytes = seals_path.read_bytes()
     records = load_yaml(seals_path)
-    stale = bc_solves.yaml_bytes([{**answers[0], "item_hash": "0" * 64}, *answers[1:]])
+    records[0]["sha256"] = records[1]["sha256"]
+    seals_path.write_bytes(bc_solves.yaml_bytes(records))
+    assert bc_main(imported) == 1
+    assert "duplicate answer table digest" in capsys.readouterr().err
+    seals_path.write_bytes(seals_bytes)
+    records = load_yaml(seals_path)
     sealed.write_bytes(stale)
     next(record for record in records if record["line"] == "gpt-astra")["sha256"] = (
         bc_solves.digest(stale)

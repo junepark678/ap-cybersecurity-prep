@@ -183,7 +183,12 @@
         "by": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 100 }, "minItems": 1 },
         "date": { "$ref": "#/$defs/date" },
         "rationale": { "type": "string", "minLength": 1, "maxLength": 500 },
-        "supersedes_hash": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+        "supersedes_hash": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "superseded_dissenting_lines": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
       }
     },
     "reference_point": {

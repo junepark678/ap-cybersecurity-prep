@@ -177,7 +177,7 @@ def _solve(family: str, answer: str, agrees: bool, item_hash: str, seconds: int 
 
 
 def _adjudication(outcome: str, supersedes: str | None) -> dict[str, Any]:
-    return {
+    record = {
         "id": "bc-1-A001",
         "outcome": outcome,
         "by": ["claude-opus-5-5"],
@@ -185,6 +185,9 @@ def _adjudication(outcome: str, supersedes: str | None) -> dict[str, Any]:
         "rationale": "fixture",
         "supersedes_hash": supersedes,
     }
+    if outcome in led.K.REVISING_OUTCOMES:
+        record["superseded_dissenting_lines"] = ["gpt-astra"]
+    return record
 
 
 def test_valid_solver_error_record_passes(
@@ -224,8 +227,14 @@ def test_valid_solver_error_record_passes(
 @pytest.mark.parametrize(
     "outcome", ["key-corrected", "item-revised", "slot-change", "withdrawn-replaced"]
 )
-def test_valid_revised_record_passes(
-    outcome: str, base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+@pytest.mark.parametrize("adjudicator", ["claude-opus-5-5", "gpt-6-3-astra"])
+def test_revised_record_checks_original_dissenting_line(
+    outcome: str,
+    adjudicator: str,
+    base: dict[str, Any],
+    form: bp.Form,
+    strands: bp.Strands,
+    blueprint_sha: str,
 ) -> None:
     key = base["rows"][1]["key"]
     changed = apply_edits(
@@ -243,10 +252,25 @@ def test_valid_revised_record_passes(
                 "value": _solve("c", key, True, NEW),
             },
             {"op": "set", "path": f"{HARD}.status", "value": "adjudicated"},
-            {"op": "set", "path": f"{HARD}.adjudication", "value": _adjudication(outcome, OLD)},
+            {
+                "op": "set",
+                "path": f"{HARD}.adjudication",
+                "value": {**_adjudication(outcome, OLD), "by": [adjudicator]},
+            },
         ],
     )
-    assert judge(changed, form, strands, blueprint_sha, current_hashes(changed)) == []
+    found = judge(changed, form, strands, blueprint_sha, current_hashes(changed))
+    if adjudicator == "claude-opus-5-5":
+        assert found == []
+    else:
+        assert [v.rule for v in found] == ["ledger outcome"]
+        assert "adjudicator line distinct" in found[0].limit
+
+    del changed["rows"][1]["adjudication"]["superseded_dissenting_lines"]
+    assert any(
+        "superseded evidence" in v.limit
+        for v in judge(changed, form, strands, blueprint_sha, current_hashes(changed))
+    )
 
 
 def test_a_rubric_finding_excuses_a_point_gap(

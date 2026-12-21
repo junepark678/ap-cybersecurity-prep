@@ -267,13 +267,12 @@ def test_each_committed_ledger_follows_its_form(name: str, batch: bp.Batch) -> N
     assert ledger["blueprint_sha256"] == bp.file_sha256(BC / f"{name}.yaml")
     drafted = drafted_items(name)
     assert sorted({r["item"] for r in ledger["rows"]}) == sorted(drafted)
-    assert ledger["findings"] == []
-    assert all(r["solves"] == [] for r in ledger["rows"])  # drafted: no solve yet
+    assert bc_ledger.check_ledger(ledger, form, batch.strands, ledger["blueprint_sha256"]) == []
     records = {path.stem for path in Path("items/calculus-bc", name).glob("*.yaml")}
     assert drafted == records  # every drafted slot has its item record, and no record lacks a row
     assert len(ledger["inventory"]) == 48
     states = {e["id"]: e["state"] for e in ledger["inventory"]}
-    assert {i for i, state in states.items() if state == "drafted"} == drafted
+    assert {i for i, state in states.items() if state != "planned"} == drafted
     # a slot with no record is still `planned`; once the last question is drafted none is left
     assert {state for i, state in states.items() if i not in drafted} <= {"planned"}
     assert {e["id"] for e in ledger["inventory"]} == set(bp.item_records(form, batch.strands))
