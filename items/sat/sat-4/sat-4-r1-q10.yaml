@@ -20,52 +20,51 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evaluate-controlled-comparison
-  concept: moth-light-attraction
+  concept: control-for-lamp-reach
   evidence_kind: experimental-controls
   direction: replicated-violet-advantage
 passage:
   kind: text
   paragraphs:
-  - In a study of nighttime moths, biologists placed identical light traps at forest edges and in nearby
-    clearings. At each site, one trap used a narrow-band violet lamp and another used a broad-spectrum
-    white lamp; trap positions were switched on alternating nights. The violet traps caught more moths
-    at both kinds of sites. The researchers noted that the difference could reflect moth attraction to
-    violet wavelengths, though they did not measure how far each lamp's light traveled.
+  - In a study of nighttime moths, biologists placed identical light traps at forest edges and in
+    nearby clearings. At each site, one trap used a narrow-band violet lamp and another used a broad-spectrum
+    white lamp; trap positions were switched on alternating nights. The violet traps caught more
+    moths at both kinds of sites. The researchers noted that the difference could reflect moth attraction
+    to violet wavelengths, though they did not measure how far each lamp's light traveled.
 stem:
 - type: paragraph
   text: Which finding, if true, would most directly strengthen the researchers' interpretation?
 options:
-  A: Violet traps outcaught white traps at both sites even as positions alternated.
-  B: White traps caught more moths than violet traps at both kinds of sites.
-  C: Rain caused the violet traps to catch fewer moths than the white traps.
-  D: The violet lamps had more powerful batteries than the white lamps.
+  A: The violet advantage persisted after both lamps were adjusted to the same reach.
+  B: Violet traps caught more moths whenever they stood nearer the forest edge.
+  C: Violet lamps had stronger batteries and illuminated a larger area.
+  D: White traps led in clearings, but violet traps led at forest edges.
 key: A
 support:
   quotes:
-  - trap positions were switched on alternating nights
-  - The violet traps caught more moths at both kinds of sites
+  - they did not measure how far each lamp's light traveled
 rationale:
 - type: paragraph
-  text: Choice A is correct. Since the lamp positions alternated, a consistent advantage for violet traps
-    would be less likely to result from one trap location being unusually productive.
+  text: Choice A is correct. Equal illuminated areas directly address the stated possibility that
+    one lamp’s light traveled farther; a remaining catch difference better supports wavelength attraction.
 - type: paragraph
-  text: Choice B is incorrect. That result would contradict the stated pattern and weaken the interpretation.
+  text: Choice B is incorrect. A location advantage remains an alternative cause.
 - type: paragraph
-  text: Choice C is incorrect. A shared weather effect does not help explain why violet traps caught more
-    moths.
+  text: Choice C is incorrect. A larger illuminated area could explain a larger catch without wavelength
+    attraction.
 - type: paragraph
-  text: Choice D is incorrect. A common power source provides no evidence about wavelength or trap location.
+  text: Choice D is incorrect. A site-dependent reversal weakens a consistent violet effect.
 distractors:
 - option: B
-  error: contradicts-result
-  note: That result would contradict the stated pattern and weaken the interpretation.
+  error: adds-position-confound
+  note: A location advantage remains an alternative cause.
 - option: C
-  error: irrelevant-weather-effect
-  note: A shared weather effect does not help explain why violet traps caught more moths.
+  error: strengthens-alternative
+  note: A larger illuminated area could explain a larger catch without wavelength attraction.
 - option: D
-  error: irrelevant-equipment-detail
-  note: A common power source provides no evidence about wavelength or trap location.
+  error: inconsistent-pattern
+  note: A site-dependent reversal weakens a consistent violet effect.

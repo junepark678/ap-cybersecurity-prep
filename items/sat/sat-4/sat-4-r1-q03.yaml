@@ -20,53 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-sentence
-  concept: access-and-participation
+  concept: revision-of-public-record
   evidence_kind: administrative-records
   direction: expand
 passage:
   kind: text
   paragraphs:
-  - When a regional council began publishing meeting minutes in two languages, some members predicted
-    that the translation process would delay decisions. The first year's records show that meetings took
-    no longer on average than before, while residents who had rarely attended began submitting written
-    comments. The policy's clearest effect, then, was to ______ public participation without slowing the
-    council's work.
+  - The city clerk’s 1912 flood report initially relied on the central ward’s ledger. After three
+    outer wards submitted their own dated damage lists, the council asked the clerk to amend the
+    report. The revised volume retained the first ledger and added the new records, allowing later
+    readers to compare losses across neighborhoods. The clerk’s work therefore helped ______ the
+    city’s account of the flood.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: restrict
-  B: formalize
-  C: postpone
+  A: preserve
+  B: delay
+  C: condense
   D: broaden
 key: D
 support:
   quotes:
-  - residents who had rarely attended began submitting written comments
+  - retained the first ledger and added the new records
 rationale:
 - type: paragraph
-  text: Choice D is correct. The records show a new group of residents submitting comments, while average
-    meeting length did not increase. Broadening participation describes the documented change and fits
-    the contrast with unchanged speed.
+  text: Choice D is correct. The minutes record a shift from one neighborhood’s account of the flood
+    to several wards’ records, so the historian describes the revision in the city’s official account.
 - type: paragraph
-  text: Choice A is incorrect. New written comments from previously absent residents indicate expanded
-    access, not restriction.
+  text: Choice A is incorrect. Preserve means retaining the account unchanged, but the revised record
+    adds evidence from wards absent in the first account.
 - type: paragraph
-  text: Choice B is incorrect. The passage gives no evidence that procedures became more official; it
-    reports who participated.
+  text: Choice B is incorrect. The text dates a later amendment; it does not say the publication
+    schedule moved.
 - type: paragraph
-  text: Choice C is incorrect. Meeting duration stayed the same, so the policy did not delay council work.
+  text: Choice C is incorrect. Nothing says the clerk shortened the account; the added ward records
+    make its evidentiary base broader.
 distractors:
 - option: A
-  error: reversal
-  note: New written comments from previously absent residents indicate expanded access, not restriction.
+  error: opposite-direction
+  note: Preserve means retaining the account unchanged, but the revised record adds evidence from
+    wards absent in the first account.
 - option: B
-  error: unsupported-inference
-  note: The passage gives no evidence that procedures became more official; it reports who participated.
+  error: wrong-effect
+  note: The text dates a later amendment; it does not say the publication schedule moved.
 - option: C
-  error: contradicted-outcome
-  note: Meeting duration stayed the same, so the policy did not delay council work.
+  error: unsupported-change
+  note: Nothing says the clerk shortened the account; the added ward records make its evidentiary
+    base broader.

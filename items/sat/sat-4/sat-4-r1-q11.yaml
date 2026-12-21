@@ -20,53 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-choice-from-constraints
-  concept: conservation-tradeoff
+  concept: municipal-repair-revenue-distribution
   evidence_kind: method-comparison
   direction: appearance-over-speed
 passage:
   kind: text
   paragraphs:
-  - A museum conservator compared two methods for removing a brittle adhesive from paper labels. Solvent
-    A removed most adhesive quickly but caused faint discoloration on several test scraps. Solvent B required
-    repeated, shorter applications and left the paper's color unchanged. Because the labels will be displayed
-    beside similarly aged documents, the conservator chose the slower method for the collection, reserving
-    Solvent A for sturdy paper hidden from view.
+  - At an 1890 municipal assembly, delegates compared two plans for repairing streets. A toll at
+    the central market could raise money quickly, but its receipts would stay in that district.
+    A modest levy on property across the city would take longer to collect. The minutes record that
+    delegates chose the levy after each ward received a guaranteed share for repairs. They argued
+    that a slower start was acceptable if outlying districts were included.
 stem:
 - type: paragraph
   text: Which statement best explains the conservator's decision?
 options:
-  A: Solvent A was chosen because it removed less adhesive than Solvent B.
-  B: The conservator selected Solvent A for labels that would be displayed.
-  C: Solvent B was faster but caused faint discoloration on test scraps.
-  D: Solvent B avoided discoloration on the visible labels, despite taking longer.
+  A: The assembly chose the market toll because it raised money sooner.
+  B: Delegates postponed both plans until all street repairs were finished.
+  C: The levy directed repair money only to roads near the market.
+  D: The assembly accepted delay to ensure every ward received repair funds.
 key: D
 support:
   quotes:
-  - Solvent B required repeated, shorter applications and left the paper's color unchanged
-  - the labels will be displayed beside similarly aged documents
+  - delegates chose the levy after each ward received a guaranteed share for repairs
 rationale:
 - type: paragraph
-  text: Choice D is correct. The labels are brittle and will be displayed beside old documents, so avoiding
-    discoloration mattered more than finishing quickly.
+  text: 'Choice D is correct. The minutes give both the choice and its reason: each ward received
+    a guaranteed share, despite the levy taking longer to collect.'
 - type: paragraph
-  text: Choice A is incorrect. The passage says Solvent A removed most adhesive quickly and does not say
-    Solvent B removed more.
+  text: Choice A is incorrect. Members rejected the faster proposal, whose revenue stayed in the
+    central district.
 - type: paragraph
-  text: Choice B is incorrect. The labels will be displayed; Solvent A was reserved for sturdy paper hidden
-    from view.
+  text: Choice B is incorrect. The minutes record a choice and planned work, not postponement until
+    completion.
 - type: paragraph
-  text: Choice C is incorrect. The passage specifically says Solvent B left the paper's color unchanged.
+  text: Choice C is incorrect. The adopted plan guaranteed funds to every ward.
 distractors:
 - option: A
-  error: reverses-method-result
-  note: The passage says Solvent A removed most adhesive quickly and does not say Solvent B removed more.
+  error: reverses-choice
+  note: Members rejected the faster proposal, whose revenue stayed in the central district.
 - option: B
-  error: reverses-display-context
-  note: The labels will be displayed; Solvent A was reserved for sturdy paper hidden from view.
+  error: invented-sequence
+  note: The minutes record a choice and planned work, not postponement until completion.
 - option: C
-  error: reverses-color-result
-  note: The passage specifically says Solvent B left the paper's color unchanged.
+  error: misstates-coverage
+  note: The adopted plan guaranteed funds to every ward.
