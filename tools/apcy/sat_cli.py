@@ -19,7 +19,11 @@ from apcy.sat_evidence import check_checks, check_evidence, check_screen, metada
 from apcy.sat_freeze import FreezeError, freeze_session, plan_freeze, publish
 from apcy.yamlio import LoadError, load_yaml
 
-USAGE = "usage: apcy blueprint sat {check|generate|freeze|conform|items} ..."
+SOLVE_ACTIONS = ("packet", "seal", "compare", "import-solves")
+USAGE = (
+    "usage: apcy blueprint sat "
+    "{check|generate|freeze|conform|items|packet|seal|compare|import-solves} ..."
+)
 
 
 def _report(command: str, problems: list[Violation], ok_detail: str) -> int:
@@ -269,10 +273,63 @@ def conform_command(argv: list[str]) -> int:
     return _report("apcy blueprint sat conform", problems, f" ({count} record(s))")
 
 
+def solves_command(action: str, argv: list[str]) -> int:
+    from apcy import sat_items, sat_solves
+
+    command = f"apcy blueprint sat {action}"
+    parser = argparse.ArgumentParser(prog=command)
+    parser.add_argument("form")
+    parser.add_argument("module", help="one complete blueprint module")
+    parser.add_argument("--root", type=Path, default=B.BLUEPRINT_DIR, help="blueprint directory")
+    parser.add_argument("--items", type=Path, default=sat_items.ITEMS_DIR, help="item directory")
+    parser.add_argument(
+        "--reviews", type=Path, default=Path("reviews/sat"), help="draft ledger directory"
+    )
+    if action in ("packet", "seal"):
+        parser.add_argument("--model", required=True, help="assigned, registered solver model id")
+    if action == "seal":
+        parser.add_argument("--answers", type=Path, required=True, help="signed answer YAML")
+        parser.add_argument("--store", type=Path, required=True, help="external seal directory")
+    else:
+        parser.add_argument("-o", "--output", type=Path, required=True, help="new external path")
+    if action in ("compare", "import-solves"):
+        parser.add_argument(
+            "--seals", nargs=2, type=Path, required=True, help="two seal.json paths"
+        )
+    args = _parse(parser, argv)
+    if isinstance(args, int):
+        return args
+    try:
+        source = sat_solves.SolveModule.load(
+            args.form, args.module, blueprints=args.root, items=args.items, reviews=args.reviews
+        )
+        if action == "packet":
+            path = sat_solves.packet(source, args.model, args.output)
+        elif action == "seal":
+            path = sat_solves.seal(source, args.model, args.answers, args.store)
+        else:
+            build = sat_solves.compare if action == "compare" else sat_solves.import_solves
+            path = sat_solves.write_result(source, args.output, build(source, args.seals))
+    except (OSError, UnicodeError, LoadError, sat_solves.SolveError) as error:
+        print(f"{command}: {error}", file=sys.stderr)
+        return 1
+    print(path)
+    return 0
+
+
 def sat_main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("check", "generate", "freeze", "conform", "items"):
+    if not argv or argv[0] not in (
+        "check",
+        "generate",
+        "freeze",
+        "conform",
+        "items",
+        *SOLVE_ACTIONS,
+    ):
         print(USAGE, file=sys.stderr)
         return 2
+    if argv[0] in SOLVE_ACTIONS:
+        return solves_command(argv[0], argv[1:])
     if argv[0] == "items":
         from apcy.sat_items_cli import items_main
 

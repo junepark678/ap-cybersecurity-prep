@@ -30,6 +30,7 @@ Calculus BC outputs are byte-identical to before; the tests still hold them.
 | `tools/apcy/sat_figures.py` | the data-display generator (bar, line, scatter), the read-back check, the offline allowlist |
 | `tools/apcy/sat_clues.py` | the misleading-clue screens and the key-position rules |
 | `tools/apcy/sat_drafts.py` | the author-side ledger: derived screens, solver independence, editorial events |
+| `tools/apcy/sat_solves.py` | standalone blind module packets and sealed evidence for adjudication, with [operator instructions](sat-blind-solves.md) |
 | `tests/sat_machine_lib.py`, `tests/sat_machine_sat1.py` | exact helpers, the accepted-forms derivation and the per-item key recomputation |
 | `reviews/sat/<form>/drafts.yaml` | the author-side ledger rows of the drafted items (schema `sat-review-drafts`) |
 | `reviews/sat/<form>/editorial-<batch>.md` | the report of the editorial check of one batch (written by the reviewer) |
