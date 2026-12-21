@@ -1,4 +1,5 @@
 import { withFitTable, type FitTableState } from '../fit/state';
+import { adoptParameters, carryParameters } from '../plot/parameters';
 import type { Angle } from '../types';
 import {
   blankExpression, canAddExpression, nextExpressionId, readCalculatorState,
@@ -167,10 +168,11 @@ export class CalculatorStore {
    * Saves the graph's `viewport` and its table of values, `tables[0]` (ADR 0004 section 5), as the graph gives them.
    * Like the mode, they are a view of the expressions and not an undo step: undo and redo keep the view that is open
    * now. The entries after the first (the paired data of #375) are the store's own, changed only by their own steps, so
-   * an older copy the graph was drawn from never replaces them.
+   * an older copy the graph was drawn from never replaces them; the one exception is the saved ranges of the graph's parameters
+   * (#363), which the graph owns and which are not an undo step either.
    */
   setPlotState(viewport: CalculatorState['viewport'], tables: readonly unknown[]): void {
-    const next = [tables[0] ?? null, ...this.current.tables.slice(1)];
+    const next = adoptParameters([tables[0] ?? null, ...this.current.tables.slice(1)], tables);
     if (JSON.stringify([viewport, next]) === JSON.stringify([this.current.viewport, this.current.tables])) return;
     this.current = { ...this.current, viewport, tables: next };
     this.burst = null;
@@ -210,7 +212,7 @@ export class CalculatorStore {
     // Mode and the graph's view and table of values are view choices, not undo steps: travelling keeps the ones open
     // now, and takes the paired data of the step.
     const pairedTables = step.state.tables.slice(1);
-    const tables = before.tables.length || pairedTables.length ? [before.tables[0] ?? null, ...pairedTables] : [];
+    const tables = before.tables.length || pairedTables.length ? carryParameters([before.tables[0] ?? null, ...pairedTables], before.tables) : [];
     this.current = { ...step.state, mode: before.mode, viewport: before.viewport, tables };
     this.burst = null;
     this.changed();
