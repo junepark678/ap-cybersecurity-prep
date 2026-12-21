@@ -123,7 +123,7 @@ parts:
     answer: {text: '\(T(t) = 20 + 60e^{-t/10}\)'}
     solution:
       - {type: paragraph, text: 'Separate variables: \(dT/(T - 20) = -dt/10\). Integrating gives \(\ln|T - 20| = -t/10 + C\).'}
-      - {type: paragraph, text: 'Since T(0) = 80, the temperature is above 20 initially, so T − 20 = 60e^(−t/10). Therefore \(T(t) = 20 + 60e^{-t/10}\). This satisfies the differential equation and the initial condition.'}
+      - {type: paragraph, text: 'Since T(0) = 80, the temperature is above 20 initially, so T − 20 = 60e^(−t/10). Therefore \(T(t) = 20 + 60e^{-t/10}\). Its derivative is \(dT/dt=-6e^{-t/10}\), while \(-(T(t)-20)/10=-6e^{-t/10}\), so it satisfies the differential equation. Also, \(T(0)=20+60=80\), as required.'}
     methods:
       - name: separate-and-integrate
         summary: Separate dT and dt, integrate both sides, then use the initial condition to determine the constant.
@@ -154,23 +154,22 @@ parts:
       - id: c3
         skill_group: "4.A-4.E"
         kind: notation
-        earns: 'Uses \(T(0) = 80\) to determine the constant and obtains the coefficient 60 in \(T - 20 = 60e^{-t/10}\).'
-        not_earned: 'Uses a coefficient other than 60 or does not apply the initial condition.'
+        earns: 'Uses \(T(0) = 80\) in the student’s own earlier solution family to determine its constant, with the correct family giving coefficient 60 in \(T - 20 = 60e^{-t/10}\). Award follow-through when the earlier shift was mistaken but the initial condition is correctly applied to that family.'
+        not_earned: 'Does not apply the initial condition to the student’s earlier family, or makes an error applying it.'
         methods: [separate-and-integrate, shifted-exponential-recognition]
         depends: {rule: follows, point: c2}
         examples:
-          earning: {response: '\(80 - 20 = A\), so \(T - 20 = 60e^{-t/10}\).', verdict: 'Earned: the initial condition gives the correct coefficient.'}
+          earning: {response: 'From my earlier family \(T=Ae^{-t/10}\), using \(T(0)=80\) gives \(A=80\).', verdict: 'Earned: correctly applies the initial condition to the student’s own earlier family, even though the earlier shift was missing.'}
           not_earning: {response: '\(T - 20 = 80e^{-t/10}\).', verdict: 'Not earned: the initial temperature is not the initial temperature difference.'}
       - id: c4
         skill_group: "3.E-3.G"
         kind: justification
-        earns: 'States the solution \(T(t) = 20 + 60e^{-t/10}\) and connects it to both the differential equation and initial condition.'
-        not_earned: 'Gives a formula that fails the initial condition or does not solve the differential equation.'
+        earns: 'For the correct family, 20 + 60e earns when the student independently checks the stated function against the original differential equation and initial condition, showing the derivative and substitution and checking the initial value. Credit a correct check of the student’s own function even when it detects a mismatch.'
+        not_earned: 'Does not check the derivative against the original differential equation and check the initial value, or makes an incorrect check.'
         methods: [separate-and-integrate, shifted-exponential-recognition]
-        depends: {rule: follows, point: c3}
         examples:
-          earning: {response: '\(T(t) = 20 + 60e^{-t/10}\); it gives \(T(0) = 80\) and \(dT/dt = -(T - 20)/10\).', verdict: 'Earned: the stated model solution meets both conditions.'}
-          not_earning: {response: '\(T(t) = 20 + 80e^{-t/10}\).', verdict: 'Not earned: this gives \(T(0) = 100\), not 80.'}
+          earning: {response: '\(T(t)=20+60e^{-t/10}\). Then \(dT/dt=-6e^{-t/10}=-(T(t)-20)/10\), and \(T(0)=20+60=80\).', verdict: 'Earned: independently checks the derivative, differential equation, and initial value.'}
+          not_earning: {response: '\(T(t)=20+60e^{-t/10}\); it works.', verdict: 'Not earned: states a conclusion without showing the derivative, substitution, or initial value.'}
   - part: d
     slot: {strand: u1-asymptotes, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 90}
     tags: {unit: 1, skill_groups: ["3.E-3.G"]}
