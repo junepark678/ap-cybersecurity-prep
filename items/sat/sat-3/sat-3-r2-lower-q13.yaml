@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: unstated-technique
+  concept: literary-choice
+  evidence_kind: juxtaposed-detail
+  direction: imply-mood
+passage:
+  kind: text
+  paragraphs:
+  - 'A novelist''s notebook contains a list of precise observations about a rented room: the radiator
+    clicks at irregular intervals, a blue curtain lifts whenever a cart passes below, and the hallway
+    smells faintly of oranges. Beside the list, the novelist wrote, “Keep the room ordinary; let the visitor
+    supply the unease.” The finished chapter describes no threat, yet its visitor leaves before dusk.'
+stem:
+- type: paragraph
+  text: Which choice is the best inference about the novelist's approach?
+options:
+  A: The novelist builds unease through ordinary details and the visitor's reaction.
+  B: The novelist planned to reveal a visible danger in the room.
+  C: The visitor leaves because the hallway smells of oranges.
+  D: The novelist removed all sensory description from the chapter.
+key: A
+support:
+  quotes:
+  - let the visitor supply the unease
+rationale:
+- type: paragraph
+  text: Choice A is correct. The note calls for an ordinary room, and the chapter's unexplained early
+    departure lets the visitor's behavior create unease without an explicit threat.
+- type: paragraph
+  text: Choice B is incorrect. The note asks to keep the room ordinary, and the chapter contains no threat.
+- type: paragraph
+  text: Choice C is incorrect. The text never connects the smell to the visitor's departure.
+- type: paragraph
+  text: Choice D is incorrect. The notebook lists sensory details, and no removal is reported.
+distractors:
+- option: B
+  error: target-error-1
+  note: The note asks to keep the room ordinary, and the chapter contains no threat.
+- option: C
+  error: target-error-2
+  note: The text never connects the smell to the visitor's departure.
+- option: D
+  error: target-error-3
+  note: The notebook lists sensory details, and no removal is reported.

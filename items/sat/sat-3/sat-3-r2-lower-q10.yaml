@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q10
+slot:
+  number: 10
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: finding-with-limit
+  concept: experimental-comparison
+  evidence_kind: scope-caveat
+  direction: conditional-result
+passage:
+  kind: text
+  paragraphs:
+  - To test whether a new coating slows the fading of dyed cloth, a materials team placed coated and uncoated
+    samples under identical lamps. After four weeks, both sets had faded, but the coated samples retained
+    more of their original color. The team noted that the lamps were brighter than typical indoor lighting
+    and said the result should not yet be generalized to curtains in homes.
+stem:
+- type: paragraph
+  text: Which choice best describes the team's finding?
+options:
+  A: The coating prevented all fading in the samples.
+  B: Indoor curtains fade faster than samples under bright lamps.
+  C: The coating reduced fading under the test conditions, though its effect at home is uncertain.
+  D: The coating works only when cloth is kept away from light.
+key: C
+support:
+  quotes:
+  - coated samples retained more of their original color
+rationale:
+- type: paragraph
+  text: Choice C is correct. The coated cloth retained more color under the lamps, while the team cautions
+    that the unusually bright test may not reflect homes.
+- type: paragraph
+  text: Choice A is incorrect. Both coated and uncoated samples faded.
+- type: paragraph
+  text: Choice B is incorrect. The team did not compare curtains or measure typical indoor fading.
+- type: paragraph
+  text: Choice D is incorrect. All samples were exposed to lamps, so the study does not support that condition.
+distractors:
+- option: A
+  error: target-error-1
+  note: Both coated and uncoated samples faded.
+- option: B
+  error: target-error-2
+  note: The team did not compare curtains or measure typical indoor fading.
+- option: D
+  error: target-error-3
+  note: All samples were exposed to lamps, so the study does not support that condition.

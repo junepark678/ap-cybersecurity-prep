@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q07
+slot:
+  number: 7
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-viewpoint
+  concept: credit-access
+  evidence_kind: qualification-of-claim
+  direction: limit
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - 'Historian A argues that neighborhood lending circles expanded access to credit because members
+      could borrow small amounts without a bank''s approval. In her view, their local character was a
+      strength: neighbors knew who needed help and could adjust repayment terms.'
+  - label: Text 2
+    paragraphs:
+    - Historian B agrees that lending circles offered small loans but doubts that they broadened access
+      as much as A suggests. Since members had to contribute before borrowing, B says, the circles mainly
+      served people who already had some spare income. Their local trust may have helped manage repayment,
+      but it did not remove that initial barrier.
+stem:
+- type: paragraph
+  text: Which choice best describes how Historian B's view relates to Historian A's?
+options:
+  A: B rejects A's claim that circles offered loans at all.
+  B: B argues that local trust made repayment impossible.
+  C: B claims the circles were created by banks to replace larger loans.
+  D: B accepts the circles' small loans but challenges how widely they expanded access.
+key: D
+support:
+  quotes:
+  - members had to contribute before borrowing
+rationale:
+- type: paragraph
+  text: Choice D is correct. B acknowledges the same small-loan feature A cites, then argues that the
+    contribution requirement limited who could benefit.
+- type: paragraph
+  text: Choice A is incorrect. B explicitly agrees that the circles offered small loans.
+- type: paragraph
+  text: Choice B is incorrect. B says local trust may have helped manage repayment.
+- type: paragraph
+  text: Choice C is incorrect. Neither historian discusses banks creating the circles or replacing large
+    loans.
+distractors:
+- option: A
+  error: target-error-1
+  note: B explicitly agrees that the circles offered small loans.
+- option: B
+  error: target-error-2
+  note: B says local trust may have helped manage repayment.
+- option: C
+  error: target-error-3
+  note: Neither historian discusses banks creating the circles or replacing large loans.

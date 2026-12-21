@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: central-claim
+  concept: historical-records
+  evidence_kind: methodological-explanation
+  direction: reconcile-labels
+passage:
+  kind: text
+  paragraphs:
+  - A city archive preserves hand-drawn maps made by several surveyors decades apart. One map marks a
+    narrow lane as a public road; a later map labels the same route a private drive. The archive has found
+    no record of a formal change in ownership. A historian argues that the differing labels may reflect
+    how each surveyor gathered information, since one relied on residents' directions and another copied
+    property documents.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: The lane was formally converted from public to private use.
+  B: Residents consistently gave surveyors inaccurate directions.
+  C: The later map is more reliable because it was made more recently.
+  D: Different source methods may explain why surveyors labeled the same lane differently.
+key: D
+support:
+  quotes:
+  - one relied on residents' directions and another copied property documents
+rationale:
+- type: paragraph
+  text: Choice D is correct. The historian points to the surveyors' different information sources as a
+    possible reason for the conflicting labels.
+- type: paragraph
+  text: Choice A is incorrect. No formal ownership change has been found, and the labels alone do not
+    prove one.
+- type: paragraph
+  text: Choice B is incorrect. The text says one surveyor used residents' directions, not that they were
+    inaccurate.
+- type: paragraph
+  text: Choice C is incorrect. The historian compares methods and does not rank the maps by date.
+distractors:
+- option: A
+  error: target-error-1
+  note: No formal ownership change has been found, and the labels alone do not prove one.
+- option: B
+  error: target-error-2
+  note: The text says one surveyor used residents' directions, not that they were inaccurate.
+- option: C
+  error: target-error-3
+  note: The historian compares methods and does not rank the maps by date.
