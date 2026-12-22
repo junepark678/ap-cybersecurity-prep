@@ -20,11 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-data-to-support-claim
-  concept: participation-and-change
+  concept: matched-extremes-in-graph
   evidence_kind: bar-graph
   direction: matched-extremes
 passage:
@@ -32,50 +32,54 @@ passage:
   paragraphs:
   - A regional council compared the share of eligible homes that joined an insulation-grant program
     with the percentage decline in average monthly electricity use in three districts. Each district
-    had 100 eligible homes, so participation is reported as a percentage of that same-sized group. Participation was 68% in Cedar, 44% in Birch, and 20% in Elm; electricity-use declines were 18%, 11%, and 4%, respectively.
-    The districts differed in building age, so the council treated the graph as an initial comparison
+    had 100 eligible homes, so participation is reported as a percentage of that same-sized group.
+    The council’s graph displays participation and electricity-use decline for each district. The
+    districts differed in building age, so the council treated the graph as an initial comparison
     rather than proof that the grants alone caused any change. It plans to examine household participation
     and weather records before deciding whether to expand the program.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses the graph to support the claim that the districts with more
-    grant participation saw larger declines in electricity use?
+  text: Which choice most effectively uses the graph to support the claim that the districts with
+    more grant participation saw larger declines in electricity use?
 options:
-  A: Cedar’s participation was 68% and its decline 18%; Elm’s participation was 20% and its decline 4%.
-  B: Birch’s participation rate was 44%, below Cedar’s 68%, but Birch’s decline of 11% was larger than
-    Cedar’s 18% decline.
-  C: Elm’s participation rate was the lowest at 20%, yet its decline of 4% was larger than Birch’s 11%.
-  D: Cedar had the highest participation rate, 68%, but its electricity-use decline was the smallest, at 4%.
+  A: Cedar’s participation was 68% and its decline 18%; Elm’s participation was 20% and its decline
+    4%.
+  B: Cedar’s participation was 68% and decline 18%; Birch’s participation was 44% and decline 4%.
+  C: Cedar’s participation was 18% and decline 68%; Elm’s participation was 4% and decline 20%.
+  D: Cedar had 68% participation and an 18% decline in electricity use.
 key: A
 support:
   quotes:
   - Each district had 100 eligible homes
-  - Participation was 68% in Cedar, 44% in Birch, and 20% in Elm
-  - electricity-use declines were 18%, 11%, and 4%, respectively
+  - The districts differed in building age, so the council treated the graph as an initial comparison
+    rather than proof that the grants alone caused any change
 rationale:
 - type: paragraph
-  text: Choice A is correct. With 100 eligible homes in each district, the participation values are percentages
-    of eligible homes. Cedar’s 68% rate accompanies the largest decline, 18%, while Elm’s 20% rate accompanies
-    the smallest decline, 4%. These paired comparisons support the claimed relationship.
+  text: 'Choice A is correct. The graph shows Cedar at the high end of both measures and Elm at
+    the low end: greater participation coincides with a larger decline at these two endpoints.'
 - type: paragraph
-  text: Choice B is incorrect. Birch’s 11% decline is smaller than Cedar’s 18% decline, so the stated comparison
-    reverses the graph’s values.
+  text: Choice B is incorrect. The graph assigns a 4% decline to Elm; Birch’s decline is 11%.
 - type: paragraph
-  text: Choice C is incorrect. Elm’s 4% decline is smaller, not larger, than Birch’s 11% decline.
+  text: Choice C is incorrect. These values reverse the graph’s participation and decline series.
 - type: paragraph
-  text: Choice D is incorrect. Cedar’s decline is 18%, not 4%; 4% is Elm’s decline.
+  text: Choice D is incorrect. Cedar’s values are accurate, but one district alone cannot show that
+    districts with higher participation had larger declines.
 distractors:
 - option: B
-  error: paired-extremes
-  note: Birch’s 11% decline is smaller than Cedar’s 18% decline, so the stated comparison reverses the graph’s values.
+  error: cross-district-pairing
+  note: The graph assigns a 4% decline to Elm; Birch’s decline is 11%.
 - option: C
-  error: incomplete-comparison
-  note: Elm’s 4% decline is smaller, not larger, than Birch’s 11% decline.
+  error: series-swapped
+  note: These values reverse the graph’s participation and decline series.
 - option: D
-  error: misranked-participation
-  note: Cedar’s decline is 18%, not 4%; 4% is Elm’s decline.
+  error: single-district-evidence
+  note: Cedar’s values are accurate, but one district alone cannot show that districts with higher
+    participation had larger declines.
 figure:
   spec: figures/sat-5-r1-q13.fig.yaml
   svg: figures/sat-5-r1-q13.svg
-  alt: 'Bar graph: Participation and electricity-use decline. The horizontal axis shows District, with the categories Cedar, Birch and Elm; the vertical axis shows Percent from 0 to 80. It shows Eligible homes participating (%) and Electricity-use decline (%).'
-  long_description: 'Eligible homes participating (%) by district: Cedar: 68; Birch: 44; Elm: 20. Electricity-use decline (%) by district: Cedar: 18; Birch: 11; Elm: 4.'
+  alt: 'Bar graph: Participation and electricity-use decline. The horizontal axis shows District,
+    with the categories Cedar, Birch and Elm; the vertical axis shows Percent from 0 to 80. It shows
+    Eligible homes participating (%) and Electricity-use decline (%).'
+  long_description: 'Eligible homes participating (%) by district: Cedar: 68; Birch: 44; Elm: 20.
+    Electricity-use decline (%) by district: Cedar: 18; Birch: 11; Elm: 4.'
