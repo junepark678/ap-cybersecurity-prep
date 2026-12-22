@@ -145,29 +145,18 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q04") if item is None else item
-    day, slope_input, intercept_input, *xy = checks.inputs(
+    day, *xy = checks.inputs(
         item,
-        "week",
-        "slope",
-        "intercept",
-        "x1",
-        "x2",
-        "x3",
-        "x4",
-        "y1",
-        "y2",
-        "y3",
-        "y4",
+        "day",
+        "x1", "x2", "x3", "x4", "y1", "y2", "y3", "y4",
         task="What depth does the model predict for day 5?",
         bindings=[
             checks.bound(
                 "stem",
-                (
-                    "The least-squares line is y = <<slope>>x + <<intercept>>. What depth "
-                    "does the model predict for day <<week>>?"
-                ),
+                "Fit a least-squares line to the plotted data. What depth does the model "
+                "predict for day <<day>>?",
             ),
-            checks.bound("figure", "Reservoir depth by day", "title"),
+            checks.bound("figure", "Monitoring well depth by day", "title"),
             checks.bound("figure", "Day", "x_label"),
             checks.bound("figure", "Depth (m)", "y_label"),
             checks.bound("figure", "<<x1>>, <<x2>>, <<x3>>, <<x4>>", "points.x"),
@@ -175,43 +164,54 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     xs, ys = xy[:4], xy[4:]
-    checks.need(slope_input == Fraction(14, 5) and intercept_input == 2, "model inputs differ")
     spec = figure(item)
     checks.need(
         [(p["x"], p["y"]) for p in spec["points"]] == list(zip(xs, ys, strict=True)),
-        "scatterplot points differ",
+        "scatterplot points differ from bound source values",
     )
     n, sx, sy = len(xs), sum(xs), sum(ys)
     sxx = sum(x * x for x in xs)
     sxy = sum(x * y for x, y in zip(xs, ys, strict=True))
     slope = Fraction(n * sxy - sx * sy, n * sxx - sx * sx)
     intercept = Fraction(sy, n) - slope * Fraction(sx, n)
-    pred = slope * day + intercept
     centered = sum(
-        (x - Fraction(sx, n)) * (y - Fraction(sy, n)) for x, y in zip(xs, ys, strict=True)
+        (x - Fraction(sx, n)) * (y - Fraction(sy, n))
+        for x, y in zip(xs, ys, strict=True)
     ) / sum((x - Fraction(sx, n)) ** 2 for x in xs)
+    prediction = slope * day + intercept
     checks.need(
-        slope == centered
-        and slope == slope_input
-        and intercept == intercept_input
-        and pred == Fraction(sy, n) + centered * (day - Fraction(sx, n)),
-        "regression methods disagree",
+        slope == Fraction(33, 10) and intercept == Fraction(3, 2)
+        and prediction == 18 and slope == centered
+        and prediction == Fraction(sy, n) + centered * (day - Fraction(sx, n)),
+        "least-squares calculation or independent centered method differs",
     )
-    opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == pred])
+    checks.need(
+        item["calculator_path"] == [
+            {
+                "op": "plot",
+                "expr": "3.3*x+1.5",
+                "reads": "least-squares regression line from the plotted points",
+            },
+            {"op": "evaluate", "expr": "3.3*5+1.5", "reads": "18"},
+        ],
+        "calculator path does not fit and evaluate the model",
+    )
+    options = checks.numeric_options(item)
+    checks.keyed(item, [k for k, v in options.items() if v == prediction])
     wrong = {
-        "uses-week-four-input": slope * 4 + intercept,
+        "uses-day-four-input": slope * 4 + intercept,
         "omits-intercept": slope * day,
         "projects-last-rise": ys[-1] + (ys[-1] - ys[-2]),
     }
-    for d in item["distractors"]:
-        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    for distractor in item["distractors"]:
+        checks.need(
+            options[distractor["option"]] == wrong[distractor["error"]],
+            f"unreproduced {distractor['error']}",
+        )
     return checks.record(
-        "exact",
-        f"least-squares prediction {pred} m",
+        "exact", f"least-squares prediction {prediction} m",
         ["sufficient-statistics regression", "centered covariance and variance"],
     )
-
 
 def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q05") if item is None else item
@@ -288,3 +288,17 @@ def test_changed_param_is_rejected() -> None:
     item["params"]["fixed_b"] = 90
     with pytest.raises(checks.CheckFailure):
         q05(item)
+
+
+def test_q04_changed_key_is_rejected() -> None:
+    item = checks.load("sat-2-m2-lower-q04")
+    item["key"] = "B"
+    with pytest.raises(checks.CheckFailure):
+        q04(item)
+
+
+def test_q04_changed_point_is_rejected() -> None:
+    item = checks.load("sat-2-m2-lower-q04")
+    item["params"]["y3"] = 12
+    with pytest.raises(checks.CheckFailure):
+        q04(item)

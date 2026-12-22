@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="226" height="422" viewBox="0 0 226 422" role="img" font-family="sans-serif" font-size="12">
-<title>Reservoir depth by day</title>
+<title>Monitoring well depth by day</title>
 <rect width="226" height="422" fill="#ffffff"/>
 <g id="frame" data-kind="scatterplot" data-ymin="0" data-ymax="20" data-left="62" data-top="40" data-scale="16" data-xmin="0" data-xmax="5" data-xscale="28">
-<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Reservoir depth by day</text>
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Monitoring well depth by day</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
 <line x1="62" y1="360" x2="202" y2="360"/>
 <line x1="62" y1="344" x2="202" y2="344"/>
@@ -53,8 +53,8 @@
 </g>
 <circle class="mark" data-x="1" data-y="5" cx="90" cy="280" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" data-x="2" data-y="8" cx="118" cy="232" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="3" data-y="9" cx="146" cy="216" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="4" data-y="14" cx="174" cy="136" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="3" data-y="11" cx="146" cy="184" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="4" data-y="15" cx="174" cy="120" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="x-title" x="132" y="404" text-anchor="middle" fill="#111111">Day</text>
 <text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Depth (m)</text>
 </g>
