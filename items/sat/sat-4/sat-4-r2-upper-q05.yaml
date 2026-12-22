@@ -53,29 +53,28 @@ support:
   - he pins the timetable in the station’s public waiting room beside photographs of the town
 rationale:
 - type: paragraph
-  text: Choice A is correct. Folding the timetable away signals reluctance to discuss the line; using
-    its stops with a child turns it into a teaching aid; placing it in the waiting room makes it
-    available to station visitors. The sequence broadens both its audience and its role.
+  text: Choice A is correct. Folding the timetable away suggests reluctance to engage with the line’s
+    past. Using its stops with a child, then displaying it publicly, shows him becoming willing to
+    share that history with an expanding audience.
 - type: paragraph
-  text: Choice B is incorrect. The photographs accompany the timetable; the passage never says they
-    replace its route information or explain the town’s past.
+  text: Choice B is incorrect. He uses the timetable to teach before the final public display, and the
+    passage gives no indication that he discusses the line only after teaching the child.
 - type: paragraph
-  text: Choice C is incorrect. The final scene places the timetable in a public waiting room beside
-    the photographs, extending its audience beyond the child.
+  text: Choice C is incorrect. The photographs accompany the timetable, but the passage does not say he
+    chiefly values it as a link to the town’s broader past; his earlier actions center on the line.
 - type: paragraph
-  text: Choice D is incorrect. The final display may preserve evidence of the line, but the passage
-    also shows the timetable being used to trace a route with the child; it does not establish
-    documentation as the main purpose.
+  text: Choice D is incorrect. Pinning the timetable in the public waiting room makes it available to
+    visitors; the passage does not suggest he leaves its public meaning for them to determine.
 distractors:
 - option: B
-  error: invents-replacement
-  note: The photographs accompany the timetable; the passage never says they replace its route
-    information or explain the town’s past.
+  error: reverses-sequence
+  note: He uses the timetable to teach before the final public display, and the passage gives no
+    indication that he discusses the line only after teaching the child.
 - option: C
-  error: misses-public-final-scene
-  note: The final scene places the timetable in a public waiting room beside the photographs,
-    extending its audience beyond the child.
-- option: D
   error: overstates-purpose
-  note: The final display may preserve evidence of the line, but the passage also shows the timetable
-    being used to trace a route with the child; it does not establish documentation as the main purpose.
+  note: The photographs accompany the timetable, but the passage does not say he chiefly values it as
+    a link to the town’s broader past; his earlier actions center on the line.
+- option: D
+  error: unsupported-inference
+  note: Pinning the timetable in the public waiting room makes it available to visitors; the passage
+    does not suggest he leaves its public meaning for them to determine.
