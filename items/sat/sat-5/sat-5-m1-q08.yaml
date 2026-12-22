@@ -39,7 +39,7 @@ rationale:
 - type: paragraph
   text: Choice C starts at −3 and therefore misses the crossing at x = −4.
 - type: paragraph
-  text: Choice D contains x = 5 but not x = −4, so it contains only the right crossing.
+  text: Choice D starts at −3 and ends at 4, so it excludes both crossings.
 distractors:
 - option: B
   error: upper-bound-too-low
@@ -48,8 +48,8 @@ distractors:
   error: lower-bound-too-high
   note: The interval starts at −3, above the crossing at x = −4.
 - option: D
-  error: right-crossing-only
-  note: The interval contains x = 5 but excludes x = −4.
+  error: excludes-both-crossings
+  note: The interval starts above x = −4 and ends below x = 5, so it excludes both crossings.
 skeleton: Graph a quadratic and a line, then identify an interval containing both intersection inputs.
 params:
   quadratic_constant: 4
@@ -64,14 +64,14 @@ bindings:
   text: x+<<line_intercept>>
 options:
   A: '(-5, 6)'
-  B: '(-5, 4)'
-  C: '(-3, 6)'
-  D: '(4, 6)'
+  B: '(-6, 4)'
+  C: '(-3, 7)'
+  D: '(-3, 4)'
 key: A
 calculator_path:
 - op: plot
   expr: x*x-4
-  reads: quadratic graph; intersections are (-4, 12) and (5, 21)
+  reads: quadratic graph plotted; set a window that includes x = −4 and x = 5 and y = 12 and y = 21
 - op: plot
   expr: x+16
-  reads: line graph; both intersections are (-4, 12) and (5, 21)
+  reads: with both graphs displayed in the window, intersections are (-4, 12) and (5, 21)
