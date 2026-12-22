@@ -24,26 +24,26 @@ fingerprint:
   direction: infer-axis-scale-offset-and-evaluate
 stem:
 - type: paragraph
-  text: A quadratic function satisfies \(f(-4)=63\), \(f(8)=63\), and \(f(5)=9\). What is \(f(-1)\)?
+  text: A quadratic function satisfies \(f(-4)=63\), \(f(8)=63\), and \(f(5)=9\). What is \(f(0)\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Since \(f(-4)=f(8)\), the axis is halfway between −4 and 8, at \(x=2\). Write \(f(x)=a(x-2)^2+k\). The off-axis value \(f(5)=9\) gives \(9a+k=9\), while \(f(-4)=63\) gives \(36a+k=63\). Subtracting gives \(27a=54\), so \(a=2\) and then \(k=-9\). Therefore \(f(-1)=2(-3)^2-9=9\). Expanding gives \(f(x)=2x^2-8x-1\), and substitution also gives \(2+8-1=9\).
+  text: Choice B is correct. Since \(f(-4)=f(8)\), the axis is halfway between −4 and 8, at \(x=2\). Write \(f(x)=a(x-2)^2+k\). The off-axis value \(f(5)=9\) gives \(9a+k=9\), while \(f(-4)=63\) gives \(36a+k=63\). Subtracting gives \(27a=54\), so \(a=2\) and then \(k=-9\). Therefore \(f(0)=2(0-2)^2-9=-1\). Expanding gives \(f(x)=2x^2-8x-1\), and substitution also gives \(-1\).
 - type: paragraph
-  text: Choice A is incorrect. Using the query input −1 itself in place of its distance from the axis gives \(-9+2(-1)^2=-7\), rather than using the true distance 3.
+  text: Choice A is incorrect. Reporting the fitted vertex value \(k=-9\) instead of evaluating at the query gives −9.
 - type: paragraph
-  text: Choice C is incorrect. Treating the off-axis point \((5,9)\) as the vertex and using \((-4,63)\) to estimate scale gives \(a=(63-9)/(-4-5)^2=2/3\). That mistaken model gives \(9+(2/3)(-1-5)^2=33\).
+  text: Choice C is incorrect. Dividing the 54-unit rise from \(f(5)=9\) to \(f(-4)=63\) by the 9-unit input difference instead of the difference of squared distances gives a mistaken scale of 6. Using the correct vertex value \(-9\), this gives \(-9+6(0-2)^2=15\).
 - type: paragraph
-  text: Choice D is incorrect. Dividing the 54-unit rise from \(f(5)=9\) to \(f(-4)=63\) by the difference in inputs, 3, instead of the difference of squared distances, gives a mistaken scale of 18. Using the correct vertex value \(-9\), this gives \(-9+18(-1-2)^2=153\).
+  text: Choice D is incorrect. Treating the off-axis point \((5,9)\) as the vertex and using \((8,63)\) to estimate scale gives \(a=(63-9)/(8-5)^2=6\). That mistaken model gives \(9+6(0-5)^2=159\).
 distractors:
 - option: A
-  error: measures-query-from-zero
-  note: Uses the query input −1 itself as the distance from the axis, giving \(-9+2(-1)^2=-7\).
+  error: reports-vertex-value
+  note: Reports the fitted vertex value \(-9\) rather than evaluating at the query.
 - option: C
-  error: mistakes-off-axis-point-for-vertex
-  note: Treats \((5,9)\) as the vertex, infers scale \(2/3\) from \((-4,63)\), and gets 33.
-- option: D
   error: divides-rise-by-distance-not-square
-  note: Divides the rise 54 by the input difference 3 to get 18, then computes \(-9+18(9)=153\).
+  note: Divides the rise 54 by the input difference 9 to get 6, then computes \(-9+6(4)=15\).
+- option: D
+  error: mistakes-off-axis-point-for-vertex
+  note: Treats \((5,9)\) as the vertex, infers scale 6 from \((8,63)\), and gets 159 at \(x=0\).
 skeleton: Infer a quadratic's axis from equal outputs, then determine its scale and vertical offset from an off-axis value before evaluating at another input.
 params:
   xleft: -4
@@ -51,14 +51,14 @@ params:
   xright: 8
   xref: 5
   yaxis: 9
-  xquery: -1
+  xquery: 0
 task: What is
 bindings:
 - in: stem
   text: A quadratic function satisfies \(f(<<xleft>>)=<<ypair>>\), \(f(<<xright>>)=<<ypair>>\), and \(f(<<xref>>)=<<yaxis>>\). What is \(f(<<xquery>>)\)?
 options:
-  A: '-7'
-  B: '9'
-  C: '33'
-  D: '153'
+  A: '-9'
+  B: '-1'
+  C: '15'
+  D: '159'
 key: B
