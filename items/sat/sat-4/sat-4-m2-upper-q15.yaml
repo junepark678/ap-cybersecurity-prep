@@ -18,36 +18,35 @@ provenance:
   original: true
   statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-linear-rate-from-values
-  concept: slope-as-constant-rate
-  evidence_kind: two-function-values
-  direction: signed-output-difference
+  task_shape: infer-coefficient-from-indexed-solution
+  concept: linear-equation-in-two-variables
+  evidence_kind: coefficient-and-one-solution
+  direction: solve-for-coordinate-under-new-condition
 stem:
 - type: paragraph
-  text: A linear function \(f\) satisfies \(f(2)=19\) and \(f(7)=4\). What is the signed difference \(f(10)-f(3)\)?
+  text: The equation \(2x+cy=20\) has the solution \((4,3)\). What is the value of \(y\) in a solution for which \(x=6\)?
 rationale:
 - type: paragraph
-  text: The slope is \((4-19)/(7-2)=-3\). Since the two requested inputs differ by \(10-3=7\), the signed output difference is \(-3(7)=-21\). Equivalently, the linear rule has intercept \(19-(-3)(2)=25\), so \(f(10)-f(3)=(-30+25)-(-9+25)=-5-16=-21\). Enter −21.
+  text: Substituting the indexed solution gives \(2(4)+3c=20\), so \(c=4\). With \(x=6\), the equation becomes \(12+4y=20\), hence \(y=2\). As a check, the coefficient is \((20-8)/3=4\), and then the remaining 8 units after the \(2x\) term are shared across the coefficient 4, giving \(y=8/4=2\). Enter 2.
 distractors:
-- value: '21'
-  error: reports-magnitude-of-signed-difference
-  note: Reports the magnitude of the 21-unit decrease as a positive difference.
-- value: '-15'
-  error: uses-output-difference-as-rate
-  note: Uses the change from x=2 to x=7, −15, directly as the requested difference without scaling to the 7-unit input separation.
-- value: '-7'
-  error: uses-input-difference-as-output-difference
-  note: Reports the input difference \(10-3=7\) with the decreasing direction, without multiplying by the slope magnitude 3.
-skeleton: Use two known values of a linear function to infer a signed output difference at other inputs.
+- value: '1'
+  error: divides-remainder-by-two-variable-coefficient-twice
+  note: After finding the remainder 8, divides it by 4 and then mistakenly halves the resulting 2.
+- value: '3'
+  error: carries-indexed-y-to-new-condition
+  note: Reports the y-coordinate of the supplied solution without applying the new x condition.
+- value: '8'
+  error: reports-unscaled-remainder
+  note: Computes 20−2(6)=8 but reports that remainder as y without dividing by 4.
+skeleton: Use one indexed solution to infer a hidden coefficient in a two-variable linear equation, then solve under a new condition.
 params:
-  x1: 2
-  y1: 19
-  x2: 7
-  y2: 4
-  x_query: 10
-  x_reference: 3
-task: What is the signed difference
+  coefficient_x: 2
+  x_known: 4
+  y_known: 3
+  total: 20
+  x_new: 6
+task: What is the value of
 bindings:
 - in: stem
-  text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). What is the signed difference \(f(<<x_query>>)-f(<<x_reference>>)\)?
-key: ['-21']
+  text: The equation \(<<coefficient_x>>x+cy=<<total>>\) has the solution \((<<x_known>>,<<y_known>>)\). What is the value of \(y\) in a solution for which \(x=<<x_new>>\)?
+key: ['2']

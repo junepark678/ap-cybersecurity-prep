@@ -229,75 +229,85 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q15") if item is None else item
-    x1, y1, x2, y2, x_query, x_reference = checks.inputs(
+    coefficient_x, x_known, y_known, total, x_new = checks.inputs(
         item,
-        "x1", "y1", "x2", "y2", "x_query", "x_reference",
-        task="What is the signed difference",
+        "coefficient_x", "x_known", "y_known", "total", "x_new",
+        task="What is the value of",
         bindings=[checks.bound(
             "stem",
-            r"A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). "
-            r"What is the signed difference \(f(<<x_query>>)-f(<<x_reference>>)\)?",
+            r"The equation \(<<coefficient_x>>x+cy=<<total>>\) has the "
+            r"solution \((<<x_known>>,<<y_known>>)\). "
+            r"What is the value of \(y\) in a solution for which \(x=<<x_new>>\)?",
         )],
     )
-    slope = Fraction(y2-y1, x2-x1)
-    answer = slope * (x_query-x_reference)
-    intercept = y1-slope*x1
-    answer_by_values = (slope*x_query+intercept)-(slope*x_reference+intercept)
-    checks.need((slope, answer, answer_by_values) == (-3, -21, -21), "linear methods disagree")
+    coefficient_y = Fraction(total - coefficient_x*x_known, y_known)
+    remaining = total - coefficient_x*x_new
+    answer = remaining / coefficient_y
+    answer_by_substitution = Fraction(total-coefficient_x*x_new, coefficient_y)
+    checks.need(
+        (coefficient_y, remaining, answer, answer_by_substitution) == (4, 8, 2, 2),
+        "coefficient inference or new-condition solution disagrees",
+    )
     key = checks.entry_checks(item, [answer])
     wrong = {
-        "reports-magnitude-of-signed-difference": -answer,
-        "uses-output-difference-as-rate": y2-y1,
-        "uses-input-difference-as-output-difference": -(x_query-x_reference),
+        "divides-remainder-by-two-variable-coefficient-twice": answer / 2,
+        "carries-indexed-y-to-new-condition": Fraction(y_known),
+        "reports-unscaled-remainder": remaining,
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "(4−19)/(7−2)=−3; over 10−3=7, the signed difference is −21",
-        ["scale input interval by inferred slope", "derive intercept and subtract function values"],
+        "exact", "2(4)+3c=20 gives c=4; 2(6)+4y=20 then gives y=2",
+        [
+            "infer hidden coefficient then isolate y",
+            "compute remainder and divide by recovered coefficient",
+        ],
         key,
     )
 
 def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q16") if item is None else item
-    h, k, point_x, point_y, query, power = checks.inputs(
-        item, "h", "k", "xpoint", "ypoint", "xquery", "power",
+    xleft, ypair, xright, xaxis, yaxis, query = checks.inputs(
+        item, "xleft", "ypair", "xright", "xaxis", "yaxis", "xquery",
         task="What is",
         bindings=[checks.bound(
             "stem",
-            r"A quadratic function has vertex \((-<<h>>,<<k>>)\) and can be written as "
-            r"\(f(x)=a(x+<<h>>)^<<power>>+<<k>>\). The point "
-            r"\((<<xpoint>>,<<ypoint>>)\) is on its graph. What is \(f(<<xquery>>)\)?",
+            r"A quadratic function satisfies \(f(<<xleft>>)=<<ypair>>\), "
+            r"\(f(<<xright>>)=<<ypair>>\), "
+            r"and \(f(<<xaxis>>)=<<yaxis>>\). What is \(f(<<xquery>>)\)?",
         )],
     )
-    h = -h
+    axis = Fraction(xleft+xright, 2)
+    checks.need(axis == xaxis, "equal outputs do not imply the stated middle axis")
+    scale = Fraction(ypair-yaxis, (xleft-axis)**2)
+    distance = query-axis
+    answer = yaxis+scale*distance**2
+    expanded_answer = scale*query**2-2*scale*axis*query+scale*axis**2+yaxis
     checks.need(
-        power == 2 and query-h != h-point_x,
-        "query is symmetric with the known point or power changed",
+        (axis, scale, answer, expanded_answer) == (2, 3, 29, 29),
+        "quadratic methods disagree",
     )
-    point_distance = point_x-h
-    query_distance = query-h
-    a = Fraction(point_y-k, point_distance**2)
-    answer = a*query_distance**2+k
-    quadratic_coefficient = a
-    linear_coefficient = -2*a*h
-    constant = a*h**2+k
-    expanded_answer = quadratic_coefficient*query**2+linear_coefficient*query+constant
-    checks.need((a, answer, expanded_answer) == (2, 52, 52), "quadratic methods disagree")
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
-        "assumes-unit-scale": query_distance**2+k,
-        "uses-point-height-as-offset": a*query_distance**2+point_y,
-        "divides-rise-by-distance-not-square": (
-            Fraction(point_y-k, point_distance)*query_distance**2+k
+        "mistakes-known-point-for-vertex": (
+            ypair + Fraction(yaxis-ypair, (xaxis-xleft)**2)*(query-xleft)**2
         ),
+        "divides-rise-by-distance-not-square": (
+            yaxis + Fraction(ypair-yaxis, xaxis-xleft)*(query-axis)**2
+        ),
+        "measures-query-from-zero": yaxis + scale*query**2,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "Point and vertex give a=32/16=2; f(2)=2·25+2=52",
-        ["solve vertex form then evaluate", "expand the recovered quadratic and evaluate"],
+        "exact",
+        "Equal endpoint outputs place the axis at 2; rise 12 over squared distance 4 "
+        "gives scale 3 and f(5)=29",
+        [
+            "infer symmetry axis then scale and evaluate",
+            "expand quadratic in standard form then evaluate",
+        ],
     )
 
 
