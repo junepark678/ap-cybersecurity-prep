@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: decision-inference
-  concept: doorway-draft-seedlings
+  concept: greenhouse-draft-investigation
   evidence_kind: sequence-of-observations
   direction: test-for-airflow
 passage:
@@ -38,41 +38,39 @@ passage:
     keep the door shut during deliveries for a week and record whether the morning curling changed.
 stem:
 - type: paragraph
-  text: Which inference about Inez’s decision is best supported by the passage?
+  text: Which statement best describes how Inez investigated the difference between the two rows?
 options:
-  A: She thinks both rows need more water and plans to change their irrigation schedule.
-  B: She suspects delivery workers may be brushing against leaves near the doorway.
-  C: She wonders whether the inner row needs to be moved closer to the greenhouse windows.
-  D: She suspects doorway drafts may be linked to the curled leaves and plans to test that link.
+  A: She altered watering for the door-side row and compared its soil with the inner row.
+  B: She moved the curled seedlings toward the windows to see whether they recovered afterward.
+  C: She asked workers to avoid touching leaves, then checked the plants once afterward.
+  D: She compared watering and soil, observed air movement by the door, and proposed a weeklong
+    test.
 key: D
 support:
   quotes:
-  - It lifted toward the seedlings whenever the door stood open, then hung still after the door
-    closed
+  - The irrigation log showed the same schedule for both rows
+  - It lifted toward the seedlings whenever the door stood open
   - record whether the morning curling changed
 rationale:
 - type: paragraph
-  text: Choice D is correct. The ribbon moved toward the seedlings only while the door was open,
-    and her proposed weeklong change targets that exposure while tracking the same symptom.
+  text: Choice D is correct. The passage reports matched irrigation and moist soil, a ribbon responding
+    to the open door, and the proposed weeklong trial.
 - type: paragraph
-  text: Choice A is incorrect. The log shows the same schedule and both trays were moist; her proposed
-    change concerns the doorway.
+  text: Choice A is incorrect. She found matching irrigation schedules and proposed keeping the
+    door shut.
 - type: paragraph
-  text: Choice B is incorrect. No contact with the seedlings is described; her ribbon test tracks
-    air movement at the open door.
+  text: Choice B is incorrect. The passage does not describe moving seedlings or testing window
+    light.
 - type: paragraph
-  text: Choice C is incorrect. The observed difference is near the doorway, and the planned door
-    closure addresses drafts rather than light.
+  text: Choice C is incorrect. She tested airflow with a ribbon and proposed recording curling for
+    a week.
 distractors:
 - option: A
-  error: assumes-underwatering
-  note: The log shows the same schedule and both trays were moist; her proposed change concerns
-    the doorway.
+  error: action-not-taken
+  note: She found matching irrigation schedules and proposed keeping the door shut.
 - option: B
-  error: blames-handling
-  note: No contact with the seedlings is described; her ribbon test tracks air movement at the open
-    door.
+  error: invented-action
+  note: The passage does not describe moving seedlings or testing window light.
 - option: C
-  error: changes-light
-  note: The observed difference is near the doorway, and the planned door closure addresses drafts
-    rather than light.
+  error: unsupported-test
+  note: She tested airflow with a ribbon and proposed recording curling for a week.

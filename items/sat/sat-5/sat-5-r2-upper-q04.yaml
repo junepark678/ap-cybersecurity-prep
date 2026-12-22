@@ -33,47 +33,43 @@ passage:
   - In a novella, Irene notices that Saira’s letters grow frequent whenever Saira feels excluded
     from the social world she has entered. Saira’s accounts of gallery openings are vivid, but she
     repeatedly asks whether Irene remembers their childhood neighborhood. By the final pages, Irene
-    has kept every letter, even those she once called trivial. When a letter went unanswered, Irene
-    found herself rereading the ordinary details she had once skimmed.
+    has kept every letter, even those she once called trivial. When Irene’s reply to one letter
+    went unanswered, she found herself rereading the ordinary details she had once skimmed.
 stem:
 - type: paragraph
   text: Which choice best describes the function of the final sentence in the text as a whole?
 options:
-  A: It shifts attention to the novella’s historical setting by explaining how childhood neighborhoods
-    changed.
-  B: It shows that Irene’s interest in the letters deepens when Saira is absent, complicating her
-    earlier dismissal.
-  C: It concludes that Saira’s vivid gallery stories are more reliable than Irene’s recollections.
-  D: It summarizes the letters’ topics without connecting them to Irene’s behavior.
+  A: It shifts to the novella’s historical setting by explaining how childhood neighborhoods changed
+    over time.
+  B: It shows Irene rereading once-skipped details after Saira leaves her reply unanswered.
+  C: It establishes that Saira’s gallery stories are more reliable than Irene’s memories of their
+    neighborhood.
+  D: It lists the letters’ topics without showing any effect on Irene or her behavior.
 key: B
 support:
   quotes:
-  - By the final pages, Irene has kept every letter, even those she once called trivial.
-  - When a letter went unanswered, Irene found herself rereading the ordinary details she had once
-    skimmed.
+  - she once called trivial
+  - found herself rereading the ordinary details she had once skimmed
 rationale:
 - type: paragraph
-  text: Choice B is correct. Irene keeps even letters she dismissed and rereads their ordinary details
-    when Saira does not write, suggesting that the correspondence matters beyond its topics.
+  text: Choice B is correct. Saira’s silence prompts Irene to revisit details she had previously
+    skimmed.
 - type: paragraph
-  text: Choice A is incorrect. The passage gives no account of neighborhood change; its details
-    concern Irene and Saira’s letters and attachment.
+  text: Choice A is incorrect. It describes Irene rereading a letter and says nothing about historical
+    change.
 - type: paragraph
-  text: Choice C is incorrect. Nothing compares the accuracy of their accounts; the ending focuses
-    on Irene’s response when Saira does not write.
+  text: Choice C is incorrect. The sentence does not compare the truth of gallery stories with Irene’s
+    memories.
 - type: paragraph
-  text: Choice D is incorrect. The final sentence focuses on Irene’s response to a silence, not
-    on cataloging the letters’ topics.
+  text: Choice D is incorrect. The sentence shows Irene rereading details, connecting the letters
+    to her behavior.
 distractors:
 - option: A
-  error: unsupported-context
-  note: The passage gives no account of neighborhood change; its details concern the two women’s
-    letters and attachment.
+  error: irrelevant-setting
+  note: It describes Irene rereading a letter and says nothing about historical change.
 - option: C
-  error: accuracy-comparison
-  note: Nothing compares the accuracy of their accounts; the ending focuses on Irene’s response
-    when Saira does not write.
+  error: unsupported-reliability
+  note: The sentence does not compare the truth of gallery stories with Irene’s memories.
 - option: D
-  error: missed-interpretation
-  note: The final sentence focuses on Irene’s response to a silence, not on cataloging the letters’
-    topics.
+  error: misses-function
+  note: The sentence shows Irene rereading details, connecting the letters to her behavior.
