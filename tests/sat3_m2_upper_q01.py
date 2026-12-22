@@ -72,13 +72,13 @@ def check_q02() -> dict:
     )
     remainder = F(total - b * y, a)
     x = remainder
-    c.need((y, a, b, total, x) == (3, 5, 3, 49, 8), "substitution result differs")
-    c.need(a * x + b * y == total and (total - b * y) == 40, "equation check differs")
+    c.need((y, a, b, total, x) == (2, 5, 3, 51, 9), "substitution result differs")
+    c.need(a * x + b * y == total and (total - b * y) == 45, "equation check differs")
     opts = c.numeric_options(i)
-    c.need(opts == {"A": F(-8), "B": F(40), "C": F(5), "D": F(8)}, "options differ")
+    c.need(opts == {"A": F(-9), "B": F(2), "C": F(5), "D": F(9)}, "options differ")
     c.keyed(i, [k for k, v in opts.items() if v == x])
     c.need(
-        (F((b * y - total) / a), total - b * y, F(a), x)
+        (F((b * y - total) / a), F(y), F(a), x)
         == (opts["A"], opts["B"], opts["C"], opts["D"]),
         "wrong answers differ",
     )
@@ -152,7 +152,7 @@ def test_assigned_items_pass() -> None:
     "filename,old,new",
     [
         ("sat-3-m2-upper-q01.yaml", "m: 2", "m: 4"),
-        ("sat-3-m2-upper-q02.yaml", "total: 49", "total: 50"),
+        ("sat-3-m2-upper-q02.yaml", "total: 51", "total: 52"),
         ("sat-3-m2-upper-q03.yaml", "hyp: 10", "hyp: 11"),
     ],
 )
