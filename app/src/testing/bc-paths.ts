@@ -29,7 +29,7 @@ export function activePaths(form: string) {
 
 // BC-3 B01 and BC-5 B03 specify the table settings in their written calculator instructions.
 export function limitTable(reads: string) {
-  const settings = /Start x(?: to|=)\s*(-?\d+(?:\.\d+)?)\s+and Step(?: to|=)\s*(\d+(?:\.\d+)?)/.exec(reads);
+  const settings = /Start x(?: to|=)\s*(-?\d+(?:\.\d+)?)(?:\s+and|,) Step(?: to|=)\s*(\d+(?:\.\d+)?)/.exec(reads);
   if (!settings) throw new Error(`Missing table settings: ${reads}`);
   return { start: Number(settings[1]), step: Number(settings[2]) };
 }
