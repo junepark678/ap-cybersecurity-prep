@@ -24,8 +24,11 @@ curves:
     y: 3
 points:
 - curve: f
-  x: 1
-  y: 3
+  x: 0
+  y: 4
 - curve: f
-  x: 4
-  y: 2
+  x: 3
+  y: 1
+- curve: f
+  x: 6
+  y: 4
