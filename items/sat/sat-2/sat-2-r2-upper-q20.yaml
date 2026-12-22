@@ -59,8 +59,9 @@ rationale:
 - type: paragraph
   text: Choice C is incorrect. Were completing suggests the series was still in progress at the opening, despite the program’s identification of the fifth season as final.
 - type: paragraph
-  text: Choice D is incorrect. Would complete places completion after the 1941 opening, contrary
-    to the final season documented in 1940.
+  text: Choice D is incorrect. “Would complete” gives the retrospective conclusion a future-in-the-past
+    viewpoint, but the sentence reports a completed series by the clinic opening; the 1940 program
+    establishes that the fifth season was final.
 distractors:
 - option: B
   error: future-for-prior-completion
@@ -72,4 +73,4 @@ distractors:
     its fifth season as final.
 - option: D
   error: future-in-past-for-prior-completion
-  note: Would complete makes the talks a future-in-the-past event after the opening, although the final season had already occurred.
+  note: “Would complete” requires a future-in-the-past viewpoint absent from this retrospective conclusion; the 1940 program documents the final season.

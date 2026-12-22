@@ -32,9 +32,10 @@ passage:
   paragraphs:
   - Marine biologists mapped eelgrass in two shallow coves, where loose sediment often covered
     the bottom after storms and seedlings were scarce, while adult plants persisted where the seafloor
-    stayed firm. Before a second survey, technicians recalibrated every sensor. By the time analysts
-    compared the records, the measurements from the two coves ______ on a common scale, allowing the
-    team to separate changes in the readings from changes in the eelgrass.
+    stayed firm. Before a second survey, technicians recalibrated every sensor. The comparison software
+    accepted only batches fully converted to a common scale, and analysis could begin only after
+    acceptance. By the time analysts began comparing the records, the measurements from the two coves
+    ______, allowing the team to separate changes in the readings from changes in the eelgrass.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -47,13 +48,16 @@ key: A
 support:
   quotes:
   - Before a second survey, technicians recalibrated every sensor.
-  - By the time analysts compared the records
+  - accepted only batches fully converted to a common scale, and analysis could begin only after
+    acceptance
+  - By the time analysts began comparing the records
   - the measurements from the two coves
   convention: past-perfect-tense-and-subject-verb-agreement
 rationale:
 - type: paragraph
   text: Choice A is correct. The plural subject “measurements” takes “had been converted,” and the conversion
-    happened before the later comparison, so the past perfect marks the earlier completed action. Both
+    happened before analysts began comparing records, because the software accepted only fully converted
+    batches and analysis could start only after acceptance. The past perfect marks that earlier completed action. Both
     the subject number and the event sequence matter.
 - type: paragraph
   text: Choice B is incorrect. “Was” is singular and does not agree with the plural subject “measurements,”
@@ -62,8 +66,9 @@ rationale:
   text: Choice C is incorrect. “Have been converted” is plural, but the present perfect does not fit an action
     completed before the past comparison.
 - type: paragraph
-  text: Choice D is incorrect. “Were being converted” agrees with “measurements” but describes a process under way, not the
-    completed conversion required before the analysts compared the records; the past perfect is needed for that sequence.
+  text: Choice D is incorrect. “Were being converted” agrees with “measurements” but is past progressive,
+    describing conversion still under way. The software's acceptance rule establishes that conversion had
+    to be complete before analysis began, so the past perfect is required.
 distractors:
 - option: B
   error: singular-verb-with-plural-subject
@@ -72,5 +77,5 @@ distractors:
   error: present-perfect-breaks-sequence
   note: The comparison is in the past, so the earlier conversion requires past perfect rather than present perfect.
 - option: D
-  error: simple-past-misses-sequence
-  note: “Were being converted” has plural agreement but describes an ongoing process rather than the completed earlier conversion.
+  error: past-progressive-misses-prior-completion
+  note: “Were being converted” has plural agreement but describes conversion under way; the software accepted a batch only after conversion was complete, before analysis began.
