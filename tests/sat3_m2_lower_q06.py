@@ -21,7 +21,7 @@ def check_q06() -> dict:
         "cx",
         "cy",
         "revenue",
-        task="How many X packages were sold?",
+        task="How many Y packages were sold?",
         bindings=[
             c.bound(
                 "stem",
@@ -30,18 +30,25 @@ def check_q06() -> dict:
                 r"then \(x+y=<<total>>\). Revenue was <<revenue>> units, "
                 r"with <<cx>> units per X package "
                 r"and <<cy>> per Y package: \(<<cx>>x+<<cy>>y=<<revenue>>\). "
-                "How many X packages were sold?",
+                "How many Y packages were sold?",
             )
         ],
     )
-    x = F(total * cy - revenue, cy - cx)
-    y = F(total) - x
+    y = F(revenue - cx * total, cy - cx)
+    x = F(total) - y
     c.need(x == 2 and y == 6, "equation solution differs")
-    c.need((F(revenue) - cx * total) / (cy - cx) == y and total - y == x, "elimination differs")
-    key = c.entry_checks(i, [x])
-    wrong = {"6": y, "-2": F(-2), "1": F(1)}
-    c.need(all(F(v) == wrong[v] for v in wrong), "distractor calculation differs")
-    return c.record("exact", "solve and eliminate", ["substitution", "elimination"], key)
+    c.need(F(revenue) - cx * total == (cy - cx) * y, "one subtraction does not isolate y")
+    key = c.entry_checks(i, [y])
+    wrong = {
+        "reports-second-variable": x,
+        "distributes-negative-incorrectly": F(-6),
+        "fails-to-scale-elimination-equation": F(7),
+    }
+    c.need(
+        all(F(d["value"]) == wrong[d["error"]] for d in i["distractors"]),
+        "distractor calculation differs",
+    )
+    return c.record("exact", "subtract scaled total equation", ["weighted-total subtraction"], key)
 
 
 def check_q07() -> dict:
@@ -239,7 +246,7 @@ def test_changed_param_fails(copied_items: Path, item: str, old: str, new: str) 
 @pytest.mark.parametrize(
     ("item", "old", "new"),
     [
-        ("sat-3-m2-lower-q06.yaml", "- '2'", "- '3'"),
+        ("sat-3-m2-lower-q06.yaml", "value: '2'", "value: '3'"),
         ("sat-3-m2-lower-q07.yaml", "- '231'", "- '232'"),
         ("sat-3-m2-lower-q08.yaml", "key: D", "key: C"),
         ("sat-3-m2-lower-q09.yaml", "key: C", "key: D"),

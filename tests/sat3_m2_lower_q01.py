@@ -61,7 +61,7 @@ Q05_BINDINGS = [
 
 def check_q01(item: dict[str, Any]) -> dict[str, Any]:
     m, c, power = inputs(item, "m", "c", "power", task=Q01_TASK, bindings=Q01_BINDINGS)
-    # Solve x^2 = mx + c by factoring, then verify each plotted intersection.
+    # Check that both plotted crossings match the supplied equations.
     need(power == 2, "the first graph must be quadratic")
     discriminant = m * m + 4 * c
     need(discriminant > 0, "the graphs must have two intersections")
@@ -69,11 +69,12 @@ def check_q01(item: dict[str, Any]) -> dict[str, Any]:
     need(root * root == discriminant, "the intersection roots must be integral")
     roots = sorted(((m - root) / 2, (m + root) / 2))
     need(all(x * x == m * x + c for x in roots), "intersection substitution fails")
+    need(roots == [1, 5], "graph crossings are not the intended direct readings")
     options = numeric_options(item)
     keyed(item, [letter for letter, value in options.items() if value == roots[0]])
     wrong = {
         "chooses-larger-intersection": roots[1],
-        "reports-y-coordinate": roots[0] ** 2,
+        "reports-y-coordinate": roots[1] ** 2,
         "adds-slope-and-root": m + roots[0],
     }
     for d in item["distractors"]:
@@ -87,8 +88,8 @@ def check_q01(item: dict[str, Any]) -> dict[str, Any]:
     )
     return record(
         "structural",
-        "quadratic factoring and plotted intersections",
-        ["factor-equate-functions", "substitute-both-intersections"],
+        "direct graph reading of the smaller intersection",
+        ["read-crossing-input", "confirm-calculator-plots"],
     )
 
 

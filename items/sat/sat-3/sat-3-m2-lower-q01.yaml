@@ -30,34 +30,32 @@ fingerprint:
   direction: find-smaller-x-coordinate
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^2\) and \(y=15x-44\) intersect at two points. What is the smaller x-coordinate
+  text: The graphs of \(y=x^2\) and \(y=6x-5\) intersect at two points. What is the smaller x-coordinate
     of the intersections?
 rationale:
 - type: paragraph
-  text: Choice A is correct. At an intersection, x²=15x−44, so x²−15x+44=0 and (x−4)(x−11)=0. The two x-coordinates
-    are 4 and 11, so the smaller is 4. On the graph, the curves cross at (4,16) and (11,121), confirming the
-    result.
+  text: Choice A is correct. The graphing calculator shows the curves crossing at (1,1) and (5,25), so the smaller
+    x-coordinate is 1.
 - type: paragraph
-  text: Choice B is incorrect. It is the larger x-coordinate of the two intersections, 11.
+  text: Choice B is incorrect. It is the larger x-coordinate of the two intersections, 5.
 - type: paragraph
-  text: Choice C is incorrect. It reports the y-coordinate at x=4, since 4²=16, instead of an x-coordinate.
+  text: Choice C is incorrect. It reports the y-coordinate at the larger intersection, 25, instead of an x-coordinate.
 - type: paragraph
-  text: Choice D is incorrect. It adds the line's slope and the smaller root, 15+4=19.
+  text: Choice D is incorrect. It adds the line's slope and the smaller x-coordinate, 6+1=7.
 distractors:
 - option: B
   error: chooses-larger-intersection
-  note: It is the larger x-coordinate of the two intersections, 11.
-- option: C
-  error: reports-y-coordinate
-  note: It reports the y-coordinate at x=4, since 4²=16, instead of an x-coordinate.
+  note: It is the larger x-coordinate of the two intersections, 5.
 - option: D
+  error: reports-y-coordinate
+  note: It reports the y-coordinate at the larger intersection, 25, instead of an x-coordinate.
+- option: C
   error: adds-slope-and-root
-  note: It adds the line's slope and the smaller root, 15+4=19.
-skeleton: Set a quadratic function equal to a line, solve for both intersection inputs, then select the
-  smaller.
+  note: It adds the line's slope and the smaller x-coordinate, 6+1=7.
+skeleton: Read the smaller x-coordinate where a quadratic and a line cross on a graphing calculator.
 params:
-  m: 15
-  c: -44
+  m: 6
+  c: -5
   power: 2
 task: What is the smaller x-coordinate of the intersections?
 bindings:
@@ -65,15 +63,15 @@ bindings:
   text: The graphs of \(y=x^<<power>>\) and \(y=<<m>>x<<c>>\) intersect at two points. What is the smaller
     x-coordinate of the intersections?
 options:
-  A: '4'
-  B: '11'
-  C: '16'
-  D: '19'
+  A: '1'
+  B: '5'
+  C: '7'
+  D: '25'
 key: A
 calculator_path:
 - op: plot
   expr: x^2
   reads: parabola y = x squared
 - op: plot
-  expr: 15*x-44
-  reads: line y = 15x minus 44
+  expr: 6*x-5
+  reads: line y = 6x minus 5

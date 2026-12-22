@@ -31,36 +31,32 @@ fingerprint:
 stem:
 - type: paragraph
   text: 'A shop sold 8 packages of types X and Y. If \(x\) and \(y\) are their counts, then \(x+y=8\).
-    Revenue was 22 units, with 2 units per X package and 3 per Y package: \(2x+3y=22\). How many X packages
+    Revenue was 22 units, with 2 units per X package and 3 per Y package: \(2x+3y=22\). How many Y packages
     were sold?'
 rationale:
 - type: paragraph
-  text: 'From \(x+y=8\), \(y=8-x\). Substituting into \(2x+3y=22\) gives \(2x+3(8-x)=22\), so \(2x+24-3x=22\),
-    \(-x=-2\), and \(x=2\). For a second derivation, subtract twice the first equation from the second:
-    \((2x+3y)-(2x+2y)=22-16\), so \(y=6\); then \(x=8-6=2\).'
+  text: 'Subtract twice the total equation from the revenue equation: \((2x+3y)-2(x+y)=22-16\), so \(y=6\).'
 distractors:
-- value: '6'
+- value: '2'
   error: reports-second-variable
-  note: Elimination gives y = 6, but this reports y instead of the requested x.
-- value: '-2'
+  note: It reports the X count, found by subtracting 6 from the total of 8.
+- value: '-6'
   error: distributes-negative-incorrectly
-  note: After substitution, incorrectly changes 3(8 − x) to 24 − x; then 2x + 24 − x = 22 gives x = −2.
-- value: '1'
+  note: It reverses the subtraction, calculating 16 − 22 instead of 22 − 16.
+- value: '7'
   error: fails-to-scale-elimination-equation
-  note: 'Subtracts the first equation from the second but incorrectly treats 2x − x as 0: this gives 2y
-    = 14, y = 7, and then x = 8 − 7 = 1.'
-skeleton: Solve a pair of linear equations that describe a total count and a weighted total, then report
-  one variable.
+  note: 'It subtracts the total equation only once from the revenue equation, leaving an extra x term.'
+skeleton: Subtract twice the total equation from a weighted total to isolate one package count.
 params:
   total: 8
   cx: 2
   cy: 3
   revenue: 22
-task: How many X packages were sold?
+task: How many Y packages were sold?
 bindings:
 - in: stem
   text: 'A shop sold <<total>> packages of types X and Y. If \(x\) and \(y\) are their counts, then \(x+y=<<total>>\).
     Revenue was <<revenue>> units, with <<cx>> units per X package and <<cy>> per Y package: \(<<cx>>x+<<cy>>y=<<revenue>>\).
-    How many X packages were sold?'
+    How many Y packages were sold?'
 key:
-- '2'
+- '6'
