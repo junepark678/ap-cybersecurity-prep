@@ -1,0 +1,63 @@
+[
+  {
+    "item": "sat-3-m1-q06",
+    "item_hash": "c51f21ad334d37867d18dc8c4d0e6bf895ac39954897f6692e7b55e07887af9f",
+    "slot_hash": "bad566d684d0e6f1fc48f62189aab474c2268ff108fb38f0c42013006fed2310",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f8d435fa43c6443ea4ca0903ae1b2765cdde3d57",
+    "verdict": "revise",
+    "note": "The coefficient is 8 and all three modeled errors check out. The frozen slot calls for context, but the stem contains only an abstract expression.",
+    "findings": [
+      "The slot stimulus kind is context. Give the expression a concrete role, such as the difference between the areas of two rectangular garden beds for x > 4. Keep the expression and coefficient question so the keyed response remains 8."
+    ]
+  },
+  {
+    "item": "sat-3-m1-q08",
+    "item_hash": "1fa6f973c9522983393016c12c42e7dd399719fdfa8ed16fd27f7923e3df6652",
+    "slot_hash": "1a0fd65d013c97630cb5583867c4cc044a6116e47989e162d1ae09fc24f9fd5b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f8d435fa43c6443ea4ca0903ae1b2765cdde3d57",
+    "verdict": "revise",
+    "note": "A = −9 is correct, but A is the only negative option. Comparing the heights at x=1 and x=4 identifies A without reading either exact output or performing the subtraction.",
+    "findings": [
+      "Replace B = 4 with −3, the result of subtracting the inputs 1−4, and update its rationale and error record. A and B would both be negative, so the sign alone would no longer identify the key."
+    ]
+  },
+  {
+    "item": "sat-3-m1-q13",
+    "item_hash": "b59fc89cf8030894e2d92f12f48ac1a7b6f41a4b5cd068452cb6bf5ab98741cc",
+    "slot_hash": "a5c3e51d02ee41873aa51f0bff0e5f3d97e612466543f5739372bbb5d925fcf8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f8d435fa43c6443ea4ca0903ae1b2765cdde3d57",
+    "verdict": "revise",
+    "note": "A = −4. The explanation for D needs to specify a one-sided reversal because reversing the point order in both parts of the slope quotient still gives −1/2.",
+    "findings": [
+      "In D’s rationale and distractor record, specify reversing only the rise while preserving the run. The resulting calculation (3−1)/(4−0)=1/2 gives (1/2)(10−2)=4."
+    ]
+  },
+  {
+    "item": "sat-3-m1-q21",
+    "item_hash": "9750a450176ae2550d3de1d61504d2d64a0aca77079b7dab1b98ecafca4c2091",
+    "slot_hash": "014f203850ed8c55d2262740e13fd6472a17ff33eb533c6c8b5fdf5e4bcf6c36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f8d435fa43c6443ea4ca0903ae1b2765cdde3d57",
+    "verdict": "revise",
+    "note": "B = 10.8. The stem has unmarked x^{2} syntax, and sat-3-m2-upper-q22 repeats the graphing solution through selecting the greater intersection x. Rounding is the only added step.",
+    "findings": [
+      "Wrap both equations in the same inline math delimiters used by sat-3-m1-q06 and update the stem binding so the exponent renders as a superscript.",
+      "Change the target on one of the two Form 3 items. For q21, ask which x-interval has the quadratic graph below the line, with boundaries rounded to tenths. That uses both crossings and their ordering. Recompute the key and options for the new target."
+    ]
+  }
+]

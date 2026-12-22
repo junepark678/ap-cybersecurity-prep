@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: singular-subject-parallel-series
+  evidence_kind: guide-instruction
+  direction: select-verb-form
+passage:
+  kind: text
+  paragraphs:
+  - A printmaker prepares a series by cutting one design into separate blocks. Before printing,
+    the artist tests the blocks on scrap paper, records how much ink each surface holds, and ______
+    the order in which the colors will be layered.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: plan
+  B: plans
+  C: planning
+  D: have planned
+key: B
+support:
+  quotes:
+  - the artist tests the blocks on scrap paper, records how much ink each surface holds
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice B is correct. The singular subject the artist governs the third-person singular present
+    verb plans; it parallels prepares, tests, and records.
+- type: paragraph
+  text: Choice A is incorrect. The singular subject the artist requires plans, not the plural form
+    plan.
+- type: paragraph
+  text: Choice C is incorrect. The sentence coordinates this verb with finite present-tense verbs,
+    so the participle planning does not fit.
+- type: paragraph
+  text: Choice D is incorrect. The plural auxiliary have disagrees with the singular subject, and
+    the present perfect breaks the parallel series.
+distractors:
+- option: A
+  error: agreement-error
+  note: The singular subject the artist requires plans, not the plural form plan.
+- option: C
+  error: nonfinite-form
+  note: The sentence coordinates this verb with finite present-tense verbs, so the participle planning
+    does not fit.
+- option: D
+  error: agreement-and-parallelism
+  note: The plural auxiliary have disagrees with the singular subject, and the present perfect breaks
+    the parallel series.

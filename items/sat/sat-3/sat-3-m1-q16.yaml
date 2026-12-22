@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q16
+slot:
+  number: 16
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: determine-intercept-from-perpendicular-condition
+  concept: perpendicular-line-slope-and-point-substitution
+  evidence_kind: line-equation-and-point
+  direction: solve-for-intercept
+stem:
+- type: paragraph
+  text: A line has equation \(2x+3y=12\). A second line is perpendicular to this line and passes through \((9,17)\). If its equation is \(y=mx+b\), what is the value of \(b\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Rewriting \(2x+3y=12\) gives slope \(-2/3\), so a perpendicular line has slope \(3/2\). Substituting \((9,17)\) into \(y=mx+b\) gives \(17=(3/2)(9)+b\), hence \(b=7/2\). Equivalently, the perpendicular line has standard form \(3x-2y=c\); the point gives \(c=-7\), and rewriting that equation gives \(y=(3/2)x+7/2\).
+- type: paragraph
+  text: Choice B is incorrect. Changes the sign of the original slope but forgets to take its reciprocal, using slope \(2/3\); then \(b=17-(2/3)(9)=11\).
+- type: paragraph
+  text: Choice C is incorrect. Treating the point's y-coordinate as the y-intercept gives \(b=17\), without accounting for the nonzero x-coordinate.
+- type: paragraph
+  text: Choice D is incorrect. Using slope \(-3/2\) instead of \(3/2\), the point gives \(b=17-(-3/2)(9)=61/2\).
+distractors:
+- option: B
+  error: changes-sign-without-reciprocal
+  note: Changes the sign of the original slope but forgets the reciprocal, then calculates \(17-(2/3)(9)=11\).
+- option: C
+  error: treats-point-y-coordinate-as-intercept
+  note: Reports the point's y-coordinate 17 as the intercept.
+- option: D
+  error: uses-negative-perpendicular-slope
+  note: Uses slope \(-3/2\), yielding \(b=17-(-3/2)(9)=61/2\).
+skeleton: Find the perpendicular slope from a line equation, then use a point to solve for an intercept.
+params:
+  a: 2
+  c: 3
+  d: 12
+  x: 9
+  y: 17
+task: what is the value of \(b\)?
+bindings:
+- in: stem
+  text: A line has equation \(<<a>>x+<<c>>y=<<d>>\). A second line is perpendicular to this line and passes through \((<<x>>,<<y>>)\). If its equation is \(y=mx+b\), what is the value of \(b\)?
+options:
+  A: '3.5'
+  B: '11.0'
+  C: '17.0'
+  D: '30.5'
+key: A

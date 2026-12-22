@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q20
+slot:
+  number: 20
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-opening-diameter-from-panel-clearances
+  concept: composite-area
+  evidence_kind: symbolic-numeric
+  direction: find-remaining-area
+stem:
+- type: paragraph
+  text: A rectangular panel is 14 inches wide and 12 inches tall. A circular opening is centered horizontally
+    in the panel, with 2 inches between the opening and each vertical edge. Using 3 for π, what is the
+    panel area left after the opening is cut?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The 2-inch clearances on opposite sides of the 14-inch width leave 14−2−2=10
+    inches for the circle's diameter, so its radius is 10÷2=5 inches. The rectangle area is 14×12=168
+    square inches, and the opening area is 3×5²=75 square inches. Thus 168−75=93 square inches remain.
+    A second check is to calculate the panel and opening areas separately, 168 and 75, and subtract to
+    obtain the same 93 square inches.
+- type: paragraph
+  text: Choice A is incorrect. Adds a 2-inch clearance to the 5-inch radius, then subtracts 3×7² from
+    168, giving 21.
+- type: paragraph
+  text: Choice C is incorrect. Finds the panel area but forgets to subtract the opening area, giving 168.
+- type: paragraph
+  text: Choice D is incorrect. Finds the panel area 168 and adds the opening area 75 instead of subtracting
+    it, giving 243.
+distractors:
+- option: A
+  error: adds-clearance-to-radius
+  note: Adds a 2-inch clearance to the 5-inch radius, then subtracts 3×7² from 168, giving 21.
+- option: C
+  error: skips-opening-subtraction
+  note: Finds the panel area but forgets to subtract the opening area, giving 168.
+- option: D
+  error: adds-opening-area
+  note: Finds the panel area 168 and adds the opening area 75 instead of subtracting it, giving 243.
+skeleton: Use the two clearances and the panel width to infer the opening diameter, halve it for the radius,
+  then subtract the circular opening area from the rectangle area.
+params:
+  panel_width: 14
+  panel_height: 12
+  clearance: 2
+  pi: 3
+task: what is the panel area left after the opening is cut?
+bindings:
+- in: stem
+  text: A rectangular panel is <<panel_width>> inches wide and <<panel_height>> inches tall. A circular opening is centered horizontally
+    in the panel, with <<clearance>> inches between the opening and each vertical edge. Using <<pi>> for π, what is the
+    panel area left after the opening is cut?
+- in: path
+  text: <<panel_width>>*<<panel_height>>-<<pi>>*((<<panel_width>>-2*<<clearance>>)/2)^2
+options:
+  A: '21'
+  B: '93'
+  C: '168'
+  D: '243'
+key: B
+calculator_path:
+- op: evaluate
+  expr: 14*12-3*((14-2*2)/2)^2
+  reads: '93'

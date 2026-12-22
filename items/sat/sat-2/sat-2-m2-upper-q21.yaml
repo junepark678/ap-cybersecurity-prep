@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q21
+slot:
+  number: 21
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: count-integers-in-inequality-intersection
+  concept: strict-and-inclusive-bounds
+  evidence_kind: symbolic-numeric
+  direction: count-integer-solutions
+stem:
+- type: paragraph
+  text: Which value is the number of integers x that satisfy both −2x + 3 ≤ 8 and −3x − 2 > −17?
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Dividing −2x≤5 by −2 reverses the sign, giving x≥−2.5. Dividing −3x>−15
+    by −3 also reverses the sign, giving x<5. Thus the integers are −2, −1, 0, 1, 2, 3, and 4: there
+    are 7.'
+- type: paragraph
+  text: Choice A is incorrect. Omits one valid integer from the intersection, giving 6.
+- type: paragraph
+  text: Choice C is incorrect. Includes the excluded endpoint 5, counting −2 through 5 for 8 integers.
+- type: paragraph
+  text: Choice D is incorrect. Rounds the lower bound −2.5 down to −3 and includes the excluded upper endpoint 5, counting −3 through 5 for 9 integers.
+distractors:
+- option: A
+  error: stops-count-early
+  note: Omits one valid integer from the intersection, giving 6.
+- option: C
+  error: includes-strict-upper-endpoint
+  note: Includes the excluded endpoint 5, counting −2 through 5 for 8 integers.
+- option: D
+  error: rounds-lower-down-and-includes-strict-upper-endpoint
+  note: Rounds the lower bound −2.5 down to −3 and includes the excluded upper endpoint 5, counting −3 through 5 for 9 integers.
+skeleton: Divide both inequalities by negative coefficients and reverse each inequality sign. Intersect the
+  resulting bounds, then count the integers in that interval while applying each endpoint's strictness.
+params:
+  coef1: -2
+  const1: 3
+  bound1: 8
+  coef2: -3
+  const2: 2
+  bound2: -17
+task: Which value is the number of integers x that satisfy both −2x + 3 ≤ 8 and −3x − 2 > −17?
+bindings:
+- in: stem
+  text: Which value is the number of integers x that satisfy both <<coef1>>x + <<const1>> ≤ <<bound1>>
+    and <<coef2>>x − <<const2>> > <<bound2>>?
+options:
+  A: '6'
+  B: '7'
+  C: '8'
+  D: '9'
+key: B

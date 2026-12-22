@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-organization
+  concept: inherited-key-protects-records
+  evidence_kind: paragraph-progression
+  direction: object-links-crisis-and-continuity
+passage:
+  kind: text
+  paragraphs:
+  - In a novel about a family-run observatory, the narrator first describes a brass key passed from
+    one generation to the next. Years later, a flood damages the observatory. The youngest sibling
+    returns carrying the key. The narrator does not say whether it still opens the main door. Instead,
+    the sibling uses it to unlock a cabinet containing the original star charts.
+stem:
+- type: paragraph
+  text: Which choice best describes the organization of the text?
+options:
+  A: It compares the siblings’ observing practices and judges their accuracy.
+  B: It shifts from the flood to an unrelated account of chartmaking.
+  C: It links an inherited key to the flood-damaged observatory and its original charts.
+  D: It explains why the youngest sibling rejects the observatory’s traditions.
+key: C
+support:
+  quotes:
+  - a brass key passed from one generation to the next
+  - the sibling uses it to unlock a cabinet containing the original star charts
+rationale:
+- type: paragraph
+  text: Choice C is correct. The text first introduces the key as an inherited object, then shows
+    it opening the chart cabinet after the flood.
+- type: paragraph
+  text: Choice A is incorrect. No observing practices or differences in accuracy are discussed.
+- type: paragraph
+  text: Choice B is incorrect. The key links the flood episode to the chart cabinet; the text gives
+    no account of chart production.
+- type: paragraph
+  text: Choice D is incorrect. The sibling returns and uses an inherited key to access the family’s
+    charts.
+distractors:
+- option: A
+  error: invented-comparison
+  note: No observing practices or differences in accuracy are discussed.
+- option: B
+  error: false-shift
+  note: The key links the flood episode to the chart cabinet; the text gives no account of chart
+    production.
+- option: D
+  error: reversal
+  note: The sibling returns and uses an inherited key to access the family’s charts.

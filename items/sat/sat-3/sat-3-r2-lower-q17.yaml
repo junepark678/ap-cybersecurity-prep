@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q17
+slot:
+  number: 17
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: relative-clause-completion
+  concept: supplementary-clause-boundary
+  evidence_kind: antecedent-and-clause-structure
+  direction: connect-explanation
+passage:
+  kind: text
+  paragraphs:
+  - In a materials lab, technicians began with equally moist cedar strips and weighed them again
+    after one humid week. Uncoated strips lost more water than strips covered with a thin resin
+    layer. The team concluded that the coating slowed moisture loss ______ uncoated strips released
+    more water through the wood surface. This result helped technicians refine their storage procedure.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', this explains why'
+  B: ', which explains why'
+  C: ; which explains why
+  D: ', that explains why'
+key: B
+support:
+  quotes:
+  - technicians began with equally moist cedar strips and weighed them again after one humid week.
+  - Uncoated strips lost more water than strips covered with a thin resin layer.
+  - the coating slowed moisture loss
+  convention: supplementary-relative-clause-punctuation-and-agreement
+rationale:
+- type: paragraph
+  text: Choice B is correct. The supplementary relative clause introduced by which refers to the
+    team’s conclusion that the coating slowed moisture loss; explains agrees with that singular
+    clause, and why introduces the reason uncoated strips released more water.
+- type: paragraph
+  text: Choice A is incorrect. The comma joins the independent clause “The team concluded” to another
+    independent clause beginning “this explains,” creating a comma splice.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon must join independent clauses, but which explains why
+    is a dependent relative clause and cannot stand after the semicolon.
+- type: paragraph
+  text: Choice D is incorrect. After a comma, the supplementary relative clause requires which;
+    that does not introduce this nonrestrictive clause.
+distractors:
+- option: A
+  error: comma-splice
+  note: The comma joins the independent clause “The team concluded” to another independent clause
+    beginning “this explains,” creating a comma splice.
+- option: C
+  error: semicolon-before-dependent-clause
+  note: A semicolon must join independent clauses, but which explains why is a dependent relative
+    clause and cannot stand after the semicolon.
+- option: D
+  error: that-in-supplementary-clause
+  note: After a comma, the supplementary relative clause requires which; that does not introduce
+    this nonrestrictive clause.

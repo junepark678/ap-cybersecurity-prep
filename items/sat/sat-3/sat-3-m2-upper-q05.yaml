@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: difference-of-products-with-canceling-quadratics
+  concept: equivalent-expression-by-expansion-and-cancellation
+  evidence_kind: symbolic-expression
+  direction: simplify-equivalent-expression
+stem:
+- type: paragraph
+  text: A designer uses the expression \((x+2)(x+7)-(x+3)(x+5)\). Which expression is equivalent?
+rationale:
+- type: paragraph
+  text: >-
+    Choice A is correct. Expanding each product gives \(x^2+9x+14-(x^2+8x+15)=x-1\).
+    Alternatively, grouping the x coefficients and constants gives \(((a+b)-(c+d))x+(ab-cd)=x-1\).
+- type: paragraph
+  text: Choice B is incorrect. Reversing the constant difference while keeping the correctly computed x coefficient gives \(x+1\), since \(14-15\) is incorrectly treated as \(15-14\).
+- type: paragraph
+  text: >-
+    Choice C is incorrect. Reversing the subtraction order changes the expression to
+    \((x+3)(x+5)-(x+2)(x+7)=1-x=-x+1\).
+- type: paragraph
+  text: >-
+    Choice D is incorrect. Keeping the first product’s x coefficient, rather than subtracting
+    the second product’s x coefficient, gives \(9x-1\).
+distractors:
+- option: B
+  error: reverses-constant-difference
+  note: Reversing the constant difference while keeping the correctly computed x coefficient gives \(x+1\), since \(14-15\) is incorrectly treated as \(15-14\).
+- option: C
+  error: reverses-subtraction-order
+  note: Reversing the subtraction order gives \((x+3)(x+5)-(x+2)(x+7)=1-x=-x+1\).
+- option: D
+  error: fails-to-subtract-x-coefficients
+  note: Keeping the first product’s x coefficient, rather than subtracting the second product’s x coefficient, gives \(9x-1\).
+skeleton: Expand two products, subtract corresponding terms, and combine like terms.
+params:
+  a: 2
+  b: 7
+  c: 3
+  d: 5
+task: Which expression is equivalent?
+bindings:
+- in: stem
+  text: A designer uses the expression \((x+<<a>>)(x+<<b>>)-(x+<<c>>)(x+<<d>>)\). Which expression is equivalent?
+options:
+  A: x-1
+  B: x+1
+  C: -x+1
+  D: 9x-1
+key: A

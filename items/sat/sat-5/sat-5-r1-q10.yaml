@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q10
+slot:
+  number: 10
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: historical-evidence-account
+  concept: limits-of-port-queue-evidence
+  evidence_kind: records-with-confounds
+  direction: qualified-impact
+passage:
+  kind: text
+  paragraphs:
+  - 'During a 1912 dock strike, the city’s port office published daily lists of ships waiting outside
+    the harbor. The lists recorded cargo and arrival dates, but not whether crews had joined the
+    strike. A local newspaper treated the growing queue as evidence that the walkout had halted
+    nearly all trade. A later historian compared the lists with customs records: several ships had
+    arrived before the strike began, and others were waiting for routine inspections. The historian
+    therefore describes the queue as evidence of disruption, while cautioning that it cannot measure
+    how much trade the strike stopped.'
+stem:
+- type: paragraph
+  text: Which choice best states the central idea of the passage?
+options:
+  A: The port office designed its lists to conceal the strike’s effect from newspaper readers.
+  B: The newspaper’s account was accurate because every queued ship had been stopped by strikers.
+  C: The historian concludes that routine inspections, rather than the strike, caused the port’s
+    disruption.
+  D: The ship lists indicate disruption during the strike but cannot establish its full effect on
+    trade.
+key: D
+support:
+  quotes:
+  - evidence of disruption
+  - cannot measure how much trade the strike stopped
+rationale:
+- type: paragraph
+  text: Choice D is correct. The historian treats the queue as relevant evidence while using arrival
+    dates and inspection delays to limit what it can show.
+- type: paragraph
+  text: Choice A is incorrect. The lists omit crew participation, but the passage gives no evidence
+    that the omission was deliberate.
+- type: paragraph
+  text: Choice B is incorrect. Some ships predated the strike and others awaited inspections, so
+    the queue does not show every delay was strike-related.
+- type: paragraph
+  text: Choice C is incorrect. The historian still regards the queue as evidence of disruption;
+    the qualification limits measurement rather than assigning all delays to inspections.
+distractors:
+- option: A
+  error: unsupported-intent
+  note: The lists omit crew participation, but the passage gives no evidence that the omission was
+    deliberate.
+- option: B
+  error: overstated-causation
+  note: Some ships predated the strike and others awaited inspections, so the queue does not show
+    every delay was strike-related.
+- option: C
+  error: reversed-balance
+  note: The historian still regards the queue as evidence of disruption; the qualification limits
+    measurement rather than assigning all delays to inspections.

@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: revision-produces-narrative-closure
+  evidence_kind: poetic-revision-and-effect
+  direction: show-result
+passage:
+  kind: text
+  paragraphs:
+  - The poet Mara Venn drafted a sequence of short poems about a railway station at dawn. In early
+    versions, each poem ended with a description of an empty platform. She later added a departing
+    train to the final poem, giving the sequence a clear ending. ______ the collection now closes
+    with the station changing from stillness to movement.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For instance,
+  B: By contrast,
+  C: As a result,
+  D: Meanwhile,
+key: C
+support:
+  quotes:
+  - She later added a departing train to the final poem, giving the sequence a clear ending.
+rationale:
+- type: paragraph
+  text: Choice C is correct. Adding the departing train gives the sequence an ending, and the collection
+    consequently closes on movement.
+- type: paragraph
+  text: Choice A is incorrect. The final sentence states the consequence of revising the poem, rather
+    than giving an example of a train departure.
+- type: paragraph
+  text: Choice B is incorrect. The collection’s closing effect follows from the added train; the
+    sentences do not present opposing ideas.
+- type: paragraph
+  text: Choice D is incorrect. The final sentence describes the effect of the revision, not an event
+    occurring at the same time.
+distractors:
+- option: A
+  error: wrong-example
+  note: The final sentence states the consequence of revising the poem, rather than giving an example
+    of a train departure.
+- option: B
+  error: false-contrast
+  note: The collection’s closing effect follows from the added train; the sentences do not present
+    opposing ideas.
+- option: D
+  error: false-simultaneity
+  note: The final sentence describes the effect of the revision, not an event occurring at the same
+    time.

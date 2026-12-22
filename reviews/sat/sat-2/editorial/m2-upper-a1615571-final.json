@@ -1,0 +1,147 @@
+[
+  {
+    "item": "sat-2-m2-upper-q08",
+    "item_hash": "ef97e565d016d190a75b24135ae00a4d392e023846174e02c246d8d4057aa65f",
+    "slot_hash": "821442b113932ea066e15e3d5f4ccc7c501b22c3df94effdab3607b1ace5303e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "pass",
+    "note": "D=25 from x=11 and substitution. A gives x, B comes from omitting +3 then reporting x, and C subtracts 3 on substitution. The alternate branch shares the slopes and asks for x.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q09",
+    "item_hash": "d4792083fc8c4246a369d4d2331b978b2218b43305f99550728af45a1712319f",
+    "slot_hash": "37d23a497123b05c5be60c104e09b6cdf184f81e1afcdb723cbbb6a9ad3b885e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "pass",
+    "note": "C=15 from (3/4)×20. The remaining choices give the scale factor 5, the opposite leg if 20 were the hypotenuse (12), and the actual hypotenuse (25).",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q10",
+    "item_hash": "29fa021604a61708f77834ef197ed6926542caef240ecc5bdbc7bbedf68f80e4",
+    "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "revise",
+    "note": "B=4. The text alternative supplies two-decimal zeros absent from the SVG labels. The same-form M1 graph is this parabola shifted one unit right and its description supplies the shifted zero pair.",
+    "findings": [
+      "The long description gives 0.76 and 5.24, whose product is 3.9824 and singles out B. Describe the two unmarked crossings relative to the printed ticks instead of giving hundredth-place readings.",
+      "sat-2-m1-q11 supplies the same intercept pair shifted right by one unit (1.76 and 6.24). Choose a quadratic with a different vertex height so translating the M1 graph cannot recover the Q10 zeros, then regenerate the plot, description, choices and rationale."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q13",
+    "item_hash": "02df205299f8f5c46e657d4e6ec785e1669cdec069be8d78d8153e4cab034118",
+    "slot_hash": "f4a1fe79120599fea6c99b7b1d4265ef2a6410cfd96d5bf8c4f7619c83476a3f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "revise",
+    "note": "D=121. Plotting the difference finds the right x-values. The ordinate approximations use rounded zeros, and the fingerprint describes counting solutions even though the stem gives two and asks for their ordinate product.",
+    "findings": [
+      "State the ordinate readings as approximately 4.5798 and 26.4202 in the rationale and calculator path. Add an explicit evaluation of 3x+5 at the unrounded zeros of the plotted difference or read the original intersections in a window showing both.",
+      "Update the fingerprint's task shape and direction to finding the product of the ordinates at a line–quadratic intersection pair. The current count descriptor names a step the prompt already supplies."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q14",
+    "item_hash": "3a304e21018b50e29f31b5f4f4059e1903c7632b6d81393fe1b50e5091bfb246",
+    "slot_hash": "1e5b10d6257903f020c37a095fd10c62f7f19c3aba5b45759d496be55b56cc92",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "revise",
+    "note": "8 follows from the 6–8–10 right triangle. The SVG places the 12 label over OM and into the right-angle marker. The text alternative clearly assigns 12 to AB.",
+    "findings": [
+      "Move the 12 label clear of OM and the right-angle marker, using a dimension line spanning all of AB so the label stays unambiguous."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q16",
+    "item_hash": "6cfc3701931f37cba50293523e96b4011ed9de4de384daaeaa813a2f652562ef",
+    "slot_hash": "09fbcae5f405c52a0b8bd08599f5b210362ab18e57e096bf17093e4e33646500",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "pass",
+    "note": "B=x²−15. The cubic and linear terms both cancel. Omitting subtraction of the linear term, subtracting just the cubic term, and adding the full second product give A, C and D respectively.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q19",
+    "item_hash": "b6b7523c805d793fa4b32eb3eb495b94f73caa0c50f9d3cd8cc30a106c41bb4b",
+    "slot_hash": "8734f8a8765406cbe3d07934f828fd9ee851a46c7aae337d181b4b69554adbec",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "revise",
+    "note": "A=6.5625 for an empty starting tank. The rationale for C calls 26.25 liters the drained amount. That amount remains, and 8.75 liters are drained.",
+    "findings": [
+      "In the explanation and distractor note for C, say that the student reports the 26.25 liters remaining as gallons. Set its error label to skips-conversion. D already represents multiplying by the conversion factor.",
+      "State that the tank starts empty. The dispenser time and rate give only the amount added, so pre-existing liquid would change the amount remaining after the drain."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q20",
+    "item_hash": "bee902fca206c72f1336c22b7b2fb1e015c0893e2c67054dc64a81dfab972e12",
+    "slot_hash": "3eb636f609e19cd3d22f92d19618ff2384880a0e0a8730465a7a442865194758",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "revise",
+    "note": "B=180 in². Same-module Q14 supplies the chord-bisection and right-triangle construction that handles the main inference here. Q20 then changes the unknown to radius and subtracts the opening area.",
+    "findings": [
+      "Replace the chord and its perpendicular distance with a different way to infer the diameter, such as the panel dimensions and clearances from two opposite edges. Keep a multistep area calculation and rebuild the distractors around the new setup."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q21",
+    "item_hash": "8b97d9fab5790694a0b6af11aa55dd4128378fa751827978adb9515df3ed8d51",
+    "slot_hash": "5f934b8a778e41aed1d70a30d8cd4e3eb3f714111128152c7f686335fd40ba92",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "revise",
+    "note": "B=7. The integers are −2 through 4. Choice C prints 8 but its explanation and distractor note both describe reporting 5.",
+    "findings": [
+      "Explain choice C as wrongly including the strict endpoint 5, giving eight integers from −2 through 5. Reserve choice D for both endpoint mistakes, counting −3 through 5, and align both error labels with those counts."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q22",
+    "item_hash": "89f1058e3f1eebdff4acef22968b864ffe60c99199c45cb8bc2f9c1989e766d9",
+    "slot_hash": "913af7ff485f436e00e85da742f421f8f48a7403bc59d5c613eebc31e317b63f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a16155711579ff89fa256e554dcfc60644b6d1e5",
+    "verdict": "pass",
+    "note": "C=−28 from the roots 4 and −7. The three distractors are a one-root shift (−35), a product before translation (−30), and the sum of the translated roots (−3).",
+    "findings": []
+  }
+]

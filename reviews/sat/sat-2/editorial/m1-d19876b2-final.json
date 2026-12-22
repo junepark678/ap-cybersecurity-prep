@@ -1,0 +1,339 @@
+[
+  {
+    "item": "sat-2-m1-q01",
+    "item_hash": "6e3b07b048ec198e22a5aaec9f855429808df29b1ead9d4f93468d4e8bfaaf13",
+    "slot_hash": "1b811ff5a5a28428054cd08bcd8845dc531585c537a034d63a9b93932fb5490e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "A = 3. The graph lets a reader read the axis crossing directly, while the text gives endpoints and the x-intercept, requiring extra algebra.",
+    "findings": [
+      "Replace ‘curve line’ with ‘straight line’ and describe several visible integer-grid crossings, including (0, 3), so the same reading task is available in text."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q02",
+    "item_hash": "5c2883e01a466cd086e640957e0660a9566b1ff30faaeda72ab56aa8e76bfea1",
+    "slot_hash": "0761cef4ca0c4bebefa8d415b9e3fe65f3651fd421fc63813aa6f7f352789041",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "D = 5x + 3. Combining two linear sums assesses elementary like-term collection. The M-AM-02 peers require nonlinear equation or graph reasoning.",
+    "findings": [
+      "Replace the linear-only sum with an item that assesses the frozen M-AM-02 skill at easy difficulty."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q03",
+    "item_hash": "7aa653a4d616989793d51c34245e9b2ae37af7ea9029821eda7c59f72f051130",
+    "slot_hash": "f6ad457bb0abd95641d126333744f977f4ea0c1775e4ab5d46a4dffe1ddaed6c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "C = 10. The arithmetic path evaluates the literal answer 10. It performs no median calculation on the five table values.",
+    "findings": [
+      "Use a supported median operation on the list [3, 8, 10, 10, 17] for the calculator path and identify 10 as its output."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q04",
+    "item_hash": "258f2faa57518e79d36556b7aa6c2c61c2717f1fcc0e0bd2df64afbc26226845",
+    "slot_hash": "b3a9e7ca713ddd38a8f43ca30575553a3bd514f61aec7774ca176f7190f9e627",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "B = 5/13. q19 repeats angle A, the 5–12–13 lengths and the two sine/cosine choices. The bold SVG title overruns its 280 px viewport.",
+    "findings": [
+      "Use a different right-triangle triple to preserve the easy sine task and separate it from sat-2-m1-q19 and sat-1-m2-lower-q14. Regenerate all ratios.",
+      "Shorten the visible title to ‘Right triangle ABC’ or make the viewport fit the text. Keep the separate right-angle marker and full description."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q05",
+    "item_hash": "5f78f31c3d6a3c3d0a34793ae5472b233fe8a00c9f5ef953749a1ed0a496b572",
+    "slot_hash": "3212a86939f2bc63b2d616225b4a421a6f836e728529d15543701a6a00ac9e2f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "The answer is 2. The submitted-value note for 1.5 describes (3 − 4)/2 = −0.5. q18 retains 4x + 3y and asks for the same substitution and isolation.",
+    "findings": [
+      "Explain 1.5 as dividing the correct remainder 6 by the x coefficient 4 instead of by the y coefficient 3.",
+      "Keep this easy direct-substitution item and redesign sat-2-m1-q18 so the two items require different reasoning."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q06",
+    "item_hash": "0c90fa19cb483c9ba9682355dca8254303c59f4ab9b7fb91130bab964b29478f",
+    "slot_hash": "1bd28337b94173c67a732fc094b92480d35bf5326af3c25ac506375038952ff4",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "The intersection is x = 4. The documented error for 3 yields 4; both equations are linear, unlike the nonlinear systems sampled at M-AM-03.",
+    "findings": [
+      "Replace the 3 distractor with −4 and label it as reporting the sloped line’s y-intercept, or regenerate distractors if replacing the item.",
+      "Use an easy system with a nonlinear member for the frozen skill. Update the calculator path to plot the actual expressions and read the requested intersection."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q07",
+    "item_hash": "1e8689dec6e24deae10c7ee8071d3b526d0ae3ae0cfe7a61d831690ed4abd219",
+    "slot_hash": "cd2ab2e885233f6f5108b5b4311e14403aab10ecacf4132225b43dedcd3b3dca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "C = 19. The B label suggests using one-third of 8 but its note invents a 5 adjustment. D says to add 30 and 8 but produces 31 with 30 + 1.",
+    "findings": [
+      "Use 11 for reporting y and 38 for stopping at 2x = 38 in place of B and D, and align the rationales, labels and notes."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q08",
+    "item_hash": "25c26d3e85cc8c7db2bc6ca5e12a8a039e85473f8dc663fa3b32059070fd37b9",
+    "slot_hash": "9f37f795a3ceb24c4bef725d0533c0d5608f8c90dd926b98e611d0ec11065bd8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "pass",
+    "note": "C = 5x − 6. Distribution and collection are sound. A drops both constants, B changes −x to +x, and D drops −x. The peers retain different expressions and results.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q09",
+    "item_hash": "1f0e2a022d6d4811388ff2253ede3fc95a17e625c32c6cb56ad362bdd76e1945",
+    "slot_hash": "d2d8ca7385c4b77f46712229152806d27922a1e0348d345ff0f30eefe66ed858",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "The mean is 24 and all bars agree with the description. Reading four counts and averaging assesses data center, while both supplied M-PDA-05 peers ask for probability.",
+    "findings": [
+      "Keep the labeled display if useful and replace the mean task with a probability question with a defined random draw, then recalculate the entry and modeled errors."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q10",
+    "item_hash": "5bc8d975c518794f9e3469415b99952303dd4ee9e39667e28e1a1f62346df10e",
+    "slot_hash": "bbf0be5265230934387348db776e0631a81c02ea00aac9462638af0b05eb3699",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "B = 5. A’s explanation falsely says one hourly charge should be subtracted. D’s calculation gives 8.5, not 9. The item solves an equality in an inequality slot.",
+    "findings": [
+      "Replace the exact-bill question with a budget inequality or bound on paid hours to assess frozen M-A-05.",
+      "Generate options from valid error calculations. If retaining this variant elsewhere, remove A’s false correction and give D as 8.5 or explicitly document its rounding error."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q11",
+    "item_hash": "5cb08aea6ab05cc07ea5af6b40ce45ff8276739b6c83f4ff47711eea4d29e0f3",
+    "slot_hash": "6e6e4ea8e95432c3a1053a03d0e7e66bb1ddf3271ce52bb4c4a5bb5bb98cba4a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "A = 2. B’s stated error yields 1, C’s claimed 3-unit rise over 1 is false, and D = 16 is outside the plot. A straight-line slope misses the nonlinear function skill.",
+    "findings": [
+      "Replace the line-slope task with a graph feature of a nonlinear function for M-AM-01 and redraft every distractor from coordinates or rates the new graph actually shows.",
+      "Use ‘line’ for a straight plot and ensure graph descriptions distinguish endpoint readings from marked points."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q12",
+    "item_hash": "5d979a1b6442fecf206425b5a82f0d6b3b48f4fd3da07826339f9330311dc256",
+    "slot_hash": "5876963eb5d36746cada1fc47f20884fbb883f35aa3b57c95fc990149a47d28e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "The area is 54. The stem and rationale correctly use a right triangle’s base and height, while all four M-GT-04 peers assess circles.",
+    "findings": [
+      "Replace the triangle-area task with a medium circle item and new data, rationale and modeled errors."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q13",
+    "item_hash": "b6297e0231a3035c49293e31c3101ec0698f410a56f7e46b9af0a646315e0f66",
+    "slot_hash": "0d848091a194b53bfdd3c9582be8eea686e897977d750448ce77202fa8968cb2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "pass",
+    "note": "D = 10. Divide by 4 and add 3. A copies the coefficient, B stops at 7, and C adds 2. Related divide-and-isolate peers have different values and results.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q14",
+    "item_hash": "564e2aded349a5fed4050405c710feb165545a390f2d015735a9a032411c98af",
+    "slot_hash": "5aa754b1c5d2cb6022d9085b039a9157a593a12dc539a80fc7d82e78b820a6ed",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "C represents 54%. The stem uses ‘58 percent’ in math mode and the options omit percent signs, leaving the requested numeric unit implicit.",
+    "findings": [
+      "Use 58% and 54% in prose and rationale, and add percent signs to every option or explicitly ask for the answer in percent."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q15",
+    "item_hash": "b278c9e144aac4bff2c58a3911c7e16644db355dd52f027ad382f32154c98e66",
+    "slot_hash": "c95f08903376f851539a13ef574f20570367740b7fc6ccf5873ab48ca657acf1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "B = 7. Choice C = 18 has no reconstructible error calculation. This is a one-step square root with the displayed graph expression already isolated.",
+    "findings": [
+      "Increase the algebra or graph-reading demand for the medium slot while preserving nonlinear equation solving.",
+      "Replace 18 with an option traceable to a specific mistake in the revised equation, and state its calculation in both explanations."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q16",
+    "item_hash": "883bc209ca4420c7e4eba61ce8b144569d9fd5b8b6ecf75964d5439a4424caed",
+    "slot_hash": "88bd1bfd7ad62366303824f7d9d0edbfe5bc2145fc31313bfd567100b6e2c008",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "D = 29. B’s rationale yields 24, the value of C, while C’s stated error yields 41. The same evaluate-from-two-values template recurs in both Form 2 M2 alternatives.",
+    "findings": [
+      "Redesign the hard task with a second reasoning step and a different line from sat-2-m1-q01. Avoid a third instance of the M2 numeric template.",
+      "If using the current data elsewhere, explain B as 19 + 2 = 21 and C as 19 + 5 = 24 in both rationale and metadata."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q17",
+    "item_hash": "7fb73bbccf14bf4c36aa0c201ed3e67effeaf3b06485859e805374aa7990ba5b",
+    "slot_hash": "b65a4313becd1ccb3e1d7dd72898cede2ae21e6d14a7d89e7b4340d06a34626c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "The entry is 19. At x = 0 the identity reduces to 15 + 4, shortcutting the hard algebra. sat-1-m2-lower-q17 uses the same constant-from-identity shortcut.",
+    "findings": [
+      "Ask for a parameter in a variable term or a relation among coefficients that requires comparing nonconstant terms. Rebuild the modeled errors for it."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q18",
+    "item_hash": "285a67a09c8b8ab3208aeae7cb5335fbd2776c04836c72b121b821f588c59650",
+    "slot_hash": "f3785de00ba605fc69cd89677b933924f7469f15857ba8b896214d17192cc28a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "The entry is 5. This hard item repeats q05’s exact coefficients and one substitution followed by subtraction and division.",
+    "findings": [
+      "Keep the linear equation in two variables, but require deriving the given coordinate or relating two points before isolation. Use distinct coefficients from q05."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q19",
+    "item_hash": "4acfc62dd946bf5d0f7ad3c32e0ff8269ea009e105e5e2c92a51c5a5029c0200",
+    "slot_hash": "5d169e0915aa5cd62e7826785430fb57e054662872f593ba95ebe2c1e90a636f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "B = 12/13. This repeats q04’s 5–12–13 angle-A sine task with the legs swapped. The title is clipped, and the hard M-GT-02 item tests a direct trig ratio.",
+    "findings": [
+      "Replace with a hard angles, lines or similarity problem that adds a geometric inference and does not reuse q04’s sides.",
+      "Fit the replacement’s visible SVG title to the viewport, preserve its geometric relationships in the text alternative, and wrap rationale fractions in math delimiters.",
+      "If retaining the current rationale elsewhere, use a hypotenuse-as-opposite tag for C = 13/13 instead of ‘leg-difference’."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q20",
+    "item_hash": "1408fded72fdf2ef10ef0c64701bba01a2bba17e83daad2ac707b9099ce6af65",
+    "slot_hash": "920114332c819d868b7600fc603e7503c8c742ebf80c478abb485e63031dfc54",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "C = 26. Both calculator expressions and all errors evaluate correctly. Division and addition of a fixed amount fit neither hard demand nor the percent-change evidence for M-PDA-02.",
+    "findings": [
+      "Use a percentage-based grouping or reverse-change problem with a meaningful second inference for the hard slot. Regenerate the expressions, key and distractors."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q21",
+    "item_hash": "f22f9ebc05d41e4a0feb87398f67438e71a397636ad12448e8a8957afbac2b88",
+    "slot_hash": "6cff71384789c61145967188a68612140218db51ba777859d3632c98708c86a2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "B = 11. Every term uses the given 3^x = 4 directly, reducing to elementary arithmetic. C = 13 arbitrarily substitutes 7 for 5.",
+    "findings": [
+      "Require deriving a related exponential quantity with exponent laws before evaluating it, so the hard item cannot be answered by direct substitution alone.",
+      "Build the C distractor from an identifiable algebra error. For this printed expression, omitting the denominator after substitution yields 44."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q22",
+    "item_hash": "546e788134f6c705ab61d9fe308bff70d01d0485c777e8f9fd51fc7567b1dc87",
+    "slot_hash": "44b3e6ec2c33108291fbb39eaca665ed6fd8d95ca641d212680d431236ca2865",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d19876b205e771e49b23c9219e69228f239e22e2",
+    "verdict": "revise",
+    "note": "A = −57. B’s explanation gives −60, not −54. Form 1 q22 has the same dependent-system wording, the same −3 multiplier, and the same sign-reversal distractor pattern.",
+    "findings": [
+      "Redesign the dependent-system task to require another inference and change what the student must report. Use different coefficient relationships from sat-1-m1-q22.",
+      "Rebuild distractors with explicit arithmetic. For the printed equations, keeping c = 12 while correctly scaling k gives −9."
+    ]
+  }
+]

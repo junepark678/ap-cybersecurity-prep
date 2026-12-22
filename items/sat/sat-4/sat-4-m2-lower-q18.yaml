@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q18
+slot:
+  number: 18
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: graph-quadratic-line-intersection
+  concept: quadratic-equation
+  evidence_kind: function-graph
+  direction: find-positive-root
+stem:
+- type: paragraph
+  text: Use a graphing tool to find the positive solution of the nonlinear equation \(x^2=2x+3\).
+rationale:
+- type: paragraph
+  text: The curves intersect at \(x=-1\) and \(x=3\), so the positive solution is 3. Algebraically, \(x^2=2x+3\)
+    gives \((x-3)(x+1)=0\); the positive root is \(x=3\).
+distractors:
+- value: '-1'
+  error: selects-negative-root
+  note: Reports the left-hand intersection, which is the negative solution.
+- value: '2'
+  error: uses-line-slope
+  note: Reports the line's slope as the solution instead of finding an intersection.
+- value: '9'
+  error: reports-y-coordinate
+  note: Reports the y-coordinate at the positive intersection rather than its x-coordinate.
+skeleton: Find the positive intersection of a quadratic and a line from a graph and report its x-coordinate
+  numerically.
+params:
+  two: 2
+  three: 3
+task: find the positive solution
+bindings:
+- in: stem
+  text: Use a graphing tool to find the positive solution of the nonlinear equation \(x^2=<<two>>x+<<three>>\).
+- in: path
+  text: x^2-<<two>>*x-<<three>>
+key:
+- '3'
+calculator_path:
+- op: plot
+  expr: x^2-2*x-3
+  reads: The positive x-intercept is 3.
+- op: evaluate
+  expr: 3^2
+  reads: Check the positive solution against the original equation.

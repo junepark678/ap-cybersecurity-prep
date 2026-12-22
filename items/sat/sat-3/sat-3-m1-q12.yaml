@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q12
+slot:
+  number: 12
+  module: m1
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-shifted-square-equation
+  concept: square-roots
+  evidence_kind: symbolic
+  direction: find-greater-solution
+stem:
+- type: paragraph
+  text: The greater solution of \((x-2)^{2}=49\) is what value of \(x\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Taking square roots gives x−2=7 or x−2=−7, so the solutions are 9 and −5.
+    The greater solution is 9. Equivalently, expansion gives x²−4x−45=0=(x−9)(x+5), with greater root
+    9.
+- type: paragraph
+  text: Choice A is incorrect. Takes the negative square-root branch, \(x-2=-7\), giving \(x=-5\), instead of
+    selecting the greater solution.
+- type: paragraph
+  text: Choice B is incorrect. Takes the positive square root of 49 but reports 7 without adding the shift of 2.
+- type: paragraph
+  text: Choice D is incorrect. Takes the positive square root as 7, then adds the shift of 2 twice to
+    get 11.
+distractors:
+- option: A
+  error: takes-negative-square-root-branch
+  note: Uses (x-2=-7), so (x=2-7=-5), instead of selecting the greater solution.
+- option: B
+  error: omits-shift
+  note: Takes the positive square root of 49 but reports 7 without adding the shift of 2.
+- option: D
+  error: adds-shift-twice
+  note: Takes the positive square root as 7, then adds the shift of 2 twice to get 11.
+skeleton: Find the greater solution of a shifted square equation by taking square roots and resolving
+  the two signs.
+params:
+  shift: 2
+  square: 49
+task: what value of \(x\)?
+bindings:
+- in: stem
+  text: The greater solution of \((x-<<shift>>)^{2}=<<square>>\) is what value of \(x\)?
+options:
+  A: −5
+  B: '7'
+  C: '9'
+  D: '11'
+key: C

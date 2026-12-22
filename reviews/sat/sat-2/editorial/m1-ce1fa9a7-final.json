@@ -1,0 +1,46 @@
+[
+  {
+    "item": "sat-2-m1-q10",
+    "item_hash": "3d09ad0efedee6aaa8140ca1359dea5a8054e5d2833c9c3dcdec24519110b46b",
+    "slot_hash": "bbf0be5265230934387348db776e0631a81c02ea00aac9462638af0b05eb3699",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ce1fa9a7e16b2c9efc223769aef48ffdafab17c3",
+    "verdict": "revise",
+    "note": "B matches both inclusive limits. The D rationale calls 12 a fixed addition, but 12b + 8 makes 12 the per-batch amount and 8 the starting volume.",
+    "findings": [
+      "In the D rationale, say that 12 is incorrectly used as the liters added per batch and 8 as the starting volume. Keep the b=6 counterexample, which gives 80 under D versus the allowed actual total of 60."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q21",
+    "item_hash": "be445d3d00be7e18a0f5b287dce860e40919f8bad6c8d59f72c3784759d88b3c",
+    "slot_hash": "6cff71384789c61145967188a68612140218db51ba777859d3632c98708c86a2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ce1fa9a7e16b2c9efc223769aef48ffdafab17c3",
+    "verdict": "revise",
+    "note": "B is correct. The A rationale tests t=3 and then makes a false claim about t=5, although A is 0. Form 1 peer sat-1-m2-lower-q01 supplies the exact intermediate model f(t)=3·2^t.",
+    "findings": [
+      "Rewrite A to use f(0)=3 and g(0)=9. The ratio 64/81 applies at t=3, and f(5)=96 exceeds g(5)=68.34375.",
+      "Change the two stated values of f so they determine a different exponential model from sat-1-m2-lower-q01, then recompute the first integer crossover and rebuild choices and rationales."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q22",
+    "item_hash": "c3313f098fe253599943dbfdc920525fd97828343cfa0dc355a9351a6b1f9f29",
+    "slot_hash": "44b3e6ec2c33108291fbb39eaca665ed6fd8d95ca641d212680d431236ca2865",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ce1fa9a7e16b2c9efc223769aef48ffdafab17c3",
+    "verdict": "pass",
+    "note": "A follows by scaling all coefficients by 1/2 from 10λ=12λ−1. The wrong-choice calculations yield 18, 21 and 72 as claimed. The Form 1 peer gives a coefficient to fix the scale directly.",
+    "findings": []
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "sat-2-m1-q10": "B. The volume is 12 + 8b, with both endpoints allowed, so 36 ≤ 12 + 8b ≤ 76. This means 3 through 8 batches under the count interpretation. The swapped bounds, lower bound and coefficients are distinct.",
+  "sat-2-m1-q21": "B (3). The positive exponential base is 3 since 54/6 = 9 across two steps, so f(t) = 2·3ᵗ. The ratio f(t)/g(t) = (2/9)·2ᵗ increases, is 8/9 at 2 and 16/9 at 3. The strict comparison and least integer are determined."
+}

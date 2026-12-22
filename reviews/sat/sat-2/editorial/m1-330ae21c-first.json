@@ -1,0 +1,15 @@
+{
+  "sat-2-m1-q02": "D (13). The factors give x=13 or x=-7, leaving exactly one positive root. All four options are readable.",
+  "sat-2-m1-q06": "2. The intersection requires x²=4 and x>0. The equation supplies the complete graph information.",
+  "sat-2-m1-q09": "19/32 (also 57/96). The SVG labels and long description agree on 18, 25, 21, 32. The selected weeks total 57 of 96 trays. The alt's last sentence is redundant but the long description supplies all data.",
+  "sat-2-m1-q10": "B. At least two gives n≥2 and the budget means 7+9n≤52. The request for a pair visibly rules out A and D before applying either constraint.",
+  "sat-2-m1-q11": "A (−5). The plotted vertex aligns with x=4 and y=−5 on the SVG grid. The long description names (4,−5) as the low point, preidentifying the exact point students need to locate.",
+  "sat-2-m1-q12": "44. With fountain radius r, the ring gives (r+2)²−r²=32, so r=7. Then 2(22/7)(7)=44. The stated approximation yields an exact integer under the instructions.",
+  "sat-2-m1-q15": "B (7). The graph has roots −1 and 7 from (x−7)(x+1)=0. Its equation correctly moves 7 to the left.",
+  "sat-2-m1-q16": "D (45). Slope is (19−4)/(6−1)=3, hence f(x)=3x+1. Substituting 7 gives f(13)+5=45.",
+  "sat-2-m1-q17": "11. Match constants to get 3m+2n=20. With m+n=7, m=6 and n=1, so the x coefficient 2m−n is 11.",
+  "sat-2-m1-q18": "1.5 (3/2). Plug in (2,3) to get b=4. The intercept values are 6 and 18/4, and their stated difference is 3/2.",
+  "sat-2-m1-q20": "C (10.0). The total return is 2400 dollars and the first account earns 600, leaving 1800 on 18000. The stem asks for the numeric percent.",
+  "sat-2-m1-q21": "B (405). The function multiplies by 45/5=9 every two units, so f(4)=45×9. All positive-constant conditions are consistent.",
+  "sat-2-m1-q22": "A (15). Halve the first equation to match the second equation's y-coefficient; then k=3, c=5 and kc=15."
+}

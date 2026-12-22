@@ -1,0 +1,6 @@
+{
+  "sat-3-m1-q06": "8. The first product contributes 3x-2x=x, and the second contributes -8x+x=-7x. Subtracting gives 8x. The stated 'difference between the areas' is a signed expression, which becomes negative for some permitted x (for instance, x=8). Name the order of subtraction explicitly.",
+  "sat-3-m1-q08": "A (-9). The SVG dot centers and axis labels give f(1)=3 and f(4)=12, and the long description lists the same coordinates among all six points. Subtracting in the printed order gives -9. The labeled grid makes both inputs readable.",
+  "sat-3-m1-q13": "A (-4.0). The two SVG dots and long description agree on (0,3) and (4,1). The slope is -1/2 and the input grows by 8. The stated all-real domain makes extrapolation past the plotted window valid. The description's 'starts' and 'falls to' could be clearer about the window.",
+  "sat-3-m1-q21": "B. Subtracting the line gives x^2-11x+2 with roots (11 minus or plus sqrt(113))/2, approximately 0.185 and 10.815. The upward-opening quadratic is negative between the intersections. Strictly below excludes equality, and rounding the boundaries gives 0.2 and 10.8."
+}

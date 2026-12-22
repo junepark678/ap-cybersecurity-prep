@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-2-r2-lower-q25",
+    "item_hash": "d9452650b6e88154a5793f8acbc12b878575f96ad7d788e33af49136fa2b38ec",
+    "slot_hash": "2f7aec0330c1dc745a0c4d2202d19aa52055bc954f4919fb0a832c64fb7ae7a7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e8009155eb17fe72b36d31851f0cb7b27defa3b3",
+    "verdict": "pass",
+    "note": "A follows from the caption: summer 2024 is the first anniversary, placing installation in 2023, after the December 2022 storage entry. B implies overlap, and C and D point to 2024 and 2022 respectively.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q17",
+    "item_hash": "bf53c433f3b05b9e4818f138ab280d247b4629f5f2af29bed5b866369e4c6a97",
+    "slot_hash": "1e1321f1ff050d12a53d7019124703d73f30933e8e91dabe73840003c23bd564",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e8009155eb17fe72b36d31851f0cb7b27defa3b3",
+    "verdict": "pass",
+    "note": "C supplies subject who and closes the inner after phrase before had traced. A uses object form, B leaves the inner phrase unpaired, and D makes the underlayer the subject of traced and the apparent examiner.",
+    "findings": []
+  }
+]

@@ -1,0 +1,195 @@
+[
+  {
+    "item": "sat-3-m1-q02",
+    "item_hash": "c6c4f7910cba0cd33adc9231d30b64875661c54a148fbed36cea2be776773809",
+    "slot_hash": "b3c42b8b91ce38741dcb618ffc984cd28b2ca01fe7f627917c4a4110ae4c3c33",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "C. The two plotted equations meet at (−1, 1) and (3, 9). A negates the requested x-coordinate, B gives the other x-coordinate, and D gives the rightmost y-coordinate.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q03",
+    "item_hash": "1988a7e679aacfd0286db7ae4aabd393d030fe8d3f392fc63dd0cafce1cb841c",
+    "slot_hash": "22750b1828d8a22ec2167d41ffd00e2a826f5ddd1f12a05199650a1dd1e62e80",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "D. The completed row gives 21/35 = 0.60. A is 14/35, B averages the two conditional rates, and C is 21/40 rounded. Totals and the table text alternative agree.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q04",
+    "item_hash": "679cf6c684a78b3c14c6a044cd2cbbe287a42062c867572a40ce9d9a5d1c4716",
+    "slot_hash": "cf6ddd32a3ab67b2fd67056a4df08d05e91c2acc437cbfcbc979be62e0e0a88c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "A. Radius 3 is clear in the stem, SVG and description. The circumference is 6π. Using area, πr, or πrd yields the three distractors in order.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q05",
+    "item_hash": "d7077def941aa7d1285abfe6c8ab59ad3b015f5f6115b137efdd5fb6f5d0e1f9",
+    "slot_hash": "5141533fff74dcc0e63caf3d830a867cb6ecfcc3891c05ec8ddfb226db2a7576",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "8. Eliminating S gives 11L = 88, then S = 5. The recorded errors yield 5, 11 and 77/11 = 7. The bakery peer shares a purchase structure with different elimination arithmetic.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q06",
+    "item_hash": "dec50e35c096b6eb1bc72cd10398648ae13760b6c5c0e39e0c992eeb35ba70b1",
+    "slot_hash": "bad566d684d0e6f1fc48f62189aab474c2268ff108fb38f0c42013006fed2310",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "revise",
+    "note": "35 by substituting x = 2 and computing 6² − (−1)². A student can earn full credit through arithmetic alone. The assigned equivalent-expression work appears only in an optional rationale.",
+    "findings": [
+      "Require a symbolic equivalence step in the submitted response. For the same easy SPR slot, give a quadratic identity and ask for its linear coefficient after expansion. Use a different polynomial structure from the squared-binomial difference in sat-2-m2-lower-q07 and sat-3-m2-upper-q05."
+    ]
+  },
+  {
+    "item": "sat-3-m1-q08",
+    "item_hash": "ff30b46304756596e7e32e7e9bc5f1d4463e957f621a06532cf8c6584e89ff1d",
+    "slot_hash": "1a0fd65d013c97630cb5583867c4cc044a6116e47989e162d1ae09fc24f9fd5b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "revise",
+    "note": "A. Both accessible and plotted values give 3 − 6 = −3. The curve duplicates sat-3-m2-lower-q07 up to a one-unit vertical shift over x = 0…6, including the queried x = 5. The f label overlaps that marker.",
+    "findings": [
+      "Replace the parabola with a nonlinear graph that differs from sat-3-m2-lower-q07 in shape or horizontal placement and use different queried inputs. Regenerate the options, explanations and coordinate description together.",
+      "Move the f label away from the marked points and curve, particularly the mark used for f(5) in the current graph."
+    ]
+  },
+  {
+    "item": "sat-3-m1-q09",
+    "item_hash": "ef9c5b521919893876cc2c9488751f08c1ed9b546fc8cd8a9034d78dbb2a6989",
+    "slot_hash": "57bce249cb646aa95db6246535c768c7faead25cb17739fb2e2331ec950ae075",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "D. Random assignment makes the comparison more credible. Larger self-selected groups, longer follow-up and matching one measured factor all leave potential differences between groups.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q12",
+    "item_hash": "cef7e327a173d88e622faabe1f5625b70c97972e54e87585142ca6c11c1e77cf",
+    "slot_hash": "46b068949ae9153c94e28e6268a824109e44977fe5c408cd020252f7d86a813b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "C. x = 2 ± 7 gives −5 and 9. A is the other solution, B omits the shift, and D adds it twice. The upper-route peer changes the data and the selected branch.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q13",
+    "item_hash": "e70d17b9ba60912a88003a8bdd84d1f71bf19e7745d6ae040ddb08ce6eac3828",
+    "slot_hash": "a5c3e51d02ee41873aa51f0bff0e5f3d97e612466543f5739372bbb5d925fcf8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "revise",
+    "note": "A. The answer is a single marked ordinate at (4, −2), below the medium demand. C is described as a graph reading at an x-value outside the displayed domain, and D also relies on extrapolating off the graph.",
+    "findings": [
+      "For the medium graph slot, define a linear function for all real inputs, mark two well-separated points, and ask for a value beyond the display so students must infer and use the rate of change. Update the text alternative to state the same plotted points.",
+      "Rebuild the distractors from identifiable mistakes in the revised task, such as reversed rise over run or treating the y-intercept as the requested output. Current C and D use unrequested x-values outside the display."
+    ]
+  },
+  {
+    "item": "sat-3-m1-q16",
+    "item_hash": "bab93da2b80f775497a97bba18fd5ec1af0c8a6716d8317408a0c330c5b0566d",
+    "slot_hash": "6282f4e763e848814374d01671330d55be9e5108a42fd1651f758a627333ab4f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "A. The perpendicular slope is 3/2 and b = 17 − 13.5. The other slope rules and the point-ordinate error give 11, 17 and 30.5. The Form 1 peer asks for the other intercept with different data.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q17",
+    "item_hash": "2c614cf0a1139182b57bb7fac1042fc7e87cb73d4f747a973bcf32a21f3c078f",
+    "slot_hash": "1dd0d2707a4504c6be555458e91088abae60af5eb79c5680ba7ae877874dd454",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "23. Equal outputs at 0 and 4 fix h = 2, then k = −4 and a = 3. The errors give −1, 27 and −31. Peers omit the equal-output data or ask for a different property.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q18",
+    "item_hash": "c0809504f440ee9293fbd862e77ded190e09ca27651c0eea4c08ec86e8e467ba",
+    "slot_hash": "ec2d05699f27eb2974534328f5b4bf1d9c2f4ab5eb9bcac03369286a50a055cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "22. Elimination gives (4, 2), then 4x + 3y = 22. The three stated mistakes give 14, 20 and 28. The upper-route sum item uses a different system and target.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q19",
+    "item_hash": "42fba68d5369dac9bf26c3fdeef79a3c7cfdbb40afe45f2ff876976aa1da6529",
+    "slot_hash": "b278f082f088a05947d0d7132635ba0d88968734d9d8f508bded165758856187",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "pass",
+    "note": "D. The SVG and description identify AB = 25 and AC = 7. BC = 24, so tan A = 24/7. A inverts the ratio, B uses sine and C substitutes 25 − 7 for the missing leg.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q21",
+    "item_hash": "57a6f8a08d8b6777930168d471a602190951b24627ff33e69839a2c0339a4cb8",
+    "slot_hash": "014f203850ed8c55d2262740e13fd6472a17ff33eb533c6c8b5fdf5e4bcf6c36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "525e3e2d6b5446b5b81aa0ac0151754f73c1634c",
+    "verdict": "revise",
+    "note": "B. Both graph methods and factoring give roots 3 and 5. The hard slot reduces to a monic quadratic with integer roots. C and D use unrelated arithmetic and C calls the coefficient 5 a constant.",
+    "findings": [
+      "Increase the demand in the frozen hard graph slot. Use a shifted or factored quadratic and a line with a nontrivial intersection, then ask for the larger x-coordinate to a specified precision. Align the plotted expressions and the rationale.",
+      "Replace C and D with values from identifiable solution errors, such as selecting an intercept of one graph or reading the larger intersection’s y-coordinate. If retaining the current rationale for C, identify 5 as the magnitude of the linear coefficient."
+    ]
+  }
+]
