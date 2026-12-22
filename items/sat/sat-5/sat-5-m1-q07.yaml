@@ -30,7 +30,7 @@ fingerprint:
   direction: find-output
 stem:
 - type: paragraph
-  text: For the line shown, what is the value of (y) when (x=4)?
+  text: For the line shown, what is the value of \(y\) when \(x=4\)?
 - type: figure
 rationale:
 - type: paragraph
@@ -42,7 +42,7 @@ distractors:
   note: Subtracts the intercept instead of adding it, giving 2(4) - 1 = 7.
 - value: '8'
   error: omits-intercept
-  note: Subtracts the starting value from the output calculation, giving (2(4)=8).
+  note: Uses the slope times the input but omits the y-intercept, giving 2(4) = 8.
 - value: '11'
   error: uses-next-gridline
   note: Reads the line one gridline to the right of the requested input, where the output is 11.
@@ -51,10 +51,10 @@ params:
   xval: 4
   slope: 2
   intercept: 1
-task: For the line shown, what is the value of
+task: For the line shown, what is the value of \(y\) when \(x=4\)?
 bindings:
 - in: stem
-  text: For the line shown, what is the value of (y) when (x=<<xval>>)?
+  text: For the line shown, what is the value of \(y\) when \(x=<<xval>>\)?
 - in: figure
   at: curves.line.expr
   text: <<slope>>*x+<<intercept>>
@@ -63,5 +63,5 @@ key:
 figure:
   spec: figures/sat-5-m1-q07.fig.yaml
   svg: figures/sat-5-m1-q07.svg
-  alt: Graph of the curve line on the interval from x = 0 to 6, with no marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 1), rises to (6, 13).
+  alt: Graph of the curve line on the interval from x = 0 to 6, with 1 marked point.
+  long_description: Reading from left to right, the curve line starts at (0, 1), rises to (6, 13). The curve line has the marked points (4, 9) (labelled).
