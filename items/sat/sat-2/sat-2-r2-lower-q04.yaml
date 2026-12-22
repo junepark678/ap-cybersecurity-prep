@@ -21,57 +21,57 @@ provenance:
     family: openai
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+    the item was revised after review, and no published, practice or public-domain material was consulted,
+    quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
   concept: council-authorization-staff-signoff
-  evidence_kind: recorded-approval-with-post-vote-condition
-  direction: approval-granted-subject-to-inspection
+  evidence_kind: council-authorization-and-staff-permit-date
+  direction: inspection-controls-permit-date-and-opening
 passage:
   kind: text
   paragraphs:
-  - At a harbor council meeting, members considered replacing a storm-damaged footbridge. The council
-    recorded a vote authorizing the bridge to open after the anchor bolts passed inspection. Separately,
-    the inspection chief said staff could issue the opening permit only after signing off on the bolts.
-    The chief has not yet signed off, and the bridge remains closed. Under the recorded vote, the council’s
-    authorization is ______.
+  - At a harbor council meeting, members considered reopening a storm-damaged footbridge. They rejected
+    a motion to open it on July 1, then approved a motion authorizing it to open on the date printed
+    on a staff permit, with no further council vote. Staff review inspection reports before dating a
+    permit and leave its date blank when an inspection fails. In effect, the council’s authorization
+    is ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: advisory
-  B: revocable
+  B: pending
   C: immediate
   D: conditional
 key: D
 support:
   quotes:
-  - The council recorded a vote authorizing the bridge to open after the anchor bolts passed inspection
-  - staff could issue the opening permit only after signing off on the bolts
-  - The chief has not yet signed off, and the bridge remains closed
+  - They rejected a motion to open it on July 1, then approved a motion authorizing it to open on the date printed on a staff permit, with no further council vote.
+  - Staff review inspection reports before dating a permit and leave its date blank when an inspection fails.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The vote authorizes opening only after the bolts pass inspection. That condition
-    comes from the council itself. The chief separately explains when staff may issue the permit.
+  text: Choice D is correct. The council authorized opening on the date staff enter on the permit and
+    ruled out another council vote. Since staff leave the date blank when an inspection fails, the
+    authorization takes effect only when inspection permits staff to date the permit; the reader must
+    connect the two motions to infer that condition.
 - type: paragraph
   text: Choice A is incorrect. An advisory vote would offer guidance. This vote authorizes the bridge
-    to open once the bolts pass inspection.
+    to open on a specified permit date without another council vote.
 - type: paragraph
-  text: Choice B is incorrect. Revocable describes a decision that can be withdrawn. The vote specifies
-    a prerequisite for opening and says nothing about withdrawal.
+  text: 'Choice B is incorrect. Pending could suggest the council still must approve opening later. That
+    reading fails at “with no further council vote”: the council has already authorized opening. Staff
+    dating the permit records the date administratively; it is not a second council approval.'
 - type: paragraph
-  text: Choice C is incorrect. The vote requires the bolts to pass inspection before the bridge can open.
-    It gives no permission to open at once.
+  text: Choice C is incorrect. The rejected motion proposed a fixed July 1 opening, while the adopted
+    motion ties opening to a date staff can enter only when inspection reports support it.
 distractors:
 - option: A
   error: nonbinding-guidance
-  note: An advisory vote would offer guidance. This vote authorizes the bridge to open once the bolts
-    pass inspection.
+  note: An advisory vote would offer guidance. The adopted motion authorizes opening on the staff permit date without another council vote.
 - option: B
-  error: withdrawable-authorization
-  note: Revocable describes a decision that can be withdrawn. The vote specifies a prerequisite for opening
-    and says nothing about withdrawal.
+  error: second-approval-misreading
+  note: 'Pending could suggest the council still must approve opening later. That reading fails at “with no further council vote”: staff dating the permit is administrative, not a second council approval.'
 - option: C
   error: premature-effect
-  note: The vote requires the bolts to pass inspection before the bridge can open. It gives no permission
-    to open at once.
+  note: The rejected motion proposed a fixed July 1 opening; the adopted motion ties opening to the permit date staff can enter when inspection reports support it.
