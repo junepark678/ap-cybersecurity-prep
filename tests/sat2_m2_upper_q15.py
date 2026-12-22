@@ -188,6 +188,12 @@ def check_q18(item=None):
         [Fraction(d["value"]) for d in item["distractors"]] == [49, 45, 12],
         "q18 distractors changed",
     )
+    need(
+        u_target**power == 49
+        and u_target**power - factor * x == 45
+        and x**power + shift - factor * u_target == 12,
+        "q18 distractor calculations do not reproduce stated errors",
+    )
     return record(
         "exact",
         "Infer the unknown coefficient from g(1)=12, then evaluate g(4) directly and by expansion.",

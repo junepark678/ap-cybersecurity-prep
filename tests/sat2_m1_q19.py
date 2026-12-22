@@ -191,8 +191,10 @@ def q22(item=None):
     options = numeric_options(item)
     keyed(item, [key for key, val in options.items() if val == value])
     need(
-        options["B"] == k * (multiplier * k) and options["C"] == a * b and options["D"] == a * rhs,
-        "q22 distractors do not reproduce",
+        options["B"] == k * (multiplier * k)
+        and options["C"] == k * (multiplier * k + offset)
+        and options["D"] == a * (multiplier * a),
+        "q22 distractors do not reproduce the stated relation and scaling errors",
     )
     return record(
         "exact",
