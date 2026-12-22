@@ -188,7 +188,7 @@ parts:
           Find the global maximum and global minimum kiln temperatures on the full trial interval.
           Prove that your list includes every interior critical time, then justify both extrema by
           comparing the endpoint temperatures and the temperatures at all interior critical times.
-          Give each temperature and the time when it occurs to three decimal places with units.
+          Show your temperature setup. Give each temperature and the time when it occurs to three decimal places with units.
     task: 'Find the global maximum and global minimum kiln temperatures on the full trial interval.'
     skeleton: Find every interior zero of the temperature rate, evaluate the temperature at those times and both endpoints, and compare all candidate values.
     bindings:
@@ -268,23 +268,22 @@ parts:
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Shows the temperature setup, such as \(T(t)=720+\int_0^t r(s)\,ds\), and compares
-          both endpoints and both interior critical times. Identifies the global maximum
-          \(738.466\) °C at \(t=7.435\) min and minimum \(690.348\) °C at \(t=14.000\) min.
-          Accept 690.348 rounded or 690.347 truncated for the minimum. Longer decimal
-          temperatures and times earn credit when they match the unrounded values in their first
-          three decimal places; rounding and truncation are both accepted. Require units and times.
+          Shows the temperature setup, such as \(T(t)=720+\int_0^t r(s)\,ds\), and accounts for both
+          endpoints and both interior critical times. Sign-based monotonicity comparisons are
+          accepted; justify remaining comparisons with the setup. Maximum \(738.466\) °C at
+          \(7.435\) min; minimum \(690.348\) °C at \(14.000\) min. Accept 690.348 rounded or
+          690.347 truncated. Longer values must match the unrounded value to three decimals.
+          Require units and times.
         not_earned: Compares rates instead of temperatures, omits a required candidate, or gives either global extremum or its time incorrectly.
         depends: {rule: requires, point: c1}
         methods: [closed-interval-extrema, monotonic-interval-extrema]
         examples:
           earning:
             response: >-
-              \(r''<0\) on \((0,\pi/0.36)\); \(r(0)<0<r(4),r(8)<0\): concavity, two
-              roots; \(r<0\) on \([\pi/0.36,14]\). \(T'=r=0\) at
-              \(0.780,7.435\). \(T(t)=720+\int_0^t r(s)\,ds\):
-              \((t,T)=(0,720.000),(0.780,719.303),(7.435,738.466),(14,690.348)\).
-              Max \(738.466\) °C, \(t=7.435\); min \(690.348\) °C, \(t=14\).
+              \(r<0\); \(r(0)<0<r(4),r(8)<0\); \(r<0\) after \(\pi/0.36\).
+              \(T'=r=0\) at \(0.780,7.435\); \(T(t)=720+\int_0^t r(s)\,ds\). Monotonicity compares adjacent values.
+              \(T(0)=720.000,T(t_1)=719.303,T(t_2)=738.466,T(14)=690.348\).
+              Max \(738.466\) °C at \(7.435\) min; min \(690.348\) °C at \(14.000\) min.
             verdict: >-
               Earned: compares all endpoint and critical-point temperatures to establish both global extrema.
           not_earning:

@@ -300,14 +300,17 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     prompt = " ".join(block.get("text", "") for block in c["stem"])
     need(
         "Prove that your list includes every interior critical time" in prompt
+        and "Show your temperature setup" in prompt
         and "Shows the temperature setup" in c3["earns"]
-        and r"T(t)=720+\int_0^t r(s)\,ds" in c3["earns"],
+        and r"T(t)=720+\int_0^t r(s)\,ds" in c3["earns"]
+        and "monotonicity comparisons" in c3["earns"]
+        and "remaining comparisons" in c3["earns"],
         "c: prompt and scoring criterion must require completeness and temperature setup",
     )
     need(
         minimum["truncated"] in c3["earns"]
-        and "Longer decimal" in c3["earns"]
-        and "unrounded values in their first three decimal places" in c3["earns"],
+        and "Longer values" in c3["earns"]
+        and "unrounded value to three decimals" in c3["earns"],
         "c: require the unrounded decimal prefix for longer answers",
     )
     example = c3["examples"]["earning"]["response"]
@@ -317,10 +320,13 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "c: scoring example must compare the four candidate temperatures at the correct times",
     )
     need(
-        r"r''<0" in example
-        and r"T'=r=0" in example
-        and r"T(t)=720+\int_0^t r(s)\,ds" in example,
-        "c: earning example must prove completeness and show the temperature setup",
+        "Monotonicity" in example
+        and r"T(t)=720+\int_0^t r(s)\,ds" in example
+        and r"738.466\) °C" in example
+        and r"7.435\) min" in example
+        and r"690.348\) °C" in example
+        and r"14.000\) min" in example,
+        "c: earning example must show setup, comparisons, extrema and units",
     )
 
     # Part (d): compare analytic slopes against a numerical derivative and its average integral.
@@ -409,7 +415,7 @@ def test_longer_decimals_use_the_reference_prefix() -> None:
     item = load(ID)
     point = part_of(item, "c")["rubric"][2]
     point["earns"] = point["earns"].replace(
-        "unrounded values in their first three decimal places", "rounded values"
+        "unrounded value to three decimals", "rounded values"
     )
     with pytest.raises(CheckFailure, match="unrounded decimal prefix"):
         check(item)
