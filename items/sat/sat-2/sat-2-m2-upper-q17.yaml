@@ -30,31 +30,31 @@ fingerprint:
   direction: evaluate-function
 stem:
 - type: paragraph
-  text: A linear function \(f\) has \(f(-1)+2f(2)=42\) and \(f(2)-f(-1)=15\). What is the value of \(f(4)\)?
+  text: A linear function \(f\) has \(f(-1)+2f(2)=54\) and \(f(2)-f(-1)=15\). What is the value of \(f(4)\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. Let \(u=f(-1)\) and \(v=f(2)\). The relations give \(u+2v=42\) and \(v-u=15\), so \(3u+30=42\), \(u=4\), and \(v=19\). The slope is \((19-4)/(2-(-1))=5\), so advancing five input units gives \(f(4)=4+5(5)=29\). As a check, the line is \(f(x)=5x+9\), which satisfies both given output relations and gives \(f(4)=29\).
+  text: Choice A is correct. Let \(u=f(-1)\) and \(v=f(2)\). The relations give \(u+2v=54\) and \(v-u=15\), so \(3u+30=54\), \(u=8\), and \(v=23\). The slope is \((23-8)/(2-(-1))=5\), so advancing five input units gives \(f(4)=8+5(5)=33\). As a check, the line is \(f(x)=5x+13\), which satisfies both given output relations and gives \(f(4)=33\).
 - type: paragraph
-  text: Choice B is incorrect. After recovering \(f(-1)=4\) and slope 5, counting both endpoints as steps gives six instead of five input units, so \(4+5(6)=34\).
+  text: Choice B is incorrect. After recovering \(f(-1)=8\) and slope 5, counting both endpoints as steps gives six instead of five input units, so \(8+5(6)=38\).
 - type: paragraph
-  text: Choice C is incorrect. The target is five input units after −1. Adding the already-used three-unit interval from −1 to 2 again gives \(4+5(5+3)=44\).
+  text: Choice C is incorrect. The target is five input units after −1. Adding the already-used three-unit interval from −1 to 2 again gives \(8+5(5+3)=48\).
 - type: paragraph
-  text: Choice D is incorrect. Treating the output difference 15 across the known interval as the slope itself gives \(f(4)=f(-1)+15(4-(-1))=4+15(5)=79\).
+  text: Choice D is incorrect. Treating the output difference 15 across the known interval as the slope itself gives \(f(4)=f(-1)+15(4-(-1))=8+15(5)=83\).
 distractors:
 - option: B
   error: counts-extra-interval
-  note: Counts six input units from −1 to 4 instead of five, and computes 4+5(6)=34.
+  note: Counts six input units from −1 to 4 instead of five, and computes 8+5(6)=38.
 - option: C
   error: double-counts-known-interval
-  note: Adds the three-unit known interval from −1 to 2 to the five-unit target interval from −1 to 4, and computes 4+5(5+3)=44.
+  note: Adds the three-unit known interval from −1 to 2 to the five-unit target interval from −1 to 4, and computes 8+5(5+3)=48.
 - option: D
   error: uses-output-difference-as-slope
-  note: Uses the known output difference 15 as the slope, and computes 4+15(4-(-1))=79.
+  note: Uses the known output difference 15 as the slope, and computes 8+15(4-(-1))=83.
 skeleton: Infer a linear function rate from a difference of outputs, then evaluate it at another input.
 params:
   xone: -1
   weight: 2
-  weighted_sum: 42
+  weighted_sum: 54
   xtwo: 2
   ytwo: 15
   xquery: 4
@@ -64,8 +64,8 @@ bindings:
   text: A linear function \(f\) has \(f(<<xone>>)+<<weight>>f(<<xtwo>>)=<<weighted_sum>>\) and \(f(<<xtwo>>)-f(<<xone>>)=<<ytwo>>\).
     What is the value of \(f(<<xquery>>)\)?
 options:
-  A: '29'
-  B: '34'
-  C: '44'
-  D: '79'
+  A: '33'
+  B: '38'
+  C: '48'
+  D: '83'
 key: A

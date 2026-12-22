@@ -136,7 +136,7 @@ def check_q17(item=None):
         ],
     )
     need(
-        (x1, weight, weighted_sum, x2, difference, xq) == (-1, 2, 42, 2, 15, 4),
+        (x1, weight, weighted_sum, x2, difference, xq) == (-1, 2, 54, 2, 15, 4),
         "q17 data changed",
     )
     # First infer both anchor outputs from the two output relations.
@@ -147,7 +147,7 @@ def check_q17(item=None):
     intercept = y1 - slope * x1
     answer_from_line = slope * xq + intercept
     need(
-        (y1, y2, slope, answer_from_anchor, answer_from_line) == (4, 19, 5, 29, 29),
+        (y1, y2, slope, answer_from_anchor, answer_from_line) == (8, 23, 5, 33, 33),
         "q17 anchor inference or evaluation is wrong",
     )
     need(
@@ -158,7 +158,7 @@ def check_q17(item=None):
     opts = numeric_options(item)
     keyed(item, [k for k, value in opts.items() if value == answer_from_anchor])
     need(
-        opts == {"A": Fraction(29), "B": Fraction(34), "C": Fraction(44), "D": Fraction(79)},
+        opts == {"A": Fraction(33), "B": Fraction(38), "C": Fraction(48), "D": Fraction(83)},
         "q17 options changed",
     )
     need(
