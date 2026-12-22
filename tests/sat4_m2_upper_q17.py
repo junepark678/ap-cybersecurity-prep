@@ -131,13 +131,7 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
 def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q19") if item is None else item
     ac, an, bc, bn, cc, cn = checks.inputs(
-        item,
-        "ac",
-        "an",
-        "bc",
-        "bn",
-        "cc",
-        "cn",
+        item, "ac", "an", "bc", "bn", "cc", "cn",
         task="what is the probability that the participant attended Workshop A?",
         bindings=[
             checks.bound("stem", "Workshop", "1.columns.0"),
@@ -155,23 +149,21 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     answer = Fraction(ac, ac + bc)
-    independent = Fraction(ac, bc) / (1 + Fraction(ac, bc))
-    checks.need(
-        answer == independent == Fraction(3, 8), "conditional probability calculations disagree"
-    )
+    ratio_share = Fraction(1, 1 + Fraction(bc, ac))
+    checks.need(answer == ratio_share == Fraction(7, 20), "conditional share methods disagree")
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == answer])
     wrong = {
         "includes-workshop-c": Fraction(ac, ac + bc + cc),
-        "reverses-conditional-counts": Fraction(ac, ac + an),
-        "misreads-table-entry": Fraction(ac + bn, 40),
+        "uses-a-row-rate": Fraction(round(1000 * ac / (ac + an)), 1000),
+        "reverses-conditional-counts": Fraction(round(1000 * an / (an + bn)), 1000),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "12/(12+20)=3/8",
-        ["restrict and count", "conditional share of completed A/B"],
+        "14/(14+26)=7/20",
+        ["restrict completed counts to A/B", "convert the A:B ratio to a share"],
         [answer],
     )
 
@@ -182,43 +174,37 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "opp",
         "adj",
-        task="What is the value of sin theta?",
+        task="What is the sine of theta to the nearest thousandth?",
         bindings=[
             checks.bound(
                 "stem",
-                (
-                    "A right triangle has an acute angle "
-                    r"\(\theta\) with \(\tan\theta=<<opp>>/<<adj>>\). "
-                    "What is the value of sin theta?"
-                ),
+                r"A right triangle has an acute angle \(\theta\) with "
+                r"\(\tan\theta=<<opp>>/<<adj>>\). "
+                "What is the sine of theta to the nearest thousandth?",
             )
         ],
     )
     hyp2 = o * o + j * j
-    sine2 = o * o / hyp2
-    hyp = 13
-    checks.need(
-        hyp2 == 169 and Fraction(o, hyp) == Fraction(12, 13), "triangle ratio calculation failed"
-    )
-    value = Fraction(12, 13)
+    hyp = isqrt(int(hyp2))
+    checks.need(hyp * hyp == hyp2, "hypotenuse is not integral")
+    exact_sine = Fraction(o, hyp)
+    value = Fraction(round(1000 * o / hyp), 1000)
+    tangent_identity = Fraction(o * o, o * o + j * j)
+    checks.need(exact_sine**2 == tangent_identity and o > 0, "sine identity disagrees")
     options = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in options.items() if v == Fraction(923, 1000)])
+    checks.keyed(item, [k for k, v in options.items() if v == value])
     wrong = {
-        "uses-adjacent-leg": Fraction(385, 1000),
-        "uses-tangent-as-sine": Fraction(417, 1000),
-        "adds-legs-for-hypotenuse": Fraction(706, 1000),
+        "uses-adjacent-leg": Fraction(round(1000 * j / hyp), 1000),
+        "uses-reciprocal-tangent": Fraction(round(1000 * j / o), 1000),
+        "adds-legs-for-hypotenuse": Fraction(round(1000 * o / (o + j)), 1000),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
-    checks.need(
-        Fraction(str(round(float(value), 3))) == Fraction(923, 1000)
-        and sine2 == Fraction(144, 169),
-        "rounded sine differs",
-    )
     return checks.record(
         "exact",
-        "5-12-13 triangle gives sin=12/13",
-        ["Pythagorean theorem and sine", "recognize 5-12-13 ratio"],
+        "15-8-17 gives sin θ=15/17≈0.882",
+        ["Pythagorean theorem then sine ratio", "derive sin² from tan²/(1+tan²)"],
+        [value],
     )
 
 

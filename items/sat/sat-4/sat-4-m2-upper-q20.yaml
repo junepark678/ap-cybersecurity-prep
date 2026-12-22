@@ -24,47 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: recover-trigonometric-ratio
+  task_shape: recover-sine-from-tangent-legs
   concept: right-triangle-ratios
   evidence_kind: leg-ratio
   direction: find-sine
 stem:
 - type: paragraph
-  text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=12/5\). What is the value of
-    sin theta?
+  text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=15/8\). What is the sine of theta to the nearest thousandth?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Since tan(theta)=12/5, the opposite and adjacent legs can be taken as 12
-    and 5. The hypotenuse is sqrt(12²+5²)=13. Therefore sin(theta)=opposite/hypotenuse=12/13≈0.923. Checking
-    with the 5–12–13 right triangle confirms the ratio.
+  text: Choice D is correct. The opposite and adjacent legs are 15 and 8. The hypotenuse is sqrt(15²+8²)=17,
+    so sin θ=15/17. Also, sin²θ=tan²θ/(1+tan²θ)=(15/8)²/(1+(15/8)²)=225/289; since θ is acute, sin θ=15/17.
 - type: paragraph
-  text: 'Choice A is incorrect. Uses the adjacent leg as the numerator: 5/13≈0.385.'
+  text: Choice A is incorrect. Uses the adjacent leg as the numerator, giving cos θ=8/17≈0.471.
 - type: paragraph
-  text: 'Choice B is incorrect. Uses the tangent ratio as sine: 5/12≈0.417.'
+  text: Choice B is incorrect. Reports the reciprocal of the given tangent, 8/15≈0.533, as the sine.
 - type: paragraph
-  text: Choice C is incorrect. Adds the legs to estimate the hypotenuse, then gets 12/(12+5)=12/17≈0.706.
+  text: Choice C is incorrect. Adds the legs to estimate the hypotenuse, then gives 15/(15+8)=15/23≈0.652.
 distractors:
 - option: A
   error: uses-adjacent-leg
-  note: 'Uses the adjacent leg as the numerator: 5/13≈0.385.'
+  note: Uses the adjacent leg as the numerator, giving cos θ=8/17≈0.471.
 - option: B
-  error: uses-tangent-as-sine
-  note: 'Uses the tangent ratio as sine: 5/12≈0.417.'
+  error: uses-reciprocal-tangent
+  note: Reports the reciprocal of the given tangent, 8/15≈0.533, as the sine.
 - option: C
   error: adds-legs-for-hypotenuse
-  note: Adds the legs to estimate the hypotenuse, then gets 12/(12+5)=12/17≈0.706.
-skeleton: Use the tangent ratio to identify legs, then the Pythagorean theorem and the sine ratio.
+  note: Adds the legs to estimate the hypotenuse, then gives 15/(15+8)=15/23≈0.652.
+skeleton: Use a tangent ratio to identify the legs, then apply the Pythagorean theorem and the sine ratio.
 params:
-  opp: 12
-  adj: 5
-task: What is the value of sin theta?
+  opp: 15
+  adj: 8
+task: What is the sine of theta to the nearest thousandth?
 bindings:
 - in: stem
   text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=<<opp>>/<<adj>>\). What is the
-    value of sin theta?
+    sine of theta to the nearest thousandth?
 options:
-  A: '0.385'
-  B: '0.417'
-  C: '0.706'
-  D: '0.923'
+  A: '0.471'
+  B: '0.533'
+  C: '0.652'
+  D: '0.882'
 key: D
