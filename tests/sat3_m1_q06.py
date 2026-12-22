@@ -94,55 +94,58 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q08") if item is None else item
-    left, right, axis = checks.inputs(
+    left, right, linear, constant = checks.inputs(
         item,
         "x_left",
         "x_right",
-        "axis",
-        task="What is the value of f(2) − f(5)?",
+        "linear",
+        "constant",
+        task="What is the value of f(1) − f(4)?",
         bindings=[
             checks.bound(
                 "stem",
                 "The graph shows the function f. What is the value of f(<<x_left>>) − "
                 "f(<<x_right>>)?",
             ),
-            checks.bound("figure", "(x-<<axis>>)*(x-<<axis>>)+2", "curves.f.expr"),
+            checks.bound("figure", "x*x<<linear>>*x+<<constant>>", "curves.f.expr"),
             checks.bound("figure", "f", "curves.f.label"),
         ],
     )
     spec = checks.load_yaml(BASE / item["figure"]["spec"])
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure spec")
-    checks.need(spec["curves"][0]["expr"] == f"(x-{axis})*(x-{axis})+2", "graph expression changed")
+    expr = f"x*x{linear}*x+{constant}"
+    checks.need(spec["curves"][0]["expr"] == expr, "graph expression changed")
     description = item["figure"]["long_description"]
     checks.need(
         description == sat_figures.describe_long(spec),
-        "long description differs from the plot specification",
+        "long description differs from plot",
     )
-    for x in range(7):
-        y = (x - axis) ** 2 + 2
+    for x in range(6):
+        y = x * x + linear * x + constant
         checks.need(f"({x}, {y})" in description, f"description omits plotted point ({x}, {y})")
-    fl, fr = (left - axis) ** 2 + 2, (right - axis) ** 2 + 2
+    fl, fr = left * left + linear * left + constant, right * right + linear * right + constant
     difference = fl - fr
-    checks.need((fl, fr, difference) == (3, 6, -3), "graph evaluations or difference disagree")
-    opts = item["options"]
-    checks.keyed(item, [k for k, v in opts.items() if Fraction(v.replace("−", "-")) == difference])
-    opts = checks.numeric_options(item)
-    checks.need(list(opts.values()) == sorted(opts.values()), "numeric choices are not increasing")
+    factored = (left - right) * (left + right + linear)
+    checks.need((fl, fr, difference, factored) == (3, 12, -9, -9), "graph evaluations disagree")
+    options = checks.numeric_options(item)
+    checks.keyed(item, [key for key, value in options.items() if value == difference])
+    checks.need(
+        list(options.values()) == sorted(options.values()),
+        "numeric choices are not increasing",
+    )
     wrong = {
         "reverses-output-order": fr - fl,
         "adds-instead-of-subtracting": fl + fr,
-        "reports-y-intercept": axis**2 + 2,
+        "reports-y-intercept": constant,
     }
-    for d in item["distractors"]:
-        checks.need(
-            opts[d["option"]] == wrong[d["error"]],
-            f"unreproduced {d['error']}",
-        )
+    for distractor in item["distractors"]:
+        checks.need(options[distractor["option"]] == wrong[distractor["error"]],
+                    f"unreproduced {distractor['error']}")
     return checks.record(
         "exact",
         f"f({left})={fl}, f({right})={fr}, difference={difference}",
-        ["read plotted coordinates", "evaluate quadratic rule and subtract"],
+        ["read the two plotted coordinates", "factor the quadratic difference"],
     )
 
 
@@ -319,7 +322,7 @@ def test_q09_changed_study_design_prompt_rejected() -> None:
     [
         (q06, "sat-3-m1-q06", "xval"),
         (q07, "sat-3-m1-q07", "coef"),
-        (q08, "sat-3-m1-q08", "axis"),
+        (q08, "sat-3-m1-q08", "x_left"),
         (q09, "sat-3-m1-q09", "weeks"),
         (q10, "sat-3-m1-q10", "total"),
         (q11, "sat-3-m1-q11", "width"),
