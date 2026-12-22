@@ -30,35 +30,35 @@ fingerprint:
   direction: solve-variable
 stem:
 - type: paragraph
-  text: A charges \(1.5(4x-6)+0.5+F\); B charges \(1.25(4x+8)+21.5\). The unknown fee \(F\) makes prices match at 10 units. Find \(x\) when A exceeds B by 6 dollars.
+  text: A charges \(1.5(4x-6)+0.5+Fx\), with per-unit surcharge \(F\); B charges \(1.25(4x+8)+21.5\). Prices match at 10 units. Find \(x\) when A exceeds B by 24 dollars.
 rationale:
 - type: paragraph
-  text: 'The first quote simplifies to \(6x-\frac{17}{2}+F\), while the second is \(5x+\frac{63}{2}\). Their equality at \(x=10\) gives \(60-\frac{17}{2}+F=50+\frac{63}{2}\), so \(F=30\). With that fee, the first quote minus the second is \(x-10\). Requiring this difference to be 6 gives \(x=16\). At that order size the quotes are \(\frac{235}{2}\) and \(\frac{223}{2}\), a difference of 6. The exact response is 16.'
+  text: 'A simplifies to \((6+F)x-\frac{17}{2}\), and B to \(5x+\frac{63}{2}\). Equality at \(x=10\) gives \((6+F)10-\frac{17}{2}=50+\frac{63}{2}\), so \(F=3\). The difference A−B is then \(4x-40\). Requiring A to exceed B by 24 dollars gives \(4x-40=24\), so \(x=16\). At that order size the quotes are \(\frac{343}{2}\) and \(\frac{295}{2}\), a difference of 24. The exact response is 16.'
 distractors:
   - value: '10'
     error: stops-at-calibration
-    note: Finds the order size at which the quotes are equal but does not impose the requested 6-dollar difference.
+    note: Finds the order size at which the quotes are equal but does not impose the requested 24-dollar difference.
   - value: '4'
     error: reverses-price-gap
-    note: Reverses which quote is higher and solves (x-10=-6), giving (x=4).
+    note: Reverses which quote is higher and solves (4x-40=-24), giving (x=4).
   - value: '6'
     error: ignores-initial-price-difference
-    note: Treats the requested price difference as the order size instead of accounting for the difference already present at 0 units.
-skeleton: Infer a fixed fee from a known equality, then model and solve a second price-difference condition.
+    note: Treats the requested 24-dollar difference as the order size, without using the inferred surcharge to determine the 4-dollar-per-unit difference in rates.
+skeleton: Infer a per-unit surcharge from a known equality, then model and solve a second price-difference condition.
 params:
   leftmult: 1.5
   leftcoef: 4
   leftsub: 6
   leftadd: 0.5
   calibration_order: 10
-  requested_gap: 6
+  requested_gap: 24
   rightmult: 1.25
   rightcoef: 4
   rightconst: 8
   rightadd: 21.5
-task: Find \(x\) when A exceeds B by 6 dollars.
+task: Find \(x\) when A exceeds B by 24 dollars.
 bindings:
 - in: stem
-  text: A charges \(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>+F\); B charges \(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\). The unknown fee \(F\) makes prices match at <<calibration_order>> units. Find \(x\) when A exceeds B by <<requested_gap>> dollars.
+  text: A charges \(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>+Fx\), with per-unit surcharge \(F\); B charges \(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\). Prices match at <<calibration_order>> units. Find \(x\) when A exceeds B by <<requested_gap>> dollars.
 key:
 - '16'
