@@ -30,12 +30,10 @@ fingerprint:
   direction: find-linear-coefficient
 stem:
 - type: paragraph
-  text: For \(x>4\), the difference between the areas of two rectangular beds with side lengths
-    \(x+3\), \(x-2\) and \(2x+1\), \(x-4\) meters is \((x+3)(x-2)-(2x+1)(x-4)\).
-    After expanding, what is the coefficient of \(x\)?
+  text: For \(x>4\), the first bed has side lengths \(x+3\) and \(x-2\), and the second has side lengths \(2x+1\) and \(x-4\). The first bed’s area minus the second bed’s area is \((x+3)(x-2)-(2x+1)(x-4)\). What is the coefficient of \(x\)?
 rationale:
 - type: paragraph
-  text: Expanding gives \(x^2+x-6-(2x^2-7x-4)=-x^2+8x-2\), so the coefficient of
+  text: The first bed’s area is \(x^2+x-6\), and the second bed’s area is \(2x^2-7x-4\). Subtracting the second bed’s area from the first gives \(x^2+x-6-(2x^2-7x-4)=-x^2+8x-2\), so the coefficient of
     \(x\) is 8. Equivalently, the first product contributes 1 to the linear coefficient,
     and subtracting the second product's coefficient of −7 contributes 7 more.
 distractors:
@@ -58,8 +56,6 @@ params:
 task: coefficient of
 bindings:
 - in: stem
-  text: For \(x>4\), the difference between the areas of two rectangular beds with side lengths
-    \(x+<<a>>\), \(x-<<b>>\) and \(<<c>>x+<<d>>\), \(x-<<e>>\) meters is
-    \((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\). After expanding, what is the coefficient of \(x\)?
+  text: For \(x>4\), the first bed has side lengths \(x+<<a>>\) and \(x-<<b>>\), and the second has side lengths \(<<c>>x+<<d>>\) and \(x-<<e>>\). The first bed’s area minus the second bed’s area is \((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\). What is the coefficient of \(x\)?
 key:
 - '8'
