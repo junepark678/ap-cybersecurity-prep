@@ -20,50 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: parallel-series
-  concept: controlled-variables
+  task_shape: verb-form
+  concept: simple-past-measurement
   evidence_kind: procedure-details
-  direction: complete-list
+  direction: past-event
 passage:
   kind: text
   paragraphs:
-  - A coastal lab tracks how salt affects seed germination. Researchers place equal numbers of bean seeds
-    in trays with fresh water, mild brine, or concentrated brine. After five days, they count the seeds
-    that have sprouted. The procedure keeps light, temperature, and tray size constant, allowing the team
-    to compare the effect of salt concentration.
+  - At the observatory, technicians compared readings from a newly installed air-quality sensor
+    with those from a calibrated reference monitor. The sensor had been checked indoors before it
+    was mounted beside the station roof. During the first outdoor trial, a loose cable interrupted
+    several readings, so the team repeated the measurement after reconnecting it. The second run
+    produced a complete record for every scheduled interval.
 stem:
 - type: paragraph
-  text: Each tray receives the same number of seeds, the same light, and the same ______ of water.
+  text: During the repeat trial, the sensors ______ complete readings at every scheduled interval.
 options:
-  A: has
-  B: extent
-  C: degree
-  D: volume
+  A: produces
+  B: producing
+  C: has produced
+  D: produced
 key: D
 support:
   quotes:
-  - A coastal lab tracks how salt affects seed ge
-  convention: controlled-conditions
+  - The second run produced a complete record for every scheduled interval.
+  convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice D is correct. The parallel list names three controlled conditions; volume is the amount
-    of water and fits the comparison.
+  text: Choice D is correct. Produced is the finite simple-past verb that agrees with sensors and
+    fits the completed trial.
 - type: paragraph
-  text: Choice A is incorrect. Variety names kinds, not a controlled amount.
+  text: Choice A is incorrect. Produces is singular and does not agree with plural sensors.
 - type: paragraph
-  text: Choice B is incorrect. Pressure is not the quantity of water dispensed.
+  text: Choice B is incorrect. Producing is a participle and leaves the sentence without a finite
+    verb.
 - type: paragraph
-  text: Choice C is incorrect. Clarity describes transparency, which the procedure does not measure.
+  text: Choice C is incorrect. Has produced is singular and does not agree with plural sensors.
 distractors:
 - option: A
-  error: category-confusion
-  note: Variety names kinds, not a controlled amount.
+  error: present-tense
+  note: Produces is singular and does not agree with plural sensors.
 - option: B
-  error: wrong-measure
-  note: Pressure is not the quantity of water dispensed.
+  error: past-progressive
+  note: Producing is a participle and leaves the sentence without a finite verb.
 - option: C
-  error: irrelevant-property
-  note: Clarity describes transparency, which the procedure does not measure.
+  error: past-perfect
+  note: Has produced is singular and does not agree with plural sensors.

@@ -20,51 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: addition-of-distinct-benefit
-  evidence_kind: two-schedule-findings
-  direction: contrastive-addition
+  task_shape: verb-form
+  concept: simple-past-plural-subject
+  evidence_kind: restoration-notes
+  direction: past-sequence
 passage:
   kind: text
   paragraphs:
-  - 'A school tests two schedules for its library: one keeps the room open later on fewer days, while
-    the other adds a short evening period every weekday. Attendance records show similar total visits
-    under both plans, but weekday sessions attract many students who cannot stay late after clubs. Staff
-    also note that the later closing requires fewer separate staffing changes.'
+  - A neighborhood theater restored a collection of painted scenery flats used in productions decades
+    ago. Conservators photographed each surface before removing loose dust, then compared the images
+    with notes from earlier repairs. Several layers of paint hid portions of the original designs.
+    The team tested a solvent on small samples before choosing a method for the full collection.
 stem:
 - type: paragraph
-  text: Weekday sessions serve students after clubs; ______, the later-closing plan needs fewer staffing
-    changes.
+  text: After documenting each flat, the conservators ______ the earlier repair notes.
 options:
-  A: lasting
-  B: by contrast
-  C: equal
-  D: accidental
+  A: reviews
+  B: reviewed
+  C: reviewing
+  D: has reviewed
 key: B
 support:
   quotes:
-  - 'A school tests two schedules for its library:'
-  convention: library-hours
+  - Conservators photographed each surface before removing loose dust, then compared the images
+    with notes from earlier repairs.
+  convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice B is correct. The second finding offers a distinct advantage alongside the first.
+  text: Choice B is correct. Reviewed is the finite past-tense verb agreeing with conservators and
+    matching the completed restoration work.
 - type: paragraph
-  text: Choice A is incorrect. The staffing pattern is presented as another finding, not a consequence
-    of access.
+  text: Choice A is incorrect. Reviews is singular and does not agree with plural conservators.
 - type: paragraph
-  text: Choice C is incorrect. Staffing changes are not a restatement of student access.
+  text: Choice C is incorrect. Reviewing is a participle and leaves the sentence without a finite
+    verb.
 - type: paragraph
-  text: Choice D is incorrect. The passage does not connect access to staffing needs.
+  text: Choice D is incorrect. Has reviewed pairs a singular auxiliary with plural conservators.
 distractors:
 - option: A
-  error: causal-claim
-  note: The staffing pattern is presented as another finding, not a consequence of access.
+  error: present-tense
+  note: Reviews is singular and does not agree with plural conservators.
 - option: C
-  error: restatement-mismatch
-  note: Staffing changes are not a restatement of student access.
+  error: past-progressive
+  note: Reviewing is a participle and leaves the sentence without a finite verb.
 - option: D
-  error: unsupported-causation
-  note: The passage does not connect access to staffing needs.
+  error: present-perfect
+  note: Has reviewed pairs a singular auxiliary with plural conservators.

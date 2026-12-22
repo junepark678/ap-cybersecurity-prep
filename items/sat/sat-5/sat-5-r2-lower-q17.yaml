@@ -20,49 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: clause-connector
-  concept: trend-description
-  evidence_kind: repeated-measurements
-  direction: infer-duration
+  task_shape: clause-boundary
+  concept: contrastive-clause-boundary
+  evidence_kind: documentary-limitation
+  direction: contrast
 passage:
   kind: text
   paragraphs:
-  - A materials team tests a new coating for greenhouse panels. It applies the coating to half of each
-    panel and leaves the other half untreated, then records how much light passes through both sections
-    over several weeks. The coated side transmits slightly less light at first, but the difference shrinks
-    after dust accumulates on both surfaces.
+  - A university press is preparing a critical edition of a playwright’s letters. The editor checks
+    each transcription against a high-resolution scan and records uncertain readings in a separate
+    note. Several envelopes have postmarks from towns the playwright visited that year, but the
+    letters themselves do not identify where they were written. The edition therefore distinguishes
+    what the documents state from what the editor can infer.
 stem:
 - type: paragraph
-  text: Because the gap became smaller over time, the initial advantage was ______.
+  text: The letters do not name their places of composition______the postmarks can help researchers
+    trace the playwright’s travels.
 options:
-  A: lasting
-  B: equal
-  C: temporary
-  D: accidental
+  A: ', nevertheless, '
+  B: ': although, '
+  C: '; nevertheless, '
+  D: ', for example, '
 key: C
 support:
   quotes:
-  - A materials team tests a new coating for gree
-  convention: coating-study
+  - Several envelopes have postmarks from towns the playwright visited that year, but the letters
+    themselves do not identify where they were written.
+  convention: semicolon-transition
 rationale:
 - type: paragraph
-  text: Choice C is correct. The shrinking difference shows that the initial gap did not persist.
+  text: Choice C is correct. The clauses are independent, so the semicolon is a valid boundary;
+    nevertheless marks the contrast between missing location statements and useful travel evidence.
 - type: paragraph
-  text: Choice A is incorrect. Permanent means lasting, opposite the trend.
+  text: Choice A is incorrect. The comma cannot join the two independent clauses, even though nevertheless
+    marks the contrast.
 - type: paragraph
-  text: Choice B is incorrect. The measurements differed initially.
+  text: Choice B is incorrect. Although starts a dependent clause, but the text after the colon
+    does not complete it with a main clause.
 - type: paragraph
-  text: Choice D is incorrect. The comparison directly describes the changing gap.
+  text: Choice D is incorrect. The comma cannot join these independent clauses, and the second is
+    not an example of the first.
 distractors:
 - option: A
-  error: reversal
-  note: Permanent means lasting, opposite the trend.
+  error: comma-splice
+  note: The comma cannot join the two independent clauses, even though nevertheless marks the contrast.
 - option: B
-  error: unsupported-equivalence
-  note: The measurements differed initially.
+  error: causal-mismatch
+  note: Although starts a dependent clause, but the text after the colon does not complete it with
+    a main clause.
 - option: D
-  error: causal-overreach
-  note: The comparison directly describes the changing gap.
+  error: example-mismatch
+  note: The comma cannot join these independent clauses, and the second is not an example of the
+    first.
