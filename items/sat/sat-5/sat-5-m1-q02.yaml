@@ -31,45 +31,46 @@ fingerprint:
 stem:
 - type: figure
 - type: paragraph
-  text: According to the graph, what is the value of the function when x = 2?
+  text: According to the graph, what is the difference between the function's values at x = 2 and x = 1?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Locate x = 2 on the horizontal axis and read the marked point's ordinate, 6.
+  text: Choice B is correct. The graph marks (1, 3) and (2, 6), so the difference is 6 − 3 = 3.
 - type: paragraph
-  text: Choice A is incorrect. Reads the lower edge of the displayed window as the function value.
+  text: Choice A is incorrect. Reads the bottom of the graph window, y = 1, as the difference.
 - type: paragraph
-  text: Choice B is incorrect. Reports the vertical change from the minimum ordinate 2 to the marked ordinate 6 as the output.
+  text: Choice D is incorrect. Adds the two outputs, 3 + 6 = 9, instead of finding their difference.
 - type: paragraph
-  text: Choice D is incorrect. Reads the output at x = 3 instead of the specified input.
+  text: Choice C is incorrect. Subtracts the lower window boundary, 1, from 6 instead of using the output at x = 1.
 distractors:
 - option: A
-  error: uses-lower-window-bound
-  note: Reads the lower edge of the displayed window as the function value.
-- option: B
-  error: reports-change-from-minimum
-  note: Reports the vertical change from the minimum ordinate 2 to the marked ordinate 6 as the output.
+  error: uses-window-boundary
+  note: Reads the bottom of the graph window, y = 1, as the difference.
+- option: C
+  error: subtracts-window-boundary
+  note: Subtracts the lower window boundary, 1, from 6 instead of using the output at x = 1.
 - option: D
-  error: reads-right-neighbor
-  note: Reads the output at x = 3 instead of the specified input.
-skeleton: Read a function value from a plotted nonlinear function.
+  error: adds-outputs
+  note: Adds the two outputs, 3 + 6 = 9, instead of finding their difference.
+skeleton: Compare two function values from a plotted nonlinear function.
 params:
   xval: 2
-task: what is the value of the function
+  other_xval: 1
+task: difference between the function's values
 bindings:
 - in: stem
-  text: According to the graph, what is the value of the function when x = <<xval>>?
+  text: According to the graph, what is the difference between the function's values at x = <<xval>> and x = <<other_xval>>?
 - in: figure
   at: curves.parabola.expr
   text: x^2+2
 options:
   A: '1'
-  B: '4'
-  C: '6'
-  D: '11'
-key: C
+  B: '3'
+  C: '5'
+  D: '9'
+key: B
 figure:
   spec: figures/sat-5-m1-q02.fig.yaml
   svg: figures/sat-5-m1-q02.svg
-  alt: Graph of the curve parabola on the interval from x = −3 to 3, with 1 marked point.
+  alt: Graph of the curve parabola on the interval from x = −3 to 3, with 2 marked points.
   long_description: Reading from left to right, the curve parabola starts at (−3, 11), falls to a low point
-    at (0, 2) and rises to (3, 11). The curve parabola has the marked points (2, 6) (labelled).
+    at (0, 2) and rises to (3, 11). The curve parabola has the marked points (1, 3) (labelled) and (2, 6) (labelled).

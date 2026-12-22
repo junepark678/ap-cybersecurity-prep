@@ -20,10 +20,18 @@ curves:
   - 6
 points:
 - curve: line
-  x: 4
-  y: 10
+  x: 1
+  y: 1
   mark: filled
   label:
-    text: "(4, 10)"
+    text: "(1, 1)"
+    dx: 8
+    dy: -8
+- curve: line
+  x: 5
+  y: 13
+  mark: filled
+  label:
+    text: "(5, 13)"
     dx: 8
     dy: -8

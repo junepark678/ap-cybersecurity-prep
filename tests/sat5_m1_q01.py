@@ -53,14 +53,18 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q02") if item is None else item
-    (x,) = checks.inputs(
+    x, other_x = checks.inputs(
         item,
         "xval",
-        task="what is the value of the function",
+        "other_xval",
+        task="difference between the function's values",
         bindings=[
             checks.bound(
                 "stem",
-                "According to the graph, what is the value of the function when x = <<xval>>?",
+                (
+                    "According to the graph, what is the difference between the function's values "
+                    "at x = <<xval>> and x = <<other_xval>>?"
+                ),
             ),
             checks.bound("figure", "x^2+2", "curves.parabola.expr"),
         ],
@@ -68,38 +72,30 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     spec = checks.load_yaml(BASE / item["figure"]["spec"])
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with graph spec")
-    expr = spec["curves"][0]["expr"]
-    checks.need(expr == "x^2+2", "graph expression changed")
-    value = x * x + 2
-    checks.need(value == 6 and (x - 1) ** 2 + 2 * x + 1 == value, "two evaluations disagree")
-    pairs = [(n, n * n + 2) for n in range(-3, 4)]
-    expected_pairs = [(-3, 11), (-2, 6), (-1, 3), (0, 2), (1, 3), (2, 6), (3, 11)]
-    checks.need(pairs == expected_pairs, "integer graph values changed")
-    description = item["figure"]["long_description"]
-    def coord(n: int, v: int) -> str:
-        return f"({'−' + str(-n) if n < 0 else n}, {v})"
-
-    point = spec.get("points", [])[0]
+    checks.need(spec["curves"][0]["expr"] == "x^2+2", "graph expression changed")
+    value, other = x * x + 2, other_x * other_x + 2
+    difference = value - other
     checks.need(
-        point["x"] == x and point["y"] == value and coord(x, value) in description,
-        "graph does not mark the requested coordinate for text-equivalent reading",
+        (x, other_x, value, other, difference) == (2, 1, 6, 3, 3), "outputs/difference differ"
+    )
+    points = {(p["x"], p["y"]) for p in spec["points"]}
+    checks.need({(x, value), (other_x, other)} <= points, "both outputs are not marked")
+    checks.need(
+        "(1, 3)" in item["figure"]["long_description"]
+        and "(2, 6)" in item["figure"]["long_description"],
+        "accessible description omits a marked point",
     )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == value])
+    checks.keyed(item, [k for k, v in opts.items() if v == difference])
     wrong = {
-        "uses-lower-window-bound": Fraction(1),
-        "reports-change-from-minimum": Fraction(4),
-        "reads-right-neighbor": Fraction(11),
+        "uses-window-boundary": Fraction(1),
+        "adds-outputs": value + other,
+        "subtracts-window-boundary": value - 1,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    checks.need(
-        "1 marked point" in item["figure"]["alt"]
-        and "(0, 2)" in item["figure"]["long_description"],
-        "graph description omits key features",
-    )
     return checks.record(
-        "structural", "marked point (2, 6) gives output 6", ["evaluate expression", "read plotted curve"]
+        "structural", "f(2)-f(1)=6-3=3", ["read both marked outputs", "subtract in requested order"]
     )
 
 
@@ -234,7 +230,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
     "fn,item_id,param",
     [
         (q01, "sat-5-m1-q01", "a"),
-        (q02, "sat-5-m1-q02", "xval"),
+        (q02, "sat-5-m1-q02", "other_xval"),
         (q04, "sat-5-m1-q04", "quarter_count"),
         (q03, "sat-5-m1-q03", "rate"),
         (q05, "sat-5-m1-q05", "fee"),
