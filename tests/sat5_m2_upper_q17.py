@@ -40,9 +40,9 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "omits-negative-solutions": 16,
-        "includes-failing-lower-endpoint": 20,
-        "overstates-upper-integer": 21,
+        "omits-negative-solutions": max(0, hi.numerator // hi.denominator + 1),
+        "floors-and-includes-lower-bound": ans + 1,
+        "omits-inclusive-count": ans - 1,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], "unreproduced distractor")
