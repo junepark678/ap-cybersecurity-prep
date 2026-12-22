@@ -81,7 +81,6 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "in liters, after t minutes?",
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
-            checks.bound("figure", "Water amount W (liters)", "curves.line.label"),
         ],
     )
     spec = figure(item)
@@ -91,10 +90,7 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (6, 23)],
         "graph marks differ from explanation points",
     )
-    checks.need(
-        spec["curves"][0]["label"]["text"] == "Water amount W (liters)",
-        "curve quantity label differs",
-    )
+    checks.need("label" not in spec["curves"][0], "redundant curve label must be absent")
     opts = item["options"]
     answer = f"W = {rate}t + {start}"
     checks.keyed(item, [k for k, v in opts.items() if v == answer])

@@ -18,10 +18,6 @@ curves:
   domain:
   - 0
   - 6
-  label:
-    text: Water amount W (liters)
-    x: 0.5
-    y: 21
 points:
 - curve: line
   x: 0
