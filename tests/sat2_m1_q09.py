@@ -149,22 +149,20 @@ def check_q09(item: dict) -> None:
 
 
 def check_q10(item: dict) -> None:
-    fee, rate, total, minimum = inputs(
+    base, per_batch, lower, upper = inputs(
         item,
-        "fee",
-        "rate",
-        "total",
-        "minimum",
-        task="Which pair of inequalities gives the possible number n of posters?",
+        "base",
+        "per_batch",
+        "lower",
+        "upper",
+        task="Which inequality represents the allowed values of the number of batches b?",
         bindings=[
             bound(
                 "stem",
-                (
-                    "A print shop charges a setup fee of <<fee>> dollars plus <<rate>> dollars "
-                    "for each poster. An order must include at least <<minimum>> posters, "
-                    "and the customer has a budget of <<total>> dollars. Which pair of "
-                    "inequalities gives the possible number n of posters?"
-                ),
+                "A greenhouse tank starts with <<base>> liters, and each batch adds "
+                "<<per_batch>> liters. The total must be at least <<lower>> liters and at most "
+                "<<upper>> liters. Which inequality represents the allowed values of the number "
+                "of batches b?",
             )
         ],
     )
@@ -172,37 +170,53 @@ def check_q10(item: dict) -> None:
     need(
         options
         == {
-            "A": f"{fee} + {rate}n = {total}",
-            "B": f"n ≥ {minimum} and {fee} + {rate}n ≤ {total}",
-            "C": f"n ≥ {minimum} and {fee} + {rate}n ≥ {total}",
-            "D": f"{fee} + {rate}n ≤ {total}",
+            "A": f"{upper} ≤ {base} + {per_batch}b ≤ {lower}",
+            "B": f"{lower} ≤ {base} + {per_batch}b ≤ {upper}",
+            "C": f"{lower - base} ≤ {base} + {per_batch}b ≤ {upper}",
+            "D": f"{lower} ≤ {base} + {per_batch}b ≤ {upper - base}",
         },
-        "inequality options changed",
+        "double-inequality options changed",
     )
-    maximum = Fraction(total - fee, rate)
-    need((fee, rate, total, minimum, maximum) == (7, 9, 52, 2, 5), "budget boundary changed")
+    need((base, per_batch, lower, upper) == (12, 8, 36, 76), "tank limits changed")
+    low_batches = Fraction(lower - base, per_batch)
+    high_batches = Fraction(upper - base, per_batch)
     need(
-        fee + rate * maximum == total and minimum <= maximum,
-        "bounds do not produce feasible quantities",
+        low_batches == 3 and high_batches == 8 and base + per_batch * low_batches == lower
+        and base + per_batch * high_batches == upper,
+        "solving the two inclusive volume bounds failed",
     )
-    feasible = [n for n in range(0, int(total) + 1) if n >= minimum and fee + rate * n <= total]
-    need(feasible == [2, 3, 4, 5], "combined constraints do not allow exactly 2 through 5 posters")
-    need(item.get("key") == "B", "key must express both constraints")
+    # Endpoint and interval checks independently verify the allowed range.
+    need(
+        base + per_batch * 3 == lower
+        and base + per_batch * 8 == upper
+        and all(lower <= base + per_batch * b <= upper for b in range(3, 9)),
+        "endpoint and interval check failed",
+    )
+    need(item.get("key") == "B", "key must express both inclusive limits")
     wrong = {d.get("option"): d for d in item.get("distractors", [])}
     need(set(wrong) == {"A", "C", "D"}, "distractor metadata changed")
-    need(wrong["A"]["error"] == "equality-instead-of-bound", "A error metadata changed")
+    need(wrong["A"]["error"] == "reverses-order-of-volume-limits", "A error metadata changed")
     need(
-        wrong["C"]["error"] == "reverses-budget-bound"
-        and wrong["D"]["error"] == "omits-minimum-order",
+        wrong["C"]["error"] == "subtracts-starting-volume-from-lower-total"
+        and wrong["D"]["error"] == "subtracts-starting-volume-from-upper-total",
         "C/D error metadata changed",
     )
     need(
-        fee + rate * 2 == 25 < total and fee + rate * 6 == 61 > total,
-        "budget-bound examples do not reproduce",
+        upper > lower and low_batches <= high_batches,
+        "the lower and upper operating limits are not ordered",
     )
     need(
-        not (fee + rate * 0 >= total) and fee + rate * 0 <= total,
-        "reversed-bound or omitted-minimum error not demonstrated",
+        lower - base == 24
+        and upper - base == 64
+        and base + per_batch * 2 == 28 < lower
+        and base + per_batch * 8 == upper > upper - base,
+        "numeric distractor calculations do not follow from the stated tank values",
+    )
+    need(
+        not (upper <= base + per_batch * 3 <= lower)
+        and lower - base <= base + per_batch * 2 <= upper
+        and not (lower <= base + per_batch * 8 <= upper - base),
+        "each wrong double inequality has not been shown to fail on the stated range",
     )
 
 
@@ -341,8 +355,8 @@ def records() -> dict[str, dict]:
         ),
         "sat-2-m1-q10": (
             "exact",
-            "combined minimum-order and maximum-budget constraints on poster count",
-            ["isolate the cost upper bound", "intersect the lower and upper quantity bounds"],
+            "translate inclusive lower and upper limits on a linear tank volume",
+            ["solve both volume bounds", "verify both batch endpoints"],
             None,
         ),
         "sat-2-m1-q11": (
@@ -378,6 +392,13 @@ def test_real_items() -> None:
 def test_changed_key_is_rejected() -> None:
     item = load("sat-2-m1-q10")
     item["key"] = "A"
+    with pytest.raises(CheckFailure):
+        check_q10(item)
+
+
+def test_changed_q10_parameter_is_rejected() -> None:
+    item = deepcopy(load("sat-2-m1-q10"))
+    item["params"]["upper"] = 80
     with pytest.raises(CheckFailure):
         check_q10(item)
 

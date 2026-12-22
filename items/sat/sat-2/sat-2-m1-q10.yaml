@@ -20,49 +20,47 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: combine-minimum-order-and-budget-bounds
+  task_shape: bound-linear-tank-volume-between-limits
   concept: inclusive-linear-inequality
   evidence_kind: contextual-quantities
-  direction: translate-lower-and-upper-bounds
+  direction: translate-two-volume-limits
 stem:
 - type: paragraph
-  text: A print shop charges a setup fee of 7 dollars plus 9 dollars for each poster. An order must include at least 2 posters, and the customer has a budget of 52 dollars. Which pair of inequalities gives the possible number n of posters?
+  text: A greenhouse tank starts with 12 liters, and each batch adds 8 liters. The total must be at least 36 liters and at most 76 liters. Which inequality represents the allowed values of the number of batches b?
 rationale:
 - type: paragraph
-  text: "Choice B is correct. The order must have at least 2 posters, and its total cost must not exceed 52 dollars. Thus n ≥ 2 and 7 + 9n ≤ 52. Subtracting 7 gives 9n ≤ 45, so n ≤ 5; the possible whole-number orders contain 2, 3, 4, or 5 posters."
+  text: Choice B is correct. The total volume is the starting 12 liters plus 8 liters for each of b batches, or 12 + 8b. “At least” gives the lower bound 36 ≤ 12 + 8b, and “at most” gives 12 + 8b ≤ 76. Combining them gives the double inequality in B.
 - type: paragraph
-  text: "Choice A is incorrect. It makes the budget equation exact: 7 + 9n = 52 gives n = 5, excluding the also affordable orders with 2, 3, or 4 posters."
+  text: Choice A is incorrect. It reverses the order of the limits, requiring the total volume to be at least 76 liters and at most 36 liters. No volume can meet both conditions.
 - type: paragraph
-  text: "Choice C is incorrect. The inequality 7 + 9n ≥ 52 requires spending at least 52 dollars. At n = 2, the order costs 25 dollars, so this reversed bound rejects affordable orders."
+  text: Choice C is incorrect. It subtracts the starting 12 liters from the required lower total and then compares that reduced value with the total volume. At b = 0, the total is 12 liters, below the stated 36-liter minimum.
 - type: paragraph
-  text: "Choice D is incorrect. It enforces the budget but omits the required minimum of 2 posters, so it allows n = 0 or n = 1."
+  text: Choice D is incorrect. It subtracts the starting 12 liters from the allowed upper total but still compares that reduced value with the total volume. At the maximum allowed total, 76 liters, D would reject the tank even though that endpoint is allowed.
 distractors:
 - option: A
-  error: equality-instead-of-bound
-  note: Solves 7 + 9n = 52 to get n = 5, but the budget allows orders with 2 through 5 posters.
+  error: reverses-order-of-volume-limits
+  note: Reverses the two limits, requiring the volume to be at least 76 liters and at most 36 liters.
 - option: C
-  error: reverses-budget-bound
-  note: Uses 7 + 9n ≥ 52, requiring the order to spend at least the budget.
+  error: subtracts-starting-volume-from-lower-total
+  note: Subtracts the starting volume from the stated minimum but compares the result with total volume.
 - option: D
-  error: omits-minimum-order
-  note: Keeps 7 + 9n ≤ 52 but omits n ≥ 2, allowing orders below the required quantity.
-skeleton: Translate the minimum order and maximum spending as separate bounds on the quantity.
+  error: subtracts-starting-volume-from-upper-total
+  note: Subtracts the starting volume from the stated maximum but compares the result with total volume.
+skeleton: Express the starting amount plus a fixed amount per batch between two inclusive operating limits.
 params:
-  fee: 7
-  rate: 9
-  total: 52
-  minimum: 2
-task: Which pair of inequalities gives the possible number n of posters?
+  base: 12
+  per_batch: 8
+  lower: 36
+  upper: 76
+task: Which inequality represents the allowed values of the number of batches b?
 bindings:
 - in: stem
-  text: A print shop charges a setup fee of <<fee>> dollars plus <<rate>> dollars for each poster. An order must include at least <<minimum>> posters, and the customer has a budget of <<total>> dollars. Which pair of inequalities gives the possible number n of posters?
+  text: A greenhouse tank starts with <<base>> liters, and each batch adds <<per_batch>> liters. The total must be at least <<lower>> liters and at most <<upper>> liters. Which inequality represents the allowed values of the number of batches b?
 options:
-  A: 7 + 9n = 52
-  B: n ≥ 2 and 7 + 9n ≤ 52
-  C: n ≥ 2 and 7 + 9n ≥ 52
-  D: 7 + 9n ≤ 52
+  A: 76 ≤ 12 + 8b ≤ 36
+  B: 36 ≤ 12 + 8b ≤ 76
+  C: 24 ≤ 12 + 8b ≤ 76
+  D: 36 ≤ 12 + 8b ≤ 64
 key: B
