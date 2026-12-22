@@ -33,45 +33,46 @@ passage:
   - A natural history museum stored bird specimens in tightly packed cabinets, making it difficult to
     compare wing patterns across related species. Staff first reorganized labels, which made specimens
     easier to find but left comparison dependent on opening separate cabinets. They then arranged selected
-    specimens on sliding trays by family and linked each tray to its records in a catalog. The trays enable
-    side-by-side study; the catalog preserves provenance, though it does not itself make comparison easier.
+    specimens on sliding trays by family and linked each tray to its records in a catalog. While tracing
+    a feathered wing on a tray to its collection record, a curator could compare it with nearby wings;
+    the record established where the specimen came from, not whether it resembled those beside it.
 stem:
 - type: paragraph
   text: Which choice best describes the structure of the text?
 options:
-  A: 'Labels enable comparison; trays improve retrieval; the catalog preserves provenance records.'
-  B: 'Labels improve retrieval but leave comparison difficult; trays enable comparison; the catalog preserves provenance records.'
-  C: 'Trays enable comparison; labels then improve retrieval; the catalog preserves provenance records.'
-  D: 'Labels improve retrieval; trays enable comparison; the catalog addresses the original problem of missing provenance records.'
+  A: 'Labels improved retrieval but left cross-cabinet comparison difficult; trays enabled comparison, while the catalog established each specimen’s origin and settled whether adjacent wings were alike.'
+  B: 'Labels improved retrieval but left cross-cabinet comparison difficult; trays enabled comparison, while the catalog established each specimen’s origin without judging similarities among adjacent wings.'
+  C: 'Labels improved retrieval but left cross-cabinet comparison difficult; trays enabled comparison, while the catalog established each specimen’s origin and made the tray arrangement unnecessary.'
+  D: 'Labels improved retrieval and resolved missing-origin records; trays enabled comparison, while the catalog established each specimen’s origin without judging similarities among adjacent wings.'
 key: B
 support:
   quotes:
   - left comparison dependent on opening separate cabinets
   - arranged selected specimens on sliding trays
-  - linked each tray to its records in a catalog
-  - catalog preserves provenance
+  - tracing a feathered wing on a tray to its collection record
+  - not whether it resembled those beside it
 rationale:
 - type: paragraph
   text: Choice B is correct. Labels improve retrieval but leave comparisons split across cabinets.
-    Trays put selected specimens side by side, and the catalog linked to each tray preserves provenance
-    without doing the comparison itself.
+    Trays put selected specimens side by side. The curator's example shows that the record establishes
+    origin, while comparison of neighboring wings remains a separate task.
 - type: paragraph
-  text: Choice A is incorrect. It assigns comparison to labels, although they only make specimens
-    easier to find; trays, not labels, enable side-by-side study.
+  text: Choice A is incorrect. The catalog establishes origin, but the curator compares neighboring
+    wings on the tray; the record does not settle whether those wings are alike.
 - type: paragraph
-  text: Choice C is incorrect. Staff reorganized labels first and then arranged specimens on trays;
-    the stated order is the reverse of this choice.
+  text: Choice C is incorrect. The catalog establishes origin but does not make the tray arrangement
+    unnecessary; the curator still compares the wings on the tray.
 - type: paragraph
-  text: "Choice D is incorrect. The catalog does not replace the trays as a comparison tool: it links
-    each tray to records and preserves provenance. The passage identifies difficult comparison, not
-    missing provenance records, as the original problem."
+  text: "Choice D is incorrect. The passage identifies difficult comparison, not missing provenance
+    records, as the original problem. Labels improved retrieval, and the catalog later linked specimens
+    to their origins."
 distractors:
 - option: A
-  error: swaps-function
-  note: Labels help locate specimens; they do not enable comparison across cabinets.
+  error: overstates-record-scope
+  note: The record establishes origin but does not settle whether adjacent wings are alike.
 - option: C
-  error: reverses-intervention-order
-  note: Staff first reorganized labels and then arranged selected specimens on trays.
+  error: overstates-tray-replacement
+  note: The catalog records origin, but the curator still uses the tray to compare wings.
 - option: D
   error: invents-original-recordkeeping-problem
   note: The original problem was difficult comparison across cabinets; no missing provenance records are described.
