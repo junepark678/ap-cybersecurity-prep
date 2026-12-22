@@ -47,6 +47,7 @@ key: D
 support:
   quotes:
   - Neither the survey notes—which include estimates from several observers—nor the map’s brief label
+  - neither the cove’s marker nor the eastern plots
   convention: subject-verb-agreement-in-paired-constructions
 rationale:
 - type: paragraph
@@ -60,7 +61,7 @@ rationale:
 distractors:
 - option: A
   error: plural-verb-with-nearest-singular
-  note: The plural verb “record” agrees with the more distant “survey notes,” but not with the nearer singular subject “map’s brief label.”
+  note: “Record” fails to agree with the nearer singular subject “map’s brief label,” and “shows” fails to agree with the nearer plural subject “eastern plots.”
 - option: B
   error: second-verb-mismatch-nearest-subject
   note: Although “records” agrees with singular “map’s brief label,” “shows” does not agree with plural “eastern plots.”

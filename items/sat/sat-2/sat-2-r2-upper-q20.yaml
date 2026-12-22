@@ -32,9 +32,9 @@ passage:
   paragraphs:
   - A local-history researcher compared a hall’s programs with a clinic intake log filed in 1941,
     the year the building began serving patients. A program dated 1940 identifies that season as the
-    organizers’ fifth and final one, and the 1941 log records a clinic intake day rather than another
-    talk. If the hall were still operating as a lecture venue today, its organizers ______ a sixth
-    season this year.
+    organizers’ fifth and final one, and the 1941 log records the building’s conversion to clinic use.
+    If the hall were still operating as a lecture venue at this moment, its organizers ______ the
+    season’s opening lecture in progress this year.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,20 +46,19 @@ options:
 key: A
 support:
   quotes:
-  - a program dated 1940 identifies that season as the organizers’ fifth and final one
   - A program dated 1940 identifies that season as the organizers’ fifth and final one
-  - If the hall were still operating as a lecture venue today
-  - a sixth season this year
+  - If the hall were still operating as a lecture venue at this moment
+  - the season’s opening lecture in progress this year
   convention: present-counterfactual-conditional
 rationale:
 - type: paragraph
-  text: Choice A is correct. The 1940 program identifies the fifth season as the final one, and the 1941 log records the building’s conversion to clinic use. The condition imagines a situation contrary to the hall’s documented present use; “would be presenting” expresses the result that would be underway this year.
+  text: Choice A is correct. The 1940 program identifies the fifth season as the final one, and the 1941 log is evidence of the building’s historical conversion to clinic use. The condition imagines a situation contrary to the hall’s documented present use; “would be presenting” expresses a lecture underway at the stated moment.
 - type: paragraph
   text: Choice B is incorrect. “Are presenting” describes an actual present activity, which conflicts with the records showing that the hall stopped hosting talks.
 - type: paragraph
   text: Choice C is incorrect. “Had presented” describes a completed past event and does not express the result of the present-day hypothetical condition.
 - type: paragraph
-  text: Choice D is incorrect. “Would have presented” describes an unrealized past result, while “today” and “this year” place the imagined result in the present.
+  text: Choice D is incorrect. “Would have presented” describes a completed result, not a lecture in progress at the stated moment.
 distractors:
 - option: B
   error: actual-present-for-counterfactual-result
@@ -69,4 +68,4 @@ distractors:
   note: “Had presented” describes a completed past event and does not express the result of the present-day hypothetical condition.
 - option: D
   error: past-counterfactual-for-present-counterfactual
-  note: “Would have presented” describes an unrealized past result, while “today” and “this year” place the imagined result in the present.
+  note: “Would have presented” describes a completed result, not a lecture in progress at the stated moment.
