@@ -41,17 +41,15 @@ rationale:
     two remote interior angles, angle QPR and angle PRQ. Thus angle QPR = 125°−40°=85°. Equivalently,
     the linear pair at Q makes the interior angle PQR 55°; the triangle angle sum then gives angle QPR=180°−55°−40°=85°.
 distractors:
-- value: '75'
-  error: subtraction-place-value-error
-  note: Uses the correct subtraction 125−40 but subtracts the tens digits as 2−4=−2 and the ones as 5−0=5,
-    obtaining 75°.
-- value: '95'
-  error: addition-carry-error
-  note: In 125−40, incorrectly changes the tens digit 2 to 3 while subtracting 4 tens, giving 95°.
-- value: '105'
-  error: miscomputes-linear-pair-angle
-  note: Uses 45° for the interior angle at Q instead of 180°−125°=55°, then obtains 180°−45°−30°=105°
-    after also misreading the remote angle as 30°.
+- value: '125'
+  error: reports-exterior-angle
+  note: Reports the given exterior angle at Q without finding the requested angle.
+- value: '55'
+  error: reports-adjacent-interior-angle
+  note: Computes 180°−125°=55° and reports the interior angle PQR adjacent to the exterior angle.
+- value: '15'
+  error: treats-exterior-as-interior
+  note: Treats 125° as the interior angle PQR, then computes 180°−125°−40°=15°.
 skeleton: Use the exterior-angle relationship in a triangle, then interpret the requested angle from the
   diagram.
 params:

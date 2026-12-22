@@ -24,7 +24,9 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "start",
         task="how many liters of water are in the tank?",
         bindings=[
-            checks.bound("stem", "At t = <<time>>, how many liters of water are in the tank?"),
+            checks.bound(
+                "stem", "At t = <<time>> minutes, how many liters of water are in the tank?"
+            ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
         ],
     )
@@ -33,14 +35,20 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(sat_figures.check_svg(spec, svg) == [], "graph SVG differs from source")
     points = {(p["x"], p["y"]) for p in spec["points"]}
     checks.need(
-        points == {(2, 11), (5, 23)} and spec["curves"][0]["expr"] == f"{rate}*x+{start}",
+        points == {(2, 11), (5, 23)}
+        and spec["curves"][0]["expr"] == f"{rate}*x+{start}"
+        and spec["window"]["x"] == [0, 6]
+        and spec["title"] == "Volume W (liters) by time t (minutes)",
         "plotted data differ",
     )
     slope = Fraction(23 - 11, 5 - 2)
     intercept = Fraction(11) - slope * 2
     answer = rate * time + start
     checks.need(
-        slope == rate and intercept == start and answer == slope * time + intercept == 35,
+        slope == rate
+        and intercept == start
+        and answer == slope * time + intercept == 35
+        and Fraction(23 - 11, 5 - 2) == 4,
         "graph calculations disagree",
     )
     opts = checks.numeric_options(item)
@@ -48,7 +56,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "uses-six-minute-coordinate": rate * 6 + start,
         "extends-ten-minutes": rate * 10 + start,
-        "miscalculates-rate-from-points": intercept + 6 * time,
+        "uses-first-time-instead-of-elapsed-time": intercept + Fraction(23 - 11, 2) * time,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -182,9 +190,9 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(answer == via_triangle_sum == 85, "exterior angle methods disagree")
     key = checks.entry_checks(item, [answer])
     wrong = {
-        "subtraction-place-value-error": Fraction(75),
-        "addition-carry-error": Fraction(95),
-        "miscomputes-linear-pair-angle": Fraction(105),
+        "reports-exterior-angle": ext,
+        "reports-adjacent-interior-angle": 180 - ext,
+        "treats-exterior-as-interior": 180 - ext - remote,
     }
     for dis in item["distractors"]:
         checks.need(Fraction(dis["value"]) == wrong[dis["error"]], f"unreproduced {dis['error']}")
