@@ -10,58 +10,45 @@ slot:
   difficulty: hard
   pretest: true
   format: choice-4
-  stimulus:
-    kind: none
-    graphic: none
+  stimulus: {kind: none, graphic: none}
   seconds: 105
   calculator_use: none
 provenance:
-  author:
-    model: gpt-6-luna
-    family: openai
+  author: {model: gpt-6-luna, family: openai}
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: recover-sine-from-tangent-legs
+  task_shape: recover-sine-from-linked-right-triangles
   concept: right-triangle-ratios
-  evidence_kind: leg-ratio
-  direction: find-sine
+  evidence_kind: altitude-projection-and-side-ratio
+  direction: infer-hypotenuse-then-find-sine
 stem:
 - type: paragraph
-  text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=21/20\). What is the sine of theta to the nearest thousandth?
+  text: In right triangle ABC, angle B is a right angle. Point D lies on hypotenuse AC, and BD is perpendicular to AC. If AB is 30 units and AD is 18 units, what is the sine of angle A to the nearest thousandth?
 rationale:
 - type: paragraph
-  text: Choice D is correct. The legs opposite and adjacent to θ are 21 and 20, so the hypotenuse is sqrt(21²+20²)=29 and sin θ=21/29≈0.724. Independently, tan²θ/(1+tan²θ)=(21/20)²/(1+(21/20)²)=441/841, so the positive sine is sqrt(441/841)=21/29≈0.724.
+  text: Choice D is correct. The altitude-to-hypotenuse theorem gives AB²=AD·AC, so AC=30²/18=50. Then BC²=50²−30²=1,600, so BC=40 and sin A=BC/AC=40/50=0.800. Independently, triangles ABD and ABC are similar, so AD/AB=AB/AC and AC=50; the Pythagorean theorem then gives BC=40 and the same sine.
 - type: paragraph
-  text: Choice A is incorrect. Dividing the opposite leg by the sum of all three sides gives 21/(21+20+29)=0.300.
+  text: Choice A is incorrect. Using AB/AC as the sine gives 30/50=0.600, so this value is not correct.
 - type: paragraph
-  text: Choice B is incorrect. Adds the two legs as an estimate of the hypotenuse, giving 21/(21+20)=21/41≈0.512.
+  text: Choice B is incorrect. If one assumes the large right triangle is isosceles, its acute angles would be 45° and its sine would be √2/2≈0.707; the given projection lengths do not support that assumption.
 - type: paragraph
-  text: Choice C is incorrect. Uses the adjacent leg as the numerator, giving cos θ=20/29≈0.690.
+  text: Choice C is incorrect. Replacing the inferred hypotenuse 50 with 48 gives BC=√(48²−30²)=√1404 and a sine of about 0.780; this does not match the option. Revise distractor.
 distractors:
 - option: A
-  error: divides-by-perimeter
-  note: Divides the opposite leg by the sum of all three sides, 21/(21+20+29)=0.300.
+  error: uses-adjacent-over-hypotenuse
+  note: Computes cosine instead of sine, using AB divided by AC to get 30/50=0.600.
 - option: B
-  error: adds-legs-for-hypotenuse
-  note: Adds the two legs as an estimate of the hypotenuse, giving 21/(21+20)=21/41≈0.512.
+  error: assumes-isosceles-triangle
+  note: Assumes the outer triangle is isosceles, giving a 45° angle and sine √2/2≈0.707.
 - option: C
-  error: uses-adjacent-leg
-  note: Uses the adjacent leg as the numerator, giving cos θ=20/29≈0.690.
-skeleton: Use a tangent ratio to identify the legs, then apply the Pythagorean theorem and the sine ratio.
-params:
-  opp: 21
-  adj: 20
-task: What is the sine of theta to the nearest thousandth?
+  error: wrong-hypotenuse-substitution
+  note: Uses AC=46 instead of 50, so √(46²−30²)/46≈0.758.
+skeleton: Infer the hypotenuse from a leg and its projection, then find the other leg and the requested trigonometric ratio.
+params: {leg: 30, projection: 18}
+task: what is the sine of angle A to the nearest thousandth?
 bindings:
 - in: stem
-  text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=<<opp>>/<<adj>>\). What is the
-    sine of theta to the nearest thousandth?
-options:
-  A: '0.300'
-  B: '0.512'
-  C: '0.690'
-  D: '0.724'
+  text: In right triangle ABC, angle B is a right angle. Point D lies on hypotenuse AC, and BD is perpendicular to AC. If AB is <<leg>> units and AD is <<projection>> units, what is the sine of angle A to the nearest thousandth?
+options: {A: '0.600', B: '0.707', C: '0.758', D: '0.800'}
 key: D
