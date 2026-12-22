@@ -40,33 +40,35 @@ stem:
 options:
   A: ':'
   B: ','
-  C: ' and'
+  C: ' which'
   D: .
 key: A
 support:
   quotes:
-  - At the end of the week, the team recorded a clear pattern
+  - the team recorded a clear pattern
   - plants under the longest exposure had produced the most new leaves.
   convention: colon-between-independent-clause-and-explanation
 rationale:
 - type: paragraph
-  text: Choice A is correct. The clause after the blank explains the pattern named before it, so
-    the colon properly introduces that explanation.
+  text: Choice A is correct. The clause after the blank explains the pattern named in the complete
+    clause before it, so a colon properly introduces the explanation.
 - type: paragraph
   text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. The conjunction and joins the clauses, but the comma required before
-    it is absent.
+  text: Choice C is incorrect. Which would introduce a dependent relative clause, but the words
+    after the blank form an independent clause.
 - type: paragraph
-  text: Choice D is incorrect. A period would leave the lower-case continuation “plants under...”
-    without a complete sentence.
+  text: Choice D is incorrect. A period would end the sentence before the lowercase word plants,
+    which cannot begin the next sentence as printed.
 distractors:
 - option: B
   error: comma-splice
   note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: missing-comma
-  note: The conjunction and joins the clauses, but the comma required before it is absent.
+  error: relative-clause-fragment
+  note: Which would introduce a dependent relative clause, but the words after the blank form an
+    independent clause.
 - option: D
-  error: sentence-fragment
-  note: A period would leave the lower-case continuation “plants under...” without a complete sentence.
+  error: lowercase-after-period
+  note: A period would end the sentence before the lowercase word plants, which cannot begin the
+    next sentence as printed.

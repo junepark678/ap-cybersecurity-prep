@@ -25,14 +25,15 @@ provenance:
 fingerprint:
   task_shape: sentence-completion
   concept: past-perfect-earlier-completed-action
-  evidence_kind: clause-sequence
-  direction: earlier-past-action
+  evidence_kind: dated-sequence
+  direction: earlier-completed-action-before-past-event
 passage:
   kind: text
   paragraphs:
-  - A printmaker prepared two versions of a woodblock before exhibiting the final design. By the
-    time she used a finer tool to sharpen the second proof's border, she ______ the first proof
-    in charcoal.
+  - A printmaker prepared two versions of a woodblock before exhibiting the final design. A dated
+    photograph shows that she finished the first proof's charcoal marks on Monday. On Thursday,
+    she used a finer tool to sharpen the second proof's border. By the time she began that Thursday
+    work, she ______ the first proof in charcoal.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -44,30 +45,32 @@ options:
 key: B
 support:
   quotes:
-  - By the time she used a finer tool
-  - she had marked the first proof in charcoal.
-  convention: past-perfect-sequence
+  - A dated photograph shows that she finished the first proof's charcoal marks on Monday.
+  - On Thursday, she used a finer tool to sharpen the second proof's border.
+  convention: past-perfect-for-earlier-completed-action
 rationale:
 - type: paragraph
-  text: Choice B is correct. Had marked places the charcoal work before the later past action, used,
-    and makes the sequence explicit.
+  text: Choice B is correct. A dated photograph shows the charcoal marks were already finished on
+    Monday; the finer-tool border work happened on Thursday, so the earlier completed action takes
+    the past perfect.
 - type: paragraph
-  text: Choice A is incorrect. The present tense does not fit the surrounding past-tense account.
+  text: Choice A is incorrect. The present tense does not fit the past-tense narrative or the dated
+    Monday photograph.
 - type: paragraph
-  text: Choice C is incorrect. The progressive form presents marking as ongoing at the time of the
-    later action rather than as the earlier completed step.
+  text: Choice C is incorrect. The photograph shows the charcoal marks were finished before Thursday,
+    not still in progress when she sharpened the border.
 - type: paragraph
   text: Choice D is incorrect. Would mark suggests a hypothetical or habitual action, but the passage
-    reports a specific completed preparation.
+    dates one completed preparation.
 distractors:
 - option: A
   error: tense-shift
-  note: The present tense does not fit the surrounding past-tense account.
+  note: The present tense does not fit the past-tense narrative or the dated Monday photograph.
 - option: C
-  error: sequence-mismatch
-  note: The progressive form presents marking as ongoing at the time of the later action rather
-    than as the earlier completed step.
+  error: aspect-sequence-mismatch
+  note: The photograph shows the charcoal marks were finished before Thursday, not still in progress
+    when she sharpened the border.
 - option: D
   error: conditional-mood
-  note: Would mark suggests a hypothetical or habitual action, but the passage reports a specific
-    completed preparation.
+  note: Would mark suggests a hypothetical or habitual action, but the passage dates one completed
+    preparation.
