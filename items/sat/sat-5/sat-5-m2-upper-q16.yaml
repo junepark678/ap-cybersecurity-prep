@@ -30,48 +30,48 @@ fingerprint:
   direction: find-larger-solution
 stem:
 - type: paragraph
-  text: A graphing calculator can plot both sides of the equation \((x-3)^{2}+2=2x+4\). What is the larger solution?
+  text: A graphing calculator can plot both sides of the equation \((x-7)^{2}+12=2x+1\). What is the larger solution?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Plot y=(x−3)²+2 and y=2x+4; their intersections have x-coordinates 1 and 7, so the larger solution is 7. Algebraically, equating the expressions gives x²−6x+11=2x+4, or x²−8x+7=(x−1)(x−7)=0. The two intersections are (1,6) and (7,18).
+  text: Choice C is correct. Plot y=(x−7)²+12 and y=2x+1; their intersections have x-coordinates 6 and 10, so the larger solution is 10. Algebraically, equating the expressions gives x²−14x+61=2x+1, or x²−16x+60=(x−6)(x−10)=0. The two intersections are (6,13) and (10,21).
 - type: paragraph
-  text: Choice A is incorrect. Selects the left intersection x=1 rather than the larger intersection.
+  text: Choice A is incorrect. Selects the left intersection x=6 rather than the larger intersection.
 - type: paragraph
-  text: Choice B is incorrect. Reports the parabola vertex's x-coordinate, 3, instead of an intersection's x-coordinate.
+  text: Choice B is incorrect. Reports the parabola vertex's x-coordinate, 7, instead of an intersection's x-coordinate.
 - type: paragraph
-  text: Choice D is incorrect. Reads the ordinate 18 at the right intersection instead of its x-coordinate.
+  text: Choice D is incorrect. Reads the ordinate 21 at the right intersection instead of its x-coordinate.
 distractors:
 - option: A
   error: chooses-smaller-intersection
-  note: Selects the left intersection x=1 rather than the larger intersection.
+  note: Selects the left intersection x=6 rather than the larger intersection.
 - option: B
-  error: uses-intersection-ordinate
-  note: Reports the parabola vertex's x-coordinate, 3, instead of an intersection's x-coordinate.
+  error: uses-vertex-abscissa
+  note: Reports the parabola vertex's x-coordinate, 7, instead of an intersection's x-coordinate.
 - option: D
   error: uses-intersection-ordinate-right
-  note: Reads the ordinate 18 at the right intersection instead of its x-coordinate.
+  note: Reads the ordinate 21 at the right intersection instead of its x-coordinate.
 skeleton: Graph both sides of a nonlinear equation and identify the larger x-coordinate where the graphs
   intersect.
 params:
-  shift: 3
+  shift: 7
   power: 2
-  offset: 2
+  offset: 12
   slope: 2
-  intercept: 4
+  intercept: 1
 task: What is the larger solution?
 bindings:
 - in: stem
   text: A graphing calculator can plot both sides of the equation \((x-<<shift>>)^{<<power>>}+<<offset>>=<<slope>>x+<<intercept>>\). What is the larger solution?
 options:
-  A: '1'
-  B: '3'
-  C: '7'
-  D: '18'
+  A: '6'
+  B: '7'
+  C: '10'
+  D: '21'
 key: C
 calculator_path:
 - op: plot
-  expr: (x-3)^2+2
-  reads: The new parabola has vertex (3, 2); set it up with the line to locate both intersections.
+  expr: (x-7)^2+12
+  reads: Plot the parabola with vertex (7, 12) and the line y=2x+1; use a window that includes both intersections.
 - op: plot
-  expr: 2*x+4
-  reads: The graphs intersect at (1, 6) and (7, 18); choose the greater x-coordinate, 7.
+  expr: 2*x+1
+  reads: The graphs intersect at (6, 13) and (10, 21); choose the greater x-coordinate, 10.

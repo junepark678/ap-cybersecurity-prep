@@ -117,37 +117,37 @@ def q13(i: dict[str, Any] | None = None) -> dict[str, Any]:
             r"If \(f(x)=<<v>>\), which input is greater?",
         )],
     )
-    checks.need((h, a, b, k, v) == (4, 2, 4, 7, 37), "quadratic values changed")
+    checks.need((h, a, b, k, v) == (8, 2, 4, 7, 77), "quadratic values changed")
     # Translate to t=x-h, then solve the resulting quadratic by factoring.
     c = k - v
     disc = b * b - 4 * a * c
     # Factor the translated equation exactly after checking its discriminant.
-    roots_t = (Fraction(-5), Fraction(3))
+    roots_t = (Fraction(-7), Fraction(5))
     roots_x = tuple(t + h for t in roots_t)
-    checks.need(disc == 256 and roots_x == (-1, 7), "derived roots differ")
+    checks.need(disc == 576 and roots_x == (1, 13), "derived roots differ")
     checks.need(
-        a * (roots_t[0] + 5) * (roots_t[0] - 3) == 0
-        and a * (roots_t[1] + 5) * (roots_t[1] - 3) == 0
+        a * (roots_t[0] + 7) * (roots_t[0] - 5) == 0
+        and a * (roots_t[1] + 7) * (roots_t[1] - 5) == 0
         and all(a*t*t + b*t + k == v for t in roots_t),
         "factor/substitution checks differ",
     )
-    checks.need((a, b, c) == (2, 4, -30), "target equation differs")
+    checks.need((a, b, c) == (2, 4, -70), "target equation differs")
     opts = checks.numeric_options(i)
     checks.need(
-        opts == {"A": Fraction(-1), "B": Fraction(3), "C": Fraction(5), "D": Fraction(7)},
+        opts == {"A": Fraction(1), "B": Fraction(5), "C": Fraction(7), "D": Fraction(13)},
         "options changed",
     )
     checks.keyed(i, [letter for letter, value in opts.items() if value == max(roots_x)])
     wrong = {
         "selects-smaller-preimage": roots_x[0],
         "omits-horizontal-shift": roots_t[1],
-        "reports-negative-displacement-magnitude": abs(roots_t[0]),
+        "reports-vertex-input": h - Fraction(b, 2 * a),
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "2t²+4t−30=2(t+5)(t−3); x=−1,7",
+        "2t²+4t−70=2(t+7)(t−5); x=1,13",
         ["quadratic factoring", "substitution into function"],
     )
 
@@ -292,10 +292,10 @@ def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     checks.need(
-        (shift, power, offset, slope, intercept) == (3, 2, 2, 2, 4), "intersection values changed"
+        (shift, power, offset, slope, intercept) == (7, 2, 12, 2, 1), "intersection values changed"
     )
     # Graph values at the two roots, plus exact algebraic factoring.
-    roots = (Fraction(1), Fraction(7))
+    roots = (Fraction(6), Fraction(10))
 
     def lhs(x: Fraction) -> Fraction:
         return (x - shift) ** power + offset
@@ -304,37 +304,37 @@ def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
         return slope * x + intercept
 
     checks.need(
-        all(lhs(x) == rhs(x) for x in roots) and lhs(Fraction(2)) < rhs(Fraction(2)),
+        all(lhs(x) == rhs(x) for x in roots) and lhs(Fraction(8)) < rhs(Fraction(8)),
         "graph intersections differ",
     )
     checks.need(
-        (shift * shift + offset - intercept, -2 * shift - slope, 1) == (7, -8, 1),
+        (shift * shift + offset - intercept, -2 * shift - slope, 1) == (60, -16, 1),
         "quadratic coefficients differ",
     )
     opts = checks.numeric_options(i)
     checks.need(
-        opts == {"A": Fraction(1), "B": Fraction(3), "C": Fraction(7), "D": Fraction(18)},
+        opts == {"A": Fraction(6), "B": Fraction(7), "C": Fraction(10), "D": Fraction(21)},
         "options changed",
     )
     checks.keyed(i, [k for k, v in opts.items() if v == max(roots)])
     wrong = {
         "chooses-smaller-intersection": roots[0],
-        "uses-intersection-ordinate": Fraction(3),
-        "uses-intersection-ordinate-right": Fraction(18),
+        "uses-vertex-abscissa": Fraction(shift),
+        "uses-intersection-ordinate-right": rhs(roots[1]),
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     path = i["calculator_path"]
     checks.need(
-        path[0]["expr"] == "(x-3)^2+2"
-        and path[1]["expr"] == "2*x+4"
-        and "greater x-coordinate, 7" in path[1]["reads"],
+        path[0]["expr"] == "(x-7)^2+12"
+        and path[1]["expr"] == "2*x+1"
+        and "greater x-coordinate, 10" in path[1]["reads"],
         "calculator path contradicts answer",
     )
     return checks.record(
         "structural",
-        "intersections at x=1,7; larger is 7",
-        ["set up both graph rules", "factor x²−8x+7"],
+        "intersections at x=6,10; larger is 10",
+        ["set up both graph rules", "factor x²−16x+60"],
     )
 
 
