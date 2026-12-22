@@ -326,11 +326,15 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
     )
     answer = eligible[0] * eligible[1]
     opts = numeric_options(item)
+    need(
+        list(opts.values()) == sorted(opts.values()),
+        "numeric choices must be in increasing order",
+    )
     keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
         "selects-smaller-eligible-root": eligible[0],
-        "averages-eligible-roots": sum(eligible) / len(eligible),
-        "selects-larger-eligible-root": eligible[1],
+        "subtracts-eligible-roots": eligible[1] - eligible[0],
+        "adds-eligible-roots": sum(eligible),
     }
     for distractor in item["distractors"]:
         need(
