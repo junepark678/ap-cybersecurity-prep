@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q06
+slot:
+  number: 6
+  module: m1
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-quadratic-output-equation
+  concept: quadratic-equation
+  evidence_kind: graph-and-equation
+  direction: find-positive-input
+stem:
+- type: paragraph
+  text: A sensor reports (y=x^{2}) for an input (x). At what positive input does the output equal 25?
+rationale:
+- type: paragraph
+  text: Set x² equal to 25. The solutions are −5 and 5, and the requested positive input is 5. The graph
+    of y = x² meets the horizontal level y = 25 at those two inputs.
+distractors:
+- value: '25'
+  error: reports-square-before-root
+  note: Sets x² equal to 25 but reports 25 as x without taking a square root.
+- value: '-5'
+  error: chooses-negative-root
+  note: Selects the negative solution despite the prompt asking for a positive input.
+- value: '0'
+  error: reports-zero-input
+  note: Uses the x-coordinate of the vertex rather than an input whose output is 25.
+skeleton: Set the quadratic output equal to the stated value and identify its positive solution from the
+  graph.
+params:
+  level: 25
+  power: 2
+task: At what positive input does the output equal 25?
+bindings:
+- in: stem
+  text: A sensor reports (y=x^{<<power>>}) for an input (x). At what positive input does the output equal
+    <<level>>?
+key:
+- '5'
+calculator_path:
+- op: plot
+  expr: x^2
+  reads: The graph reaches y = 25 at x = -5 and x = 5; the requested positive input is 5.
