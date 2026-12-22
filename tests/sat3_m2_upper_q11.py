@@ -221,17 +221,23 @@ def check_q14(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q15(item: dict[str, Any]) -> dict[str, Any]:
-    x, change, m, b = inputs(
+    x, change, m, b, scale, calibration, calibration_x, reference_x = inputs(
         item,
         "input",
         "output_change",
         "slope",
         "intercept",
-        task="At what input is its output 32 greater than f(−4)?",
+        "horizontal_scale",
+        "calibration_delta",
+        "calibration_input",
+        "reference_input",
+        task="at what input is g(x) 34 greater than f(−4)?",
         bindings=[
             bound(
                 "stem",
-                "A linear function f is defined for every real input. At what input is its output "
+                "The graph shows linear f. Let g(x) = f(<<horizontal_scale>>x) + k. If "
+                "g(<<calibration_input>>) is <<calibration_delta>> greater than "
+                "f(<<reference_input>>), at what input is g(x) "
                 "<<output_change>> greater than f(−<<input>>)?",
             ),
             bound("figure", "<<slope>>*x+<<intercept>>", "curves.f.expr"),
@@ -247,26 +253,28 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
     y0, y1 = m * (-x) + b, b
     rate = (y1 - y0) / x
     target_y = y0 + change
-    answer = (target_y - b) / m
+    k = (m * reference_x + b + calibration) - (m * scale * calibration_x + b)
+    answer = (target_y - b - k) / (m * scale)
     need(
-        (y0, y1, rate, target_y, answer) == (-15, 1, 4, 17, 4)
-        and -x + change / rate == answer
-        and m * answer + b == target_y,
-        "graph rate and output-change inference disagree",
+        (y0, y1, rate, m * scale + b, k, target_y, answer)
+        == (-15, 1, 4, 9, 4, 19, 1.75)
+        and m * scale * calibration_x + b + k == m * reference_x + b + calibration
+        and m * scale * answer + b + k == target_y,
+        "graph slope, calibration shift, and transformed target disagree",
     )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "adds-output-change-to-input": -x + change,
-        "uses-wrong-rate": -x + change / (m + 1),
-        "reverses-input-direction": -x - change / rate,
+        "omits-vertical-shift": (target_y - b) / (m * scale),
+        "underestimates-calibration": (target_y - b - (k + 2)) / (m * scale),
+        "doubles-calibration": (target_y - b - 2 * k) / (m * scale),
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "structural",
-        "infer graph rate and extrapolate a target output to its input",
-        ["read-two-graph-values", "calculate-rate", "solve-for-input"],
+        "infer graph rule, calibrate vertical shift, and solve under horizontal scaling",
+        ["read-two-graph-values", "calibrate-function-relation", "solve-transformed-equation"],
     )
 
 
