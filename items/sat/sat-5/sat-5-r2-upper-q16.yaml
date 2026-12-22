@@ -24,49 +24,48 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-independent-clause-join
-  concept: semicolon-between-related-clauses
+  concept: conjunctive-adverb-boundary-and-contrast
   evidence_kind: clause-boundary
   direction: conventions-correctness
 passage:
   kind: text
   paragraphs:
-  - In 1912, the port authority began recording the hour of each harbor closure. Its annual summary
-    lists the dates and durations______ it does not identify which ships were delayed.
+  - In 1912, the port authority began recording each harbor closure. Its summary lists dates and
+    durations______ it still does not identify which ships were delayed.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ; and
-  B: ;
-  C: ','
-  D: ', therefore,'
+  A: '; moreover,'
+  B: '; however,'
+  C: ', however,'
+  D: '; therefore,'
 key: B
 support:
   quotes:
-  - Its annual summary lists the dates and durations
-  - it does not identify which ships were delayed.
-  convention: semicolon-between-independent-clauses
+  - Its summary lists dates and durations
+  - it still does not identify which ships were delayed.
+  convention: conjunctive-adverb-contrast-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. Both sides are independent clauses, and the semicolon correctly joins
-    them without a coordinating conjunction.
+  text: Choice B is correct. Both sides are independent clauses, so however needs a semicolon before
+    it and a comma after it. It also marks the contrast between what the summary records and omits.
 - type: paragraph
-  text: Choice A is incorrect. The semicolon already marks the boundary between independent clauses,
-    so adding the coordinating conjunction and after it is redundant and nonstandard.
+  text: Choice A is incorrect. Moreover signals an addition, while the second clause contrasts with
+    the first by identifying what the summary leaves out.
 - type: paragraph
-  text: Choice C is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice C is incorrect. A comma after however does not provide the required boundary between
+    these independent clauses.
 - type: paragraph
-  text: Choice D is incorrect. A comma after therefore cannot join the independent clauses; the
-    transition also does not express a logical consequence here.
+  text: Choice D is incorrect. Therefore suggests a consequence, but the clauses contrast the
+    summary's coverage with its omission.
 distractors:
 - option: A
-  error: redundant-boundary-markers
-  note: The semicolon already marks the boundary between independent clauses, so adding the coordinating
-    conjunction and after it is redundant and nonstandard.
+  error: additive-transition
+  note: Moreover signals an addition, while the second clause contrasts with the first by identifying what the summary leaves out.
 - option: C
   error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  note: A comma after however does not provide the required boundary between these independent clauses.
 - option: D
   error: misused-transition
-  note: A comma after therefore cannot join the independent clauses; the transition also does not
-    express a logical consequence here.
+  note: Therefore suggests a consequence, but the clauses contrast the summary's coverage with its omission.
