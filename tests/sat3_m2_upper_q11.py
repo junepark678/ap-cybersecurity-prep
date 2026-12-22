@@ -71,23 +71,23 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
     rate = (initial - observed) / elapsed
     answer = elapsed + (observed - target) / rate
     need(
-        rate == 4 and answer == 7
+        rate == 4 and answer == 12
         and initial - rate * answer == target
-        and (initial - target) / rate == answer,
+        and (observed - target) / rate + elapsed == answer,
         "inferred drain rate or elapsed-time equation fails",
     )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "copies-observed-time": elapsed,
-        "assumes-six-liters-per-minute": elapsed + (initial - observed) / 6,
-        "ignores-target-amount": initial / rate,
+        "treats-observed-amount-as-rate": (initial - target) / observed,
+        "measures-only-after-observation": (observed - target) / rate,
+        "double-counts-observed-time": initial / rate + elapsed,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "exact",
-        "infer constant rate from timed readings, then solve for target amount",
+        "infer constant rate from timed readings, then add remaining interval to elapsed time",
         ["rate-from-two-readings", "solve-remaining-amount-and-check"],
     )
 
