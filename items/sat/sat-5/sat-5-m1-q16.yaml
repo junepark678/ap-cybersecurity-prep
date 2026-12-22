@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q16
+slot:
+  number: 16
+  module: m1
+  domain: M-A
+  skill: M-A-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-point-linear-calibration-inversion
+  concept: linear-function-model
+  evidence_kind: two-calibration-pairs-and-target
+  direction: infer-then-invert
+stem:
+- type: paragraph
+  text: A linear calibration rule (f) gives output (8) when input is (2), and output (20) when input is
+    (6). A later process requires an output of (41). What input should be used?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The rate is \((20-8)/(6-2)=3\) output units per input unit. The rule is therefore
+    \(f(x)=3x+2\), since \(8=3(2)+2\). Setting the output equal to 41 gives \(3x+2=41\), so \(x=13\).
+- type: paragraph
+  text: Choice A is incorrect. Uses the second calibration output 20 as the fixed offset, so \\(3x+20=41\\)
+    gives 7.
+- type: paragraph
+  text: Choice B is incorrect. Finds the rate 3 but mistakenly adds the first output and rate-times-input
+    to get an offset of 14; then \\(3x+14=41\\) gives 9.
+- type: paragraph
+  text: Choice C is incorrect. Finds the required output increase from the first calibration as 41−8=33,
+    divides by the rate 3, and reports the needed increase of 11 as the input rather than adding the starting
+    input 2.
+distractors:
+- option: A
+  error: uses-second-output-as-offset
+  note: Uses the second calibration output 20 as the fixed offset, so \\(3x+20=41\\) gives 7.
+- option: B
+  error: adds-terms-for-intercept
+  note: Finds the rate 3 but mistakenly adds the first output and rate-times-input to get an offset of
+    14; then \\(3x+14=41\\) gives 9.
+- option: C
+  error: reports-input-change
+  note: Finds the required output increase from the first calibration as 41−8=33, divides by the rate
+    3, and reports the needed increase of 11 as the input rather than adding the starting input 2.
+skeleton: Infer the slope and intercept of a linear rule from two calibration pairs, then solve the model
+  for a specified output.
+params:
+  out_a: 8
+  in_a: 2
+  out_b: 20
+  in_b: 6
+  target: 41
+task: What input should be used?
+bindings:
+- in: stem
+  text: A linear calibration rule (f) gives output (<<out_a>>) when input is (<<in_a>>), and output (<<out_b>>)
+    when input is (<<in_b>>). A later process requires an output of (<<target>>). What input should be
+    used?
+options:
+  A: \(7\)
+  B: \(9\)
+  C: \(11\)
+  D: \(13\)
+key: D
