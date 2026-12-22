@@ -21,24 +21,24 @@ slot:
   planned_key: D
   fingerprint: {task_shape: classify, given: formula, concept: indeterminate-form-identification}
 stem:
-- {type: paragraph, text: 'Consider \(\lim_{x\to 0}\frac{e^{3x}-1-3x}{x\cdot x}\). Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?' }
+- {type: paragraph, text: 'Consider \(\lim_{x\to 0}\frac{\ln(1+(3x)\cdot(3x))}{(3x)\cdot(3x)}\). Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?'}
 options:
   A: '0/0; cannot apply because the denominator derivative is zero at the limit.'
   B: '0/0; cannot apply because the numerator derivative is zero at the limit.'
-  C: 'After one application the form is still 0/0; cannot apply again.'
+  C: 'After one application the quotient simplifies to 1/(1 + 9x²); therefore L’Hôpital’s Rule could not be applied to the original limit.'
   D: '0/0; can apply because the denominator derivative is nonzero near but off 0.'
 key: D
 solution:
-- {type: paragraph, text: 'Direct substitution gives numerator e^0 − 1 − 0 = 0 and denominator 0. The numerator and denominator are differentiable near 0, and the derivative of the denominator is 2x, which is nonzero for x ≠ 0 sufficiently close to 0. After one application the quotient is (3e^(3x) − 3)/(2x), still 0/0, so the rule applies a second time; the resulting derivative quotient tends to 9/2.'}
+- {type: paragraph, text: 'Direct substitution gives ln(1 + 0) = 0 in the numerator and 0 in the denominator. The numerator and denominator are differentiable near 0, and the denominator derivative is 18x, which is nonzero for x ≠ 0 sufficiently close to 0. One application gives [18x/(1 + 9x²)]/(18x) = 1/(1 + 9x²), which tends to 1.'}
 methods:
 - {name: substitute-then-check-hypotheses, summary: 'Evaluate numerator and denominator at the limiting input, then check differentiability and that the denominator derivative is nonzero nearby.'}
 - {name: local-domain-test, summary: 'Inspect the original denominator derivative on a deleted interval around 0 to verify it does not vanish there.'}
 distractors:
-- {option: A, error: test-denominator-derivative-at-limit, note: 'Rejects the rule because 2x equals zero at the limit point, even though 2x is nonzero at all nearby x ≠ 0.'}
-- {option: B, error: test-numerator-derivative-at-limit, note: 'Rejects the rule because the numerator derivative 3e^(3x) − 3 is zero at x = 0, though it is nonzero for nearby x ≠ 0.'}
-- {option: C, error: mistake-zero-over-zero-for-disqualification, note: 'Treats the first derivative quotient (3e^(3x) − 3)/(2x), whose numerator and denominator both tend to 0, as a reason the second application is forbidden; that 0/0 form is eligible for the rule.'}
+- {option: A, error: test-denominator-derivative-at-limit, note: 'Rejects the rule because 18x equals zero at the limit point, even though 18x is nonzero at all nearby x ≠ 0.'}
+- {option: B, error: test-numerator-derivative-at-limit, note: 'Rejects the rule because the numerator derivative 18x/(1 + 9x²) is zero at x = 0, though it is nonzero for nearby x ≠ 0.'}
+- {option: C, error: mistake-zero-over-zero-for-disqualification, note: 'Treats the simplified first derivative quotient 1/(1 + 9x²), which tends to 1, as a reason the original application is forbidden; the original functions meet the 0/0 and differentiability conditions.'}
 skeleton: Classify a limit and check local hypotheses for one application of L’Hôpital’s Rule.
 params: {rate: 3, limit_point: 0, offset: 1}
 bindings:
-- {in: stem, at: '0', text: 'Consider \(\lim_{x\to <<limit_point>>}\frac{e^{<<rate>>x}-<<offset>>-<<rate>>x}{x\cdot x}\). Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?'}
+  - {in: stem, at: '0', text: 'Consider \(\lim_{x\to <<limit_point>>}\frac{\ln(<<offset>>+(<<rate>>x)\cdot(<<rate>>x))}{(<<rate>>x)\cdot(<<rate>>x)}\). Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?'}
 task: 'Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?'
