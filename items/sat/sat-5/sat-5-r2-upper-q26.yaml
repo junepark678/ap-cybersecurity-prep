@@ -47,22 +47,15 @@ stem:
 options:
   A: The archive’s six diaries document productions staged from 1910 to 1930, offering a record
     of the theater’s work across two decades.
-  B: The 1912 diary leaves a court costume unspecified, but its paired inventory identifies an elaborate
-    brocade robe; the 1928 diary and inventory describe a plain cotton outfit, illustrating the
-    shift to simpler dress.
-  C: 'The paired records show a change in costume style: a 1912 diary’s vague court-scene entry
-    is clarified by an inventory listing a brocade robe, while a 1928 diary and inventory describe
-    a plain cotton outfit.'
+  B: The 1912 and 1928 diaries describe a court-scene costume and a plain street-scene outfit, respectively,
+    showing that costume styles changed over time.
+  C: 'Paired records show the style shift: the 1912 diary leaves a court costume’s fabric vague,
+    but its inventory lists brocade; the 1928 diary and inventory describe a plain cotton outfit.'
   D: The 1928 diary describes a plain jacket and skirt, and its matching inventory identifies lightweight
     cotton, documenting one later production’s contemporary costume.
 key: C
 support:
   quotes:
-  - In a 1912 diary, a manager described a “court scene” costume without specifying its fabric or
-    cut.
-  - The inventory for that production identifies a heavy brocade robe with a long train.
-  - For a 1928 production, the diary describes a “street scene” costume as a plain jacket and skirt;
-    its inventory lists lightweight cotton.
   - Across the six productions, the matched diaries and inventories document a shift from elaborate
     period clothing to simpler contemporary dress.
   notes:
@@ -73,15 +66,15 @@ support:
   - 5
 rationale:
 - type: paragraph
-  text: Choice C is correct. The 1912 diary leaves the costume vague, while its paired inventory
-    specifies an elaborate robe; the 1928 pair documents simpler dress. These matched examples illustrate
-    the shift across productions.
+  text: Choice C is correct. This compares both productions and pairs each diary with its inventory,
+    showing the shift from elaborate to simpler dress.
 - type: paragraph
   text: Choice A is incorrect. This gives the archive’s scope but does not use the paired diary
     and inventory evidence to explain the change.
 - type: paragraph
-  text: Choice B is incorrect. This reports one inventory but leaves out the diary comparison and
-    the later production that shows the broader change.
+  text: Choice B is incorrect. The diaries establish a change in descriptions, but neither specifies
+    the fabrics; without the inventories, this comparison cannot support the fabric contrast in
+    the notes or demonstrate what the paired records add.
 - type: paragraph
   text: Choice D is incorrect. This accurately combines the 1928 pair but does not compare it with
     the earlier elaborate costume or explain the shift across productions.
@@ -91,9 +84,10 @@ distractors:
   note: This gives the archive’s scope but does not use the paired diary and inventory evidence
     to explain the change.
 - option: B
-  error: single-record-only
-  note: This reports one inventory but leaves out the diary comparison and the later production
-    that shows the broader change.
+  error: diaries-only
+  note: The diaries establish a change in descriptions, but neither specifies the fabrics; without
+    the inventories, this comparison cannot support the fabric contrast in the notes or demonstrate
+    what the paired records add.
 - option: D
   error: one-pair-only
   note: This accurately combines the 1928 pair but does not compare it with the earlier elaborate

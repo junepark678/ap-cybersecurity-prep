@@ -24,15 +24,15 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: conjunctive-adverb-punctuation
-  concept: marsh-survey-method-contrast
+  concept: marsh-mapping-methods-contrast
   evidence_kind: transition-punctuation
-  direction: contrast-between-shared-and-different-methods
+  direction: contrast-between-survey-methods
 passage:
   kind: text
   paragraphs:
-  - In May, a field team mapped the edge of a marsh after a dry spring. In September, the team mapped
-    it again after weeks of rain______ both surveys used the same fixed stakes, but the later crew
-    traced the waterline with finer-grained measurements.
+  - In May, one survey team estimated the marsh edge by sight and marked its position on a field
+    map______ in September, another team used a graduated rod to record water depth at regular intervals.
+    The crews used the same fixed stakes to locate their work.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -44,34 +44,33 @@ options:
 key: D
 support:
   quotes:
-  - In May, a field team mapped the edge of a marsh after a dry spring.
-  - In September, the team mapped it again after weeks of rain
-  - both surveys used the same fixed stakes, but the later crew traced the waterline with finer-grained
-    measurements.
+  - In May, one survey team estimated the marsh edge by sight and marked its position on a field
+    map
+  - in September, another team used a graduated rod to record water depth at regular intervals
   convention: semicolon-before-conjunctive-adverb-and-comma-after
 rationale:
 - type: paragraph
-  text: Choice D is correct. The semicolon separates two complete clauses, and the comma follows
-    the conjunctive adverb. The shared stakes contrast with the later survey’s more detailed tracing.
+  text: 'Choice D is correct. The two independent clauses describe different ways of documenting
+    the marsh: a visual estimate on a map versus repeated depth readings with a graduated rod. A
+    semicolon joins the clauses, and the conjunctive adverb is followed by a comma.'
 - type: paragraph
-  text: Choice A is incorrect. By contrast is correctly followed by a comma, but a comma cannot
-    join these two independent clauses.
+  text: Choice A is incorrect. The comma after the first clause cannot join it to the second independent
+    clause.
 - type: paragraph
-  text: Choice B is incorrect. The second clause does not explain or specify the first; it contrasts
-    a shared procedure with a more detailed measurement.
+  text: Choice B is incorrect. The second clause gives a contrasting method, rather than explaining
+    or specifying the first clause.
 - type: paragraph
-  text: Choice C is incorrect. The semicolon is valid, but similarly suggests the surveys had the
-    same level of detail, contrary to the finer-grained measurements.
+  text: Choice C is incorrect. The semicolon boundary is valid, but similarly suggests the methods
+    match when one is a visual map estimate and the other is repeated depth readings.
 distractors:
 - option: A
   error: comma-splice
-  note: By contrast is correctly followed by a comma, but a comma cannot join these two independent
-    clauses.
+  note: The comma after the first clause cannot join it to the second independent clause.
 - option: B
   error: colon-mismatch
-  note: The second clause does not explain or specify the first; it contrasts a shared procedure
-    with a more detailed measurement.
+  note: The second clause gives a contrasting method, rather than explaining or specifying the first
+    clause.
 - option: C
   error: relationship-mismatch
-  note: The semicolon is valid, but similarly suggests the surveys had the same level of detail,
-    contrary to the finer-grained measurements.
+  note: The semicolon boundary is valid, but similarly suggests the methods match when one is a
+    visual map estimate and the other is repeated depth readings.
