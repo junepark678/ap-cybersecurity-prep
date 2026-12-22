@@ -64,7 +64,7 @@ def check_q01(item: dict[str, Any]) -> dict[str, Any]:
         item, "line_intercept", "radicand_offset", task=Q01_TASK, bindings=Q01_BINDINGS
     )
     x, y = 5, 4
-    need(intercept == 9 and offset == 11, "graph parameters differ from the intended direct reading")
+    need(intercept == 9 and offset == 11, "graph parameters differ from the direct reading")
     need(y * y == x + offset and y == intercept - x, "intersection substitution fails")
     options = numeric_options(item)
     keyed(item, [letter for letter, value in options.items() if value == y])
