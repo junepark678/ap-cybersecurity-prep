@@ -279,48 +279,53 @@ def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q16") if item is None else item
-    xleft, ypair, xright, xaxis, yaxis, query = checks.inputs(
-        item, "xleft", "ypair", "xright", "xaxis", "yaxis", "xquery",
+    xleft, ypair, xright, xref, yref, query = checks.inputs(
+        item, "xleft", "ypair", "xright", "xref", "yaxis", "xquery",
         task="What is",
         bindings=[checks.bound(
             "stem",
             r"A quadratic function satisfies \(f(<<xleft>>)=<<ypair>>\), "
             r"\(f(<<xright>>)=<<ypair>>\), "
-            r"and \(f(<<xaxis>>)=<<yaxis>>\). What is \(f(<<xquery>>)\)?",
+            r"and \(f(<<xref>>)=<<yaxis>>\). What is \(f(<<xquery>>)\)?",
         )],
     )
     axis = Fraction(xleft+xright, 2)
-    checks.need(axis == xaxis, "equal outputs do not imply the stated middle axis")
-    scale = Fraction(ypair-yaxis, (xleft-axis)**2)
+    checks.need(axis == 2, "equal outputs do not imply the intended middle axis")
+    left_distance = xleft-axis
+    reference_distance = xref-axis
+    scale = Fraction(ypair-yref, left_distance**2-reference_distance**2)
+    vertex_value = yref-scale*reference_distance**2
     distance = query-axis
-    answer = yaxis+scale*distance**2
+    answer = vertex_value+scale*distance**2
     quadratic_a = scale
     quadratic_b = -2 * scale * axis
-    quadratic_c = scale * axis**2 + yaxis
+    quadratic_c = scale * axis**2 + vertex_value
     expanded_answer = quadratic_a * query**2 + quadratic_b * query + quadratic_c
     checks.need(
-        (axis, scale, answer, expanded_answer) == (1, 1, 13, 13),
+        (axis, reference_distance, scale, vertex_value, answer, expanded_answer)
+        == (2, 3, 2, -9, 9, 9),
         "quadratic methods disagree",
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
-        "mistakes-known-point-for-vertex": (
-            ypair + Fraction(yaxis-ypair, (xaxis-xleft)**2)*(query-xleft)**2
+        "mistakes-off-axis-point-for-vertex": (
+            yref + Fraction(ypair-yref, (xleft-xref)**2)*(query-xref)**2
         ),
         "divides-rise-by-distance-not-square": (
-            yaxis + Fraction(ypair-yaxis, xaxis-xleft)*(query-axis)**2
+            vertex_value
+            + Fraction(ypair-yref, abs(left_distance)-abs(reference_distance)) * (query-axis)**2
         ),
-        "measures-query-from-zero": yaxis + scale * query**2,
+        "measures-query-from-zero": vertex_value + scale * query**2,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "Equal endpoint outputs place the axis at 1; rise 16 over squared distance 16 "
-        "gives scale 1 and f(−1)=13",
+        "Equal endpoint outputs place the axis at 2; the off-axis value and endpoint give "
+        "scale 2 and vertex value −9, so f(−1)=9",
         [
-            "infer symmetry axis then scale and evaluate",
+            "infer symmetry axis then jointly solve for scale and vertex value",
             "expand quadratic in standard form then evaluate",
         ],
     )
