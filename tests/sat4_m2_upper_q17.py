@@ -136,7 +136,10 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q19") if item is None else item
     ac, an, bc, bn, cc, cn = checks.inputs(
         item, "ac", "an", "bc", "bn", "cc", "cn",
-        task="what is the probability that the participant attended Workshop A?",
+        task=(
+            "what is the probability that the participant attended Workshop A "
+            "to the nearest thousandth?"
+        ),
         bindings=[
             checks.bound("stem", "Workshop", "1.columns.0"),
             checks.bound("stem", "Completed", "1.columns.1"),
@@ -152,22 +155,26 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound("stem", "<<cn>>", "1.rows.2.2"),
         ],
     )
+    checks.need(
+        ac == 14 + an and an == 8,
+        "Workshop A audit correction is not half of its recorded noncompletions",
+    )
     answer = Fraction(ac, ac + bc)
     ratio_share = Fraction(1, 1 + Fraction(bc, ac))
-    checks.need(answer == ratio_share == Fraction(7, 20), "conditional share methods disagree")
+    checks.need(answer == ratio_share == Fraction(11, 24), "conditional share methods disagree")
     options = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in options.items() if v == answer])
+    checks.keyed(item, [k for k, v in options.items() if v == Fraction(458, 1000)])
     wrong = {
-        "includes-workshop-c": Fraction(ac, ac + bc + cc),
+        "ignores-audit": Fraction(14, 14 + bc),
+        "updates-numerator-only": Fraction(ac, 40),
         "uses-a-row-rate": Fraction(round(1000 * ac / (ac + an)), 1000),
-        "reverses-conditional-counts": Fraction(round(1000 * an / (an + bn)), 1000),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "14/(14+26)=7/20",
-        ["restrict completed counts to A/B", "convert the A:B ratio to a share"],
+        "22/(22+26)=11/24≈0.458",
+        ["correct A's completed count from the audit", "restrict completed counts to A/B"],
         [answer],
     )
 
