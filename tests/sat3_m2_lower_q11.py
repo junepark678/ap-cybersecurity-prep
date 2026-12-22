@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -22,13 +21,13 @@ from sat_form_checks import (
 
 ITEMS = Path("items/sat/sat-3")
 
-Q11_TASK = "What is its sale price, in dollars?"
+Q11_TASK = "What was its weekly water use before the irrigation change, in liters?"
 Q11_BINDINGS = [
     bound(
         "stem",
-        "A jacket originally costs <<price>> dollars. During a sale, its price is reduced by <<pct>>% of the original price. What is its sale price, in dollars?",  # noqa: E501
+        "A greenhouse's weekly water use increased by <<increase>>% after an irrigation change, then decreased by <<decrease>>% after a repair. After these changes, it used <<final>> liters per week. What was its weekly water use before the irrigation change, in liters?",  # noqa: E501
     ),
-    bound("path", "<<price>>*(1-<<pct>>/100)"),
+    bound("path", "<<final>>/(1-<<decrease>>/100)/(1+<<increase>>/100)"),
 ]
 Q12_TASK = "What was its elevation, in meters, before it began rising?"
 Q12_BINDINGS = [
@@ -66,23 +65,28 @@ Q16_BINDINGS = [
 
 
 def check_q11(item: dict[str, Any]) -> dict[str, Any]:
-    price, pct = inputs(item, "price", "pct", task=Q11_TASK, bindings=Q11_BINDINGS)
-    discount = price * pct / 100
-    answer = price - discount
-    need(answer == price * (1 - pct / 100), "discount and remaining-price methods disagree")
+    final, decrease, increase = inputs(
+        item, "final", "decrease", "increase", task=Q11_TASK, bindings=Q11_BINDINGS
+    )
+    before_decrease = final / (1 - decrease / 100)
+    answer = before_decrease / (1 + increase / 100)
+    need(
+        answer * (1 + increase / 100) * (1 - decrease / 100) == final,
+        "recovered water use fails the forward check",
+    )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     mistakes = {
-        "uses-wrong-percent": price * Fraction(76, 100),
-        "uses-wrong-base": price - pct * 160 / 100,
-        "ignores-discount": price,
+        "reverses-only-increase": final / (1 + increase / 100),
+        "reverses-only-decrease": final / (1 - decrease / 100),
+        "reports-final-use": final,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "exact",
-        "original price less discount and retained percentage",
-        ["subtract-discount", "multiply-retained-rate"],
+        "reverse the final decrease, then the earlier increase; verify forward",
+        ["undo-decrease-then-increase", "divide-by-combined-factor"],
     )
 
 
