@@ -30,13 +30,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A museum's conservation team tested a new display case after staff noticed that paper maps curled
-    during humid weeks. The case has a sensor that records humidity and a vent that opens when readings
-    pass a preset limit. In a month-long trial, the sensor logged several brief spikes, and the
-    vent opened each time. The maps remained flat, but the team did not display any untreated maps
-    in the room for comparison. Staff therefore reported that the system maintained stable conditions
-    during the trial, while reserving judgment about whether it prevented curling. They plan to
-    compare matched maps in the next season, when the building's humidity usually rises.
+  - A museum tested a vented case after paper maps curled during humid weeks. During a month-long
+    trial, its sensor logged 6 humidity spikes and the vent opened for all 6. The case's maps stayed
+    flat. A nearby room had 5 humid weeks, but no maps were displayed there. Staff reported that the
+    case responded to spikes and kept its maps flat, while reserving judgment about prevention.
+    Their log showed the nearby room was humid nearly as often, but without maps there it supplied
+    no untreated outcome. Staff plan to compare matched maps next season, when humidity usually rises.
 stem:
 - type: paragraph
   text: Which finding best supports the team’s decision to reserve judgment about whether the case
@@ -49,17 +48,18 @@ options:
 key: D
 support:
   quotes:
-  - The maps remained flat, but the team did not display any untreated maps in the room for comparison
+  - A nearby room had 5 humid weeks, but no maps were displayed there.
 rationale:
 - type: paragraph
-  text: Choice D is correct. Without a comparison group, the trial cannot show whether the case
-    prevented curling.
+  text: Choice D is correct. The nearby room's five humid weeks make it a tempting comparison, but with
+    no maps there, its log cannot show whether untreated maps would have curled. The trial therefore
+    cannot establish prevention.
 - type: paragraph
   text: Choice A is incorrect. This confirms the system responded, but does not address whether
     it prevented curling.
 - type: paragraph
-  text: Choice B is incorrect. This records the outcome, but without untreated maps it does not
-    establish what caused it.
+  text: Choice B is incorrect. Flat maps in the case are an observed outcome, but the humid-week count
+    is only a room log; it supplies no untreated-map outcome for comparison.
 - type: paragraph
   text: Choice C is incorrect. This identifies system parts but gives no reason to reserve judgment
     about prevention.
