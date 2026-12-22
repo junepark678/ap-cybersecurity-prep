@@ -32,14 +32,9 @@ stem:
 - type: paragraph
   text: The graph shows the function f. What is the value of f(0) × f(5)?
 - type: figure
-- type: paragraph
-  text: At consecutive integer x-values from the left edge of the graph to the right edge, f has values eleven,
-    five, three, five, eleven, twenty-one, and thirty-five, respectively.
 rationale:
 - type: paragraph
-  text: 'From the graph, f(0) = 11 and f(5) = 21, so f(0) × f(5) = 11 × 21 = 231. The vertex is (2, 3),
-    and the graph passes through (3, 5), showing that each unit of squared horizontal distance adds 2
-    to the minimum. Thus f(0) = 3 + 2(2²) = 11 and f(5) = 3 + 2(3²) = 21; their product is 231.'
+  text: 'The marked points show f(0) = 11 and f(5) = 21. Therefore, f(0) × f(5) = 11 × 21 = 231.'
 distractors:
 - value: '32'
   error: adds-ordinates
@@ -62,9 +57,6 @@ task: What is the value of f(0) × f(5)?
 bindings:
 - in: stem
   text: The graph shows the function f. What is the value of f(<<left_x>>) × f(<<right_x>>)?
-- in: stem
-  text: At consecutive integer x-values from the left edge of the graph to the right edge, f has values eleven,
-    five, three, five, eleven, twenty-one, and thirty-five, respectively.
 - in: figure
   at: curves.f.expr
   text: <<scale>>*(x-<<vertex_x>>)*(x-<<vertex_x>>)+<<minimum>>
@@ -74,8 +66,7 @@ bindings:
 key:
 - '231'
 figure:
+  alt: Graph of the curve f on the interval from x = 0 to 6, with 2 marked points.
+  long_description: Reading from left to right, the curve f starts at (0, 11), falls to a low point at (2, 3) and rises to (6, 35). The curve f has the marked points (0, 11) and (5, 21).
   spec: figures/sat-3-m2-lower-q07.fig.yaml
   svg: figures/sat-3-m2-lower-q07.svg
-  alt: Graph of the curve f on the interval from x = 0 to 6, with no marked points.
-  long_description: Reading from left to right, the curve f starts at (0, 11), falls to a low point at
-    (2, 3) and rises to (6, 35).
