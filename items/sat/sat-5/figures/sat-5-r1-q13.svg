@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="551" height="444" viewBox="0 0 551 444" role="img" font-family="sans-serif" font-size="12">
-<title>Participation and heating-demand decline</title>
+<title>Participation and electricity-use decline</title>
 <rect width="551" height="444" fill="#ffffff"/>
 <g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="80" data-left="62" data-top="62" data-scale="4" data-count="3" data-catw="56">
-<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Participation and heating-demand decline</text>
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Participation and electricity-use decline</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
 <line x1="62" y1="382" x2="230" y2="382"/>
 <line x1="62" y1="302" x2="230" y2="302"/>
