@@ -30,16 +30,15 @@ fingerprint:
   direction: find-remaining-area
 stem:
 - type: paragraph
-  text: A rectangular panel is 14 inches wide and 12 inches tall. A circular opening is centered horizontally
-    in the panel, with 2 inches between the opening and each vertical edge. Using 3 for π, what is the
-    panel area left after the opening is cut?
+  text: A rectangle has perimeter 52 and width 2 more than height. A centered circle is 2 from each vertical side and 1 from each horizontal side. With π=3, what panel area remains after cutting out the circle?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The 2-inch clearances on opposite sides of the 14-inch width leave 14−2−2=10
-    inches for the circle's diameter, so its radius is 10÷2=5 inches. The rectangle area is 14×12=168
-    square inches, and the opening area is 3×5²=75 square inches. Thus 168−75=93 square inches remain.
-    A second check is to calculate the panel and opening areas separately, 168 and 75, and subtract to
-    obtain the same 93 square inches.
+  text: Choice B is correct. If the height is h, the width is h+2; the perimeter gives 2(h+h+2)=52,
+    so h=12 and the width is 14. The vertical clearances give a diameter of 14−2−2=10 inches, while
+    the horizontal clearances independently give 12−1−1=10 inches. Thus the radius is 5 inches. The
+    panel area is 14×12=168 square inches and the opening area is 3×5²=75, leaving 93 square inches.
+    As a second method, the semiperimeter is 26; the dimensions are 26/2±2/2=14 and 12. The two
+    independent clearance calculations both give radius 5, so 14×12−3×5²=93.
 - type: paragraph
   text: Choice A is incorrect. Adds a 2-inch clearance to the 5-inch radius, then subtracts 3×7² from
     168, giving 21.
@@ -61,18 +60,17 @@ distractors:
 skeleton: Use the two clearances and the panel width to infer the opening diameter, halve it for the radius,
   then subtract the circular opening area from the rectangle area.
 params:
-  panel_width: 14
-  panel_height: 12
-  clearance: 2
+  perimeter: 52
+  width_difference: 2
+  vertical_clearance: 2
+  horizontal_clearance: 1
   pi: 3
-task: what is the panel area left after the opening is cut?
+task: what panel area remains after cutting out the circle?
 bindings:
 - in: stem
-  text: A rectangular panel is <<panel_width>> inches wide and <<panel_height>> inches tall. A circular opening is centered horizontally
-    in the panel, with <<clearance>> inches between the opening and each vertical edge. Using <<pi>> for π, what is the
-    panel area left after the opening is cut?
+  text: A rectangle has perimeter <<perimeter>> and width <<width_difference>> more than height. A centered circle is <<vertical_clearance>> from each vertical side and <<horizontal_clearance>> from each horizontal side. With π=<<pi>>, what panel area remains after cutting out the circle?
 - in: path
-  text: <<panel_width>>*<<panel_height>>-<<pi>>*((<<panel_width>>-2*<<clearance>>)/2)^2
+  text: ((<<perimeter>>+2*<<width_difference>>)/4)*((<<perimeter>>-2*<<width_difference>>)/4)-<<pi>>*((((<<perimeter>>+2*<<width_difference>>)/4)-2*<<vertical_clearance>>)/2)^2
 options:
   A: '21'
   B: '93'
@@ -81,5 +79,5 @@ options:
 key: B
 calculator_path:
 - op: evaluate
-  expr: 14*12-3*((14-2*2)/2)^2
+  expr: ((52+2*2)/4)*((52-2*2)/4)-3*((((52+2*2)/4)-2*2)/2)^2
   reads: '93'

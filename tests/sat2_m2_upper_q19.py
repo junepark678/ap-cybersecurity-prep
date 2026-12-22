@@ -69,43 +69,51 @@ def q19():
 
 def q20():
     item = load("sat-2-m2-upper-q20")
-    panel_width, panel_height, clearance, pi = inputs(
+    perimeter, difference, vertical, horizontal, pi = inputs(
         item,
-        "panel_width",
-        "panel_height",
-        "clearance",
+        "perimeter",
+        "width_difference",
+        "vertical_clearance",
+        "horizontal_clearance",
         "pi",
-        task="what is the panel area left after the opening is cut?",
+        task="what panel area remains after cutting out the circle?",
         bindings=[
             bound(
                 "stem",
-                "A rectangular panel is <<panel_width>> inches wide and "
-                "<<panel_height>> inches tall. A circular opening is centered horizontally in the "
-                "panel, with <<clearance>> inches "
-                "between the opening and each vertical edge. Using <<pi>> for π, what is the panel "
-                "area left after the opening is cut?",
+                "A rectangle has perimeter <<perimeter>> and width <<width_difference>> "
+                "more than height. A centered circle is <<vertical_clearance>> from each "
+                "vertical side and "
+                "<<horizontal_clearance>> from each horizontal side. With π=<<pi>>, what panel "
+                "area remains after cutting out the circle?",
             ),
             bound(
                 "path",
-                "<<panel_width>>*<<panel_height>>-<<pi>>*((<<panel_width>>-2*<<clearance>>)/2)^2",
+                "((<<perimeter>>+2*<<width_difference>>)/4)*((<<perimeter>>-2*<<width_difference>>)/4)-<<pi>>*((((<<perimeter>>+2*<<width_difference>>)/4)-2*<<vertical_clearance>>)/2)^2",
             ),
         ],
     )
-    diameter = panel_width - 2 * clearance
-    radius = diameter / 2
-    panel_area = panel_width * panel_height
+    height = (perimeter - 2 * difference) / 4
+    width = height + difference
+    vertical_diameter = width - 2 * vertical
+    horizontal_diameter = height - 2 * horizontal
+    need(height == 12 and width == 14, "perimeter and width-height relation do not infer 12 by 14")
+    need(
+        vertical_diameter == horizontal_diameter == 10,
+        "clearances do not independently imply diameter 10",
+    )
+    radius = vertical_diameter / 2
+    panel_area = width * height
     opening_area = pi * radius**2
     answer = panel_area - opening_area
-    need(diameter == 10 and radius == 5 and answer == 93, "clearance-derived area changed")
     need(
-        answer == panel_width * (panel_height - pi * radius**2 / panel_width),
-        "area decomposition disagrees",
+        answer == width * height - pi * (horizontal_diameter / 2) ** 2,
+        "clearance-derived radii disagree",
     )
     need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "A": panel_area - pi * (radius + clearance) ** 2,
+        "A": panel_area - pi * (radius + vertical) ** 2,
         "C": panel_area,
         "D": panel_area + opening_area,
     }
@@ -113,10 +121,15 @@ def q20():
         need(opts[letter] == value, f"q20 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"d={panel_width}-2×{clearance}={diameter}; r={radius}; remaining area={answer}",
-        ["infer diameter then subtract opening", "calculate panel and opening areas separately"],
+        f"h={height}, w={width}; d_v={vertical_diameter}; d_h={horizontal_diameter}; "
+        f"remaining area={answer}",
+        [
+            "infer dimensions, then both clearance diameters",
+            "use the independent horizontal clearance to calculate the opening",
+        ],
         [answer],
     )
+
 
 def q21():
     item = load("sat-2-m2-upper-q21")
@@ -183,31 +196,45 @@ def q21():
 
 def q22():
     item = load("sat-2-m2-upper-q22")
-    shift, power, constant, zero = inputs(
+    power, constant, input_x, function_value, zero = inputs(
         item,
-        "shift",
         "power",
         "constant",
+        "input",
+        "function_value",
         "zero",
         task="the product of all values of x for which f(x)=0?",
         bindings=[
             bound(
                 "stem",
-                "A function is defined by f(x)=(x+<<shift>>)^<<power>>+(x+<<shift>>)−<<constant>>. What is the product of all values of x for which f(x)=<<zero>>?",  # noqa: E501
+                "A function is defined by f(x)=(x+s)^<<power>>+(x+s)−<<constant>>, "
+                "where s is positive. If f(<<input>>)=<<function_value>>, what is the product "
+                "of all values of x for "
+                "which f(x)=<<zero>>?",
             )
         ],
     )
     need(power == 2, "function is not quadratic")
+    determined = function_value + constant  # (input + s)^2 + (input + s)
+    discr = 1 + 4 * determined
+    root_discr = isqrt(discr.numerator)
+    need(Fraction(root_discr**2) == discr, "shift constraint has no exact square-root solution")
+    candidates = [Fraction(-1 + root_discr, 2), Fraction(-1 - root_discr, 2)]
+    shifts = [u - input_x for u in candidates if u * u + u == determined and u - input_x > 0]
+    shift = shifts[0] if shifts else Fraction(0)
+    need(
+        shifts == [Fraction(4)],
+        "function value and positive-shift condition do not determine shift uniquely",
+    )
     discriminant = 1 + 4 * constant
     root_discriminant = Fraction(isqrt(discriminant.numerator), isqrt(discriminant.denominator))
     need(root_discriminant**2 == discriminant, "discriminant is not a rational square")
     u_roots = [(-1 + root_discriminant) / 2, (-1 - root_discriminant) / 2]
     roots = [u - shift for u in u_roots]
     answer = roots[0] * roots[1]
-    expanded_product = shift**2 + shift - constant
     need(
-        roots == [4, -7] and answer == expanded_product,
-        "substitution and expanded quadratic disagree",
+        roots == [1, -10] and answer == shift**2 + shift - constant,
+        "shifted and expanded products disagree",
     )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
@@ -216,9 +243,12 @@ def q22():
         need(opts[letter] == value, f"q22 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"u=x+{shift}, u roots {', '.join(map(str, u_roots))}, "
-        f"x roots {', '.join(map(str, roots))}, product {answer}",
-        ["substitute then shift both roots", "expand and use constant-to-leading ratio"],
+        f"f({input_x}) gives u²+u={determined}; positive shift={shift}; "
+        f"x roots {roots}, product {answer}",
+        [
+            "infer positive shift then translate both roots",
+            "expand then use the constant-to-leading ratio",
+        ],
         [answer],
     )
 
@@ -275,9 +305,9 @@ def test_changed_parameter_is_rejected():
 @pytest.mark.parametrize(
     ("item_id", "parameter"),
     [
-        ("sat-2-m2-upper-q20", "clearance"),
+        ("sat-2-m2-upper-q20", "vertical_clearance"),
         ("sat-2-m2-upper-q21", "coef1"),
-        ("sat-2-m2-upper-q22", "shift"),
+        ("sat-2-m2-upper-q22", "function_value"),
     ],
 )
 def test_changed_item_parameter_is_rejected(item_id, parameter):
