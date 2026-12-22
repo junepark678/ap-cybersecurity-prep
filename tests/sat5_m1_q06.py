@@ -26,7 +26,7 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A sensor reports (y=x^{<<power>>}) for an input (x). "
+                r"A sensor reports \(y=x^<<power>>\) for an input \(x\). "
                 "At what positive input does the output equal <<level>>?",
             ),
         ],
@@ -39,9 +39,14 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": "x^2",
-                "reads": "The graph reaches y = 25 at x = -5 and x = 5; "
-                "the requested positive input is 5.",
-            }
+                "reads": "The positive intersection with y = 25 is (5, 25).",
+            },
+            {
+                "op": "plot",
+                "expr": "25",
+                "reads": "The horizontal line y = 25 meets y = x^2 at x = -5 and x = 5; "
+                "choose x = 5.",
+            },
         ],
         "calculator graph path differs",
     )
@@ -71,9 +76,11 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "xval",
         "slope",
         "intercept",
-        task="For the line shown, what is the value of",
+        task=r"For the line shown, what is the value of \(y\) when \(x=4\)?",
         bindings=[
-            checks.bound("stem", "For the line shown, what is the value of (y) when (x=<<xval>>)?"),
+            checks.bound(
+                "stem", r"For the line shown, what is the value of \(y\) when \(x=<<xval>>\)?"
+            ),
             checks.bound("figure", "<<slope>>*x+<<intercept>>", "curves.line.expr"),
         ],
     )
@@ -91,8 +98,16 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "plotted source domain or endpoint values differ",
     )
     value = slope * xval + intercept
-    plotted = value
-    checks.need(value == plotted == 9, "equation and plotted point differ")
+    checks.need(
+        len(spec.get("points", [])) == 1
+        and spec["points"][0]["curve"] == "line"
+        and spec["points"][0]["x"] == xval
+        and spec["points"][0]["y"] == value
+        and spec["points"][0]["mark"] == "filled"
+        and spec["points"][0]["label"]["text"] == f"({xval}, {value})",
+        "requested point is not visibly marked and labeled",
+    )
+    checks.need(value == 9, "line output differs")
     key = checks.entry_checks(item, [value])
     wrong = {
         "subtracts-intercept": slope * xval - intercept,
@@ -101,8 +116,12 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+        if d["error"] == "omits-intercept":
+            checks.need(
+                "omits the y-intercept" in d["note"], "missing-intercept explanation is unclear"
+            )
     return checks.record(
-        "exact", f"y({xval})={value}", ["evaluate line equation", "read plotted point"], key
+        "exact", f"y({xval})={value}", ["evaluate line equation", "read marked coordinate"], key
     )
 
 

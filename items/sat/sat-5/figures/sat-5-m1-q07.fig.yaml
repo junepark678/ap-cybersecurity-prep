@@ -18,3 +18,12 @@ curves:
   domain:
   - 0
   - 6
+points:
+- curve: line
+  x: 4
+  y: 9
+  mark: filled
+  label:
+    text: "(4, 9)"
+    dx: 8
+    dy: -8
