@@ -32,8 +32,7 @@ passage:
   paragraphs:
   - A historian studied two eighteenth-century bellmakers’ account books. In one, equal-width bells
     with different alloys and wall thicknesses had different sustain. Across both, width did not
-    consistently predict sustain; some different-width bells had similar sustain. ______ Taken
-    together, the records show that neither equal width nor width differences alone consistently
+    consistently predict sustain; some different-width bells had similar sustain. ______ the records show that neither equal width nor width differences alone consistently
     account for sustain. The books list finished bells, not trials, so cannot show changing alloy or
     thickness causes longer sustain; a maker should compare features without treating one as a proven
     way to change sustain.
@@ -54,7 +53,7 @@ support:
   - finished bells, not trials, so cannot show changing alloy or thickness causes longer sustain
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. “Similarly” links the two observations: equal-width bells differed in sustain, and width did not consistently predict sustain across the books. The next sentence synthesizes those patterns before stating the limitation that finished-bell accounts cannot establish what changing a feature would cause.'
+  text: 'Choice D is correct. “Accordingly” introduces the combined inference from the two width observations: equal-width bells differed in sustain, and width differences did not consistently predict sustain. The records therefore show that neither equal width nor width differences alone consistently account for sustain.'
 - type: paragraph
   text: Choice A is incorrect. The next sentence combines the two observed patterns; it does not supply another bell as an instance.
 - type: paragraph

@@ -53,10 +53,9 @@ rationale:
 - type: paragraph
   text: 'Choice D is correct. The compact set lets the company reach towns beyond a second-wagon route; consequently, its crew can schedule more stops without another freight allowance. The final sentence states the practical result of the expanded reach.'
 - type: paragraph
-  text: Choice A is incorrect. The final claim generalizes how portability and the one-wagon limit jointly expand the route; it does not
-    provide another instance.
+  text: Choice A is incorrect. The final sentence states a route-wide scheduling consequence of the expanded reach; it does not name a specific town or stop as an example.
 - type: paragraph
-  text: Choice B is incorrect. The added towns follow from the transport constraint; the sentence does not concede an obstacle before making an opposing point.
+  text: Choice B is incorrect. The compact set enables wider travel and more stops within the one-wagon limit. The final sentence continues that causal chain; it does not reverse direction or concede an obstacle.
 - type: paragraph
   text: Choice C is incorrect. The preceding sentence says the set reaches additional towns; the sentence after the blank adds the distinct result that the crew can schedule more stops within its freight allowance, rather than restating the reach claim.
 distractors:
@@ -65,7 +64,7 @@ distractors:
   note: The final claim states the practical scheduling result of reaching towns beyond the second-wagon route; it does not give another instance of the compact design.
 - option: B
   error: concession-for-consequence
-  note: The added towns follow from the transport constraint; the sentence does not concede an obstacle before making an opposing point.
+  note: The compact set enables wider travel and more stops within the one-wagon limit. The final sentence continues that causal chain; it does not reverse direction or concede an obstacle.
 - option: C
   error: restatement-for-consequence
   note: The final sentence draws a practical implication for scheduling rather than restating the compact design.
