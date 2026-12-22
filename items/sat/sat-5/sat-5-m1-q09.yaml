@@ -30,38 +30,38 @@ fingerprint:
   direction: find-final-price
 stem:
 - type: paragraph
-  text: A workshop lists a tool for 80. The shop applies a discount of 15% and then adds sales tax of
-    8% to the discounted price. What is the final price, in dollars?
+  text: A workshop lists a tool for 125 dollars. The shop applies a discount of 12% and then adds sales tax of
+    6% to the discounted price. What is the final price, in dollars?
 rationale:
 - type: paragraph
-  text: The discount leaves 85% of the listed price, so the discounted price is 80 times 0.85, or 68 dollars.
-    The tax multiplier is 1.08, giving 68 times 1.08 = 73.44 dollars. Applying both multipliers directly
-    to 80 gives the same result.
+  text: A 12% discount leaves 88% of 125 dollars, so the discounted price is 125(0.88) = 110 dollars. The 6% tax
+    multiplier is 1.06, giving 110(1.06) = 116.60 dollars. Equivalently, the combined multiplier is
+    0.88(1.06) = 0.9328, and 125(0.9328) = 116.60.
 distractors:
-- value: '68'
+- value: '110'
   error: omits-tax
-  note: Calculates the discounted price but does not add sales tax.
-- value: '70.20'
+  note: Calculates 125(1−0.12) = 110 but does not add sales tax.
+- value: '119.78'
   error: subtracts-percent-as-dollars
-  note: 'Treats the 15% discount as a flat 15 dollars, then adds 8% tax: (80−15) times 1.08 = 70.20.'
-- value: '74.40'
+  note: 'Treats the 12% discount as a flat 12 dollars, then adds 6% tax: (125−12)(1.06) = 119.78.'
+- value: '117.50'
   error: taxes-original-price
-  note: 'Adds 8% of the original 80 after the discount: 80−12+6.4=74.40.'
+  note: 'Adds 6% of the original 125 dollars after the discount: 125−15+7.5 = 117.50.'
 skeleton: Apply a percentage discount to a listed price, then apply sales tax to the reduced price.
 params:
-  price: 80
-  discount: 15
-  tax: 8
+  price: 125
+  discount: 12
+  tax: 6
 task: What is the final price, in dollars?
 bindings:
 - in: stem
-  text: A workshop lists a tool for <<price>>. The shop applies a discount of <<discount>>% and then adds
+  text: A workshop lists a tool for <<price>> dollars. The shop applies a discount of <<discount>>% and then adds
     sales tax of <<tax>>% to the discounted price. What is the final price, in dollars?
 - in: path
   text: <<price>>*(1-<<discount>>/100)*(1+<<tax>>/100)
 key:
-- '73.44'
+- '116.60'
 calculator_path:
 - op: evaluate
-  expr: 80*(1-15/100)*(1+8/100)
+  expr: 125*(1-12/100)*(1+6/100)
   reads: the final price after the discount and tax
