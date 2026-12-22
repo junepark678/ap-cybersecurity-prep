@@ -1,0 +1,25 @@
+schema_version: 1
+id: sat-5-m2-upper-q01
+kind: function-graph
+title: Quadratic graph
+window:
+  x:
+  - -5
+  - 7
+  y:
+  - -18
+  - 10
+grid:
+  step: 1
+label_every: 2
+scale: 18
+curves:
+- id: p
+  expr: (x-1)^2-16
+  domain:
+  - -4
+  - 6
+  label:
+    text: y = p(x)
+    x: '2'
+    y: '-6'
