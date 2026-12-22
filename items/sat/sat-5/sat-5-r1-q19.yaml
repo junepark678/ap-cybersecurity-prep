@@ -24,53 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: past-study-result
+  concept: singular-set-past-measurement
   evidence_kind: singular-head-subject
   direction: select-verb-form
 passage:
   kind: text
   paragraphs:
-  - 'A marine biology team placed temperature sensors at several depths in a sheltered inlet. Readings
+  - A marine biology team placed temperature sensors at several depths in a sheltered inlet. Readings
     from the deepest sensor changed less between afternoon and midnight than readings near the surface.
-    The team will compare the pattern with measurements from an exposed shore before proposing an
-    explanation.
-
-    The set of readings from the deepest sensor ______ less over the course of each day.'
+    During the completed six-week study, the set of readings from the deepest sensor ______ less
+    over the course of each day.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: change
-  B: was changing
+  B: has been changing
   C: changed
-  D: has changed
+  D: will have changed
 key: C
 support:
   quotes:
-  - Readings from the deepest sensor changed less between afternoon and midnight
+  - During the completed six-week study
+  - the set of readings from the deepest sensor
   convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice C is correct. The sentence reports the completed study result in the simple past,
-    consistent with the subsequent plan to compare that result with another site.
+  text: Choice C is correct. Changed fits the completed six-week study. In A, the singular head
+    of the subject is set, so the present-tense verb would be changes. B’s present perfect progressive
+    and D’s future perfect do not fit the explicitly completed measurement period.
 - type: paragraph
-  text: Choice A is incorrect. The present tense conflicts with the completed study result reported
-    in the passage.
+  text: Choice A is incorrect. The subject’s head is singular set, which requires changes in the
+    present tense.
 - type: paragraph
-  text: Choice B is incorrect. The past progressive presents the change as ongoing at a particular
-    past moment, which the sentence does not establish.
+  text: Choice B is incorrect. The singular subject can take has been changing, but that ongoing
+    form does not fit the explicitly completed six-week study.
 - type: paragraph
-  text: Choice D is incorrect. The present perfect frames the result as extending to the present,
-    while the passage places the measurement in the completed study.
+  text: Choice D is incorrect. The future perfect will have changed places the readings after the
+    completed six-week study.
 distractors:
 - option: A
-  error: tense-mismatch
-  note: The present tense conflicts with the completed study result reported in the passage.
+  error: subject-verb-agreement
+  note: The subject’s head is singular set, which requires changes in the present tense.
 - option: B
-  error: aspect-mismatch
-  note: The past progressive presents the change as ongoing at a particular past moment, which the
-    sentence does not establish.
+  error: tense-period-mismatch
+  note: The singular subject can take has been changing, but that ongoing form does not fit the
+    explicitly completed six-week study.
 - option: D
-  error: tense-and-time-frame
-  note: The present perfect frames the result as extending to the present, while the passage places
-    the measurement in the completed study.
+  error: future-perfect-time-shift
+  note: The future perfect will have changed places the readings after the completed six-week study.

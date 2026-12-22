@@ -30,48 +30,48 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'In a dryland ecology study, technicians measured soil moisture in two neighboring plots every
+  - In a dryland ecology study, technicians measured soil moisture in two neighboring plots every
     morning for six weeks. One plot had a shallow layer of gravel; the other had bare soil. After
     a brief rain, moisture declined more slowly in the gravel-covered plot. The team plans to repeat
-    the measurements in another season, when rainfall patterns differ.
-
-    Both plots were checked at the same time each day______ the researchers could compare their
-    moisture readings without a timing difference.'
+    the measurements in another season, when rainfall patterns differ. Both plots were checked at
+    the same time each day______ the researchers could compare their moisture readings without a
+    timing difference.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ; so
   B: ; therefore,
-  C: ', because'
+  C: ; instead,
   D: ; however,
 key: B
 support:
   quotes:
   - Both plots were checked at the same time each day
+  - the researchers could compare their moisture readings without a timing difference
   convention: clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. Therefore introduces the consequence that matched observation times
-    make the comparison fair, and the semicolon joins the two independent clauses.
+  text: 'Choice B is correct. Therefore introduces the consequence of matching observation times:
+    the researchers can compare the moisture readings without a timing difference. The semicolon
+    joins the two independent clauses.'
 - type: paragraph
-  text: Choice A is incorrect. So is a coordinating conjunction and cannot follow a semicolon in
-    this construction.
+  text: Choice A is incorrect. So is a coordinating conjunction and cannot follow a semicolon here.
 - type: paragraph
-  text: Choice C is incorrect. Because makes the researchers’ ability to compare sound like the
-    cause of checking at the same time, reversing the relationship.
+  text: Choice C is incorrect. Instead signals replacement or an alternative, but the second clause
+    states the consequence of the matched checks.
 - type: paragraph
-  text: Choice D is incorrect. However signals contrast, but the second clause states a consequence
+  text: Choice D is incorrect. However signals contrast, but the second clause gives a consequence
     of matching the observation times.
 distractors:
 - option: A
   error: semicolon-before-coordinator
-  note: So is a coordinating conjunction and cannot follow a semicolon in this construction.
+  note: So is a coordinating conjunction and cannot follow a semicolon here.
 - option: C
-  error: causal-reversal
-  note: Because makes the researchers’ ability to compare sound like the cause of checking at the
-    same time, reversing the relationship.
+  error: substitution-for-result
+  note: Instead signals replacement or an alternative, but the second clause states the consequence
+    of the matched checks.
 - option: D
   error: contrast-for-result
-  note: However signals contrast, but the second clause states a consequence of matching the observation
+  note: However signals contrast, but the second clause gives a consequence of matching the observation
     times.
