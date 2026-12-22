@@ -24,71 +24,77 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: paired-costume-records-comparison-reveals-shift
+  concept: paired-costume-records-compare-productions
   evidence_kind: notes-measurement-and-result
   direction: explain-added-value
 passage:
   kind: notes
   lead: 'A student is preparing a museum label about a theater archive and wants to explain how
-    paired records reveal a change in production style:'
+    comparing paired records across productions reveals a change in costume style:'
   notes:
-  - The theater archive holds diaries kept by stage managers from six productions between 1910 and
-    1930.
-  - For each production, archivists recorded the date and descriptions of costumes listed in the
-    diary.
-  - The records show that the theater shifted from elaborate period dress to simpler contemporary
-    clothing during those years.
-  - The archive published a guide pairing each diary entry with the corresponding costume inventory.
+  - The archive holds stage managers’ diaries for six productions staged from 1910 to 1930.
+  - In a 1912 diary, a manager described a “court scene” costume without specifying its fabric or
+    cut.
+  - The inventory for that production identifies a heavy brocade robe with a long train.
+  - For a 1928 production, the diary describes a “street scene” costume as a plain jacket and skirt;
+    its inventory lists lightweight cotton.
+  - Across the six productions, the matched diaries and inventories document a shift from elaborate
+    period clothing to simpler contemporary dress.
 stem:
 - type: paragraph
   text: Which choice most effectively uses relevant information from the notes to accomplish this
     goal?
 options:
-  A: The archive guide pairs each stage manager’s diary entry with the matching costume inventory
-    for that production.
-  B: Archivists recorded dates and costume descriptions for six productions staged between 1910
-    and 1930.
-  C: Paired diary descriptions and costume inventories show a shift from elaborate period dress
-    to simpler contemporary clothing.
-  D: Stage managers kept diaries documenting six theater productions during the period from 1910
-    to 1930.
+  A: The archive’s six diaries document productions staged from 1910 to 1930, offering a record
+    of the theater’s work across two decades.
+  B: The 1912 diary leaves a court costume unspecified, but its paired inventory identifies an elaborate
+    brocade robe; the 1928 diary and inventory describe a plain cotton outfit, illustrating the
+    shift to simpler dress.
+  C: 'The paired records show a change in costume style: a 1912 diary’s vague court-scene entry
+    is clarified by an inventory listing a brocade robe, while a 1928 diary and inventory describe
+    a plain cotton outfit.'
+  D: The 1928 diary describes a plain jacket and skirt, and its matching inventory identifies lightweight
+    cotton, documenting one later production’s contemporary costume.
 key: C
 support:
   quotes:
-  - For each production, archivists recorded the date and descriptions of costumes listed in the
-    diary.
-  - The records show that the theater shifted from elaborate period dress to simpler contemporary
-    clothing during those years.
-  - The archive published a guide pairing each diary entry with the corresponding costume inventory.
+  - In a 1912 diary, a manager described a “court scene” costume without specifying its fabric or
+    cut.
+  - The inventory for that production identifies a heavy brocade robe with a long train.
+  - For a 1928 production, the diary describes a “street scene” costume as a plain jacket and skirt;
+    its inventory lists lightweight cotton.
+  - Across the six productions, the matched diaries and inventories document a shift from elaborate
+    period clothing to simpler contemporary dress.
   notes:
   - 1
   - 2
   - 3
   - 4
+  - 5
 rationale:
 - type: paragraph
-  text: Choice C is correct. Note 4 supplies the pairing, and notes 2 and 3 supply the costume descriptions
-    and the change they document. Comparing corresponding records across productions explains how
-    the archive’s evidence reveals the shift.
+  text: Choice C is correct. The 1912 diary leaves the costume vague, while its paired inventory
+    specifies an elaborate robe; the 1928 pair documents simpler dress. These matched examples illustrate
+    the shift across productions.
 - type: paragraph
-  text: Choice A is incorrect. This identifies the paired guide in note 4 but does not state the
-    production-style change the comparison reveals.
+  text: Choice A is incorrect. This gives the archive’s scope but does not use the paired diary
+    and inventory evidence to explain the change.
 - type: paragraph
-  text: Choice B is incorrect. This combines details from notes 1 and 2 but does not explain how
-    comparing the paired records reveals the change.
+  text: Choice B is incorrect. This reports one inventory but leaves out the diary comparison and
+    the later production that shows the broader change.
 - type: paragraph
-  text: Choice D is incorrect. This gives background from note 1 but omits both the paired comparison
-    and the change in costume style.
+  text: Choice D is incorrect. This accurately combines the 1928 pair but does not compare it with
+    the earlier elaborate costume or explain the shift across productions.
 distractors:
 - option: A
-  error: method-without-finding
-  note: This identifies the paired guide in note 4 but does not state the production-style change
-    the comparison reveals.
+  error: background-only
+  note: This gives the archive’s scope but does not use the paired diary and inventory evidence
+    to explain the change.
 - option: B
-  error: records-without-inference
-  note: This combines details from notes 1 and 2 but does not explain how comparing the paired records
-    reveals the change.
+  error: single-record-only
+  note: This reports one inventory but leaves out the diary comparison and the later production
+    that shows the broader change.
 - option: D
-  error: context-without-finding
-  note: This gives background from note 1 but omits both the paired comparison and the change in
-    costume style.
+  error: one-pair-only
+  note: This accurately combines the 1928 pair but does not compare it with the earlier elaborate
+    costume or explain the shift across productions.

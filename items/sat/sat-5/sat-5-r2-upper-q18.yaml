@@ -24,54 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: conjunctive-adverb-punctuation
-  concept: historical-maps-uncertain-route-change
+  concept: marsh-survey-method-contrast
   evidence_kind: transition-punctuation
-  direction: comma-after-transition
+  direction: contrast-between-shared-and-different-methods
 passage:
   kind: text
   paragraphs:
-  - Two historical maps place the same footpath on opposite sides of a ridge. The maps were made
-    decades apart______ their differing routes cannot establish whether the path or the surveying
-    method changed.
+  - In May, a field team mapped the edge of a marsh after a dry spring. In September, the team mapped
+    it again after weeks of rain______ both surveys used the same fixed stakes, but the later crew
+    traced the waterline with finer-grained measurements.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', however, '
-  B: '; therefore, '
-  C: '; instead, '
-  D: '; however, '
+  A: ', by contrast,'
+  B: ': by contrast,'
+  C: ; similarly,
+  D: ; by contrast,
 key: D
 support:
   quotes:
-  - Two historical maps place the same footpath on opposite sides of a ridge.
-  - The maps were made decades apart
-  - their differing routes cannot establish whether the path or the surveying method changed.
+  - In May, a field team mapped the edge of a marsh after a dry spring.
+  - In September, the team mapped it again after weeks of rain
+  - both surveys used the same fixed stakes, but the later crew traced the waterline with finer-grained
+    measurements.
   convention: semicolon-before-conjunctive-adverb-and-comma-after
 rationale:
 - type: paragraph
-  text: Choice D is correct. The semicolon separates two complete clauses, and the comma correctly
-    follows however. The qualification explains why the different mapped routes do not establish
-    what changed.
+  text: Choice D is correct. The semicolon separates two complete clauses, and the comma follows
+    the conjunctive adverb. The shared stakes contrast with the later survey’s more detailed tracing.
 - type: paragraph
-  text: Choice A is incorrect. The comma after however is properly placed, but a comma cannot join
-    these two independent clauses.
+  text: Choice A is incorrect. By contrast is correctly followed by a comma, but a comma cannot
+    join these two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. The punctuation is valid, but therefore asserts a result; the passage
-    instead says the evidence cannot establish a cause.
+  text: Choice B is incorrect. The second clause does not explain or specify the first; it contrasts
+    a shared procedure with a more detailed measurement.
 - type: paragraph
-  text: Choice C is incorrect. The punctuation is valid, but instead would present one route or
-    method as a replacement, a relation the passage does not express.
+  text: Choice C is incorrect. The semicolon is valid, but similarly suggests the surveys had the
+    same level of detail, contrary to the finer-grained measurements.
 distractors:
 - option: A
   error: comma-splice
-  note: The comma after however is properly placed, but a comma cannot join these two independent
+  note: By contrast is correctly followed by a comma, but a comma cannot join these two independent
     clauses.
 - option: B
-  error: unsupported-result
-  note: The punctuation is valid, but therefore asserts a result; the passage instead says the evidence
-    cannot establish a cause.
+  error: colon-mismatch
+  note: The second clause does not explain or specify the first; it contrasts a shared procedure
+    with a more detailed measurement.
 - option: C
-  error: replacement-mismatch
-  note: The punctuation is valid, but instead would present one route or method as a replacement,
-    a relation the passage does not express.
+  error: relationship-mismatch
+  note: The semicolon is valid, but similarly suggests the surveys had the same level of detail,
+    contrary to the finer-grained measurements.
