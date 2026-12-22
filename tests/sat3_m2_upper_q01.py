@@ -29,33 +29,32 @@ def check_q01(i: dict[str, Any]) -> dict[str, Any]:
             )
         ],
     )
-    need((h, k) == (2, 3) and k > 0, "absolute-value system parameters differ")
-    # Algebra gives two distinct inputs; the plotted V has one crossing on each arm.
     roots = (h - k, h + k)
-    need(roots == (-1, 5) and roots[0] < h < roots[1], "intersection inputs differ")
-    need(abs(roots[0] - h) == k and abs(roots[1] - h) == k, "intersection equations fail")
+    need(
+        (h, k, roots) == (5, 2, (3, 7)) and 0 < roots[0] < roots[1],
+        "positive intersections differ",
+    )
     total = sum(roots)
-    need(total == 4 and total == 2 * h, "intersection-input sum differs")
+    need(total == 2 * h == 10 and all(abs(x - h) == k for x in roots), "intersection sum differs")
     opts = numeric_options(i)
     need(
-        opts == {"A": Fraction(1), "B": Fraction(4), "C": Fraction(9), "D": Fraction(14)},
+        opts == {"A": Fraction(7), "B": Fraction(10), "C": Fraction(11), "D": Fraction(12)},
         "options differ",
     )
     keyed(i, [letter for letter, value in opts.items() if value == total])
     need(
-        (Fraction(h - 1), Fraction(k**2), Fraction(2 * roots[1] + 2 * h))
+        (Fraction(roots[1]), Fraction(roots[1] + 2 * k), Fraction(total + k))
         == (opts["A"], opts["C"], opts["D"]),
         "wrong answers differ",
     )
-    path = i["calculator_path"]
     need(
-        [step["expr"] for step in path]
-        == ["abs(x-2)", "3", "(2-3)+(2+3)"],
+        [step["expr"] for step in i["calculator_path"]]
+        == ["abs(x-5)", "2", "(5-2)+(5+2)"],
         "calculator path differs",
     )
     return record(
         "exact",
-        "sum of absolute-value system intersection inputs",
+        "two absolute-value intersections",
         ["solve |x-h|=k", "use symmetry about x=h"],
     )
 
