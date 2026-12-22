@@ -301,16 +301,18 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(
         "Prove that your list includes every interior critical time" in prompt
         and "Show your temperature setup" in prompt
-        and "Shows the temperature setup" in c3["earns"]
+        and "Show the setup" in c3["earns"]
         and r"T(t)=720+\int_0^t r(s)\,ds" in c3["earns"]
-        and "monotonicity comparisons" in c3["earns"]
-        and "remaining comparisons" in c3["earns"],
+        and "sign-based monotonicity" in c3["earns"]
+        and "other comparisons" in c3["earns"],
         "c: prompt and scoring criterion must require completeness and temperature setup",
     )
     need(
         minimum["truncated"] in c3["earns"]
-        and "Longer values" in c3["earns"]
-        and "unrounded value to three decimals" in c3["earns"],
+        and "beyond three" in c3["earns"]
+        and "first three" in c3["earns"]
+        and "unrounded reference" in c3["earns"]
+        and "times." in c3["earns"],
         "c: require the unrounded decimal prefix for longer answers",
     )
     example = c3["examples"]["earning"]["response"]
@@ -320,7 +322,10 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "c: scoring example must compare the four candidate temperatures at the correct times",
     )
     need(
-        "Monotonicity" in example
+        "monotonicity" in example
+        and not example.lstrip().startswith(r"\(r<0\);")
+        and r"r(0)<0<r(4)" in example
+        and "after" not in example
         and r"T(t)=720+\int_0^t r(s)\,ds" in example
         and r"738.466\) °C" in example
         and r"7.435\) min" in example
@@ -415,9 +420,17 @@ def test_longer_decimals_use_the_reference_prefix() -> None:
     item = load(ID)
     point = part_of(item, "c")["rubric"][2]
     point["earns"] = point["earns"].replace(
-        "unrounded value to three decimals", "rounded values"
+        "first three", "rounded values"
     )
     with pytest.raises(CheckFailure, match="unrounded decimal prefix"):
+        check(item)
+
+
+def test_rejects_unqualified_opening_rate_sign() -> None:
+    item = load(ID)
+    example = part_of(item, "c")["rubric"][2]["examples"]["earning"]
+    example["response"] = r"\(r<0\); " + example["response"]
+    with pytest.raises(CheckFailure, match="earning example must show setup"):
         check(item)
 
 

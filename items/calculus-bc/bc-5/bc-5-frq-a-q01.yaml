@@ -268,22 +268,24 @@ parts:
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Shows the temperature setup, such as \(T(t)=720+\int_0^t r(s)\,ds\), and accounts for both
-          endpoints and both interior critical times. Sign-based monotonicity comparisons are
-          accepted; justify remaining comparisons with the setup. Maximum \(738.466\) °C at
-          \(7.435\) min; minimum \(690.348\) °C at \(14.000\) min. Accept 690.348 rounded or
-          690.347 truncated. Longer values must match the unrounded value to three decimals.
-          Require units and times.
+          Show the setup, e.g. \(T(t)=720+\int_0^t r(s)\,ds\), and account for both endpoints
+          and interior critical times. Accept sign-based monotonicity; justify other comparisons
+          with the setup. Maximum \(738.466\) °C at \(7.435\) min; minimum \(690.348\) °C at
+          \(14.000\) min. Accept 690.348 rounded or 690.347 truncated. For values beyond three
+          decimals, the first three decimal digits must match the unrounded reference, including
+          times. Require units.
         not_earned: Compares rates instead of temperatures, omits a required candidate, or gives either global extremum or its time incorrectly.
         depends: {rule: requires, point: c1}
         methods: [closed-interval-extrema, monotonic-interval-extrema]
         examples:
           earning:
             response: >-
-              \(r<0\); \(r(0)<0<r(4),r(8)<0\); \(r<0\) after \(\pi/0.36\).
-              \(T'=r=0\) at \(0.780,7.435\); \(T(t)=720+\int_0^t r(s)\,ds\). Monotonicity compares adjacent values.
-              \(T(0)=720.000,T(t_1)=719.303,T(t_2)=738.466,T(14)=690.348\).
-              Max \(738.466\) °C at \(7.435\) min; min \(690.348\) °C at \(14.000\) min.
+              \(r(0)<0<r(4), r(8)<0\); \(r<0\) on \([\pi/0.36,14]\).
+              Roots 0.780 and 7.435 min. \(T(t)=720+\int_0^t r(s)\,ds\);
+              monotonicity compares values.
+              \(T(0)=720.000\), \(T(t_1)=719.303\), \(T(t_2)=738.466\),
+              \(T(14)=690.348\) °C. Max \(738.466\) °C at \(7.435\) min;
+              min \(690.348\) °C at \(14.000\) min.
             verdict: >-
               Earned: compares all endpoint and critical-point temperatures to establish both global extrema.
           not_earning:
