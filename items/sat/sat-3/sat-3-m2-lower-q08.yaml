@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q08
+slot:
+  number: 8
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: intersect-one-variable-inequalities
+  concept: strict-and-inclusive-bounds
+  evidence_kind: symbolic-interval
+  direction: greatest-integer
+stem:
+- type: paragraph
+  text: Which value is the greatest integer x that satisfies both x + 3 ≥ 6 and x < 5?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The first inequality gives x ≥ 3 and the second gives x < 5, so 3 ≤ x < 5.
+    The greatest integer is 4; it satisfies both original inequalities, and the next integer 5 fails the
+    strict upper bound.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts 3 from the right side 6 but fails to apply the resulting bound
+    x ≥ 3 when combining the inequalities, reporting 0.
+- type: paragraph
+  text: Choice B is incorrect. Treats the strict bound x < 5 as x ≤ −3 after moving the endpoint across
+    zero, then reports −3.
+- type: paragraph
+  text: Choice C is incorrect. Finds the correct interval 3 ≤ x < 5 but reports its lower endpoint rather
+    than its greatest integer.
+distractors:
+- option: A
+  error: subtracts-offset-only
+  note: Subtracts 3 from the right side 6 but fails to apply the resulting bound x ≥ 3 when combining
+    the inequalities, reporting 0.
+- option: B
+  error: reverses-isolation-order
+  note: Incorrectly subtracts 6 from 3 when isolating x in x + 3 ≥ 6, obtaining the false lower bound x ≥ −3, then reports that bound.
+- option: C
+  error: reports-lower-endpoint
+  note: Finds the correct interval 3 ≤ x < 5 but reports its lower endpoint rather than its greatest integer.
+skeleton: Find the greatest integer in the overlap of two linear inequalities.
+params:
+  offset: 3
+  minimum: 6
+  upper: 5
+task: Which value is the greatest integer x that satisfies both x + 3 ≥ 6 and x < 5?
+bindings:
+- in: stem
+  text: Which value is the greatest integer x that satisfies both x + <<offset>> ≥ <<minimum>> and x <
+    <<upper>>?
+options:
+  A: −8
+  B: −3
+  C: '3'
+  D: '4'
+key: D
