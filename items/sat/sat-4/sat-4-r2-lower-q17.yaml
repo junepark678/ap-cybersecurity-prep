@@ -30,46 +30,45 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A regional archive recently digitized twelve shipyard maps. The ______ are worn, so conservators
-    made protective sleeves. Each sleeve bears a
-    label that identifies the map inside. Staff members added a reference grid before comparing
-    sheets drawn at different scales. The collection now includes a short guide explaining the symbols
-    used on each sheet. Researchers can request a high-resolution copy when a faint annotation matters
-    to their work. The project makes fragile records easier to consult without repeated handling.
+  - At a community garden, volunteers planted twelve rows of beans. The ______ leaves were checked
+    for signs of insect damage, and gardeners noted which rows needed water. A weekly chart tracks
+    the growth of each variety. The volunteers rotate watering duties so that the soil stays evenly
+    moist. At the end of the season, they compare the harvests and share seeds with a nearby school.
+    Their notes help the next group plan the beds.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: maps' edges
-  B: map's edges
-  C: maps edges
-  D: maps's edges
+  A: rows'
+  B: row's
+  C: rows
+  D: rows's
 key: A
 support:
   quotes:
-  - A regional archive recently digitized twelve shipyard maps. The ______ are worn, so conservators
-    made protective sleeves.
+  - volunteers planted twelve rows of beans. The ______ leaves were checked
+    for signs of insect damage, and gardeners noted which rows needed water.
   convention: plural-possessive
 rationale:
 - type: paragraph
-  text: Choice A is correct. The plural possessive ‘maps’ edges’ places the apostrophe after the
-    plural noun, showing that the edges belong to several maps.
+  text: Choice A is correct. The plural possessive form ‘rows’ leaves the noun phrase ‘rows’ leaves
+    with an apostrophe after the plural noun, showing that the leaves belong to the twelve rows.
 - type: paragraph
-  text: Choice B is incorrect. The singular possessive ‘map’s’ refers to one map, while the passage
-    describes a collection.
+  text: Choice B is incorrect. The singular possessive ‘row’s’ refers to one row, but the passage
+    describes twelve rows.
 - type: paragraph
-  text: Choice C is incorrect. The noun phrase needs a possessive marker to show that the edges
-    belong to the maps.
+  text: Choice C is incorrect. The noun phrase needs a possessive marker to show that the leaves
+    belong to the rows.
 - type: paragraph
   text: Choice D is incorrect. A regular plural noun ending in s takes an apostrophe after that
     s; adding another s after the apostrophe is nonstandard.
 distractors:
 - option: B
   error: singular-possessive
-  note: The singular possessive ‘map’s’ refers to one map, while the passage describes a collection.
+  note: The singular possessive ‘row’s’ refers to one row, but the passage describes twelve rows.
 - option: C
   error: missing-possessive-apostrophe
-  note: The noun phrase needs a possessive marker to show that the edges belong to the maps.
+  note: The noun phrase needs a possessive marker to show that the leaves belong to the rows.
 - option: D
   error: malformed-plural-possessive
   note: A regular plural noun ending in s takes an apostrophe after that s; adding another s after

@@ -30,8 +30,8 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A field team studying tide pools records temperatures at dawn and midday. Because a shallow
-    pool absorbs sunlight quickly, the field team records each reading and files ______ in a log;
+  - A field team studying tide pools measures the water temperature in a shallow pool at dawn and
+    midday. Because the pool absorbs sunlight quickly, the field team records each reading and files ______ in a log;
     cloud cover and wind can affect the difference. Researchers use the same thermometer model at each site and wait
     for its display to stabilize. They also record pool depth, since deeper water may heat more
     slowly. After several weeks, the team compares patterns across locations instead of treating
@@ -52,10 +52,11 @@ support:
   convention: pronoun-case
 rationale:
 - type: paragraph
-  text: Choice B is correct. ‘Each reading’ is singular, and ‘it’ is the object pronoun needed after
-    the verb ‘files.’
+  text: Choice B is correct. The setup describes one water temperature, and ‘each reading’ is
+    singular. ‘It’ is the object pronoun needed after the verb ‘files.’
 - type: paragraph
-  text: Choice A is incorrect. ‘Them’ is plural, but it refers here to the singular noun ‘each reading.’
+  text: Choice A is incorrect. ‘Them’ is plural, but the single water temperature is recorded as
+    ‘each reading,’ so the plural pronoun does not agree.
 - type: paragraph
   text: Choice C is incorrect. ‘Their’ is possessive and cannot serve as the object of ‘files.’
 - type: paragraph
@@ -63,7 +64,7 @@ rationale:
 distractors:
 - option: A
   error: pronoun-number
-  note: ‘Them’ is plural, but it refers here to the singular noun ‘each reading.’
+  note: ‘Them’ is plural, but the single water temperature is recorded as ‘each reading,’ so the plural pronoun does not agree.
 - option: C
   error: possessive-pronoun
   note: ‘Their’ is possessive and cannot serve as the object of ‘files.’
