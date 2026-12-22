@@ -31,23 +31,23 @@ stem:
   text: The expression \((2x - 1) + p(x + 2) + q(2x - 1)\) is equivalent to \(8x + 1\) for every value of \(x\). Which expression is equivalent to \(p(x - 2) + q(3x + 1)\) for every value of \(x\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Matching coefficients in the first identity gives p + 2q = 6, while matching constants gives 2p − q = 2. Solving the two equations gives p = 2 and q = 2. Therefore p(x − 2) + q(3x + 1) = 2(x − 2) + 2(3x + 1) = 8x − 2.
+  text: Choice C is correct. Matching coefficients in the first identity gives p + 2q = 6, while matching constants gives 2p − q = 2. Solving the two equations gives p = 2 and q = 2. Therefore p(x − 2) + q(3x + 1) = 2(x − 2) + 2(3x + 1) = 8x − 2. All choices have constant term −2, so the constant equation alone cannot identify the answer; both parameter values are needed to find the coefficient of x.
 - type: paragraph
-  text: Choice A is incorrect. Reversing the sign of the constant term when distributing p(x − 2) makes its constant contribution +2p instead of −2p. With p = q = 2, this gives a constant of 4 + 2 = 6 and the expression 8x + 6.
+  text: Choice A is incorrect. Using 2 instead of 3 as the coefficient of x in q(3x + 1) gives a slope of p + 2q = 6. The constant remains −2, so this gives 6x − 2.
 - type: paragraph
-  text: Choice B is incorrect. Reversing the sign of the constant term when distributing q(3x + 1) makes its constant contribution −q instead of +q. With p = q = 2, the constant is −4 − 2 = −6, giving 8x − 6.
+  text: Choice B is incorrect. Doubling p's contribution to the x-coefficient gives 2p + 3q = 10. Keeping the correctly computed constant −2 gives 10x − 2.
 - type: paragraph
-  text: Choice D is incorrect. Using the constant terms −2 and +1 in the second expression but adding them without their coefficients gives −2 + 1 = −1, so this choice misses the factors p = q = 2 and gives 8x − 1.
+  text: Choice D is incorrect. Using p + q instead of p + 3q for the x-coefficient gives 4, while retaining the correct constant −2, so the expression is 4x − 2.
 distractors:
 - option: A
-  error: reverses-first-binomial-constant
-  note: Reversing the sign of the constant contribution from p(x − 2) gives +2p; with p = q = 2 this produces 8x + 6.
+  error: uses-two-for-q-x-coefficient
+  note: Using 2 instead of 3 as the coefficient of x in q(3x + 1) gives p + 2q = 6 and 6x − 2.
 - option: B
-  error: reverses-second-binomial-constant
-  note: Reversing the sign of the constant contribution from q(3x + 1) gives −q; with p = q = 2 this produces 8x − 6.
+  error: doubles-p-x-contribution
+  note: Counting p's x-contribution twice gives 2p + 3q = 10 and 10x − 2.
 - option: D
-  error: omits-parameter-factors-in-constant
-  note: Omitting p and q from the constant contributions gives −2 + 1 = −1, producing 8x − 1.
+  error: omits-q-x-multiplier
+  note: Using p + q instead of p + 3q gives 4x − 2.
 skeleton: Match the x-coefficients and constants in one identity to determine two parameters, then substitute both into a related expression.
 params:
   a: 2
@@ -62,8 +62,8 @@ bindings:
 - in: stem
   text: The expression \((<<a>>x - <<b>>) + p(x + <<c>>) + q(<<d>>x - <<e>>)\) is equivalent to \(<<coefficient>>x + 1\) for every value of \(x\). Which expression is equivalent to \(p(x - <<c>>) + q(<<g>>x + <<e>>)\) for every value of \(x\)?
 options:
-  A: 8x + 6
-  B: 8x - 6
+  A: 6x - 2
+  B: 10x - 2
   C: 8x - 2
-  D: 8x - 1
+  D: 4x - 2
 key: C

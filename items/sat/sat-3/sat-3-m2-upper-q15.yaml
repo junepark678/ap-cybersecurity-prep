@@ -30,7 +30,7 @@ fingerprint:
   direction: extrapolate-input-from-output-change
 stem:
 - type: paragraph
-  text: The graph shows linear f. Let g(x) = f(2x) + k. If g(1) is 12 greater than f(0), at what input is g(x) 34 greater than f(−4)?
+  text: The function f is defined for all real numbers, and the graph shows only part of its line. Let g(x) = f(2x) + k. If g(1) is 12 greater than f(0), at what input is g(x) 34 greater than f(−4)?
 - type: figure
 rationale:
 - type: paragraph
@@ -38,7 +38,7 @@ rationale:
 - type: paragraph
   text: Choice D is incorrect. It accounts for the horizontal scaling but omits the vertical shift, solving 8x + 1 = 19 and getting 2.25.
 - type: paragraph
-  text: Choice B is incorrect. It underestimates the calibrated shift as k = 6 and solves 8x + 7 = 19, giving 1.5.
+  text: Choice B is incorrect. Dividing the calibration difference 12 by 2 instead of subtracting f(2) − f(0) = 8 gives the mistaken shift k = 6, an overestimate. Then 8x + 7 = 19, giving 1.5.
 - type: paragraph
   text: Choice A is incorrect. It doubles the calibrated shift and uses k = 8, solving 8x + 9 = 19 and getting 1.25.
 distractors:
@@ -46,8 +46,8 @@ distractors:
   error: omits-vertical-shift
   note: Accounts for the horizontal scaling but omits k, solving 8x + 1 = 19 and getting 2.25.
 - option: B
-  error: underestimates-calibration
-  note: Uses k = 6 instead of 4, solving 8x + 7 = 19 and getting 1.5.
+  error: overestimates-calibration-by-halving-delta
+  note: Dividing the calibration difference 12 by 2 instead of subtracting f(2) − f(0) = 8 gives k = 6, an overestimate. Solving 8x + 7 = 19 gives 1.5.
 - option: A
   error: doubles-calibration
   note: Doubles the calibrated shift to k = 8, solving 8x + 9 = 19 and getting 1.25.
@@ -64,7 +64,7 @@ params:
 task: at what input is g(x) 34 greater than f(−4)?
 bindings:
 - in: stem
-  text: The graph shows linear f. Let g(x) = f(<<horizontal_scale>>x) + k. If g(<<calibration_input>>) is <<calibration_delta>> greater than f(<<reference_input>>), at what input is g(x) <<output_change>> greater than f(−<<input>>)?
+  text: The function f is defined for all real numbers, and the graph shows only part of its line. Let g(x) = f(<<horizontal_scale>>x) + k. If g(<<calibration_input>>) is <<calibration_delta>> greater than f(<<reference_input>>), at what input is g(x) <<output_change>> greater than f(−<<input>>)?
 - in: figure
   at: curves.f.expr
   text: <<slope>>*x+<<intercept>>
