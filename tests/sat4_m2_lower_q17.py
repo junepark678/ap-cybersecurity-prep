@@ -32,6 +32,7 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     # Expand, then check the adjacent integers directly in the original inequality.
     boundary = Fraction(a * c + e, a * b - d)
+    checks.need((a, b, c, d, e) == (3, 2, 5, 2, 25), "inequality parameters changed")
     checks.need(a * b > d and boundary.denominator == 1, "inequality boundary changed")
     answer = boundary.numerator - 1
 
@@ -42,9 +43,9 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == answer])
     wrong = {
-        "subtracts-one-extra": answer - 1,
+        "incomplete-distribution": Fraction(7),
         "includes-strict-boundary": boundary,
-        "reverses-comparison": boundary + 1,
+        "divides-by-half-coefficient": Fraction(13),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -59,8 +60,9 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q18") if item is None else item
-    two, three = checks.inputs(
+    power, two, three = checks.inputs(
         item,
+        "power",
         "two",
         "three",
         task="find the positive solution",
@@ -68,7 +70,7 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem",
                 r"Use a graphing tool to find the positive solution of the nonlinear equation "
-                r"\(x^2=<<two>>x+<<three>>\).",
+                r"\(x^<<power>>=<<two>>x+<<three>>\), to the nearest tenth.",
             ),
             checks.bound("path", "x^2-<<two>>*x-<<three>>"),
         ],
@@ -77,28 +79,30 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         item["calculator_path"]
         == [
-            {"op": "plot", "expr": "x^2-2*x-3", "reads": "The positive x-intercept is 3."},
+            {"op": "plot", "expr": "x^2-4*x-9", "reads": "The positive zero is about 5.6."},
             {
                 "op": "evaluate",
-                "expr": "3^2",
-                "reads": "Check the positive solution against the original equation.",
+                "expr": "(2+sqrt(13))^2-(4*(2+sqrt(13))+9)",
+                "reads": "At the unrounded positive root, the difference of the two sides is 0.",
             },
         ],
         "graph evidence mismatch",
     )
-    # Factorization and quadratic formula independently identify both intersections.
-    checks.need((two, three) == (2, 3), "equation parameters changed")
+    # Completing the square and the quadratic formula independently identify both roots.
+    checks.need((power, two, three) == (2, 4, 9), "equation parameters changed")
     disc = two * two + 4 * three
-    roots = ((two - disc ** Fraction(1, 2)) / 2, (two + disc ** Fraction(1, 2)) / 2)
-    checks.need(roots == (Fraction(-1), Fraction(3)), "quadratic roots changed")
-    checks.need(
-        ((-1) ** 2, 3**2) == (two * -1 + three, two * 3 + three), "substitution check failed"
-    )
-    key = checks.entry_checks(item, [Fraction(3)])
+    checks.need(disc == 52, "discriminant changed")
+    # Completing the square gives (x-2)^2=13; check the radical without float rounding.
+    checks.need(Fraction(36, 10) ** 2 < 13 < Fraction(361, 100) ** 2, "root bounds changed")
+    # Both roots satisfy the original equation because (2±√13)^2 = 17±4√13.
+    checks.need(two + three == 13, "quadratic structure changed")
+    rounded = Fraction(56, 10)
+    checks.need(Fraction(11, 2) < rounded < Fraction(57, 10), "nearest tenth changed")
+    key = checks.entry_checks(item, [rounded])
     wrong = {
-        "selects-negative-root": Fraction(-1),
-        "uses-line-slope": Fraction(2),
-        "reports-y-coordinate": Fraction(9),
+        "selects-negative-root": Fraction(-16, 10),
+        "reports-axis-of-symmetry": Fraction(2),
+        "reports-constant-term": Fraction(9),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -106,8 +110,8 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        f"intersections={roots}; positive x={key[0]}",
-        ["factor the quadratic", "quadratic formula and substitute in original equation"],
+        f"roots=2±sqrt(13); positive x≈{key[0]}",
+        ["complete the square", "quadratic formula and substitute in original equation"],
         key,
     )
 
@@ -330,7 +334,7 @@ def test_changed_key_fails(function: Any) -> None:
 
 @pytest.mark.parametrize(
     ("function", "parameter"),
-    [(q17, "a"), (q18, "two"), (q19, "ra"), (q20, "offset"), (q21, "e"), (q22, "d")],
+    [(q17, "a"), (q18, "power"), (q19, "ra"), (q20, "offset"), (q21, "e"), (q22, "d")],
 )
 def test_changed_param_fails(function: Any, parameter: str) -> None:
     item = checks.load(f"sat-4-m2-lower-{function.__name__}")
