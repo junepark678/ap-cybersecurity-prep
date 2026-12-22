@@ -36,18 +36,16 @@ rationale:
   text: Choice B is correct. Expanding gives (x² + 10x + 25) − (x² − 10x + 25) = 20x. Factoring independently
     gives 10·2x = 20x.
 - type: paragraph
-  text: Choice A is incorrect. Keeps only the +10x term from the first square and omits that subtracting
-    the second square also contributes +10x.
+  text: Choice A is incorrect. Incorrectly combines the two linear contributions as three times the shift,
+    giving 3(5)x = 15x.
 - type: paragraph
-  text: Choice C is incorrect. Incorrectly combines the two linear terms as 3 times the shift, giving
-    3(5)x = 15x.
+  text: Choice C is incorrect. Uses the square of the shift as the coefficient of x, giving 5²x = 25x.
 - type: paragraph
   text: Choice D is incorrect. Doubles one +10x contribution instead of adding two +10x contributions, giving 30x.
 distractors:
 - option: A
-  error: keeps-one-linear-term
-  note: Keeps only the +10x term from the first square and omits that subtracting the second square also
-    contributes +10x.
+  error: combines-linear-terms-incorrectly
+  note: Incorrectly combines the two linear contributions as three times the shift, giving 3(5)x = 15x.
 - option: C
   error: uses-square-of-shift
   note: Uses the square of the shift as the coefficient of x, giving 5²x = 25x.
