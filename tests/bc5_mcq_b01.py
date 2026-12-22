@@ -13,7 +13,7 @@ from bc_machine_bc1_n import compiled
 from bc_machine_forms import CheckFailure, bound, inputs, load, need
 
 Q01, Q02, Q03 = (f"bc-5-mcq-b-q{i:02}" for i in range(1, 4))
-TASK01 = r"What is \(\int_1^2 P(x)\,dx\), to the nearest thousandth?"
+TASK01 = r"What is \(\int_0^{0.8} P(x)\,dx\), to the nearest thousandth?"
 TASK02 = (
     r"At what time in \([0,2]\) does the instantaneous rate of change of \(Q\) equal its "
     r"average rate of change over \([0,2]\)?"
@@ -22,78 +22,78 @@ TASK03 = "the arithmetic mean"
 
 
 def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
-    lower, upper = inputs(
+    center, lower, upper = inputs(
         item,
+        "center",
         "lower",
         "upper",
         task=TASK01,
         bindings=[
             bound(
                 "stem",
-                r"Let \(P(x)\) be the quadratic Taylor polynomial for "
-                r"\(<<scale>>e^{x-<<center>>}\) "
-                r"centered at \(x=<<center>>\). What is \(\int_<<lower>>^<<upper>> P(x)\,dx\), "
+                r"Let \(P(x)\) be the quadratic Taylor polynomial for \(e^{x+x\cdot x}\) "
+                r"centered at \(x=<<center>>\). What is \(\int_<<lower>>^{<<upper>>} P(x)\,dx\), "
                 "to the nearest thousandth?",
                 "0",
             ),
-            bound("path", "2*(1+(x-1)+(x-1)^2/2)"),
+            bound("path", "1+x+3*x^2/2"),
         ],
     )
-    need((lower, upper) == (1, 2), "frozen integral bounds")
-    # Exact term-by-term integral and independent composite Simpson calculation.
-    exact = 2 * sum(1 / ((k + 1) * math.factorial(k)) for k in range(3))
+    need((center, lower, upper) == (0, 0, Fraction(4, 5)), "frozen center and integral bounds")
+    exact = upper + upper**2 / 2 + upper**3 / 2
     n = 100
     h = (upper - lower) / n
 
     def polynomial(x: float) -> float:
-        u = x - 1
-        return 2 * sum(u**k / math.factorial(k) for k in range(3))
+        return 1 + x + 1.5 * x**2
 
-    simpson = (
-        h
-        / 3
-        * (
-            polynomial(lower)
-            + polynomial(upper)
-            + 4 * sum(polynomial(lower + i * h) for i in range(1, n, 2))
-            + 2 * sum(polynomial(lower + i * h) for i in range(2, n, 2))
-        )
+    simpson = h / 3 * (
+        polynomial(lower)
+        + polynomial(upper)
+        + 4 * sum(polynomial(lower + i * h) for i in range(1, n, 2))
+        + 2 * sum(polynomial(lower + i * h) for i in range(2, n, 2))
     )
     need(abs(exact - simpson) < 1e-10, "antiderivative and Simpson integration agree")
     options = numeric_options(item)
     need(
-        options
-        == {
-            "A": Fraction(2333, 1000),
-            "B": Fraction(3000, 1000),
-            "C": Fraction(3333, 1000),
-            "D": Fraction(5000, 1000),
+        options == {
+            "A": Fraction(1120, 1000),
+            "B": Fraction(1256, 1000),
+            "C": Fraction(1376, 1000),
+            "D": Fraction(2760, 1000),
         },
         "omit linear term, omit quadratic term, keyed integral, and upper-bound polynomial value",
     )
     keyed(item, [letter for letter, value in options.items() if abs(float(value) - exact) < 0.0005])
     need(item["key"] == item["slot"]["planned_key"] == "C", "frozen key")
     need(item["slot"]["check"] == "numeric", "numeric check type")
-    (poly,) = [step for step in item["calculator_path"] if step["op"] == "evaluate"]
-    polynomial_value = 2 * sum(Fraction(1, (k + 1) * math.factorial(k)) for k in range(3))
-    need(poly["expr"] == "2*(1+1/2+1/6)", "integrated shifted quadratic Taylor polynomial")
+    integ, poly = item["calculator_path"]
     need(
-        polynomial_value == Fraction(10, 3)
-        and poly["reads"] == "The sum is approximately 3.333333.",
-        "quadratic integral readout",
+        integ["op"] == "integral" and integ["expr"] == "1+x+3*x^2/2"
+        and integ["from"] == "0" and integ["to"] == "0.8"
+        and integ["reads"] == "The definite integral is approximately 1.376.",
+        "calculator integral of the composed quadratic",
+    )
+    need(
+        poly["op"] == "evaluate" and poly["expr"] == "0.8+0.8^2/2+0.8^3/2"
+        and poly["reads"] == "The sum is 1.376.",
+        "decimal-friendly term-by-term evaluation",
     )
     need(
         {entry["option"]: entry["error"] for entry in item["distractors"]}
         == {
-            "A": "omit-linear-term",
-            "B": "omit-quadratic-term",
+            "A": "omit-quadratic-term",
+            "B": "omit-linear-term",
             "D": "evaluate-polynomial-at-upper-bound",
         },
         "q01 distractors name their checked calculations",
     )
-    return numeric_record(
-        exact, simpson, ["antiderivative-endpoint-evaluation", "composite-simpson"]
-    )
+    return {
+        "kind": "numeric",
+        "value": exact,
+        "independent_value": simpson,
+        "methods": ["composed-series-antiderivative", "composite-simpson"],
+    }
 
 
 def _check_q02(item: dict[str, Any]) -> dict[str, Any]:
