@@ -108,47 +108,67 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q08") if item is None else item
-    slope, intercept, falling = checks.inputs(
+    constant, slope, intercept = checks.inputs(
         item,
-        "slope_a",
-        "intercept_a",
-        "intercept_b",
-        task="the y-coordinate of their intersection",
+        "quadratic_constant",
+        "line_slope",
+        "line_intercept",
+        task="the y-coordinate of the left intersection",
         bindings=[
             checks.bound(
                 "stem",
-                "A graphing calculator displays "
-                "\\(y=<<slope_a>>x+<<intercept_a>>\\) and "
-                "\\(y=<<intercept_b>>-x\\). What is the y-coordinate "
-                "of their intersection?",
+                "A graphing calculator displays the graphs of "
+                "\\(y=x*x-<<quadratic_constant>>\\) and "
+                "\\(y=<<line_slope>>x+<<line_intercept>>\\). "
+                "What is the y-coordinate of the left intersection?",
             ),
-            checks.bound("path", "<<slope_a>>*x+<<intercept_a>>"),
-            checks.bound("path", "<<intercept_b>>-x"),
+            checks.bound("path", "x*x-<<quadratic_constant>>"),
+            checks.bound("path", "<<line_slope>>*x+<<line_intercept>>"),
         ],
     )
     checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
     checks.need(
         item["calculator_path"]
         == [
-            {"op": "plot", "expr": "2*x+1", "reads": "first line"},
-            {"op": "plot", "expr": "10-x", "reads": "second line"},
+            {
+                "op": "plot",
+                "expr": "x*x-5",
+                "reads": "quadratic graph; intersections are (-2, -1) and (5, 20)",
+            },
+            {
+                "op": "plot",
+                "expr": "3*x+5",
+                "reads": "line graph; select the left intersection (-2, -1)",
+            },
         ],
         "calculator paths differ",
     )
-    x = Fraction(falling - intercept, slope + 1)
-    y1, y2 = slope * x + intercept, falling - x
-    checks.need(x == 3 and y1 == y2 == 7, "line intersection differs")
+    checks.need((constant, slope, intercept) == (5, 3, 5), "system parameters changed")
+    # Equating the curves gives x*x - 3x - 10 = (x + 2)(x - 5).
+    left_x, right_x = Fraction(-2), Fraction(5)
+    left_curve = left_x**2 - constant
+    left_line = slope * left_x + intercept
+    right_curve = right_x**2 - constant
+    right_line = slope * right_x + intercept
+    checks.need(
+        left_curve == left_line == -1 and right_curve == right_line == 20, "intersections differ"
+    )
+    # The smaller of the two roots is the left crossing.
+    checks.need((left_x + right_x) / 2 == Fraction(3, 2), "root ordering differs")
     options = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in options.items() if v == y1])
+    checks.keyed(item, [k for k, v in options.items() if v == left_curve])
     wrong = {
-        "misreads-rising-line": Fraction(8),
-        "reports-falling-intercept": falling,
-        "adds-line-intercepts": Fraction(intercept + falling + 2),
+        "reports-line-intercept": Fraction(intercept),
+        "adds-quadratic-constant": left_x**2 + constant,
+        "uses-right-intersection": right_line,
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", f"intersection ({x}, {y1})", ["solve equality", "substitute intersection x"], [y1]
+        "exact",
+        f"intersections (-2, -1) and (5, 20); left y={left_curve}",
+        ["factor equality of curves", "evaluate both plotted functions at each crossing"],
+        [left_curve],
     )
 
 
@@ -274,7 +294,7 @@ def test_changed_key_rejected(fn: Any, item_id: str) -> None:
     [
         (q06, "sat-5-m1-q06", "level"),
         (q07, "sat-5-m1-q07", "slope"),
-        (q08, "sat-5-m1-q08", "slope_a"),
+        (q08, "sat-5-m1-q08", "line_slope"),
         (q09, "sat-5-m1-q09", "price"),
         (q10, "sat-5-m1-q10", "total"),
     ],
