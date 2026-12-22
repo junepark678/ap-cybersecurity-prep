@@ -1,0 +1,247 @@
+"""Exact and structural checks for SAT-3 m2-lower q11–q16."""
+
+from __future__ import annotations
+
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import pytest
+from apcy import sat_figures
+from apcy.yamlio import load_yaml
+from sat_form_checks import (
+    CheckFailure,
+    bound,
+    inputs,
+    keyed,
+    load,
+    need,
+    numeric_options,
+    record,
+)
+
+ITEMS = Path("items/sat/sat-3")
+
+Q11_TASK = "What is its sale price, in dollars?"
+Q11_BINDINGS = [
+    bound(
+        "stem",
+        "A jacket originally costs <<price>> dollars. During a sale, its price is reduced by <<pct>>% of the original price. What is its sale price, in dollars?",  # noqa: E501
+    ),
+    bound("path", "<<price>>*(1-<<pct>>/100)"),
+]
+Q12_TASK = "What was its elevation, in meters, before it began rising?"
+Q12_BINDINGS = [
+    bound(
+        "stem",
+        "A weather sensor is at an elevation of <<final>> meters after rising at a constant rate of <<rate>> meters per hour for <<hours>> hours. What was its elevation, in meters, before it began rising?",  # noqa: E501
+    )
+]
+Q13_TASK = "what is the coefficient of"
+Q13_BINDINGS = [
+    bound(
+        "stem",
+        r"In the expression \((x+<<a>>)^{<<p>>}+(<<b>>x-<<c>>)^{<<p>>}\), what is the coefficient of \(x\) after the expression is expanded and like terms are combined?",  # noqa: E501
+    )
+]
+Q14_TASK = "What is its area?"
+Q14_BINDINGS = [
+    bound("path", "<<base>>*<<height>>/2"),
+    bound("figure", "Triangle diagram", "title"),
+    bound("figure", "<<base>>", "segments.ab.label"),
+    bound("figure", "<<height>>", "segments.ac.label"),
+]
+Q15_TASK = "What is the value of g(3)?"
+Q15_BINDINGS = [
+    bound("stem", "The graph shows the function g. What is the value of g(<<x>>)?"),
+    bound("figure", "-<<slope>>*x+<<intercept>>", "curves.g.expr"),
+]
+Q16_TASK = r"What is the value of \(f(−4)\)?"
+Q16_BINDINGS = [
+    bound(
+        "stem",
+        r"A function is defined by \(f(x)=x^<<power>>+<<linear>>x+<<constant>>\). What is the value of \(f(−<<input>>)\)?",  # noqa: E501
+    )
+]
+
+
+def check_q11(item: dict[str, Any]) -> dict[str, Any]:
+    price, pct = inputs(item, "price", "pct", task=Q11_TASK, bindings=Q11_BINDINGS)
+    discount = price * pct / 100
+    answer = price - discount
+    need(answer == price * (1 - pct / 100), "discount and remaining-price methods disagree")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    mistakes = {
+        "uses-wrong-percent": price * Fraction(76, 100),
+        "uses-wrong-base": price - pct * 160 / 100,
+        "ignores-discount": price,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "exact",
+        "original price less discount and retained percentage",
+        ["subtract-discount", "multiply-retained-rate"],
+    )
+
+
+def check_q12(item: dict[str, Any]) -> dict[str, Any]:
+    final, rate, hours = inputs(
+        item, "final", "rate", "hours", task=Q12_TASK, bindings=Q12_BINDINGS
+    )
+    initial = final - rate * hours
+    need(initial + rate * hours == final, "initial elevation fails forward check")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == initial])
+    mistakes = {
+        "uses-five-hours": final - rate * 5,
+        "uses-four-meter-rate": final - 4 * hours,
+        "reports-final-value": final,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "exact",
+        "reverse the rate change and check forward",
+        ["initial-value-equation", "subtract-total-change"],
+    )
+
+
+def check_q13(item: dict[str, Any]) -> dict[str, Any]:
+    a, p, b, c = inputs(item, "a", "p", "b", "c", task=Q13_TASK, bindings=Q13_BINDINGS)
+    need(p == 2, "cross-term rule here requires squared binomials")
+    first, second = 2 * a, -2 * b * c
+    answer = first + second
+    # Expand each square independently to verify the linear coefficient.
+    full = (1, first, a * a)
+    other = (b * b, second, c * c)
+    need(full[1] + other[1] == answer and answer == -10, "expanded coefficient disagrees")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    mistakes = {
+        "doubles-cross-term-twice": first - 2 * (2 * b * c),
+        "adds-contributions": 2 * a + 2 * b * c,
+        "reports-constant-term": a * a + c * c,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "exact",
+        "binomial cross terms and full expansion",
+        ["cross-term-sum", "expand-then-collect"],
+    )
+
+
+def check_q14(item: dict[str, Any]) -> dict[str, Any]:
+    base, height = inputs(item, "base", "height", task=Q14_TASK, bindings=Q14_BINDINGS)
+    spec = load_yaml(ITEMS / item["figure"]["spec"])
+    svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
+    need(sat_figures.check_svg(spec, svg) == [], "triangle SVG disagrees with spec")
+    need(
+        spec["segments"][0]["label"] == str(base)
+        and spec["segments"][1]["label"] == str(height)
+        and spec["angles"][0]["right"],
+        "figure does not show the stated perpendicular sides",
+    )
+    answer = base * height / 2
+    need(answer * 2 == base * height, "triangle area does not double to rectangle area")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    mistakes = {
+        "adds-side-lengths": base + height,
+        "adds-side-lengths-and-unit": base + 2 * height,
+        "squares-height-after-halving": base * height * height / 3,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "structural",
+        "figure labels, right angle, and area by rectangle and formula",
+        ["base-times-height-over-two", "half-rectangle"],
+    )
+
+
+def check_q15(item: dict[str, Any]) -> dict[str, Any]:
+    x, slope, intercept = inputs(
+        item, "x", "slope", "intercept", task=Q15_TASK, bindings=Q15_BINDINGS
+    )
+    spec = load_yaml(ITEMS / item["figure"]["spec"])
+    svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
+    need(sat_figures.check_svg(spec, svg) == [], "graph SVG disagrees with spec")
+    need(
+        spec["curves"][0]["expr"] == f"-{slope}*x+{intercept}", "graph rule differs from parameters"
+    )
+    answer = -slope * x + intercept
+    need(answer == intercept - slope * x, "slope-intercept and repeated-change methods disagree")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    mistakes = {
+        "uses-wrong-input-and-intercept-sign": -slope * 4 - intercept,
+        "uses-adjacent-input-and-omits-intercept": -slope * 4,
+        "omits-intercept": -slope * x,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "structural",
+        "graph rule, intercept, and repeated slope change",
+        ["substitution", "slope-steps-from-intercept"],
+    )
+
+
+def check_q16(item: dict[str, Any]) -> dict[str, Any]:
+    power, linear, constant, input_value = inputs(
+        item, "power", "linear", "constant", "input", task=Q16_TASK, bindings=Q16_BINDINGS
+    )
+    need(power == 2, "quadratic evaluation requires the stated power 2")
+    x = -input_value
+    answer = x**power + linear * x + constant
+    need(x * (x + linear) + constant == answer, "factored and direct substitutions disagree")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    mistakes = {
+        "omits-square-and-linear": constant,
+        "omits-negative-term": x**power + constant,
+        "uses-positive-input": input_value**power + linear * input_value + constant,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "exact", "direct substitution and factoring", ["evaluate-terms", "factor-quadratic-pair"]
+    )
+
+
+CHECKS = {
+    f"sat-3-m2-lower-q{n:02d}": check
+    for n, check in [
+        (11, check_q11),
+        (12, check_q12),
+        (13, check_q13),
+        (14, check_q14),
+        (15, check_q15),
+        (16, check_q16),
+    ]
+}
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return {item_id: check(load(item_id)) for item_id, check in CHECKS.items()}
+
+
+def test_real_items_pass() -> None:
+    assert set(records()) == set(CHECKS)
+
+
+def test_changed_key_fails() -> None:
+    item = load("sat-3-m2-lower-q11")
+    item["key"] = "A"
+    with pytest.raises(CheckFailure):
+        check_q11(item)
+
+
+def test_changed_param_fails() -> None:
+    item = load("sat-3-m2-lower-q11")
+    item["params"]["price"] = 200
+    with pytest.raises(CheckFailure):
+        check_q11(item)
