@@ -36,8 +36,8 @@ rationale:
   text: Choice A is correct. The first dispenser adds 5×5=25 liters and the second adds 14×5=70 liters, for 95 liters total. Draining 3/5 leaves 2/5, so 95×(2/5)=38 liters remain. Since 4 liters make a gallon, 38÷4=9.5 gallons. Converting each interval first gives (5×5/4 + 14×5/4)×(2/5)=9.5 as well.
 - type: paragraph
   text: >-
-    Choice B is incorrect. Omits the first dispenser's 25 liters but converts the second dispenser's full
-    70 liters: 70÷4=17.5 gallons.
+    Choice B is incorrect. Omits the first dispenser's 25 liters, then drains 3/5 of the second fill and
+    converts what remains: 70×(2/5)÷4=7 gallons.
 - type: paragraph
   text: >-
     Choice C is incorrect. Does not drain any liquid, so converts all 95 liters: 95÷4=23.75 gallons.
