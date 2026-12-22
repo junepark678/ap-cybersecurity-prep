@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-purpose-of-display
-  concept: compass-wear-and-surveyor-story
+  concept: displayed-wear-preserves-traveler-story
   evidence_kind: object-history-and-closing-plan
   direction: preserved-scratches-recall-surveyor-detour-story
 passage:
@@ -32,60 +32,56 @@ passage:
   paragraphs:
   - In a novella, a retired mapmaker keeps a chipped compass on the counter of her small repair
     shop. Her apprentice offers to polish its brass casing, but she asks him to leave the scratches
-    untouched until the shop’s final week. On quiet afternoons she turns the compass toward the
-    window, though its needle has long been fixed in place. When the apprentice asks why this one
-    matters, she explains that a traveling surveyor brought it in after losing his route. He said
-    the casing was scored when the compass struck rock during his detour, and stayed to describe
+    visible through the shop’s public closing. On quiet afternoons she turns the compass toward
+    the window, though its needle has long been fixed in place. When the apprentice asks why this
+    one matters, she explains that a traveling surveyor brought it in after losing his route. He
+    said the casing was scored when the compass struck rock during his detour, and stayed to describe
     how he found his way home. The shop will close for good at the end of the month, and the mapmaker
     wants the compass visible at the public closing. The apprentice independently sets a square
     of blue cloth beneath it so the worn rim will not scrape the wood.
 stem:
 - type: paragraph
-  text: What does the mapmaker’s explanation suggest about the compass’s importance to her?
+  text: Why does the mapmaker most likely want to show the compass with its scratches visible at
+    the closing?
 options:
-  A: She wants visitors to read the scratches as proof that the surveyor followed a route different
-    from the one he first intended.
+  A: She wants visitors to treat the scratches as independent proof that the surveyor changed his
+    planned route.
   B: She wants visitors to see the scratches as a reminder of the surveyor’s story of losing his
     way and getting home.
-  C: She wants the untouched marks to show that the compass arrived at the shop already damaged
-    beyond repair.
-  D: She hopes the closing display will suggest that the compass’s damaged casing helped the surveyor
-    find his way home.
+  C: She wants visitors to conclude that the compass was already beyond repair when the surveyor
+    brought it in.
+  D: She hopes visitors will think the damaged casing helped the surveyor navigate home.
 key: B
 support:
   quotes:
+  - she asks him to leave the scratches visible through the shop’s public closing
   - casing was scored when the compass struck rock during his detour
   - stayed to describe how he found his way home
   - mapmaker wants the compass visible at the public closing
 rationale:
 - type: paragraph
-  text: Choice B is correct. The surveyor connects the scratches to his detour and tells how he
-    found his way home. The mapmaker preserves the marks and plans to display the compass, suggesting
-    she wants visitors to see the wear as a reminder of his story.
+  text: Choice B is correct. The surveyor links the scratches to the detour and then recounts finding
+    his way home; the mapmaker preserves the scratches and plans to display the compass. This suggests
+    the worn casing helps her keep his story present.
 - type: paragraph
-  text: Choice A is incorrect. The surveyor’s account establishes that he took a detour, and the
-    scratches are consistent with the casing striking rock during it. But the story does not suggest
-    that the mapmaker wants visitors to treat the wear as independent proof that he changed routes.
+  text: Choice A is incorrect. The detour comes from the surveyor’s account; the passage does not
+    present the scratches as independent proof of a route change.
 - type: paragraph
-  text: Choice C is incorrect. The passage says the casing was scored during the surveyor’s detour;
-    it does not say the compass was already beyond repair when he brought it in. The cloth protects
-    the counter from the worn rim.
+  text: Choice C is incorrect. The surveyor says the casing was scored during his detour; nothing
+    says the compass was beyond repair.
 - type: paragraph
-  text: Choice D is incorrect. The account links the scratches to the detour, but never says the
-    damaged casing helped the surveyor navigate home. His return is part of the story the mapmaker
-    wants to preserve.
+  text: Choice D is incorrect. The surveyor describes finding his way home after the detour, but
+    no link says the damage helped him navigate.
 distractors:
 - option: A
-  error: treats-wear-as-independent-route-proof
-  note: The surveyor’s account establishes that he took a detour, and the scratches are consistent
-    with the casing striking rock during it. But the story does not suggest that the mapmaker wants
-    visitors to treat the wear as independent proof that he changed routes.
+  error: wear-as-proof
+  note: The detour comes from the surveyor’s account; the passage does not present the scratches
+    as independent proof of a route change.
 - option: C
-  error: represents-unidentified-old-damage
-  note: The passage says the casing was scored during the surveyor’s detour; it does not say the
-    compass was already beyond repair when he brought it in. The cloth protects the counter from
-    the worn rim.
+  error: unsupported-condition
+  note: The surveyor says the casing was scored during his detour; nothing says the compass was
+    beyond repair.
 - option: D
-  error: attributes-navigation-to-damage
-  note: The account links the scratches to the detour, but never says the damaged casing helped
-    the surveyor navigate home. His return is part of the story the mapmaker wants to preserve.
+  error: damage-as-navigation
+  note: The surveyor describes finding his way home after the detour, but no link says the damage
+    helped him navigate.
