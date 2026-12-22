@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q03
+slot:
+  number: 3
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: context-radius-circumference
+  concept: circle-circumference
+  evidence_kind: figure-length
+  direction: find-boundary-length
+stem:
+- type: paragraph
+  text: A circular flower bed has center O. In the figure, OP is a radius of the bed with length 3 meters.
+- type: figure
+- type: paragraph
+  text: What is the length, in meters, of the bed’s circular boundary?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The prompt gives the radius as 3 meters. The circumference is 2π(3)=6π meters.
+    As a check, the diameter is 6 meters, so π times the diameter is also 6π meters.
+- type: paragraph
+  text: Choice A is incorrect. Uses the radius as the diameter and computes π(2)=2π.
+- type: paragraph
+  text: Choice C is incorrect. Uses the area formula πr² with r=3, obtaining 9π instead of a boundary
+    length.
+- type: paragraph
+  text: Choice D is incorrect. Uses 2π times the radius plus an erroneous extra 7π, yielding 13π.
+distractors:
+- option: A
+  error: uses-radius-as-diameter
+  note: Uses the radius as the diameter and computes π(2)=2π.
+- option: C
+  error: squares-radius-for-area
+  note: Uses the area formula πr² with r=3, obtaining 9π instead of a boundary length.
+- option: D
+  error: doubles-circumference
+  note: Uses 2π times the radius plus an erroneous extra 7π, yielding 13π.
+skeleton: Use the radius shown in the circle diagram to find the circumference.
+params:
+  radius: 3
+task: What is the length, in meters, of the bed’s circular boundary?
+bindings:
+- in: stem
+  text: A circular flower bed has center O. In the figure, OP is a radius of the bed with length <<radius>>
+    meters.
+- in: figure
+  at: title
+  text: Circular flower bed with center O
+options:
+  A: \(2\pi\)
+  B: \(6\pi\)
+  C: \(9\pi\)
+  D: \(13\pi\)
+key: B
+figure:
+  spec: figures/sat-4-m2-lower-q03.fig.yaml
+  svg: figures/sat-4-m2-lower-q03.svg
+  alt: 'Diagram: Circular flower bed with center O. It shows 2 labelled points, 1 segment and 1 circle.'
+  long_description: The labelled points are O and P. Segment OP has no label. A circle has its center
+    at O.

@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: embedded-relative-clause
+  concept: nonessential-relative-clause-placement
+  evidence_kind: clause-boundary
+  direction: enclose-interruption-and-resume-main-clause
+passage:
+  kind: text
+  paragraphs:
+  - In the municipal archive, the conservator, ______, compared the pigment layers on two panels before
+    recommending that they be displayed together. The first panel had been moved from a demolished assembly
+    hall, while the second came from a nearby school. Matching the panels’ unusual green underlayer helped
+    the conservator establish that both had been painted during the same renovation campaign.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: whom, after examining the panels under magnification, had traced their shared underlayer to one campaign
+  B: who, after examining the panels under magnification had traced their shared underlayer to one campaign
+  C: who, after examining the panels under magnification, had traced their shared underlayer to one campaign
+  D: who, after examining the panels under magnification, the shared underlayer traced to one campaign
+key: C
+support:
+  quotes:
+  - the conservator, ______, compared the pigment layers on two panels
+  convention: nonessential-relative-clause-punctuation
+rationale:
+- type: paragraph
+  text: Choice C is correct. In the completed sentence, “who” serves as the subject of “had traced,”
+    and the relative clause describes the conservator. Inside that clause, commas bracket “after examining
+    the panels under magnification”; the comma after “magnification” separates that phrase from the verb.
+- type: paragraph
+  text: Choice A is incorrect. The relative pronoun performs the action “had traced,” so the subject
+    form “who” is required; “whom” is used for an object.
+- type: paragraph
+  text: Choice B is incorrect. After insertion, the phrase begins with a comma after “who” but has no
+    comma after “magnification” before “had traced.” The comma following the blank closes the larger
+    relative clause, not the interruption inside it.
+- type: paragraph
+  text: Choice D is incorrect. Its word order makes “the shared underlayer” the subject of “traced,”
+    although the passage identifies the conservator as the person who made the comparison and traced
+    the connection.
+distractors:
+- option: A
+  error: relative-pronoun-case
+  note: The relative pronoun is the subject of “had traced,” which calls for “who,” not the object form “whom.”
+- option: B
+  error: unclosed-interruption
+  note: The inserted phrase opens with a comma after “who” but lacks its closing comma after “magnification.”
+    The comma after the blank closes the full relative clause.
+- option: D
+  error: misplaced-relative-subject
+  note: This order makes “the shared underlayer” the subject of “traced,” though the sentence assigns
+    the investigation to the conservator.

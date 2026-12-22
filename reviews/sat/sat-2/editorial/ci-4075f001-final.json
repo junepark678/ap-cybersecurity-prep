@@ -1,0 +1,31 @@
+[
+  {
+    "item": "sat-2-r2-lower-q04",
+    "item_hash": "74c68a4add43c2e60edd75e22c7478c8928bc715e2a0d1302c01479fe09a2496",
+    "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4075f00114c62e50a5ef963066696443798cb76b",
+    "verdict": "revise",
+    "note": "D assumes the inspection conditions the approval. The vote sentence explicitly conditions permit issuance, so C can describe the approval itself. A can also describe approval pending inspection.",
+    "findings": [
+      "Attach the inspection to the council’s approval directly. For example, say its recorded vote made the approval effective only if the bolts pass inspection, with staff authorized to issue the permit at that point without another vote.",
+      "Replace A “provisional” with “temporary” so a status qualified by inspection cannot fit both A and D. Update the D and C rationales and support quotes to cite the approval condition. Explain A by the absence of an expiration and B by the completed vote."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q02",
+    "item_hash": "7f329e6029e831355a8a473377f35e65ae6f99dd3ab821542f791436e6a96ecc",
+    "slot_hash": "1d39d77fe5eab7043c47f39a9c67bd2b986d4075d4a93cbdd0a4ee84b4a77154",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4075f00114c62e50a5ef963066696443798cb76b",
+    "verdict": "pass",
+    "note": "D names the mural’s confirmation of the same three cove names. A is broader, B conflicts with the agreement, and C requires evidence of dates. The complete sentence and support agree.",
+    "findings": []
+  }
+]

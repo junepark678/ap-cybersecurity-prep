@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q13
+slot:
+  number: 13
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general
+    mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: solve-tangent-quadratic
+  concept: quadratic-equation-and-discriminant
+  evidence_kind: symbolic
+  direction: find-sole-real-root
+stem:
+- type: paragraph
+  text: The graph of \(y=x^2-7x+49/4\) is tangent to the x-axis. What is the sole real solution of \(x^2-7x+49/4=0\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The discriminant is \((-7)^2-4(1)(49/4)=49-49=0\), so the quadratic has one real solution.
+    Factoring as \((x-7/2)^2=0\) gives \(x=7/2=3.5\). The graph is tangent to the x-axis at this same x-coordinate.
+- type: paragraph
+  text: Choice B is incorrect. Subtracting the whole magnitude of the linear coefficient from the constant term gives \(49/4-7=21/4=5.25\), which is not the root.
+- type: paragraph
+  text: Choice C is incorrect. It reports \(7^2/4=12.25\), the constant term, instead of solving for x.
+- type: paragraph
+  text: Choice D is incorrect. It reports the numerator 49 of the constant term \(49/4\) as the solution.
+distractors:
+- option: B
+  error: subtracts-linear-coefficient
+  note: 'Subtracts the whole linear coefficient magnitude from the constant term: \(49/4-7=21/4=5.25\).'
+- option: C
+  error: reports-constant
+  note: Reports the constant term 49/4 = 12.25.
+- option: D
+  error: reports-numerator
+  note: Reports the numerator 49 of the constant term as the solution.
+skeleton: Use the zero discriminant and the repeated-root formula to find the point of tangency on the x-axis.
+params:
+  power: 2
+  a: 7
+  b: 49
+  c: 4
+  zero: 0
+task: What is the sole real solution of
+bindings:
+- in: stem
+  text: The graph of \(y=x^<<power>>-<<a>>x+<<b>>/<<c>>\) is tangent to the x-axis. What is the sole real solution of
+    \(x^<<power>>-<<a>>x+<<b>>/<<c>>=<<zero>>\)?
+- in: path
+  text: x^2-7*x+49/4
+options:
+  A: '3.50'
+  B: '5.25'
+  C: '12.25'
+  D: '49.00'
+key: A
+calculator_path:
+- op: plot
+  expr: x^2-7*x+49/4
+  reads: The graph touches the x-axis at x = 3.5, consistent with the repeated root.

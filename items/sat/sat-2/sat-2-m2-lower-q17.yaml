@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q17
+slot:
+  number: 17
+  module: m2-lower
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-rule-from-slope-and-point
+  concept: constant-rate-of-change
+  evidence_kind: symbolic
+  direction: determine-function-rule
+stem:
+- type: paragraph
+  text: A linear function \(f\) has slope \(3\) and satisfies \(f(6)=17\). Which equation defines the function?
+rationale:
+- type: paragraph
+  text: Choice B is correct. A line with slope \(3\) has form \(f(x)=3x+b\). Using \(f(6)=17\) gives \(17=18+b\), so \(b=-1\) and \(f(x)=3x-1\).
+- type: paragraph
+  text: Choice A is incorrect. It uses slope \(3\) but treats the intercept as \(1\), giving \(f(x)=3x+1\), which does not satisfy \(f(6)=17\).
+- type: paragraph
+  text: Choice C is incorrect. It treats the given output \(17\) as the slope; passing through \((6,17)\) then gives \(f(x)=17x-85\).
+- type: paragraph
+  text: Choice D is incorrect. It treats the input \(6\) as the slope; passing through \((6,17)\) then gives \(f(x)=6x-19\).
+distractors:
+- option: A
+  error: wrong-intercept
+  note: Uses slope \(3\) but treats the intercept as \(1\), giving \(f(x)=3x+1\), which does not satisfy \(f(6)=17\).
+- option: C
+  error: output-as-slope
+  note: Treats the given output \(17\) as the slope; passing through \((6,17)\) then gives \(f(x)=17x-85\).
+- option: D
+  error: input-as-slope
+  note: Treats the input \(6\) as the slope; passing through \((6,17)\) then gives \(f(x)=6x-19\).
+skeleton: Use a given slope and one function value to determine the equation of a linear function.
+params:
+  slope: 3
+  x_a: 6
+  y_a: 17
+task: Which equation defines the function?
+bindings:
+- in: stem
+  text: A linear function \(f\) has slope \(<<slope>>\) and satisfies \(f(<<x_a>>)=<<y_a>>\). Which equation defines the function?
+options:
+  A: '\(f(x)=3x+1\)'
+  B: '\(f(x)=3x-1\)'
+  C: '\(f(x)=17x-85\)'
+  D: '\(f(x)=6x-19\)'
+key: B

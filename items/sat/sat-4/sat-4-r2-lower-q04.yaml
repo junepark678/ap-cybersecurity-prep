@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-precision
+  concept: repeatable-trigger-unverified-calibration
+  evidence_kind: repeated-trigger-under-variable-conditions
+  direction: dependable-trigger-not-fixed-output
+passage:
+  kind: text
+  paragraphs:
+  - At a university greenhouse, a controller opens a roof vent when a heat sensor crosses a set
+    point. On six sunny days, the vent opened when the sensor read between 23.5 and 24.5 degrees.
+    The technician has not compared the sensor with a reference thermometer, and wind pushed the
+    vent open to different widths. The technician calls the temperature trigger ______, while noting
+    that the opening’s size depends on other conditions.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: erratic
+  B: well-calibrated
+  C: sensor-independent
+  D: dependable
+key: D
+support:
+  quotes:
+  - On six sunny days, the vent opened when the sensor read between 23.5 and 24.5 degrees.
+  - The technician has not compared the sensor with a reference thermometer
+  - wind pushed the vent open to different widths.
+rationale:
+- type: paragraph
+  text: Choice D is correct. On six sunny days, the vent opened at sensor readings between 23.5
+    and 24.5 degrees, supporting a dependable trigger. The passage says the vent’s opening width
+    varied with wind and does not report a reference thermometer comparison.
+- type: paragraph
+  text: Choice A is incorrect. Wind changed how far the vent opened, but the reported activation
+    readings stayed within a narrow range.
+- type: paragraph
+  text: Choice B is incorrect. No reference thermometer comparison was made, so the passage does
+    not establish calibration.
+- type: paragraph
+  text: Choice C is incorrect. The controller opens the vent when the heat sensor crosses a set
+    point, so the trigger depends on the sensor.
+distractors:
+- option: A
+  error: confuses-output-variation
+  note: Wind changed how far the vent opened, but the reported activation readings stayed within
+    a narrow range.
+- option: B
+  error: calibration-not-tested
+  note: No reference thermometer comparison was made, so the passage does not establish calibration.
+- option: C
+  error: contradicts-trigger
+  note: The controller opens the vent when the heat sensor crosses a set point, so the trigger depends
+    on the sensor.

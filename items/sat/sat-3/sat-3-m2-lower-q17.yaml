@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q17
+slot:
+  number: 17
+  module: m2-lower
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-system-coordinate
+  concept: two-equation-system
+  evidence_kind: symbolic
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: What is the x-coordinate of the solution (x,y) to the system \(2x+3y=19\) and \(x-y=2\)?
+rationale:
+- type: paragraph
+  text: From x − y = 2, y = x − 2. Substituting into 2x + 3y = 19 gives 2x + 3(x − 2) = 19, so 5x = 25
+    and x = 5; then y = 3. For a second derivation, multiply x − y = 2 by 3 to get 3x − 3y = 6. Add this
+    to 2x + 3y = 19 to obtain 5x = 25, so x = 5. The pair (5, 3) satisfies both original equations.
+distractors:
+- value: '8'
+  error: reports-coordinate-sum
+  note: Finds the solution (5, 3) correctly, but reports x + y = 8 instead of the requested x-coordinate.
+- value: '2'
+  error: reports-equation-difference
+  note: Reports the given difference x − y = 2 instead of solving for x.
+- value: '3'
+  error: reports-y-coordinate
+  note: Finds the solution (5, 3) correctly, but reports y = 3 instead of x = 5.
+skeleton: Solve a two-variable linear system using substitution or elimination and report one coordinate.
+params:
+  xcoef: 2
+  ycoef: 3
+  total: 19
+  gap: 2
+task: What is the x-coordinate of the solution
+bindings:
+- in: stem
+  text: What is the x-coordinate of the solution (x,y) to the system \(<<xcoef>>x+<<ycoef>>y=<<total>>\)
+    and \(x-y=<<gap>>\)?
+key:
+- '5'

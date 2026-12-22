@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q12
+slot:
+  number: 12
+  module: m1
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-inner-radius-from-annulus-then-circumference
+  concept: circle-circumference
+  evidence_kind: ring-area-and-width
+  direction: infer-radius-then-find-circumference
+stem:
+- type: paragraph
+  text: A circular path of width 2 meters surrounds a circular fountain. The path's area is 32π square meters. Using π = 22/7, what is the fountain's circumference, in meters?
+rationale:
+- type: paragraph
+  text: Let r be the fountain's radius, so the path's outer radius is r + 2. The path area is the outer circle's area minus the fountain's area, so π((r + 2)² − r²) = 32π. Cancel π and expand to get 4r + 4 = 32, hence r = 7 meters. Then the circumference is 2πr = 2(22/7)(7) = 44 meters. Alternatively, the ring area is π times its width times the sum of the inner and outer radii, so 32π = 2π(2r + 2), again giving r = 7 and circumference 44 meters.
+distractors:
+- value: '22'
+  error: uses-radius-as-diameter
+  note: After finding r = 7, calculates πr = (22/7)(7) and omits the factor of 2.
+- value: '396/7'
+  error: uses-outer-radius-for-fountain
+  note: Finds the outer radius 7 + 2 = 9 but uses it as the fountain radius, calculating 2(22/7)(9) = 396/7.
+- value: '154'
+  error: uses-area-formula-for-circumference
+  note: After finding the fountain radius 7, calculates its area, (22/7)(7²) = 154, instead of its circumference.
+skeleton: Infer a circle's radius from a surrounding ring's width and area, then determine the circumference.
+params:
+  width: 2
+  ring_area_coefficient: 32
+  pi_num: 22
+  pi_den: 7
+task: Using π = 22/7, what is the fountain's circumference, in meters?
+bindings:
+- in: stem
+  text: A circular path of width <<width>> meters surrounds a circular fountain. The path's area is
+    <<ring_area_coefficient>>π square meters. Using π = 22/7, what is the fountain's circumference,
+    in meters?
+- in: stem
+  text: Using π = <<pi_num>>/<<pi_den>>
+key:
+- '44'

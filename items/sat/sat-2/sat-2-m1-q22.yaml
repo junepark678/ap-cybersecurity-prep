@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q22
+slot:
+  number: 22
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: scale-dependent-system-and-find-product
+  concept: proportional-equations
+  evidence_kind: symbolic
+  direction: determine-constant-product
+stem:
+- type: paragraph
+  text: The system \(6x+4y=10\) and \(kx+my=c\) has infinitely many solutions, where \(k\), \(m\), and \(c\) are
+    constants. Also, \(c=2k-1\). What is the value of \(kc\)?
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Let the second equation be \(\lambda\) times the first. Then \(k=6\lambda\), \(m=4\lambda\), and \(c=10\lambda\). The extra condition \(c=2k−1\) gives \(10\lambda=12\lambda−1\), so \(\lambda=1/2\). Thus \(k=3\), \(m=2\), \(c=5\), and \(kc=15\).'
+- type: paragraph
+  text: Choice B is incorrect. After finding \(k=3\), dropping the \(-1\) in the extra relation gives the mistaken value \(c=2k=6\), so the product is \(3\cdot6=18\).
+- type: paragraph
+  text: Choice C is incorrect. A sign error changes \(c=2k-1\) to the mistaken \(c=2k+1\).
+    With \(k=3\), this gives \(c=7\) and product \(3\cdot7=21\).
+- type: paragraph
+  text: Choice D is incorrect. Copying the unscaled x-coefficient gives \(k=6\), and also dropping
+    the offset gives \(c=2k=12\); the resulting mistaken product is \(6\cdot12=72\).
+distractors:
+- option: B
+  error: drops-offset-in-added-relation
+  note: After finding \(k=3\), drops the \(-1\) in \(c=2k-1\), uses \(c=2k=6\), then computes \(3\cdot6=18\).
+- option: C
+  error: reverses-offset-sign
+  note: Changes c=2k-1 to c=2k+1, so k=3 gives c=7 and kc=21.
+- option: D
+  error: copies-coefficient-and-drops-offset
+  note: Copies k=6 and drops the offset to use c=2k=12, giving 6*12=72.
+skeleton: Match coefficients in dependent equations to find both constants, then apply the requested operation.
+params:
+  a: 6
+  b: 4
+  rhs: 10
+  multiplier: 2
+  offset: 1
+task: What is the value of \(kc\)?
+bindings:
+- in: stem
+  text: The system \(<<a>>x+<<b>>y=<<rhs>>\) and \(kx+my=c\) has infinitely many solutions, where
+    \(k\), \(m\), and \(c\) are constants. Also, \(c=<<multiplier>>k-<<offset>>\). What is the value of \(kc\)?
+options:
+  A: '15'
+  B: '18'
+  C: '21'
+  D: '72'
+key: A

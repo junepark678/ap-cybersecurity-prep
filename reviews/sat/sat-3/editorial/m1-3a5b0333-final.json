@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-3-m1-q21",
+  "item_hash": "67ef5c5bc01ad7b7c98a35666b8f25e081acba1435812198c4d847357e9e273b",
+  "slot_hash": "014f203850ed8c55d2262740e13fd6472a17ff33eb533c6c8b5fdf5e4bcf6c36",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "3a5b03336cd016d54e79e2226014aca4e7aff623",
+  "verdict": "pass",
+  "note": "B gives the strict interval between 0.184927 and 10.815073 with bounds rounded as directed. A chooses the exterior and includes equality, D includes equality, and C gives the rounded x-intercepts of the quadratic alone. Both calculator plots are correct.",
+  "findings": []
+ }
+]

@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q09
+slot:
+  number: 9
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: rectangle-area
+  concept: length-times-width
+  evidence_kind: geometric-measurements
+  direction: find-area
+stem:
+- type: paragraph
+  text: A rectangular panel has a length of 8 centimeters and a width of 11 centimeters. What is its area,
+    in square centimeters?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The area is 8(11)=88 square centimeters. Splitting the length as 10+1 gives
+    8(10)+8(1)=80+8=88.
+- type: paragraph
+  text: Choice A is incorrect. Calculates 2(8+11)=38, the perimeter, rather than the area.
+- type: paragraph
+  text: Choice C is incorrect. Adds one square centimeter to the correct product, as if including an extra
+    boundary square.
+- type: paragraph
+  text: 'Choice D is incorrect. Uses 14 instead of the stated width: 8(14)=112.'
+distractors:
+- option: A
+  error: reports-perimeter
+  note: Calculates 2(8+11)=38, the perimeter, rather than the area.
+- option: C
+  error: adds-one-unit
+  note: Counts one extra column of unit squares, using 8(11+1)=96.
+- option: D
+  error: misreads-width
+  note: 'Uses 14 instead of the stated width: 8(14)=112.'
+skeleton: Multiply the perpendicular side lengths of a rectangle to find its area.
+params:
+  length: 8
+  width: 11
+task: What is its area, in square centimeters?
+bindings:
+- in: stem
+  text: A rectangular panel has a length of <<length>> centimeters and a width of <<width>> centimeters.
+    What is its area, in square centimeters?
+- in: path
+  text: <<length>>*<<width>>
+options:
+  A: '38'
+  B: '88'
+  C: '96'
+  D: '112'
+key: B
+calculator_path:
+- op: evaluate
+  expr: 8*11
+  reads: Multiply the rectangle side lengths.

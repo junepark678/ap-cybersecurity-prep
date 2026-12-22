@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q13
+slot:
+  number: 13
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: distribute-and-combine-equivalent-expression
+  concept: distributive-property-and-like-terms
+  evidence_kind: symbolic-expression
+  direction: find-equivalent-expression
+stem:
+- type: paragraph
+  text: The expression \(3(3x - 1) - k(2x - 8) + 1(x - 1)\) has an x-coefficient of 8 after it is expanded and simplified. Which expression is equivalent to it for every value of \(x\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The coefficient condition gives 9 − 2k + 1 = 8, so k = 1. Substituting gives 3(3x − 1) − (2x − 8) + (x − 1). Expanding yields 9x − 3 − 2x + 8 + x − 1 = 8x + 4, so the equivalent expression is 8x + 4. At x = 2, both the original expression and 8x + 4 equal 20.
+- type: paragraph
+  text: Choice A is incorrect. If the factor 3 on the first term's 3x is omitted while finding k, the coefficient equation becomes 3 − 2k + 1 = 8, giving k = −2. Keeping the required x-coefficient of 8 and using that mistaken value only in the constant calculation gives −3 − (−2)(−8) − 1 = −20, so the resulting choice is 8x − 20.
+- type: paragraph
+  text: Choice B is incorrect. Reversing the sign of the distributed constant from the k-term gives −3 + (1)(−8) − 1 = −12. Keeping the correct x-coefficient gives 8x − 12.
+- type: paragraph
+  text: Choice D is incorrect. Dropping the final constant −1 gives −3 − (1)(−8) = 5. Keeping the correct x-coefficient gives 8x + 5.
+distractors:
+- option: A
+  error: first-product-arithmetic-slip
+  note: Omitting the factor 3 on 3x gives k = −2 from 3 − 2k + 1 = 8; using that value for the constant while retaining the required x-coefficient gives −3 − (−2)(−8) − 1 = −20, or 8x − 20.
+- option: B
+  error: constant-arithmetic-slip
+  note: Reversing the sign of the distributed constant from the k-term gives −3 + (1)(−8) − 1 = −12; with the correct x-coefficient, this gives 8x − 12.
+- option: D
+  error: final-product-arithmetic-slip
+  note: Dropping the final constant −1 gives −3 − (1)(−8) = 5; with the correct x-coefficient, this gives 8x + 5.
+skeleton: Infer an unknown multiplier from the simplified variable coefficient, then distribute and collect the constant term.
+params:
+  a: 3
+  b: 3
+  c: 1
+  d: 2
+  e: 8
+  g: 1
+  h: 1
+  coefficient: 8
+task: Which expression is equivalent
+bindings:
+- in: stem
+  text: The expression \(<<a>>(<<b>>x - <<c>>) - k(<<d>>x - <<e>>) + <<g>>(x - <<h>>)\) has an x-coefficient of <<coefficient>> after it is expanded and simplified. Which expression is equivalent to it for every value of \(x\)?
+options:
+  A: 8x - 20
+  B: 8x - 12
+  C: 8x + 4
+  D: 8x + 5
+key: C

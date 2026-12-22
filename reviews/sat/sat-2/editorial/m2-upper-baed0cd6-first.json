@@ -1,0 +1,19 @@
+{
+  "sat-2-m2-upper-q03": "D (68). The two equal base angles share 180−44=136. The SVG and text alternative both identify C as the 44° vertex, and the stem supplies the equal-side condition.",
+  "sat-2-m2-upper-q05": "B (7). Equating the equations yields (x−1)(x−7)=0. Both settings are nonnegative and the response scores 1 and 13 average to 7.",
+  "sat-2-m2-upper-q06": "79. The rate is (55−31)/(10−4)=4 L/min, so another six minutes adds 24 L.",
+  "sat-2-m2-upper-q07": "7. The product is x²−9, so −9+k=−2.",
+  "sat-2-m2-upper-q08": "D (11). Setting 2x+3 equal to −x+36 gives 3x=33.",
+  "sat-2-m2-upper-q09": "C (15). Opposite divided by 20 is 3/4, so the opposite length is 15.",
+  "sat-2-m2-upper-q10": "B (−5). Completing the square gives (x−3)²−5. The plotted low point and text alternative agree, including the displayed endpoints and one visible zero. The SVG puts g on the x-axis well away from the curve.",
+  "sat-2-m2-upper-q13": "D (100). The intersection equation is x²−8x+5=0, giving x=4±√11. The y-values are 12±2√11 and their product is 144−44=100.",
+  "sat-2-m2-upper-q14": "8. The center perpendicular bisects the chord, so AM=6 and OM=√(10²−6²)=8. The SVG prints 12 over OM at the right-angle marker. The text alternative and stem clearly assign 12 to AB.",
+  "sat-2-m2-upper-q15": "40. The charges simplify to 6x−8.5 and 5x+31.5. Equality gives x=40.",
+  "sat-2-m2-upper-q16": "B (x²−15). The expanded expressions are 2x³+5x²−2x−15 and 2x³+4x²−2x. Subtracting cancels the cubic and linear terms.",
+  "sat-2-m2-upper-q17": "A (32). The slope is 25/5=5, so f(5)=17+3·5=32.",
+  "sat-2-m2-upper-q18": "42. From 16−4k=12, k=1. Then g(4)=49−7=42.",
+  "sat-2-m2-upper-q19": "A (6.5625). The dispenser adds 35 L. Three quarters remain, or 26.25 L, which is 6.5625 gallons under the stated conversion.",
+  "sat-2-m2-upper-q20": "B (165). Half the chord and the perpendicular distance are legs of lengths 3 and 4, so the radius is 5 and 240−3·25=165. The right triangle is exactly half the scale of q14's, with the unknown on a different side.",
+  "sat-2-m2-upper-q21": "B (5). The conditions give 4<x≤9, so the integers are 5 through 9.",
+  "sat-2-m2-upper-q22": "C (−24). The factors are ((x+2)+6)((x+2)−5). The roots −8 and 3 multiply to −24."
+}

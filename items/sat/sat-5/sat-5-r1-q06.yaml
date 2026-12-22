@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q06
+slot:
+  number: 6
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: purpose-structure
+  concept: reconsidered-maxim
+  evidence_kind: sequence
+  direction: interpretive-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - 'In her essay, Lila remembers her mother saying that a train station reveals a city’s character
+    only on ordinary days, when people are unhurried. Years later, during a night of heavy rain,
+    Lila watched strangers share umbrellas and guide one another across a flooded platform. She
+    had expected the station to feel hostile in a crisis; instead, she saw small acts of care. She
+    now thinks her mother’s rule missed something: a city can show its character most clearly when
+    routine breaks down.'
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It presents a disagreement between two characters, then resolves it through a third person’s
+    account.
+  B: It recalls a maxim, tests it against a later episode, and closes with a revised view.
+  C: It describes a setting in detail before explaining how the setting was built.
+  D: It recounts several events in chronological order without showing a change in the narrator’s
+    thinking.
+key: B
+support:
+  quotes:
+  - during a night of heavy rain, Lila watched strangers share umbrellas and guide one another across
+    a flooded platform
+  - She now thinks her mother’s rule missed something
+rationale:
+- type: paragraph
+  text: Choice B is correct. The narrator first recalls her mother’s warning, recounts the storm-night
+    event that challenges it, and closes with a more qualified interpretation.
+- type: paragraph
+  text: Choice A is incorrect. No second character disputes the narrator and no third-person account
+    appears.
+- type: paragraph
+  text: Choice C is incorrect. The rain-soaked station is part of an episode; its construction is
+    not discussed.
+- type: paragraph
+  text: Choice D is incorrect. The ending explicitly changes how the narrator understands her mother’s
+    warning.
+distractors:
+- option: A
+  error: invented-speaker
+  note: No second character disputes the narrator and no third-person account appears.
+- option: C
+  error: wrong-focus
+  note: The rain-soaked station is part of an episode; its construction is not discussed.
+- option: D
+  error: missed-development
+  note: The ending explicitly changes how the narrator understands her mother’s warning.

@@ -1,0 +1,44 @@
+[
+  {
+    "item": "sat-3-m1-q06",
+    "item_hash": "79dbce7a57747c7daf5072e8eadbb039515a768ca961ec186572a5eb5e358a24",
+    "slot_hash": "bad566d684d0e6f1fc48f62189aab474c2268ff108fb38f0c42013006fed2310",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "298d034ff45d40f0cedbed63acea75aba93bd23b",
+    "verdict": "pass",
+    "note": "The two products have linear coefficients 1 and −7, so the submitted value is 8. The keyed error values 1, −6 and −2 follow from the three stated mistakes.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q08",
+    "item_hash": "72e955a22579407aaa83d3cceebd95e029f6f6626990554e3a183dcfe566800f",
+    "slot_hash": "1a0fd65d013c97630cb5583867c4cc044a6116e47989e162d1ae09fc24f9fd5b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "298d034ff45d40f0cedbed63acea75aba93bd23b",
+    "verdict": "pass",
+    "note": "Both the SVG and the text alternative give f(1)=3 and f(4)=12, so A gives k=−9. B uses f(0)=4, C reverses the subtraction, and D adds the outputs.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m1-q21",
+    "item_hash": "b93063764feed46775a7812a76ded79197f0fc43ca6243dd6d7fb94920bade84",
+    "slot_hash": "014f203850ed8c55d2262740e13fd6472a17ff33eb533c6c8b5fdf5e4bcf6c36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "298d034ff45d40f0cedbed63acea75aba93bd23b",
+    "verdict": "revise",
+    "note": "B represents the rounded open interval. A’s explanation calls inclusive exterior rays “above,” and D blurs rounded values and exact roots. The difference is −0.16 at both printed endpoints.",
+    "findings": [
+      "Rewrite A’s rationale to say the choice represents the exterior rays with their endpoints included. The quadratic is strictly above the line outside the exact roots and equal to it at the exact roots. Describe 0.2 and 10.8 as rounded boundary labels.",
+      "Make the approximation convention explicit in the stem and in B’s and D’s rationales. Ask which choice represents the solution interval with each boundary rounded to the nearest tenth. Explain that D incorrectly includes the exact crossings represented by the rounded labels. At x=0.2 and x=10.8 the actual difference is −0.16."
+    ]
+  }
+]

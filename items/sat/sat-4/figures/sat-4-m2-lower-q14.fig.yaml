@@ -1,0 +1,41 @@
+schema_version: 1
+id: sat-4-m2-lower-q14
+kind: geometry
+title: Triangle with an extended side
+to_scale: false
+scale: 22
+points:
+- id: P
+  x: 0
+  y: 0
+  label: P
+- id: Q
+  x: 7
+  y: 0
+  label: Q
+- id: R
+  x: 3
+  y: 5
+  label: R
+- id: S
+  x: 11
+  y: 0
+  label: S
+segments:
+- from: P
+  to: Q
+- from: P
+  to: R
+- from: Q
+  to: R
+- from: Q
+  to: S
+angles:
+- at: Q
+  from: R
+  to: S
+  label: 125°
+- at: R
+  from: Q
+  to: P
+  label: 40°

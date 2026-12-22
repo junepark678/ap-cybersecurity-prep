@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q10
+slot:
+  number: 10
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-scope
+  concept: poetry-exhibition-two-measures
+  evidence_kind: two-response-measures
+  direction: association-and-null-pattern
+passage:
+  kind: text
+  paragraphs:
+  - A museum curator compared visitors’ responses to two displays of the same set of poems. On evenings
+    when a reader performed the poems aloud, visitors stayed longer in the gallery than on evenings
+    when the texts were displayed without a performance. The number of visitors who returned to
+    read a poem did not show a consistent difference between the two formats. Because the museum
+    observed only one exhibition over four weeks, its report describes that season’s visits rather
+    than a general effect of live readings.
+stem:
+- type: paragraph
+  text: Which statement best describes what the observations support?
+options:
+  A: Visitors spent less time in the gallery when poems were read aloud.
+  B: Live readings consistently increased visit length and return reading.
+  C: Readings coincided with longer stays; return reading showed no consistent difference.
+  D: The exhibition establishes that live readings lengthen visits at every museum.
+key: C
+support:
+  quotes:
+  - visitors stayed longer in the gallery
+  - did not show a consistent difference between the two formats
+rationale:
+- type: paragraph
+  text: Choice C is correct. Visitors stayed longer on performance evenings, while return reading
+    showed no consistent difference.
+- type: paragraph
+  text: Choice A is incorrect. The observed stays were longer on reading evenings.
+- type: paragraph
+  text: Choice B is incorrect. Return reading showed no consistent difference between formats.
+- type: paragraph
+  text: Choice D is incorrect. The report covers one exhibition at one museum during four weeks.
+distractors:
+- option: A
+  error: reverses-duration
+  note: The observed stays were longer on reading evenings.
+- option: B
+  error: adds-second-effect
+  note: Return reading showed no consistent difference between formats.
+- option: D
+  error: overgeneralizes-setting
+  note: The report covers one exhibition at one museum during four weeks.

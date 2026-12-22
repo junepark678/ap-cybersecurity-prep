@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q05
+slot:
+  number: 5
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-bundle-price-system
+  concept: linear-system
+  evidence_kind: two-bundle-prices
+  direction: find-unit-price
+stem:
+- type: paragraph
+  text: A store sells large and small supply bundles. 3 large and 2 small bundles cost 34 dollars; 2 large
+    and 5 small bundles cost 41 dollars. If L and S are their respective prices, what is L in dollars?
+rationale:
+- type: paragraph
+  text: 'The equations are 3L + 2S = 34 and 2L + 5S = 41. Multiply the first by 5 and the second by 2:
+    15L + 10S = 170 and 4L + 10S = 82. Subtracting gives 11L = 88, so L = 8. Substitution gives 2S = 34
+    − 24 = 10, hence S = 5; then 2(8) + 5(5) = 41 verifies both prices.'
+distractors:
+- value: '5'
+  error: reports-small-bundle-price
+  note: Solving the equations gives S = 5, then reports the small-bundle price instead of L.
+- value: '11'
+  error: reports-elimination-coefficient
+  note: Elimination gives 11L = 88; reports the coefficient 11 rather than dividing to find L.
+- value: '7'
+  error: subtracts-equation-constants-wrongly
+  note: After scaling, subtracts the constant terms as 170 − 82 = 77 instead of 88; 77/11 = 7.
+skeleton: Solve a system of two linear equations from two bundle-price constraints.
+params:
+  large_count_1: 3
+  small_count_1: 2
+  price_1: 34
+  large_count_2: 2
+  small_count_2: 5
+  price_2: 41
+task: what is L in dollars?
+bindings:
+- in: stem
+  text: A store sells large and small supply bundles. <<large_count_1>> large and <<small_count_1>> small
+    bundles cost <<price_1>> dollars; <<large_count_2>> large and <<small_count_2>> small bundles cost
+    <<price_2>> dollars. If L and S are their respective prices, what is L in dollars?
+key:
+- '8'

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q01
+slot:
+  number: 1
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distribute-and-combine
+  concept: equivalent-expressions
+  evidence_kind: symbolic-expression
+  direction: simplify-expression
+stem:
+- type: paragraph
+  text: Which expression is equivalent to 4(2x+3)-2x?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Distributing 4 gives 8x+12; subtracting 2x leaves 6x+12. Checking by factoring
+    gives 2(3x+6), which expands to the same expression.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts 2x from the inner 2x first, then multiplies the remaining 2x+3
+    by 4 to get 12x+12; this does not yield this option.
+- type: paragraph
+  text: Choice C is incorrect. Combines the x terms correctly but adds 4 and 3 to get the constant 7 instead
+    of multiplying them.
+- type: paragraph
+  text: Choice D is incorrect. Distributes 4 correctly but leaves the resulting 8x unchanged, omitting
+    the subtraction of 2x.
+distractors:
+- option: A
+  error: subtracts-before-distribution
+  note: Subtracts 2x from the inner 2x first, then multiplies the remaining 2x+3 by 4 to get 12x+12; this
+    does not yield this option.
+- option: C
+  error: adds-constant-to-coefficient
+  note: Combines the x terms correctly but adds 4 and 3 to get the constant 7 instead of multiplying them.
+- option: D
+  error: omits-subtracted-term
+  note: Distributes 4 correctly but leaves the resulting 8x unchanged, omitting the subtraction of 2x.
+skeleton: Distribute a factor across a binomial and combine the resulting like terms.
+params:
+  outer: 4
+  inner_x: 2
+  inner_constant: 3
+  subtracted_x: 2
+task: Which expression is equivalent to
+bindings:
+- in: stem
+  text: Which expression is equivalent to <<outer>>(<<inner_x>>x+<<inner_constant>>)-<<subtracted_x>>x?
+options:
+  A: 4x + 12
+  B: 6x + 12
+  C: 6x + 7
+  D: 8x + 12
+key: B

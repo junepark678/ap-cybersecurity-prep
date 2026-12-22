@@ -1,0 +1,23 @@
+schema_version: 1
+id: sat-3-m2-upper-q19
+kind: bar-graph
+title: Test unit lifetimes
+x_label: Lifetime (hours)
+y_label: Number of units
+categories:
+- '2'
+- '5'
+- '8'
+series:
+- id: units
+  label: Units
+  values:
+  - '2'
+  - '3'
+  - '1'
+y:
+  min: 0
+  max: 4
+  step: 1
+scale: 32
+value_labels: true

@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: join-independent-clauses
+  concept: archive-format-tradeoff
+  evidence_kind: contrast-in-passage
+  direction: concession
+passage:
+  kind: text
+  paragraphs:
+  - A city archive compared two ways of presenting a set of handwritten harbor logs. A searchable
+    transcript let readers locate names quickly; a facsimile displayed the original ink and marginal
+    notes. Visitors using the transcript found entries faster______, the facsimile preserved details
+    that the transcription could not show.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', however'
+  B: ; however
+  C: ; therefore
+  D: ; and
+key: B
+support:
+  quotes:
+  - Visitors using the transcript found entries faster
+  - the facsimile preserved details that the transcription could not show
+  convention: clause-boundary
+rationale:
+- type: paragraph
+  text: Choice B is correct. The clauses contrast the transcript’s faster lookup with the facsimile’s
+    preservation of visual details. The semicolon joins the independent clauses, and however introduces
+    that contrast.
+- type: paragraph
+  text: Choice A is incorrect. However is a conjunctive adverb; a comma alone cannot join these
+    independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. Therefore signals a consequence, but the clauses compare distinct
+    advantages of the two formats.
+- type: paragraph
+  text: Choice D is incorrect. The scaffold comma remains after the insertion, leaving an extra
+    comma between and and the second independent clause.
+distractors:
+- option: A
+  error: comma-splice-conjunctive-adverb
+  note: However is a conjunctive adverb; a comma alone cannot join these independent clauses.
+- option: C
+  error: result-for-contrast
+  note: Therefore signals a consequence, but the clauses compare distinct advantages of the two
+    formats.
+- option: D
+  error: extra-comma-after-coordinator
+  note: The scaffold comma remains after the insertion, leaving an extra comma between and and the
+    second independent clause.

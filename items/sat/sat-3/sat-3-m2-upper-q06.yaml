@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q06
+slot:
+  number: 6
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: count-difference-and-weighted-points-system
+  concept: linear-system-elimination
+  evidence_kind: contextual-count-difference-and-weighted-score
+  direction: find-one-variable
+stem:
+- type: paragraph
+  text: At a game, a player earns \(4\) points for each red token and \(2\) points for each blue token.
+    The player has \(3\) more red tokens than blue tokens and earns \(30\) points in all.
+- type: paragraph
+  text: How many red tokens does the player have?
+rationale:
+- type: paragraph
+  text: Let r and b be the red and blue token counts. The conditions give r−b=3 and 4r+2b=30. Doubling
+    the difference equation gives 2r−2b=6; adding it to the points equation gives 6r=36, so r=6.
+    Independently, r=b+3, so 4(b+3)+2b=30; therefore 6b+12=30, b=3, and r=6.
+distractors:
+- value: '3'
+  error: reports-blue-token-count
+  note: Solving by substitution gives b=3; this reports the blue-token count instead of the requested red-token count.
+- value: '12'
+  error: reverses-count-difference-sign
+  note: Incorrectly uses b=3−r in the points equation, so 4r+2(3−r)=30 and 2r=24, giving r=12.
+- value: '7.5'
+  error: ignores-blue-token-points
+  note: Incorrectly omits the blue-token contribution and solves 4r=30, giving r=7.5.
+skeleton: Translate a difference in two counts and a weighted point total into a two-variable linear system,
+  then solve for the requested count.
+params:
+  red_points: 4
+  blue_points: 2
+  difference: 3
+  total_points: 30
+task: How many red tokens does the player have?
+bindings:
+- in: stem
+  text: At a game, a player earns \(<<red_points>>\) points for each red token and \(<<blue_points>>\) points for each blue token. The player has \(<<difference>>\) more red tokens than blue tokens and earns \(<<total_points>>\) points in all.
+key:
+- '6'

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q17
+slot:
+  number: 17
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: possessive
+  concept: plural-possessive
+  evidence_kind: punctuation
+  direction: ownership
+passage:
+  kind: text
+  paragraphs:
+  - A community kitchen tested ways to keep lentil stew warm during a long serving period. A kitchen
+    team of five cooks moved a pot from a burner to an insulated cabinet, while another team kept
+    its pot on low heat and stirred it regularly. The first method used less energy, but the stew
+    cooled more near the pot's edge. Each team recorded the energy used and temperatures at four
+    points before deciding whether the cabinet could work for larger events. All five cooks on the cabinet team jointly maintained one shared record. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The cooks records showed that the insulated cabinet reduced energy use.
+  B: The cook's records showed that the insulated cabinet reduced energy use.
+  C: The cooks, records showed that the insulated cabinet reduced energy use.
+  D: The cooks' records showed that the insulated cabinet reduced energy use.
+key: D
+support:
+  convention: plural-possessive-apostrophe
+  quotes:
+  - A kitchen team of five cooks
+  - All five cooks on the cabinet team jointly maintained one shared record
+rationale:
+- type: paragraph
+  text: Choice D is correct. The passage states that all five cabinet-team cooks jointly maintained one shared record, so the plural possessive marks the records as belonging to the group.
+- type: paragraph
+  text: Choice A is incorrect. The plural noun cooks needs an apostrophe after the s to show that
+    the records belong to the group.
+- type: paragraph
+  text: Choice B is incorrect. This singular possessive assigns the shared record to one cook, although the passage says all five cabinet-team cooks jointly maintained it.
+- type: paragraph
+  text: Choice C is incorrect. A comma cannot show ownership and incorrectly breaks the noun phrase.
+distractors:
+- option: A
+  error: missing-apostrophe
+  note: The plural noun cooks needs an apostrophe after the s to show that the records belong to
+    the group.
+- option: B
+  error: wrong-number
+  note: This singular possessive assigns the jointly collected records to one cook, contrary to
+    the passage.
+- option: C
+  error: comma-error
+  note: A comma cannot show ownership and incorrectly breaks the noun phrase.

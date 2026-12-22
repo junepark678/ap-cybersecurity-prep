@@ -1,0 +1,11 @@
+# Math Module 1 editorial review
+
+OpenAI GPT-6.2 Sol, independent non-author editor, 2026-12-22. Decision 0009. The three targets were solved from the student files, and both modules’ first passes were sealed before keyed or peer access. The supplied comparison set contains 41 records across M-A-05, M-AM-01 and M-A-04, including both Module 2 routes where supplied.
+
+## Peer comparisons
+
+- **sat-2-m1-q21 and sat-1-m2-lower-q01.** Form 1’s graph marks (0, 3), (1, 6) and (2, 12), and its choice D explicitly gives the exact intermediate function needed here, f(t)=3·2^t. Recognizing it bypasses reconstructing the base and initial value. The separate crossover calculation still selects B. Change the inferred model and recompute the crossover. The Form 1 upper alternative **sat-1-m2-upper-q22** shares the two-input ratio method at inputs 1 and 3, with a decay factor of 1/3 and a different requested quantity.
+- **sat-2-m1-q10 and sat-2-m2-lower-q12.** Each builds a starting amount plus a fixed increment and includes a role-swapping distractor (D and B, respectively). The lower-route item has a single budget cap and supplies neither volume limit nor a matching answer expression. Upper-route **sat-2-m2-upper-q12** shares “at most” and a swapped-coefficients distractor C, with two variable terms and one limit. The shared translations recur within the assigned skill. Correct the internal wording for D in the Module 1 rationale.
+- **sat-2-m1-q22 and sat-1-m1-q22.** Both use proportional equations and combine constants. Form 1 fixes the scale from the explicit y-coefficient and asks for a sum. The target uses an added relation to determine the scale and asks for a product. Form 1’s correct −42 provides no target option. Its +18 distractor also appears as target B, which the target independently generates by dropping the offset after solving for k.
+
+The skills fit the tasks. The medium inequality translation has two limits, while the hard items require reconstructing and comparing exponential models or inferring a system scale through an added constraint. No calculator method is assigned in this module. Conclusions cover the supplied offline student, keyed and peer material. No timing, blind-solve, or calculator UI evidence was collected.
