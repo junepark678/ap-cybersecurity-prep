@@ -28,38 +28,39 @@ fingerprint:
   direction: find-elapsed-time
 stem:
 - type: paragraph
-  text: A water tank contains 44 liters and drains at a constant rate of 4 liters per minute. After how many minutes will it contain 20 liters?
+  text: A water tank contains 44 liters. After 3 minutes of draining at a constant rate, it contains 32 liters. After how many minutes from the start will it contain 16 liters?
 rationale:
 - type: paragraph
-  text: "Choice C is correct. Let t be the number of minutes. The amount remaining is 44 − 4t, so 44 − 4t = 20. Thus 4t = 24 and t = 6. Checking, 44 − 4(6) = 20. Equivalently, the tank loses 44 − 20 = 24 liters, and 24 ÷ 4 = 6 minutes."
+  text: "Choice C is correct. In 3 minutes the tank loses 44 − 32 = 12 liters, so its drain rate is 12 ÷ 3 = 4 liters per minute. To reach 16 liters it must lose 44 − 16 = 28 liters, which takes 28 ÷ 4 = 7 minutes. Checking, 44 − 4(7) = 16."
 - type: paragraph
-  text: "Choice A is incorrect. Uses 6 liters per minute instead of the stated 4-liter rate, so 24 ÷ 6 = 4 minutes."
+  text: "Choice A is incorrect. Copies the observed 3-minute reading as the total time, without calculating how much longer the tank takes to reach 16 liters."
 - type: paragraph
-  text: "Choice B is incorrect. Divides the target amount by the rate: 20 ÷ 4 = 5."
+  text: "Choice B is incorrect. Uses the observed 12-liter loss but incorrectly calculates the rate as 6 liters per minute; 3 + (44 − 32) ÷ 6 = 5."
 - type: paragraph
-  text: "Choice D is incorrect. Adds the initial and target amounts before dividing by the drain rate: (44 + 20) ÷ 4 = 16 minutes."
+  text: "Choice D is incorrect. Divides the initial amount by the inferred rate and ignores the 16 liters that remain: 44 ÷ 4 = 11 minutes."
 distractors:
 - option: A
-  error: divides-by-six
-  note: "Uses 6 liters per minute instead of the stated 4-liter rate: 24 ÷ 6 = 4."
+  error: copies-observed-time
+  note: "Copies the observed 3-minute reading as the total time, without calculating how much longer the tank takes to reach 16 liters."
 - option: B
-  error: uses-target-as-loss
-  note: "Divides the target amount by the rate: 20 ÷ 4 = 5."
+  error: assumes-six-liters-per-minute
+  note: "Uses the observed loss of 12 liters over 3 minutes but incorrectly calculates a rate of 6 liters per minute; 3 + (44 − 32) ÷ 6 = 5."
 - option: D
-  error: adds-levels-before-dividing
-  note: "Adds the initial and target amounts before dividing by the drain rate: (44 + 20) ÷ 4 = 16 minutes."
+  error: ignores-target-amount
+  note: "Divides the initial amount by the inferred rate and ignores the 16 liters that remain: 44 ÷ 4 = 11 minutes."
 skeleton: Set an initial amount minus a constant rate times elapsed time equal to a target amount.
 params:
   initial: 44
-  rate: 4
-  target: 20
+  observed: 32
+  elapsed: 3
+  target: 16
 task: After how many minutes
 bindings:
 - in: stem
-  text: A water tank contains <<initial>> liters and drains at a constant rate of <<rate>> liters per minute. After how many minutes will it contain <<target>> liters?
+  text: A water tank contains <<initial>> liters. After <<elapsed>> minutes of draining at a constant rate, it contains <<observed>> liters. After how many minutes from the start will it contain <<target>> liters?
 options:
-  A: '4'
+  A: '3'
   B: '5'
-  C: '6'
-  D: '16'
+  C: '7'
+  D: '11'
 key: C

@@ -52,87 +52,90 @@ def check_q11(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q12(item: dict[str, Any]) -> dict[str, Any]:
-    initial, rate, target = inputs(
+    initial, elapsed, observed, target = inputs(
         item,
         "initial",
-        "rate",
+        "elapsed",
+        "observed",
         "target",
         task="After how many minutes",
         bindings=[
             bound(
                 "stem",
-                "A water tank contains <<initial>> liters and drains at a constant rate of "
-                "<<rate>> liters per minute. After how many minutes "
-                "will it contain <<target>> liters?",
+                "A water tank contains <<initial>> liters. After <<elapsed>> minutes of draining "
+                "at a constant rate, it contains <<observed>> liters. After how many minutes "
+                "from the start will it contain <<target>> liters?",
             )
         ],
     )
-    answer = (initial - target) / rate
-    need(initial - rate * answer == target == 20 and answer == 6, "tank amount equation fails")
+    rate = (initial - observed) / elapsed
+    answer = elapsed + (observed - target) / rate
+    need(
+        rate == 4 and answer == 7
+        and initial - rate * answer == target
+        and (initial - target) / rate == answer,
+        "inferred drain rate or elapsed-time equation fails",
+    )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "divides-by-six": (initial - target) / 6,
-        "uses-target-as-loss": target / rate,
-        "adds-levels-before-dividing": (initial + target) / rate,
+        "copies-observed-time": elapsed,
+        "assumes-six-liters-per-minute": elapsed + (initial - observed) / 6,
+        "ignores-target-amount": initial / rate,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "exact",
-        "solve remaining-amount equation and reverse-check",
-        ["isolate-time", "loss-divided-by-rate"],
+        "infer constant rate from timed readings, then solve for target amount",
+        ["rate-from-two-readings", "solve-remaining-amount-and-check"],
     )
 
 
 def check_q13(item: dict[str, Any]) -> dict[str, Any]:
-    a, b, c, d, e, f, g, h = inputs(
+    a, b, c, d, e, g, h, coefficient = inputs(
         item,
         "a",
         "b",
         "c",
         "d",
         "e",
-        "f",
         "g",
         "h",
+        "coefficient",
         task="Which expression is equivalent",
         bindings=[
             bound(
                 "stem",
-                r"Which expression is equivalent to \(<<a>>(<<b>>x - <<c>>) - "
-                r"<<d>>(<<e>>x + <<f>>) + <<g>>(x - <<h>>)\) for every value of \(x\)?",
+                r"The expression \(<<a>>(<<b>>x - <<c>>) - k(<<d>>x + <<e>>) + "
+                r"<<g>>(x - <<h>>)\) has an x-coefficient of <<coefficient>> after it is "
+                r"expanded and simplified. Which expression is equivalent to it for every "
+                r"value of \(x\)?",
             )
         ],
     )
-    coefficient = a * b - d * e + g
-    constant = -a * c - d * f - g * h
+    multiplier = (a * b + g - coefficient) / d
+    constant = -a * c - multiplier * e - g * h
     opts = item["options"]
     need(
-        coefficient == 5 and constant == -32 and opts["C"] == "5x - 32",
-        "distributed form is incorrect",
+        multiplier == 3 and constant == -39 and opts["C"] == "x - 39",
+        "coefficient inference or collected constant is incorrect",
     )
-    # Verify identity at two inputs after independently collecting terms.
     for x in (0, 2):
-        direct = a * (b * x - c) - d * (e * x + f) + g * (x - h)
-        need(direct == coefficient * x + constant, "expression identity fails")
-    keyed(item, [k for k, v in opts.items() if v == "5x - 32"])
-
-    def expression(coef: int, const: int) -> str:
-        sign = "+" if const >= 0 else "-"
-        return f"{coef}x {sign} {abs(const)}"
-
+        direct = a * (b * x - c) - multiplier * (d * x + e) + g * (x - h)
+        need(direct == coefficient * x + constant, "substituted expression identity fails")
+    keyed(item, [k for k, v in opts.items() if v == "x - 39"])
     wrong = {
-        "reverses-subtracted-binomial-sign": expression(coefficient, constant + 2 * d * f),
-        "middle-coefficient-sign-error": expression(a * b + d * e + g, constant),
-        "partial-distribution": expression(coefficient, -c - d * f - g * h),
+        "first-product-arithmetic-slip": "x - 45",
+        "constant-arithmetic-slip": "x - 43",
+        "final-product-arithmetic-slip": "x - 37",
     }
     for z in item["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} does not reproduce")
     return record(
         "exact",
-        "distribution and collection prove an identity for all x",
-        ["expand-and-collect", "coefficient-and-constant"],
+        "infer unknown multiplier from the variable coefficient, then expand and collect",
+        ["solve-coefficient-equation", "substitute-and-collect-constant"],
     )
 
 
@@ -323,8 +326,8 @@ def test_changed_param_fails() -> None:
 @pytest.mark.parametrize(
     ("item_id", "checker", "field", "value"),
     [
-        ("sat-3-m2-upper-q12", check_q12, "target", 19),
-        ("sat-3-m2-upper-q13", check_q13, "f", 8),
+        ("sat-3-m2-upper-q12", check_q12, "target", 17),
+        ("sat-3-m2-upper-q13", check_q13, "e", 8),
     ],
 )
 def test_changed_assigned_params_fail(item_id, checker, field, value) -> None:
