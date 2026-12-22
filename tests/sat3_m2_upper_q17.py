@@ -57,13 +57,18 @@ def q18(item):
         bindings=[
             bound(
                 "stem",
-                "A real number \\(x\\) satisfies \\((x^2-<<a>>)^2=<<b>>\\), and \\(x><<c>>\\). What is \\(x\\)?",  # noqa: E501
+                "Let \\(u=x^<<e>>-<<a>>\\). A real number \\(x\\) satisfies \\(u^2=<<b>>\\), "
+                "\\(x><<c>>\\), and \\(x+u>0\\). What is \\(x\\)?",
             )
         ],
     )
-    need(b == 16, "nested equation must have square root 4")
-    roots = {Fraction(x) for x in (-3, -1, 1, 3) if (x * x - a) ** 2 == b and x > c}
-    need(roots == {Fraction(3)}, f"domain-filtered roots are {roots}")
+    need((a, b, c, item["params"].get("e")) == (5, 16, 0, 2), "q18 parameters differ")
+    roots = {
+        Fraction(x): Fraction(x * x - a)
+        for x in (-3, -1, 1, 3)
+        if (x * x - a) ** 2 == b and x > c and x + (x * x - a) > 0
+    }
+    need(roots == {Fraction(3): Fraction(4)}, f"independently constrained roots are {roots}")
     answer = Fraction(3)
     need(entry_checks(item, [answer]) == [answer], "entry key mismatch")
     wrong = {
@@ -75,7 +80,7 @@ def q18(item):
         need(Fraction(d0["value"]) == wrong[d0["error"]], f"{d0['error']} does not reproduce")
     return record(
         "exact",
-        "solve both square branches, then apply domain",
+        "solve both square branches, then apply both independent constraints",
         ["square-root branches", "factor (x²−9)(x²−1)"],
         [answer],
     )
