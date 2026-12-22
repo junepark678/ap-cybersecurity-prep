@@ -26,7 +26,7 @@ TASKS = {
     18: "What is the greater solution to",
     19: "What is the mean concentration, in units?",
     20: "What is the value of x?",
-    21: "What is the value of",
+    21: "what is the solution of",
     22: "What is the value of",
 }
 
@@ -195,38 +195,43 @@ def check_q20(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q21(item: dict[str, Any]) -> dict[str, Any]:
-    a, b, c, d, e, f, g = inputs(
+    b, c, d, x0, t = inputs(
         item,
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "f",
-        "g",
+        "factor_b",
+        "constant",
+        "target_a",
+        "known_solution",
+        "second_target",
         task=TASKS[21],
         bindings=[
             bound(
                 "stem",
-                r"Solve \(<<a>>(<<b>>x+<<c>>)-<<d>>(x-<<e>>)=<<f>>x-<<g>>\). "
-                r"What is the value of \(x\)?",
+                r"The equation \(p(x-<<factor_b>>)+<<constant>>=<<target_a>>\) "
+                r"has solution \(x=<<known_solution>>\), where \(p\) is a constant. "
+                r"Using that value of \(p\), what is the solution of "
+                r"\(x+p=<<second_target>>\)?",
             )
         ],
     )
-    coeff = a * b - d - f
-    const = -g - a * c - d * e
-    x = const / coeff
-    need(a * (b * x + c) - d * (x - e) == f * x - g, "solution fails original equation")
+    p = (d - c) / (x0 - b)
+    x = t - p
+    need(p * (x0 - b) + c == d, "inferred coefficient fails first constraint")
+    need(x + p == t, "solution fails second equation")
+    need((d - c) / (x0 - b) == p and t - p == x, "independent reductions disagree")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == x])
     errors = {
-        "constant-combination-error": Fraction(-4),
-        "drops-right-variable-term": Fraction(-37, 10),
-        "distributes-negative-coefficient-error": Fraction(-16, 5),
+        "subtraction-arithmetic-error": t - (d - c - 3) / (x0 - b),
+        "uses-unreduced-coefficient": t - (d - c) / x0,
+        "reverses-subtraction": t - (c - d) / (x0 - b),
     }
     for q in item["distractors"]:
         need(opts[q["option"]] == errors[q["error"]], f"{q['error']} does not reproduce")
-    return record("exact", "expansion and substitution", ["collect-terms", "solve-and-substitute"])
+    return record(
+        "exact",
+        "coefficient constraint then linear equation",
+        ["substitute-known-solution", "isolate-coefficient-and-solve"],
+    )
 
 
 def check_q22(item: dict[str, Any]) -> dict[str, Any]:
@@ -289,14 +294,14 @@ def test_real_items_pass() -> None:
 
 
 def test_changed_key_fails() -> None:
-    item = load("sat-3-m2-lower-q17")
-    item["key"] = ["6"]
+    item = load("sat-3-m2-lower-q21")
+    item["key"] = "B"
     with pytest.raises(CheckFailure):
-        check_q17(item)
+        check_q21(item)
 
 
 def test_changed_param_fails() -> None:
-    item = load("sat-3-m2-lower-q17")
-    item["params"]["total"] = 20
+    item = load("sat-3-m2-lower-q21")
+    item["params"]["target_a"] = 20
     with pytest.raises(CheckFailure):
-        check_q17(item)
+        check_q21(item)

@@ -24,55 +24,46 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: multi-step-linear-equation
-  concept: distributive-property
+  task_shape: infer-coefficient-then-solve
+  concept: solution-constraint
   evidence_kind: symbolic
   direction: solve-variable
 stem:
 - type: paragraph
-  text: Solve \(4(3x+2)-5(x-1)=2x-13\). What is the value of \(x\)?
+  text: The equation \(p(x-2)+3=18\) has solution \(x=5\), where \(p\) is a constant. Using that value of \(p\), what is the solution of \(x+p=20\)?
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. First expand and collect terms: \(4(3x+2)-5(x-1)=2x-13\) becomes \(12x+8-5x+5=2x-13\),
-    so \(7x+13=2x-13\), then \(5x=-26\) and \(x=-26/5=-5.2\). As a second derivation, subtract \(2x\)
-    and \(13\) from \(7x+13=2x-13\) to get \(7x-2x=-13-13\), again giving \(5x=-26\). Substitution checks
-    the result: the left side is \(4(-15.6+2)-5(-6.2)=4(-13.6)+31=-23.4\), and the right side is \(2(-5.2)-13=-23.4\).'
+  text: 'Choice A is correct. Since \(x=5\) is a solution of the first equation, substitute it: \(p(5-2)+3=18\), so \(3p=15\) and \(p=5\). Substitute this coefficient into the second equation: \(x+5=20\), hence \(x=15\). Check: \(5(5-2)+3=18\), and \(15+5=20\). Alternatively, the coefficient of \(p\) in the first equation is \(5-2=3\); the difference between its right side and the constant is \(18-3=15\), so the coefficient is \(15/3=5\).'
 - type: paragraph
-  text: Choice B is incorrect. After expansion, incorrectly combines 8+5 as 7, giving 7x+7=2x−13, then
-    5x=−20 and x=−4.0.
+  text: Choice B is incorrect. If \(18-3\) is mistakenly calculated as 12, then \(3p=12\), so \(p=4\); then \(x+4=20\), giving \(x=16\).
 - type: paragraph
-  text: Choice C is incorrect. After expansion, drops the 2x on the right and solves 7x+13=−13, so 7x=−26
-    and x=−26/7, approximately −3.7.
+  text: Choice C is incorrect. If the coefficient of \(p\) is taken to be 5 instead of \(5-2=3\), then \(5p=15\), so \(p=3\); using it in the second equation gives \(x=17\).
 - type: paragraph
-  text: Choice D is incorrect. Uses −5(x−1)=−5x−5, so 7x+3=2x−13, then 5x=−16 and x=−3.2.
+  text: Choice D is incorrect. Reversing the subtraction gives \(3p=3-18=-15\), so \(p=-5\); the second equation gives \(x=25\).
 distractors:
 - option: B
-  error: constant-combination-error
-  note: After expansion, incorrectly combines 8+5 as 7, giving 7x+7=2x−13, then 5x=−20 and x=−4.0.
+  error: subtraction-arithmetic-error
+  note: Taking \(18-3\) as 12 gives \(p=12/3=4\), then \(x+4=20\) gives \(x=16\).
 - option: C
-  error: drops-right-variable-term
-  note: After expansion, drops the 2x on the right and solves 7x+13=−13, so 7x=−26 and x=−26/7, approximately
-    −3.7.
+  error: uses-unreduced-coefficient
+  note: Dividing by 5 instead of \(5-2=3\) gives \(p=15/5=3\); then \(x+3=20\) gives \(x=17\).
 - option: D
-  error: distributes-negative-coefficient-error
-  note: Uses −5(x−1)=−5x−5, so 7x+3=2x−13, then 5x=−16 and x=−3.2.
-skeleton: Distribute two coefficients, combine like terms on both sides, and isolate the variable in a
-  linear equation.
+  error: reverses-subtraction
+  note: Using \(3-18=-15\) gives \(p=-15/3=-5\), then \(x-5=20\) gives \(x=25\).
+skeleton: Infer an unknown coefficient from a known solution, substitute it into another linear equation, and isolate the variable.
 params:
-  a: 4
-  b: 3
-  c: 2
-  d: 5
-  e: 1
-  f: 2
-  g: 13
-task: What is the value of
+  factor_b: 2
+  constant: 3
+  target_a: 18
+  known_solution: 5
+  second_target: 20
+task: what is the solution of
 bindings:
 - in: stem
-  text: Solve \(<<a>>(<<b>>x+<<c>>)-<<d>>(x-<<e>>)=<<f>>x-<<g>>\). What is the value of \(x\)?
+  text: The equation \(p(x-<<factor_b>>)+<<constant>>=<<target_a>>\) has solution \(x=<<known_solution>>\), where \(p\) is a constant. Using that value of \(p\), what is the solution of \(x+p=<<second_target>>\)?
 options:
-  A: '-5.2'
-  B: '-4.0'
-  C: '-3.7'
-  D: '-3.2'
+  A: '15'
+  B: '16'
+  C: '17'
+  D: '25'
 key: A
