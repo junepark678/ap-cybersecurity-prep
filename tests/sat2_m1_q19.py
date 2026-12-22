@@ -159,7 +159,7 @@ def q21(item=None):
     opts = numeric_options(item)
     answer = 4
     keyed(item, [k for k, v in opts.items() if v == answer])
-    need(opts == {"A": 3, "B": 4, "C": 9, "D": 14}, "q21 crossover options changed")
+    need(opts == {"A": 3, "B": 4, "C": 7, "D": 14}, "q21 crossover options changed")
     need(
         f_scale * f_base**3 == 135
         and Fraction(g_scale) * Fraction(g_base) ** 3 == 216,
@@ -171,19 +171,19 @@ def q21(item=None):
         "model values at the first successful input do not reproduce",
     )
     need(ratio_at_3 < 1 and opts["A"] == answer - 1, "A is not one integer before crossover")
-    # Reducing f's coefficient by 32 changes the ratio to 5*2^t/2048.
+    # Omitting f(0)=5 leaves the mistaken ratio 2^t/64.
     need(
-        Fraction(5, 32 * g_scale) * ratio_base**8 == Fraction(5, 8) < 1
-        and Fraction(5, 32 * g_scale) * ratio_base**9 == Fraction(5, 4) > 1
-        and opts["C"] == 9,
-        "C does not reproduce reducing f's coefficient by 32",
+        Fraction(2**6, g_scale) == 1
+        and Fraction(2**7, g_scale) > 1
+        and opts["C"] == 7,
+        "C does not reproduce omitting the initial value from the ratio",
     )
-    # Reducing it by 1024 changes the ratio to 5*2^t/65536.
+    # Misreading factor 1.5 as a 150% increase gives g's mistaken base 2.5.
+    mistaken_ratio_13 = Fraction(f_scale, g_scale) * (f_base / Fraction(5, 2)) ** 13
+    mistaken_ratio_14 = Fraction(f_scale, g_scale) * (f_base / Fraction(5, 2)) ** 14
     need(
-        Fraction(5, 1024 * g_scale) * ratio_base**13 == Fraction(5, 8) < 1
-        and Fraction(5, 1024 * g_scale) * ratio_base**14 == Fraction(5, 4) > 1
-        and opts["D"] == 14,
-        "D does not reproduce reducing f's coefficient by 1024",
+        mistaken_ratio_13 < 1 and mistaken_ratio_14 > 1 and opts["D"] == 14,
+        "D does not reproduce the factor-versus-percent error",
     )
     return record(
         "exact",

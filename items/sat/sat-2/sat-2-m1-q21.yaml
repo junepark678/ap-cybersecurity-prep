@@ -35,19 +35,19 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. At t=3 the ratio is 5/8<1, so stopping one integer before the crossover does not satisfy f(t)>g(t).
 - type: paragraph
-  text: Choice C is incorrect. If the coefficient in f(t)/g(t)=(5/64)·2ᵗ is mistakenly reduced by a factor of 32, the ratio is incorrectly calculated as 5·2ᵗ/2048; that mistaken ratio first exceeds 1 at t=9.
+  text: Choice C is incorrect. Omitting the initial value 5 when forming the ratio leaves the mistaken ratio 2ᵗ/64. It equals 1 at t=6 and is above 1 at t=7, so the first strict crossing is 7.
 - type: paragraph
-  text: Choice D is incorrect. If the coefficient in f(t)/g(t)=(5/64)·2ᵗ is mistakenly reduced by a factor of 1024, the ratio is incorrectly calculated as 5·2ᵗ/65536; that mistaken ratio first exceeds 1 at t=14.
+  text: Choice D is incorrect. Misreading a growth factor of 1.5 as a 150% increase gives an erroneous growth factor of 1+1.5=2.5 for g. The mistaken ratio is (5/64)·(3/2.5)ᵗ=(5/64)·(6/5)ᵗ. It is below 1 at t=13 and above 1 at t=14, so this error gives 14.
 distractors:
 - option: A
   error: stops-one-integer-before-crossover
   note: At t=3, the exact ratio is 5/8<1, so this input is one integer too early.
 - option: C
-  error: scales-coefficient-down-by-32
-  note: Reducing the coefficient by a factor of 32 gives the mistaken comparison 5·2ᵗ/2048>1, whose first integer solution is 9.
+  error: omits-initial-value-in-ratio
+  note: Omitting f's initial value 5 gives the mistaken ratio 2ᵗ/64, which equals 1 at t=6 and first exceeds 1 at t=7.
 - option: D
-  error: scales-coefficient-down-by-1024
-  note: Reducing the coefficient by a factor of 1024 gives the mistaken comparison 5·2ᵗ/65536>1, whose first integer solution is 14.
+  error: adds-percent-increase-to-factor
+  note: Reading 1.5 as a 150% increase gives g's mistaken base 2.5 and ratio (5/64)·(6/5)ᵗ; at t=13 the ratio is below 1, while at t=14 it is above 1.
 skeleton: Compare two exponential models and identify their first integer crossover.
 params:
   t_first: 0
@@ -63,6 +63,6 @@ bindings:
 options:
   A: '3'
   B: '4'
-  C: '9'
+  C: '7'
   D: '14'
 key: B

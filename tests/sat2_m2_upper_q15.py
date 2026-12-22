@@ -117,10 +117,11 @@ def check_q16(item=None):
 
 def check_q17(item=None):
     item = load("sat-2-m2-upper-q17") if item is None else item
-    x1, y1, x2, difference, xq = inputs(
+    x1, weight, weighted_sum, x2, difference, xq = inputs(
         item,
         "xone",
-        "yone",
+        "weight",
+        "weighted_sum",
         "xtwo",
         "ytwo",
         "xquery",
@@ -128,36 +129,51 @@ def check_q17(item=None):
         bindings=[
             bound(
                 "stem",
-                r"A linear function \(f\) has \(f(<<xone>>)=<<yone>>\) and "
+                r"A linear function \(f\) has "
+                r"\(f(<<xone>>)+<<weight>>f(<<xtwo>>)=<<weighted_sum>>\) and "
                 r"\(f(<<xtwo>>)-f(<<xone>>)=<<ytwo>>\). What is the value of \(f(<<xquery>>)\)?",
             )
         ],
     )
-    slope = difference / (x2 - x1)
-    answer = y1 + slope * (xq - x1)
-    need((slope, answer) == (5, 29), "q17 rate or target evaluation is wrong")
-    intercept = y1 - slope * x1
     need(
-        slope * x2 + intercept - (slope * x1 + intercept) == difference,
-        "q17 printed difference does not match the inferred line",
+        (x1, weight, weighted_sum, x2, difference, xq) == (-1, 2, 42, 2, 15, 4),
+        "q17 data changed",
     )
-    opts = numeric_options(item)
-    keyed(item, [k for k, value in opts.items() if value == answer])
+    # First infer both anchor outputs from the two output relations.
+    y1 = (weighted_sum - weight * difference) / (1 + weight)
+    y2 = y1 + difference
+    slope = difference / (x2 - x1)
+    answer_from_anchor = y1 + slope * (xq - x1)
+    intercept = y1 - slope * x1
+    answer_from_line = slope * xq + intercept
     need(
-        opts == {"A": Fraction(29), "B": Fraction(34), "C": Fraction(44), "D": Fraction(49)},
+        (y1, y2, slope, answer_from_anchor, answer_from_line) == (4, 19, 5, 29, 29),
+        "q17 anchor inference or evaluation is wrong",
+    )
+    need(
+        y1 + weight * y2 == weighted_sum,
+        "q17 inferred anchors do not satisfy the weighted relation",
+    )
+    need(y2 - y1 == difference, "q17 inferred anchors do not satisfy the output difference")
+    opts = numeric_options(item)
+    keyed(item, [k for k, value in opts.items() if value == answer_from_anchor])
+    need(
+        opts == {"A": Fraction(29), "B": Fraction(34), "C": Fraction(44), "D": Fraction(79)},
         "q17 options changed",
     )
     need(
-        y1 + slope * (xq - x1 + 1) == 34
-        and y1 + slope * (xq - x1 + (x2 - x1)) == 44
-        and y1 + slope * 9 == 49,
-        "q17 distractors fail their stated interval-count errors",
+        y1 + slope * (xq - x1 + 1) == opts["B"]
+        and y1 + slope * (xq - x1 + (x2 - x1)) == opts["C"]
+        and y1 + difference * (xq - x1) == opts["D"],
+        "q17 distractors do not reproduce their stated endpoint, double-interval, and slope errors",
     )
     return record(
         "exact",
-        "Infer slope from the output difference, then extend from f(−1); "
-        "confirm using slope-intercept form.",
-        ["difference quotient and extension", "slope-intercept evaluation"],
+        f"inferred f({x1})={y1} and f({x2})={y2}; slope={slope}; f({xq})={answer_from_anchor}",
+        [
+            "solve the two anchor-output relations, then extend the inferred rate",
+            "recover the line's slope and intercept, then evaluate",
+        ],
     )
 
 
