@@ -32,15 +32,14 @@ passage:
   paragraphs:
   - 'A field team studying a desert moss found that its cells remained intact after long dry spells.
     In laboratory trials, however, the moss resumed growth only when rehydrated gradually; sudden
-    soaking ruptured many cells. Because the trials did not compare the moss before and after prior
-    dry exposure, the team called it ______: it survives dehydration, but recovery requires careful
+    soaking ruptured many cells. The team called it ______: it survives dehydration, but recovery requires careful
     conditions.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: desiccation-tolerant
-  B: drought-acclimated
+  B: rehydration-robust
   C: drought-avoiding
   D: drought-dependent
 key: A
@@ -48,15 +47,14 @@ support:
   quotes:
   - cells remained intact after long dry spells
   - resumed growth only when rehydrated gradually
-  - trials did not compare the moss before and after prior dry exposure
 rationale:
 - type: paragraph
   text: Choice A is correct. The cells remain intact through prolonged dryness, which shows tolerance
-    of dehydration; the need for gradual rehydration does not establish an unrestricted capacity
-    to recover.
+    of dehydration; the contrast between gradual and sudden rehydration shows that survival while dry
+    does not mean recovery is equally successful under every rehydration condition.
 - type: paragraph
-  text: Choice B is incorrect. Acclimation would mean prior drought exposure produced an acquired
-    response; the trials compare rehydration conditions, not the moss before and after prior exposure.
+  text: Choice B is incorrect. The moss did not withstand sudden rehydration well; many cells ruptured,
+    so the results do not support robustness to rehydration shock.
 - type: paragraph
   text: Choice C is incorrect. A drought-avoiding organism limits exposure to dry conditions, whereas
     the trials show these cells enduring dehydration.
@@ -65,9 +63,8 @@ rationale:
     moss; it describes survival during them and careful recovery afterward.
 distractors:
 - option: B
-  error: acquired-response-not-tested
-  note: Acclimation would mean prior drought exposure produced an acquired response; the trials compare
-    rehydration conditions, not the moss before and after prior exposure.
+  error: reverses-rehydration-result
+  note: Sudden soaking ruptured many cells, so the moss was not robust to rehydration shock.
 - option: C
   error: exposure-strategy
   note: A drought-avoiding organism limits exposure to dry conditions, whereas the trials show these
