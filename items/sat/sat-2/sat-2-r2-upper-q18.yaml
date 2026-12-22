@@ -45,9 +45,8 @@ key: D
 support:
   quotes:
   - researchers used one protocol
-  - each solution to the same temperature before adding the mineral, recording the first visible
-    crystals only after the mixture had cooled, and repeating the trial three times unless no crystals
-    appeared
+  - cooling each solution to the same temperature before adding mineral, recording crystals after cooling,
+    and repeating trials three times unless none appeared
   convention: colon-introduces-list
 rationale:
 - type: paragraph

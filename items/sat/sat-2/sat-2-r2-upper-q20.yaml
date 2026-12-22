@@ -38,24 +38,20 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
-    talk; in the clinic’s current records, neither the director nor the two nurses are reviewing the attendance
-    sheet
+    talk; meanwhile, at today’s staff meeting, neither the director nor the two nurses are seeing patients
   B: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
-    talk; in the clinic’s current records, neither the director nor the two nurses is reviewing the attendance
-    sheet
+    talk; meanwhile, at today’s staff meeting, neither the director nor the two nurses is seeing patients
   C: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
-    talk; in the clinic’s current records, neither the director nor the two nurses are reviewing the attendance
-    sheet
+    talk; meanwhile, at today’s staff meeting, neither the director nor the two nurses are seeing patients
   D: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
-    talk; in the clinic’s current records, neither the director nor the two nurses is reviewing the attendance
-    sheet
+    talk; meanwhile, at today’s staff meeting, neither the director nor the two nurses is seeing patients
 key: A
 support:
   quotes:
   - If the hall were still a lecture venue today
   - right now, midway through the scheduled talk
   - neither the director nor the two nurses
-  - the attendance sheet
+  - meanwhile, at today’s staff meeting
   convention: counterfactual-and-neither-nor-agreement
 rationale:
 - type: paragraph
