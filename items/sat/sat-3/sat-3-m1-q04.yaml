@@ -38,15 +38,15 @@ rationale:
   text: Choice A is correct. The radius is 3, so C = 2πr = 2π(3) = 6π. The diameter is 6, and C = πd also
     gives 6π.
 - type: paragraph
-  text: Choice B is incorrect. Adds the radius to 2πr, incorrectly using (2r+r)π.
+  text: Choice B is incorrect. Uses the area formula A = πr² with r = 3, giving 9π.
 - type: paragraph
   text: Choice C is incorrect. Uses C = πr instead of C = 2πr.
 - type: paragraph
   text: Choice D is incorrect. Uses π times the product of radius and diameter.
 distractors:
 - option: B
-  error: adds-radius-to-circumference
-  note: Adds the radius to 2πr, incorrectly using (2r+r)π.
+  error: uses-area-formula
+  note: Uses A = πr² with r = 3, giving 9π.
 - option: C
   error: uses-pi-r-instead-of-2pi-r
   note: Uses C = πr instead of C = 2πr.

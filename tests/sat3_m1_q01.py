@@ -81,7 +81,7 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "negates-rightmost-root": -max(roots),
         "chooses-left-intersection": min(roots),
-        "reports-right-intersection-y": max(roots) ** 2 - 1,
+        "reports-right-intersection-y": max(roots) ** 2,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -142,9 +142,9 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "uses-expanded-denominator": Fraction(cp, ct + pt - 25),
-        "uses-complement-within-condition": Fraction(cp, pt),
-        "reverses-conditioning": Fraction(1, 2),
+        "conditional-failure-rate": Fraction(cn, ct),
+        "averages-complementary-rates": Fraction(1, 2),
+        "reverses-conditioning": Fraction("0.53"),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -183,7 +183,7 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     ans = 2 * r
     checks.keyed(item, [k for k, v in opts.items() if Fraction(v) == ans])
     wrong = {
-        "adds-radius-to-circumference": 3 * r,
+        "uses-area-formula": r * r,
         "uses-pi-r-instead-of-2pi-r": r,
         "multiplies-radius-by-diameter": 2 * r * r,
     }
@@ -200,43 +200,46 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q05") if item is None else item
-    adult, student, count, total = checks.inputs(
+    a1, b1, t1, a2, b2, t2 = checks.inputs(
         item,
-        "adult",
-        "student",
-        "count",
-        "total",
-        task="how many adult tickets were bought?",
+        "large_count_1",
+        "small_count_1",
+        "price_1",
+        "large_count_2",
+        "small_count_2",
+        "price_2",
+        task="what is L in dollars?",
         bindings=[
             checks.bound(
                 "stem",
-                r"At a school event, adult tickets cost \(<<adult>>\) dollars and "
-                r"student tickets cost \(<<student>>\) dollars. A group buys "
-                r"\(<<count>>\) tickets for \(<<total>>\) dollars. "
-                r"If \(a\) is the number of adult tickets and \(s\) the number of student tickets, "
-                "how many adult tickets were bought?",
+                "A store sells large and small supply bundles. <<large_count_1>> large and "
+                "<<small_count_1>> small bundles cost <<price_1>> dollars; "
+                "<<large_count_2>> large and <<small_count_2>> small bundles cost "
+                "<<price_2>> dollars. If L and S are their respective prices, "
+                "what is L in dollars?",
             )
         ],
     )
-    a = (total - student * count) / (adult - student)
-    s = count - a
+    det = a1 * b2 - a2 * b1
+    large = Fraction(t1 * b2 - t2 * b1, det)
+    small = Fraction(a1 * t2 - a2 * t1, det)
     checks.need(
-        a + s == count and adult * a + student * s == total,
-        "ticket counts fail count or price equations",
+        a1 * large + b1 * small == t1 and a2 * large + b2 * small == t2,
+        "bundle prices fail equations",
     )
-    # Eliminate students directly from the cost equation using s=count-a.
-    checks.need((adult - student) * a == total - student * count, "elimination derivation failed")
-    key = checks.entry_checks(item, [a])
-    checks.need(a == 7 and s == 4, "frozen solution changed")
-    wrong = {
-        "wrong-price-difference": Fraction(total - student * count, 7),
-        "reports-student-count": s,
-        "reports-adult-price": adult,
-    }
+    # Eliminate S after scaling both independent source equations.
+    checks.need((a1*b2-a2*b1)*large == t1*b2-t2*b1, "elimination differs from determinant solution")
+    key = checks.entry_checks(item, [large])
+    checks.need((large, small) == (8, 5), "frozen prices changed")
+    wrong = {"reports-small-bundle-price": small, "reports-elimination-coefficient": det,
+             "subtracts-equation-constants-wrongly": Fraction(77, det)}
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", f"adult={a}, student={s}", ["substitution", "eliminate student count"], key
+        "exact",
+        f"L={large}, S={small}",
+        ["solve by determinant", "eliminate S after scaling"],
+        key,
     )
 
 
@@ -278,7 +281,7 @@ def test_changed_key_is_rejected(function: Any, item_id: str) -> None:
         (q02, "sat-3-m1-q02", "slope"),
         (q03, "sat-3-m1-q03", "completed_passed"),
         (q04, "sat-3-m1-q04", "r"),
-        (q05, "sat-3-m1-q05", "adult"),
+        (q05, "sat-3-m1-q05", "price_1"),
     ],
 )
 def test_changed_param_is_rejected(function: Any, item_id: str, param: str) -> None:

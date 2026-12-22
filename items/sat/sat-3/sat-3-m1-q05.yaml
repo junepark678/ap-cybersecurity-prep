@@ -24,41 +24,42 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: two-equation-ticket-count
+  task_shape: two-bundle-price-system
   concept: linear-system
-  evidence_kind: context-values
-  direction: find-one-variable
+  evidence_kind: two-bundle-prices
+  direction: find-unit-price
 stem:
 - type: paragraph
-  text: At a school event, adult tickets cost \(8\) dollars and student tickets cost \(5\) dollars. A
-    group buys \(11\) tickets for \(76\) dollars. If \(a\) is the number of adult tickets and \(s\) the
-    number of student tickets, how many adult tickets were bought?
+  text: A store sells large and small supply bundles. 3 large and 2 small bundles cost 34 dollars; 2 large
+    and 5 small bundles cost 41 dollars. If L and S are their respective prices, what is L in dollars?
 rationale:
 - type: paragraph
-  text: The equations are a + s = 11 and 8a + 5s = 76. Substituting s = 11 − a gives 8a + 55 − 5a = 76,
-    so 3a = 21 and a = 7. By elimination, subtract 5(a+s)=55 from the cost equation to get 3a=21, hence
-    a=7.
+  text: 'The equations are 3L + 2S = 34 and 2L + 5S = 41. Multiply the first by 5 and the second by 2:
+    15L + 10S = 170 and 4L + 10S = 82. Subtracting gives 11L = 88, so L = 8. Substitution gives 2S = 34
+    − 24 = 10, hence S = 5; then 2(8) + 5(5) = 41 verifies both prices.'
 distractors:
-- value: '3'
-  error: wrong-price-difference
-  note: Uses a mistaken 7-dollar price gap, so 21 divided by 7 gives 3 adults.
-- value: '4'
-  error: reports-student-count
-  note: Solving gives 4 student tickets, which is reported in place of adult tickets.
-- value: '8'
-  error: reports-adult-price
-  note: Reports the 8-dollar adult ticket price as a ticket count.
-skeleton: Solve two linear equations representing a total count and a total cost.
+- value: '5'
+  error: reports-small-bundle-price
+  note: Solving the equations gives S = 5, then reports the small-bundle price instead of L.
+- value: '11'
+  error: reports-elimination-coefficient
+  note: Elimination gives 11L = 88; reports the coefficient 11 rather than dividing to find L.
+- value: '7'
+  error: subtracts-equation-constants-wrongly
+  note: After scaling, subtracts the constant terms as 170 − 82 = 77 instead of 88; 77/11 = 7.
+skeleton: Solve a system of two linear equations from two bundle-price constraints.
 params:
-  adult: 8
-  student: 5
-  count: 11
-  total: 76
-task: how many adult tickets were bought?
+  large_count_1: 3
+  small_count_1: 2
+  price_1: 34
+  large_count_2: 2
+  small_count_2: 5
+  price_2: 41
+task: what is L in dollars?
 bindings:
 - in: stem
-  text: At a school event, adult tickets cost \(<<adult>>\) dollars and student tickets cost \(<<student>>\)
-    dollars. A group buys \(<<count>>\) tickets for \(<<total>>\) dollars. If \(a\) is the number of adult
-    tickets and \(s\) the number of student tickets, how many adult tickets were bought?
+  text: A store sells large and small supply bundles. <<large_count_1>> large and <<small_count_1>> small
+    bundles cost <<price_1>> dollars; <<large_count_2>> large and <<small_count_2>> small bundles cost
+    <<price_2>> dollars. If L and S are their respective prices, what is L in dollars?
 key:
-- '7'
+- '8'

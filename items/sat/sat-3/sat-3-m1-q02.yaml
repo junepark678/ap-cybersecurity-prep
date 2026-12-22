@@ -43,8 +43,8 @@ rationale:
   text: Choice B is incorrect. Reports the x-coordinate of the left intersection rather than the rightmost
     one.
 - type: paragraph
-  text: Choice D is incorrect. Reads the y-value at the right intersection as 9 but subtracts 1, confusing
-    it with the x-coordinate.
+  text: Choice D is incorrect. Reports the y-coordinate 9 at the right intersection instead of its x-coordinate
+    3.
 distractors:
 - option: A
   error: negates-rightmost-root
@@ -54,7 +54,7 @@ distractors:
   note: Reports the x-coordinate of the left intersection rather than the rightmost one.
 - option: D
   error: reports-right-intersection-y
-  note: Reads the y-value at the right intersection as 9 but subtracts 1, confusing it with the x-coordinate.
+  note: Reports the y-coordinate 9 at the right intersection instead of its x-coordinate 3.
 skeleton: Graph a quadratic and a line, identify both intersections, and select the larger x-coordinate.
 params:
   slope: 2
@@ -70,7 +70,7 @@ options:
   A: '-3'
   B: '-1'
   C: '3'
-  D: '8'
+  D: '9'
 key: C
 calculator_path:
 - op: plot
