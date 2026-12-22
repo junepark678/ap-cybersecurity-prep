@@ -30,33 +30,33 @@ fingerprint:
   direction: find-nonnegative-intersection
 stem:
 - type: paragraph
-  text: Plan A costs 8 dollars plus 2 dollars per poster and a 1-dollar charge times
-    the square of the poster count. Plan B costs 89 dollars plus 2 dollars per poster.
+  text: Plan A costs 13 dollars plus 5 dollars per poster and a 1-dollar charge times
+    the square of the poster count. Plan B costs 113 dollars plus 5 dollars per poster.
     How many posters can be purchased so that the plans cost the same?
 rationale:
 - type: paragraph
-  text: Choice D is correct. At the same poster count n, the plans satisfy 8 + 2n
-    + n² = 89 + 2n. Subtracting the shared 2n term gives n² = 81, so the nonnegative
-    count is n = 9. Choices A, B, and C each underestimate the nonnegative square
-    root of 81, giving 5, 7, and 8, respectively.
+  text: Choice D is correct. At the same poster count n, the plans satisfy 13 + 5n
+    + n² = 113 + 5n. Subtracting the shared 5n term gives n² = 100, so the nonnegative
+    count is n = 10. Choices A, B, and C come from treating the fixed-cost difference
+    as 16, 49, and 81 before taking the nonnegative square root.
 distractors:
 - option: A
-  error: underestimates-square-root-as-5
-  note: Underestimates the square root of 81 as 5.
+  error: subtracts-fixed-costs-as-16
+  note: Subtracts the fixed charges incorrectly as 113 − 97 = 16, then takes its square root to get 4.
 - option: B
-  error: underestimates-square-root-as-7
-  note: Underestimates the square root of 81 as 7.
+  error: subtracts-fixed-costs-as-49
+  note: Subtracts the fixed charges incorrectly as 113 − 64 = 49, then takes its square root to get 7.
 - option: C
-  error: underestimates-square-root-as-8
-  note: Underestimates the square root of 81 as 8.
+  error: subtracts-fixed-costs-as-81
+  note: Subtracts the fixed charges incorrectly as 113 − 32 = 81, then takes its square root to get 9.
 skeleton: Equate a quadratic and a linear total-cost model and solve for a nonnegative
   count.
 params:
-  fixed_a: 8
-  linear_a: 2
+  fixed_a: 13
+  linear_a: 5
   quadratic_a: 1
-  fixed_b: 89
-  linear_b: 2
+  fixed_b: 113
+  linear_b: 5
 task: How many posters can be purchased so that the plans cost the same?
 bindings:
 - in: stem
@@ -65,12 +65,12 @@ bindings:
     <<fixed_b>> dollars plus <<linear_b>> dollars per poster. How many posters can
     be purchased so that the plans cost the same?
 options:
-  A: '5'
+  A: '4'
   B: '7'
-  C: '8'
-  D: '9'
+  C: '9'
+  D: '10'
 key: D
 calculator_path:
 - op: plot
-  expr: x^2-81
-  reads: the two cost curves intersect at the nonnegative count x = 9
+  expr: x^2-100
+  reads: the positive x-intercept of y = x² − 100 is x = 10

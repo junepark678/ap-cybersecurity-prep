@@ -246,19 +246,19 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     gap = fixed_b - fixed_a
     count = isqrt(int(gap))
     checks.need(count * count == gap, "fixed-cost gap is not a square")
-    checks.need(count == 9, "unexpected nonnegative intersection count")
+    checks.need(count == 10, "unexpected nonnegative intersection count")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == count])
     wrong = {
-        "underestimates-square-root-as-5": Fraction(5),
-        "underestimates-square-root-as-7": Fraction(7),
-        "underestimates-square-root-as-8": Fraction(8),
+        "subtracts-fixed-costs-as-16": Fraction(4),
+        "subtracts-fixed-costs-as-49": Fraction(7),
+        "subtracts-fixed-costs-as-81": Fraction(9),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     path = item["calculator_path"]
     checks.need(
-        path[0]["op"] == "plot" and path[0]["expr"] == "x^2-81", "cost difference graph differs"
+        path[0]["op"] == "plot" and path[0]["expr"] == "x^2-100", "cost difference graph differs"
     )
     checks.need(len(path) == 1, "calculator path should contain only the intersection step")
     return checks.record(
