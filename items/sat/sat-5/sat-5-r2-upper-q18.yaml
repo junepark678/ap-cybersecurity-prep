@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: conjunctive-adverb-punctuation
-  concept: marsh-mapping-methods-contrast
+  concept: marsh-survey-method-contrast
   evidence_kind: transition-punctuation
   direction: contrast-between-survey-methods
 passage:
@@ -39,7 +39,7 @@ stem:
 options:
   A: ', by contrast,'
   B: ': by contrast,'
-  C: ; similarly,
+  C: ; as a result,
   D: ; by contrast,
 key: D
 support:
@@ -50,27 +50,25 @@ support:
   convention: semicolon-before-conjunctive-adverb-and-comma-after
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The two independent clauses describe different ways of documenting
-    the marsh: a visual estimate on a map versus repeated depth readings with a graduated rod. A
-    semicolon joins the clauses, and the conjunctive adverb is followed by a comma.'
+  text: Choice D is correct. The semicolon joins the two independent clauses, and by contrast marks
+    the distinction between estimating the marsh edge by sight and recording water depth with a
+    graduated rod.
 - type: paragraph
-  text: Choice A is incorrect. The comma after the first clause cannot join it to the second independent
-    clause.
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. The second clause gives a contrasting method, rather than explaining
-    or specifying the first clause.
+  text: Choice B is incorrect. The second clause does not explain or specify the first, so a colon
+    is not suitable.
 - type: paragraph
-  text: Choice C is incorrect. The semicolon boundary is valid, but similarly suggests the methods
-    match when one is a visual map estimate and the other is repeated depth readings.
+  text: Choice C is incorrect. As a result signals that the May edge estimate caused the September
+    depth readings, a causal link the text does not establish.
 distractors:
 - option: A
   error: comma-splice
-  note: The comma after the first clause cannot join it to the second independent clause.
+  note: A comma alone cannot join these two independent clauses.
 - option: B
-  error: colon-mismatch
-  note: The second clause gives a contrasting method, rather than explaining or specifying the first
-    clause.
+  error: invalid-colon-relation
+  note: The second clause does not explain or specify the first, so a colon is not suitable.
 - option: C
-  error: relationship-mismatch
-  note: The semicolon boundary is valid, but similarly suggests the methods match when one is a
-    visual map estimate and the other is repeated depth readings.
+  error: unsupported-cause
+  note: As a result signals that the May edge estimate caused the September depth readings, a causal
+    link the text does not establish.

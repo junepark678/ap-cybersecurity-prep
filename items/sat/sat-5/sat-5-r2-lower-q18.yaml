@@ -24,52 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: semicolon-connective-boundary
+  concept: breakwater-trial-contrast
   evidence_kind: preplanned-test-protocol
-  direction: qualification
+  direction: contrast
 passage:
   kind: text
   paragraphs:
   - 'A coastal engineering team sets a pass criterion before testing a porous breakwater: it must
-    reduce wave force by a specified margin at every tested setting before the design can be recommended.
-    In the completed flume trials, force fell by that margin at each setting, and sediment continued
-    to pass through the structure______the protocol requires a separate series with stronger waves
-    before any recommendation. The team has scheduled those tests for winter.'
+    reduce wave force by a specified margin at every tested setting. The completed flume trials
+    met the criterion at every setting______ the protocol requires a separate series with stronger
+    waves before any recommendation. The team has scheduled those tests for winter.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', however, '
-  B: '; however '
-  C: ', however; '
-  D: '; however, '
+  A: ', because'
+  B: ', so'
+  C: ', and'
+  D: ', but'
 key: D
 support:
   quotes:
-  - In the completed flume trials, force fell by that margin at each setting
+  - The completed flume trials met the criterion at every setting
   - the protocol requires a separate series with stronger waves before any recommendation.
-  convention: semicolon-before-conjunctive-adverb-and-comma-after
+  convention: comma-before-coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice D is correct. However marks the contrast between meeting the criterion at tested
-    settings and the protocol’s requirement for stronger-wave tests; the semicolon joins the independent
-    clauses and the comma follows the connective.
+  text: Choice D is correct. The comma joins the two independent clauses, and but signals that meeting
+    the criterion in the completed trials contrasts with the protocol’s requirement for stronger-wave
+    tests.
 - type: paragraph
-  text: Choice A is incorrect. A places only a comma between two independent clauses.
+  text: Choice A is incorrect. Because presents the stronger-wave requirement as the reason the
+    completed trials met the criterion, a relationship the passage does not state.
 - type: paragraph
-  text: Choice B is incorrect. B has the correct semicolon boundary but omits the comma after the
-    conjunctive adverb.
+  text: Choice B is incorrect. So presents the stronger-wave requirement as a consequence of meeting
+    the criterion, a relationship the passage does not state.
 - type: paragraph
-  text: Choice C is incorrect. C puts a comma rather than a semicolon between the independent clauses
-    and places the semicolon after the connective.
+  text: Choice C is incorrect. And presents the requirement as an additional fact without marking
+    its contrast with the successful trials.
 distractors:
 - option: A
-  error: comma-splice
-  note: A places only a comma between two independent clauses.
+  error: unsupported-cause
+  note: Because presents the stronger-wave requirement as the reason the completed trials met the
+    criterion, a relationship the passage does not state.
 - option: B
-  error: missing-comma
-  note: B has the correct semicolon boundary but omits the comma after the conjunctive adverb.
+  error: unsupported-consequence
+  note: So presents the stronger-wave requirement as a consequence of meeting the criterion, a relationship
+    the passage does not state.
 - option: C
-  error: invalid-boundary-order
-  note: C puts a comma rather than a semicolon between the independent clauses and places the semicolon
-    after the connective.
+  error: additive-transition
+  note: And presents the requirement as an additional fact without marking its contrast with the
+    successful trials.
