@@ -59,10 +59,11 @@ rationale:
   text: Choice A is incorrect. The possessive ending is attached to plural councils, although the minutes
     identify only Alder Bay council as the owner.
 - type: paragraph
-  text: Choice B is incorrect. This plural noun does not show possession, and the passage identifies one
-    council as the owner.
+  text: Choice B is incorrect. “Council” is singular but lacks the possessive ending required before
+    “own copy.”
 - type: paragraph
-  text: Choice D is incorrect. This singular noun lacks the possessive ending required before “own copy.”
+  text: Choice D is incorrect. “Councils” is plural and lacks a possessive ending; the passage identifies
+    one council as the owner.
 distractors:
 - option: A
   error: plural-possessive

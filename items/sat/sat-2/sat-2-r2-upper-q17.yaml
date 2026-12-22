@@ -44,18 +44,20 @@ options:
 key: C
 support:
   quotes:
-  - the conservator, ______, compared the pigment layers on two panels
+  - 'the conservator, ______, compared two panels'
   convention: nonessential-relative-clause-punctuation
 rationale:
 - type: paragraph
-  text: Choice C is correct. In the completed sentence, “who” serves as the subject of “had traced,”
-    and the relative clause describes the conservator. Inside that clause, commas bracket “after examining
-    the panels under magnification”; the comma after “magnification” separates that phrase from the verb.
+  text: Choice C is correct. In “who, after examining the panels under magnification, had traced their
+    shared underlayer to one campaign,” “who” is the subject of “had traced,” and commas bracket the
+    interruption “after examining the panels under magnification.” The comma after “magnification” closes
+    that interruption before the verb.
 - type: paragraph
   text: Choice A is incorrect. The relative pronoun performs the action “had traced,” so the subject
     form “who” is required; “whom” is used for an object.
 - type: paragraph
-  text: Choice B is incorrect. After insertion, the phrase begins with a comma after “who” but has no
+  text: Choice B is incorrect. “who, after examining the panels under magnification had traced their
+    shared underlayer to one campaign” begins the interruption with a comma after “who” but has no
     comma after “magnification” before “had traced.” The comma following the blank closes the larger
     relative clause, not the interruption inside it.
 - type: paragraph
