@@ -50,16 +50,18 @@ passage:
     alt: 'Table with the columns Placement and then Daily, Every third day. Near window: 20, 18; Away from window: 5, 13.'
 stem:
 - type: paragraph
-  text: Which conclusion is best supported?
+  text: Which statement accurately describes both the pooled comparison and the comparison near the window?
 options:
-  A: Overall, every-third-day watering had six more survivors; each schedule had 20 seedlings at
-    each placement, but the study cannot establish that watering schedule caused the difference.
-  B: Overall, every-third-day watering had six more survivors because more seedlings on that schedule
-    were placed away from the window.
-  C: Away from the window, every-third-day watering had eight more survivors, establishing that schedule
-    as the cause of the overall advantage.
-  D: The schedules had equal representation at both placements, so the six-survivor pooled difference
-    establishes a causal effect of watering frequency despite the unreported assignment method.
+  A: Near the window, daily watering had a two-survivor lead; away from the window, every-third-day
+    watering had an eight-survivor lead, leaving every-third-day watering with a six-survivor pooled
+    lead (8 − 2).
+  B: Near the window, every-third-day watering had a two-survivor lead; away from the window, it had
+    an eight-survivor lead, giving it a ten-survivor pooled lead (8 + 2).
+  C: Near the window, daily watering had a two-survivor lead; away from the window, every-third-day
+    watering had an eight-survivor lead, giving every-third-day watering a ten-survivor pooled lead
+    (8 + 2).
+  D: Near the window, every-third-day watering had a two-survivor lead; away from the window, it had
+    an eight-survivor lead, leaving it with a six-survivor pooled lead (8 − 2).
 key: A
 support:
   quotes:
@@ -69,31 +71,29 @@ support:
   - 'The method for assigning seedlings to watering schedules within each placement was not specified.'
 rationale:
 - type: paragraph
-  text: Choice A is correct. The totals are 31 survivors with every-third-day watering (18 + 13) and 25
-    with daily watering (20 + 5). Each schedule included 20 seedlings at each placement, so unequal
-    representation by placement cannot explain the pooled difference. However, the assignment method
-    within placements was not reported, limiting causal inference about watering schedule. Separately,
-    uncontrolled light and temperature could affect survival and limit interpretation of differences
-    between placements.
+  text: Choice A is correct. Near the window, daily watering has a margin of two survivors, while away
+    from the window every-third-day watering has a margin of eight. Because those margins favor opposite
+    schedules, the pooled margin is found by subtracting the smaller from the larger, leaving six in
+    favor of every-third-day watering. The table and passage provide these two comparisons; no causal
+    conclusion follows from the observed counts.
 - type: paragraph
-  text: Choice B is incorrect. Each schedule had 20 seedlings at each placement, so the pooled difference
-    cannot be attributed to more every-third-day seedlings being placed away from the window. The table
-    also gives 31 survivors with every-third-day watering and 25 with daily watering.
+  text: Choice B is incorrect. The pooled arithmetic is consistent with two margins favoring the same
+    schedule, but the near-window comparison favors daily watering, not every-third-day watering.
 - type: paragraph
-  text: Choice C is incorrect. Although every-third-day watering has eight more survivors away from the
-    window, that placement comparison does not establish a causal schedule effect. Assignment within
-    placements was unspecified, and uncontrolled light and temperature could affect survival.
+  text: Choice C is incorrect. The near-window direction is accurate, but the two placement margins
+    favor opposite schedules. They offset in the pooled comparison; adding them overstates the pooled
+    margin.
 - type: paragraph
-  text: 'Choice D is incorrect. Equal representation across placements does not establish causation. The
-    method for assigning seedlings to schedules was not reported, so other differences between the
-    assigned groups could account for the pooled association.'
+  text: Choice D is incorrect. The away-from-window comparison favors every-third-day watering, but
+    near the window the daily schedule has the lead. The two margins therefore do not both favor
+    every-third-day watering, and the near-window direction in this choice is reversed.
 distractors:
-- option: B
-  error: misattributes-pooled-difference
-  note: The table gives 31 survivors with every-third-day watering and 25 with daily watering; each schedule had equal representation at each placement, contrary to the proposed placement-count explanation.
-- option: C
-  error: overstates-stratum-causation
-  note: The away-from-window counts favor every-third-day by eight, but this association does not establish causation; schedule assignment was unspecified and placement conditions were uncontrolled.
-- option: D
-  error: overstates-causal-inference
-  note: Equal placement representation does not establish causation when assignment to schedules within placements was not reported.
+  - option: B
+    error: reverses-near-window-comparison
+    note: The near-window direction is reversed; the daily schedule has the observed lead there.
+  - option: C
+    error: adds-opposing-margins
+    note: The near-window and away-from-window margins favor opposite schedules, so the margins offset rather than add.
+  - option: D
+    error: subtracts-same-direction-margins
+    note: The stated near-window and away-from-window leads both favor every-third-day watering, so they would add rather than offset.
