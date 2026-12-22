@@ -24,53 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: word-in-context
-  concept: light-pulse-pigment-function
-  evidence_kind: explicit-qualification
-  direction: withheld-conclusion
+  concept: rough-track-bead-opposite-expectation
+  evidence_kind: prediction-result-contrast
+  direction: expectation-reversal
 passage:
   kind: text
   paragraphs:
-  - In a growth chamber, botanists gave seedlings either a steady blue lamp or brief blue pulses
-    with the same total exposure time. Both groups developed similar leaf area, but the pulsed-light
-    group produced more of a pigment associated with stress response. Because the study measured
-    neither later survival nor damage from other conditions, the researchers said the pigment’s
-    role was still ______. They plan to test plants through a dry period next.
+  - Physics students predicted that a steel bead would take longer to cross a rough track than a
+    smooth one. They released the bead from the same height on both tracks and repeated each trial.
+    The rough-track runs took less time on average, a difference that persisted when the class exchanged
+    the tracks’ positions. The result was ______, since the rough surface was expected to impede
+    the bead.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: beneficial
+  A: predictable
   B: irrelevant
-  C: consistent
-  D: unresolved
+  C: gradual
+  D: counterintuitive
 key: D
 support:
   quotes:
-  - measured neither later survival nor damage from other conditions
-  - the pigment’s role was still ______
+  - predicted that a steel bead would take longer
+  - rough-track runs took less time on average
+  - rough surface was expected to impede the bead
 rationale:
 - type: paragraph
-  text: Choice D is correct. The experiment found a pigment difference but did not measure survival
-    or damage, so it has not established what role the pigment plays.
+  text: Choice D is correct. The common expectation described is that a rough surface would slow
+    a rolling bead, yet the measured bead crossed the rough track sooner. That result runs against
+    the stated expectation.
 - type: paragraph
-  text: Choice A is incorrect. A stress-associated pigment increased, but the study did not measure
-    whether that change helped the seedlings.
+  text: Choice A is incorrect. The measured result runs opposite to the stated expectation, rather
+    than following it.
 - type: paragraph
-  text: Choice B is incorrect. The researchers plan a follow-up test; the passage does not establish
-    that the pigment has no role.
+  text: Choice B is incorrect. The track comparison produced a clear timing difference, so the result
+    is relevant to the question.
 - type: paragraph
-  text: Choice C is incorrect. The passage compares pigment production between light schedules,
-    not consistency across repeated trials.
+  text: Choice C is incorrect. The researchers compared crossing times; the passage gives no evidence
+    that the bead sped up gradually.
 distractors:
 - option: A
-  error: outcome-overreach
-  note: A stress-associated pigment increased, but the study did not measure whether that change
-    helped the seedlings.
+  error: expectation-reversal
+  note: The measured result runs opposite to the stated expectation, rather than following it.
 - option: B
-  error: function-dismissal
-  note: The researchers plan a follow-up test; the passage does not establish that the pigment has
-    no role.
+  error: evidence-dismissal
+  note: The track comparison produced a clear timing difference, so the result is relevant to the
+    question.
 - option: C
-  error: measurement-confusion
-  note: The passage compares pigment production between light schedules, not consistency across
-    repeated trials.
+  error: rate-confusion
+  note: The researchers compared crossing times; the passage gives no evidence that the bead sped
+    up gradually.

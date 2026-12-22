@@ -50,26 +50,28 @@ support:
   - preserves both formal design and everyday use
 rationale:
 - type: paragraph
-  text: Choice C is correct. Ortiz combines maps and residents’ annotations to make the neighborhood’s
-    past easier to understand; legible means clear or understandable.
+  text: Choice C is correct. The added notes clarify both the planned street grid and how residents
+    used it, so “legible” means easier to understand.
 - type: paragraph
-  text: Choice A is incorrect. The passage does not compare the maps with independent records to
-    establish which is more factually accurate.
+  text: Choice A is incorrect. “Accurate” would describe an account or reconstruction of the past.
+    The passage says that combining maps adds details about design and daily use, making the past
+    clearer to readers, not changing its factual accuracy.
 - type: paragraph
-  text: Choice B is incorrect. The combination of sources clarifies the past; it does not make that
-    past more recent.
+  text: Choice B is incorrect. The maps add information about earlier neighborhood life; reading
+    them together cannot make those events more recent.
 - type: paragraph
-  text: Choice D is incorrect. The notes add evidence about how people used the neighborhood, rather
-    than ornamenting the maps.
+  text: Choice D is incorrect. The notes contribute evidence about neighborhood use, rather than
+    serving as decoration.
 distractors:
 - option: A
   error: unsupported-certainty
-  note: The passage does not compare the maps with independent records to establish which is more
-    factually accurate.
+  note: “Accurate” would describe an account or reconstruction of the past. The passage says that
+    combining maps adds details about design and daily use, making the past clearer to readers,
+    not changing its factual accuracy.
 - option: B
   error: time-confusion
-  note: The combination of sources clarifies the past; it does not make that past more recent.
+  note: The maps add information about earlier neighborhood life; reading them together cannot make
+    those events more recent.
 - option: D
   error: appearance-confusion
-  note: The notes add evidence about how people used the neighborhood, rather than ornamenting the
-    maps.
+  note: The notes contribute evidence about neighborhood use, rather than serving as decoration.

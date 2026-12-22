@@ -24,51 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: word-in-context
-  concept: keeper-adapts-observation-method
+  concept: photo-display-adjustable-layout
   evidence_kind: contrast-and-result
-  direction: method-adaptation
+  direction: layout-flexibility
 passage:
   kind: text
   paragraphs:
-  - 'In Nella’s draft story, a lighthouse keeper records each passing ship by its painted name.
-    When fog hides the lettering, she begins noting the interval between a horn and its echo from
-    the headland. The log remains useful, though its entries no longer resemble the tidy lists she
-    first imagined. Nella writes that the keeper’s new method is ______: it lets her continue the
-    work under conditions the original system could not handle.'
+  - 'A small museum displays a sequence of photographs on hinged panels. In its narrow gallery,
+    the curator places the panels in a zigzag; for a community hall, she opens them into a long
+    row. In both arrangements, visitors encounter the images in the same order, and the captions
+    remain beside their photographs. The display is ______: its layout can change to suit the room
+    while preserving the sequence.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: adaptable
-  B: decorative
-  C: predictable
-  D: incomplete
+  A: flexible
+  B: permanent
+  C: ornamental
+  D: unclear
 key: A
 support:
   quotes:
-  - begins noting the interval between a horn and its echo
-  - lets her continue the work under conditions the original system could not handle
+  - the curator places the panels in a zigzag
+  - opens them into a long row
+  - the images in the same order
 rationale:
 - type: paragraph
-  text: Choice A is correct. The keeper changes from reading painted names to timing sound when
-    fog makes the first method unusable; adaptable describes a method that can adjust to conditions.
+  text: Choice A is correct. The passage says the curator can rearrange the panels for different
+    room shapes while keeping each panel’s sequence of images intact; flexible precisely describes
+    something that can be adjusted to circumstances.
 - type: paragraph
-  text: Choice B is incorrect. Nothing suggests that the new method is ornamental; its stated value
-    is that it keeps the work possible.
+  text: Choice B is incorrect. The panels can be rearranged for different rooms, so their arrangement
+    is not fixed.
 - type: paragraph
-  text: Choice C is incorrect. The passage describes a response to changing visibility, not an outcome
-    that can be anticipated.
+  text: Choice C is incorrect. The panels carry the photo sequence; no decorative function is described.
 - type: paragraph
-  text: Choice D is incorrect. The keeper continues to record ships with the changed method, so
-    the work is not left unfinished.
+  text: Choice D is incorrect. Visitors can follow the sequence, and the curator changes the layout
+    to fit the room rather than to clarify obscure content.
 distractors:
 - option: B
-  error: appearance-only
-  note: Nothing suggests that the new method is ornamental; its stated value is that it keeps the
-    work possible.
+  error: duration-confusion
+  note: The panels can be rearranged for different rooms, so their arrangement is not fixed.
 - option: C
-  error: routine-confusion
-  note: The passage describes a response to changing visibility, not an outcome that can be anticipated.
+  error: purpose-confusion
+  note: The panels carry the photo sequence; no decorative function is described.
 - option: D
-  error: unfinished-task
-  note: The keeper continues to record ships with the changed method, so the work is not left unfinished.
+  error: meaning-confusion
+  note: Visitors can follow the sequence, and the curator changes the layout to fit the room rather
+    than to clarify obscure content.
