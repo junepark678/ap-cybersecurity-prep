@@ -38,19 +38,17 @@ rationale:
     line passes through (0, 2) and (4, −2), so its rate of change is (−2−2)/(4−0)=−1 and the output is
     −2.
 - type: paragraph
-  text: Choice B is incorrect. Misreads the vertical coordinate at the requested input as one half unit
-    above zero.
+  text: Choice B is incorrect. Reads the x-intercept at x=2, where f(2)=0, instead of evaluating at x=4.
 - type: paragraph
   text: Choice C is incorrect. Reads f(1)=1 at a different input instead of reading the graph at the requested input.
 - type: paragraph
-  text: Choice D is incorrect. Reads a point above the line instead of the line’s vertical coordinate
-    at the requested input.
+  text: Choice D is incorrect. Extends the line beyond the displayed interval to x=−2 and reports f(−2)=4.
 distractors:
 - option: B
-  error: reads-at-unit-input
+  error: reads-x-intercept
   note: Reads f(2)=0 instead of reading the graph at the requested input.
 - option: C
-  error: reads-at-left-endpoint
+  error: reads-different-input
   note: Reads f(1)=1 at a different input instead of reading the graph at the requested input.
 - option: D
   error: extrapolates-outside-window

@@ -6,7 +6,7 @@ slot:
   number: 16
   module: m1
   domain: M-A
-  skill: M-A-03
+  skill: M-A-02
   difficulty: hard
   pretest: false
   format: choice-4
@@ -42,8 +42,7 @@ rationale:
 - type: paragraph
   text: Choice C is incorrect. Uses a +1 input change rather than −5, so adds the slope 2 to the anchor value 5, obtaining 7.
 - type: paragraph
-  text: Choice D is incorrect. Adds the output change 16 to the anchor value 5, then subtracts 1, giving
-    20.
+  text: Choice D is incorrect. Uses the wrong slope 3 and the positive input change 5, giving 5+3(5)=20.
 distractors:
 - option: B
   error: misreads-anchor-value

@@ -150,7 +150,7 @@ modules:
       - {id: sat-3-m1-q13, number: 13, domain: M-A, skill: M-A-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: coordinate-graph}, calculator_use: none, seconds: 90}
       - {id: sat-3-m1-q14, number: 14, domain: M-PDA, skill: M-PDA-01, difficulty: medium, pretest: false, format: spr, stimulus: {kind: context, graphic: none}, calculator_use: arithmetic, seconds: 95}
       - {id: sat-3-m1-q15, number: 15, domain: M-AM, skill: M-AM-04, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
-      - {id: sat-3-m1-q16, number: 16, domain: M-A, skill: M-A-03, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-3-m1-q16, number: 16, domain: M-A, skill: M-A-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
       - {id: sat-3-m1-q17, number: 17, domain: M-AM, skill: M-AM-01, difficulty: hard, pretest: false, format: spr, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 110}
       - {id: sat-3-m1-q18, number: 18, domain: M-A, skill: M-A-04, difficulty: hard, pretest: true, format: spr, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 110}
       - {id: sat-3-m1-q19, number: 19, domain: M-GT, skill: M-GT-03, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: figure}, calculator_use: none, seconds: 105}

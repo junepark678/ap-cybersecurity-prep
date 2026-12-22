@@ -38,20 +38,20 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. After reducing the quotient to \(x+6\), adds 2 instead of subtracting it.
 - type: paragraph
-  text: Choice B is incorrect. Combines the quotient constant and subtracted constant as \(-6-2=-8\).
+  text: Choice B is incorrect. Misidentifies the quotient as x−6, then subtracts 2 to get x−8.
 - type: paragraph
-  text: Choice C is incorrect. Subtracts 2 from the numerator constant and then incorrectly drops the
-    denominator.
+  text: Choice C is incorrect. Misidentifies the quotient as x−6 and then adds 2 instead of subtracting it,
+    giving x−4.
 distractors:
 - option: A
   error: adds-shift
   note: After reducing the quotient to \(x+6\), adds 2 instead of subtracting it.
 - option: B
-  error: negative-constant
-  note: Combines the quotient constant and subtracted constant as \(-6-2=-8\).
+  error: misidentifies-quotient-sign
+  note: Misidentifies the quotient as x−6, then subtracts 2 to get x−8.
 - option: C
-  error: drops-denominator
-  note: Subtracts 2 from the numerator constant and then incorrectly drops the denominator.
+  error: adds-instead-of-subtracting
+  note: Misidentifies the quotient as x−6 and then adds 2 instead of subtracting it, giving x−4.
 skeleton: Factor a difference of squares, account for the excluded input, and combine the resulting terms.
 params:
   excluded: 6
