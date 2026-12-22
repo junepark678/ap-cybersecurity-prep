@@ -56,10 +56,8 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(18) if item is None else item
-    a, b, c, d, e, f, g, h = checks.inputs(
+    c, d, e, f, g, h = checks.inputs(
         item,
-        "a",
-        "b",
         "c",
         "d",
         "e",
@@ -70,15 +68,18 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "The identity (x+<<a>>)(x−<<c>>)+(<<b>>x+<<d>>)(x+<<e>>)="
-                "<<f>>x²+<<g>>x−<<h>> holds for every value of x. What is the value of 2a+3b?",
+                "The identity (x+a)(x−<<c>>)+(bx+<<d>>)(x+<<e>>)="
+                "<<f>>x²+<<g>>x−<<h>> holds for every value of x, where a and b are constants. "
+                "What is the value of 2a+3b?",
             )
         ],
     )
-    quad, linear, const = 1 + b, a - c + b * e + d, -a * c + d * e
-    # Independently match the x² and constant coefficients to determine b and a.
+    # Infer the two unknown constants from the displayed identity.
     inferred_b = f - 1
     inferred_a = (d * e + h) / c
+    quad = 1 + inferred_b
+    linear = inferred_a - c + inferred_b * e + d
+    const = -inferred_a * c + d * e
     ans = 2 * inferred_a + 3 * inferred_b
     checks.need(
         (quad, linear, const, inferred_a, inferred_b, ans) == (4, 13, -7, 5, 3, 19),
@@ -306,7 +307,7 @@ def test_changed_key_rejected(fn: Any, n: int) -> None:
     "fn,n,param",
     [
         (q17, 17, "coef"),
-        (q18, 18, "b"),
+        (q18, 18, "c"),
         (q19, 19, "n4"),
         (q20, 20, "x"),
         (q21, 21, "new_c"),
