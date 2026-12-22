@@ -68,32 +68,33 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q19") if item is None else item
-    w, h, cw, nh, stub, rate = checks.inputs(
+    w, h, cw, lower, stub, rate = checks.inputs(
         item,
         "width",
         "height",
         "cut_width",
-        "notch_height",
+        "lower_height",
         "top_stub",
         "rate",
         task="How many milliliters of coating are needed for the entire remaining panel?",
         bindings=[
             checks.bound(
                 "stem",
-                "A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. The four labelled lengths are in centimeters. Each square centimeter of the remaining panel requires <<rate>> milliliters of coating.",  # noqa: E501
+                "A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. Its total height is 12 centimeters, and the labelled lengths are in centimeters. Each square centimeter of the remaining panel requires <<rate>> milliliters of coating.",  # noqa: E501
             ),
             checks.bound("figure", "<<width>>", "segments.ab.label"),
-            checks.bound("figure", "<<height>>", "segments.ad.label"),
             checks.bound("figure", "<<top_stub>>", "segments.ce.label"),
-            checks.bound("figure", "<<notch_height>>", "segments.ef.label"),
+            checks.bound("figure", "<<lower_height>>", "segments.ga.label"),
             checks.bound("figure", "<<cut_width>>", "segments.fg.label"),
             checks.bound(
                 "figure",
-                "L-shaped panel, 16 cm by 12 cm, with a 10 cm by 5 cm cutout and 6 cm top stub",
+                "L-shaped panel: width 16 cm, total height <<height>> cm, "
+                "lower height <<lower_height>> cm",
                 "title",
             ),
         ],
     )
+    nh = h - lower
     base = ROOT / "items/sat/sat-5"
     spec = checks.load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
@@ -103,7 +104,8 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         pts["B"][0] - pts["A"][0] == w
         and pts["C"][1] - pts["A"][1] == h
         and pts["C"][0] - pts["E"][0] == stub
-        and pts["E"][1] - pts["F"][1] == nh
+        and pts["G"][1] - pts["A"][1] == lower
+        and pts["C"][1] - pts["F"][1] == nh
         and pts["F"][0] - pts["G"][0] == cw,
         "figure geometry and labels disagree",
     )
@@ -117,19 +119,19 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "panel-width-as-notch-height": (w * h - cw * 7) * rate,
+        "lower-height-as-notch-height": (w * h - cw * lower) * rate,
         "adds-cutout-to-lower-rectangle": (w * (h - nh) + cw * nh) * rate,
         "coats-full-bounding-rectangle": w * h * rate,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     desc = item["figure"]["alt"] + " " + item["figure"]["long_description"]
-    for phrase in ("16 cm", "12 cm", "10 cm", "5 cm", "6 cm"):
+    for phrase in ("16 cm", "12 cm", "7 cm", "6 cm", "labelled 10"):
         checks.need(phrase in desc, f"accessible description omits {phrase}")
     return checks.record(
         "exact",
         f"area={area} cm2; coating={answer} ml",
-        ["subtract cutout area", "sum two remaining rectangles"],
+        ["infer notch height then subtract cutout", "sum two remaining rectangles"],
     )
 
 
@@ -174,12 +176,14 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         "9 percentage points" in item["options"]["A"]
         and "all adults" in item["options"]["C"]
-        and "no effect" in item["options"]["D"],
+        and "cannot support a causal comparison" in item["options"]["D"]
+        and "chance remains" in item["options"]["B"]
+        and "all adults" in item["options"]["B"],
         "distractors do not express their stated errors",
     )
     return checks.record(
         "structural",
-        "65%−50%=15 pp; volunteer group limits scope",
+        "65%−50%=15 pp; random assignment supports a causal reading; volunteers limit scope",
         ["compare group proportions", "separate assignment from sampling"],
     )
 
@@ -195,18 +199,18 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "For real numbers (p) and (q), (p+q=<<total>>) and (pq=<<product>>). What is the value of ((p-q)^{<<power>>})?",  # noqa: E501
+                r"For real numbers (p) and (q), \(p+q=<<total>>\) and \(pq=<<product>>\). What is the value of \((p-q)^{<<power>>}\)?",  # noqa: E501
             )
         ],
     )
     checks.need(power == 2, "requested power changed")
     ans = s * s - 4 * p
-    via_roots = (9 - 4) ** 2
-    checks.need(ans == via_roots == 25, "symmetric identity and roots disagree")
+    via_roots = (9 - 5) ** 2
+    checks.need(ans == via_roots == 16, "symmetric identity and roots disagree")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "reports-unsquared-difference": 5,
+        "reports-unsquared-difference": 4,
         "reports-product": p,
         "stops-at-sum-squares": s * s - 2 * p,
     }
@@ -295,3 +299,17 @@ def test_q18_changed_param_is_rejected() -> None:
     item["params"]["coordinate_sum"] = 10
     with pytest.raises(checks.CheckFailure):
         q18(item)
+
+
+def test_changed_q19_parameter_is_rejected() -> None:
+    item = deepcopy(checks.load("sat-5-m1-q19"))
+    item["params"]["lower_height"] = 8
+    with pytest.raises(checks.CheckFailure):
+        q19(item)
+
+
+def test_changed_q21_key_is_rejected() -> None:
+    item = deepcopy(checks.load("sat-5-m1-q21"))
+    item["key"] = "C"
+    with pytest.raises(checks.CheckFailure):
+        q21(item)

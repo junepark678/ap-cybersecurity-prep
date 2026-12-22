@@ -30,19 +30,20 @@ fingerprint:
   direction: find-total-material
 stem:
 - type: paragraph
-  text: A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. The four
-    labelled lengths are in centimeters. Each square centimeter of the remaining panel requires 8 milliliters
+  text: A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. Its total
+    height is 12 centimeters, and the labelled lengths are in centimeters. Each square centimeter of the remaining panel requires 8 milliliters
     of coating.
 - type: figure
 - type: paragraph
   text: How many milliliters of coating are needed for the entire remaining panel?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The full panel area is \(16\times12=192\) square centimeters. The cutout
-    is \(10\times5=50\) square centimeters, so the remaining area is \(192-50=142\). At 8 milliliters
+  text: Choice A is correct. The notch height is the total height minus the lower height, \(12-7=5\)
+    centimeters. The full panel area is \(16\times12=192\) square centimeters, and the cutout is
+    \(10\times5=50\) square centimeters, so the remaining area is \(192-50=142\). At 8 milliliters
     per square centimeter, the panel needs \(142\times8=1{,}136\) milliliters.
 - type: paragraph
-  text: Choice B is incorrect. Uses 7 as the cutout height instead of the labelled 5, giving \(16\times12-10\times7=122\)
+  text: Choice B is incorrect. Uses the lower height of 7 as the notch height instead of finding \(12-7=5\), giving \(16\times12-10\times7=122\)
     and then \(122\times8=976\).
 - type: paragraph
   text: 'Choice C is incorrect. Counts the cutout rectangle as part of the panel: \(16\times7+10\times5=162\),
@@ -51,8 +52,8 @@ rationale:
   text: 'Choice D is incorrect. Uses the bounding rectangle without removing the notch: \(16\times12\times8=1{,}536\).'
 distractors:
 - option: B
-  error: panel-width-as-notch-height
-  note: Uses 7 as the cutout height instead of the labelled 5, giving \(16\times12-10\times7=122\) and
+  error: lower-height-as-notch-height
+  note: Uses the lower height of 7 as the notch height instead of finding \(12-7=5\), giving \(16\times12-10\times7=122\) and
     then \(122\times8=976\).
 - option: C
   error: adds-cutout-to-lower-rectangle
@@ -66,33 +67,30 @@ params:
   width: 16
   height: 12
   cut_width: 10
-  notch_height: 5
+  lower_height: 7
   top_stub: 6
   rate: 8
 task: How many milliliters of coating are needed for the entire remaining panel?
 bindings:
 - in: stem
-  text: A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. The four
-    labelled lengths are in centimeters. Each square centimeter of the remaining panel requires <<rate>>
+  text: A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. Its total
+    height is 12 centimeters, and the labelled lengths are in centimeters. Each square centimeter of the remaining panel requires <<rate>>
     milliliters of coating.
 - in: figure
   at: segments.ab.label
   text: <<width>>
 - in: figure
-  at: segments.ad.label
-  text: <<height>>
-- in: figure
   at: segments.ce.label
   text: <<top_stub>>
 - in: figure
-  at: segments.ef.label
-  text: <<notch_height>>
+  at: segments.ga.label
+  text: <<lower_height>>
 - in: figure
   at: segments.fg.label
   text: <<cut_width>>
 - in: figure
   at: title
-  text: L-shaped panel, 16 cm by 12 cm, with a 10 cm by 5 cm cutout and 6 cm top stub
+  text: "L-shaped panel: width 16 cm, total height <<height>> cm, lower height <<lower_height>> cm"
 options:
   A: 1,136
   B: '976'
@@ -109,7 +107,5 @@ calculator_path:
 figure:
   spec: figures/sat-5-m1-q19.fig.yaml
   svg: figures/sat-5-m1-q19.svg
-  alt: 'Diagram: L-shaped panel, 16 cm by 12 cm, with a 10 cm by 5 cm cutout and 6 cm top stub. It shows 7 labelled points and 7 segments.'
-  long_description: The labelled points are A, B, C, D, E, F and G. Segment AB is labelled 16. Segment
-    BC has no label. Segment CE is labelled 6. Segment EF is labelled 5. Segment FG is labelled 10. Segment
-    GA has no label. Segment AD is labelled 12.
+  alt: 'Diagram: L-shaped panel: width 16 cm, total height 12 cm, lower height 7 cm. It shows 7 labelled points and 6 segments.'
+  long_description: The labelled points are A, B, C, D, E, F and G. Segment AB is labelled 16. Segment BC has no label. Segment CE is labelled 6. Segment EF has no label. Segment FG is labelled 10. Segment GA is labelled 7.
