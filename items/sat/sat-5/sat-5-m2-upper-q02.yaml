@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q02
+slot:
+  number: 2
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-inequality-boundary
+  concept: inequality-solving
+  evidence_kind: symbolic
+  direction: isolate-variable
+stem:
+- type: paragraph
+  text: A real number \(x\) satisfies \(6x - 12 > 168\). What is the boundary value of \(x\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Adding 12 gives 6x > 180, so division by 6 gives x > 30. The boundary value
+    is 30; because the inequality is strict, 30 itself is not included in the solution set.
+- type: paragraph
+  text: Choice A is incorrect. Adds 12 to the right side but does not divide by the coefficient of x,
+    reporting the subtracted constant.
+- type: paragraph
+  text: Choice B is incorrect. Subtracts 12 from 168 and then divides by 6, reversing the operation needed
+    to isolate 6x.
+- type: paragraph
+  text: Choice C is incorrect. Adds 12 to 168 but incorrectly totals 174, then divides by 6 to get 29.
+distractors:
+- option: A
+  error: stops-after-addition
+  note: Adds 12 to the right side but does not divide by the coefficient of x, reporting the subtracted
+    constant.
+- option: B
+  error: subtracts-constant
+  note: Divides 168 by 6 without first accounting for the subtracted 12, giving 28.
+- option: C
+  error: constant-arithmetic-slip
+  note: Adds 12 to 168 but incorrectly totals 174, then divides by 6 to get 29.
+skeleton: Solve a one-variable strict linear inequality and identify its boundary value.
+params:
+  coef: 6
+  subtract: 12
+  bound: 168
+task: What is the boundary value
+bindings:
+- in: stem
+  text: A real number \(x\) satisfies \(<<coef>>x - <<subtract>> > <<bound>>\). What is the boundary value
+    of \(x\)?
+options:
+  A: '12'
+  B: '28'
+  C: '29'
+  D: '30'
+key: D
