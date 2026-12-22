@@ -38,12 +38,12 @@ rationale:
     Also, 2 is two thirds of the way from −2 to 4, so the output is two thirds of the way from −3 to 9,
     which is 5.
 distractors:
-- value: '3'
+- value: '2'
   error: uses-input-as-output
   note: Uses the input value as the function output.
 - value: '7'
   error: adds-slope-twice
-  note: Adds 2 twice to the output 3 at x=1, arriving at 7 instead of evaluating from the graph.
+  note: Uses x=3, one unit beyond the requested input, so the graph gives 7.
 - value: '9'
   error: reads-labeled-point
   note: Reports the output at x=4 instead of at the requested input.
