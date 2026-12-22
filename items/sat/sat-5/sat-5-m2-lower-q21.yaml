@@ -30,46 +30,43 @@ fingerprint:
   direction: find-variable-value
 stem:
 - type: paragraph
-  text: Solve the equation \(4(2x-3)-5=3(x+4)+11\). What is the value of \(x\)?
+  text: Solve the equation \(5(2x-3)-3=2(x+4)+14\). What is the value of \(x\)?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Distribute to get 8x−12−5=3x+12+11, so 8x−17=3x+23. Subtract 3x from both
-    sides and add 17 to both sides: 5x=40, hence x=8. Checking in the original equation gives 4(16−3)−5=47
-    and 3(8+4)+11=47. A second check comes from the simplified equation: 8(8)−17=47 and 3(8)+23=47.'
+  text: 'Choice D is correct. Distribute to get 10x−15−3=2x+8+14, so 10x−18=2x+22. Subtract 2x and add 18: 8x=40, hence x=5. Substitution gives 5(10−3)−3=32 and 2(5+4)+14=32. The simplified sides also agree: 50−18=32 and 10+22=32.'
 - type: paragraph
-  text: Choice A is incorrect. Omits the +11 on the right, obtaining 8x−17=3x+12; then 5x=29 and x=5.8.
+  text: Choice A is incorrect. Omits +14, obtaining 10x−18=2x+8; then 8x=26 and x=3.25.
 - type: paragraph
-  text: Choice B is incorrect. Combines −12−5 as −12+5=−7, obtaining 8x−7=3x+23; then 5x=30 and x=6.
+  text: Choice B is incorrect. Distributes 5 to 2x but not to −3, obtaining 10x−3−3=2x+22; then 8x=28 and x=3.5.
 - type: paragraph
-  text: Choice C is incorrect. Distributes 4 to 2x but not to −3, obtaining 8x−3−5=3x+23; then 5x=31 and
-    x=6.2.
+  text: Choice C is incorrect. Changes the outside subtraction to addition, obtaining 10x−12=2x+22; then 8x=34 and x=4.25.
 distractors:
 - option: A
   error: drops-right-constant
-  note: Omits the +11 on the right, obtaining 8x−17=3x+12; then 5x=29 and x=5.8.
+  note: Omits +14, obtaining 10x−18=2x+8; then 8x=26 and x=3.25.
 - option: B
-  error: reverses-left-constant-sign
-  note: Combines −12−5 as −12+5=−7, obtaining 8x−7=3x+23; then 5x=30 and x=6.
-- option: C
   error: partial-distribution-left
-  note: Distributes 4 to 2x but not to −3, obtaining 8x−3−5=3x+23; then 5x=31 and x=6.2.
+  note: Distributes 5 to 2x but not to −3, obtaining 10x−3−3=2x+22; then 8x=28 and x=3.5.
+- option: C
+  error: reverses-left-constant-sign
+  note: Changes the outside subtraction to addition, obtaining 10x−12=2x+22; then 8x=34 and x=4.25.
 skeleton: Distribute on both sides, collect variable terms on one side and constants on the other, then
   divide by the remaining coefficient.
 params:
-  a: 4
+  a: 5
   b: 2
   c: 3
-  d: 5
-  e: 3
+  d: 3
+  e: 2
   f: 4
-  g: 11
+  g: 14
 task: Solve the equation
 bindings:
 - in: stem
   text: Solve the equation \(<<a>>(<<b>>x-<<c>>)-<<d>>=<<e>>(x+<<f>>)+<<g>>\). What is the value of \(x\)?
 options:
-  A: '5.8'
-  B: '6.0'
-  C: '6.2'
-  D: '8.0'
+  A: '3.25'
+  B: '3.50'
+  C: '4.25'
+  D: '5.00'
 key: D
