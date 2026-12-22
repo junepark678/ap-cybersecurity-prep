@@ -44,9 +44,9 @@ distractors:
 - value: 63/65
   error: uses-adjacent-as-opposite
   note: Uses the adjacent leg, rather than the opposite leg, in the sine numerator.
-- value: 63/16
-  error: reverses-tangent-ratio
-  note: Reverses opposite divided by adjacent before proceeding.
+- value: 65/16
+  error: reverses-sine-ratio
+  note: Finds the hypotenuse correctly, then divides the hypotenuse by the opposite leg instead of dividing the opposite leg by the hypotenuse.
 params:
   opp: 16
   adj: 63

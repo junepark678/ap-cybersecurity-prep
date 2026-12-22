@@ -65,7 +65,7 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "uses-adjacent-as-hypotenuse": Fraction(16, 63),
         "uses-adjacent-as-opposite": Fraction(63, 65),
-        "reverses-tangent-ratio": Fraction(63, 16),
+        "reverses-sine-ratio": Fraction(65, 16),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")

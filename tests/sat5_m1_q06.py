@@ -98,7 +98,7 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "reverses-coordinate-differences": Fraction(-3),
         "reports-rise-only": Fraction(12),
-        "uses-one-unit-run": Fraction(4),
+        "divides-run-by-rise": Fraction(1, 3),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -131,12 +131,18 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": "x*x-4",
-                "reads": "quadratic graph; intersections are (-4, 12) and (5, 21)",
+                "reads": (
+                    "quadratic graph plotted; set a window that includes x = −4 and x = 5 "
+                    "and y = 12 and y = 21"
+                ),
             },
             {
                 "op": "plot",
                 "expr": "x+16",
-                "reads": "line graph; both intersections are (-4, 12) and (5, 21)",
+                "reads": (
+                    "with both graphs displayed in the window, intersections are "
+                    "(-4, 12) and (5, 21)"
+                ),
             },
         ],
         "calculator paths differ",
@@ -154,7 +160,11 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     # The smaller of the two roots is the left crossing.
     checks.need((left_x + right_x) / 2 == Fraction(1, 2), "root ordering differs")
     options = item["options"]
-    checks.need(item["key"] == "A" and options["A"] == "(-5, 6)", "interval key differs")
+    checks.need(
+        item["key"] == "A"
+        and options == {"A": "(-5, 6)", "B": "(-6, 4)", "C": "(-3, 7)", "D": "(-3, 4)"},
+        "interval key differs",
+    )
     checks.need(set(options) == {"A", "B", "C", "D"}, "choice set differs")
     checks.need(Fraction(-5) < left_x < right_x < Fraction(6), "key interval misses a root")
     for d in item["distractors"]:
