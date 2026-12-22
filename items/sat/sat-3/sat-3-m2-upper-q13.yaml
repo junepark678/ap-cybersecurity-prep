@@ -22,49 +22,48 @@ provenance:
   original: true
   statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: distribute-and-combine-equivalent-expression
-  concept: distributive-property-and-like-terms
+  task_shape: infer-two-parameters-then-equivalent-expression
+  concept: coefficient-and-constant-matching-with-distributive-property
   evidence_kind: symbolic-expression
-  direction: find-equivalent-expression
+  direction: infer-parameters-then-find-equivalent-expression
 stem:
 - type: paragraph
-  text: The expression \(3(3x - 1) - k(2x - 8) + 1(x - 1)\) has an x-coefficient of 8 after it is expanded and simplified. Which expression is equivalent to it for every value of \(x\)?
+  text: The expression \((2x - 1) + p(x + 2) + q(2x - 1)\) is equivalent to \(8x + 1\) for every value of \(x\). Which expression is equivalent to \(p(x - 2) + q(3x + 1)\) for every value of \(x\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The coefficient condition gives 9 − 2k + 1 = 8, so k = 1. Substituting gives 3(3x − 1) − (2x − 8) + (x − 1). Expanding yields 9x − 3 − 2x + 8 + x − 1 = 8x + 4, so the equivalent expression is 8x + 4. At x = 2, both the original expression and 8x + 4 equal 20.
+  text: Choice C is correct. Matching coefficients in the first identity gives p + 2q = 6, while matching constants gives 2p − q = 2. Solving the two equations gives p = 2 and q = 2. Therefore p(x − 2) + q(3x + 1) = 2(x − 2) + 2(3x + 1) = 8x − 2.
 - type: paragraph
-  text: Choice A is incorrect. If the factor 3 on the first term's 3x is omitted while finding k, the coefficient equation becomes 3 − 2k + 1 = 8, giving k = −2. Keeping the required x-coefficient of 8 and using that mistaken value only in the constant calculation gives −3 − (−2)(−8) − 1 = −20, so the resulting choice is 8x − 20.
+  text: Choice A is incorrect. Reversing the sign of the constant term when distributing p(x − 2) makes its constant contribution +2p instead of −2p. With p = q = 2, this gives a constant of 4 + 2 = 6 and the expression 8x + 6.
 - type: paragraph
-  text: Choice B is incorrect. Reversing the sign of the distributed constant from the k-term gives −3 + (1)(−8) − 1 = −12. Keeping the correct x-coefficient gives 8x − 12.
+  text: Choice B is incorrect. Reversing the sign of the constant term when distributing q(3x + 1) makes its constant contribution −q instead of +q. With p = q = 2, the constant is −4 − 2 = −6, giving 8x − 6.
 - type: paragraph
-  text: Choice D is incorrect. Dropping the final constant −1 gives −3 − (1)(−8) = 5. Keeping the correct x-coefficient gives 8x + 5.
+  text: Choice D is incorrect. Using the constant terms −2 and +1 in the second expression but adding them without their coefficients gives −2 + 1 = −1, so this choice misses the factors p = q = 2 and gives 8x − 1.
 distractors:
 - option: A
-  error: first-product-arithmetic-slip
-  note: Omitting the factor 3 on 3x gives k = −2 from 3 − 2k + 1 = 8; using that value for the constant while retaining the required x-coefficient gives −3 − (−2)(−8) − 1 = −20, or 8x − 20.
+  error: reverses-first-binomial-constant
+  note: Reversing the sign of the constant contribution from p(x − 2) gives +2p; with p = q = 2 this produces 8x + 6.
 - option: B
-  error: constant-arithmetic-slip
-  note: Reversing the sign of the distributed constant from the k-term gives −3 + (1)(−8) − 1 = −12; with the correct x-coefficient, this gives 8x − 12.
+  error: reverses-second-binomial-constant
+  note: Reversing the sign of the constant contribution from q(3x + 1) gives −q; with p = q = 2 this produces 8x − 6.
 - option: D
-  error: final-product-arithmetic-slip
-  note: Dropping the final constant −1 gives −3 − (1)(−8) = 5; with the correct x-coefficient, this gives 8x + 5.
-skeleton: Infer an unknown multiplier from the simplified variable coefficient, then distribute and collect the constant term.
+  error: omits-parameter-factors-in-constant
+  note: Omitting p and q from the constant contributions gives −2 + 1 = −1, producing 8x − 1.
+skeleton: Match the x-coefficients and constants in one identity to determine two parameters, then substitute both into a related expression.
 params:
-  a: 3
-  b: 3
-  c: 1
+  a: 2
+  b: 1
+  c: 2
   d: 2
-  e: 8
-  g: 1
-  h: 1
+  e: 1
+  g: 3
   coefficient: 8
 task: Which expression is equivalent
 bindings:
 - in: stem
-  text: The expression \(<<a>>(<<b>>x - <<c>>) - k(<<d>>x - <<e>>) + <<g>>(x - <<h>>)\) has an x-coefficient of <<coefficient>> after it is expanded and simplified. Which expression is equivalent to it for every value of \(x\)?
+  text: The expression \((<<a>>x - <<b>>) + p(x + <<c>>) + q(<<d>>x - <<e>>)\) is equivalent to \(<<coefficient>>x + 1\) for every value of \(x\). Which expression is equivalent to \(p(x - <<c>>) + q(<<g>>x + <<e>>)\) for every value of \(x\)?
 options:
-  A: 8x - 20
-  B: 8x - 12
-  C: 8x + 4
-  D: 8x + 5
+  A: 8x + 6
+  B: 8x - 6
+  C: 8x - 2
+  D: 8x - 1
 key: C

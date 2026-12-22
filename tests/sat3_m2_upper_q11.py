@@ -93,7 +93,7 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q13(item: dict[str, Any]) -> dict[str, Any]:
-    a, b, c, d, e, g, h, coefficient = inputs(
+    a, b, c, d, e, g, coefficient = inputs(
         item,
         "a",
         "b",
@@ -101,63 +101,66 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
         "d",
         "e",
         "g",
-        "h",
         "coefficient",
         task="Which expression is equivalent",
         bindings=[
             bound(
                 "stem",
-                r"The expression \(<<a>>(<<b>>x - <<c>>) - k(<<d>>x - <<e>>) + "
-                r"<<g>>(x - <<h>>)\) has an x-coefficient of <<coefficient>> after it is "
-                r"expanded and simplified. Which expression is equivalent to it for every "
-                r"value of \(x\)?",
+                r"The expression \((<<a>>x - <<b>>) + p(x + <<c>>) + "
+                r"q(<<d>>x - <<e>>)\) is equivalent to \(<<coefficient>>x + 1\) for every "
+                r"value of \(x\). Which expression is equivalent to "
+                r"\(p(x - <<c>>) + q(<<g>>x + <<e>>)\) for every value of \(x\)?",
             )
         ],
     )
-    multiplier = (a * b + g - coefficient) / d
-    constant = -a * c + multiplier * e - g * h
-    omitted_multiplier = (b + g - coefficient) / d
-    omitted_constant = -a * c + omitted_multiplier * e - g * h
-    reversed_sign_constant = -a * c - multiplier * e - g * h
-    dropped_last_constant = -a * c + multiplier * e
+    # The first identity supplies independent coefficient and constant equations:
+    # p + d*q = coefficient-a*b, c*p-e*q = 1+b.
+    det = -e - c * d
+    p = (-(coefficient - a * b) * e - d * (1 + b)) / det
+    q = ((1 + b) - c * (coefficient - a * b)) / det
+    answer_coefficient = p + g * q
+    constant = -c * p + e * q
+    reversed_first_constant = c * p + e * q
+    reversed_second_constant = -c * p - e * q
+    unweighted_constant = -c + e
     opts = item["options"]
     need(
-        multiplier == 1 and constant == 4 and omitted_multiplier == -2
-        and omitted_constant == -20 and reversed_sign_constant == -12
-        and dropped_last_constant == 5
+        det != 0 and p == 2 and q == 2 and answer_coefficient == 8 and constant == -2
+        and reversed_first_constant == 6 and reversed_second_constant == -6
+        and unweighted_constant == -1
         and opts == {
-            "A": "8x - 20",
-            "B": "8x - 12",
-            "C": "8x + 4",
-            "D": "8x + 5",
+            "A": "8x + 6",
+            "B": "8x - 6",
+            "C": "8x - 2",
+            "D": "8x - 1",
         },
-        "coefficient inference or full equivalent-expression choices are incorrect",
+        "two-parameter inference or related equivalent-expression choices are incorrect",
     )
-    for x in (0, 2):
-        direct = a * (b * x - c) - multiplier * (d * x - e) + g * (x - h)
-        need(direct == coefficient * x + constant, "substituted expression identity fails")
     need(
-        a * b + g - multiplier * d == coefficient
-        and a * (b * 0 - c) - multiplier * (d * 0 - e) + g * (0 - h) == constant,
-        "coefficient equation or independently collected constant disagrees",
+        a * b + p + d * q == coefficient
+        and -b + c * p - e * q == 1
+        and answer_coefficient * 0 + constant == -2
+        and p * (-c) + q * e == constant,
+        "matched coefficient or constant equation disagrees",
     )
-    keyed(item, [k for k, v in opts.items() if v == f"{coefficient}x + 4"])
+    keyed(item, [k for k, v in opts.items() if v == f"{answer_coefficient}x - 2"])
 
     def expression(value: float) -> str:
         sign = "+" if value >= 0 else "-"
         return f"{coefficient}x {sign} {abs(value):g}"
 
     wrong = {
-        "first-product-arithmetic-slip": expression(omitted_constant),
-        "constant-arithmetic-slip": expression(reversed_sign_constant),
-        "final-product-arithmetic-slip": expression(dropped_last_constant),
+        "reverses-first-binomial-constant": expression(reversed_first_constant),
+        "reverses-second-binomial-constant": expression(reversed_second_constant),
+        "omits-parameter-factors-in-constant": expression(unweighted_constant),
     }
     for z in item["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} does not reproduce")
     return record(
         "exact",
-        "infer unknown multiplier from the variable coefficient, then expand and collect",
-        ["solve-coefficient-equation", "substitute-and-collect-constant"],
+        "match coefficients and constants to infer two parameters, "
+        "then substitute in a related expression",
+        ["solve-two-parameter-coefficient-system", "substitute-parameters-and-collect"],
     )
 
 
