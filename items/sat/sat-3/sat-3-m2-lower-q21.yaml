@@ -30,40 +30,40 @@ fingerprint:
   direction: solve-variable
 stem:
 - type: paragraph
-  text: The equation \(p(x-2)+3=18\) has solution \(x=5\), where \(p\) is a constant. Using that value of \(p\), what is the solution of \(x+p=20\)?
+  text: The equation \(p(x-2)+3=15\) has solution \(x=6\), where \(p\) is a constant. Using that value of \(p\), what is the solution of \(2x+p=19\)?
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. Since \(x=5\) is a solution of the first equation, substitute it: \(p(5-2)+3=18\), so \(3p=15\) and \(p=5\). Substitute this coefficient into the second equation: \(x+5=20\), hence \(x=15\). Check: \(5(5-2)+3=18\), and \(15+5=20\). Alternatively, the coefficient of \(p\) in the first equation is \(5-2=3\); the difference between its right side and the constant is \(18-3=15\), so the coefficient is \(15/3=5\).'
+  text: 'Choice A is correct. Substitute the known solution \(x=6\) into the first equation: \(p(6-2)+3=15\), so \(4p=12\) and \(p=3\). Then \(2x+3=19\), so \(2x=16\) and \(x=8\). Check: \(3(6-2)+3=15\), and \(2(8)+3=19\). Alternatively, subtract 3 from 15 and divide by \(6-2=4\) to find \(p=12/4=3\); subtract 3 from 19 and divide by 2 to find \(x=8\).'
 - type: paragraph
-  text: Choice B is incorrect. If \(18-3\) is mistakenly calculated as 12, then \(3p=12\), so \(p=4\); then \(x+4=20\), giving \(x=16\).
+  text: Choice B is incorrect. Dividing 12 by the known solution 6 instead of by \(6-2=4\) gives \(p=2\), then \(2x+2=19\) gives \(x=8.5\).
 - type: paragraph
-  text: Choice C is incorrect. If the coefficient of \(p\) is taken to be 5 instead of \(5-2=3\), then \(5p=15\), so \(p=3\); using it in the second equation gives \(x=17\).
+  text: Choice C is incorrect. Omitting p from the second equation gives \(2x=19\), so \(x=9.5\).
 - type: paragraph
-  text: Choice D is incorrect. Reversing the subtraction gives \(3p=3-18=-15\), so \(p=-5\); the second equation gives \(x=25\).
+  text: Choice D is incorrect. Reversing the subtraction gives \(4p=3-15=-12\), so \(p=-3\). Then \(2x-3=19\), giving \(x=11\).
 distractors:
 - option: B
-  error: subtraction-arithmetic-error
-  note: Taking \(18-3\) as 12 gives \(p=12/3=4\), then \(x+4=20\) gives \(x=16\).
+  error: divides-by-known-solution
+  note: Dividing 12 by 6 instead of by \(6-2=4\) gives \(p=2\), hence \(x=8.5\).
 - option: C
-  error: uses-unreduced-coefficient
-  note: Dividing by 5 instead of \(5-2=3\) gives \(p=15/5=3\); then \(x+3=20\) gives \(x=17\).
+  error: omits-coefficient-in-second-equation
+  note: Omitting p from \(2x+p=19\) gives \(x=19/2=9.5\).
 - option: D
   error: reverses-subtraction
-  note: Using \(3-18=-15\) gives \(p=-15/3=-5\), then \(x-5=20\) gives \(x=25\).
+  note: Using \(3-15=-12\) gives \(p=-12/4=-3\), then \(2x-3=19\) gives \(x=11\).
 skeleton: Infer an unknown coefficient from a known solution, substitute it into another linear equation, and isolate the variable.
 params:
   factor_b: 2
   constant: 3
-  target_a: 18
-  known_solution: 5
-  second_target: 20
+  target_a: 15
+  known_solution: 6
+  second_target: 19
 task: what is the solution of
 bindings:
 - in: stem
-  text: The equation \(p(x-<<factor_b>>)+<<constant>>=<<target_a>>\) has solution \(x=<<known_solution>>\), where \(p\) is a constant. Using that value of \(p\), what is the solution of \(x+p=<<second_target>>\)?
+  text: The equation \(p(x-<<factor_b>>)+<<constant>>=<<target_a>>\) has solution \(x=<<known_solution>>\), where \(p\) is a constant. Using that value of \(p\), what is the solution of \(2x+p=<<second_target>>\)?
 options:
-  A: '15'
-  B: '16'
-  C: '17'
-  D: '25'
+  A: '8.000'
+  B: '8.500'
+  C: '9.500'
+  D: '11.000'
 key: A
