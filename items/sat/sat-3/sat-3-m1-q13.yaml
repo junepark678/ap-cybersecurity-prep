@@ -24,58 +24,54 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: evaluate-linear-function-from-graph
+  task_shape: find-interval-change-from-linear-graph
   concept: slope-intercept-form
   evidence_kind: coordinate-graph
-  direction: find-output
+  direction: find-change
 stem:
 - type: paragraph
-  text: The graph shows f, defined for all real x. What is f(10)?
+  text: The graph shows the linear function f, defined for all real x. What is the change in f(x) from x=2 to x=10?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. The marked points (0, 3) and (4, 1) give a rate of change of (1−3)/(4−0)=−1/2.
-    Since the y-intercept is 3, f(x)=3−x/2 and f(10)=3−5=−2.
+  text: Choice A is correct. The marked points (0, 3) and (4, 1) give the slope (1−3)/(4−0)=−1/2. Because f is linear, its change from x=2 to x=10 is its slope times the interval length, (−1/2)(10−2)=−4.
 - type: paragraph
-  text: Choice B is incorrect. If the slope calculation is uses an incorrect run of 8, giving slope −2/8=−1/4,
-    then 3−(1/4)(10)=0.5.
+  text: Choice B is incorrect. Uses the slope, −1/2, as the change without multiplying by the interval length 10−2.
 - type: paragraph
-  text: Choice C is incorrect. Reports the y-intercept, 3, as the output at x=10.
+  text: Choice C is incorrect. Reports the y-intercept, 3, as the change over the interval.
 - type: paragraph
-  text: Choice D is incorrect. Uses x=2, a marked input, instead of the requested input, giving
-    3−(1/2)(2)=2.
+  text: Choice D is incorrect. Reverses the rise-over-run subtraction, giving slope 1/2 and change (1/2)(10−2)=4.
 distractors:
 - option: B
-  error: rounds-slope-incorrectly
-  note: Uses a run of 8 instead of 4, then calculates 3−(1/4)(10)=0.5.
+  error: uses-slope-as-interval-change
+  note: Uses the slope −1/2 as the change without multiplying by the interval length 8.
 - option: C
-  error: reports-y-intercept
-  note: Reports the graph's y-intercept, 3, as f(10).
+  error: reports-y-intercept-as-change
+  note: Reports the y-intercept 3 as the change over the interval.
 - option: D
-  error: substitutes-marked-endpoint
-  note: Uses the marked input x=2 instead of 10, calculating 3−(1/2)(2)=2.
-skeleton: Read the line’s intercept and rate of change, then evaluate the linear function at the requested
-  input.
+  error: reverses-rise-over-run
+  note: Reverses the subtraction in the rise-over-run calculation, giving slope 1/2 and change 4.
+skeleton: Infer the slope from two marked points, then multiply it by the length of the specified input interval to find the change.
 params:
-  input_x: 10
+  start_x: 2
+  end_x: 10
   intercept: 3
   slope: -0.5
-task: What is f(10)?
+task: What is the change in f(x) from x=2 to x=10?
 bindings:
 - in: stem
-  text: The graph shows f, defined for all real x. What is f(<<input_x>>)?
+  text: The graph shows the linear function f, defined for all real x. What is the change in f(x) from x=<<start_x>> to x=<<end_x>>?
 - in: figure
   at: curves.line.expr
   text: <<intercept>><<slope>>*x
 options:
-  A: '-2.0'
-  B: '0.5'
-  C: '2.0'
-  D: '3.0'
+  A: '-4.0'
+  B: '-0.5'
+  C: '3.0'
+  D: '4.0'
 key: A
 figure:
   spec: figures/sat-3-m1-q13.fig.yaml
   svg: figures/sat-3-m1-q13.svg
   alt: Graph of the curve line on the interval from x = 0 to 6, with 2 marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 3), falls to (6, 0). The
-    curve line has the marked points (0, 3) and (4, 1).
+  long_description: Reading from left to right, the curve line starts at (0, 3), falls to (6, 0). The curve line has the marked points (0, 3) and (4, 1).

@@ -70,16 +70,18 @@ def check_q12(item=None):
 
 def check_q13(item=None):
     item = load("sat-3-m1-q13") if item is None else item
-    x, intercept, slope = inputs(
+    start, end, intercept, slope = inputs(
         item,
-        "input_x",
+        "start_x",
+        "end_x",
         "intercept",
         "slope",
-        task="What is f(10)?",
+        task="What is the change in f(x) from x=2 to x=10?",
         bindings=[
             bound(
                 "stem",
-                "The graph shows f, defined for all real x. What is f(<<input_x>>)?",
+                "The graph shows the linear function f, defined for all real x. "
+                "What is the change in f(x) from x=<<start_x>> to x=<<end_x>>?",
             ),
             bound("figure", "<<intercept>><<slope>>*x", "curves.line.expr"),
         ],
@@ -98,28 +100,26 @@ def check_q13(item=None):
     x1, y1 = (Fraction(str(v)) for v in (points[1]["x"], points[1]["y"]))
     inferred_slope = (y1 - y0) / (x1 - x0)
     graph_intercept = y0 - inferred_slope * x0
-    value = graph_intercept + inferred_slope * x
+    interval_change = inferred_slope * (end - start)
     # Independently evaluate the parameterized expression using the graph calculator.
     calc = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
-    graph_value = Fraction(str(calc(float(x))))
     need(
         inferred_slope == slope == Fraction(-1, 2) and graph_intercept == intercept == 3,
         "q13 inferred line changed",
     )
-    need(value == graph_value == -2, "q13 point method and expression disagree")
+    graph_change = (Fraction(str(calc(float(end)))) - Fraction(str(calc(float(start)))))
+    need(interval_change == graph_change == -4, "q13 interval-change methods disagree")
     options = numeric_options(item)
-    keyed(item, [k for k, v in options.items() if v == value])
+    keyed(item, [k for k, v in options.items() if v == interval_change])
     need(
-        options == {"A": Fraction(-2), "B": Fraction(1, 2), "C": Fraction(2), "D": Fraction(3)},
+        options == {"A": Fraction(-4), "B": Fraction(-1, 2), "C": Fraction(3), "D": Fraction(4)},
         "q13 options changed",
     )
     need(
-        options["B"] == intercept + Fraction(-1, 4) * x,
-        "q13 reversed-rate distractor not reproduced",
-    )
-    need(
-        options["C"] == intercept + inferred_slope * 2 and options["D"] == graph_intercept,
-        "q13 other distractors not reproduced",
+        options["B"] == inferred_slope
+        and options["C"] == graph_intercept
+        and options["D"] == -inferred_slope * (end - start),
+        "q13 distractor calculations changed",
     )
     need(
         "(0, 3)" in item["figure"]["long_description"]
@@ -129,16 +129,17 @@ def check_q13(item=None):
     need(
         {d["error"]: d["option"] for d in item["distractors"]}
         == {
-            "rounds-slope-incorrectly": "B",
-            "reports-y-intercept": "C",
-            "substitutes-marked-endpoint": "D",
+            "uses-slope-as-interval-change": "B",
+            "reports-y-intercept-as-change": "C",
+            "reverses-rise-over-run": "D",
         },
         "q13 distractor labels changed",
     )
     return record(
         "structural",
-        "Infer the slope from the two marked points and extend the line to x=10.",
-        ["two_point_slope_and_intercept", "figure_expression_evaluation"],
+        "Infer the linear function's slope from its graph, then find its change "
+        "over an input interval.",
+        ["two_point_rate_of_change", "linear_interval_change"],
     )
 
 
