@@ -27,7 +27,7 @@ TASKS = {
     19: "What is the mean concentration, in units?",
     20: "What is the value of x?",
     21: "what is the solution of",
-    22: "What is the greatest x-coordinate of an intersection that satisfies",
+    22: "what is the product of the positions strictly between 1 and 9?",
 }
 
 
@@ -241,65 +241,93 @@ def check_q21(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q22(item: dict[str, Any]) -> dict[str, Any]:
-    a, b, c, lower, upper = inputs(
+    degree, quadratic_degree, quadratic, linear, constant, lower, upper, zero = inputs(
         item,
-        "negative_root_magnitude",
-        "positive_root_low",
-        "positive_root_high",
+        "cubic_degree",
+        "quadratic_degree",
+        "quadratic_coefficient",
+        "linear_coefficient",
+        "constant",
         "lower",
         "upper",
+        "zero_level",
         task=TASKS[22],
         bindings=[
             bound(
                 "stem",
-                r"The graphs of \(y=(x+<<negative_root_magnitude>>)(x-<<positive_root_low>>)"
-                r"(x-<<positive_root_high>>)\) and \(y=0\) intersect. "
-                r"What is the greatest x-coordinate of an intersection that satisfies "
-                r"\(<<lower>> < x < <<upper>>\)?",
+                r"For \(h(x)=x^<<cubic_degree>><<quadratic_coefficient>>"
+                r"x^<<quadratic_degree>>+<<linear_coefficient>>x<<constant>>\), "
+                r"where the paths have equal height when \(h(x)=<<zero_level>>\), "
+                r"what is the product of the positions strictly between <<lower>> and <<upper>>?",
             ),
+            bound(
+                "path",
+                "x^<<cubic_degree>><<quadratic_coefficient>>*"
+                "x^<<quadratic_degree>>+<<linear_coefficient>>*x<<constant>>",
+            ),
+            bound("path", "<<zero_level>>"),
         ],
     )
+    expr = f"x^{degree}{quadratic}*x^{quadratic_degree}+{linear}*x{constant}"
     need(
         item["calculator_path"]
         == [
             {
                 "op": "plot",
-                "expr": "(x+2)*(x-1)*(x-7)",
-                "reads": "cubic graph and its x-intercepts",
+                "expr": expr,
+                "reads": (
+                    f"Intersections at (3, {zero}), (7, {zero}), and (11, {zero}); "
+                    "eligible positions 3 and 7"
+                ),
             },
-            {"op": "plot", "expr": "0", "reads": "horizontal axis and intersections"},
+            {
+                "op": "plot",
+                "expr": str(zero),
+                "reads": (
+                    f"Horizontal zero line through the intersections "
+                    f"(3, {zero}), (7, {zero}), and (11, {zero})"
+                ),
+            },
         ],
-        "calculator paths do not plot both source expressions",
+        "calculator paths do not plot both source expressions or record the intersection reads",
     )
-    # Graph method: evaluate the expanded plotted cubic at integer x-values.
-    graph_roots = sorted(
-        Fraction(x)
-        for x in range(-20, 21)
-        if x**3 + (a - b - c) * x**2 + (b * c - a * b - a * c) * x + a * b * c == 0
+    need(degree == 3 and quadratic_degree == 2, "the source must be a cubic plotted against zero")
+
+    def polynomial(x: Fraction) -> Fraction:
+        return x**3 + quadratic * x**2 + linear * x + constant
+    graph_roots = sorted(Fraction(x) for x in range(-20, 21) if polynomial(x) == zero)
+    factored_roots = sorted(
+        Fraction(d)
+        for d in range(-abs(int(constant)), abs(int(constant)) + 1)
+        if d != 0 and constant % d == 0 and polynomial(d) == zero
     )
-    # Factoring the plotted expression gives a second, independent root set.
-    factored_roots = sorted([-a, b, c])
     need(
         len(set(factored_roots)) == 3 and graph_roots == factored_roots,
         "graph and factor methods do not give the same three intersections",
     )
     roots = graph_roots
     eligible = [x for x in roots if lower < x < upper]
-    need(len(eligible) >= 2, "interval must require comparing multiple intersections")
-    x = max(eligible)
+    need(
+        eligible == [Fraction(3), Fraction(7)],
+        "the interval must select exactly positions 3 and 7",
+    )
+    answer = eligible[0] * eligible[1]
     opts = numeric_options(item)
-    keyed(item, [letter for letter, value in opts.items() if value == x])
+    keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
-        "selects-outside-interval-root": min(roots),
-        "selects-lesser-qualifying-root": min(eligible),
-        "averages-qualifying-roots": sum(eligible) / len(eligible),
+        "selects-smaller-eligible-root": eligible[0],
+        "averages-eligible-roots": sum(eligible) / len(eligible),
+        "selects-larger-eligible-root": eligible[1],
     }
-    for d in item["distractors"]:
-        need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
+    for distractor in item["distractors"]:
+        need(
+            opts[distractor["option"]] == wrong[distractor["error"]],
+            f"{distractor['error']} does not reproduce",
+        )
     return record(
         "exact",
-        "cubic intersections and interval selection",
-        ["plot-and-read-intersections", "factor-and-verify-cubic"],
+        "read cubic intersections, filter by interval, and multiply",
+        ["plot-and-read-intersections", "factor-cubic-and-filter-roots"],
     )
 
 
@@ -337,7 +365,7 @@ def test_q22_key_and_parameter_mutations_fail() -> None:
     with pytest.raises(CheckFailure):
         check_q22(item)
     item = load("sat-3-m2-lower-q22")
-    item["params"]["positive_root_high"] = 3
+    item["params"]["quadratic_coefficient"] = -14
     with pytest.raises(CheckFailure):
         check_q22(item)
 

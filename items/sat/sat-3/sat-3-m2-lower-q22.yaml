@@ -20,62 +20,71 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: cubic-root-interval-selection
-  concept: nonlinear-equation-roots-and-constraints
-  evidence_kind: calculator-graph
-  direction: greatest-intersection-coordinate-in-interval
+  task_shape: expanded-cubic-intersection-product
+  concept: nonlinear-functions-and-interval-constraints
+  evidence_kind: graph-intersection-reads
+  direction: product-of-eligible-intersection-coordinates
 stem:
 - type: paragraph
   text: >-
-    The graphs of \(y=(x+2)(x-1)(x-7)\) and \(y=0\) intersect. What is the greatest x-coordinate of an intersection that satisfies \(0 < x < 8\)?
+    For \(h(x)=x^3-21x^2+131x-231\), where the paths have equal height when \(h(x)=0\),
+    what is the product of the positions strictly between 1 and 9?
+
 rationale:
 - type: paragraph
   text: >-
-    Choice D is correct. Graphing the two expressions shows intersections at x = −2, 1, and 7. Factoring the equation gives (x + 2)(x − 1)(x − 7) = 0, confirming all three x-coordinates. The interval 0 < x < 8 excludes −2 and keeps 1 and 7; the greater qualifying coordinate is 7.
+    Choice D is correct. Plot \(y=x^3-21x^2+131x-231\) and \(y=0\). The intersections occur at \((2,0)\), \((4,0)\), and \((9,0)\). Only the positions 3 and 7 are strictly between 1 and 9, so the requested product is \(3\cdot7=21\). Independently, \(x^3-21x^2+131x-231=(x-3)(x-7)(x-11)\), which gives the same three intersections and eligible product.
 - type: paragraph
   text: >-
-    Choice A is incorrect. It is the intersection at x = −2, which is outside the stated interval.
+    Choice A is incorrect. It reports the smaller eligible position, 3, and omits the other intersection.
 - type: paragraph
   text: >-
-    Choice B is incorrect. It is a qualifying intersection, but it is the lesser of the two in the interval.
+    Choice B is incorrect. It averages the eligible positions, \((3+7)/2=5\), instead of multiplying them.
 - type: paragraph
   text: >-
-    Choice C is incorrect. It is the average of the two qualifying coordinates, (1 + 7)/2 = 4, rather than the greatest one.
+    Choice C is incorrect. It reports the larger eligible position, 7, and omits the other intersection.
 distractors:
 - option: A
-  error: selects-outside-interval-root
-  note: Selects the root −2 even though it is below the lower endpoint 0.
+  error: selects-smaller-eligible-root
+  note: Reports the smaller eligible position, 3.
 - option: B
-  error: selects-lesser-qualifying-root
-  note: Selects 1, the lesser of the roots 1 and 7 inside the interval.
+  error: averages-eligible-roots
+  note: "Averages the eligible positions: (3+7)/2=5."
 - option: C
-  error: averages-qualifying-roots
-  note: Averages the two qualifying roots, so (1+7)/2=4.
-skeleton: Graph a cubic and zero, then select an intersection using an interval and an extremum.
+  error: selects-larger-eligible-root
+  note: "Reports the larger eligible position, 7."
+skeleton: Graph a cubic and zero, filter intersections by an interval, then multiply the eligible positions.
 params:
-  negative_root_magnitude: 2
-  positive_root_low: 1
-  positive_root_high: 7
-  lower: 0
-  upper: 8
-task: What is the greatest x-coordinate of an intersection that satisfies
+  cubic_degree: 3
+  quadratic_degree: 2
+  quadratic_coefficient: -21
+  linear_coefficient: 131
+  constant: -231
+  lower: 1
+  upper: 9
+  zero_level: 0
+task: what is the product of the positions strictly between 1 and 9?
 bindings:
 - in: stem
-  text: The graphs of \(y=(x+<<negative_root_magnitude>>)(x-<<positive_root_low>>)(x-<<positive_root_high>>)\) and \(y=0\) intersect. What is the greatest x-coordinate of an intersection that satisfies \(<<lower>> < x < <<upper>>\)?
+  text: >-
+    For \(h(x)=x^<<cubic_degree>><<quadratic_coefficient>>x^<<quadratic_degree>>+<<linear_coefficient>>x<<constant>>\),
+    where the paths have equal height when \(h(x)=<<zero_level>>\), what is the product of the positions strictly between <<lower>> and <<upper>>?
+- in: path
+  text: x^<<cubic_degree>><<quadratic_coefficient>>*x^<<quadratic_degree>>+<<linear_coefficient>>*x<<constant>>
+- in: path
+  text: '<<zero_level>>'
 options:
-  A: '-2'
-  B: '1'
-  C: '4'
-  D: '7'
+  A: '3'
+  B: '5'
+  C: '7'
+  D: '21'
 key: D
 calculator_path:
 - op: plot
-  expr: (x+2)*(x-1)*(x-7)
-  reads: cubic graph and its x-intercepts
+  expr: x^3-21*x^2+131*x-231
+  reads: Intersections at (3, 0), (7, 0), and (11, 0); eligible positions 3 and 7
 - op: plot
   expr: '0'
-  reads: horizontal axis and intersections
+  reads: Horizontal zero line through the intersections (3, 0), (7, 0), and (11, 0)
