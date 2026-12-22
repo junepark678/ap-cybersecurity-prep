@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q17
+slot:
+  number: 17
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: expand-and-solve-linear-inequality
+  concept: linear-inequality
+  evidence_kind: symbolic
+  direction: find-solution-set
+stem:
+- type: paragraph
+  text: For what values of x is the following inequality true? \(3(2x−5)−4\leq 2(x+7)−1\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Expanding gives 6x−15−4 ≤ 2x+14−1, or 6x−19 ≤ 2x+13. Subtracting 2x and adding
+    19 gives 4x ≤ 32, so x ≤ 8. Substitution at x=8 gives equality in the original inequality. As a second
+    check, x=0 satisfies the original inequality and lies in x≤8, while x=9 does not satisfy it and lies
+    outside.
+- type: paragraph
+  text: Choice B is incorrect. Gets boundary 8 but reverses the inequality even though division is by
+    positive 4.
+- type: paragraph
+  text: Choice C is incorrect. After reaching 4x≤32, adds 19 and 13 as 28 instead of 32, producing 4x≤28 and x≤7.
+- type: paragraph
+  text: Choice D is incorrect. Gets 4x≤32 but divides by 2 instead of dividing by the coefficient 4.
+distractors:
+- option: B
+  error: reverses-direction-without-negative-division
+  note: Gets boundary 8 but reverses the inequality even though division is by positive 4.
+- option: C
+  error: constant-arithmetic-error
+  note: After reaching 4x≤32, adds 19 and 13 as 28 instead of 32, producing 4x≤28 and x≤7.
+- option: D
+  error: fails-to-divide-coefficient
+  note: Gets 4x≤32 but divides by 2 instead of dividing by the coefficient 4.
+skeleton: Expand both sides of a linear inequality, collect variable and constant terms, and preserve
+  the inequality direction when dividing by a positive coefficient.
+params:
+  coef_left: 3
+  mult_left: 2
+  shift_left: 5
+  subtract_left: 4
+  coef_right: 2
+  shift_right: 7
+  subtract_right: 1
+task: For what values of x is the following inequality true?
+bindings:
+- in: stem
+  text: For what values of x is the following inequality true? \(<<coef_left>>(<<mult_left>>x−<<shift_left>>)−<<subtract_left>>\leq
+    <<coef_right>>(x+<<shift_right>>)−<<subtract_right>>\)?
+options:
+  A: x ≤ 8
+  B: x ≥ 8
+  C: x ≤ 7
+  D: x ≤ 16
+key: A
