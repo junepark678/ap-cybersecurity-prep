@@ -42,9 +42,9 @@ stem:
 - type: paragraph
   text: What is the strongest inference from Inez’s checks and proposed weeklong test?
 options:
-  A: She changed the door-side row’s watering and compared its soil with the inner row.
-  B: She moved the curled seedlings to a window and checked whether they recovered.
-  C: She asked workers to leave the door open and checked the seedlings once afterward.
+  A: The ribbon proves airflow caused the curling, since it lifted toward the seedlings whenever the door was open.
+  B: Closing the door for a week will show whether airflow matters, but cannot separate leaf cooling from soil drying.
+  C: Because the soil felt moist, airflow is ruled out as a cause of the curled seedlings.
   D: Watering is less likely; door airflow may explain curling, which her weeklong test could assess.
 key: D
 support:
@@ -58,22 +58,21 @@ rationale:
     ribbon's movement toward the curled seedlings links the open door with airflow there, and the
     proposed weeklong closed-door observation could test whether curling changes.
 - type: paragraph
-  text: Choice A is incorrect. Inez finds the schedules match and the soil moist; she does not alter
-    watering.
+  text: Choice A is incorrect. The ribbon’s direction is consistent with airflow reaching the seedlings,
+    but the observation does not prove airflow caused the curling.
 - type: paragraph
-  text: Choice B is incorrect. No seedlings are moved; the observed difference is near the service
-    door.
+  text: Choice B is incorrect. The proposed test changes whether the door is open, but neither leaf
+    cooling nor soil drying is measured, so it cannot distinguish those mechanisms.
 - type: paragraph
-  text: Choice C is incorrect. She proposes closing the door and recording results for a week, so
-    the plan could investigate airflow rather than confirm an effect from leaving it open once.
+  text: Choice C is incorrect. Moist soil weakens a watering explanation, but does not rule out airflow;
+    the ribbon moved toward the curled seedlings when the door was open.
 distractors:
 - option: A
-  error: invented-watering-change
-  note: Inez finds the schedules match and the soil moist; she does not alter watering.
+  error: treats-correlation-as-proof
+  note: Ribbon movement is consistent with airflow reaching the seedlings, but does not prove airflow caused the curling.
 - option: B
-  error: invented-relocation
-  note: No seedlings are moved; the observed difference is near the service door.
+  error: claims-unmeasured-mechanisms-separated
+  note: The weeklong door test measures curling, not leaf cooling or soil drying separately.
 - option: C
-  error: reversed-proposed-test
-  note: She proposes closing the door and recording results for a week, so the plan could investigate
-    airflow rather than confirm an effect from leaving it open once.
+  error: overreads-moisture-check
+  note: Moist soil weakens a watering explanation but does not rule out airflow; the ribbon moved toward the curled seedlings.
