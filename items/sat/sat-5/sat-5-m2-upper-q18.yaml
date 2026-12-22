@@ -30,7 +30,7 @@ fingerprint:
   direction: evaluate-expression
 stem:
 - type: paragraph
-  text: The identity (x+5)(x−2)+(3x+1)(x+3)=4x²+13x−7 holds for every value of x. What is the value of 2a+3b?
+  text: The identity (x+a)(x−2)+(bx+1)(x+3)=4x²+13x−7 holds for every value of x, where a and b are constants. What is the value of 2a+3b?
 rationale:
 - type: paragraph
   text: 'Expanding the left side gives (1+b)x²+(a+3b−1)x+(3−2a). Matching coefficients with 4x²+13x−7 gives b=3 from the x² coefficients and a=5 from the constants; the x coefficients agree because 5+9−1=13. Therefore 2a+3b=2(5)+3(3)=19.'
@@ -46,8 +46,6 @@ distractors:
   note: Setting b=4 instead of 3 from 1+b=4, while using a=5 from the constant terms, gives 2a+3b=22.
 skeleton: Expand, match coefficients in an identity, and combine the two determined parameters.
 params:
-  a: 5
-  b: 3
   c: 2
   d: 1
   e: 3
@@ -57,6 +55,6 @@ params:
 task: What is the value of 2a+3b?
 bindings:
 - in: stem
-  text: The identity (x+<<a>>)(x−<<c>>)+(<<b>>x+<<d>>)(x+<<e>>)=<<f>>x²+<<g>>x−<<h>> holds for every value of x. What is the value of 2a+3b?
+  text: The identity (x+a)(x−<<c>>)+(bx+<<d>>)(x+<<e>>)=<<f>>x²+<<g>>x−<<h>> holds for every value of x, where a and b are constants. What is the value of 2a+3b?
 key:
 - '19'
