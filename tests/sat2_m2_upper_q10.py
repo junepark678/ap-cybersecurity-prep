@@ -33,9 +33,9 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "The graph shows one input where g(x)=<<level>> and the vertex of the parabola. "
                 "What is the sum of the x-coordinate of the vertex and the two inputs "
-                "where g(x)=<<level>>?",
+                "where g(x)=<<level>>? The graph marks one such input and the vertex; "
+                "the curve shows the other input.",
             ),
             checks.bound("figure", "-<<a>>*(x-<<h>>)*(x-<<h>>)+<<k>>", "curves.g.expr"),
             checks.bound("figure", "g", "curves.g.label"),
@@ -52,22 +52,22 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item["figure"]["long_description"] == sat_figures.describe_long(spec),
         "generated marked-point description differs",
     )
-    # Reflect -4 across x=-1; independently solve the level equation.
+    # Reflect -4 across x=-1; independently solve the level equation and use the root-sum shortcut.
     reflected = 2 * h - (-4)
     offset_squared = k - level
     checks.need(offset_squared == 9, "level offset calculation changed")
     solved = h + 3
     checks.need(reflected == solved == 2, "symmetry and equation disagree")
     answer = h + (-4) + solved
+    checks.need(answer == 3 * h, "symmetric-input sum shortcut differs")
     options = checks.numeric_options(item)
     checks.need(
-        options
-        == {"A": Fraction(-11), "B": Fraction(-3), "C": Fraction(1), "D": Fraction(7)},
+        options == {"A": Fraction(-5), "B": Fraction(-3), "C": Fraction(1), "D": Fraction(7)},
         "options changed",
     )
     checks.keyed(item, [key for key, value in options.items() if value == answer])
     wrong = {
-        "reflection-arithmetic-error": Fraction(-11),
+        "omits-unmarked-level-input": Fraction(-5),
         "omits-known-input": Fraction(1),
         "adds-coordinate-magnitudes": Fraction(7),
     }
