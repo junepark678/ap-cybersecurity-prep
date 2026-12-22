@@ -24,56 +24,53 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: nonlinear-system-selected-intersection
+  task_shape: absolute-value-horizontal-line-intersections
   concept: nonlinear-system-two-variable
   evidence_kind: calculator-plots
-  direction: select-positive-intersection-coordinate
+  direction: sum-intersection-inputs
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^2\) and \(y=2x+3\) intersect at two points. What is the positive \(x\)-coordinate of an intersection?
+  text: The graphs of \(y=|x-2|\) and \(y=3\) intersect at two points. What is the sum of their \(x\)-coordinates?
 rationale:
 - type: paragraph
-  text: Choice B is correct. At an intersection, x² = 2x + 3, so (x − 3)(x + 1) = 0. The intersections have x-coordinates 3 and −1; the positive one is 3. Substitution gives y = 9 at x = 3, and y = 1 at x = −1, confirming both points.
+  text: Choice B is correct. The horizontal line y = 3 meets the graph of y = |x − 2| where |x − 2| = 3, at x = −1 and x = 5. Their sum is −1 + 5 = 4. The symmetry about x = 2 also gives the sum as 2 × 2 = 4.
 - type: paragraph
-  text: Choice A is incorrect. Uses the line's y-intercept, 3, as the positive x-coordinate's value but reduces it to 1 by subtracting the unit root magnitude.
+  text: Choice A is incorrect. Reports the vertex's x-coordinate, 2, minus the unit magnitude of the negative intersection, 1, instead of adding both intersection inputs.
 - type: paragraph
-  text: Choice C is incorrect. Reports the line's y-intercept, 3, plus the positive intersection's x-coordinate, 3, minus 1, giving 5.
+  text: Choice C is incorrect. Squares the horizontal line's height, 3, rather than adding the two intersection inputs.
 - type: paragraph
-  text: Choice D is incorrect. Reports the output y = 9 at the positive intersection instead of its x-coordinate.
+  text: Choice D is incorrect. Doubles the positive intersection input, 5, and adds the vertex input, 2, rather than adding the two intersection inputs.
 distractors:
 - option: A
-  error: subtracts-root-magnitude-from-intercept
-  note: Uses 3 − |−1| − 1 = 1 rather than selecting the positive root.
+  error: counts-only-right-branch
+  note: "Reports the vertex x-coordinate minus the magnitude of the negative input: 2 − 1 = 1."
 - option: C
-  error: mixes-intercept-and-root
-  note: "Adds the line intercept and positive root, then subtracts 1: 3 + 3 − 1 = 5."
+  error: adds-positive-input-and-height
+  note: "Squares the line height: 3² = 9."
 - option: D
-  error: doubles-intercept-root-sum
-  note: "Doubles the intercept plus positive root and subtracts 5: y = 9 at x = 3."
-skeleton: Compare a quadratic graph with a line, solve for both intersections, and select the positive input.
+  error: adds-vertex-and-positive-input-and-height
+  note: "Doubles the positive input and adds the vertex input: 2 × 5 + 2 × 2 = 14."
+skeleton: Graph an absolute-value function and a horizontal line, then add the inputs of the two intersections.
 params:
-  m: 2
-  b: 3
-task: What is the positive \(x\)-coordinate of an intersection?
+  h: 2
+  k: 3
+task: What is the sum of their \(x\)-coordinates?
 bindings:
 - in: stem
-  text: The graphs of \(y=x^2\) and \(y=<<m>>x+<<b>>\) intersect at two points. What is the positive \(x\)-coordinate of an intersection?
+  text: The graphs of \(y=|x-<<h>>|\) and \(y=<<k>>\) intersect at two points. What is the sum of their \(x\)-coordinates?
 options:
-  A: −1
-  B: '3'
-  C: '5'
-  D: '9'
+  A: '1'
+  B: '4'
+  C: '9'
+  D: '14'
 key: B
 calculator_path:
 - op: plot
-  expr: x^2
-  reads: parabola y = x squared
+  expr: abs(x-2)
+  reads: absolute-value graph y = |x − 2|
 - op: plot
-  expr: 2*x+3
-  reads: line y = 2x + 3
+  expr: '3'
+  reads: horizontal line y = 3
 - op: evaluate
-  expr: (2+sqrt(4+12))/2
-  reads: '3'
-- op: evaluate
-  expr: 3^2
-  reads: '9'
+  expr: (2-3)+(2+3)
+  reads: 'sum of intersection inputs: (2 − 3) + (2 + 3) = 4'
