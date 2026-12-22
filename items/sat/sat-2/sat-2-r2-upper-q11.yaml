@@ -52,16 +52,14 @@ stem:
 - type: paragraph
   text: Which statement accurately describes both the pooled comparison and the comparison near the window?
 options:
-  A: Near the window, daily watering had a two-survivor lead; away from the window, every-third-day
-    watering had an eight-survivor lead, leaving every-third-day watering with a six-survivor pooled
-    lead (8 − 2).
-  B: Near the window, every-third-day watering had a two-survivor lead; away from the window, it had
-    an eight-survivor lead, giving it a ten-survivor pooled lead (8 + 2).
-  C: Near the window, daily watering had a two-survivor lead; away from the window, every-third-day
-    watering had an eight-survivor lead, giving every-third-day watering a ten-survivor pooled lead
-    (8 + 2).
-  D: Near the window, every-third-day watering had a two-survivor lead; away from the window, it had
-    an eight-survivor lead, leaving it with a six-survivor pooled lead (8 − 2).
+  A: Near the window, daily watering had a two-survivor lead, and every-third-day watering led by six
+    survivors overall.
+  B: Near the window, every-third-day watering had a two-survivor lead, and it led by ten survivors
+    overall.
+  C: Near the window, daily watering had a two-survivor lead, and every-third-day watering led by ten
+    survivors overall.
+  D: Near the window, every-third-day watering had a two-survivor lead, and it led by six survivors
+    overall.
 key: A
 support:
   quotes:
@@ -71,22 +69,19 @@ support:
   - 'The method for assigning seedlings to watering schedules within each placement was not specified.'
 rationale:
 - type: paragraph
-  text: Choice A is correct. Near the window, daily watering has a margin of two survivors, while away
-    from the window every-third-day watering has a margin of eight. Because those margins favor opposite
-    schedules, the pooled margin is found by subtracting the smaller from the larger, leaving six in
-    favor of every-third-day watering. The table and passage provide these two comparisons; no causal
-    conclusion follows from the observed counts.
+  text: Choice A is correct. Near the window, daily watering had a two-survivor lead, and every-third-day
+    watering led by six survivors overall. The table supports both comparisons; the counts do not
+    establish that the watering schedule caused the difference.
 - type: paragraph
-  text: Choice B is incorrect. The pooled arithmetic is consistent with two margins favoring the same
-    schedule, but the near-window comparison favors daily watering, not every-third-day watering.
+  text: Choice B is incorrect. Its pooled outcome matches the table, but the near-window comparison
+    favors daily watering, not every-third-day watering.
 - type: paragraph
-  text: Choice C is incorrect. The near-window direction is accurate, but the two placement margins
-    favor opposite schedules. They offset in the pooled comparison; adding them overstates the pooled
-    margin.
+  text: Choice C is incorrect. The near-window comparison is accurate, but the pooled lead is six
+    survivors for every-third-day watering, not ten. The near-window and away-from-window comparisons
+    favor opposite schedules, so their margins offset in the pooled comparison.
 - type: paragraph
-  text: Choice D is incorrect. The away-from-window comparison favors every-third-day watering, but
-    near the window the daily schedule has the lead. The two margins therefore do not both favor
-    every-third-day watering, and the near-window direction in this choice is reversed.
+  text: Choice D is incorrect. The pooled outcome matches the table, but near the window daily watering
+    had the lead, so the near-window direction is reversed.
 distractors:
   - option: B
     error: reverses-near-window-comparison
@@ -96,4 +91,4 @@ distractors:
     note: The near-window and away-from-window margins favor opposite schedules, so the margins offset rather than add.
   - option: D
     error: subtracts-same-direction-margins
-    note: The stated near-window and away-from-window leads both favor every-third-day watering, so they would add rather than offset.
+    note: The pooled lead is correct, but the near-window comparison is reversed; daily watering had the lead there.
