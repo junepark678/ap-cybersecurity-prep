@@ -24,53 +24,56 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: find-discounted-price
-  concept: percentage-decrease
-  evidence_kind: contextual-price
-  direction: find-sale-price
+  task_shape: recover-original-after-adjustments
+  concept: successive-percentages
+  evidence_kind: contextual-water-use
+  direction: reverse-adjustments
 stem:
 - type: paragraph
-  text: A jacket originally costs 225 dollars. During a sale, its price is reduced by 20% of the original
-    price. What is its sale price, in dollars?
+  text: A greenhouse's weekly water use increased by 20% after an irrigation change, then decreased
+    by 10% after a repair. After these changes, it used 2700 liters per week. What was its
+    weekly water use before the irrigation change, in liters?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The discount is 20% of 225, or 45, so the sale price is 225 − 45 = 180 dollars.
-    Equivalently, 80% of the original price remains, and 225 × 0.80 = 180.
+  text: "Choice B is correct. Undo the 10% decrease first, giving 2,700 ÷ 0.90 = 3,000 liters. Then undo the
+    20% increase: 3,000 ÷ 1.20 = 2,500 liters. Equivalently, the changes leave 1.20 × 0.90 = 1.08 of
+    the original use, and 2,700 ÷ 1.08 = 2,500."
 - type: paragraph
-  text: 'Choice A is incorrect. Subtracts 24% instead of 20%: 225 × 0.76 = 171.'
+  text: Choice A is incorrect. Undoing only the 20% increase gives 2,700 ÷ 1.20 = 2,250, so the later
+    decrease has not also been reversed.
 - type: paragraph
-  text: 'Choice C is incorrect. Finds 20% of 160 rather than of the original price: 225 − 0.20(160) =
-    193.'
+  text: Choice C is incorrect. Reports the final weekly use, 2,700 liters, without reversing either change.
 - type: paragraph
-  text: Choice D is incorrect. Reports the original price without applying the discount.
+  text: Choice D is incorrect. Undoing only the 10% decrease gives 2,700 ÷ 0.90 = 3,000, so the earlier
+    increase has not also been reversed.
 distractors:
 - option: A
-  error: uses-wrong-percent
-  note: 'Subtracts 24% instead of 20%: 225 × 0.76 = 171.'
+  error: reverses-only-increase
+  note: Undoing only the 20% increase gives 2,700 ÷ 1.20 = 2,250.
 - option: C
-  error: uses-wrong-base
-  note: 'Finds 20% of 160 rather than of the original price: 225 − 0.20(160) = 193.'
+  error: reports-final-use
+  note: Reports 2,700 liters without reversing either change.
 - option: D
-  error: ignores-discount
-  note: Reports the original price without applying the discount.
-skeleton: Find a percentage discount of an original price and subtract it from the original price.
+  error: reverses-only-decrease
+  note: Undoing only the 10% decrease gives 2,700 ÷ 0.90 = 3,000.
+skeleton: Reverse two successive percentage adjustments to recover an original quantity.
 params:
-  price: 225
-  pct: 20
-task: What is its sale price, in dollars?
+  increase: 20
+  decrease: 10
+  final: 2700
+task: What was its weekly water use before the irrigation change, in liters?
 bindings:
 - in: stem
-  text: A jacket originally costs <<price>> dollars. During a sale, its price is reduced by <<pct>>% of
-    the original price. What is its sale price, in dollars?
+  text: A greenhouse's weekly water use increased by <<increase>>% after an irrigation change, then decreased by <<decrease>>% after a repair. After these changes, it used <<final>> liters per week. What was its weekly water use before the irrigation change, in liters?
 - in: path
-  text: <<price>>*(1-<<pct>>/100)
+  text: <<final>>/(1-<<decrease>>/100)/(1+<<increase>>/100)
 options:
-  A: '171'
-  B: '180'
-  C: '193'
-  D: '225'
+  A: '2250'
+  B: '2500'
+  C: '2700'
+  D: '3000'
 key: B
 calculator_path:
 - op: evaluate
-  expr: 225*(1-20/100)
-  reads: the sale price is 180 dollars
+  expr: 2700/(1-10/100)/(1+20/100)
+  reads: the original weekly water use is 2,500 liters
