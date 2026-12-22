@@ -40,24 +40,27 @@ def q19():
     )
     second_mins = Fraction(rate1 * total_mins + excess, rate1 + rate2)
     first_mins = total_mins - second_mins
-    need(first_mins == 5 and second_mins == 5, "schedule inference changed")
-    first_fill = rate1 * first_mins
-    second_fill = rate2 * second_mins
+    need(first_mins == 6 and second_mins == 4, "schedule inference changed")
+    first_fill, second_fill = rate1 * first_mins, rate2 * second_mins
     need(second_fill - first_fill == excess, "weighted delivery relation is not satisfied")
     delivered = first_fill + second_fill
     remaining = delivered * (1 - Fraction(drained, denominator))
     answer = remaining / lpg
-    alternate = (first_fill / lpg + second_fill / lpg) * (
-        1 - Fraction(drained, denominator)
-    )
+    alternate = (first_fill / lpg + second_fill / lpg) * (1 - Fraction(drained, denominator))
     need(answer == alternate, "convert-first and drain-first methods disagree")
     need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "B": Fraction(delivered - Fraction(drained, denominator), lpg),
-        "C": Fraction(delivered, lpg),
-        "D": remaining * lpg,
+        "B": Fraction((rate1 + rate2) * total_mins / 2, lpg) * (
+            1 - Fraction(drained, denominator)
+        ),
+        "C": Fraction(
+            (rate1 * second_mins + rate2 * first_mins)
+            * (1 - Fraction(drained, denominator)),
+            lpg,
+        ),
+        "D": Fraction(delivered, lpg),
     }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q19 distractor {letter} does not reproduce")
@@ -67,10 +70,8 @@ def q19():
         f"x+y={total_mins}; {rate1}x and {rate2}y differ by {excess}; "
         f"x={first_mins}, y={second_mins}; {delivered} L × "
         f"(1−{drained}/{denominator}) ÷ {lpg}={answer}",
-        [
-            "solve the time and weighted-volume relations",
-            "apply drain and conversion in either order",
-        ],
+        ["solve the time and weighted-volume relations",
+         "apply drain and conversion in either order"],
         [answer],
     )
 
@@ -304,10 +305,7 @@ def test_changed_parameter_is_rejected():
                 ),
                 bound(
                     "path",
-                    "(<<rate1>>*((<<rate2>>*<<total_mins>>-<<second_more_liters>>)/"
-                    "(<<rate1>>+<<rate2>>))+<<rate2>>*((<<rate1>>*<<total_mins>>+"
-                    "<<second_more_liters>>)/(<<rate1>>+<<rate2>>)))*(1-<<drained>>/"
-                    "<<drain_denominator>>)/<<liters_per_gallon>>",
+                    "(<<rate1>>*((<<rate2>>*<<total_mins>>-<<second_more_liters>>)/(<<rate1>>+<<rate2>>))+<<rate2>>*((<<rate1>>*<<total_mins>>+<<second_more_liters>>)/(<<rate1>>+<<rate2>>)))*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>",
                 ),
             ],
         )
