@@ -57,7 +57,11 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     for distractor in item["distractors"]:
         if distractor["error"] == "reports-horizontal-coordinate":
-            checks.need(opts[distractor["option"]] == 0, "horizontal-coordinate error changed")
+            checks.need(opts[distractor["option"]] == 0, "x-intercept y-coordinate error changed")
+            checks.need(
+                (-(3) - h) ** power - k == 0 and (5 - h) ** power - k == 0,
+                "reported zero is not the y-coordinate of either x-intercept",
+            )
         else:
             checks.need(
                 opts[distractor["option"]] == wrong[distractor["error"]], "distractor changed"
@@ -96,7 +100,7 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [letter for letter, value in opts.items() if value == boundary])
     wrong = {
         "stops-after-addition": Fraction(12),
-        "subtracts-constant": Fraction(28),
+        "ignores-constant": Fraction(28),
         "constant-arithmetic-slip": Fraction(29),
     }
     for distractor in item["distractors"]:
@@ -140,9 +144,9 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == area])
     wrong = {
-        "adds-side-lengths": Fraction(13),
-        "misreads-side-label": Fraction(24),
-        "squares-longer-side": Fraction(45),
+        "squares-shorter-side": Fraction(25),
+        "uses-perimeter": Fraction(26),
+        "squares-longer-side": Fraction(64),
     }
     for distractor in item["distractors"]:
         checks.need(
