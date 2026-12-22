@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q09
+slot:
+  number: 9
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: find-circle-area-from-equation
+  concept: standard-circle-form
+  evidence_kind: equation-parameters
+  direction: calculate-area
+stem:
+- type: paragraph
+  text: A circle is defined by (x − 2)^2 + (y + 1)^2 = 49. What is its area?
+rationale:
+- type: paragraph
+  text: Choice C is correct. In standard form, the constant 49 is r², so the radius is 7 and the area
+    is π(7)² = 49π. Independently, the circle equation gives radius squared directly as 49; area is π
+    times radius squared, again 49π.
+- type: paragraph
+  text: 'Choice A is incorrect. Subtracts the center-coordinate magnitudes 2 and 1 from the stated squared
+    radius, then squares the result: (7 − 2 − 1)²π = 16π.'
+- type: paragraph
+  text: 'Choice B is incorrect. Subtracts the x-coordinate magnitude 2 from the radius 7, then squares:
+    (7 − 2)²π = 25π.'
+- type: paragraph
+  text: Choice D is incorrect. Adds 1 to the radius 7 before squaring, giving (7 + 1)²π = 64π.
+distractors:
+- option: A
+  error: subtracts-center-coordinates
+  note: 'Subtracts the center-coordinate magnitudes 2 and 1 from the stated squared radius, then squares
+    the result: (7 − 2 − 1)²π = 16π.'
+- option: B
+  error: subtracts-one-center-coordinate
+  note: 'Subtracts the x-coordinate magnitude 2 from the radius 7, then squares: (7 − 2)²π = 25π.'
+- option: D
+  error: adds-one-to-radius
+  note: Adds 1 to the radius 7 before squaring, giving (7 + 1)²π = 64π.
+skeleton: Read the squared radius from a circle equation and use the area formula.
+params:
+  h: 2
+  k: 1
+  r2: 49
+task: What is its area?
+bindings:
+- in: stem
+  text: A circle is defined by (x − <<h>>)^2 + (y + <<k>>)^2 = <<r2>>. What is its area?
+options:
+  A: 16π
+  B: 25π
+  C: 49π
+  D: 64π
+key: C
