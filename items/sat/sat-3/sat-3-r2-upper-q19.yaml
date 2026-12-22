@@ -20,8 +20,9 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author
+    for this form; no published, practice or public-domain material was consulted, quoted
+    or adapted.
 fingerprint:
   task_shape: sentence-conventions
   concept: printmaking-prevent-gerund
@@ -30,48 +31,50 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a printmaking workshop, an instructor demonstrates how a carved block transfers ink to paper.
-    Students inspect the shallow grooves, roll ink across the raised surface, and press a sheet
-    onto the block. Even a trace of an earlier color can muddy a later impression, so each tool
-    must be cleaned before the next ink is applied. The class uses separate cloths for the block
-    and roller and checks the grooves under a bright lamp. These steps keep the edges of each printed
-    shape crisp. ______  The instructor explains that dried pigment can lodge in the deepest cuts,
-    where the next sheet may pick it up unexpectedly. Students rinse the tools, dry them thoroughly,
-    and inspect their surfaces before returning them to the shared table. They keep a sample print
-    from each color sequence to check whether the cleaning routine is working.
+  - In a printmaking class, students clean a carved block between colors. Dried pigment can
+    lodge in its grooves and mark the next sheet. They compare successive prints to assess
+    the routine. ______ A final inspection can catch residue left on the block.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Which choice completes the text so that it conforms to the conventions of Standard
+    English?
 options:
-  A: Careful cleaning keeps the next color distinct and prevents residue to collect in the grooves.
-  B: Careful cleaning keeps the next color distinct and prevents residue from collecting in the
-    grooves.
-  C: Careful cleaning keeps the next color distinct and prevents residue from collect in the grooves.
-  D: Careful cleaning keeps the next color distinct and prevents residue from being collect in the
-    grooves.
+  A: The rinse-and-dry sequence, along with a final inspection, prevent pigment from collecting
+    in the grooves.
+  B: The rinse-and-dry sequence, along with a final inspection, prevents pigment from collecting
+    in the grooves.
+  C: The rinse-and-dry sequence, along with a final inspection, prevents pigment to collect
+    in the grooves.
+  D: The rinse-and-dry sequence, along with a final inspection, prevent pigment to collect
+    in the grooves.
 key: B
 support:
   quotes:
-  - each tool must be cleaned before the next ink is applied
-  convention: gerund-complement-after-prevent
+  - Dried pigment can lodge in its grooves and mark the next sheet
+  - A final inspection can catch residue left on the block
+  convention: agreement-and-gerund-complement-after-prevent
 rationale:
 - type: paragraph
-  text: Choice B is correct. After the object residue, prevents takes the construction from plus
-    the gerund collecting.
+  text: Choice B is correct. Sequence is the singular subject; the along-with phrase does
+    not change its number, so the verb is prevents. Prevent then takes from plus the gerund
+    collecting.
 - type: paragraph
-  text: Choice A is incorrect. Prevents residue is followed by from collecting, not an infinitive
-    with to.
+  text: Choice A is incorrect. The subject sequence is singular, so it takes prevents, even
+    with the plural-sounding inspection phrase nearby.
 - type: paragraph
-  text: Choice C is incorrect. The preposition from requires the gerund collecting here.
+  text: Choice C is incorrect. Sequence takes prevents, but prevent requires from before the
+    gerund collecting.
 - type: paragraph
-  text: Choice D is incorrect. The passive phrase requires collected after being, not collect.
+  text: Choice D is incorrect. It uses the plural verb prevent with singular sequence and
+    also omits from before collecting.
 distractors:
 - option: A
-  error: infinitive-complement
-  note: Prevents residue is followed by from collecting, not an infinitive with to.
+  error: intervening-phrase-agreement
+  note: The singular subject sequence takes prevents; the along-with phrase does not change
+    its number.
 - option: C
-  error: base-form-after-preposition
-  note: The preposition from requires the gerund collecting here.
+  error: missing-preposition-before-gerund
+  note: Prevent takes from before the gerund collecting.
 - option: D
-  error: participle-after-being
-  note: The passive phrase requires collected after being, not collect.
+  error: agreement-and-complement
+  note: Sequence takes prevents, and prevent takes from before collecting.

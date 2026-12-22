@@ -20,8 +20,9 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author
+    for this form; no published, practice or public-domain material was consulted, quoted
+    or adapted.
 fingerprint:
   task_shape: sentence-conventions
   concept: ash-moisture-intervening-phrase
@@ -30,52 +31,51 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A botanist studying plants on a volcanic slope compares seedlings growing in ash with others
-    planted in nearby soil. Ash holds little water but contains minerals released as rock breaks
-    down. In a controlled trial, the botanist tracks moisture and mineral levels separately and
-    records plant growth at regular intervals. At the end of each week, the measurements are checked
-    against the seedlings' height and leaf count. The botanist wants to describe the trend in water
-    availability across the ash plots, using the mineral analysis as an additional observation rather
-    than as the main measure. ______  Several seedlings per plot are measured so one unusual plant
-    does not determine the pattern. The moisture readings are compared across weeks, while the mineral
-    analysis records a separate property of the ash. The botanist will report the water trend alongside
-    growth observations.
+  - A botanist tracks seedlings in three ash plots. Each week, the team records moisture and
+    minerals separately and measures plant height. The report describes water availability
+    across plots, with minerals as a separate observation. ______ Measurements continue through
+    the final week.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Which choice completes the text so that it conforms to the conventions of Standard
+    English?
 options:
-  A: The moisture readings from ash, together with the mineral analysis, indicates a steady decline
-    over time.
-  B: The moisture readings from ash, together with the mineral analysis, indicating a steady decline
-    over time.
-  C: The moisture readings from ash, together with the mineral analysis, has indicated a steady
-    decline over time.
-  D: The moisture readings from ash, together with the mineral analysis, indicate a steady decline
-    over time.
+  A: The weekly moisture readings for each of the three plots, together with a summary of
+    mineral levels, shows a decline during the trial.
+  B: The weekly moisture readings for each of the three plots, together with a summary of
+    mineral levels, showing a decline during the trial.
+  C: The weekly moisture readings for each of the three plots, together with a summary of
+    mineral levels, has shown a decline during the trial.
+  D: The weekly moisture readings for each of the three plots, together with a summary of
+    mineral levels, show a decline during the trial.
 key: D
 support:
   quotes:
-  - tracks moisture and mineral levels separately
-  - The moisture readings from ash, together with the mineral analysis, indicate a steady decline
-    over time.
-  convention: subject-verb-agreement-with-intervening-phrase
+  - Each week, the team records moisture and minerals separately and measures plant height
+  - Measurements continue through the final week
+  convention: agreement-with-intervening-phrase-and-present-verb
 rationale:
 - type: paragraph
-  text: Choice D is correct. Readings is the head of the subject and is plural; the intervening
-    together-with phrase does not control agreement.
+  text: Choice D is correct. Readings is the plural head of the subject; the intervening together-with
+    phrase does not control agreement. The trial is ongoing, so the simple present show states
+    its current pattern and supplies a finite predicate.
 - type: paragraph
-  text: Choice A is incorrect. Plural readings requires indicate.
+  text: Choice A is incorrect. It uses singular shows with the plural head readings; the supplementary
+    summary does not make the subject singular.
 - type: paragraph
-  text: Choice B is incorrect. Indicating does not provide a finite main verb for the sentence.
+  text: Choice B is incorrect. Showing is nonfinite and leaves the sentence without a main
+    verb.
 - type: paragraph
-  text: Choice C is incorrect. Plural readings takes have indicated, not has indicated.
+  text: Choice C is incorrect. The singular auxiliary has does not agree with the plural head
+    readings.
 distractors:
 - option: A
-  error: plural-subject-singular-verb
-  note: Plural readings requires indicate.
+  error: plural-head-with-singular-verb
+  note: Readings is the plural head; the intervening supplementary phrase does not make it
+    singular.
 - option: B
   error: nonfinite-predicate
-  note: Indicating does not provide a finite main verb for the sentence.
+  note: Showing cannot serve as the sentence’s finite main verb.
 - option: C
-  error: plural-subject-singular-auxiliary
-  note: Plural readings takes have indicated, not has indicated.
+  error: plural-head-with-singular-auxiliary
+  note: Readings is plural and takes have, not has.
