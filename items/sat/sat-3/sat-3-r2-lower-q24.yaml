@@ -24,53 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-selection
-  concept: general-finding-and-concrete-instance
-  evidence_kind: generalization-followed-by-instance
-  direction: illustrate
+  concept: interior-improvement-with-exterior-bottleneck
+  evidence_kind: success-qualified-by-remaining-obstacle
+  direction: concede-limitation
 passage:
   kind: text
   paragraphs:
   - A city planning team cataloged small changes that made an old rail depot easier to adapt for
     public use. The report found that improvements to interior doors made carrying supplies easier.
-    ______, after crews installed a broad lever at the storeroom, volunteers could open the door
-    while carrying boxes.
+    After crews installed a broad lever at the storeroom, volunteers could open the door while carrying
+    boxes. ______, the narrow exterior entrance still forced delivery carts to wait while workers
+    moved supplies through it. The team recommended widening that entrance in a later phase.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: By contrast
-  B: For example
-  C: In sequence
-  D: In conclusion
+  A: For that reason
+  B: Even so
+  C: Meanwhile
+  D: In addition
 key: B
 support:
   quotes:
   - The report found that improvements to interior doors made carrying supplies easier.
-  - after crews installed a broad lever at the storeroom, volunteers could open the door while carrying
-    boxes.
+  - volunteers could open the door while carrying boxes.
+  - the narrow exterior entrance still forced delivery carts to wait while workers moved supplies
+    through it.
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The sentence gives a specific instance of the report’s general finding:
-    the storeroom lever made a door easier to use while carrying supplies.'
+  text: Choice B is correct. The storeroom lever improved one interior door, yet the exterior entrance
+    remained a bottleneck. Even so signals this concession.
 - type: paragraph
-  text: Choice A is incorrect. The storeroom case supports rather than contrasts with the report’s
-    finding.
+  text: Choice A is incorrect. The narrow entrance is a remaining obstacle, not a result caused
+    by the storeroom lever.
 - type: paragraph
-  text: Choice C is incorrect. After orders the lever installation and its later use within the
-    example. In sequence would signal the next stage of an account, but the preceding sentence gives
-    a general finding that this example illustrates.
+  text: Choice C is incorrect. The final sentence describes a continuing limitation after the lever
+    installation, not a separate event happening at the same time.
 - type: paragraph
-  text: Choice D is incorrect. The passage continues with a specific instance instead of summing
-    up the report.
+  text: Choice D is incorrect. The narrow entrance qualifies the success of the interior change
+    rather than adding another improvement.
 distractors:
 - option: A
   error: unsupported-contrast
-  note: The storeroom case supports rather than contrasts with the report’s finding.
+  note: The narrow entrance is a remaining obstacle, not a result caused by the storeroom lever.
 - option: C
   error: sequence-within-example
-  note: After orders the lever installation and its later use within the example. In sequence would
-    signal the next stage of an account, but the preceding sentence gives a general finding that
-    this example illustrates.
+  note: The final sentence describes a continuing limitation after the lever installation, not a
+    separate event happening at the same time.
 - option: D
   error: conclusion-mismatch
-  note: The passage continues with a specific instance instead of summing up the report.
+  note: The narrow entrance qualifies the success of the interior change rather than adding another
+    improvement.
