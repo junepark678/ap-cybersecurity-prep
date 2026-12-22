@@ -41,8 +41,7 @@ rationale:
 - type: paragraph
   text: 'Choice B is incorrect. Uses the hypotenuse as the height: (10 × 26) ÷ 2 = 130.'
 - type: paragraph
-  text: Choice C is incorrect. Subtracts the squares in the wrong order, using √(26² + 10²) = √776 ≈ 27.9
-    and rounding the missing leg to 28; then (10 × 28) ÷ 2 = 140.
+  text: 'Choice C is incorrect. Adds the squares instead of subtracting them: √(26² + 10²) = √776 ≈ 27.9. Rounding the missing leg to 28 gives (10 × 28) ÷ 2 = 140.'
 - type: paragraph
   text: Choice D is incorrect. Adds the given leg and hypotenuse to estimate the missing leg, 10 + 26
     = 36, then calculates (10 × 36) ÷ 2 = 180.
