@@ -24,57 +24,58 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: constrained-quadratic-line-intersection
-  concept: quadratic-and-linear-intersection
+  task_shape: cubic-root-interval-selection
+  concept: nonlinear-equation-roots-and-constraints
   evidence_kind: calculator-graph
-  direction: select-intersection-coordinate
+  direction: greatest-intersection-coordinate-in-interval
 stem:
 - type: paragraph
   text: >-
-    The graphs of \(y=x^2+<<quad_c>>\) and \(y=6x-6\) intersect. Which x-coordinate is at an intersection where \(x< <<bound>>\)?
+    The graphs of \(y=(x+2)(x-1)(x-7)\) and \(y=0\) intersect. What is the greatest x-coordinate of an intersection that satisfies \(0 < x < 8\)?
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. Set the plotted expressions equal: x²+2=6x−6, so x²−6x+8=0=(x−2)(x−4). The intersections have x-coordinates 2 and 4; only 2 satisfies x< <<bound>>. The graph crossings are (2,6) and (4,18), confirming the selected coordinate; substitution at x=2 gives 6 from both expressions.
+    Choice D is correct. Graphing the two expressions shows intersections at x = −2, 1, and 7. Factoring the equation gives (x + 2)(x − 1)(x − 7) = 0, confirming all three x-coordinates. The interval 0 < x < 8 excludes −2 and keeps 1 and 7; the greater qualifying coordinate is 7.
 - type: paragraph
   text: >-
-    Choice B is incorrect. It reports the other intersection x-coordinate, 4, which fails x< <<bound>>.
+    Choice A is incorrect. It is the intersection at x = −2, which is outside the stated interval.
 - type: paragraph
   text: >-
-    Choice C is incorrect. It reports y=6 at the eligible intersection instead of x=2.
+    Choice B is incorrect. It is a qualifying intersection, but it is the lesser of the two in the interval.
 - type: paragraph
   text: >-
-    Choice D is incorrect. It reports y=18 at the excluded intersection rather than an eligible x-coordinate.
+    Choice C is incorrect. It is the average of the two qualifying coordinates, (1 + 7)/2 = 4, rather than the greatest one.
 distractors:
+- option: A
+  error: selects-outside-interval-root
+  note: Selects the root −2 even though it is below the lower endpoint 0.
 - option: B
-  error: selects-excluded-intersection
-  note: The other crossing has x=4, which does not satisfy x< <<bound>>.
+  error: selects-lesser-qualifying-root
+  note: Selects 1, the lesser of the roots 1 and 7 inside the interval.
 - option: C
-  error: reports-eligible-y-coordinate
-  note: At the eligible crossing (2,6), reports y=6 instead of x=2.
-- option: D
-  error: reports-excluded-y-coordinate
-  note: At the excluded crossing (4,18), reports y=18 instead of a qualifying x-coordinate.
-skeleton: Graph a quadratic and a line, then select an intersection satisfying a constraint.
+  error: averages-qualifying-roots
+  note: Averages the two qualifying roots, so (1+7)/2=4.
+skeleton: Graph a cubic and zero, then select an intersection using an interval and an extremum.
 params:
-  quad_c: 2
-  line_a: 6
-  line_b: -6
-  bound: 3
-task: Which x-coordinate is at an intersection where
+  negative_root_magnitude: 2
+  positive_root_low: 1
+  positive_root_high: 7
+  lower: 0
+  upper: 8
+task: What is the greatest x-coordinate of an intersection that satisfies
 bindings:
 - in: stem
-  text: The graphs of \(y=x^2+<<quad_c>>\) and \(y=<<line_a>>x<<line_b>>\) intersect. Which x-coordinate is at an intersection where \(x< <<bound>>\)?
+  text: The graphs of \(y=(x+<<negative_root_magnitude>>)(x-<<positive_root_low>>)(x-<<positive_root_high>>)\) and \(y=0\) intersect. What is the greatest x-coordinate of an intersection that satisfies \(<<lower>> < x < <<upper>>\)?
 options:
-  A: '2'
-  B: '4'
-  C: '6'
-  D: '18'
-key: A
+  A: '-2'
+  B: '1'
+  C: '4'
+  D: '7'
+key: D
 calculator_path:
 - op: plot
-  expr: x^2+2
-  reads: quadratic graph
+  expr: (x+2)*(x-1)*(x-7)
+  reads: cubic graph and its x-intercepts
 - op: plot
-  expr: 6*x-6
-  reads: line graph
+  expr: '0'
+  reads: horizontal axis and intersections

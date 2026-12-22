@@ -27,7 +27,7 @@ TASKS = {
     19: "What is the mean concentration, in units?",
     20: "What is the value of x?",
     21: "What is the value of",
-    22: "Which x-coordinate is at an intersection where",
+    22: "What is the greatest x-coordinate of an intersection that satisfies",
 }
 
 
@@ -66,23 +66,45 @@ def check_q17(item: dict[str, Any]) -> dict[str, Any]:
 
 def check_q18(item: dict[str, Any]) -> dict[str, Any]:
     a, b, c, zero = inputs(
-        item, "a", "b", "c", "zero", task=TASKS[18],
-        bindings=[bound("stem", r"What is the greater solution to the equation \(<<a>>x^2-<<b>>x<<c>>=<<zero>>\)?")],
+        item,
+        "a",
+        "b",
+        "c",
+        "zero",
+        task=TASKS[18],
+        bindings=[
+            bound(
+                "stem",
+                r"What is the greater solution to the equation "
+                r"\(<<a>>x^2-<<b>>x<<c>>=<<zero>>\)?",
+            )
+        ],
     )
     need(zero == 0 and a != 0 and b > 0, "invalid quadratic coefficients")
     disc = b * b - 4 * a * c
     need(disc >= 0, "no real roots")
     root = Fraction(int(disc ** Fraction(1, 2)))
     need(root * root == disc, "expected exact square discriminant")
-    roots = sorted(((b-root)/(2*a), (b+root)/(2*a)))
-    need(a*roots[0]**2-b*roots[0]+c == 0 and a*roots[1]**2-b*roots[1]+c == 0, "quadratic roots fail")
+    roots = sorted(((b - root) / (2 * a), (b + root) / (2 * a)))
+    need(
+        a * roots[0] ** 2 - b * roots[0] + c == 0 and a * roots[1] ** 2 - b * roots[1] + c == 0,
+        "quadratic roots fail",
+    )
     answer = roots[1]
     need(entry_checks(item, [answer]) == [answer], "entry key mismatch")
-    wrong = {"selects-smaller-root": roots[0], "reports-constant-as-root": c/2,
-             "forgets-division-by-two": b+root}
+    wrong = {
+        "selects-smaller-root": roots[0],
+        "reports-constant-as-root": c / 2,
+        "forgets-division-by-two": b + root,
+    }
     for d in item["distractors"]:
         need(Fraction(d["value"]) == wrong[d["error"]], f"{d['error']} does not reproduce")
-    return record("exact", "quadratic formula and factoring", ["quadratic-formula", "factor-after-normalizing"], [answer])
+    return record(
+        "exact",
+        "quadratic formula and factoring",
+        ["quadratic-formula", "factor-after-normalizing"],
+        [answer],
+    )
 
 
 def check_q19(item: dict[str, Any]) -> dict[str, Any]:
@@ -211,26 +233,66 @@ def check_q21(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q22(item: dict[str, Any]) -> dict[str, Any]:
-    m, k, limit, q = inputs(item, "line_a", "line_b", "bound", "quad_c", task=TASKS[22], bindings=[
-        bound("stem", r"The graphs of \(y=x^2+<<quad_c>>\) and \(y=<<line_a>>x<<line_b>>\) intersect. Which x-coordinate is at an intersection where \(x< <<bound>>\)?"),
-        bound("path", "x^2+<<quad_c>>"), bound("path", "<<line_a>>*x<<line_b>>"),
-    ])
-    disc = m*m + 4*(k-q)
-    root = Fraction(int(disc ** Fraction(1, 2)))
-    need(root*root == disc, "intersection roots not exact")
-    xs = sorted(((m-root)/2, (m+root)/2))
-    eligible = [x for x in xs if x < limit]
-    need(len(eligible) == 1, "constraint must select exactly one crossing")
-    x = eligible[0]
-    yq, yl = x*x+2, m*x+k
-    need(yq == yl, "eligible point is not on both plots")
+    a, b, c, lower, upper = inputs(
+        item,
+        "negative_root_magnitude",
+        "positive_root_low",
+        "positive_root_high",
+        "lower",
+        "upper",
+        task=TASKS[22],
+        bindings=[
+            bound(
+                "stem",
+                r"The graphs of \(y=(x+<<negative_root_magnitude>>)(x-<<positive_root_low>>)"
+                r"(x-<<positive_root_high>>)\) and \(y=0\) intersect. "
+                r"What is the greatest x-coordinate of an intersection that satisfies "
+                r"\(<<lower>> < x < <<upper>>\)?",
+            ),
+        ],
+    )
+    need(
+        item["calculator_path"]
+        == [
+            {
+                "op": "plot",
+                "expr": "(x+2)*(x-1)*(x-7)",
+                "reads": "cubic graph and its x-intercepts",
+            },
+            {"op": "plot", "expr": "0", "reads": "horizontal axis and intersections"},
+        ],
+        "calculator paths do not plot both source expressions",
+    )
+    # Graph method: evaluate the expanded plotted cubic at integer x-values.
+    graph_roots = sorted(
+        Fraction(x)
+        for x in range(-20, 21)
+        if x**3 + (a - b - c) * x**2 + (b * c - a * b - a * c) * x + a * b * c == 0
+    )
+    # Factoring the plotted expression gives a second, independent root set.
+    factored_roots = sorted([-a, b, c])
+    need(
+        len(set(factored_roots)) == 3 and graph_roots == factored_roots,
+        "graph and factor methods do not give the same three intersections",
+    )
+    roots = graph_roots
+    eligible = [x for x in roots if lower < x < upper]
+    need(len(eligible) >= 2, "interval must require comparing multiple intersections")
+    x = max(eligible)
     opts = numeric_options(item)
-    keyed(item, [letter for letter,value in opts.items() if value == x])
-    wrong = {"selects-excluded-intersection": xs[1], "reports-eligible-y-coordinate": yq,
-             "reports-excluded-y-coordinate": xs[1]**2+2}
+    keyed(item, [letter for letter, value in opts.items() if value == x])
+    wrong = {
+        "selects-outside-interval-root": min(roots),
+        "selects-lesser-qualifying-root": min(eligible),
+        "averages-qualifying-roots": sum(eligible) / len(eligible),
+    }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
-    return record("exact", "intersection by factoring and graph read", ["equate-and-factor", "plot-both-functions"])
+    return record(
+        "exact",
+        "cubic intersections and interval selection",
+        ["plot-and-read-intersections", "factor-and-verify-cubic"],
+    )
 
 
 CHECKS = {
@@ -259,6 +321,17 @@ def test_changed_key_fails() -> None:
     item["key"] = ["6"]
     with pytest.raises(CheckFailure):
         check_q17(item)
+
+
+def test_q22_key_and_parameter_mutations_fail() -> None:
+    item = load("sat-3-m2-lower-q22")
+    item["key"] = "A"
+    with pytest.raises(CheckFailure):
+        check_q22(item)
+    item = load("sat-3-m2-lower-q22")
+    item["params"]["positive_root_high"] = 3
+    with pytest.raises(CheckFailure):
+        check_q22(item)
 
 
 def test_changed_param_fails() -> None:
