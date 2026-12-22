@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="137.24" height="127.4" viewBox="0 0 137.24 127.4" role="img" font-family="sans-serif" font-size="14">
-<title>Triangle exterior angle</title>
-<rect width="137.24" height="127.4" fill="#ffffff"/>
-<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="40" data-xmin="-0.6" data-ymax="0.985">
-<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Triangle exterior angle</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="122.64" viewBox="0 0 172 122.64" role="img" font-family="sans-serif" font-size="14">
+<title>Remote angles in a triangle</title>
+<rect width="172" height="122.64" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="40" data-xmin="-0.6" data-ymax="0.866">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Remote angles in a triangle</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
-<line class="segment" data-from="D" data-to="A" x1="44" y1="87.4" x2="68" y2="87.4"/>
-<line class="segment" data-from="A" data-to="B" x1="68" y1="87.4" x2="74.96" y2="48"/>
-<line class="segment" data-from="B" data-to="C" x1="74.96" y1="48" x2="93.24" y2="87.4"/>
-<line class="segment" data-from="C" data-to="A" x1="93.24" y1="87.4" x2="68" y2="87.4"/>
-<path class="angle-arc" data-at="A" data-from="D" data-to="B" d="M 48 87.4 A 20 20 0 0 1 71.48 67.7"/>
-<path class="angle-arc" data-at="B" data-from="A" data-to="C" d="M 71.48 67.7 A 20 20 0 0 0 83.38 66.14"/>
-<path class="angle-arc" data-at="C" data-from="B" data-to="A" d="M 84.82 69.26 A 20 20 0 0 0 73.24 87.4"/>
+<line class="segment" data-from="D" data-to="A" x1="44" y1="82.64" x2="68" y2="82.64"/>
+<line class="segment" data-from="A" data-to="B" x1="68" y1="82.64" x2="88" y2="48"/>
+<line class="segment" data-from="B" data-to="C" x1="88" y1="48" x2="128" y2="82.64"/>
+<line class="segment" data-from="C" data-to="A" x1="128" y1="82.64" x2="68" y2="82.64"/>
+<path class="angle-arc" data-at="A" data-from="D" data-to="B" d="M 48 82.64 A 20 20 0 0 1 78 65.32"/>
+<path class="angle-arc" data-at="B" data-from="A" data-to="C" d="M 78 65.32 A 20 20 0 0 0 103.12 61.09"/>
+<path class="angle-arc" data-at="C" data-from="B" data-to="A" d="M 112.88 69.55 A 20 20 0 0 0 108 82.64"/>
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
-<circle class="vertex" data-id="A" cx="68" cy="87.4" r="3"/>
-<circle class="vertex" data-id="B" cx="74.96" cy="48" r="3"/>
-<circle class="vertex" data-id="C" cx="93.24" cy="87.4" r="3"/>
-<circle class="vertex" data-id="D" cx="44" cy="87.4" r="3"/>
-<text class="point-label" data-id="A" x="65.15" y="106.11">A</text>
-<text class="point-label" data-id="B" x="77.25" y="39.19">B</text>
-<text class="point-label" data-id="C" x="106.13" y="97.87">C</text>
-<text class="point-label" data-id="D" x="30.9" y="97.35">D</text>
-<text class="angle-label" data-at="A" data-from="D" data-to="B" x="44.86" y="64.82">100°</text>
-<text class="angle-label" data-at="B" data-from="A" data-to="C" x="79.62" y="88.7">35°</text>
+<circle class="vertex" data-id="A" cx="68" cy="82.64" r="3"/>
+<circle class="vertex" data-id="B" cx="88" cy="48" r="3"/>
+<circle class="vertex" data-id="C" cx="128" cy="82.64" r="3"/>
+<circle class="vertex" data-id="D" cx="44" cy="82.64" r="3"/>
+<text class="point-label" data-id="A" x="56.09" y="95">A</text>
+<text class="point-label" data-id="B" x="91.15" y="39.36">B</text>
+<text class="point-label" data-id="C" x="141.76" y="90.23">C</text>
+<text class="point-label" data-id="D" x="30.35" y="90.75">D</text>
+<text class="angle-label" data-at="A" data-from="D" data-to="B" x="50" y="56.46">120°</text>
+<text class="angle-label" data-at="B" data-from="A" data-to="C" x="93.97" y="88.5">2x°</text>
 </g>
 </g>
 </svg>

@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-4-m2-upper-q14
 kind: geometry
-title: Triangle exterior angle
+title: Remote angles in a triangle
 scale: 40
 points:
 - id: A
@@ -9,11 +9,11 @@ points:
   y: 0
   label: A
 - id: B
-  x: 0.174
-  y: 0.985
+  x: 0.5
+  y: 0.866
   label: B
 - id: C
-  x: 0.631
+  x: 1.5
   y: 0
   label: C
 - id: D
@@ -33,11 +33,11 @@ angles:
 - at: A
   from: D
   to: B
-  label: 100°
+  label: 120°
 - at: B
   from: A
   to: C
-  label: 35°
+  label: 2x°
 - at: C
   from: B
   to: A

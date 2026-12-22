@@ -1,24 +1,35 @@
 schema_version: 1
 id: sat-4-m2-upper-q11
 kind: function-graph
-title: Water level in a reserve tank
+title: Distance d(t) by time t
 window:
-  x:
-  - 0
-  - 9
-  y:
-  - 0
-  - 55
+  x: [0, 10]
+  y: [0, 40]
 grid:
   step: 5
-scale: 26
+scale: 24
 curves:
 - id: f
-  expr: -4*x+50
-  domain:
-  - 0
-  - 9
+  expr: 3*x+7
+  domain: [0, 10]
   label:
-    text: Level L(t)
-    x: '8.1'
-    y: '17.6'
+    text: d(t)
+    x: '9'
+    y: '34'
+points:
+- curve: f
+  x: 2
+  y: 13
+  mark: filled
+  label:
+    text: (2, 13)
+    dx: 8
+    dy: -8
+- curve: f
+  x: 6
+  y: 25
+  mark: filled
+  label:
+    text: (6, 25)
+    dx: -42
+    dy: -8

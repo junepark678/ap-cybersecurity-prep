@@ -30,57 +30,50 @@ fingerprint:
   direction: predict-output
 stem:
 - type: paragraph
-  text: A reserve tank’s water level follows the linear function shown in the graph. What water level,
-    in liters, does the graph predict after 8 hours?
+  text: "Choice A is correct. The graph starts at 7 meters and rises 3 meters per second, so after 1 second the distance is 7 + 3 = 10 meters. Points (2, 13) and (6, 25) confirm rate (25−13)/(6−2)=3."
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. From the graph, the level falls 16 liters from 42 to 26 as time rises 4 hours
-    from 2 to 6, giving a rate of −4 liters per hour; extending the line to time 0 gives a starting level
-    of 50 liters. After 8 hours, the level is 50 − 4(8) = 18 liters.
+  text: Choice A is correct. The graph starts at 7 meters and rises 3 meters per second, so after 1 second the distance is 7 + 3 = 10 meters. The points (2, 13) and (6, 25) confirm the rate: (25−13)/(6−2)=3.
 - type: paragraph
-  text: Choice B is incorrect. Uses a drainage rate of 3 liters per hour instead of 4; 50 − 3(8) = 26
-    liters.
+  text: "Choice B is incorrect. Uses the rate 2 from point (2, 13): 7 + 2(8) = 23 meters."
 - type: paragraph
-  text: Choice C is incorrect. Uses a drainage rate of 2 liters per hour instead of 4; 50 − 2(8) = 34
-    liters.
+  text: "Choice C is incorrect. Omits the intercept: 3(8) = 24 meters."
 - type: paragraph
-  text: Choice D is incorrect. Uses a drainage rate of 1 liter per hour instead of 4; 50 − 1(8) = 42 liters.
+  text: "Choice D is incorrect. Uses 13 as intercept: 13 + 3(8) = 37 meters."
 distractors:
 - option: B
-  error: uses-drain-rate-three
-  note: Uses a drainage rate of 3 liters per hour instead of 4; 50 − 3(8) = 26 liters.
+  error: uses-rate-two
+  note: "Uses the rate 2 from point (2, 13): 7 + 2(8) = 23 meters."
 - option: C
-  error: uses-drain-rate-two
-  note: Uses a drainage rate of 2 liters per hour instead of 4; 50 − 2(8) = 34 liters.
+  error: omits-intercept
+  note: "Computes only 3(8)=24, omitting the intercept."
 - option: D
-  error: uses-drain-rate-one
-  note: Uses a drainage rate of 1 liter per hour instead of 4; 50 − 1(8) = 42 liters.
-skeleton: Infer the linear rate of drainage and starting level from the contextual graph, then evaluate
-  the function at a later time.
+  error: point-as-intercept
+  note: "Uses 13 as intercept and 3 as rate: 13 + 3(8)=37 meters."
+skeleton: Infer a linear rate and intercept from two plotted points, then predict distance at a later time.
 params:
-  time: 8
-  slope: -4
-  intercept: 50
-task: What water level, in liters
+  time: 1
+  slope: 3
+  intercept: 7
+task: What distance does it predict
 bindings:
 - in: stem
-  text: A reserve tank’s water level follows the linear function shown in the graph. What water level,
-    in liters, does the graph predict after <<time>> hours?
+  text: A conveyor moves packages at a constant rate. The graph shows the distance, in meters, after t seconds. What distance does it predict after <<time>> seconds?
 - in: figure
   at: curves.f.expr
   text: <<slope>>*x+<<intercept>>
 - in: figure
   at: curves.f.label
-  text: Level L(t)
+  text: d(t)
 options:
-  A: '18'
-  B: '26'
-  C: '34'
-  D: '42'
+  A: '10'
+  B: '23'
+  C: '24'
+  D: '37'
 key: A
 figure:
   spec: figures/sat-4-m2-upper-q11.fig.yaml
   svg: figures/sat-4-m2-upper-q11.svg
-  alt: Graph of the curve Level L(t) on the interval from x = 0 to 9, with no marked points.
-  long_description: Reading from left to right, the curve Level L(t) starts at (0, 50), falls to (9, 14).
+  alt: Graph of distance d(t) against time t, with points (2, 13) and (6, 25) marked.
+  long_description: Reading from left to right, the curve d(t) starts at (0, 7), rises to (10, 37). The curve d(t) has the marked points (2, 13) (labelled) and (6, 25) (labelled).

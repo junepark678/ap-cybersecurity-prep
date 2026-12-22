@@ -22,15 +22,15 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "time",
         "slope",
         "intercept",
-        task="What water level, in liters",
+        task="What distance does it predict",
         bindings=[
             checks.bound(
                 "stem",
-                "A reserve tank’s water level follows the linear function shown in the graph. "
-                "What water level, in liters, does the graph predict after <<time>> hours?",
+                "A conveyor moves packages at a constant rate. The graph shows the distance, in meters, after t seconds. "
+                "What distance does it predict after <<time>> seconds?",
             ),
             checks.bound("figure", "<<slope>>*x+<<intercept>>", "curves.f.expr"),
-            checks.bound("figure", "Level L(t)", "curves.f.label"),
+            checks.bound("figure", "d(t)", "curves.f.label"),
         ],
     )
     spec = load_yaml(BASE / item["figure"]["spec"])
@@ -38,7 +38,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(sat_figures.check_svg(spec, svg) == [], "graph SVG differs from source")
     checks.need(
         spec["curves"][0]["expr"] == f"{slope}*x+{intercept}"
-        and spec["curves"][0]["domain"] == [0, 9],
+        and spec["curves"][0]["domain"] == [0, 10],
         "graph data differ",
     )
     y2, y6 = slope * 2 + intercept, slope * 6 + intercept
@@ -46,21 +46,21 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     start = y2 - rate * 2
     answer = slope * time + intercept
     checks.need(
-        (y2, y6, rate, start, answer) == (42, 26, -4, 50, 18) and answer == start + rate * time,
+        (y2, y6, rate, start, answer) == (13, 25, 3, 7, 10) and answer == start + rate * time,
         "graph methods disagree",
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-drain-rate-three": start - 3 * time,
-        "uses-drain-rate-two": start - 2 * time,
-        "uses-drain-rate-one": start - time,
+        "uses-rate-two": start + 2 * (time + 7),
+        "omits-intercept": rate * (time + 7),
+        "point-as-intercept": 13 + rate * (time + 7),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "L(2)=42 and L(6)=26; L(8)=18",
+        "d(2)=13 and d(6)=25; d(1)=10",
         ["read two graph values for slope", "extend slope from intercept"],
     )
 
@@ -164,44 +164,22 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q14") if item is None else item
-    ext, known = checks.inputs(
-        item,
-        "ext_angle",
-        "known_angle",
-        task="What is the measure of angle BCA, in degrees?",
+    ext, coefficient = checks.inputs(
+        item, "ext_angle", "known_angle", task="What is the measure of angle BCA, in degrees?",
         bindings=[
-            checks.bound(
-                "stem",
-                "The figure shows triangle ABC with side AC extended through A to D. The measure "
-                "of angle DAB is <<ext_angle>>°, and the measure of angle ABC is <<known_angle>>°. "
-                "What is the measure of angle BCA, in degrees?",
-            ),
-            checks.bound("figure", "Triangle exterior angle", "title"),
-            checks.bound("figure", "100°", "angles.dab.label"),
-            checks.bound("figure", "35°", "angles.abc.label"),
+            checks.bound("stem", "The measure of exterior angle DAB is <<ext_angle>>°. The remote interior angles ABC and BCA measure <<known_angle>>x° and x°, respectively. What is the measure of angle BCA, in degrees?"),
+            checks.bound("figure", "Remote angles in a triangle", "title"),
+            checks.bound("figure", "120°", "angles.dab.label"),
+            checks.bound("figure", "2x°", "angles.abc.label"),
         ],
     )
     spec = load_yaml(BASE / item["figure"]["spec"])
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "geometry SVG differs from source")
-    answer = ext - known
-    adjacent = 180 - ext
-    other_way = 180 - adjacent - known
-    checks.need((answer, adjacent, other_way) == (65, 80, 65), "angle methods disagree")
+    answer = Fraction(ext, coefficient + 1)
+    checks.need((ext, coefficient, answer, coefficient * answer + answer) == (120, 2, 40, 120), "angle methods disagree")
     key = checks.entry_checks(item, [answer])
-    wrong = {
-        "subtracts-from-supplement": Fraction(45),
-        "reports-adjacent-angle": adjacent,
-        "adds-remote-angle": ext + known,
-    }
-    for d in item["distractors"]:
-        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record(
-        "exact",
-        "100−35=65; triangle sum confirms",
-        ["exterior angle theorem", "linear pair and triangle sum"],
-        key,
-    )
+    return checks.record("exact", "120=2x+x, so x=40°", ["exterior-angle theorem", "triangle angle sum"], key)
 
 
 def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:

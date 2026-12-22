@@ -30,19 +30,18 @@ fingerprint:
   direction: find-remote-interior-angle
 stem:
 - type: paragraph
-  text: The figure shows triangle ABC with side AC extended through A to D. The measure of angle DAB is
-    100°, and the measure of angle ABC is 35°. What is the measure of angle BCA, in degrees?
+  text: The figure shows triangle ABC with side AC extended through A to D. The measure of exterior angle DAB is 120°. The remote interior angles ABC and BCA measure 2x° and x°, respectively. What is the measure of angle BCA, in degrees?
 - type: figure
 rationale:
 - type: paragraph
-  text: The exterior angle is 100°. By the exterior-angle theorem, it equals the sum of the two remote
-    interior angles, so angle BCA is 100° − 35° = 65°. Alternatively, angle BAC and angle DAB form a linear
-    pair, so angle BAC is 180° − 100° = 80°. The triangle angle sum then gives angle BCA = 180° − 80°
-    − 35° = 65°. The answer may be entered as 65.
+  text: The exterior angle is 120°. By the exterior-angle theorem, it equals the sum of the two remote
+    interior angles, so angle BCA is 120° − 2x° = 65°. Alternatively, angle BAC and angle DAB form a linear
+    pair, so angle BAC is 180° − 120° = 80°. The triangle angle sum then gives angle BCA = 180° − 80°
+    − 2x° = 65°. The answer may be entered as 65.
 distractors:
 - value: '45'
   error: subtracts-from-supplement
-  note: 'First finds the adjacent interior angle, 180 − 100 = 80, then subtracts it from the known 35°
+  note: 'First finds the adjacent interior angle, 180 − 100 = 80, then subtracts it from the known 2x°
     angle: 80 − 35 = 45.'
 - value: '80'
   error: reports-adjacent-angle
@@ -54,29 +53,27 @@ distractors:
 skeleton: Use a linear pair to find the triangle angle adjacent to the exterior angle, then use the triangle
   angle sum to determine the remaining angle.
 params:
-  ext_angle: 100
-  known_angle: 35
+  ext_angle: 120
+  known_angle: 2
 task: What is the measure of angle BCA, in degrees?
 bindings:
 - in: stem
-  text: The figure shows triangle ABC with side AC extended through A to D. The measure of angle DAB is
-    <<ext_angle>>°, and the measure of angle ABC is <<known_angle>>°. What is the measure of angle BCA,
-    in degrees?
+  text: The figure shows triangle ABC with side AC extended through A to D. The measure of exterior angle DAB is <<ext_angle>>°. The remote interior angles ABC and BCA measure <<known_angle>>x° and x°, respectively. What is the measure of angle BCA, in degrees?
 - in: figure
   at: title
-  text: Triangle exterior angle
+  text: Remote angles in a triangle
 - in: figure
   at: angles.dab.label
-  text: 100°
+  text: 120°
 - in: figure
   at: angles.abc.label
-  text: 35°
+  text: 2x°
 key:
-- '65'
+- '40'
 figure:
   spec: figures/sat-4-m2-upper-q14.fig.yaml
   svg: figures/sat-4-m2-upper-q14.svg
-  alt: 'Diagram: Triangle exterior angle. It shows 4 labelled points, 4 segments and 3 marked angles.'
+  alt: 'Diagram: Remote angles in a triangle. It shows 4 labelled points, 4 segments and 3 marked angles.'
   long_description: The labelled points are A, B, C and D. Segment DA has no label. Segment AB has no
-    label. Segment BC has no label. Segment CA has no label. Angle DAB is labelled 100°. Angle ABC is
-    labelled 35°. Angle BCA is marked with an arc.
+    label. Segment BC has no label. Segment CA has no label. Angle DAB is labelled 120°. Angle ABC is
+    labelled 2x°. Angle BCA is marked with an arc.
