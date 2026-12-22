@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q01
+slot:
+  number: 1
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: line-system-intersection-x
+  concept: two-linear-functions
+  evidence_kind: calculator-graph
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: The system is \(y = 2x + 1\) and \(y = -1x + 13\). What is the x-coordinate of the intersection?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The intersection occurs where 2x + 1 = −x + 13. Adding x and subtracting
+    1 gives 3x = 12, so x = 4. Substitution gives y = 9 in both equations, confirming (4, 9); a graph
+    of both lines shows the same point.
+- type: paragraph
+  text: Choice B is incorrect. Reports y = 9 at the intersection rather than its x-coordinate.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts the intercepts to get 12, then treats that difference as the
+    x-coordinate without dividing by 3.
+- type: paragraph
+  text: Choice D is incorrect. Adds the two y-intercepts, 1 + 13, instead of finding the intersection.
+distractors:
+- option: B
+  error: reports-y-coordinate
+  note: Reports y = 9 at the intersection rather than its x-coordinate.
+- option: C
+  error: omits-slope-combination
+  note: Subtracts the intercepts to get 12, then treats that difference as the x-coordinate without dividing
+    by 3.
+- option: D
+  error: adds-intercepts
+  note: Adds the two y-intercepts, 1 + 13, instead of finding the intersection.
+skeleton: Graph two linear equations and identify the coordinate of their intersection.
+params:
+  m_a: 2
+  b_a: 1
+  m_b: -1
+  b_b: 13
+task: What is the x-coordinate of the intersection?
+bindings:
+- in: stem
+  text: The system is \(y = <<m_a>>x + <<b_a>>\) and \(y = <<m_b>>x + <<b_b>>\). What is the x-coordinate
+    of the intersection?
+options:
+  A: '4'
+  B: '9'
+  C: '12'
+  D: '14'
+key: A
+calculator_path:
+- op: plot
+  expr: 2*x+1
+  reads: line y = 2x + 1
+- op: plot
+  expr: -x+13
+  reads: line y = negative x + 13

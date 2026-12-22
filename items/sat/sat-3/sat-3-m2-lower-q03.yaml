@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q03
+slot:
+  number: 3
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: right-triangle-sine-ratio
+  concept: sine-opposite-hypotenuse
+  evidence_kind: diagram-side-labels
+  direction: find-trigonometric-ratio
+stem:
+- type: paragraph
+  text: The figure shows right triangle ABC with a right angle at C. What is \(\sin A\) to the nearest
+    hundredth?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice B is correct. Relative to angle A, the opposite side is BC = 12 and the hypotenuse is AB
+    = 13. Thus sin A = 12/13 ≈ 0.923, which rounds to 0.92. The legs also confirm AB = √(5² + 12²) = √169
+    = 13.
+- type: paragraph
+  text: 'Choice A is incorrect. Uses the adjacent side AC instead of the opposite side: 5/13 ≈ 0.38.'
+- type: paragraph
+  text: 'Choice C is incorrect. Reverses the sine ratio: 13/12 ≈ 1.08.'
+- type: paragraph
+  text: Choice D is incorrect. Uses the tangent ratio 12/5 = 2.40 instead of sine.
+distractors:
+- option: A
+  error: adjacent-over-hypotenuse
+  note: 'Uses the adjacent side AC instead of the opposite side: 5/13 ≈ 0.38.'
+- option: C
+  error: hypotenuse-over-opposite
+  note: 'Reverses the sine ratio: 13/12 ≈ 1.08.'
+- option: D
+  error: opposite-over-adjacent
+  note: Uses the tangent ratio 12/5 = 2.40 instead of sine.
+skeleton: Identify the opposite leg and hypotenuse for the marked angle, then calculate the sine ratio.
+params:
+  hyp: 13
+  opp: 12
+  adj: 5
+task: What is \(\sin A\) to the nearest hundredth?
+bindings:
+- in: figure
+  at: title
+  text: Right triangle and angle A
+- in: figure
+  at: segments.ab.label
+  text: <<hyp>>
+- in: figure
+  at: segments.bc.label
+  text: <<opp>>
+- in: figure
+  at: segments.ac.label
+  text: <<adj>>
+options:
+  A: '0.38'
+  B: '0.92'
+  C: '1.08'
+  D: '2.40'
+key: B
+figure:
+  spec: figures/sat-3-m2-lower-q03.fig.yaml
+  svg: figures/sat-3-m2-lower-q03.svg
+  alt: 'Diagram: Right triangle and angle A. It shows 3 labelled points, 3 segments and 1 marked angle.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
+    AB is labelled 13. Segment BC is labelled 12. Segment AC is labelled 5. Angle ACB is marked as a right
+    angle.
