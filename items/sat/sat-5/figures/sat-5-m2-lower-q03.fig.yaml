@@ -1,0 +1,45 @@
+schema_version: 1
+id: sat-5-m2-lower-q03
+kind: geometry
+title: Trapezoid with parallel bases and perpendicular height
+scale: 24
+points:
+- id: a
+  x: 0
+  y: 0
+  label: A
+- id: b
+  x: 12
+  y: 0
+  label: B
+- id: c
+  x: 8
+  y: 6
+  label: C
+- id: d
+  x: 4
+  y: 6
+  label: D
+- id: e
+  x: 4
+  y: 0
+  label: E
+segments:
+- from: a
+  to: b
+  label: '12'
+- from: d
+  to: c
+  label: '4'
+- from: d
+  to: e
+  label: '6'
+- from: b
+  to: c
+- from: a
+  to: d
+angles:
+- at: e
+  from: d
+  to: a
+  right: true
