@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: difference-of-squared-binomial-expressions
+  concept: binomial-expansion
+  evidence_kind: symbolic-expression
+  direction: simplify-equivalent-expression
+stem:
+- type: paragraph
+  text: A designer uses the expression \((x+5)^2-(x-5)^2\) for the difference between two squared measurements.
+    Which expression is equivalent?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Expanding gives \(x^2+10x+25-(x^2-10x+25)=20x\). By difference of squares,
+    the expression is \(((x+5)-(x-5))((x+5)+(x-5))=10(2x)=20x\).
+- type: paragraph
+  text: Choice B is incorrect. Expanding each square with the incorrect cross term 5x instead of 2(5)x = 10x produces (x² + 5x + 25) − (x² − 5x + 25) = 10x.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts the first square from the second, giving (x−5)^2−(x+5)^2=−20x.
+- type: paragraph
+  text: Choice D is incorrect. After expanding, adds the x-squared terms and constants instead of subtracting
+    them, obtaining x²+x²+25+25=2x²+50 while the linear terms cancel.
+distractors:
+- option: B
+  error: misses-doubled-cross-term
+  note: Expands each square with the incorrect cross term 5x instead of 2(5)x = 10x, producing (x² + 5x + 25) − (x² − 5x + 25) = 10x.
+- option: C
+  error: reverses-subtraction-order
+  note: Subtracts the first square from the second, giving (x−5)^2−(x+5)^2=−20x.
+- option: D
+  error: adds-subtracted-terms
+  note: After expanding, adds the x-squared terms and constants instead of subtracting them, obtaining
+    x²+x²+25+25=2x²+50 while the linear terms cancel.
+skeleton: Expand two squared binomials, subtract corresponding terms carefully, and combine like terms.
+params:
+  n: 5
+  power: 2
+task: Which expression is equivalent?
+bindings:
+- in: stem
+  text: A designer uses the expression \((x+<<n>>)^<<power>>-(x-<<n>>)^<<power>>\) for the difference
+    between two squared measurements. Which expression is equivalent?
+options:
+  A: 20x
+  B: 10x
+  C: -20x
+  D: 2x^2+50
+key: A
