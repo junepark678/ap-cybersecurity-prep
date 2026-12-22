@@ -24,52 +24,59 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: quadratic-linear-intersection
+  task_shape: shifted-quadratic-line-intersection
   concept: nonlinear-equation
-  evidence_kind: graph-zero
-  direction: larger-solution
+  evidence_kind: graph-intersection
+  direction: larger-x-to-tenth
 stem:
 - type: paragraph
-  text: For the equation \(x^2-5x+4=3x-11\), what is the larger real solution?
+  text: The graphs of (y=x^{2}−8x+2) and (y=3x) intersect at two points. What is the larger
+    x-coordinate of the intersections, to the nearest tenth?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Graphing the two sides shows intersections at \(x=3\) and \(x=5\), so the
-    larger solution is 5. Algebraically, moving the right side to the left gives \(x^2-8x+15=0=(x-3)(x-5)\);
-    its roots are 3 and 5, and the larger is 5.
+  text: Choice B is correct. At an intersection, x²−8x+2=3x, so x²−11x+2=0. The quadratic formula
+    gives x=(11±√113)/2. The larger value is approximately 10.815, which rounds to 10.8. A graph
+    of the two functions shows the same larger intersection.
 - type: paragraph
-  text: Choice A is incorrect. It is the smaller intersection, 3; the question asks for the larger one.
+  text: Choice A is incorrect. It is the smaller intersection's x-coordinate, (11−√113)/2≈0.185,
+    rounded to 0.2.
 - type: paragraph
-  text: Choice C is incorrect. It adds the left-side constants 5+4 and mistakes that sum for a root.
+  text: Choice C is incorrect. Combining −8x and 3x as −12x instead of −11x gives the incorrect
+    equation x²−12x+2=0, whose larger root rounds to 11.8.
 - type: paragraph
-  text: Choice D is incorrect. It squares the constant 4 to get 16 instead of solving the equation.
+  text: Choice D is incorrect. It gives the y-coordinate of the larger intersection, approximately
+    3(10.815)=32.445, rounded to 32.4, instead of its x-coordinate.
 distractors:
 - option: A
   error: selects-smaller-intersection
-  note: Finds both intersections but selects the smaller root, 3, instead of the larger root.
+  note: Rounds the smaller root, (11−√113)/2≈0.185, to 0.2 rather than selecting the larger x-coordinate.
 - option: C
-  error: adds-left-side-constants
-  note: Adds the magnitude of the linear coefficient 5 to the constant 4 and mistakes the sum 9 for a root.
+  error: subtracts-linear-coefficients
+  note: Incorrectly combines −8x and 3x as −12x, giving a larger root of about 11.8.
 - option: D
-  error: squares-visible-constant
-  note: Squares the constant 4 to get 16 instead of solving the equation.
-skeleton: Find the larger intersection of a quadratic graph and a linear graph.
+  error: reports-larger-intersection-y
+  note: Evaluates y=3x at the larger intersection and reports its y-coordinate, about 32.4.
+skeleton: Find the larger x-coordinate where a shifted quadratic and a line intersect, rounding to a tenth.
 params:
-  power: 2
-  a: 5
-  b: 4
-  c: 3
-  d: 11
-task: what is the larger real solution?
+  quadratic_linear: 8
+  quadratic_constant: 2
+  line_slope: 3
+task: What is the larger x-coordinate of the intersections, to the nearest tenth?
 bindings:
 - in: stem
-  text: For the equation \(x^<<power>>-<<a>>x+<<b>>=<<c>>x-<<d>>\), what is the larger real solution?
+  text: The graphs of (y=x^{2}−<<quadratic_linear>>x+<<quadratic_constant>>) and
+    (y=<<line_slope>>x) intersect at two points. What is the larger x-coordinate of the intersections,
+    to the nearest tenth?
 options:
-  A: '3'
-  B: '5'
-  C: '9'
-  D: '16'
+  A: 0.2
+  B: 10.8
+  C: 11.8
+  D: 32.4
 key: B
 calculator_path:
 - op: plot
-  expr: x^2-8*x+15
-  reads: The zeroes are at x=3 and x=5; the larger x-intercept is 5.
+  expr: x^2-8*x+2
+  reads: Plot the quadratic function.
+- op: plot
+  expr: 3*x
+  reads: Plot the line and read the larger intersection x-coordinate, about 10.8.
