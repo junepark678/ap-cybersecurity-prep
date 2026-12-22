@@ -20,34 +20,35 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: invite-and-specify-contribution
+  concept: invite-stream-monitoring-contribution
   evidence_kind: notes-actions-and-purpose
   direction: call-to-participate
 passage:
   kind: notes
-  lead: 'A student is writing a brief announcement for a science club and wants to invite members to join
-    a project while explaining what they will contribute:'
+  lead: 'A student is writing a brief announcement for a science club and wants to invite members
+    to join a project while explaining what they will contribute:'
   notes:
-  - The club is beginning a yearlong project on urban moths.
-  - Members will place low-glare observation sheets near outdoor lights twice each month.
-  - They will submit photographs and counts to a regional biodiversity database.
-  - A local ecologist will use the records to compare moth activity across seasons.
+  - The science club is inviting students to join a yearlong stream-monitoring project.
+  - Members will measure water temperature and turbidity at three marked sites once each month.
+  - They will upload the readings to a state watershed database.
+  - A university lab will compare the records to assess how runoff after storms affects stream conditions.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: Which choice most effectively uses relevant information from the notes to accomplish this
+    goal?
 options:
-  A: Members will place observation sheets near outdoor lights twice each month to record moths.
-  B: Join the club’s yearlong urban moth project and submit photos and counts for seasonal research.
-  C: A local ecologist will compare moth activity across seasons using records from the project.
-  D: The regional database will receive photographs and counts collected during the project.
+  A: Members will measure temperature and turbidity at three stream sites each month.
+  B: Join the stream study and submit monthly temperature and turbidity readings for runoff research.
+  C: A university lab will use the records to assess how runoff affects stream conditions.
+  D: The watershed database will receive readings gathered at three marked sites.
 key: B
 support:
   quotes:
-  - The club is beginning a yearlong project on urban moths.
+  - Members will measure water temperature and turbidity at three marked sites once each month.
   notes:
   - 1
   - 2
@@ -55,28 +56,26 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice B is correct. Choice B invites members and states what they will contribute and how the
-    records will be used. Choice A gives a task but not the research contribution. Choice C describes
-    the ecologist’s purpose without inviting members or naming their role. Choice D mentions submitted
-    data but omits the invitation.
+  text: Choice B is correct. This invites students, identifies their measurement contribution, and
+    connects it to the stated research purpose.
 - type: paragraph
-  text: Choice A is incorrect. This invites participation and mentions the ecologist’s purpose but leaves
-    out the photographs and counts members submit.
+  text: Choice A is incorrect. This describes the monitoring task but does not invite students or
+    say where the readings go.
 - type: paragraph
-  text: Choice C is incorrect. This describes the submitted data but does not invite club members or identify
-    the project as an opportunity to join.
+  text: Choice C is incorrect. This gives the lab’s research purpose but omits the invitation and
+    what members will contribute.
 - type: paragraph
-  text: Choice D is incorrect. This explains the research purpose but omits what club members are being
-    asked to contribute.
+  text: Choice D is incorrect. This states where records go and their collection locations but omits
+    the invitation and what members measure.
 distractors:
 - option: A
-  error: omits-database-contribution
-  note: This invites participation and mentions the ecologist’s purpose but leaves out the photographs
-    and counts members submit.
+  error: task-without-invitation-or-submission
+  note: This describes the monitoring task but does not invite students or say where the readings
+    go.
 - option: C
-  error: announcement-without-invitation
-  note: This describes the submitted data but does not invite club members or identify the project as
-    an opportunity to join.
+  error: purpose-without-participant-role
+  note: This gives the lab’s research purpose but omits the invitation and what members will contribute.
 - option: D
-  error: audience-and-role-missing
-  note: This explains the research purpose but omits what club members are being asked to contribute.
+  error: destination-without-specific-measures
+  note: This states where records go and their collection locations but omits the invitation and
+    what members measure.

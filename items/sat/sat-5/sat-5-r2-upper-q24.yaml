@@ -20,54 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-transition
-  concept: study-limitation
+  concept: mixed-guide-outcomes-qualification
   evidence_kind: trial-result
   direction: qualify-claim
 passage:
   kind: text
   paragraphs:
-  - In one trial, readers viewed a short safety notice either in a dense paragraph or as a list with headings.
-    The list group found specific instructions faster, but both groups recalled about the same number
-    of warnings a day later. A second trial with a longer notice is planned, so the researchers describe
-    the initial result as limited to locating information in the short notice. ______
+  - A usability team tested a redesigned emergency guide. Participants located evacuation instructions
+    sooner in the redesigned guide, yet they recalled no more warnings the next day than participants
+    who saw the old version. The team had predicted improvement on both measures. Its first trial
+    therefore supports a faster search, but it does not support the team’s prediction about recall.
+    ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Therefore, the researchers avoid claiming that lists improve every kind of reading outcome.
-  B: Likewise, the researchers avoid claiming that lists improve every kind of reading outcome.
-  C: Still, the researchers avoid claiming that lists improve every kind of reading outcome.
-  D: Specifically, the researchers avoid claiming that lists improve every kind of reading outcome.
+  A: Likewise, the team recommends the redesigned guide for every type of notice.
+  B: Therefore, the team recommends the redesigned guide for every type of notice.
+  C: Still, the team avoids claiming that the redesign improves every reading outcome.
+  D: Specifically, the team recommends the redesigned guide for every type of notice.
 key: C
 support:
   quotes:
-  - both groups recalled about the same number of warnings a day later
+  - Participants located evacuation instructions sooner in the redesigned guide, yet they recalled
+    no more warnings the next day
 rationale:
 - type: paragraph
-  text: Choice C is correct. The choice directly fulfills the stated goal or completes the sentence using
-    the evidence and convention described.
+  text: Choice C is correct. The results show faster searching but unchanged recall, so the team
+    explicitly withholds a broad claim despite the favorable search result.
 - type: paragraph
-  text: Choice A is incorrect. This sentence qualifies the scope of a claim rather than stating a direct
-    result of the measured search-time difference.
+  text: Choice A is incorrect. Only one comparison is reported, and its unchanged recall does not
+    support a universal recommendation.
 - type: paragraph
-  text: Choice B is incorrect. No second comparable study or claim is introduced; the sentence narrows
-    the interpretation of the first trial.
+  text: Choice B is incorrect. The mixed findings do not support a recommendation for every type
+    of notice.
 - type: paragraph
-  text: Choice D is incorrect. The sentence does not specify a prior broad claim; it marks a limit on
-    what the findings support.
+  text: Choice D is incorrect. No prior broad recommendation is being narrowed to a specific instance;
+    the findings instead qualify the team’s claim.
 distractors:
 - option: A
-  error: result-when-qualification
-  note: This sentence qualifies the scope of a claim rather than stating a direct result of the measured
-    search-time difference.
+  error: parallel-without-second-case
+  note: Only one comparison is reported, and its unchanged recall does not support a universal recommendation.
 - option: B
-  error: parallel-when-qualification
-  note: No second comparable study or claim is introduced; the sentence narrows the interpretation of
-    the first trial.
+  error: overgeneralization-from-mixed-result
+  note: The mixed findings do not support a recommendation for every type of notice.
 - option: D
-  error: elaboration-when-qualification
-  note: The sentence does not specify a prior broad claim; it marks a limit on what the findings support.
+  error: specificity-without-general-claim
+  note: No prior broad recommendation is being narrowed to a specific instance; the findings instead
+    qualify the team’s claim.
