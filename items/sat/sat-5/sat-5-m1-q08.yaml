@@ -24,61 +24,55 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: intersection-of-two-lines
-  concept: linear-system
+  task_shape: nonlinear-system-intersection
+  concept: quadratic-and-linear-system
   evidence_kind: graphing-calculator
-  direction: find-y-coordinate
+  direction: find-y-coordinate-left-crossing
 stem:
 - type: paragraph
-  text: A graphing calculator displays \(y=2x+1\) and \(y=10-x\). What is the y-coordinate of their intersection?
+  text: A graphing calculator displays the graphs of \(y=x*x-5\) and \(y=3x+5\). What is the y-coordinate of the left intersection?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The lines intersect where \(2x+1=10-x\). Thus \(3x=9\), so \(x=3\); substituting
-    gives \(y=2(3)+1=7\). A graph of both equations shows the same intersection \((3,7)\).
+  text: Choice A is correct. At an intersection, \(x*x-5=3x+5\), so \(x*x-3x-10=0\), or \( (x+2)(x-5)=0\). The left intersection has \(x=-2\), and \(y=(-2)^2-5=-1\). The graphs cross at \((-2,-1)\) and \((5,20)\), confirming the requested point.
 - type: paragraph
-  text: Choice B is incorrect. Uses a y-intercept of 2 instead of 1 for the rising line, which gives an
-    intersection y-coordinate of 8.
+  text: Choice B is incorrect. This reports the line's y-intercept, 5, instead of the y-coordinate at the left intersection.
 - type: paragraph
-  text: Choice C is incorrect. Reports the y-intercept of the decreasing line rather than the coordinate
-    where the lines cross.
+  text: Choice C is incorrect. At the left intersection, adding 5 to \((-2)^2=4\) gives 9; the constant in the quadratic should be subtracted.
 - type: paragraph
-  text: Choice D is incorrect. Adds the two y-intercepts, 1 and 10, then adds 2 more from a mistaken slope
-    count.
+  text: Choice D is incorrect. This is the y-coordinate of the right intersection, \(3(5)+5=20\), rather than the left one.
 distractors:
 - option: B
-  error: misreads-rising-line
-  note: Uses a y-intercept of 2 instead of 1 for the rising line, which gives an intersection y-coordinate
-    of 8.
+  error: reports-line-intercept
+  note: Reports the line's y-intercept 5 instead of the output at the left intersection.
 - option: C
-  error: reports-falling-intercept
-  note: Reports the y-intercept of the decreasing line rather than the coordinate where the lines cross.
+  error: adds-quadratic-constant
+  note: Adds 5 to \((-2)^2=4\), obtaining 9, instead of subtracting 5.
 - option: D
-  error: adds-line-intercepts
-  note: Adds the two y-intercepts, 1 and 10, then adds 2 more from a mistaken slope count.
-skeleton: Graph two linear equations and identify the vertical coordinate of their common point.
+  error: uses-right-intersection
+  note: Uses the right intersection x=5 and evaluates \(3(5)+5=20\).
+skeleton: Graph a quadratic and a line, then find the vertical coordinate at the left of two intersections.
 params:
-  slope_a: 2
-  intercept_a: 1
-  intercept_b: 10
-task: the y-coordinate of their intersection
+  quadratic_constant: 5
+  line_slope: 3
+  line_intercept: 5
+task: the y-coordinate of the left intersection
 bindings:
 - in: stem
-  text: A graphing calculator displays \(y=<<slope_a>>x+<<intercept_a>>\) and \(y=<<intercept_b>>-x\).
-    What is the y-coordinate of their intersection?
+  text: A graphing calculator displays the graphs of \(y=x*x-<<quadratic_constant>>\) and \(y=<<line_slope>>x+<<line_intercept>>\). What is the y-coordinate of the left intersection?
 - in: path
-  text: <<slope_a>>*x+<<intercept_a>>
+  text: x*x-<<quadratic_constant>>
 - in: path
-  text: <<intercept_b>>-x
+  text: <<line_slope>>*x+<<line_intercept>>
 options:
-  A: '7'
-  B: '8'
-  C: '10'
-  D: '13'
+  A: '-1'
+  B: '5'
+  C: '9'
+  D: '20'
 key: A
 calculator_path:
 - op: plot
-  expr: 2*x+1
-  reads: first line
+  expr: x*x-5
+  reads: quadratic graph; intersections are (-2, -1) and (5, 20)
 - op: plot
-  expr: 10-x
-  reads: second line
+  expr: 3*x+5
+  reads: line graph; select the left intersection (-2, -1)
