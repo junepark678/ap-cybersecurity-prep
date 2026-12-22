@@ -5,16 +5,33 @@ title: Graph of a linear function
 window:
   x:
   - -2
-  - 8
+  - 10
   y:
-  - -12
-  - 8
+  - -4
+  - 20
 grid:
   step: 2
 scale: 16
 curves:
 - id: f
-  expr: 6-2*x
+  expr: -1+2*x
   domain:
   - -1
-  - 8
+  - 10
+points:
+- curve: f
+  x: 8
+  y: 15
+  mark: filled
+  label:
+    text: (8, 15)
+    dx: -46
+    dy: -8
+- curve: f
+  x: 10
+  y: 19
+  mark: filled
+  label:
+    text: (10, 19)
+    dx: -54
+    dy: 14

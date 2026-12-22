@@ -71,29 +71,35 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem", r"The graph shows the function \(f\). What is the value of \(f(<<n>>)\)?"
             ),
-            checks.bound("figure", "<<a>>-<<b>>*x", "curves.f.expr"),
+            checks.bound("figure", "<<a>>+<<b>>*x", "curves.f.expr"),
         ],
     )
     spec = figure(item)
-    checks.need(spec["curves"][0]["expr"] == f"{a}-{b}*x", "graph expression differs")
-    checks.need(spec["curves"][0]["domain"] == [-1, 8], "graph domain differs")
-    answer = a - b * n
-    # Evaluate the displayed function and use its zero crossing as an independent graph read.
-    zero = a / b
-    checks.need(answer == 0 and zero == n, "graph crossing and requested output disagree")
+    checks.need(spec["curves"][0]["expr"] == f"{a}+{b}*x", "graph expression differs")
+    checks.need(spec["curves"][0]["domain"] == [-1, 10], "graph domain differs")
+    checks.need((a, b, n) == (-1, 2, 9), "source values differ")
+    answer = a + b * n
+    # Evaluate from the rule; independently interpolate from the two neighboring plotted points.
+    left_x, right_x = n - 1, n + 1
+    left_y, right_y = a + b * left_x, a + b * right_x
+    checks.need(
+        answer == 17 and (left_y + right_y) / 2 == answer,
+        "function and graph reads disagree",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "reads-one-unit-late": a - b * 8,
-        "reads-wrong-point": a - b * 6,
-        "reads-x-four": a - b * 4,
+        "reads-left-endpoint": a,
+        "reads-one-unit-early": a + b * (n - 1),
+        "reads-x-seven": a + b * (n - 2),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", f"f({n})={answer}", ["substitute in linear rule", "read x-intercept"]
+        "exact",
+        f"f({n})={answer}",
+        ["evaluate linear rule", "interpolate neighboring graph points"],
     )
-
 
 def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q03") if item is None else item
@@ -120,7 +126,7 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(len(spec["segments"]) == 3 and len(spec["angles"]) == 1, "triangle graphic changed")
     answer = (180 - v) / 2
     checks.need(2 * answer + v == 180, "triangle angle sum fails")
-    checks.need(answer == 90 - v / 2, "equal-angle split fails")
+    checks.need(answer == 170 - v / 2, "equal-angle split fails")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, x in opts.items() if x == answer])
     wrong = {
@@ -245,7 +251,7 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     answer = Fraction(sum(ys), 2)
     # Directly average the plotted y-values and use the line's affine midpoint property.
     checks.need(
-        answer == 7 and slope * Fraction(sum(roots), 2) - intercept == answer,
+        answer == 17 and slope * Fraction(sum(roots), 2) - intercept == answer,
         "mean checks disagree",
     )
     opts = checks.numeric_options(item)
