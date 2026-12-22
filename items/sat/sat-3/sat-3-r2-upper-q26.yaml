@@ -71,8 +71,8 @@ rationale:
     local rain or runoff could be associated with other local differences, and without nutrient data
     the notes cannot isolate a runoff or nutrient cause.
 - type: paragraph
-  text: Choice A is incorrect. It recognizes the comparison and shared weather but still assigns a
-    cause the team did not measure; one event also cannot establish a general effect.
+  text: Choice A is incorrect. The observational comparison cannot isolate runoff as the cause of this
+    event; nutrient levels were not measured, so the notes do not establish a runoff or nutrient cause.
 - type: paragraph
   text: Choice C is incorrect. Little change in the comparison pond does not rule out every weather
     difference or establish nutrients as the cause; those levels were not measured.
@@ -82,14 +82,14 @@ rationale:
     the stable comparison pond does not confirm a runoff effect.
 distractors:
 - option: A
-  error: universal-causation
-  note: It recognizes the comparison and shared weather but still assigns a cause the team did not
-    measure; one event also cannot establish a general effect.
+  error: unsupported-causal-attribution
+  note: The observational comparison cannot isolate runoff as the cause, and nutrient levels were
+    not measured.
 - option: C
   error: overstates-causal-control
   note: Little change in the comparison pond does not rule out every weather difference or establish
     nutrients as the cause; those levels were not measured.
 - option: D
-  error: reverses-trend
-  note: The affected pond declined after day three, and the comparison pond showed little change
-    rather than a steady decline.
+  error: unsupported-duration
+  note: The affected pond returned to a concentration comparable to its own baseline by day five.
+    Little change in the comparison pond does not establish a full-period runoff effect.
