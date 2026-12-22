@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q18
+slot:
+  number: 18
+  module: m1
+  domain: M-A
+  skill: M-A-05
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: intersect-linear-inequality-bounds
+  concept: compound-linear-inequality
+  evidence_kind: symbolic
+  direction: combine-bounds
+stem:
+- type: paragraph
+  text: A number \(x\) satisfies both \(4x-7<3x+5\) and \(2x+1\geq 9\). What is the greatest integer value
+    of \(x\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The first inequality gives \(4x-7<3x+5\), hence \(x<12\). The second gives
+    \(2x+1\geq9\), hence \(x\geq4\). Thus \(4\leq x<12\), whose greatest integer is 11. Checking the boundary
+    integers directly, 11 satisfies both inequalities while 12 fails the first; every larger integer also
+    fails it.
+- type: paragraph
+  text: Choice A is incorrect. Finds the interval \(4\leq x<12\) but selects 2, an impermissible value
+    that is not the greatest integer.
+- type: paragraph
+  text: Choice B is incorrect. Uses only the lower bound \(x\geq4\), picks 7 as a trial value, and fails
+    to determine the greatest integer allowed by the first inequality.
+- type: paragraph
+  text: Choice D is incorrect. Uses the lower bound and overlooks \(x<12\), selecting 19 even though it
+    violates the first inequality.
+distractors:
+- option: A
+  error: chooses-lower-nearby-value
+  note: Finds the interval \(4\leq x<12\) but selects 2, an impermissible value that is not the greatest
+    integer.
+- option: B
+  error: stops-before-upper-bound
+  note: Uses only the lower bound \(x\geq4\), picks 7 as a trial value, and fails to determine the greatest
+    integer allowed by the first inequality.
+- option: D
+  error: ignores-strict-upper-bound
+  note: Uses the lower bound and overlooks \(x<12\), misadds 5+7 as 18 when solving the first inequality, concludes x<18, and reports 17.
+skeleton: Solve each linear inequality, intersect the resulting bounds, and choose the greatest integer
+  in the interval.
+params:
+  a: 4
+  b: 7
+  c: 3
+  d: 5
+  e: 2
+  f: 1
+  g: 9
+task: What is the greatest integer value of \(x\)?
+bindings:
+- in: stem
+  text: A number \(x\) satisfies both \(<<a>>x-<<b>><<<c>>x+<<d>>\) and \(<<e>>x+<<f>>\geq <<g>>\). What
+    is the greatest integer value of \(x\)?
+options:
+  A: '5'
+  B: '9'
+  C: '11'
+  D: '17'
+key: C
