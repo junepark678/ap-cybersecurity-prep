@@ -1,5 +1,9 @@
 # Calculus BC Form 5 draft review
 
+This report records the draft at `797e371b`. Run the draft commands on that
+revision. For the current items, sealed answers, ledger and print inventory,
+use the [qualification report](revision.md).
+
 The [ledger](checks.yaml) binds the [48 frozen slots](../../../blueprints/calculus-bc/bc-5.yaml)
 at revision `bc-2027-r1` to 42 choices and 23 written parts. Its rows
 include 24 exact checks, 15 numerical checks, 10 structural checks and
