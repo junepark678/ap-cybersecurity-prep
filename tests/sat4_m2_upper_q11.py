@@ -290,7 +290,6 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )],
     )
     axis = Fraction(xleft+xright, 2)
-    checks.need(axis == 2, "equal outputs do not imply the intended middle axis")
     left_distance = xleft-axis
     reference_distance = xref-axis
     scale = Fraction(ypair-yref, left_distance**2-reference_distance**2)
@@ -303,36 +302,27 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     expanded_answer = quadratic_a * query**2 + quadratic_b * query + quadratic_c
     checks.need(
         (axis, reference_distance, scale, vertex_value, answer, expanded_answer)
-        == (2, 3, 2, -9, -1, -1),
+        == (-6, -2, 3, -14, 13, 13),
         "quadratic methods disagree",
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == answer])
-    mistaken_axis = xleft + xright
-    mistaken_axis_value = (
-        ypair
-        if abs(query - mistaken_axis) == abs(xright - mistaken_axis)
-        else None
-    )
     wrong = {
-        "mistakes-off-axis-point-for-vertex": (
-            yref + Fraction(ypair-yref, (xright-xref)**2)*(query-xref)**2
-        ),
-        "adds-equal-output-inputs-for-axis": mistaken_axis_value,
         "reports-vertex-value": vertex_value,
+        "uses-query-distance-one-greater": vertex_value + scale * (abs(distance) + 1) ** 2,
+        "reports-equal-output-value": ypair,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "Equal endpoint outputs place the axis at 2; the off-axis value and endpoint give "
-        "scale 2 and vertex value −9, so f(0)=−1",
+        "Equal endpoint outputs place the axis at −6; the off-axis value and endpoint give "
+        "scale 3 and vertex value −14, so f(−3)=13",
         [
             "infer symmetry axis then jointly solve for scale and vertex value",
             "expand quadratic in standard form then evaluate",
         ],
     )
-
 
 FUNCTIONS = [q11, q12, q13, q14, q15, q16]
 

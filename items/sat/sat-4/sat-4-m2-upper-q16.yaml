@@ -24,41 +24,41 @@ fingerprint:
   direction: infer-axis-scale-offset-and-evaluate
 stem:
 - type: paragraph
-  text: A quadratic function satisfies \(f(-4)=63\), \(f(8)=63\), and \(f(5)=9\). What is \(f(0)\)?
+  text: A quadratic function satisfies \(f(-11)=61\), \(f(-1)=61\), and \(f(-8)=-2\). What is \(f(-3)\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Since \(f(-4)=f(8)\), the axis is halfway between −4 and 8, at \(x=2\). Write \(f(x)=a(x-2)^2+k\). The off-axis value \(f(5)=9\) gives \(9a+k=9\), while \(f(-4)=63\) gives \(36a+k=63\). Subtracting gives \(27a=54\), so \(a=2\) and then \(k=-9\). Therefore \(f(0)=2(0-2)^2-9=-1\). Expanding gives \(f(x)=2x^2-8x-1\), and substitution also gives \(-1\).
+  text: Choice B is correct. Since \(f(-11)=f(-1)\), the axis is halfway between −11 and −1, at \(x=-6\). Write \(f(x)=a(x+6)^2+k\). The off-axis value \(f(-8)=-2\) gives \(4a+k=-2\), while \(f(-11)=61\) gives \(25a+k=61\). Subtracting gives \(21a=63\), so \(a=3\) and then \(k=-14\). Therefore \(f(-3)=3(3)^2-14=13\). Expanding gives \(f(x)=3x^2+36x+94\), and substitution also gives 13.
 - type: paragraph
-  text: Choice A is incorrect. Reporting the fitted vertex value \(k=-9\) instead of evaluating at the query gives −9.
+  text: Choice A is incorrect. Reporting the fitted vertex value \(k=-14\) instead of evaluating at the query gives −14.
 - type: paragraph
-  text: Choice C is incorrect. Adding the equal-output inputs \(-4\) and \(8\) instead of averaging them gives an incorrect axis \(x=4\). With that axis, 0 and 8 are equally distant, so \(f(0)=f(8)=63\).
+  text: Choice C is incorrect. Using a distance of 4 from the axis instead of the query’s actual distance of 3 gives \(3(4)^2-14=34\).
 - type: paragraph
-  text: Choice D is incorrect. Treating the off-axis point \((5,9)\) as the vertex and using \((8,63)\) to estimate scale gives \(a=(63-9)/(8-5)^2=6\). That mistaken model gives \(9+6(0-5)^2=159\).
+  text: Choice D is incorrect. Reporting the shared endpoint output instead of evaluating at the query gives 61.
 distractors:
 - option: A
   error: reports-vertex-value
-  note: Reports the fitted vertex value \(-9\) rather than evaluating at the query.
+  note: Reports the fitted vertex value \(-14\) rather than evaluating at the query.
 - option: C
-  error: adds-equal-output-inputs-for-axis
-  note: Adds \(-4\) and \(8\) to get the mistaken axis \(x=4\); then 0 and 8 are equally distant, so reports \(f(0)=f(8)=63\).
+  error: uses-query-distance-one-greater
+  note: Uses a distance of 4 instead of the query’s actual distance of 3, giving \(3(4)^2-14=34\).
 - option: D
-  error: mistakes-off-axis-point-for-vertex
-  note: Treats \((5,9)\) as the vertex, infers scale 6 from \((8,63)\), and gets 159 at \(x=0\).
+  error: reports-equal-output-value
+  note: Reports the shared endpoint output 61 instead of evaluating at the query.
 skeleton: Infer a quadratic's axis from equal outputs, then determine its scale and vertical offset from an off-axis value before evaluating at another input.
 params:
-  xleft: -4
-  ypair: 63
-  xright: 8
-  xref: 5
-  yaxis: 9
-  xquery: 0
+  xleft: -11
+  ypair: 61
+  xright: -1
+  xref: -8
+  yaxis: -2
+  xquery: -3
 task: What is
 bindings:
 - in: stem
   text: A quadratic function satisfies \(f(<<xleft>>)=<<ypair>>\), \(f(<<xright>>)=<<ypair>>\), and \(f(<<xref>>)=<<yaxis>>\). What is \(f(<<xquery>>)\)?
 options:
-  A: '-9'
-  B: '-1'
-  C: '63'
-  D: '159'
+  A: '-14'
+  B: '13'
+  C: '34'
+  D: '61'
 key: B
