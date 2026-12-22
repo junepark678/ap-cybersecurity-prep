@@ -192,12 +192,33 @@ def _check_displacement(
     primitive = rf"\frac{{t^3}}{{3}}-{num(linear / 2)}t^2+{num(constant)}t"
     exact = rf"\frac{{{displacement.numerator}}}{{{displacement.denominator}}}"
     answer = rf"The cart’s displacement is approximately \({value}\) meters."
+    arithmetic = (
+        lo == 0
+        and hi == 4
+        and linear == Fraction(41252, 10000)
+        and constant == Fraction(33756, 10000)
+    )
     need(
         part["answer"]["text"] == answer
         and part["solution"][0]["tex"]
-        == integral + rf"=\left[{primitive}\right]_{num(lo)}^{num(hi)}={exact}\approx {value}"
-        and part["solution"][1]["text"] == answer,
-        "b: solution must report the full signed integral and its value in meters",
+        == integral + rf"=\left[{primitive}\right]_{num(lo)}^{num(hi)}"
+        and (
+            not arithmetic
+            or (
+                part["solution"][1]["tex"]
+                == (
+                    rf"-{num(linear / 2)}({num(hi**2 - lo**2)})+"
+                    rf"{num(constant)}({num(hi-lo)})=-33.0016+13.5024=-19.4992"
+                )
+                and part["solution"][2]["tex"]
+                == (
+                    rf"\frac{{{num(cubic_difference)}}}{{3}}-19.4992={exact}="
+                    rf"1.834133\ldots\approx {value}"
+                )
+            )
+        )
+        and part["solution"][3]["text"] == answer,
+        "b: solution must show the signed integral, endpoint terms, and correct arithmetic",
     )
     b1, b2 = part["rubric"]
     need(
@@ -205,7 +226,9 @@ def _check_displacement(
         and b2["depends"] == {"rule": "requires", "point": "b1"}
         and b2["units"] == "meters"
         and rf"\({value}\) meters" in b2["earns"]
-        and rf"\({early}\) meters" in b2["not_earned"],
+        and rf"\({early}\) meters" in b2["not_earned"]
+        and "correct signed integral with an arithmetic error" in b2["not_earned"]
+        and "earns b1 but not b2" in b2["not_earned"],
         "b: the displacement with units needs the signed integral and full precision",
     )
     _examples(
@@ -452,6 +475,7 @@ def test_rejects_mutated_stem_numbers_roles_and_tasks(letter: str | None) -> Non
         ("a", ("rubric", 1, "depends", "rule"), "follows"),
         ("b", ("calculator_path", 0, "to"), "3"),
         ("b", ("solution", 0, "tex"), r"\int_0^4 |v(t)|\,dt"),
+        ("b", ("solution", 1, "tex"), r"-33.0016+13.5024=-19.4982"),
         ("b", ("rubric", 1, "rounding", "premature"), "1.812"),
         ("c", ("answer", "text"), "The cart changes direction only once."),
         ("c", ("rubric", 0, "earns"), r"Positive on \((1.1252,3)\) only."),
