@@ -20,50 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: modifier-placement
-  concept: adverbial-precision
+  task_shape: clause-boundary
+  concept: independent-clause-join
   evidence_kind: editing-policy
-  direction: qualify-frequency
+  direction: parallel-actions
 passage:
   kind: text
   paragraphs:
-  - A city archive is digitizing handwritten council minutes from the 1930s. Some pages are faded, and
-    others contain abbreviations familiar only to local clerks. Volunteers first scan each page, then
-    compare uncertain words with nearby entries and dated meeting agendas. Their transcriptions preserve
-    original spelling while adding bracketed expansions only when context makes the meaning clear.
+  - A county archive stores maps drawn by surveyors during several decades of road construction.
+    Staff members compare the map symbols with dated work logs before adding labels to the digital
+    copies. The labels identify roads whose names changed, while faint pencil marks remain visible
+    in the scanned originals. This method lets researchers distinguish later annotations from the
+    marks made by the surveyors.
 stem:
 - type: paragraph
-  text: To keep the record faithful, editors preserve original spelling and mark expansions ______.
+  text: The archive preserves the original marks______staff add road names to the digital copies.
 options:
-  A: sparingly
-  B: generally
-  C: carefully
-  D: partly
+  A: '; meanwhile, '
+  B: ' while; '
+  C: ', meanwhile, '
+  D: '; meanwhile '
 key: A
 support:
   quotes:
-  - A city archive is digitizing handwritten coun
-  convention: archival-editing
+  - The labels identify roads whose names changed, while faint pencil marks remain visible in the
+    scanned originals.
+  convention: clause-boundaries
 rationale:
 - type: paragraph
-  text: Choice A is correct. The qualification “only when context makes the meaning clear” calls for limited,
-    restrained expansions.
+  text: Choice A is correct. The semicolon joins two independent clauses, and meanwhile signals
+    that preserving the marks occurs alongside the separate labeling work.
 - type: paragraph
-  text: Choice B is incorrect. Uniform expansion would ignore the stated condition.
+  text: Choice B is incorrect. While introduces a dependent clause, and the semicolon cannot join
+    it to the preceding independent clause.
 - type: paragraph
-  text: Choice C is incorrect. Boldly concerns confidence, not how often expansions are added.
+  text: Choice C is incorrect. The comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice D is incorrect. Random additions conflict with the requirement for contextual support.
+  text: Choice D is incorrect. Meanwhile needs a comma after it when it interrupts the clause; without
+    that comma, this choice is punctuated incorrectly.
 distractors:
 - option: B
-  error: overgeneralization
-  note: Uniform expansion would ignore the stated condition.
+  error: subordinate-clause-fragment
+  note: While introduces a dependent clause, and the semicolon cannot join it to the preceding independent
+    clause.
 - option: C
-  error: tone-mismatch
-  note: Boldly concerns confidence, not how often expansions are added.
+  error: comma-splice
+  note: The comma alone cannot join the two independent clauses.
 - option: D
-  error: contradiction
-  note: Random additions conflict with the requirement for contextual support.
+  error: colon-mismatch
+  note: Meanwhile needs a comma after it when it interrupts the clause; without that comma, this
+    choice is punctuated incorrectly.

@@ -20,49 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: evidence-limitation
-  evidence_kind: receipt-and-records
-  direction: concession
+  task_shape: verb-form
+  concept: singular-subject-present-verb
+  evidence_kind: archival-register
+  direction: subject-agreement
 passage:
   kind: text
   paragraphs:
-  - A museum catalog lists several objects from a traveling exhibit. Curators know the objects were carried
-    between towns, but shipping records are incomplete. A newly found receipt identifies one crate and
-    its destination; it does not list the crate’s contents. The receipt can therefore clarify a route
-    without establishing which artifact traveled in that shipment.
+  - A regional history project is cataloging handwritten petitions sent to a town council in the
+    1890s. Volunteers transcribe each petition and attach the meeting date listed in the council
+    register. Some entries identify the petitioners only by an occupation or neighborhood, and the
+    register does not preserve every attachment. The project marks uncertain identities as unresolved
+    instead of assigning names from later directories.
 stem:
 - type: paragraph
-  text: A receipt helps reconstruct one route; ______, it cannot identify the crate’s contents.
+  text: Currently, the register ______ the date of many petitions, but it does not always preserve
+    the attached pages.
 options:
-  A: lasting
-  B: equal
-  C: nevertheless
-  D: accidental
+  A: confirm
+  B: confirmed
+  C: confirms
+  D: are confirming
 key: C
 support:
   quotes:
-  - A museum catalog lists several objects from a
-  convention: museum-shipping
+  - Some entries identify the petitioners only by an occupation or neighborhood, and the register
+    does not preserve every attachment.
+  convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice C is correct. The second clause limits what the first piece of evidence can establish.
+  text: Choice C is correct. Confirms is the simple-present form that agrees with singular register.
 - type: paragraph
-  text: Choice A is incorrect. The receipt does not cause the absence of a contents list.
+  text: Choice A is incorrect. Confirm lacks the -s required for singular register in the simple
+    present.
 - type: paragraph
-  text: Choice B is incorrect. The clauses make different, limiting claims.
+  text: Choice B is incorrect. Confirmed shifts the general description to past tense without a
+    past-time cue.
 - type: paragraph
-  text: Choice D is incorrect. The second clause is a qualification, not an example.
+  text: Choice D is incorrect. Are confirming uses a plural auxiliary with singular register.
 distractors:
 - option: A
-  error: cause-mismatch
-  note: The receipt does not cause the absence of a contents list.
+  error: base-form-agreement
+  note: Confirm lacks the -s required for singular register in the simple present.
 - option: B
-  error: false-parallel
-  note: The clauses make different, limiting claims.
+  error: tense-shift
+  note: Confirmed shifts the general description to past tense without a past-time cue.
 - option: D
-  error: example-mismatch
-  note: The second clause is a qualification, not an example.
+  error: subject-number
+  note: Are confirming uses a plural auxiliary with singular register.

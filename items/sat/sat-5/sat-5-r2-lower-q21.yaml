@@ -20,51 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: qualification-of-inference
-  evidence_kind: field-observation-and-limit
-  direction: caution
+  task_shape: verb-form
+  concept: singular-subject-past-verb
+  evidence_kind: repeated-measurement-procedure
+  direction: subject-agreement
 passage:
   kind: text
   paragraphs:
-  - A field crew records frog calls at wetlands at dawn and again near midnight. Calls are sparse at dawn
-    following cold nights, yet at the same sites they are frequent near midnight when temperatures remain
-    mild. The pattern appears at several wetlands, though the team has not yet compared sites with different
-    vegetation or water levels.
+  - A marine science class compared two methods for estimating the depth of a tide pool. One group
+    used a marked pole at fixed points; another estimated depth from photographs taken at low tide.
+    The class repeated each measurement on three mornings and recorded the water level beside every
+    result. Differences between methods were larger in pools with uneven rock floors, so the students
+    reported the range as well as the average.
 stem:
 - type: paragraph
-  text: Calls varied with the time and temperature observed; ______, the survey does not isolate either
-    factor.
+  text: On each of the three mornings, the sequence of depth measurements ______ recorded beside
+    the water level.
 options:
-  A: lasting
-  B: however
-  C: equal
-  D: accidental
+  A: were
+  B: was
+  C: are
+  D: have been
 key: B
 support:
   quotes:
-  - A field crew records frog calls at wetlands a
-  convention: frog-call-survey
+  - The class repeated each measurement on three mornings and recorded the water level beside every
+    result.
+  convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. The second sentence qualifies the apparent pattern by noting limits on causal
-    inference.
+  text: Choice B is correct. Was is the singular past-tense verb that agrees with sequence and fits
+    the completed measurements.
 - type: paragraph
-  text: Choice A is incorrect. The survey limitation is not a consequence of call frequency.
+  text: Choice A is incorrect. Were is plural and does not agree with singular sequence.
 - type: paragraph
-  text: Choice C is incorrect. The limitation is not an instance of the observed pattern.
+  text: Choice C is incorrect. Are is plural and present tense, unlike singular sequence and the
+    completed mornings.
 - type: paragraph
-  text: Choice D is incorrect. A limitation does not parallel the observations.
+  text: Choice D is incorrect. Have been is plural and does not agree with singular sequence.
 distractors:
 - option: A
-  error: unsupported-cause
-  note: The survey limitation is not a consequence of call frequency.
+  error: base-form-agreement
+  note: Were is plural and does not agree with singular sequence.
 - option: C
-  error: example-mismatch
-  note: The limitation is not an instance of the observed pattern.
+  error: tense-shift
+  note: Are is plural and present tense, unlike singular sequence and the completed mornings.
 - option: D
-  error: similarity-mismatch
-  note: A limitation does not parallel the observations.
+  error: subject-number
+  note: Have been is plural and does not agree with singular sequence.
