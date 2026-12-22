@@ -40,7 +40,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Reports f(0)=−10 as the sum of the zeros, confusing the function value with the requested sum.
 - type: paragraph
-  text: Choice D is incorrect. Adds the shift to the actual root sum, −9+10=1, instead of reporting the translated roots’ sum.
+  text: Choice D is incorrect. Stops after finding the shift s=4 and reports that intermediate value instead of translating the shifted roots back to x and adding them.
 distractors:
 - option: A
   error: uses-shifted-root-product
@@ -49,8 +49,8 @@ distractors:
   error: confuses-function-value-with-sum
   note: Reports the given f(0)=−10 as the sum of the zeros.
 - option: D
-  error: adds-shift-to-root-sum
-  note: Reports the inferred shift s=4 as the requested sum.
+  error: stops-at-shift
+  note: Stops after solving for s=4 and reports the shift instead of translating the shifted roots to x=1 and x=−10 and adding them.
 skeleton: Substitute a shifted variable, factor the resulting quadratic to find both values, translate each back
   to x, then add the roots (or expand and use the negative linear-to-leading coefficient ratio).
 params:

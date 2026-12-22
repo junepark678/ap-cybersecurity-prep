@@ -30,7 +30,7 @@ fingerprint:
   direction: find-remaining-area
 stem:
 - type: paragraph
-  text: A rectangle has a 52-inch perimeter and is 2 inches wider than tall. A centered circle is 2 inches from each vertical side and 1 inch from each horizontal side. With π=3, find the remaining panel area in square inches.
+  text: Panel perimeter is 52 inches; it is 2 inches wider than tall. Centered circular cutout edge is 2 inches from each vertical side and 1 inch from each horizontal side. Use 3 for π. Find remaining area.
 rationale:
 - type: paragraph
   text: Choice B is correct. If the height is h, the width is h+2; the perimeter gives 2(h+h+2)=52,
@@ -42,7 +42,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Subtracts only one 1-inch horizontal clearance from the 14-inch width, then calculates 13×12−3×5²=81.
 - type: paragraph
-  text: Choice C is incorrect. Uses radius 4 rather than 5 after incorrectly combining the 2-inch and 1-inch clearances as a 2-inch reduction to the diameter, giving 168−3×4²=120.
+  text: Choice C is incorrect. Uses the 12-inch height and mistakenly applies the 2-inch vertical-side clearance at both ends to get a diameter of 12−2−2=8, so the radius is 4 and the remaining area is 168−3×4²=120.
 - type: paragraph
   text: Choice D is incorrect. Subtracts the circumference 2×3×5=30 from the panel area 168, treating a length as an area, and gets 138.
 distractors:
@@ -50,8 +50,8 @@ distractors:
   error: subtracts-one-clearance-strip
   note: Subtracts only one 1-inch horizontal clearance from the width, then calculates 13×12−3×5²=81.
 - option: C
-  error: combines-unequal-clearances
-  note: Uses radius 4 rather than 5 after incorrectly combining the 2-inch and 1-inch clearances as a 2-inch diameter reduction, giving 168−3×4²=120.
+  error: applies-vertical-clearance-to-height
+  note: Uses the 12-inch height and mistakenly applies the 2-inch vertical-side clearance at both ends; 12−2−2=8, so the radius is 4 and 168−3×4²=120.
 - option: D
   error: subtracts-circumference-as-area
   note: Subtracts circumference 2×3×5=30 from the area 168, obtaining 138.
@@ -63,10 +63,10 @@ params:
   vertical_clearance: 2
   horizontal_clearance: 1
   pi: 3
-task: find the remaining panel area in square inches.
+task: Find remaining area.
 bindings:
 - in: stem
-  text: A rectangle has a <<perimeter>>-inch perimeter and is <<width_difference>> inches wider than tall. A centered circle is <<vertical_clearance>> inches from each vertical side and <<horizontal_clearance>> inch from each horizontal side. With π=<<pi>>, find the remaining panel area in square inches.
+  text: Panel perimeter is <<perimeter>> inches; it is <<width_difference>> inches wider than tall. Centered circular cutout edge is <<vertical_clearance>> inches from each vertical side and <<horizontal_clearance>> inch from each horizontal side. Use <<pi>> for π. Find remaining area.
 - in: path
   text: ((<<perimeter>>+2*<<width_difference>>)/4)*((<<perimeter>>-2*<<width_difference>>)/4)-<<pi>>*((((<<perimeter>>+2*<<width_difference>>)/4)-2*<<vertical_clearance>>)/2)^2
 options:
