@@ -47,20 +47,20 @@ support:
   convention: direct-question-lead-in-and-interruption-commas
 rationale:
 - type: paragraph
-  text: Choice A is correct. “The chair asked” is a complete lead-in to the direct question, so a colon introduces it. The clause “who checked the original ledger” is supplementary and needs commas on both sides.
+  text: 'Choice A is correct. A colon works after the complete lead-in “The chair asked” to introduce the direct question. The clause “who checked the original ledger” is supplementary and is enclosed by paired commas.'
 - type: paragraph
-  text: Choice B is incorrect. The direct question needs a colon after the complete lead-in, and the supplementary clause needs a closing comma before “copy.”
+  text: 'Choice B is incorrect. Its comma does not properly introduce the direct question, and the supplementary clause is left open: it needs a closing comma after “ledger” before “copy.”'
 - type: paragraph
-  text: Choice C is incorrect. The colon correctly introduces a direct question, but the nonessential clause “who checked the original ledger” lacks its closing comma before “copy.”
+  text: Choice C is incorrect. Although the colon introduces the question, the lone comma before “copy” improperly separates the subject “the clerk” from its predicate. A supplementary reading requires paired commas around “who checked the original ledger.”
 - type: paragraph
   text: Choice D is incorrect. A semicolon cannot separate the complete lead-in from the direct question, even though the supplementary clause is correctly set off by commas.
 distractors:
 - option: B
   error: comma-before-direct-question-and-unclosed-interruption
-  note: The direct question needs a colon after the complete lead-in, and the supplementary clause needs a closing comma.
+  note: A colon works after the complete lead-in; the supplementary clause also needs a closing comma after “ledger” before “copy.”
 - option: C
-  error: missing-closing-comma
-  note: The supplementary clause needs a comma after “ledger” to close it before the main verb “copy.”
+  error: lone-comma-splits-subject-predicate
+  note: The comma before “copy” separates the subject from its predicate; a supplementary reading needs paired commas.
 - option: D
   error: semicolon-before-direct-question
   note: The semicolon cannot separate the lead-in from its direct question.

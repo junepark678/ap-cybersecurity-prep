@@ -24,9 +24,9 @@ provenance:
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: nonessential-appositive-paired-commas
-  evidence_kind: sentence-structure
-  direction: clause-boundary
+  concept: restrictive-relative-clause-identification
+  evidence_kind: competing-period-plans
+  direction: restrictive-modifier-boundary
 passage:
   kind: text
   paragraphs:
@@ -37,36 +37,34 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', drawn by stage manager Mara Venn'
-  B: ' drawn by stage manager Mara Venn,'
-  C: ; drawn by stage manager Mara Venn
-  D: ', drawn by stage manager Mara Venn,'
+  A: ', that was drawn by stage manager Mara Venn'
+  B: ' that was drawn by stage manager Mara Venn,'
+  C: ', that stage manager Mara Venn drew,'
+  D: ' that stage manager Mara Venn drew'
 key: D
 support:
   quotes:
   - 'The theater has two seating plans: one from before the 1980 renovation and one from after it.'
   - Mara Venn’s signed notes identify who drew it.
-  convention: nonessential-appositive
+  convention: restrictive-relative-clause
 rationale:
 - type: paragraph
-  text: Choice D is correct. The drawer’s name is supplementary information between “plan” and “while”;
-    paired commas set it off, leaving the main clause intact.
+  text: Choice D is correct. The program needs to identify which of the two plans it will display. The
+    restrictive clause “that stage manager Mara Venn drew” specifies the older plan and takes no commas.
 - type: paragraph
-  text: Choice A is incorrect. The supplementary description opens with a comma but needs a closing comma
-    before “while.”
+  text: Choice A is incorrect. The comma wrongly sets off the identifying clause as supplementary.
 - type: paragraph
-  text: Choice B is incorrect. The supplementary description needs an opening comma after “plan.”
+  text: Choice B is incorrect. The closing comma is unpaired, and the identifying clause takes no commas.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot separate the noun “plan” from its supplementary description,
-    which also needs a closing comma.
+  text: Choice C is incorrect. Paired commas present the clause as extra information instead of identifying
+    which plan the program will display.
 distractors:
 - option: A
-  error: missing-closing-comma
-  note: The description opens with a comma but is not closed before “while.”
-- option: B
-  error: missing-opening-comma
-  note: The supplementary description needs an opening comma after “plan.”
+  error: comma-around-restrictive-clause
+  note: The comma wrongly marks the identifying relative clause as supplementary.
 - option: C
-  error: semicolon-before-appositive
-  note: A semicolon cannot separate a noun from its supplementary description; a closing comma is also
-    needed.
+  error: supplementary-relative-clause
+  note: Paired commas wrongly make the clause supplementary rather than identifying the plan.
+- option: B
+  error: unpaired-comma-after-restrictive-clause
+  note: The identifying clause takes no commas; the closing comma is unpaired.
