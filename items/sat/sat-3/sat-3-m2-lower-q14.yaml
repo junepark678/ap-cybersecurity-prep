@@ -1,0 +1,91 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q14
+slot:
+  number: 14
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: area-right-triangle
+  concept: triangle-area
+  evidence_kind: diagram-labels
+  direction: multiply-and-halve
+stem:
+- type: paragraph
+  text: The figure shows a right triangle. What is its area?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice A is correct. The perpendicular side lengths are 3 and 4. The area is (3 × 4) ÷ 2 = 6.
+    Independently, a rectangle with those side lengths has area 12, and the diagonal divides it into two
+    congruent triangles, so this triangle has area 12 ÷ 2 = 6 square units.
+- type: paragraph
+  text: Choice B is incorrect. Adds the two labelled side lengths, 3 + 4 = 7, instead of finding area.
+- type: paragraph
+  text: Choice C is incorrect. Adds the two side lengths and one unit, 3 + 4 + 1 = 8, then mistakenly
+    adds that to the half-area of 3; the result is 11.
+- type: paragraph
+  text: Choice D is incorrect. Uses 3 × 4² ÷ 3 = 16 instead of the triangle area formula.
+distractors:
+- option: B
+  error: adds-side-lengths
+  note: Adds the two labelled side lengths, 3 + 4 = 7, instead of finding area.
+- option: C
+  error: adds-side-lengths-and-unit
+  note: Adds the two side lengths and one unit, 3 + 4 + 1 = 8, then mistakenly adds that to the half-area
+    of 3; the result is 11.
+- option: D
+  error: squares-height-after-halving
+  note: Uses 3 × 4² ÷ 3 = 16 instead of the triangle area formula.
+skeleton: Use the two perpendicular side lengths of a right triangle to find its area.
+params:
+  base: 3
+  height: 4
+task: What is its area?
+bindings:
+- in: path
+  text: <<base>>*<<height>>/2
+- in: figure
+  at: title
+  text: Triangle diagram
+- in: figure
+  at: segments.ab.label
+  text: <<base>>
+- in: figure
+  at: segments.ac.label
+  text: <<height>>
+options:
+  A: '6'
+  B: '7'
+  C: '11'
+  D: '16'
+key: A
+figure:
+  spec: figures/sat-3-m2-lower-q14.fig.yaml
+  svg: figures/sat-3-m2-lower-q14.svg
+  alt: 'Diagram: Triangle diagram. It shows 3 labelled points, 3 segments and 1 marked angle.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
+    AB is labelled 3. Segment AC is labelled 4. Segment BC has no label. Angle BAC is marked as a right
+    angle.
+calculator_path:
+- op: evaluate
+  expr: 3*4/2
+  reads: '6'
