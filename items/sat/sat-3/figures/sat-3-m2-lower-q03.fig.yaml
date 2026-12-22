@@ -9,23 +9,23 @@ points:
   y: 0
   label: A
 - id: B
-  x: 15
-  y: 8
+  x: 35
+  y: 12
   label: B
 - id: C
-  x: 15
+  x: 35
   y: 0
   label: C
 segments:
 - from: A
   to: B
-  label: '17'
+  label: '37'
 - from: B
   to: C
-  label: '8'
+  label: '12'
 - from: A
   to: C
-  label: '15'
+  label: '35'
 angles:
 - at: C
   from: A
