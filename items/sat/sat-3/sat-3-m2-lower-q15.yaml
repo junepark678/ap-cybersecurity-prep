@@ -30,43 +30,39 @@ fingerprint:
   direction: infer-rate-then-evaluate
 stem:
 - type: paragraph
-  text: The graph shows a linear function g with marked points (1, 4) and (3, 10). What is g(5), an output
+  text: The graph shows a linear function g with marked points (1, 5) and (4, 11). What is g(6), an output
     beyond the displayed x-values?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice D is correct. The marked points (1, 4) and (3, 10) show that g increases 6 units while
-    x increases 2 units, so the rate of change is 3. Since 4 = 3(1) + b, the y-intercept is 1 and g(x)
-    = 3x + 1. Extending this linear rule to x = 5 gives g(5) = 3(5) + 1 = 16. Equivalently, from (3, 10),
-    two more 1-unit increases in x add 3 each, giving 10 + 3 + 3 = 16.
+  text: Choice D is correct. Between (1, 5) and (4, 11), the output rises 6 while the input rises 3, so the rate of change is 2. Substituting (1, 5) into g(x) = 2x + b gives b = 3. Thus g(6) = 2(6) + 3 = 15. From the second point, the input increases by 2, so the output increases by 2 × 2 = 4, giving 11 + 4 = 15.
 - type: paragraph
-  text: 'Choice A is incorrect. Uses x = 2 instead of the requested x = 5: 3(2) + 1 = 7.'
+  text: 'Choice A is incorrect. Uses x = 2 instead of the requested x = 6: 2(2) + 3 = 7.'
 - type: paragraph
-  text: 'Choice B is incorrect. Uses x = 4, the largest displayed x-value, instead of extrapolating to
-    x = 5: 3(4) + 1 = 13.'
+  text: 'Choice B is incorrect. Uses x = 4, the largest displayed x-value, instead of extrapolating to x = 6: 2(4) + 3 = 11.'
 - type: paragraph
-  text: 'Choice C is incorrect. Finds the rate 3 but omits the y-intercept: 3(5) = 15.'
+  text: 'Choice C is incorrect. Finds the rate 2 but omits the y-intercept: 2(6) = 12.'
 distractors:
 - option: A
   error: uses-x-two
-  note: 'Substitutes x = 2 instead of x = 5: 3(2) + 1 = 7.'
+  note: 'Substitutes x = 2 instead of x = 6: 2(2) + 3 = 7.'
 - option: B
   error: stops-at-displayed-endpoint
-  note: 'Uses the largest displayed input x = 4: 3(4) + 1 = 13.'
+  note: 'Uses the largest displayed input x = 4: 2(4) + 3 = 11.'
 - option: C
   error: omits-y-intercept
-  note: 'Uses only the rate term: 3(5) = 15.'
+  note: 'Uses only the rate term: 2(6) = 12.'
 skeleton: Read the rule for a linear function from its coordinate graph and evaluate it at a specified
   input.
 params:
-  x: 5
-  slope: 3
-  intercept: 1
+  x: 6
+  slope: 2
+  intercept: 3
   x1: 1
-  y1: 4
-  x2: 3
-  y2: 10
-task: What is g(5), an output beyond the displayed x-values?
+  y1: 5
+  x2: 4
+  y2: 11
+task: What is g(6), an output beyond the displayed x-values?
 bindings:
 - in: stem
   text: The graph shows a linear function g with marked points (<<x1>>, <<y1>>) and (<<x2>>, <<y2>>).
@@ -76,13 +72,12 @@ bindings:
   text: <<slope>>*x+<<intercept>>
 options:
   A: '7'
-  B: '13'
-  C: '15'
-  D: '16'
+  B: '11'
+  C: '12'
+  D: '15'
 key: D
 figure:
   spec: figures/sat-3-m2-lower-q15.fig.yaml
   svg: figures/sat-3-m2-lower-q15.svg
   alt: Graph of the curve g on the interval from x = 0 to 4, with 2 marked points.
-  long_description: Reading from left to right, the curve g starts at (0, 1), rises to (4, 13). The curve
-    g has the marked points (1, 4) and (3, 10).
+  long_description: Reading from left to right, the curve g starts at (0, 3), rises to (4, 11). The curve g has the marked points (1, 5) and (4, 11).

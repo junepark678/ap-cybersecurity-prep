@@ -56,7 +56,7 @@ Q14_BINDINGS = [
     bound("figure", "<<leg>>", "segments.ab.label"),
     bound("figure", "<<hypotenuse>>", "segments.bc.label"),
 ]
-Q15_TASK = "What is g(5), an output beyond the displayed x-values?"
+Q15_TASK = "What is g(6), an output beyond the displayed x-values?"
 Q15_BINDINGS = [
     bound(
         "stem",
