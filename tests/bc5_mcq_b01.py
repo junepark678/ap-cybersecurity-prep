@@ -20,9 +20,9 @@ TASK02 = (
     r"average rate of change over \([0,2]\)?"
 )
 TASK03 = (
-    r"For \(f(x)=\frac{2x^2+12\cos x}{x^2+5}\), find the mean distance to its horizontal "
-    r"asymptote as \(x\to+\infty\) at \(x=0,1,2,3,4\), to the nearest "
-    r"thousandth. Use radians."
+    r"For \(f(x)=\frac{2x^2+12\cos x}{x^2+5}\), find mean distances from the "
+    r"limiting horizontal line as \(x\to+\infty\) at \(x=0,1,2,3,4\). "
+    r"Round to the nearest thousandth. Use radians."
 )
 
 
@@ -208,9 +208,17 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     fn = compiled(path["expr"])
     xs = tuple(range(first, last + 1))
     samples = [fn(float(x)) for x in xs]
-    displays = ("0.4000000", "0.5860621", "1.6659736", "1.5628507", "0.8497011")
+    displays = tuple(format(value, ".6g") for value in samples)
+    expected_displays = ("0.4", "0.586062", "1.66597", "1.56285", "0.849701")
     need(
-        "Start x=0 and Step=1" in path["reads"]
+        displays == expected_displays,
+        "independently computed six-significant-digit table displays",
+    )
+    need(
+        "1.0129166" in path["reads"] and "1.012917488565360" in path["reads"]
+        and "Start x=0, Step=1" in path["reads"]
+        and "1.0129166" in item["solution"][0]["text"]
+        and "1.012917488565360" in item["solution"][0]["text"]
         and all(
             value in path["reads"] and value in item["solution"][0]["text"]
             for value in displays
@@ -225,7 +233,13 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         "displayed table values match the expression in radians",
     )
     mean = math.fsum(samples) / len(samples)
-    need(abs(mean - 1.012917488565360) < 1e-14, "mean absolute vertical distance")
+    displayed_mean = math.fsum(float(value) for value in displays) / len(displays)
+    need(abs(mean - 1.012917488565360) < 1e-14, "full-precision mean absolute vertical distance")
+    need(abs(displayed_mean - 1.0129166) < 1e-14, "mean of displayed table values")
+    need(
+        round(displayed_mean, 3) == round(mean, 3) == 1.013,
+        "display rounding preserves keyed answer",
+    )
     options = numeric_options(item)
     need(
         options
