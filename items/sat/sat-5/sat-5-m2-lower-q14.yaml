@@ -1,0 +1,91 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q14
+slot:
+  number: 14
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: right-triangle-secant
+  concept: reciprocal-cosine-ratio
+  evidence_kind: diagram-side-lengths
+  direction: find-trigonometric-ratio
+stem:
+- type: paragraph
+  text: In right triangle ABC, angle C is a right angle. The figure shows side lengths 7, 24, and 25 units.
+    What is the value of secant A?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice D is correct. For angle A, the adjacent leg is CA=24 units and the hypotenuse is AB=25
+    units, so sec A=25/24. Equivalently, cos A=24/25 by the cosine ratio, and sec A=1/cos A=25/24.
+- type: paragraph
+  text: Choice A is incorrect. Uses the opposite leg over the hypotenuse, 7/25, which is sin A.
+- type: paragraph
+  text: Choice B is incorrect. Uses the opposite leg over the adjacent leg, 7/24, which is tan A.
+- type: paragraph
+  text: Choice C is incorrect. Gives the cosine ratio 24/25 without taking its reciprocal.
+distractors:
+- option: A
+  error: uses-opposite-over-hypotenuse
+  note: Uses the opposite leg over the hypotenuse, 7/25, which is sin A.
+- option: B
+  error: uses-opposite-over-adjacent
+  note: Uses the opposite leg over the adjacent leg, 7/24, which is tan A.
+- option: C
+  error: gives-cosine-not-secant
+  note: Gives the cosine ratio 24/25 without taking its reciprocal.
+skeleton: Use the right-triangle side lengths to evaluate the secant ratio at an acute angle.
+params:
+  vertical: 7
+  horizontal: 24
+  hypotenuse: 25
+task: What is the value of secant A?
+bindings:
+- in: stem
+  text: In right triangle ABC, angle C is a right angle. The figure shows side lengths <<vertical>>, <<horizontal>>,
+    and <<hypotenuse>> units. What is the value of secant A?
+- in: figure
+  at: title
+  text: Right triangle ABC with side lengths in units
+- in: figure
+  at: segments.ca.label
+  text: '24'
+- in: figure
+  at: segments.cb.label
+  text: '7'
+- in: figure
+  at: segments.ab.label
+  text: '25'
+options:
+  A: \(\frac{7}{25}\)
+  B: \(\frac{7}{24}\)
+  C: \(\frac{24}{25}\)
+  D: \(\frac{25}{24}\)
+key: D
+figure:
+  spec: figures/sat-5-m2-lower-q14.fig.yaml
+  svg: figures/sat-5-m2-lower-q14.svg
+  alt: 'Diagram: Right triangle ABC with side lengths in units. It shows 3 labelled points, 3 segments
+    and 1 marked angle.'
+  long_description: The labelled points are C, A and B. The segments form the closed outline CAB. Segment
+    CA is labelled 24. Segment CB is labelled 7. Segment AB is labelled 25. Angle ACB is marked as a right
+    angle.
