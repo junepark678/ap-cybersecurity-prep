@@ -183,12 +183,16 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     values, counts = (v4, v6, v8, v10), (c4, c6, c8, c10)
     weighted, total = sum(v * c for v, c in zip(values, counts)), sum(counts)
     mean = Fraction(weighted, total)
-    checks.need((weighted, total, mean) == (42, 6, 7), "weighted mean differs")
-    checks.need((v4 + v10) / 2 == (v6 + v8) / 2 == mean, "symmetric pairs disagree with mean")
+    checks.need((weighted, total, mean) == (62, 8, Fraction(31, 4)), "weighted mean differs")
+    unweighted_mean = Fraction(sum(values), len(values))
+    checks.need(
+        unweighted_mean == 7 and mean != unweighted_mean,
+        "frequencies are not necessary",
+    )
     key = checks.entry_checks(item, [mean])
     wrong = {
         "divides-by-category-count": Fraction(weighted, len(values)),
-        "uses-most-common-value-as-mean": v8,
+        "ignores-frequency-counts": Fraction(sum(values), len(values)),
         "reports-weighted-sum": weighted,
     }
     for d in item["distractors"]:
@@ -196,7 +200,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "exact",
         f"weighted sum {weighted}, count {total}, mean {mean}",
-        ["weighted sum over frequency", "average symmetric pairs"],
+        ["weighted sum over frequency", "pair six observations then add remaining tens"],
         key,
     )
 
@@ -207,7 +211,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "rate",
         "initial",
-        task="What output does the graph show when the setting is zero?",
+        task="What output does the line predict when the setting is zero?",
         bindings=[checks.bound("figure", "<<rate>>*x+<<initial>>", "curves.output.expr")],
     )
     spec = _figure(item, f"{rate}*x+{initial}", "output")
@@ -217,7 +221,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     from_points = Fraction(p4["y"] - p1["y"], p4["x"] - p1["x"])
     intercept = Fraction(p1["y"]) - from_points * p1["x"]
     checks.need(
-        (p1["y"], p4["y"], from_points, intercept) == (5, 11, 2, 3),
+        (p1["y"], p4["y"], from_points, intercept) == (4, 13, 3, 1),
         "marked points do not yield the stated intercept",
     )
     checks.need(intercept == rate * 0 + initial, "line equation gives another intercept")
@@ -225,7 +229,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [letter for letter, value in options.items() if value == intercept])
     wrong = {
         "reports-first-marked-output": p1["y"],
-        "subtracts-coordinates-as-unit-rate": p4["y"] - p4["x"],
+        "adds-rate-instead-of-subtracting": p1["y"] + from_points,
         "reports-second-marked-output": p4["y"],
     }
     for d in item["distractors"]:
@@ -233,7 +237,10 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "exact",
         f"slope {from_points}, y-intercept {intercept}",
-        ["slope from marked points", "line at x=0"],
+        [
+            "slope and backward step from marked points",
+            "derive intercept from two-point linear equation",
+        ],
         [intercept],
     )
 
