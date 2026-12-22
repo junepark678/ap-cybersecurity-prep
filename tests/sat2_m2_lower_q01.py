@@ -74,32 +74,39 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A tank is being filled at a constant rate. The graph shows the amount of water, "
-                "in liters, t minutes after filling begins. At what rate, in liters per minute, "
-                "is the tank being filled?",
+                "The graph shows the amount of water y, in liters, in a tank x minutes after "
+                "filling begins. The amount increases along a straight line. At what rate, "
+                "in liters per minute, is the tank being filled?",
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
         ],
     )
     spec = figure(item)
-    checks.need(rate == 4 and start == 5, "unexpected graph inputs")
-    checks.need(spec["curves"][0]["expr"] == f"{rate}*x+{start}", "graph line differs")
+    checks.need(rate == Fraction(5, 2) and start == 1, "unexpected graph inputs")
+    checks.need(spec["curves"][0]["expr"] == "2.5*x+1", "graph line differs")
     checks.need(
-        [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (6, 29)],
+        [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (8, 21)],
         "graph marks differ from explanation points",
     )
+    checks.need(spec["window"] == {"x": [0, 10], "y": [0, 22]}, "graph window differs")
+    checks.need(spec["grid"] == {"step": 2} and spec["scale"] == 16, "graph grid differs")
     checks.need("label" not in spec["curves"][0], "redundant curve label must be absent")
     opts = checks.numeric_options(item)
-    answer = rate
+    answer = Fraction(20, 8)
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
-    checks.need(
-        opts["A"] == Fraction(6, 5)
-        and opts["B"] == Fraction(13, 5)
-        and opts["C"] == Fraction(7, 2),
-        "rise-error distractors differ",
+    checks.need(opts == {
+        "A": Fraction(2, 5), "B": Fraction(1), "C": Fraction(5, 2), "D": Fraction(21, 8)
+    }, "ordered rates or distractor calculations differ")
+    wrong = {
+        "reverses-rise-and-run": Fraction(8, 20),
+        "uses-start-amount-as-rate": start,
+        "omits-start-amount-from-rise": Fraction(21, 8),
+    }
+    for d in item["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact", "water fill rate 2.5 liters per minute", ["rise over run", "linear coefficient"]
     )
-    return checks.record("exact", "water fill rate 4 liters per minute", ["compute rise over run"])
-
 
 def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q03") if item is None else item
@@ -302,3 +309,17 @@ def test_q04_changed_point_is_rejected() -> None:
     item["params"]["y3"] = 12
     with pytest.raises(checks.CheckFailure):
         q04(item)
+
+
+def test_q02_changed_key_is_rejected() -> None:
+    item = checks.load("sat-2-m2-lower-q02")
+    item["key"] = "B"
+    with pytest.raises(checks.CheckFailure):
+        q02(item)
+
+
+def test_q02_changed_param_is_rejected() -> None:
+    item = checks.load("sat-2-m2-lower-q02")
+    item["params"]["start"] = 2
+    with pytest.raises(checks.CheckFailure):
+        q02(item)
