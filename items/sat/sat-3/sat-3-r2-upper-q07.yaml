@@ -42,38 +42,39 @@ passage:
 stem:
 - type: paragraph
   text: >-
-    The proposals value both access and preservation, but assign them different weight. Which choice
-    best describes their disagreement?
+    Both proposals protect the originals and give visitors access in different ways. Which choice captures
+    the trade-off each proposal makes between what visitors see and how they examine it?
 options:
-  A: Whether the exhibit should include letters as well as logbooks
-  B: Whether copies would let more visitors examine and compare the records
-  C: Whether visitors should be able to handle the records during the exhibit
-  D: Whether visitors should see original records or facsimiles
-key: D
+  A: Whether visitors should study handwriting on originals or compare and handle facsimiles
+  B: Whether visitors should study handwriting on facsimiles or compare and handle originals
+  C: Whether visitors should compare originals in person or study facsimiles without handling them
+  D: Whether visitors should handle original records or see facsimiles only
+key: A
 support:
   quotes:
   - seeing the handwriting would help visitors understand how sailors recorded daily work
   - store originals and show high-resolution facsimiles
 rationale:
 - type: paragraph
-  text: Choice D is correct. The first accepts supervision so visitors can encounter originals; the second
-    protects them by keeping them stored and offering copies for handling and comparison.
+  text: Choice A is correct. The first values seeing the originals’ handwriting, with supervision to protect
+    the pages; the second keeps originals stored while allowing visitors to handle and compare copies.
 - type: paragraph
-  text: Choice A is incorrect. Neither proposal excludes letters or argues about which record types to include; both discuss how the records should be displayed.
+  text: Choice B is incorrect. The first displays originals and the second offers facsimiles; this choice reverses
+    which format supports each kind of visitor access.
 - type: paragraph
-  text: Choice C is incorrect. The second lets visitors handle copies, but the first does not say visitors
-    should handle the original records.
+  text: Choice C is incorrect. The second lets visitors handle copies, but the first offers the originals for
+    viewing under supervision; neither proposal bars handling all displayed materials.
 - type: paragraph
-  text: Choice B is incorrect. Both proposals address the same records, but the second says more people
-    could examine them; that access benefit is not the core trade-off between the proposals.
+  text: Choice D is incorrect. It captures the difference in format but misses that the second proposal also
+    allows handling and comparison while the first emphasizes seeing handwriting.
 distractors:
-- option: A
-  error: unsupported
-  note: Neither proposal excludes letters or argues about which record types the exhibit should include.
-- option: C
-  error: not-disputed
-  note: The second lets visitors handle copies, but the first does not say visitors should handle
-    the original records.
 - option: B
-  error: design-option
-  note: The second does offer wider access, but that alone omits the first proposal’s reason for displaying originals.
+  error: reverses-proposal-benefits
+  note: The first displays originals; the second offers facsimiles for handling and comparison.
+- option: C
+  error: misstates-access
+  note: The first offers originals for viewing under supervision, and the second permits handling copies.
+- option: D
+  error: incomplete-tradeoff
+  note: >-
+    Format alone omits the contrasting reasons: handwriting access versus handling and comparison.

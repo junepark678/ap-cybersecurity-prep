@@ -35,10 +35,10 @@ stem:
 - type: paragraph
   text: Which conclusion about the curator’s display choice is best supported by the text?
 options:
-  A: It aligns pages for comparison and identifies which leader selected each one.
-  B: It aligns the notebooks chronologically so visitors can follow each expedition’s stages.
-  C: It makes the teams’ work easier to compare while letting visitors connect each notebook to its expedition.
-  D: It lets visitors compare the teams while indicating which expedition covered the greatest distance.
+  A: It aligns pages from one date and identifies the leader whose route is indexed for each notebook.
+  B: It aligns pages from one date and lets visitors trace each expedition through its stages in sequence.
+  C: It aligns pages to address the survey concern and uses leader labels with the index to link each notebook to its expedition.
+  D: It aligns pages from one date and lets visitors compare expedition distances through the leader labels.
 key: C
 support:
   quotes:
@@ -47,20 +47,21 @@ support:
   - index files each expedition route under its leader’s name
 rationale:
 - type: paragraph
-  text: Choice C is correct. The shared date addresses the survey’s comparison problem. Since the index files routes by leader,
-    the labels let visitors connect each notebook to its expedition.
+  text: Choice C is correct. The survey explains why the curator aligned pages by date. The leader labels then
+    connect notebooks to the index, where each expedition route is filed under its leader.
 - type: paragraph
-  text: Choice A is incorrect. The curator selected pages by date, not by leader. Labels identify leaders, but the text does not
-    say they identify who selected a displayed page.
+  text: Choice A is incorrect. The shared date does align pages, and the labels name leaders, but the text does not
+    say the labels identify which leader selected each displayed page.
 - type: paragraph
-  text: Choice B is incorrect. A shared date aligns one point across notebooks; it does not present each expedition’s stages in
-    sequence.
+  text: Choice B is incorrect. A shared date aligns one point across notebooks; it does not present each expedition’s
+    stages in sequence.
 - type: paragraph
-  text: Choice D is incorrect. The index connects routes to leaders, but nothing compares route lengths.
+  text: Choice D is incorrect. The labels and index connect each notebook to a route, but the text gives no route
+    lengths to compare.
 distractors:
 - option: A
   error: misreads-label-purpose
-  note: Pages are selected by date, not by leader; the text does not say the labels identify who
+  note: Pages are selected by date, and the labels name leaders; the text does not say the labels identify who
     selected a displayed page.
 - option: B
   error: misreads-common-date

@@ -36,38 +36,38 @@ passage:
     change.
 stem:
 - type: paragraph
-  text: Which choice best characterizes the attendance pattern shown in the graph?
+  text: Which choice compares the changes in attendance across the three successive time intervals?
 options:
-  A: Attendance increased at every later start, from 42 at 5h30 to 54 at 7h00.
-  B: Attendance rose from 5h30 to 6h00, dipped at 6h30, then rose again at 7h00.
-  C: The 7h00 lecture had the largest audience, with 55 attendees.
-  D: Starting later caused the audience to grow by 12 people overall.
+  A: Attendance rose by 13, fell by 5, then rose by 4; the final rise exceeded the initial rise.
+  B: Attendance rose by 13, fell by 5, then rose by 4; the final increase nearly restored the earlier peak.
+  C: Attendance rose by 13, fell by 5, then fell by 4; the last lecture remained above the first.
+  D: Attendance rose by 13 overall, so each later start brought a larger audience.
 key: B
 support:
   quotes:
   - small series cannot show that start time alone caused attendance to change
 rationale:
 - type: paragraph
-  text: Choice B is correct. The four bars show 42, 55, 50, and 54 attendees in order, so attendance
-    rises, falls, and rises again.
+  text: Choice B is correct. The counts change by +13, −5, and +4. The final increase recovers most, but not
+    all, of the five-attendee dip from the earlier peak.
 - type: paragraph
-  text: Choice A is incorrect. The 6:30 count of 50 is below the 6:00 count of 55.
+  text: Choice A is incorrect. Its three changes are correct, but the final increase of 4 is smaller than
+    the initial increase of 13; it recovers most of the dip without exceeding the first rise.
 - type: paragraph
-  text: Choice C is incorrect. The maximum, 55, is at 6:00; the 7:00 count is 54.
+  text: Choice C is incorrect. The count rises from 50 to 54 in the final interval; it does not fall.
 - type: paragraph
-  text: Choice D is incorrect. The graph records a small series and does not establish that start
-    time caused attendance changes.
+  text: Choice D is incorrect. The net increase is 12, not 13, and the intermediate counts do not rise
+    at every later start; the small series also cannot establish causation.
 distractors:
 - option: A
-  error: missed-intermediate-decline
-  note: The 6:30 count of 50 is below the 6:00 count of 55.
+  error: reverses-increase-size
+  note: The final increase of 4 is smaller than the initial increase of 13.
 - option: C
-  error: misassigned-peak
-  note: The maximum, 55, is at 6:00; the 7:00 count is 54.
+  error: reverses-final-change
+  note: Attendance rises from 50 to 54 in the final interval.
 - option: D
-  error: causal-overclaim
-  note: The graph records a small series and does not establish that start time caused attendance
-    changes.
+  error: net-and-causal-overclaim
+  note: The net increase is 12, and the sequence includes a dip; the graph cannot establish that start time caused changes.
 figure:
   spec: figures/sat-3-r2-upper-q11.fig.yaml
   svg: figures/sat-3-r2-upper-q11.svg
