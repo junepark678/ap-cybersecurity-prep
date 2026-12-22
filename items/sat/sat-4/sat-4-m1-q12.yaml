@@ -70,7 +70,7 @@ calculator_path:
   reads: The radical graph has domain x≥−2.
 - op: plot
   expr: x-4
-  reads: The line y=x−3.
+  reads: The line y=x−4.
 - op: plot
   expr: sqrt(x+2)-(x-4)
-  reads: The graphs meet at x=7; check the intersection on both original graphs.
+  reads: The difference is zero at (7, 0), so the original graphs intersect at (7, 3).

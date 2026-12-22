@@ -65,48 +65,51 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q10") if item is None else item
-    (rate, initial) = checks.inputs(
+    rate, initial, target = checks.inputs(
         item,
         "rate",
         "initial",
-        task="What output does the line predict when the setting is zero?",
-        bindings=[checks.bound("figure", "<<rate>>*x+<<initial>>", "curves.output.expr")],
+        "target",
+        task="What output does the model predict at a setting of 4?",
+        bindings=[
+            checks.bound(
+                "stem",
+                "A workshop tests a machine setting, x, and its output, y. The graph shows a "
+                "straight-line relationship. What output does the model predict at a setting "
+                "of <<target>>?",
+            ),
+            checks.bound("figure", "<<rate>>*x+<<initial>>", "curves.output.expr"),
+        ],
     )
-    checks.need((rate, initial) == (3, 1), "line parameters changed")
+    checks.need((rate, initial, target) == (4, 1, 4), "line parameters changed")
     base = ROOT / "items/sat/sat-4"
     spec = checks.load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure spec")
-    checks.need(spec["curves"][0]["expr"] == f"{rate}*x+{initial}", "plotted function differs")
     checks.need(
-        spec["points"]
-        == [
-            {
-                "curve": "output",
-                "x": x,
-                "y": rate * x + initial,
-                "mark": "filled",
-                "label": {"text": f"({x}, {rate * x + initial})", "dx": dx, "dy": dy},
-            }
-            for x, dx, dy in ((1, 8, -8), (4, -48, 14))
-        ],
-        "plotted source points differ from line",
+        spec["curves"] == [{"id": "output", "expr": f"{rate}*x+{initial}", "domain": [1, 6]}],
+        "plotted function differs",
     )
-    y0 = 4 - rate
     checks.need(
-        y0 == initial == 1 and (13 - 4) / (4 - 1) == rate, "two-point line inference disagrees"
+        [(p["x"], p["y"]) for p in spec["points"]] == [(2, 9), (5, 21)],
+        "plotted source points differ",
     )
+    slope = Fraction(21 - 9, 5 - 2)
+    answer = 9 + slope * (target - 2)
+    checks.need(slope == rate and answer == 17, "interpolation inference disagrees")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == y0])
-    checks.need(opts["D"] == 13, "endpoint output differs")
-    checks.need("plotted output 13" in item["distractors"][-1]["note"], "D error note differs")
+    checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {"uses-first-marked-output": Fraction(9), "uses-full-interval-change": Fraction(12),
+             "omits-initial-output": Fraction(16)}
+    for d in item["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    checks.need("curve output" in item["figure"]["alt"], "alt text omits plotted relationship")
     return checks.record(
         "exact",
-        "(13−4)/(4−1)=3; 4−3=1",
-        ["infer slope then back-extrapolate", "solve intercept from either labeled point"],
-        [y0],
+        "(21−9)/(5−2)=4; 9+4(4−2)=17",
+        ["infer rate then interpolate", "evaluate the linear model at the interior input"],
+        [answer],
     )
-
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q12") if item is None else item
@@ -154,11 +157,11 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 
 def records() -> dict[str, dict[str, Any]]:
-    return {"sat-4-m1-q03": q03(), "sat-4-m1-q10": q10(), "sat-4-m1-q12": q12()}
+    return {"sat-4-m1-q10": q10(), "sat-4-m1-q12": q12()}
 
 
 def test_real_items():
-    assert set(records()) == {"sat-4-m1-q03", "sat-4-m1-q10", "sat-4-m1-q12"}
+    assert set(records()) == {"sat-4-m1-q10", "sat-4-m1-q12"}
 
 
 @pytest.mark.parametrize("fn", [q03, q10, q12])

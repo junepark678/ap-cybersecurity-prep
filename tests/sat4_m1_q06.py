@@ -205,54 +205,15 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
 
 
-def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = checks.load("sat-4-m1-q10") if item is None else item
-    rate, initial = checks.inputs(
-        item,
-        "rate",
-        "initial",
-        task="What output does the line predict when the setting is zero?",
-        bindings=[checks.bound("figure", "<<rate>>*x+<<initial>>", "curves.output.expr")],
-    )
-    spec = _figure(item, f"{rate}*x+{initial}", "output")
-    points = spec["points"]
-    p1 = next(p for p in points if p["x"] == 1)
-    p4 = next(p for p in points if p["x"] == 4)
-    from_points = Fraction(p4["y"] - p1["y"], p4["x"] - p1["x"])
-    intercept = Fraction(p1["y"]) - from_points * p1["x"]
-    checks.need(
-        (p1["y"], p4["y"], from_points, intercept) == (4, 13, 3, 1),
-        "marked points do not yield the stated intercept",
-    )
-    checks.need(intercept == rate * 0 + initial, "line equation gives another intercept")
-    options = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in options.items() if value == intercept])
-    wrong = {
-        "reports-first-marked-output": p1["y"],
-        "adds-rate-instead-of-subtracting": p1["y"] + from_points,
-        "reports-second-marked-output": p4["y"],
-    }
-    for d in item["distractors"]:
-        checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record(
-        "exact",
-        f"slope {from_points}, y-intercept {intercept}",
-        [
-            "slope and backward step from marked points",
-            "derive intercept from two-point linear equation",
-        ],
-        [intercept],
-    )
-
 
 def records() -> dict[str, dict[str, Any]]:
     return {
-        f"sat-4-m1-q{n:02d}": fn() for n, fn in ((6, q06), (7, q07), (8, q08), (9, q09), (10, q10))
+        f"sat-4-m1-q{n:02d}": fn() for n, fn in ((6, q06), (7, q07), (8, q08), (9, q09))
     }
 
 
 def test_real_items() -> None:
-    assert len(records()) == 5
+    assert len(records()) == 4
 
 
 @pytest.mark.parametrize(
@@ -262,7 +223,6 @@ def test_real_items() -> None:
         (q07, "sat-4-m1-q07"),
         (q08, "sat-4-m1-q08"),
         (q09, "sat-4-m1-q09"),
-        (q10, "sat-4-m1-q10"),
     ],
 )
 def test_changed_key_rejected(fn: Any, item_id: str) -> None:
@@ -279,7 +239,6 @@ def test_changed_key_rejected(fn: Any, item_id: str) -> None:
         (q07, "sat-4-m1-q07", "total"),
         (q08, "sat-4-m1-q08", "sum"),
         (q09, "sat-4-m1-q09", "count6"),
-        (q10, "sat-4-m1-q10", "rate"),
     ],
 )
 def test_changed_param_rejected(fn: Any, item_id: str, param: str) -> None:

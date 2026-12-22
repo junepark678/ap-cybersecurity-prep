@@ -24,56 +24,62 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: read-linear-function-initial-value
-  concept: slope-intercept-form
+  task_shape: linear-model-output-at-interior-input
+  concept: evaluate-linear-function
   evidence_kind: coordinate-graph-with-marked-points
-  direction: find-output-at-zero-input
+  direction: interpolate-output-from-two-points
 stem:
 - type: paragraph
-  text: A workshop uses a setting x to control a machine output y. The graph shows the relationship between
-    the setting and the output. What output does the line predict when the setting is zero?
+  text: A workshop tests a machine setting, x, and its output, y. The graph shows a straight-line relationship.
+    What output does the model predict at a setting of 4?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. Between (1, 4) and (4, 13), output rises 13 − 4 = 9 over 4 − 1 = 3 setting
-    units, so the rate is 3. Moving backward one setting unit from (1, 4) gives an output of 4 − 3 = 1
-    at setting zero. Equivalently, the line has equation y = 3x + 1, whose constant term is the starting
-    output.
+  text: Choice D is correct. Between the marked points (2, 9) and (5, 21), the output rises 12 units as
+    the setting rises 3 units, so the rate is 12/3 = 4 output units per setting unit. From x=2 to x=4
+    is 2 setting units, so the predicted output is 9 + 4(2) = 17.
 - type: paragraph
-  text: Choice B is incorrect. Reports the output 4 at the marked setting x = 1 instead of moving back one unit to setting zero.
+  text: Choice A is incorrect. Reports the output at the first marked setting, x=2, without adjusting
+    for the change to x=4.
 - type: paragraph
-  text: Choice C is incorrect. Adds the rate of 3 to the output 4 at x = 1 instead of subtracting the rate to move back to x = 0, giving 7.
+  text: Choice B is incorrect. Uses the 12-unit output change over the full three-unit interval as the
+    output at x=4.
 - type: paragraph
-  text: Choice D is incorrect. Reports the output 13 at the marked setting x = 4 instead of finding the output when x is zero.
+  text: Choice C is incorrect. Extends the rate of 4 from x=2 across all 4 setting units, omitting the
+    starting output of 1 at x=0.
 distractors:
+- option: A
+  error: uses-first-marked-output
+  note: Reports the marked output 9 at x=2 without adjusting to x=4.
 - option: B
-  error: reports-first-marked-output
-  note: Reports the output 4 at the marked setting x = 1 instead of moving back one unit to setting zero.
+  error: uses-full-interval-change
+  note: Reports the 12-unit output change across x=2 to x=5 as the output at x=4.
 - option: C
-  error: adds-rate-instead-of-subtracting
-  note: Adds the rate of 3 to the output 4 at x = 1 instead of subtracting the rate to move back to x = 0, giving 7.
-- option: D
-  error: reports-second-marked-output
-  note: Reports the plotted output 13 at the marked setting x = 4 instead of finding the output when x is zero.
-skeleton: Use two marked points to determine the linear rate of change and then find the output when the
-  input is zero.
+  error: omits-initial-output
+  note: Uses 4×4=16, omitting the line’s starting output of 1.
+skeleton: Find the rate from two marked points, then apply it over the interval from the first point to
+  the requested input.
 params:
-  rate: 3
+  rate: 4
   initial: 1
-task: What output does the line predict when the setting is zero?
+  target: 4
+task: What output does the model predict at a setting of 4?
 bindings:
+- in: stem
+  text: A workshop tests a machine setting, x, and its output, y. The graph shows a straight-line relationship.
+    What output does the model predict at a setting of <<target>>?
 - in: figure
   at: curves.output.expr
   text: <<rate>>*x+<<initial>>
 options:
-  A: '1'
-  B: '4'
-  C: '7'
-  D: '13'
-key: A
+  A: '9'
+  B: '12'
+  C: '16'
+  D: '17'
+key: D
 figure:
   spec: figures/sat-4-m1-q10.fig.yaml
   svg: figures/sat-4-m1-q10.svg
-  alt: Graph of the curve output on the interval from x = 1 to 5, with 2 marked points.
-  long_description: Reading from left to right, the curve output starts at (1, 4), rises to (5, 16). The
-    curve output has the marked points (1, 4) (labelled) and (4, 13) (labelled).
+  alt: Graph of the curve output on the interval from x = 1 to 6, with 2 marked points.
+  long_description: Reading from left to right, the curve output starts at (1, 5), rises to (6, 25). The
+    curve output has the marked points (2, 9) (labelled) and (5, 21) (labelled).
