@@ -72,7 +72,7 @@ options:
   A: '-13'
   B: '-12'
   C: '-9'
-  D: −8
+  D: '-8'
 key: D
 figure:
   spec: figures/sat-3-m2-lower-q15.fig.yaml
