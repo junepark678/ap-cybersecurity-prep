@@ -76,7 +76,9 @@ def check_q07():
         bindings=[
             bound(
                 "stem",
-                r"Consider the system of equations \(y=x^{<<power>>}-<<coef>>x+<<constant>>\) and \(y=<<level>>\). What is the sum of the \(x\)-coordinates of the points where the graphs intersect?",
+                r"Consider the system of equations "
+                r"\(y=x^{<<power>>}-<<coef>>x+<<constant>>\) and \(y=<<level>>\). What is "
+                r"the sum of the \(x\)-coordinates of the points where the graphs intersect?",
             ),
             bound("path", "x^<<power>>-<<coef>>*x+<<constant>>"),
             bound("path", "<<level>>"),
@@ -131,7 +133,8 @@ def check_q08():
         bindings=[
             bound(
                 "stem",
-                "The graph shows a straight line for the function \\(f\\). What is the value of \\(f(<<input>>)\\)?",
+                "The graph shows a straight line for the function \\(f\\). What is the "
+                "value of \\(f(<<input>>)\\)?",
             ),
             bound("figure", "<<intercept>>+<<slope>>*x", "curves.f.expr"),
         ],
@@ -177,7 +180,8 @@ def check_q09():
         bindings=[
             bound(
                 "stem",
-                r"A triangle has angle measures \((x+<<a>>)°\), \((<<b>>x+<<c>>)°\), and \((<<d>>x+<<e>>)°\). What is the measure of the third angle?",
+                r"A triangle has angle measures \((x+<<a>>)°\), \((<<b>>x+<<c>>)°\), and "
+                r"\((<<d>>x+<<e>>)°\). What is the measure of the third angle?",
             )
         ],
     )
@@ -212,7 +216,9 @@ def check_q10():
         bindings=[
             bound(
                 "stem",
-                r"Which expression is equivalent to \(<<outer>>x^{<<power>>}(<<inner>>x-<<constant>>) + <<linear>>x^{<<power>>}\)?",
+                r"Which expression is equivalent to "
+                r"\(<<outer>>x^{<<power>>}(<<inner>>x-<<constant>>) + "
+                r"<<linear>>x^{<<power>>}\)?",
             )
         ],
     )
