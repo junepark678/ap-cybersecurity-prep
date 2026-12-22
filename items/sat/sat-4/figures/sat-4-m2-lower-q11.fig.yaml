@@ -1,23 +1,23 @@
 schema_version: 1
 id: sat-4-m2-lower-q11
 kind: function-graph
-title: Water collected W (liters) by time t (minutes)
+title: Volume W (liters) by time t (minutes)
 window:
   x:
   - 0
-  - 5
+  - 6
   y:
   - 0
-  - 24
+  - 28
 grid:
   step: 4
-scale: 16
+scale: 12
 curves:
 - id: line
   expr: 4*x+3
   domain:
   - 0
-  - 5
+  - 6
 points:
 - curve: line
   x: 2
@@ -33,5 +33,5 @@ points:
   mark: filled
   label:
     text: (5, 23)
-    dx: 8
+    dx: -48
     dy: -9
