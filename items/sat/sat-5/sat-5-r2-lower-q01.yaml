@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: word-in-context
-  concept: annotated-maps-interpretation
+  concept: annotated-maps-interpretive-clarity
   evidence_kind: combined-details
   direction: interpretive-clarity
 passage:
@@ -39,7 +39,7 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: accurate
+  A: uniform
   B: recent
   C: legible
   D: decorative
@@ -50,28 +50,29 @@ support:
   - preserves both formal design and everyday use
 rationale:
 - type: paragraph
-  text: Choice C is correct. The added notes clarify both the planned street grid and how residents
-    used it, so “legible” means easier to understand.
+  text: Choice C is correct. “Legible” means understandable. The well, market schedule, and local
+    lane name let readers understand both the street plan and everyday use more readily.
 - type: paragraph
-  text: Choice A is incorrect. “Accurate” would describe an account or reconstruction of the past.
-    The passage says that combining maps adds details about design and daily use, making the past
-    clearer to readers, not changing its factual accuracy.
+  text: Choice A is incorrect. “Uniform” would mean consistent in form or character. The passage
+    instead says that combining the maps makes the neighborhood’s past easier for readers to understand;
+    the maps’ added everyday details do not make the past uniform.
 - type: paragraph
-  text: Choice B is incorrect. The maps add information about earlier neighborhood life; reading
-    them together cannot make those events more recent.
+  text: Choice B is incorrect. “Recent” concerns when events occurred, while the maps provide evidence
+    about earlier neighborhood life.
 - type: paragraph
-  text: Choice D is incorrect. The notes contribute evidence about neighborhood use, rather than
-    serving as decoration.
+  text: Choice D is incorrect. “Decorative” describes appearance, but the marginal notes supply
+    information about neighborhood life.
 distractors:
 - option: A
-  error: unsupported-certainty
-  note: “Accurate” would describe an account or reconstruction of the past. The passage says that
-    combining maps adds details about design and daily use, making the past clearer to readers,
-    not changing its factual accuracy.
+  error: wrong-dimension
+  note: “Uniform” would mean consistent in form or character. The passage instead says that combining
+    the maps makes the neighborhood’s past easier for readers to understand; the maps’ added everyday
+    details do not make the past uniform.
 - option: B
   error: time-confusion
-  note: The maps add information about earlier neighborhood life; reading them together cannot make
-    those events more recent.
+  note: “Recent” concerns when events occurred, while the maps provide evidence about earlier neighborhood
+    life.
 - option: D
   error: appearance-confusion
-  note: The notes contribute evidence about neighborhood use, rather than serving as decoration.
+  note: “Decorative” describes appearance, but the marginal notes supply information about neighborhood
+    life.
