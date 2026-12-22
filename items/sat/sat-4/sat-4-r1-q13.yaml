@@ -36,8 +36,8 @@ passage:
     evaporation, especially where soil was dry.
 stem:
 - type: paragraph
-  text: Which plot condition shows a reduction of at least 50% in water loss when covered, and by
-    how many more milliliters does covering reduce water loss there than in the other condition?
+  text: Which plot condition shows a reduction of at least 50% in water loss when covered, and what
+    is the difference between the two conditions’ reductions?
 options:
   A: Dry plots; 4 mL
   B: Dry plots; 16 mL
@@ -51,30 +51,32 @@ support:
   - The graph shows water lost from each tray.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The dry reduction is 42 − 18 = 24 mL, at least half of 42 mL. The moist
-    reduction is 20 − 12 = 8 mL, so the dry reduction is 24 − 8 = 16 mL greater.
+  text: Choice B is correct. The dry reduction is 42 − 18 = 24 mL, which is at least half of 42
+    mL. The moist reduction is 20 − 12 = 8 mL, so the two reductions differ by 24 − 8 = 16 mL.
 - type: paragraph
   text: Choice A is incorrect. The 4 mL comes from subtracting the uncovered moist loss, 20 mL,
-    from the dry reduction of 24 mL; the comparison should subtract the moist reduction of 8 mL.
+    from the dry reduction of 24 mL. The requested comparison is between the two reductions, 24
+    mL and 8 mL.
 - type: paragraph
-  text: Choice C is incorrect. The moist reduction is 8 mL, or 40% of its uncovered loss of 20 mL,
-    so it does not meet the 50% threshold.
+  text: Choice C is incorrect. The reductions differ by 16 mL, but the moist reduction is 8 mL out
+    of 20 mL, or 40%, so the moist condition does not meet the 50% threshold.
 - type: paragraph
-  text: Choice D is incorrect. The 6 mL is 18 − 12, a comparison of covered losses across plots;
-    the question asks for the difference between within-plot cover reductions, 24 − 8 = 16 mL.
+  text: 'Choice D is incorrect. The 6 mL is the difference between covered losses, 18 − 12. The
+    question asks for the difference between each condition’s covered and uncovered losses: 24 mL
+    and 8 mL.'
 distractors:
 - option: A
   error: subtracts-uncovered-moist-loss
   note: The 4 mL comes from subtracting the uncovered moist loss, 20 mL, from the dry reduction
-    of 24 mL; the comparison should subtract the moist reduction of 8 mL.
+    of 24 mL. The requested comparison is between the two reductions, 24 mL and 8 mL.
 - option: C
   error: selects-nonqualifying-condition
-  note: The moist reduction is 8 mL, or 40% of its uncovered loss of 20 mL, so it does not meet
-    the 50% threshold.
+  note: The reductions differ by 16 mL, but the moist reduction is 8 mL out of 20 mL, or 40%, so
+    the moist condition does not meet the 50% threshold.
 - option: D
   error: compares-covered-losses-across-plots
-  note: The 6 mL is 18 − 12, a comparison of covered losses across plots; the question asks for
-    the difference between within-plot cover reductions, 24 − 8 = 16 mL.
+  note: 'The 6 mL is the difference between covered losses, 18 − 12. The question asks for the difference
+    between each condition’s covered and uncovered losses: 24 mL and 8 mL.'
 figure:
   spec: figures/sat-4-r1-q13.fig.yaml
   svg: figures/sat-4-r1-q13.svg
