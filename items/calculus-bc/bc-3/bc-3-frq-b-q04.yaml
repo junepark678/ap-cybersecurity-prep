@@ -138,7 +138,7 @@ parts:
       - id: c2
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Justifies convergence at the substituted input using the interior condition from part (b), or a valid geometric-series convergence argument.'
+        earns: 'Justifies convergence at the substituted input by any valid argument, such as the interior condition from part (b), a ratio or root test, or geometric-series convergence.'
         not_earned: 'Claims convergence without a valid reason.'
         depends: {rule: follows, point: c1}
         methods: [geometric-series-manipulation, shift-and-subtract]
