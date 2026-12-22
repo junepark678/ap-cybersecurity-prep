@@ -24,51 +24,60 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: overall-structure
-  concept: map-coverage-and-daily-life
-  evidence_kind: map-and-record-comparison
-  direction: broad-plan-to-social-significance
+  concept: reconciling-conflicting-historical-accounts
+  evidence_kind: testimony-and-dated-records
+  direction: conflicting-memory-to-documented-resolution
 passage:
   kind: text
   paragraphs:
-  - A historian compares two plans of a port district drawn forty years apart. Both mark the main
-    quay and customs house, but the later plan adds narrow lanes behind the warehouses. Tax rolls
-    show that these lanes housed many repair shops and boarding rooms used by dockworkers. The historian
-    uses the difference between the plans and the rolls to show how a map’s focus on major structures
-    can obscure the places where much of the district’s daily life took place.
+  - Two former workers gave a historian different accounts of when the Riverton ferry service
+    closed. One remembered the last crossing as occurring before the autumn festival; the other
+    recalled ferries still running after it. The historian then examined dated notices posted at
+    the landing. One notice scheduled the final crossing for October 18; another, dated October 19,
+    announced that service had ended the previous evening. The historian uses the notices to assess
+    the disagreement between the workers' later recollections.
+
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It compares two plans, then uses tax rolls to attribute the lanes to harbor expansion.
-  B: It compares two plans, then uses tax rolls to establish both the lanes’ importance and the later
-    plan’s completeness.
-  C: It presents tax rolls before the plans, then uses the maps to explain why workers lived in the lanes.
-  D: It compares two maps, then uses tax records to explain why features omitted from the earlier
-    plan matter.
+  A: It introduces two recollections, then uses a later interview to show that both workers confused
+    the ferry closure with the festival date.
+  B: It presents conflicting recollections, then treats the notices as proof that the worker who
+    remembered a post-festival crossing deliberately misled the historian.
+  C: It describes two workers' accounts, then uses the notices to argue that the festival caused
+    the ferry service to close.
+  D: It presents conflicting recollections, then consults dated notices to establish when the
+    service ended and evaluate the accounts.
+
 key: D
 support:
   quotes:
-  - Both mark the main quay and customs house, but the later plan adds narrow lanes behind the warehouses.
-  - Tax rolls show that these lanes housed many repair shops and boarding rooms used by dockworkers.
+  - Two former workers gave a historian different accounts of when the Riverton ferry service
+    closed.
+  - One notice scheduled the final crossing for October 18; another, dated October 19, announced
+    that service had ended the previous evening.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The account moves from a comparison of the plans to records that establish
-    the social importance of the later plan’s small lanes.
+  text: Choice D is correct. The passage first presents the workers' conflicting memories, then
+    gives dated notices that identify October 18 as the final service date. The historian uses this
+    contemporaneous evidence to evaluate the later recollections.
 - type: paragraph
-  text: Choice A is incorrect. The rolls show what the lanes contained, not that harbor expansion caused them.
+  text: Choice A is incorrect. The historian consults dated notices, not a later interview, and the
+    passage does not say both workers confused the closure with the festival.
 - type: paragraph
-  text: Choice B is incorrect. The rolls show the lanes mattered, but neither they nor the later plan establish
-    that the map covers all district life.
+  text: Choice B is incorrect. The notices provide evidence about the closing date, but they do not
+    establish that either worker deliberately misled the historian.
 - type: paragraph
-  text: Choice C is incorrect. The plans come first, and the rolls describe activity in the lanes rather than
-    explaining why workers lived there.
+  text: Choice C is incorrect. The notices establish a date; the passage does not claim the festival
+    caused the closure.
 distractors:
 - option: A
-  error: unsupported-cause
-  note: The rolls show what the lanes contained, not that harbor expansion caused them.
+  error: invents-later-interview-and-shared-confusion
+  note: The follow-up evidence consists of dated notices; no later interview or shared confusion is reported.
 - option: B
-  error: overstates-map-coverage
-  note: The rolls show the lanes mattered, but neither they nor the later plan establish full coverage.
+  error: infers-intent-from-date-conflict
+  note: A discrepancy between recollection and notice does not show deliberate deception.
 - option: C
-  error: reverses-sequence-and-invents-purpose
-  note: The plans come first; the rolls describe activity in the lanes rather than why workers lived there.
+  error: invents-causal-link
+  note: The notices establish the final-service date without linking the closure causally to the festival.
