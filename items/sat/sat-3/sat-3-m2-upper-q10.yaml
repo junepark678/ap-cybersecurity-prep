@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q10
+slot:
+  number: 10
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-quadratic-equation
+  concept: factoring-and-quadratic-formula
+  evidence_kind: equation-parameters
+  direction: greater-solution
+stem:
+- type: paragraph
+  text: The equation \(x^{2} - 26x + 153 = 0\) has two real solutions. What is the greater solution?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Factoring gives (x − 9)(x − 17) = 0, so the roots are 9 and 17 and the greater
+    is 17. Independently, the quadratic formula gives x = (26 ± √(676 − 612))/2 = (26 ± 8)/2, or 9 and
+    17; the greater is 17.
+- type: paragraph
+  text: Choice A is incorrect. Factoring gives roots 9 and 17, but selects the lesser root instead of
+    the greater one.
+- type: paragraph
+  text: Choice B is incorrect. Averages the two roots, (9 + 17) ÷ 2 = 13, instead of selecting the greater
+    root.
+- type: paragraph
+  text: Choice C is incorrect. In the quadratic formula, computes 26 ÷ 2 + 8 ÷ 4 = 15, dividing the radical
+    term by 4 instead of 2.
+distractors:
+- option: A
+  error: selects-lesser-root
+  note: Factoring gives roots 9 and 17, but selects the lesser root instead of the greater one.
+- option: B
+  error: reports-average-of-roots
+  note: Averages the two roots, (9 + 17) ÷ 2 = 13, instead of selecting the greater root.
+- option: C
+  error: underweights-quadratic-radical
+  note: In the quadratic formula, computes 26 ÷ 2 + 8 ÷ 4 = 15, dividing the radical term by 4 instead
+    of 2.
+skeleton: Solve a quadratic equation with two real solutions and select the greater solution.
+params:
+  power: 2
+  sum: 26
+  product: 153
+  zero: 0
+task: What is the greater solution?
+bindings:
+- in: stem
+  text: The equation \(x^{<<power>>} - <<sum>>x + <<product>> = <<zero>>\) has two real solutions. What
+    is the greater solution?
+options:
+  A: '9'
+  B: '13'
+  C: '15'
+  D: '17'
+key: D
