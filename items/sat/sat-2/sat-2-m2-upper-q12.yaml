@@ -30,43 +30,46 @@ fingerprint:
   direction: translate-upper-bound
 stem:
 - type: paragraph
-  text: A craft booth has at most 30 hours available. Making each bracelet takes 2 hours, and making each
-    necklace takes 3 hours. If b is the number of bracelets and n is the number of necklaces, which inequality
-    represents the time limit?
+  text: At a booth with at most 30 hours, bracelets take 2 hours each and necklaces take 3 each. Workers
+    used 6 hours for bracelets and plan 8 more. What is the greatest whole number of additional necklaces
+    within the limit?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The bracelets use 2b hours and the necklaces use 3n hours, so the total time
-    is 2b + 3n. Because the total can be at most 30 hours, the model is 2b + 3n ≤ 30.
+  text: Choice A is correct. The planned bracelet work uses 6+8=14 hours, leaving at most 30−14=16 hours
+    for necklaces. Since each necklace takes 3 hours, n≤16/3, so the greatest whole number is 5.
 - type: paragraph
-  text: Choice A is incorrect. Uses at least 30 hours instead of no more than 30 hours.
+  text: Choice B is incorrect. It rounds 16/3 up, which would require 18 hours for necklaces and exceed
+    the 16 hours remaining.
 - type: paragraph
-  text: Choice C is incorrect. Assigns the necklace time to bracelets and the bracelet time to necklaces.
+  text: Choice C is incorrect. It subtracts only the 8 planned hours and ignores the 6 already spent.
 - type: paragraph
-  text: Choice D is incorrect. Requires all available time to be used, though using less is allowed.
+  text: Choice D is incorrect. It subtracts only the 6 hours already spent and ignores the planned 8 hours.
 distractors:
-- option: A
-  error: reverses-capacity-bound
-  note: Uses at least 30 hours instead of no more than 30 hours.
+- option: B
+  error: rounds-fraction-up
+  note: Rounds 16/3 up, requiring 18 necklace hours when only 16 remain.
 - option: C
-  error: swaps-resource-rates
-  note: Assigns the necklace time to bracelets and the bracelet time to necklaces.
+  error: ignores-spent-bracelet-hours
+  note: Subtracts only the 8 planned hours and ignores 6 hours already spent.
 - option: D
-  error: forces-capacity-equality
-  note: Requires all available time to be used, though using less is allowed.
-skeleton: Model a two-variable resource limit with a linear inequality.
+  error: ignores-planned-bracelet-hours
+  note: Subtracts only the 6 hours already spent and ignores 8 planned hours.
+skeleton: Subtract committed work from a capacity, then apply a whole-item constraint.
 params:
   hours: 30
   bracelet_hours: 2
   necklace_hours: 3
-task: which inequality represents the time limit?
+  spent_hours: 6
+  planned_hours: 8
+task: What is the greatest whole number of additional necklaces within the limit?
 bindings:
 - in: stem
-  text: A craft booth has at most <<hours>> hours available. Making each bracelet takes <<bracelet_hours>>
-    hours, and making each necklace takes <<necklace_hours>> hours. If b is the number of bracelets and
-    n is the number of necklaces, which inequality represents the time limit?
+  text: At a booth with at most <<hours>> hours, bracelets take <<bracelet_hours>> hours each and necklaces
+    take <<necklace_hours>> each. Workers used <<spent_hours>> hours for bracelets and plan <<planned_hours>>
+    more. What is the greatest whole number of additional necklaces within the limit?
 options:
-  A: \(2b + 3n \ge 30\)
-  B: \(2b + 3n \le 30\)
-  C: \(3b + 2n \le 30\)
-  D: \(2b + 3n = 30\)
-key: B
+  A: '5'
+  B: '6'
+  C: '7'
+  D: '8'
+key: A
