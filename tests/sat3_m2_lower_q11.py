@@ -51,11 +51,17 @@ Q14_BINDINGS = [
     bound("figure", "<<base>>", "segments.ab.label"),
     bound("figure", "<<height>>", "segments.ac.label"),
 ]
-Q15_TASK = "What is the value of g(3)?"
+Q15_TASK = "What is g(5), an output beyond the displayed x-values?"
 Q15_BINDINGS = [
-    bound("stem", "The graph shows the function g. What is the value of g(<<x>>)?"),
-    bound("figure", "-<<slope>>*x+<<intercept>>", "curves.g.expr"),
+    bound(
+        "stem",
+        "The graph shows a linear function g with marked points "
+        "(<<x1>>, <<y1>>) and (<<x2>>, <<y2>>). What is g(<<x>>), "
+        "an output beyond the displayed x-values?",
+    ),
+    bound("figure", "<<slope>>*x+<<intercept>>", "curves.g.expr"),
 ]
+
 Q16_TASK = r"What is the value of \(f(−4)\)?"
 Q16_BINDINGS = [
     bound(
@@ -163,30 +169,45 @@ def check_q14(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q15(item: dict[str, Any]) -> dict[str, Any]:
-    x, slope, intercept = inputs(
-        item, "x", "slope", "intercept", task=Q15_TASK, bindings=Q15_BINDINGS
+    x, slope, intercept, x1, y1, x2, y2 = inputs(
+        item,
+        "x",
+        "slope",
+        "intercept",
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        task=Q15_TASK,
+        bindings=Q15_BINDINGS,
     )
     spec = load_yaml(ITEMS / item["figure"]["spec"])
     svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "graph SVG disagrees with spec")
-    need(
-        spec["curves"][0]["expr"] == f"-{slope}*x+{intercept}", "graph rule differs from parameters"
-    )
-    answer = -slope * x + intercept
-    need(answer == intercept - slope * x, "slope-intercept and repeated-change methods disagree")
+    points = spec["points"]
+    need(len(points) == 2, "graph must show the two source points")
+    actual = [(p["x"], p["y"]) for p in points]
+    need(actual == [(x1, y1), (x2, y2)], "marked points differ from bound data")
+    need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "graph rule differs")
+    need(x > spec["window"]["x"][1], "requested input must be outside displayed range")
+    dx, dy = x2 - x1, y2 - y1
+    need(dx != 0 and Fraction(dy, dx) == slope, "marked points do not establish the rate")
+    need(y1 - slope * x1 == intercept, "marked points do not establish the intercept")
+    answer = slope * x + intercept
+    need(answer == y2 + slope * (x - x2), "rule and extrapolated change disagree")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     mistakes = {
-        "uses-wrong-input-and-intercept-sign": -slope * 4 - intercept,
-        "uses-adjacent-input-and-omits-intercept": -slope * 4,
-        "omits-intercept": -slope * x,
+        "uses-x-two": slope * 2 + intercept,
+        "stops-at-displayed-endpoint": slope * spec["window"]["x"][1] + intercept,
+        "omits-y-intercept": slope * x,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "structural",
-        "graph rule, intercept, and repeated slope change",
-        ["substitution", "slope-steps-from-intercept"],
+        "marked points determine rate and intercept, then extrapolate beyond the window",
+        ["slope-intercept-from-points", "extend-rate-from-second-point"],
     )
 
 
@@ -234,14 +255,14 @@ def test_real_items_pass() -> None:
 
 
 def test_changed_key_fails() -> None:
-    item = load("sat-3-m2-lower-q11")
+    item = load("sat-3-m2-lower-q15")
     item["key"] = "A"
     with pytest.raises(CheckFailure):
-        check_q11(item)
+        check_q15(item)
 
 
 def test_changed_param_fails() -> None:
-    item = load("sat-3-m2-lower-q11")
-    item["params"]["price"] = 200
+    item = load("sat-3-m2-lower-q15")
+    item["params"]["x"] = 4
     with pytest.raises(CheckFailure):
-        check_q11(item)
+        check_q15(item)
