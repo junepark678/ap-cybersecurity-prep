@@ -36,7 +36,7 @@ rationale:
   text: 'Choice D is correct. Subtract 6 from both sides to get 3x ≤ 15. Divide by positive 3, so the
     direction stays the same: x ≤ 5.'
 - type: paragraph
-  text: Choice A is incorrect. Subtracts 6 but does not divide 15 by 3.
+  text: Choice A is incorrect. After subtracting 6, reports the coefficient 3 as the bound for x instead of dividing 15 by 3.
 - type: paragraph
   text: Choice B is incorrect. Reverses the inequality despite dividing by a positive number.
 - type: paragraph
@@ -44,8 +44,8 @@ rationale:
     for x.
 distractors:
 - option: A
-  error: stops-after-addition
-  note: Subtracts 6 but does not divide 15 by 3.
+  error: reports-coefficient-as-bound
+  note: After subtracting 6, reports the coefficient 3 as the bound for x instead of dividing 15 by 3.
 - option: B
   error: reverses-direction
   note: Reverses the inequality despite dividing by a positive number.

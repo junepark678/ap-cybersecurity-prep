@@ -36,7 +36,11 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need((c - b) / a == boundary and (c - (a + b)) / a < boundary, "isolation check differs")
     opts = item["options"]
     checks.keyed(item, [k for k, v in opts.items() if v.replace(" ", "") == f"x≤{boundary}"])
-    wrong = {"stops-after-addition": "x≤3", "reverses-direction": "x≥5", "omits-division": "x≤15"}
+    wrong = {
+        "reports-coefficient-as-bound": "x≤3",
+        "reverses-direction": "x≥5",
+        "omits-division": "x≤15",
+    }
     for d in item["distractors"]:
         checks.need(
             opts[d["option"]].replace(" ", "") == wrong[d["error"]].replace(" ", ""),
@@ -68,17 +72,29 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(expr == "x^2+2", "graph expression changed")
     value = x * x + 2
     checks.need(value == 6 and (x - 1) ** 2 + 2 * x + 1 == value, "two evaluations disagree")
+    pairs = [(n, n * n + 2) for n in range(-3, 4)]
+    expected_pairs = [(-3, 11), (-2, 6), (-1, 3), (0, 2), (1, 3), (2, 6), (3, 11)]
+    checks.need(pairs == expected_pairs, "integer graph values changed")
+    description = item["figure"]["long_description"]
+    def coord(n: int, v: int) -> str:
+        return f"({'−' + str(-n) if n < 0 else n}, {v})"
+
+    point = spec.get("points", [])[0]
+    checks.need(
+        point["x"] == x and point["y"] == value and coord(x, value) in description,
+        "graph does not mark the requested coordinate for text-equivalent reading",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == value])
     wrong = {
-        "uses-left-bound": Fraction(1),
+        "uses-lower-window-bound": Fraction(1),
         "omits-constant": x * x,
         "uses-neighboring-input": Fraction(11),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        "no marked points" in item["figure"]["alt"]
+        "1 marked point" in item["figure"]["alt"]
         and "(0, 2)" in item["figure"]["long_description"],
         "graph description omits key features",
     )
@@ -148,7 +164,7 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == measure])
-    wrong = {"bisects-unmarked-angle": 38, "misreads-mark": 71, "adds-exterior-turn": 146}
+    wrong = {"counts-six-quarters": 60, "counts-five-quarters": 72, "reports-reflex-angle": 270}
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
@@ -158,7 +174,7 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "structural",
         "marked perpendicular rays form 90°",
-        ["right-angle definition", "four equal quarter turns"],
+        ["right-angle definition", "divide full turn into equal quarters"],
     )
 
 
@@ -219,6 +235,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
     [
         (q01, "sat-5-m1-q01", "a"),
         (q02, "sat-5-m1-q02", "xval"),
+        (q04, "sat-5-m1-q04", "quarter_count"),
         (q03, "sat-5-m1-q03", "rate"),
         (q05, "sat-5-m1-q05", "fee"),
     ],
