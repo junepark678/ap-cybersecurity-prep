@@ -163,7 +163,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A workshop lists a tool for <<price>>. The shop applies a discount "
+                "A workshop lists a tool for <<price>> dollars. The shop applies a discount "
                 "of <<discount>>% and then adds sales tax of <<tax>>% to the "
                 "discounted price. What is the final price, in dollars?",
             ),
@@ -176,7 +176,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         == [
             {
                 "op": "evaluate",
-                "expr": "80*(1-15/100)*(1+8/100)",
+                "expr": "125*(1-12/100)*(1+6/100)",
                 "reads": "the final price after the discount and tax",
             }
         ],
@@ -186,7 +186,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     result = discounted * (100 + tax) / 100
     direct = price * (100 - discount) * (100 + tax) / 10000
     checks.need(
-        discounted == 68 and result == direct == Fraction(1836, 25), "sequential price differs"
+        discounted == 110 and result == direct == Fraction(583, 5), "sequential price differs"
     )
     key = checks.entry_checks(item, [result])
     wrong = {
@@ -228,14 +228,14 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     remainder = total - soil * count
     result = remainder / compost
     checks.need(
-        remainder == 28 and result == 7 and soil * count + compost * result == total,
+        remainder == 34 and result == 17 and soil * count + compost * result == total,
         "substitution solution differs",
     )
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == result])
     wrong = {
+        "reports-x-coefficient": Fraction(soil),
         "reports-given-variable": Fraction(count),
-        "miscalculates-x-term": Fraction(5),
         "subtracts-given-value-again": (remainder - count) / compost,
     }
     for d in item["distractors"]:
