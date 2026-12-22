@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q09
+slot:
+  number: 9
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: convert-circumference-to-area
+  concept: circle-radius-and-area
+  evidence_kind: given-circumference
+  direction: find-area
+stem:
+- type: paragraph
+  text: A circle has circumference 10π. What is its area?
+rationale:
+- type: paragraph
+  text: Choice C is correct. From C = 2πr, 10π = 2πr gives r = 5. Thus A = πr² = 25π. Independently, eliminating
+    r gives A = C²/(4π) = (10π)²/(4π) = 25π.
+- type: paragraph
+  text: Choice A is incorrect. Finds r = 5 but uses πr instead of the area formula πr², obtaining 5π.
+- type: paragraph
+  text: Choice B is incorrect. Reports the given circumference instead of calculating area.
+- type: paragraph
+  text: Choice D is incorrect. Treats the coefficient 10 in the circumference 10π as the radius, then
+    calculates π(10)² = 100π.
+distractors:
+- option: A
+  error: uses-linear-radius
+  note: Finds r = 5 but uses πr instead of the area formula πr², obtaining 5π.
+- option: B
+  error: copies-circumference
+  note: Reports the given circumference instead of calculating area.
+- option: D
+  error: uses-diameter-in-radius-step
+  note: Treats the coefficient 10 in the circumference 10π as the radius, then calculates π(10)² = 100π.
+skeleton: Use circumference to determine a circle's radius, then calculate its area.
+params:
+  circumference: 10
+task: What is its area?
+bindings:
+- in: stem
+  text: A circle has circumference <<circumference>>π. What is its area?
+options:
+  A: 5π
+  B: 10π
+  C: 25π
+  D: 100π
+key: C

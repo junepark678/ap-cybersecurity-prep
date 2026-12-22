@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: concrete-case-to-implication
+  evidence_kind: design-case
+  direction: generalize-from-example
+passage:
+  kind: text
+  paragraphs:
+  - Some theaters once used painted backdrops that crews changed between scenes. A small touring company
+    in the uplands could not transport large panels, so its stage manager devised a set of hinged frames
+    covered with reversible cloth. One side suggested an interior wall; the other, a grove of trees. The
+    frames could be folded flat and carried in the same wagon as costumes. ______ a design constraint
+    led the company to create a set that was both portable and visually adaptable.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For instance
+  B: By contrast
+  C: Meanwhile
+  D: Thus
+key: D
+support:
+  quotes:
+  - a design constraint led the company
+rationale:
+- type: paragraph
+  text: Choice D is correct. The final sentence draws a general implication from the concrete account
+    of the touring company's space-saving set.
+- type: paragraph
+  text: Choice A is incorrect. The sentence draws a takeaway from the preceding example rather than introducing
+    another example.
+- type: paragraph
+  text: Choice B is incorrect. The final point follows from the account instead of opposing it.
+- type: paragraph
+  text: Choice C is incorrect. The sentence summarizes the significance of the design, not an event happening
+    at the same time.
+distractors:
+- option: A
+  error: conclusion-for-example
+  note: The sentence draws a takeaway from the preceding example rather than introducing another example.
+- option: B
+  error: contrast-for-conclusion
+  note: The final point follows from the account instead of opposing it.
+- option: C
+  error: time-shift
+  note: The sentence summarizes the significance of the design, not an event happening at the same time.

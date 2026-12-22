@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q11
+slot:
+  number: 11
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: transform-parabola-extremum
+  concept: quadratic-vertex
+  evidence_kind: coordinate-graph
+  direction: transform-minimum-value
+stem:
+- type: paragraph
+  text: The graph shows a function f. If g(x)=2f(x)−3, what is the minimum value of g?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice A is correct. The graph’s lowest point has y-coordinate −5, so the minimum of g is 2(−5)−3=−13.
+- type: paragraph
+  text: Choice B is incorrect. It uses the incorrect sign for the shift, so 2(−5)+3=−7.
+- type: paragraph
+  text: Choice C is incorrect. It reports the minimum of f, −5, without applying the transformation.
+- type: paragraph
+  text: Choice D is incorrect. It reverses the sign of the transformed minimum, reporting |2(−5)−3|=13.
+distractors:
+- option: B
+  error: reverses-vertical-shift-sign
+  note: 'Uses the incorrect sign for the shift: 2(−5)+3=−7.'
+- option: C
+  error: omits-function-transformation
+  note: Reports the minimum of f, −5, without applying the transformation.
+- option: D
+  error: takes-absolute-transformed-minimum
+  note: Reports |2(−5)−3|=13.
+skeleton: Identify the lowest point on the nonlinear graph.
+params:
+  h: 4
+  k: 5
+  multiplier: 2
+  shift: 3
+task: what is the minimum value of g?
+bindings:
+- in: figure
+  at: curves.parabola.expr
+  text: (x-<<h>>)*(x-<<h>>)-<<k>>
+- in: stem
+  text: The graph shows a function f. If g(x)=<<multiplier>>f(x)−<<shift>>, what is the minimum value
+    of g?
+options:
+  A: −13
+  B: −7
+  C: −5
+  D: '13'
+key: A
+figure:
+  spec: figures/sat-2-m1-q11.fig.yaml
+  svg: figures/sat-2-m1-q11.svg
+  alt: Graph of the curve parabola on the interval from x = 0 to 8, with no marked points.
+  long_description: Reading from left to right, the curve parabola starts at (0, 11), falls to a low point
+    at (4, −5) and rises to (8, 11). The curve parabola crosses the x-axis from above to below at x =
+    about 1.76 and crosses the x-axis from below to above at x = about 6.24.

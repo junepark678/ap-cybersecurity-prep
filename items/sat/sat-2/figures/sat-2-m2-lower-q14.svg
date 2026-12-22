@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568" height="424" viewBox="0 0 568 424" role="img" font-family="sans-serif" font-size="14">
+<title>Externally tangent circles</title>
+<rect width="568" height="424" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="24" data-xmin="-3" data-ymax="7">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Externally tangent circles</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="o" cx="116" cy="216" r="72"/>
+<circle class="round" data-center="q" cx="356" cy="216" r="168"/>
+<line class="segment" data-from="o" data-to="q" x1="116" y1="216" x2="356" y2="216"/>
+<line class="segment" data-from="o" data-to="p" x1="116" y1="216" x2="188" y2="216"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="o" cx="116" cy="216" r="3"/>
+<circle class="vertex" data-id="p" cx="188" cy="216" r="3"/>
+<circle class="vertex" data-id="q" cx="356" cy="216" r="3"/>
+<text class="point-label" data-id="o" x="102" y="221">O</text>
+<text class="point-label" data-id="p" x="178.1" y="211.1">P</text>
+<text class="point-label" data-id="q" x="370" y="221">Q</text>
+<text class="segment-label" data-from="o" data-to="q" x="236" y="206">10</text>
+<text class="segment-label" data-from="o" data-to="p" x="152" y="206">3</text>
+</g>
+</g>
+</svg>

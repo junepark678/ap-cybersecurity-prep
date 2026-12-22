@@ -1,0 +1,98 @@
+{
+  "sat-2-r1-q03": {
+    "letter": "B",
+    "observation": "The second inventory adds location fields and preserves donor entries, so it extends the first. D ignores the added fields."
+  },
+  "sat-2-r1-q05": {
+    "letter": "B",
+    "observation": "Index fields and links let researchers follow decisions back to source pages across decades. A has a metaphorical reading, but the text specifically flags faded records and emphasizes finding and following entries."
+  },
+  "sat-2-r1-q06": {
+    "letter": "A",
+    "observation": "The brother brings the saucer, the cook sets it with the cup, and she asks if he has eaten. The text leaves the absence and any dispute unexplained."
+  },
+  "sat-2-r1-q11": {
+    "letter": "C",
+    "observation": "Shoreline minutes 30, 38, 40 are below fixed minutes 42, 55, 48. At native size the three underscore-separated site labels overlap. The graph also never explicitly marks the reed-obscured site invoked by B."
+  },
+  "sat-2-r1-q12": {
+    "letter": "B",
+    "observation": "Both start at 100, then daily leads by 7, 7, 4, and 1 mL. The week-4 labels 44 and 43 overlap each other, and the initial 100 overlaps the vertical-axis title. Weeks 1 and 2 already exceed the week-3 gap."
+  },
+  "sat-2-r1-q14": {
+    "letter": "A",
+    "observation": "The two election systems differ, and matching months lets the historian compare debate at like times. The final clause states the purpose nearly directly."
+  },
+  "sat-2-r1-q15": {
+    "letter": "A",
+    "observation": "Moving the evening-appointments text forward and directly addressing shift workers may make the service more visible. Appointment hours, lost addresses, and editorial intent are unsupported."
+  },
+  "sat-2-r2-lower-q01": {
+    "letter": "A",
+    "observation": "The editor reports dated documentary evidence and leaves motive open. Documentary fits the stated distinction from speculation or invention."
+  },
+  "sat-2-r2-lower-q03": {
+    "letter": "D",
+    "observation": "Weekly observations can miss blooms that open and fade between visits, making the earliest observed date a misleading indicator of how early flowering starts."
+  },
+  "sat-2-r2-lower-q04": {
+    "letter": "D",
+    "observation": "Magnification offers access, with reliable name searching conditional on more transcription. The stated benefits are qualified."
+  },
+  "sat-2-r2-lower-q10": {
+    "letter": "A",
+    "observation": "A separation after three cycles, against initial similarity and a matched dry comparison, is strongest support for an effect emerging with repetition. It leaves the exact cycle-by-cycle pattern open."
+  },
+  "sat-2-r2-lower-q11": {
+    "letter": "D",
+    "observation": "At the same day-8 measurement the C group retains 91% versus A at 84%; C compares different days. Passage says three liners were tested, but the table shows two liners and an unlined control."
+  },
+  "sat-2-r2-lower-q12": {
+    "letter": "B",
+    "observation": "The graph uses tens of rides: center 120 to 140 gives about 17%; outlying 40 to 120 triples. A gives true absolute gains rather than a proportional comparison. The matched-months sentence misstates the comparison periods as pilot duration."
+  },
+  "sat-2-r2-lower-q13": {
+    "letter": "C",
+    "observation": "Refusing the expected performance but learning and practicing her brother’s altered ending supports choosing how to carry the tradition. Family approval is explicitly left open."
+  },
+  "sat-2-r2-lower-q14": {
+    "letter": "C",
+    "observation": "Fewer mistakes on later damaged pages and review of uncertain entries show improvement with residual uncertainty."
+  },
+  "sat-2-r2-upper-q02": {
+    "letter": "D",
+    "observation": "Mara uses the chart to locate the marker but defers copying coordinates pending comparison, fitting provisional."
+  },
+  "sat-2-r2-upper-q05": {
+    "letter": "B",
+    "observation": "The final section provides a second route and has the courier reach town after the rockslide detour."
+  },
+  "sat-2-r2-upper-q06": {
+    "letter": "C",
+    "observation": "The text describes a move, competing reasons for the two locations, and a visitor-feedback trial ahead of the final decision."
+  },
+  "sat-2-r2-upper-q07": {
+    "letter": "C",
+    "observation": "Text 1 allows only releases whose broader effects can be monitored, so ease of use alone cannot justify general adoption."
+  },
+  "sat-2-r2-upper-q08": {
+    "letter": "D",
+    "observation": "The retired actor connects the altered performance to closer attention at the next opening scene. A states the program’s purpose and supplies no inference about the improvisation."
+  },
+  "sat-2-r2-upper-q09": {
+    "letter": "B",
+    "observation": "Two delegates had already left, and undated, unattributed petitions cannot establish who opposed the toll or when. The revised interpretation limits the minutes to the vote."
+  },
+  "sat-2-r2-upper-q10": {
+    "letter": "A",
+    "observation": "Fewer observed new stains in the folder group support a comparison limited to the sample. Different shifts and the text’s caution leave sole causation uncertain."
+  },
+  "sat-2-r2-upper-q12": {
+    "letter": "C",
+    "observation": "New-name shares rise from 32% to 68% and 35% to 71%; printed names on a concurrently redesigned form leave attribution uncertain. Values, periods, and units are clear."
+  },
+  "sat-2-r2-upper-q13": {
+    "letter": "D",
+    "observation": "D fits the copyist’s scope uncertainty and the conservator’s label, but the stem names an apprentice and a question mark, neither of which appears in the passage."
+  }
+}

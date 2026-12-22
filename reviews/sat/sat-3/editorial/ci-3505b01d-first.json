@@ -1,0 +1,174 @@
+{
+  "sat-3-r1-q01": {
+    "choice": null,
+    "observation": "A is the only plausible directional fit, but extra audience detail gives more direct evidence, not conclusive evidence. B/D lack support and C has no identified comparison or pattern."
+  },
+  "sat-3-r1-q02": {
+    "choice": "C",
+    "observation": "Alterations plus the preserved cuff document adaptation and continuity, making the jacket meaningful."
+  },
+  "sat-3-r1-q03": {
+    "choice": "C",
+    "observation": "The apparent light loss vanishes after adjustment for thickness, so an effect remains uncertain."
+  },
+  "sat-3-r1-q04": {
+    "choice": "B",
+    "observation": "The ledger's heading may reflect either the expense's purpose or the paying office, making its policy implications ambiguous."
+  },
+  "sat-3-r1-q05": {
+    "choice": "C",
+    "observation": "The opening establishes repetitive precision that acquires emotional weight when the returned letters are explained."
+  },
+  "sat-3-r1-q06": {
+    "choice": "A",
+    "observation": "Chess and low-volume radios give examples of activity on quiet streets, distinct from steady traffic noise."
+  },
+  "sat-3-r1-q07": {
+    "choice": "A",
+    "observation": "The text presents divergent peak-wind readings, then qualifies one with the sensor's placement near a heat vent."
+  },
+  "sat-3-r1-q08": {
+    "choice": "B",
+    "observation": "Both support a pilot, and testing use and safety aligns with the planner's willingness to proceed before usage is known."
+  },
+  "sat-3-r1-q09": {
+    "choice": "D",
+    "observation": "Replacing the rope before the storm shows how ordinary upkeep keeps the island's warning system dependable."
+  },
+  "sat-3-r1-q10": {
+    "choice": "B",
+    "observation": "Rehearsing and revising stalled phrases, then annotating tradeoffs, describes how the translator handles rhythm and meaning."
+  },
+  "sat-3-r1-q11": {
+    "choice": "C",
+    "observation": "The actual calm-versus-wind detection contrast directly supports weather dependence. B describes a proposed use only."
+  },
+  "sat-3-r1-q12": {
+    "choice": "B",
+    "observation": "Camera lead grows from 4 lines in trial 1 to 21 in trial 4. Dash and marker styles distinguish series, and the text data agree. SVG is unusually tall and the trial-zero marks coincide."
+  },
+  "sat-3-r1-q13": {
+    "choice": "D",
+    "observation": "L leads by 6 in gravel, and M leads by 6 in leaf litter. The table and text equivalent agree."
+  },
+  "sat-3-r1-q14": {
+    "choice": "B",
+    "observation": "She delays delivery and refires the bowls to correct the uneven finish."
+  },
+  "sat-3-r1-q15": {
+    "choice": null,
+    "observation": "No choice refers to either gauge. All four answer an unrelated tunnel/map question, and the gauge question is duplicated in passage and stem."
+  },
+  "sat-3-r2-lower-q01": {
+    "choice": "D",
+    "observation": "The undisturbed reed strip could make the site more appealing for nesting herons."
+  },
+  "sat-3-r2-lower-q02": {
+    "choice": "C",
+    "observation": "The schedule gives her free evenings, turning a perceived restriction into something liberating."
+  },
+  "sat-3-r2-lower-q03": {
+    "choice": "A",
+    "observation": "The minutes give both positions without the clerk taking a side, so impartial fits the stated purpose."
+  },
+  "sat-3-r2-lower-q04": {
+    "choice": "C",
+    "observation": "Recurring shapes create cohesion through placement. The wording says each tile has a different motif and that motifs recur, so distinguish complete motifs from shared shapes."
+  },
+  "sat-3-r2-lower-q05": {
+    "choice": "B",
+    "observation": "The same station is described through the child's attention to water instead of the opening focus on busy commuters and announcements."
+  },
+  "sat-3-r2-lower-q06": {
+    "choice": "D",
+    "observation": "A single sensor misses distant conditions, extra sensors broaden coverage, and agreement with visibility reports improves."
+  },
+  "sat-3-r2-lower-q07": {
+    "choice": "D",
+    "observation": "B accepts that small loans existed and argues that the prior contribution kept access limited."
+  },
+  "sat-3-r2-lower-q08": {
+    "choice": "A",
+    "observation": "The keeper rings as vendors bring out dry-wrapped goods, although rain continues. The request alone does not establish that a market master ordered anything."
+  },
+  "sat-3-r2-lower-q09": {
+    "choice": "D",
+    "observation": "Different information-gathering methods could explain the different labels without a documented status change."
+  },
+  "sat-3-r2-lower-q10": {
+    "choice": "C",
+    "observation": "Treated pots gain 4 g against 11 g in the lab, with field performance left open."
+  },
+  "sat-3-r2-lower-q11": {
+    "choice": "A",
+    "observation": "Evening 71 exceeds weekend 64 by seven, and the text disclaims a causal inference. SVG data match its description, but the 310×1382 layout clips the title and compresses category spacing."
+  },
+  "sat-3-r2-lower-q12": {
+    "choice": "B",
+    "observation": "Long-light seedlings finish at 7 cm versus 5.4 cm, with only one variety studied indoors. The exact text data agree with the distinctly styled lines."
+  },
+  "sat-3-r2-lower-q13": {
+    "choice": "A",
+    "observation": "The radiator and the visitor's pause and question create uncertainty without showing another person or a danger."
+  },
+  "sat-3-r2-lower-q14": {
+    "choice": "D",
+    "observation": "Holding moisture and soil constant, the warm jars soften the film faster. A and B are possible extensions but do not state the observed result."
+  },
+  "sat-3-r2-upper-q01": {
+    "choice": "D",
+    "observation": "The extra leaves despite similar heights suggest that the pulse is promising for observing early development."
+  },
+  "sat-3-r2-upper-q02": {
+    "choice": "C",
+    "observation": "The repairs make the earlier list of defects anticipatory. The phrasing 'entries seem foreshadowing' is awkward."
+  },
+  "sat-3-r2-upper-q03": {
+    "choice": "B",
+    "observation": "The records are indirect and differently framed, so any town-to-town severity conclusion is provisional."
+  },
+  "sat-3-r2-upper-q04": {
+    "choice": "B",
+    "observation": "The weekly date view adds a navigation method and leaves the composer archive available."
+  },
+  "sat-3-r2-upper-q05": {
+    "choice": "A",
+    "observation": "The inherited key introduces continuity and later opens the cabinet holding the family's original star charts."
+  },
+  "sat-3-r2-upper-q06": {
+    "choice": "A",
+    "observation": "Turning up the full recording made loud passages harsh and motivates separate band adjustments."
+  },
+  "sat-3-r2-upper-q07": {
+    "choice": "D",
+    "observation": "One proposal puts originals on public display while the other puts copies on display and stores originals."
+  },
+  "sat-3-r2-upper-q08": {
+    "choice": "B",
+    "observation": "B is closest because he turns the bird specifically to keep the smallest carving visible. The text does not establish that he is arranging every object in the workshop."
+  },
+  "sat-3-r2-upper-q09": {
+    "choice": "C",
+    "observation": "The ending lets the protagonist choose her work and leaves room for a sequel, consistent with Cole's two-purpose reading."
+  },
+  "sat-3-r2-upper-q10": {
+    "choice": "B",
+    "observation": "The only measured finding given is a higher mean leaf count in the mineral-X group."
+  },
+  "sat-3-r2-upper-q11": {
+    "choice": "B",
+    "observation": "42 → 55 → 50 → 54 shows a rise, dip, and slight recovery. SVG/description agree, but the 310×1222 shape and labels such as 5h30 make this less legible than the option notation."
+  },
+  "sat-3-r2-upper-q12": {
+    "choice": "D",
+    "observation": "Adjacent decreases are 2, 5, 1, and 3 NTU. The exact text description and plotted values agree."
+  },
+  "sat-3-r2-upper-q13": {
+    "choice": "A",
+    "observation": "The mirror makes the seam's appearance clear before purchase because perspective affects buyers' judgments."
+  },
+  "sat-3-r2-upper-q14": {
+    "choice": "B",
+    "observation": "Circling diminished when UV was blocked while visible light passed. The cautious claim stays within the observed species and conditions."
+  }
+}

@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: printmaker-interrupted-carving
+  evidence_kind: dated-sequence
+  direction: ongoing-action-interrupted-by-past-event
+passage:
+  kind: text
+  paragraphs:
+  - A printmaker was preparing two woodblocks for an exhibition. Her studio log records that at
+    2:10 p.m., a clamp slipped while she worked on the second block’s border, shifting the wood.
+    A photograph taken at 2:25 shows the border unfinished and the clamp reset beside it. When the
+    clamp slipped, she ______ the border.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: carved
+  B: was carving
+  C: had carved
+  D: would carve
+key: B
+support:
+  quotes:
+  - Her studio log records that at 2:10 p.m., a clamp slipped while she worked on the second block’s
+    border, shifting the wood.
+  - A photograph taken at 2:25 shows the border unfinished
+  convention: past-progressive-for-action-interrupted-by-past-event
+rationale:
+- type: paragraph
+  text: Choice B is correct. The log places the clamp slip during the ongoing carving, and the 2:25
+    photograph shows the border still unfinished. The past progressive presents the action underway
+    when it was interrupted.
+- type: paragraph
+  text: Choice A is incorrect. The simple past presents the border work as a completed event; the
+    log says the clamp slipped during the work and the later photograph shows the border remained
+    unfinished.
+- type: paragraph
+  text: Choice C is incorrect. The past perfect would place the carving before the clamp slipped,
+    but the log places the slip during the work and the later photograph shows an unfinished border.
+- type: paragraph
+  text: Choice D is incorrect. Would carve would place the carving later than the past reference
+    point, while the log says the carving was underway at 2:10.
+distractors:
+- option: A
+  error: aspect-mismatch
+  note: The simple past presents the border work as a completed event; the log says the clamp slipped
+    during the work and the later photograph shows the border remained unfinished.
+- option: C
+  error: sequence-mismatch
+  note: The past perfect would place the carving before the clamp slipped, but the log places the
+    slip during the work and the later photograph shows an unfinished border.
+- option: D
+  error: future-in-past-mismatch
+  note: Would carve would place the carving later than the past reference point, while the log says
+    the carving was underway at 2:10.

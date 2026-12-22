@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-2-r2-lower-q04",
+    "item_hash": "9b68449639fa622e360e961663c96db26c69777e251b1e0d1fd28c6acf9c9a0c",
+    "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e8009155eb17fe72b36d31851f0cb7b27defa3b3",
+    "verdict": "revise",
+    "note": "D is correct. The vote directly states the inspection prerequisite and the permit sentence repeats it. D still follows if all staff context is removed, so the intended distinction adds little to the frozen hard slot.",
+    "findings": [
+      "For the frozen hard slot, replace the two explicit timing statements with distinct evidence about what the vote grants and what staff still must do. For example, establish that passing inspection permits opening without a second vote, while staff still have to issue the separate permit.",
+      "Replace B, revocable, with a plausible misreading such as pending a second council approval. Update the support and rationales to explain why the vote settles council approval while inspection still governs opening."
+    ]
+  }
+]

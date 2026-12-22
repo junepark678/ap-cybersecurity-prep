@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: revise-for-audience-need
+  concept: dual-survey-needs-retain-and-navigate
+  evidence_kind: glossary-and-catalog-navigation
+  direction: concession-and-targeted-revision
+passage:
+  kind: text
+  paragraphs:
+  - A municipal history center surveyed visitors after introducing a guide to its exhibit catalog.
+    Many visitors said the glossary clarified unfamiliar archival terms, yet some still could not
+    find a photograph’s catalog entry among several sections. The center should revise the guide
+    to ______. In follow-up interviews, visitors said they often gave up before reaching the photograph
+    they wanted.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: add routes to photograph entries and retain the glossary for unfamiliar terms
+  B: add a photograph index that replaces the glossary with simpler labels
+  C: add more definitions and a pronunciation key to the glossary
+  D: replace individual photograph entries with a general description of the entire collection
+key: A
+support:
+  quotes:
+  - Many visitors said the glossary clarified unfamiliar archival terms, yet some still could not
+    find a photograph’s catalog entry among several sections.
+  - In follow-up interviews, visitors said they often gave up before reaching the photograph they
+    wanted.
+rationale:
+- type: paragraph
+  text: Choice A is correct. Visitors need help locating photograph entries, while they already
+    find the glossary useful; this revision addresses both findings.
+- type: paragraph
+  text: Choice B is incorrect. An index may help visitors find photographs, but replacing the glossary
+    removes the feature visitors said clarified archival terms.
+- type: paragraph
+  text: Choice C is incorrect. This builds on the glossary visitors value but does not help them
+    locate photograph entries.
+- type: paragraph
+  text: Choice D is incorrect. A general description removes the individual entries visitors are
+    trying to find.
+distractors:
+- option: B
+  error: navigation-tradeoff
+  note: An index may help visitors find photographs, but replacing the glossary removes the feature
+    visitors said clarified archival terms.
+- option: C
+  error: addresses-only-strength
+  note: This builds on the glossary visitors value but does not help them locate photograph entries.
+- option: D
+  error: removes-needed-detail
+  note: A general description removes the individual entries visitors are trying to find.

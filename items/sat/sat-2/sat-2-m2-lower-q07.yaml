@@ -1,0 +1,54 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q07
+slot:
+  number: 7
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-square-linear-coefficient
+  concept: polynomial-identities
+  evidence_kind: symbolic-expression
+  direction: simplify
+stem:
+- type: paragraph
+  text: For every value of x, \((x+5)^2-(x-5)^2=ax\). What is the value of a?
+rationale:
+- type: paragraph
+  text: Expanding with the given offset 5 gives x² + 10x + 25 − (x² − 10x + 25) = 20x. Matching coefficients in the identity ax = 20x gives a = 20. Alternatively, the difference of squares is ((x + 5) − (x − 5))((x + 5) + (x − 5)) = 10 × 2x = 20x, so its coefficient is 20.
+distractors:
+- value: '10'
+  error: omits-second-factor-variable
+  note: Uses only the first difference-of-squares factor, 10, and drops the second factor 2x, reporting 10 as the coefficient.
+- value: '0'
+  error: combines-opposite-linear-terms
+  note: Incorrectly treats the expanded linear terms as +10x and −10x and cancels them, reporting coefficient 0.
+- value: '100'
+  error: squares-first-factor
+  note: Squares the constant first factor 10 and ignores the second factor 2x, reporting 10² = 100.
+skeleton: Find the coefficient in a polynomial identity by expansion or the difference-of-squares identity.
+params:
+  a: 5
+  power: 2
+task: What is the value of a?
+bindings:
+- in: stem
+  text: For every value of x, \((x+<<a>>)^<<power>>-(x-<<a>>)^<<power>>=ax\). What is the value of a?
+key:
+- '20'

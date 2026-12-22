@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: concurrent-shifts-without-causal-claim
+  evidence_kind: workshop-assignment-logs
+  direction: parallel-development
+passage:
+  kind: text
+  paragraphs:
+  - A municipal archive recently cataloged a set of workshop logs from a clock-repair cooperative.
+    Entries from one winter show that apprentices increasingly handled routine cleaning, while senior
+    repairers took on more complicated cases. The logs record who did each task but do not explain
+    why assignments shifted. A historian is comparing this pattern with staffing records from the
+    following year.
+stem:
+- type: paragraph
+  text: The logs show apprentices taking on more routine cleaning; ______, senior repairers handled
+    increasingly complicated cases.
+options:
+  A: at the same time
+  B: as a result
+  C: in other words
+  D: for instance
+key: A
+support:
+  quotes:
+  - apprentices increasingly handled routine cleaning, while senior repairers took on more complicated
+    cases
+  - do not explain why assignments shifted
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Both clauses describe concurrent changes in the division of work:
+    apprentices took routine tasks as senior repairers handled harder cases.'
+- type: paragraph
+  text: Choice B is incorrect. The logs show the two changes together but do not establish that
+    one caused the other.
+- type: paragraph
+  text: Choice C is incorrect. The second clause adds a different group and task rather than restating
+    the apprentices’ work.
+- type: paragraph
+  text: Choice D is incorrect. The second clause describes a parallel change, not an example of
+    apprentices’ routine cleaning.
+distractors:
+- option: B
+  error: causal-claim
+  note: The logs show the two changes together but do not establish that one caused the other.
+- option: C
+  error: restatement-mismatch
+  note: The second clause adds a different group and task rather than restating the apprentices’
+    work.
+- option: D
+  error: example-mismatch
+  note: The second clause describes a parallel change, not an example of apprentices’ routine cleaning.

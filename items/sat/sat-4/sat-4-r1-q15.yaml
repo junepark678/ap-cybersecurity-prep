@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-pattern-from-aggregate-records
+  concept: aggregate-timing-suggests-shift-not-household-trajectories
+  evidence_kind: monthly-district-totals
+  direction: temporary-eastward-pattern-without-household-tracking
+passage:
+  kind: text
+  paragraphs:
+  - A historian examined monthly relief registers from two districts after a river rose in spring.
+    During the weeks when officials warned of flooding along the western bank, the eastern office
+    counted more households than it had earlier. The registers give totals by district, not names.
+    A clerk noted that some families sought beds with relatives until water levels fell. In later
+    months, the eastern totals moved back toward their earlier level.
+stem:
+- type: paragraph
+  text: Which inference is best supported by the passage?
+options:
+  A: The rise during the warnings may reflect temporary relief-seeking, and the later decline likely
+    counts many of those same households leaving.
+  B: The rise during warnings may reflect temporary relief-seeking, but unnamed totals cannot establish
+    which households later stayed or left.
+  C: The rise likely began after the warnings ended, since the records compare only monthly totals.
+  D: The rise may reflect households moving east permanently, because the later total remains above
+    its earlier level.
+key: B
+support:
+  quotes:
+  - During the weeks when officials warned of flooding along the western bank, the eastern office
+    counted more households than it had earlier.
+  - some families sought beds with relatives until water levels fell.
+  - In later months, the eastern totals moved back toward their earlier level.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The clerk notes families sought beds with relatives until water levels
+    fell, and the later totals move back toward their earlier level. Because the registers give
+    district totals rather than names, they cannot show what happened to particular households.
+- type: paragraph
+  text: Choice A is incorrect. The later decline is consistent with a temporary pattern, but unnamed
+    district totals cannot identify households or establish that the same families left.
+- type: paragraph
+  text: Choice C is incorrect. The passage places the higher eastern count during the weeks when
+    officials warned of flooding.
+- type: paragraph
+  text: Choice D is incorrect. A later total can remain above its earlier level while declining;
+    unnamed monthly totals do not establish permanent moves.
+distractors:
+- option: A
+  error: unsupported-household-tracking
+  note: The later decline is consistent with a temporary pattern, but unnamed district totals cannot
+    identify households or establish that the same families left.
+- option: C
+  error: contradicts-timing
+  note: The passage places the higher eastern count during the weeks when officials warned of flooding.
+- option: D
+  error: unsupported-permanence
+  note: A later total can remain above its earlier level while declining; unnamed monthly totals
+    do not establish permanent moves.

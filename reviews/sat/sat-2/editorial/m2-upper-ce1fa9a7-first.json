@@ -1,0 +1,7 @@
+{
+  "sat-2-m2-upper-q02": "D from the straight SVG segment, whose midpoint between (8,15) and (10,19) is (9,17). The student text says only rising curve and omits straightness. Its data alone do not fix the output, though 17 is the only listed value between 15 and 19.",
+  "sat-2-m2-upper-q10": "B. Reflect the marked input 0 across the vertex line x=2 to get 4. The SVG axes and labeled points agree with the textual coordinates, and the stem supplies the parabola shape.",
+  "sat-2-m2-upper-q17": "A. Output increases 25 over 5 input units, so the slope is 5. Then f(5)=17+3·5=32.",
+  "sat-2-m2-upper-q18": "42. At x=1, 16−4k=12 gives k=1. At x=4 the value is 49−7=42. The supplied value uniquely determines the parameter.",
+  "sat-2-m2-upper-q19": "A. The tank receives 5·5+14·5=95 liters. The remaining 2/5 is 38 liters, which is 9.5 gallons under the stated conversion."
+}

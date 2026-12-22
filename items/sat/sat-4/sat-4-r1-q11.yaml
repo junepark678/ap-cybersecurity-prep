@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q11
+slot:
+  number: 11
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-choice-from-constraints
+  concept: citywide-levy-guarantees-ward-shares
+  evidence_kind: method-comparison
+  direction: coverage-over-speed
+passage:
+  kind: text
+  paragraphs:
+  - At an 1890 municipal assembly, delegates compared two plans for repairing streets. A toll at
+    the central market could raise money quickly, but its receipts would stay in that district.
+    A modest levy on property across the city would take longer to collect. The minutes record that
+    delegates chose the levy after each ward received a guaranteed share for repairs. They argued
+    that a slower start was acceptable if outlying districts were included.
+stem:
+- type: paragraph
+  text: Which statement best explains why the assembly’s delegates chose the citywide levy?
+options:
+  A: The assembly chose the market toll because it raised money sooner.
+  B: Delegates postponed both plans until all street repairs were finished.
+  C: The levy directed repair money only to roads near the market.
+  D: The assembly accepted delay to ensure every ward received repair funds.
+key: D
+support:
+  quotes:
+  - delegates chose the levy after each ward received a guaranteed share for repairs
+rationale:
+- type: paragraph
+  text: Choice D is correct. The delegates chose the slower levy after each ward was guaranteed
+    a share of repair funds.
+- type: paragraph
+  text: Choice A is incorrect. The toll was the faster proposal, but the delegates chose the levy.
+- type: paragraph
+  text: Choice B is incorrect. The delegates selected a funding plan before repairs; no postponement
+    until completion is described.
+- type: paragraph
+  text: Choice C is incorrect. The passage says each ward received a guaranteed share, not only
+    the central market district.
+distractors:
+- option: A
+  error: reverses-choice
+  note: The toll was the faster proposal, but the delegates chose the levy.
+- option: B
+  error: invented-sequence
+  note: The delegates selected a funding plan before repairs; no postponement until completion is
+    described.
+- option: C
+  error: misstates-coverage
+  note: The passage says each ward received a guaranteed share, not only the central market district.
