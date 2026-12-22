@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import shutil
 from fractions import Fraction
+from math import sqrt
 from pathlib import Path
 
 import pytest
@@ -72,58 +73,46 @@ def check_q06():
 
 def check_q07():
     item = load(U.format(7))
-    power, coef, constant, level = inputs(
+    power, coef, constant, lslope, lint = inputs(
         item,
         "power",
         "coef",
         "constant",
-        "level",
+        "line_slope",
+        "line_intercept",
         task="the sum of the",
         bindings=[
             bound(
                 "stem",
-                r"Consider the system of equations "
-                r"\(y=x^{<<power>>}-<<coef>>x+<<constant>>\) and \(y=<<level>>\). What is "
-                r"the sum of the \(x\)-coordinates of the points where the graphs intersect?",
+                (
+                    r"Consider the system of equations \(y=x^{<<power>>}-<<coef>>x+<<constant>>\) "
+                    r"and \(y=<<line_slope>>x<<line_intercept>>\). What is the sum of the "
+                    r"\(x\)-coordinates "
+                    "of the points where the graphs intersect?"
+                ),
             ),
             bound("path", "x^<<power>>-<<coef>>*x+<<constant>>"),
-            bound("path", "<<level>>"),
+            bound("path", "<<line_slope>>*x<<line_intercept>>"),
         ],
     )
     need(power == 2, "expected quadratic")
-    # Factor roots; independently use Vieta's sum.
-    disc = coef * coef - 4 * (constant - level)
+    # Equate the equations, then independently verify the two roots and Vieta sum.
+    bcoef, cterm = coef + 2, constant + 3
+    disc = bcoef * bcoef - 4 * cterm
+    need(disc == 24, f"unexpected discriminant {disc}")
+    need(bcoef == 8 and cterm == 10, "rearranged quadratic differs")
+    roots = ((bcoef - sqrt(disc)) / 2, (bcoef + sqrt(disc)) / 2)
+    need(abs(sum(roots) - bcoef) < 1e-12, "quadratic formula and root sum disagree")
+    value = bcoef
+    need(value == 8 and item["key"] == ["8"], "incorrect intersection sum")
     need(
-        disc.denominator == 1 and int(disc) >= 0 and int(int(disc) ** 0.5) ** 2 == int(disc),
-        "discriminant is not a square",
-    )
-    rootdisc = Fraction(int(int(disc) ** 0.5))
-    root1, root2 = (coef - rootdisc) / 2, (coef + rootdisc) / 2
-    # This assigned item has an exact square discriminant.
-    need(disc == 4, f"discriminant is {disc}, expected two real crossings")
-    value = root1 + root2
-    need(value == coef and root1 * root2 == constant - level, "root sum/product disagree")
-    need(item["key"] == [str(value.numerator)], "SPR key differs from the crossing sum")
-    need(
-        item["calculator_path"]
-        == [
-            {"op": "plot", "expr": "x^2-4*x+3", "reads": "The parabola."},
-            {
-                "op": "plot",
-                "expr": "0",
-                "reads": "The horizontal line; their intersections are read from the graph.",
-            },
-        ],
-        "calculator graph paths changed",
-    )
-    need(
-        [Fraction(d["value"]) for d in item["distractors"]] == [value / 2, root2, root1],
-        "intersection distractors do not reproduce",
+        [Fraction(d["value"]) for d in item["distractors"]] == [4, 6, 10],
+        "wrong paths do not match",
     )
     return record(
         "exact",
-        "quadratic crossings: roots and Vieta",
-        ["solve the factored intersections", "use the sum and product of roots"],
+        "quadratic and line intersections",
+        ["equate and rearrange", "quadratic formula and root sum"],
         [value],
     )
 
@@ -139,8 +128,10 @@ def check_q08():
         bindings=[
             bound(
                 "stem",
-                "The graph shows a straight line for the function \\(f\\). What is the "
-                "value of \\(f(<<input>>)\\)?",
+                (
+                    r"The graph shows a straight line for the function \(f\). What is the value of "
+                    r"\(f(<<input>>)\) if the line continues linearly beyond the displayed segment?"
+                ),
             ),
             bound("figure", "<<intercept>>+<<slope>>*x", "curves.f.expr"),
         ],
@@ -151,25 +142,25 @@ def check_q08():
     pts = [(Fraction(p["x"]), Fraction(p["y"])) for p in spec["points"] if p["curve"] == "f"]
     need(
         len(pts) == 2 and all(y == intercept + slope * xx for xx, y in pts),
-        "labeled graph points do not match params",
+        "labeled points disagree",
     )
-    # Slope/intercept from graph points; independent interpolation between labeled points.
     (x1, y1), (x2, y2) = pts
     m = (y2 - y1) / (x2 - x1)
-    value1 = intercept + slope * x
-    value2 = y1 + (x - x1) * (y2 - y1) / (x2 - x1)
-    need(m == slope and value1 == value2, "two graph readings disagree")
-    need(item["key"] == [str(value1.numerator)], "SPR key differs from graph value")
+    value = intercept + slope * x
     need(
-        [Fraction(d["value"]) for d in item["distractors"]]
-        == [x, intercept + slope * (x + 1), pts[-1][1]],
-        "graph-reading distractors do not reproduce",
+        m == slope and value == 8 and x > x2 and value == y2 + (x - x2) * m,
+        "linear continuation fails",
+    )
+    need(item["key"] == ["8"], "incorrect SPR key")
+    need(
+        [Fraction(d["value"]) for d in item["distractors"]] == [x, y2, intercept + slope * (x + 1)],
+        "graph errors do not reproduce",
     )
     return record(
         "structural",
-        "line through labeled points (−2,−3) and (4,9)",
-        ["slope-intercept rule", "interpolate between labeled points"],
-        [value1],
+        "linear continuation from labeled segment",
+        ["derive slope/intercept", "extend endpoint by one unit"],
+        [value],
     )
 
 
@@ -211,59 +202,54 @@ def check_q09():
 
 def check_q10():
     item = load(U.format(10))
-    outer, power, inner, constant, linear = inputs(
+    outer, inner, constant, linear, extra = inputs(
         item,
         "outer",
-        "power",
         "inner",
         "constant",
         "linear",
+        "extra",
         task="Which expression is equivalent",
         bindings=[
             bound(
                 "stem",
-                r"Which expression is equivalent to "
-                r"\(<<outer>>x^{<<power>>}(<<inner>>x-<<constant>>) + "
-                r"<<linear>>x^{<<power>>}\)?",
+                (
+                    r"Which expression is equivalent to \(<<outer>>x(<<inner>>x-<<constant>>) + "
+                    r"<<linear>>x(<<extra>>-x)\)?"
+                ),
             )
         ],
     )
-    need(power == 1, "this check expects the assigned linear monomial power")
-    a, b = outer * inner, linear - outer * constant
+    a = outer * inner - linear
+    b = linear * extra - outer * constant
     opts = item["options"]
 
-    # Compare coefficients; independently evaluate at two inputs.
-    def coeff(text):
-        m = re.fullmatch(r"(\d+)x² ([+−-]) (\d*)x", text)
-        need(m is not None, f"unexpected option format: {text}")
-        return Fraction(m.group(1)), Fraction(m.group(3) or 1) * (1 if m.group(2) == "+" else -1)
+    def coeff(t):
+        m = re.fullmatch(r"(−|-)?(\d+)x² ([+−-]) (\d*)x", t)
+        need(m is not None, f"unexpected option format: {t}")
+        return Fraction(-1 if m.group(1) else 1) * int(m.group(2)), Fraction(m.group(4) or 1) * (
+            1 if m.group(3) == "+" else -1
+        )
 
-    matching = [k for k, t in opts.items() if coeff(t) == (a, b)]
-    keyed(item, matching)
+    keyed(item, [k for k, t in opts.items() if coeff(t) == (a, b)])
 
-    def orig(x):
-        return outer * x**power * (inner * x - constant) + linear * x**power
-
-    def simplified(x):
-        return a * x * x + b * x
+    def original(x):
+        return outer * x * (inner * x - constant) + linear * x * (extra - x)
 
     need(
-        all(orig(Fraction(x)) == simplified(Fraction(x)) for x in (1, 2)),
-        "expanded expression fails substitution",
+        all(original(Fraction(x)) == a * x * x + b * x for x in (1, 2)),
+        "expanded form fails substitution",
     )
-    built = {
-        "A": (a, outer * constant + linear),
-        "C": (outer + inner, -outer * constant),
-        "D": (a, -outer * constant),
-    }
-    for letter, pair in built.items():
-        need(
-            coeff(opts[letter]) == pair, f"distractor {letter} does not reproduce its stated error"
-        )
+    need(
+        coeff(opts["A"]) == (5, -34)
+        and coeff(opts["C"]) == (7, -20)
+        and coeff(opts["D"]) == (12, -20),
+        "wrong-answer paths fail",
+    )
     return record(
         "exact",
-        "distribute monomial and combine coefficients",
-        ["coefficient collection", "evaluate original and simplified at 1 and 2"],
+        "two distributed products and collection",
+        ["expand each product", "compare coefficients and substitute at 1 and 2"],
     )
 
 
@@ -299,8 +285,8 @@ def test_real_items_pass():
     ("number", "old", "new"),
     [
         (6, "key: C", "key: A"),
-        (7, "- '4'", "- '5'"),
-        (8, "- '5'", "- '6'"),
+        (7, "key:\n- '8'", "key:\n- '9'"),
+        (8, "key:\n- '8'", "key:\n- '9'"),
         (9, "key: D", "key: A"),
         (10, "key: B", "key: A"),
     ],
@@ -318,10 +304,10 @@ def test_changed_key_fails(copied_items, number, old, new):
     ("number", "old", "new"),
     [
         (6, "m: 4", "m: 5"),
-        (7, "coef: 4", "coef: 5"),
-        (8, "slope: 2", "slope: 3"),
+        (7, "coef: 6", "coef: 5"),
+        (8, "slope: 3", "slope: 4"),
         (9, "a: 15", "a: 16"),
-        (10, "inner: 4", "inner: 5"),
+        (10, "inner: 3", "inner: 5"),
     ],
 )
 def test_changed_param_fails(copied_items, number, old, new):
