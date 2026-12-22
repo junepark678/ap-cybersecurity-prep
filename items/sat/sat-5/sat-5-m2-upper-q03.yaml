@@ -43,8 +43,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Uses 8 × 3 = 24 after misreading the side labelled 5 as 3.
 - type: paragraph
-  text: Choice D is incorrect. Squares the longer side length, calculating 7 × 7 after misreading 8 as
-    7.
+  text: Choice D is incorrect. Adds one unit to the labelled length and calculates 9 × 5 = 45.
 distractors:
 - option: A
   error: adds-side-lengths
