@@ -30,11 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A marine science team compared two maps of a protected cove drawn twenty years apart. The newer
-    map shows a wider band of eelgrass along the eastern shore, while the western edge remains nearly
-    unchanged. Neither the survey notes—which include estimates from several observers—nor the map’s
-    brief label ______. The team will publish both documents with their survey dates for later
-    comparison.
+  - A team compared two dated maps of a protected cove. The newer shows more eastern eelgrass, while
+    the western edge is nearly unchanged. Neither survey notes, which include observers’ estimates, nor
+    the map’s label ______. The team will publish both maps.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,12 +44,12 @@ options:
 key: D
 support:
   quotes:
-  - Neither the survey notes—which include estimates from several observers—nor the map’s brief label
+  - Neither survey notes, which include observers’ estimates, nor the map’s label
   - neither the cove’s marker nor the eastern plots
   convention: subject-verb-agreement-in-paired-constructions
 rationale:
 - type: paragraph
-  text: Choice D is correct. In the first neither…nor construction, singular “map’s brief label” is nearer than plural “survey notes,” so “records” agrees with the singular subject. In the second, plural “eastern plots” is nearer than singular “cove’s marker,” so “show” agrees with the plural subject. “Observers” is inside a relative clause and does not control agreement. Both proximity decisions are needed.
+  text: Choice D is correct. In the first neither…nor construction, singular “map’s label” is nearer than plural “survey notes,” so “records” agrees with the singular subject. In the second, plural “eastern plots” is nearer than singular “cove’s marker,” so “show” agrees with the plural subject. “Observers” is inside a relative clause and does not control agreement. Both proximity decisions are needed.
 - type: paragraph
   text: Choice A is incorrect. “Record” agrees with the more distant “survey notes,” not the nearer singular “map’s brief label”; “shows” likewise fails to agree with the nearer plural “eastern plots.”
 - type: paragraph
