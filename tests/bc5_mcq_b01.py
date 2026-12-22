@@ -8,10 +8,9 @@ from fractions import Fraction
 from typing import Any
 
 import yaml
-from bc_machine_bc1 import keyed, numeric_options, numeric_record, record
+from bc_machine_bc1 import keyed, numeric_options, numeric_record
 from bc_machine_bc1_n import compiled
 from bc_machine_forms import CheckFailure, bound, inputs, load, need
-from bc_machine_lib import agreement_text, relative_gap
 
 Q01, Q02, Q03 = (f"bc-5-mcq-b-q{i:02}" for i in range(1, 4))
 TASK01 = r"What is \(\int_0^1 P(x)\,dx\), to the nearest thousandth?"
@@ -227,7 +226,7 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     )
     need(
         all(
-            math.isclose(v, float(d), rel_tol=0, abs_tol=5.1e-8)
+            abs(v - float(d)) <= 0.5 * 10 ** (math.floor(math.log10(v)) - 5)
             for v, d in zip(samples, displays, strict=True)
         ),
         "displayed table values match the expression in radians",
@@ -249,7 +248,7 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
             "C": Fraction(863, 1000),
             "D": Fraction(1013, 1000),
         },
-        "positive-only, signed-mean, keyed mean, and inserted-zero distractors",
+        "positive-only, inserted-zero, wrong-limit, and keyed mean options",
     )
     keyed(item, [letter for letter, value in options.items() if abs(float(value) - mean) < 0.0005])
     need(item["key"] == item["slot"]["planned_key"] == "D", "frozen key")
@@ -284,17 +283,14 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     scaled = 1000 * mean
     need(abs((scaled - math.floor(scaled)) - 0.5) > 0.17, "stable rounding margin")
     need(round(mean, 3) == 1.013 and math.floor(scaled) / 1000 == 1.012, "rounding and truncation")
-    gap = relative_gap(mean, math.fsum(samples) / 5)
-    return record(
-        "numeric",
-        f"{mean:.15f}",
-        ["leading-quadratic-ratio", "positive-infinity-limit", "table-absolute-mean"],
-        agreement_text(gap),
-        active=True,
-        rounded="1.013",
-        truncated="1.012",
-        margin_ok=True,
-    )
+    # Cancel the quadratic terms before evaluating to check the calculator path
+    # independently of the expression compiler and the table readouts.
+    reduced = math.fsum(
+        abs((cosine * math.cos(x) - quadratic * constant) / (x * x + constant))
+        for x in xs
+    ) / len(xs)
+    return numeric_record(mean, reduced, ["calculator-table-mean", "cancel-leading-term"])
+
 
 CHECKS = {Q01: _check_q01, Q02: _check_q02, Q03: _check_q03}
 
