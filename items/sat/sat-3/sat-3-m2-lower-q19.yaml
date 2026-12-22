@@ -59,7 +59,7 @@ distractors:
   note: Treats the three listed concentration levels as equally frequent and calculates (12+18+27)/3=19.
 - value: '16.71'
   error: weights-by-concentration
-  note: Uses each concentration as its own frequency, obtaining (12·12+18·4+27·5)/(12+4+5)=351/21≈16.71.
+  note: Uses 12 in place of the first row’s frequency 3 while keeping the other two frequencies 4 and 5, obtaining (12·12+18·4+27·5)/(12+4+5)=351/21≈16.71.
 - value: '19.25'
   error: drops-one-low-sample
   note: 'Subtracts one low-concentration sample from the total but leaves the sample count at 12: (243−12)/12=19.25.'

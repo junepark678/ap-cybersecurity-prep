@@ -27,7 +27,7 @@ TASKS = {
     19: "What is the mean concentration, in units?",
     20: "What is the value of x?",
     21: "What is the value of",
-    22: "What is the value of",
+    22: "Which x-coordinate is at an intersection where",
 }
 
 
@@ -65,43 +65,24 @@ def check_q17(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q18(item: dict[str, Any]) -> dict[str, Any]:
-    power, total, product, zero = inputs(
-        item,
-        "power",
-        "sum",
-        "product",
-        "zero",
-        task=TASKS[18],
-        bindings=[
-            bound(
-                "stem",
-                r"What is the greater solution to (x^<<power>>-<<sum>>x+<<product>>=<<zero>>)?",
-            )
-        ],
+    a, b, c, zero = inputs(
+        item, "a", "b", "c", "zero", task=TASKS[18],
+        bindings=[bound("stem", r"What is the greater solution to the equation \(<<a>>x^2-<<b>>x<<c>>=<<zero>>\)?")],
     )
-    need(power == 2 and zero == 0, "not a monic quadratic equal to zero")
-    disc = total * total - 4 * product
-    roots = ((total - disc ** Fraction(1, 2)) / 2, (total + disc ** Fraction(1, 2)) / 2)
-    # Exact independent factor/root-sum-product computation for these integer roots.
-    r1, r2 = Fraction(3), Fraction(4)
-    need(
-        r1 + r2 == total and r1 * r2 == product and roots[1] == r2, "roots do not match parameters"
-    )
-    answer = max(r1, r2)
+    need(zero == 0 and a != 0 and b > 0, "invalid quadratic coefficients")
+    disc = b * b - 4 * a * c
+    need(disc >= 0, "no real roots")
+    root = Fraction(int(disc ** Fraction(1, 2)))
+    need(root * root == disc, "expected exact square discriminant")
+    roots = sorted(((b-root)/(2*a), (b+root)/(2*a)))
+    need(a*roots[0]**2-b*roots[0]+c == 0 and a*roots[1]**2-b*roots[1]+c == 0, "quadratic roots fail")
+    answer = roots[1]
     need(entry_checks(item, [answer]) == [answer], "entry key mismatch")
-    wrong = {
-        "selects-smaller-root": min(r1, r2),
-        "reports-product": r1 * r2,
-        "reports-root-sum": r1 + r2,
-    }
-    for distractor in item["distractors"]:
-        need(
-            Fraction(distractor["value"]) == wrong[distractor["error"]],
-            f"{distractor['error']} does not reproduce",
-        )
-    return record(
-        "exact", "factoring and quadratic formula", ["factor-roots", "quadratic-formula"], [answer]
-    )
+    wrong = {"selects-smaller-root": roots[0], "reports-constant-as-root": c/2,
+             "forgets-division-by-two": b+root}
+    for d in item["distractors"]:
+        need(Fraction(d["value"]) == wrong[d["error"]], f"{d['error']} does not reproduce")
+    return record("exact", "quadratic formula and factoring", ["quadratic-formula", "factor-after-normalizing"], [answer])
 
 
 def check_q19(item: dict[str, Any]) -> dict[str, Any]:
@@ -230,41 +211,26 @@ def check_q21(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q22(item: dict[str, Any]) -> dict[str, Any]:
-    a, b, c = inputs(
-        item,
-        "a",
-        "b",
-        "c",
-        task=TASKS[22],
-        bindings=[
-            bound(
-                "stem",
-                r"A positive number \(x\) satisfies \((<<a>>x+<<b>>)^2=<<c>>\). "
-                r"What is the value of \(x\)?",
-            ),
-            bound("path", "(sqrt(<<c>>)-<<b>>)/<<a>>"),
-        ],
-    )
-    root = Fraction(41)
-    x = (root - b) / a
-    need(
-        root * root == c and x > 0 and (a * x + b) ** 2 == c,
-        "positive solution verification failed",
-    )
+    m, k, limit, q = inputs(item, "line_a", "line_b", "bound", "quad_c", task=TASKS[22], bindings=[
+        bound("stem", r"The graphs of \(y=x^2+<<quad_c>>\) and \(y=<<line_a>>x<<line_b>>\) intersect. Which x-coordinate is at an intersection where \(x< <<bound>>\)?"),
+        bound("path", "x^2+<<quad_c>>"), bound("path", "<<line_a>>*x<<line_b>>"),
+    ])
+    disc = m*m + 4*(k-q)
+    root = Fraction(int(disc ** Fraction(1, 2)))
+    need(root*root == disc, "intersection roots not exact")
+    xs = sorted(((m-root)/2, (m+root)/2))
+    eligible = [x for x in xs if x < limit]
+    need(len(eligible) == 1, "constraint must select exactly one crossing")
+    x = eligible[0]
+    yq, yl = x*x+2, m*x+k
+    need(yq == yl, "eligible point is not on both plots")
     opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == x])
-    wrong = {
-        "square-root-arithmetic-error-seven": Fraction(3),
-        "square-root-arithmetic-error-fifteen": Fraction(7),
-        "square-root-arithmetic-error-twenty-five": Fraction(12),
-    }
+    keyed(item, [letter for letter,value in opts.items() if value == x])
+    wrong = {"selects-excluded-intersection": xs[1], "reports-eligible-y-coordinate": yq,
+             "reports-excluded-y-coordinate": xs[1]**2+2}
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
-    return record(
-        "exact",
-        "square roots and factoring difference of squares",
-        ["positive-square-root", "factor-difference-of-squares"],
-    )
+    return record("exact", "intersection by factoring and graph read", ["equate-and-factor", "plot-both-functions"])
 
 
 CHECKS = {
