@@ -32,44 +32,38 @@ passage:
   paragraphs:
   - 'A novelist’s notebook records details from a rented room: a radiator clicks at irregular intervals,
     a blue curtain lifts whenever a cart passes below, and the hallway smells faintly of oranges.
-    In the draft, a visitor enters, pauses beside the radiator, and asks whether anyone else is
+    In the draft, a visitor enters, pauses beside the radiator, keeps one hand on the doorknob, and asks whether anyone else is
     home. The next line says the visitor leaves before dusk; no other person appears in the chapter.'
 stem:
 - type: paragraph
-  text: Which detail most directly shows that the visitor felt uneasy in the room?
+  text: Which detail best supports the inference that the visitor felt uneasy?
 options:
-  A: The visitor pauses by the radiator and asks whether anyone else is home.
-  B: The novelist planned to reveal a visible danger hidden in the room.
-  C: The visitor leaves because the hallway carries a smell of oranges.
-  D: The novelist removed every sensory detail from the finished chapter.
+  A: While asking if anyone else is home, the visitor keeps a hand on the doorknob.
+  B: The blue curtain lifts whenever a cart passes below the rented room.
+  C: The hallway in the rented room smells faintly of oranges.
+  D: The visitor leaves the rented room before dusk, according to the next line.
 key: A
 support:
   quotes:
-  - pauses beside the radiator
+  - keeps one hand on the doorknob
   - asks whether anyone else is home
   - the visitor leaves before dusk
 rationale:
 - type: paragraph
-  text: Choice A is correct. Pausing and asking whether anyone else is home directly show the visitor's
-    unease; the passage does not confirm a threat.
+  text: Choice A is correct. Keeping a hand on the doorknob while asking whether anyone else is home is an observable sign of apprehension; the passage does not confirm a threat.
 - type: paragraph
-  text: Choice B is incorrect. The visitor’s question raises uncertainty, but no danger is revealed
-    and no other person appears.
+  text: Choice B is incorrect. The curtain moves when a cart passes; this room detail gives no evidence about the visitor's feelings.
 - type: paragraph
-  text: Choice C is incorrect. The hallway smell is mentioned separately; the passage never links
-    it to the visitor’s departure.
+  text: Choice C is incorrect. The hallway smell is noted, but the passage does not connect it to unease.
 - type: paragraph
-  text: Choice D is incorrect. The passage describes notebook observations and a draft, but gives
-    no account of what was removed or retained in a finished chapter.
+  text: Choice D is incorrect. Leaving before dusk is an action, but without the hand on the doorknob or another cue it does not directly establish unease.
 distractors:
 - option: B
-  error: unsupported-threat
-  note: The visitor’s question raises uncertainty, but no danger is revealed and no other person
-    appears.
+  error: irrelevant-setting-detail
+  note: The curtain moves when a cart passes; this room detail gives no evidence about the visitor's feelings.
 - option: C
-  error: unsupported-causation
-  note: The hallway smell is mentioned separately; the passage never links it to the visitor’s departure.
+  error: irrelevant-sensory-detail
+  note: The hallway smell is noted, but the passage does not connect it to unease.
 - option: D
-  error: unsupported-revision-claim
-  note: The passage describes notebook observations and a draft, but gives no account of what was
-    removed or retained in a finished chapter.
+  error: insufficient-inference
+  note: Leaving before dusk is an action, but without the hand on the doorknob or another cue it does not directly establish unease.
