@@ -1,0 +1,40 @@
+schema_version: 1
+id: sat-4-m1-q19
+kind: geometry
+title: Circle with chord AC and center O
+scale: 18
+points:
+- id: O
+  x: 0
+  y: 0
+  label: O
+- id: A
+  x: -6
+  y: 8
+  label: A
+- id: C
+  x: 6
+  y: 8
+  label: C
+- id: D
+  x: 0
+  y: 8
+circles:
+- center: O
+  radius: 10
+segments:
+- from: A
+  to: C
+  label: '12'
+- from: O
+  to: D
+  label: '8'
+- from: O
+  to: A
+- from: O
+  to: C
+angles:
+- at: D
+  from: O
+  to: A
+  right: true
