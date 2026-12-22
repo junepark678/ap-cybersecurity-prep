@@ -40,7 +40,7 @@ rationale:
     Choice A is incorrect. It reports the smaller eligible position, 3, and omits the other intersection.
 - type: paragraph
   text: >-
-    Choice B is incorrect. It averages the eligible positions, \((3+7)/2=5\), instead of multiplying them.
+    Choice B is incorrect. It subtracts the smaller eligible position from the larger, 7−3=4, instead of multiplying them.
 - type: paragraph
   text: >-
     Choice C is incorrect. It adds the two eligible positions, 3+7=10, instead of multiplying them.
