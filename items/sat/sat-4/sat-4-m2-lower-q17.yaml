@@ -30,40 +30,40 @@ fingerprint:
   direction: find-greatest-integer
 stem:
 - type: paragraph
-  text: What is the greatest integer value of \(x\) that satisfies \(4(2x-3) < 3x+23\)?
+  text: What is the greatest integer value of \(x\) that satisfies \(4(2x-3) < 3x+28\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Expanding gives \(8x-12<3x+23\), so \(5x<35\) and \(x<7\). The greatest integer less than 7 is 6. Substitution gives 36<41 at 6, while at 7 the sides are equal, so the strict inequality fails.
+  text: Choice B is correct. Expanding gives \(8x-12<3x+28\), so \(5x<40\) and \(x<8\). The greatest integer less than 8 is 7. Substitution gives 44<49 at 7, while at 8 the sides are equal, so the strict inequality fails.
 - type: paragraph
-  text: Choice A is incorrect. Distributing 4 to the x-term but not the constant gives \(8x-3<3x+23\), so \(x<26/5\); the greatest integer solution is 5.
+  text: Choice A is incorrect. Distributing 4 to the x-term but not the constant gives \(8x-3<3x+28\), so \(x<31/5\); the greatest integer solution is 6.
 - type: paragraph
-  text: Choice C is incorrect. Includes the boundary value 7 even though the inequality is strict.
+  text: Choice C is incorrect. Includes the boundary value 8 even though the inequality is strict.
 - type: paragraph
-  text: Choice D is incorrect. After obtaining \(5x<35\), divides by 2 instead of 5 and reports the greatest integer below \(35/2\), which is 17.
+  text: Choice D is incorrect. After obtaining \(5x<40\), divides by 2 instead of 5 and reports the greatest integer below \(40/2\), which is 19.
 distractors:
 - option: A
   error: incomplete-distribution
-  note: Distributes 4 to the x-term but not the constant, giving \(8x-3<3x+23\) and a greatest integer solution of 5.
+  note: Distributes 4 to the x-term but not the constant, giving \(8x-3<3x+28\) and a greatest integer solution of 6.
 - option: C
   error: includes-strict-boundary
-  note: Includes the boundary 7 even though the inequality is strict.
+  note: Includes the boundary 8 even though the inequality is strict.
 - option: D
   error: divides-by-wrong-coefficient
-  note: After obtaining \(5x<35\), divides by 2 instead of 5 and reports 17.
+  note: After obtaining \(5x<40\), divides by 2 instead of 5 and reports 19.
 skeleton: Solve a linear inequality and use its strict boundary to identify the greatest integer solution.
 params:
   a: 4
   b: 2
   c: 3
   d: 3
-  e: 23
+  e: 28
 task: What is the greatest integer value of
 bindings:
 - in: stem
   text: What is the greatest integer value of \(x\) that satisfies \(<<a>>(<<b>>x-<<c>>) < <<d>>x+<<e>>\)?
 options:
-  A: '5'
-  B: '6'
-  C: '7'
-  D: '17'
+  A: '6'
+  B: '7'
+  C: '8'
+  D: '19'
 key: B

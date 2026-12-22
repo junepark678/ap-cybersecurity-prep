@@ -32,7 +32,7 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     # Expand, then check the adjacent integers directly in the original inequality.
     boundary = Fraction(a * c + e, a * b - d)
-    checks.need((a, b, c, d, e) == (4, 2, 3, 3, 23), "inequality parameters changed")
+    checks.need((a, b, c, d, e) == (4, 2, 3, 3, 28), "inequality parameters changed")
     checks.need(a * b > d and boundary.denominator == 1, "inequality boundary changed")
     answer = boundary.numerator - 1
 
@@ -42,11 +42,11 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(holds(answer) and not holds(answer + 1), "greatest integer check failed")
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == answer])
-    checks.need(boundary == 7 and answer == 6, "strict integer boundary changed")
+    checks.need(boundary == 8 and answer == 7, "strict integer boundary changed")
     wrong = {
-        "incomplete-distribution": Fraction(5),
+        "incomplete-distribution": Fraction(6),
         "includes-strict-boundary": boundary,
-        "divides-by-wrong-coefficient": Fraction(17),
+        "divides-by-wrong-coefficient": Fraction(19),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -54,7 +54,8 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        f"boundary={boundary}; greatest integer={answer}",
+        f"boundary={boundary}; greatest integer={answer}; "
+        "incomplete distribution gives floor(31/5)=6",
         ["expand and isolate x", "test adjacent integers in original inequality"],
     )
 
@@ -83,7 +84,10 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": "x^2-4*x-9",
-                "reads": "The graph of y=x^2 and y=4x+9 intersects at positive x about 5.6.",
+                "reads": (
+                    "The difference curve y=x^2-4x-9 crosses the x-axis at a positive "
+                    "x-value about 5.6055, which rounds to 5.6."
+                ),
             },
             {
                 "op": "evaluate",
@@ -91,7 +95,7 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "reads": "At the unrounded positive root, the difference of the two sides is 0.",
             },
         ],
-        "graph evidence mismatch",
+        "difference-curve graph evidence mismatch",
     )
     # Read the positive graph intersection, then confirm it by exact algebra.
     checks.need((power, two, three) == (2, 4, 9), "equation parameters changed")
@@ -115,7 +119,7 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        f"roots=2±sqrt(13); positive x≈{key[0]}",
+        f"difference curve x²−4x−9 has roots 2±sqrt(13), axis x=2; positive x-intercept≈{key[0]}",
         [
             "read the positive graph intersection",
             "quadratic formula and substitute in original equation",
