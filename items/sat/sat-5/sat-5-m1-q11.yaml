@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q11
+slot:
+  number: 11
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: difference-of-squared-binomial-conjugates
+  concept: equivalent-expressions
+  evidence_kind: symbolic-expansion
+  direction: find-linear-coefficient
+stem:
+- type: paragraph
+  text: Which expression is equivalent to (x + 5)² − (x − 5)² for all values of x?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Expanding gives (x² + 10x + 25) − (x² − 10x + 25) = 20x. Factoring independently
+    gives 10·2x = 20x.
+- type: paragraph
+  text: Choice A is incorrect. Keeps only the +10x term from the first square and omits that subtracting
+    the second square also contributes +10x.
+- type: paragraph
+  text: Choice C is incorrect. Incorrectly combines the two linear terms as 3 times the shift, giving
+    3(5)x = 15x.
+- type: paragraph
+  text: Choice D is incorrect. Doubles one +10x contribution instead of adding two +10x contributions, giving 30x.
+distractors:
+- option: A
+  error: keeps-one-linear-term
+  note: Keeps only the +10x term from the first square and omits that subtracting the second square also
+    contributes +10x.
+- option: C
+  error: uses-square-of-shift
+  note: Uses the square of the shift as the coefficient of x, giving 5²x = 25x.
+- option: D
+  error: doubles-one-linear-contribution
+  note: Doubles one +10x contribution instead of adding two +10x contributions, giving 30x.
+skeleton: Expand the two squared binomials, combine like terms, and verify the resulting coefficient by
+  factoring the difference of squares.
+params:
+  shift: 5
+task: Which expression is equivalent to (x + 5)² − (x − 5)² for all values of x?
+bindings:
+- in: stem
+  text: Which expression is equivalent to (x + <<shift>>)² − (x − <<shift>>)² for all values of x?
+options:
+  A: 15x
+  B: 20x
+  C: 25x
+  D: 30x
+key: B
