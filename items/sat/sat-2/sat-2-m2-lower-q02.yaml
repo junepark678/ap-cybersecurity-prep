@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q02
+slot:
+  number: 2
+  module: m2-lower
+  domain: M-A
+  skill: M-A-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were
+    composed for this form from general mathematical knowledge; no published, practice
+    or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: graph-to-contextual-model
+  concept: linear-function-rate-and-start
+  evidence_kind: coordinate-graph
+  direction: select-model
+stem:
+- type: paragraph
+  text: A tank is being filled at a constant rate. In the graph, x represents time in minutes and y represents the amount of water in liters. The graph shows the amount of water, in liters, t minutes after filling begins. Which equation gives the amount W, in liters, after t minutes?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice D is correct. The graph marks (0, 5) and (6, 23), so the amount rises
+    18 liters in 6 minutes and the rate is 3 liters per
+    minute. Therefore W = 3t + 5. Choice A swaps the rate and starting amount. Choice
+    B uses the endpoint time 6 as the rate and omits the initial 5 liters. Choice C
+    copies the initial value 5 into the rate while retaining 5 as
+    the intercept.
+distractors:
+- option: A
+  error: swaps-rate-and-start
+  note: Swaps the graph’s vertical intercept and rate.
+- option: B
+  error: uses-endpoint-time-as-rate
+  note: Uses the endpoint time 6 as the rate and omits the initial amount.
+- option: C
+  error: uses-start-as-rate
+  note: Copies the initial value 5 into the rate while retaining it as the intercept.
+skeleton: Read the initial value and constant rate from a line graph to select a contextual
+  linear model.
+params:
+  rate: 3
+  start: 5
+task: Which equation gives the amount W, in liters, after t minutes?
+bindings:
+- in: stem
+  text: A tank is being filled at a constant rate. In the graph, x represents time in minutes and y represents the amount of water in liters. The graph shows the amount of water, in liters, t minutes after filling begins. Which equation gives the amount W, in liters, after t minutes?
+- in: figure
+  at: curves.line.expr
+  text: <<rate>>*x+<<start>>
+options:
+  A: W = 5t + 3
+  B: W = 6t + 0
+  C: W = 5t + 5
+  D: W = 3t + 5
+key: D
+figure:
+  spec: figures/sat-2-m2-lower-q02.fig.yaml
+  svg: figures/sat-2-m2-lower-q02.svg
+  alt: Graph of the curve line on the interval from x = 0 to 6, with 2 marked points.
+  long_description: Reading from left to right, the curve line starts at (0, 5), rises to (6, 23). The curve line has the marked points (0, 5) (labelled) and (6, 23) (labelled).

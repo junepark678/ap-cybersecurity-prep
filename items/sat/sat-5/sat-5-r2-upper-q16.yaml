@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-independent-clause-join
+  concept: semicolon-between-related-clauses
+  evidence_kind: clause-boundary
+  direction: conventions-correctness
+passage:
+  kind: text
+  paragraphs:
+  - In 1912, the port authority began recording the hour of each harbor closure. Its annual summary
+    lists the dates and durations______ it does not identify which ships were delayed.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ; and
+  B: ;
+  C: ','
+  D: ', therefore,'
+key: B
+support:
+  quotes:
+  - Its annual summary lists the dates and durations
+  - it does not identify which ships were delayed.
+  convention: semicolon-between-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice B is correct. Both sides are independent clauses, and the semicolon correctly joins
+    them without a coordinating conjunction.
+- type: paragraph
+  text: Choice A is incorrect. The semicolon already marks the boundary between independent clauses,
+    so adding the coordinating conjunction and after it is redundant and nonstandard.
+- type: paragraph
+  text: Choice C is incorrect. A comma alone cannot join these two independent clauses.
+- type: paragraph
+  text: Choice D is incorrect. A comma after therefore cannot join the independent clauses; the
+    transition also does not express a logical consequence here.
+distractors:
+- option: A
+  error: redundant-boundary-markers
+  note: The semicolon already marks the boundary between independent clauses, so adding the coordinating
+    conjunction and after it is redundant and nonstandard.
+- option: C
+  error: comma-splice
+  note: A comma alone cannot join these two independent clauses.
+- option: D
+  error: misused-transition
+  note: A comma after therefore cannot join the independent clauses; the transition also does not
+    express a logical consequence here.

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q12
+slot:
+  number: 12
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: controlled-materials-test
+  concept: within-trial-germination-association
+  evidence_kind: comparative-measurement
+  direction: support-specific-treatment
+passage:
+  kind: text
+  paragraphs:
+  - A greenhouse team tested whether a brief sound affected the germination of herb seeds. It placed
+    equal numbers of seeds from one packet on identical trays, played a low tone near half the trays
+    each morning, and kept the others in the same room without the tone. After ten days, a larger
+    share of seeds on the sound-exposed trays had sprouted. The team noted that it had tested only
+    one seed variety and one sound level, so the result did not show whether other varieties would
+    respond similarly.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses evidence from the passage to support the claim that the
+    brief tone was associated with greater seed germination in this trial?
+options:
+  A: More seeds sprouted on tone-exposed trays than on comparison trays after ten days.
+  B: The trays were identical and held equal numbers of seeds from one packet.
+  C: The team tested only one variety of herb seed and one sound level.
+  D: The tone-exposed trays had a smaller share of seeds sprout after ten days.
+key: A
+support:
+  quotes:
+  - a larger share of seeds on the sound-exposed trays had sprouted
+rationale:
+- type: paragraph
+  text: Choice A is correct. The larger share sprouting on tone-exposed trays after ten days supports
+    an association with tone exposure in this trial.
+- type: paragraph
+  text: Choice B is incorrect. This describes the setup, not a difference in germination.
+- type: paragraph
+  text: Choice C is incorrect. This limits generalization and does not report which trays had more
+    seeds sprout.
+- type: paragraph
+  text: Choice D is incorrect. The passage reports a larger share on tone-exposed trays.
+distractors:
+- option: B
+  error: matched-setup
+  note: This describes the setup, not a difference in germination.
+- option: C
+  error: scope-limit
+  note: This limits generalization and does not report which trays had more seeds sprout.
+- option: D
+  error: reversed-outcome
+  note: The passage reports a larger share on tone-exposed trays.

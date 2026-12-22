@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-3-m1-q21",
+    "item_hash": "b369dc1fec44e5bfde431506f06d57d5a2320626f8116e23bf4e492df122cab4",
+    "slot_hash": "014f203850ed8c55d2262740e13fd6472a17ff33eb533c6c8b5fdf5e4bcf6c36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "aa945bb66ba1447e69cd30d4b20aaed0a5054bbc",
+    "verdict": "revise",
+    "note": "B is intended. The D rationale objects to including 0.2 and 10.8, but both satisfy the inequality. State that signs govern inclusion of the exact crossings, then explain D using equality at those crossings.",
+    "findings": [
+      "Choice D's rationale gives a false reason for excluding the displayed endpoints: the quadratic minus the line is −0.16 at both 0.2 and 10.8. Add to the stem, “Use the inequality signs to show whether the actual intersections are included.” Explain that D includes the exact crossings, where the graphs are equal, and A selects the exterior where the quadratic is above the line."
+    ]
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "item": "sat-2-m2-upper-q02",
+    "item_hash": "b687147bf43e04cb9e2695d74194bb6fba857c754dd504a8a8db8f1f9f04192f",
+    "slot_hash": "1a30e36b8353f260097aaa0d44e177ef6a041f58758b0a2bbae3029ec34c35f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ce1fa9a7e16b2c9efc223769aef48ffdafab17c3",
+    "verdict": "revise",
+    "note": "D follows from the straight SVG segment. The text alternative omits straightness, so only the choices pin down 17. The A rationale and error record call x=0 the left endpoint, which is x=−1.",
+    "findings": [
+      "Describe f as a straight line segment in the student figure text and retain the labeled coordinates (8, 15) and (10, 19), enabling exact interpolation.",
+      "Describe A as reading the y-intercept f(0)=−1 in the rationale and the distractor record. The actual left endpoint is (−1, −3)."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q10",
+    "item_hash": "9681306b568bfc38b6721ef56a98f717c4fbbf335a38acb3f3c609dcbedc5966",
+    "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ce1fa9a7e16b2c9efc223769aef48ffdafab17c3",
+    "verdict": "pass",
+    "note": "B follows by reflecting 0 across x=2. The graph and text supply the same marked coordinates. The A, C and D explanations give 3, 4.5 and 5, respectively.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q17",
+    "item_hash": "d992be23a36036a84f0d79e7105e8b6b7d7ba6e92fe0aca25e8257928f1c7604",
+    "slot_hash": "d5bfd86f8e191c91f698ed317e39f1411570ee51de697d7c70ce337e738d5dc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ce1fa9a7e16b2c9efc223769aef48ffdafab17c3",
+    "verdict": "revise",
+    "note": "A and all distractor calculations are correct. For the frozen hard slot, the two explicit pairs reduce the task to 25/5 and 17+3·5, with no further constraint to interpret.",
+    "findings": [
+      "For the hard slot, replace one given point with a relation among multiple function values that must be combined with linearity to recover the slope. Recalculate the key and distractors."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q18",
+    "item_hash": "ec4ca3d01c6a59a5ebcd915e58c2d986becd03e404e6d4dee149c45a9a25e115",
+    "slot_hash": "9f173128e0fb89142136db70533e8a00df7863a5360fa0c23c40a162b3ae95f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ce1fa9a7e16b2c9efc223769aef48ffdafab17c3",
+    "verdict": "revise",
+    "note": "The entry 42 and all recorded wrong values check out. The frozen hard item reduces to 16−4k=12, then 49−7, using small integers and a single directly given condition.",
+    "findings": [
+      "For the hard slot, replace the single direct function value with a relation between outputs at two different shifted inputs. Make the relation uniquely determine the coefficient, then recompute the target value and likely error values."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q19",
+    "item_hash": "1d1b740a609349c7814919b1361fdd6e4cc0acde5ba75aa51af2b108435dc32c",
+    "slot_hash": "8734f8a8765406cbe3d07934f828fd9ee851a46c7aae337d181b4b69554adbec",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ce1fa9a7e16b2c9efc223769aef48ffdafab17c3",
+    "verdict": "revise",
+    "note": "A is 9.5, and the calculator expression agrees. Option B and its rationale use (95−3/5)/4=23.6, while B’s error tag names omission of the first fill interval.",
+    "findings": [
+      "Tag B as subtracting the drained fraction as a fixed volume. Omitting the first fill actually gives 70·(2/5)/4=7, whereas subtracting 3/5 liter gives the printed 23.6."
+    ]
+  }
+]

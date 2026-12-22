@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q19
+slot:
+  number: 19
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: singular-index-agreement-with-interruption
+  evidence_kind: singular-head-with-intervening-phrase
+  direction: match-subject-and-verb
+passage:
+  kind: text
+  paragraphs:
+  - A regional archive is assembling a reference guide from handwritten frost calendars kept by
+    farming villages. Some calendars list dates without naming the observer, so researchers compare
+    each entry with planting notes and nearby weather logs. The archive’s index, unlike the village
+    lists, ______ each frost date beside the source that recorded it, allowing readers to trace
+    a claim before using it in a study.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: place
+  B: placing
+  C: are placing
+  D: places
+key: D
+support:
+  quotes:
+  - The archive’s index, unlike the village lists, ______ each frost date beside the source that
+    recorded it
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct. The singular subject index takes the singular present-tense verb places;
+    the phrase unlike the village lists does not alter that subject.
+- type: paragraph
+  text: Choice A is incorrect. Place is plural, but the grammatical subject index is singular.
+- type: paragraph
+  text: Choice B is incorrect. Placing is a participle and cannot serve as the finite main verb
+    after the subject.
+- type: paragraph
+  text: Choice C is incorrect. Are placing uses a plural auxiliary with the singular subject index.
+distractors:
+- option: A
+  error: plural-verb-with-singular-subject
+  note: Place is plural, but the grammatical subject index is singular.
+- option: B
+  error: nonfinite-fragment
+  note: Placing is a participle and cannot serve as the finite main verb after the subject.
+- option: C
+  error: plural-auxiliary-with-singular-subject
+  note: Are placing uses a plural auxiliary with the singular subject index.

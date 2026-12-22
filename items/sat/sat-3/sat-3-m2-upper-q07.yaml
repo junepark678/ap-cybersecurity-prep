@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q07
+slot:
+  number: 7
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: compare-symmetric-function-changes
+  concept: absolute-value-function
+  evidence_kind: marked-graph-coordinates
+  direction: compare-absolute-changes
+stem:
+- type: paragraph
+  text: How much greater is the absolute change in f from x = 2 to x = 6 than the absolute change from x = 0 to x = 2?
+- type: figure
+rationale:
+- type: paragraph
+  text: From the graph, f(0) = 3, f(2) = 1, and f(6) = 5. The absolute change from x = 0 to x = 2 is |1 − 3| = 2, and from x = 2 to x = 6 it is |5 − 1| = 4. The latter change is greater by 4 − 2 = 2.
+distractors:
+- value: '6'
+  error: adds-absolute-changes
+  note: 'Adds the two absolute changes instead of finding their difference: 2 + 4 = 6.'
+- value: '4'
+  error: reports-one-absolute-change
+  note: 'Reports the larger absolute change instead of comparing both: |5 − 1| = 4.'
+- value: '5'
+  error: reports-endpoint-ordinate
+  note: 'Reports the right endpoint ordinate instead of comparing the changes: f(6) = 5.'
+skeleton: Compare the absolute changes on two intervals of an absolute-value graph.
+params:
+  left_x: 0
+  vertex_x: 2
+  right_x: 6
+  vertex: 2
+  shift: 1
+task: How much greater is the absolute change in f from x = 2 to x = 6 than the absolute change from x = 0 to x = 2?
+bindings:
+- in: stem
+  text: How much greater is the absolute change in f from x = <<vertex_x>> to x = <<right_x>> than the absolute change from x = <<left_x>> to x = <<vertex_x>>?
+- in: figure
+  at: curves.f.expr
+  text: abs(x-<<vertex>>)+<<shift>>
+- in: figure
+  at: curves.f.label
+  text: f
+key:
+- '2'
+figure:
+  spec: figures/sat-3-m2-upper-q07.fig.yaml
+  svg: figures/sat-3-m2-upper-q07.svg
+  alt: Graph of the curve f on the interval from x = 0 to 6, with 3 marked points.
+  long_description: Reading from left to right, the curve f starts at (0, 3), falls to a low point at (2, 1) and rises to (6, 5). The curve f has the marked points (0, 3), (2, 1) and (6, 5).

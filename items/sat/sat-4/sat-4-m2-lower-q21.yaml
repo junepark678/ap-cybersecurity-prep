@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q21
+slot:
+  number: 21
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-fractional-distributed-equation
+  concept: clear-distinct-denominators
+  evidence_kind: symbolic
+  direction: find-variable
+stem:
+- type: paragraph
+  text: Solve \(\frac{4(2x-3)-2(x-3)}{3}=\frac{3(x+1)-2}{2}\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. Expand the numerators: the left side is \((6x-6)/3\), and the right side
+    is \((3x+1)/2\). Multiplying by 6 gives \(12x-12=9x+3\), so \(3x=15\) and \(x=5\).'
+- type: paragraph
+  text: Choice A is incorrect. Combines the right numerator as 3x − 5 by subtracting 2 twice from the
+    constant contribution 3; solving 2(6x − 6) = 3(3x − 5) gives x = 1.
+- type: paragraph
+  text: Choice B is incorrect. Combines the right numerator as 3x − 1 instead of 3x + 1; solving 2(6x
+    − 6) = 3(3x − 1) gives x = 3.
+- type: paragraph
+  text: Choice D is incorrect. Expands −2(x − 3) as −2x − 6 instead of −2x + 6, making the left numerator
+    6x − 18; solving 2(6x − 18) = 3(3x + 1) gives x = 7.
+distractors:
+- option: A
+  error: subtracts-constant-twice
+  note: Combines the right numerator as 3x − 5 by subtracting 2 twice from the constant contribution 3;
+    solving 2(6x − 6) = 3(3x − 5) gives x = 1.
+- option: B
+  error: drops-subtracted-term
+  note: Combines the right numerator as 3x − 1 instead of 3x + 1; solving 2(6x − 6) = 3(3x − 1) gives
+    x = 3.
+- option: D
+  error: misdistributes-negative-product
+  note: Expands −2(x − 3) as −2x − 6 instead of −2x + 6, making the left numerator 6x − 18; solving 2(6x
+    − 18) = 3(3x + 1) gives x = 7.
+skeleton: Solve an equation with distributed linear expressions over different denominators.
+params:
+  a: 4
+  b: 2
+  c: 3
+  d: 2
+  e: 3
+  f: 3
+  g: 2
+  h: 1
+  i: 3
+  j: 2
+task: What is the value of \(x\)?
+bindings:
+- in: stem
+  text: Solve \(\frac{<<a>>(<<b>>x-<<c>>)-<<d>>(x-<<e>>)}{<<i>>}=\frac{<<f>>(x+<<h>>)-<<g>>}{<<j>>}\).
+    What is the value of \(x\)?
+options:
+  A: '1'
+  B: '3'
+  C: '5'
+  D: '7'
+key: C

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q09
+slot:
+  number: 9
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: choose-design-change-for-causal-inference
+  concept: random-assignment
+  evidence_kind: proposed-experiment
+  direction: identify-causal-design
+stem:
+- type: paragraph
+  text: A district plans to study a new reading app for 6 weeks and determine whether it improves
+    students' reading scores. Which change to its study design would best support a causal conclusion
+    about the app?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Randomly assigning students to use the app or a comparison condition helps
+    make the groups comparable, so a later score difference can be attributed to the app more credibly.
+- type: paragraph
+  text: Choice A is incorrect. A larger self-selected sample may improve precision but does not remove
+    confounding between students who choose different conditions.
+- type: paragraph
+  text: Choice B is incorrect. Measuring scores for longer does not prevent preexisting differences
+    between students from explaining a score gap.
+- type: paragraph
+  text: Choice C is incorrect. Matching students on initial scores can address that measured factor but
+    leaves other factors uncontrolled if students choose their condition.
+distractors:
+- option: A
+  error: larger-self-selected-sample
+  note: A larger self-selected sample may improve precision but does not remove confounding between groups.
+- option: B
+  error: longer-observation-only
+  note: Longer observation does not prevent preexisting differences from explaining a score gap.
+- option: C
+  error: matches-only-one-factor
+  note: Matching initial scores leaves other factors uncontrolled when students choose their condition.
+skeleton: Select an experimental design change that supports a causal conclusion about an intervention.
+params:
+  weeks: 6
+task: Which change to its study design would best support a causal conclusion about the app?
+bindings:
+- in: stem
+  text: A district plans to study a new reading app for <<weeks>> weeks and determine whether it improves
+    students' reading scores. Which change to its study design would best support a causal conclusion
+    about the app?
+options:
+  A: Recruit more students and let each student choose whether to use the app.
+  B: Keep the groups as they are and measure their scores for a longer period.
+  C: Match app users and nonusers by initial score, then let students choose their group.
+  D: Randomly assign students to use the app or a comparison condition, then compare scores.
+key: D

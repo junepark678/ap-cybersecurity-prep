@@ -1,0 +1,47 @@
+[
+ {
+  "item": "sat-2-r1-q16",
+  "item_hash": "f71b77e70afab4b2cd2a6a156aca8f859e0261175be303848bd5b4dec98237b7",
+  "slot_hash": "d88ac6db7ee8461d2987ec82058cf49b9ab287826ff157fd240d9b57d01d4cd7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fa9bb50b2d24c0804a3c0e28200ac024905273c7",
+  "verdict": "pass",
+  "note": "B sets off the opening Before comparing construction from its main clause. A, C, and D cannot follow the dependent construction here. D also leaves lowercase they after a period. The direct syntax fits the easy slot.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r1-q20",
+  "item_hash": "7a42ba6169ca8725afa64b994b11892e09521f2397b1010e5ab01852074e28f7",
+  "slot_hash": "6464ad0d376df97d0340078bdf485390f53a308d60b8c45b9ae4166fc06aa935",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fa9bb50b2d24c0804a3c0e28200ac024905273c7",
+  "verdict": "revise",
+  "note": "A and D both work. D yields “that decade. However, staff have…”. However starts the new sentence and staff stays lowercase. A uses a semicolon before however and one comma after it.",
+  "findings": [
+   "Replace D with an unambiguously incorrect literal completion such as “; however:” and update its rationale and distractor annotation.",
+   "Correct A’s rationale to identify the semicolon before “however” and the single comma after it.",
+   "Form 1 q16 and Form 5 q18 reuse the same mid-sentence contrast with the exact keyed punctuation sequence “; however,”. Consider a different connector and distractor pattern when rebuilding this item."
+  ]
+ },
+ {
+  "item": "sat-2-r2-lower-q25",
+  "item_hash": "12bc585dcc408fdf9bfb930f31345965a21ccd92815d618903e1559f7a00b85a",
+  "slot_hash": "2f7aec0330c1dc745a0c4d2202d19aa52055bc954f4919fb0a832c64fb7ae7a7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fa9bb50b2d24c0804a3c0e28200ac024905273c7",
+  "verdict": "revise",
+  "note": "A is uniquely correct. First and then already mark the review sequence, and the next sentence reports the office’s follow-up. Concession, illustration, and similarity lack a plausible cue, so the frozen hard demand is weak.",
+  "findings": [
+   "Present the events out of chronological order and make sequence, overlap, and consequence plausible on first read. Preserve one clear clue that establishes which relation the blank must signal."
+  ]
+ }
+]

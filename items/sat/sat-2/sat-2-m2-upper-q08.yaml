@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q08
+slot:
+  number: 8
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: solve-linear-system-by-equating-outputs
+  concept: systems-linear-equations
+  evidence_kind: two-linear-models
+  direction: find-intersection-ordinate
+stem:
+- type: paragraph
+  text: The graphs of y=2x+3 and y=−x+36 intersect at one point. What is the y-coordinate of the intersection?
+rationale:
+- type: paragraph
+  text: Choice D is correct. At the intersection, 2x+3=−x+36, so 3x=33 and x=11. Substitution gives y=2(11)+3=25; the second equation also gives −11+36=25. Elimination gives x=11, and substituting into either equation gives y=25.
+- type: paragraph
+  text: Choice A is incorrect. Solves for x=11 correctly but reports the x-coordinate instead of substituting to find y.
+- type: paragraph
+  text: Choice B is incorrect. Omits +3 and solves 2x=−x+36, giving x=12, then reports that x-value as y.
+- type: paragraph
+  text: "Choice C is incorrect. Finds x=11 correctly but subtracts 3 rather than adding it when substituting: 2(11)−3=19."
+distractors:
+- option: A
+  error: reports-x-coordinate
+  note: Solves for x=11 correctly but reports the x-coordinate instead of substituting to find y.
+- option: B
+  error: omits-positive-constant
+  note: Omits +3 and solves 2x=−x+36, giving x=12, then reports that x-value as y.
+- option: C
+  error: subtracts-positive-constant
+  note: Finds x=11 correctly but computes 2(11)−3=19 instead of 2(11)+3.
+skeleton: Solve a linear system for its intersection, then substitute to find the requested ordinate.
+params:
+  m1: 2
+  b1: 3
+  b2: 36
+task: What is the y-coordinate of the intersection?
+bindings:
+- in: stem
+  text: The graphs of y=<<m1>>x+<<b1>> and y=−x+<<b2>> intersect at one point. What is the y-coordinate of the intersection?
+options:
+  A: '11'
+  B: '12'
+  C: '19'
+  D: '25'
+key: D

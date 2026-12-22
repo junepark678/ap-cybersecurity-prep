@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q19
+slot:
+  number: 19
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-form
+  concept: register-current-function
+  evidence_kind: archival-register
+  direction: subject-agreement
+passage:
+  kind: text
+  paragraphs:
+  - A regional history project is cataloging handwritten petitions sent to a town council in the
+    1890s. Volunteers transcribe each petition and attach the meeting date listed in the council
+    register. Some entries identify the petitioners only by an occupation or neighborhood, and the
+    register does not preserve every attachment. The project marks uncertain identities as unresolved
+    instead of assigning names from later directories.
+stem:
+- type: paragraph
+  text: Currently, the register ______ the meeting dates associated with many petitions, but it
+    does not always preserve the attached pages.
+options:
+  A: confirm
+  B: confirmed
+  C: confirms
+  D: are confirming
+key: C
+support:
+  quotes:
+  - Volunteers transcribe each petition and attach the meeting date listed in the council register.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice C is correct. The present-tense singular verb agrees with the singular subject register,
+    and currently indicates that this is the register’s present function.
+- type: paragraph
+  text: Choice A is incorrect. The base form does not agree with the singular subject register in
+    this present-tense clause.
+- type: paragraph
+  text: Choice B is incorrect. The simple past conflicts with currently, which places the register’s
+    function in the present.
+- type: paragraph
+  text: Choice D is incorrect. The plural auxiliary are does not agree with the singular subject
+    register.
+distractors:
+- option: A
+  error: subject-verb-agreement
+  note: The base form does not agree with the singular subject register in this present-tense clause.
+- option: B
+  error: tense-shift
+  note: The simple past conflicts with currently, which places the register’s function in the present.
+- option: D
+  error: plural-auxiliary
+  note: The plural auxiliary are does not agree with the singular subject register.

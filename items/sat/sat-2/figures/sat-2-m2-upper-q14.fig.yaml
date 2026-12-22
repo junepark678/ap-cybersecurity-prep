@@ -1,0 +1,38 @@
+schema_version: 1
+id: sat-2-m2-upper-q14
+kind: geometry
+title: Circle chord and center distance
+points:
+- id: o
+  x: 0
+  y: 2
+  label: O
+- id: m
+  x: 0
+  y: -2
+  label: M
+- id: a
+  x: -3
+  y: -2
+  label: A
+- id: b
+  x: 3
+  y: -2
+  label: B
+circles:
+- center: o
+  radius: 5
+segments:
+- from: a
+  to: b
+- from: o
+  to: a
+  label: '10'
+- from: o
+  to: m
+angles:
+- at: m
+  from: a
+  to: o
+  right: true
+to_scale: false

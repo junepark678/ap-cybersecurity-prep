@@ -1,0 +1,30 @@
+schema_version: 1
+id: sat-2-m2-lower-q14
+kind: geometry
+title: Externally tangent circles
+points:
+- id: o
+  x: 0
+  y: 0
+  label: O
+- id: p
+  x: 3
+  y: 0
+  label: P
+- id: q
+  x: 10
+  y: 0
+  label: Q
+circles:
+- center: o
+  radius: 3
+- center: q
+  radius: 7
+segments:
+- from: o
+  to: q
+  label: '10'
+- from: o
+  to: p
+  label: '3'
+to_scale: true

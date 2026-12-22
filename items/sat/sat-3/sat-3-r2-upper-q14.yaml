@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q14
+slot:
+  number: 14
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-mechanism-from-contrast
+  concept: ultraviolet-component-may-disrupt-navigation
+  evidence_kind: controlled-light-filter-comparison
+  direction: qualified-mechanism-inference
+passage:
+  kind: text
+  paragraphs:
+  - A team studying a nocturnal moth found that individuals released beside a dim ultraviolet lamp
+    often circled it, whereas moths released farther away usually continued along the hedgerow.
+    In a second trial, a screen blocked the lamp's ultraviolet light but allowed its faint visible
+    glow through; most moths then followed the hedgerow. The researchers caution that the trials
+    were conducted on only one species and under calm conditions, but they suggest that the ultraviolet
+    component may disrupt the moths' usual navigation.
+stem:
+- type: paragraph
+  text: Which inference is best supported by the text?
+options:
+  A: The observations establish that artificial light disrupts navigation in nocturnal moths generally.
+  B: The trial contrast supports the possibility that ultraviolet light contributed to this species'
+    circling.
+  C: The faint visible glow caused most moths to circle even when ultraviolet light was blocked.
+  D: Ultraviolet light may be the only influence on this species’ navigation in every setting.
+key: B
+support:
+  quotes:
+  - a screen blocked the lamp's ultraviolet light but allowed its faint visible glow through; most
+    moths then followed the hedgerow.
+rationale:
+- type: paragraph
+  text: Choice B is correct. When the ultraviolet component was blocked but visible glow remained,
+    most moths followed the hedgerow, supporting a possible role for ultraviolet in the circling.
+- type: paragraph
+  text: Choice A is incorrect. The trials involved only one species under calm conditions, so they
+    do not establish a general effect across nocturnal moths.
+- type: paragraph
+  text: Choice C is incorrect. With ultraviolet blocked and the faint visible glow still present,
+    most moths followed the hedgerow rather than circling.
+- type: paragraph
+  text: Choice D is incorrect. The text proposes a possible contribution from ultraviolet light
+    but does not rule out other influences or settings.
+distractors:
+- option: A
+  error: species-and-condition-overreach
+  note: The trials involved only one species under calm conditions, so they do not establish a general
+    effect across nocturnal moths.
+- option: C
+  error: reverses-trial-evidence
+  note: With ultraviolet blocked and the faint visible glow still present, most moths followed the
+    hedgerow rather than circling.
+- option: D
+  error: exclusive-cause-claim
+  note: The text proposes a possible contribution from ultraviolet light but does not rule out other
+    influences or settings.

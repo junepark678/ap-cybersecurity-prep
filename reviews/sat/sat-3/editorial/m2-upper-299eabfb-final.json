@@ -1,0 +1,245 @@
+[
+  {
+    "item": "sat-3-m2-upper-q01",
+    "item_hash": "26f86b237b12699122b5f735cbef965021684b669a44c7d79e5c2544b57ed15c",
+    "slot_hash": "831612456a5ee6cfbc11a6f94df38ad440fc7dc504542b452e2c79c9dbbb1429",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "Intersections are −1 and 5, sum 4. The pair recurs in this module and in a Form 1 graph. Option D's prose gives 12 for a choice of 14, and the graphing path skips reading the intersections.",
+    "findings": [
+      "The exact pair {−1, 5} repeats in sat-3-m2-upper-q22 and sat-1-m2-upper-q01. Choose a fresh center and line height, then regenerate the key and distractors so neither intersection pair carries over.",
+      "For D, doubling 5 and adding the vertex input once gives 12, while the support equation adds it twice to make 14. A and C have error tags inconsistent with their calculations. Rebuild the distractors from identifiable errors, such as reporting just the right input, the positive distance between inputs, or the sum of the two ordinates. Synchronize every rationale, note and error tag.",
+      "Enter the horizontal line explicitly as y = 3 for the current values. Add a graph-reading step that records both intersection coordinates before adding their x-values, then update the path with the revised numbers."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q02",
+    "item_hash": "eb8dac18cc97cfaedbea002b07b8ceeb5483318509075d3ffb40e785fde0f6e5",
+    "slot_hash": "71cb064b23e661e795d34c32e80d123a5db5e728b20a83a0e31503b6a8b3038a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "D is 9. The correct-choice rationale uses y = 3 and total 49, giving 8, whereas students see y = 2 and total 51.",
+    "findings": [
+      "Replace the stale derivation with 5x + 3(2) = 51, then 5x = 45 and x = 9. Check with 5(9) + 3(2) = 51 and retain D."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q03",
+    "item_hash": "6ce607f97b661211b70bce95cfa2abb10eb80081ce217f1f19745f1c9ce2ad13",
+    "slot_hash": "2ee15ad8dbc8e548de7acb7165257054c80d5572917837c10426d2f3cec5423a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "C is 8 from 10(4/5). The SVG labels AB = 10, the right angle at C, and angle A as described. All option calculations agree.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q05",
+    "item_hash": "a78e417f1c2f2a0e03c739b50693ace41df6d1758dd1bbc42a6e8842a5ee4ac0",
+    "slot_hash": "cc16443bb5550026626edb2640e129eb9c34a2d8874c79a0c60335a731c80a4d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "A is x − 1. The monic quadratic terms cancel and the other differences are 9 − 8 and 14 − 15. B, C and D reflect the stated subtraction errors.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q06",
+    "item_hash": "4dcaf3c4fa701ea6738f6049da06e462bdb88eb0ba911de3bc02156ae4c1468c",
+    "slot_hash": "519f46ae2921759c8466448f2d74704f19ec530c3cc719512623eee401224cd0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "The red count is 6. Substitution gives 3 blue tokens and verifies 30 total points. Each diagnostic value follows its stated error.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q07",
+    "item_hash": "65fd9c4e61bdeacf872b524e76d6b053da47e6e3b818ab327f1799ba63c3456b",
+    "slot_hash": "c5ecc56c27761b16ac9930a014615ad70ca59408cff2df29aee23deb5c0d2dda",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "The SVG and text alternative both give changes of magnitude 3. The key 0 is correct, but 'how much greater' presupposes that the first change is larger.",
+    "findings": [
+      "Ask 'What is the difference between the absolute changes in f over the intervals from x = 0 to x = 3 and from x = 3 to x = 6?' Keep the graph and key 0, and align the distractor wording. If the medium slot needs a comparison the symmetry cannot answer by inspection, use unequal endpoint heights and regenerate the graph, text alternative and key."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q09",
+    "item_hash": "d01003ab447063b5c7c8fe847e4552ebfe048d5420185c818c3ff3181d5cd8e8",
+    "slot_hash": "302e08c1203b2b4e219c1fc7a06f25c735fa848e1880f2fc4bf18ebf7cd3a33d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "C is 49π because the equation gives r² = 49. The three proposed radius adjustments square to the printed distractors.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q12",
+    "item_hash": "017169dc15602f159c11097e1535d433acccab12a31ee5221506528a3f3c543d",
+    "slot_hash": "390a11e4180520eb5c514d7c6efd6f5660d144beb94ad33e3728202ea0c6eead",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "C is 6 minutes. A's label says to double the rate but its calculation divides by 6. D claims a correct loss while changing 20 to 18 and 4 to 2.",
+    "findings": [
+      "Replace A with 11 for dividing the initial 44 liters by 4, and D with 16 for adding the two levels before dividing by 4. Keep B as the target-level calculation 20/4 = 5. Update the options, error tags and both support descriptions together."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q13",
+    "item_hash": "3c7dd759cf4f7d0790a8a60952825327b64ce158a2beeeb05884b1c23238be2e",
+    "slot_hash": "0aaff20954f82464bac7f8f2314a7391c91e85a61f0750dc126973faf2a8edd7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "C is 8x − 31. D is the exact key of sat-2-m2-lower-q16 and A repeats its exact distractor and negative-distribution error.",
+    "findings": [
+      "Choose different coefficients and constants so the correct result, the flipped-sign result and the partial-distribution result have distinct expressions from sat-2-m2-lower-q16. Keep the three-binomial task and regenerate all options and support."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q14",
+    "item_hash": "165e487e8246cbf2bd20ae650bc3f3f080ab3356fef4161ae6cc1bebed4b7f9c",
+    "slot_hash": "f6b7a6da0e1187331349eb4ac81a70f0a21af802d28884391631e52c959a1b93",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "A = 240 if the triangle is a base and the prism is right. The hyphenated stem describes the triangle and calls it a cross section, leaving the rectangular lateral faces unstated.",
+    "findings": [
+      "Write 'The figure shows a triangular base of a right prism. The total surface area of the prism is 288 square units.' The depicted legs 8 and 6 then justify the base area 24, perimeter 24 and rectangular lateral area 24L."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q15",
+    "item_hash": "bcaa741a0e7656ed71e0f1d915ad80c71d0b2e8a6bce52c5261095aba6dd5b6e",
+    "slot_hash": "a113fb76ebd540583b4fb24933d46d2e97a9337ff7a13e5de25c0151155a41a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "C is −2. The plotted grid directly exposes the answer, with two distractors off the plotted segment. The fingerprint describes forward evaluation, though the task asks for an input.",
+    "findings": [
+      "For the frozen hard slot, ask for an output increase beyond the plotted line and state that the function is defined for every real input. For example, an increase of 21 gives target output 11 and input 3. Recalculate distractors from wrong rates or input changes and label the task as inferring an input change from an output change."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q16",
+    "item_hash": "e3115d8d6c67346da65a4c8549f97fafbd7a46aac1b0f96e02328a6bb852dd8f",
+    "slot_hash": "e810f5730205de33f96264962f67922d21ddcf801734ea05bf36fc925f16d29f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "B is 4. The shifted quadratic equals the full polynomial from sat-2-m2-lower-q18 plus 13 after substituting u = x − 3, so its minimum transfers directly.",
+    "findings": [
+      "Change the linear coefficient in the shifted variable and choose a new constant. For example, u² + 12u + 43 has minimum 7 and a different square correction, 36. Regenerate the key, distractors, and both derivations."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q17",
+    "item_hash": "518fdb9dfc1d989dbaf29421ed6704713ae2a0056a3e2b128d75a5b296aab3ab",
+    "slot_hash": "d00a6d052c71e2adcef526b9ed93824505444401c2d3137371d126d4e9f65a78",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "Elimination yields x = 7 and y = −3, so the entry is 4. All three diagnostic values reproduce the described sign or operation errors.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q18",
+    "item_hash": "b8cddf412a7f6c8fdab98587ff49eb6465dfcc0f152577a044320bd9e8056bcd",
+    "slot_hash": "9726fce3c39ebfc4e10663b6cc283ae0337885a1af66aa8af79695057cf7ca10",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "The two branches give ±3 and ±1, and only 3 exceeds 2. The three diagnostic entries are the stated wrong branch, wrong sign and unfinished square-root step.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q19",
+    "item_hash": "6de973f028382709cd578b9224f8ef63a242ba63672ff40687b639304e04cc4a",
+    "slot_hash": "434e6124d117628c5c7abb4b89d00eecb6a75f45cf632c5141b0a524c812bd56",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "The graph and text give mean 4.5 and MAD 5/3. The supplied key lists only the fraction, while the rationale displays a six-character decimal approximation.",
+    "findings": [
+      "Verify that scoring accepts both 1.666 and 1.667 as truncated and rounded five-character entries, or list both in accepted responses if the grader uses explicit entries. Show 5/3 and the accepted decimal forms in the explanation. Leave the exact weighted calculation intact."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q20",
+    "item_hash": "15fff9f624df2d2a146e105d5f4805f12d791df1cafd1e9f473ae139438ab17f",
+    "slot_hash": "37d6e3cb5359e2c2bf5b8b465ac608b7a5a3611d79a2f6eec5abacbb2f45dc16",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "A is 80°. The exterior angle gives P + Q = 132° and Q − P = 28°. All three stated distractor computations match their options.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q22",
+    "item_hash": "f2c3e7158026ac2e5351017f6fc7f09f1a066a2cb8f9be69c288d2bd2bfafc9b",
+    "slot_hash": "b82f4d7c8bd161bf1ea5a7c30fec862355fd27c9507c5f9dfe72b402f40cc3d2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "D is 21. The full reduced equation repeats sat-1-m1-q08 and the roots repeat sat-3-m2-upper-q01, supplying x = −1 without the intended graphing step.",
+    "findings": [
+      "Choose a new parabola and line whose intersection x-pair differs from sat-1-m1-q08 and the revised sat-3-m2-upper-q01. Regenerate the left-x, vertex-y and right-y distractors. List both graph intersections in the path and include a suitable viewing window if needed."
+    ]
+  }
+]

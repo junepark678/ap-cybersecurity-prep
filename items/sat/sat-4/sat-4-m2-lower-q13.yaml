@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q13
+slot:
+  number: 13
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distribute-and-collect-linear-terms
+  concept: distributive-property
+  evidence_kind: symbolic-expression
+  direction: select-equivalent-form
+stem:
+- type: paragraph
+  text: Which expression is equivalent to (2(3x−4)+5(x+2))?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Distributing gives 6x − 8 + 5x + 10. Combining like terms yields 11x + 2.
+- type: paragraph
+  text: Choice A is incorrect. Distributes correctly but combines −8 and 10 as −18 instead of adding them.
+- type: paragraph
+  text: Choice B is incorrect. Distributes correctly, then subtracts the constants as 10 − 8 while retaining
+    the negative sign, giving a constant term of −2.
+- type: paragraph
+  text: Choice D is incorrect. Distributes 2(3x−4) as 6x+8, then combines 8 and 10 to get 18.
+distractors:
+- option: A
+  error: combines-constants-by-subtraction
+  note: Distributes correctly but combines −8 and 10 as −18 instead of adding them.
+- option: B
+  error: subtracts-constant-terms
+  note: Distributes correctly, then subtracts the constants as 10 − 8 while retaining the negative sign,
+    giving a constant term of −2.
+- option: D
+  error: loses-negative-constant
+  note: Distributes 2(3x−4) as 6x+8, then combines 8 and 10 to get 18.
+skeleton: Distribute two factors and combine like terms in a linear expression.
+params:
+  a: 2
+  b: 3
+  c: 4
+  d: 5
+  e: 2
+task: Which expression is equivalent to
+bindings:
+- in: stem
+  text: Which expression is equivalent to (<<a>>(<<b>>x−<<c>>)+<<d>>(x+<<e>>))?
+options:
+  A: 11x−18
+  B: 11x−2
+  C: 11x+2
+  D: 11x+18
+key: C

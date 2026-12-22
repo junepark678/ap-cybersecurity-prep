@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q01
+slot:
+  number: 1
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: line-parabola-intersections
+  concept: nonlinear-system-solutions
+  evidence_kind: calculator-graph
+  direction: find-smaller-x-coordinate
+stem:
+- type: paragraph
+  text: The graphs of \(y=x^2\) and \(y=15x-44\) intersect at two points. What is the smaller x-coordinate
+    of the intersections?
+rationale:
+- type: paragraph
+  text: Choice A is correct. At an intersection, x²=15x−44, so x²−15x+44=0 and (x−4)(x−11)=0. The two x-coordinates
+    are 4 and 11, so the smaller is 4. On the graph, the curves cross at (4,16) and (11,121), confirming the
+    result.
+- type: paragraph
+  text: Choice B is incorrect. It is the larger x-coordinate of the two intersections, 11.
+- type: paragraph
+  text: Choice C is incorrect. It reports the y-coordinate at x=4, since 4²=16, instead of an x-coordinate.
+- type: paragraph
+  text: Choice D is incorrect. It adds the line's slope and the smaller root, 15+4=19.
+distractors:
+- option: B
+  error: chooses-larger-intersection
+  note: It is the larger x-coordinate of the two intersections, 11.
+- option: C
+  error: reports-y-coordinate
+  note: It reports the y-coordinate at x=4, since 4²=16, instead of an x-coordinate.
+- option: D
+  error: adds-slope-and-root
+  note: It adds the line's slope and the smaller root, 15+4=19.
+skeleton: Set a quadratic function equal to a line, solve for both intersection inputs, then select the
+  smaller.
+params:
+  m: 15
+  c: -44
+  power: 2
+task: What is the smaller x-coordinate of the intersections?
+bindings:
+- in: stem
+  text: The graphs of \(y=x^<<power>>\) and \(y=<<m>>x<<c>>\) intersect at two points. What is the smaller
+    x-coordinate of the intersections?
+options:
+  A: '4'
+  B: '11'
+  C: '16'
+  D: '19'
+key: A
+calculator_path:
+- op: plot
+  expr: x^2
+  reads: parabola y = x squared
+- op: plot
+  expr: 15*x-44
+  reads: line y = 15x minus 44

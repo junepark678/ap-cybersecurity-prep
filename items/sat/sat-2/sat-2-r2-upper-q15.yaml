@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: semicolon-plus-conjunctive-adverb
+  concept: conjunctive-adverb-contrast
+  evidence_kind: punctuation-structure
+  direction: signal-contrast
+passage:
+  kind: text
+  paragraphs:
+  - Researchers predicted that a new coating would make ceramic filters clog sooner; ______ tests
+    showed that the coated filters remained permeable longer than untreated ones. The team repeated
+    the measurements with water from three sources.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: because,
+  B: however,
+  C: therefore,
+  D: although,
+key: B
+support:
+  quotes:
+  - predicted that a new coating would make ceramic filters clog sooner
+  - tests showed that the coated filters remained permeable longer than untreated ones
+  convention: conjunctive-adverb-after-semicolon
+rationale:
+- type: paragraph
+  text: Choice B is correct. The second independent clause reverses the earlier forecast; “however”
+    marks that contrast and takes a comma after the semicolon.
+- type: paragraph
+  text: Choice A is incorrect. “Because” makes the following clause dependent, so the semicolon
+    cannot join it to the preceding clause.
+- type: paragraph
+  text: Choice C is incorrect. The second clause contradicts the forecast rather than following
+    from it as a consequence.
+- type: paragraph
+  text: Choice D is incorrect. “Although” makes the clause dependent, and no main clause follows
+    to complete it.
+distractors:
+- option: A
+  error: subordinator-after-semicolon
+  note: “Because” makes the following clause dependent, so the semicolon cannot join it to the preceding
+    clause.
+- option: C
+  error: unsupported-consequence
+  note: The second clause contradicts the forecast rather than following from it as a consequence.
+- option: D
+  error: dependent-clause-without-main-clause
+  note: “Although” makes the clause dependent, and no main clause follows to complete it.

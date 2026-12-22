@@ -1,0 +1,46 @@
+[
+ {
+  "item": "sat-2-m2-lower-q02",
+  "item_hash": "2aae3420768130433aa379645bd3d3affecb411ea078e7c5b507dcdb9942d1ad",
+  "slot_hash": "446bf85c9490c66a82c0cab7ee2e54f7818844bb9f7c779a18fd0adbd9511be1",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+  "verdict": "revise",
+  "note": "D follows from the marked points. The student SVG exposes 3*x+5 in data-expr and its line crosses the W label. Strip the equation metadata and label the axes t (minutes) and W (liters) in the graphic and description.",
+  "findings": [
+   "The student SVG serializes the keyed equation as data-expr=\"3*x+5\". Omit the expression when exporting the student asset and retain the plotted line and labeled points.",
+   "The rendered line crosses the W (liters) label, and the x/y axes differ from the stem's t/W notation. Move the units and variables to clear axis labels and give the same axis meanings in the student text alternative, keeping both marked coordinates."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q18",
+  "item_hash": "6a737d279400d2d8774376eae080f42ce5d21371d0ef29cc44f33545107a1e08",
+  "slot_hash": "176812111a36c1100ee87c7a6fdfc4cd2ee87688edfdec0e0d777202c92ffced",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+  "verdict": "pass",
+  "note": "Completing the square gives a minimum of −9, so 9 units makes the vertex (−4, 0). The original roots and the three distractor calculations check. Closest peers require different outputs.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-lower-q22",
+  "item_hash": "b471aae2c1de4c393de294a87f4d73a301fe69d04cebe0c41114fcbe646bf203",
+  "slot_hash": "313d1bc7fc8545b39472cb9db49e2c6b7d7fad4edff01f7cc3e94dfc5c78fa6b",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+  "verdict": "revise",
+  "note": "The exact distance is 2√7. Key B (5.3) is correct to the nearest tenth, but the stem asks for the distance without specifying rounding and no choice is exact. Add “to the nearest tenth” to the question.",
+  "findings": [
+   "The rationale rounds 2√7 to 5.3, while the stem does not specify an approximation and all choices are decimals. Ask for the distance to the nearest tenth so B answers the stated question."
+  ]
+ }
+]

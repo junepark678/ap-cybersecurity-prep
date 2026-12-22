@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q17
+slot:
+  number: 17
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: join-related-clauses
+  concept: complementary-civic-uses
+  evidence_kind: parallel-benefits
+  direction: addition
+passage:
+  kind: text
+  paragraphs:
+  - 'In the 1880s, a coastal town council debated whether to fund a public weather station. Ship
+    captains wanted daily wind reports before leaving the harbor, while merchants wanted records
+    that could help them plan deliveries. The council authorized a trial station near the docks
+    and asked its clerk to summarize the observations each month.
+
+    The station could serve captains preparing a voyage______ it could also give merchants a record
+    of local conditions.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', and'
+  B: ; and
+  C: ; however,
+  D: ; because
+key: A
+support:
+  quotes:
+  - The station could serve captains preparing a voyage
+  - it could also give merchants a record of local conditions
+  convention: clause-boundary
+rationale:
+- type: paragraph
+  text: Choice A is correct. The two independent clauses present complementary benefits, so comma
+    plus and joins them correctly.
+- type: paragraph
+  text: Choice B is incorrect. The semicolon before and is redundant, and the conjunction should
+    be preceded by a comma rather than a semicolon.
+- type: paragraph
+  text: Choice C is incorrect. The semicolon and however are grammatical, but however signals contrast
+    where the passage presents complementary uses.
+- type: paragraph
+  text: Choice D is incorrect. Because would make the merchants’ use a reason the station served
+    captains, which the passage does not establish.
+distractors:
+- option: B
+  error: misplaced-comma
+  note: The semicolon before and is redundant, and the conjunction should be preceded by a comma
+    rather than a semicolon.
+- option: C
+  error: comma-splice
+  note: The semicolon and however are grammatical, but however signals contrast where the passage
+    presents complementary uses.
+- option: D
+  error: unsupported-cause
+  note: Because would make the merchants’ use a reason the station served captains, which the passage
+    does not establish.

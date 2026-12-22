@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-3-r2-lower-q17",
+    "item_hash": "e4f3520986846dc7b2eb1462d1914b9a92d95475ee7aad05681b9dc0298fad14",
+    "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "da59af0942b51f39d3f72f6e1d8f9cb4bf9b9d83",
+    "verdict": "pass",
+    "note": "B uses a comma and a supplementary relative clause referring to the coating’s effect. A and the demonstrative reading of D splice clauses. C puts a semicolon before a dependent clause.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q24",
+    "item_hash": "dfaf1eb1ff70b08e234d206d03e9ab27c9d5cd9f6b7cef530b0f7ea79a6e698c",
+    "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "da59af0942b51f39d3f72f6e1d8f9cb4bf9b9d83",
+    "verdict": "pass",
+    "note": "B introduces the specific lever as an example of accessible hardware helping volunteers carry supplies. A requires an unsupported causal link to the report. C and D misstate the relation.",
+    "findings": []
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "sat-2-m1-q01": {
+    "answer": "A",
+    "observation": "The line meets x = 0 at y = 3 in both the plotted left boundary and the endpoint description."
+  },
+  "sat-2-m1-q02": {
+    "answer": "D",
+    "observation": "Taking both square roots gives x = 3 ± 7, and only 10 is positive."
+  },
+  "sat-2-m1-q03": {
+    "answer": "C",
+    "observation": "The middle two of the six listed counts are 9 and 11, whose average is 10. The table alternative gives all six values."
+  },
+  "sat-2-m1-q04": {
+    "answer": "B",
+    "observation": "For A the opposite side is BC = 8 and the hypotenuse is AC = 17. The SVG and description agree on side labels and right angle B."
+  },
+  "sat-2-m1-q05": {
+    "answer": "2",
+    "observation": "Replacing x with 3 gives 12 + 3y = 18, so y = 2."
+  },
+  "sat-2-m1-q06": {
+    "answer": "2",
+    "observation": "Setting y = 0 gives x² = 4, and the requested positive root is 2."
+  },
+  "sat-2-m1-q07": {
+    "answer": "C",
+    "observation": "Adding the equations eliminates y and gives 2x = 38, so x = 19."
+  },
+  "sat-2-m1-q09": {
+    "answer": "19/32",
+    "observation": "Week 2 and week 4 contribute 25 + 32 = 57 of 18 + 25 + 21 + 32 = 96 trays. All counts match between bar labels and the description."
+  },
+  "sat-2-m1-q10": {
+    "answer": "B",
+    "observation": "The fixed and hourly charges sum to 28 + 16h and the budget is an inclusive upper bound of 108."
+  },
+  "sat-2-m1-q11": {
+    "answer": "A",
+    "observation": "The minimum is the y-coordinate −5 at x = 4. The SVG ticks and the low point in the description agree."
+  },
+  "sat-2-m1-q12": {
+    "answer": "44",
+    "observation": "Circumference is 2πr = 2(22/7)(7) = 44."
+  },
+  "sat-2-m1-q14": {
+    "answer": "C",
+    "observation": "The lower endpoint is 58% reduced by 4 percentage points, or 54%."
+  },
+  "sat-2-m1-q15": {
+    "answer": "B",
+    "observation": "The graphed expression factors as (x − 7)(x + 1), with the positive zero at 7."
+  },
+  "sat-2-m1-q16": {
+    "answer": "D",
+    "observation": "The slope is (19 − 7)/(8 − 2) = 2. Since 2(7) − 1 = 13, f(13) = 19 + 2(13 − 8) = 29 and g(7) = 34."
+  },
+  "sat-2-m1-q17": {
+    "answer": "2",
+    "observation": "Expanding gives 6x + 15 − 4x + 4 = 2x + 19, so the identity requires k = 2."
+  },
+  "sat-2-m1-q18": {
+    "answer": "3",
+    "observation": "Substituting y = x − 3 gives 8x − 9 = 39, then x = 6 and y = 3."
+  },
+  "sat-2-m1-q19": {
+    "answer": "B",
+    "observation": "Parallel sides give ∠ABC = ∠ADE = 68°, so ∠ACB = 180° − 42° − 68° = 70°. The stem supplies incidences and angles, and the SVG is marked not drawn to scale."
+  },
+  "sat-2-m1-q20": {
+    "answer": "C",
+    "observation": "The discount and tax multiply the original by 0.85 × 1.08 = 0.918, so 9180/0.918 = 10000 cents."
+  },
+  "sat-2-m1-q21": {
+    "answer": "B",
+    "observation": "Dividing both numerator terms by 3^x leaves 3^x + 7 = 4 + 7 = 11."
+  },
+  "sat-2-m1-q22": {
+    "answer": "A",
+    "observation": "The same line requires the second equation to be half the first, so k = 3 and c = 5, giving kc = 15."
+  }
+}

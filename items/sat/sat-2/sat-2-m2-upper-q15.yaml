@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: equate-distributed-linear-models
+  concept: linear-equations
+  evidence_kind: symbolic
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: Two pricing models charge \(1.5(4x-6)+0.5\) dollars and \(1.25(4x+8)+21.5\) dollars for an order of \(x\) units. For what value of \(x\) are the charges equal?
+rationale:
+- type: paragraph
+  text: 'Distribute both rates before equating: the first model is \(6x-\frac{17}{2}\), and the second is \(5x+\frac{63}{2}\). Thus \(6x-\frac{17}{2}=5x+\frac{63}{2}\), so subtracting \(5x\) and adding \(\frac{17}{2}\) gives \(x=40\). Substitution checks the result: both charges are \(\frac{463}{2}\) dollars. Independently, their difference simplifies to \(x-40\), which vanishes only at 40. The exact response is 40.'
+distractors:
+- value: '18.5'
+  error: omits-right-addend
+  note: Drops the final 21.5, leaving right constant 10; equating then gives x=18.5.
+- value: '39'
+  error: constant-collection-slip
+  note: After correct distribution, makes the right constant \(\frac{63}{2}\) one unit too small, so the slope difference of 1 gives \(x=39\).
+- value: '0'
+  error: equates-inner-expressions-only
+  note: Ignores both models’ constant terms and sets their variable parts equal, yielding x=0.
+skeleton: Distribute fractional rates over nested linear expressions, equate the resulting models, and solve the linear equation.
+params:
+  leftmult: 1.5
+  leftcoef: 4
+  leftsub: 6
+  leftadd: 0.5
+  rightmult: 1.25
+  rightcoef: 4
+  rightconst: 8
+  rightadd: 21.5
+task: For what value of \(x\) are the charges equal?
+bindings:
+- in: stem
+  text: Two pricing models charge \(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>\) dollars and \(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\) dollars for an order of \(x\) units. For what value of \(x\) are the charges equal?
+key:
+- '40'

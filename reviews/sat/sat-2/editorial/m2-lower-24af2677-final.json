@@ -1,0 +1,43 @@
+[
+  {
+    "item": "sat-2-m2-lower-q02",
+    "item_hash": "846adc85c65b05ce6bc0c83420de1eaa1e24549027596394b7924ca12c6791e9",
+    "slot_hash": "446bf85c9490c66a82c0cab7ee2e54f7818844bb9f7c779a18fd0adbd9511be1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "revise",
+    "note": "D follows from the marked points. The SVG cuts off the right end of the curve label, including part of the unit text. Move the full label above the plot and fit it within the SVG canvas.",
+    "findings": [
+      "The curve label Water amount W (liters) extends to about x=180 on a 162-pixel canvas. Place the full label above the plot and widen the canvas as needed. Check that both point labels and the description still match."
+    ]
+  },
+  {
+    "item": "sat-2-m2-lower-q10",
+    "item_hash": "59df4eef1b079d66881554694d5af1fe9826b49c513be1124c8d122db58cb6c3",
+    "slot_hash": "0026f6508d58233f686dc432762f520600635f34cf4f8e22322e8c3ff8dbedd2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "pass",
+    "note": "The labelled x-intercepts 8 and 15 agree with (x − 8)(x − 15). Choice C is unique. The graph and description both give the inputs needed to identify the smaller zero.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-lower-q22",
+    "item_hash": "c806eb77f7ba551d0ba4f4df6ddb9a4ef16514d766050c0245d7e004038e5b6d",
+    "slot_hash": "313d1bc7fc8545b39472cb9db49e2c6b7d7fad4edff01f7cc3e94dfc5c78fa6b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "pass",
+    "note": "The additional point gives a = 1. The two intersections lie at 4 ± √7, so the distance rounds to 5.3 (B). The stated distractor calculations yield 3.0, 8.0, and 14.0.",
+    "findings": []
+  }
+]

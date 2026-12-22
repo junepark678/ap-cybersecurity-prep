@@ -1,0 +1,28 @@
+[
+ {
+  "item": "sat-3-m2-lower-q15",
+  "item_hash": "567743ffe7e2fd5cfb48fe2aa5a98f06c98cae65423d3bda521443e2d23bb281",
+  "slot_hash": "58dba462b38179d9fb90ec71615bb67bb6d4e34930736c9463a0c1fbfc94e49f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+  "verdict": "pass",
+  "note": "D. The marked points give slope 3 and g(6)=11+3(6−3)=20. The stated points, SVG and text alternative agree. Distractors 8, 11 and 18 match their stated errors. Peer values and answers require separate work.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q22",
+  "item_hash": "7ed928cb02c1864bdfb6293413cc1be43c9b29b0061c7b0467308c1b5a2d89bf",
+  "slot_hash": "036dcc5db7ee2c3cc9c819a0d097eafe357cee15fea85f07741ccdc93533eb87",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+  "verdict": "pass",
+  "note": "D. The cubic factors as (x−3)(x−7)(x−11). The strict interval retains 3 and 7, giving 21. A–C give the stated single root, difference and sum. Plotting the cubic and zero yields the stated intersections.",
+  "findings": []
+ }
+]

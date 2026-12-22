@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: parallel-structure
+  concept: coordinated-base-verbs
+  evidence_kind: syntax
+  direction: coordinate-actions
+passage:
+  kind: text
+  paragraphs:
+  - An ecology lab tested whether a new sensor housing reduced measurement drift during long field
+    deployments. Before deployment, technicians paired each sensor with a paper log. The checklist
+    required technicians to enter each sensor’s serial number and ______ the marsh station where
+    it had been installed. A final review matched each log to its sensor.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: identifying
+  B: the identification
+  C: that they identify
+  D: identify
+key: D
+support:
+  convention: parallelism
+  quotes:
+  - The checklist required technicians to enter each sensor’s serial number and ______ the marsh
+    station where it had been installed.
+rationale:
+- type: paragraph
+  text: Choice D is correct. “Enter” and “identify” are coordinated base-form verbs governed by
+    “required technicians to.”
+- type: paragraph
+  text: Choice A is incorrect. The gerund does not parallel the base-form verb “enter.”
+- type: paragraph
+  text: Choice B is incorrect. It produces “enter each sensor’s serial number and the identification the marsh station,” leaving “the marsh station” without a grammatical connection to the noun phrase.
+- type: paragraph
+  text: Choice C is incorrect. The clause does not fit the coordinated verb construction after “to
+    enter.”
+distractors:
+- option: A
+  error: gerund-form
+  note: The gerund does not parallel the base-form verb “enter.”
+- option: B
+  error: noun-phrase
+  note: It produces “enter each sensor’s serial number and the identification the marsh station,” leaving “the marsh station” without a grammatical connection to the noun phrase.
+- option: C
+  error: finite-clause
+  note: The clause does not fit the coordinated verb construction after “to enter.”

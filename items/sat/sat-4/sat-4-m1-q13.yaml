@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q13
+slot:
+  number: 13
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-equation-change-of-variable
+  concept: linear-equations-two-variables
+  evidence_kind: symbolic
+  direction: determine-change-in-y
+stem:
+- type: paragraph
+  text: For (3x+4y=24), by how much does y change when x increases by 6 and the equation remains true?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The change terms satisfy 3(6)+4Δy=0, so Δy=−18/4=−4.5. Equivalently, solving y=6−(3/4)x shows the slope is −3/4, and multiplying by the x-change 6 gives −4.5.
+- type: paragraph
+  text: Choice A is incorrect. Omits division by the y coefficient and computes −3(6)=−18.
+- type: paragraph
+  text: Choice B is incorrect. Reverses the coefficient ratio and computes −(4/3)(6)=−8.
+- type: paragraph
+  text: Choice C is incorrect. Assumes the change in y is the negative of the change in x, giving −6.
+distractors:
+- option: A
+  error: omits-y-coefficient
+  note: Uses only the coefficient ratio numerator and computes −3(6)=−18.
+- option: B
+  error: reverses-coefficient-ratio
+  note: Uses −(4/3)(6) instead of −(3/4)(6), obtaining −8.
+- option: C
+  error: assumes-unit-negative-rate
+  note: Assumes each 1-unit increase in x requires a 1-unit decrease in y, obtaining −6.
+skeleton: Use both coefficients in a linear equation to determine how one variable changes when the other changes.
+params:
+  x_change: 6
+  x_coefficient: 3
+  y_coefficient: 4
+  total: 24
+task: by how much does y change when x increases by 6 and the equation remains true?
+bindings:
+- in: stem
+  text: For (<<x_coefficient>>x+<<y_coefficient>>y=<<total>>), by how much does y change when x increases by <<x_change>> and the equation remains true?
+options:
+  A: '-18.0'
+  B: '-8.0'
+  C: '-6.0'
+  D: '-4.5'
+key: D

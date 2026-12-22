@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q01
+slot:
+  number: 1
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-context
+  concept: restoration-layer-age-bias
+  evidence_kind: buried-layer-evidence
+  direction: younger-appearance-to-lower-age
+passage:
+  kind: text
+  paragraphs:
+  - A conservator examined a painted panel whose surface had been restored centuries after the original
+    work. The newer pigment covered parts of the first layer, making the visible design seem younger
+    than the painting beneath it. An estimate based only on the exposed pigment would therefore
+    ______ the age of the original work.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: overstate
+  B: verify
+  C: calculate
+  D: understate
+key: D
+support:
+  quotes:
+  - The newer pigment covered parts of the first layer, making the visible design seem younger than
+    the painting beneath it.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The exposed pigment belongs to a later restoration, so dating only
+    that layer would make the original painting seem younger than it is.
+- type: paragraph
+  text: Choice A is incorrect. The later pigment would make the original work seem younger, not
+    older.
+- type: paragraph
+  text: Choice B is incorrect. A date for the restoration layer would not confirm the age of the
+    original painting.
+- type: paragraph
+  text: Choice C is incorrect. The issue is the direction of the age estimate’s bias, not whether
+    an estimate can be calculated.
+distractors:
+- option: A
+  error: direction-reversal
+  note: The later pigment would make the original work seem younger, not older.
+- option: B
+  error: evidence-confusion
+  note: A date for the restoration layer would not confirm the age of the original painting.
+- option: C
+  error: imprecise-action
+  note: The issue is the direction of the age estimate’s bias, not whether an estimate can be calculated.
