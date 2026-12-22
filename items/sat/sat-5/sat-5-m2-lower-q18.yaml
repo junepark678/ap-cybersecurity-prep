@@ -44,9 +44,9 @@ distractors:
 - value: '6'
   error: uses-denominator-exponent
   note: Reports the denominator exponent 2·3=6 as the final exponent.
-- value: '17'
+- value: '13'
   error: adds-denominator-exponent
-  note: 'Adds the denominator exponent instead of subtracting it: 3·4−5+2·3=17.'
+  note: 'Adds the denominator exponent instead of subtracting it: 3·4−5+2·3=13.'
 skeleton: Use the power-of-a-power, product, and quotient rules to combine the exponents into one exponent
   on x.
 params:
