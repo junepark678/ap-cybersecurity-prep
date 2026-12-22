@@ -35,7 +35,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "stem",
                 "What is the sum of the x-coordinate of the vertex and the two inputs "
                 "where g(x)=<<level>>? The graph marks one such input and the vertex; "
-                "the curve shows the other input.",
+                "use the parabola's symmetry to determine the other input.",
             ),
             checks.bound("figure", "-<<a>>*(x-<<h>>)*(x-<<h>>)+<<k>>", "curves.g.expr"),
             checks.bound("figure", "g", "curves.g.label"),
@@ -44,10 +44,14 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     spec = figure(item)
     checks.need((a, h, k, level) == (1, -1, 8, -1), "quadratic parameters changed")
     checks.need(
-        item["stem"][0]["text"].endswith("The graph of g is a downward-opening parabola."),
-        "student stem does not state the graph's quadratic shape",
+        item["stem"][0]["text"] == (
+            "The graph shows part of the function g, a downward-opening parabola. "
+            "The full quadratic function continues beyond the displayed curve."
+        ),
+        "student stem does not state the full function's quadratic shape and continuation",
     )
     checks.need(spec["curves"][0]["expr"] == "-1*(x--1)*(x--1)+8", "graph expression differs")
+    checks.need(spec["curves"][0]["domain"] == [-5, 1], "displayed curve domain differs")
     checks.need(
         [(point["x"], point["y"]) for point in spec["points"]] == [(-4, -1), (-1, 8)],
         "graph marked points differ",
