@@ -41,7 +41,7 @@ stem:
   text: Which choice completes the text with the most logical transition?
 options:
   A: Separately,
-  B: As a result,
+  B: In the meantime,
   C: In combination,
   D: By comparison,
 key: C
@@ -62,8 +62,9 @@ rationale:
   text: Choice A is incorrect. “Separately” treats the records as independent support; neither one
     alone establishes a sequence of identified locations.
 - type: paragraph
-  text: Choice B is incorrect. The stop order is not shown to result from one event causing another;
-    it follows from combining the directory’s location key with the cards’ sequence.
+  text: Choice B is incorrect. “In the meantime” requires a temporal interval or event, but neither
+    record dates the named stops or establishes when one followed another. Their order is inferred
+    only by combining the directory’s location key with the cards’ sequence.
 - type: paragraph
   text: Choice D is incorrect. The records play complementary roles in a shared inference; the sentence
     does not compare their similarities or differences.
@@ -73,8 +74,8 @@ distractors:
   note: “Separately” treats the records as independent support; neither one alone establishes a sequence
     of identified locations.
 - option: B
-  error: unsupported-causation
-  note: The stop order is not shown to result from one event causing another; it follows from combining
+  error: unsupported-temporal-relation
+  note: Neither record dates the named stops or establishes an interval; the order comes from combining
     the directory’s location key with the cards’ sequence.
 - option: D
   error: comparison-without-contrast

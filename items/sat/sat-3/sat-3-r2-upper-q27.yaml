@@ -68,8 +68,9 @@ rationale:
   text: Choice B is incorrect. It pairs channel clearing with the marker’s upright outcome, omits
     the marker reset and post-storm flow, and mismatches the repairs.
 - type: paragraph
-  text: Choice D is incorrect. It claims year-round flow where only post-storm flow is documented,
-    and leaves the marker reset and upright outcome unpaired.
+  text: 'Choice D pairs both repairs with their documented outcomes: resetting with the upright
+    marker and clearing with water flow. Its single flaw is claiming year-round flow when the notes
+    document flow only after storms.'
 distractors:
 - option: A
   error: mismatched-repair-outcome
@@ -81,5 +82,5 @@ distractors:
     post-storm flow, and leaves the repairs mismatched.
 - option: D
   error: unsupported-duration
-  note: The notes support post-storm flow only, not year-round flow; it also fails to pair the
-    marker reset with its upright outcome.
+  note: Both repair/outcome pairings are supported, but the notes document water flow only after
+    storms, not year-round.

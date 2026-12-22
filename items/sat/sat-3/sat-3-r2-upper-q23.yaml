@@ -30,48 +30,47 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Acoustic sensors at a forest edge and nearby clearing recorded more calls from one frog species
-    at the edge during one week. Nights were warmer in the clearing; insect abundance and frog
-    movement went unmeasured. Either factor could explain the difference, so its cause is unclear.
-    ______ a follow-up should measure both factors at both sites.
+  - During one week, acoustic sensors recorded more calls from one frog species at a forest edge
+    than at a nearby clearing. Because warmer nights can increase calling, the clearing’s warmer
+    nights might seem to predict more calls there; insect abundance and frog movement went
+    unmeasured, leaving that prediction untested. ______ the edge had the higher count.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
   A: For example,
-  B: By contrast,
-  C: Accordingly,
+  B: Therefore,
+  C: Even so,
   D: Meanwhile,
 key: C
 support:
   convention: transition-logic
   quotes:
-  - Nights were warmer in the clearing; insect abundance and frog movement went unmeasured.
-  - Either factor could explain the difference, so its cause is unclear.
+  - warmer nights can increase calling
+  - insect abundance and frog movement went unmeasured
 rationale:
 - type: paragraph
-  text: Choice C is correct. Warmer nights offer one possible explanation, while unmeasured insect
-    abundance and frog movement leave others unresolved. Accordingly links that uncertainty to
-    measuring both factors in a follow-up.
+  text: Choice C is correct. The warmer clearing creates an expectation of more calls there, but
+    the observed count was higher at the edge. “Even so” marks that counter-expectation; the
+    unmeasured insect abundance and frog movement also prevent assigning a cause to the difference.
 - type: paragraph
-  text: Choice A is incorrect. The follow-up recommendation is an implication of the study’s limits,
-    not an example of an earlier general claim.
+  text: Choice A is incorrect. The higher edge count is an observed result, not an illustration of
+    an earlier general claim.
 - type: paragraph
-  text: Choice B is incorrect. The sentence recommends additional measurements; it does not contrast
-    this recommendation with another finding.
+  text: Choice B is incorrect. “Therefore” would present the clearing’s lower count as a consequence
+    of the expectation just stated, but the passage gives no causal link that explains that result.
 - type: paragraph
-  text: Choice D is incorrect. The follow-up measurements are proposed in response to the current
-    study and are not a concurrent event.
+  text: Choice D is incorrect. The simultaneous timing of the sensor readings does not establish a
+    relation between the preceding expectation and the higher edge count.
 distractors:
 - option: A
   error: example-mismatch
-  note: The follow-up recommends measuring unresolved factors; it does not illustrate an earlier
-    general claim.
+  note: The higher edge count is an observed result, not an example illustrating a general claim.
 - option: B
-  error: unsupported-comparison
-  note: The follow-up responds to the unresolved cause; it does not oppose the recorded call
-    difference.
+  error: unsupported-causation
+  note: “Therefore” asserts that the clearing’s lower count follows from the expectation that warmer
+    nights increase calling; the passage does not establish that causal link.
 - option: D
   error: simultaneity-mismatch
-  note: The measurements are proposed because of the study’s unresolved cause, not as a concurrent
-    event.
+  note: The simultaneous sensor readings do not establish a relation between the expectation and
+    the higher edge count.

@@ -33,12 +33,12 @@ passage:
     after rainfall:'
   notes:
   - Rain can carry nutrients into a pond, potentially changing algae concentration.
-  - A storm-affected pond and a nearby pond without recent rainfall were sampled on the same five
-    mornings after the storm.
-  - The affected pond’s algae concentration rose on days two and three, then declined; the comparison
-    pond showed little change.
-  - The ponds received the same regional weather, but only the affected pond received the storm’s
-    runoff; the team did not measure nutrient levels or sample other storms.
+  - Before the storm, the ponds had comparable algae concentrations. A storm-affected pond and a
+    nearby pond without recent rainfall were sampled on the same five mornings after the storm.
+  - The affected pond’s algae concentration rose on days two and three, then declined to a level
+    comparable to its pre-storm level by day five; the comparison pond showed little change.
+  - The ponds had similar temperatures and the same regional weather, but rain or runoff was local
+    to the affected pond; the team did not measure nutrient levels or sample other storms.
 stem:
 - type: paragraph
   text: Which choice best uses the notes to explain what the sampling schedule allows the team to
@@ -60,17 +60,16 @@ support:
   - 3
   - 4
   quotes:
-  - A storm-affected pond and a nearby pond without recent rainfall were sampled on the same five
-    mornings after the storm.
-  - The affected pond’s algae concentration rose on days two and three, then declined; the comparison
-    pond showed little change.
-  - The ponds received the same regional weather, but only the affected pond received the storm’s
-    runoff; the team did not measure nutrient levels or sample other storms.
+  - Before the storm, the ponds had comparable algae concentrations. A storm-affected pond and a nearby pond without recent rainfall were sampled on the same five mornings after the storm.
+  - The affected pond’s algae concentration rose on days two and three, then declined to a level comparable to its pre-storm level by day five; the comparison pond showed little change.
+  - The ponds had similar temperatures and the same regional weather, but rain or runoff was local to the affected pond; the team did not measure nutrient levels or sample other storms.
 rationale:
 - type: paragraph
-  text: Choice B is correct. Repeated same-morning samples establish the timing and temporary nature
-    of the difference, while the comparison and shared weather provide context. Without nutrient
-    measurements or another storm, the notes do not isolate runoff as the cause.
+  text: Choice B is correct. Comparable starting levels and a return to a comparable level by day
+    five show that the affected pond’s difference was temporary; same-morning sampling and the
+    comparison pond place that rise in context. Because this is one nonrandomized storm comparison,
+    local rain or runoff could be associated with other local differences, and without nutrient data
+    the notes cannot isolate a runoff or nutrient cause.
 - type: paragraph
   text: Choice A is incorrect. It recognizes the comparison and shared weather but still assigns a
     cause the team did not measure; one event also cannot establish a general effect.
@@ -78,8 +77,9 @@ rationale:
   text: Choice C is incorrect. Little change in the comparison pond does not rule out every weather
     difference or establish nutrients as the cause; those levels were not measured.
 - type: paragraph
-  text: Choice D is incorrect. The affected pond declined after day three, so the increase did not
-    last the full period; the comparison pond does not establish that duration.
+  text: Choice D is incorrect. The affected pond returned to a level comparable to its pre-storm
+    baseline by day five, so runoff cannot be said to have increased algae for the full period;
+    the stable comparison pond does not confirm a runoff effect.
 distractors:
 - option: A
   error: universal-causation
