@@ -31,7 +31,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Reporting the fitted vertex value \(k=-9\) instead of evaluating at the query gives −9.
 - type: paragraph
-  text: Choice C is incorrect. Dividing the 54-unit rise from \(f(5)=9\) to \(f(-4)=63\) by the 9-unit input difference instead of the difference of squared distances gives a mistaken scale of 6. Using the correct vertex value \(-9\), this gives \(-9+6(0-2)^2=15\).
+  text: Choice C is incorrect. Adding the equal-output inputs \(-4\) and \(8\) instead of averaging them gives an incorrect axis \(x=4\). With that axis, 0 and 8 are equally distant, so \(f(0)=f(8)=63\).
 - type: paragraph
   text: Choice D is incorrect. Treating the off-axis point \((5,9)\) as the vertex and using \((8,63)\) to estimate scale gives \(a=(63-9)/(8-5)^2=6\). That mistaken model gives \(9+6(0-5)^2=159\).
 distractors:
@@ -39,8 +39,8 @@ distractors:
   error: reports-vertex-value
   note: Reports the fitted vertex value \(-9\) rather than evaluating at the query.
 - option: C
-  error: divides-rise-by-distance-not-square
-  note: Divides the rise 54 by the input difference 9 to get 6, then computes \(-9+6(4)=15\).
+  error: adds-equal-output-inputs-for-axis
+  note: Adds \(-4\) and \(8\) to get the mistaken axis \(x=4\); then 0 and 8 are equally distant, so reports \(f(0)=f(8)=63\).
 - option: D
   error: mistakes-off-axis-point-for-vertex
   note: Treats \((5,9)\) as the vertex, infers scale 6 from \((8,63)\), and gets 159 at \(x=0\).
@@ -59,6 +59,6 @@ bindings:
 options:
   A: '-9'
   B: '-1'
-  C: '15'
+  C: '63'
   D: '159'
 key: B
