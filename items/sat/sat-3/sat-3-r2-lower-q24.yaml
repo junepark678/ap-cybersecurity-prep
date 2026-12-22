@@ -24,54 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-selection
-  concept: interior-improvement-with-exterior-bottleneck
-  evidence_kind: success-qualified-by-remaining-obstacle
-  direction: concede-limitation
+  concept: specific-hardware-example
+  evidence_kind: general-claim-followed-by-instance
+  direction: illustrate-general-finding
 passage:
   kind: text
   paragraphs:
-  - A city planning team cataloged small changes that made an old rail depot easier to adapt for
-    public use. The report found that improvements to interior doors made carrying supplies easier.
-    After crews installed a broad lever at the storeroom, volunteers could open the door while carrying
-    boxes. ______, the narrow exterior entrance still forced delivery carts to wait while workers
-    moved supplies through it. The team recommended widening that entrance in a later phase.
+  - A city planning team reviewed modest changes intended to make an old rail depot easier to use
+    for public programs. Its report found that accessible hardware could help volunteers move supplies
+    through the building. ______ crews installed a broad lever on the storeroom door, allowing volunteers
+    to open it while carrying boxes. The report also noted that delivery carts still had to wait
+    at the narrow exterior entrance while workers moved supplies through. Widening that entrance
+    was scheduled for a later phase.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For that reason
-  B: Even so
-  C: Meanwhile
-  D: In addition
+  A: As a result,
+  B: For example,
+  C: Similarly,
+  D: In contrast,
 key: B
 support:
   quotes:
-  - The report found that improvements to interior doors made carrying supplies easier.
-  - volunteers could open the door while carrying boxes.
-  - the narrow exterior entrance still forced delivery carts to wait while workers moved supplies
-    through it.
+  - accessible hardware could help volunteers move supplies through the building.
+  - crews installed a broad lever on the storeroom door, allowing volunteers to open it while carrying
+    boxes.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The storeroom lever improved one interior door, yet the exterior entrance
-    remained a bottleneck. Even so signals this concession.
+  text: Choice B is correct. The report makes a general claim about accessible hardware helping
+    volunteers move supplies, and the storeroom lever is a specific example of that claim.
 - type: paragraph
-  text: Choice A is incorrect. The narrow entrance is a remaining obstacle, not a result caused
-    by the storeroom lever.
+  text: Choice A is incorrect. “As a result” would make the lever installation a consequence of
+    the general finding, although the passage presents it as a specific instance of that finding.
 - type: paragraph
-  text: Choice C is incorrect. The final sentence describes a continuing limitation after the lever
-    installation, not a separate event happening at the same time.
+  text: Choice C is incorrect. “Similarly” signals a comparison with another case, but the lever
+    detail specifies the preceding general finding rather than offering a parallel case.
 - type: paragraph
-  text: Choice D is incorrect. The narrow entrance qualifies the success of the interior change
-    rather than adding another improvement.
+  text: Choice D is incorrect. “In contrast” signals opposition, while the lever installation illustrates
+    how accessible hardware helped volunteers.
 distractors:
 - option: A
-  error: unsupported-contrast
-  note: The narrow entrance is a remaining obstacle, not a result caused by the storeroom lever.
+  error: unsupported-result
+  note: “As a result” would make the lever installation a consequence of the general finding, although
+    the passage presents it as a specific instance of that finding.
 - option: C
-  error: sequence-within-example
-  note: The final sentence describes a continuing limitation after the lever installation, not a
-    separate event happening at the same time.
+  error: false-parallel
+  note: “Similarly” signals a comparison with another case, but the lever detail specifies the preceding
+    general finding rather than offering a parallel case.
 - option: D
-  error: conclusion-mismatch
-  note: The narrow entrance qualifies the success of the interior change rather than adding another
-    improvement.
+  error: false-contrast
+  note: “In contrast” signals opposition, while the lever installation illustrates how accessible
+    hardware helped volunteers.

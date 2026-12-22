@@ -24,57 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: relative-clause-completion
-  concept: relative-clause-attachment-and-agreement
+  concept: supplementary-clause-boundary
   evidence_kind: antecedent-and-clause-structure
   direction: connect-explanation
 passage:
   kind: text
   paragraphs:
-  - In a materials lab, technicians weighed cedar strips before and after a humid week. Strips sealed
-    with a thin resin coating retained more water than untreated strips. The technicians concluded
-    that the coating formed a seal, ______ untreated strips lost more moisture through the wood
-    surface. This comparison helped the team refine its moisture-control procedure.
+  - In a materials lab, technicians began with equally moist cedar strips and weighed them again
+    after one humid week. Uncoated strips lost more water than strips covered with a thin resin
+    layer. The team concluded that the coating slowed moisture loss ______ uncoated strips released
+    more water through the wood surface. This result helped technicians refine their storage procedure.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: that explain why
-  B: which explains why
-  C: which explaining why
-  D: which explains that why
+  A: ', this explains why'
+  B: ', which explains why'
+  C: ; which explains why
+  D: ', that explains why'
 key: B
 support:
   quotes:
-  - Strips sealed with a thin resin coating retained more water than untreated strips.
-  - the coating formed a seal
-  - untreated strips lost more moisture through the wood surface.
-  convention: relative-clause-attachment-and-agreement
+  - technicians began with equally moist cedar strips and weighed them again after one humid week.
+  - Uncoated strips lost more water than strips covered with a thin resin layer.
+  - the coating slowed moisture loss
+  convention: supplementary-relative-clause-punctuation-and-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. Which refers to the preceding clause about the coating forming a seal,
-    so it takes the singular verb explains; why introduces the reason untreated strips lost more
-    moisture.
+  text: Choice B is correct. The supplementary relative clause introduced by which refers to the
+    team’s conclusion that the coating slowed moisture loss; explains agrees with that singular
+    clause, and why introduces the reason uncoated strips released more water.
 - type: paragraph
-  text: Choice A is incorrect. The printed comma introduces a supplementary relative clause, which
-    cannot begin with that here. Also, the plural verb explain does not agree with the singular
-    antecedent under the proposed seal reading.
+  text: Choice A is incorrect. The comma joins the independent clause “The team concluded” to another
+    independent clause beginning “this explains,” creating a comma splice.
 - type: paragraph
-  text: Choice C is incorrect. Which is followed by the nonfinite form explaining, leaving the supplementary
-    clause without a finite verb.
+  text: Choice C is incorrect. A semicolon must join independent clauses, but which explains why
+    is a dependent relative clause and cannot stand after the semicolon.
 - type: paragraph
-  text: Choice D is incorrect. The relative clause already contains explains why; adding that before
-    why creates an ungrammatical double subordinator.
+  text: Choice D is incorrect. After a comma, the supplementary relative clause requires which;
+    that does not introduce this nonrestrictive clause.
 distractors:
 - option: A
-  error: supplementary-that-and-agreement
-  note: The printed comma introduces a supplementary relative clause, which cannot begin with that
-    here. Also, the plural verb explain does not agree with the singular antecedent under the proposed
-    seal reading.
+  error: comma-splice
+  note: The comma joins the independent clause “The team concluded” to another independent clause
+    beginning “this explains,” creating a comma splice.
 - option: C
-  error: nonfinite-relative-clause
-  note: Which is followed by the nonfinite form explaining, leaving the supplementary clause without
-    a finite verb.
+  error: semicolon-before-dependent-clause
+  note: A semicolon must join independent clauses, but which explains why is a dependent relative
+    clause and cannot stand after the semicolon.
 - option: D
-  error: double-subordinator
-  note: The relative clause already contains explains why; adding that before why creates an ungrammatical
-    double subordinator.
+  error: that-in-supplementary-clause
+  note: After a comma, the supplementary relative clause requires which; that does not introduce
+    this nonrestrictive clause.
