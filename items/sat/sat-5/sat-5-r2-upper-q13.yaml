@@ -24,57 +24,66 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-purpose-of-display
-  concept: surveyors-story-at-shop-closing
+  concept: compass-wear-and-surveyor-story
   evidence_kind: object-history-and-closing-plan
-  direction: remembered-visit-shared-at-farewell
+  direction: preserved-scratches-mark-return-journey
 passage:
   kind: text
   paragraphs:
   - In a novella, a retired mapmaker keeps a chipped compass on the counter of her small repair
     shop. Her apprentice offers to polish its brass casing, but she asks him to leave the scratches
-    untouched until the shop's final week. On quiet afternoons she turns the compass toward the
+    untouched until the shop’s final week. On quiet afternoons she turns the compass toward the
     window, though its needle has long been fixed in place. When the apprentice asks why this one
-    matters, she tells him that a traveling surveyor brought it in after losing his route and stayed
-    to describe how he found his way home. The shop will close for good at the end of the month,
-    and the mapmaker wants the compass visible on the counter for the public closing. The apprentice
-    sets a square of blue cloth beneath it so the worn rim will not scrape the wood.
+    matters, she explains that a traveling surveyor brought it in after losing his route. He said
+    the casing was scored when the compass struck rock during his detour, and stayed to describe
+    how he found his way home. The shop will close for good at the end of the month, and the mapmaker
+    wants the compass visible at the public closing. The apprentice independently sets a square
+    of blue cloth beneath it so the worn rim will not scrape the wood.
 stem:
 - type: paragraph
   text: What does the mapmaker’s explanation suggest about the compass’s importance to her?
 options:
-  A: She plans to use the compass to guide visitors through the shop one last time.
-  B: She wants visitors at the closing to see an object tied to a customer’s story of finding his
-    way home.
-  C: She wants the closing display to advertise the apprentice’s skill at restoring old instruments.
-  D: She is displaying the compass to show that the shop’s repairs made it accurate again.
+  A: She wants visitors to read the scratches as proof that the surveyor followed a route different
+    from the one he first intended.
+  B: She wants the public to see wear that records the compass’s part in the surveyor’s detour and
+    return home.
+  C: She wants the untouched marks to show that the compass arrived at the shop already damaged
+    beyond repair.
+  D: She hopes the closing display will suggest that the compass’s damaged casing helped the surveyor
+    find his way home.
 key: B
 support:
   quotes:
-  - a traveling surveyor brought it in after losing his route
+  - casing was scored when the compass struck rock during his detour
   - stayed to describe how he found his way home
-  - wants the compass visible on the counter for the public closing
+  - mapmaker wants the compass visible at the public closing
 rationale:
 - type: paragraph
-  text: Choice B is correct. The mapmaker recounts the surveyor’s lost route and return, then chooses
-    to display that compass at the shop’s public closing. The particular object can carry that remembered
-    story into the farewell.
+  text: Choice B is correct. The surveyor says the casing was scored during his detour and describes
+    finding his way home. By leaving the marks untouched and displaying the compass at the closing,
+    the mapmaker lets visitors see a trace of that journey.
 - type: paragraph
-  text: Choice A is incorrect. Its needle is fixed, and she wants it displayed rather than used
-    to direct visitors.
+  text: Choice A is incorrect. The scratches show that the compass struck rock during the detour,
+    but the passage does not say they reveal which route the surveyor chose afterward.
 - type: paragraph
-  text: Choice C is incorrect. She asks the apprentice to leave the scratches untouched and protect
-    the worn rim, not restore it.
+  text: Choice C is incorrect. The mapmaker says the casing was scored during the surveyor’s detour,
+    not that the compass arrived beyond repair. The apprentice independently puts cloth beneath
+    the rim to protect the counter.
 - type: paragraph
-  text: Choice D is incorrect. The needle remains fixed; the passage does not say the compass was
-    repaired or made accurate.
+  text: Choice D is incorrect. The surveyor’s account associates the marks with a detour, but it
+    does not suggest that the damaged casing helped him navigate; he stayed to describe how he found
+    his way home.
 distractors:
 - option: A
-  error: practical-guidance
-  note: Its needle is fixed, and she wants it displayed rather than used to direct visitors.
+  error: unsupported-meaning-of-wear
+  note: The scratches show that the compass struck rock during the detour, but the passage does
+    not say they reveal which route the surveyor chose afterward.
 - option: C
-  error: showcases-repair
-  note: She asks the apprentice to leave the scratches untouched and protect the worn rim, not restore
-    it.
+  error: represents-unidentified-old-damage
+  note: The mapmaker says the casing was scored during the surveyor’s detour, not that the compass
+    arrived beyond repair. The apprentice independently puts cloth beneath the rim to protect the
+    counter.
 - option: D
-  error: claims-restored-function
-  note: The needle remains fixed; the passage does not say the compass was repaired or made accurate.
+  error: attributes-navigation-to-damage
+  note: The surveyor’s account associates the marks with a detour, but it does not suggest that
+    the damaged casing helped him navigate; he stayed to describe how he found his way home.
