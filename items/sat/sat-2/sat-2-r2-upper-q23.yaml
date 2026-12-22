@@ -26,7 +26,7 @@ fingerprint:
   task_shape: transition
   concept: concrete-case-to-implication
   evidence_kind: design-case
-  direction: generalize-from-example
+  direction: expanded-reach-to-advance-financial-benefit
 passage:
   kind: text
   paragraphs:
@@ -34,11 +34,11 @@ passage:
     poles. The panels traveled with the costumes, and reversing them changed an interior scene into a
     grove. The company had room for only one wagon, since paying for a second wagon would exceed its
     freight budget. The compact set fit on that single wagon, allowing the company to travel to towns
-    it otherwise could not afford to reach. ______ With the additional stops booked, the company could
+    it otherwise could not afford to reach. ______ with the additional stops booked, the company could
     collect ticket deposits from those towns before setting out.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition, given the relationship between the set’s portability and the new venues?
+  text: Which choice completes the text with the most logical transition?
 options:
   A: For example,
   B: Even so,
@@ -49,7 +49,7 @@ support:
   quotes:
   - The company had room for only one wagon
   - paying for a second wagon would exceed its freight budget
-  - towns it otherwise could not afford to reach. ______ With the additional stops booked, the company could collect ticket deposits from those towns before setting out.
+  - towns it otherwise could not afford to reach. ______ with the additional stops booked, the company could collect ticket deposits from those towns before setting out.
 rationale:
 - type: paragraph
   text: 'Choice D is correct. The compact set lets the company reach towns it could not afford to serve with a second wagon. Consequently, the resulting bookings let the company collect ticket deposits before departure, a distinct financial result of reaching those towns.'
