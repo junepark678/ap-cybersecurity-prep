@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-transition
-  concept: guide-trial-mixed-measures
+  concept: guide-trial-split-outcome-synthesis
   evidence_kind: trial-result
   direction: summarize-mixed-results
 passage:
@@ -37,7 +37,8 @@ stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Likewise, the redesign improved search speed and warning recall in the first trial.
+  A: Because lookup improved but recall did not, the redesign made participants favor navigation
+    over remembering warnings.
   B: Therefore, the trial confirms the team’s prediction on both measures.
   C: Taken together, the results show faster lookup but no improvement in next-day warning recall.
   D: Specifically, the trial found no difference in how quickly participants located the instructions.
@@ -46,28 +47,30 @@ support:
   quotes:
   - Participants located evacuation instructions sooner in the redesigned guide, yet they recalled
     no more warnings the next day than participants who saw the old version.
+  - The team had predicted improvement on both measures.
 rationale:
 - type: paragraph
-  text: Choice C is correct. This conclusion accurately combines the faster lookup with unchanged
-    next-day recall.
+  text: Choice C is correct. The trial found quicker instruction lookup and no improvement in next-day
+    recall, so the conclusion preserves the different outcomes on the two measures.
 - type: paragraph
-  text: Choice A is incorrect. “Likewise” calls for a second comparable case, but the passage reports
-    one trial and says recall did not improve.
+  text: Choice A is incorrect. This preserves both observed outcomes, but neither result establishes
+    that the redesign caused participants to prioritize navigation over remembering warnings.
 - type: paragraph
-  text: Choice B is incorrect. The prediction covered both measures, while the trial found improvement
-    only in search speed.
+  text: Choice B is incorrect. The team predicted improvement on both measures, but the trial found
+    no improvement in next-day recall.
 - type: paragraph
-  text: Choice D is incorrect. The passage reports that participants located the instructions sooner
-    with the redesigned guide, so this claim reverses the search result.
+  text: Choice D is incorrect. Participants located the instructions sooner with the redesigned
+    guide, so this reverses the lookup result.
 distractors:
 - option: A
-  error: parallel-without-second-case
-  note: “Likewise” calls for a second comparable case, but the passage reports one trial and says
-    recall did not improve.
+  error: unsupported-causal-inference
+  note: This preserves both observed outcomes, but neither result establishes that the redesign
+    caused participants to prioritize navigation over remembering warnings.
 - option: B
   error: contradicts-mixed-results
-  note: The prediction covered both measures, while the trial found improvement only in search speed.
+  note: The team predicted improvement on both measures, but the trial found no improvement in next-day
+    recall.
 - option: D
   error: contradicts-search-result
-  note: The passage reports that participants located the instructions sooner with the redesigned
-    guide, so this claim reverses the search result.
+  note: Participants located the instructions sooner with the redesigned guide, so this reverses
+    the lookup result.

@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: paired-costume-records-style-shift
+  concept: paired-costume-records-comparison-reveals-shift
   evidence_kind: notes-measurement-and-result
   direction: explain-added-value
 passage:
@@ -44,15 +44,22 @@ stem:
   text: Which choice most effectively uses relevant information from the notes to accomplish this
     goal?
 options:
-  A: The archive published a guide pairing diary entries with costume inventories.
-  B: Archivists recorded dates and costume descriptions from the diaries for six productions.
-  C: The paired records reveal a shift from elaborate period dress to simpler contemporary clothing.
-  D: Stage managers kept diaries for six productions between 1910 and 1930.
+  A: The archive guide pairs each stage manager’s diary entry with the matching costume inventory
+    for that production.
+  B: Archivists recorded dates and costume descriptions for six productions staged between 1910
+    and 1930.
+  C: Paired diary descriptions and costume inventories show a shift from elaborate period dress
+    to simpler contemporary clothing.
+  D: Stage managers kept diaries documenting six theater productions during the period from 1910
+    to 1930.
 key: C
 support:
   quotes:
+  - For each production, archivists recorded the date and descriptions of costumes listed in the
+    diary.
   - The records show that the theater shifted from elaborate period dress to simpler contemporary
     clothing during those years.
+  - The archive published a guide pairing each diary entry with the corresponding costume inventory.
   notes:
   - 1
   - 2
@@ -60,25 +67,28 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice C is correct. The paired records show the documented shift from elaborate period
-    dress to simpler contemporary clothing.
+  text: Choice C is correct. Note 4 supplies the pairing, and notes 2 and 3 supply the costume descriptions
+    and the change they document. Comparing corresponding records across productions explains how
+    the archive’s evidence reveals the shift.
 - type: paragraph
-  text: Choice A is incorrect. This names the archive’s guide but does not state the change in production
-    style it helps reveal.
+  text: Choice A is incorrect. This identifies the paired guide in note 4 but does not state the
+    production-style change the comparison reveals.
 - type: paragraph
-  text: Choice B is incorrect. This accurately describes the records but does not explain the change
-    they reveal.
+  text: Choice B is incorrect. This combines details from notes 1 and 2 but does not explain how
+    comparing the paired records reveals the change.
 - type: paragraph
-  text: Choice D is incorrect. This gives the diaries’ source and date span but not the style change
-    revealed by comparison.
+  text: Choice D is incorrect. This gives background from note 1 but omits both the paired comparison
+    and the change in costume style.
 distractors:
 - option: A
-  error: artifact-without-finding
-  note: This names the archive’s guide but does not state the change in production style it helps
-    reveal.
+  error: method-without-finding
+  note: This identifies the paired guide in note 4 but does not state the production-style change
+    the comparison reveals.
 - option: B
-  error: method-without-inference
-  note: This accurately describes the records but does not explain the change they reveal.
+  error: records-without-inference
+  note: This combines details from notes 1 and 2 but does not explain how comparing the paired records
+    reveals the change.
 - option: D
-  error: context-without-inference
-  note: This gives the diaries’ source and date span but not the style change revealed by comparison.
+  error: context-without-finding
+  note: This gives background from note 1 but omits both the paired comparison and the change in
+    costume style.

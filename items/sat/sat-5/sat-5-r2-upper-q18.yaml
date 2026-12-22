@@ -24,14 +24,15 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: conjunctive-adverb-punctuation
-  concept: comma-after-conjunctive-adverb
+  concept: historical-maps-uncertain-route-change
   evidence_kind: transition-punctuation
   direction: comma-after-transition
 passage:
   kind: text
   paragraphs:
-  - A coastal observatory measured wave height at two buoys during the same storm. Buoy East registered
-    higher waves______ the sensors were mounted at different depths.
+  - Two historical maps place the same footpath on opposite sides of a ridge. The maps were made
+    decades apart______ their differing routes cannot establish whether the path or the surveying
+    method changed.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -43,33 +44,34 @@ options:
 key: D
 support:
   quotes:
-  - Buoy East registered higher waves
-  - the sensors were mounted at different depths.
+  - Two historical maps place the same footpath on opposite sides of a ridge.
+  - The maps were made decades apart
+  - their differing routes cannot establish whether the path or the surveying method changed.
   convention: semicolon-before-conjunctive-adverb-and-comma-after
 rationale:
 - type: paragraph
-  text: Choice D is correct. The semicolon separates the complete observation from the complete
-    qualification, and the comma closes the conjunctive adverb however.
+  text: Choice D is correct. The semicolon separates two complete clauses, and the comma correctly
+    follows however. The qualification explains why the different mapped routes do not establish
+    what changed.
 - type: paragraph
-  text: Choice A is incorrect. The comma after however is correct, but the comma before it cannot
-    join these two independent clauses.
+  text: Choice A is incorrect. The comma after however is properly placed, but a comma cannot join
+    these two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. This is punctuated correctly, but therefore claims that the differing
-    mounting depths resulted in the higher wave reading; the passage states only that the depths
-    differed.
+  text: Choice B is incorrect. The punctuation is valid, but therefore asserts a result; the passage
+    instead says the evidence cannot establish a cause.
 - type: paragraph
-  text: Choice C is incorrect. The punctuation is valid, but instead presents the differing sensor
-    depths as a replacement for the wave reading rather than a qualification of the comparison.
+  text: Choice C is incorrect. The punctuation is valid, but instead would present one route or
+    method as a replacement, a relation the passage does not express.
 distractors:
 - option: A
   error: comma-splice
-  note: The comma after however is correct, but the comma before it cannot join these two independent
+  note: The comma after however is properly placed, but a comma cannot join these two independent
     clauses.
 - option: B
-  error: unsupported-causal-transition
-  note: This is punctuated correctly, but therefore claims that the differing mounting depths resulted
-    in the higher wave reading; the passage states only that the depths differed.
+  error: unsupported-result
+  note: The punctuation is valid, but therefore asserts a result; the passage instead says the evidence
+    cannot establish a cause.
 - option: C
-  error: substitution-mismatch
-  note: The punctuation is valid, but instead presents the differing sensor depths as a replacement
-    for the wave reading rather than a qualification of the comparison.
+  error: replacement-mismatch
+  note: The punctuation is valid, but instead would present one route or method as a replacement,
+    a relation the passage does not express.
