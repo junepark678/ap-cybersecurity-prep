@@ -24,17 +24,17 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: word-in-context
-  concept: photo-display-adjustable-layout
+  concept: fictional-photo-display-adjustable-layout
   evidence_kind: contrast-and-result
   direction: layout-flexibility
 passage:
   kind: text
   paragraphs:
-  - 'A small museum displays a sequence of photographs on hinged panels. In its narrow gallery,
-    the curator places the panels in a zigzag; for a community hall, she opens them into a long
-    row. In both arrangements, visitors encounter the images in the same order, and the captions
-    remain beside their photographs. The display is ______: its layout can change to suit the room
-    while preserving the sequence.'
+  - 'In a story set during a museum installation, curator Nia moves a sequence of photographs on
+    hinged panels from a narrow gallery to a community hall. In the gallery, she sets the panels
+    in a zigzag; in the hall, she opens them into a long row. In both venues, visitors see the photographs
+    in the same order, with each caption beside its photograph. The display is ______: its layout
+    can change to suit the room while preserving the sequence.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -46,30 +46,32 @@ options:
 key: A
 support:
   quotes:
-  - the curator places the panels in a zigzag
+  - sets the panels in a zigzag
   - opens them into a long row
-  - the images in the same order
+  - visitors see the photographs in the same order
+  - each caption beside its photograph
 rationale:
 - type: paragraph
-  text: Choice A is correct. The passage says the curator can rearrange the panels for different
-    room shapes while keeping each panel’s sequence of images intact; flexible precisely describes
-    something that can be adjusted to circumstances.
+  text: Choice A is correct. The curator changes the layout for two differently shaped venues. Visitors
+    see the display’s photographs in the same order in both venues, with each caption beside its
+    photograph, so “flexible” precisely describes the adjustable layout.
 - type: paragraph
-  text: Choice B is incorrect. The panels can be rearranged for different rooms, so their arrangement
-    is not fixed.
+  text: Choice B is incorrect. The layout changes between venues, so it is not fixed or permanent.
 - type: paragraph
-  text: Choice C is incorrect. The panels carry the photo sequence; no decorative function is described.
+  text: Choice C is incorrect. The panels organize photographs and captions; the passage does not
+    describe ornament as their purpose.
 - type: paragraph
-  text: Choice D is incorrect. Visitors can follow the sequence, and the curator changes the layout
-    to fit the room rather than to clarify obscure content.
+  text: Choice D is incorrect. The photographs remain in sequence and their captions stay beside
+    them, so the described display is not unclear.
 distractors:
 - option: B
   error: duration-confusion
-  note: The panels can be rearranged for different rooms, so their arrangement is not fixed.
+  note: The layout changes between venues, so it is not fixed or permanent.
 - option: C
   error: purpose-confusion
-  note: The panels carry the photo sequence; no decorative function is described.
+  note: The panels organize photographs and captions; the passage does not describe ornament as
+    their purpose.
 - option: D
   error: meaning-confusion
-  note: Visitors can follow the sequence, and the curator changes the layout to fit the room rather
-    than to clarify obscure content.
+  note: The photographs remain in sequence and their captions stay beside them, so the described
+    display is not unclear.

@@ -61,8 +61,9 @@ rationale:
   text: Choice B is incorrect. The track comparison produced a clear timing difference, so the result
     is relevant to the question.
 - type: paragraph
-  text: Choice C is incorrect. The researchers compared crossing times; the passage gives no evidence
-    that the bead sped up gradually.
+  text: Choice C is incorrect. “Gradual” would describe a change that develops over time. The reported
+    result is a difference in average crossing times between the rough and smooth tracks; the passage
+    does not say that this difference developed over successive trials.
 distractors:
 - option: A
   error: expectation-reversal
@@ -72,6 +73,7 @@ distractors:
   note: The track comparison produced a clear timing difference, so the result is relevant to the
     question.
 - option: C
-  error: rate-confusion
-  note: The researchers compared crossing times; the passage gives no evidence that the bead sped
-    up gradually.
+  error: time-course-confusion
+  note: “Gradual” would describe a change that develops over time. The reported result is a difference
+    in average crossing times between the rough and smooth tracks; the passage does not say that
+    this difference developed over successive trials.
