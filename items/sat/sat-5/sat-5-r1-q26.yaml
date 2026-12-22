@@ -20,64 +20,67 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: synthesize-notes-explanation
-  concept: photography-distance-and-contrast
-  evidence_kind: repeated-site-imaging
-  direction: explain
+  task_shape: synthesize-notes-explain-practice-and-value
+  concept: facade-distance-comparison
+  evidence_kind: distance-contrast-and-repeat-surveys
+  direction: practice-to-documentary-value
 passage:
   kind: notes
-  lead: 'A science center is writing a short panel for visitors about photographing reef fish during research
-    dives:'
+  lead: 'A municipal preservation office is preparing a field guide about photographing historic
+    buildings:'
   notes:
-  - Water can reduce contrast in underwater photographs.
-  - A camera's distance from a fish affects how much water lies between them.
-  - Researchers compare images taken at marked reef plots over repeated dives.
-  - The photographs help researchers notice changes in local fish populations.
+  - Haze can soften contrast in photographs of historic buildings.
+  - A camera’s distance from a facade affects how much haze lies between the lens and the stonework.
+  - A preservation team photographs the same marked buildings during annual surveys.
+  - The images help staff track changes to masonry details.
 stem:
 - type: paragraph
   text: Which choice most effectively uses relevant information from the notes to explain a photography
     practice and its research value?
 options:
-  A: Water can reduce contrast in underwater photographs, and distance affects the amount of water between
-    camera and fish.
-  B: Photographers can move closer to reduce water between camera and fish, producing clearer images for
-    repeated comparisons at marked reef plots.
-  C: Researchers can compare repeated photographs from marked reef plots to look for changes in local
-    fish populations over time.
-  D: Moving closer always reveals the exact number of fish in a population, regardless of visibility or
-    plot boundaries.
+  A: Haze can soften contrast in building photographs, while camera distance changes how much haze
+    lies between lens and facade.
+  B: Moving closer reduces haze between lens and facade; clearer masonry photos help staff track
+    changes across annual surveys.
+  C: Annual photographs of marked buildings let preservation staff compare masonry details and track
+    changes from survey to survey.
+  D: A close camera position may reveal every hidden masonry defect, even when viewing conditions
+    obscure the stonework.
 key: B
 support:
   notes:
   - 1
   - 2
   - 3
+  - 4
+  quotes:
+  - A camera’s distance from a facade affects how much haze lies between the lens and the stonework.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The choice uses the distance and contrast notes to explain a practice, then
-    connects clearer photographs to repeated comparisons at marked plots.
+  text: Choice B is correct. The notes link distance with intervening haze and describe annual photographs
+    at marked buildings as a way to track masonry changes.
 - type: paragraph
-  text: Choice A is incorrect. This repeats two related observations but does not recommend a photography
-    practice or explain its research value.
+  text: Choice A is incorrect. This combines two observations but gives no photography practice
+    tied to the team’s repeated surveys.
 - type: paragraph
-  text: Choice C is incorrect. The notes say images help researchers notice changes; they do not assert
-    that populations necessarily change at each plot.
+  text: Choice C is incorrect. This explains the photographs’ documentary value but omits a distance
+    practice that can improve contrast.
 - type: paragraph
-  text: Choice D is incorrect. The notes support clearer images and comparisons, not exact population
-    counts or an unconditional guarantee.
+  text: Choice D is incorrect. The notes support clearer images, not a guarantee that every defect
+    will be visible under any conditions.
 distractors:
 - option: A
-  error: lists-facts-without-practice
-  note: This repeats two related observations but does not recommend a photography practice or explain
-    its research value.
+  error: observations-without-practice
+  note: This combines two observations but gives no photography practice tied to the team’s repeated
+    surveys.
 - option: C
-  error: unsupported-change-claim
-  note: The notes say images help researchers notice changes; they do not assert that populations necessarily
-    change at each plot.
+  error: research-value-only
+  note: This explains the photographs’ documentary value but omits a distance practice that can
+    improve contrast.
 - option: D
   error: unsupported-certainty
-  note: The notes support clearer images and comparisons, not exact population counts or an unconditional
-    guarantee.
+  note: The notes support clearer images, not a guarantee that every defect will be visible under
+    any conditions.

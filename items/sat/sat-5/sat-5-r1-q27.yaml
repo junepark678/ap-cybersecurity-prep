@@ -20,13 +20,13 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-advice
-  concept: dive-planning-and-conduct
-  evidence_kind: safety-and-observation-notes
-  direction: advise
+  concept: dive-plan-and-inwater-conduct
+  evidence_kind: preparation-and-inwater-practices
+  direction: advise-before-and-during
 passage:
   kind: notes
   lead: 'A local diving club is creating a beginner handout about observing marine life responsibly:'
@@ -37,44 +37,43 @@ passage:
   - After surfacing, divers compare observations and note any plan changes.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to advise beginners about
-    preparation and conduct during a dive?
+  text: Which choice most effectively uses relevant information from the notes to advise beginners
+    about preparation and conduct during a dive?
 options:
-  A: After surfacing, divers can compare observations and record how the actual route differed from their
-    planned route.
-  B: Beginners should agree on a route and return time, monitor a buddy's air underwater, and avoid touching
-    reef life.
-  C: A dive plan records the intended route, maximum depth, expected return time, and other details before
-    entry.
-  D: Divers should keep a steady distance from marine life, while buddies check each other's air supply
-    during the dive.
+  A: After surfacing, participants can compare their sightings and log deviations for the club coordinator.
+  B: Plan route, depth, and return time before descent; keep clear of wildlife and check a partner’s
+    air.
+  C: An entry sheet should list a maximum descent, a turnaround deadline, and the team’s intended
+    circuit.
+  D: Observe wildlife from afar and use a pressure gauge to monitor a partner’s remaining supply.
 key: B
 support:
   notes:
   - 1
   - 2
   - 3
+  quotes:
+  - A dive plan records the route, depth limit, and expected return time.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The answer combines planning details with two concrete in-water practices,
-    meeting the handout's goal of advising beginners about preparation and conduct.
+  text: Choice B is correct. This combines the plan details to settle before entry with two responsible
+    practices to follow underwater.
 - type: paragraph
-  text: Choice A is incorrect. This is useful after a dive but does not advise beginners about preparation
-    or conduct underwater.
+  text: Choice A is incorrect. This gives a useful post-dive review step but no preparation or in-water
+    conduct advice.
 - type: paragraph
-  text: Choice C is incorrect. This covers preparation but leaves out conduct during the dive, which the
-    handout needs to address.
+  text: Choice C is incorrect. This covers preparation but leaves out conduct during the dive.
 - type: paragraph
-  text: Choice D is incorrect. The notes call for maintaining distance from animals and checking a buddy's
-    air; they do not say to remain steady near marine life.
+  text: Choice D is incorrect. These in-water practices are supported by the notes, but this choice
+    omits the required pre-dive plan.
 distractors:
 - option: A
   error: post-dive-only
-  note: This is useful after a dive but does not advise beginners about preparation or conduct underwater.
+  note: This gives a useful post-dive review step but no preparation or in-water conduct advice.
 - option: C
   error: preparation-only
-  note: This covers preparation but leaves out conduct during the dive, which the handout needs to address.
+  note: This covers preparation but leaves out conduct during the dive.
 - option: D
-  error: misstates-and-incomplete
-  note: The notes call for maintaining distance from animals and checking a buddy's air; they do not say
-    to remain steady near marine life.
+  error: conduct-only
+  note: These in-water practices are supported by the notes, but this choice omits the required
+    pre-dive plan.

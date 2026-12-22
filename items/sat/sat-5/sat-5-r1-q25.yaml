@@ -20,17 +20,17 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-introduction
-  concept: multimodal-storytelling
-  evidence_kind: format-features
-  direction: introduce
+  concept: sequential-visual-verbal-storytelling
+  evidence_kind: format-and-narrative-features
+  direction: introduce-to-new-audience
 passage:
   kind: notes
-  lead: 'A school library is preparing a display introducing graphic novels to readers who have not tried
-    the format:'
+  lead: 'A school library is preparing a display introducing graphic novels to readers who have
+    not tried the format:'
   notes:
   - Graphic novels combine sequential images with written language.
   - Artists can use panel size and placement to control pacing.
@@ -38,42 +38,48 @@ passage:
   - Readers can follow visual action while interpreting dialogue and narration.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to introduce graphic novels
-    to new readers?
+  text: Which choice most effectively uses relevant information from the notes to introduce graphic
+    novels to new readers?
 options:
-  A: A school library display can invite newcomers to explore graphic novels as a distinct storytelling
-    format.
-  B: Panel size and placement can control the pace at which a graphic novel presents a story to its readers.
-  C: Graphic novels combine images and words; panel design shapes story pace, while captions can add context.
-  D: Readers interpret dialogue and narration while following visual action across the panels of a graphic
-    novel.
+  A: A school library can invite newcomers to try graphic novels, a storytelling format that combines
+    sequential art with written language.
+  B: Artists can vary panel size and placement to control the pace at which a graphic novel’s story
+    unfolds for readers.
+  C: Graphic novels join sequential images with written language; panel design shapes pacing, and
+    captions add context beyond drawings.
+  D: Readers follow pictured actions while interpreting dialogue and narration, moving through a
+    graphic novel one panel at a time.
 key: C
 support:
   notes:
   - 1
   - 2
   - 3
+  quotes:
+  - Graphic novels combine sequential images with written language.
 rationale:
 - type: paragraph
-  text: Choice C is correct. This introduces the format and combines the notes about image-text storytelling,
-    pacing, and captions for an unfamiliar audience.
+  text: Choice C is correct. This introduces the medium through its combination of images and language,
+    then adds two ways artists shape the story experience.
 - type: paragraph
-  text: Choice A is incorrect. This restates the display context instead of explaining what makes graphic
-    novels distinct.
+  text: Choice A is incorrect. This repeats the display’s purpose and mentions a format, but does
+    not explain how graphic novels combine images and language or shape pacing.
 - type: paragraph
-  text: Choice B is incorrect. This accurate detail explains one technique but does not introduce the
-    format as a whole.
+  text: Choice B is incorrect. This accurately describes one design technique but omits the medium’s
+    combination of sequential images and written language.
 - type: paragraph
-  text: Choice D is incorrect. This describes what readers do, but omits the defining coordination of
-    sequential images and written language.
+  text: Choice D is incorrect. This describes a reading activity but does not explain the medium’s
+    coordinated visual and written storytelling.
 distractors:
 - option: A
-  error: repeats-task-setting
-  note: This restates the display context instead of explaining what makes graphic novels distinct.
+  error: setting-and-purpose
+  note: This repeats the display’s purpose and mentions a format, but does not explain how graphic
+    novels combine images and language or shape pacing.
 - option: B
   error: single-feature-only
-  note: This accurate detail explains one technique but does not introduce the format as a whole.
+  note: This accurately describes one design technique but omits the medium’s combination of sequential
+    images and written language.
 - option: D
   error: reader-activity-only
-  note: This describes what readers do, but omits the defining coordination of sequential images and written
-    language.
+  note: This describes a reading activity but does not explain the medium’s coordinated visual and
+    written storytelling.

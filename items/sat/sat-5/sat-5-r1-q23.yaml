@@ -20,56 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: explain-method-benefit
-  concept: contrast-two-approaches
-  evidence_kind: soil-and-weather-cues
-  direction: cause
+  task_shape: complete-evidence-conclusion
+  concept: adaptive-schedule-evidence
+  evidence_kind: soil-moisture-and-weather
+  direction: evidence-to-conclusion
 passage:
   kind: text
   paragraphs:
-  - 'A city agriculture office is comparing two approaches to distributing irrigation advice. One team
-    sends growers a fixed calendar of watering dates. Another team asks growers to check soil moisture
-    before watering and to adjust the schedule after unusually hot or rainy weeks. Staff want to explain
-    why the second approach may better fit changing field conditions: ______.
-
-    The second approach may be more responsive to local conditions because'
+  - 'An agricultural extension office is comparing two ways to advise orchard managers. One plan
+    sends the same irrigation calendar to every farm in early spring. The other asks managers to
+    measure soil moisture and revise watering after unusually dry or rainy weeks. A report finds
+    that the second plan can respond to conditions that vary across orchards: ______. The report
+    therefore recommends that managers use the measurements when setting each week’s watering schedule.'
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: it asks growers to follow an unchanged calendar, even when field conditions shift during the season.
-  B: it guides watering with current soil and weather observations, rather than preset dates.
-  C: it removes field checks, even though growers need current information to adapt their watering decisions.
-  D: it guarantees equal water use on every farm, despite differences in soil, crops, and local weather.
+  A: it sends every orchard the same weekly watering dates throughout the growing season.
+  B: it adjusts watering with current soil readings and recent weather, rather than preset calendar
+    dates.
+  C: it stops field checks after managers receive the first seasonal watering schedule.
+  D: it makes farms with different soils use an identical amount of water each week.
 key: B
 support:
   quotes:
-  - The second approach may be more responsive to local conditions because
+  - The other asks managers to measure soil moisture and revise watering after unusually dry or
+    rainy weeks.
+  - A report finds that the second plan can respond to conditions that vary across orchards
 rationale:
 - type: paragraph
-  text: Choice B is correct. The passage contrasts a fixed calendar with decisions based on current moisture
-    and changing weather. This choice directly explains the approach's responsiveness.
+  text: Choice B is correct. The second plan uses measured moisture and unusual weather, so current
+    observations support the conclusion that it fits changing fields better than fixed dates.
 - type: paragraph
-  text: Choice A is incorrect. A fixed calendar describes the first approach and would not explain the
-    second approach's responsiveness.
+  text: Choice A is incorrect. That describes a fixed calendar, not the second plan.
 - type: paragraph
-  text: Choice C is incorrect. The second approach specifically asks growers to check soil moisture and
-    adjust after weather changes.
+  text: Choice C is incorrect. The second plan asks managers to check current soil moisture before
+    watering.
 - type: paragraph
-  text: Choice D is incorrect. The passage gives no guarantee about equal water use, and local adjustments
-    may produce different amounts.
+  text: Choice D is incorrect. The passage makes no claim that different farms will use equal amounts.
 distractors:
 - option: A
   error: opposite-method
-  note: A fixed calendar describes the first approach and would not explain the second approach's responsiveness.
+  note: That describes a fixed calendar, not the second plan.
 - option: C
-  error: contradicts-evidence
-  note: The second approach specifically asks growers to check soil moisture and adjust after weather
-    changes.
+  error: contradicts-method
+  note: The second plan asks managers to check current soil moisture before watering.
 - option: D
   error: unsupported-guarantee
-  note: The passage gives no guarantee about equal water use, and local adjustments may produce different
-    amounts.
+  note: The passage makes no claim that different farms will use equal amounts.

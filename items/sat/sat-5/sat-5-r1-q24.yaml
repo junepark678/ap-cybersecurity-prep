@@ -20,56 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: revise-for-audience-need
-  concept: survey-feedback
-  evidence_kind: definitions-and-navigation
-  direction: targeted-revision
+  concept: catalog-navigation-feedback
+  evidence_kind: glossary-and-catalog-navigation
+  direction: concession-and-targeted-revision
 passage:
   kind: text
   paragraphs:
-  - 'A regional pension office introduced a short guide to help residents understand annual benefit statements.
-    The guide defines terms such as contribution and adjustment, then shows where a reader can find the
-    date and amount of each payment. In a follow-up survey, many residents said the definitions helped,
-    but some still had trouble locating a particular payment among the statement''s several sections.
-    The office should revise its guide to ______.
-
-    The survey suggests that the office should revise the guide to'
+  - A municipal history center surveyed visitors after it introduced a guide to its exhibit catalog.
+    Many visitors said the glossary clarified unfamiliar archival terms, yet some still could not
+    find a photograph’s catalog entry among several sections. The center should revise the guide
+    to ______. It plans to keep the useful glossary while addressing the search problem reported
+    by visitors.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: show more clearly how to locate a specific payment within the statement.
-  B: remove all definitions because residents could not locate payments.
-  C: add more terms without changing how the statement is organized.
-  D: replace payment dates and amounts with a general description of benefits.
+  A: add a clear route from the catalog’s opening page to each photograph entry while retaining
+    its glossary.
+  B: remove the glossary and ask visitors to infer unfamiliar archival terms from individual entries.
+  C: expand the glossary with further archival terms before describing how to locate an entry.
+  D: replace individual photograph entries with a general description of the entire collection.
 key: A
 support:
   quotes:
-  - The survey suggests that the office should revise the guide to
+  - Many visitors said the glossary clarified unfamiliar archival terms, yet some still could not
+    find a photograph’s catalog entry among several sections.
 rationale:
 - type: paragraph
-  text: Choice A is correct. Residents found definitions helpful but still struggled to locate payments.
-    A clearer navigation explanation addresses the remaining difficulty.
+  text: Choice A is correct. Visitors valued the glossary yet still struggled to locate an entry.
+    A navigation aid addresses that remaining problem while preserving the useful definitions.
 - type: paragraph
-  text: Choice B is incorrect. The survey says many residents found definitions helpful, so removing them
-    would discard a successful part of the guide.
+  text: Choice B is incorrect. Many visitors said the glossary clarified terms, so removing it disregards
+    positive feedback.
 - type: paragraph
-  text: Choice C is incorrect. More definitions do not address the reported difficulty locating a payment.
+  text: Choice C is incorrect. More terminology does not address the difficulty finding a photograph’s
+    catalog entry.
 - type: paragraph
-  text: Choice D is incorrect. Readers need to locate a particular payment; removing its date and amount
-    would make that task harder.
+  text: Choice D is incorrect. A general description omits the specific entries visitors are trying
+    to locate.
 distractors:
 - option: B
-  error: overgeneralizes-feedback
-  note: The survey says many residents found definitions helpful, so removing them would discard a successful
-    part of the guide.
+  error: discards-helpful-feature
+  note: Many visitors said the glossary clarified terms, so removing it disregards positive feedback.
 - option: C
   error: misses-navigation-need
-  note: More definitions do not address the reported difficulty locating a payment.
+  note: More terminology does not address the difficulty finding a photograph’s catalog entry.
 - option: D
-  error: removes-needed-detail
-  note: Readers need to locate a particular payment; removing its date and amount would make that task
-    harder.
+  error: removes-task-information
+  note: A general description omits the specific entries visitors are trying to locate.
