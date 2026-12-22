@@ -38,7 +38,7 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: uniform
+  A: orderly
   B: recent
   C: legible
   D: decorative
@@ -51,25 +51,25 @@ rationale:
   text: Choice C is correct. “Legible” means understandable, matching the statement that the maps
     make the neighborhood’s past easier to understand.
 - type: paragraph
-  text: Choice A is incorrect. “Uniform” would mean consistent in form or character. The passage
-    instead says that combining the maps makes the neighborhood’s past easier for readers to understand;
-    the maps’ added everyday details do not make the past uniform.
+  text: Choice A is incorrect. “Orderly” would suggest that neighborhood life followed a neat
+    arrangement. The maps make the past easier to understand by recording everyday details; they
+    do not show that life itself was orderly.
 - type: paragraph
   text: Choice B is incorrect. “Recent” concerns when events occurred, while the maps provide evidence
     about earlier neighborhood life.
 - type: paragraph
-  text: Choice D is incorrect. “Decorative” describes appearance, but the marginal notes supply
-    information about neighborhood life.
+  text: Choice D is incorrect. “Decorative” describes appearance, but the well, closing day, and
+    lane name document everyday life rather than describe how the neighborhood looked.
 distractors:
 - option: A
   error: wrong-dimension
-  note: “Uniform” means consistent in form or character. The passage says the maps make the past
-    easier to understand, not more consistent.
+  note: “Orderly” would suggest that neighborhood life followed a neat arrangement. The maps make
+    the past easier to understand, but do not show that life itself was orderly.
 - option: B
   error: time-confusion
   note: “Recent” concerns when events occurred, while the maps provide evidence about earlier neighborhood
     life.
 - option: D
   error: appearance-confusion
-  note: “Decorative” describes appearance, but the marginal notes supply information about neighborhood
-    life.
+  note: “Decorative” describes appearance, but the well, closing day, and lane name document everyday
+    life rather than describe how the neighborhood looked.

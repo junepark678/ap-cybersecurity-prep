@@ -38,8 +38,8 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: familiar
-  B: ordinary
+  A: nostalgic
+  B: ominous
   C: uncanny
   D: inaccessible
 key: C
@@ -52,21 +52,22 @@ rationale:
   text: 'Choice C is correct. The ordinary bus stop is recognizable, yet its inexplicable deviations make
     it feel strangely unsettling: uncanny.'
 - type: paragraph
-  text: Choice A is incorrect. Although the bus stop remains recognizable, the unexplained changes make
-    “familiar” too broad to capture the effect.
+  text: Choice A is incorrect. The old route might prompt memories, but the passage gives no sign
+    of fond recollection; the altered timetable and bench instead unsettle the familiar scene.
 - type: paragraph
-  text: Choice B is incorrect. “Ordinary” misses the effect of the route that no longer exists and the bench
-    facing a blank wall.
+  text: Choice B is incorrect. The obsolete route and the bench facing a blank wall are odd departures
+    from routine, but they suggest no danger or threat.
 - type: paragraph
   text: Choice D is incorrect. The passage describes a familiar place, not a location that cannot be reached
     or understood.
 distractors:
 - option: A
-  error: opposite-effect
-  note: The place is recognizable, but its unexplained alterations make “familiar” too broad.
-- option: B
   error: unsupported-tone
-  note: The specific alterations make the place feel stranger than merely ordinary.
+  note: The obsolete route and oddly placed bench may be associated with the past, but the text gives
+    no warm recollection; their unexplained departures unsettle the familiar scene.
+- option: B
+  error: overstates-threat
+  note: The route and bench are strange, but neither detail signals danger; they make the setting uncanny.
 - option: D
   error: confuses-strangeness-with-access
   note: The passage describes a familiar place, not a location that cannot be reached or understood.

@@ -40,7 +40,7 @@ options:
   A: To argue that household photographs should be arranged symmetrically
   B: To compare the daughter’s preferred rooms with her father’s
   C: To show a father inviting his daughter to share a household decision
-  D: To explain why the cartographer left his profession
+  D: To show a father teaching his daughter how to position a photograph
 key: C
 support:
   quotes:
@@ -56,8 +56,8 @@ rationale:
   text: Choice B is incorrect. No room preferences are compared; the change concerns how the father
     responds to his daughter.
 - type: paragraph
-  text: Choice D is incorrect. The passage describes his habits at home and says nothing about why
-    he retired.
+  text: Choice D is incorrect. The father sets the level aside and asks his daughter where the
+    photograph should go, inviting her judgment rather than teaching her how to position it.
 distractors:
 - option: A
   error: general-prescription
@@ -67,5 +67,6 @@ distractors:
   error: unsupported-comparison
   note: No room preferences are compared; the change concerns how the father responds to his daughter.
 - option: D
-  error: wrong-event
-  note: The passage describes his habits at home and says nothing about why he retired.
+  error: misreads-character-action
+  note: He sets the level aside and asks his daughter for her judgment; he is not teaching her how
+    to position the photograph.
