@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q13
+slot:
+  number: 13
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: shifted-quadratic-inversion
+  concept: vertex-form
+  evidence_kind: function-values
+  direction: solve-for-input
+stem:
+- type: paragraph
+  text: The function is defined by \(f(x)=(x-3)^2+2\). If \(f(x)=102\), which input is greater?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Subtracting the vertical shift gives (x − 3)^2 = 100, so x − 3 = ±10 and
+    x is −7 or 13. The greater input is 13; substituting it gives f(13) = 102. Expanding gives x² − 6x
+    − 91 = 0 = (x − 13)(x + 7), confirming both inputs.
+- type: paragraph
+  text: Choice A is incorrect. The negative square-root branch gives x − 3 = −10, hence x = −7, but the
+    question asks for the greater input.
+- type: paragraph
+  text: Choice B is incorrect. Taking the square root gives a distance of 10 from the vertex; reporting
+    that distance as x omits the horizontal shift.
+- type: paragraph
+  text: Choice C is incorrect. Uses the positive distance 10 but subtracts the horizontal shift, giving
+    10 − 3 = 7; this does not identify the greater input.
+distractors:
+- option: A
+  error: selects-smaller-preimage
+  note: The negative square-root branch gives x − 3 = −10, hence x = −7, but the question asks for the
+    greater input.
+- option: B
+  error: reports-distance-from-vertex
+  note: Taking the square root gives a distance of 10 from the vertex; reporting that distance as x omits
+    the horizontal shift.
+- option: C
+  error: subtracts-shift-instead-of-adding
+  note: Uses the positive distance 10 but subtracts the horizontal shift, giving 10 − 3 = 7; this does
+    not identify the greater input.
+skeleton: Evaluate an inverse quadratic relation and select the larger preimage.
+params:
+  h: 3
+  k: 2
+  v: 102
+task: which input is greater?
+bindings:
+- in: stem
+  text: The function is defined by \(f(x)=(x-<<h>>)^2+<<k>>\). If \(f(x)=<<v>>\), which input is greater?
+options:
+  A: −7
+  B: '7'
+  C: '10'
+  D: '13'
+key: D
