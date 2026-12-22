@@ -37,7 +37,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Counting six input units from −1 to 4 instead of five gives \(4+5(6)=34\).
 - type: paragraph
-  text: Choice C is incorrect. Counting the five steps to 4 and then adding the two-step known interval again gives \(4+5(5+3)=44\).
+  text: Choice C is incorrect. Counting the five input units from −1 to 4 and then adding the three-unit known interval from −1 to 2 again gives \(4+5(5+3)=44\).
 - type: paragraph
   text: Choice D is incorrect. Counting nine steps from −1 to 4 rather than five gives \(4+5(9)=49\).
 distractors:
@@ -46,7 +46,7 @@ distractors:
   note: Counts six input units from −1 to 4 instead of five, calculating 4+5(6)=34.
 - option: C
   error: double-counts-known-interval
-  note: Adds the two-step known interval to the five-step target interval, calculating 4+5(5+3)=44.
+  note: Adds the three-unit known interval from −1 to 2 to the five-unit target interval from −1 to 4, calculating 4+5(5+3)=44.
 - option: D
   error: counts-four-extra-steps
   note: Counts nine input units rather than five, calculating 4+5(9)=49.
