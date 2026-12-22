@@ -50,27 +50,28 @@ support:
   convention: past-perfect-for-earlier-completed-action
 rationale:
 - type: paragraph
-  text: Choice B is correct. A dated photograph shows the charcoal marks were already finished on
-    Monday; the finer-tool border work happened on Thursday, so the earlier completed action takes
-    the past perfect.
+  text: Choice B is correct. The dated photograph places the completed charcoal work on Monday,
+    before the Thursday border work. The past perfect marks that earlier completed action.
 - type: paragraph
-  text: Choice A is incorrect. The present tense does not fit the past-tense narrative or the dated
-    Monday photograph.
+  text: Choice A is incorrect. The present tense does not fit the past-tense sequence established
+    by the dated Monday photograph and Thursday work.
 - type: paragraph
-  text: Choice C is incorrect. The photograph shows the charcoal marks were finished before Thursday,
-    not still in progress when she sharpened the border.
+  text: Choice C is incorrect. The photograph establishes that the marks were finished Monday, so
+    they were not still in progress when Thursday work began.
 - type: paragraph
-  text: Choice D is incorrect. Would mark suggests a hypothetical or habitual action, but the passage
-    dates one completed preparation.
+  text: Choice D is incorrect. Read prospectively from the past Thursday viewpoint, would mark places
+    the marking later than Thursday work; the dated photograph establishes it was already finished
+    Monday.
 distractors:
 - option: A
   error: tense-shift
-  note: The present tense does not fit the past-tense narrative or the dated Monday photograph.
+  note: The present tense does not fit the past-tense sequence established by the dated Monday photograph
+    and Thursday work.
 - option: C
   error: aspect-sequence-mismatch
-  note: The photograph shows the charcoal marks were finished before Thursday, not still in progress
-    when she sharpened the border.
+  note: The photograph establishes that the marks were finished Monday, so they were not still in
+    progress when Thursday work began.
 - option: D
-  error: conditional-mood
-  note: Would mark suggests a hypothetical or habitual action, but the passage dates one completed
-    preparation.
+  error: future-in-past-mismatch
+  note: Read prospectively from the past Thursday viewpoint, would mark places the marking later
+    than Thursday work; the dated photograph establishes it was already finished Monday.

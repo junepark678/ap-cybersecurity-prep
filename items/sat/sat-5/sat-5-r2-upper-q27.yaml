@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: invite-stream-monitoring-contribution
+  concept: invite-monitoring-with-measurement-contribution
   evidence_kind: notes-actions-and-purpose
   direction: call-to-participate
 passage:
@@ -43,12 +43,15 @@ stem:
 options:
   A: Join the project and record rainfall at three marked stream sites each month for runoff research.
   B: Join the stream study and submit monthly temperature and turbidity readings for runoff research.
-  C: A university lab will use the records to assess how runoff affects stream conditions.
+  C: Join the yearlong stream-monitoring project and help the university lab study runoff after
+    storms.
   D: The watershed database will receive readings gathered at three marked sites.
 key: B
 support:
   quotes:
+  - The science club is inviting students to join a yearlong stream-monitoring project.
   - Members will measure water temperature and turbidity at three marked sites once each month.
+  - A university lab will compare the records to assess how runoff after storms affects stream conditions.
   notes:
   - 1
   - 2
@@ -56,25 +59,27 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice B is correct. This invites students, identifies their measurement contribution, and
-    connects it to the stated research purpose.
+  text: Choice B is correct. This invites participation, specifies the monthly measurements members
+    will make, and gives their purpose in the runoff study.
 - type: paragraph
-  text: Choice A is incorrect. This is an invitation, but it substitutes rainfall for the specified
-    water-temperature and turbidity measurements.
+  text: Choice A is incorrect. This invites members but assigns rainfall recording; note 2 specifies
+    water temperature and turbidity.
 - type: paragraph
-  text: Choice C is incorrect. This gives the lab’s research purpose but omits the invitation and
-    what members will contribute.
+  text: Choice C is incorrect. This is a credible invitation and gives the research purpose from
+    notes 1 and 4, but does not explain what members will contribute.
 - type: paragraph
-  text: Choice D is incorrect. This describes the records and sites but omits an invitation and
-    the members’ specific contribution.
+  text: Choice D is incorrect. This describes where readings go and where they are collected, but
+    does not invite members or identify their specific measurements.
 distractors:
 - option: A
   error: wrong-measurement
-  note: This is an invitation, but it substitutes rainfall for the specified water-temperature and
-    turbidity measurements.
+  note: This invites members but assigns rainfall recording; note 2 specifies water temperature
+    and turbidity.
 - option: C
-  error: purpose-without-participant-role
-  note: This gives the lab’s research purpose but omits the invitation and what members will contribute.
+  error: contribution-unspecified
+  note: This is a credible invitation and gives the research purpose from notes 1 and 4, but does
+    not explain what members will contribute.
 - option: D
-  error: records-without-invitation
-  note: This describes the records and sites but omits an invitation and the members’ specific contribution.
+  error: invitation-and-role-omitted
+  note: This describes where readings go and where they are collected, but does not invite members
+    or identify their specific measurements.
