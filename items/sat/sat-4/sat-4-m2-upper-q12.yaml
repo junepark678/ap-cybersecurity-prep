@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q12
+slot:
+  number: 12
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: percentage-increase-total
+  concept: percent-of-quantity
+  evidence_kind: contextual-numeric-data
+  direction: find-new-amount
+stem:
+- type: paragraph
+  text: A wildlife reserve recorded 46800 visitors last year. This year, the count is projected to be
+    18% higher. What is the projected number of visitors this year?
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. The increase is 46,800 × 0.18 = 8,424 visitors, so the projected total is
+    46,800 + 8,424 = 55,224. Equivalently, multiply directly by the growth factor: 46,800 × 1.18 = 55,224.'
+- type: paragraph
+  text: Choice A is incorrect. Uses the prior-year count without applying the stated increase, so it reports
+    46,800.
+- type: paragraph
+  text: 'Choice C is incorrect. Uses a 19% increase instead: 46,800 × 1.19 = 55,692.'
+- type: paragraph
+  text: 'Choice D is incorrect. Uses a 20% increase instead: 46,800 × 1.20 = 56,160.'
+distractors:
+- option: A
+  error: omits-percentage-change
+  note: Uses the prior-year count without applying the stated increase, so it reports 46,800.
+- option: C
+  error: uses-nineteen-percent
+  note: 'Uses a 19% increase: 46,800 × 1.19 = 55,692.'
+- option: D
+  error: uses-twenty-percent
+  note: 'Uses a 20% increase: 46,800 × 1.20 = 56,160.'
+skeleton: Calculate a percentage increase from a contextual baseline, then add the increase to the baseline.
+params:
+  prior: 46800
+  increase: 18
+task: What is the projected number of visitors this year?
+bindings:
+- in: stem
+  text: A wildlife reserve recorded <<prior>> visitors last year. This year, the count is projected to
+    be <<increase>>% higher. What is the projected number of visitors this year?
+options:
+  A: 46,800
+  B: 55,224
+  C: 55,692
+  D: 56,160
+key: B
+calculator_path:
+- op: evaluate
+  expr: 46800*18/100
+  reads: '8424'
+- op: evaluate
+  expr: 46800+8424
+  reads: '55224'
