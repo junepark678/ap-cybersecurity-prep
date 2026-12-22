@@ -37,18 +37,18 @@ rationale:
     larger solution is 5. Algebraically, moving the right side to the left gives \(x^2-8x+15=0=(x-3)(x-5)\);
     its roots are 3 and 5, and the larger is 5.
 - type: paragraph
-  text: Choice A is incorrect. It subtracts the visible constants 4−3 and mistakes that difference for a root.
+  text: Choice A is incorrect. It is the smaller intersection, 3; the question asks for the larger one.
 - type: paragraph
   text: Choice C is incorrect. It adds the left-side constants 5+4 and mistakes that sum for a root.
 - type: paragraph
   text: Choice D is incorrect. It squares the constant 4 to get 16 instead of solving the equation.
 distractors:
 - option: A
-  error: subtracts-visible-constants
-  note: Subtracts the visible constants 4−3 and mistakes that difference for a root.
+  error: selects-smaller-intersection
+  note: Finds both intersections but selects the smaller root, 3, instead of the larger root.
 - option: C
   error: adds-left-side-constants
-  note: Adds the left-side constants 5+4 and mistakes that sum for a root.
+  note: Adds the magnitude of the linear coefficient 5 to the constant 4 and mistakes the sum 9 for a root.
 - option: D
   error: squares-visible-constant
   note: Squares the constant 4 to get 16 instead of solving the equation.
@@ -64,7 +64,7 @@ bindings:
 - in: stem
   text: For the equation \(x^<<power>>-<<a>>x+<<b>>=<<c>>x-<<d>>\), what is the larger real solution?
 options:
-  A: '1'
+  A: '3'
   B: '5'
   C: '9'
   D: '16'

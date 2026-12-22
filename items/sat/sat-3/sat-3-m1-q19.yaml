@@ -65,7 +65,7 @@ task: Find \(\tan A\).
 bindings:
 - in: figure
   at: title
-  text: Right triangle with a marked angle
+  text: Right triangle ABC
 - in: figure
   at: segments.ab.label
   text: <<hyp>>
@@ -81,8 +81,5 @@ key: D
 figure:
   spec: figures/sat-3-m1-q19.fig.yaml
   svg: figures/sat-3-m1-q19.svg
-  alt: 'Diagram: Right triangle with a marked angle. It shows 3 labelled points, 3 segments and 1 marked
-    angle.'
-  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
-    AB is labelled 25. Segment AC is labelled 7. Segment BC has no label. Angle ACB is marked as a right
-    angle.
+  alt: 'Diagram: Right triangle ABC. It shows 3 labelled points, 3 segments and 1 marked angle.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment AB is labelled 25. Segment AC is labelled 7. Segment BC has no label. Angle ACB is marked as a right angle.

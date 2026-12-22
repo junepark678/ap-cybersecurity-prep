@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-3-m1-q19
 kind: geometry
-title: Right triangle with a marked angle
+title: Right triangle ABC
 scale: 18
 points:
 - id: A

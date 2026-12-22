@@ -14,26 +14,38 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q17") if item is None else item
-    h, k, near, nearval, far = checks.inputs(
+    h, k, near, nearval, mirror, mirrorval, far = checks.inputs(
         item,
         "h",
         "k",
         "near",
         "nearval",
+        "mirror",
+        "mirrorval",
         "far",
         task="What is \\(g(-1)\\)?",
         bindings=[
             checks.bound(
                 "stem",
-                r"A function is defined by \(g(x)=a(x-h)^2+k\), where \(g(<<h>>)=<<k>>\) and \(g(<<near>>)=<<nearval>>\). What is \(g(<<far>>)\)?",  # noqa: E501
+                r"A function is defined by \(g(x)=a(x-h)^2+k\), where \(g(<<h>>)=<<k>>\), "
+                r"\(g(<<near>>)=<<nearval>>\), and \(g(<<mirror>>)=<<mirrorval>>\). "
+                r"What is \(g(<<far>>)\)?",
             )
         ],
     )
-    a = (nearval - k) / (near - h) ** 2
-    first = a * (far - h) ** 2 + k
-    second = k + (nearval - k) * (far - h) ** 2 / (near - h) ** 2
+    checks.need((mirror + near) / 2 == h, "equal outputs do not establish the stated axis")
+    checks.need(mirrorval == nearval and mirrorval != k, "symmetry data do not force a unique axis")
+    # Equal values at distinct inputs force h to their midpoint for a nonconstant quadratic.
+    axis = (mirror + near) / 2
+    vertex_value = k
+    a = (nearval - vertex_value) / (near - axis) ** 2
+    first = a * (far - axis) ** 2 + vertex_value
+    second = vertex_value + (nearval - vertex_value) * (far - axis) ** 2 / (near - axis) ** 2
     key = checks.entry_checks(item, [first])
-    checks.need(first == second and a == 3, "independent vertex-form calculations disagree")
+    checks.need(
+        first == second and a == 3 and axis == h and first == 23,
+        "uniqueness or evaluation check failed",
+    )
     wrong = {
         "wrong-distance": k + a,
         "omits-vertical-shift": a * (far - h) ** 2,
@@ -51,13 +63,12 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q18") if item is None else item
-    a1, b1, c1, a2, b2, c2, p, q = checks.inputs(
+    a1, b1, c1, a2, c2, p, q = checks.inputs(
         item,
         "a1",
         "b1",
         "c1",
         "a2",
-        "b2",
         "c2",
         "p",
         "q",
@@ -65,10 +76,11 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                r"The system \(<<a1>>x+<<b1>>y=<<c1>>\) and \(<<a2>>x+<<b2>>y=<<c2>>\) has solution \((x,y)\). What is \(<<p>>x+<<q>>y\)?",  # noqa: E501,
+                r"The system \(<<a1>>x+<<b1>>y=<<c1>>\) and \(<<a2>>x-y=<<c2>>\) has solution \((x,y)\). What is \(<<p>>x+<<q>>y\)?",  # noqa: E501,
             )
         ],
     )
+    b2 = Fraction(-1)
     det = a1 * b2 - a2 * b1
     x = (c1 * b2 - c2 * b1) / det
     y = (a1 * c2 - a2 * c1) / det
@@ -83,9 +95,9 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     for d in item["distractors"]:
         expect = {
-            "uses-x-only": p * x - y,
+            "uses-minus-y": p * x - y,
             "coefficient-slip": p * x + 2 * y,
-            "adds-y-term-twice": p * x + q * y + 2 * y,
+            "adds-y-term-twice": p * x + 2 * q * y,
         }[d["error"]]
         checks.need(Fraction(d["value"]) == expect, f"unreproduced {d['error']}")
     return checks.record(
@@ -104,7 +116,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "leg",
         task="Find \\(\\tan A\\).",
         bindings=[
-            checks.bound("figure", "Right triangle with a marked angle", "title"),
+            checks.bound("figure", "Right triangle ABC", "title"),
             checks.bound("figure", "<<hyp>>", "segments.ab.label"),
             checks.bound("figure", "<<leg>>", "segments.ac.label"),
         ],
@@ -246,11 +258,17 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     # Coefficients in the stated quadratic are fixed by the bound inputs.
     A = power
     checks.need(A == 2, "expected a quadratic")
-    roots = [Fraction(3), Fraction(5)]
+    roots = []
     lead = Fraction(1)
     linear = -(a + c)
     const = b + d
     disc = linear * linear - 4 * lead * const
+    checks.need(disc >= 0, "equation has no real intersections")
+    import math
+
+    root_disc = Fraction(math.isqrt(disc.numerator))
+    checks.need(root_disc**2 == disc, "expected exact integer intersections")
+    roots = sorted([(-linear - root_disc) / (2 * lead), (-linear + root_disc) / (2 * lead)])
     checks.need(
         sum(roots) == -linear / lead
         and roots[0] * roots[1] == const / lead
@@ -262,16 +280,25 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [letter for letter, v in opts.items() if v == value])
     for dd in item["distractors"]:
         expected = {
-            "subtracts-visible-constants": b - c,
-            "adds-left-side-constants": a + b,
+            "selects-smaller-intersection": Fraction(3),
+            "adds-left-side-constants": abs(a) + b,
             "squares-visible-constant": b**2,
         }[dd["error"]]
         checks.need(opts[dd["option"]] == expected, f"unreproduced {dd['error']}")
-    checks.need(d == 11 and disc == 4, "calculator graph roots do not match parameters")
+    checks.need(
+        d == 11 and disc == 4 and roots == [3, 5],
+        "calculator graph roots do not match parameters",
+    )
+    checks.need(
+        item["calculator_path"][0]["expr"] == "x^2-8*x+15"
+        and const == b + d
+        and linear == -(a + c),
+        "calculator plot does not derive from stem values",
+    )
     return checks.record(
         "exact",
         f"roots {roots}; larger {value}",
-        ["factor and select larger root", "Vieta relations and substitution"],
+        ["quadratic formula and select larger root", "Vieta relations and substitution"],
     )
 
 
@@ -374,3 +401,39 @@ def test_changed_q22_composition_fails() -> None:
 
     with pytest.raises(checks.CheckFailure):
         q22(item)
+
+
+def test_changed_q18_param_fails() -> None:
+    item = checks.load("sat-3-m1-q18")
+    item["params"]["c1"] = 17
+    import pytest
+
+    with pytest.raises(checks.CheckFailure):
+        q18(item)
+
+
+def test_changed_q19_figure_label_fails() -> None:
+    item = checks.load("sat-3-m1-q19")
+    item["params"]["leg"] = 8
+    import pytest
+
+    with pytest.raises(checks.CheckFailure):
+        q19(item)
+
+
+def test_changed_q21_key_fails() -> None:
+    item = checks.load("sat-3-m1-q21")
+    item["key"] = "A"
+    import pytest
+
+    with pytest.raises(checks.CheckFailure):
+        q21(item)
+
+
+def test_changed_q21_param_fails() -> None:
+    item = checks.load("sat-3-m1-q21")
+    item["params"]["d"] = 10
+    import pytest
+
+    with pytest.raises(checks.CheckFailure):
+        q21(item)
