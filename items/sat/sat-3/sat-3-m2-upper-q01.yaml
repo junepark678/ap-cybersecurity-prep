@@ -35,18 +35,18 @@ rationale:
 - type: paragraph
   text: Choice B is correct. The horizontal line y = 2 meets the graph of y = |x − 5| where |x − 5| = 2, at x = 3 and x = 7. Their sum is 3 + 7 = 10. The symmetry about x = 5 also gives the sum as 2 × 5 = 10.
 - type: paragraph
-  text: Choice A is incorrect. Reports the positive intersection input, 7, instead of adding both intersection inputs.
+  text: Choice A is incorrect. Reports only the larger intersection input, 7, instead of adding both intersection inputs.
 - type: paragraph
-  text: "Choice C is incorrect. Adds the line height twice to the positive intersection input: 7 + 2 + 2 = 11."
+  text: "Choice C is incorrect. Adds both y-coordinates to the larger intersection input: 7 + 2 + 2 = 11."
 - type: paragraph
   text: Choice D is incorrect. Adds the line height, 2, to the correct input sum, 10.
 distractors:
 - option: A
   error: reports-right-intersection-only
-  note: "Reports only the positive intersection input: 7."
+  note: "Reports only the larger intersection input: 7."
 - option: C
   error: adds-line-height-twice-to-right-input
-  note: "Adds the line height twice to the positive intersection input: 7 + 2 + 2 = 11."
+  note: "Adds both y-coordinates to the larger intersection input: 7 + 2 + 2 = 11."
 - option: D
   error: adds-line-height-to-input-sum
   note: "Adds the line height to the input sum: 10 + 2 = 12."
@@ -72,5 +72,11 @@ calculator_path:
   expr: '2'
   reads: horizontal line y = 2
 - op: evaluate
-  expr: (5-2)+(5+2)
-  reads: 'sum of intersection inputs: (5 − 2) + (5 + 2) = 10'
+  expr: 5-2
+  reads: the plots intersect at x = 3 on the left, since |3 − 5| = 2
+- op: evaluate
+  expr: 5+2
+  reads: the plots intersect at x = 7 on the right, since |7 − 5| = 2
+- op: evaluate
+  expr: 3+7
+  reads: 'add the two intersection inputs: 3 + 7 = 10'

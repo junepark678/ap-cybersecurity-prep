@@ -49,8 +49,16 @@ def check_q01(i: dict[str, Any]) -> dict[str, Any]:
     )
     need(
         [step["expr"] for step in i["calculator_path"]]
-        == ["abs(x-5)", "2", "(5-2)+(5+2)"],
+        == ["abs(x-5)", "2", "5-2", "5+2", "3+7"],
         "calculator path differs",
+    )
+    need(
+        [step["reads"] for step in i["calculator_path"]][2:4]
+        == [
+            "the plots intersect at x = 3 on the left, since |3 − 5| = 2",
+            "the plots intersect at x = 7 on the right, since |7 − 5| = 2",
+        ],
+        "intersection reads differ",
     )
     return record(
         "exact",

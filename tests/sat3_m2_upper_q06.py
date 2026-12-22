@@ -67,15 +67,15 @@ def check_q07() -> dict:
         "vertex",
         "shift",
         task=(
-            "What is the difference between the absolute changes in f over the intervals "
-            "from x = 0 to x = 2 and from x = 2 to x = 6?"
+            "How much greater is the absolute change in f from x = 2 to x = 6 than the "
+            "absolute change from x = 0 to x = 2?"
         ),
         bindings=[
             c.bound(
                 "stem",
-                "What is the difference between the absolute changes in f over the intervals "
-                "from x = <<left_x>> to x = <<vertex_x>> and from x = <<vertex_x>> "
-                "to x = <<right_x>>?",
+                "How much greater is the absolute change in f from x = <<vertex_x>> to "
+                "x = <<right_x>> than the absolute change from x = <<left_x>> to "
+                "x = <<vertex_x>>?",
             ),
             c.bound("figure", "abs(x-<<vertex>>)+<<shift>>", "curves.f.expr"),
             c.bound("figure", "f", "curves.f.label"),
@@ -87,7 +87,7 @@ def check_q07() -> dict:
     expr = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
     y_left, y_vertex, y_right = expr(F(left_x)), expr(F(vertex_x)), expr(F(right_x))
     left_change, right_change = abs(y_vertex - y_left), abs(y_right - y_vertex)
-    difference = abs(left_change - right_change)
+    difference = right_change - left_change
     c.need((y_left, y_vertex, y_right) == (3, 1, 5), "marked points differ from source curve")
     c.need(
         (
@@ -98,7 +98,7 @@ def check_q07() -> dict:
         == (y_left, y_vertex, y_right),
         "absolute-distance calculation differs",
     )
-    c.need((left_change, right_change, difference) == (2, 4, 2), "absolute changes differ")
+    c.need((left_change, right_change, difference) == (2, 4, 2), "ordered absolute changes differ")
     c.need(
         (left_change + right_change, right_change, y_right) == (6, 4, 5),
         "distractors do not reproduce",
