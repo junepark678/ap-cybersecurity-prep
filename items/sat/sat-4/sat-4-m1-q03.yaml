@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q03
+slot:
+  number: 3
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: randomized-study-rate-comparison
+  concept: evaluating-experimental-claim
+  evidence_kind: group-outcome-rates
+  direction: practice-group-difference
+stem:
+- type: paragraph
+  text: In a randomized study, 30 of 40 participants assigned to a practice program passed a skills check.
+    In a comparison group, 24 of 40 passed. By how many percentage points was the pass rate higher in
+    the practice group?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The practice group pass rate was 30/40 = 75%, and the comparison group rate
+    was 24/40 = 60%. The difference is 75% − 60% = 15 percentage points. Since participants were randomly
+    assigned, these results support the claim that the practice program increased the pass rate in this
+    study; they do not establish the same effect for every population.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts the counts to get 6, then divides by the comparison group total,
+    60, obtaining 6/60 = 10%.
+- type: paragraph
+  text: 'Choice C is incorrect. Divides the six-pass count gap by the 16 participants who did not pass
+    in the comparison group: 6/16 = 37.5%, which rounds to 38%.'
+- type: paragraph
+  text: Choice D is incorrect. Incorrectly computes the comparison rate as 32% (24/75), then subtracts
+    32 from 75 to get 43 percentage points.
+distractors:
+- option: A
+  error: uses-wrong-denominator
+  note: Subtracts the counts to get 6, then divides by the comparison group total, 60, obtaining 6/60
+    = 10%.
+- option: C
+  error: uses-failure-denominator
+  note: 'Divides the six-pass count gap by the 16 participants who did not pass in the comparison group:
+    6/16 = 37.5%, which rounds to 38%.'
+- option: D
+  error: misstates-comparison-rate
+  note: Incorrectly computes the comparison rate as 32% (24/75), then subtracts 32 from 75 to get 43 percentage
+    points.
+skeleton: Compute each group’s pass percentage from its own total, then subtract the comparison rate from
+  the practice rate. Random assignment supports evaluating a causal claim.
+params:
+  practice_pass: 30
+  practice_total: 40
+  comparison_pass: 24
+  comparison_total: 40
+task: By how many percentage points was the pass rate higher in the practice group?
+bindings:
+- in: stem
+  text: In a randomized study, <<practice_pass>> of <<practice_total>> participants assigned to a practice
+    program passed a skills check. In a comparison group, <<comparison_pass>> of <<comparison_total>>
+    passed. By how many percentage points was the pass rate higher in the practice group?
+options:
+  A: '10'
+  B: '15'
+  C: '38'
+  D: '43'
+key: B
