@@ -30,10 +30,10 @@ fingerprint:
   direction: find-minimum-value
 stem:
 - type: paragraph
-  text: A function is defined by \(f(x)=(x-3)^{2}+k(x-3)+43\), where \(k\) is a constant. If \(f(4)=56\) and \(f(6)=88\), what is the minimum value of \(f(x)\)?
+  text: A function is defined by \(f(x)=(x-3)^{2}+k(x-3)+c\), where \(k\) and \(c\) are constants. If \(f(4)=56\) and \(f(6)=88\), what is the minimum value of \(f(x)\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The two reported outputs give \(f(6)-f(4)=88-56=32\). The squared terms differ by \(3^2-1^2=8\), so \(2k=32-8=24\) and \(k=12\). Thus \(f(x)=(x-3)^2+12(x-3)+43=((x-3)+6)^2+7\), whose minimum is 7.
+  text: 'Choice B is correct. Subtracting the reported outputs eliminates \(c\): \(f(6)-f(4)=88-56=32\). The squared terms differ by \(3^2-1^2=8\), so \(2k=32-8=24\) and \(k=12\). Using either reading, \(f(4)=1+12+c=56\), so \(c=43\). Then \(f(x)=(x-3)^2+12(x-3)+43=((x-3)+6)^2+7\), whose minimum is 7.'
 - type: paragraph
   text: Choice A is incorrect. Using 12²/2 = 72 instead of the square correction (12/2)² = 36 gives 43 − 72 = −29.
 - type: paragraph
@@ -54,7 +54,6 @@ skeleton: Rewrite a quadratic function in vertex form and determine its minimum 
 params:
   h: 3
   pow: 2
-  c: 43
   x1: 4
   x2: 6
   y1: 56
@@ -62,7 +61,7 @@ params:
 task: If \(f(4)=56\) and \(f(6)=88\), what is the minimum value of \(f(x)\)?
 bindings:
 - in: stem
-  text: A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+k(x-<<h>>)+<<c>>\), where \(k\) is a constant. If \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\), what is the minimum value of \(f(x)\)?
+  text: A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+k(x-<<h>>)+c\), where \(k\) and \(c\) are constants. If \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\), what is the minimum value of \(f(x)\)?
 options:
   A: '-29'
   B: '7'
