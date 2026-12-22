@@ -30,12 +30,12 @@ fingerprint:
   direction: find-discriminant
 stem:
 - type: paragraph
-  text: For the equation \((x-3)^2=4\), what is the discriminant of the equivalent quadratic equation?
+  text: Write \((x-3)^2=4\) in the form x² + bx + c = 0. What is the discriminant b² − 4c of this normalized equation?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Expansion gives x² − 6x + 5 = 0, so a = 1, b = −6, and c = 5. Thus b² − 4ac
-    = 36 − 20 = 16. As a check, the squared equation has roots 1 and 5; for a monic quadratic the discriminant
-    is the square of their difference, (5 − 1)² = 16.
+  text: Choice C is correct. Expanding and moving 4 to the left gives x² − 6x + 5 = 0, so b = −6 and c = 5.
+    The requested discriminant is b² − 4c = 36 − 20 = 16. As a check, the roots are 1 and 5, whose difference
+    squared is (5 − 1)² = 16.
 - type: paragraph
   text: Choice A is incorrect. Reports the magnitude of the linear coefficient, |−6|, instead of evaluating
     the discriminant.
@@ -59,11 +59,11 @@ params:
   h: 3
   p: 2
   r: 4
-task: what is the discriminant of the equivalent quadratic equation?
+  zero: 0
+task: What is the discriminant b² − 4c of this normalized equation?
 bindings:
 - in: stem
-  text: For the equation \((x-<<h>>)^<<p>>=<<r>>\), what is the discriminant of the equivalent quadratic
-    equation?
+  text: Write \((x-<<h>>)^<<p>>=<<r>>\) in the form x² + bx + c = <<zero>>. What is the discriminant b² − 4c of this normalized equation?
 options:
   A: '6'
   B: '11'

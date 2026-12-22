@@ -45,13 +45,14 @@ def check_q06() -> dict:
 
 def check_q07() -> dict:
     i = c.load("sat-3-m2-lower-q07")
-    lx, rx, vx, minimum = c.inputs(
+    lx, rx, vx, minimum, scale = c.inputs(
         i,
         "left_x",
         "right_x",
         "vertex_x",
         "minimum",
-        task="What is the value of f(1) × f(5)?",
+        "scale",
+        task="What is the value of f(0) × f(5)?",
         bindings=[
             c.bound(
                 "stem",
@@ -60,7 +61,20 @@ def check_q07() -> dict:
                     "f(<<left_x>>) × f(<<right_x>>)?"
                 ),
             ),
-            c.bound("figure", "(x-<<vertex_x>>)*(x-<<vertex_x>>)+<<minimum>>", "curves.f.expr"),
+            c.bound(
+                "stem",
+                (
+                    "At consecutive integer x-values from the left edge of the "
+                    "graph to the right edge, "
+                    "f has values eleven, five, three, five, eleven, twenty-one, and thirty-five, "
+                    "respectively."
+                ),
+            ),
+            c.bound(
+                "figure",
+                "<<scale>>*(x-<<vertex_x>>)*(x-<<vertex_x>>)+<<minimum>>",
+                "curves.f.expr",
+            ),
             c.bound("figure", "f", "curves.f.label"),
         ],
     )
@@ -68,15 +82,15 @@ def check_q07() -> dict:
     svg = (c.ITEMS_ROOT / "sat-3" / i["figure"]["svg"]).read_text(encoding="utf-8")
     c.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from source graphic")
     expr = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
-    f1, f5 = expr(F(lx)), expr(F(rx))
-    product = f1 * f5
+    fleft, fright = expr(F(lx)), expr(F(rx))
+    product = fleft * fright
     c.need(
-        (F(minimum) + (lx - vx) ** 2) * (F(minimum) + (rx - vx) ** 2) == product,
-        "vertex method differs",
+        (F(minimum) + scale * (lx - vx) ** 2) * (F(minimum) + scale * (rx - vx) ** 2) == product,
+        "vertex-distance method differs",
     )
-    c.need(product == 25, "graph values differ")
+    c.need((fleft, fright, product) == (11, 21, 231), "graph readings or product differ")
     c.need(
-        [F(10), F(5), F(16)] == [f1 + f5, f1, (lx - vx) ** 2 * (rx - vx) ** 2],
+        [F(32), F(11), F(36)] == [fleft + fright, fleft, (lx - vx) ** 2 * (rx - vx) ** 2],
         "distractors do not reproduce",
     )
     key = c.entry_checks(i, [product])
@@ -107,7 +121,7 @@ def check_q08() -> dict:
     c.need(answer + 1 == hi and not answer + 1 < hi, "greatest integer check failed")
     opts = c.numeric_options(i)
     c.keyed(i, [letter for letter, value in opts.items() if value == answer])
-    c.need(opts["A"] == -9 and opts["B"] == -4 and opts["C"] == 1, "distractors do not reproduce")
+    c.need(opts["A"] == -2 and opts["B"] == 0 and opts["C"] == 3, "distractors do not reproduce")
     return c.record("exact", "intersect bounds", ["isolate inequalities", "integer-bound check"])
 
 
@@ -137,22 +151,24 @@ def check_q09() -> dict:
 
 def check_q10() -> dict:
     i = c.load("sat-3-m2-lower-q10")
-    h, p, r = c.inputs(
+    h, p, r, zero = c.inputs(
         i,
         "h",
         "p",
         "r",
-        task="what is the discriminant of the equivalent quadratic equation?",
+        "zero",
+        task="What is the discriminant b² − 4c of this normalized equation?",
         bindings=[
             c.bound(
                 "stem",
                 (
-                    r"For the equation \((x-<<h>>)^<<p>>=<<r>>\), what is the discriminant "
-                    "of the equivalent quadratic equation?"
+                    r"Write \((x-<<h>>)^<<p>>=<<r>>\) in the form x² + bx + c = <<zero>>. "
+                    "What is the discriminant b² − 4c of this normalized equation?"
                 ),
             )
         ],
     )
+    c.need(p == 2 and zero == 0, "normalization form differs")
     # p=2; expand to x²-2hx+h²-r.
     a, b, d = F(1), F(-2 * h), F(h * h - r)
     disc = b * b - 4 * a * d
@@ -199,7 +215,7 @@ def test_all_five_assigned_items_pass() -> None:
     ("item", "old", "new"),
     [
         ("sat-3-m2-lower-q06.yaml", "revenue: 22", "revenue: 23"),
-        ("sat-3-m2-lower-q07.yaml", "minimum: 1", "minimum: 2"),
+        ("sat-3-m2-lower-q07.yaml", "minimum: 3", "minimum: 4"),
         ("sat-3-m2-lower-q08.yaml", "upper: 5", "upper: 6"),
         ("sat-3-m2-lower-q09.yaml", "circumference: 10", "circumference: 11"),
         ("sat-3-m2-lower-q10.yaml", "h: 3", "h: 4"),
@@ -216,7 +232,7 @@ def test_changed_param_fails(copied_items: Path, item: str, old: str, new: str) 
     ("item", "old", "new"),
     [
         ("sat-3-m2-lower-q06.yaml", "- '2'", "- '3'"),
-        ("sat-3-m2-lower-q07.yaml", "- '25'", "- '26'"),
+        ("sat-3-m2-lower-q07.yaml", "- '231'", "- '232'"),
         ("sat-3-m2-lower-q08.yaml", "key: D", "key: C"),
         ("sat-3-m2-lower-q09.yaml", "key: C", "key: D"),
         ("sat-3-m2-lower-q10.yaml", "key: C", "key: B"),

@@ -8,18 +8,18 @@ window:
   - 6
   y:
   - 0
-  - 11
+  - 40
 grid:
   step: 1
 label_every: 1
 scale: 35
 curves:
 - id: f
-  expr: (x-3)*(x-3)+1
+  expr: 2*(x-2)*(x-2)+3
   domain:
   - 0
   - 6
   label:
     text: f
-    x: 5
-    y: 5
+    x: 4
+    y: 20
