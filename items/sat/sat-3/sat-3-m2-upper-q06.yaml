@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q06
+slot:
+  number: 6
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-ticket-type-count-from-total-and-revenue
+  concept: linear-system-elimination
+  evidence_kind: contextual-quantity-and-value
+  direction: find-one-variable
+stem:
+- type: paragraph
+  text: At a school event, each adult ticket costs \(5\) dollars and each student ticket costs \(3\) dollars.
+    A total of \(17\) tickets are sold for \(67\) dollars.
+- type: paragraph
+  text: How many adult tickets were sold?
+rationale:
+- type: paragraph
+  text: Let a be the number of adult tickets and s the number of student tickets. The totals give a+s=17
+    and 5a+3s=67. Multiplying the first equation by 3 gives 3a+3s=51; subtracting it from the revenue
+    equation gives 2a=16, so a=8. Independently, substitution gives 5a+3(17−a)=67, hence 2a+51=67 and
+    a=8.
+distractors:
+- value: '16'
+  error: does-not-divide-coefficient
+  note: Elimination gives 2a=16, but reports 16 as a instead of dividing both sides by 2.
+- value: '9'
+  error: reports-student-count
+  note: Solves a+s=17 together with the revenue equation to get s=9, then reports the student count as
+    the adult count.
+- value: '11'
+  error: miscalculates-total-revenue-substitution
+  note: Substituting s=17−a should give 5a+3(17−a)=2a+51. Incorrectly evaluates 3×17 as 45, giving 2a+45=67
+    and a=11.
+skeleton: Translate total quantity and total value into a two-variable linear system, then solve for the
+  requested count.
+params:
+  adult: 5
+  student: 3
+  count: 17
+  revenue: 67
+task: How many adult tickets were sold?
+bindings:
+- in: stem
+  text: At a school event, each adult ticket costs \(<<adult>>\) dollars and each student ticket costs
+    \(<<student>>\) dollars. A total of \(<<count>>\) tickets are sold for \(<<revenue>>\) dollars.
+key:
+- '8'
