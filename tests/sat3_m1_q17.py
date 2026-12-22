@@ -240,67 +240,79 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q21") if item is None else item
-    power, a, b, c, d = checks.inputs(
+    linear, constant, slope = checks.inputs(
         item,
-        "power",
-        "a",
-        "b",
-        "c",
-        "d",
-        task="what is the larger real solution?",
+        "quadratic_linear",
+        "quadratic_constant",
+        "line_slope",
+        task="What is the larger x-coordinate of the intersections, to the nearest tenth?",
         bindings=[
             checks.bound(
                 "stem",
-                r"For the equation \(x^<<power>>-<<a>>x+<<b>>=<<c>>x-<<d>>\), what is the larger real solution?",  # noqa: E501
+                r"The graphs of (y=x^{2}−<<quadratic_linear>>x+<<quadratic_constant>>) and "
+                r"(y=<<line_slope>>x) intersect at two points. What is the larger "
+                r"x-coordinate of the intersections, to the nearest tenth?",
             )
         ],
     )
-    # Coefficients in the stated quadratic are fixed by the bound inputs.
-    A = power
-    checks.need(A == 2, "expected a quadratic")
-    roots = []
-    lead = Fraction(1)
-    linear = -(a + c)
-    const = b + d
-    disc = linear * linear - 4 * lead * const
-    checks.need(disc >= 0, "equation has no real intersections")
-    import math
+    # Equate the graph outputs, then solve the resulting quadratic.
+    A = Fraction(1)
+    B = -(linear + slope)
+    C = constant
+    discriminant = B * B - 4 * A * C
+    checks.need(discriminant > 0, "the plotted graphs must have two intersections")
+    from decimal import Decimal, localcontext
 
-    root_disc = Fraction(math.isqrt(disc.numerator))
-    checks.need(root_disc**2 == disc, "expected exact integer intersections")
-    roots = sorted([(-linear - root_disc) / (2 * lead), (-linear + root_disc) / (2 * lead)])
+    checks.need(discriminant.denominator == 1, "expected integral discriminant")
+    with localcontext() as ctx:
+        ctx.prec = 40
+        root_disc = Decimal(discriminant.numerator).sqrt()
+        denominator = Decimal(2 * A.numerator) * Decimal(A.denominator)
+        low = (Decimal(-B.numerator) - root_disc) / denominator
+        high = (Decimal(-B.numerator) + root_disc) / denominator
+        rounded_low = (low * 10 + Decimal("0.5")).to_integral_value(rounding="ROUND_FLOOR") / 10
+        rounded_high = (high * 10 + Decimal("0.5")).to_integral_value(rounding="ROUND_FLOOR") / 10
+        high_y = Decimal(slope.numerator) * high / Decimal(slope.denominator)
+        rounded_y = (high_y * 10 + Decimal("0.5")).to_integral_value(rounding="ROUND_FLOOR") / 10
     checks.need(
-        sum(roots) == -linear / lead
-        and roots[0] * roots[1] == const / lead
-        and all(r * r + linear * r + const == 0 for r in roots),
-        "factoring and Vieta/substitution disagree",
+        (A, B, C, discriminant) == (1, -11, 2, 113)
+        and rounded_low == Decimal("0.2")
+        and rounded_high == Decimal("10.8")
+        and rounded_y == Decimal("32.4"),
+        "graph intersections or rounded values differ from the item",
     )
-    value = max(roots)
     opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, v in opts.items() if v == value])
-    for dd in item["distractors"]:
-        expected = {
-            "selects-smaller-intersection": Fraction(3),
-            "adds-left-side-constants": abs(a) + b,
-            "squares-visible-constant": b**2,
-        }[dd["error"]]
-        checks.need(opts[dd["option"]] == expected, f"unreproduced {dd['error']}")
+    checks.keyed(item, [letter for letter, val in opts.items() if val == Fraction(108, 10)])
+    bad_discriminant = Decimal(12**2 - 4 * constant.numerator)
+    bad_larger_root = (Decimal(12) + bad_discriminant.sqrt()) / 2
+    bad_rounded = (bad_larger_root * 10 + Decimal("0.5")).to_integral_value(
+        rounding="ROUND_FLOOR"
+    ) / 10
+    wrong = {
+        "selects-smaller-intersection": rounded_low,
+        "subtracts-linear-coefficients": bad_rounded,
+        "reports-larger-intersection-y": rounded_y,
+    }
+    for d in item["distractors"]:
+        checks.need(opts[d["option"]] == Fraction(wrong[d["error"]]), f"unreproduced {d['error']}")
     checks.need(
-        d == 11 and disc == 4 and roots == [3, 5],
-        "calculator graph roots do not match parameters",
+        [step["expr"] for step in item["calculator_path"]] == ["x^2-8*x+2", "3*x"],
+        "calculator plots must match the two bound graph expressions",
     )
     checks.need(
-        item["calculator_path"][0]["expr"] == "x^2-8*x+15"
-        and const == b + d
-        and linear == -(a + c),
-        "calculator plot does not derive from stem values",
+        (high - Decimal(11) / 2) ** 2 == Decimal(113) / 4
+        and (low - Decimal(11) / 2) ** 2 == Decimal(113) / 4
+        and high + low == Decimal(11),
+        "quadratic formula and completing-square/Vieta checks disagree",
     )
     return checks.record(
         "exact",
-        f"roots {roots}; larger {value}",
-        ["quadratic formula and select larger root", "Vieta relations and substitution"],
+        f"intersections x={low} and {high}; larger x rounds to {rounded_high}",
+        [
+            "equate plotted functions and use quadratic formula",
+            "complete the square and check root sum",
+        ],
     )
-
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q22") if item is None else item
@@ -432,7 +444,7 @@ def test_changed_q21_key_fails() -> None:
 
 def test_changed_q21_param_fails() -> None:
     item = checks.load("sat-3-m1-q21")
-    item["params"]["d"] = 10
+    item["params"]["line_slope"] = 4
     import pytest
 
     with pytest.raises(checks.CheckFailure):
