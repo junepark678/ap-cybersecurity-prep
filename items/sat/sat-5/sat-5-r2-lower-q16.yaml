@@ -48,11 +48,11 @@ support:
   convention: conjunctive-adverb-semicolon
 rationale:
 - type: paragraph
-  text: Choice A is correct. Both sides are complete sentences. A semicolon joins them, and the
-    commas set off meanwhile.
+  text: Choice A is correct. A semicolon joins the two independent clauses, and a comma follows
+    the introductory transition meanwhile.
 - type: paragraph
-  text: Choice B is incorrect. While makes the second clause dependent, so the semicolon cannot
-    separate it from the first clause.
+  text: Choice B is incorrect. While makes the second clause dependent, so the semicolon directly
+    after while cannot join it to the first independent clause.
 - type: paragraph
   text: Choice C is incorrect. A comma alone cannot join these two complete sentences; meanwhile
     does not fix that boundary.

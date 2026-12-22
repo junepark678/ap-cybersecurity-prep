@@ -55,8 +55,8 @@ rationale:
   text: Choice A is incorrect. Kept lacks the auxiliary been required for the passive perfect
     construction had the negatives been kept.
 - type: paragraph
-  text: Choice B is incorrect. Were kept makes a past indicative clause, but the inverted
-    counterfactual requires the past perfect form before the would have result.
+  text: Choice B is incorrect. Were would be a second finite auxiliary after Had; the perfect Had
+    must instead take the participial complement been kept.
 - type: paragraph
   text: Choice D is incorrect. Keeping is a participle without the auxiliary phrase needed to form
     the passive perfect verb after Had the negatives.
@@ -67,8 +67,8 @@ distractors:
     been kept.
 - option: B
   error: conditional-tense-mismatch
-  note: Were kept makes a past indicative clause, but the inverted counterfactual requires the past
-    perfect form before the would have result.
+  note: Were is a second finite auxiliary after Had. Perfect Had takes the participial complement
+    been kept.
 - option: D
   error: missing-auxiliaries
   note: Keeping is a participle without the auxiliary phrase needed to form the passive perfect verb
