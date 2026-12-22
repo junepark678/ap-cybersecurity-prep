@@ -37,8 +37,7 @@ rationale:
   text: Choice A is correct. Expanding gives \(x^2+10x+25-(x^2-10x+25)=20x\). By difference of squares,
     the expression is \(((x+5)-(x-5))((x+5)+(x-5))=10(2x)=20x\).
 - type: paragraph
-  text: Choice B is incorrect. Uses the cross term 5x from each square rather than 2(5)x = 10x, so the
-    difference is 10x − (−10x) incorrectly treated as 10x.
+  text: Choice B is incorrect. Expanding each square with the incorrect cross term 5x instead of 2(5)x = 10x produces (x² + 5x + 25) − (x² − 5x + 25) = 10x.
 - type: paragraph
   text: Choice C is incorrect. Subtracts the first square from the second, giving (x−5)^2−(x+5)^2=−20x.
 - type: paragraph
@@ -47,8 +46,7 @@ rationale:
 distractors:
 - option: B
   error: misses-doubled-cross-term
-  note: Uses the cross term 5x from each square rather than 2(5)x = 10x, so the difference is 10x − (−10x)
-    incorrectly treated as 10x.
+  note: Expands each square with the incorrect cross term 5x instead of 2(5)x = 10x, producing (x² + 5x + 25) − (x² − 5x + 25) = 10x.
 - option: C
   error: reverses-subtraction-order
   note: Subtracts the first square from the second, giving (x−5)^2−(x+5)^2=−20x.
