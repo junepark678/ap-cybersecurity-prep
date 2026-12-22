@@ -23,65 +23,128 @@ from sat_form_checks import (
 
 
 def check_q09(item: dict) -> None:
-    w1, w2, w3, w4 = inputs(
+    (
+        both,
+        attended_only,
+        borrowed_only,
+        neither,
+        attended_total,
+        borrowed_total,
+        not_borrowed,
+        not_attended,
+        all_members,
+    ) = inputs(
         item,
-        "w1",
-        "w2",
-        "w3",
-        "w4",
+        "both",
+        "attended_only",
+        "borrowed_only",
+        "neither",
+        "attended_total",
+        "borrowed_total",
+        "not_borrowed",
+        "not_attended",
+        "all",
         task=(
-            "What is the probability that it was sold in week 2 or week 4? "
+            "What is the probability that the member attended the workshop or borrowed a book? "
             "Give your answer as a fraction."
         ),
         bindings=[
             bound(
                 "stem",
                 (
-                    "A tray is selected at random from all trays sold in the four weeks shown. "
-                    "What is the probability that it was sold in week 2 or week 4? "
-                    "Give your answer as a fraction."
+                    "A club surveyed members about whether they attended a workshop "
+                    "and whether they borrowed a book. One member is selected at random. "
+                    "What is the probability that the member attended the workshop or "
+                    "borrowed a book? Give your answer as a fraction."
                 ),
             ),
-            bound("figure", "Seedling trays sold by week", "title"),
-            bound("figure", "Week", "x_label"),
-            bound("figure", "Trays sold", "y_label"),
-            bound("figure", "<<w1no>>, <<w2no>>, <<w3no>>, <<w4no>>", "categories"),
-            bound("figure", "Trays", "series.trays.label"),
-            bound("figure", "<<w1>>, <<w2>>, <<w3>>, <<w4>>", "series.trays.values"),
+            *[
+                bound("stem", text, f"1.rows.{r}.{c}")
+                for r, row in enumerate(
+                    (
+                        (
+                            "Attended workshop",
+                            "<<both>>",
+                            "<<attended_only>>",
+                            "<<attended_total>>",
+                        ),
+                        (
+                            "Did not attend workshop",
+                            "<<borrowed_only>>",
+                            "<<neither>>",
+                            "<<not_attended>>",
+                        ),
+                        ("Total", "<<borrowed_total>>", "<<not_borrowed>>", "<<all>>"),
+                    )
+                )
+                for c, text in enumerate(row)
+            ],
+            *[
+                bound("stem", text, f"1.columns.{c}")
+                for c, text in enumerate(
+                    ("Group", "Borrowed a book", "Did not borrow a book", "Total")
+                )
+            ],
         ],
     )
-    total = w1 + w2 + w3 + w4
-    favorable = w2 + w4
-    probability = Fraction(favorable, total)
-    need(probability == Fraction(19, 32), "week-2-or-week-4 probability is not 19/32")
-    need(Fraction(w2 + w4, total) == 1 - Fraction(w1 + w3, total), "complement calculation failed")
-    need(favorable == 57 and total == 96, "figure values do not produce 57 of 96")
-    need(item["key"] == ["19/32"], "SPR key changed")
-    # The SAT numeric parser accepts this equivalent fraction.
     need(
-        numeric_key_value("57/96") == numeric_key_value(item["key"][0]) == probability,
-        "57/96 is not accepted as equivalent to the key",
+        (
+            both,
+            attended_only,
+            borrowed_only,
+            neither,
+            attended_total,
+            borrowed_total,
+            not_borrowed,
+            not_attended,
+            all_members,
+        )
+        == (18, 12, 10, 20, 30, 28, 32, 30, 60),
+        "two-way table inputs changed",
     )
-    rationale = " ".join(part.get("text", "") for part in item.get("rationale", []))
     need(
-        "25 + 32 = 57" in rationale and "18 + 25 + 21 + 32 = 96" in rationale,
-        "rationale does not calculate from the display",
+        attended_total == both + attended_only and borrowed_total == both + borrowed_only,
+        "row or column totals do not match cells",
+    )
+    need(
+        not_attended == borrowed_only + neither and not_borrowed == attended_only + neither,
+        "complement totals do not match cells",
+    )
+    need(
+        attended_total + not_attended == all_members == borrowed_total + not_borrowed,
+        "population totals disagree",
+    )
+    union = Fraction(attended_total + borrowed_total - both, all_members)
+    complement = Fraction(all_members - neither, all_members)
+    need(union == complement == Fraction(2, 3), "union probability is not 2/3")
+    need(item["key"] == ["2/3"], "SPR key changed")
+    need(
+        numeric_key_value("40/60") == numeric_key_value(item["key"][0]) == union,
+        "40/60 is not accepted as equivalent to the key",
     )
     errors = {d["error"]: d["value"] for d in item["distractors"]}
     need(
         errors
         == {
-            "counts-weeks-instead-of-trays": "1/2",
-            "uses-week-4-only": "1/3",
-            "takes-complement": "13/32",
+            "double-counts-intersection": "29/30",
+            "counts-intersection-only": "3/10",
+            "counts-neither-instead-of-union": "1/3",
         },
-        "probability distractor calculations changed",
+        "distractor calculations changed",
     )
     need(
-        Fraction(2, 4) == Fraction(1, 2)
-        and Fraction(w4, total) == Fraction(1, 3)
-        and Fraction(w1 + w3, total) == Fraction(13, 32),
-        "wrong-answer calculations do not match source values",
+        Fraction(attended_total + borrowed_total, all_members) == Fraction(29, 30),
+        "double-count distractor does not reproduce",
+    )
+    need(
+        Fraction(both, all_members) == Fraction(3, 10)
+        and Fraction(neither, all_members) == Fraction(1, 3),
+        "cell distractors do not reproduce",
+    )
+    rationale = " ".join(part.get("text", "") for part in item.get("rationale", []))
+    need(
+        "30 + 28 − 18 = 40" in rationale and "(60 − 20)/60 = 2/3" in rationale,
+        "rationale does not show both calculations",
     )
 
 
@@ -272,9 +335,9 @@ def records() -> dict[str, dict]:
     descriptions = {
         "sat-2-m1-q09": (
             "exact",
-            "probability from favorable weekly counts over all displayed trays",
-            ["favorable-count over total-count", "complement of the other weeks"],
-            [Fraction(19, 32)],
+            "probability of an overlapping union from a two-way table",
+            ["add event totals and subtract intersection", "subtract neither from population"],
+            [Fraction(2, 3)],
         ),
         "sat-2-m1-q10": (
             "exact",
@@ -304,7 +367,7 @@ def records() -> dict[str, dict]:
         kind, ref, methods, key = descriptions[name]
         found[name] = record(kind, ref, methods, key)
         if name == "sat-2-m1-q09":
-            found[name]["accepted_forms"].append("57/96")
+            found[name]["accepted_forms"].append("40/60")
     return found
 
 
@@ -321,7 +384,7 @@ def test_changed_key_is_rejected() -> None:
 
 def test_changed_parameter_is_rejected() -> None:
     item = deepcopy(load("sat-2-m1-q09"))
-    item["params"]["w1"] = 19
+    item["params"]["both"] = 19
     with pytest.raises(CheckFailure):
         check_q09(item)
 
@@ -352,3 +415,10 @@ def test_changed_q11_parameter_is_rejected() -> None:
     item["params"]["multiplier"] = 3
     with pytest.raises(CheckFailure):
         check_q11(item)
+
+
+def test_changed_q09_key_is_rejected() -> None:
+    item = deepcopy(load("sat-2-m1-q09"))
+    item["key"] = ["1/3"]
+    with pytest.raises(CheckFailure):
+        check_q09(item)
