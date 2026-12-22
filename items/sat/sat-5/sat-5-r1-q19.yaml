@@ -20,58 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: interrupting-phrase
+  concept: past-study-result
   evidence_kind: singular-head-subject
   direction: select-verb-form
 passage:
   kind: text
   paragraphs:
-  - 'A regional pension office tested two versions of its annual statement. The first version listed each
-    payment in a dense table; the second grouped payments by month and added a short explanation of deductions.
-    In a reader survey, participants using the grouped statement found a requested payment sooner. The
-    office plans to retain the monthly headings while revising its explanation of deductions.
+  - 'A marine biology team placed temperature sensors at several depths in a sheltered inlet. Readings
+    from the deepest sensor changed less between afternoon and midnight than readings near the surface.
+    The team will compare the pattern with measurements from an exposed shore before proposing an
+    explanation.
 
-    The grouped statement, along with its explanation of deductions, ______ readers locate a payment sooner.'
+    The set of readings from the deepest sensor ______ less over the course of each day.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: help
-  B: were helping
-  C: helped
-  D: has helped
+  A: change
+  B: was changing
+  C: changed
+  D: has changed
 key: C
 support:
   quotes:
-  - The grouped statement, along with its explanation of deductions, ______ readers locate a payment sooner.
-  convention: clause-boundary
+  - Readings from the deepest sensor changed less between afternoon and midnight
+  convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice C is correct. The subject is singular statement; the phrase along with its explanation
-    does not change the subject number. The past-tense singular verb helped agrees.
+  text: Choice C is correct. The sentence reports the completed study result in the simple past,
+    consistent with the subsequent plan to compare that result with another site.
 - type: paragraph
-  text: Choice A is incorrect. Help is the present plural form and does not agree in tense or number with
-    the singular subject in this past-tense account.
+  text: Choice A is incorrect. The present tense conflicts with the completed study result reported
+    in the passage.
 - type: paragraph
-  text: Choice B is incorrect. Were helping is plural and progressive, while the passage reports the completed
-    survey result with a singular subject.
+  text: Choice B is incorrect. The past progressive presents the change as ongoing at a particular
+    past moment, which the sentence does not establish.
 - type: paragraph
-  text: Choice D is incorrect. Has helped shifts to present perfect even though the surrounding account
-    reports a completed past survey.
+  text: Choice D is incorrect. The present perfect frames the result as extending to the present,
+    while the passage places the measurement in the completed study.
 distractors:
 - option: A
-  error: plural-verb
-  note: Help is the present plural form and does not agree in tense or number with the singular subject
-    in this past-tense account.
+  error: tense-mismatch
+  note: The present tense conflicts with the completed study result reported in the passage.
 - option: B
-  error: plural-progressive
-  note: Were helping is plural and progressive, while the passage reports the completed survey result
-    with a singular subject.
+  error: aspect-mismatch
+  note: The past progressive presents the change as ongoing at a particular past moment, which the
+    sentence does not establish.
 - option: D
-  error: tense-shift
-  note: Has helped shifts to present perfect even though the surrounding account reports a completed past
-    survey.
+  error: tense-and-time-frame
+  note: The present perfect frames the result as extending to the present, while the passage places
+    the measurement in the completed study.

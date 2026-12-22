@@ -20,58 +20,60 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-related-clauses
-  concept: coordinating-conjunction
+  concept: complementary-civic-uses
   evidence_kind: parallel-benefits
   direction: addition
 passage:
   kind: text
   paragraphs:
-  - 'A city archive stores handwritten farm ledgers in a room with stable humidity. Staff members digitize
-    each page before placing it in a protective sleeve; the scans let researchers search names and crop
-    yields without repeatedly handling fragile paper. The archive also records the ledger''s dimensions
-    and date, because those details help staff reconnect a scan with its physical source.
+  - 'In the 1880s, a coastal town council debated whether to fund a public weather station. Ship
+    captains wanted daily wind reports before leaving the harbor, while merchants wanted records
+    that could help them plan deliveries. The council authorized a trial station near the docks
+    and asked its clerk to summarize the observations each month.
 
-    The protective sleeves reduce wear on the original ledgers______, digital copies make routine consultation
-    possible.'
+    The station could serve captains preparing a voyage______ it could also give merchants a record
+    of local conditions.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: and
+  A: ', and'
   B: ; and
-  C: ', however'
+  C: ; however,
   D: ; because
 key: A
 support:
   quotes:
-  - The protective sleeves reduce wear on the original ledgers______, digital copies make routine consultation
-    possible.
+  - The station could serve captains preparing a voyage
+  - it could also give merchants a record of local conditions
   convention: clause-boundary
 rationale:
 - type: paragraph
-  text: Choice A is correct. The comma and and correctly join two independent clauses that state complementary
-    benefits.
+  text: Choice A is correct. The two independent clauses present complementary benefits, so comma
+    plus and joins them correctly.
 - type: paragraph
-  text: Choice B is incorrect. The semicolon is unnecessary before a coordinating conjunction joining
-    these clauses.
+  text: Choice B is incorrect. The semicolon before and is redundant, and the conjunction should
+    be preceded by a comma rather than a semicolon.
 - type: paragraph
-  text: Choice C is incorrect. However signals contrast, but the second benefit supports rather than opposes
-    the first.
+  text: Choice C is incorrect. The semicolon and however are grammatical, but however signals contrast
+    where the passage presents complementary uses.
 - type: paragraph
-  text: Choice D is incorrect. Because would turn the second independent clause into a cause, and it cannot
-    follow the existing semicolon in this structure.
+  text: Choice D is incorrect. Because would make the merchants’ use a reason the station served
+    captains, which the passage does not establish.
 distractors:
 - option: B
-  error: unneeded-semicolon
-  note: The semicolon is unnecessary before a coordinating conjunction joining these clauses.
+  error: misplaced-comma
+  note: The semicolon before and is redundant, and the conjunction should be preceded by a comma
+    rather than a semicolon.
 - option: C
-  error: contrast-missing
-  note: However signals contrast, but the second benefit supports rather than opposes the first.
+  error: comma-splice
+  note: The semicolon and however are grammatical, but however signals contrast where the passage
+    presents complementary uses.
 - option: D
-  error: subordinate-cause
-  note: Because would turn the second independent clause into a cause, and it cannot follow the existing
-    semicolon in this structure.
+  error: unsupported-cause
+  note: Because would make the merchants’ use a reason the station served captains, which the passage
+    does not establish.
