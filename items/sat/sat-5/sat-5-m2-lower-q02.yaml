@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q02
+slot:
+  number: 2
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-linear-inequality
+  concept: inclusive-upper-bound
+  evidence_kind: symbolic-inequality
+  direction: find-largest-integer
+stem:
+- type: paragraph
+  text: For the inequality 4x + 3 ≤ 27, what is the greatest integer x that satisfies it?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Subtracting 3 and dividing by 4 gives x ≤ 6. Equality is included, so 6 is
+    the greatest integer that satisfies the inequality.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts 4 rather than 3 and then misidentifies the endpoint.
+- type: paragraph
+  text: Choice B is incorrect. Treats the inclusive endpoint as strict and selects a smaller integer.
+- type: paragraph
+  text: Choice D is incorrect. Adds 3 to 27 before dividing by 4.
+distractors:
+- option: A
+  error: subtracts-coefficient
+  note: Subtracts 4 rather than 3 and then misidentifies the endpoint.
+- option: B
+  error: strict-endpoint
+  note: Treats the inclusive endpoint as strict and selects a smaller integer.
+- option: D
+  error: adds-constant
+  note: Adds 3 to 27 before dividing by 4.
+skeleton: Solve a linear inequality and identify its inclusive integer endpoint.
+params:
+  a: 4
+  b: 3
+  c: 27
+task: greatest integer x
+bindings:
+- in: stem
+  text: For the inequality <<a>>x + <<b>> ≤ <<c>>, what is the greatest integer x that satisfies it?
+options:
+  A: '1'
+  B: '4'
+  C: '6'
+  D: '11'
+key: C
