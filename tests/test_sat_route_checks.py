@@ -1,21 +1,17 @@
 """Tests for the offline SAT route and panel checker."""
 
 import json
-import shutil
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
 from sat_route_checks import check_routes
 
+BASE = Path("reviews/sat/sat-2")
 
-def test_sat2_panel_and_four_paths_in_temporary_review_copy(tmp_path: Path) -> None:
-    source = Path("/home/june/.cache/ratings.cni6lfzt/panel.json")
-    if not source.is_file():
-        pytest.skip("local SAT-2 panel sample is unavailable")
-    review = tmp_path / "sat-2"
-    review.mkdir()
-    shutil.copyfile(source, review / "panel.json")
-    result = check_routes("sat-2", reviews=review)
+
+def test_sat2_panel_and_four_paths() -> None:
+    result = check_routes("sat-2", reviews=BASE)
     assert set(result["paths"]) == {"ll", "lu", "ul", "uu"}
     assert all(
         (p["presented"], p["scored"], p["pretest"], p["minutes"]) == (98, 90, 8, 134)
@@ -25,9 +21,7 @@ def test_sat2_panel_and_four_paths_in_temporary_review_copy(tmp_path: Path) -> N
 
 
 def test_rejects_bad_vote_and_stale_hash(tmp_path: Path) -> None:
-    source = Path("/home/june/.cache/ratings.cni6lfzt/panel.json")
-    if not source.is_file():
-        pytest.skip("local SAT-2 panel sample is unavailable")
+    source = BASE / "panel.json"
     review = tmp_path / "sat-2"
     review.mkdir()
     panel = json.loads(source.read_text())
@@ -41,3 +35,20 @@ def test_rejects_bad_vote_and_stale_hash(tmp_path: Path) -> None:
     (review / "panel.json").write_text(json.dumps(panel))
     with pytest.raises(ValueError, match="stale hash"):
         check_routes("sat-2", reviews=review)
+
+
+def test_equal_reviewer_means_are_valid_but_equal_branch_means_are_not(tmp_path: Path) -> None:
+    panel = json.loads((BASE / "panel.json").read_text())
+    for item, record in panel.items():
+        score = 1 if "lower" in item else 3 if "upper" in item else 2
+        record["votes"] = [[score, "test"] for _ in range(3)]
+    target = tmp_path / "panel.json"
+    target.write_text(json.dumps(panel))
+    result = check_routes("sat-2", reviews=tmp_path)
+    assert result["modules"]["r2-upper"]["scored"]["mean"] == Fraction(3)
+    for item, record in panel.items():
+        if "m2-upper" in item:
+            record["votes"] = [[1, "test"], [2, "test"], [2, "test"]]
+    target.write_text(json.dumps(panel))
+    with pytest.raises(ValueError, match="m presented separation failed"):
+        check_routes("sat-2", reviews=tmp_path)
