@@ -95,8 +95,20 @@ def q19(item):
         "n2",
         "v3",
         "n3",
-        task="What is the mean absolute deviation from the mean lifetime, in hours?",
+        task=(
+            "One unit in the 2-hour group was later found to have been measured incorrectly. "
+            "After correcting that unit's lifetime, the mean lifetime of all the units is 5 "
+            "hours. What is the mean absolute deviation from the mean lifetime after the "
+            "correction, in hours?"
+        ),
         bindings=[
+            bound(
+                "stem",
+                "One unit in the 2-hour group was later found to have been measured incorrectly. "
+                "After correcting that unit's lifetime, the mean lifetime of all the units is "
+                "5 hours. What is the mean absolute deviation from the "
+                "mean lifetime after the correction, in hours?",
+            ),
             bound("figure", "Test unit lifetimes", "title"),
             bound("figure", "Lifetime (hours)", "x_label"),
             bound("figure", "Number of units", "y_label"),
@@ -106,20 +118,43 @@ def q19(item):
         ],
     )
     n = n1 + n2 + n3
+    target = Fraction(5)
     need((v1, n1, v2, n2, v3, n3) == (2, 2, 5, 3, 8, 1), "q19 source data differ")
-    mean = (v1 * n1 + v2 * n2 + v3 * n3) / n
-    mad = (n1 * abs(v1 - mean) + n2 * abs(v2 - mean) + n3 * abs(v3 - mean)) / n
-    centered = v2 + ((v1 - v2) * n1 + (v3 - v2) * n3) / n
-    alt = (n1 * abs(v1 - centered) + n2 * abs(v2 - centered) + n3 * abs(v3 - centered)) / n
-    need(centered == mean and mad == alt, "weighted and centered calculations disagree")
-    need(item["key"] == ["5/3"], "MAD exact key changed")
+    original_mean = (v1 * n1 + v2 * n2 + v3 * n3) / n
+    corrected_lifetime = v1 + (target * n - (v1 * n1 + v2 * n2 + v3 * n3))
+    corrected_counts = (n1 - 1, n2 + 1, n3)
+    mean = (
+        v1 * corrected_counts[0]
+        + corrected_lifetime * corrected_counts[1]
+        + v3 * corrected_counts[2]
+    ) / n
+    mad = (
+        corrected_counts[0] * abs(v1 - mean)
+        + corrected_counts[1] * abs(corrected_lifetime - mean)
+        + corrected_counts[2] * abs(v3 - mean)
+    ) / n
+    centered = v2 + (
+        (v1 - v2) * corrected_counts[0] + (v3 - v2) * corrected_counts[2]
+    ) / n
+    alt = (
+        corrected_counts[0] * abs(v1 - centered)
+        + corrected_counts[1] * abs(v2 - centered)
+        + corrected_counts[2] * abs(v3 - centered)
+    ) / n
+    need(original_mean == Fraction(9, 2), "original weighted mean differs")
+    need(corrected_lifetime == 5 and corrected_counts == (1, 4, 1), "correction inference differs")
+    need(
+        centered == mean == target and mad == alt == 1,
+        "weighted and centered calculations disagree",
+    )
+    need(item["key"] == ["1"], "MAD exact key changed")
     expected_entries = {
-        "5/3": True,
-        "1.667": True,
-        "1.666": True,
-        "1.66": False,
-        "1.6667": False,
-        "10/6": True,
+        "1": True,
+        "1.0": True,
+        "1/1": True,
+        "0.99": False,
+        "1.01": False,
+        "5": False,
     }
     for entry, expected in expected_entries.items():
         need(
@@ -129,7 +164,9 @@ def q19(item):
     wrong = {
         "reports-mean": mean,
         "unweighted-absolute-deviations": (abs(v1 - mean) + abs(v2 - mean) + abs(v3 - mean)) / 3,
-        "uses-median-for-center": (n1 * abs(v1 - v2) + n3 * abs(v3 - v2)) / n,
+        "uses-original-frequency": (
+            n1 * abs(v1 - mean) + n2 * abs(v2 - mean) + n3 * abs(v3 - mean)
+        ) / n,
     }
     need({d["error"] for d in item["distractors"]} == set(wrong), "wrong-answer routes differ")
     for d0 in item["distractors"]:
@@ -138,13 +175,14 @@ def q19(item):
             f"{d0['error']} does not reproduce",
         )
     need(
-        [step["reads"] for step in item["calculator_path"]] == ["4.5", "1.6666666667"],
+        [step["reads"] for step in item["calculator_path"]] == ["4.5", "5", "1"],
         "q19 calculator readings differ",
     )
     return record(
         "exact",
-        f"weighted mean={mean}; weighted MAD={mad}",
-        ["weighted absolute deviations", "centered-frequency deviations"],
+        f"original weighted mean={original_mean}; corrected lifetime={corrected_lifetime}; "
+        f"corrected frequencies={corrected_counts}; weighted MAD={mad}",
+        ["infer the replacement from the target total", "weighted absolute deviations"],
         [mad],
     )
 
