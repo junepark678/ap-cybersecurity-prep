@@ -1,17 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" font-family="sans-serif" font-size="14">
-<title>Circular flower bed with center O</title>
-<rect width="256" height="256" fill="#ffffff"/>
-<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="28" data-xmin="-3" data-ymax="3">
-<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Circular flower bed with center O</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="704" viewBox="0 0 704 704" role="img" font-family="sans-serif" font-size="14">
+<title>Circular bed, diameter 22 m</title>
+<rect width="704" height="704" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="28" data-xmin="-11" data-ymax="11">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Circular bed, diameter 22 m</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
-<circle class="round" data-center="O" cx="128" cy="132" r="84"/>
-<line class="segment" data-from="O" data-to="P" x1="128" y1="132" x2="212" y2="132"/>
+<circle class="round" data-center="O" cx="352" cy="356" r="308"/>
+<line class="segment" data-from="P" data-to="Q" x1="44" y1="356" x2="660" y2="356"/>
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
-<circle class="vertex" data-id="O" cx="128" cy="132" r="3"/>
-<circle class="vertex" data-id="P" cx="212" cy="132" r="3"/>
-<text class="point-label" data-id="O" x="114" y="137">O</text>
-<text class="point-label" data-id="P" x="226" y="137">P</text>
+<circle class="vertex" data-id="P" cx="44" cy="356" r="3"/>
+<circle class="vertex" data-id="O" cx="352" cy="356" r="3"/>
+<circle class="vertex" data-id="Q" cx="660" cy="356" r="3"/>
+<text class="point-label" data-id="P" x="30" y="361">P</text>
+<text class="point-label" data-id="O" x="352" y="347">O</text>
+<text class="point-label" data-id="Q" x="674" y="361">Q</text>
 </g>
 </g>
 </svg>

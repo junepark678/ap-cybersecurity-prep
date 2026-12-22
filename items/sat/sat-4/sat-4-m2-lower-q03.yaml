@@ -24,57 +24,60 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: context-radius-circumference
+  task_shape: context-diameter-circumference
   concept: circle-circumference
   evidence_kind: figure-length
   direction: find-boundary-length
 stem:
 - type: paragraph
-  text: A circular flower bed has center O. In the figure, OP is a radius of the bed with length 3 meters.
+  text: A circular flower bed has center O. In the figure, PQ is a diameter of the bed with length 22 meters.
 - type: figure
 - type: paragraph
   text: What is the length, in meters, of the bed’s circular boundary?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The prompt gives the radius as 3 meters. The circumference is 2π(3)=6π meters.
-    As a check, the diameter is 6 meters, so π times the diameter is also 6π meters.
+  text: Choice B is correct. The figure gives a diameter of 22 meters. The circumference is π(22)=22π meters. Since the radius is 11 meters, 2π(11)=22π as a check.
 - type: paragraph
-  text: Choice A is incorrect. Uses the radius as the diameter and computes π(2)=2π.
+  text: >-
+    Choice A is incorrect. Uses π times the radius: π(11)=11π.
 - type: paragraph
-  text: Choice C is incorrect. Uses the area formula πr² with r=3, obtaining 9π instead of a boundary
-    length.
+  text: >-
+    Choice C is incorrect. Doubles the given diameter to 44, then multiplies by π, yielding 44π.
 - type: paragraph
-  text: Choice D is incorrect. Uses 2π times the radius plus an erroneous extra 7π, yielding 13π.
+  text: >-
+    Choice D is incorrect. Computes the area using the radius 11: π(11²)=121π instead of circumference.
 distractors:
 - option: A
-  error: uses-radius-as-diameter
-  note: Uses the radius as the diameter and computes π(2)=2π.
+  error: multiplies-pi-by-radius
+  note: >-
+    Uses π times the radius: π(11)=11π.
 - option: C
-  error: squares-radius-for-area
-  note: Uses the area formula πr² with r=3, obtaining 9π instead of a boundary length.
+  error: doubles-given-diameter
+  note: >-
+    Doubles the given diameter to 44, then multiplies by π, yielding 44π.
 - option: D
-  error: doubles-circumference
-  note: Uses 2π times the radius plus an erroneous extra 7π, yielding 13π.
-skeleton: Use the radius shown in the circle diagram to find the circumference.
+  error: uses-area-formula
+  note: >-
+    Computes area π(11²)=121π instead of circumference.
+skeleton: Use the diameter shown in the circle diagram to find the circumference.
 params:
-  radius: 3
+  diameter: 22
 task: What is the length, in meters, of the bed’s circular boundary?
 bindings:
 - in: stem
-  text: A circular flower bed has center O. In the figure, OP is a radius of the bed with length <<radius>>
+  text: A circular flower bed has center O. In the figure, PQ is a diameter of the bed with length <<diameter>>
     meters.
 - in: figure
   at: title
-  text: Circular flower bed with center O
+  text: Circular bed, diameter 22 m
 options:
-  A: \(2\pi\)
-  B: \(6\pi\)
-  C: \(9\pi\)
-  D: \(13\pi\)
+  A: \(11\pi\)
+  B: \(22\pi\)
+  C: \(44\pi\)
+  D: \(121\pi\)
 key: B
 figure:
   spec: figures/sat-4-m2-lower-q03.fig.yaml
   svg: figures/sat-4-m2-lower-q03.svg
-  alt: 'Diagram: Circular flower bed with center O. It shows 2 labelled points, 1 segment and 1 circle.'
-  long_description: The labelled points are O and P. Segment OP has no label. A circle has its center
-    at O.
+  alt: 'Diagram: Circular bed, diameter 22 m. It shows 3 labelled points, 1 segment and 1 circle.'
+  long_description: The labelled points are P, O and Q. Segment PQ has no label. A circle has its center at O.
