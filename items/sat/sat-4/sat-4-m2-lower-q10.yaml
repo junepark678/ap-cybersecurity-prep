@@ -39,7 +39,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. It gives the quadratic's vertex x-coordinate, 1. The quadratic gives 0 and the line gives 5.25 there, so the graphs do not cross.
 - type: paragraph
-  text: Choice C is incorrect. It reports the line's y-intercept, 3.25, as an x-coordinate. At x=3.25, the quadratic gives 5.0625 and the line gives 9.75, so the graphs do not cross there.
+  text: Choice C is incorrect. The line's y-intercept is the point (0, 3.25), so 3.25 is its y-value when x=0. Choice C mistakes that y-value for the x-coordinate of an intersection. At x=3.25, the quadratic gives 5.0625 and the line gives 9.75, so the graphs do not cross there.
 distractors:
 - option: A
   error: selects-negative-intersection
@@ -49,7 +49,7 @@ distractors:
   note: At the quadratic's vertex x=1, the plotted y-values are 0 and 5.25, so the graphs do not cross there.
 - option: C
   error: graph-reading-error
-  note: At the line's y-intercept x=3.25, the plotted y-values are 5.0625 and 9.75, so the graphs do not cross there.
+  note: The line's y-intercept is (0, 3.25), so 3.25 is a y-value at x=0, not an intersection's x-coordinate. At x=3.25, the plotted y-values are 5.0625 and 9.75, so the graphs do not cross there.
 skeleton: Read the positive intersection of a quadratic graph and a line graph.
 params:
   power: 2
