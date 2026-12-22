@@ -51,26 +51,26 @@ support:
     trajectories.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Accordingly signals a conclusion from the two measured outcomes and
-    the group's limited scope; only route lookup improved.
+  text: 'Choice C is correct. Accordingly signals a conclusion from the two measured outcomes: route
+    lookup improved, but warning-sign recall did not, so the prediction was only partly borne out.'
 - type: paragraph
-  text: Choice A is incorrect. Moreover adds another point, but the final clause draws a conclusion
-    from the measured outcomes.
+  text: Choice A is incorrect. Moreover adds another point, but the final clause concludes that the
+    mixed outcomes fulfill only part of the two-part prediction.
 - type: paragraph
-  text: Choice B is incorrect. The final claim is an inference from the results, not an example
-    illustrating the team's prediction.
+  text: Choice B is incorrect. The final claim evaluates the results against the team's two-part
+    prediction; it does not give an example of that prediction.
 - type: paragraph
   text: Choice D is incorrect. Likewise would indicate a parallel or similar result, but the two
     measured outcomes differ; lookup improved and recall did not.
 distractors:
 - option: A
   error: additive-transition
-  note: Moreover adds another point, but the final clause draws a conclusion from the measured
-    outcomes.
+  note: Moreover adds another point, but the final clause draws a conclusion from the mixed outcomes
+    relative to the two-part prediction.
 - option: B
   error: example-transition
-  note: The final claim is an inference from the results, not an example illustrating the team's
-    prediction.
+  note: The final claim evaluates the results against the team's two-part prediction; it does not give
+    an example of that prediction.
 - option: D
   error: similarity-transition
   note: Likewise would indicate a parallel or similar result, but the two measured outcomes differ;
