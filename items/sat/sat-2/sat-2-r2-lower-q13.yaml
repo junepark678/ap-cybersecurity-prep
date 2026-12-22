@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: inference-from-replication
+  task_shape: inference-from-character-choice
   concept: personal-reworking-of-family-melody
-  evidence_kind: cross-batch-pattern
-  direction: identify-likely-cause
+  evidence_kind: refusal-followed-by-learning-and-practice
+  direction: infer-relationship-to-family-tradition
 passage:
   kind: text
   paragraphs:

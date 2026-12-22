@@ -31,7 +31,7 @@ passage:
   kind: text
   paragraphs:
   - For a public exhibit, a conservator summarized the pigment analysis in a short report. The conservator’s
-    report separates observations from interpretations ______ it also lists the samples by room.
+    report separates observations from interpretations______ it also lists the samples by room.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -39,13 +39,13 @@ options:
   A: ','
   B: ':'
   C: ;
-  D: ', because'
+  D: .
 key: C
 support:
   quotes:
   - For a public exhibit, a conservator summarized the pigment analysis in a short report.
-  - The conservator’s report separates observations from interpretations ______ its pages are numbered
-    it also lists the samples by room.
+  - The conservator’s report separates observations from interpretations
+  - it also lists the samples by room.
   convention: independent-clause-boundary
 rationale:
 - type: paragraph
@@ -56,8 +56,8 @@ rationale:
   text: Choice B is incorrect. The second clause adds a related statement rather than explaining or
     enumerating the first, so a colon does not fit.
 - type: paragraph
-  text: Choice D is incorrect. Because incorrectly makes the room list a cause of the report’s
-    separation of observations from interpretations.
+  text: Choice D is incorrect. The period ends the first sentence, but the lowercase “it” cannot begin
+    a new sentence.
 distractors:
 - option: A
   error: comma-splice
@@ -67,6 +67,5 @@ distractors:
   note: The second clause adds a related statement rather than explaining or enumerating the first,
     so a colon does not fit.
 - option: D
-  error: causal-subordinator
-  note: Because incorrectly makes the room list a cause of the report’s separation of observations
-    from interpretations.
+  error: capitalization-after-period
+  note: The period ends the first sentence, but the lowercase “it” cannot begin a new sentence.
