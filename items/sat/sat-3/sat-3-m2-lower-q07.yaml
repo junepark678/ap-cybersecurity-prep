@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q07
+slot:
+  number: 7
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-two-graph-values-product
+  concept: quadratic-symmetry
+  evidence_kind: coordinate-graph
+  direction: find-product
+stem:
+- type: paragraph
+  text: The graph shows the function f. What is the value of f(1) × f(5)?
+- type: figure
+rationale:
+- type: paragraph
+  text: 'The graph gives f(1) = 5 and f(5) = 5, so their product is 25. As a check, the parabola is symmetric
+    about x = 3: both inputs are 2 units from its axis, and the minimum is 1, so both ordinates are 1
+    + 2² = 5; again the product is 25.'
+distractors:
+- value: '10'
+  error: adds-ordinates
+  note: 'Reads both ordinates as 5 but adds them instead of multiplying: 5 + 5 = 10.'
+- value: '5'
+  error: uses-one-ordinate
+  note: Reads one ordinate correctly but reports it without using the second function value.
+- value: '16'
+  error: omits-vertical-shift
+  note: Uses only the squared distance 2² = 4 for each ordinate, omitting the graph's minimum value 1,
+    and gets 4 × 4 = 16.
+skeleton: Read two values of a nonlinear function from its graph and multiply them.
+params:
+  left_x: 1
+  right_x: 5
+  vertex_x: 3
+  minimum: 1
+task: What is the value of f(1) × f(5)?
+bindings:
+- in: stem
+  text: The graph shows the function f. What is the value of f(<<left_x>>) × f(<<right_x>>)?
+- in: figure
+  at: curves.f.expr
+  text: (x-<<vertex_x>>)*(x-<<vertex_x>>)+<<minimum>>
+- in: figure
+  at: curves.f.label
+  text: f
+key:
+- '25'
+figure:
+  spec: figures/sat-3-m2-lower-q07.fig.yaml
+  svg: figures/sat-3-m2-lower-q07.svg
+  alt: Graph of the curve f on the interval from x = 0 to 6, with no marked points.
+  long_description: Reading from left to right, the curve f starts at (0, 10), falls to a low point at
+    (3, 1) and rises to (6, 10).
