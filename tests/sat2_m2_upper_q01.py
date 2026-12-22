@@ -101,6 +101,7 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ["evaluate linear rule", "interpolate neighboring graph points"],
     )
 
+
 def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q03") if item is None else item
     (v,) = checks.inputs(
@@ -126,7 +127,7 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(len(spec["segments"]) == 3 and len(spec["angles"]) == 1, "triangle graphic changed")
     answer = (180 - v) / 2
     checks.need(2 * answer + v == 180, "triangle angle sum fails")
-    checks.need(answer == 170 - v / 2, "equal-angle split fails")
+    checks.need(answer == 90 - v / 2, "equal-angle split fails")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, x in opts.items() if x == answer])
     wrong = {
@@ -251,7 +252,7 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     answer = Fraction(sum(ys), 2)
     # Directly average the plotted y-values and use the line's affine midpoint property.
     checks.need(
-        answer == 17 and slope * Fraction(sum(roots), 2) - intercept == answer,
+        answer == 7 and slope * Fraction(sum(roots), 2) - intercept == answer,
         "mean checks disagree",
     )
     opts = checks.numeric_options(item)
