@@ -24,17 +24,18 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: singular-tool-prior-past-result
+  concept: past-perfect-before-past-follow-up
   evidence_kind: past-event-sequence
   direction: predicate
 passage:
   kind: text
   paragraphs:
-  - A conservation team compared two methods for stabilizing fragile maps. In the first review,
-    the archivist noted that loose fibers near a map's fold could catch on the support sheet. The
-    team then tested a thin, removable mesh beneath the sheet. At the follow-up, the mesh ______
-    the map from shifting during handling, while leaving its surface visible. The team recorded
-    the procedure so later staff could use the same materials and pressure.
+  - A conservation team compared two methods for stabilizing fragile maps. In a handling test completed
+    the previous week, the archivist noted that loose fibers near a map’s fold could catch on the
+    support sheet. The team then tested a thin, removable mesh beneath the sheet. By the time the
+    archivist began the follow-up inspection, the mesh ______ the map from shifting during that
+    handling test, while leaving its surface visible. The team recorded the procedure so later staff
+    could use the same materials and pressure.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -42,33 +43,37 @@ options:
   A: has kept
   B: were keeping
   C: had kept
-  D: was keeping
+  D: will keep
 key: C
 support:
   quotes:
-  - The team then tested a thin, removable mesh beneath the sheet. At the follow-up, the mesh ______
-    the map from shifting during handling
-  convention: subject-verb-agreement
+  - In a handling test completed the previous week
+  - By the time the archivist began the follow-up inspection
+  - the mesh had kept the map from shifting during that handling test
+  convention: past-perfect
 rationale:
 - type: paragraph
-  text: Choice C is correct. The subject “the mesh” is singular, and the sentence places the successful
-    test before the past follow-up; “had kept” marks that earlier completed result.
+  text: Choice C is correct. “Had kept” places the completed test result before the later past event,
+    when the archivist began the follow-up inspection.
 - type: paragraph
-  text: Choice A is incorrect. “Has kept” is present perfect and does not agree with the past follow-up
-    framing.
+  text: Choice A is incorrect. “Has kept” is present perfect, which does not fit the explicitly
+    past reference point “By the time the archivist began.”
 - type: paragraph
-  text: Choice B is incorrect. “Were” is plural, but the subject is the singular “the mesh.”
+  text: Choice B is incorrect. The singular subject “mesh” requires “was,” not “were”; the test
+    result is also explicitly completed before the follow-up.
 - type: paragraph
-  text: Choice D is incorrect. “Was keeping” agrees in number but presents an ongoing action at
-    the follow-up rather than the earlier completed result.
+  text: Choice D is incorrect. “Will keep” places the mesh’s action in the future, although the
+    completed handling test occurred the previous week and the follow-up began in the past.
 distractors:
 - option: A
-  error: present-perfect-sequence
-  note: “Has kept” is present perfect; the past-perfect “had kept” is needed for a completed result before the past follow-up.
+  error: present-perfect-with-past-anchor
+  note: “Has kept” is present perfect, which does not fit the explicitly past reference point “By
+    the time the archivist began.”
 - option: B
-  error: plural-agreement
-  note: “Were” is plural, but the subject is the singular “the mesh.”
+  error: subject-verb-disagreement
+  note: The singular subject “mesh” requires “was,” not “were”; the test result is also explicitly
+    completed before the follow-up.
 - option: D
-  error: sequence-of-tense
-  note: “Was keeping” agrees in number but presents an ongoing action at the follow-up rather than
-    the earlier completed result.
+  error: future-tense-after-past-anchor
+  note: “Will keep” places the mesh’s action in the future, although the completed handling test
+    occurred the previous week and the follow-up began in the past.

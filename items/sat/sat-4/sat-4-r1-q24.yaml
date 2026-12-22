@@ -23,54 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition-choice
-  concept: route-and-housing-market-survey
+  task_shape: confounded-evidence-explanation
+  concept: confounded-before-after-inference
   evidence_kind: paired-benefit-and-limit
-  direction: restatement
+  direction: explain-confound
 passage:
   kind: text
   paragraphs:
   - A city historian compared two neighborhood surveys conducted before and after a bus route was
     added. In the blocks nearest the route, reported visits to the weekly market rose from 28 percent
     to 41 percent; in blocks farther away, the share stayed near 30 percent. The surveys also show
-    that the nearer blocks had more new housing during the same period. ______, the records show
-    a larger increase in reported market visits near the route, but they do not isolate the route’s
-    effect from neighborhood change.
+    that the nearer blocks had more new housing during the same period. ______, the historian cannot
+    separate the route’s effect from the housing growth.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For instance
-  B: Instead
-  C: Likewise
-  D: Overall
+  A: Although the increase near the route proves that the route caused more visits
+  B: Because the farther blocks had no new housing
+  C: Since the surveys establish that housing had no effect
+  D: Because housing also increased near the route
 key: D
 support:
   quotes:
   - reported visits to the weekly market rose from 28 percent to 41 percent
-  - the share stayed near 30 percent
-  - more new housing during the same period
-  - do not isolate the route’s effect
+  - the nearer blocks had more new housing during the same period
+  - the historian cannot separate the route’s effect from the housing growth
 rationale:
 - type: paragraph
-  text: Choice D is correct. Overall introduces a conclusion that combines the visit figures with
-    the limitation from concurrent housing growth.
+  text: Choice D is correct. This reason clause directly explains why the surveys cannot separate
+    the route’s effect from the simultaneous housing growth; the comparison shows an association
+    but not which change produced it.
 - type: paragraph
-  text: Choice A is incorrect. The sentence summarizes the comparison and its limitation rather
-    than giving one example.
+  text: Choice A is incorrect. The surveys show that visits rose where the route was added, but
+    housing also increased there, so they do not prove the route caused the change.
 - type: paragraph
-  text: Choice B is incorrect. The sentence retains both findings; it does not replace one result
-    with another.
+  text: Choice B is incorrect. The text says the nearer blocks had more new housing; it does not
+    state that the farther blocks had none.
 - type: paragraph
-  text: Choice C is incorrect. The surveys report different patterns for nearer and farther blocks,
-    not parallel results.
+  text: Choice C is incorrect. The surveys report concurrent housing growth and do not isolate or
+    rule out its effect.
 distractors:
 - option: A
-  error: example-transition
-  note: The sentence summarizes the comparison and its limitation rather than giving one example.
+  error: unsupported-causal-conclusion
+  note: The surveys show that visits rose where the route was added, but housing also increased
+    there, so they do not prove the route caused the change.
 - option: B
-  error: replacement-transition
-  note: The sentence retains both findings; it does not replace one result with another.
+  error: unsupported-absence-claim
+  note: The text says the nearer blocks had more new housing; it does not state that the farther
+    blocks had none.
 - option: C
-  error: similarity-transition
-  note: The surveys report different patterns for nearer and farther blocks, not parallel results.
+  error: unsupported-exclusion
+  note: The surveys report concurrent housing growth and do not isolate or rule out its effect.

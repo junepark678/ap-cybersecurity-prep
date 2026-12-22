@@ -23,49 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: join-independent-clauses
-  concept: purpose-clause-label-comparison
+  task_shape: purpose-clause-completion
+  concept: finite-purpose-clause
   evidence_kind: cause-and-result
-  direction: select-logical-connector
+  direction: select-purpose
 passage:
   kind: text
   paragraphs:
   - At a mountain weather station, technician Leena Ortiz compared a handwritten snow log with the
     brass gauge that produced its measurements. The display label identifies each object’s role;
-    the two objects are placed side by side, ______ visitors can compare the record with its instrument.
+    the two objects are placed side by side ______ visitors can compare the record with its instrument.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: so that
-  B: although
-  C: because
-  D: and
+  B: in order for
+  C: in order to
+  D: for comparing
 key: A
 support:
   convention: subordinating-conjunction
   quotes:
-  - The display label identifies each object’s role; the two objects are placed side by side
+  - the two objects are placed side by side
   - visitors can compare the record with its instrument
 rationale:
 - type: paragraph
-  text: Choice A is correct. The purpose clause explains why the labeled objects are placed side
-    by side.
+  text: Choice A is correct. “So that” introduces the finite clause “visitors can compare” and expresses
+    the purpose of placing the objects side by side.
 - type: paragraph
-  text: Choice B is incorrect. It introduces a concession, but the sentence gives the arrangement’s
-    purpose.
+  text: Choice B is incorrect. “In order for” requires a noun phrase and an infinitive, as in “in
+    order for visitors to compare”; the supplied clause “visitors can compare” cannot follow it.
 - type: paragraph
-  text: Choice C is incorrect. It makes the comparison the cause of the arrangement, reversing the
-    stated purpose.
+  text: Choice C is incorrect. “In order to” must be followed by a verb in its base form; the supplied
+    subject “visitors” begins a finite clause.
 - type: paragraph
-  text: Choice D is incorrect. It joins the clauses without expressing the purpose relationship.
+  text: Choice D is incorrect. “For comparing visitors can compare” puts a gerund phrase directly
+    before a second finite clause without a connector.
 distractors:
 - option: B
-  error: concession-clause
-  note: It introduces a concession, but the sentence gives the arrangement’s purpose.
+  error: incomplete-infinitive-purpose
+  note: “In order for” requires a noun phrase and an infinitive, as in “in order for visitors to
+    compare”; the supplied clause “visitors can compare” cannot follow it.
 - option: C
-  error: cause-clause
-  note: It makes the comparison the cause of the arrangement, reversing the stated purpose.
+  error: infinitive-before-finite-clause
+  note: “In order to” must be followed by a verb in its base form; the supplied subject “visitors”
+    begins a finite clause.
 - option: D
-  error: coordination
-  note: It joins the clauses without expressing the purpose relationship.
+  error: gerund-purpose-fragment
+  note: “For comparing visitors can compare” puts a gerund phrase directly before a second finite
+    clause without a connector.

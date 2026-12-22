@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-prepositional-complement
-  concept: poem-revision-preserves-uncertainty
+  concept: gerund-complement-after-preposition
   evidence_kind: verb-form-and-context
   direction: preserve-uncertainty
 passage:
@@ -37,8 +37,8 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: without to erase
-  B: without having erased
+  A: without erased
+  B: without to have erased
   C: without erasing
   D: without being erased
 key: C
@@ -49,24 +49,26 @@ support:
   - the uncertainty that gives the cycle its meaning
 rationale:
 - type: paragraph
-  text: Choice C is correct. Without takes a gerund, and erasing states what the revisions avoided
-    while preserving the uncertainty.
+  text: Choice C is correct. “Without” is a preposition and takes the gerund “erasing,” whose direct
+    object is “the uncertainty.”
 - type: paragraph
-  text: Choice A is incorrect. A preposition takes a gerund here, not an infinitive.
+  text: Choice A is incorrect. “Erased” is a past participle, not a noun or gerund that can serve
+    as the complement of “without.”
 - type: paragraph
-  text: Choice B is incorrect. The perfect gerund presents erasure as a completed action and conflicts
-    with the claim that the uncertainty remains.
+  text: Choice B is incorrect. The preposition “without” cannot be followed by the infinitive “to
+    have erased.”
 - type: paragraph
-  text: Choice D is incorrect. The passive makes the uncertainty the thing erased, reversing the
-    intended meaning.
+  text: Choice D is incorrect. “Being erased” is passive and cannot take “the uncertainty” as its
+    direct object; it also reverses what the versions do.
 distractors:
 - option: A
-  error: infinitive-after-preposition
-  note: A preposition takes a gerund here, not an infinitive.
+  error: past-participle-after-preposition
+  note: “Erased” is a past participle, not a noun or gerund that can serve as the complement of
+    “without.”
 - option: B
-  error: completed-action
-  note: The perfect gerund presents erasure as a completed action and conflicts with the claim that
-    the uncertainty remains.
+  error: infinitive-after-preposition
+  note: The preposition “without” cannot be followed by the infinitive “to have erased.”
 - option: D
-  error: passive-voice
-  note: The passive makes the uncertainty the thing erased, reversing the intended meaning.
+  error: passive-object-mismatch
+  note: “Being erased” is passive and cannot take “the uncertainty” as its direct object; it also
+    reverses what the versions do.

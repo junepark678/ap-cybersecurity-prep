@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-clause-relationship
-  concept: historian-limits-claim-to-records
+  concept: causal-subordinator-with-finite-clause
   evidence_kind: evidence-limitation
   direction: qualify-claim
 passage:
@@ -37,10 +37,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: although
-  B: unless
+  A: because of
+  B: despite
   C: because
-  D: while
+  D: due to
 key: C
 support:
   convention: subordinating-conjunction
@@ -49,27 +49,26 @@ support:
   - the records do not identify its cause
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because gives the reason the historian limits the report to the change
-    in listings.
+  text: Choice C is correct. “Because” introduces the finite clause “the records do not identify
+    its cause” as the reason the historian limits the report to the change in listings.
 - type: paragraph
-  text: Choice A is incorrect. Although would make the records’ inability a concession, not the
-    stated reason for limiting the report.
+  text: Choice A is incorrect. “Because of” must introduce a noun phrase or gerund; it cannot directly
+    take the finite clause “the records do not identify its cause.”
 - type: paragraph
-  text: Choice B is incorrect. Unless makes the report conditional on the records identifying a
-    cause, contrary to the passage.
+  text: Choice B is incorrect. “Despite” requires a noun phrase or gerund, not the finite clause
+    that follows the blank.
 - type: paragraph
-  text: Choice D is incorrect. While could contrast the report and the records’ limit, but it does
-    not state the reason for the limited claim.
+  text: Choice D is incorrect. “Due to” must be followed by a noun phrase or gerund; the supplied
+    words after the blank form a finite clause.
 distractors:
 - option: A
-  error: concession-clause
-  note: Although would make the records’ inability a concession, not the stated reason for limiting
-    the report.
+  error: because-of-finite-clause
+  note: “Because of” must introduce a noun phrase or gerund; it cannot directly take the finite
+    clause “the records do not identify its cause.”
 - option: B
-  error: condition-clause
-  note: Unless makes the report conditional on the records identifying a cause, contrary to the
-    passage.
+  error: preposition-before-finite-clause
+  note: “Despite” requires a noun phrase or gerund, not the finite clause that follows the blank.
 - option: D
-  error: contrast-clause
-  note: While could contrast the report and the records’ limit, but it does not state the reason
-    for the limited claim.
+  error: due-to-finite-clause
+  note: “Due to” must be followed by a noun phrase or gerund; the supplied words after the blank
+    form a finite clause.
