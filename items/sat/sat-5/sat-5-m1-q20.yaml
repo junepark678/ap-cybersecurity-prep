@@ -24,7 +24,7 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: randomized-reminder-outcome-comparison
+  task_shape: compare-experiment-with-random-sample
   concept: proportions-and-causal-inference
   evidence_kind: study-design-and-counts
   direction: evaluate-supported-claim
@@ -37,22 +37,31 @@ stem:
   text: After a month, 39 of the volunteers assigned the new reminder and 30 of those assigned the usual
     reminder completed all scheduled shifts.
 - type: paragraph
-  text: Which conclusion is best supported?
+  text: "A separate random sample included 200 adults: 110 using the new reminder completed all shifts; 50 of 100 using the usual reminder did so. Researchers assigned no reminders."
+- type: paragraph
+  text: Which conclusion about the two studies is best supported?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Each group has 60 volunteers. Completion was 39/60=65% in the new-reminder
-    group and 30/60=50% in the usual-reminder group, a difference of 15 percentage points. Random assignment
-    supports a causal interpretation for these volunteers, but chance variation remains and volunteer
-    recruitment limits generalization to all adults.
+  text: Choice B is correct. Each experimental group has 60 volunteers. Of those volunteers, 39/60=65% assigned
+    the new reminder and 30/60=50% assigned the usual reminder completed all scheduled shifts, a difference
+    of 15 percentage points. Random assignment supports a causal interpretation for these volunteers, though
+    chance variation remains; recruiting volunteers limits generalization. In the separate random sample,
+    110/200=55% of adults reporting the new reminder and 50/100=50% reporting the usual reminder completed
+    all shifts. Random sampling supports generalizing this association to adults, but without assigned reminders
+    it cannot establish a causal effect.
 - type: paragraph
-  text: Choice A is incorrect. The rates and 15-point gap are correct, but volunteering does not make
-    the participants representative of all adults, so the population claim is unsupported.
+  text: Choice A is incorrect. The volunteer experiment rates and 15-point gap are correct, but volunteering
+    does not make those participants representative of all adults. The separate randomly sampled study
+    may support generalizing its association, but observing reminder use does not prove causation.
 - type: paragraph
-  text: Choice C is incorrect. The rates and gap are correct, but random assignment does not establish
-    that the reminder caused the full observed difference rather than chance variation.
+  text: Choice C is incorrect. Random assignment supports a possible causal effect in the volunteer experiment,
+    but does not prove the full observed 15-point difference was caused by the reminder or eliminate chance
+    variation. Random sampling in the separate study helps generalize its association, while lack of assignment
+    prevents a causal conclusion.
 - type: paragraph
   text: Choice D is incorrect. Volunteer recruitment limits generalization, but 39/60=65%, not 60%; random
-    assignment supports a possible causal comparison among these volunteers.
+    assignment supports a possible causal comparison among these volunteers. The random sample supports
+    a population association only, because the researchers did not assign reminder use.
 distractors:
 - option: A
   error: volunteers-treated-as-representative
@@ -64,13 +73,18 @@ distractors:
   error: incorrect-treatment-rate
   note: Changes 39/60=65% to 60%; the scope statement otherwise appropriately limits the possible causal
     comparison to these volunteers.
-skeleton: Compare the completion proportions in the randomly assigned groups, then distinguish a causal
-  conclusion for these volunteers from a claim about a broader population.
+skeleton: Compare the percentages of volunteers completing all shifts, then distinguish the experimental evidence
+  from the association in the random sample. Random assignment supports causal inference; random sampling
+  supports generalization.
 params:
   n: 120
   success_t: 39
   success_c: 30
-task: Which conclusion is best supported?
+  sample_n: 200
+  sample_t: 110
+  sample_c: 50
+  sample_usual_n: 100
+task: Which conclusion about the two studies is best supported?
 bindings:
 - in: stem
   text: A community center randomly assigns <<n>> adult volunteers, all of whom agreed to take part, to
@@ -79,15 +93,11 @@ bindings:
 - in: stem
   text: After a month, <<success_t>> of the volunteers assigned the new reminder and <<success_c>> of
     those assigned the usual reminder completed all scheduled shifts.
+- in: stem
+  text: "A separate random sample included <<sample_n>> adults: <<sample_t>> using the new reminder completed all shifts; <<sample_c>> of <<sample_usual_n>> using the usual reminder did so. Researchers assigned no reminders."
 options:
-  A: The new-reminder group completed 65% of shifts, compared with 50% for the usual-reminder group; the
-    15-point gap applies to all adults because participants volunteered.
-  B: The new-reminder group completed 65% of shifts, compared with 50% for the usual-reminder group. The
-    15-point gap may reflect a causal effect among these volunteers, but chance remains and results may
-    not generalize to all adults.
-  C: The new-reminder group completed 65% of shifts, compared with 50% for the usual-reminder group. The
-    15-point gap may show that the reminder caused higher completion among these volunteers, despite chance
-    variation.
-  D: The new-reminder group completed 60% of shifts, compared with 50% for the usual-reminder group; the
-    10-point gap supports a possible causal effect among these volunteers, but chance remains.
+  A: Of volunteers, 65% assigned the new reminder completed all scheduled shifts, compared with 50% assigned the usual reminder; the 15-point gap applies to all adults because participants volunteered. The separate random sample proves the reminder caused higher completion.
+  B: Among volunteers, 65% assigned the new reminder completed all scheduled shifts, compared with 50% assigned the usual reminder. Random assignment supports a causal interpretation, though chance remains; volunteers limit generalization. In the random sample, 55% versus 50% supports a generalizable association, not causation.
+  C: Of volunteers, 65% assigned the new reminder completed all scheduled shifts, compared with 50% assigned the usual reminder. Random assignment proves the full 15-point gap was caused by the reminder and eliminates chance variation; random sampling in the other study proves causation too.
+  D: Of volunteers, 60% assigned the new reminder completed all scheduled shifts, compared with 50% assigned the usual reminder; the 10-point gap supports a possible causal effect among these volunteers, but chance remains. The random sample supports generalizing an association, not a causal claim.
 key: B

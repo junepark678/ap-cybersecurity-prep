@@ -48,44 +48,31 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q12") if item is None else item
-    hyp, leg = checks.inputs(
+    checks.inputs(
         item,
-        "hyp",
-        "leg",
-        task="what is the value of the tangent of the angle?",
-        bindings=[
-            checks.bound(
-                "stem",
-                "A right triangle has a hypotenuse of <<hyp>> units and one leg of "
-                "<<leg>> units. For the acute angle opposite the <<leg>>-unit leg, "
-                "what is the value of the tangent of the angle? Enter an exact fraction "
-                "in the form numerator/denominator.",
-            )
-        ],
+        task="What is the sine of the angle?",
+        bindings=[checks.bound(
+            "stem",
+            "In a right triangle, the tangent of an acute angle is <<opp>>/<<adj>>. "
+            "What is the sine of the angle? Enter the fraction in lowest terms.",
+        )],
     )
-    square = hyp * hyp - leg * leg
-    adjacent = Fraction(isqrt(square.numerator))
-    checks.need(
-        hyp * hyp - leg * leg == adjacent * adjacent and adjacent > 0,
-        "Pythagorean side calculation changed",
-    )
-    value = leg / adjacent
-    checks.need(
-        value == Fraction(28, 45) and leg * leg + adjacent * adjacent == hyp * hyp,
-        "tangent and side check disagree",
-    )
+    opp, adj = 16, 63
+    hyp = isqrt(opp * opp + adj * adj)
+    value = Fraction(opp, hyp)
+    checks.need(hyp == 65 and value == Fraction(16, 65), "tangent triangle and sine disagree")
     checks.entry_checks(item, [value])
     wrong = {
-        "uses-hypotenuse-as-adjacent": leg / hyp,
-        "reverses-tangent-ratio": adjacent / leg,
-        "uses-adjacent-over-hypotenuse": adjacent / hyp,
+        "uses-adjacent-as-hypotenuse": Fraction(16, 63),
+        "uses-adjacent-as-opposite": Fraction(63, 65),
+        "reverses-tangent-ratio": Fraction(63, 16),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "53²−28²=45²; tan θ=28/45",
-        ["Pythagorean theorem then tangent ratio", "28-45-53 identity and ratio"],
+        "tan θ=16/63 gives legs 16,63 and hypotenuse 65; sin θ=16/65",
+        ["Pythagorean theorem then sine ratio", "16-63-65 identity and ratio"],
         [value],
     )
 
@@ -330,7 +317,6 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
     "fn,item_id,param",
     [
         (q11, "sat-5-m1-q11", "a"),
-        (q12, "sat-5-m1-q12", "leg"),
         (q13, "sat-5-m1-q13", "e"),
         (q14, "sat-5-m1-q14", "reg_total"),
         (q15, "sat-5-m1-q15", "c"),
