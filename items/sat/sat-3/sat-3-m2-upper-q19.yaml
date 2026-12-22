@@ -46,10 +46,10 @@ distractors:
 - value: '4.5'
   error: reports-mean
   note: Computes the weighted mean correctly, 4.5, but reports it instead of the mean absolute deviation.
-- value: '2.1667'
+- value: '2.167'
   error: unweighted-absolute-deviations
-  note: 'Uses the correct mean but averages the three category distances without frequencies: (2.5+0.5+3.5)/3=6.5/3≈2.1667.'
-- value: '1.5000'
+  note: 'Uses the correct mean but averages the three category distances without frequencies: (2.5+0.5+3.5)/3=6.5/3≈2.167 (or 2.166 truncated).'
+- value: '1.5'
   error: uses-median-for-center
   note: 'Uses the median value 5 as center: [2|2−5|+3|5−5|+|8−5|]/6=9/6=1.5.'
 skeleton: Use the frequencies to find the weighted mean, then average the weighted absolute deviations
