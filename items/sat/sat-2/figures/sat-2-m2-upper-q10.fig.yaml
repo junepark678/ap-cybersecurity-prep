@@ -18,7 +18,7 @@ curves:
   expr: -1*(x--1)*(x--1)+8
   domain:
   - -5
-  - 3
+  - 1
   label:
     text: g
     x: 0
