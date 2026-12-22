@@ -24,49 +24,44 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: two-point-linear-function
-  concept: linear-equation-two-variables
-  evidence_kind: coordinate-pairs
+  task_shape: determine-linear-function-from-composition
+  concept: linear-functions
+  evidence_kind: function-composition-and-direction
   direction: evaluate-function
 stem:
 - type: paragraph
-  text: A linear function \(f\) satisfies \(f(-2)=11\) and \(f(6)=-1\). What is \(f(6)\)?
+  text: A decreasing linear function \(f\) satisfies \(f(f(x))=9x+8\) for all real \(x\). What is \(f(2)\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The slope is \((-1-11)/(6-(-2))=-12/8=-3/2\). From \(11=(-3/2)(-2)+b\), \(b=8\),
-    so \(f(6)=(-3/2)(6)+8=-1\). Also, the given pair at x=6 directly gives −1.
+  text: 'Choice A is correct. Write \(f(x)=mx+b\). Then \(f(f(x))=m^2x+b(m+1)\), so \(m^2=9\) and \(b(m+1)=8\). Because \(f\) is decreasing, \(m=-3\); hence \(-2b=8\) and \(b=-4\). Therefore \(f(2)=-3(2)-4=-10\). Direct substitution checks this: \(f(-10)=30-4=26=9(2)+8\).'
 - type: paragraph
-  text: Choice B is incorrect. Using a positive slope of 3/2 across the input increase of 8 gives 11+(3/2)(8)=23;
-    subtracting the full input increase instead gives 11−8−1=2.
+  text: Choice B is incorrect. It multiplies the intercept by the input, \((-4)(2)=-8\), and omits the slope term.
 - type: paragraph
-  text: Choice C is incorrect. Using the correct intercept 8 and subtracting only one unit for the input
-    change gives 8−1=7.
+  text: Choice C is incorrect. It reports the slope \(-3\) as the function value instead of evaluating \(-3(2)-4\).
 - type: paragraph
-  text: Choice D is incorrect. Copying the first given output without changing it gives 11.
+  text: Choice D is incorrect. It chooses the positive slope \(m=3\), then obtains \(b=2\) and \(f(2)=8\); this contradicts the stated decrease.
 distractors:
 - option: B
-  error: slope-sign
-  note: Subtracts the full input increase from the first output, then subtracts 1 again, giving 11−8−1=2.
+  error: multiplies-intercept-by-input
+  note: 'Multiplies the intercept by the input, \((-4)(2)=-8\), and omits the slope term.'
 - option: C
-  error: intercept-as-value
-  note: Using the correct intercept 8 and subtracting only one unit for the input change gives 8−1=7.
+  error: reports-slope
+  note: Reports the slope \(-3\) as the function value instead of evaluating at 2.
 - option: D
-  error: copies-first-output
-  note: Copying the first given output without changing it gives 11.
-skeleton: Determine a line from two input-output pairs and evaluate it at a third input.
+  error: ignores-decreasing-condition
+  note: 'Chooses \(m=3\), obtains \(b=2\) from \(4b=8\), and gets \(3(2)+2=8\).'
+skeleton: Recover the coefficients of a decreasing linear function from its self-composition, then evaluate it.
 params:
-  x1: -2
-  y1: 11
-  x2: 6
-  y2: -1
-  target: 6
-task: What is \(f(6)\)?
+  composition_slope: 9
+  composition_intercept: 8
+  target: 2
+task: What is \(f(2)\)?
 bindings:
 - in: stem
-  text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). What is \(f(<<target>>)\)?
+  text: A decreasing linear function \(f\) satisfies \(f(f(x))=<<composition_slope>>x+<<composition_intercept>>\) for all real \(x\). What is \(f(<<target>>)\)?
 options:
-  A: '-1'
-  B: '2'
-  C: '7'
-  D: '11'
+  A: '-10'
+  B: '-8'
+  C: '-3'
+  D: '8'
 key: A
