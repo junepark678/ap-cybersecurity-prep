@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q16
+slot:
+  number: 16
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: recover-linear-function-value
+  concept: slope-from-output-difference
+  evidence_kind: two-function-values
+  direction: evaluate-at-input
+stem:
+- type: paragraph
+  text: A linear function \(f\) satisfies \(f(-3)=5\) and \(f(5)-f(-3)=16\). What is \(f(-8)\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The input changes from −3 to 5, a change of 8, while the output changes by
+    16, so the slope is 2. Moving from input −3 to −8 changes the input by −5 and the output by \(2(-5)=-10\);
+    thus \(f(-8)=5-10=-5\).
+- type: paragraph
+  text: Choice B is incorrect. Misreads the stated anchor value 5 as 9, then correctly applies the output
+    change −10, giving −1.
+- type: paragraph
+  text: Choice C is incorrect. Uses a +1 input change rather than −5, so adds the slope 2 to the anchor value 5, obtaining 7.
+- type: paragraph
+  text: Choice D is incorrect. Adds the output change 16 to the anchor value 5, then subtracts 1, giving
+    20.
+distractors:
+- option: B
+  error: misreads-anchor-value
+  note: Misreads the stated anchor value 5 as 9, then correctly applies the output change −10, giving
+    −1.
+- option: C
+  error: reverses-input-change
+  note: Uses a +1 input change rather than −5, so adds the slope 2 to the anchor value 5, obtaining 7.
+- option: D
+  error: adds-given-output-change
+  note: Reverses the direction and also uses slope 3 instead of 2, obtaining 5+3(5)=20.
+skeleton: Use a function-value difference to determine the rate of change, then recover the requested
+  value from an anchor point.
+params:
+  u: -3
+  v: 5
+  w: 5
+  delta: 16
+  target: -8
+task: What is \(f(−8)\)?
+bindings:
+- in: stem
+  text: A linear function \(f\) satisfies \(f(<<u>>)=<<v>>\) and \(f(<<w>>)-f(<<u>>)=<<delta>>\). What
+    is \(f(<<target>>)\)?
+options:
+  A: '-5'
+  B: '-1'
+  C: '7'
+  D: '20'
+key: A
