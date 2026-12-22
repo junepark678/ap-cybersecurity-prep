@@ -24,48 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: singular-subject-present-verb
-  evidence_kind: subject-verb-agreement
-  direction: singular-subject
+  concept: subject-agreement-and-present-perfect
+  evidence_kind: agreement-and-time-marker
+  direction: singular-subject-with-since-clause
 passage:
   kind: text
   paragraphs:
-  - A historian compares two transcriptions of a 19th-century town ordinance. The later transcript,
-    along with two handwritten annotations, ______ a clause about market hours that the earlier
-    copy omits.
+  - A historian compares two versions of a town ordinance. Since its discovery in 1912, the later
+    transcript, along with two annotations, ______ the only copy to preserve a clause omitted from
+    the earlier version.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: contains
-  B: contain
-  C: are containing
-  D: have contained
+  A: has remained
+  B: have remained
+  C: remained
+  D: is remaining
 key: A
 support:
   quotes:
-  - The later transcript, along with two handwritten annotations,
-  - a clause about market hours
-  convention: subject-verb-agreement
+  - Since its discovery in 1912, the later transcript, along with two annotations,
+  - the only copy to preserve a clause omitted from the earlier version.
+  convention: subject-verb-agreement-and-tense
 rationale:
 - type: paragraph
-  text: Choice A is correct. The subject is the singular noun transcript; the phrase along with
-    two handwritten annotations does not change the verb’s number.
+  text: Choice A is correct. Transcript is singular; along with two annotations does not make it
+    plural. Since marks a period continuing to the present, so has remained is the appropriate tense.
 - type: paragraph
-  text: Choice B is incorrect. Contain is plural and does not agree with the singular subject transcript.
+  text: Choice B is incorrect. Have remained agrees with the nearby plural noun annotations, but
+    the subject is the singular transcript.
 - type: paragraph
-  text: Choice C is incorrect. The plural auxiliary are disagrees with transcript, and this progressive
-    form is awkward for the cataloged contents.
+  text: Choice C is incorrect. Remained has the right subject agreement, but simple past does not
+    express the continuing period marked by Since its discovery.
 - type: paragraph
-  text: Choice D is incorrect. Have is plural and does not agree with the singular subject transcript.
+  text: Choice D is incorrect. Is remaining agrees with transcript, but the progressive form does
+    not fit the continuing state expressed with since.
 distractors:
 - option: B
   error: subject-verb-agreement
-  note: Contain is plural and does not agree with the singular subject transcript.
+  note: Have remained agrees with the nearby plural noun annotations, but the subject is the singular
+    transcript.
 - option: C
   error: subject-verb-and-form
-  note: The plural auxiliary are disagrees with transcript, and this progressive form is awkward
-    for the cataloged contents.
+  note: Remained has the right subject agreement, but simple past does not express the continuing
+    period marked by Since its discovery.
 - option: D
   error: plural-auxiliary
-  note: Have is plural and does not agree with the singular subject transcript.
+  note: Is remaining agrees with transcript, but the progressive form does not fit the continuing
+    state expressed with since.
