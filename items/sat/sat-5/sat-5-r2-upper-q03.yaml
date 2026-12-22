@@ -26,7 +26,7 @@ fingerprint:
   task_shape: contextual-word-choice
   concept: same-retention-lead-across-conditions
   evidence_kind: comparison-across-conditions
-  direction: unchanged-relative-lead-despite-lower-levels
+  direction: unchanged-absolute-lead-despite-lower-levels
 passage:
   kind: text
   paragraphs:
@@ -38,16 +38,15 @@ passage:
     and 10 in the bare strip. The field team had expected the planted strip to retain more sediment,
     but wanted to know whether the storm changed the size of that difference. Because the storm
     affected both strips, the paired measurements are more informative than either amount on its
-    own. The team will repeat the collection after another storm to see whether the pattern persists.
-    The storm ______.
+    own. The storm left the absolute retention margin between the strips ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise phrase?
 options:
-  A: made the planted strip’s retention lead more pronounced
-  B: put the planted strip at a retention disadvantage
-  C: left the planted strip’s retention lead essentially unchanged
-  D: made the comparison too uncertain to interpret
+  A: enlarged
+  B: reversed
+  C: invariant
+  D: indeterminate
 key: C
 support:
   quotes:
@@ -57,26 +56,26 @@ support:
 rationale:
 - type: paragraph
   text: Choice C is correct. After ordinary tides, the planted strip retained 30 kg/m compared with
-    18 kg/m on the bare strip, a 12 kg/m lead. After the storm, the amounts were 22 and 10 kg/m,
-    again a 12 kg/m lead. Both strips retained less sediment, but their difference stayed the same.
+    18 kg/m on the bare strip, a 12 kg/m absolute lead. After the storm, the amounts were 22 and
+    10 kg/m, again a 12 kg/m absolute lead. Both strips retained less sediment, but the margin was “invariant,” meaning it neither widened nor narrowed.
 - type: paragraph
-  text: Choice A is incorrect. The difference is 12 kg/m in both conditions, so the planted strip’s
-    lead did not grow.
+  text: Choice A is incorrect. Enlarged means the planted strip’s margin grew, but it remained
+    12 kg/m in both conditions.
 - type: paragraph
-  text: Choice B is incorrect. After the storm, the planted strip retained 22 kg/m and the bare
-    strip 10 kg/m, so the planted strip still retained more.
+  text: Choice B is incorrect. Reversed means the bare strip would have the greater retention; after the
+    storm the planted strip retained 22 kg/m and the bare strip 10 kg/m.
 - type: paragraph
-  text: Choice D is incorrect. The passage gives directly comparable measurements for both strips
-    in each condition, and both paired differences are 12 kg/m.
+  text: Choice D is incorrect. Indeterminate means the margin cannot be established, but the passage
+    gives paired measurements for both strips in each condition, showing a 12 kg/m margin.
 distractors:
 - option: A
   error: lead-widened
-  note: The difference is 12 kg/m in both conditions, so the planted strip’s lead did not grow.
+  note: Enlarged means the planted strip’s margin grew, but it remained 12 kg/m in both conditions.
 - option: B
   error: lead-reversed
-  note: After the storm, the planted strip retained 22 kg/m and the bare strip 10 kg/m, so the planted
-    strip still retained more.
+  note: Reversed means the bare strip would have the greater retention; after the storm the planted
+    strip retained 22 kg/m and the bare strip 10 kg/m.
 - option: D
   error: comparison-underdetermined
-  note: The passage gives directly comparable measurements for both strips in each condition, and
-    both paired differences are 12 kg/m.
+  note: Indeterminate means the margin cannot be established, but the paired measurements show a
+    12 kg/m margin in both conditions.

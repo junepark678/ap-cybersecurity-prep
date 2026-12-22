@@ -33,7 +33,7 @@ passage:
   - An ecology team monitored tagged nests along a restored stream corridor. At each nest, observers
     recorded the time between a morning check and the first later visit when a hatchling was seen.
     The report lists those observation durations.______ each value is the elapsed time from a check
-    to a confirmed sighting, not the hatchling’s exact age at emergence.
+    to a confirmed sighting, not the elapsed time from that check to the hatchling’s actual emergence.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -46,12 +46,12 @@ key: C
 support:
   quotes:
   - The report lists those observation durations.
-  - each value is the elapsed time from a check to a confirmed sighting, not the hatchling’s exact
-    age at emergence.
+  - each value is the elapsed time from a check to a confirmed sighting, not the elapsed time from
+    that check to the hatchling’s actual emergence.
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. Specifically introduces the clarification that follows: the durations
-    measure time from a check to a confirmed sighting, not exact age at emergence.'
+  text: 'Choice C is correct. Specifically introduces the clarification that follows: each duration runs
+    from a check to the first confirmed sighting, rather than to actual emergence.'
 - type: paragraph
   text: Choice A is incorrect. However signals a contrast, while the next sentence clarifies the
     meaning of the listed durations without opposing the preceding sentence.
@@ -63,14 +63,14 @@ rationale:
     sentence explains the recorded measure rather than adding a concurrent event.
 distractors:
 - option: A
-  error: overstated-conclusion
+  error: contrast
   note: However signals a contrast, while the next sentence clarifies the meaning of the listed
     durations without opposing the preceding sentence.
 - option: B
-  error: example-mismatch
+  error: consequence
   note: Consequently signals a result caused by the listed durations, but the next sentence defines
     what the recorded measure represents.
 - option: D
-  error: unqualified-addition
+  error: simultaneity
   note: Meanwhile signals events occurring at the same time, but the next sentence explains the
     recorded measure rather than adding a concurrent event.
