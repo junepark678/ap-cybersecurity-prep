@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-advice
-  concept: dive-plan-and-inwater-conduct
+  concept: responsible-dive-preparation-and-conduct
   evidence_kind: preparation-and-inwater-practices
   direction: advise-before-and-during
 passage:
@@ -40,12 +40,14 @@ stem:
   text: Which choice most effectively uses relevant information from the notes to advise beginners
     about preparation and conduct during a dive?
 options:
-  A: After surfacing, participants can compare their sightings and log deviations for the club coordinator.
-  B: Plan route, depth, and return time before descent; keep clear of wildlife and check a partner’s
-    air.
-  C: An entry sheet should list a maximum descent, a turnaround deadline, and the team’s intended
-    circuit.
-  D: Observe wildlife from afar and use a pressure gauge to monitor a partner’s remaining supply.
+  A: Join the survey and record rainfall beside each reef observation so the club can compare weather
+    conditions across sites.
+  B: Plan the route, depth limit, and expected return time before descent; keep clear of wildlife
+    and check a buddy’s air during the dive.
+  C: Prepare a route and depth limit, then maintain distance from animals while allowing brief contact
+    with reef surfaces during an air check.
+  D: Keep a steady distance from animals and check a buddy’s air during the dive, using the team’s
+    route and depth limit as guidance.
 key: B
 support:
   notes:
@@ -54,26 +56,35 @@ support:
   - 3
   quotes:
   - A dive plan records the route, depth limit, and expected return time.
+  - Divers should keep a steady distance from animals and avoid touching reef surfaces.
+  - A buddy team checks each other's air supply during the dive.
 rationale:
 - type: paragraph
-  text: Choice B is correct. This combines the plan details to settle before entry with two responsible
-    practices to follow underwater.
+  text: Choice B is correct. This gives the plan’s route, depth limit, and expected return time
+    for preparation, then combines the notes’ wildlife-distance and buddy air-check practices for
+    the dive.
 - type: paragraph
-  text: Choice A is incorrect. This gives a useful post-dive review step but no preparation or in-water
-    conduct advice.
+  text: Choice A is incorrect. This invites participation and gives a plausible recording task,
+    but rainfall is not among the notes’ observation or planning details; it also omits the specified
+    dive plan and in-water practices.
 - type: paragraph
-  text: Choice C is incorrect. This covers preparation but leaves out conduct during the dive.
+  text: Choice C is incorrect. This covers preparation and an air check, but it directly contradicts
+    the note to avoid touching reef surfaces.
 - type: paragraph
-  text: Choice D is incorrect. These in-water practices are supported by the notes, but this choice
-    omits the required pre-dive plan.
+  text: Choice D is incorrect. This gives in-water conduct and mentions route and depth, but omits
+    the expected return time required in the plan; it does not clearly advise preparing the complete
+    plan before descent.
 distractors:
 - option: A
-  error: post-dive-only
-  note: This gives a useful post-dive review step but no preparation or in-water conduct advice.
+  error: invitation-off-note
+  note: This invites participation and gives a plausible recording task, but rainfall is not among
+    the notes’ observation or planning details; it also omits the specified dive plan and in-water
+    practices.
 - option: C
-  error: preparation-only
-  note: This covers preparation but leaves out conduct during the dive.
+  error: contradicts-safety-note
+  note: This covers preparation and an air check, but it directly contradicts the note to avoid
+    touching reef surfaces.
 - option: D
-  error: conduct-only
-  note: These in-water practices are supported by the notes, but this choice omits the required
-    pre-dive plan.
+  error: incomplete-plan
+  note: This gives in-water conduct and mentions route and depth, but omits the expected return
+    time required in the plan; it does not clearly advise preparing the complete plan before descent.

@@ -39,11 +39,11 @@ stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: it sends every orchard the same weekly watering dates throughout the growing season.
+  A: it sends every orchard the same weekly watering dates throughout the growing season
   B: it adjusts watering with current soil readings and recent weather, rather than preset calendar
-    dates.
-  C: it stops field checks after managers receive the first seasonal watering schedule.
-  D: it makes farms with different soils use an identical amount of water each week.
+    dates
+  C: it stops field checks after managers receive the first seasonal watering schedule
+  D: it makes farms with different soils use an identical amount of water each week
 key: B
 support:
   quotes:
@@ -52,22 +52,26 @@ support:
   - A report finds that the second plan can respond to conditions that vary across orchards
 rationale:
 - type: paragraph
-  text: Choice B is correct. The second plan uses measured moisture and unusual weather, so current
-    observations support the conclusion that it fits changing fields better than fixed dates.
+  text: Choice B is correct. The text says the second plan measures soil moisture and revises watering
+    after unusually dry or rainy weeks, which is the relevant evidence for its responsiveness.
 - type: paragraph
-  text: Choice A is incorrect. That describes a fixed calendar, not the second plan.
+  text: Choice A is incorrect. That describes a fixed calendar, whereas the second plan uses changing
+    field conditions.
 - type: paragraph
-  text: Choice C is incorrect. The second plan asks managers to check current soil moisture before
-    watering.
+  text: Choice C is incorrect. The second plan depends on measuring soil moisture to adjust watering;
+    it does not end checks after one schedule.
 - type: paragraph
-  text: Choice D is incorrect. The passage makes no claim that different farms will use equal amounts.
+  text: Choice D is incorrect. The report says conditions vary across orchards; it does not claim
+    that farms use identical amounts.
 distractors:
 - option: A
   error: opposite-method
-  note: That describes a fixed calendar, not the second plan.
+  note: That describes a fixed calendar, whereas the second plan uses changing field conditions.
 - option: C
   error: contradicts-method
-  note: The second plan asks managers to check current soil moisture before watering.
+  note: The second plan depends on measuring soil moisture to adjust watering; it does not end checks
+    after one schedule.
 - option: D
   error: unsupported-guarantee
-  note: The passage makes no claim that different farms will use equal amounts.
+  note: The report says conditions vary across orchards; it does not claim that farms use identical
+    amounts.

@@ -24,31 +24,30 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-introduction
-  concept: sequential-visual-verbal-storytelling
-  evidence_kind: format-and-narrative-features
-  direction: introduce-to-new-audience
+  concept: field-guide-diagram-design-features
+  evidence_kind: definition-and-two-design-features
+  direction: introduce-medium-and-explain-features
 passage:
   kind: notes
-  lead: 'A school library is preparing a display introducing graphic novels to readers who have
-    not tried the format:'
+  lead: 'A science museum is preparing a small exhibit to introduce field-guide diagrams to visitors
+    who have not used them. The exhibit should define the medium and explain two design features
+    that help readers identify organisms outdoors:'
   notes:
-  - Graphic novels combine sequential images with written language.
-  - Artists can use panel size and placement to control pacing.
-  - Captions may add information that a drawing does not show.
-  - Readers can follow visual action while interpreting dialogue and narration.
+  - Field-guide diagrams pair a drawing with labels for visible traits.
+  - A scale bar lets a reader compare an organism’s size with a known length.
+  - An inset can magnify a small feature, such as a leaf edge, that is hard to see in the full drawing.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to introduce graphic
-    novels to new readers?
+  text: Which choice most effectively uses relevant information from the notes to meet the exhibit’s
+    goal?
 options:
-  A: A school library can invite newcomers to try graphic novels, a storytelling format that combines
-    sequential art with written language.
-  B: Artists can vary panel size and placement to control the pace at which a graphic novel’s story
-    unfolds for readers.
-  C: Graphic novels join sequential images with written language; panel design shapes pacing, and
-    captions add context beyond drawings.
-  D: Readers follow pictured actions while interpreting dialogue and narration, moving through a
-    graphic novel one panel at a time.
+  A: A field-guide diagram is a labeled drawing that helps readers identify an organism outdoors
+  B: A scale bar lets readers compare an organism’s size with a known length, while an inset magnifies
+    a small feature
+  C: Field-guide diagrams pair a drawing with labels for visible traits; scale bars show relative
+    size, and insets magnify small features
+  D: An inset can enlarge a leaf edge, and a scale bar can show whether the page is printed at its
+    intended dimensions
 key: C
 support:
   notes:
@@ -56,30 +55,32 @@ support:
   - 2
   - 3
   quotes:
-  - Graphic novels combine sequential images with written language.
+  - Field-guide diagrams pair a drawing with labels for visible traits.
+  - A scale bar lets a reader compare an organism’s size with a known length.
+  - An inset can magnify a small feature, such as a leaf edge, that is hard to see in the full drawing.
 rationale:
 - type: paragraph
-  text: Choice C is correct. This introduces the medium through its combination of images and language,
-    then adds two ways artists shape the story experience.
+  text: Choice C is correct. This defines the medium and explains how scale bars and insets help
+    readers interpret its drawings, satisfying both parts of the goal.
 - type: paragraph
-  text: Choice A is incorrect. This repeats the display’s purpose and mentions a format, but does
-    not explain how graphic novels combine images and language or shape pacing.
+  text: Choice A is incorrect. This accurately defines a field-guide diagram but does not explain
+    either of the two design features requested.
 - type: paragraph
-  text: Choice B is incorrect. This accurately describes one design technique but omits the medium’s
-    combination of sequential images and written language.
+  text: Choice B is incorrect. This explains two design features but never defines what a field-guide
+    diagram is.
 - type: paragraph
-  text: Choice D is incorrect. This describes a reading activity but does not explain the medium’s
-    coordinated visual and written storytelling.
+  text: Choice D is incorrect. This mentions two features but describes the scale bar as checking
+    page reproduction, not comparing an organism’s size with a known length; it also does not define
+    the medium.
 distractors:
 - option: A
   error: setting-and-purpose
-  note: This repeats the display’s purpose and mentions a format, but does not explain how graphic
-    novels combine images and language or shape pacing.
+  note: This accurately defines a field-guide diagram but does not explain either of the two design
+    features requested.
 - option: B
   error: single-feature-only
-  note: This accurately describes one design technique but omits the medium’s combination of sequential
-    images and written language.
+  note: This explains two design features but never defines what a field-guide diagram is.
 - option: D
   error: reader-activity-only
-  note: This describes a reading activity but does not explain the medium’s coordinated visual and
-    written storytelling.
+  note: This mentions two features but describes the scale bar as checking page reproduction, not
+    comparing an organism’s size with a known length; it also does not define the medium.
