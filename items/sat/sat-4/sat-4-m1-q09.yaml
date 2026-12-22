@@ -49,20 +49,20 @@ stem:
     2. Tasks completed 10, Participants 1.
 rationale:
 - type: paragraph
-  text: 'The weighted sum is 4(1) + 6(2) + 8(2) + 10(1) = 42, and the total number of Participants is
+  text: 'The weighted sum is 4(1) + 6(2) + 8(2) + 10(1) = 42, and the total number of participants is
     1 + 2 + 2 + 1 = 6. Thus the mean is 42/6 = 7. As a second method, the frequency pattern is symmetric
     around 7: one observation is 4 and one is 10, while two are 6 and two are 8, so the pairs each average
     7.'
 distractors:
 - value: '10.5'
   error: divides-by-category-count
-  note: Divides the weighted sum 42 by the four distinct task-count categories instead of by the 6 Participants.
+  note: Divides the weighted sum 42 by the four distinct task-count categories instead of by the 6 participants.
 - value: '8'
   error: uses-most-common-value-as-mean
   note: Reports 8 because it is one of the most frequent counts, although the mean is 7.
 - value: '42'
   error: reports-weighted-sum
-  note: Calculates the weighted sum 42 but does not divide by the 6 Participants.
+  note: Calculates the weighted sum 42 but does not divide by the 6 participants.
 skeleton: Find a weighted mean from a frequency table by dividing the sum of all observations by the number
   of observations.
 params:
