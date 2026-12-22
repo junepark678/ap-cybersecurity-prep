@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q09
+slot:
+  number: 9
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: assess-study-design-causal-claim
+  concept: observational-study
+  evidence_kind: self-selected-groups
+  direction: evaluate-causation
+stem:
+- type: paragraph
+  text: A district invited families to try a new reading app. Families chose whether to use it. After
+    5 weeks, students in families that used the app had higher average reading scores than students in
+    families that did not. Which conclusion is best supported by this study?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Families chose whether to use the app, so the groups were not randomly assigned.
+    Other differences between the families could explain the score gap; the study supports an association
+    but not a causal conclusion.
+- type: paragraph
+  text: Choice A is incorrect. Treats a difference between self-selected groups as proof that the app
+    caused the difference.
+- type: paragraph
+  text: Choice B is incorrect. Confuses inability to establish causation with evidence that the app had
+    no effect.
+- type: paragraph
+  text: Choice C is incorrect. Treats a group average as a guaranteed outcome for every individual student.
+distractors:
+- option: A
+  error: association-proves-causation
+  note: Treats a difference between self-selected groups as proof that the app caused the difference.
+- option: B
+  error: design-limit-means-no-effect
+  note: Confuses inability to establish causation with evidence that the app had no effect.
+- option: C
+  error: group-average-universalizes
+  note: Treats a group average as a guaranteed outcome for every individual student.
+skeleton: Evaluate whether a self-selected observational comparison supports a causal claim about an intervention.
+params:
+  weeks: 5
+task: Which conclusion is best supported by this study?
+bindings:
+- in: stem
+  text: A district invited families to try a new reading app. Families chose whether to use it. After
+    <<weeks>> weeks, students in families that used the app had higher average reading scores than students
+    in families that did not. Which conclusion is best supported by this study?
+options:
+  A: Using the app caused the higher scores because the app group scored higher.
+  B: The app had no effect because the study did not randomly assign families.
+  C: The app would raise scores for every student because the app group had a higher average.
+  D: The study shows an association but does not establish that the app caused higher scores.
+key: D
