@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q21
+slot:
+  number: 21
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-distributed-linear-equation
+  concept: distributive-and-equality-properties
+  evidence_kind: two-sided-linear-equation
+  direction: find-variable-value
+stem:
+- type: paragraph
+  text: Solve the equation \(4(2x-3)-5=3(x+4)+11\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. Distribute to get 8x−12−5=3x+12+11, so 8x−17=3x+23. Subtract 3x from both
+    sides and add 17 to both sides: 5x=40, hence x=8. Checking in the original equation gives 4(16−3)−5=47
+    and 3(8+4)+11=47. A second check comes from the simplified equation: 8(8)−17=47 and 3(8)+23=47.'
+- type: paragraph
+  text: Choice A is incorrect. Omits the +11 on the right, obtaining 8x−17=3x+12; then 5x=29 and x=5.8.
+- type: paragraph
+  text: Choice B is incorrect. Combines −12−5 as −12+5=−7, obtaining 8x−7=3x+23; then 5x=30 and x=6.
+- type: paragraph
+  text: Choice C is incorrect. Distributes 4 to 2x but not to −3, obtaining 8x−3−5=3x+23; then 5x=31 and
+    x=6.2.
+distractors:
+- option: A
+  error: drops-right-constant
+  note: Omits the +11 on the right, obtaining 8x−17=3x+12; then 5x=29 and x=5.8.
+- option: B
+  error: reverses-left-constant-sign
+  note: Combines −12−5 as −12+5=−7, obtaining 8x−7=3x+23; then 5x=30 and x=6.
+- option: C
+  error: partial-distribution-left
+  note: Distributes 4 to 2x but not to −3, obtaining 8x−3−5=3x+23; then 5x=31 and x=6.2.
+skeleton: Distribute on both sides, collect variable terms on one side and constants on the other, then
+  divide by the remaining coefficient.
+params:
+  a: 4
+  b: 2
+  c: 3
+  d: 5
+  e: 3
+  f: 4
+  g: 11
+task: Solve the equation
+bindings:
+- in: stem
+  text: Solve the equation \(<<a>>(<<b>>x-<<c>>)-<<d>>=<<e>>(x+<<f>>)+<<g>>\). What is the value of \(x\)?
+options:
+  A: '5.8'
+  B: '6.0'
+  C: '6.2'
+  D: '8.0'
+key: D
