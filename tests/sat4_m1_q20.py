@@ -127,33 +127,34 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q22") if item is None else item
-    scale, shift, slope, offset, target = checks.inputs(
+    x1, y1, x2, y2, low, high = checks.inputs(
         item,
-        "scale",
-        "shift",
-        "slope",
-        "offset",
-        "target",
-        task=r"What is \(f(9)\)?",
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        "low",
+        "high",
+        task=r"What is the value of \(f(8)-f(3)\)?",
         bindings=[
             checks.bound(
                 "stem",
-                r"A linear function \(f\) satisfies \(f(<<scale>>x+<<shift>>)=<<slope>>x+<<offset>>\) for every real \(x\). What is \(f(<<target>>)\)?",  # noqa: E501
+                r"A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). "
+                r"What is the value of \(f(<<high>>)-f(<<low>>)\)?",
             )
         ],
     )
-    function_slope = slope / scale
-    intercept = offset - function_slope * shift
-    value = function_slope * target + intercept
-    x = (target - shift) / scale
-    via_input = slope * x + offset
-    checks.need(value == via_input == 20, "linear rule methods disagree")
+    slope = (y2 - y1) / (x2 - x1)
+    intercept = y1 - slope * x1
+    answer = slope * (high - low)
+    via_values = (slope * high + intercept) - (slope * low + intercept)
+    checks.need(answer == via_values == 15, "rate and linear-rule methods disagree")
     options = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, answer in options.items() if answer == value])
+    checks.keyed(item, [letter for letter, value in options.items() if value == answer])
     wrong = {
-        "stops-before-scaling": target - shift,
-        "swaps-offsets": slope * ((target - offset) / scale) + offset,
-        "drops-intercept": (slope / scale) * target,
+        "uses-lower-input-as-interval": slope * low,
+        "averages-outputs-for-f3": slope * high + intercept - (y1 + y2) / 2,
+        "subtracts-intercept-again": answer - intercept,
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -162,10 +163,9 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        f"f(t)={function_slope}t+{intercept}; f({target})={value}",
-        ["rewrite with a new input", "solve the original input and evaluate"],
+        f"slope={slope}; output change over {high-low} inputs is {answer}",
+        ["rate of change times interval length", "find the linear rule and subtract outputs"],
     )
-
 
 def records() -> dict[str, dict[str, Any]]:
     return {"sat-4-m1-q20": q20(), "sat-4-m1-q21": q21(), "sat-4-m1-q22": q22()}
@@ -184,7 +184,7 @@ def test_changed_key_fails(function: Any) -> None:
 
 
 @pytest.mark.parametrize(
-    ("function", "parameter"), [(q20, "population"), (q21, "quad_constant"), (q22, "target")]
+    ("function", "parameter"), [(q20, "population"), (q21, "quad_constant"), (q22, "x1")]
 )
 def test_changed_param_fails(function: Any, parameter: str) -> None:
     item = checks.load(function.__name__.replace("q", "sat-4-m1-q"))
