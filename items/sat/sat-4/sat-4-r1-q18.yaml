@@ -32,15 +32,15 @@ passage:
   paragraphs:
   - The old canal bridge carried farm wagons along the eastern road, but its narrow deck had
     become unsafe for heavier loads. In 1912, the town council approved a levy to repair it, a
-    measure debated for months ______
+    measure debated ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ". Because residents supported the levy; the council scheduled the work for summer."
-  B: "; because residents supported the levy, the council scheduled the work for summer."
-  C: ", and because residents supported the levy the council scheduled the work for summer."
-  D: ", and because residents supported the levy, the council scheduled the work for summer."
+  A: "months, the council scheduled the work for summer because residents supported the levy."
+  B: "months, and because residents supported the levy; the council scheduled the work for summer."
+  C: "months, and because residents supported the levy,; the council scheduled the work for summer."
+  D: "months, and because residents supported the levy, the council scheduled the work for summer."
 key: D
 support:
   convention: appositive-comma-and-introductory-dependent-clause-comma
@@ -53,23 +53,22 @@ rationale:
     appositive and joins the complete clauses with “and.” The introductory dependent clause
     “because residents supported the levy” is followed by a comma before the main clause.
 - type: paragraph
-  text: Choice A is incorrect. The period can end the first sentence, but the next begins with
-    “Because residents supported the levy,” a dependent clause. A semicolon cannot separate that
-    dependent clause from its main clause; a comma is required.
+  text: Choice A is incorrect. The comma after “months” separates two independent clauses,
+    “the town council approved a levy” and “the council scheduled the work,” without a
+    coordinating conjunction, creating a comma splice.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon cannot follow the appositive “a measure debated for
-    months”; it must be set off with a comma before the coordinated clause.
+  text: Choice B is incorrect. The clause beginning “because residents supported the levy” is
+    dependent, so it cannot stand on the left side of a semicolon before “the council scheduled.”
 - type: paragraph
-  text: Choice C is incorrect. The comma correctly marks off the appositive and “and” joins the
-    clauses, but the introductory dependent clause “because residents supported the levy” needs
-    a comma before the main clause “the council scheduled the work.”
+  text: Choice C is incorrect. A comma cannot be followed immediately by a semicolon; this
+    punctuation sequence cannot mark the boundary before “the council scheduled the work.”
 distractors:
 - option: A
-  error: period-separates-appositive
-  note: The period breaks the appositive “a measure debated for months” from the clause it renames.
+  error: comma-splice
+  note: The comma after “months” joins the independent clauses “the town council approved a levy” and “the council scheduled the work” without a conjunction.
 - option: B
-  error: semicolon-after-appositive
-  note: A semicolon cannot follow the appositive; the clause continues with a comma and coordinating “and.”
+  error: semicolon-after-dependent-clause
+  note: The “because” clause is dependent, so it cannot be separated from its main clause by a semicolon.
 - option: C
-  error: missing-comma-after-introductory-clause
-  note: The dependent clause “because residents supported the levy” needs a comma before its main clause.
+  error: invalid-comma-semicolon-sequence
+  note: A comma immediately followed by a semicolon cannot mark this clause boundary.

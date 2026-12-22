@@ -54,8 +54,8 @@ rationale:
   text: Choice C is incorrect. Spreads is a finite verb and does not match coat and align in the coordinated
     verb series.
 - type: paragraph
-  text: Choice D is incorrect. The phrase already uses one 'to' governing the coordinated actions; repeating
-    it before spread disrupts the parallel series.
+  text: Choice D is incorrect. “Has spread” is a finite verb phrase, but “how to” governs the
+    base-form verbs “coat,” “align,” and “spread.”
 distractors:
 - option: B
   error: gerund-breaks-series-parallelism
