@@ -30,7 +30,7 @@ fingerprint:
   direction: find-opposite-side
 stem:
 - type: paragraph
-  text: In the figure, triangle (ABC) is right at (C), and its hypotenuse is 10 units. If (sin A=4/5),
+  text: In the figure, triangle \(ABC\) is right at \(C\), and its hypotenuse is 10 units. If \(\sin A=4/5\),
     what is the length, in units, of the side opposite angle \(A\)?
 - type: figure
 rationale:
@@ -66,7 +66,7 @@ params:
 task: what is the length, in units, of the side opposite angle \(A\)?
 bindings:
 - in: stem
-  text: In the figure, triangle (ABC) is right at (C), and its hypotenuse is <<hyp>> units. If (sin A=<<num>>/<<den>>),
+  text: In the figure, triangle \(ABC\) is right at \(C\), and its hypotenuse is <<hyp>> units. If \(\sin A=<<num>>/<<den>>\),
     what is the length, in units, of the side opposite angle \(A\)?
 - in: figure
   at: title
