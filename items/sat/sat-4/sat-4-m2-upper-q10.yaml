@@ -24,67 +24,67 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: linear-system-intersection
-  concept: elimination
-  evidence_kind: two-equation-system
+  task_shape: line-parabola-intersection
+  concept: positive-root-of-intersection-equation
+  evidence_kind: nonlinear-system
   direction: find-x-coordinate
 stem:
 - type: paragraph
-  text: The graphs of (3x + y = 76) and (x - y = 4) intersect at ((x,y)). What is the (x)-coordinate of
-    their intersection?
+  text: The graphs of \(y = x^{2}\) and \(y = 4x + 12\) intersect at two points. What is the positive
+    \(x\)-coordinate of an intersection?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Adding 3x + y = 76 and x − y = 4 eliminates y and gives 4x = 80, so x = 20.
-    Alternatively, y = 76 − 3x and y = x − 4; equating gives 76 − 3x = x − 4, hence 80 = 4x and x = 20.
+  text: Choice D is correct. At an intersection the y-values agree, so x² = 4x + 12, or x² − 4x − 12 =
+    0. Factoring gives (x − 6)(x + 2) = 0; the positive x-coordinate is 6. Substitution confirms that
+    both graphs give y = 36 at x = 6.
 - type: paragraph
-  text: Choice A is incorrect. This reports the coefficient of x in the first equation instead of the
+  text: Choice A is incorrect. Setting y=0 in the line gives x=−3, the line’s x-intercept; it is not the
     intersection coordinate.
 - type: paragraph
-  text: Choice B is incorrect. Solving the system gives y = 16; this reports y even though the prompt
-    asks for x.
+  text: Choice B is incorrect. The roots are 6 and −2; this selects the negative intersection coordinate
+    instead of the positive one.
 - type: paragraph
-  text: Choice C is incorrect. Incorrectly subtracting 4 from 76 gives 72; dividing by the combined coefficient
-    4 then yields 18 instead of adding the constants.
+  text: Choice C is incorrect. The roots −2 and 6 have midpoint (−2 + 6)/2 = 2, the axis-of-symmetry coordinate,
+    not an intersection x-coordinate.
 distractors:
 - option: A
-  error: reports-coefficient
-  note: This reports the coefficient of x in the first equation instead of the intersection coordinate.
+  error: reports-line-x-intercept
+  note: Setting y=0 in y=4x+12 gives x=−3, which is the line intercept, not the system intersection.
 - option: B
-  error: reports-y-coordinate
-  note: Solving the system gives y = 16; this reports y even though the prompt asks for x.
+  error: selects-negative-root
+  note: The roots are −2 and 6; reports the negative root despite the request for the positive coordinate.
 - option: C
-  error: subtracts-constants
-  note: Incorrectly subtracting 4 from 76 gives 72; dividing by the combined coefficient 4 then yields
-    18 instead of adding the constants.
-skeleton: Solve a two-equation linear system and identify the requested coordinate.
+  error: reports-axis-of-symmetry
+  note: The roots −2 and 6 have midpoint (−2+6)/2=2, the axis of symmetry.
+skeleton: Find the positive intersection coordinate of a line and a parabola.
 params:
-  a: 3
-  b: 76
-  c: 4
-task: intersect
+  a: 2
+  m: 4
+  b: 12
+task: positive
 bindings:
 - in: stem
-  text: The graphs of (<<a>>x + y = <<b>>) and (x - y = <<c>>) intersect at ((x,y)). What is the (x)-coordinate
-    of their intersection?
+  text: The graphs of \(y = x^{<<a>>}\) and \(y = <<m>>x + <<b>>\) intersect at two points. What is the
+    positive \(x\)-coordinate of an intersection?
 - in: path
-  text: <<b>>-<<a>>*x
+  text: x^2
 - in: path
-  text: x-<<c>>
+  text: <<m>>*x+<<b>>
 - in: path
-  text: (<<b>>+<<c>>)/(<<a>>+1)
+  text: (<<m>>+sqrt(<<m>>^2+4*<<b>>))/2
 options:
-  A: '3'
-  B: '16'
-  C: '18'
-  D: '20'
+  A: '-3'
+  B: '-2'
+  C: '2'
+  D: '6'
 key: D
 calculator_path:
 - op: plot
-  expr: 76-3*x
-  reads: line y = 76 − 3x
+  expr: x^2
+  reads: parabola y = x²
 - op: plot
-  expr: x-4
-  reads: line y = x − 4
+  expr: 4*x+12
+  reads: line y = 4x + 12
 - op: evaluate
-  expr: (76+4)/(3+1)
-  reads: '20'
+  expr: (4+sqrt(4^2+4*12))/2
+  reads: '6'

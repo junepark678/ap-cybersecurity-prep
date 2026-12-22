@@ -24,52 +24,59 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: rectangle-area
-  concept: product-of-side-lengths
+  task_shape: rectangle-area-from-perimeter
+  concept: derive-missing-side
   evidence_kind: contextual-measurement
   direction: find-area
 stem:
 - type: paragraph
-  text: A rectangular panel is (17) centimeters wide and (6) centimeters long. What is its area, in square
-    centimeters?
+  text: A rectangular panel has a perimeter of (44) centimeters and a width of (7) centimeters. What is
+    its area, in square centimeters?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The area is 17 × 6 = 102 square centimeters. By decomposition, 10 × 6 = 60
-    and 7 × 6 = 42; their sum is 102.
+  text: Choice C is correct. Half the perimeter is 44/2 = 22 centimeters, the sum of the width and length.
+    The length is 22 − 7 = 15 centimeters, so the area is 7 × 15 = 105 square centimeters. As a check,
+    2(7 + 15) = 44.
 - type: paragraph
-  text: Choice A is incorrect. Adding the side lengths gives 17 + 6 = 23 instead of multiplying them.
+  text: Choice A is incorrect. Treating the panel as a square with the given width gives 7 × 7 = 49.
 - type: paragraph
-  text: Choice B is incorrect. Using 12 instead of the stated length gives 12 × 6 = 72.
+  text: Choice B is incorrect. Using half of the half-perimeter as the length gives 7 × (22/2) = 77.
 - type: paragraph
-  text: Choice D is incorrect. Using 7 instead of the stated width gives 17 × 7 = 119.
+  text: Choice D is incorrect. Using a length one centimeter greater than the derived length gives 7 ×
+    16 = 112.
 distractors:
 - option: A
-  error: adds-side-lengths
-  note: Adding the side lengths gives 17 + 6 = 23 instead of multiplying them.
+  error: assumes-square
+  note: Using the width for both dimensions gives 7×7=49.
 - option: B
-  error: uses-shortened-width
-  note: Using 12 instead of the stated length gives 12 × 6 = 72.
+  error: halves-half-perimeter
+  note: Using half of the half-perimeter as length gives 7×(22/2)=77.
 - option: D
-  error: adds-one-to-width
-  note: Using 7 instead of the stated width gives 17 × 7 = 119.
-skeleton: Find the area of a rectangle from its side lengths.
+  error: adds-one-to-length
+  note: Using 15+1=16 for the length gives 7×16=112.
+skeleton: Derive a rectangle side from its perimeter and width, then find the area.
 params:
-  w: 17
-  h: 6
+  p: 44
+  w: 7
 task: area, in square centimeters
 bindings:
 - in: stem
-  text: A rectangular panel is (<<w>>) centimeters wide and (<<h>>) centimeters long. What is its area,
-    in square centimeters?
+  text: A rectangular panel has a perimeter of (<<p>>) centimeters and a width of (<<w>>) centimeters.
+    What is its area, in square centimeters?
 - in: path
-  text: <<w>>*<<h>>
+  text: <<p>>/2-<<w>>
+- in: path
+  text: <<w>>*(<<p>>/2-<<w>>)
 options:
-  A: '23'
-  B: '72'
-  C: '102'
-  D: '119'
+  A: '49'
+  B: '77'
+  C: '105'
+  D: '112'
 key: C
 calculator_path:
 - op: evaluate
-  expr: 17*6
-  reads: '102'
+  expr: 44/2-7
+  reads: '15'
+- op: evaluate
+  expr: 7*(44/2-7)
+  reads: '105'
