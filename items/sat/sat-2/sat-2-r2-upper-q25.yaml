@@ -31,14 +31,16 @@ passage:
   kind: text
   paragraphs:
   - A historian compared account books from two workshops in an eighteenth-century bellmakers’ guild.
-    Bells of the same width were made with different alloys and wall thicknesses, and the books recorded
-    different low-note sustain. The records therefore do not show that changing either alloy or thickness
-    would lengthen sustain; they do show that width by itself was not a reliable guide. ______ a maker
-    using the records to seek longer sustain should treat width as one consideration, not as a sufficient
-    rule.
+    In one workshop, bells of the same width but different alloys and wall thicknesses had different
+    low-note sustain. Across both workshops, some bells of different widths had similar sustain, while
+    width did not consistently track longer sustain. Since the books record finished bells rather than
+    controlled trials, they cannot show that changing alloy or thickness would cause longer sustain;
+    yet the variation among equal-width bells and the weak overall pattern both limit width as a guide.
+    ______ a maker using the records to seek longer sustain should compare several recorded features and
+    avoid treating any one as a proven way to change it.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text with the most logical transition, given both the comparisons among bells and the limits of the records?
 options:
   A: For instance,
   B: By contrast,
@@ -47,21 +49,24 @@ options:
 key: D
 support:
   quotes:
-  - width by itself was not a reliable guide
-  - width as one consideration, not as a sufficient rule
+  - bells of the same width but different alloys and wall thicknesses had different low-note sustain
+  - books record finished bells rather than controlled trials
+  - width did not consistently track longer sustain
+  - avoid treating any one as a proven way to change it
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The qualified recommendation follows from the records’ two limits: they
-    do not isolate a causal effect of alloy or thickness, and width alone failed to predict sustain.'
+  text: 'Choice D is correct. The observations show that width is an inconsistent guide, while the uncontrolled records cannot establish
+    that changing alloy or thickness causes a change in sustain. The recommendation therefore calls for
+    comparing features without claiming a proven causal lever.'
 - type: paragraph
-  text: Choice A is incorrect. The final sentence is a recommendation drawn from the pattern and limitation,
-    not a particular instance of either.
+  text: Choice A is incorrect. The final sentence generalizes from the variation and the records’ limits; it does not provide an additional
+    bell as an instance.
 - type: paragraph
-  text: Choice B is incorrect. The recommendation does not concede or counter an opposing claim; it follows
-    from the stated limitation of width as a rule.
+  text: Choice B is incorrect. The recommendation combines the observed weak width pattern with the lack of controlled evidence; it does
+    not counter an opposing claim.
 - type: paragraph
-  text: Choice C is incorrect. The sentence does not place the recommendation at a time between events;
-    it gives a practical implication of the records.
+  text: Choice C is incorrect. The recommendation is not timed between events; it follows from what the comparisons suggest and what the
+    account books cannot establish.
 distractors:
 - option: A
   error: recommendation-for-example

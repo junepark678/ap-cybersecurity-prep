@@ -33,14 +33,15 @@ passage:
   - In a poem, a courier crosses a mountain pass carrying a letter from a village to a town beyond
     it. The opening lines dwell on the courier’s measured pace and the familiar milestones. Midway,
     falling rock blocks the usual trail, and the courier spends the night in a shepherd’s shelter.
-    In the final section, a second route appears on an old boundary stone, and the courier reaches
+    The letter is meant to arrive before a town meeting, but the poem never says whether the meeting
+    waits. In the final section, a second route appears on an old boundary stone, and the courier reaches
     the town after sunrise.
 stem:
 - type: paragraph
-  text: Which choice best describes how the final section develops the poem’s account of the journey?
+  text: Which choice best describes how the final section develops the journey and its purpose?
 options:
   A: It makes the overnight delay seem to erase the steady progress established at the start.
-  B: It resolves the blockage through a detour, while showing that reaching the destination takes longer.
+  B: It resolves the blockage by a detour, though the delay may defeat the letter’s purpose.
   C: It reveals that the boundary stone caused the obstruction that halted the courier.
   D: It replaces the courier’s immediate problem with an explanation of the pass’s history.
 key: B
@@ -49,10 +50,12 @@ support:
   - falling rock blocks the usual trail
   - a second route appears on an old boundary stone
   - the courier reaches the town after sunrise
+  - The letter is meant to arrive before a town meeting
 rationale:
 - type: paragraph
   text: Choice B is correct. The opening establishes steady travel, the rockslide interrupts it, and
-    the alternate route permits arrival only after an overnight delay.
+    the alternate route permits arrival, but the after-sunrise timing may defeat the letter’s purpose;
+    the poem does not say whether the meeting waits.
 - type: paragraph
   text: Choice A is incorrect. Although the delay interrupts the courier’s pace, arrival shows that
     the journey did advance beyond its opening stage.
@@ -65,8 +68,7 @@ rationale:
 distractors:
 - option: A
   error: reverses-event
-  note: Although the delay interrupts the courier’s pace, arrival shows that the journey did advance
-    beyond its opening stage.
+  note: The new route shows continued progress after the blockage, rather than undoing the earlier journey.
 - option: C
   error: invented-causation
   note: The stone provides a second route; the text attributes the blockage to falling rock.

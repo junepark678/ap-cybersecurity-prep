@@ -32,12 +32,12 @@ passage:
   paragraphs:
   - A touring theater replaced bulky painted scenery with hinged frames covered in reversible cloth. The
     frames folded flat and traveled with the costumes, and turning them around changed an interior scene
-    into a grove. Because the company could carry the set in one wagon, it could add performances in towns
-    where a second wagon could not reach. ______ the compact design expanded the company’s practical touring
-    range.
+    into a grove. The company had room for only one wagon, so the set’s small travel footprint mattered as
+    much as its quick changes. With that wagon, the company could add performances in towns a second wagon
+    could not reach. ______ the compact design expanded the company’s practical touring range.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text with the most logical transition, given the relationship between the set’s portability and the new venues?
 options:
   A: For example,
   B: Instead,
@@ -46,15 +46,15 @@ options:
 key: C
 support:
   quotes:
-  - Because the company could carry the set in one wagon
-  - expanded the company’s practical touring range
+  - The company had room for only one wagon
+  - could not reach. ______ the compact design expanded the company’s practical touring range
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. The final claim follows through two linked consequences: folding the set
-    made one-wagon transport possible, which opened additional towns.'
+  text: 'Choice C is correct. The one-wagon limit makes the set’s portability consequential: carrying it leaves room to reach towns
+    inaccessible to a second wagon, so the final claim states the broader result.'
 - type: paragraph
-  text: Choice A is incorrect. The final claim generalizes the chain of consequences rather than giving
-    another instance of the compact design.
+  text: Choice A is incorrect. The final claim generalizes how portability and the one-wagon limit jointly expand the route; it does not
+    provide another instance.
 - type: paragraph
   text: Choice B is incorrect. The added performances extend the company’s reach; they do not replace
     the set design or transport method.
