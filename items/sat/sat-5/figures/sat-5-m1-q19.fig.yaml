@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-5-m1-q19
 kind: geometry
-title: L-shaped panel with a rectangular cutout
+title: L-shaped panel, 16 cm by 12 cm, with a 10 cm by 5 cm cutout and 6 cm top stub
 scale: 20
 points:
 - id: A
