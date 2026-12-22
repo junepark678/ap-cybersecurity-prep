@@ -39,13 +39,17 @@ passage:
     participation and weather records before deciding whether to expand the program.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses the graph to describe how participation and electricity-use
-    decline change from Alder to Juniper and from Juniper to Rowan?
+  text: Which choice most effectively uses the graph to compare participation and electricity-use
+    decline across Alder, Juniper, and Rowan?
 options:
-  A: Each step shows a 24-point participation drop and a 7-point decline drop.
-  B: Participation drops 24 points each step; decline drops 7, then 3 points.
-  C: Both measures drop 24 and 7 points, respectively, then stay level.
-  D: The first drops are 24 and 7 points; the next are 20 and 4 points.
+  A: From Alder to Juniper, both measures drop 24 and 7 points; from Juniper to Rowan, they drop
+    24 and 7 again.
+  B: From Alder to Juniper, both measures drop 24 and 7 points; from Juniper to Rowan, participation
+    drops 24 and decline drops 4.
+  C: From Alder to Juniper, both measures drop 24 and 7 points; from Juniper to Rowan, participation
+    drops 20 and decline drops 7.
+  D: From Alder to Juniper, participation drops 44 points and decline drops 11; from Juniper to
+    Rowan, they drop 24 and 7.
 key: A
 support:
   quotes:
@@ -53,27 +57,31 @@ support:
     Rowan.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The plotted pairs are Alder (68%, 18%), Juniper (44%, 11%), and Rowan
-    (20%, 4%). Both adjacent steps show drops of 24 points in participation and 7 points in decline.
+  text: Choice A is correct. The graph gives (68, 18), (44, 11), and (20, 4) for Alder, Juniper,
+    and Rowan. Comparing both measures at all three districts shows identical drops of 24 and 7
+    points over each interval.
 - type: paragraph
-  text: Choice B is incorrect. Rowan’s decline is 4%, seven points below Juniper’s 11%, not three.
+  text: Choice B is incorrect. Alder to Juniper changes are 68−44=24 and 18−11=7. Juniper to Rowan
+    changes are 44−20=24 and 11−4=7, so the second decline change is 7, not 4.
 - type: paragraph
-  text: 'Choice C is incorrect. From Juniper to Rowan, both values fall again: participation by
-    24 points and decline by 7.'
+  text: Choice C is incorrect. Juniper to Rowan participation changes from 44 to 20, a 24-point
+    drop; 20 is Rowan’s plotted level, not the change.
 - type: paragraph
-  text: Choice D is incorrect. Rowan’s values are 20% and 4%; compared with Juniper, the drops are
-    24 and 7 points.
+  text: Choice D is incorrect. Alder to Juniper changes are 68−44=24 and 18−11=7; 44 and 11 are
+    Juniper’s plotted levels, not the changes.
 distractors:
 - option: B
-  error: second-decline-difference
-  note: Rowan’s decline is 4%, seven points below Juniper’s 11%, not three.
+  error: second-decline-miscalculation
+  note: Alder to Juniper changes are 68−44=24 and 18−11=7. Juniper to Rowan changes are 44−20=24
+    and 11−4=7, so the second decline change is 7, not 4.
 - option: C
-  error: ignores-second-step
-  note: 'From Juniper to Rowan, both values fall again: participation by 24 points and decline by
-    7.'
+  error: second-participation-level-as-change
+  note: Juniper to Rowan participation changes from 44 to 20, a 24-point drop; 20 is Rowan’s plotted
+    level, not the change.
 - option: D
-  error: uses-rowan-levels-as-changes
-  note: Rowan’s values are 20% and 4%; compared with Juniper, the drops are 24 and 7 points.
+  error: first-levels-as-changes
+  note: Alder to Juniper changes are 68−44=24 and 18−11=7; 44 and 11 are Juniper’s plotted levels,
+    not the changes.
 figure:
   spec: figures/sat-5-r1-q13.fig.yaml
   svg: figures/sat-5-r1-q13.svg
