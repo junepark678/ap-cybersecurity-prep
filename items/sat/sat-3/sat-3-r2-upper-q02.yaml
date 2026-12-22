@@ -34,8 +34,7 @@ passage:
     presents the keeper as impatient with the island’s old customs. Yet whenever a storm interrupts
     the supply boat, she quietly leaves a lantern burning in the window for families returning from
     the mainland. She never explains the gesture, and she dismisses it as a habit when asked. This
-    recurring, unexplained act makes her characterization ______: readers must infer a care she
-    does not openly acknowledge.'
+    recurring act, set against her dismissive account of it, makes her characterization ______.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -47,27 +46,28 @@ options:
 key: C
 support:
   quotes:
-  - She never explains the gesture
+  - she dismisses it as a habit when asked
   - leaves a lantern burning in the window for families returning
 rationale:
 - type: paragraph
-  text: Choice C is correct. The repeated gesture communicates concern indirectly, while the keeper’s
-    words conceal rather than announce that concern.
+  text: Choice C is correct. Her recurring action suggests concern for the families, while her
+    dismissive explanation keeps that quality understated.
 - type: paragraph
-  text: Choice A is incorrect. The keeper never openly states the concern; readers infer it from
-    her repeated action.
+  text: Choice A is incorrect. She dismisses the gesture instead of openly naming the concern it
+    suggests.
 - type: paragraph
-  text: Choice B is incorrect. The gesture recurs in the same circumstance, so it is not unpredictable.
+  text: Choice B is incorrect. The same gesture recurs in the same circumstance, rather than
+    contradicting itself.
 - type: paragraph
   text: Choice D is incorrect. Leaving a light for returning families indicates attention to their
     welfare, not indifference.
 distractors:
 - option: A
   error: overstatement
-  note: The keeper never openly states the concern; readers infer it from her repeated action.
+  note: She dismisses the gesture instead of openly naming the concern it suggests.
 - option: B
   error: wrong-pattern
-  note: The gesture recurs in the same circumstance, so it is not unpredictable.
+  note: The same gesture recurs in the same circumstance, rather than contradicting itself.
 - option: D
   error: reversed-meaning
   note: Leaving a light for returning families indicates attention to their welfare, not indifference.
