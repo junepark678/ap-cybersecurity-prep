@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q16
+slot:
+  number: 16
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-system-evaluate-expression
+  concept: linear-system-substitution
+  evidence_kind: symbolic
+  direction: solve-then-evaluate
+stem:
+- type: paragraph
+  text: Solve the system \(2x+3y=19\) and \(x-y=2\). What is the value of \(2x-y\)?
+rationale:
+- type: paragraph
+  text: 'From \(x-y=2\), \(x=y+2\). Substitution into \(2x+3y=19\) gives \(2(y+2)+3y=19\), so \(y=3\),
+    and \(x=5\). Thus \(2x-y=7\). Independently, multiply \(x-y=2\) by 2 and subtract the first equation:
+    \((2x-2y)-(2x+3y)=4-19\), so \(-5y=-15\), hence \(y=3,x=5\), giving 7.'
+distractors:
+- value: '5'
+  error: reports-x-only
+  note: Solves the system but reports \(x=5\) without evaluating \(2x-y\).
+- value: '8'
+  error: uses-sum-in-expression
+  note: Finds \(x=5,y=3\) but calculates \(x+y=8\) instead of \(2x-y\).
+- value: '10'
+  error: omits-subtracted-y
+  note: Finds \(x=5,y=3\) but evaluates only \(2x=10\), omitting the subtraction of \(y\).
+skeleton: Use one equation to express one variable in terms of the other, solve the resulting linear equation,
+  and evaluate the requested expression.
+params:
+  a: 2
+  b: 3
+  c: 19
+  d: 2
+  e: 2
+task: What is the value of \(2x-y\)?
+bindings:
+- in: stem
+  text: Solve the system \(<<a>>x+<<b>>y=<<c>>\) and \(x-y=<<d>>\). What is the value of \(<<e>>x-y\)?
+key:
+- '7'
