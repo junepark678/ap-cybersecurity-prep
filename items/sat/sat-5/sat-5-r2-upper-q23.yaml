@@ -20,54 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-transition
-  concept: biological-process
+  concept: altered-reprise-literary-inference
   evidence_kind: temporal-sequence
   direction: state-result
 passage:
   kind: text
   paragraphs:
-  - Some desert plants open tiny pores at night, taking in carbon dioxide while losing less water than
-    they would during the day. By morning, they have stored the gas in compounds that can release it for
-    photosynthesis. This timing helps the plants conserve moisture, but it also means that their growth
-    depends on nighttime conditions as well as daytime light. ______
+  - In a stage adaptation of a nineteenth-century novel, the director gives a short melody to a
+    character who appears only briefly. The melody returns later when the protagonist faces a similar
+    choice, but its rhythm is slower and its final note is omitted. Reviewers note that audiences
+    may recognize the recurrence before they can name its meaning. The altered reprise follows the
+    earlier scene yet changes how the audience hears it. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For instance, a plant’s nighttime gas intake can support photosynthesis after sunrise.
-  B: However, a plant’s nighttime gas intake can support photosynthesis after sunrise.
-  C: Thus, a plant’s nighttime gas intake can support photosynthesis after sunrise.
-  D: Likewise, a plant’s nighttime gas intake can support photosynthesis after sunrise.
+  A: For instance, a second character receives the melody unchanged in a later scene.
+  B: However, the melody separates the scenes and preserves the protagonist’s earlier outlook.
+  C: Thus, the melody links the scenes while signaling a shift in the protagonist’s outlook.
+  D: Likewise, another adaptation repeats the melody with the same altered ending.
 key: C
 support:
   quotes:
-  - By morning, they have stored the gas in compounds that can release it for photosynthesis.
+  - The melody returns later when the protagonist faces a similar choice, but its rhythm is slower
+    and its final note is omitted.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The choice directly fulfills the stated goal or completes the sentence using
-    the evidence and convention described.
+  text: Choice C is correct. The repeated melody ties the scenes together, and its changed rhythm
+    and ending support an inference that the protagonist’s outlook has shifted.
 - type: paragraph
-  text: Choice A is incorrect. The sentence explains a process already described rather than introducing
-    a specific example.
+  text: Choice A is incorrect. The passage describes one melody’s altered reprise and gives no second
+    character or unchanged performance.
 - type: paragraph
-  text: Choice B is incorrect. The stored gas supporting later photosynthesis follows from the described
-    sequence; it does not oppose it.
+  text: Choice B is incorrect. The melody recurs across the scenes, and its rhythm and ending change.
 - type: paragraph
-  text: Choice D is incorrect. No second plant or process is being compared; this sentence states a consequence
-    of the storage process.
+  text: Choice D is incorrect. No second adaptation is described for a parallel comparison.
 distractors:
 - option: A
-  error: example-when-explanation
-  note: The sentence explains a process already described rather than introducing a specific example.
+  error: unsupported-example
+  note: The passage describes one melody’s altered reprise and gives no second character or unchanged
+    performance.
 - option: B
-  error: contrast-when-result
-  note: The stored gas supporting later photosynthesis follows from the described sequence; it does not
-    oppose it.
+  error: contradiction-to-evidence
+  note: The melody recurs across the scenes, and its rhythm and ending change.
 - option: D
-  error: comparison-when-result
-  note: No second plant or process is being compared; this sentence states a consequence of the storage
-    process.
+  error: unsupported-parallel
+  note: No second adaptation is described for a parallel comparison.

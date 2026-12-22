@@ -20,62 +20,64 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: observations-support-research
+  concept: oral-history-tagging-comparative-use
   evidence_kind: notes-method-and-purpose
   direction: connect-contribution-to-use
 passage:
   kind: notes
-  lead: 'A student is writing a short profile of a community science project and wants to show how its
-    volunteers make observations useful to researchers:'
+  lead: 'A student is writing a short historical profile of a community archive and wants to show
+    how volunteers’ work helps historians study hiring practices:'
   notes:
-  - The project began in 2016 to record seasonal changes in neighborhood trees.
-  - Volunteers photograph the same marked branches every two weeks.
-  - Researchers compare the images to estimate when buds open and leaves change color.
-  - The project currently includes 48 monitoring sites across three towns.
+  - The project began in 2019 to preserve accounts of work at a decommissioned harbor.
+  - Volunteers transcribe recorded interviews with former dockworkers and tag references to job
+    roles.
+  - Historians compare those tagged passages to study how hiring practices differed across occupations.
+  - The archive has collected 86 interviews from three waterfront neighborhoods.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: 'A student is writing a short historical profile of a community archive and wants to show
+    how volunteers’ work helps historians study hiring practices:'
 options:
-  A: Biweekly photographs let researchers compare when buds open and leaves change color.
-  B: Volunteers photograph marked branches every two weeks to track seasonal changes in neighborhood trees.
-  C: The project began in 2016 and now includes 48 monitoring sites across three towns.
-  D: Since 2016, volunteers have tracked seasonal changes in neighborhood trees with photographs.
+  A: Volunteers’ interview transcripts and job tags let historians compare hiring across occupations.
+  B: The harbor archive holds 86 interviews gathered from three waterfront neighborhoods.
+  C: Volunteers transcribe recorded interviews with former dockworkers and tag references to job
+    roles.
+  D: Since 2019, volunteers have helped preserve accounts of work at the decommissioned harbor.
 key: A
 support:
   quotes:
-  - The project began in 2016 to record seasonal changes in neighborhood trees.
+  - Volunteers transcribe recorded interviews with former dockworkers and tag references to job
+    roles.
   notes:
   - 2
   - 3
-  - 4
 rationale:
 - type: paragraph
-  text: Choice A is correct. It connects the volunteers’ repeated photographs to the researchers’ comparison
-    of seasonal changes. Choice B gives the method but omits researchers’ use of the images. Choice C
-    focuses on the project’s scale and start date, and choice D gives background without explaining how
-    observations aid research.
+  text: Choice A is correct. This combines the volunteers’ specific work with the historians’ use
+    of the tagged passages to compare hiring practices.
 - type: paragraph
-  text: Choice B is incorrect. This states what volunteers record but leaves out how researchers use those
-    observations.
+  text: Choice B is incorrect. This gives the collection’s size and reach but omits what volunteers
+    do and how historians use the material.
 - type: paragraph
-  text: Choice C is incorrect. The notes say researchers compare the images, but do not say those estimates
-    use all 48 sites or all three towns.
+  text: Choice C is incorrect. This states the volunteer procedure but omits the comparison historians
+    make with the tagged passages.
 - type: paragraph
-  text: Choice D is incorrect. This gives the project's duration and general method but does not connect
-    volunteer observations to researchers’ work.
+  text: Choice D is incorrect. This gives the project’s general purpose and duration but not the
+    transcription and tagging work or its research use.
 distractors:
 - option: B
-  error: goal-omits-research-use
-  note: This states what volunteers record but leaves out how researchers use those observations.
+  error: scale-without-method-or-use
+  note: This gives the collection’s size and reach but omits what volunteers do and how historians
+    use the material.
 - option: C
-  error: unsupported-site-link
-  note: The notes say researchers compare the images, but do not say those estimates use all 48 sites
-    or all three towns.
+  error: method-without-research-use
+  note: This states the volunteer procedure but omits the comparison historians make with the tagged
+    passages.
 - option: D
-  error: background-only
-  note: This gives the project's duration and general method but does not connect volunteer observations
-    to researchers’ work.
+  error: background-without-specific-contribution
+  note: This gives the project’s general purpose and duration but not the transcription and tagging
+    work or its research use.

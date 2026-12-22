@@ -20,34 +20,39 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: paired-measurements-reveal-pattern
+  concept: paired-archive-records-reveal-style-change
   evidence_kind: notes-measurement-and-result
   direction: explain-added-value
 passage:
   kind: notes
-  lead: 'A student is preparing a museum label about a canal survey and wants to explain why the survey’s
-    measurements were more informative than a simple list of distances:'
+  lead: 'A student is preparing a museum label about a theater archive and wants to explain how
+    paired records reveal a change in production style:'
   notes:
-  - Surveyors recorded the width and depth of the canal at 12 points.
-  - 'At each point, they also noted the material lining the bank: clay, stone, or timber.'
-  - The measurements showed that deeper sections were often lined with stone.
-  - The team published a table comparing depth with lining material.
+  - The theater archive holds diaries kept by stage managers from six productions between 1910 and
+    1930.
+  - For each production, archivists recorded the date and descriptions of costumes listed in the
+    diary.
+  - The records show that the theater shifted from elaborate period dress to simpler contemporary
+    clothing during those years.
+  - The archive published a guide pairing each diary entry with the corresponding costume inventory.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: Which choice most effectively uses relevant information from the notes to accomplish this
+    goal?
 options:
-  A: The surveyors published a table that compares the canal’s depth with the material lining each bank.
-  B: At 12 points, surveyors recorded canal width and depth, along with several other measurements.
-  C: Together, depth and bank-material records revealed a pattern linking deeper sections with stone lining.
-  D: Clay, stone, and timber were all used to line sections of the canal bank.
+  A: The archive published a guide pairing diary entries with costume inventories.
+  B: At six productions, archivists recorded dates and descriptions of the costumes.
+  C: The dated diaries and costume inventories show when the theater shifted its production style.
+  D: Stage managers kept diaries for six productions between 1910 and 1930.
 key: C
 support:
   quotes:
-  - Surveyors recorded the width and depth of the canal at 12 points.
+  - The records show that the theater shifted from elaborate period dress to simpler contemporary
+    clothing during those years.
   notes:
   - 1
   - 2
@@ -55,25 +60,27 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice C is correct. Choice C explains how pairing depth with lining material revealed a pattern,
-    which answers why the measurements were informative. Choice A names the table but not the finding;
-    B gives only dimensions; D lists materials without connecting them to depth.
+  text: Choice C is correct. The dated entries and corresponding costume descriptions connect the
+    timing with the change in style.
 - type: paragraph
-  text: Choice A is incorrect. This reports the pattern but omits that the paired measurements made the
-    comparison informative.
+  text: Choice A is incorrect. This identifies the guide but does not explain the historical pattern
+    the paired records revealed.
 - type: paragraph
-  text: Choice B is incorrect. This identifies the table but does not explain how the survey went beyond
-    listing distances.
+  text: Choice B is incorrect. This describes what archivists recorded but omits the change in production
+    style those records show.
 - type: paragraph
-  text: Choice D is incorrect. This lists the measured features without showing how recording them together
-    revealed a relationship.
+  text: Choice D is incorrect. This gives the records’ source and date range but does not explain
+    what pairing them with costume inventories revealed.
 distractors:
 - option: A
-  error: result-without-comparison
-  note: This reports the pattern but omits that the paired measurements made the comparison informative.
+  error: artifact-without-finding
+  note: This identifies the guide but does not explain the historical pattern the paired records
+    revealed.
 - option: B
-  error: artifact-only
-  note: This identifies the table but does not explain how the survey went beyond listing distances.
+  error: method-without-inference
+  note: This describes what archivists recorded but omits the change in production style those records
+    show.
 - option: D
-  error: unconnected-measures
-  note: This lists the measured features without showing how recording them together revealed a relationship.
+  error: context-without-comparison
+  note: This gives the records’ source and date range but does not explain what pairing them with
+    costume inventories revealed.
