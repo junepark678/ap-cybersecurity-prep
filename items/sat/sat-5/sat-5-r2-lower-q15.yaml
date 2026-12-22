@@ -24,19 +24,16 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: repeat-trial-result
+  concept: greenhouse-ventilation-outcome
   evidence_kind: procedure-details
   direction: result
 passage:
   kind: text
   paragraphs:
-  - At the observatory, technicians compared readings from a newly installed air-quality sensor
-    with those from a calibrated reference monitor. The sensor had been checked indoors before it
-    was mounted beside the station roof. During the first outdoor trial, a loose cable interrupted
-    several readings, so the team repeated the measurement after reconnecting it. The second run
-    produced a complete record for every scheduled interval. Both instruments recorded each scheduled
-    interval during the repeat trial______the team could compare their readings across the full
-    run.
+  - At a university greenhouse, a brief power failure stopped the ventilation fans during a humid
+    afternoon. Staff closed the doors and moved trays away from the warm windows while a backup
+    unit started. Staff actions kept the air from becoming stagnant. The backup generator restarted______the
+    ventilation fans resumed within minutes.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -48,30 +45,29 @@ options:
 key: D
 support:
   quotes:
-  - The second run produced a complete record for every scheduled interval.
+  - Staff closed the doors and moved trays away from the warm windows while a backup unit started.
   convention: independent-clauses-semicolon-conjunctive-adverb
 rationale:
 - type: paragraph
-  text: Choice D is correct. The clauses on both sides are independent, and the second states the
-    result of the complete record described in the first.
+  text: Choice D is correct. The clauses on each side are independent, and the second gives the
+    result of the generator restarting.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. Because would make the second clause dependent, but it is not followed
-    by a comma and the sentence needs the result relation stated clearly.
+  text: Choice B is incorrect. Because may follow without a comma, but it makes the fans resuming
+    the cause of the generator restarting, reversing the relationship established here.
 - type: paragraph
-  text: Choice C is incorrect. The semicolon can join the clauses, but because asserts that the
-    team’s ability to compare caused the recording; the text presents the complete records as enabling
-    the comparison.
+  text: Choice C is incorrect. The semicolon detaches the dependent because clause; it cannot join
+    that clause to the preceding independent clause.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  note: A comma alone cannot join the two independent clauses.
 - option: B
-  error: subordination-boundary
-  note: Because would make the second clause dependent, but it is not followed by a comma and the
-    sentence needs the result relation stated clearly.
+  error: reversed-cause
+  note: Because may follow without a comma, but it makes the fans resuming the cause of the generator
+    restarting, reversing the relationship established here.
 - option: C
-  error: unsupported-cause
-  note: The semicolon can join the clauses, but because asserts that the team’s ability to compare
-    caused the recording; the text presents the complete records as enabling the comparison.
+  error: dependent-clause-boundary
+  note: The semicolon detaches the dependent because clause; it cannot join that clause to the preceding
+    independent clause.

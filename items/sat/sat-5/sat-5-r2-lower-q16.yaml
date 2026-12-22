@@ -44,7 +44,8 @@ options:
 key: A
 support:
   quotes:
-  - The county archive preserves surveyors’ pencil marks on scanned road maps.
+  - The county archive preserves surveyors’ pencil marks on scanned road maps
+  - staff members add current road names as digital labels.
   convention: conjunctive-adverb-semicolon
 rationale:
 - type: paragraph
