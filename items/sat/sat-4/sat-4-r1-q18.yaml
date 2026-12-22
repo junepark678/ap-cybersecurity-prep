@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: coordinate-clause-closure-and-list-introduction
-  concept: clause-boundary-and-colon
-  evidence_kind: embedded-clause-and-list-structure
-  direction: close-and-introduce-details
+  task_shape: appositive-closure-and-introductory-clause-boundary
+  concept: clause-boundary-and-introductory-dependent-clause
+  evidence_kind: appositive-and-dependent-clause-structure
+  direction: close-and-connect-clauses
 passage:
   kind: text
   paragraphs:
@@ -37,39 +37,39 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ". The levy covered three repairs, which replacing the deck, reinforcing two stone supports, and widening the eastern approach."
-  B: "; The levy covered three repairs: replacing the deck, reinforcing two stone supports, and widening the eastern approach."
-  C: ", and the levy covered three repairs: replacing the deck, reinforcing two stone supports, and widening the eastern approach."
-  D: ", and the levy covered three repairs. Replacing the deck, reinforcing two stone supports, and widening the eastern approach."
-key: C
+  A: ". Because residents supported the levy; the council scheduled the work for summer."
+  B: "; because residents supported the levy, the council scheduled the work for summer."
+  C: ", and because residents supported the levy the council scheduled the work for summer."
+  D: ", and because residents supported the levy, the council scheduled the work for summer."
+key: D
 support:
-  convention: clause-boundary-and-colon-introducing-list
+  convention: appositive-comma-and-introductory-dependent-clause-comma
   quotes:
   - a measure debated for months
-  - the levy covered three repairs
-  - replacing the deck, reinforcing two stone supports, and widening the eastern approach.
+  - because residents supported the levy
 rationale:
 - type: paragraph
-  text: Choice C is correct. The comma closes the nonrestrictive appositive “a measure debated for
-    months,” and the colon follows the complete clause “The levy covered three repairs” to
-    introduce its list.
+  text: Choice D is correct. The comma after “measure debated for months” marks off the nonrestrictive
+    appositive and joins the complete clauses with “and.” The introductory dependent clause
+    “because residents supported the levy” is followed by a comma before the main clause.
 - type: paragraph
-  text: Choice A is incorrect. The period closes the appositive, but “which replacing” is an
-    ill-formed relative clause; a comma cannot introduce the list after “The levy covered three
-    repairs.”
+  text: Choice A is incorrect. The period can end the first sentence, but the next begins with
+    “Because residents supported the levy,” a dependent clause. A semicolon cannot separate that
+    dependent clause from its main clause; a comma is required.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon cannot separate the nonrestrictive phrase from the
-    sentence that follows, though the colon correctly introduces the list.
+  text: Choice B is incorrect. A semicolon cannot follow the appositive “a measure debated for
+    months”; it must be set off with a comma before the coordinated clause.
 - type: paragraph
-  text: Choice D is incorrect. The comma correctly closes the appositive, but the period after
-    “repairs” leaves the list without its introductory clause.
+  text: Choice C is incorrect. The comma correctly marks off the appositive and “and” joins the
+    clauses, but the introductory dependent clause “because residents supported the levy” needs
+    a comma before the main clause “the council scheduled the work.”
 distractors:
 - option: A
-  error: comma-after-independent-clause
-  note: “Which replacing” is an ill-formed relative clause; a comma cannot introduce the list after “The levy covered three repairs.”
+  error: period-separates-appositive
+  note: The period breaks the appositive “a measure debated for months” from the clause it renames.
 - option: B
-  error: semicolon-after-phrase
-  note: A semicolon cannot separate the nonrestrictive phrase from the sentence that follows.
-- option: D
-  error: period-before-list
-  note: The period after “repairs” leaves the list without its introductory clause.
+  error: semicolon-after-appositive
+  note: A semicolon cannot follow the appositive; the clause continues with a comma and coordinating “and.”
+- option: C
+  error: missing-comma-after-introductory-clause
+  note: The dependent clause “because residents supported the levy” needs a comma before its main clause.
