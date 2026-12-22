@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: b9e7fee496ab90c4341a9de4552207b5ca39adf8106f5bdc0c55145089a8fb5c
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "The entry relies on documented facts without speculating about motives."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The setting has very few described elements, so it is sparse."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Missing blooms between visits can misrepresent the true beginning of flowering."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Opening depends on a permit date, which staff leave blank after a failed inspection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The sentence explains what the revision reveals about the cartographer’s values."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The talk addresses the purpose of the doors using plans and council records, then draws an interpretation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "The second team observes channel use but cannot isolate the relative effects of access and cover on survival."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The passage connects the room’s value to its harbor setting as well as its collection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The comparison is observational, and preexisting shop differences could explain the survival gap."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Less salt in the repeatedly rinsed group than in controls supports a cumulative rinse effect."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "At the same time point, C retained more mass than A: 91% versus 84%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Center rises by 2/12, about 17%, while outlying rises from 4 to 12, three times its starting count."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "By learning and practicing the changed tune, she engages with the tradition on her own terms."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Human review of uncertain entries implies that some outputs still need verification."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The three items in the list are separated with commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "A semicolon joins the two independent clauses without requiring a causal relationship."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "The restrictive clause that had a maker’s stamp identifies the tiles and takes no comma."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The introductory clause names the samples as the entities that equilibrated."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Each volunteer is singular, and the pilot is described in the past tense."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The infinitive phrase states the purpose of consulting workshop diaries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Recorded is parallel to the past-tense verb checked."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Even so signals that the market remains possible despite choosing the bench-and-tree design."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "The observed improvement is consistent with the recording helping visitors find the map."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Taken together connects the combined contrasts to the linguist’s conclusion."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A year before summer 2024 is 2023, the spring following the gauge’s completion in 2022."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "The sentence identifies the lighthouse and explains the reach of its beam for approaching ships."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "It gives the summer schedule and correctly restricts the survey statistic to participating residents."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

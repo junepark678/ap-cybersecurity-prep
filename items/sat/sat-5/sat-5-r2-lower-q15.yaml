@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-boundary
+  concept: greenhouse-ventilation-outcome
+  evidence_kind: procedure-details
+  direction: result
+passage:
+  kind: text
+  paragraphs:
+  - At a university greenhouse, a brief power failure stopped the ventilation fans during a humid
+    afternoon. Staff closed the doors and moved trays away from the warm windows while a backup
+    unit started. Staff actions kept the air from becoming stagnant. The backup generator restarted______the
+    ventilation fans resumed within minutes.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', '
+  B: ' because '
+  C: '; because '
+  D: '; as a result, '
+key: D
+support:
+  quotes:
+  - Staff closed the doors and moved trays away from the warm windows while a backup unit started.
+  convention: independent-clauses-semicolon-conjunctive-adverb
+rationale:
+- type: paragraph
+  text: Choice D is correct. The clauses on each side are independent, and the second gives the
+    result of the generator restarting.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. Because may follow without a comma, but it makes the fans resuming
+    the cause of the generator restarting, reversing the relationship established here.
+- type: paragraph
+  text: Choice C is incorrect. The semicolon detaches the dependent because clause; it cannot join
+    that clause to the preceding independent clause.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: B
+  error: reversed-cause
+  note: Because may follow without a comma, but it makes the fans resuming the cause of the generator
+    restarting, reversing the relationship established here.
+- option: C
+  error: dependent-clause-boundary
+  note: The semicolon detaches the dependent because clause; it cannot join that clause to the preceding
+    independent clause.

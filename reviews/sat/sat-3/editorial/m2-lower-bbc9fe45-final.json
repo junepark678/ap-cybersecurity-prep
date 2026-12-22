@@ -1,0 +1,315 @@
+[
+  {
+    "item": "sat-3-m2-lower-q01",
+    "item_hash": "38a217c48ccf3414157f662bf52b5af14805912079be58c213bb3b9088b61e59",
+    "slot_hash": "1dc0663bc93c2627e440e89628511d3a6345bb486eeb25d786d9093bc69b5498",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "A is correct. An all-linear system is assigned to M-AM-03 and nearly repeats sat-2-m2-lower-q08, reusing y=2x+1 and the second slope with a 3-unit intercept change.",
+    "findings": [
+      "Keep the frozen slot by replacing the second line with a nonlinear relation and asking for an unambiguous intersection coordinate. Rebuild the options and record the plotted equations and the coordinate to read."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q02",
+    "item_hash": "1d19a4df0706bbc0420a21552fada5cb78e37fc10d6e4ba67b6bb2715910ad5c",
+    "slot_hash": "eec1f3a2f84e811b24adbde719320ded0ec94c0da3972fd84b5283895d8915ed",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "A substitutes to 17. B, C and D give 14, 19 and 16. The item checks a two-variable linear equation directly.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q03",
+    "item_hash": "f9d330b71446a27633fffe9c91c108cbe90b2c7fcd5f26aee7b1f1cd0556c1af",
+    "slot_hash": "624200045688b42ed334c0f0d1cf8ca76ecc1dfc7b30877286dc09253dc92b7f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "B is correct. sat-1-m2-lower-q14 swaps the 5 and 12 legs on the same labeled triangle and offers three of the same ratios. The SVG title clips.",
+    "findings": [
+      "Choose a different right-triangle triple and regenerate every ratio, including the rounded options, the diagram and its text description.",
+      "Shorten the visible title to Right triangle or widen the SVG. At 14 px the current title exceeds the 166 px available to the right of x=12 in Liberation Sans Bold and DejaVu Sans Bold."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q04",
+    "item_hash": "6282806c86b7a9560a952bf489533b683b4f935a00c5ac51451f223a7fd16e05",
+    "slot_hash": "4b973a6c8d6e43c6e43b4acbd2d96b499e78064789b865459b8d93cc31ea6617",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "D is 69+8=77. The lower endpoint, unchanged estimate and half-margin choices are accurate. The similar Form 2 item asks for the opposite endpoint with different data.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q05",
+    "item_hash": "57c9a3e9dd8fb71318ca429a258ebb4647d5462deaf1dc58df05630aa95dec93",
+    "slot_hash": "b19f26f517f41bb05a3eff5d6e81d8d351b95df3f752fe38570b3b6d029fe882",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "B follows from 6x−2x and 15+8. The shared +23 lets students focus on the x-coefficient, which still requires both variable contributions. All distractor calculations match.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q06",
+    "item_hash": "9d616737abdc48fead6d26b797ac2c870477df27dd1fce861b73c5445e1186be",
+    "slot_hash": "d882c5d385dd0a5574b9baabd69c4fa15126ccb58de0e412dc867a53b3bd6ebc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "Subtracting twice the count equation gives y=6 and x=2. The three error paths yield 6, −2 and 1. Ticket peers share the count-and-cost model with different equations.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q07",
+    "item_hash": "b29ed045772b04446f400e4707e9d38ce0bf88e2f368d42f9d2577a42a1a7945",
+    "slot_hash": "434231d51811ea16cc32897b4de7f7b5dc1b4a93be873bf7accf043dffe6590d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "The SVG gives 25. The text alternative omits the queried ordinates, the rationale assumes unit stretch, and the graph anchors match sat-3-m1-q08 with a one-unit shift and a shared input.",
+    "findings": [
+      "Replace the graph with one using distinct vertex and ordinate data and move the label away from the grid intersection used in the question. Regenerate the inputs, key and error paths.",
+      "Give a text equivalent for the plotted values at the integer x-ticks, including each queried x. This preserves access to the same grid readings available in the SVG.",
+      "Use the two graph readings in the rationale. If retaining a parabola-based check, determine its scale from a point off the vertex, such as 10=9a+1 for the current graph."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q08",
+    "item_hash": "a9fe08f048f73aadffe8a22504b4626f3b9eff94352d7d6146b554c4b43216a8",
+    "slot_hash": "3a1adae064a180b5e8419692d5fcd1ee784c17783fa72fcf44d8dd8dd3097786",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "D is correct. The three incorrect rationales fail to produce −9, −4 and 1, and the options make 4 the largest listed number even before checking the inequalities.",
+    "findings": [
+      "Use 2, 3 and 5 as wrong choices around keyed 4. Explain 2 from shifting the lower bound down a unit, 3 from choosing the least feasible integer, and 5 from treating x<5 as inclusive. Update the rationale and distractor notes together."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q09",
+    "item_hash": "3fa849b3b2f51bcd1675f894cca78277f9ce22a56ac41f8455ee991d3213d9c6",
+    "slot_hash": "c11b385afa4565b1d48f54bcf011e9707389e26e75421634cd0661bd6e3454ca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "C follows from r=5. The three distractors use πr, copy the circumference or treat the diameter as the radius. Circle peers use different givens and tasks.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q10",
+    "item_hash": "219cbbff664905e0fa0e2f87117f70c002688c4ac65910330565afb094bab884",
+    "slot_hash": "77d2788a6dbf12c1f565b76259631ef1970826d1597a50f5481a12bf7e00b49c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "The monic expansion has discriminant 16 (C). Multiplying it by 5/4 produces an equivalent quadratic with discriminant 25 (D).",
+    "findings": [
+      "Ask for the discriminant after writing the equation in the form x²+bx+c=0. Retain C and the existing monic rationale after making that normalization explicit."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q11",
+    "item_hash": "c2577432ba299616396252912967190518f38c8b812b46914ff34a839ef670a5",
+    "slot_hash": "f46af6ca0089c79a4f98f837082a47b84e916b14dff264e09ba24aaaaff124b8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "B and its calculator expression agree. A and C invent 24% and a price of 160. The frozen medium item reduces to one multiplication with a stated discount and base.",
+    "findings": [
+      "Add a second percentage adjustment on a clearly identified base or ask students to recover the original price after a stated discount and fee. Build distractors from those actual values, such as reporting the discount or subtracting 20 dollars for a 20% discount."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q12",
+    "item_hash": "b35690384a969a8e1d05728e5bb2ee5c26e74fa68990f9d7cf8b315cb3e50e67",
+    "slot_hash": "7677ec312633aa9a8c974c852c6f1e19006e9634bc74ab48c93d19d6836631b3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "A follows from 7−5×6. The rate and time errors give −18 and −17. A signed starting elevation follows from the given increase.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q13",
+    "item_hash": "15a59b5967bb513e8923848ff7b4a78cd1b1486c74fa3d9b37bdbb4bb4a19324",
+    "slot_hash": "070f2623948898e4ac669ad6d14970deb014a5d7b3f5a91bda358884d7ac9d9a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "B is −10 from cross terms 6x and −16x. The full expansion and P(1)−P(−1) check agree, and the wrong signs, doubled term and constant account for the alternatives.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q14",
+    "item_hash": "22173e9f98cee7c8ab908697eca868c3cd88f4daae8981ed55cc477f4a3b6a49",
+    "slot_hash": "e908206c8fb003edaee38cd63032d708d2431b3d5dfe9c751b080b32189158db",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "A is 6 and both figure versions agree. The medium item is a direct area substitution. C and D have error labels that do not match their stated calculations.",
+    "findings": [
+      "For the frozen medium slot, supply one leg and the hypotenuse and require finding the other leg before computing the area. Update the SVG and text alternative together.",
+      "Replace the contrived C and D errors with values from identifiable mistakes in the revised item, such as omitting the factor of one-half or using the hypotenuse as the height. Align each error label with its calculation."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q15",
+    "item_hash": "62e287905e2a40ae3054a76d1b3a480c0a855c0b4636f0518284c37bc32584c3",
+    "slot_hash": "58dba462b38179d9fb90ec71615bb67bb6d4e34930736c9463a0c1fbfc94e49f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "D is clear from the SVG at (3,−8). The description omits straightness and the relevant reading, and the frozen medium task is a single grid lookup.",
+    "findings": [
+      "Describe the trace as a straight line and give an accessible equivalent of its visible integer-tick readings. For the current graph the pairs are (0,1), (1,−2), (2,−5), (3,−8), and (4,−11).",
+      "For the medium slot, explicitly identify a linear function and ask for an output beyond the displayed range, using the visible grid to infer the rate. Update the rationale, choices and alternative description for the revised graph."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q16",
+    "item_hash": "8b533f3de96e8109d3403f758820f222d789dc5ef8e383f5eb3a573ac37f93c4",
+    "slot_hash": "3bbcf2768ff2e27cbc60377d8b67252f3d2432cb44618cb528a4e48ef6e86651",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "B is 13. Omitting terms gives 9 or 25, and using +4 gives 37. The signed substitution distinguishes this from the graph-based peers.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q17",
+    "item_hash": "b69ba35633b777063c8311a35249187b915115d53def737914ebd4886e67b41e",
+    "slot_hash": "d34632d080345b39269f29ce33b122f6392be3d78e93a6a2c58f85da950d5b1b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "The two solution methods give x=5, y=3. The noted alternative entries 8, 2 and 3 match the stated mistakes. The other systems require different elimination.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q18",
+    "item_hash": "f010daf7c0b52da43cad5b90402db0ce3acb6d60a344aed0552b386f10f0b683",
+    "slot_hash": "68e2728043fe7e6488664c26e079ba7b68beef510ed83d97096e2ac2d99d8870",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "The key is 4, also the larger root and keyed answer of sat-2-m2-lower-q01. Both monic quadratics share x−4 and pose the same target question.",
+    "findings": [
+      "Replace the coefficients so neither root is carried over, and change the task enough for the frozen medium slot, such as requiring rearrangement before finding the larger root. Set the equation as math and regenerate the accepted entry and wrong-value analyses."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q19",
+    "item_hash": "820ed2be9b71dd964a3c2d948abfba40ad31700c95f1aafaf5cb3beb70df90b5",
+    "slot_hash": "ceb6712ac3b380b1ee914260c475b0337317677fbef711a3bacf53b439d8ffdd",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "20.25=81/4. The table, text alternative and calculator agree. The 16.71 note claims each concentration was used as its frequency, but only the first frequency was changed.",
+    "findings": [
+      "Say that the first row uses frequency 12 in place of 3 and the other two weights are kept. Then 351/21≈16.71 matches the stated error."
+    ]
+  },
+  {
+    "item": "sat-3-m2-lower-q20",
+    "item_hash": "49f53eb3ff0417fcd93f8557def17d94e11bde91cf5021884353c86dcf0b7a66",
+    "slot_hash": "fe079e209a0aad84f72b93c6c39677f9f752a25ba5b7389e17e1e3b87081c8f1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "C is 24. The angle theorem and linear pair give the same equation. The three wrong paths yield 14, 20 and 26. The peer presents fixed angles and asks for their sum.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q21",
+    "item_hash": "0bd1fede892af639317467a7e613fff58b6f00e6aba3550ecae037ca79b02038",
+    "slot_hash": "380bf62198acec2ac566d73cfaa522f9b83a5332c8288667cd6d74c05b97f652",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "A is −5.2. Expansion and substitution agree. The distractors follow their stated errors, including −26/7≈−3.7.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-lower-q22",
+    "item_hash": "46e4bfc2b4ab767718c4662fb50f2d226d17e893f57639b9b883d40653562aa5",
+    "slot_hash": "036dcc5db7ee2c3cc9c819a0d097eafe357cee15fea85f07741ccdc93533eb87",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "D is 20. The graph slot supplies only arithmetic, and the hard task is one square root and a linear isolation. Every distractor relies on an unexplained wrong square root.",
+    "findings": [
+      "For the frozen graph/hard slot, use a nonlinear intersection task with a consequential root-selection constraint. Provide plot expressions and the intersection quantity to read. Use distractors tied to visible alternative intersections or coordinates."
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+schema_version: 1
+id: sat-3-m1-q13
+kind: function-graph
+title: Linear function
+window:
+  x: [0, 6]
+  y: [-1, 5]
+grid:
+  step: 1
+scale: 28
+curves:
+- id: line
+  expr: 3-0.5*x
+  domain: [0, 6]
+points:
+- curve: line
+  x: 0
+  y: 3
+- curve: line
+  x: 4
+  y: 1

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q20
+slot:
+  number: 20
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: plural-researchers-map-analysis
+  evidence_kind: present-tense
+  direction: verb-number
+passage:
+  kind: text
+  paragraphs:
+  - A local-history project compares two maps of the same harbor, one printed in 1890 and another
+    in 1910. The older map marks a customs house near the wharf; the later one shows a new rail
+    spur beside it. Each week, two student researchers ______ the map legends and compare the labels
+    for nearby streets. Their notes distinguish features printed on the maps from details mentioned
+    only in later recollections. A historian cautions that a map can record planned construction
+    without proving that the work was completed. The class will present its findings with both maps
+    displayed side by side.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: inspects
+  B: inspecting
+  C: inspect
+  D: is inspecting
+key: C
+support:
+  quotes:
+  - two student researchers ______ the map legends and compare the labels for nearby streets.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice C is correct. The plural subject ‘two student researchers’ takes the base-form present
+    verb ‘inspect,’ parallel to ‘and compare.’
+- type: paragraph
+  text: Choice A is incorrect. The plural subject ‘two student researchers’ takes ‘inspect,’ not
+    ‘inspects.’
+- type: paragraph
+  text: Choice B is incorrect. The clause needs a finite verb; ‘inspecting’ alone cannot serve as
+    its predicate.
+- type: paragraph
+  text: Choice D is incorrect. The singular auxiliary ‘is’ does not agree with the plural subject
+    ‘two student researchers.’
+distractors:
+- option: A
+  error: agreement-number
+  note: The plural subject ‘two student researchers’ takes ‘inspect,’ not ‘inspects.’
+- option: B
+  error: nonfinite-verb-form
+  note: The clause needs a finite verb; ‘inspecting’ alone cannot serve as its predicate.
+- option: D
+  error: auxiliary-agreement
+  note: The singular auxiliary ‘is’ does not agree with the plural subject ‘two student researchers.’

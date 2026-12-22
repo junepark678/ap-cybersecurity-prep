@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: unstated-technique
+  concept: ordinary-detail-implied-unease
+  evidence_kind: juxtaposed-detail
+  direction: imply-mood
+passage:
+  kind: text
+  paragraphs:
+  - 'A novelist’s notebook records details from a rented room: a radiator clicks at irregular intervals,
+    a blue curtain lifts whenever a cart passes below, and the hallway smells faintly of oranges.
+    In the draft, a visitor enters, pauses beside the radiator, and asks whether anyone else is
+    home. The next line says the visitor leaves before dusk; no other person appears in the chapter.'
+stem:
+- type: paragraph
+  text: Which choice is the best inference about the novelist's approach?
+options:
+  A: The novelist uses ordinary details and the visitor’s response to create unease.
+  B: The novelist planned to reveal a visible danger hidden in the room.
+  C: The visitor leaves because the hallway carries a smell of oranges.
+  D: The novelist removed every sensory detail from the finished chapter.
+key: A
+support:
+  quotes:
+  - pauses beside the radiator
+  - asks whether anyone else is home
+  - the visitor leaves before dusk
+rationale:
+- type: paragraph
+  text: Choice A is correct. The visitor pauses by the radiator, asks if anyone else is home, and
+    leaves before dusk; these actions make the familiar room feel unsettling without confirming
+    a threat.
+- type: paragraph
+  text: Choice B is incorrect. The visitor’s question raises uncertainty, but no danger is revealed
+    and no other person appears.
+- type: paragraph
+  text: Choice C is incorrect. The hallway smell is mentioned separately; the passage never links
+    it to the visitor’s departure.
+- type: paragraph
+  text: Choice D is incorrect. The passage describes notebook observations and a draft, but gives
+    no account of what was removed or retained in a finished chapter.
+distractors:
+- option: B
+  error: unsupported-threat
+  note: The visitor’s question raises uncertainty, but no danger is revealed and no other person
+    appears.
+- option: C
+  error: unsupported-causation
+  note: The hallway smell is mentioned separately; the passage never links it to the visitor’s departure.
+- option: D
+  error: unsupported-revision-claim
+  note: The passage describes notebook observations and a draft, but gives no account of what was
+    removed or retained in a finished chapter.

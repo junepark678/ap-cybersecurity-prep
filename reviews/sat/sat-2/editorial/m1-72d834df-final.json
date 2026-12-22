@@ -1,0 +1,31 @@
+[
+  {
+    "item": "sat-2-m1-q10",
+    "item_hash": "a16bb7f8b32b4d81b212a28b07dd6b15db4226ce0c330512fa38fe6809426b5c",
+    "slot_hash": "bbf0be5265230934387348db776e0631a81c02ea00aac9462638af0b05eb3699",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "pass",
+    "note": "B models both inclusive limits on 12 + 8b, allowing 3–8 batches. A reverses the limits, C compares total volume to a reduced minimum, and D swaps the fixed and per-batch terms.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q21",
+    "item_hash": "834d722f13cd248545e9743be30f1967e13800e1c9b584f7ceb9b5b6fe9875c2",
+    "slot_hash": "6cff71384789c61145967188a68612140218db51ba777859d3632c98708c86a2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "revise",
+    "note": "B is correct. The supplied f(3)=54 beats g(3)=30.375, immediately eliminating 4 and 11. Monotone growth gives f(0)<6<9, eliminating 0. The choices bypass the first-crossover work in the hard slot.",
+    "findings": [
+      "The hard slot can be solved by comparing at the supplied input 3 and bounding f(0) from f(3)>f(1). Move the second given value away from the crossover, for example use f(4)=162, and include t=2 as a near miss. Recompute the key letter and rationales to match the revised choices.",
+      "Choices C and D are both later qualifying integers. Replace D=11 with a distinct, credible error such as selecting t=2 by rounding the real crossover down. Retain t=4 as the one-step-late error and update the distractor metadata."
+    ]
+  }
+]

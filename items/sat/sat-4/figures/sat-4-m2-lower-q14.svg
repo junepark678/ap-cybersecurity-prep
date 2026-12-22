@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="216" viewBox="0 0 330 216" role="img" font-family="sans-serif" font-size="14">
+<title>Triangle with an extended side</title>
+<rect width="330" height="216" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="22" data-xmin="0" data-ymax="5">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Triangle with an extended side</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="P" data-to="Q" x1="44" y1="158" x2="198" y2="158"/>
+<line class="segment" data-from="P" data-to="R" x1="44" y1="158" x2="110" y2="48"/>
+<line class="segment" data-from="Q" data-to="R" x1="198" y1="158" x2="110" y2="48"/>
+<line class="segment" data-from="Q" data-to="S" x1="198" y1="158" x2="286" y2="158"/>
+<path class="angle-arc" data-at="Q" data-from="R" data-to="S" d="M 185.51 142.38 A 20 20 0 0 1 218 158"/>
+<path class="angle-arc" data-at="R" data-from="Q" data-to="P" d="M 122.49 63.62 A 20 20 0 0 1 99.71 65.15"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="P" cx="44" cy="158" r="3"/>
+<circle class="vertex" data-id="Q" cx="198" cy="158" r="3"/>
+<circle class="vertex" data-id="R" cx="110" cy="48" r="3"/>
+<circle class="vertex" data-id="S" cx="286" cy="158" r="3"/>
+<text class="point-label" data-id="P" x="30.38" y="166.24">P</text>
+<text class="point-label" data-id="Q" x="209.39" y="171.14">Q</text>
+<text class="point-label" data-id="R" x="107.94" y="39.15">R</text>
+<text class="point-label" data-id="S" x="299.68" y="165.97">S</text>
+<text class="angle-label" data-at="Q" data-from="R" data-to="S" x="213.59" y="130.55">125°</text>
+<text class="angle-label" data-at="R" data-from="Q" data-to="P" x="112.42" y="88.92">40°</text>
+</g>
+<text class="note" x="12" y="206" fill="#111111" font-style="italic">Not drawn to scale.</text>
+</g>
+</svg>

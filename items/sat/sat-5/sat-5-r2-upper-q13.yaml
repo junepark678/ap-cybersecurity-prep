@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q13
+slot:
+  number: 13
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-purpose-of-display
+  concept: displayed-wear-preserves-traveler-story
+  evidence_kind: object-history-and-closing-plan
+  direction: preserved-scratches-recall-surveyor-detour-story
+passage:
+  kind: text
+  paragraphs:
+  - In a novella, a retired mapmaker keeps a chipped compass on the counter of her small repair
+    shop. Her apprentice offers to polish its brass casing, but she asks him to leave the scratches
+    visible through the shop’s public closing. On quiet afternoons she turns the compass toward
+    the window, though its needle has long been fixed in place. When the apprentice asks why this
+    one matters, she explains that a traveling surveyor brought it in after losing his route. He
+    said the casing was scored when the compass struck rock during his detour, and stayed to describe
+    how he found his way home. The shop will close for good at the end of the month, and the mapmaker
+    wants the compass visible at the public closing. The apprentice independently sets a square
+    of blue cloth beneath it so the worn rim will not scrape the wood.
+stem:
+- type: paragraph
+  text: Why does the mapmaker most likely want to show the compass with its scratches visible at
+    the closing?
+options:
+  A: She wants visitors to treat the scratches as independent proof that the surveyor changed his
+    planned route.
+  B: She wants visitors to see the scratches as a reminder of the surveyor’s story of losing his
+    way and getting home.
+  C: She wants visitors to conclude that the compass was already beyond repair when the surveyor
+    brought it in.
+  D: She hopes visitors will think the damaged casing helped the surveyor navigate home.
+key: B
+support:
+  quotes:
+  - she asks him to leave the scratches visible through the shop’s public closing
+  - casing was scored when the compass struck rock during his detour
+  - stayed to describe how he found his way home
+  - mapmaker wants the compass visible at the public closing
+rationale:
+- type: paragraph
+  text: Choice B is correct. The surveyor links the scratches to the detour and then recounts finding
+    his way home; the mapmaker preserves the scratches and plans to display the compass. This suggests
+    the worn casing helps her keep his story present.
+- type: paragraph
+  text: Choice A is incorrect. The detour comes from the surveyor’s account; the passage does not
+    present the scratches as independent proof of a route change.
+- type: paragraph
+  text: Choice C is incorrect. The surveyor says the casing was scored during his detour; nothing
+    says the compass was beyond repair.
+- type: paragraph
+  text: Choice D is incorrect. The surveyor describes finding his way home after the detour, but
+    no link says the damage helped him navigate.
+distractors:
+- option: A
+  error: wear-as-proof
+  note: The detour comes from the surveyor’s account; the passage does not present the scratches
+    as independent proof of a route change.
+- option: C
+  error: unsupported-condition
+  note: The surveyor says the casing was scored during his detour; nothing says the compass was
+    beyond repair.
+- option: D
+  error: damage-as-navigation
+  note: The surveyor describes finding his way home after the detour, but no link says the damage
+    helped him navigate.

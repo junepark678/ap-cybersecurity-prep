@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: bceb470a636cd7d2a94cbb80697b50beeca740db8cec25a602fcd2b909730987
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Giving every vendor the same chance makes access fair, or equitable."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "The gardener prepares for a future visitor, suggesting that her actions are intentional."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Attenuated means weakened. The first filter reduced upper-band hiss by 18 units versus 4 in the lower band."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "Testing in few atmospheric conditions limits generalization to other conditions."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The evidence leaves authorship unresolved, and the text reports no disagreement between parties."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The cook reunites the saucer with the cup and asks about her brother’s meal, showing concern for him."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Crowded storage hindered comparison. Labels helped retrieval, then trays and a catalog enabled comparison."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The inland readings agreed in calm conditions, so Text 2 supports assessing local wind before relocating the sensor."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Repeated stops and a long silence draw attention to how much effort and time the crossing takes."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Rising attendance with popular guests and unchanged hours supports guest appeal as another possible cause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "The shoreline-following times are lower at Cove (30 vs 42), Point (38 vs 55), and Inlet (40 vs 48)."
+  elapsed_seconds: 14
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Subtracting the larger-dose values from the daily values gives 82−68, 68−54, 55−43, and 46−32, or 14, 14, 12, and 14 mL."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "The change from silent to waiting to patient suggests expectation, consistent with making the orchard seem less empty."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "Both archives cover the same topic during matching seasons, allowing comparison across the two election rules."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The cover highlights late-night trips, while boarding reports show no clear change and the survey gives no reasons for riding."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "A comma separates the introductory phrase beginning with Before from the main clause beginning with they."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "D"
+  reasoning: "The singular subject each takes has even though schedules is plural."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The supplementary clause describing the window needs commas on both sides."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "A comma followed by and correctly joins the two independent clauses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The introductory dependent clause beginning with Although takes a comma before the main clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "The subject two interviews follows the verb and requires the plural are."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "A comma and whereas introduce the contrasting dependent clause about adult plants."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Rail arrivals appear only after the line opened, suggesting the railway affected how inspectors traveled."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The second adhesive met the clean removal requirement, so therefore signals the resulting choice."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "D explains both how researchers use scans and how the archive protects the original by keeping it in storage."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A names the oral history purpose and both free access options, the library and the website."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D links the newly visible symbols and dates to what guides can explain and what visitors still cannot know."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

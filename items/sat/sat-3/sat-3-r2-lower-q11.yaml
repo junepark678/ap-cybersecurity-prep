@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q11
+slot:
+  number: 11
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: graph-supported-comparison
+  concept: attendance-count-difference
+  evidence_kind: bar-value-and-study-caveat
+  direction: identify-maximum-with-limit
+passage:
+  kind: text
+  paragraphs:
+  - A civic researcher compared attendance at four neighborhood assemblies held in the same district
+    during one month. Each meeting used the same agenda and was announced through the same channels.
+    The bar graph reports attendance by meeting format. The researcher cautions that the meetings
+    were not randomly scheduled, so the counts show a pattern but cannot establish why residents
+    chose to attend.
+stem:
+- type: paragraph
+  text: Which choice is best supported by the graph and text?
+options:
+  A: Evening attendance exceeded weekend attendance by seven; the cause is undetermined.
+  B: Afternoon turnout was lower than morning attendance by twelve residents.
+  C: Morning and afternoon meetings both drew more residents than the evening meeting.
+  D: Weekend attendance reached 71, above every other meeting format.
+key: A
+support:
+  quotes:
+  - the meetings were not randomly scheduled
+rationale:
+- type: paragraph
+  text: Choice A is correct. The graph gives 71 attendees in the evening and 64 on the weekend,
+    a difference of seven; the text says the schedule does not establish why attendance differed.
+- type: paragraph
+  text: Choice B is incorrect. The graph shows 52 in the afternoon and 36 in the morning, so afternoon
+    attendance was 16 higher.
+- type: paragraph
+  text: Choice C is incorrect. The morning count of 36 and afternoon count of 52 are each below
+    the evening count of 71.
+- type: paragraph
+  text: Choice D is incorrect. The graph assigns 7.1 tens to evening attendance and 6.4 tens to weekend attendance.
+distractors:
+- option: B
+  error: misread-value
+  note: The graph shows 52 in the afternoon and 36 in the morning, so afternoon attendance was 16
+    higher.
+- option: C
+  error: reverse-comparison
+  note: The morning and afternoon counts, 3.6 and 5.2 tens, are each below the evening count of 7.1 tens.
+- option: D
+  error: misread-maximum
+  note: The graph assigns 7.1 tens to evening attendance and 6.4 tens to weekend attendance.
+figure:
+  spec: figures/sat-3-r2-lower-q11.fig.yaml
+  svg: figures/sat-3-r2-lower-q11.svg
+  alt: 'Bar graph: Assembly attendance. The horizontal axis shows Meeting format, with the categories
+    Morning, Afternoon, Evening and Weekend; the vertical axis shows Residents (tens) from 0 to 8. It shows Residents.'
+  long_description: 'Residents by meeting format: Morning: 3.6; Afternoon: 5.2; Evening: 7.1; Weekend: 6.4.'

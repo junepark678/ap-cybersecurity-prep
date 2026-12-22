@@ -1,0 +1,10 @@
+{
+  "sat-3-m2-lower-q01": "A. Equating the outputs gives x²−15x+44=(x−4)(x−11)=0, so the smaller intersection x is 4. Both roots are listed, but the requested order is explicit.",
+  "sat-3-m2-lower-q03": "B. BC is opposite A and AB is the hypotenuse, giving 12/37=0.32432… and rounding to 0.32. The right-angle mark and all three segment lengths agree with the text alternative.",
+  "sat-3-m2-lower-q07": "231. The marked points give f(0)=11 and f(5)=21, so 11×21=231. On the SVG each marker center is one horizontal grid step above the labeled line below it (10 or 20). Both coordinates are explicit in the long description.",
+  "sat-3-m2-lower-q14": "A. The other leg is √(26²−10²)=24, giving area 10×24/2=120. The stem gives both needed lengths, and the label associations and right-angle mark agree with the long description.",
+  "sat-3-m2-lower-q15": "D. Slope (11−5)/(4−1)=2 gives g(6)=11+2(6−4)=15. The stem says 6 is beyond the display, and the two marked SVG points and long description agree.",
+  "sat-3-m2-lower-q18": "2. Dividing by 2 and factoring gives (x−2)(x+1)=0. The two solutions are −1 and 2, so 'greater' selects 2.",
+  "sat-3-m2-lower-q21": "A. Substituting x=6 yields 4p+3=15, so p=3. Then 2x+3=19 gives x=8. All four choices use the same precision.",
+  "sat-3-m2-lower-q22": "D under the intended reading. h(x)=(x−3)(x−7)(x−11), so the zeros in (1,9) are 3 and 7 and their product is 21. The stem introduces 'the paths' without defining them, and 'positions' should explicitly mean x-values for which h(x)=0."
+}

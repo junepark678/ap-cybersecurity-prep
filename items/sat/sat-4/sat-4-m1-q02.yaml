@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q02
+slot:
+  number: 2
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distribute-and-combine-like-terms
+  concept: equivalent-expressions
+  evidence_kind: symbolic-expression
+  direction: simplify-linear-expression
+stem:
+- type: paragraph
+  text: Which expression is equivalent to \(3(x+4)+2x\)?
+rationale:
+- type: paragraph
+  text: "Choice D is correct. Distribute 3 to get 3x + 12, then combine like terms: 3x + 12 + 2x = 5x + 12."
+- type: paragraph
+  text: Choice A is incorrect. Distributes 3 to x but omits its contribution of 12.
+- type: paragraph
+  text: Choice B is incorrect. Adds 3 and 4 to get 7 for the constant instead of multiplying them to get 12.
+- type: paragraph
+  text: Choice C is incorrect. Combines 3x and 2x as 6x instead of 5x.
+distractors:
+- option: A
+  error: omits-distributed-constant
+  note: Distributes 3 to x but omits its contribution of 12.
+- option: B
+  error: adds-constant-factors
+  note: Adds 3 and 4 to get 7 for the constant instead of multiplying them to get 12.
+- option: C
+  error: misadds-x-coefficients
+  note: Combines 3x and 2x as 6x instead of 5x.
+skeleton: Distribute the coefficient across the parentheses, then combine like terms.
+params:
+  coefficient: 3
+  addend: 4
+  extra_x: 2
+task: Which expression is equivalent to
+bindings:
+- in: stem
+  text: Which expression is equivalent to \(<<coefficient>>(x+<<addend>>)+<<extra_x>>x\)?
+options:
+  A: 5x + 4
+  B: 5x + 7
+  C: 6x + 12
+  D: 5x + 12
+key: D

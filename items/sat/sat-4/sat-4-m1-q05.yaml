@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q05
+slot:
+  number: 5
+  module: m1
+  domain: M-A
+  skill: M-A-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: fixed-plus-per-unit-budget
+  concept: linear-inequality
+  evidence_kind: contextual-constraints
+  direction: find-feasible-values
+stem:
+- type: paragraph
+  text: A craft kit costs 3 dollars plus 5 dollars for each refill. A buyer has at most 38 dollars to
+    spend. If the buyer purchases x refills, which inequality represents the possible values of x?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The total cost is 3 + 5x, so 3 + 5x ≤ 38. Subtracting 3 gives 5x ≤ 35, and
+    dividing by 5 gives x ≤ 7. At 7 refills the cost is 38; at 8 it is 43, so the endpoint is valid and
+    the next whole number is not.
+- type: paragraph
+  text: Choice A is incorrect. Divides 35 by 5 as 7 and then increases the maximum to 8; 8 refills would
+    cost 43, above the budget.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts the 3-dollar fee twice, using 38 − 3 − 3 = 32 and then rounding
+    32/5 down to 6.
+- type: paragraph
+  text: Choice D is incorrect. Solves the boundary equation to get 7 but reverses the inequality, treating
+    counts at least 7 as affordable.
+distractors:
+- option: A
+  error: rounds-bound-up
+  note: Divides 35 by 5 as 7 and then increases the maximum to 8; 8 refills would cost 43, above the budget.
+- option: C
+  error: subtracts-fee-twice
+  note: Subtracts the 3-dollar fee twice, using 38 − 3 − 3 = 32 and then rounding 32/5 down to 6.
+- option: D
+  error: reverses-inequality
+  note: Solves the boundary equation to get 7 but reverses the inequality, treating counts at least 7
+    as affordable.
+skeleton: Represent a fixed charge and a per-item charge with a linear inequality, then isolate the nonnegative
+  quantity.
+params:
+  fee: 3
+  rate: 5
+  budget: 38
+task: which inequality represents the possible values of x?
+bindings:
+- in: stem
+  text: A craft kit costs <<fee>> dollars plus <<rate>> dollars for each refill. A buyer has at most <<budget>>
+    dollars to spend. If the buyer purchases x refills, which inequality represents the possible values
+    of x?
+options:
+  A: x ≤ 8
+  B: x ≤ 7
+  C: x ≤ 6
+  D: x ≥ 7
+key: B

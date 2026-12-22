@@ -1,0 +1,6 @@
+{
+  "sat-2-m1-q21": {
+    "selected": "B",
+    "observations": "f(t)=9b^t and b²=81/9=9, so the positive factor is b=3. Then f(t)/g(t)=(9/64)·2^t. This increases for all integer t, including negative values. The ratio is 36/64 at t=2 and 72/64 at t=3, so 3 is the first crossing. The stem supplies enough information and the strict inequality is clear. The answer can be derived without the options. There is no figure."
+  }
+}

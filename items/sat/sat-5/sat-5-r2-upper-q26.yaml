@@ -1,0 +1,94 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q26
+slot:
+  number: 26
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: paired-costume-records-compare-productions
+  evidence_kind: notes-measurement-and-result
+  direction: explain-added-value
+passage:
+  kind: notes
+  lead: 'A student is preparing a museum label about a theater archive and wants to explain how
+    comparing paired records across productions reveals a change in costume style:'
+  notes:
+  - The archive holds stage managers’ diaries for six productions staged from 1910 to 1930.
+  - In a 1912 diary, a manager described a “court scene” costume without specifying its fabric or
+    cut.
+  - The inventory for that production identifies a heavy brocade robe with a long train.
+  - For a 1928 production, the diary describes a “street scene” costume as a plain jacket and skirt;
+    its inventory lists lightweight cotton.
+  - Across the six productions, the matched diaries and inventories document a shift from elaborate
+    period clothing to simpler contemporary dress.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish this
+    goal?
+options:
+  A: The archive’s six diaries document productions staged from 1910 to 1930, offering a record
+    of the theater’s work across two decades.
+  B: The 1912 and 1928 diaries describe a court-scene costume and a plain street-scene outfit, respectively,
+    showing that costume styles changed over time.
+  C: 'Paired records show the style shift: the 1912 diary leaves a court costume’s fabric vague,
+    but its inventory lists brocade; the 1928 diary and inventory describe a plain cotton outfit.'
+  D: The 1928 diary describes a plain jacket and skirt, and its matching inventory identifies lightweight
+    cotton, documenting one later production’s contemporary costume.
+key: C
+support:
+  quotes:
+  - Across the six productions, the matched diaries and inventories document a shift from elaborate
+    period clothing to simpler contemporary dress.
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+rationale:
+- type: paragraph
+  text: Choice C is correct. This compares both productions and pairs each diary with its inventory,
+    showing the shift from elaborate to simpler dress.
+- type: paragraph
+  text: Choice A is incorrect. This gives the archive’s scope but does not use the paired diary
+    and inventory evidence to explain the change.
+- type: paragraph
+  text: Choice B is incorrect. The diaries establish a change in descriptions, but neither specifies
+    the fabrics; without the inventories, this comparison cannot support the fabric contrast in
+    the notes or demonstrate what the paired records add.
+- type: paragraph
+  text: Choice D is incorrect. This accurately combines the 1928 pair but does not compare it with
+    the earlier elaborate costume or explain the shift across productions.
+distractors:
+- option: A
+  error: background-only
+  note: This gives the archive’s scope but does not use the paired diary and inventory evidence
+    to explain the change.
+- option: B
+  error: diaries-only
+  note: The diaries establish a change in descriptions, but neither specifies the fabrics; without
+    the inventories, this comparison cannot support the fabric contrast in the notes or demonstrate
+    what the paired records add.
+- option: D
+  error: one-pair-only
+  note: This accurately combines the 1928 pair but does not compare it with the earlier elaborate
+    costume or explain the shift across productions.

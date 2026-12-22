@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-selection
+  concept: complementary-source-functions-and-date-limit
+  evidence_kind: distinct-record-roles-and-limit
+  direction: combine-evidence
+passage:
+  kind: text
+  paragraphs:
+  - A regional rail museum holds undated timetable cards from a line that closed before today’s
+    station names were adopted. Volunteers used a later directory to match the cards’ abbreviations
+    to locations; the cards list several stops in sequence. The directory decodes the abbreviations
+    but does not establish their order, while the cards give the sequence but not the locations.
+    ______ the records establish the route’s stop order, though they cannot show when its service
+    changed.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: In parallel,
+  B: Afterward,
+  C: In combination,
+  D: By comparison,
+key: C
+support:
+  convention: transition-logic
+  quotes:
+  - Volunteers used a later directory to match the cards’ abbreviations to locations; the cards
+    list several stops in sequence.
+  - The directory decodes the abbreviations but does not establish their order, while the cards
+    give the sequence but not the locations.
+  - the records establish the route’s stop order, though they cannot show when its service changed.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The directory supplies the locations and the cards supply their sequence,
+    so both records are needed to establish the stop order; the cards’ missing dates still limit
+    claims about service changes.
+- type: paragraph
+  text: Choice A is incorrect. This suggests separate or parallel evidence streams, but neither
+    record alone establishes a sequence of identified locations.
+- type: paragraph
+  text: Choice B is incorrect. The sentence draws a conclusion from the records rather than describing
+    a later event.
+- type: paragraph
+  text: Choice D is incorrect. The records play complementary roles in a shared inference; the sentence
+    does not compare their similarities or differences.
+distractors:
+- option: A
+  error: independent-evidence-claim
+  note: This suggests separate or parallel evidence streams, but neither record alone establishes
+    a sequence of identified locations.
+- option: B
+  error: unsupported-sequence
+  note: The sentence draws a conclusion from the records rather than describing a later event.
+- option: D
+  error: comparison-without-contrast
+  note: The records play complementary roles in a shared inference; the sentence does not compare
+    their similarities or differences.

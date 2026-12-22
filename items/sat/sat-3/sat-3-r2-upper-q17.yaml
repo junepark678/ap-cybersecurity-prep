@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: relative-clause-completion
+  concept: relative-clause-attachment-and-agreement
+  evidence_kind: numerical-antecedent-and-predicate
+  direction: agree-with-antecedent
+passage:
+  kind: text
+  paragraphs:
+  - 'At a coastal research station, marine botanists test how eelgrass seedlings respond to different
+    water temperatures. Each tray holds seedlings from the same collection, and the team keeps light
+    and salinity constant. After six weeks, researchers record three measures for each temperature
+    group: the survival rate, calculated from tray counts; the mean root length, measured for five
+    seedlings in each tray; and the proportion of seedlings with new leaves, ______. The team will
+    repeat the trial before recommending conditions for restoration beds.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: which are rounded to the nearest tenth of a percentage point
+  B: that are rounded to the nearest tenth of a percentage point
+  C: which is rounded to the nearest tenth of a percentage point
+  D: which rounding to the nearest tenth of a percentage point
+key: C
+support:
+  quotes:
+  - 'researchers record three measures for each temperature group: the survival rate, calculated
+    from tray counts; the mean root length, measured for five seedlings in each tray; and the proportion
+    of seedlings with new leaves, ______.'
+  convention: relative-clause-attachment-and-agreement
+rationale:
+- type: paragraph
+  text: Choice C is correct. Which refers to the final measure in the list, the proportion of seedlings
+    with new leaves. That noun is singular, and a proportion can be rounded to the nearest tenth
+    of a percentage point.
+- type: paragraph
+  text: 'Choice A is incorrect. Which could grammatically refer to the proportion, but are is plural
+    and does not agree with that singular noun. Neither nearby plural noun, leaves or seedlings,
+    is measured in percentage points. Nor can which modify the full three-measure list: mean root
+    length is measured in units of length, not percentage points.'
+- type: paragraph
+  text: Choice B is incorrect. The comma introduces a supplementary relative clause, which cannot
+    begin with that here; the plural verb also fails to agree with proportion.
+- type: paragraph
+  text: Choice D is incorrect. Which introduces a supplementary relative clause, but rounding is
+    nonfinite and leaves it without a finite verb.
+distractors:
+- option: A
+  error: plural-verb-for-proportion
+  note: 'Which could grammatically refer to the proportion, but are is plural and does not agree
+    with that singular noun. Neither nearby plural noun, leaves or seedlings, is measured in percentage
+    points. Nor can which modify the full three-measure list: mean root length is measured in units
+    of length, not percentage points.'
+- option: B
+  error: supplementary-that-and-agreement
+  note: The comma introduces a supplementary relative clause, which cannot begin with that here;
+    the plural verb also fails to agree with proportion.
+- option: D
+  error: nonfinite-relative-clause
+  note: Which introduces a supplementary relative clause, but rounding is nonfinite and leaves it
+    without a finite verb.

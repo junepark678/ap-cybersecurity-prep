@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: translate-nonlinear-roots
+  concept: quadratic-function-zeros
+  evidence_kind: symbolic-numeric
+  direction: find-product-of-zeros
+stem:
+- type: paragraph
+  text: A function is defined by f(x)=(x+1)^2+(x+1)−30. What is the product of all values of x for which
+    f(x)=0?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Let u=x+1. Then u²+u−30=0, so (u−5)(u+6)=0 and u=5 or u=−6. Since x=u−1,
+    the zeros are x=4 and x=−7, whose product is −28. Expanding gives x²+3x−28, whose constant-to-leading-coefficient
+    ratio also gives a root product of −28.
+- type: paragraph
+  text: Choice A is incorrect. Leaves u=5 unchanged but converts u=−6 to x=−7, then multiplies 5×(−7)=−35.
+- type: paragraph
+  text: Choice B is incorrect. Multiplies the substituted-variable roots 5×(−6)=−30 without converting
+    both back to x.
+- type: paragraph
+  text: Choice D is incorrect. Adds the actual roots, 4+(−7)=−3, instead of multiplying them.
+distractors:
+- option: A
+  error: shifts-only-one-root
+  note: Leaves u=5 unchanged but converts u=−6 to x=−7, then multiplies 5×(−7)=−35.
+- option: B
+  error: uses-substituted-variable-roots
+  note: Multiplies the substituted-variable roots 5×(−6)=−30 without converting both back to x.
+- option: D
+  error: reports-root-sum
+  note: Adds the actual roots, 4+(−7)=−3, instead of multiplying them.
+skeleton: Substitute a shifted variable, factor the resulting quadratic to find both values, translate each back
+  to x, then multiply the roots (or expand and use the constant-to-leading-coefficient ratio).
+params:
+  shift: 1
+  power: 2
+  constant: 30
+  zero: 0
+task: the product of all values of x for which f(x)=0?
+bindings:
+- in: stem
+  text: A function is defined by f(x)=(x+<<shift>>)^<<power>>+(x+<<shift>>)−<<constant>>. What is the
+    product of all values of x for which f(x)=<<zero>>?
+options:
+  A: −35
+  B: −30
+  C: −28
+  D: −3
+key: C

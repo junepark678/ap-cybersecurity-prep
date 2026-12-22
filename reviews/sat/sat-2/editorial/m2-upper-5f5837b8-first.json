@@ -1,0 +1,6 @@
+{
+  "sat-2-m2-upper-q17": {
+    "selected": "A",
+    "observations": "Set x=f(-1) and y=f(2). Adding x+2y=42 and y−x=15 gives 3y=57, so f(2)=19 and f(-1)=4. The slope is 15/(2−(−1))=5, giving f(4)=19+2·5=29. The equations uniquely determine both values and the linear model. The notation and request are clear, and the answer can be derived without the options. There is no figure."
+  }
+}

@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q22
+slot:
+  number: 22
+  module: m1
+  domain: M-A
+  skill: M-A-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: determine-linear-function-from-composition
+  concept: linear-functions
+  evidence_kind: function-composition-and-direction
+  direction: evaluate-function
+stem:
+- type: paragraph
+  text: A decreasing linear function \(f\) satisfies \(f(f(x))=9x+8\) for all real \(x\). What is \(f(2)\)?
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Write \(f(x)=mx+b\). Then \(f(f(x))=m^2x+b(m+1)\), so \(m^2=9\) and \(b(m+1)=8\). Because \(f\) is decreasing, \(m=-3\); hence \(-2b=8\) and \(b=-4\). Therefore \(f(2)=-3(2)-4=-10\). Direct substitution checks this: \(f(-10)=30-4=26=9(2)+8\).'
+- type: paragraph
+  text: Choice B is incorrect. It multiplies the intercept by the input, \((-4)(2)=-8\), and omits the slope term.
+- type: paragraph
+  text: Choice C is incorrect. It reports the slope \(-3\) as the function value instead of evaluating \(-3(2)-4\).
+- type: paragraph
+  text: Choice D is incorrect. It chooses the positive slope \(m=3\), then obtains \(b=2\) and \(f(2)=8\); this contradicts the stated decrease.
+distractors:
+- option: B
+  error: multiplies-intercept-by-input
+  note: 'Multiplies the intercept by the input, \((-4)(2)=-8\), and omits the slope term.'
+- option: C
+  error: reports-slope
+  note: Reports the slope \(-3\) as the function value instead of evaluating at 2.
+- option: D
+  error: ignores-decreasing-condition
+  note: 'Chooses \(m=3\), obtains \(b=2\) from \(4b=8\), and gets \(3(2)+2=8\).'
+skeleton: Recover the coefficients of a decreasing linear function from its self-composition, then evaluate it.
+params:
+  composition_slope: 9
+  composition_intercept: 8
+  target: 2
+task: What is \(f(2)\)?
+bindings:
+- in: stem
+  text: A decreasing linear function \(f\) satisfies \(f(f(x))=<<composition_slope>>x+<<composition_intercept>>\) for all real \(x\). What is \(f(<<target>>)\)?
+options:
+  A: '-10'
+  B: '-8'
+  C: '-3'
+  D: '8'
+key: A

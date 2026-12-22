@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: made-for-specific-productions
+  evidence_kind: paired-commission-details
+  direction: characterize-artifacts
+passage:
+  kind: text
+  paragraphs:
+  - A small theater company asked a metalworker to make two stage pieces. For a comedy set in a
+    crowded train station, the worker assembled a rack of luggage tags that could be rearranged
+    between scenes. For a play about a lighthouse keeper, the worker made one fixed brass dial,
+    its face worn smooth around a single mark. The two objects were ______, each taking a different
+    form within the company’s productions.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: mass-produced
+  B: bespoke
+  C: interchangeable
+  D: improvised
+key: B
+support:
+  quotes:
+  - For a comedy set in a crowded train station
+  - For a play about a lighthouse keeper
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. The worker made distinct objects for two particular productions, including
+    details tied to each setting: rearrangeable luggage tags and a worn lighthouse dial.'
+- type: paragraph
+  text: Choice A is incorrect. Nothing suggests the objects were manufactured in quantity; each
+    is described as a particular stage piece.
+- type: paragraph
+  text: Choice C is incorrect. The luggage rack changes between scenes, but the fixed dial has a
+    different form and role.
+- type: paragraph
+  text: Choice D is incorrect. The passage describes what was made, not whether the worker created
+    it spontaneously or without preparation.
+distractors:
+- option: A
+  error: ignores-specificity
+  note: Nothing suggests the objects were manufactured in quantity; each is described as a particular
+    stage piece.
+- option: C
+  error: ignores-difference
+  note: The luggage rack changes between scenes, but the fixed dial has a different form and role.
+- option: D
+  error: unsupported-process
+  note: The passage describes what was made, not whether the worker created it spontaneously or
+    without preparation.

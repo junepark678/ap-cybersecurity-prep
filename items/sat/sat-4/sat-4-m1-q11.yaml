@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q11
+slot:
+  number: 11
+  module: m1
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: isosceles-triangle-base-angle
+  concept: triangle-angle-sum
+  evidence_kind: exact-angle-measure
+  direction: find-base-angle
+stem:
+- type: paragraph
+  text: In a triangle, the two equal sides meet at a vertex with an angle of 54 degrees. What is the measure,
+    in degrees, of either of the other two angles?
+rationale:
+- type: paragraph
+  text: The angles of a triangle total 180°. The two base angles are equal, so each is (180 − 54) ÷ 2
+    = 63°. Equivalently, if each base angle is b, then 2b + 54 = 180, so b = 63. The exact response is
+    63.
+distractors:
+- value: '54'
+  error: copies-vertex-angle
+  note: Copies the vertex angle as a base angle.
+- value: '126'
+  error: omits-halving
+  note: Subtracts 54 from 180 but reports the combined measure of both base angles.
+- value: '72'
+  error: subtracts-from-90
+  note: Subtracts one-third of the vertex angle from 90, giving 72.
+skeleton: Use the angle sum of a triangle and the equality of two angles to determine each base angle.
+params:
+  vertex: 54
+task: What is the measure, in degrees, of either of the other two angles?
+bindings:
+- in: stem
+  text: In a triangle, the two equal sides meet at a vertex with an angle of <<vertex>> degrees. What
+    is the measure, in degrees, of either of the other two angles?
+key:
+- '63'

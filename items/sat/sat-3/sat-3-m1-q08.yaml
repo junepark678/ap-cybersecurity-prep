@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q08
+slot:
+  number: 8
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: vertical-translation-matching-function-values
+  concept: quadratic-function-translation
+  evidence_kind: coordinate-graph
+  direction: infer-vertical-shift
+stem:
+- type: paragraph
+  text: A function g is defined by g(x) = f(x) + k, where k is a constant. What value of k makes g(4) equal to f(1)?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice A is correct. The graph gives f(1) = 3 and f(4) = 12. Since g(4) = f(4) + k must equal f(1), 12 + k = 3, so k = −9.
+- type: paragraph
+  text: Choice B is incorrect. Using the y-intercept f(0) = 4 in place of f(1) gives 12 + k = 4, so k = −8.
+- type: paragraph
+  text: Choice C is incorrect. Reversing the required vertical change gives f(4) − f(1) = 12 − 3 = 9.
+- type: paragraph
+  text: Choice D is incorrect. Adding the two graph values instead of finding the change gives 3 + 12 = 15.
+distractors:
+- option: B
+  error: substitutes-y-intercept-for-target
+  note: Uses f(0) = 4 in place of f(1), solving 12 + k = 4 and getting k = −8.
+- option: C
+  error: reverses-vertical-change
+  note: Reversing the required vertical change gives 12 − 3 = 9.
+- option: D
+  error: adds-graph-values
+  note: "Adds the two graph values instead of finding the vertical change: 3 + 12 = 15."
+skeleton: Use two plotted values of a nonlinear function to infer a vertical translation that makes values agree at different inputs.
+params:
+  x_left: 1
+  x_right: 4
+  linear: -2
+  constant: 4
+task: "A function g is defined by g(x) = f(x) + k, where k is a constant. What value of k makes g(4) equal to f(1)?"
+bindings:
+- in: stem
+  text: A function g is defined by g(x) = f(x) + k, where k is a constant. What value of k makes g(<<x_right>>) equal to f(<<x_left>>)?
+- in: figure
+  at: curves.f.expr
+  text: x*x<<linear>>*x+<<constant>>
+- in: figure
+  at: curves.f.label
+  text: f
+options:
+  A: −9
+  B: −8
+  C: '9'
+  D: '15'
+key: A
+figure:
+  spec: figures/sat-3-m1-q08.fig.yaml
+  svg: figures/sat-3-m1-q08.svg
+  alt: Graph of the curve f on the interval from x = 0 to 5, with 6 marked points.
+  long_description: Reading from left to right, the curve f starts at (0, 4), falls to a low point at (1, 3) and rises to (5, 19). The curve f has the marked points (0, 4), (1, 3), (2, 4), (3, 7), (4, 12) and (5, 19).

@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: limited-inference-from-maintenance-records
+  evidence_kind: dated-records-with-identity-limit
+  direction: draws-limited-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - A coastal museum is cataloging a brass tide gauge recovered during pier repairs. Its corrosion
+    layers correspond to periods in dated maintenance logs, and the logs mention repainting the
+    gauge housing. They do not identify the workers or record when the gauge was first installed.
+    ______ the catalog will connect the gauge with the pier’s upkeep but leave its installation
+    date and installer unidentified.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example,
+  B: On that basis,
+  C: Similarly,
+  D: Thereafter,
+key: B
+support:
+  convention: transition-logic
+  quotes:
+  - Its corrosion layers correspond to periods in dated maintenance logs, and the logs mention repainting
+    the gauge housing.
+  - They do not identify the workers or record when the gauge was first installed.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The corrosion layers align with dated logs that document repainting,
+    supporting a link to pier upkeep; the missing installation and worker records limit the catalog
+    claim.
+- type: paragraph
+  text: Choice A is incorrect. The final sentence states the catalog’s conclusion from the records;
+    it does not supply an instance of an earlier general claim.
+- type: paragraph
+  text: Choice C is incorrect. No earlier catalog judgment or comparable case appears for the sentence
+    to extend.
+- type: paragraph
+  text: Choice D is incorrect. The sentence draws an evidentiary conclusion and does not describe
+    an event occurring later in time.
+distractors:
+- option: A
+  error: example-mismatch
+  note: The final sentence states the catalog’s conclusion from the records; it does not supply
+    an instance of an earlier general claim.
+- option: C
+  error: unsupported-parallel
+  note: No earlier catalog judgment or comparable case appears for the sentence to extend.
+- option: D
+  error: sequence-mismatch
+  note: The sentence draws an evidentiary conclusion and does not describe an event occurring later
+    in time.

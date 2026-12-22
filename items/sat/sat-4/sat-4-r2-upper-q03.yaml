@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-qualified-evaluation
+  concept: interpretive-label-precision-readability
+  evidence_kind: specific-content-with-specialist-language
+  direction: precise-yet-hard-to-understand
+passage:
+  kind: text
+  paragraphs:
+  - A museum director asks a writer to prepare a short label for a newly attributed mural. The label
+    names the painter and gives the exact year established by pigment analysis, but it uses specialist
+    terms that several visitors have asked staff to explain. The director says the label is precise
+    but ______.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: unsupported by the evidence
+  B: opaque to many visitors
+  C: too broad in its coverage
+  D: irrelevant to the mural
+key: B
+support:
+  quotes:
+  - The label names the painter and gives the exact year
+  - it uses specialist terms that several visitors have asked staff to explain.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The label names the painter and gives a precise year, while visitors
+    have asked staff to explain its specialist terms. That evidence supports calling the label opaque
+    to many visitors.
+- type: paragraph
+  text: Choice A is incorrect. The label names the painter and supplies an exact year; the stated
+    concern is that visitors struggle with specialist terms.
+- type: paragraph
+  text: Choice C is incorrect. The passage gives no claim that the label covers too many topics;
+    it says several visitors asked for explanations of specialist terms.
+- type: paragraph
+  text: Choice D is incorrect. The label names the painter and gives the mural’s year, so the passage
+    does not suggest it is irrelevant.
+distractors:
+- option: A
+  error: misstates-supported-detail
+  note: The label names the painter and supplies an exact year; the stated concern is that visitors
+    struggle with specialist terms.
+- option: C
+  error: unsupported-scope
+  note: The passage gives no claim that the label covers too many topics; it says several visitors
+    asked for explanations of specialist terms.
+- option: D
+  error: irrelevant-content
+  note: The label names the painter and gives the mural’s year, so the passage does not suggest
+    it is irrelevant.

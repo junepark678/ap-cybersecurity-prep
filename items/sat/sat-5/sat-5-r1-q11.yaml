@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q11
+slot:
+  number: 11
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: civic-records-review
+  concept: coastal-records-and-recollections
+  evidence_kind: converging-imperfect-sources
+  direction: qualified-synthesis
+passage:
+  kind: text
+  paragraphs:
+  - A coastal town is reconstructing the history of a seawall from engineering maps and residents’
+    recollections. The maps place the wall’s height and shape at several dates, though their scales
+    differ and some shoreline boundaries have shifted. Residents’ accounts add descriptions of water
+    entering particular streets during storms. Several accounts identify blocks missing from the
+    maps, while recollections of one storm’s year and direction conflict. The planning office will
+    file the maps and interviews in separate folders, with a shared index that links each street
+    to the available records.
+stem:
+- type: paragraph
+  text: Which choice best states the central idea of the passage?
+options:
+  A: Some recollections establish storm dates and routes that the maps leave uncertain.
+  B: The maps and interviews together provide a complete account of each storm.
+  C: Differences in map scale account for residents’ conflicting storm dates and routes.
+  D: Maps and recollections add different details, while some storm dates and routes remain uncertain.
+key: D
+support:
+  quotes:
+  - Residents’ accounts add descriptions of water entering particular streets during storms
+  - Several accounts identify blocks missing from the maps
+  - recollections of one storm’s year and direction conflict
+rationale:
+- type: paragraph
+  text: Choice D is correct. The maps give dated structural information, and residents’ accounts
+    add street-level observations; recollections of a storm’s timing and direction conflict.
+- type: paragraph
+  text: Choice A is incorrect. Some recollections add unmapped locations, but accounts of a storm’s
+    year and direction conflict.
+- type: paragraph
+  text: Choice B is incorrect. The sources add different details, yet recollections of one storm’s
+    year and direction conflict.
+- type: paragraph
+  text: Choice C is incorrect. The passage mentions scale differences and conflicting recollections
+    but does not say one causes the other.
+distractors:
+- option: A
+  error: unsupported-completion
+  note: Some recollections add unmapped locations, but accounts of a storm’s year and direction
+    conflict.
+- option: B
+  error: missed-added-detail
+  note: The sources add different details, yet recollections of one storm’s year and direction conflict.
+- option: C
+  error: misassigned-conflict
+  note: The passage mentions scale differences and conflicting recollections but does not say one
+    causes the other.

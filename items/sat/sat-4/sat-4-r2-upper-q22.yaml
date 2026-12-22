@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-based-recommendation
+  concept: follow-up-varies-film-thickness
+  evidence_kind: controlled-temperature-comparison-and-planned-follow-up
+  direction: identify-evidence-needed-before-broad-application
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tested one thin film and a standard sleeve on identical metal cups. Each cup
+    held water at 60°C at the start; after twenty minutes, film-wrapped cups averaged 52°C and sleeved
+    cups averaged 45°C. ______ The team’s next test will compare several film thicknesses with the
+    standard sleeve on the same cup design.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: 'The observed difference raises a focused question: would the same film advantage appear if
+    researchers switched to a different cup design?'
+  B: 'The observed advantage raises a focused question: does each film thickness leave the water
+    warmer than the standard sleeve does?'
+  C: A repeat of the original thin-film trial could establish whether the observed temperature difference
+    is reproducible.
+  D: The team could compare how long each thickness takes to reach room temperature rather than
+    measuring retained warmth after the same interval.
+key: B
+support:
+  quotes:
+  - film-wrapped cups averaged 52°C and sleeved cups averaged 45°C
+  - compare several film thicknesses with the standard sleeve on the same cup design
+rationale:
+- type: paragraph
+  text: Choice B is correct. This question directly previews the planned comparison of multiple
+    film thicknesses against the standard sleeve.
+- type: paragraph
+  text: Choice A is incorrect. The next test keeps the cup design the same rather than varying it.
+- type: paragraph
+  text: Choice C is incorrect. Replication could be useful, but it does not introduce the announced
+    comparison across film thicknesses.
+- type: paragraph
+  text: Choice D is incorrect. This proposes a different endpoint from the planned comparison against
+    the sleeve.
+distractors:
+- option: A
+  error: changes-cup-design
+  note: The next test keeps the cup design the same rather than varying it.
+- option: C
+  error: repeats-instead-of-follow-up
+  note: Replication could be useful, but it does not introduce the announced comparison across film
+    thicknesses.
+- option: D
+  error: changes-endpoint
+  note: This proposes a different endpoint from the planned comparison against the sleeve.

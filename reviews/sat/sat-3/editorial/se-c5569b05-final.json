@@ -1,0 +1,146 @@
+[
+  {
+    "item": "sat-3-r1-q21",
+    "item_hash": "771a43e91095ff6cccef9e740e7ec06152f74e33446ddfe0d89262eb03e72ee1",
+    "slot_hash": "bbf909248e8572a6202b552ef3f984b1f251f63bf0c19166a7b5da1bbde7245f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "pass",
+    "note": "D is the bare verb coordinated with enter under required technicians to. The other forms break the parallel construction.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q22",
+    "item_hash": "2851cc871cf86389abc11ded3a954192c1c3e21162d80708064598642cf28c26",
+    "slot_hash": "d3a8cf72f9821e4d67d0164e9f8ba7d114968feaf0dd8bbdba152cf4b11b6249",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "pass",
+    "note": "A puts archivists after the opening modifier and attaches the spellings to the files. B and D misassign an actor, and C conflicts with the no-names index.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q17",
+    "item_hash": "fcf5987c5344bf2ee0ce17854be5c8145206efc578f8bee08ed07fb1dbf187f1",
+    "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "revise",
+    "note": "B completes the sentence, but the option set telegraphs bare because. Form 3 R1 q20 also keys intact because for cause and rejects the semicolon interruption.",
+    "findings": [
+      "A and C merely punctuate after because and D adds therefore to A. All three are marked as faulty before the cedar evidence is read. The same form already offers the closely matching because cue and semicolon trap in sat-3-r1-q20.",
+      "Keep the coating and moisture-loss result, but test the boundary between a complete conclusion and its relative-clause explanation. For example, build the key around ‘formed a seal, which explains why’ in ‘The technicians concluded that the coating ______ untreated strips lost more moisture,’ with competing clause structures that require checking attachment in the sentence."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q18",
+    "item_hash": "3f11a8c8d444ed6c9dad7f4d11821e4b808dee3085ad7c5cc6167f8c25942a6b",
+    "slot_hash": "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "revise",
+    "note": "B correctly joins the concession. The support quotation inserts clearly before the blank, duplicating it under any literal completion. The period, semicolon and colon before fixed although undercut the hard slot.",
+    "findings": [
+      "Replace the keyed support quotation with the exact student sentence containing ‘bell ______ although’ or quote the completed sentence with ‘bell clearly, although’ and no blank.",
+      "Move the concession inside a longer sentence so the item tests both its opening and closing boundaries. For example, put ‘although they stood farther from the bell than visitors beside the lower courtyard wall’ between ‘The ridge listeners’ and ‘still heard it clearly’. Vary where the punctuation closes the concession and update the support and rationales for the revised blank."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q24",
+    "item_hash": "75ed65e48799d01618f84523b42548d627406287233bbc1d7a9fdbc9371b05f1",
+    "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "revise",
+    "note": "B illustrates the general finding, while C naturally connects the new elbow-operated lever to easier full-hands opening. The rationale’s dismissal of that causal reading is unsupported.",
+    "findings": [
+      "Move the blank directly after the general finding and put the lever installation and the full-hands observation together in the following example. For instance, ‘______, after crews installed a broad lever at the storeroom, volunteers could open the door while carrying boxes.’ Preserve B and explain why the sentence illustrates the general finding."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q17",
+    "item_hash": "0aaf17b7fb7634aaa2d5024403f24867a849b78476a9878f16ca05b61971c831",
+    "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "revise",
+    "note": "C punctuates the complex list correctly. sat-1-r2-lower-q18 uses the same colon-led three-item list and the same separator versus modifier traps, including the pattern before and.",
+    "findings": [
+      "The earlier item’s correct semicolon-before-and pattern and its comma-versus-semicolon errors map directly onto C, A and B here. The existing first semicolon further reduces the hard slot to extending that familiar pattern.",
+      "Keep the three measures, but make one contain an embedded list or aside and place the blank where that aside ends and the outer list resumes. Give the options the same outer separators and vary closure of the embedded structure so copying ‘; and …,’ cannot determine the answer."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q18",
+    "item_hash": "fb7147b927cb832255159bc949e14b01b8d0a5f8cff7c48058aa66d22170ac45",
+    "slot_hash": "1cd9b7e3d3ddecb1333bc5370318098360ad88d0dadb03bf8867a7e289352747",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "pass",
+    "note": "D uses a colon after the complete decision clause to introduce a direct question. A uses a comma, and B/C incorrectly invert the indirect question after whether.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q22",
+    "item_hash": "3c7256440b47ae8fb7c9939dfe1594200558dc7c75a0a3fb581b0d845b75a5a9",
+    "slot_hash": "29e93ab3679ef2f51f7e52de11d6c861985474be092770a85f3cb131d0e06004",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "pass",
+    "note": "B frames the catalog decision as an inference from documented upkeep and missing installation evidence. A, C and D signal an example, analogy and sequence respectively.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q24",
+    "item_hash": "a35dd19d32f5c2d1f7a65f3c9970ea42219383c5c206f64e0a33bf85f50a2224",
+    "slot_hash": "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "revise",
+    "note": "C reflects complementary sources. The repeated ‘alone’ cues Taken together, which also beats For example and Meanwhile in sat-4-r2-upper-q22. sat-2-r2-lower-q24 likewise keys C/Taken together against For example.",
+    "findings": [
+      "The combined-evidence key and two rejected transitions recur verbatim in sat-4-r2-upper-q22. Here the doubled ‘alone’ also makes A directly self-refuting, so recognizing the earlier choice largely solves this hard item.",
+      "Keep the cards for order and the directory for decoding. Convey their separate functions without repeating ‘alone’. Replace the example and time fillers with choices that distinguish interdependent evidence from independent corroboration and a sequence of steps, and explain in the rationale which relationship the records establish."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q27",
+    "item_hash": "c222cbb88ca24f5acc8660d24c396107d780ca5bf1f21d9e8db7338577085044",
+    "slot_hash": "def58ed920f0c4885d2afe241c455e6d862d7c94d10a5a967f12253e704c5683",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "pass",
+    "note": "C pairs both documented repairs with their observed outcomes. A and B each omit a different repair and outcome, and D overstates after-storm water flow as year-round.",
+    "findings": []
+  }
+]

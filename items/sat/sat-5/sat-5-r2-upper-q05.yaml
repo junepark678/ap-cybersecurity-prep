@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: overall-structure
+  concept: map-coverage-and-daily-life
+  evidence_kind: map-and-record-comparison
+  direction: broad-plan-to-social-significance
+passage:
+  kind: text
+  paragraphs:
+  - A historian compares two plans of a port district drawn forty years apart. Both mark the main
+    quay and customs house, but the later plan adds narrow lanes behind the warehouses. Tax rolls
+    show that these lanes housed many repair shops and boarding rooms used by dockworkers. The historian
+    uses the difference between the plans and the rolls to show how a map’s focus on major structures
+    can obscure the places where much of the district’s daily life took place.
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It compares two possible causes of the district’s growth and uses the tax rolls to select one.
+  B: It contrasts two plans, then treats the later plan as a complete account of life throughout
+    the district.
+  C: It begins with tax records and traces how harbor expansion produced the lanes behind the warehouses.
+  D: It compares two maps, then uses tax records to explain why features omitted from the earlier
+    plan matter.
+key: D
+support:
+  quotes:
+  - Both mark the main quay and customs house, but the later plan adds narrow lanes behind the warehouses.
+  - Tax rolls show that these lanes housed many repair shops and boarding rooms used by dockworkers.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The account moves from a comparison of the plans to records that establish
+    the social importance of the later plan’s small lanes.
+- type: paragraph
+  text: Choice A is incorrect. The text offers no competing explanations for district growth; it
+    relates map coverage to tax-roll evidence.
+- type: paragraph
+  text: Choice B is incorrect. The rolls establish the importance of the lanes, not that the later
+    plan is complete throughout the district.
+- type: paragraph
+  text: Choice C is incorrect. The plans are introduced first, and the text does not claim harbor
+    expansion produced the lanes.
+distractors:
+- option: A
+  error: invented-explanations
+  note: The text offers no competing explanations for district growth; it relates map coverage to
+    tax-roll evidence.
+- option: B
+  error: overstates-map-coverage
+  note: The rolls establish the importance of the lanes, not that the later plan is complete throughout
+    the district.
+- option: C
+  error: reverses-sequence
+  note: The plans are introduced first, and the text does not claim harbor expansion produced the
+    lanes.

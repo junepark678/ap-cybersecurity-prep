@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-3-r1-q12",
+  "item_hash": "c11d47e584c79a2c9ef99a4c1761e03d8c37fead138e836af5cbc4bcbe36d243",
+  "slot_hash": "118983a1d4ae4716f69750c7b44b369aa4b216fd4bff4af1e9b10dfb5cdff3d6",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+  "verdict": "pass",
+  "note": "B matches North’s 60−35 = 25 and South’s 40−27 = 13 percentage-point drops. A and C each miss one series and D misses both. SVG labels, series styles and long description agree.",
+  "findings": []
+ }
+]
