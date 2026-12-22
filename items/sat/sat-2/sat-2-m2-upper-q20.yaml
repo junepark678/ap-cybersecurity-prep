@@ -24,63 +24,62 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: infer-circle-radius-from-chord
+  task_shape: infer-opening-diameter-from-panel-clearances
   concept: composite-area
   evidence_kind: symbolic-numeric
   direction: find-remaining-area
 stem:
 - type: paragraph
-  text: A rectangular panel is 20 inches by 12 inches and has a circular opening. A chord of the opening
-    is 4 inches long; its perpendicular distance from the circle center is 4 inches. Using 3 for π, what
-    is the panel area left after the opening is cut?
+  text: A rectangular panel is 14 inches wide and 12 inches tall. A circular opening is centered horizontally
+    in the panel, with 2 inches between the opening and each vertical edge. Using 3 for π, what is the
+    panel area left after the opening is cut?
 rationale:
 - type: paragraph
-  text: Choice B is correct. A perpendicular from the center to a chord bisects the chord, so half the
-    chord is 2 inches. The radius is therefore √(2²+4²)=√20 inches, so its square is 20. The rectangle
-    has area 20×12=240 square inches, and the opening has area 3×20=60 square inches. The remaining area
-    is 240−60=180. The right
-    triangle confirms the inferred radius before the circle area is removed from the panel.
+  text: Choice B is correct. The 2-inch clearances on opposite sides of the 14-inch width leave 14−2−2=10
+    inches for the circle's diameter, so its radius is 10÷2=5 inches. The rectangle area is 14×12=168
+    square inches, and the opening area is 3×5²=75 square inches. Thus 168−75=93 square inches remain.
+    A second check is to calculate the panel and opening areas separately, 168 and 75, and subtract to
+    obtain the same 93 square inches.
 - type: paragraph
-  text: Choice A is incorrect. Calculates the opening area, 3×20=60, but reports it instead of the remaining
-    panel area.
+  text: Choice A is incorrect. Adds a 2-inch clearance to the 5-inch radius, then subtracts 3×7² from
+    168, giving 21.
 - type: paragraph
-  text: Choice C is incorrect. Uses the half-chord 2 as the full radius, giving remaining area 240−3×2²=228.
+  text: Choice C is incorrect. Finds the panel area but forgets to subtract the opening area, giving 168.
 - type: paragraph
-  text: Choice D is incorrect. Finds the panel area 240 and adds the opening area 60 instead of subtracting
-    it, giving 300.
+  text: Choice D is incorrect. Finds the panel area 168 and adds the opening area 75 instead of subtracting
+    it, giving 243.
 distractors:
 - option: A
-  error: reports-opening-area
-  note: Calculates the opening area, 3×20=60, but reports it instead of the remaining panel area.
+  error: adds-clearance-to-radius
+  note: Adds a 2-inch clearance to the 5-inch radius, then subtracts 3×7² from 168, giving 21.
 - option: C
-  error: treats-half-chord-as-radius
-  note: Uses the half-chord 2 as the full radius, giving remaining area 240−3×2²=228.
+  error: skips-opening-subtraction
+  note: Finds the panel area but forgets to subtract the opening area, giving 168.
 - option: D
   error: adds-opening-area
-  note: Finds the panel area 240 and adds the opening area 60 instead of subtracting it, giving 300.
-skeleton: Bisect the chord, use the perpendicular distance and half-chord in the Pythagorean theorem to
-  find radius squared, then subtract the circular opening area from the rectangle area.
+  note: Finds the panel area 168 and adds the opening area 75 instead of subtracting it, giving 243.
+skeleton: Use the two clearances and the panel width to infer the opening diameter, halve it for the radius,
+  then subtract the circular opening area from the rectangle area.
 params:
-  length: 20
-  width: 12
-  chord: 4
-  distance: 4
+  panel_width: 14
+  panel_height: 12
+  clearance: 2
   pi: 3
 task: what is the panel area left after the opening is cut?
 bindings:
 - in: stem
-  text: A rectangular panel is <<length>> inches by <<width>> inches and has a circular opening. A chord
-    of the opening is <<chord>> inches long; its perpendicular distance from the circle center is <<distance>>
-    inches. Using <<pi>> for π, what is the panel area left after the opening is cut?
+  text: A rectangular panel is <<panel_width>> inches wide and <<panel_height>> inches tall. A circular opening is centered horizontally
+    in the panel, with <<clearance>> inches between the opening and each vertical edge. Using <<pi>> for π, what is the
+    panel area left after the opening is cut?
 - in: path
-  text: <<length>>*<<width>>-<<pi>>*((<<chord>>/2)^2+<<distance>>^2)
+  text: <<panel_width>>*<<panel_height>>-<<pi>>*((<<panel_width>>-2*<<clearance>>)/2)^2
 options:
-  A: '60'
-  B: '180'
-  C: '228'
-  D: '300'
+  A: '21'
+  B: '93'
+  C: '168'
+  D: '243'
 key: B
 calculator_path:
 - op: evaluate
-  expr: 20*12-3*((4/2)^2+4^2)
-  reads: '180'
+  expr: 14*12-3*((14-2*2)/2)^2
+  reads: '93'

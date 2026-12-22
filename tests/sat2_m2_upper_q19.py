@@ -19,7 +19,7 @@ def q19():
         bindings=[
             bound(
                 "stem",
-                "A dispenser fills a tank at <<rate>> liters per minute for <<mins>> minutes. One quarter of the liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?",  # noqa: E501
+                "A tank starts empty. A dispenser fills it at <<rate>> liters per minute for <<mins>> minutes. One quarter of the liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?",  # noqa: E501
             ),
             bound("path", "<<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>"),
         ],
@@ -45,51 +45,54 @@ def q19():
 
 def q20():
     item = load("sat-2-m2-upper-q20")
-    length, width, chord, distance, pi = inputs(
+    panel_width, panel_height, clearance, pi = inputs(
         item,
-        "length",
-        "width",
-        "chord",
-        "distance",
+        "panel_width",
+        "panel_height",
+        "clearance",
         "pi",
         task="what is the panel area left after the opening is cut?",
         bindings=[
             bound(
                 "stem",
-                "A rectangular panel is <<length>> inches by <<width>> inches and has a circular opening. A chord of the opening is <<chord>> inches long; its perpendicular distance from the circle center is <<distance>> inches. Using <<pi>> for π, what is the panel area left after the opening is cut?",  # noqa: E501
+                "A rectangular panel is <<panel_width>> inches wide and "
+                "<<panel_height>> inches tall. A circular opening is centered horizontally in the "
+                "panel, with <<clearance>> inches "
+                "between the opening and each vertical edge. Using <<pi>> for π, what is the panel "
+                "area left after the opening is cut?",
             ),
-            bound("path", "<<length>>*<<width>>-<<pi>>*((<<chord>>/2)^2+<<distance>>^2)"),
+            bound(
+                "path",
+                "<<panel_width>>*<<panel_height>>-<<pi>>*((<<panel_width>>-2*<<clearance>>)/2)^2",
+            ),
         ],
     )
-    radius_squared = (chord / 2) ** 2 + distance**2
-    answer = length * width - pi * radius_squared
+    diameter = panel_width - 2 * clearance
+    radius = diameter / 2
+    panel_area = panel_width * panel_height
+    opening_area = pi * radius**2
+    answer = panel_area - opening_area
+    need(diameter == 10 and radius == 5 and answer == 93, "clearance-derived area changed")
     need(
-        radius_squared == (chord / 2 + distance) * (chord / 2 - distance) + 2 * distance**2,
-        "radius calculation cross-check failed",
-    )
-    need(
-        answer == (length - radius_squared * pi / width) * width, "area decomposition check failed"
+        answer == panel_width * (panel_height - pi * radius**2 / panel_width),
+        "area decomposition disagrees",
     )
     need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "A": pi * radius_squared,
-        "C": length * width - pi * (chord / 2) ** 2,
-        "D": length * width + pi * radius_squared,
+        "A": panel_area - pi * (radius + clearance) ** 2,
+        "C": panel_area,
+        "D": panel_area + opening_area,
     }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q20 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"r²=({chord}/2)²+{distance}²; remaining area={answer}",
-        [
-            "infer radius then subtract",
-            "verify radius with chord right triangle and subtract circle",
-        ],
+        f"d={panel_width}-2×{clearance}={diameter}; r={radius}; remaining area={answer}",
+        ["infer diameter then subtract opening", "calculate panel and opening areas separately"],
         [answer],
     )
-
 
 def q21():
     item = load("sat-2-m2-upper-q21")
@@ -213,7 +216,7 @@ def test_changed_parameter_is_rejected():
             bindings=[
                 bound(
                     "stem",
-                    "A dispenser fills a tank at <<rate>> liters per minute for <<mins>> minutes. One quarter of the liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?",  # noqa: E501
+                    "A tank starts empty. A dispenser fills it at <<rate>> liters per minute for <<mins>> minutes. One quarter of the liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?",  # noqa: E501
                 ),
                 bound("path", "<<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>"),
             ],
@@ -223,7 +226,7 @@ def test_changed_parameter_is_rejected():
 @pytest.mark.parametrize(
     ("item_id", "parameter"),
     [
-        ("sat-2-m2-upper-q20", "chord"),
+        ("sat-2-m2-upper-q20", "clearance"),
         ("sat-2-m2-upper-q21", "coef1"),
         ("sat-2-m2-upper-q22", "shift"),
     ],
