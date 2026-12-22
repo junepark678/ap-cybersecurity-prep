@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: overall-structure
   concept: display-trial-outcome-with-unresolved-criterion
@@ -30,13 +30,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A short essay examines why a city archive changed the way it displayed a set of flood maps.
-    A curator describes visitors clustering around a single large map, often blocking the smaller
-    maps nearby. In staff correspondence, one group argues that the large map gives newcomers a
-    clear starting point; another says the cluster hides changes visible only across the full set.
-    The essay then recounts a week when staff placed the maps in a row and recorded which maps visitors
-    consulted, followed by a note that the archive restored the single-map display after attendance
-    fell. The essay does not report whether visitors understood the maps better in either arrangement.
+  - 'At a city archive, visitors clustered around a large flood map, blocking smaller sheets. Staff
+    disagreed: some said it oriented newcomers; others said crowding hid changes across the full set.
+    Staff tried a row display for a week and recorded which maps visitors consulted. Attendance fell,
+    so the archive restored the single-map display. The essay gives no measure of understanding, leaving
+    the competing claims unresolved.'
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
@@ -51,34 +49,33 @@ options:
 key: C
 support:
   quotes:
-  - visitors clustering around a single large map
-  - one group argues that the large map gives newcomers a clear starting point
-  - another says the cluster hides changes visible only across the full set
-  - restored the single-map display after attendance fell
+  - visitors clustered around a large flood map
+  - some said it oriented newcomers
+  - crowding hid changes across the full set
+  - Attendance fell, so the archive restored the single-map display
 rationale:
 - type: paragraph
-  text: Choice C is correct. The account connects the crowding problem to staff arguments about
-    orientation and comparison, then gives the row-display trial and the archive’s response after
-    attendance fell. This sequence requires connecting the trial outcome to the earlier debate.
+  text: Choice C is correct. The text moves from crowding to competing views, then reports a row trial
+    and the archive’s response to lower attendance. That response does not establish which arrangement
+    better served the staff’s two goals.
 - type: paragraph
   text: Choice A is incorrect. The passage concerns visitor display and consultation; it gives no
     mapmaking process or accuracy comparison.
 - type: paragraph
-  text: Choice B is incorrect. Attendance fell during the row display, but the passage says nothing
-    about whether visitors understood the maps better, so the original disagreement about the display’s
-    value remains unresolved.
+  text: Choice B is incorrect. Attendance fell during the row display, but understanding was not measured,
+    so the competing claims about orientation and comparison remain unresolved.
 - type: paragraph
   text: Choice D is incorrect. The row arrangement was the trial, and attendance fell; the passage
     does not call that change successful or place the staff arguments after it.
 distractors:
 - option: A
   error: invented-topic
-  note: The passage concerns visitor display and consultation; it gives no mapmaking process or
-    accuracy comparison.
+  note: The passage concerns visitor display and consultation; it gives no mapmaking process or accuracy
+    comparison.
 - option: B
   error: overstates-resolution
-  note: Attendance fell during the row display, but the passage says nothing about whether visitors
-    understood the maps better, so the original disagreement about the display’s value remains unresolved.
+  note: Attendance fell during the row display, but understanding was not measured, so the competing
+    claims about orientation and comparison remain unresolved.
 - option: D
   error: reverses-outcome
   note: The row arrangement was the trial, and attendance fell; the passage does not call that change

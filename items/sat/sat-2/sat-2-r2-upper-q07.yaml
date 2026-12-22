@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: paired-response
   concept: monitor-ecological-effects-before-release
@@ -32,16 +32,13 @@ passage:
   texts:
   - label: Text 1
     paragraphs:
-    - Wetland ecologists studying shallow ponds report that small native fish can reduce mosquito
-      larvae. In several monitored ponds, larval counts fell after fish were introduced. Because
-      the fish also eat other aquatic insects, the ecologists say releases should be limited to
-      ponds where those broader effects can be monitored.
+    - Wetland ecologists found that native fish reduced mosquito larvae in some monitored ponds. Since
+      fish also eat other insects, releases should occur only where those effects can be monitored.
   - label: Text 2
     paragraphs:
-    - A survey found that many pond managers favor fish introductions because they are easy to explain
-      and require little equipment. Managers reported inconsistent mosquito reductions, especially
-      in densely vegetated ponds where larvae sheltered from fish. The survey authors recommend
-      comparing fish releases with habitat changes before adopting introductions as a standard remedy.
+    - Many managers favor fish because introductions are simple and need little equipment. Yet reductions
+      were uneven, especially where vegetation sheltered larvae. Survey authors urge comparison with
+      habitat changes before fish become standard.
 stem:
 - type: paragraph
   text: Based on the texts, how would the ecologists in Text 1 most likely respond to the pond managers’
@@ -54,31 +51,32 @@ options:
 key: C
 support:
   quotes:
-  - larval counts fell after fish were introduced
-  - releases should be limited to ponds where those broader effects can be monitored
-  - larvae sheltered from fish
+  - native fish reduced mosquito larvae in some monitored ponds
+  - those effects can be monitored
+  - vegetation sheltered larvae
 rationale:
 - type: paragraph
-  text: Choice C is correct. Text 1 reports lower larval counts in some monitored ponds but explicitly
-    limits releases to settings where broader ecological effects can be monitored; that supports
-    conditional use rather than routine adoption.
+  text: 'Choice C is correct. Text 1 pairs some successful reductions with a condition: broader insect
+    effects must be monitored. Managers’ convenience argument and uneven results do not justify making
+    releases routine.'
 - type: paragraph
-  text: Choice A is incorrect. Text 1 conditions releases on monitoring effects on other insects
-    and does not use ease of explanation as a criterion.
+  text: Choice A is incorrect. Text 1 makes monitoring effects on other insects the condition; managers’
+    convenience does not meet it.
 - type: paragraph
-  text: Choice B is incorrect. Text 1 reports reduced larval counts in several ponds and allows
-    limited releases with monitoring.
+  text: Choice B is incorrect. Text 1 reports reductions in several ponds and allows releases when
+    broader effects can be monitored.
 - type: paragraph
-  text: Choice D is incorrect. Text 2 says vegetation lets larvae shelter from fish, not that it
-    helps fish reach them.
+  text: Choice D is incorrect. Text 2 says vegetation lets larvae shelter from fish, not that it helps
+    fish reach them.
 distractors:
 - option: A
   error: overweights-convenience
-  note: Text 1 conditions releases on monitoring effects on other insects and does not use ease
-    of explanation as a criterion.
+  note: Text 1 makes monitoring effects on other insects the condition; managers’ convenience does
+    not meet it.
 - option: B
   error: overgeneralized-rejection
-  note: Text 1 reports reduced larval counts in several ponds and allows limited releases with monitoring.
+  note: Text 1 reports reductions in several ponds and allows releases when broader effects can be
+    monitored.
 - option: D
   error: reverses-habitat-effect
   note: Text 2 says vegetation lets larvae shelter from fish, not that it helps fish reach them.
