@@ -146,11 +146,11 @@ def q20(item):
         item,
         "e",
         "k",
-        task="What is the measure, in degrees, of the interior angle at R?",
+        task="What is the measure, in degrees, of the interior angle at Q?",
         bindings=[
             bound(
                 "stem",
-                "In triangle \\(PQR\\), the interior angle at \\(Q\\) is <<k>> degrees greater than the interior angle at \\(P\\). The exterior angle at \\(R\\) measures \\(<<e>>\\) degrees. What is the measure, in degrees, of the interior angle at R?",  # noqa: E501
+                "In triangle \\(PQR\\), the interior angle at \\(Q\\) is <<k>> degrees greater than the interior angle at \\(P\\). The exterior angle at \\(R\\) measures \\(<<e>>\\) degrees. What is the measure, in degrees, of the interior angle at Q?",  # noqa: E501
             )
         ],
     )
@@ -158,11 +158,12 @@ def q20(item):
     q = p + k
     r = 180 - e
     need(p + q == e and p + q + r == 180, "angle relations fail")
+    need((p, q, r) == (Fraction(52), Fraction(80), Fraction(48)), "angle solution changed")
     opts = numeric_options(item)
-    keyed(item, [letter for letter, value in opts.items() if value == r])
+    keyed(item, [letter for letter, value in opts.items() if value == q])
     wrong = {
-        "reports-angle-p": p,
-        "misadds-angle-difference": 180 - p - (p + 1),
+        "adds-full-difference-after-halving": e / 2 + k,
+        "subtracts-half-difference-from-exterior": e - k / 2,
         "reports-exterior-angle": e,
     }
     for d0 in item["distractors"]:
@@ -170,7 +171,7 @@ def q20(item):
     return record(
         "exact",
         f"remote angles {p},{q}; linear pair gives R={r}",
-        ["exterior angle theorem", "supplementary pai"],
+        ["exterior angle theorem and difference", "triangle angle sum after linear pair"],
     )
 
 
@@ -223,40 +224,44 @@ def q22(item):
         "a",
         "m",
         "b",
-        task="What is the greater x-coordinate?",
+        task="What is the y-coordinate of the intersection with the smaller x-coordinate?",
         bindings=[
             bound(
                 "stem",
-                "The graphs of \\(y=(x-<<p>>)^2+<<a>>\\) and \\(y=<<m>>x+<<b>>\\) intersect at two points. Use a graphing tool to identify the intersections. What is the greater x-coordinate?",  # noqa: E501
+                "The graphs of \\(y=(x-<<p>>)(x-<<p>>)+<<a>>\\) and \\(y=−<<m>>x+<<b>>\\) intersect at multiple points. Use a graphing tool to identify the intersections. What is the y-coordinate of the intersection with the smaller x-coordinate?",  # noqa: E501
             ),
             bound("path", "(x-<<p>>)^2+<<a>>"),
-            bound("path", "<<m>>*x+<<b>>"),
+            bound("path", "-<<m>>*x+<<b>>"),
         ],
     )
     # Equality polynomial and direct graph evaluations at both intersections.
-    roots = (Fraction(0), Fraction(4))
+    roots = (Fraction(-1), Fraction(5))
     need(
-        (roots[0] - p) ** 2 + a == m * roots[0] + b and (roots[1] - p) ** 2 + a == m * roots[1] + b,
+        (roots[0] - p) ** 2 + a == -m * roots[0] + b
+        and (roots[1] - p) ** 2 + a == -m * roots[1] + b,
         "intersection coordinates fail functions",
     )
     need(
-        (p * p + a - b) == 0 and (-2 * p - m) == -4 and roots[0] + roots[1] == 4,
+        (p * p + a - b) == -5 and (-2 * p + m) == -4 and roots[0] + roots[1] == 4,
         "quadratic coefficients disagree",
     )
-    answer = max(roots)
+    answer = -m * roots[0] + b
     opts = numeric_options(item)
     keyed(item, [L for L, v in opts.items() if v == answer])
     wrong = {
-        "sign-error-in-root": Fraction(-2),
-        "selects-smaller-intersection": min(roots),
-        "uses-parabola-vertex": p,
+        "reports-left-x-coordinate": roots[0],
+        "uses-parabola-vertex": a,
+        "reports-right-intersection-y": -m * roots[1] + b,
     }
     for d0 in item["distractors"]:
         need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
     return record(
         "exact",
-        "equal-function roots 0 and 4; choose large",
-        ["solve equality algebraically", "evaluate both functions at intersections"],
+        "equal-function roots −1 and 5; substitute at left intersection",
+        [
+            "factor equality quadratic and substitute",
+            "read intersections on both plotted functions",
+        ],
     )
 
 
@@ -283,3 +288,24 @@ def test_changed_param_fails():
     item["params"]["a"] += 1
     with pytest.raises(checks.CheckFailure):
         q17(item)
+
+
+@pytest.mark.parametrize(
+    ("item_id", "fn"), [("sat-3-m2-upper-q20", q20), ("sat-3-m2-upper-q22", q22)]
+)
+def test_changed_assigned_keys_fail(item_id, fn):
+    item = load(item_id)
+    item["key"] = "D" if item_id.endswith("q20") else "A"
+    with pytest.raises(checks.CheckFailure):
+        fn(item)
+
+
+@pytest.mark.parametrize(
+    ("item_id", "fn", "param"),
+    [("sat-3-m2-upper-q20", q20, "e"), ("sat-3-m2-upper-q22", q22, "b")],
+)
+def test_changed_assigned_params_fail(item_id, fn, param):
+    item = load(item_id)
+    item["params"][param] += 1
+    with pytest.raises(checks.CheckFailure):
+        fn(item)

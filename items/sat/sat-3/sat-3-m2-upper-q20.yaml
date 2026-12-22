@@ -27,49 +27,45 @@ fingerprint:
   task_shape: exterior-angle-difference-system
   concept: triangle-angle-relations
   evidence_kind: symbolic-angle-data
-  direction: find-interior-angle
+  direction: find-remote-angle-from-difference
 stem:
 - type: paragraph
   text: In triangle \(PQR\), the interior angle at \(Q\) is 28 degrees greater than the interior angle
     at \(P\). The exterior angle at \(R\) measures \(132\) degrees. What is the measure, in degrees, of
-    the interior angle at R?
+    the interior angle at Q?
 rationale:
 - type: paragraph
-  text: Choice A is correct. By the exterior-angle theorem, 132=P+Q. Since Q=P+28, 132=2P+28, so P=52
-    and Q=80. The triangle sum gives R=180−52−80=48 degrees. As an independent check, R and the 132-degree
-    exterior angle form a linear pair, giving R=180−132=48 degrees.
+  text: Choice A is correct. By the exterior-angle theorem, the remote angles sum to 132 degrees. If the angle at P is p, then the angle at Q is p+28, so p+(p+28)=132. Thus p=52 and the angle at Q is 80 degrees. As a check, R=180−132=48, and the triangle sum gives Q=180−52−48=80 degrees.
 - type: paragraph
-  text: Choice B is incorrect. Solves 132=2P+28 to get P=52, but reports P rather than the requested angle
-    at R.
+  text: Choice B is incorrect. Adds the full 28-degree difference after halving 132, calculating 66+28=94 instead of first splitting the difference between both remote angles.
 - type: paragraph
-  text: Choice C is incorrect. Uses P=52 but incorrectly takes Q=53, then computes 180−52−53=75 degrees.
+  text: Choice C is incorrect. Subtracts half the 28-degree difference from 132, calculating 132−14=118 instead of taking half of the resulting sum.
 - type: paragraph
-  text: Choice D is incorrect. Reports the given exterior angle instead of its supplementary interior
-    angle.
+  text: Choice D is incorrect. Reports the given exterior angle, 132, instead of calculating either remote interior angle.
 distractors:
 - option: B
-  error: reports-angle-p
-  note: Solves 132=2P+28 to get P=52, but reports P rather than the requested angle at R.
+  error: adds-full-difference-after-halving
+  note: Adds the full difference after halving 132, calculating 66+28=94.
 - option: C
-  error: misadds-angle-difference
-  note: Uses P=52 but incorrectly takes Q=53, then computes 180−52−53=75 degrees.
+  error: subtracts-half-difference-from-exterior
+  note: Subtracts half the difference from 132, calculating 132−14=118.
 - option: D
   error: reports-exterior-angle
-  note: Reports the given exterior angle instead of its supplementary interior angle.
+  note: Reports the given exterior angle, 132, instead of a remote interior angle.
 skeleton: Use the exterior-angle theorem together with the stated difference between the remote interior
-  angles, then use the supplementary exterior-interior pair at R.
+  angles, then check with the triangle angle sum.
 params:
   e: 132
   k: 28
-task: What is the measure, in degrees, of the interior angle at R?
+task: What is the measure, in degrees, of the interior angle at Q?
 bindings:
 - in: stem
   text: In triangle \(PQR\), the interior angle at \(Q\) is <<k>> degrees greater than the interior angle
     at \(P\). The exterior angle at \(R\) measures \(<<e>>\) degrees. What is the measure, in degrees,
-    of the interior angle at R?
+    of the interior angle at Q?
 options:
-  A: '48'
-  B: '52'
-  C: '75'
+  A: '80'
+  B: '94'
+  C: '118'
   D: '132'
 key: A

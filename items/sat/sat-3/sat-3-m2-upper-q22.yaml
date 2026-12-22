@@ -24,66 +24,58 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: compare-two-function-intersections
+  task_shape: identify-left-intersection-ordinate
   concept: nonlinear-equation
   evidence_kind: graphical
-  direction: select-greater-x-coordinate
+  direction: find-ordinate-at-left-intersection
 stem:
 - type: paragraph
-  text: The graphs of \(y=(x-1)^2+2\) and \(y=2x+3\) intersect at two points. Use a graphing tool to identify
-    the intersections. What is the greater x-coordinate?
+  text: The graphs of \(y=(x-3)(x-3)+5\) and \(y=−2x+19\) intersect at multiple points. Use a graphing tool to identify
+    the intersections. What is the y-coordinate of the intersection with the smaller x-coordinate?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Plotting the two functions shows intersections at \((0,3)\) and \((4,11)\);
-    the greater x-coordinate is 4. Algebraically, equality gives \((x-1)^2+2=2x+3\), or \(x^2-4x=0\),
-    so \(x=0\) or \(x=4\). The larger is 4.
+  text: Choice D is correct. Equality gives \((x-3)^2+5=−2x+19\), or \(x^2-4x-5=0\), so \(x=−1\) or \(x=5\). Substitution gives intersections \((−1,21)\) and \((5,9)\); therefore the y-coordinate at the smaller x-coordinate is 21. The graphing tool shows the same two intersections and confirms which is leftmost.
 - type: paragraph
-  text: Choice A is incorrect. Setting the expressions equal gives \(x^2-4x=0\). A sign error when moving
-    the linear term can lead to the spurious value \(x=-2\).
+  text: Choice A is incorrect. Reports the smaller x-coordinate, −1, instead of evaluating either function there to find y.
 - type: paragraph
-  text: Choice B is incorrect. The graphs intersect at x = 0 and x = 4. Selecting the smaller intersection
-    instead of the greater one gives 0.
+  text: Choice B is incorrect. Reports the parabola vertex's y-coordinate, 5, instead of the y-coordinate at the left intersection.
 - type: paragraph
-  text: Choice C is incorrect. The parabola has its vertex at x = 1. Reporting that turning-point coordinate
-    instead of an intersection gives 1.
+  text: Choice C is incorrect. Uses the right intersection, (5,9), and reports its y-coordinate instead of using the left intersection.
 distractors:
 - option: A
-  error: sign-error-in-root
-  note: Setting the expressions equal gives \(x^2-4x=0\). A sign error when moving the linear term can
-    lead to the spurious value \(x=-2\).
+  error: reports-left-x-coordinate
+  note: Reports the smaller x-coordinate, −1, instead of evaluating the function there to find y.
 - option: B
-  error: selects-smaller-intersection
-  note: The graphs intersect at x = 0 and x = 4. Selecting the smaller intersection instead of the greater
-    one gives 0.
-- option: C
   error: uses-parabola-vertex
-  note: The parabola has its vertex at x = 1. Reporting that turning-point coordinate instead of an intersection
-    gives 1.
-skeleton: Plot both functions, locate their two intersections, and select the larger x-coordinate.
+  note: Reports the parabola vertex's y-coordinate, 5, instead of the y-coordinate at the left intersection.
+- option: C
+  error: reports-right-intersection-y
+  note: Uses the right intersection, (5,9), and reports its y-coordinate instead of using the left intersection.
+skeleton: Set the quadratic and line equal, solve for both intersection x-coordinates, then evaluate the left intersection to find its y-coordinate.
 params:
-  p: 1
-  a: 2
+  p: 3
+  a: 5
   m: 2
-  b: 3
-task: What is the greater x-coordinate?
+  b: 19
+task: What is the y-coordinate of the intersection with the smaller x-coordinate?
 bindings:
 - in: stem
-  text: The graphs of \(y=(x-<<p>>)^2+<<a>>\) and \(y=<<m>>x+<<b>>\) intersect at two points. Use a graphing
-    tool to identify the intersections. What is the greater x-coordinate?
+  text: The graphs of \(y=(x-<<p>>)(x-<<p>>)+<<a>>\) and \(y=−<<m>>x+<<b>>\) intersect at multiple points. Use a graphing
+    tool to identify the intersections. What is the y-coordinate of the intersection with the smaller x-coordinate?
 - in: path
   text: (x-<<p>>)^2+<<a>>
 - in: path
-  text: <<m>>*x+<<b>>
+  text: -<<m>>*x+<<b>>
 options:
-  A: '-2'
-  B: '0'
-  C: '1'
-  D: '4'
+  A: '-1'
+  B: '5'
+  C: '9'
+  D: '21'
 key: D
 calculator_path:
 - op: plot
-  expr: (x-1)^2+2
-  reads: The upward-opening parabola, with vertex at x = 1.
+  expr: (x-3)^2+5
+  reads: The upward-opening parabola has vertex (3, 5).
 - op: plot
-  expr: 2*x+3
-  reads: The line; the graphs intersect at x = 0 and x = 4, so the greater x-coordinate is 4.
+  expr: -2*x+19
+  reads: The line intersects the parabola at (−1, 21) and (5, 9); the requested y-coordinate at the left intersection is 21.
