@@ -24,38 +24,39 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: nested-square-equation-with-domain-filter
+  task_shape: nested-square-equation-with-independent-domain-constraints
   concept: difference-of-squares-and-square-roots
   evidence_kind: equation-and-inequality
-  direction: select-restricted-root
+  direction: model-and-select-root
 stem:
 - type: paragraph
-  text: A real number \(x\) satisfies \((x^2-5)^2=16\), and \(x>2\). What is \(x\)?
+  text: Let \(u=x^2-5\). A real number \(x\) satisfies \(u^2=16\), \(x>0\), and \(x+u>0\). What is \(x\)?
 rationale:
 - type: paragraph
-  text: Taking square roots gives \(x^2-5=4\) or \(x^2-5=-4\). Thus \(x=3,-3,1,-1\); the condition \(x>2\)
-    leaves only 3. Alternatively, factor \((x^2-9)(x^2-1)=0\), so the same four roots result, and only
-    3 is greater than 2.
+  text: Since \(u^2=16\), the two possible values of \(u\) are 4 and −4. From \(u=x^2−5\), these give
+    \(x^2=9\) or \(x^2=1\), so the possible \(x\)-values are −3, −1, 1, and 3. The independent condition
+    \(x>0\) leaves 1 and 3. For these, \(u=-4\) and 4, respectively; only \(x=3\) also satisfies \(x+u>0\).
+    Thus the two constraints are both needed to select 3.
 distractors:
 - value: '1'
   error: selects-inner-positive-root
-  note: Solves the branch \(x^2-5=-4\) and reports its positive root 1 without checking that it fails
-    \(x>2\).
+  note: Uses \(x>0\) to keep 1 but fails to check the separate condition \(x+u>0\), since \(1+(-4)=-3\).
 - value: '-3'
   error: ignores-domain-restriction
-  note: Finds a root of the equation but selects \(-3\), which violates the stated restriction.
+  note: Chooses a root with \(x+u>0\) but overlooks that \(-3\) violates the independent condition \(x>0\).
 - value: '9'
   error: adds-square-root-to-constant
-  note: From \(x^2-5=4\), obtains \(x^2=9\) but stops before taking the square root and reports 9.
-skeleton: Solve a nested square equation, then apply a stated domain restriction to select its unique
-  solution.
+  note: Finds the valid value \(x=3\) but reports its square, 9, instead of the requested value.
+skeleton: Model the two square-root branches, then apply two independent constraints to select the
+  unique solution.
 params:
   a: 5
   b: 16
-  c: 2
+  c: 0
+  e: 2
 task: What is \(x\)?
 bindings:
 - in: stem
-  text: A real number \(x\) satisfies \((x^2-<<a>>)^2=<<b>>\), and \(x><<c>>\). What is \(x\)?
+  text: Let \(u=x^<<e>>-<<a>>\). A real number \(x\) satisfies \(u^2=<<b>>\), \(x><<c>>\), and \(x+u>0\). What is \(x\)?
 key:
 - '3'
