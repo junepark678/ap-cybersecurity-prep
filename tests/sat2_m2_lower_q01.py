@@ -70,35 +70,31 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "rate",
         "start",
-        task="Which equation gives the amount W, in liters, after t minutes?",
+        task="At what rate, in liters per minute, is the tank being filled?",
         bindings=[
             checks.bound(
                 "stem",
-                "A tank is being filled at a constant rate. In the graph, x represents time "
-                "in minutes and y represents the amount of water in liters. The graph shows "
-                "the amount of water, "
-                "in liters, t minutes after filling begins. Which equation gives the amount W, "
-                "in liters, after t minutes?",
+                "A tank is being filled at a constant rate. The graph shows the amount of water, "
+                "in liters, t minutes after filling begins. At what rate, in liters per minute, "
+                "is the tank being filled?",
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
         ],
     )
     spec = figure(item)
-    checks.need(rate == 3 and start == 5, "unexpected graph inputs")
+    checks.need(rate == 4 and start == 5, "unexpected graph inputs")
     checks.need(spec["curves"][0]["expr"] == f"{rate}*x+{start}", "graph line differs")
     checks.need(
-        [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (6, 23)],
+        [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (6, 29)],
         "graph marks differ from explanation points",
     )
     checks.need("label" not in spec["curves"][0], "redundant curve label must be absent")
-    opts = item["options"]
-    answer = f"W = {rate}t + {start}"
+    opts = checks.numeric_options(item)
+    answer = rate
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
-    checks.need(opts["A"] == f"W = {start}t + {rate}", "swapped coefficients differ")
-    checks.need(opts["B"] == "W = 6t + 0", "endpoint-time rate and omitted start differ")
-    checks.need(opts["C"] == f"W = {start}t + {start}", "wrong rate with correct start differs")
+    checks.need(opts["A"] == Fraction(6, 5) and opts["B"] == Fraction(13, 5) and opts["C"] == Fraction(7, 2), "rise-error distractors differ")
     return checks.record(
-        "exact", "water model W = 3t + 5", ["read vertical intercept", "compute rise over run"]
+        "exact", "water fill rate 4 liters per minute", ["compute rise over run"]
     )
 
 
@@ -146,9 +142,11 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q04") if item is None else item
-    day, *xy = checks.inputs(
+    day, slope_input, intercept_input, *xy = checks.inputs(
         item,
         "week",
+        "slope",
+        "intercept",
         "x1",
         "x2",
         "x3",
@@ -157,14 +155,13 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "y2",
         "y3",
         "y4",
-        task="what depth does the model predict for day 5?",
+        task="What depth does the model predict for day 5?",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    "Using the least-squares line for the plotted data, what depth does the model "
-                    "predict "
-                    "for day <<week>>?"
+                    "The least-squares line is y = <<slope>>x + <<intercept>>. What depth "
+                    "does the model predict for day <<week>>?"
                 ),
             ),
             checks.bound("figure", "Reservoir depth by day", "title"),
@@ -175,6 +172,7 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     xs, ys = xy[:4], xy[4:]
+    checks.need(slope_input == Fraction(14, 5) and intercept_input == 2, "model inputs differ")
     spec = figure(item)
     checks.need(
         [(p["x"], p["y"]) for p in spec["points"]] == list(zip(xs, ys, strict=True)),
@@ -190,7 +188,8 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         (x - Fraction(sx, n)) * (y - Fraction(sy, n)) for x, y in zip(xs, ys, strict=True)
     ) / sum((x - Fraction(sx, n)) ** 2 for x in xs)
     checks.need(
-        slope == centered and pred == Fraction(sy, n) + centered * (day - Fraction(sx, n)),
+        slope == centered and slope == slope_input and intercept == intercept_input
+        and pred == Fraction(sy, n) + centered * (day - Fraction(sx, n)),
         "regression methods disagree",
     )
     opts = checks.numeric_options(item)
