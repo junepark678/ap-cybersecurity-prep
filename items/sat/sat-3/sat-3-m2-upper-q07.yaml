@@ -30,32 +30,32 @@ fingerprint:
   direction: compare-absolute-changes
 stem:
 - type: paragraph
-  text: How much greater is the absolute change in f from x = 0 to x = 3 than from x = 3 to x = 6?
+  text: What is the difference between the absolute changes in f over the intervals from x = 0 to x = 2 and from x = 2 to x = 6?
 - type: figure
 rationale:
 - type: paragraph
-  text: From the graph, f(0) = 4, f(3) = 1, and f(6) = 4. The absolute change from x = 0 to x = 3 is |1 − 4| = 3, and from x = 3 to x = 6 it is |4 − 1| = 3. Their difference is 3 − 3 = 0.
+  text: From the graph, f(0) = 3, f(2) = 1, and f(6) = 5. The absolute changes are |1 − 3| = 2 and |5 − 1| = 4. Their difference is |4 − 2| = 2.
 distractors:
 - value: '6'
   error: adds-absolute-changes
-  note: 'Adds the two absolute changes instead of finding how much greater one is: 3 + 3 = 6.'
-- value: '3'
-  error: reports-one-absolute-change
-  note: 'Reports the absolute change on just one interval: |1 − 4| = 3.'
+  note: 'Adds the two absolute changes instead of finding their difference: 2 + 4 = 6.'
 - value: '4'
+  error: reports-one-absolute-change
+  note: 'Reports the larger absolute change instead of comparing both: |5 − 1| = 4.'
+- value: '5'
   error: reports-endpoint-ordinate
-  note: 'Reports the left endpoint ordinate instead of comparing the changes: f(0) = 4.'
-skeleton: Compare the absolute changes on the two sides of the vertex of an absolute-value graph.
+  note: 'Reports the right endpoint ordinate instead of comparing the changes: f(6) = 5.'
+skeleton: Compare the absolute changes on two intervals of an absolute-value graph.
 params:
   left_x: 0
-  vertex_x: 3
+  vertex_x: 2
   right_x: 6
-  vertex: 3
+  vertex: 2
   shift: 1
-task: How much greater is the absolute change in f from x = 0 to x = 3 than from x = 3 to x = 6?
+task: What is the difference between the absolute changes in f over the intervals from x = 0 to x = 2 and from x = 2 to x = 6?
 bindings:
 - in: stem
-  text: How much greater is the absolute change in f from x = <<left_x>> to x = <<vertex_x>> than from x = <<vertex_x>> to x = <<right_x>>?
+  text: What is the difference between the absolute changes in f over the intervals from x = <<left_x>> to x = <<vertex_x>> and from x = <<vertex_x>> to x = <<right_x>>?
 - in: figure
   at: curves.f.expr
   text: abs(x-<<vertex>>)+<<shift>>
@@ -63,9 +63,9 @@ bindings:
   at: curves.f.label
   text: f
 key:
-- '0'
+- '2'
 figure:
   spec: figures/sat-3-m2-upper-q07.fig.yaml
   svg: figures/sat-3-m2-upper-q07.svg
   alt: Graph of the curve f on the interval from x = 0 to 6, with 3 marked points.
-  long_description: Reading from left to right, the curve f starts at (0, 4), falls to a low point at (3, 1) and rises to (6, 4). The curve f has the marked points (0, 4), (3, 1) and (6, 4).
+  long_description: Reading from left to right, the curve f starts at (0, 3), falls to a low point at (2, 1) and rises to (6, 5). The curve f has the marked points (0, 3), (2, 1) and (6, 5).
