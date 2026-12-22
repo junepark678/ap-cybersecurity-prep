@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-scope
-  concept: poetry-exhibition-response-scope
+  concept: poetry-exhibition-two-measures
   evidence_kind: two-response-measures
-  direction: longer-visits-no-return-reading-pattern
+  direction: association-and-null-pattern
 passage:
   kind: text
   paragraphs:
@@ -42,7 +42,7 @@ stem:
 options:
   A: Visitors spent less time in the gallery when poems were read aloud.
   B: Live readings consistently increased visit length and return reading.
-  C: Readings coincided with longer visits, not more return reading.
+  C: Readings coincided with longer stays; return reading showed no consistent difference.
   D: The exhibition establishes that live readings lengthen visits at every museum.
 key: C
 support:
@@ -54,18 +54,18 @@ rationale:
   text: Choice C is correct. Visitors stayed longer on performance evenings, while return reading
     showed no consistent difference.
 - type: paragraph
-  text: Choice A is incorrect. The report says visitors stayed longer on performance evenings.
+  text: Choice A is incorrect. The observed stays were longer on reading evenings.
 - type: paragraph
-  text: Choice B is incorrect. The return-reading measure showed no consistent difference.
+  text: Choice B is incorrect. Return reading showed no consistent difference between formats.
 - type: paragraph
-  text: Choice D is incorrect. The report describes one exhibition at one museum over four weeks.
+  text: Choice D is incorrect. The report covers one exhibition at one museum during four weeks.
 distractors:
 - option: A
   error: reverses-duration
-  note: The report says visitors stayed longer on performance evenings.
+  note: The observed stays were longer on reading evenings.
 - option: B
-  error: extends-to-second-measure
-  note: The return-reading measure showed no consistent difference.
+  error: adds-second-effect
+  note: Return reading showed no consistent difference between formats.
 - option: D
   error: overgeneralizes-setting
-  note: The report describes one exhibition at one museum over four weeks.
+  note: The report covers one exhibition at one museum during four weeks.

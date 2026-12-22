@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="254" height="417" viewBox="0 0 254 417" role="img" font-family="sans-serif" font-size="12">
-<title>Registrations attributed to each notice</title>
+<title>Registrations by notice</title>
 <rect width="254" height="417" fill="#ffffff"/>
 <g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="35" data-left="62" data-top="40" data-scale="9" data-count="3" data-catw="56">
-<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Registrations attributed to each notice</text>
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Registrations by notice</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
 <line x1="62" y1="355" x2="230" y2="355"/>
 <line x1="62" y1="310" x2="230" y2="310"/>

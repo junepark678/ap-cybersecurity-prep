@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-5-r2-lower-q12
 kind: bar-graph
-title: Registrations attributed to each notice
+title: Registrations by notice
 x_label: Notice method
 y_label: Registrations
 categories:
