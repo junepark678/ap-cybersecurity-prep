@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q18
+slot:
+  number: 18
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-combined-product-sum
+  concept: equivalent-polynomial-expressions
+  evidence_kind: symbolic-expansion
+  direction: evaluate-expression
+stem:
+- type: paragraph
+  text: What is the value of ((x+2)(x-3)+(2x-1)(x+4)) when (x=4)?
+rationale:
+- type: paragraph
+  text: 'Expanding gives (x+2)(x−3)=x²−x−6 and (2x−1)(x+4)=2x²+7x−4, so their sum is 3x²+6x−10. At x=4
+    this is 3(16)+6(4)−10=48+24−10=62. Alternatively, evaluate the original products: (4+2)(4−3)+(2·4−1)(4+4)=6·1+7·8=6+56=62.'
+distractors:
+- value: '38'
+  error: drops-linear-term
+  note: After expansion, omits the combined 6x term and gets 3(16)−10=38.
+- value: '48'
+  error: keeps-only-quadratic-term
+  note: Evaluates only the quadratic term 3(4²), dropping both the linear and constant terms.
+- value: '72'
+  error: omits-negative-constant
+  note: Evaluates 3x²+6x but forgets to subtract 10, giving 48+24=72.
+skeleton: Expand and combine two products before evaluating the resulting polynomial.
+params:
+  a: 2
+  b: 3
+  c: 2
+  d: 1
+  e: 4
+  xval: 4
+task: What is the value of
+bindings:
+- in: stem
+  text: What is the value of ((x+<<a>>)(x-<<b>>)+(<<c>>x-<<d>>)(x+<<e>>)) when (x=<<xval>>)?
+key:
+- '62'
