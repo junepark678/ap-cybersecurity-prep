@@ -30,11 +30,10 @@ fingerprint:
   direction: evaluate-opposite-offset
 stem:
 - type: paragraph
-  text: A function is defined by \(g(x)=a(x-h)^2+k\), where \(g(2)=-4\) and \(g(4)=8\). What is \(g(-1)\)?
+  text: A function is defined by \(g(x)=a(x-h)^2+k\), where \(g(2)=-4\), \(g(4)=8\), and \(g(0)=8\). What is \(g(-1)\)?
 rationale:
 - type: paragraph
-  text: At \(x=2\), the squared term is zero, confirming \(k=-4\). Since \(g(4)=8\), \(8=a(2)^2-4\), so
-    \(a=3\). The target −1 is 3 units from \(h=2\), so \(g(-1)=3(3^2)-4=23\). In vertex form, the offset
+  text: Because \(g(0)=g(4)\) and the outputs differ from \(g(2)\), the axis of symmetry is the midpoint \(x=2\). Thus \(h=2\), and \(g(2)=-4\) gives \(k=-4\). Then \(8=a(4-2)^2-4\), so \(a=3\). The target −1 is 3 units from \(h=2\), so \(g(-1)=3(3^2)-4=23\). In vertex form, the offset
     of 2 gives \(4a=12\), and the target offset of 3 gives \(9a-4=23\).
 distractors:
 - value: '-1'
@@ -45,7 +44,7 @@ distractors:
   note: Computes \(3(3^2)=27\) but omits the vertical shift −4.
 - value: '-31'
   error: reverses-terms
-  note: Reverses the order of the terms, calculating \(-4-3(3^2)=-31\).
+  note: Changes the sign of the quadratic term and calculates \(-3(3^2)-4=-31\).
 skeleton: Recover a quadratic scale factor from a nonvertex value, then evaluate the function using its
   vertex form.
 params:
@@ -53,11 +52,13 @@ params:
   k: -4
   near: 4
   nearval: 8
+  mirror: 0
+  mirrorval: 8
   far: -1
 task: What is \(g(-1)\)?
 bindings:
 - in: stem
-  text: A function is defined by \(g(x)=a(x-h)^2+k\), where \(g(<<h>>)=<<k>>\) and \(g(<<near>>)=<<nearval>>\).
-    What is \(g(<<far>>)\)?
+  text: A function is defined by \(g(x)=a(x-h)^2+k\), where \(g(<<h>>)=<<k>>\), \(g(<<near>>)=<<nearval>>\), and
+    \(g(<<mirror>>)=<<mirrorval>>\). What is \(g(<<far>>)\)?
 key:
 - '23'

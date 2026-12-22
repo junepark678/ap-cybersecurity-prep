@@ -14,26 +14,35 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q17") if item is None else item
-    h, k, near, nearval, far = checks.inputs(
+    h, k, near, nearval, mirror, mirrorval, far = checks.inputs(
         item,
         "h",
         "k",
         "near",
         "nearval",
+        "mirror",
+        "mirrorval",
         "far",
         task="What is \\(g(-1)\\)?",
         bindings=[
             checks.bound(
                 "stem",
-                r"A function is defined by \(g(x)=a(x-h)^2+k\), where \(g(<<h>>)=<<k>>\) and \(g(<<near>>)=<<nearval>>\). What is \(g(<<far>>)\)?",  # noqa: E501
+                r"A function is defined by \(g(x)=a(x-h)^2+k\), where \(g(<<h>>)=<<k>>\), "
+                r"\(g(<<near>>)=<<nearval>>\), and \(g(<<mirror>>)=<<mirrorval>>\). "
+                r"What is \(g(<<far>>)\)?",
             )
         ],
     )
-    a = (nearval - k) / (near - h) ** 2
-    first = a * (far - h) ** 2 + k
-    second = k + (nearval - k) * (far - h) ** 2 / (near - h) ** 2
+    checks.need((mirror + near) / 2 == h, "equal outputs do not establish the stated axis")
+    checks.need(mirrorval == nearval and mirrorval != k, "symmetry data do not force a unique axis")
+    # Equal values at distinct inputs force h to their midpoint for a nonconstant quadratic.
+    axis = (mirror + near) / 2
+    vertex_value = k
+    a = (nearval - vertex_value) / (near - axis) ** 2
+    first = a * (far - axis) ** 2 + vertex_value
+    second = vertex_value + (nearval - vertex_value) * (far - axis) ** 2 / (near - axis) ** 2
     key = checks.entry_checks(item, [first])
-    checks.need(first == second and a == 3, "independent vertex-form calculations disagree")
+    checks.need(first == second and a == 3 and axis == h and first == 23, "uniqueness or evaluation check failed")
     wrong = {
         "wrong-distance": k + a,
         "omits-vertical-shift": a * (far - h) ** 2,
