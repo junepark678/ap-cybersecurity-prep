@@ -23,50 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: introduce-explanatory-list
-  concept: colon-boundary
-  evidence_kind: clause-and-list-structure
-  direction: introduce-details
+  task_shape: coordinate-clause-closure-and-list-introduction
+  concept: clause-boundary-and-colon
+  evidence_kind: embedded-clause-and-list-structure
+  direction: close-and-introduce-details
 passage:
   kind: text
   paragraphs:
-  - In 1912, the town council approved a levy to repair the old canal bridge. The levy covered
-    three repairs ______ replacing the deck, reinforcing two stone supports, and widening the
-    eastern approach.
+  - The old canal bridge carried farm wagons along the eastern road, but its narrow deck had
+    become unsafe for heavier loads. In 1912, the town council approved a levy to repair it, a
+    measure debated for months ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ","
-  B: ";"
-  C: ":"
-  D: "."
+  A: ". The levy covered three repairs, which replacing the deck, reinforcing two stone supports, and widening the eastern approach."
+  B: "; The levy covered three repairs: replacing the deck, reinforcing two stone supports, and widening the eastern approach."
+  C: ", and the levy covered three repairs: replacing the deck, reinforcing two stone supports, and widening the eastern approach."
+  D: ", and the levy covered three repairs. Replacing the deck, reinforcing two stone supports, and widening the eastern approach."
 key: C
 support:
-  convention: colon-introducing-list
+  convention: clause-boundary-and-colon-introducing-list
   quotes:
-  - The levy covered three repairs
+  - a measure debated for months
+  - the levy covered three repairs
   - replacing the deck, reinforcing two stone supports, and widening the eastern approach.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The words before the blank form an independent clause, and the words
-    after it are the items in a list of those repairs. A colon introduces the list after the
-    complete clause.
+  text: Choice C is correct. The comma closes the nonrestrictive appositive “a measure debated for
+    months,” and the colon follows the complete clause “The levy covered three repairs” to
+    introduce its list.
 - type: paragraph
-  text: Choice A is incorrect. A comma cannot introduce the list after the complete clause.
+  text: Choice A is incorrect. The period closes the appositive, but “which replacing” is an
+    ill-formed relative clause; a comma cannot introduce the list after “The levy covered three
+    repairs.”
 - type: paragraph
-  text: Choice B is incorrect. A semicolon joins independent clauses, but the words after the blank
-    are a list, not an independent clause.
+  text: Choice B is incorrect. A semicolon cannot separate the nonrestrictive phrase from the
+    sentence that follows, though the colon correctly introduces the list.
 - type: paragraph
-  text: Choice D is incorrect. A period would leave “The levy covered three repairs” as a complete
-    sentence and leave the list without an introductory clause.
+  text: Choice D is incorrect. The comma correctly closes the appositive, but the period after
+    “repairs” leaves the list without its introductory clause.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma cannot introduce the list after the complete clause.
+  error: comma-after-independent-clause
+  note: “Which replacing” is an ill-formed relative clause; a comma cannot introduce the list after “The levy covered three repairs.”
 - option: B
-  error: misses-explanatory-boundary
-  note: A semicolon joins independent clauses, but the words after the blank are a list, not an independent clause.
+  error: semicolon-after-phrase
+  note: A semicolon cannot separate the nonrestrictive phrase from the sentence that follows.
 - option: D
-  error: wrong-sentence-boundary
-  note: A period would leave the list without an introductory clause.
+  error: period-before-list
+  note: The period after “repairs” leaves the list without its introductory clause.

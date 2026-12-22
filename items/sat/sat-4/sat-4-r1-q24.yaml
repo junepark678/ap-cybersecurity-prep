@@ -23,54 +23,56 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: qualified-inference-from-confounded-comparison
-  concept: causal-attribution-limit
-  evidence_kind: before-after-and-concurrent-change
-  direction: qualify-conclusion
+  task_shape: incremental-effect-from-matched-comparison
+  concept: causal-attribution-with-matched-factor
+  evidence_kind: three-group-comparison
+  direction: identify-incremental-effect
 passage:
   kind: text
   paragraphs:
   - A county library system extended evening hours at four branches in September. At those branches,
     average monthly visits rose from 8,200 in the preceding six months to 9,600 in the following six
     months. During the same period, all four branches also began a free tutoring program. At two
-    branches where hours did not change, visits averaged about 7,900 in both periods, and no tutoring
-    program was introduced. ______
+    branches where hours did not change, but tutoring began, visits rose from 8,100 to 8,700. At
+    two other branches where neither hours nor tutoring changed, visits averaged about 7,900 in
+    both periods. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The comparison establishes that extended hours, rather than tutoring, caused the entire increase in visits.
-  B: The unchanged visits at the other branches show that the tutoring program had no effect on attendance.
-  C: The visits rose after the hours extension, but the comparison cannot isolate its effect from the tutoring program.
-  D: Because visits were stable at the other branches, extending hours had no effect at any branch.
+  A: Comparing the hours-and-tutoring branches with the unchanged branches estimates the added effect of hours while tutoring is held constant.
+  B: Comparing the tutoring-only branches with the unchanged branches estimates the added effect of tutoring while hours are held constant.
+  C: Comparing the hours-and-tutoring branches with the tutoring-only branches estimates the added effect of hours while tutoring is held constant.
+  D: Comparing the hours-and-tutoring branches with the unchanged branches estimates the added effect of tutoring while hours are held constant.
 key: C
 support:
   quotes:
   - average monthly visits rose from 8,200 in the preceding six months to 9,600 in the following six months.
   - all four branches also began a free tutoring program.
-  - visits averaged about 7,900 in both periods, and no tutoring program was introduced.
+  - branches where hours did not change, but tutoring began, visits rose from 8,100 to 8,700.
+  - branches where neither hours nor tutoring changed, visits averaged about 7,900 in both periods.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Visits increased at the branches that extended their hours, while those
-    branches also began tutoring. The unchanged comparison branches had neither change. The observed
-    difference is consistent with an effect of the extension, but the comparison cannot separate it
-    from the program introduced at the same branches.
+  text: Choice C is correct. Both groups being compared began tutoring, so tutoring is held constant;
+    the difference is that only the first group extended evening hours. That comparison therefore
+    estimates the added effect of hours, though other differences between the groups could still
+    affect the estimate.
 - type: paragraph
-  text: Choice A is incorrect. Hours and tutoring changed together at the four branches, so the data
-    do not establish that hours alone caused the full increase.
+  text: Choice A is incorrect. The unchanged branches did not begin tutoring, so this comparison
+    changes both hours and tutoring and cannot isolate the added effect of hours.
 - type: paragraph
-  text: Choice B is incorrect. Stable visits at branches without tutoring do not show what the program
-    did at branches where it was introduced alongside extended hours.
+  text: Choice B is incorrect. The tutoring-only and unchanged groups differ in tutoring but not
+    hours, so their comparison estimates tutoring's added effect, not the effect of hours.
 - type: paragraph
-  text: Choice D is incorrect. Stable visits at branches without an hours extension do not rule out
-    an effect of extended hours at the four branches where visits increased.
+  text: Choice D is incorrect. Comparing the hours-and-tutoring group with the unchanged group varies
+    both interventions, so it cannot isolate tutoring's added effect.
 distractors:
 - option: A
-  error: attributes-confounded-increase-to-one-change
-  note: Hours and tutoring changed together at the four branches, so the data do not establish that hours alone caused the full increase.
+  error: compares-both-changes-for-hours
+  note: The unchanged branches did not begin tutoring, so this comparison changes both hours and tutoring and cannot isolate the added effect of hours.
 - option: B
-  error: generalizes-from-no-program-sites
-  note: Stable visits at branches without tutoring do not show what the program did at branches where it was introduced alongside extended hours.
+  error: identifies-tutoring-effect-instead-of-hours
+  note: The tutoring-only and unchanged groups differ in tutoring but not hours, so their comparison estimates tutoring's added effect, not the effect of hours.
 - option: D
-  error: treats-comparison-as-disproof
-  note: Stable visits at branches without an hours extension do not rule out an effect of extended hours at the four branches where visits increased.
+  error: assigns-hours-comparison-to-tutoring
+  note: Comparing the hours-and-tutoring group with the unchanged group varies both interventions, so it cannot isolate tutoring's added effect.
