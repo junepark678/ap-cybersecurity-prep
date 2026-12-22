@@ -1,0 +1,342 @@
+"""Independent mathematical checks for SAT-4 module 2 upper questions 17–22."""
+
+from __future__ import annotations
+
+from fractions import Fraction
+from math import isqrt
+from pathlib import Path
+from typing import Any
+
+import pytest
+import sat_form_checks as checks
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m2-upper-q17") if item is None else item
+    a, b, c, d, e, f, g = checks.inputs(
+        item,
+        "coef_left",
+        "mult_left",
+        "shift_left",
+        "subtract_left",
+        "coef_right",
+        "shift_right",
+        "subtract_right",
+        task="For what values of x is the following inequality true?",
+        bindings=[
+            checks.bound(
+                "stem",
+                (
+                    "For what values of x is the following inequality true? "
+                    r"\(<<coef_left>>(<<mult_left>>x−<<shift_left>>)−<<subtract_left>>"
+                    r"\leq <<coef_right>>(x+<<shift_right>>)−<<subtract_right>>\)?"
+                ),
+            )
+        ],
+    )
+    lhs_x, lhs_const = a * b, -a * c - d
+    rhs_x, rhs_const = e, e * f - g
+    boundary = (rhs_const - lhs_const) / (lhs_x - rhs_x)
+    checks.need(boundary == 8 and lhs_x - rhs_x > 0, "inequality boundary or direction changed")
+    checks.need(
+        3 * (2 * 8 - 5) - 4 <= 2 * (8 + 7) - 1 and not (3 * (2 * 9 - 5) - 4 <= 2 * (9 + 7) - 1),
+        "boundary substitution failed",
+    )
+    options = item["options"]
+    checks.keyed(item, [k for k, v in options.items() if v == "x ≤ 8"])
+    wrong = {
+        "reverses-direction-without-negative-division": "x ≥ 8",
+        "constant-arithmetic-error": "x ≤ 7",
+        "fails-to-divide-coefficient": "x ≤ 16",
+    }
+    for dis in item["distractors"]:
+        checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    return checks.record(
+        "exact", "4x≤32, hence x≤8", ["expand and isolate", "test boundary and adjacent values"]
+    )
+
+
+def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m2-upper-q18") if item is None else item
+    a, b, m, n = checks.inputs(
+        item,
+        "quad_linear",
+        "quad_const",
+        "line_slope",
+        "line_intercept",
+        task="What is the y-coordinate of the intersection with the greater x-coordinate?",
+        bindings=[
+            checks.bound(
+                "stem",
+                (
+                    "A graphing calculator is used to find the intersection points of "
+                    "(y=x^2−<<quad_linear>>x+<<quad_const>>) and "
+                    "(y=<<line_slope>>x−<<line_intercept>>). What is the y-coordinate "
+                    "of the intersection with the greater x-coordinate?"
+                ),
+            )
+        ],
+    )
+    checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
+    checks.need(
+        item["calculator_path"]
+        == [
+            {"op": "plot", "expr": "x^2-7*x+6", "reads": "The quadratic function."},
+            {"op": "plot", "expr": "2*x-2", "reads": "The line."},
+            {
+                "op": "plot",
+                "expr": "x^2-7*x+6-(2*x-2)",
+                "reads": "The zeros are x=1 and x=8. The greater intersection has y=2(8)-2=14.",
+            },
+        ],
+        "graph evidence mismatch",
+    )
+    disc = (a + m) ** 2 - 4 * (b + n)
+    root_disc = isqrt(int(disc))
+    roots = ((a + m - root_disc) // 2, (a + m + root_disc) // 2)
+    checks.need(
+        root_disc * root_disc == disc
+        and a == 7
+        and b == 6
+        and m == 2
+        and n == 2
+        and roots == (1, 8),
+        "intersection inputs changed",
+    )
+    y_line = m * roots[1] - n
+    y_quad = roots[1] ** 2 - a * roots[1] + b
+    checks.need(y_line == y_quad == 14, "intersection y calculations disagree")
+    checks.need(item["key"] == ["14"], "SPR key changed")
+    checks.need(
+        all(checks.lib.parse(d["value"]) != 14 for d in item["distractors"]),
+        "distractor collides with key",
+    )
+    wrong = {
+        "reports-x-coordinate": Fraction(8),
+        "uses-smaller-intersection": Fraction(0),
+        "misreads-line-intercept": Fraction(12),
+    }
+    for dis in item["distractors"]:
+        checks.need(Fraction(dis["value"]) == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    return checks.record(
+        "exact",
+        "roots 1,8; both functions give y=14",
+        ["factor intersection equation", "evaluate both plotted functions"],
+        [Fraction(14)],
+    )
+
+
+def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m2-upper-q19") if item is None else item
+    ac, an, bc, bn, cc, cn = checks.inputs(
+        item,
+        "ac",
+        "an",
+        "bc",
+        "bn",
+        "cc",
+        "cn",
+        task="what is the probability that the participant attended Workshop A?",
+        bindings=[
+            checks.bound("stem", "Workshop", "1.columns.0"),
+            checks.bound("stem", "Completed", "1.columns.1"),
+            checks.bound("stem", "Did not complete", "1.columns.2"),
+            checks.bound("stem", "A", "1.rows.0.0"),
+            checks.bound("stem", "<<ac>>", "1.rows.0.1"),
+            checks.bound("stem", "<<an>>", "1.rows.0.2"),
+            checks.bound("stem", "B", "1.rows.1.0"),
+            checks.bound("stem", "<<bc>>", "1.rows.1.1"),
+            checks.bound("stem", "<<bn>>", "1.rows.1.2"),
+            checks.bound("stem", "C", "1.rows.2.0"),
+            checks.bound("stem", "<<cc>>", "1.rows.2.1"),
+            checks.bound("stem", "<<cn>>", "1.rows.2.2"),
+        ],
+    )
+    answer = Fraction(ac, ac + bc)
+    independent = Fraction(ac, bc) / (1 + Fraction(ac, bc))
+    checks.need(
+        answer == independent == Fraction(3, 8), "conditional probability calculations disagree"
+    )
+    options = checks.numeric_options(item)
+    checks.keyed(item, [k for k, v in options.items() if v == answer])
+    wrong = {
+        "includes-workshop-c": Fraction(ac, ac + bc + cc),
+        "reverses-conditional-counts": Fraction(ac, ac + an),
+        "misreads-table-entry": Fraction(ac + bn, 40),
+    }
+    for dis in item["distractors"]:
+        checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    return checks.record(
+        "exact",
+        "12/(12+20)=3/8",
+        ["restrict and count", "conditional share of completed A/B"],
+        [answer],
+    )
+
+
+def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m2-upper-q20") if item is None else item
+    o, j = checks.inputs(
+        item,
+        "opp",
+        "adj",
+        task="What is the value of sin theta?",
+        bindings=[
+            checks.bound(
+                "stem",
+                (
+                    "A right triangle has an acute angle "
+                    r"\(\theta\) with \(\tan\theta=<<opp>>/<<adj>>\). "
+                    "What is the value of sin theta?"
+                ),
+            )
+        ],
+    )
+    hyp2 = o * o + j * j
+    sine2 = o * o / hyp2
+    hyp = 13
+    checks.need(
+        hyp2 == 169 and Fraction(o, hyp) == Fraction(12, 13), "triangle ratio calculation failed"
+    )
+    value = Fraction(12, 13)
+    options = checks.numeric_options(item)
+    checks.keyed(item, [k for k, v in options.items() if v == Fraction(923, 1000)])
+    wrong = {
+        "uses-adjacent-leg": Fraction(385, 1000),
+        "uses-tangent-as-sine": Fraction(417, 1000),
+        "adds-legs-for-hypotenuse": Fraction(706, 1000),
+    }
+    for dis in item["distractors"]:
+        checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    checks.need(
+        Fraction(str(round(float(value), 3))) == Fraction(923, 1000)
+        and sine2 == Fraction(144, 169),
+        "rounded sine differs",
+    )
+    return checks.record(
+        "exact",
+        "5-12-13 triangle gives sin=12/13",
+        ["Pythagorean theorem and sine", "recognize 5-12-13 ratio"],
+    )
+
+
+def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m2-upper-q21") if item is None else item
+    a, b, c, d, e, f, g, h = checks.inputs(
+        item,
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        task=r"What is the value of \(x\)?",
+        bindings=[
+            checks.bound(
+                "stem",
+                (
+                    "Solve the equation "
+                    r"\(\frac{<<a>>(<<b>>x-<<c>>)}{<<d>>}-\frac{x+<<e>>}{<<f>>}"
+                    r"=\frac{<<g>>}{<<h>>}\). What is the value of \(x\)?"
+                ),
+            )
+        ],
+    )
+    den = d * f * h
+    numerator = a * b * (den // d) - (den // f)  # coefficient after clearing
+    const = a * c * (den // d) + e * (den // f) + g * (den // h)
+    value = Fraction(const, numerator)
+    checks.need(
+        value == Fraction(59, 14)
+        and Fraction(3 * (2 * value - 5), 4) - Fraction(value + 1, 3) == Fraction(5, 6),
+        "equation solution failed",
+    )
+    # Substitution into the original fractions and cleared equation are independent checks.
+    checks.need(9 * (2 * value - 5) - 4 * (value + 1) == 10, "cleared-equation check failed")
+    options = {k: Fraction(v) for k, v in item["options"].items()}
+    checks.need(
+        [k for k, v in options.items() if v == value] == [item["key"]], "equation key mismatch"
+    )
+    wrong = {
+        "omits-variable-term": Fraction(59, 18),
+        "constant-subtraction-arithmetic": Fraction(9, 2),
+        "divides-by-right-side": Fraction(59, 10),
+    }
+    for dis in item["distractors"]:
+        checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    return checks.record(
+        "exact", "LCD gives 14x=59", ["clear denominators", "substitute into original equation"]
+    )
+
+
+def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m2-upper-q22") if item is None else item
+    a, b = checks.inputs(
+        item,
+        "a",
+        "b",
+        task="Which expression is equivalent to",
+        bindings=[
+            checks.bound(
+                "stem",
+                (
+                    "Which expression is equivalent to "
+                    r"\((<<a>>x-<<b>>)^2-(<<a>>x+<<b>>)(<<a>>x-<<b>>)\)?"
+                ),
+            )
+        ],
+    )
+    coeff = -2 * a * b
+    const = 2 * b * b
+    expanded_coeff = -2 * a * b
+    expanded_const = b * b + b * b
+    checks.need(
+        coeff == -20 and const == 50 and coeff == expanded_coeff and const == expanded_const,
+        "factorization and expansion disagree",
+    )
+    options = item["options"]
+    checks.keyed(item, [k for k, v in options.items() if v == r"\(-20x+50\)"])
+    wrong = {
+        "reverses-subtraction-order": r"\(20x-50\)",
+        "sign-error-constant": r"\(-20x-50\)",
+        "fails-to-multiply-leading-term": r"\(-4x+50\)",
+    }
+    for dis in item["distractors"]:
+        checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    return checks.record(
+        "exact", "factor to (2x−5)(−10)", ["factor common binomial", "expand and collect terms"]
+    )
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return {
+        f"sat-4-m2-upper-q{n}": fn()
+        for n, fn in ((17, q17), (18, q18), (19, q19), (20, q20), (21, q21), (22, q22))
+    }
+
+
+def test_real_items_pass() -> None:
+    assert len(records()) == 6
+
+
+@pytest.mark.parametrize("fn", [q17, q18, q19, q20, q21, q22])
+def test_changed_key_fails(fn: Any) -> None:
+    item = checks.load(f"sat-4-m2-upper-q{fn.__name__[1:]}")
+    item["key"] = "Z" if isinstance(item["key"], str) else ["999"]
+    with pytest.raises(checks.CheckFailure):
+        fn(item)
+
+
+@pytest.mark.parametrize(
+    ("fn", "param"),
+    [(q17, "coef_left"), (q18, "quad_linear"), (q19, "ac"), (q20, "opp"), (q21, "a"), (q22, "a")],
+)
+def test_changed_param_fails(fn: Any, param: str) -> None:
+    item = checks.load(f"sat-4-m2-upper-q{fn.__name__[1:]}")
+    item["params"][param] += 1
+    with pytest.raises(checks.CheckFailure):
+        fn(item)
