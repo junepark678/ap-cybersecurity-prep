@@ -132,53 +132,43 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q12") if item is None else item
-    hours, bracelet, necklace, spent, planned, remaining_param, minimum = checks.inputs(
+    bracelet, necklace, remaining, minimum = checks.inputs(
         item,
-        "hours",
         "bracelet_hours",
         "necklace_hours",
-        "spent_hours",
-        "planned_hours",
         "remaining_hours",
         "minimum_necklaces",
         task="Which plan meets both limits?",
         bindings=[
             checks.bound(
                 "stem",
-                "A booth has <<hours>> hours; <<spent_hours>> are used and "
-                "<<planned_hours>> more go to bracelets, leaving <<remaining_hours>>. "
-                "Each bracelet takes <<bracelet_hours>> hours and each necklace "
-                "<<necklace_hours>> hours. At least <<minimum_necklaces>> "
-                "necklaces are required. "
+                "A jeweler has <<remaining_hours>> hours to fill an order that must include "
+                "at least "
+                "<<minimum_necklaces>> necklaces. Each necklace takes <<necklace_hours>> hours to "
+                "make and each bracelet takes <<bracelet_hours>> hours to make. "
                 "Which plan meets both limits?",
             )
         ],
     )
-    checks.need(
-        (hours, bracelet, necklace, spent, planned, remaining_param, minimum)
-        == (30, 2, 3, 6, 8, 16, 4),
-        "q12 parameters changed",
-    )
-    remaining = hours - spent - planned
-    checks.need(remaining == remaining_param == 16, "remaining labor calculation differs")
-    plans = {
-        "A": (4, 1),
-        "B": (5, 1),
-        "C": (3, 1),
-        "D": (4, 3),
-    }
-    expected = {}
-    eligible = []
-    for letter, (necklaces, bracelets) in plans.items():
-        total = necklaces * necklace + bracelets * bracelet
-        plural = "s" if bracelets != 1 else ""
-        expected[letter] = (
-            f"{necklaces} necklaces and {bracelets} bracelet{plural}: {total} labor hours total"
-        )
-        if total <= remaining and necklaces >= minimum:
-            eligible.append(letter)
+    checks.need((bracelet, necklace, remaining, minimum) == (2, 3, 16, 4), "q12 parameters changed")
+    plans = {"A": (4, 1), "B": (5, 1), "C": (3, 1), "D": (4, 3)}
+    totals = {letter: n * necklace + b * bracelet for letter, (n, b) in plans.items()}
+    eligible = [
+        letter
+        for letter, (n, _) in plans.items()
+        if totals[letter] <= remaining and n >= minimum
+    ]
+    checks.need(totals == {"A": 14, "B": 17, "C": 11, "D": 18}, "q12 plan calculations changed")
     checks.need(eligible == ["A"], "the two constraints do not select only plan A")
-    checks.need(item["options"] == expected, "q12 options or plan calculations changed")
+    checks.need(
+        item["options"] == {
+            "A": "4 necklaces and 1 bracelet",
+            "B": "5 necklaces and 1 bracelet",
+            "C": "3 necklaces and 1 bracelet",
+            "D": "4 necklaces and 3 bracelets",
+        },
+        "q12 options or plan counts changed",
+    )
     checks.need(
         item["distractors"]
         == [
@@ -207,10 +197,7 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "exact",
         "A: 4×3+1×2=14≤16 hours and 4≥4 necklaces",
-        [
-            "compute remaining labor after committed bracelet work",
-            "check each plan against time and minimum order",
-        ],
+        ["compute each plan's labor from its counts and rates", "check time and minimum order"],
     )
 
 
@@ -373,10 +360,10 @@ def test_q14_changed_parameter_fails():
 @pytest.mark.parametrize(
     ("option", "replacement"),
     [
-        ("A", "4 necklaces and 1 bracelet: 15 labor hours total"),
-        ("B", "5 necklaces and 1 bracelet: 16 labor hours total"),
-        ("C", "3 necklaces and 1 bracelet: 12 labor hours total"),
-        ("D", "4 necklaces and 3 bracelets: 16 labor hours total"),
+        ("A", "4 necklaces and 2 bracelets"),
+        ("B", "4 necklaces and 1 bracelet"),
+        ("C", "3 necklaces and 2 bracelets"),
+        ("D", "5 necklaces and 3 bracelets"),
     ],
 )
 def test_q12_each_plan_total_is_checked(option: str, replacement: str) -> None:
