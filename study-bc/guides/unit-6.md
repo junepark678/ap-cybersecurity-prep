@@ -14,7 +14,7 @@ If F′=f, then ∫_a^b f(x)dx=F(b)−F(a). The definite integral is signed net 
 
 ### Worked example
 
-Evaluate ∫_0^2(3x²−2x)dx. An antiderivative is x³−x², so the value is (8−4)−0=4.
+Evaluate \(\int_1^3(2x^2+2x)\,dx\). An antiderivative is \(F(x)=\frac23x^3+x^2\), so the value is \((18+9)-(\frac23+1)=\frac{76}{3}\).
 
 ### Why it works
 
@@ -22,7 +22,7 @@ The Fundamental Theorem connects accumulated rate to endpoint change in an antid
 
 ### Error check
 
-Differentiate x³−x² to recover 3x²−2x. Keep the order upper endpoint minus lower endpoint.
+Differentiating gives \(F'(x)=2x^2+2x\). The endpoint values are \(F(3)=27\) and \(F(1)=5/3\). Subtracting in this order gives a positive result, as expected because the integrand is positive throughout the interval.
 
 [Practice fundamental theorem and definite integral evaluation](../practice/unit-6.md#fundamental-theorem-and-definite-integral-evaluation)
 
@@ -176,14 +176,24 @@ An infinite endpoint or an unbounded integrand requires a limit. The integral co
 
 ### Worked example
 
-Evaluate ∫_1^∞1/x² dx as lim b→∞∫_1^b \(x^{-2}\)dx=lim b→∞(1−1/b)=1.
+Evaluate \(\int_0^\infty 2/(4+x^2)\,dx\). First stop at a finite
+upper bound \(b>0\). With \(u=x/2\), the integral becomes
+\[
+\int_0^{b/2}\frac{1}{1+u^2}\,du=\arctan(b/2).
+\]
+As \(b\to\infty\), the angle approaches \(\pi/2\). The improper integral
+therefore converges to \(\pi/2\).
 
 ### Why it works
 
-The notation with infinity denotes a limit of proper integrals, not direct substitution of infinity.
+The infinite upper bound asks for the limit of the accumulated area.
+Each finite area is smaller than \(\pi/2\), the horizontal asymptote of
+the arctangent as its input grows.
 
 ### Error check
 
-For finite b the value is 1−1/b, which approaches 1 and remains bounded. The omitted tail is 1/b and tends to zero.
+At \(b=2\), the accumulated area is \(\arctan(1)=\pi/4\), exactly half
+the total. Differentiating \(\arctan(b/2)\) gives \(2/(4+b^2)\), which
+also checks the scale factor in the substitution.
 
 [Practice improper integrals](../practice/unit-6.md#improper-integrals)

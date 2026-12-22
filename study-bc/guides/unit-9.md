@@ -71,10 +71,13 @@ in the parameter before integrating.
 
 ### Worked example
 
-Find the length of \(x=t^2,\ y=2t^3/3\) for \(1\le t\le2\).
-The derivative components are \(2t\) and \(2t^2\). Since \(t>0\), the integrand
-simplifies to \(2t\sqrt{1+t^2}\). Set \(u=1+t^2\), so \(du=2t\,dt\).
-\[L=\int_2^5\sqrt{u}\,du=\frac{2}{3}\left(5\sqrt{5}-2\sqrt{2}\right).\]
+Find the length of \(x=t-\sin t,\ y=1-\cos t\) for \(0\le t\le\pi\).
+The derivative components are \(1-\cos t\) and \(\sin t\). Therefore
+\[v=\sqrt{(1-\cos t)^2+\sin^2t}=\sqrt{2-2\cos t}.\]
+Using \(1-\cos t=2\sin^2(t/2)\), this becomes
+\(v=2|\sin(t/2)|=2\sin(t/2)\), since \(0\le t/2\le\pi/2\).
+Thus
+\[L=\int_0^\pi 2\sin(t/2)\,dt=4.\]
 
 ### Why it works
 
@@ -84,8 +87,9 @@ so the Pythagorean theorem gives the length integrand \(\sqrt{(x')^2+(y')^2}\).
 
 ### Error check
 
-The endpoints differ by \(3\) horizontally and \(14/3\) vertically. Their straight-line
-distance is about \(5.55\). The arc length is about \(5.57\), slightly longer.
+The endpoints are \((0,0)\) and \((\pi,2)\), so their straight-line distance is
+\(\sqrt{\pi^2+4}\), about \(3.72\). This chord is shorter than the arc length, 4,
+as expected.
 
 [Practice parametric arc length](../practice/unit-9.md#arc-length-of-a-parametric-curve)
 
@@ -151,11 +155,11 @@ If \(r<0\), locate the point on the ray opposite the angle.
 
 ### Worked example
 
-Find the tangent slope of \(r=2+\cos\theta\) at \(\theta=\pi/2\). Here \(r=2\)
-and \(r'=-1\), so the point is \((0,2)\). The Cartesian rates are
-\(dx/d\theta=r'\cos\theta-r\sin\theta=-2\) and
-\(dy/d\theta=r'\sin\theta+r\cos\theta=-1\).
-Their ratio gives slope \(1/2\).
+Find the tangent slope of \(r=3+2\sin\theta\) at \(\theta=0\). Here \(r=3\)
+and \(r'=2\), so the point is \((3,0)\). The Cartesian rates are
+\(dx/d\theta=r'\cos\theta-r\sin\theta=2\) and
+\(dy/d\theta=r'\sin\theta+r\cos\theta=3\).
+Their ratio gives slope \(3/2\).
 
 ### Why it works
 
@@ -164,7 +168,7 @@ angle, the chain rule gives their ratio as the tangent slope.
 
 ### Error check
 
-As \(\theta\) increases slightly past \(\pi/2\), both \(x\) and \(y\) decrease.
+As \(\theta\) increases slightly past zero, both \(x\) and \(y\) increase.
 The positive slope agrees with those signs.
 
 [Practice a polar tangent](../practice/unit-9.md#slopes-of-polar-curves)
@@ -200,23 +204,24 @@ when the order changes within the target region.
 
 ### Worked example
 
-Find the area inside \(r=4\cos\theta\) and outside \(r=2\). Along the right-facing
-rays, equality requires \(\cos\theta=1/2\), so the boundaries meet at
-\(\theta=-\pi/3\) and \(\theta=\pi/3\). At zero the two radii are \(4\) and \(2\).
-The region outside the origin-centered circle exists only between those angles.
+Find the area inside \(r=4\cos\theta\) and outside \(r=2\sqrt2\). Along the
+right-facing rays, equality requires \(\cos\theta=\sqrt2/2\), so the boundaries
+meet at \(\theta=-\pi/4\) and \(\theta=\pi/4\). At zero the two radii are
+\(4\) and \(2\sqrt2\). The region outside the origin-centered circle exists only
+between those angles.
 
-\[A=\frac12\int_{-\pi/3}^{\pi/3}(16\cos^2\theta-4)\,d\theta
-=\frac{4\pi}{3}+2\sqrt{3}.\]
+\[A=\frac12\int_{-\pi/4}^{\pi/4}(16\cos^2\theta-8)\,d\theta
+=4.\]
 
 ### Why it works
 
-Each contributing ray spans radii from \(2\) to \(4\cos\theta\). Subtract the inner
+Each contributing ray spans radii from \(2\sqrt2\) to \(4\cos\theta\). Subtract the inner
 sector's area from the outer sector's area before summing. The square applies to
 each radius separately.
 
 ### Error check
 
 The integrand is nonnegative and zero at both intersection angles. The result is
-about \(7.65\) square units, less than the whole off-center circle's area \(4\pi\).
+\(4\) square units, which is less than the whole off-center circle's area \(4\pi\).
 
 [Practice area between two polar curves](../practice/unit-9.md#area-between-polar-curves)

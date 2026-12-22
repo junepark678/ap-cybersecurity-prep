@@ -1,0 +1,25 @@
+# Each replacement event lists the IDs it covers and their hashes at 740f86ab.
+# The event in checks.yaml hashes those IDs with their reviewed, current values.
+# The baseline digest covers the original list of draft events in order.
+bc-3:
+  baseline_events_sha256: 00c6559af0f4a0b8c25628a6127f4982de66328829be5291f53987f212661394
+  replacements:
+    bc-3-E005:
+      bc-3-frq-b-q04/c: f1d1d9d11ba0de443cea3e83eaf5b9983ca4a5a33318017784a9d8716fd0f3ed
+    bc-3-E006:
+      bc-3-frq-b-q03/c: c15e576796e4675b092249f7afc7bc1177afd171f2d26febdb0db1aec5aec6e6
+      bc-3-frq-b-q04/b: 80b29dd58d393e2aa89ceabfe8405487752e24230f5c9414eb94e1729b961ae5
+    bc-3-E007:
+      bc-3-frq-b-q04/a: 6007f0b5f6195b1aa59079710d48aba50a83e24bed3710c6199b2b76c9b6b197
+    bc-3-E008:
+      bc-3-frq-a-q01/b: 096a5b3f0a9ee6638048f2fb8f3849db66590850c8eca3daeffffd78e27452ca
+bc-5:
+  baseline_events_sha256: b991e4b420401b878398d3c725e3427a7739c0850868270d4d4bd580c521ef4d
+  replacements:
+    bc-5-E007:
+      bc-5-mcq-a-q05: 40905c43c63c35a502f4b6ec2dc88bae891db87fbda59940970732ef36301803
+      bc-5-mcq-a-q09: dfbf2fda31e0512a4f13b455d3c6ece2906ad76b9622aeb40cc185763e3ab54c
+      bc-5-mcq-b-q01: 539c57a89474ac6a5b2c1da111abc988da882e4bf34f3ad347fc742824ec2664
+      bc-5-mcq-b-q07: f0e48a0acedd03a255989bcdb54436dca5739524f026690ff860d688755c04bf
+    bc-5-E008:
+      bc-5-mcq-a-q23: b1cae62c4c76903d59aebc5957fb314449c2f105aec339af25087ce1c31e21e9

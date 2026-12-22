@@ -1,5 +1,8 @@
 # BC-1 assembly and print proof
 
+> This is the pre-comparison record available at `740f86ab`. See the
+> [bank review](../batch/bank.md) for current hashes, decisions and print proofs.
+
 The source for this proof is commit `97fa5b0988ef1ae4159462e643da26db9c774d36`.
 The compiled plan digest is `d7a126a8f5443b392dcc744ca95e403ed24a8a75732711e09a31a640cf4c8d6f`.
 The [review ledger](checks.yaml) identifies each independent solve and adjudication. The

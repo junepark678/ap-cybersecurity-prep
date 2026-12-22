@@ -1,5 +1,8 @@
 # Calculus BC Form 5 draft review
 
+> This is the pre-comparison record available at `740f86ab`. See the
+> [bank review](../batch/bank.md) for current hashes, decisions and print proofs.
+
 This report records the draft at `797e371b`. Run the draft commands on that
 revision. For the current items, sealed answers, ledger and print inventory,
 use the [qualification report](revision.md).

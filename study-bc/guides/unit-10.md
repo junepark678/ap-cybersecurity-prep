@@ -141,15 +141,24 @@ For a power series centered at \(c\), find the radius \(R\) using a ratio or roo
 
 ### Worked example
 
-Find the interval for \(\sum_{n=1}^\infty (x-2)^n/n\). The ratio of consecutive absolute terms tends to \(|x-2|\), so \(R=1\). At \(x=1\), the series is \(\sum(-1)^n/n\), which converges. At \(x=3\), it is the harmonic series and diverges. The interval is \([1,3)\).
+Find the radius of convergence of \(\sum_{n=1}^\infty n!(x-6)^n\).
+At the center \(x=6\), every term is zero, so the series converges there. For
+any fixed \(x\ne6\), its terms have magnitude \(n!|x-6|^n\), and the ratio
+of consecutive magnitudes is \((n+1)|x-6|\to\infty\). In particular, the
+terms do not tend to zero, so the series diverges by the term test. It
+converges only at its center and has radius of convergence \(R=0\).
 
 ### Why it works
 
-Inside the radius the ratio limit is below one. Outside it is above one. At the endpoints that geometric ratio argument gives one and cannot decide convergence.
+The divergence term test applies at every noncenter input because the term
+magnitudes grow without bound. A power series always converges at its center,
+where all positive-degree terms vanish; here that is its only convergence
+point, so no positive-radius interval or finite endpoint tests arise.
 
 ### Error check
 
-Test \(x=1\) and \(x=3\) directly. The alternating harmonic series converges conditionally, while the positive harmonic series diverges. This confirms the bracket choices.
+At \(x=6\), check the terms directly: every \(n!(6-6)^n=0\). For every
+other \(x\), the terms fail the necessary condition that they tend to zero.
 
 [Practice radius and interval of convergence](../practice/unit-10.md#radius-and-interval-of-convergence)
 
@@ -177,15 +186,15 @@ A Taylor series centered at \(a\) uses derivatives at \(a\), with formula \(\sum
 
 ### Worked example
 
-For \(f(x)=e^x\) centered at zero, every derivative is \(e^x\), so every derivative at zero is \(1\). Its Maclaurin series is \(\sum_{n=0}^\infty x^n/n!\).
+For \(f(x)=1/(5+2x)\), the first derivatives are \(-2/(5+2x)^2\), \(2!2^2/(5+2x)^3\), and \(-3!2^3/(5+2x)^4\). This pattern gives \(f^{(n)}(0)=(-1)^n n!2^n/5^{n+1}\), so the Maclaurin series is \(\sum_{n=0}^\infty (-1)^n2^n x^n/5^{n+1}\).
 
 ### Why it works
 
-Taylor coefficients encode local derivative data. For the exponential, the ratio test gives \(|x|/(n+1)\to0\) for every fixed \(x\), and Taylor's theorem's remainder tends to zero.
+Each differentiation adds a factor \(-(n+1)2\) and increases the denominator's power by one, which yields the stated derivative pattern. Also, \(1/(5+2x)=(1/5)/(1+2x/5)\), so the geometric series gives the same coefficients when \(|2x/5|<1\).
 
 ### Error check
 
-The first terms are \(1+x+x^2/2\). At zero the series gives \(1=f(0)\), and its first derivative there is \(1=f'(0)\).
+The geometric-series condition gives the interval \(-5/2<x<5/2\). At \(x=0\), the series gives \(1/5=f(0)\); its first two terms \(1/5-2x/25\) also agree with the value and slope at zero.
 
 [Practice Taylor and Maclaurin series](../practice/unit-10.md#taylor-and-maclaurin-series)
 
