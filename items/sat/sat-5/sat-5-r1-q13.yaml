@@ -77,5 +77,5 @@ distractors:
 figure:
   spec: figures/sat-5-r1-q13.fig.yaml
   svg: figures/sat-5-r1-q13.svg
-  alt: 'Bar graph: Participation and heating-demand decline. The horizontal axis shows District, with the categories Cedar, Birch and Elm; the vertical axis shows Percent from 0 to 80. It shows Eligible homes participating (%) and Electricity-use decline (%).'
+  alt: 'Bar graph: Participation and electricity-use decline. The horizontal axis shows District, with the categories Cedar, Birch and Elm; the vertical axis shows Percent from 0 to 80. It shows Eligible homes participating (%) and Electricity-use decline (%).'
   long_description: 'Eligible homes participating (%) by district: Cedar: 68; Birch: 44; Elm: 20. Electricity-use decline (%) by district: Cedar: 18; Birch: 11; Elm: 4.'
