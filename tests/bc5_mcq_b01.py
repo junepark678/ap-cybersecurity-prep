@@ -19,9 +19,9 @@ TASK02 = (
     r"average rate of change over \([0,2]\)?"
 )
 TASK03 = (
-    r"For \(f(x)=\frac{2x^2+12\cos x}{x^2+5}\), find mean distances from the "
-    r"limiting horizontal line as \(x\to+\infty\) at \(x=0,1,2,3,4\). "
-    r"Round to the nearest thousandth. Use radians."
+    r"For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), find one mean of five vertical "
+    r"distances from the horizontal asymptote as \(x\to+\infty\), x="
+    r"0,1,2,3,4; round to the nearest thousandth. Use radians."
 )
 
 
@@ -186,7 +186,12 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         "frozen q03 parameters",
     )
     stem_text = item["stem"][0]["text"]
-    need("2x^2+12" in stem_text and "x=0,1,2,3,4" in stem_text, "frozen q03 stem")
+    need(
+        "one mean of five vertical distances" in stem_text
+        and r"horizontal asymptote as \(x\to+\infty\)" in stem_text
+        and "x=0,1,2,3,4" in stem_text,
+        "q03 asks for one mean of five graph-point distances from the positive-infinity asymptote",
+    )
     asymptote = quadratic
     # Leading-term ratio gives the limit in the explicitly stated +infinity direction.
     need(
@@ -265,6 +270,9 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     ) / 5
     sixth_mean = mean * 5 / 6
     need(round(positive_only, 3) == 0.080, "positive-only distractor")
+    need(
+        abs(signed_mean - 0.8529174885653601) < 1e-12, "independent signed-offset mean diagnostic"
+    )
     need(round(signed_mean, 3) == 0.853, "signed mean diagnostic")
     wrong_limit_mean = math.fsum(
         abs((2 * x * x + 12 * math.cos(x)) / (x * x + 5) - 1.75) for x in xs
