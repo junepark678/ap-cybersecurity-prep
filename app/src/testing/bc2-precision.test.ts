@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activePaths, expected, graphSearches, limitTable, scalarInput, tolerance, verticalWindow } from './bc-paths';
+import { activePaths, expected, graphSearches, limitTable, scalarChecks, tableSamples, tolerance, verticalWindow } from './bc-paths';
 import { evaluateExpression, isFailure, isValue } from '../calculator/index';
 import { compileAll, type PlottableFunction } from '../calculator/plot/compile';
 import { plotJob, tableJob } from '../calculator/plot/jobs';
@@ -22,13 +22,13 @@ const graphPoints = (expressions: string[], interval: string[], [yMin, yMax]: [n
   const job = pointsJob(compiled.filter((f): f is PlottableFunction => f.ok), p.value, spec);
   let found = job.next();
   while (!found.done) found = job.next();
-  return found.value.points;
+  return found.value;
 };
 
-describe.each(['bc-2', 'bc-3', 'bc-4'])('%s authored calculator steps', form => {
+describe.each(['bc-2', 'bc-3', 'bc-4', 'bc-5'])('%s authored calculator steps', form => {
   const paths = activePaths(form);
   it('covers every step exactly once', () => {
-    expect(paths).toHaveLength(form === 'bc-2' ? 17 : form === 'bc-3' ? 19 : 23);
+    expect(paths).toHaveLength(form === 'bc-2' ? 17 : form === 'bc-3' ? 19 : form === 'bc-4' ? 23 : 19);
     expect(paths.map(({ id }) => id).sort()).toEqual(Object.keys(expected).filter(id => id.startsWith(`${form}-`)).sort());
   });
 
@@ -40,19 +40,32 @@ describe.each(['bc-2', 'bc-3', 'bc-4'])('%s authored calculator steps', form => 
       const job = tableJob(columns, limitTable(step.reads));
       let result = job.next();
       while (!result.done) result = job.next();
-      const rows = result.value.slice(1, 3);
-      expect(rows.map(row => row.x)).toEqual([-0.001, 0.001]);
-      for (const row of rows) expect(Math.abs(Number(row.cells[0]) - target)).toBeLessThanOrEqual(error);
+      const samples = tableSamples(form, target);
+      let total = 0;
+      for (const { row, x, value } of samples) {
+        const cell = result.value[row]!;
+        expect(cell.x).toBe(x);
+        const actual = Number(cell.cells[0]);
+        expect(Math.abs(actual - value)).toBeLessThanOrEqual(form === 'bc-5' ? 1e-12 : error);
+        total += actual;
+      }
+      if (form === 'bc-5') expect(Math.abs(total / samples.length - target)).toBeLessThanOrEqual(error);
     } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
       const exprs = step.op === 'intersect' ? step.exprs : [step.expr];
       for (const { range, kind, features } of graphSearches(id, step)) {
-        const points = graphPoints(exprs, range, verticalWindow(id, step));
+        const { points, notes } = graphPoints(exprs, range, verticalWindow(id, step));
         for (const { x, y } of features) {
           expect(x).toBeGreaterThanOrEqual(val(range[0]));
           expect(x).toBeLessThanOrEqual(val(range[1]));
           const margin = kind === 'minimum' || kind === 'maximum' ? tolerance('extremum', x) : error;
+          // The exponential crossing is returned as a checked root interval.
+          if (id === 'bc-5-mcq-b-q02.2') {
+            expect(notes.some(note => note.kind === 'rootBand' && !note.unresolved
+              && note.from <= x && x <= note.to && note.to - note.from <= margin)).toBe(true);
+            continue;
+          }
           expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - x) <= margin
-            && (y === undefined || Math.abs(p.y - y) <= margin)), JSON.stringify(points)).toBe(true);
+            && (y === undefined || Math.abs(p.y - y) <= margin)), JSON.stringify({points, notes})).toBe(true);
         }
       }
       if (step.op === 'plot' && id === 'bc-2-mcq-b-q10.1') {
@@ -62,7 +75,9 @@ describe.each(['bc-2', 'bc-3', 'bc-4'])('%s authored calculator steps', form => 
         expect(probe(target + 1e-5)).toBeGreaterThan(0);
       }
     } else {
-      expect(Math.abs(val(scalarInput(step)) - target)).toBeLessThanOrEqual(error);
+      for (const { input, reference } of scalarChecks(id, step)) {
+        expect(Math.abs(val(input) - reference)).toBeLessThanOrEqual(tolerance(step.op, reference));
+      }
     }
   });
 });

@@ -63,8 +63,7 @@ PARTS = {
         ],
     ),
     "c": (
-        "Use the model to find the greatest absolute deviation of the kiln temperature from its "
-        "initial temperature during the trial, and when it occurs.",
+        "Find the global maximum and global minimum kiln temperatures on the full trial interval.",
         [bound("path", MODEL)],
     ),
     "d": (
@@ -113,9 +112,7 @@ def check_table(part: dict[str, Any], values: dict[str, Fraction]) -> dict[str, 
     procedure, answer = part["rubric"]
     left_sum = sum((right - left) * a for left, right, a, _ in segments)
     grouped = sum((right - left) * (a - b) for left, right, a, b in segments)
-    grouped_response = (
-        r"\(2(-1.8-2.5)+3(2.5-4.1)+4(4.1-(-4.1))+5(-4.1-(-10.9))=53.4\)"
-    )
+    grouped_response = r"\(2(-1.8-2.5)+3(2.5-4.1)+4(4.1-(-4.1))+5(-4.1-(-10.9))=53.4\)"
     need(
         left_sum != right_sum
         and right_sum != integrated
@@ -265,8 +262,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         all(abs(x - y) < 1e-9 for x, y in zip(analytic, numeric, strict=True))
         and all(rounds_stably(t) for t in analytic[1:])
         and analytic[1] < initial < analytic[2]
-        and analytic[3] < analytic[0]
-        and max(initial - analytic[1], analytic[2] - initial) < initial - analytic[3],
+        and analytic[3] < analytic[1],
         "c: the full candidate comparison differs or rounds unstably",
     )
     need(
@@ -274,60 +270,68 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and rounded_text(temperature(float(rounded_text(second)))) == rounded_text(analytic[2]),
         "c: stale integral readout or the rounded time changes the reported temperature",
     )
-    result_c = numeric_record(
-        analytic[2], numeric[2], ["newton-and-antiderivative", "bisection-and-romberg"]
-    )
-    # Compare absolute deviations from the initial temperature at all four candidates.
-    deviations = [abs(t - initial) for t in analytic]
-    best_deviation = max(deviations)
-    result_c = numeric_record(
-        best_deviation,
-        abs(numeric[3] - initial),
-        ["critical-points-and-endpoints", "absolute-integral-deviation"],
-    )
-    later_deviation = abs(analytic[2] - initial)
-    sample_after_later_zero = abs(temperature(8.0) - initial)
-    need(
-        rate(second_newton) < 0
-        and rate(hi) < 0
-        and sample_after_later_zero < later_deviation < abs(analytic[3] - initial),
-        "c: numerical check must catch the initial decrease in deviation after the later zero",
-    )
-    runner_up = max(deviations[:3])
-    result_c["claim"] = {"kind": "threshold", "direction": "above", "value": str(runner_up)}
-    best_value, best_time = result_c["rounded"], num(values["end"])
-    need(
-        c["answer"]["value"] == best_value
-        and best_value in c["answer"]["text"]
-        and best_time in c["answer"]["text"]
-        and "absolute deviation" in c["answer"]["text"]
-        and "absolute deviation" in c["rubric"][2]["earns"],
-        "c: wrong absolute deviation, time or candidate comparisons in the rubric",
-    )
+    # The ledger records the maximum. Verify both temperatures and both times
+    # against the independently evaluated complete set of candidates.
+    methods = ["newton-and-antiderivative", "bisection-and-romberg"]
+    result_c = numeric_record(max(analytic), max(numeric), methods)
+    minimum = numeric_record(min(analytic), min(numeric), methods)
+    result_c["claim"] = {
+        "kind": "threshold",
+        "direction": "above",
+        "value": str(sorted(analytic)[-2]),
+    }
+    maximum_pair = (result_c["rounded"], rounded_text(candidates[analytic.index(max(analytic))]))
+    minimum_pair = (minimum["rounded"], rounded_text(candidates[analytic.index(min(analytic))]))
     c2, c3 = c["rubric"][1:]
+    expected = (*maximum_pair, *minimum_pair)
     need(
-        "equivalent sign or bound argument" in c2["earns"]
-        and "ruled out implicitly" in c2["earns"]
-        and "equivalent global sign or bound argument" in c3["earns"]
-        and "complete sign argument" in c3["examples"]["earning"]["verdict"]
-        and "must be greatest" in c2["examples"]["not_earning"]["response"],
-        "c: global justification acceptance and insufficient-argument example must be explicit",
+        c["answer"]["value"] == maximum_pair[0]
+        and all(
+            all(value in field for value in expected)
+            and field.index(maximum_pair[0]) < field.index(minimum_pair[0])
+            for field in (c["answer"]["text"], c3["earns"])
+        ),
+        "c: wrong global temperatures, times or scoring criteria",
     )
     need(
-        rf"longer decimals beginning with \({result_c['truncated']}\)" in c3["earns"],
+        "zeros" in c2["earns"] and "endpoints" in c2["earns"] and "monotonic" in str(c2["methods"]),
+        "c: require a complete set of candidates, including equivalent arguments",
+    )
+    prompt = " ".join(block.get("text", "") for block in c["stem"])
+    need(
+        "Prove that your list includes every interior critical time" in prompt
+        and "Show your temperature setup" in prompt
+        and "Show the setup" in c3["earns"]
+        and r"T(t)=720+\int_0^t r(s)\,ds" in c3["earns"]
+        and "sign-based monotonicity" in c3["earns"]
+        and "other comparisons" in c3["earns"],
+        "c: prompt and scoring criterion must require completeness and temperature setup",
+    )
+    need(
+        minimum["truncated"] in c3["earns"]
+        and "beyond three" in c3["earns"]
+        and "first three" in c3["earns"]
+        and "unrounded reference" in c3["earns"]
+        and "times." in c3["earns"],
         "c: require the unrounded decimal prefix for longer answers",
     )
-    c3_earning = c3["examples"]["earning"]["response"]
+    example = c3["examples"]["earning"]["response"]
     need(
-        "signs negative, positive, negative" in c3_earning
-        and "only zeros" in c3_earning
-        and "monotone on each" in c3_earning
-        and "bounding deviation by endpoints" in c3_earning
-        and all(value in c3_earning for value in ("0.697", "18.466", "29.652"))
-        and "0,0.697,18.466,29.652" in c3_earning.replace(" ", "")
-        and "no need locate a return to 720" in c3_earning
-        and "Last is greatest" in c3_earning,
-        "c: earning example must establish signs, monotonicity and compare all four deviations",
+        all(rounded_text(t) in example for t in analytic)
+        and all(f"{t:.3f}" in example for t in (first, second)),
+        "c: scoring example must compare the four candidate temperatures at the correct times",
+    )
+    need(
+        "monotonicity" in example
+        and not example.lstrip().startswith(r"\(r<0\);")
+        and r"r(0)<0<r(4)" in example
+        and "after" not in example
+        and r"T(t)=720+\int_0^t r(s)\,ds" in example
+        and r"738.466\) °C" in example
+        and r"7.435\) min" in example
+        and r"690.348\) °C" in example
+        and r"14.000\) min" in example,
+        "c: earning example must show setup, comparisons, extrema and units",
     )
 
     # Part (d): compare analytic slopes against a numerical derivative and its average integral.
@@ -416,9 +420,25 @@ def test_longer_decimals_use_the_reference_prefix() -> None:
     item = load(ID)
     point = part_of(item, "c")["rubric"][2]
     point["earns"] = point["earns"].replace(
-        r"longer decimals beginning with \(29.652\)", "longer decimals with the same rounded value"
+        "first three", "rounded values"
     )
     with pytest.raises(CheckFailure, match="unrounded decimal prefix"):
+        check(item)
+
+
+def test_rejects_unqualified_opening_rate_sign() -> None:
+    item = load(ID)
+    example = part_of(item, "c")["rubric"][2]["examples"]["earning"]
+    example["response"] = r"\(r<0\); " + example["response"]
+    with pytest.raises(CheckFailure, match="earning example must show setup"):
+        check(item)
+
+
+def test_rejects_incorrect_minimum_even_with_correct_maximum() -> None:
+    item = load(ID)
+    answer = part_of(item, "c")["answer"]
+    answer["text"] = answer["text"].replace("690.348", "719.303")
+    with pytest.raises(CheckFailure, match="wrong global temperatures"):
         check(item)
 
 

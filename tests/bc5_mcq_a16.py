@@ -26,7 +26,7 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
         "first_offset",
         "second_offset",
         "log_argument",
-        task=r"Which value of k satisfies \(kT=\ln 8\)?",
+        task=r"Which positive value of k satisfies \(kT=\ln 16\)?",
         bindings=[
             bound(
                 "stem",
@@ -38,13 +38,13 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
             bound(
                 "stem",
                 r"Let T be the positive time when y=<<target_y>>. "
-                r"Which value of k satisfies \(kT=\ln <<log_argument>>\)?",
+                r"Which positive value of k satisfies \(kT=\ln <<log_argument>>\)?",
                 "0",
             ),
         ],
     )
     need(
-        (t0, y0, target, first_offset, second_offset, log_argument) == (0, 0, 2, 1, 4, 8),
+        (t0, y0, target, first_offset, second_offset, log_argument) == (0, 0, 2, 1, 4, 16),
         "frozen initial state and target",
     )
     # Route 1: partial fractions give (1/(y+1)-1/(y+4))/3.
@@ -66,8 +66,23 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
         isclose(implicit_solution_change, log(2) / 3),
         "implicit solution difference reaches the same x",
     )
+    correct_multiplier = log(log_argument) / elapsed_by_integral
+    need(isclose(correct_multiplier, 12), "positive multiplier uses ln 16 and the computed time")
+    wrong_multipliers = {
+        "A": log(2) / elapsed_by_integral,
+        "B": log(log_argument) / (3 * elapsed_by_integral),
+        "D": log(log_argument) / (Fraction(3, 5) * elapsed_by_integral),
+    }
+    expected_wrong_multipliers = {"A": 3, "B": 4, "D": 20}
     need(
-        item["options"] == {"A": r"\(1\)", "B": r"\(3\)", "C": r"\(9\)", "D": r"\(15\)"},
+        all(
+            isclose(wrong_multipliers[option], value)
+            for option, value in expected_wrong_multipliers.items()
+        ),
+        "each distractor follows its stated mistaken calculation",
+    )
+    need(
+        item["options"] == {"A": r"\(3\)", "B": r"\(4\)", "C": r"\(12\)", "D": r"\(20\)"},
         "all value choices",
     )
     keyed(item, ["C"] if target == 2 else [])
@@ -90,24 +105,27 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "invert-partial-fraction-coefficient",
+            "A": "equate-to-ln-2",
             "B": "omit-partial-fraction-coefficient",
             "D": "wrong-sign-substitution-in-partial-fractions",
         },
         "all distractor diagnoses",
     )
-    mistaken_values = {"A": 1, "B": 3, "D": 15}
+    notes = {d["option"]: d["note"] for d in item["distractors"]}
     need(
-        mistaken_values == {"A": 1, "B": 3, "D": 15},
-        "each distractor follows its stated calculation",
+        "right side" in notes["A"] and "ln 2" in notes["A"]
+        and "Drops the factor 1/3" in notes["B"] and "k=4" in notes["B"]
+        and "uses +1 instead of -1 in the remaining factor" in notes["D"]
+        and "k=20" in notes["D"],
+        "distractor text matches the checked calculations",
     )
     solution = item["solution"][0]["text"]
     need(
-        "k=9" in solution and r"\frac13\ln 2" in solution and r"\ln 8=3\ln 2" in solution,
+        "k=12" in solution and r"\frac13\ln 2" in solution and r"\ln 16=4\ln 2" in solution,
         "rationale reaches the keyed value",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
-    return record("exact", "9", list(methods))
+    return record("exact", "12", list(methods))
 
 
 def check_q17(item: dict[str, Any]) -> dict[str, Any]:

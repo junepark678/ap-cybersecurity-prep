@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { activePaths, expected, graphSearches, limitTable, scalarInput, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
+import { activePaths, expected, graphSearches, limitTable, scalarChecks, tableSamples, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
 import { expect, test } from './fixtures.ts';
 
 const row = (calculator: Locator, n: number) => calculator.getByRole('textbox', { name: `Expression ${n}`, exact: true });
@@ -23,10 +23,10 @@ function rounded(value: number, digits: number) {
   return Number(value.toPrecision(digits));
 }
 
-test.describe('BC-2, BC-3 and BC-4 active calculator paths @file', () => {
+test.describe('BC-2 through BC-5 active calculator paths @file', () => {
   test.skip(process.env.APCY_BC_PATHS !== '1', 'Set APCY_BC_PATHS=1 to run this offline qualification suite.');
 
-  for (const form of ['bc-2', 'bc-3', 'bc-4']) test(`replays ${form} through the standalone graphing calculator`, async ({ page, appUrl }) => {
+  for (const form of ['bc-2', 'bc-3', 'bc-4', 'bc-5']) test(`replays ${form} through the standalone graphing calculator`, async ({ page, appUrl }) => {
     await page.goto(new URL('gallery-calculator.html', appUrl).href);
     await page.getByRole('group', { name: 'Module calculator policy' }).getByRole('radio', { name: 'Graphing', exact: true }).check();
     const calculator = page.getByRole('region', { name: 'Calculator workspace' });
@@ -44,14 +44,19 @@ test.describe('BC-2, BC-3 and BC-4 active calculator paths @file', () => {
         await calculator.getByLabel('Step', { exact: true }).fill(String(increment));
         await calculator.getByRole('button', { name: 'Update table', exact: true }).click();
         const rows = calculator.locator('.Graph__table tbody tr');
-        for (const [index, x] of [-0.001, 0.001].entries()) {
-          const row = rows.nth(index + 1);
-          await expect(row.locator('th')).toHaveText(String(x));
-          await expect(row.locator('td').first()).toHaveText(String(rounded(target, 6)));
+        const samples = tableSamples(form, target);
+        let total = 0;
+        for (const { row, x, value } of samples) {
+          const entry = rows.nth(row);
+          await expect(entry.locator('th')).toHaveText(String(x));
+          const cell = entry.locator('td').first();
+          await expect(cell).toHaveText(String(rounded(value, 6)));
+          total += Number(await cell.innerText());
         }
+        if (form === 'bc-5') expect((total / samples.length).toFixed(3)).toBe(target.toFixed(3));
       } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
         for (const { range: [left, right], kind, features } of graphSearches(id, step)) {
-          const value = (s: string) => s === 'pi' ? Math.PI : Number(s);
+          const value = (s: string) => s === 'pi' ? Math.PI : s === 'pi/2' ? Math.PI / 2 : Number(s);
           for (const { x } of features) {
             expect(x, id).toBeGreaterThanOrEqual(value(left));
             expect(x, id).toBeLessThanOrEqual(value(right));
@@ -78,6 +83,17 @@ test.describe('BC-2, BC-3 and BC-4 active calculator paths @file', () => {
           await calculator.getByLabel('Show', { exact: true }).selectOption({ label });
           const options = calculator.getByRole('listbox', { name: 'Points found' }).getByRole('option');
           for (const { x, y } of features) {
+            if (id === 'bc-5-mcq-b-q02.2') {
+              const band = calculator.getByRole('listitem').filter({ hasText: /possible root between/ });
+              await expect(band).toHaveCount(1);
+              const bounds = (await band.innerText()).match(/between ([\d.]+) and ([\d.]+)\.$/);
+              const lo = Number(bounds?.[1]);
+              const hi = Number(bounds?.[2]);
+              expect(lo).toBeLessThanOrEqual(x);
+              expect(hi).toBeGreaterThanOrEqual(x);
+              expect(hi - lo).toBeLessThanOrEqual(tolerance('root', x));
+              continue;
+            }
             await expect.poll(async () => (await options.allTextContents()).some(text => {
               if ((kind === 'minimum' || kind === 'maximum') && !text.toLowerCase().includes(kind)) return false;
               const pair = text.replace(/−/g, '-').match(/\(([-\d.]+),\s*([-\d.]+)\)/);
@@ -94,11 +110,13 @@ test.describe('BC-2, BC-3 and BC-4 active calculator paths @file', () => {
           await expect.poll(() => readout(after), { message: `${id} above axis after crossing` }).toBeGreaterThan(0);
         }
       } else {
-        const field = await enter(calculator, scalarInput(step));
-        // The UI rounds to twelve significant digits. Vitest checks the unrounded value.
-        const rounding = 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(target))) - 11);
-        await expect.poll(async () => Math.abs(await readout(field) - target), { message: id })
-          .toBeLessThanOrEqual(tolerance(step.op, target) + rounding);
+        for (const { input, reference } of scalarChecks(id, step)) {
+          const field = await enter(calculator, input);
+          // The UI rounds to twelve significant digits. Vitest checks the unrounded value.
+          const rounding = 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(reference))) - 11);
+          await expect.poll(async () => Math.abs(await readout(field) - reference), { message: id })
+            .toBeLessThanOrEqual(tolerance(step.op, reference) + rounding);
+        }
       }
       await calculator.getByRole('button', { name: 'Clear all', exact: true }).click();
     }

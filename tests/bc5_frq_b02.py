@@ -34,7 +34,11 @@ TASKS = {
         "Write a differential equation for \\(A\\), solve the initial-value problem using the "
         "observations, and verify that your solution satisfies both observations."
     ),
-    "b": "State the instantaneous rate of change of the pigment mass as a function of time.",
+    "b": (
+        "Use the exponential model implied by the observations to find the instantaneous rate "
+        "of change of the pigment mass at twice the time of the later observation. Show how "
+        "you set up the instantaneous rate, and give an exact expression with units."
+    ),
     "c": (
         "Using the exponential model determined by the observations, find when the pigment mass "
         "reaches \\(<<target_amount>>\\) milligrams."
@@ -71,6 +75,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(target != observed, "c: target must not repeat the observed amount")
     ratio = observed / initial
     need(ratio == Fraction(4, 5), "the stable observed decay ratio changed")
+    target_time = 2 * elapsed
+    expected_rate_coefficient = initial * ratio**2 / elapsed
     initial_s, elapsed_s, observed_s = map(str, (initial, elapsed, observed))
     decay = rf"A(t)={initial_s}e^{{-t\ln(5/4)/{elapsed_s}}}"
     model = r"\frac{dA}{dt}=-kA"
@@ -106,37 +112,39 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "without substituting into both observations" in a3["not_earned"],
         "a3: carried k earns follow-through only when both observations are substituted",
     )
+    expected_rate = (
+        rf"-\frac{{{expected_rate_coefficient.numerator}\ln(5/4)}}"
+        rf"{{{expected_rate_coefficient.denominator}}}"
+    )
     need(
-        b["answer"]["text"]
-        == (
-            rf"\(\frac{{dA}}{{dt}}=-\frac{{\ln(5/4)}}{{{elapsed_s}}}{initial_s}"
-            rf"e^{{-t\ln(5/4)/{elapsed_s}}}\)."
-        ),
-        "b: derivative key changed",
+        b["answer"]["text"] == rf"\({expected_rate}\) milligrams per hour.",
+        "b: exponential-rate key changed or does not match the stem-derived exact value",
     )
     btext = " ".join(x["text"] for x in b["solution"])
     need(
-        rf"-{int(initial / elapsed)}\ln(5/4)e^{{-t\ln(5/4)/{elapsed_s}}}" in btext,
-        "b: chain-rule derivative changed",
+        r"A'(t)=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}" in btext
+        and rf"t={target_time}" in btext
+        and expected_rate in btext,
+        "b: exponential derivative calculation changed",
     )
     b1, b2 = b["rubric"]
-    need("depends" not in b2, "b2: score the derivative independently of an incorrect setup")
     need(
-        any(method["name"] == "substitute-into-rate-law" for method in b["methods"])
-        and "substitute-into-rate-law" in b1["methods"]
-        and "substitute-into-rate-law" in b2["methods"]
-        and
-        "directly substitutes the model" in b1["earns"]
-        and "proportional-rate law from part a" in b1["setup"]
-        and "corresponding proportional-rate factor" in b1["not_earned"],
-        "b1: direct substitution into the rate law must be accepted",
+        b1["kind"] == "setup"
+        and "Sets up the instantaneous rate" in b1["earns"]
+        and "twice the time of the later observation" in b1["earns"]
+        and "proportional-rate equation" in b1["earns"]
+        and b2["kind"] == "answer"
+        and expected_rate in b2["earns"]
+        and "units" in b2["earns"]
+        and "depends" not in b2,
+        "b: derivative setup and exact rate criteria must independently match the target",
     )
     need(
-        "unsimplified product from b1" in b2["earns"]
-        and "proportional-rate law from part a" in b2["earns"]
-        and "omits a required factor" in b2["not_earned"]
-        and "unsimplified product" in b2["examples"]["earning"]["verdict"],
-        "b2: equivalent unsimplified and rate-law forms must earn the answer point",
+        "exponential model implied by the observations" in b["task"]
+        and "twice the time of the later observation" in b["task"]
+        and "Show how you set up the instantaneous rate" in b["task"]
+        and "average rate" not in b["task"],
+        "b: prompt must use the fitted exponential model at a new time",
     )
     need(
         c["answer"]
@@ -187,7 +195,12 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         f"{ID}/a": record(
             "structural", "A(t)=A₀e⁻ᵏᵗ; k=ln(A₀/A₁)/t₁", ["separable-ivp", "observation-ratio"], "0"
         ),
-        f"{ID}/b": record("structural", "-kA(t)", ["chain-rule", "differentiate-model"], "0"),
+        f"{ID}/b": record(
+            "structural",
+            f"A'({target_time})={expected_rate} mg/hour",
+            ["exponential-model", "instantaneous-rate"],
+            "0",
+        ),
         f"{ID}/c": record(
             "exact", "9", ["solve-log-equation", "invert-observation-ratio"], "0"
         ),
@@ -221,8 +234,15 @@ def test_changed_key_is_rejected() -> None:
         check(item)
 
 
-def test_incorrect_setup_cannot_override_derivative_criterion() -> None:
+def test_exponential_rate_criteria_are_independent() -> None:
     item = load(ID)
     part_of(item, "b")["rubric"][1]["depends"] = {"rule": "follows", "point": "b1"}
-    with pytest.raises(CheckFailure, match="score the derivative independently"):
+    with pytest.raises(CheckFailure, match="derivative setup and exact rate criteria"):
+        check(item)
+
+
+def test_former_incorrect_rate_coefficient_is_rejected() -> None:
+    item = load(ID)
+    part_of(item, "b")["answer"]["text"] = r"\(-\frac{16\ln(5/4)}{15}\) milligrams per hour."
+    with pytest.raises(CheckFailure, match="stem-derived exact value"):
         check(item)
