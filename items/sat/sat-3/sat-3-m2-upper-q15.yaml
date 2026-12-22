@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-linear-function
+  concept: slope-and-intercept
+  evidence_kind: coordinate-graph
+  direction: substitute-negative-input
+stem:
+- type: paragraph
+  text: The graph shows y = f(x), where f is a linear function. What is the value of f(−3)?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice A is correct. The graph shows that the line rises 2 units for each 1-unit increase in x
+    and crosses the y-axis at 3, so f(x) = 2x + 3. Thus f(−3) = 2(−3) + 3 = −3. Also, the graph gives
+    f(−4) = −5 and f(−2) = −1; since −3 is halfway between those inputs on a line, its output is halfway
+    between −5 and −1, which is −3.
+- type: paragraph
+  text: Choice B is incorrect. Reads the point at x = −2, whose output is −1, instead of finding the output
+    at x = −3.
+- type: paragraph
+  text: Choice C is incorrect. Reports the y-intercept, 3, without evaluating the function at x = −3.
+- type: paragraph
+  text: Choice D is incorrect. Uses 2(3) + 3 = 9, treating the specified input −3 as positive.
+distractors:
+- option: B
+  error: nearest-plotted-output
+  note: Reads the point at x = −2, whose output is −1, instead of finding the output at x = −3.
+- option: C
+  error: reports-intercept
+  note: Reports the y-intercept, 3, without evaluating the function at x = −3.
+- option: D
+  error: positive-input-error
+  note: Uses 2(3) + 3 = 9, treating the specified input −3 as positive.
+skeleton: Use the slope and vertical intercept of a linear function to evaluate it at a specified input.
+params:
+  input: 3
+  slope: 2
+  intercept: 3
+task: What is the value of f(−3)?
+bindings:
+- in: stem
+  text: The graph shows y = f(x), where f is a linear function. What is the value of f(−<<input>>)?
+- in: figure
+  at: curves.f.expr
+  text: <<slope>>*x+<<intercept>>
+- in: figure
+  at: curves.f.label
+  text: y = f(x)
+options:
+  A: '-3'
+  B: '-1'
+  C: '3'
+  D: '9'
+key: A
+figure:
+  spec: figures/sat-3-m2-upper-q15.fig.yaml
+  svg: figures/sat-3-m2-upper-q15.svg
+  alt: Graph of the curve y = f(x) on the interval from x = −4 to 4, with no marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (−4, −5), rises to (4, 11).
+    The curve y = f(x) crosses the x-axis from below to above at x = −1.5.
