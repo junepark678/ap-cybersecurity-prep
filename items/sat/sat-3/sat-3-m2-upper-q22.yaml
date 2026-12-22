@@ -1,0 +1,89 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: compare-two-function-intersections
+  concept: nonlinear-equation
+  evidence_kind: graphical
+  direction: select-greater-x-coordinate
+stem:
+- type: paragraph
+  text: The graphs of \(y=(x-1)^2+2\) and \(y=2x+3\) intersect at two points. Use a graphing tool to identify
+    the intersections. What is the greater x-coordinate?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Plotting the two functions shows intersections at \((0,3)\) and \((4,11)\);
+    the greater x-coordinate is 4. Algebraically, equality gives \((x-1)^2+2=2x+3\), or \(x^2-4x=0\),
+    so \(x=0\) or \(x=4\). The larger is 4.
+- type: paragraph
+  text: Choice A is incorrect. Setting the expressions equal gives \(x^2-4x=0\). A sign error when moving
+    the linear term can lead to the spurious value \(x=-2\).
+- type: paragraph
+  text: Choice B is incorrect. The graphs intersect at x = 0 and x = 4. Selecting the smaller intersection
+    instead of the greater one gives 0.
+- type: paragraph
+  text: Choice C is incorrect. The parabola has its vertex at x = 1. Reporting that turning-point coordinate
+    instead of an intersection gives 1.
+distractors:
+- option: A
+  error: sign-error-in-root
+  note: Setting the expressions equal gives \(x^2-4x=0\). A sign error when moving the linear term can
+    lead to the spurious value \(x=-2\).
+- option: B
+  error: selects-smaller-intersection
+  note: The graphs intersect at x = 0 and x = 4. Selecting the smaller intersection instead of the greater
+    one gives 0.
+- option: C
+  error: uses-parabola-vertex
+  note: The parabola has its vertex at x = 1. Reporting that turning-point coordinate instead of an intersection
+    gives 1.
+skeleton: Plot both functions, locate their two intersections, and select the larger x-coordinate.
+params:
+  p: 1
+  a: 2
+  m: 2
+  b: 3
+task: What is the greater x-coordinate?
+bindings:
+- in: stem
+  text: The graphs of \(y=(x-<<p>>)^2+<<a>>\) and \(y=<<m>>x+<<b>>\) intersect at two points. Use a graphing
+    tool to identify the intersections. What is the greater x-coordinate?
+- in: path
+  text: (x-<<p>>)^2+<<a>>
+- in: path
+  text: <<m>>*x+<<b>>
+options:
+  A: '-2'
+  B: '0'
+  C: '1'
+  D: '4'
+key: D
+calculator_path:
+- op: plot
+  expr: (x-1)^2+2
+  reads: The upward-opening parabola, with vertex at x = 1.
+- op: plot
+  expr: 2*x+3
+  reads: The line; the graphs intersect at x = 0 and x = 4, so the greater x-coordinate is 4.
