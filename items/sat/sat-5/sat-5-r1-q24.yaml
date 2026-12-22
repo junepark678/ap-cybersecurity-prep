@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: revise-for-audience-need
-  concept: catalog-entry-navigation
+  concept: dual-survey-needs-retain-and-navigate
   evidence_kind: glossary-and-catalog-navigation
   direction: concession-and-targeted-revision
 passage:
@@ -40,7 +40,7 @@ stem:
   text: Which choice most logically completes the text?
 options:
   A: add routes to photograph entries and retain the glossary for unfamiliar terms
-  B: remove the glossary and ask visitors to infer unfamiliar archival terms from individual entries
+  B: add a photograph index that replaces the glossary with simpler labels
   C: add more definitions and a pronunciation key to the glossary
   D: replace individual photograph entries with a general description of the entire collection
 key: A
@@ -52,27 +52,25 @@ support:
     wanted.
 rationale:
 - type: paragraph
-  text: Choice A is correct. Visitors valued the glossary but still had trouble finding photograph
-    entries; a route to each entry addresses that navigation problem while keeping the useful glossary.
+  text: Choice A is correct. Visitors need help locating photograph entries, while they already
+    find the glossary useful; this revision addresses both findings.
 - type: paragraph
-  text: Choice B is incorrect. Removing the glossary discards a feature visitors said clarified
-    unfamiliar terms, and it does not solve navigation.
+  text: Choice B is incorrect. An index may help visitors find photographs, but replacing the glossary
+    removes the feature visitors said clarified archival terms.
 - type: paragraph
-  text: Choice C is incorrect. Definitions and pronunciation support would expand the glossary but
-    leave the reported difficulty locating entries unresolved.
+  text: Choice C is incorrect. This builds on the glossary visitors value but does not help them
+    locate photograph entries.
 - type: paragraph
-  text: Choice D is incorrect. A general collection description would remove the individual photograph
-    entries visitors are trying to locate.
+  text: Choice D is incorrect. A general description removes the individual entries visitors are
+    trying to find.
 distractors:
 - option: B
-  error: discards-helpful-feature
-  note: Removing the glossary discards a feature visitors said clarified unfamiliar terms, and it
-    does not solve navigation.
+  error: navigation-tradeoff
+  note: An index may help visitors find photographs, but replacing the glossary removes the feature
+    visitors said clarified archival terms.
 - option: C
-  error: misses-navigation-need
-  note: Definitions and pronunciation support would expand the glossary but leave the reported difficulty
-    locating entries unresolved.
+  error: addresses-only-strength
+  note: This builds on the glossary visitors value but does not help them locate photograph entries.
 - option: D
-  error: removes-task-information
-  note: A general collection description would remove the individual photograph entries visitors
-    are trying to locate.
+  error: removes-needed-detail
+  note: A general description removes the individual entries visitors are trying to find.

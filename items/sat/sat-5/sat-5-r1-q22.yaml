@@ -39,8 +39,8 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: reach
-  B: was reaching
-  C: has reached
+  B: were reaching
+  C: have reached
   D: reached
 key: D
 support:
@@ -51,26 +51,26 @@ support:
   convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice D is correct. The 2018 pilot is a completed trial, so simple past reached fits. The
-    subject methods is plural; the other options either disagree with it or use present perfect
-    despite the closed time period.
+  text: Choice D is correct. The passage reports findings from a bounded pilot in 2018, so simple
+    past reached matches the completed trial.
 - type: paragraph
-  text: Choice A is incorrect. The plural subject methods takes the plural present form reach, but
-    the explicitly completed pilot calls for past tense.
+  text: Choice A is incorrect. Reach agrees with plural methods, but present tense does not match
+    the completed 2018 pilot.
 - type: paragraph
-  text: Choice B is incorrect. Was is singular, but methods is plural.
+  text: Choice B is incorrect. Were reaching agrees with plural methods, but the sentence reports
+    the pilot’s result rather than an action in progress at a past moment.
 - type: paragraph
-  text: Choice C is incorrect. The singular verb has disagrees with the plural subject methods;
-    the pilot’s closed time period also favors simple past.
+  text: Choice C is incorrect. Have reached agrees with plural methods, but present perfect does
+    not fit the explicitly dated, completed pilot.
 distractors:
 - option: A
-  error: tense-period-mismatch
-  note: The plural subject methods takes the plural present form reach, but the explicitly completed
-    pilot calls for past tense.
+  error: present-tense
+  note: Reach agrees with plural methods, but present tense does not match the completed 2018 pilot.
 - option: B
-  error: subject-verb-agreement
-  note: Was is singular, but methods is plural.
+  error: past-progressive
+  note: Were reaching agrees with plural methods, but the sentence reports the pilot’s result rather
+    than an action in progress at a past moment.
 - option: C
-  error: singular-verb-plural-subject
-  note: The singular verb has disagrees with the plural subject methods; the pilot’s closed time
-    period also favors simple past.
+  error: present-perfect
+  note: Have reached agrees with plural methods, but present perfect does not fit the explicitly
+    dated, completed pilot.
