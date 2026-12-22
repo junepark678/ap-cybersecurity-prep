@@ -15,44 +15,51 @@ ITEMS = Path("items/sat/sat-4")
 
 
 def q01(i: dict[str, Any]) -> dict[str, Any]:
-    outer, c1, n1, outer2, n2 = inputs(
+    outer, c1, n1, outer2, c2, n2 = inputs(
         i,
         "outer",
         "coef1",
         "const1",
         "outer2",
+        "coef2",
         "const2",
         task="Which expression",
         bindings=[
             bound(
                 "stem",
                 r"Which expression is equivalent to "
-                r"\(<<outer>>(<<coef1>>x-<<const1>>)+<<outer2>>(x+<<const2>>)\)?",
+                r"\(<<outer>>(<<coef1>>x-<<const1>>)+<<outer2>>(<<coef2>>x+<<const2>>)\)?",
             )
         ],
     )
-    coef = outer * c1 + outer2
+    coef = outer * c1 + outer2 * c2
     const = -outer * n1 + outer2 * n2
-    expected_values = (3, 2, 5, 4, 2, 10, -7)
-    need((outer, c1, n1, outer2, n2, coef, const) == expected_values, "distribution differs")
-    expanded = outer * (c1 * 2 - n1) + outer2 * (2 + n2)
+    expected_values = (5, 3, 4, 2, 2, 7, 19, -6)
+    need((outer, c1, n1, outer2, c2, n2, coef, const) == expected_values, "distribution differs")
+    expanded = outer * (c1 * 2 - n1) + outer2 * (c2 * 2 + n2)
     need(expanded == coef * 2 + const, "substitution check differs")
     opts = i["options"]
     expected = {
-        "A": r"\(10x-15\)",
-        "B": r"\(10x+7\)",
-        "C": r"\(9x-7\)",
-        "D": r"\(10x-7\)",
+        "A": r"\(15x-6\)",
+        "B": r"\(19x+6\)",
+        "C": r"\(18x-6\)",
+        "D": r"\(19x-6\)",
     }
     need(opts == expected, "options differ")
-    keyed(i, [key for key, value in opts.items() if value == r"\(10x-7\)"])
+    keyed(i, [key for key, value in opts.items() if value == r"\(19x-6\)"])
     wrong = {
-        "omits-second-constant": r"\(10x-15\)",
-        "constant-sign-error": r"\(10x+7\)",
-        "coefficient-minus-one": r"\(9x-7\)",
+        "omits-second-x-term": r"\(15x-6\)",
+        "constant-sign-error": r"\(19x+6\)",
+        "coefficient-minus-one": r"\(18x-6\)",
     }
     for distractor in i["distractors"]:
         need(opts[distractor["option"]] == wrong[distractor["error"]], "distractor differs")
+        notes = {
+            "Omitting the 4x term from 2(2x+7) leaves 15x−6.",
+            "Taking the absolute value of the combined constant −6 gives 19x+6.",
+            "Reducing the x coefficient by 1 while keeping the constants gives 18x−6.",
+        }
+        need(distractor["note"] in notes, "distractor note differs")
     return record(
         "exact",
         "distribute and combine like terms",
@@ -92,12 +99,18 @@ def q02(i: dict[str, Any]) -> dict[str, Any]:
     )
     keyed(i, [k for k, v in opts.items() if v == total])
     wrong = {
-        "adds-instead-of-substituting": x,
-        "reports-equation-total": abs(x-y),
-        "adds-right-side-and-difference": abs(x)+abs(y),
+        "reports-x-only": x,
+        "reports-x-minus-y": x-y,
+        "adds-coordinate-magnitudes": abs(x)+abs(y),
     }
     for z in i["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} differs")
+        expected_notes = {
+            "reports-x-only": "Reports x=−2 without adding y.",
+            "reports-x-minus-y": "Reports x−y=1 instead of adding the coordinates.",
+            "adds-coordinate-magnitudes": "Adds |−2|+|−3|=5 instead of the signed coordinates.",
+        }
+        need(z["note"] == expected_notes[z["error"]], f"{z['error']} note differs")
     return record(
         "exact",
         "linear elimination and substitution",

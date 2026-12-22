@@ -30,40 +30,41 @@ fingerprint:
   direction: equivalent-expression
 stem:
 - type: paragraph
-  text: Which expression is equivalent to \(3(2x-5)+4(x+2)\)?
+  text: Which expression is equivalent to \(5(3x-4)+2(2x+7)\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Distribute to get 6x−15+4x+8, then combine like terms to obtain 10x−7. Substitution of x=2 gives 13 in both the original and simplified expressions.
+  text: Choice D is correct. Distribute to get 15x−20+4x+14, then combine like terms to obtain 19x−6. Substitution of x=2 gives 32 in both the original and simplified expressions.
 - type: paragraph
-  text: Choice A is incorrect. Omitting the +8 from 4(x+2) leaves 10x−15.
+  text: Choice A is incorrect. Omitting the 4x term from 2(2x+7) leaves 15x−6.
 - type: paragraph
-  text: Choice B is incorrect. Reversing the sign of −15 gives 10x+7.
+  text: Choice B is incorrect. Taking the absolute value of the combined constant −6 gives 19x+6.
 - type: paragraph
-  text: Choice C is incorrect. Reducing the x coefficient by 1 while keeping the constants gives 9x−7.
+  text: Choice C is incorrect. Reducing the x coefficient by 1 while keeping the constants gives 18x−6.
 distractors:
 - option: A
-  error: omits-second-constant
-  note: Omitting the +8 from 4(x+2) leaves 10x−15.
+  error: omits-second-x-term
+  note: Omitting the 4x term from 2(2x+7) leaves 15x−6.
 - option: B
   error: constant-sign-error
-  note: Reversing the sign of −15 gives 10x+7.
+  note: Taking the absolute value of the combined constant −6 gives 19x+6.
 - option: C
   error: coefficient-minus-one
-  note: Reducing the x coefficient by 1 while keeping the constants gives 9x−7.
+  note: Reducing the x coefficient by 1 while keeping the constants gives 18x−6.
 skeleton: Distribute two factors across binomials, then combine like terms.
 params:
-  outer: 3
-  coef1: 2
-  const1: 5
-  outer2: 4
-  const2: 2
+  outer: 5
+  coef1: 3
+  const1: 4
+  outer2: 2
+  coef2: 2
+  const2: 7
 task: Which expression
 bindings:
 - in: stem
-  text: Which expression is equivalent to \(<<outer>>(<<coef1>>x-<<const1>>)+<<outer2>>(x+<<const2>>)\)?
+  text: Which expression is equivalent to \(<<outer>>(<<coef1>>x-<<const1>>)+<<outer2>>(<<coef2>>x+<<const2>>)\)?
 options:
-  A: \(10x-15\)
-  B: \(10x+7\)
-  C: \(9x-7\)
-  D: \(10x-7\)
+  A: \(15x-6\)
+  B: \(19x+6\)
+  C: \(18x-6\)
+  D: \(19x-6\)
 key: D
