@@ -118,7 +118,7 @@ def check_q08() -> dict:
         "c",
         "d",
         "e",
-        task="Which inequality is equivalent to −3(2x − 1) ≤ 4x + 7?",
+        task="Which inequality is equivalent to −3(2x − 1) ≤ 4x + 13?",
         bindings=[
             c.bound(
                 "stem", "Which inequality is equivalent to <<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>>?"
@@ -127,22 +127,22 @@ def check_q08() -> dict:
     )
     threshold = F(a * cc + e, a * b - d)
     c.need(
-        threshold == F(-2, 5) and a * (b * threshold - cc) == d * threshold + e,
+        threshold == F(-1) and a * (b * threshold - cc) == d * threshold + e,
         "boundary differs",
     )
     c.need(F(a * (b * (threshold - 1) - cc)) > d * (threshold - 1) + e, "lower-side check differs")
     c.need(F(a * (b * (threshold + 1) - cc)) <= d * (threshold + 1) + e, "upper-side check differs")
     c.need(
         {k: bc_items.plain_option(v) for k, v in i["options"].items()}
-        == {"A": "x ≥ -1", "B": "x ≤ -2/5", "C": "x ≥ -2/5", "D": "x ≥ 2/5"},
+        == {"A": "x ≥ -8/5", "B": "x ≤ -1", "C": "x ≥ -1", "D": "x ≥ 1"},
         "options differ",
     )
-    c.keyed(i, ["C"] if threshold == F(-2, 5) else [])
+    c.keyed(i, ["C"] if threshold == F(-1) else [])
     wrong_distribution = F(e - a * cc, a * b - d)
     wrong_constant_sign = F(-(a * cc + e), a * b - d)
     c.need(
         [wrong_distribution, threshold, wrong_constant_sign]
-        == [F(-1), F(-2, 5), F(2, 5)],
+        == [F(-8, 5), F(-1), F(1)],
         "distractor errors do not reproduce",
     )
     return c.record(
@@ -172,12 +172,12 @@ def check_q09() -> dict:
     dx, dy = px - h, py + k
     radius_squared = dx * dx + dy * dy
     area = radius_squared
-    c.need((dx, dy, radius_squared, area) == (3, 4, 25, 25), "distance or area differs")
+    c.need((dx, dy, radius_squared, area) == (4, 6, 52, 52), "distance or area differs")
     opts = {letter: bc_items.plain_option(value) for letter, value in i["options"].items()}
-    c.need(opts == {"A": "9π", "B": "16π", "C": "25π", "D": "49π"}, "options differ")
+    c.need(opts == {"A": "16π", "B": "36π", "C": "52π", "D": "100π"}, "options differ")
     c.keyed(i, [letter for letter, value in opts.items() if value == f"{area}π"])
     c.need(
-        [F(dx**2), F(dy**2), F((dx + dy) ** 2)] == [9, 16, 49],
+        [F(dx**2), F(dy**2), F((dx + dy) ** 2)] == [16, 36, 100],
         "distractors do not reproduce",
     )
     return c.record(
@@ -251,8 +251,8 @@ def test_all_five_assigned_items_pass() -> None:
     [
         ("sat-3-m2-upper-q06.yaml", "total_points: 30", "total_points: 31"),
         ("sat-3-m2-upper-q07.yaml", "vertex_x: 2", "vertex_x: 3"),
-        ("sat-3-m2-upper-q08.yaml", "e: 7", "e: 8"),
-        ("sat-3-m2-upper-q09.yaml", "px: 5", "px: 6"),
+        ("sat-3-m2-upper-q08.yaml", "e: 13", "e: 14"),
+        ("sat-3-m2-upper-q09.yaml", "px: 6", "px: 7"),
         ("sat-3-m2-upper-q10.yaml", "product: 153", "product: 154"),
         ("sat-3-m2-upper-q10.yaml", "shift: 5", "shift: 6"),
     ],
