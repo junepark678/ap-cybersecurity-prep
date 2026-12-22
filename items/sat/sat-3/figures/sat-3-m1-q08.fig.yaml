@@ -5,43 +5,40 @@ title: Function graph
 window:
   x:
   - 0
-  - 6
+  - 5
   y:
   - 0
-  - 12
+  - 20
 grid:
   step: 1
 label_every: 1
-scale: 35
+scale: 30
 points:
 - x: 0
-  y: 11
+  y: 4
   curve: f
 - x: 1
-  y: 6
+  y: 3
   curve: f
 - x: 2
-  y: 3
+  y: 4
   curve: f
 - x: 3
-  y: 2
+  y: 7
   curve: f
 - x: 4
-  y: 3
+  y: 12
   curve: f
 - x: 5
-  y: 6
-  curve: f
-- x: 6
-  y: 11
+  y: 19
   curve: f
 curves:
 - id: f
-  expr: (x-3)*(x-3)+2
+  expr: x*x-2*x+4
   domain:
   - 0
-  - 6
+  - 5
   label:
     text: f
-    x: 5
-    y: 6
+    x: 4.5
+    y: 16

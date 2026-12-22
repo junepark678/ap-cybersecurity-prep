@@ -24,60 +24,57 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: compare-two-graph-values
+  task_shape: subtract-two-graph-outputs
   concept: quadratic-function
   evidence_kind: coordinate-graph
   direction: evaluate-and-subtract
 stem:
 - type: paragraph
-  text: The graph shows the function f. What is the value of f(2) − f(5)?
+  text: The graph shows the function f. What is the value of f(1) − f(4)?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. At x = 2 the graph gives f(2) = 3; at x = 5 it gives f(5) = 6. Therefore
-    f(2) − f(5) = 3 − 6 = −3.
+  text: Choice A is correct. The marked points give f(1) = 3 and f(4) = 12, so f(1) − f(4) = 3 − 12 = −9.
 - type: paragraph
-  text: Choice B is incorrect. Subtracts f(2) from f(5), giving 6 − 3 = 3.
+  text: Choice B is incorrect. The y-intercept is f(0) = 4, not either requested output.
 - type: paragraph
-  text: Choice C is incorrect. Adds the two outputs instead of subtracting them, giving 3 + 6 = 9.
+  text: Choice C is incorrect. Reversing the order gives f(4) − f(1) = 12 − 3 = 9.
 - type: paragraph
-  text: Choice D is incorrect. Evaluates the graph at x = 0, where the y-intercept is 11.
+  text: Choice D is incorrect. Adding the outputs gives 3 + 12 = 15.
 distractors:
 - option: B
-  error: reverses-output-order
-  note: Subtracts f(2) from f(5), giving 6 − 3 = 3.
-- option: C
-  error: adds-instead-of-subtracting
-  note: Adds f(2) and f(5), giving 3 + 6 = 9.
-- option: D
   error: reports-y-intercept
-  note: Evaluates the graph at x = 0, where the y-intercept is 11.
-skeleton: Evaluate a nonlinear function at two specified inputs using its plotted coordinates, then subtract
-  the outputs.
+  note: Uses f(0) = 4 instead of the requested outputs.
+- option: C
+  error: reverses-output-order
+  note: Reversing the order gives 12 − 3 = 9.
+- option: D
+  error: adds-instead-of-subtracting
+  note: Adding the outputs gives 3 + 12 = 15.
+skeleton: Evaluate a nonlinear function at two specified inputs using its plotted coordinates, then subtract the outputs.
 params:
-  x_left: 2
-  x_right: 5
-  axis: 3
-task: What is the value of f(2) − f(5)?
+  x_left: 1
+  x_right: 4
+  linear: -2
+  constant: 4
+task: What is the value of f(1) − f(4)?
 bindings:
 - in: stem
   text: The graph shows the function f. What is the value of f(<<x_left>>) − f(<<x_right>>)?
 - in: figure
   at: curves.f.expr
-  text: (x-<<axis>>)*(x-<<axis>>)+2
+  text: x*x<<linear>>*x+<<constant>>
 - in: figure
   at: curves.f.label
   text: f
 options:
-  A: −3
-  B: '3'
+  A: −9
+  B: '4'
   C: '9'
-  D: '11'
+  D: '15'
 key: A
 figure:
   spec: figures/sat-3-m1-q08.fig.yaml
   svg: figures/sat-3-m1-q08.svg
-  alt: Graph of the curve f on the interval from x = 0 to 6, with 7 marked points.
-  long_description: Reading from left to right, the curve f starts at (0, 11), falls to a low point
-    at (3, 2) and rises to (6, 11). The curve f has the marked points (0, 11), (1, 6), (2, 3),
-    (3, 2), (4, 3), (5, 6) and (6, 11).
+  alt: Graph of the curve f on the interval from x = 0 to 5, with 6 marked points.
+  long_description: Reading from left to right, the curve f starts at (0, 4), falls to a low point at (1, 3) and rises to (5, 19). The curve f has the marked points (0, 4), (1, 3), (2, 4), (3, 7), (4, 12) and (5, 19).
