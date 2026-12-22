@@ -39,13 +39,12 @@ stem:
   text: What does the timetable’s changing role suggest about the stationmaster’s relationship to the
     rail line’s history?
 options:
-  A: He first avoids discussing the line, then uses its route to help a child, and finally makes the
-    timetable part of the station’s shared memory.
-  B: He gradually replaces the timetable’s practical route information with photographs that explain
-    the town’s past.
-  C: He uses the timetable privately at first, then limits its later use to teaching the child who
-    asked about it.
-  D: He displays the timetable chiefly to document that the discontinued line once served the town.
+  A: At first he avoids the subject, later teaches a child the route, then displays the timetable for
+    station visitors.
+  B: He gradually sets aside the route information as photographs take over its role in recalling the
+    town’s past.
+  C: He shares the timetable with a child, then keeps its later use limited to that child’s lessons.
+  D: He displays the timetable mainly as a record that the discontinued line once served the town.
 key: A
 support:
   quotes:
@@ -54,9 +53,9 @@ support:
   - he pins the timetable in the station’s public waiting room beside photographs of the town
 rationale:
 - type: paragraph
-  text: Choice A is correct. Folding the timetable away signals reluctance to discuss the line; using its
-    stops with a child turns it into a teaching aid; placing it in the waiting room makes it part of
-    the station’s public memory. The sequence broadens both its audience and its role.
+  text: Choice A is correct. Folding the timetable away signals reluctance to discuss the line; using
+    its stops with a child turns it into a teaching aid; placing it in the waiting room makes it
+    available to station visitors. The sequence broadens both its audience and its role.
 - type: paragraph
   text: Choice B is incorrect. The photographs accompany the timetable; the passage never says they
     replace its route information or explain the town’s past.
@@ -66,7 +65,7 @@ rationale:
 - type: paragraph
   text: Choice D is incorrect. The final display may preserve evidence of the line, but the passage
     also shows the timetable being used to trace a route with the child; it does not establish
-    documentation as the chief purpose.
+    documentation as the main purpose.
 distractors:
 - option: B
   error: invents-replacement
@@ -79,4 +78,4 @@ distractors:
 - option: D
   error: overstates-purpose
   note: The final display may preserve evidence of the line, but the passage also shows the timetable
-    being used to trace a route with the child; it does not establish documentation as the chief purpose.
+    being used to trace a route with the child; it does not establish documentation as the main purpose.
