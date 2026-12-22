@@ -38,8 +38,8 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: predictable
-  B: celebratory
+  A: familiar
+  B: ordinary
   C: uncanny
   D: inaccessible
 key: C
@@ -52,21 +52,21 @@ rationale:
   text: 'Choice C is correct. The ordinary bus stop is recognizable, yet its inexplicable deviations make
     it feel strangely unsettling: uncanny.'
 - type: paragraph
-  text: Choice A is incorrect. The altered details disrupt the reader’s expectations rather than making
-    the setting predictable.
+  text: Choice A is incorrect. Although the bus stop remains recognizable, the unexplained changes make
+    “familiar” too broad to capture the effect.
 - type: paragraph
-  text: Choice B is incorrect. No festive event or joyful response is described; the mood comes from subtle
-    dislocation.
+  text: Choice B is incorrect. “Ordinary” misses the effect of the route that no longer exists and the bench
+    facing a blank wall.
 - type: paragraph
   text: Choice D is incorrect. The passage describes a familiar place, not a location that cannot be reached
     or understood.
 distractors:
 - option: A
   error: opposite-effect
-  note: The altered details disrupt the reader’s expectations rather than making the setting predictable.
+  note: The place is recognizable, but its unexplained alterations make “familiar” too broad.
 - option: B
   error: unsupported-tone
-  note: No festive event or joyful response is described; the mood comes from subtle dislocation.
+  note: The specific alterations make the place feel stranger than merely ordinary.
 - option: D
   error: confuses-strangeness-with-access
   note: The passage describes a familiar place, not a location that cannot be reached or understood.
