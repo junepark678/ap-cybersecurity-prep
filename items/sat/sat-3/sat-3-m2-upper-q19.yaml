@@ -81,8 +81,6 @@ bindings:
   at: series.units.values
   text: <<n1>>, <<n2>>, <<n3>>
 key:
-- '1.6667'
-- '1.667'
 - 5/3
 figure:
   spec: figures/sat-3-m2-upper-q19.fig.yaml

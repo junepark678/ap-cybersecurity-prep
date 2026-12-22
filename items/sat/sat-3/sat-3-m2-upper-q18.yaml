@@ -44,9 +44,9 @@ distractors:
 - value: '-3'
   error: ignores-domain-restriction
   note: Finds a root of the equation but selects \(-3\), which violates the stated restriction.
-- value: '5'
+- value: '9'
   error: adds-square-root-to-constant
-  note: From \(x^2-5=4\), incorrectly adds 4 to 5 to get \(x^2=25\), then reports the positive root 5.
+  note: From \(x^2-5=4\), obtains \(x^2=9\) but stops before taking the square root and reports 9.
 skeleton: Solve a nested square equation, then apply a stated domain restriction to select its unique
   solution.
 params:

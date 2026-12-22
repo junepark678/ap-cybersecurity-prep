@@ -4,6 +4,7 @@ from fractions import Fraction
 
 import pytest
 import sat_form_checks as checks
+from apcy.versioned import numeric_entry_matches
 from sat_form_checks import bound, entry_checks, inputs, keyed, load, need, numeric_options, record
 
 
@@ -34,7 +35,7 @@ def q17(item):
     mistakes = {
         "subtracts-coordinates": y - x,
         "adds-coordinate-magnitudes": abs(x) + abs(y),
-        "reverses-coordinate-order": -(x + y),
+        "negates-the-sum": -(x + y),
     }
     for d0 in item["distractors"]:
         need(Fraction(d0["value"]) == mistakes[d0["error"]], f"{d0['error']} does not reproduce")
@@ -68,7 +69,7 @@ def q18(item):
     wrong = {
         "selects-inner-positive-root": Fraction(1),
         "ignores-domain-restriction": Fraction(-3),
-        "adds-square-root-to-constant": Fraction(5),
+        "adds-square-root-to-constant": Fraction(9),
     }
     for d0 in item["distractors"]:
         need(Fraction(d0["value"]) == wrong[d0["error"]], f"{d0['error']} does not reproduce")
@@ -105,12 +106,20 @@ def q19(item):
     centered = v2 + ((v1 - v2) * n1 + (v3 - v2) * n3) / n
     alt = (n1 * abs(v1 - centered) + n2 * abs(v2 - centered) + n3 * abs(v3 - centered)) / n
     need(centered == mean and mad == alt, "weighted and centered calculations disagree")
-    need(
-        Fraction(item["key"][0]) == Fraction(16667, 10000)
-        and Fraction(item["key"][1]) == Fraction(1667, 1000)
-        and item["key"][2] == "5/3",
-        "MAD accepted answers changed",
-    )
+    need(item["key"] == ["5/3"], "MAD exact key changed")
+    expected_entries = {
+        "5/3": True,
+        "1.667": True,
+        "1.666": True,
+        "1.66": False,
+        "1.6667": False,
+        "10/6": True,
+    }
+    for entry, expected in expected_entries.items():
+        need(
+            numeric_entry_matches(entry, item["key"]) is expected,
+            f"repository numeric grader disagrees for {entry}",
+        )
     wrong = {
         "reports-mean": mean,
         "unweighted-absolute-deviations": (abs(v1 - mean) + abs(v2 - mean) + abs(v3 - mean)) / 3,
