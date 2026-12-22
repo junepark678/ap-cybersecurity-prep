@@ -24,54 +24,57 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: past-perfect-before-past-reference
-  concept: completed-action-before-dated-past-inspection
+  concept: inverted-past-counterfactual-with-would-have
   evidence_kind: past-event-sequence
   direction: predicate
 passage:
   kind: text
   paragraphs:
   - A map lab began a trial on Monday, placing a removable mesh under a brittle chart to keep its
-    curled edge from snagging. During that same trial, the conservator recorded that the chart stayed
-    aligned while staff turned the support sheet. The trial ended Tuesday; in Wednesday’s inspection,
-    the conservator confirmed that the mesh ______ the chart in position throughout the handling
-    period. The team logged the pressure and mesh dimensions for later comparisons.
+    curled edge from snagging. During the handling, the conservator recorded that the chart stayed
+    aligned while staff turned the support sheet. ______ the mesh kept the chart in position throughout
+    Monday’s handling, the team would have recommended it for future trials. Instead, Wednesday’s
+    inspection showed that the chart had shifted. The team logged the pressure and mesh dimensions
+    for later comparisons.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: kept
-  B: was keeping
-  C: had kept
-  D: has kept
+  A: Has
+  B: Did
+  C: Had
+  D: Was
 key: C
 support:
   quotes:
-  - The trial ended Tuesday
-  - in Wednesday’s inspection
-  - the chart stayed aligned while staff turned the support sheet
-  convention: past-perfect
+  - throughout Monday’s handling
+  - the team would have recommended it
+  - Wednesday’s inspection showed that the chart had shifted
+  convention: inverted-past-counterfactual
 rationale:
 - type: paragraph
-  text: Choice C is correct. The Wednesday inspection is a past reference point, and the mesh’s
-    keeping the chart aligned was already complete during Monday’s trial.
+  text: 'Choice C is correct. “Had the mesh kept” is an inverted past counterfactual: it describes
+    a condition that did not occur, and “would have recommended” gives its hypothetical result.
+    Wednesday’s inspection instead found that the chart had shifted.'
 - type: paragraph
-  text: Choice A is incorrect. “Kept” reports a past event but does not mark that completed trial
-    result as earlier than the Wednesday inspection.
+  text: Choice A is incorrect. “Has the mesh kept” uses present perfect and cannot form the past
+    counterfactual completed by “would have recommended.”
 - type: paragraph
-  text: Choice B is incorrect. “Was keeping” presents the mesh’s action as ongoing at the inspection,
-    although the passage says the handling period ended Tuesday.
+  text: Choice B is incorrect. “Did the mesh kept” has the wrong verb form after “did”; a simple-past
+    question form also does not make the required counterfactual.
 - type: paragraph
-  text: Choice D is incorrect. “Has kept” anchors the result to the present rather than the Wednesday
-    past inspection.
+  text: Choice D is incorrect. “Was the mesh kept” is passive, not the inverted past-perfect counterfactual
+    required by “would have recommended.”
 distractors:
 - option: A
-  error: simple-past-with-later-reference
-  note: “Kept” reports a past event but does not mark that completed trial result as earlier than
-    the Wednesday inspection.
+  error: present-perfect-inverted-condition
+  note: “Has the mesh kept” uses present perfect and cannot form the past counterfactual completed
+    by “would have recommended.”
 - option: B
-  error: ongoing-action-at-reference
-  note: “Was keeping” presents the mesh’s action as ongoing at the inspection, although the passage
-    says the handling period ended Tuesday.
+  error: simple-past-inverted-condition
+  note: “Did the mesh kept” has the wrong verb form after “did”; a simple-past question form also
+    does not make the required counterfactual.
 - option: D
-  error: present-perfect-at-past-reference
-  note: “Has kept” anchors the result to the present rather than the Wednesday past inspection.
+  error: progressive-inverted-condition
+  note: “Was the mesh kept” is passive, not the inverted past-perfect counterfactual required by
+    “would have recommended.”

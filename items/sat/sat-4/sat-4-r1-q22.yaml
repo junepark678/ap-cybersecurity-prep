@@ -23,55 +23,58 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-conjunctive-link
-  concept: concessive-relation-between-two-effects
+  task_shape: complete-contrasted-independent-clauses
+  concept: parallel-present-verbs-agree-with-subjects
   evidence_kind: verb-form-and-context
-  direction: preserve-uncertainty
+  direction: preserve-contrast
 passage:
   kind: text
   paragraphs:
   - A translator preparing a bilingual program compares each English line with the poem’s original
-    syntax and sound. In one passage, the speaker hesitates before naming a loss. The revision makes
-    the speaker’s identity clearer, ______ the translated line retains the hesitation and its measured
-    rhythm. The program notes explain why the pause remains, even though the wording is now more
-    direct.
+    syntax and sound. In one passage, the speaker hesitates before naming a loss. The revision ______.
+    The program notes explain why the pause remains, even though the wording is now more direct.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: because
-  B: unless
-  C: while
-  D: after
+  A: make the speaker’s identity clearer, while the translated line retains the hesitation and its
+    measured rhythm
+  B: makes the speaker’s identity clearer, while the translated line retain the hesitation and its
+    measured rhythm
+  C: makes the speaker’s identity clearer, while the translated line retains the hesitation and
+    its measured rhythm
+  D: making the speaker’s identity clearer, while the translated line retained the hesitation and
+    its measured rhythm
 key: C
 support:
   quotes:
-  - The revision makes the speaker’s identity clearer
-  - the translated line retains the hesitation and its measured rhythm
-  convention: conjunctive-relation
+  - The revision
+  - the wording is now more direct
+  convention: subject-verb-agreement-and-finite-verbs
 rationale:
 - type: paragraph
-  text: Choice C is correct. “While” links the clearer identity and the retained hesitation as effects
-    that coexist in the revised line.
+  text: Choice C is correct. “Makes” agrees with the singular subject “The revision,” and “retains”
+    agrees with “the translated line.” Both present-tense clauses describe the effects of the revision,
+    with “while” preserving their contrast.
 - type: paragraph
-  text: Choice A is incorrect. “Because” presents the retained hesitation as the reason the revision
-    clarifies the speaker, although the sentence reports two effects of the revision.
+  text: Choice A is incorrect. “Make” lacks the singular -s required by “The revision”; “retains”
+    agrees with “the translated line.”
 - type: paragraph
-  text: Choice B is incorrect. “Unless” turns the retained hesitation into a condition for clarifying
-    the speaker, a condition the passage does not give.
+  text: Choice B is incorrect. “Retain” lacks the singular -s required by “the translated line”;
+    “makes” agrees with “The revision.”
 - type: paragraph
-  text: Choice D is incorrect. “After” gives a time sequence, but the sentence says the revision
-    both clarifies the speaker and retains the hesitation.
+  text: Choice D is incorrect. “Making” is a participle where the first clause needs a finite verb,
+    and “retained” shifts the second clause to past tense.
 distractors:
 - option: A
-  error: reason-instead-of-concession
-  note: “Because” presents the retained hesitation as the reason the revision clarifies the speaker,
-    although the sentence reports two effects of the revision.
+  error: missing-singular-s-first-clause
+  note: “Make” lacks the singular -s required by “The revision”; “retains” agrees with “the translated
+    line.”
 - option: B
-  error: condition-instead-of-concession
-  note: “Unless” turns the retained hesitation into a condition for clarifying the speaker, a condition
-    the passage does not give.
+  error: missing-singular-s-second-clause
+  note: “Retain” lacks the singular -s required by “the translated line”; “makes” agrees with “The
+    revision.”
 - option: D
-  error: result-instead-of-concession
-  note: “After” gives a time sequence, but the sentence says the revision both clarifies the speaker
-    and retains the hesitation.
+  error: participle-and-tense-mismatch
+  note: “Making” is a participle where the first clause needs a finite verb, and “retained” shifts
+    the second clause to past tense.
