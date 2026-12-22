@@ -20,10 +20,9 @@ TASK02 = (
     r"average rate of change over \([0,2]\)?"
 )
 TASK03 = (
-    r"At the first five positive integers, find the mean vertical distance "
-    r"from the graph of \(f(x)=\frac{3x+\sin x}{\sqrt{7x^2+4}}\) "
-    r"to its horizontal asymptote as \(x\to+\infty\), "
-    r"to the nearest thousandth. Use radians."
+    r"For \(f(x)=\frac{2x^2+12\cos x}{x^2+5}\), find the mean distance to its horizontal "
+    r"asymptote as \(x\to+\infty\) at \(x=0,1,2,3,4\), to the nearest "
+    r"thousandth. Use radians."
 )
 
 
@@ -171,129 +170,117 @@ def _check_q02(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
-    a, b, c, p = inputs(
-        item,
-        "numerator_coefficient",
-        "denominator_coefficient",
-        "constant",
-        "power",
-        task=TASK03,
-        bindings=[
-            bound(
-                "stem",
-                r"At the first five positive integers, find the mean vertical distance "
-                r"from the graph of \(f(x)=\frac{<<numerator_coefficient>>x+\sin x}"
-                r"{\sqrt{<<denominator_coefficient>>x^<<power>>+<<constant>>}}\) "
-                r"to its horizontal asymptote as \(x\to+\infty\), "
-                r"to the nearest thousandth. "
-                r"Use radians.",
-                "0",
-            ),
-            bound("path", "abs((3*x+sin(x))/sqrt(7*x^2+4)-3/sqrt(7))"),
-        ],
-    )
-    need((a, b, c, p) == (3, 7, 4, 2), "frozen limit parameters")
-    # Establish the asymptote by relative growth, then independently evaluate distances.
-    analytic = a / math.sqrt(b)
+    quadratic, cosine, constant, first, last = 2, 12, 5, 0, 4
+    need(item["task"] == TASK03, "frozen q03 task")
     need(
-        math.isclose(analytic, 3 / math.sqrt(7), rel_tol=0, abs_tol=1e-15),
-        "relative-growth asymptote",
+        item["params"]
+        == {
+            "quadratic_coefficient": 2,
+            "cosine_coefficient": 12,
+            "denominator_constant": 5,
+            "first_x": 0,
+            "one_x": 1,
+            "two_x": 2,
+            "three_x": 3,
+            "last_x": 4,
+        },
+        "frozen q03 parameters",
     )
-    path = item["calculator_path"][0]
-    need(
-        path["expr"] == "abs((3*x+sin(x))/sqrt(7*x^2+4)-3/sqrt(7))",
-        "table expression computes absolute vertical distance",
-    )
-    need(path["reads"].startswith("Start x=1 and Step=1."), "explicit table settings")
-    fn = compiled(path["expr"])
-    xs = tuple(range(1, 6))
-    samples = [fn(float(x)) for x in xs]
-    # Reciprocal form avoids overflow and uses hypot for the radical scale.
-    independent = []
-    for x in xs:
-        u = 1.0 / x
-        fx = (a + math.sin(x) * u) / math.hypot(math.sqrt(b), math.sqrt(c) * u)
-        independent.append(abs(fx - analytic))
+    stem_text = item["stem"][0]["text"]
+    need("2x^2+12" in stem_text and "x=0,1,2,3,4" in stem_text, "frozen q03 stem")
+    asymptote = quadratic
+    # Leading-term ratio gives the limit in the explicitly stated +infinity direction.
     need(
         all(
-            math.isclose(v, w, rel_tol=1e-13, abs_tol=1e-15)
-            for v, w in zip(samples, independent, strict=True)
+            math.isclose(
+                (quadratic * x * x + cosine * math.cos(x)) / (x * x + constant),
+                asymptote,
+                rel_tol=0,
+                abs_tol=1e-8,
+            )
+            for x in (1e5, 1e6)
         ),
-        "compiled table agrees with reciprocal/hypot distances",
+        "positive-infinity values approach the leading-coefficient ratio",
     )
-    mean = math.fsum(independent) / 5
-    displays = ("0.0243537", "0.0875093", "0.0171279", "0.0899887", "0.0844141")
+    path = item["calculator_path"][0]
+    expr = "abs((2*x^2+12*cos(x))/(x^2+5)-2)"
+    need(path["op"] == "table" and path["expr"] == expr, "calculator table expression")
+    fn = compiled(path["expr"])
+    xs = tuple(range(first, last + 1))
+    samples = [fn(float(x)) for x in xs]
+    displays = ("0.4000000", "0.5860621", "1.6659736", "1.5628507", "0.8497011")
     need(
-        all(value in path["reads"] and value in item["solution"][0]["text"] for value in displays),
-        "all five table readouts are present",
+        "Start x=0 and Step=1" in path["reads"]
+        and all(
+            value in path["reads"] and value in item["solution"][0]["text"]
+            for value in displays
+        ),
+        "all table settings and five readouts are documented",
     )
-    need(abs(mean - 0.060678751889479535) < 1e-15, "mean distance")
+    need(
+        all(
+            math.isclose(v, float(d), rel_tol=0, abs_tol=5.1e-8)
+            for v, d in zip(samples, displays, strict=True)
+        ),
+        "displayed table values match the expression in radians",
+    )
+    mean = math.fsum(samples) / len(samples)
+    need(abs(mean - 1.012917488565360) < 1e-14, "mean absolute vertical distance")
     options = numeric_options(item)
     need(
         options
         == {
-            "A": Fraction(16, 1000),
-            "B": Fraction(38, 1000),
-            "C": Fraction(51, 1000),
-            "D": Fraction(61, 1000),
+            "A": Fraction(80, 1000),
+            "B": Fraction(844, 1000),
+            "C": Fraction(863, 1000),
+            "D": Fraction(1013, 1000),
         },
-        "signed mean, zeroed excesses, extra zero datum, and correct mean distance",
+        "positive-only, signed-mean, keyed mean, and inserted-zero distractors",
     )
     keyed(item, [letter for letter, value in options.items() if abs(float(value) - mean) < 0.0005])
     need(item["key"] == item["slot"]["planned_key"] == "D", "frozen key")
     need(item["slot"]["check"] == "numeric", "numeric check type")
-    need(
-        {entry["option"]: entry["error"] for entry in item["distractors"]}
-        == {
-            "A": "absolute-after-averaging-signed-deviations",
-            "B": "zero-out-excess-distances",
-            "C": "include-asymptote-as-sixth-point",
-        },
-        "q03 distractors name their checked calculations",
-    )
-    # Each wrong procedure is checked against its independently computed result.
     signed_mean = abs(
-        math.fsum((3 * x + math.sin(x)) / math.sqrt(7 * x * x + 4) - analytic for x in xs) / 5
-    )
-    deficits_only = (
         math.fsum(
-            max(
-                analytic - (a + math.sin(x) / x) / math.hypot(math.sqrt(b), math.sqrt(c) / x),
-                0.0,
-            )
-            for x in xs
+            (2 * x * x + 12 * math.cos(x)) / (x * x + 5) - asymptote for x in xs
         )
         / 5
     )
+    positive_only = math.fsum(
+        max((2 * x * x + 12 * math.cos(x)) / (x * x + 5) - asymptote, 0.0)
+        for x in xs
+    ) / 5
     sixth_mean = mean * 5 / 6
-    need(round(signed_mean, 3) == 0.016, "signed-deviation distractor")
-    need(round(deficits_only, 3) == 0.038, "zeroed-excess distractor")
-    need(round(sixth_mean, 3) == 0.051, "extra-zero distractor")
-    gap = relative_gap(mean, math.fsum(samples) / 5)
-    scaled = 1000 * mean
-    fractional = scaled - math.floor(scaled)
-    stable_margin = abs(fractional - 0.5)
-    need(stable_margin > 0.17, "mean is more than 0.17 thousandth from the rounding boundary")
+    need(round(positive_only, 3) == 0.080, "positive-only distractor")
+    need(round(signed_mean, 3) == 0.853, "signed mean diagnostic")
+    wrong_limit_mean = math.fsum(
+        abs((2 * x * x + 12 * math.cos(x)) / (x * x + 5) - 1.75) for x in xs
+    ) / 5
+    need(round(wrong_limit_mean, 3) == 0.863, "wrong-asymptote distractor")
+    need(round(sixth_mean, 3) == 0.844, "inserted-zero distractor arithmetic")
     need(
-        round(mean, 3) == 0.061 and math.floor(scaled) / 1000 == 0.060,
-        "mean rounds to D while truncation gives 0.060",
+        {entry["option"]: entry["error"] for entry in item["distractors"]}
+        == {
+            "A": "average-only-above-asymptote",
+            "C": "use-wrong-asymptote",
+            "B": "insert-asymptote-observation",
+        },
+        "q03 distractors name their checked calculations",
     )
+    scaled = 1000 * mean
+    need(abs((scaled - math.floor(scaled)) - 0.5) > 0.17, "stable rounding margin")
+    need(round(mean, 3) == 1.013 and math.floor(scaled) / 1000 == 1.012, "rounding and truncation")
+    gap = relative_gap(mean, math.fsum(samples) / 5)
     return record(
         "numeric",
         f"{mean:.15f}",
-        [
-            "dominant-coefficient-ratio",
-            "relative-growth-asymptote",
-            "mean-absolute-vertical-distance",
-            "independent-reciprocal-hypot-table-check",
-        ],
+        ["leading-quadratic-ratio", "positive-infinity-limit", "table-absolute-mean"],
         agreement_text(gap),
         active=True,
-        rounded="0.061",
-        truncated="0.060",
+        rounded="1.013",
+        truncated="1.012",
         margin_ok=True,
     )
-
 
 CHECKS = {Q01: _check_q01, Q02: _check_q02, Q03: _check_q03}
 
@@ -302,7 +289,7 @@ def mutation_checks() -> None:
     for item_id, check, field, value in (
         (Q01, _check_q01, "upper", 2),
         (Q02, _check_q02, "time_end", 3),
-        (Q03, _check_q03, "numerator_coefficient", 4),
+        (Q03, _check_q03, "cosine_coefficient", 13),
     ):
         original = load(item_id)
         bad_key = deepcopy(original)
