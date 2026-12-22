@@ -39,10 +39,13 @@ stem:
 - type: paragraph
   text: What can most reasonably be inferred about the artist’s approach?
 options:
-  A: She repairs the largest damaged area before considering the painted design.
-  B: She plans to repaint the bowl’s entire rim with a new pattern.
-  C: She weighs how repairs affect the painted pattern as well as the size of each chip.
-  D: She uses the paper tracing to determine which clay the bowl contains.
+  A: She ranks repairs by the amount of missing clay, then checks whether the finished rim will look
+    smooth.
+  B: She postpones visible repairs until she can reproduce the original brushwork across the whole
+    rim.
+  C: She gives priority to chips that disrupt the design and delays the largest repair to preserve
+    the original brushwork.
+  D: She uses the tracing and lamp chiefly to compare the depth of each chip before filling them.
 key: C
 support:
   quotes:
@@ -50,26 +53,29 @@ support:
   - leaves the largest gap until she can match the curve without covering any of the original brushwork
 rationale:
 - type: paragraph
-  text: Choice C is correct. She chooses the smaller chips first because they interrupt the arcs,
-    then delays the largest repair to avoid covering original brushwork; her decisions account for
-    visual relationships, not size alone.
+  text: Choice C is correct. Her first repairs are smaller because they interrupt the arcs, while the
+    largest waits until it can be matched without covering original brushwork. Together, these choices
+    show that she weighs the design’s continuity and preservation of the existing work, not damage
+    size alone.
 - type: paragraph
-  text: Choice A is incorrect. She explicitly postpones the largest gap and first repairs smaller
-    chips that interrupt the arcs.
+  text: Choice A is incorrect. She fills two smaller chips first because they interrupt the arcs and
+    postpones the largest gap; smoothness is not given as her ranking rule.
 - type: paragraph
-  text: Choice B is incorrect. She aims to preserve original brushwork and describes only filling
-    separate chips.
+  text: Choice B is incorrect. She delays only the largest gap until she can avoid covering original
+    brushwork; she does not plan to repaint the whole rim.
 - type: paragraph
-  text: Choice D is incorrect. The tracing marks chip locations; the lamp reveals edges, and no
-    clay analysis is mentioned.
+  text: Choice D is incorrect. The tracing marks locations and the lamp reveals edges, but neither is
+    said to measure depth; her stated concerns are interruptions to the arcs and preserving brushwork.
 distractors:
 - option: A
   error: reverses-priority
-  note: She explicitly postpones the largest gap and first repairs smaller chips that interrupt
-    the arcs.
+  note: She fills two smaller chips first because they interrupt the arcs and postpones the largest
+    gap; smoothness is not given as her ranking rule.
 - option: B
   error: invented-scope
-  note: She aims to preserve original brushwork and describes only filling separate chips.
+  note: She delays only the largest gap until she can avoid covering original brushwork; she does not
+    plan to repaint the whole rim.
 - option: D
   error: misreads-tool-purpose
-  note: The tracing marks chip locations; the lamp reveals edges, and no clay analysis is mentioned.
+  note: The tracing marks locations and the lamp reveals edges, but neither is said to measure depth;
+    her stated concerns are interruptions to the arcs and preserving brushwork.

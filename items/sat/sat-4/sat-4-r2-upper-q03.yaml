@@ -31,46 +31,45 @@ passage:
   kind: text
   paragraphs:
   - A museum director asks a writer to prepare a short label for a newly attributed mural. The label
-    names the painter and gives the exact year established by pigment analysis, but it uses specialist
-    terms that several visitors have asked staff to explain. The director says the label is precise
-    but ______.
+    names the painter and gives the exact year established by pigment analysis, but several visitors
+    have asked staff to explain its specialist terms. The director says the label is precise but
+    ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: unsupported by the evidence
+  A: tentative about the attribution
   B: opaque to many visitors
-  C: too broad in its coverage
-  D: irrelevant to the mural
+  C: incomplete about the mural’s history
+  D: overly general about the date
 key: B
 support:
   quotes:
-  - The label names the painter and gives the exact year
-  - it uses specialist terms that several visitors have asked staff to explain.
+  - names the painter and gives the exact year established by pigment analysis
+  - several visitors have asked staff to explain its specialist terms.
 rationale:
 - type: paragraph
   text: Choice B is correct. The label names the painter and gives a precise year, while visitors
     have asked staff to explain its specialist terms. That evidence supports calling the label opaque
     to many visitors.
 - type: paragraph
-  text: Choice A is incorrect. The label names the painter and supplies an exact year; the stated
-    concern is that visitors struggle with specialist terms.
+  text: Choice A is incorrect. The director treats the attribution and date as precise; no hesitation
+    about the attribution is mentioned.
 - type: paragraph
-  text: Choice C is incorrect. The passage gives no claim that the label covers too many topics;
-    it says several visitors asked for explanations of specialist terms.
+  text: Choice C is incorrect. Nothing says the label omits historical information; the concern is that
+    visitors need help with its terminology.
 - type: paragraph
-  text: Choice D is incorrect. The label names the painter and gives the mural’s year, so the passage
-    does not suggest it is irrelevant.
+  text: Choice D is incorrect. The label gives an exact year, so the passage does not suggest its date is
+    general.
 distractors:
 - option: A
   error: misstates-supported-detail
-  note: The label names the painter and supplies an exact year; the stated concern is that visitors
-    struggle with specialist terms.
+  note: The director treats the attribution and date as precise; no hesitation about the attribution
+    is mentioned.
 - option: C
   error: unsupported-scope
-  note: The passage gives no claim that the label covers too many topics; it says several visitors
-    asked for explanations of specialist terms.
+  note: Nothing says the label omits historical information; the concern is that visitors need help
+    with its terminology.
 - option: D
   error: irrelevant-content
-  note: The label names the painter and gives the mural’s year, so the passage does not suggest
-    it is irrelevant.
+  note: The label gives an exact year, so the passage does not suggest its date is general.

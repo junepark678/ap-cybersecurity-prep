@@ -26,7 +26,7 @@ fingerprint:
   task_shape: track-repeated-object-development
   concept: timetable-progresses-from-withholding-to-public-sharing
   evidence_kind: repeated-object-changing-treatment
-  direction: withheld-then-shared-with-child-then-displayed-publicly
+  direction: reluctance-then-teaching-then-public-memory
 passage:
   kind: text
   paragraphs:
@@ -36,16 +36,17 @@ passage:
     in the station’s public waiting room beside photographs of the town.
 stem:
 - type: paragraph
-  text: How do the timetable’s three appearances develop the passage?
+  text: What does the timetable’s changing role suggest about the stationmaster’s relationship to the
+    rail line’s history?
 options:
-  A: The three appearances show that he keeps the timetable private even as he uses it to teach
-    a child.
-  B: The timetable’s three appearances show that it becomes less useful as the story progresses.
-  C: The timetable’s appearances move from being withheld, to being shared with one child, to being
-    displayed for the town.
-  D: The final display replaces the earlier scenes, making the child’s map exercise irrelevant to
-    the passage.
-key: C
+  A: He first avoids discussing the line, then uses its route to help a child, and finally makes the
+    timetable part of the station’s shared memory.
+  B: He gradually replaces the timetable’s practical route information with photographs that explain
+    the town’s past.
+  C: He uses the timetable privately at first, then limits its later use to teaching the child who
+    asked about it.
+  D: He displays the timetable chiefly to document that the discontinued line once served the town.
+key: A
 support:
   quotes:
   - he folds it away when a visitor asks about the line
@@ -53,27 +54,29 @@ support:
   - he pins the timetable in the station’s public waiting room beside photographs of the town
 rationale:
 - type: paragraph
-  text: Choice C is correct. The first scene has the stationmaster fold the timetable away, the
-    next has him use it with a child, and the last places it in a public waiting room. Across the
-    three scenes, the object’s role expands from private withholding to public sharing.
+  text: Choice A is correct. Folding the timetable away signals reluctance to discuss the line; using its
+    stops with a child turns it into a teaching aid; placing it in the waiting room makes it part of
+    the station’s public memory. The sequence broadens both its audience and its role.
 - type: paragraph
-  text: Choice A is incorrect. The last scene places the timetable in the station’s public waiting
-    room, so it is no longer kept private.
+  text: Choice B is incorrect. The photographs accompany the timetable; the passage never says they
+    replace its route information or explain the town’s past.
 - type: paragraph
-  text: Choice B is incorrect. Its use expands from being folded away to helping a child and then
-    being displayed for visitors.
+  text: Choice C is incorrect. The final scene places the timetable in a public waiting room beside
+    the photographs, extending its audience beyond the child.
 - type: paragraph
-  text: Choice D is incorrect. The passage presents all three appearances as a sequence; the child’s
-    use is an intermediate step before the public display.
+  text: Choice D is incorrect. The final display may preserve evidence of the line, but the passage
+    also shows the timetable being used to trace a route with the child; it does not establish
+    documentation as the chief purpose.
 distractors:
-- option: A
-  error: misses-public-final-scene
-  note: The last scene places the timetable in the station’s public waiting room, so it is no longer
-    kept private.
 - option: B
-  error: reverses-development
-  note: Its use expands from being folded away to helping a child and then being displayed for visitors.
+  error: invents-replacement
+  note: The photographs accompany the timetable; the passage never says they replace its route
+    information or explain the town’s past.
+- option: C
+  error: misses-public-final-scene
+  note: The final scene places the timetable in a public waiting room beside the photographs,
+    extending its audience beyond the child.
 - option: D
-  error: misreads-scene-relationship
-  note: The passage presents all three appearances as a sequence; the child’s use is an intermediate
-    step before the public display.
+  error: overstates-purpose
+  note: The final display may preserve evidence of the line, but the passage also shows the timetable
+    being used to trace a route with the child; it does not establish documentation as the chief purpose.
