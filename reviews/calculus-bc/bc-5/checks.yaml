@@ -184,7 +184,35 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: dc3de3faae407ff8985f608754a888bc09de351c4115a30513c154394ad6accc
+    answer: 53.4 °C
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 6
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: dc3de3faae407ff8985f608754a888bc09de351c4115a30513c154394ad6accc
+    answer: 53.4 °C
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 9
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: exact
     reference: '53.4'
@@ -223,17 +251,49 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-a-q01
   response_format: paper
   item_hash: e206e3052deb796270e9ed109b5b402e834b74c12ce578c612e3490c4f3c18f2
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: e206e3052deb796270e9ed109b5b402e834b74c12ce578c612e3490c4f3c18f2
+    answer: 729.881 °C
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 8
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: e206e3052deb796270e9ed109b5b402e834b74c12ce578c612e3490c4f3c18f2
+    answer: 729.881 °C
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 9
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: numeric
     reference: '729.8814136509'
@@ -271,17 +331,49 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-a-q01
   response_format: paper
   item_hash: d723f3d0773a9bf1a0dabe81963e6c1ad3023bce7ceedfed5a988f989b0eef4f
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: d723f3d0773a9bf1a0dabe81963e6c1ad3023bce7ceedfed5a988f989b0eef4f
+    answer: Maximum 738.466 °C at 7.435 min. Minimum 690.348 °C at 14.000 min.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 15
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: d723f3d0773a9bf1a0dabe81963e6c1ad3023bce7ceedfed5a988f989b0eef4f
+    answer: Maximum 738.466 °C at 7.435 min; minimum 690.348 °C at 14.000 min.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 24
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: numeric
     reference: '738.4662421029'
@@ -325,20 +417,54 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-a-q01
   response_format: paper
   item_hash: 8c639926de7c850cbf6ef0896dcd0029d18e5c0bbb78ef2c27dedfea0a472304
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 8c639926de7c850cbf6ef0896dcd0029d18e5c0bbb78ef2c27dedfea0a472304
+    answer: −0.724 °C/min²
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 9
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 8c639926de7c850cbf6ef0896dcd0029d18e5c0bbb78ef2c27dedfea0a472304
+    answer: −0.724 °C/min²
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 10
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: numeric
     reference: '-0.7241608833119'
@@ -376,17 +502,49 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-a-q02
   response_format: paper
   item_hash: 9b06e8f6251805456c13e65a916045610a23e9cb68af4b1dc8348a6782ea20b5
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 9b06e8f6251805456c13e65a916045610a23e9cb68af4b1dc8348a6782ea20b5
+    answer: 2.173 m
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 10
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 9b06e8f6251805456c13e65a916045610a23e9cb68af4b1dc8348a6782ea20b5
+    answer: 2.173 m
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 10
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: numeric
     reference: '2.173109109096'
@@ -425,20 +583,54 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-a-q02
   response_format: paper
   item_hash: 992d98e671e0743dea1178393ffa0484fba1c8a75864f5c3ff1686316d5993d2
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 992d98e671e0743dea1178393ffa0484fba1c8a75864f5c3ff1686316d5993d2
+    answer: 3.758 m²
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 11
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 992d98e671e0743dea1178393ffa0484fba1c8a75864f5c3ff1686316d5993d2
+    answer: 3.758 m²
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 10
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: numeric
     reference: '3.757732044782'
@@ -476,17 +668,49 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-a-q02
   response_format: paper
   item_hash: 50c0308b1281406c28903b1f0f974e104da5dfbe55999923f773327e86b8f624
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 50c0308b1281406c28903b1f0f974e104da5dfbe55999923f773327e86b8f624
+    answer: 0.474 m/s
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 9
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 50c0308b1281406c28903b1f0f974e104da5dfbe55999923f773327e86b8f624
+    answer: 0.474 m/s
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 10
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: numeric
     reference: '0.4743971373701'
@@ -525,17 +749,49 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-a-q02
   response_format: paper
   item_hash: c9002175a54c3bbef634ede618b54bf088db0533e2b52c34575390a3441931f7
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: c9002175a54c3bbef634ede618b54bf088db0533e2b52c34575390a3441931f7
+    answer: No interior point has a vertical tangent.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: c9002175a54c3bbef634ede618b54bf088db0533e2b52c34575390a3441931f7
+    answer: No interior vertical tangent.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 8
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: none
     reference: null
@@ -572,17 +828,49 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q01
   response_format: paper
   item_hash: a87a3288f665008cca9140d7833b9085376aed3df209b90b08062b70734d3c48
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: a87a3288f665008cca9140d7833b9085376aed3df209b90b08062b70734d3c48
+    answer: k=3, f(2)=5
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: a87a3288f665008cca9140d7833b9085376aed3df209b90b08062b70734d3c48
+    answer: k=3; f(2)=5
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 4
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: exact
     reference: k = 3; f(2) = 5
@@ -620,17 +908,49 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - false
 - item: bc-5-frq-b-q01
   response_format: paper
   item_hash: 1dc1012b312d7acd9d0b0a2c6d2094bc9bf55f51095e495d867a2178e64179f7
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 1dc1012b312d7acd9d0b0a2c6d2094bc9bf55f51095e495d867a2178e64179f7
+    answer: Yes, g′(1)=2.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 1dc1012b312d7acd9d0b0a2c6d2094bc9bf55f51095e495d867a2178e64179f7
+    answer: Yes; g′(1)=2.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 6
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: none
     reference: null
@@ -666,20 +986,54 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q01
   response_format: paper
   item_hash: a3659438657fa4d44f49963bf92dc72824cfa6ea304b348161da3e68aaaa2d37
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: a3659438657fa4d44f49963bf92dc72824cfa6ea304b348161da3e68aaaa2d37
+    answer: '32'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 4
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: a3659438657fa4d44f49963bf92dc72824cfa6ea304b348161da3e68aaaa2d37
+    answer: '32'
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: exact
     reference: '32'
@@ -717,17 +1071,49 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q01
   response_format: paper
   item_hash: 9246f8268b37228cde187f318d2c5b1166bc3076e144cc7637b69a6f966cb7ff
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 9246f8268b37228cde187f318d2c5b1166bc3076e144cc7637b69a6f966cb7ff
+    answer: F(x)=x⁴+2x, F(1)−F(−2)=−9.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 9246f8268b37228cde187f318d2c5b1166bc3076e144cc7637b69a6f966cb7ff
+    answer: F(x)=x⁴+2x; difference = −9
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: exact
     reference: '-9'
@@ -766,17 +1152,49 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q02
   response_format: paper
   item_hash: 80829defad7f39fc89ec13a615b83e9fa991aea3574d1f9b06b02a42044ace4c
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 80829defad7f39fc89ec13a615b83e9fa991aea3574d1f9b06b02a42044ace4c
+    answer: A′=(ln(4/5)/3)A, A(t)=120(4/5)^(t/3) mg for t in hours.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 6
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 80829defad7f39fc89ec13a615b83e9fa991aea3574d1f9b06b02a42044ace4c
+    answer: dA/dt=[ln(4/5)/3]A; A(t)=120(4/5)^(t/3) mg.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 7
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: structural
     reference: A(t)=A₀e⁻ᵏᵗ; k=ln(A₀/A₁)/t₁
@@ -815,20 +1233,54 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q02
   response_format: paper
   item_hash: d40073e2bde93745c8448b9c4f80d7ef6b3d7c17a84be025078f11d2406060f9
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: d40073e2bde93745c8448b9c4f80d7ef6b3d7c17a84be025078f11d2406060f9
+    answer: (128/5)ln(4/5) mg/h
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: d40073e2bde93745c8448b9c4f80d7ef6b3d7c17a84be025078f11d2406060f9
+    answer: (128/5)ln(4/5) mg/hour
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: structural
     reference: A'(6)=-\frac{128\ln(5/4)}{5} mg/hour
@@ -867,17 +1319,49 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q02
   response_format: paper
   item_hash: 82353c63ccea528df7e27a54213e684841d3f4161bb6d19f942e992f4809a5ad
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 82353c63ccea528df7e27a54213e684841d3f4161bb6d19f942e992f4809a5ad
+    answer: 9 hours, uniquely.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 6
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 82353c63ccea528df7e27a54213e684841d3f4161bb6d19f942e992f4809a5ad
+    answer: 9 hours
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: exact
     reference: '9'
@@ -915,20 +1399,54 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q02
   response_format: paper
   item_hash: 7923a17e0b46d92de5b197adc076f109559c7120223588fc74720d5bd596c23c
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 7923a17e0b46d92de5b197adc076f109559c7120223588fc74720d5bd596c23c
+    answer: h⁻¹ (per hour)
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 4
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 7923a17e0b46d92de5b197adc076f109559c7120223588fc74720d5bd596c23c
+    answer: hour⁻¹
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 6
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: none
     reference: null
@@ -965,14 +1483,44 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q03
   response_format: paper
   item_hash: 5c7ea36d36e78e413db5489326e579193d0d3072b5409224f3f75f2a00863f14
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 5c7ea36d36e78e413db5489326e579193d0d3072b5409224f3f75f2a00863f14
+    answer: t=1/2
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 5c7ea36d36e78e413db5489326e579193d0d3072b5409224f3f75f2a00863f14
+    answer: t=1/2
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 7
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: exact
     reference: 1/2
@@ -1009,17 +1557,49 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q03
   response_format: paper
   item_hash: 37790c12372d45981a238cdc08f32c50f1824ba20462207d3d6ea720e4e5ea1c
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 37790c12372d45981a238cdc08f32c50f1824ba20462207d3d6ea720e4e5ea1c
+    answer: 45/16
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 37790c12372d45981a238cdc08f32c50f1824ba20462207d3d6ea720e4e5ea1c
+    answer: 45/16
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 7
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: exact
     reference: 45/16
@@ -1056,17 +1636,49 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q03
   response_format: paper
   item_hash: 62e796a3168f273365f1ea5212c7c2c3167ef60b5329cc8d0df940fe733e1bd0
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 62e796a3168f273365f1ea5212c7c2c3167ef60b5329cc8d0df940fe733e1bd0
+    answer: −14/15
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 7
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 62e796a3168f273365f1ea5212c7c2c3167ef60b5329cc8d0df940fe733e1bd0
+    answer: −14/15
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 8
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: structural
     reference: -14/15
@@ -1102,20 +1714,54 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q03
   response_format: paper
   item_hash: 334de98aee21e3038e56719b0154f547313e74f3e2d132d7a725760415e6bbfd
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 334de98aee21e3038e56719b0154f547313e74f3e2d132d7a725760415e6bbfd
+    answer: ∫_{3/2}^{2} √(1+(3x−5)²/(4(x−1))) dx
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 7
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 334de98aee21e3038e56719b0154f547313e74f3e2d132d7a725760415e6bbfd
+    answer: ∫_(3/2)^2 √[1+(3x−5)²/(4(x−1))] dx
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 8
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: structural
     reference: arc-length-x-integral
@@ -1153,17 +1799,49 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: d2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q04
   response_format: paper
   item_hash: 0171a3f0247057f7b5a0897f9e89140ead62a93b181f1288b1955a89a69a7d5b
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 0171a3f0247057f7b5a0897f9e89140ead62a93b181f1288b1955a89a69a7d5b
+    answer: F(x)=Σ_{n=0}^∞(−1)^n x^(2n+2)/((2n+1)(2n+2))=x²/2−x⁴/12+x⁶/30−x⁸/56+⋯
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 9
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 0171a3f0247057f7b5a0897f9e89140ead62a93b181f1288b1955a89a69a7d5b
+    answer: Σₙ₌₀∞(−1)ⁿx^(2n+2)/[(2n+1)(2n+2)]
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 7
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: structural
     reference: \sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}; x^2/2-x^4/12+x^6/30-x^8/56
@@ -1200,20 +1878,54 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: a3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q04
   response_format: paper
   item_hash: 09a03330185eb9293256b2b39451075f6af5dcf89077030d0691e99181c24fa9
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 09a03330185eb9293256b2b39451075f6af5dcf89077030d0691e99181c24fa9
+    answer: 9/20, an overestimate with 0<9/20−F(1)<1/56<1/50.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 7
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 09a03330185eb9293256b2b39451075f6af5dcf89077030d0691e99181c24fa9
+    answer: 9/20; overestimate, error <1/56<1/50.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 8
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: exact
     reference: 9/20
@@ -1252,20 +1964,54 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: b3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-frq-b-q04
   response_format: paper
   item_hash: 0a2dce1fe16a0910d5993f8d4332770f2fa70ee0950681807cd2416733ea2dba
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 0a2dce1fe16a0910d5993f8d4332770f2fa70ee0950681807cd2416733ea2dba
+    answer: Absolutely convergent.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 4
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 0a2dce1fe16a0910d5993f8d4332770f2fa70ee0950681807cd2416733ea2dba
+    answer: Absolutely convergent.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 7
+    agrees: true
+    scorer:
+      model: gpt-6.3-astra
+      family: openai
   machine:
     kind: none
     reference: null
@@ -1300,20 +2046,49 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c2
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
   - id: c3
     reference: true
-    solvers: []
+    solvers:
+    - true
+    - true
 - item: bc-5-mcq-a-q01
   response_format: choice-4
   item_hash: 2f0c589e87deb77c81a19292e7b98b269e61816a01e61f6268a59ba2d5fb269b
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 2f0c589e87deb77c81a19292e7b98b269e61816a01e61f6268a59ba2d5fb269b
+    answer: A
+    value: null
+    method: By the closed interval method compare endpoint and critical values. The
+      least of −5, 1, −2 and 4 is −5 at x=0.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 2f0c589e87deb77c81a19292e7b98b269e61816a01e61f6268a59ba2d5fb269b
+    answer: A
+    value: null
+    method: 'Compare the endpoint and critical-point values: min(-5,1,-2,4)=-5.'
+    seconds: 3
+    agrees: true
   machine:
     kind: exact
     reference: '-5'
@@ -1354,7 +2129,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 4951218f64157a18ec2aef495bac01dce7bf5853df2c833adfd29c9257993387
+    answer: B
+    value: null
+    method: Geometric convergence requires |(x−1)/4|<1, giving −3<x<5. At either endpoint
+      the terms do not approach zero.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 4951218f64157a18ec2aef495bac01dce7bf5853df2c833adfd29c9257993387
+    answer: B
+    value: null
+    method: A geometric series converges when |(x-1)/4|<1, equivalent to -3<x<5.
+    seconds: 4
+    agrees: true
   machine:
     kind: exact
     reference: \((-3, 5)\)
@@ -1395,7 +2193,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 57181f6e0b9dbf67bfabae0014e84232bc2a1d9c338a559c08e5ee6775a1c9ac
+    answer: A
+    value: null
+    method: The quotient has form 0/0. L'Hôpital's rule gives lim as x→0 of 2/(1+2x)=2.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 57181f6e0b9dbf67bfabae0014e84232bc2a1d9c338a559c08e5ee6775a1c9ac
+    answer: A
+    value: null
+    method: Using lim(u→0) ln(1+u)/u=1 with u=2x gives limit 2.
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1434,7 +2254,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 06356ae1736f4a97123a432d984ab2b87c131bf207feb4ea8dcacd00daca7637
+    answer: C
+    value: null
+    method: The curve falls at −2, rises at 0, and falls at 2. None is a horizontal
+      tangent so the signs are −,+,−.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 06356ae1736f4a97123a432d984ab2b87c131bf207feb4ea8dcacd00daca7637
+    answer: C
+    value: null
+    method: The curve decreases at -2, increases at 0, and decreases at 2, so the
+      slopes are negative, positive, negative.
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1474,7 +2318,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: d3af55178d5dda3c2bf7c16d5cd2b6684a0ed6734fe9198b869d420d87e6e6b7
+    answer: D
+    value: null
+    method: Substitution gives ln(1)/0=0/0 in limit form. For x≠0 near 0, 18x≠0 and
+      the derivative quotient is 1/(1+9x²)→1, so the rule applies.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: d3af55178d5dda3c2bf7c16d5cd2b6684a0ed6734fe9198b869d420d87e6e6b7
+    answer: D
+    value: null
+    method: Substitution gives 0/0; denominator derivative 18x is nonzero for x near
+      but unequal to 0, so the rule applies.
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1512,7 +2380,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 40dd31f56bce8092f11bbe6a2d58bf051149bc324e769e107fad4b57a9c6337a
+    answer: A
+    value: null
+    method: Differentiate e^x(x+1)^−2 by the product rule. At zero this gives 1·1−2·1·1=−1.
+    seconds: 3
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 40dd31f56bce8092f11bbe6a2d58bf051149bc324e769e107fad4b57a9c6337a
+    answer: A
+    value: null
+    method: Product rule gives g′(x)=e^x/(x+1)^2−2e^x/(x+1)^3, so g′(0)=1−2=−1.
+    seconds: 4
+    agrees: true
   machine:
     kind: exact
     reference: '-1'
@@ -1553,7 +2443,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: ae529e901f1cad217020a13ee8058ee96809973892309a3834649cbe74e4c2aa
+    answer: C
+    value: null
+    method: Each x^n becomes (sin t)^n. Multiplication by sin t raises each exponent
+      to n+1, starting at n=0.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: ae529e901f1cad217020a13ee8058ee96809973892309a3834649cbe74e4c2aa
+    answer: C
+    value: null
+    method: Substitution gives Σ(sin t)^n; multiplying each term by sin t yields Σ
+      from n=0 of (sin t)^(n+1).
+    seconds: 4
+    agrees: true
   machine:
     kind: structural
     reference: termwise-index-shift
@@ -1594,7 +2508,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 43a14e3f3a60785b625118164ed7c4c5f32db7b76aee130c16bccfcaad948340
+    answer: D
+    value: null
+    method: Slopes are f′=10/2.5=4 and g′=6.25/2.5=2.5. By the chain rule f′(g(0.5))g′(0.5)=f′(1.25)·2.5=10.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 43a14e3f3a60785b625118164ed7c4c5f32db7b76aee130c16bccfcaad948340
+    answer: D
+    value: null
+    method: The slopes are f′=4 and g′=2.5; g(0.5)=1.25 lies in the domain, so the
+      chain rule gives 4(2.5)=10.
+    seconds: 4
+    agrees: true
   machine:
     kind: exact
     reference: '10'
@@ -1635,7 +2572,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 5c674e7c4062382f53df2f52b6e6d820cf433d8b20953479d8cf154d11b6e0f2
+    answer: A
+    value: null
+    method: The equal one-sided limits imply lim at −3 of h(x)=7=h(−3), exactly the
+      definition of continuity at −3.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 5c674e7c4062382f53df2f52b6e6d820cf433d8b20953479d8cf154d11b6e0f2
+    answer: A
+    value: null
+    method: The one-sided limits agree and equal h(-3)=7, satisfying the definition
+      of continuity at -3.
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1673,7 +2634,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 5f7885c2e405cbf6a00603d22be9b4b312cb12847462e25ff824bf8f11a94d14
+    answer: D
+    value: null
+    method: Positive f″ makes f′ increasing, so the graph is concave up on the middle
+      interval (−1,2).
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 5f7885c2e405cbf6a00603d22be9b4b312cb12847462e25ff824bf8f11a94d14
+    answer: D
+    value: null
+    method: A twice-differentiable graph is concave up where f″>0; the table gives
+      this on (-1,2).
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1712,7 +2697,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: ff373661e2a6f17ea6210f43d944224492a497a060546fa8b751ae2a10d4de52
+    answer: C
+    value: null
+    method: Implicit differentiation gives cos x−cos y·y′=0, hence y′(0)=cos 0/cos
+      0=1.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: ff373661e2a6f17ea6210f43d944224492a497a060546fa8b751ae2a10d4de52
+    answer: C
+    value: null
+    method: Implicit differentiation gives cos x−cos y(dy/dx)=0; at (0,0), dy/dx=1.
+    seconds: 4
+    agrees: true
   machine:
     kind: structural
     reference: '1'
@@ -1753,7 +2761,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 29f24c2d1036210181a722b304a19bcf276608ea8cbc91619eba7fc9fb214e52
+    answer: D
+    value: null
+    method: Complete the square using (−8/2)²=16, giving (x²−8x+16)+(19−16)=(x−4)²+3.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 29f24c2d1036210181a722b304a19bcf276608ea8cbc91619eba7fc9fb214e52
+    answer: D
+    value: null
+    method: 'Complete the square: x²−8x+19=(x−4)²−16+19=(x−4)²+3.'
+    seconds: 4
+    agrees: true
   machine:
     kind: structural
     reference: (x-4)^2+3
@@ -1794,7 +2824,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 212af6dbe06dbc79152b7bf9ce9ab72729baea99581c18918f571b10f8968021
+    answer: C
+    value: null
+    method: The logistic carrying capacity solves 1−P/12=0. Starting at 3 between
+      0 and 12, the solution increases toward the stable equilibrium 12.
+    seconds: 5
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 212af6dbe06dbc79152b7bf9ce9ab72729baea99581c18918f571b10f8968021
+    answer: C
+    value: null
+    method: The logistic equation has carrying capacity 12; since P(0)=3 lies between
+      0 and 12, P increases toward 12.
+    seconds: 3
+    agrees: true
   machine:
     kind: exact
     reference: '12'
@@ -1836,7 +2890,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 237fb7474206919818308a42cba3ff837eed00f3fbccdedeeb57842944523671
+    answer: B
+    value: null
+    method: Add horizontal displacement to the initial x-coordinate. x(2)=1+∫₀²2t
+      dt=1+[t²]₀²=5.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 237fb7474206919818308a42cba3ff837eed00f3fbccdedeeb57842944523671
+    answer: B
+    value: null
+    method: Integrating x′(t)=2t gives x(2)=x(0)+∫₀²2t dt=1+4=5.
+    seconds: 4
+    agrees: true
   machine:
     kind: exact
     reference: '5'
@@ -1877,7 +2954,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 6f4bf434762bfeab9fb39460deb8ee72707eac9663ac36effc8ed02ed6859107
+    answer: D
+    value: null
+    method: Parametric length integrates speed. With x′=3 and y′=8t this is ∫₀¹√(9+64t²)
+      dt.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 6f4bf434762bfeab9fb39460deb8ee72707eac9663ac36effc8ed02ed6859107
+    answer: D
+    value: null
+    method: Using arc length ∫√[(dx/dt)²+(dy/dt)²]dt with x′=3 and y′=8t gives ∫₀¹√(9+64t²)dt.
+    seconds: 4
+    agrees: true
   machine:
     kind: structural
     reference: null
@@ -1918,7 +3018,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: d14e78dcd71f4dd2f42d487dee93e274c69f38dc64389f19f759bc4b0ec0d8b5
+    answer: C
+    value: null
+    method: Separating gives T=∫₀²(1/(y+1)−1/(y+4))dy/3=[ln((y+1)/(y+4))]₀²/3=ln(2)/3.
+      Thus k=4ln(2)/T=12.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: d14e78dcd71f4dd2f42d487dee93e274c69f38dc64389f19f759bc4b0ec0d8b5
+    answer: C
+    value: null
+    method: 'Separate variables: T=∫₀²dy/[(y+1)(y+4)]=(1/3)ln[((y+1)/(y+4))]₀²=(ln
+      2)/3. Thus k=ln16/T=12.'
+    seconds: 5
+    agrees: true
   machine:
     kind: exact
     reference: '12'
@@ -1958,7 +3082,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 9c1e16641db97c1a0929b0dde768daebe0f859e4a8aceb06bb7999c90b17f3ce
+    answer: B
+    value: null
+    method: For each interior a, f(x)−f(a) equals (x−a) times the difference quotient
+      for x≠a. Its limit is 0·f′(a)=0, proving continuity throughout (0,1).
+    seconds: 5
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 9c1e16641db97c1a0929b0dde768daebe0f859e4a8aceb06bb7999c90b17f3ce
+    answer: B
+    value: null
+    method: Differentiability at each point implies continuity at that point; it does
+      not require a continuous derivative or boundedness on an open interval.
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -1997,7 +3145,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: a0f1b24188220def29f542216cfd189bfda73b850712a59bd4deb49b855ffde4
+    answer: A
+    value: null
+    method: Both subsequences tend to S. The largest listed even sum is a lower bound
+      and the smallest odd sum an upper bound, giving 2.2=S₆≤S≤S₇=2.3.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: a0f1b24188220def29f542216cfd189bfda73b850712a59bd4deb49b855ffde4
+    answer: A
+    value: null
+    method: The increasing even partial sums lie below the limit, and decreasing odd
+      partial sums lie above it; S₆=2.2 ≤ S ≤ S₇=2.3.
+    seconds: 6
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -2036,7 +3208,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 532d3a05d83e753c8a43ba8f51f29a7387e0c848512441766f3d637aaa4b7b67
+    answer: C
+    value: null
+    method: By the fundamental theorem of calculus the integral equals F(4)−F(0)=6−(−2)=8.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 532d3a05d83e753c8a43ba8f51f29a7387e0c848512441766f3d637aaa4b7b67
+    answer: C
+    value: null
+    method: By the fundamental theorem of calculus, ∫₀⁴f(x)dx=F(4)−F(0)=6−(−2)=8.
+    seconds: 6
+    agrees: true
   machine:
     kind: exact
     reference: '8'
@@ -2077,7 +3271,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: fb5aa69bf0bb1c2f08d21271572b96fb35f4141e8a5bf710d781541b823d5267
+    answer: A
+    value: null
+    method: Multiplying by e^(−x) yields (e^(−x)y)′=1. Integration gives y=e^x(x+C),
+      and y(0)=1 sets C=1.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: fb5aa69bf0bb1c2f08d21271572b96fb35f4141e8a5bf710d781541b823d5267
+    answer: A
+    value: null
+    method: For y=eˣ(x+1), y′=eˣ(x+2), so y′−y=eˣ and y(0)=1.
+    seconds: 5
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -2117,7 +3334,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 82a76f97b569a47fa18a247bc4765a87db774691ddbb8ec77027a71f33a8f19f
+    answer: D
+    value: null
+    method: They cross at e^(2x)=4, x=ln 2. F=e^x+4e^(−x) integrates e^x−4e^(−x),
+      negative then positive. Area=F(0)−2F(ln 2)+F(ln 8)=5−8+8.5=5.5.
+    seconds: 5
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 82a76f97b569a47fa18a247bc4765a87db774691ddbb8ec77027a71f33a8f19f
+    answer: D
+    value: null
+    method: Curves cross at x=ln2. ∫₀^ln2(4e⁻ˣ−eˣ)dx=1 and ∫_ln2^ln8(eˣ−4e⁻ˣ)dx=4.5,
+      for total 5.5.
+    seconds: 6
+    agrees: true
   machine:
     kind: exact
     reference: '5.5'
@@ -2158,7 +3399,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 7119c9e93282bcc160cc6821eaaeb1884818f40d82d723b397af3aa958d42c41
+    answer: B
+    value: null
+    method: Since sin(3θ)≥0 here, the polar area is ½∫₀^(π/3)(16+18sin(3θ)−16)dθ=[−3cos(3θ)]₀^(π/3)=6.
+    seconds: 6
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 7119c9e93282bcc160cc6821eaaeb1884818f40d82d723b397af3aa958d42c41
+    answer: B
+    value: null
+    method: On [0,π/3], sin(3θ)≥0, so the area is (1/2)∫₀^π/3 18 sin(3θ)dθ=9(2/3)=6.
+    seconds: 5
+    agrees: true
   machine:
     kind: exact
     reference: '6'
@@ -2198,7 +3461,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 6f58088f49a2204d76071b4a7e6b7cb4bef693e33901d6941ecce5cbeb8dec3d
+    answer: D
+    value: null
+    method: Taylor gives R₃=f⁽⁴⁾(ξ)x⁴/4! for ξ between 0 and x (R₃(0)=0). Since |sin
+      ξ|≤1, |R₃|≤(3/4)⁴/24=27/2048.
+    seconds: 5
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 6f58088f49a2204d76071b4a7e6b7cb4bef693e33901d6941ecce5cbeb8dec3d
+    answer: D
+    value: null
+    method: The fourth derivative sin x has |f⁽⁴⁾|≤1. Lagrange gives |R₃|≤x⁴/4!≤(3/4)⁴/24=27/2048.
+    seconds: 5
+    agrees: true
   machine:
     kind: exact
     reference: 27/2048
@@ -2237,7 +3523,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: d3e9b4f76936e613f972aa053d6610cfa74322e46f05ba2d7e0e22e8a733709b
+    answer: B
+    value: null
+    method: Continuity of f lets us apply the fundamental theorem to the variable
+      upper limit. G′(4)=f(4)=5.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: d3e9b4f76936e613f972aa053d6610cfa74322e46f05ba2d7e0e22e8a733709b
+    answer: B
+    value: null
+    method: The fundamental theorem gives G′(x)=f(x), so G′(4)=f(4)=5.
+    seconds: 4
+    agrees: true
   machine:
     kind: exact
     reference: '5'
@@ -2279,7 +3588,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 72c13a1865124e8f7677b59848655f622ae37a50bbca213daf6565d435775c71
+    answer: B
+    value: null
+    method: Velocity is ⟨2t+0.1,3t²⟩. At −1 it is ⟨−1.9,3⟩, so x decreases and y increases,
+      up and left.
+    seconds: 3
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 72c13a1865124e8f7677b59848655f622ae37a50bbca213daf6565d435775c71
+    answer: B
+    value: null
+    method: Velocity is (2t+0.1,3t²); at t=−1 it is (−1.9,3), pointing up and left.
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -2318,7 +3650,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: f5564618d211d29f744dee37c959892d935e47e124a63eb94c58ad208ef23763
+    answer: A
+    value: null
+    method: Distance squared equals x²+(x²−6.5)²=(x²−6)²+6.25. Its minimum 6.25 is
+      attained at x=±√6, giving distance 2.5.
+    seconds: 5
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: f5564618d211d29f744dee37c959892d935e47e124a63eb94c58ad208ef23763
+    answer: A
+    value: null
+    method: Minimize D²=x²+(x²−6.5)². With u=x²≥0, D²=u+(u−6.5)²=(u−6)²+6.25; minimum
+      distance is 2.5.
+    seconds: 6
+    agrees: true
   machine:
     kind: exact
     reference: '2.5'
@@ -2359,7 +3715,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 03a3781c90ef9cd76b9327fcbbc76244df9d377775fefdf85514a31eb88ad0d8
+    answer: A
+    value: null
+    method: Speed=√((3−3t²)²+(6t)²)=3(1+t²). Length=∫₀¹3(1+t²)dt=[3t+t³]₀¹=4.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 03a3781c90ef9cd76b9327fcbbc76244df9d377775fefdf85514a31eb88ad0d8
+    answer: A
+    value: null
+    method: Speed is √[(3−3t²)²+(6t)²]=3(1+t²); ∫₀¹3(1+t²)dt=4.
+    seconds: 5
+    agrees: true
   machine:
     kind: exact
     reference: '4'
@@ -2400,7 +3778,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: ab91e6f0601c09d77ed9fc5627af8f9e6a28c66771856b51a250c2f96aaa108f
+    answer: C
+    value: null
+    method: By parts with u=x and v=−e^(−3x)/3, the integral is lim as b→∞ of [−(3x+1)e^(−3x)/9]
+      from a to b. The upper term tends to 0, giving (3a+1)e^(−3a)/9.
+    seconds: 5
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: ab91e6f0601c09d77ed9fc5627af8f9e6a28c66771856b51a250c2f96aaa108f
+    answer: C
+    value: null
+    method: Integration by parts gives antiderivative −(3x+1)e⁻³ˣ/9, which tends to
+      0 at infinity; subtracting its value at a yields (3a+1)e⁻³ᵃ/9.
+    seconds: 4
+    agrees: true
   machine:
     kind: structural
     reference: (3a+1)e^{-3a}/9
@@ -2441,7 +3843,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 3e8df56ead5abf319013237082c784e091c0f1c773c8b270c8691565df00656d
+    answer: B
+    value: null
+    method: Since 2^n+n≥2^n>0, the terms are positive and bounded above by (1/2)^n.
+      That geometric series converges, so direct comparison proves convergence.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 3e8df56ead5abf319013237082c784e091c0f1c773c8b270c8691565df00656d
+    answer: B
+    value: null
+    method: For n≥1, 2ⁿ+n≥2ⁿ, so 0<1/(2ⁿ+n)≤1/2ⁿ; the latter geometric series converges.
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -2481,7 +3906,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: cc93067c779425da482104e0c50ee5aca1191bace398d9b02e321323392baf91
+    answer: C
+    value: null
+    method: Using 1+u+u²/2 with u=x+x² and keeping degrees ≤2 gives P=1+x+1.5x². Integral=[x+x²/2+x³/2]₀^0.82=1.431884≈1.432.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: cc93067c779425da482104e0c50ee5aca1191bace398d9b02e321323392baf91
+    answer: C
+    value: null
+    method: Expansion through degree 2 gives P=1+x+(3/2)x². Its integral is x+x²/2+x³/2,
+      giving 1.431884≈1.432 at 0.82.
+    seconds: 6
+    agrees: true
   machine:
     kind: numeric
     reference: '1.431884000000'
@@ -2520,7 +3968,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: f4307cbff55fd85702e0d92e683174b5b2f6a4d61fdf93637a9a3db16ca446dc
+    answer: B
+    value: null
+    method: Set Q′(t)=e^(t/2)/2 equal to (Q(2)−Q(0))/2=(e−1)/2 mg/h. Thus t=2ln(e−1)≈1.083
+      hours.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: f4307cbff55fd85702e0d92e683174b5b2f6a4d61fdf93637a9a3db16ca446dc
+    answer: B
+    value: null
+    method: 'Average rate is (e−1)/2 mg/hr. Set Q′(t)=e^(t/2)/2 equal to it: t=2ln(e−1)≈1.083
+      hours.'
+    seconds: 6
+    agrees: true
   machine:
     kind: numeric
     reference: '1.082649709226'
@@ -2561,7 +4033,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 9959d15ab161bf4ca8bd8ecba2889513cd1d439626bda0ae399c31816ad9896f
+    answer: D
+    value: null
+    method: Since f(x)−2=(12cos x−10)/(x²+5)→0 by bounded numerator, the asymptote
+      is y=2. Mean distance=(1/5)Σ from x=0 to 4 of |12cos x−10|/(x²+5)=1.012917…≈1.013.
+    seconds: 10
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 9959d15ab161bf4ca8bd8ecba2889513cd1d439626bda0ae399c31816ad9896f
+    answer: D
+    value: null
+    method: Dividing by x² gives asymptote y=2. The mean vertical distance is (1/5)Σₓ₌₀⁴
+      |(12cos x−10)/(x²+5)|≈1.012917≈1.013.
+    seconds: 11
+    agrees: true
   machine:
     kind: numeric
     reference: '1.012917488565'
@@ -2601,7 +4097,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 18cb650902d6b3fd8b31f1ba6d26426fcf1395c0423792675aaadce97faa72ba
+    answer: A
+    value: null
+    method: Chain rule gives g′(x)=4x/(2x²+3), hence g′(2)=8/11≈0.727.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 18cb650902d6b3fd8b31f1ba6d26426fcf1395c0423792675aaadce97faa72ba
+    answer: A
+    value: null
+    method: By the chain rule g′(x)=4x/(2x²+3), so g′(2)=8/11≈0.727.
+    seconds: 4
+    agrees: true
   machine:
     kind: numeric
     reference: '0.7272727272727'
@@ -2642,7 +4160,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 2a60936073b5a0401096bc701aa96ee083b552503df60e62999a10b1e21d3065
+    answer: A
+    value: null
+    method: L(x)=f(0)+f′(0)x=1+x, so L(0.2)=1.2. Absolute error=|e^0.2−1.2|=0.0214028…≈0.021.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 2a60936073b5a0401096bc701aa96ee083b552503df60e62999a10b1e21d3065
+    answer: A
+    value: null
+    method: The tangent approximation is L(x)=1+x, so L(0.2)=1.2; |e^0.2−1.2|≈0.021403≈0.021.
+    seconds: 4
+    agrees: true
   machine:
     kind: numeric
     reference: '0.02140275816017'
@@ -2681,7 +4221,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: daf12cc88270ba2b0d97fa60a0525620f52d7e94a490a79f895f1773ce877a7d
+    answer: C
+    value: null
+    method: At x=1 the derivative crosses downward through 0, so f changes from increasing
+      to decreasing. The first derivative test gives a relative maximum there.
+    seconds: 3
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: daf12cc88270ba2b0d97fa60a0525620f52d7e94a490a79f895f1773ce877a7d
+    answer: C
+    value: null
+    method: The graph of f′ crosses from positive to negative at x=1, so f changes
+      from increasing to decreasing there.
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -2720,7 +4284,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 3a62cc5ac71f8fa2150e135000da8626e982b4d6a9fa8ed02c84601970c7c21f
+    answer: C
+    value: null
+    method: Add the trapezoidal estimate of net change to 20. Amount≈20+1(4−2)/2+2(−2+3)/2+3(3+1)/2=20+1+1+6=28
+      liters.
+    seconds: 5
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 3a62cc5ac71f8fa2150e135000da8626e982b4d6a9fa8ed02c84601970c7c21f
+    answer: C
+    value: null
+    method: Trapezoids estimate net change as 1(4−2)/2+2(−2+3)/2+3(3+1)/2=8 L. Initial
+      20 L gives 28 L.
+    seconds: 4
+    agrees: true
   machine:
     kind: exact
     reference: '28'
@@ -2759,7 +4347,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: af880e115c9407b8b6a2e37b53dc0d8af1bbc5d8b9cc42d6f4ef4e1e4f044fbb
+    answer: D
+    value: null
+    method: First time is T=arcsin(0.8)≈0.927295 s. As v>0, distance=∫₀ᵀ(2+sin t)dt=2T+1−cos
+      T=2T+0.4≈2.255 m.
+    seconds: 5
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: af880e115c9407b8b6a2e37b53dc0d8af1bbc5d8b9cc42d6f4ef4e1e4f044fbb
+    answer: D
+    value: null
+    method: First 2+sin t=2.8 at t=arcsin(0.8). Distance ∫₀ᵗ(2+sin s)ds=2arcsin(0.8)+1−0.6≈2.255
+      m.
+    seconds: 5
+    agrees: true
   machine:
     kind: numeric
     reference: '2.254590436003'
@@ -2799,7 +4411,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 2a4f16cbf62be44c2d366d325deea13106df960def2dfc9059593bd5227bdb4b
+    answer: D
+    value: null
+    method: The integrand is even. Twice [x³/3+sin x] from 0 to π gives 2π³/3≈20.671.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 2a4f16cbf62be44c2d366d325deea13106df960def2dfc9059593bd5227bdb4b
+    answer: D
+    value: null
+    method: An antiderivative is x³/3+sin x; evaluation at ±π gives 2π³/3≈20.671.
+    seconds: 5
+    agrees: true
   machine:
     kind: numeric
     reference: '20.6708511202'
@@ -2840,7 +4474,30 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 360dac5d3b3bb9ffcdc54091a330b85c337a22f42ead96083251ebaa6a33e011
+    answer: B
+    value: null
+    method: V′(1)=−2(1−2)=2 L/h>0 and V″(1)=−2 L/h²<0. The amount is increasing at
+      a decreasing rate.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 360dac5d3b3bb9ffcdc54091a330b85c337a22f42ead96083251ebaa6a33e011
+    answer: B
+    value: null
+    method: V′(t)=−2(t−2), so V′(1)=2>0; V″(t)=−2<0, so its rate of increase is decreasing.
+    seconds: 4
+    agrees: true
   machine:
     kind: none
     reference: null
@@ -2879,7 +4536,29 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 11096ec30d7de1982766fb4c2c87eb4c5495d9ac07c894d1a44ea6d38e5731ed
+    answer: B
+    value: null
+    method: Use the rates at t=0,1,2,3. The left sum is 1 min·(2+3+4+5) L/min=14 L.
+    seconds: 4
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 11096ec30d7de1982766fb4c2c87eb4c5495d9ac07c894d1a44ea6d38e5731ed
+    answer: B
+    value: null
+    method: The left endpoints are t=0,1,2,3, so the sum is (2+3+4+5)(1)=14 liters.
+    seconds: 4
+    agrees: true
   machine:
     kind: exact
     reference: '14'
@@ -2919,7 +4598,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 36fad59732234b44b52ef3a70037b17499809439ca55b0ff904829c72e243194
+    answer: C
+    value: null
+    method: Integrating dM/M=0.18 dt yields M=Ce^(0.18t), C=M(0)=240. Thus M(3)=240e^0.54≈411.842
+      kg.
+    seconds: 7
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 36fad59732234b44b52ef3a70037b17499809439ca55b0ff904829c72e243194
+    answer: C
+    value: null
+    method: The exponential solution is M(t)=240e^(0.18t); M(3)=240e^0.54≈411.842
+      kg.
+    seconds: 8
+    agrees: true
   machine:
     kind: numeric
     reference: '411.8416469244'
@@ -2960,7 +4663,31 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves: []
+  solves:
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: be731744588d445de7ab85a741dd7cd9202d715a6b94bb1dbf6932baef6e7c7c
+    item_hash: 0b16c5c96efaba54c46e23e4bc11d025a05c70ff75e07db5a2e4ea53808122dd
+    answer: A
+    value: null
+    method: With P_n(x)=Σ(k=1..n)(−1)^(k+1)x^k/k, P₅(.51)−P₃(.55)≈−.040054. Terms
+      decrease to zero and next terms are negative, so −.51⁶/6≤R₅−R₃≤.55⁴/4. Max magnitude=.022877…≈.023.
+    seconds: 8
+    agrees: true
+  - solver:
+      model: gpt-6.1-terra
+      family: openai
+    blind: true
+    sealed_sha256: 744a9f7ac0725ec50963909650399347656a60fd26c3b2a7ffb24675765d97c9
+    item_hash: 0b16c5c96efaba54c46e23e4bc11d025a05c70ff75e07db5a2e4ea53808122dd
+    answer: A
+    value: null
+    method: 'Both odd partial sums overestimate: remainders lie in [−0.51⁶/6,0] and
+      [−0.55⁴/4,0]. Their difference has magnitude ≤max(0.51⁶/6,0.55⁴/4)=0.022877≈0.023.'
+    seconds: 5
+    agrees: true
   machine:
     kind: numeric
     reference: '0.02287656250000'
