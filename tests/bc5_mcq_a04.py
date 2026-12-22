@@ -25,7 +25,7 @@ Q05_TASK = (
     r"whether L’Hôpital’s Rule can be applied?"
 )
 Q05_STEM = (
-    r"Consider \(\lim_{x\to <<limit_point>>}\frac{\ln(<<offset>>+<<rate>>x)-<<rate>>x}{x^2}\). "
+    r"Consider \(\lim_{x\to <<limit_point>>}\frac{e^{<<rate>>x}-<<offset>>-<<rate>>x}{x\cdot x}\). "
     + Q05_TASK
 )
 Q06_TASK = r"what is the derivative of \(g\) at \(x=0\)?"
@@ -123,7 +123,7 @@ def check_q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         task=Q05_TASK,
         bindings=[bound("stem", Q05_STEM, "0")],
     )
-    need((rate, limit_point, offset) == (2, 0, 1), "frozen limit parameters")
+    need((rate, limit_point, offset) == (3, 0, 1), "frozen limit parameters")
     need(item["slot"]["check"] == "editorial", "q05 is an editorial slot")
     options = item["options"]
     need(options["A"].startswith("0/0;"), "A states direct form")
@@ -144,17 +144,20 @@ def check_q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "can apply because the denominator derivative is nonzero near but off 0" in options["D"],
         "D states the denominator derivative condition on a punctured neighborhood",
     )
-    numerator_at_limit = math.log(float(1 + rate * limit_point)) - float(rate * limit_point)
+    numerator_at_limit = math.exp(float(rate * limit_point)) - 1 - float(rate * limit_point)
     denominator_at_limit = float(limit_point**2)
     need(numerator_at_limit == denominator_at_limit == 0, "direct substitution gives 0/0")
-    first_num_at_limit = 2 / (1 + 2 * limit_point) - 2
+    first_num_at_limit = rate * math.exp(float(rate * limit_point)) - rate
     first_den_at_limit = 2 * limit_point
     need(
         first_num_at_limit == first_den_at_limit == 0,
         "first derivative quotient is 0/0",
     )
-    second_derivative_quotient = (-4 / (1 + 2 * limit_point) ** 2) / 2
-    need(second_derivative_quotient == -2, "second application is valid and yields limit -2")
+    second_derivative_quotient = (rate**2 * math.exp(float(rate * limit_point))) / 2
+    need(
+        second_derivative_quotient == Fraction(9, 2),
+        "second application is valid and yields limit 9/2",
+    )
     keyed(item, ["D"])
     need(item["key"] == item["slot"]["planned_key"] == "D", "key matches plan")
     errors = {d["option"]: d["error"] for d in item["distractors"]}
@@ -233,7 +236,7 @@ CHECKS = {Q04: check_q04, Q05: check_q05, Q06: check_q06}
 def mutation_checks() -> None:
     for item_id, check, field, value in (
         (Q04, check_q04, "right", 3),
-        (Q05, check_q05, "rate", 3),
+        (Q05, check_q05, "rate", 4),
         (Q06, check_q06, "point", 1),
     ):
         original = load(item_id)

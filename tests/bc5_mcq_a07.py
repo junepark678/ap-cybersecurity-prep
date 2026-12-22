@@ -203,14 +203,14 @@ def check_q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "stem",
                 (
                     r"A function \(h\) has \(h(<<point>>)=<<value>>\), and its "
-                    r"left-hand and right-hand limits as \(x\) approaches <<point>> "
+                    r"left-hand and right-hand limits as \(x\) approaches \(x=<<point>>\) "
                     r"both equal <<value>>. Which conclusion is justified by this information?"
                 ),
                 "0",
             )
         ],
     )
-    need((point, value) == (2, 5), "frozen continuity facts")
+    need((point, value) == (-3, 7), "frozen continuity facts")
     left_limit = right_limit = Fraction(value)
     by_definition = left_limit == right_limit == value
     by_one_sided_test = left_limit == value and right_limit == value
@@ -219,18 +219,18 @@ def check_q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item["options"]
         == {
             "A": (
-                r"\(h\) is continuous at \(x=2\), because both one-sided limits "
+                r"\(h\) is continuous at \(x=-3\), because both one-sided limits "
                 r"equal the function value."
             ),
-            "B": r"\(h\) is differentiable at \(x=2\), because the two one-sided limits agree.",
-            "C": r"\(h\) has a local maximum at \(x=2\), because its value equals the limit.",
-            "D": r"\(h\) is continuous for every real \(x\), because it is continuous at \(x=2\).",
+            "B": r"\(h\) is differentiable at \(x=-3\), because the two one-sided limits agree.",
+            "C": r"\(h\) has a local maximum at \(x=-3\), because its value equals the limit.",
+            "D": r"\(h\) is continuous for every real \(x\), because it is continuous at \(x=-3\).",
         },
         "all editorial choices match the stated facts",
     )
     need(
-        "only" in item["solution"][0]["text"] and "at 2" in item["solution"][0]["text"],
-        "rationale limits the conclusion to x=2",
+        "only" in item["solution"][0]["text"] and r"x=-3" in item["solution"][0]["text"],
+        "rationale limits the conclusion to x=-3",
     )
     keyed(item, ["A"])
     need(item["key"] == item["slot"]["planned_key"] == "A", "key must match frozen plan")
