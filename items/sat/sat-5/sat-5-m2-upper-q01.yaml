@@ -42,8 +42,8 @@ rationale:
 - type: paragraph
   text: 'Choice C is incorrect. Evaluates at x = 4 instead of x = 2: \(p(4)=(4-1)^2-16=9-16=-7\).'
 - type: paragraph
-  text: Choice D is incorrect. Reports the given horizontal coordinate x = 2 as the y-coordinate, rather
-    than reading the vertical coordinate of the point.
+  text: Choice D is incorrect. It reports the y-coordinate 0 of an x-intercept instead of the point at x
+    = 2. In fact, p(−3)=(−3−1)²−16=0 and p(5)=(5−1)²−16=0.
 distractors:
 - option: B
   error: uses-neighboring-coordinate
@@ -53,8 +53,7 @@ distractors:
   note: 'Evaluates at x = 4 instead of x = 2: \(p(4)=(4-1)^2-16=9-16=-7\).'
 - option: D
   error: reports-horizontal-coordinate
-  note: Reports the given horizontal coordinate x = 2 as the y-coordinate, rather than reading the vertical
-    coordinate of the point.
+  note: Reports the y-coordinate 0 of an x-intercept instead of the point at x = 2; p(−3)=p(5)=0.
 skeleton: Locate the point on the curve at the specified horizontal coordinate, then substitute that coordinate
   into the quadratic expression to verify its vertical coordinate.
 params:

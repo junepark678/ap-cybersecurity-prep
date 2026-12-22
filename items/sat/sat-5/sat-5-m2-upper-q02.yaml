@@ -36,11 +36,10 @@ rationale:
   text: Choice D is correct. Adding 12 gives 6x > 180, so division by 6 gives x > 30. The boundary value
     is 30; because the inequality is strict, 30 itself is not included in the solution set.
 - type: paragraph
-  text: Choice A is incorrect. Adds 12 to the right side but does not divide by the coefficient of x,
-    reporting the subtracted constant.
+  text: Choice A is incorrect. Copies the magnitude 12 of the subtracted constant as the boundary without
+    isolating x.
 - type: paragraph
-  text: Choice B is incorrect. Subtracts 12 from 168 and then divides by 6, reversing the operation needed
-    to isolate 6x.
+  text: Choice B is incorrect. Ignores the −12 term and divides 168 by 6, obtaining 28.
 - type: paragraph
   text: Choice C is incorrect. Adds 12 to 168 but incorrectly totals 174, then divides by 6 to get 29.
 distractors:
@@ -49,8 +48,8 @@ distractors:
   note: Adds 12 to the right side but does not divide by the coefficient of x, reporting the subtracted
     constant.
 - option: B
-  error: subtracts-constant
-  note: Divides 168 by 6 without first accounting for the subtracted 12, giving 28.
+  error: ignores-constant
+  note: Ignores the −12 term and divides 168 by 6, obtaining 28.
 - option: C
   error: constant-arithmetic-slip
   note: Adds 12 to 168 but incorrectly totals 174, then divides by 6 to get 29.
