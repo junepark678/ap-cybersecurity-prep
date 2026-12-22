@@ -24,51 +24,46 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: correlative-conjunction-agreement
-  concept: agreement-with-nearest-singular-subject
-  evidence_kind: intervening-noun-phrase
-  direction: match-verb-to-nearest-subject
+  concept: agreement-with-nearest-subject-in-paired-constructions
+  evidence_kind: two-independent-nearest-subjects
+  direction: match-each-verb-to-nearest-subject
 passage:
   kind: text
   paragraphs:
   - A marine science team compared two maps of a protected cove drawn twenty years apart. The newer
     map shows a wider band of eelgrass along the eastern shore, while the western edge remains nearly
     unchanged. Neither the survey notes—which include estimates from several observers—nor the map’s
-    brief label ______ when the expansion began, although both documents remain part of the current
-    archive. The team will publish them with their survey dates for later comparison.
+    brief label ______. The team will publish both documents with their survey dates for later
+    comparison.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: show
-  B: have shown
-  C: were showing
-  D: shows
+  A: record when the expansion began, and neither the cove’s marker nor the eastern plots shows the western edge’s stability
+  B: records when the expansion began, and neither the cove’s marker nor the eastern plots shows the western edge’s stability
+  C: record when the expansion began, and neither the cove’s marker nor the eastern plots show the western edge’s stability
+  D: records when the expansion began, and neither the cove’s marker nor the eastern plots show the western edge’s stability
 key: D
 support:
   quotes:
   - Neither the survey notes—which include estimates from several observers—nor the map’s brief label
-  - when the expansion began
-  convention: subject-verb-agreement
+  convention: subject-verb-agreement-in-paired-constructions
 rationale:
 - type: paragraph
-  text: Choice D is correct. “Survey notes” is the more distant subject, while “observers” appears inside the relative clause modifying those notes and is not a coordinated subject. In a neither…nor construction, the nearer coordinated subject, the singular “map’s brief label,” controls agreement; “shows” also fits what the archived documents indicate now.
+  text: Choice D is correct. In the first neither…nor construction, singular “map’s brief label” is nearer than plural “survey notes,” so “records” agrees with the singular subject. In the second, plural “eastern plots” is nearer than singular “cove’s marker,” so “show” agrees with the plural subject. “Observers” is inside a relative clause and does not control agreement. Both proximity decisions are needed.
 - type: paragraph
-  text: Choice A is incorrect. The nearer subject, “map label,” is singular, so the plural verb
-    does not agree.
+  text: Choice A is incorrect. “Record” agrees with the more distant “survey notes,” not the nearer singular “map’s brief label”; “shows” likewise fails to agree with the nearer plural “eastern plots.”
 - type: paragraph
-  text: Choice B is incorrect. The nearer subject is singular “map label,” which requires “has,”
-    not “have.”
+  text: Choice B is incorrect. Although “records” agrees with singular “map’s brief label,” “shows” does not agree with plural “eastern plots.”
 - type: paragraph
-  text: Choice C is incorrect. The nearer subject is singular “map label,” and the sentence states
-    what the label indicates rather than describing an ongoing past action.
+  text: Choice C is incorrect. The first verb “record” does not agree with singular “map’s brief label,” although the second verb “show” correctly agrees with plural “eastern plots.”
 distractors:
 - option: A
   error: plural-verb-with-nearest-singular
-  note: The plural form “show” agrees with the more distant “survey notes,” but not with the nearer singular subject “map’s brief label.”
+  note: The plural verb “record” agrees with the more distant “survey notes,” but not with the nearer singular subject “map’s brief label.”
 - option: B
-  error: plural-auxiliary-with-nearest-singular
-  note: “Have shown” uses a plural auxiliary, but the nearer singular subject “map’s brief label” requires “has shown.”
+  error: second-verb-mismatch-nearest-subject
+  note: Although “records” agrees with singular “map’s brief label,” “shows” does not agree with plural “eastern plots.”
 - option: C
-  error: plural-verb-and-aspect-mismatch
-  note: The nearer subject is singular “map label,” and the sentence states what the label indicates
-    rather than describing an ongoing past action.
+  error: first-verb-mismatch-nearest-subject
+  note: The first verb “record” does not agree with singular “map’s brief label,” although the second verb “show” correctly agrees with plural “eastern plots.”
