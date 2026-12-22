@@ -20,54 +20,46 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
   task_shape: solve-contextual-linear-equation
   concept: linear-equation-one-variable
   evidence_kind: symbolic-and-numeric
-  direction: find-unknown-rate-count
+  direction: find-elapsed-time
 stem:
 - type: paragraph
-  text: A repair shop charges a fixed fee of 12 dollars plus 6 dollars per hour of labor. If a repair
-    costs 60 dollars, how many hours of labor were charged?
+  text: A water tank contains 44 liters and drains at a constant rate of 4 liters per minute. After how many minutes will it contain 20 liters?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Let h be the number of labor hours. The total-charge equation is 12 + 6h
-    = 60, so 6h = 48 and h = 8. Checking gives 12 + 6(8) = 60.
+  text: "Choice C is correct. Let t be the number of minutes. The amount remaining is 44 − 4t, so 44 − 4t = 20. Thus 4t = 24 and t = 6. Checking, 44 − 4(6) = 20. Equivalently, the tank loses 44 − 20 = 24 liters, and 24 ÷ 4 = 6 minutes."
 - type: paragraph
-  text: 'Choice A is incorrect. Subtracts the fixed fee twice before dividing by the hourly rate: (60
-    − 12 − 12) ÷ 6 = 6.'
+  text: "Choice A is incorrect. Divides the 24-liter loss by uses 6 rather than 4 as the rate: 24 ÷ 6 = 4."
 - type: paragraph
-  text: 'Choice B is incorrect. Uses 18 instead of the stated fixed fee when isolating the hourly charge:
-    (60 − 18) ÷ 6 = 7.'
+  text: "Choice B is incorrect. Divides the target amount by the rate: 20 ÷ 4 = 5."
 - type: paragraph
-  text: 'Choice D is incorrect. Divides the full total by the hourly rate and does not remove the fixed
-    fee: 60 ÷ 6 = 10.'
+  text: "Choice D is incorrect. Finds the amount lost correctly but subtracts 18 rather than 20, then divides the resulting 26 liters by 2: (44 − 18) ÷ 2 = 13."
 distractors:
 - option: A
-  error: subtract-rate-from-total
-  note: 'Subtracts the fixed fee twice before dividing by the hourly rate: (60 − 12 − 12) ÷ 6 = 6.'
+  error: uses-double-rate
+  note: "Divides the 24-liter loss by uses 6 rather than 4 as the rate: 24 ÷ 6 = 4."
 - option: B
-  error: subtract-wrong-fixed-fee
-  note: 'Uses 18 instead of the stated fixed fee when isolating the hourly charge: (60 − 18) ÷ 6 = 7.'
+  error: uses-target-as-loss
+  note: "Divides the target amount by the rate: 20 ÷ 4 = 5."
 - option: D
-  error: ignores-fixed-fee
-  note: 'Divides the full total by the hourly rate and does not remove the fixed fee: 60 ÷ 6 = 10.'
-skeleton: Subtract a fixed fee from a total charge, then divide the remainder by an hourly rate.
+  error: uses-wrong-rate
+  note: "Finds the amount lost correctly but subtracts 18 rather than 20, then divides the resulting 26 liters by 2: (44 − 18) ÷ 2 = 13."
+skeleton: Set an initial amount minus a constant rate times elapsed time equal to a target amount.
 params:
-  fee: 12
-  rate: 6
-  total: 60
-task: how many hours of labor were charged?
+  initial: 44
+  rate: 4
+  target: 20
+task: After how many minutes
 bindings:
 - in: stem
-  text: A repair shop charges a fixed fee of <<fee>> dollars plus <<rate>> dollars per hour of labor.
-    If a repair costs <<total>> dollars, how many hours of labor were charged?
+  text: A water tank contains <<initial>> liters and drains at a constant rate of <<rate>> liters per minute. After how many minutes will it contain <<target>> liters?
 options:
-  A: '6'
-  B: '7'
-  C: '8'
-  D: '10'
+  A: '4'
+  B: '5'
+  C: '6'
+  D: '13'
 key: C

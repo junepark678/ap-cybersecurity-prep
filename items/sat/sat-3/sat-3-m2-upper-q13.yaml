@@ -20,61 +20,51 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: evaluate-after-equivalent-rewrite
+  task_shape: distribute-and-combine-equivalent-expression
   concept: distributive-property-and-like-terms
   evidence_kind: symbolic-expression
-  direction: find-expression-value
+  direction: find-equivalent-expression
 stem:
 - type: paragraph
-  text: What is the value of the expression \(5(2x - 3) - 2(3x + 4) + 3(x - 1)\) when \(x = 8\)?
+  text: Which expression is equivalent to \(4(3x - 2) - 3(2x + 5) + 2(x - 4)\) for every value of \(x\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Distributing gives 10x − 15 − 6x − 8 + 3x − 3, which combines to 7x − 26.
-    At x = 8, this is 56 − 26 = 30. As a second check, direct substitution gives 5(16 − 3) − 2(24 + 4)
-    + 3(8 − 1) = 65 − 56 + 21 = 30.
+  text: Choice C is correct. Distribute each factor to get 12x − 8 − 6x − 15 + 2x − 8. Combining coefficients gives (12 − 6 + 2)x = 8x, and combining constants gives −8 − 15 − 8 = −31, so the equivalent expression is 8x − 31. As a check, at x = 2 the original expression is 4(4) − 3(9) + 2(−2) = −15, and 8(2) − 31 = −15.
 - type: paragraph
-  text: Choice A is incorrect. Drops the final group and evaluates only 5(13) − 2(28) = 65 − 56 = 9.
+  text: Choice A is incorrect. Distributes the negative factor as −3(2x + 5) = −6x + 15, producing 8x − 1.
 - type: paragraph
-  text: Choice B is incorrect. Expands correctly but combines 10 − 6 + 3 as 6, obtaining 6x − 26; at x
-    = 8 this gives 48 − 26 = 22.
+  text: Choice B is incorrect. Combines the x coefficients as 12 − 6 + 2 = 10 instead of 8 while retaining the correct constant, giving 10x − 31.
 - type: paragraph
-  text: 'Choice D is incorrect. Distributes −2 across (3x + 4) as −6x + 8 rather than −6x − 8, increasing
-    the correct value by 16: 30 + 16 = 46.'
+  text: Choice D is incorrect. Distributes 4 to 3x but not to −2, producing a constant of −2 − 15 − 8 = −25 and the expression 8x − 25.
 distractors:
 - option: A
-  error: omits-final-group
-  note: Drops the final group and evaluates only 5(13) − 2(28) = 65 − 56 = 9.
+  error: reverses-subtracted-binomial-sign
+  note: Distributes the negative factor as −3(2x + 5) = −6x + 15, producing 8x − 1.
 - option: B
-  error: coefficient-combination-error
-  note: Expands correctly but combines 10 − 6 + 3 as 6, obtaining 6x − 26; at x = 8 this gives 48 − 26
-    = 22.
+  error: coefficient-addition-error
+  note: Combines the x coefficients as 12 − 6 + 2 = 10 instead of 8 while retaining the correct constant, giving 10x − 31.
 - option: D
-  error: reverses-inner-sign
-  note: 'Distributes −2 across (3x + 4) as −6x + 8 rather than −6x − 8, increasing the correct value by
-    16: 30 + 16 = 46.'
-skeleton: Expand several grouped linear terms, combine like terms, then evaluate at a given input.
+  error: partial-distribution
+  note: Distributes 4 to 3x but not to −2, producing a constant of −2 − 15 − 8 = −25 and the expression 8x − 25.
+skeleton: Distribute factors across three binomials, then combine the variable coefficients and constants.
 params:
-  a: 5
-  b: 2
-  c: 3
-  d: 2
-  e: 3
-  f: 4
-  g: 3
-  h: 1
-  xval: 8
-task: What is the value
+  a: 4
+  b: 3
+  c: 2
+  d: 3
+  e: 2
+  f: 5
+  g: 2
+  h: 4
+task: Which expression is equivalent
 bindings:
 - in: stem
-  text: What is the value of the expression \(<<a>>(<<b>>x - <<c>>) - <<d>>(<<e>>x + <<f>>) + <<g>>(x
-    - <<h>>)\) when \(x = <<xval>>\)?
+  text: Which expression is equivalent to \(<<a>>(<<b>>x - <<c>>) - <<d>>(<<e>>x + <<f>>) + <<g>>(x - <<h>>)\) for every value of \(x\)?
 options:
-  A: '9'
-  B: '22'
-  C: '30'
-  D: '46'
+  A: 8x - 1
+  B: 10x - 31
+  C: 8x - 31
+  D: 8x - 25
 key: C

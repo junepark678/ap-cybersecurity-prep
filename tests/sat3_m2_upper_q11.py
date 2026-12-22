@@ -52,42 +52,41 @@ def check_q11(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q12(item: dict[str, Any]) -> dict[str, Any]:
-    fee, rate, total = inputs(
+    initial, rate, target = inputs(
         item,
-        "fee",
+        "initial",
         "rate",
-        "total",
-        task="how many hours of labor were charged?",
+        "target",
+        task="After how many minutes",
         bindings=[
             bound(
                 "stem",
-                "A repair shop charges a fixed fee of <<fee>> dollars plus "
-                "<<rate>> dollars per hour "
-                "of labor. If a repair costs <<total>> dollars, "
-                "how many hours of labor were charged?",
+                "A water tank contains <<initial>> liters and drains at a constant rate of "
+                "<<rate>> liters per minute. After how many minutes "
+                "will it contain <<target>> liters?",
             )
         ],
     )
-    answer = (total - fee) / rate
-    need(fee + rate * answer == total and (total - fee) / rate == 8, "linear charge equation fails")
+    answer = (initial - target) / rate
+    need(initial - rate * answer == target == 20 and answer == 6, "tank amount equation fails")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "subtract-rate-from-total": (total - 2 * fee) / rate,
-        "subtract-wrong-fixed-fee": (total - (fee + rate)) / rate,
-        "ignores-fixed-fee": total / rate,
+        "uses-double-rate": (initial - target) / (rate + 2),
+        "uses-target-as-loss": target / rate,
+        "uses-wrong-rate": (initial - (target - 2)) / (rate / 2),
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "exact",
-        "isolate hours and substitute back into total",
-        ["equation-isolation", "forward-check"],
+        "solve remaining-amount equation and reverse-check",
+        ["isolate-time", "loss-divided-by-rate"],
     )
 
 
 def check_q13(item: dict[str, Any]) -> dict[str, Any]:
-    a, b, c, d, e, f, g, h, x = inputs(
+    a, b, c, d, e, f, g, h = inputs(
         item,
         "a",
         "b",
@@ -97,32 +96,38 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
         "f",
         "g",
         "h",
-        "xval",
-        task="What is the value",
+        task="Which expression is equivalent",
         bindings=[
             bound(
                 "stem",
-                r"What is the value of the expression \(<<a>>(<<b>>x - <<c>>) - <<d>>(<<e>>x + "
-                r"<<f>>) + <<g>>(x - <<h>>)\) when \(x = <<xval>>\)?",
+                r"Which expression is equivalent to \(<<a>>(<<b>>x - <<c>>) - "
+                r"<<d>>(<<e>>x + <<f>>) + <<g>>(x - <<h>>)\) for every value of \(x\)?",
             )
         ],
     )
-    direct = a * (b * x - c) - d * (e * x + f) + g * (x - h)
-    simplified = (a * b - d * e + g) * x - (a * c + d * f + g * h)
-    need(direct == simplified == 30, "direct substitution and collected expression disagree")
-    opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == direct])
+    coefficient = a * b - d * e + g
+    constant = -a * c - d * f - g * h
+    opts = item["options"]
+    need(
+        coefficient == 8 and constant == -31 and opts["C"] == "8x - 31",
+        "distributed form is incorrect",
+    )
+    # Verify identity at two inputs after independently collecting terms.
+    for x in (0, 2):
+        direct = a * (b * x - c) - d * (e * x + f) + g * (x - h)
+        need(direct == coefficient * x + constant, "expression identity fails")
+    keyed(item, [k for k, v in opts.items() if v == "8x - 31"])
     wrong = {
-        "omits-final-group": a * (b * x - c) - d * (e * x + f),
-        "coefficient-combination-error": (a * b - d * e + g - 1) * x - (a * c + d * f + g * h),
-        "reverses-inner-sign": direct + 2 * d * f,
+        "reverses-subtracted-binomial-sign": f"{coefficient}x - 1",
+        "coefficient-addition-error": "10x - 31",
+        "partial-distribution": "8x - 25",
     }
     for z in item["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} does not reproduce")
     return record(
         "exact",
-        "substitution and expansion then collection",
-        ["direct-substitution", "expand-and-collect"],
+        "distribution and collection prove an identity for all x",
+        ["expand-and-collect", "coefficient-and-constant"],
     )
 
 
