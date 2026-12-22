@@ -92,10 +92,13 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     answer = rate
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
-    checks.need(opts["A"] == Fraction(6, 5) and opts["B"] == Fraction(13, 5) and opts["C"] == Fraction(7, 2), "rise-error distractors differ")
-    return checks.record(
-        "exact", "water fill rate 4 liters per minute", ["compute rise over run"]
+    checks.need(
+        opts["A"] == Fraction(6, 5)
+        and opts["B"] == Fraction(13, 5)
+        and opts["C"] == Fraction(7, 2),
+        "rise-error distractors differ",
     )
+    return checks.record("exact", "water fill rate 4 liters per minute", ["compute rise over run"])
 
 
 def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -188,7 +191,9 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         (x - Fraction(sx, n)) * (y - Fraction(sy, n)) for x, y in zip(xs, ys, strict=True)
     ) / sum((x - Fraction(sx, n)) ** 2 for x in xs)
     checks.need(
-        slope == centered and slope == slope_input and intercept == intercept_input
+        slope == centered
+        and slope == slope_input
+        and intercept == intercept_input
         and pred == Fraction(sy, n) + centered * (day - Fraction(sx, n)),
         "regression methods disagree",
     )
