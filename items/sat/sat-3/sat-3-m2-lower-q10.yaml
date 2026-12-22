@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q10
+slot:
+  number: 10
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: calculate-quadratic-discriminant
+  concept: quadratic-discriminant
+  evidence_kind: symbolic-coefficients
+  direction: find-discriminant
+stem:
+- type: paragraph
+  text: For the equation \((x-3)^2=4\), what is the discriminant of the equivalent quadratic equation?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Expansion gives x² − 6x + 5 = 0, so a = 1, b = −6, and c = 5. Thus b² − 4ac
+    = 36 − 20 = 16. As a check, the squared equation has roots 1 and 5; for a monic quadratic the discriminant
+    is the square of their difference, (5 − 1)² = 16.
+- type: paragraph
+  text: Choice A is incorrect. Reports the magnitude of the linear coefficient, |−6|, instead of evaluating
+    the discriminant.
+- type: paragraph
+  text: Choice B is incorrect. Uses 5 instead of 4 in the product term, calculating 36 − 5(1)(5) = 11.
+- type: paragraph
+  text: Choice D is incorrect. Squares the constant term, calculating 5² = 25, instead of using the discriminant
+    formula.
+distractors:
+- option: A
+  error: reports-linear-coefficient
+  note: Reports the magnitude of the linear coefficient, |−6|, instead of evaluating the discriminant.
+- option: B
+  error: uses-five-factor
+  note: Uses 5 instead of 4 in the product term, calculating 36 − 5(1)(5) = 11.
+- option: D
+  error: squares-constant-term
+  note: Squares the constant term, calculating 5² = 25, instead of using the discriminant formula.
+skeleton: Expand a squared linear expression and calculate the discriminant of the resulting quadratic.
+params:
+  h: 3
+  p: 2
+  r: 4
+task: what is the discriminant of the equivalent quadratic equation?
+bindings:
+- in: stem
+  text: For the equation \((x-<<h>>)^<<p>>=<<r>>\), what is the discriminant of the equivalent quadratic
+    equation?
+options:
+  A: '6'
+  B: '11'
+  C: '16'
+  D: '25'
+key: C
