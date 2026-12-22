@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q13
+slot:
+  number: 13
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-system-elimination
+  concept: linear-equations-two-variables
+  evidence_kind: symbolic
+  direction: find-x-coordinate
+stem:
+- type: paragraph
+  text: The solution to the system (x+y=7) and (x-y=1) is ((x,y)). What is the value of x?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Adding the equations eliminates y and gives 2x = 8, so x = 4. By substitution,
+    x − (7 − x) = 1, so 2x = 8 and again x = 4.
+- type: paragraph
+  text: Choice A is incorrect. Treats the sum of the left sides as 2y, then uses 2y = 8 with a sign reversal
+    to report −2.
+- type: paragraph
+  text: Choice B is incorrect. Subtracts the equations to eliminate x, then reports the resulting zero
+    coefficient as x.
+- type: paragraph
+  text: Choice C is incorrect. Solves for y = 3 but reports it instead of x.
+distractors:
+- option: A
+  error: sign-error-in-addition
+  note: Treats the sum of the left sides as 2y, then uses 2y = 8 with a sign reversal to report −2.
+- option: B
+  error: subtracts-equations
+  note: Subtracts the equations to eliminate x, then reports the resulting zero coefficient as x.
+- option: C
+  error: reports-y-coordinate
+  note: Solves for y = 3 but reports it instead of x.
+skeleton: Combine two linear equations to isolate one variable in a system.
+params:
+  total: 7
+  difference: 1
+task: What is the value of x?
+bindings:
+- in: stem
+  text: The solution to the system (x+y=<<total>>) and (x-y=<<difference>>) is ((x,y)). What is the value
+    of x?
+options:
+  A: '-2'
+  B: '0'
+  C: '3'
+  D: '4'
+key: D
