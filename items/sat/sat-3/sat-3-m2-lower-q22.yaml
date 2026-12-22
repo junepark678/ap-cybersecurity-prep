@@ -29,13 +29,12 @@ fingerprint:
 stem:
 - type: paragraph
   text: >-
-    For \(h(x)=x^3-21x^2+131x-231\), where the paths have equal height when \(h(x)=0\),
-    what is the product of the positions strictly between 1 and 9?
+    For \(h(x)=x^3-21x^2+131x-231\), what is the product of all solutions to \(h(x)=0\) that satisfy \(1<x<9\)?
 
 rationale:
 - type: paragraph
   text: >-
-    Choice D is correct. Plot \(y=x^3-21x^2+131x-231\) and \(y=0\). The intersections occur at \((2,0)\), \((4,0)\), and \((9,0)\). Only the positions 3 and 7 are strictly between 1 and 9, so the requested product is \(3\cdot7=21\). Independently, \(x^3-21x^2+131x-231=(x-3)(x-7)(x-11)\), which gives the same three intersections and eligible product.
+    Choice D is correct. The zeros are \(x=3,7,11\), since \(x^3-21x^2+131x-231=(x-3)(x-7)(x-11)\). The graph intersects the x-axis at \((3,0)\), \((7,0)\), and \((11,0)\). Only 3 and 7 satisfy \(1<x<9\), so the product is \(3\cdot7=21\).
 - type: paragraph
   text: >-
     Choice A is incorrect. It reports the smaller eligible position, 3, and omits the other intersection.
@@ -65,12 +64,12 @@ params:
   lower: 1
   upper: 9
   zero_level: 0
-task: what is the product of the positions strictly between 1 and 9?
+task: what is the product of all solutions to
 bindings:
 - in: stem
   text: >-
     For \(h(x)=x^<<cubic_degree>><<quadratic_coefficient>>x^<<quadratic_degree>>+<<linear_coefficient>>x<<constant>>\),
-    where the paths have equal height when \(h(x)=<<zero_level>>\), what is the product of the positions strictly between <<lower>> and <<upper>>?
+    what is the product of all solutions to \(h(x)=<<zero_level>>\) that satisfy \(<<lower>><x<<<upper>>\)?
 - in: path
   text: x^<<cubic_degree>><<quadratic_coefficient>>*x^<<quadratic_degree>>+<<linear_coefficient>>*x<<constant>>
 - in: path

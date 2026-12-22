@@ -27,7 +27,7 @@ TASKS = {
     19: "What is the mean concentration, in units?",
     20: "What is the value of x?",
     21: "what is the solution of",
-    22: "what is the product of the positions strictly between 1 and 9?",
+    22: "what is the product of all solutions to",
 }
 
 
@@ -257,8 +257,8 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
                 "stem",
                 r"For \(h(x)=x^<<cubic_degree>><<quadratic_coefficient>>"
                 r"x^<<quadratic_degree>>+<<linear_coefficient>>x<<constant>>\), "
-                r"where the paths have equal height when \(h(x)=<<zero_level>>\), "
-                r"what is the product of the positions strictly between <<lower>> and <<upper>>?",
+                r"what is the product of all solutions to \(h(x)=<<zero_level>>\) "
+                r"that satisfy \(<<lower>><x<<<upper>>\)?",
             ),
             bound(
                 "path",
@@ -292,6 +292,9 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
         "calculator paths do not plot both source expressions or record the intersection reads",
     )
     need(degree == 3 and quadratic_degree == 2, "the source must be a cubic plotted against zero")
+    worked = item["rationale"][0]["text"]
+    for expected in ("(3,0)", "(7,0)", "(11,0)", "1<x<9", r"3\cdot7=21"):
+        need(expected in worked, f"q22 solution missing {expected}")
 
     def polynomial(x: Fraction) -> Fraction:
         return x**3 + quadratic * x**2 + linear * x + constant
