@@ -81,20 +81,20 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem", r"For the line shown, what is the value of \(y\) when \(x=<<xval>>\)?"
             ),
-            checks.bound("figure", "<<slope>>*x+<<intercept>>", "curves.line.expr"),
+            checks.bound("figure", "<<slope>>*x+(<<intercept>>)", "curves.line.expr"),
         ],
     )
     spec = checks.load_yaml(BASE / item["figure"]["spec"])
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure spec")
-    checks.need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "graph expression differs")
+    checks.need(spec["curves"][0]["expr"] == f"{slope}*x+({intercept})", "graph expression differs")
     checks.need(
         item["figure"]["long_description"] == sat_figures.describe_long(spec),
         "graph description differs",
     )
     checks.need(
         spec["curves"][0]["domain"] == [0, 6]
-        and [slope * x + intercept for x in spec["curves"][0]["domain"]] == [1, 13],
+        and [slope * x + intercept for x in spec["curves"][0]["domain"]] == [-2, 16],
         "plotted source domain or endpoint values differ",
     )
     value = slope * xval + intercept
@@ -107,7 +107,7 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         and spec["points"][0]["label"]["text"] == f"({xval}, {value})",
         "requested point is not visibly marked and labeled",
     )
-    checks.need(value == 9, "line output differs")
+    checks.need(value == 10, "line output differs")
     key = checks.entry_checks(item, [value])
     wrong = {
         "subtracts-intercept": slope * xval - intercept,
@@ -127,10 +127,9 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q08") if item is None else item
-    constant, slope, intercept = checks.inputs(
+    constant, intercept = checks.inputs(
         item,
         "quadratic_constant",
-        "line_slope",
         "line_intercept",
         task="the y-coordinate of the left intersection",
         bindings=[
@@ -138,11 +137,11 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "stem",
                 "A graphing calculator displays the graphs of "
                 "\\(y=x*x-<<quadratic_constant>>\\) and "
-                "\\(y=<<line_slope>>x+<<line_intercept>>\\). "
+                "\\(y=x+<<line_intercept>>\\). "
                 "What is the y-coordinate of the left intersection?",
             ),
             checks.bound("path", "x*x-<<quadratic_constant>>"),
-            checks.bound("path", "<<line_slope>>*x+<<line_intercept>>"),
+            checks.bound("path", "x+<<line_intercept>>"),
         ],
     )
     checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
@@ -151,41 +150,41 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         == [
             {
                 "op": "plot",
-                "expr": "x*x-5",
-                "reads": "quadratic graph; intersections are (-2, -1) and (5, 20)",
+                "expr": "x*x-2",
+                "reads": "quadratic graph; intersections are (-3, 7) and (4, 14)",
             },
             {
                 "op": "plot",
-                "expr": "3*x+5",
-                "reads": "line graph; select the left intersection (-2, -1)",
+                "expr": "x+10",
+                "reads": "line graph; select the left intersection (-3, 7)",
             },
         ],
         "calculator paths differ",
     )
-    checks.need((constant, slope, intercept) == (5, 3, 5), "system parameters changed")
-    # Equating the curves gives x*x - 3x - 10 = (x + 2)(x - 5).
-    left_x, right_x = Fraction(-2), Fraction(5)
+    checks.need((constant, intercept) == (2, 10), "system parameters changed")
+    # Equating the curves gives x*x - x - 12 = (x + 3)(x - 4).
+    left_x, right_x = Fraction(-3), Fraction(4)
     left_curve = left_x**2 - constant
-    left_line = slope * left_x + intercept
+    left_line = left_x + intercept
     right_curve = right_x**2 - constant
-    right_line = slope * right_x + intercept
+    right_line = right_x + intercept
     checks.need(
-        left_curve == left_line == -1 and right_curve == right_line == 20, "intersections differ"
+        left_curve == left_line == 7 and right_curve == right_line == 14, "intersections differ"
     )
     # The smaller of the two roots is the left crossing.
-    checks.need((left_x + right_x) / 2 == Fraction(3, 2), "root ordering differs")
+    checks.need((left_x + right_x) / 2 == Fraction(1, 2), "root ordering differs")
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == left_curve])
     wrong = {
         "reports-line-intercept": Fraction(intercept),
         "adds-quadratic-constant": left_x**2 + constant,
-        "uses-right-intersection": right_line,
+        "uses-x-six-gridline": Fraction(16),
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"intersections (-2, -1) and (5, 20); left y={left_curve}",
+        f"intersections (-3, 7) and (4, 14); left y={left_curve}",
         ["factor equality of curves", "evaluate both plotted functions at each crossing"],
         [left_curve],
     )
@@ -313,7 +312,7 @@ def test_changed_key_rejected(fn: Any, item_id: str) -> None:
     [
         (q06, "sat-5-m1-q06", "level"),
         (q07, "sat-5-m1-q07", "slope"),
-        (q08, "sat-5-m1-q08", "line_slope"),
+        (q08, "sat-5-m1-q08", "line_intercept"),
         (q09, "sat-5-m1-q09", "final"),
         (q10, "sat-5-m1-q10", "total"),
     ],
