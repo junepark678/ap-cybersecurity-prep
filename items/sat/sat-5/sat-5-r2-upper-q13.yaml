@@ -24,52 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-symbolic-motive
-  concept: watch-first-customer-memory
+  concept: compass-customer-story
   evidence_kind: object-history-and-dialogue
   direction: preserve-personal-history
 passage:
   kind: text
   paragraphs:
-  - In a novella, a retired clockmaker keeps a stopped pocket watch in the window of her shop. Her
-    apprentice offers to replace its worn spring, but she asks him to wait until the shop's final
-    day. Each evening she winds the watch once, though its hands never move. When he asks why she
-    continues, she replies that the watch belonged to the first customer who trusted her with a
-    repair, and that she wants it present when the shop closes. The apprentice sets a small cushion
-    beside it.
+  - In a novella, a retired mapmaker keeps a chipped compass on the counter of her small repair
+    shop. Her apprentice offers to polish its brass casing, but she asks him to leave the scratches
+    untouched until the shop’s last week. On quiet afternoons she turns the compass toward the window,
+    though its needle has long been fixed in place. When he asks why she keeps it there, she says
+    a traveling surveyor once brought it in after losing his route and stayed to tell her how he
+    had found his way home. She wants the compass visible when the shop closes for good. The apprentice
+    places a square of blue cloth beneath it, making sure the worn rim does not scrape the counter
+    again.
 stem:
 - type: paragraph
-  text: What does the clockmaker’s explanation suggest about the watch’s importance to her?
+  text: What does the mapmaker’s explanation suggest about the compass’s importance to her?
 options:
-  A: She plans to reopen the shop after the announced closing.
-  B: The watch recalls the trust that began her work; she wants it there at closing.
-  C: She hopes the apprentice will discover how to repair the stopped watch.
-  D: She believes the stopped watch still keeps accurate time for customers.
+  A: She expects the apprentice to reopen the shop and continue repairing instruments there.
+  B: The compass recalls a customer’s story of finding his way; she wants it visible as the shop
+    closes.
+  C: She hopes polishing the casing will restore the compass so it can guide future travelers.
+  D: She thinks the compass can still point accurately toward the window.
 key: B
 support:
   quotes:
-  - belonged to the first customer who trusted her with a repair
-  - wants it present when the shop closes
+  - a traveling surveyor once brought it in after losing his route
+  - She wants the compass visible when the shop closes for good
 rationale:
 - type: paragraph
-  text: Choice B is correct. She identifies it as belonging to her first trusting customer and says
-    she wants it present on the shop's final day.
+  text: Choice B is correct. She connects the compass with the surveyor’s account of getting home
+    and specifically wants it visible during the shop’s final week.
 - type: paragraph
-  text: Choice A is incorrect. She says she wants the watch present when the shop closes, not that
-    she plans to reopen.
+  text: Choice A is incorrect. She says the shop will close for good, not that the apprentice will
+    take it over.
 - type: paragraph
-  text: Choice C is incorrect. She declines the repair until the final day and explains the watch's
-    personal significance.
+  text: Choice C is incorrect. The needle is fixed, and she asks the apprentice to leave the scratches
+    untouched.
 - type: paragraph
-  text: Choice D is incorrect. The passage says its hands never move; her explanation concerns its
-    history and the shop's closing.
+  text: Choice D is incorrect. The needle has long been fixed; the passage links the object to a
+    customer’s story, not practical use.
 distractors:
 - option: A
   error: expects-reopening
-  note: She says she wants the watch present when the shop closes, not that she plans to reopen.
+  note: She says the shop will close for good, not that the apprentice will take it over.
 - option: C
-  error: tests-apprentice
-  note: She declines the repair until the final day and explains the watch's personal significance.
+  error: expects-restoration
+  note: The needle is fixed, and she asks the apprentice to leave the scratches untouched.
 - option: D
   error: mistakes-function
-  note: The passage says its hands never move; her explanation concerns its history and the shop's
-    closing.
+  note: The needle has long been fixed; the passage links the object to a customer’s story, not
+    practical use.
