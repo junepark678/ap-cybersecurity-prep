@@ -30,7 +30,7 @@ fingerprint:
   direction: select-equivalent-form
 stem:
 - type: paragraph
-  text: The coefficient of x in \(P(x)=(2x-3)^2+cx+5\) is zero, so c=12. Which expression is equivalent to \(P(x)-(2x+c)(2x-3)\)?
+  text: The coefficient of x in \(P(x)=(2x-3)^2+cx+5\) is zero. Which expression is equivalent to \(P(x)-(2x+c)(2x-3)\)?
 rationale:
 - type: paragraph
   text: Choice C is correct. The coefficient of x in P(x) is −12+c, so c=12 and P(x)=4x²+14. Also, (2x+12)(2x−3)=4x²+18x−36. Subtracting gives −18x+50.
@@ -54,13 +54,12 @@ skeleton: Use the zero-coefficient condition to determine c, then expand and sub
 params:
   a: 2
   b: 3
-  c: 12
   p: 2
   d: 5
 task: The coefficient of x in
 bindings:
 - in: stem
-  text: The coefficient of x in \(P(x)=(<<a>>x-<<b>>)^<<p>>+cx+<<d>>\) is zero, so c=<<c>>. Which expression is equivalent to \(P(x)-(<<a>>x+c)(<<a>>x-<<b>>)\)?
+  text: The coefficient of x in \(P(x)=(<<a>>x-<<b>>)^<<p>>+cx+<<d>>\) is zero. Which expression is equivalent to \(P(x)-(<<a>>x+c)(<<a>>x-<<b>>)\)?
 options:
   A: \(18x-50\)
   B: \(-18x-22\)

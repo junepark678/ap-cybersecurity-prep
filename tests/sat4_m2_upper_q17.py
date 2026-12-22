@@ -278,11 +278,10 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q22") if item is None else item
-    a, b, c, p, d = checks.inputs(
+    a, b, p, d = checks.inputs(
         item,
         "a",
         "b",
-        "c",
         "p",
         "d",
         task="The coefficient of x in",
@@ -291,7 +290,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "stem",
                 (
                     "The coefficient of x in "
-                    r"\(P(x)=(<<a>>x-<<b>>)^<<p>>+cx+<<d>>\) is zero, so c=<<c>>. "
+                    r"\(P(x)=(<<a>>x-<<b>>)^<<p>>+cx+<<d>>\) is zero. "
                     "Which expression is equivalent to "
                     r"\(P(x)-(<<a>>x+c)(<<a>>x-<<b>>)\)?"
                 ),
@@ -299,8 +298,8 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     checks.need(p == 2, "polynomial exponent changed")
-    linear = -p * a * b + c
-    checks.need(linear == 0 and c == 12, "zero-coefficient condition changed")
+    c = p * a * b
+    checks.need(-p * a * b + c == 0 and c == 12, "zero-coefficient condition changed")
     p_const = b * b + d
     product_linear = a * c - b * a
     product_const = -b * c
@@ -347,7 +346,7 @@ def test_changed_key_fails(fn: Any) -> None:
 
 @pytest.mark.parametrize(
     ("fn", "param"),
-    [(q17, "coef_left"), (q18, "quad_linear"), (q19, "ac"), (q20, "leg"), (q21, "a"), (q22, "c")],
+    [(q17, "coef_left"), (q18, "quad_linear"), (q19, "ac"), (q20, "leg"), (q21, "a"), (q22, "a")],
 )
 def test_changed_param_fails(fn: Any, param: str) -> None:
     item = checks.load(f"sat-4-m2-upper-q{fn.__name__[1:]}")
