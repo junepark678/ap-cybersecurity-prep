@@ -25,9 +25,9 @@ provenance:
     or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: printmaking-prevent-gerund
+  concept: printmaking-each-prevent-gerund
   evidence_kind: sentence-structure
-  direction: gerund-complement-after-prevent
+  direction: each-agreement-and-gerund-complement-after-prevent
 passage:
   kind: text
   paragraphs:
@@ -39,42 +39,32 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard
     English?
 options:
-  A: The rinse-and-dry sequence, along with a final inspection, prevent pigment from collecting
-    in the grooves.
-  B: The rinse-and-dry sequence, along with a final inspection, prevents pigment from collecting
-    in the grooves.
-  C: The rinse-and-dry sequence, along with a final inspection, prevents pigment to collect
-    in the grooves.
-  D: The rinse-and-dry sequence, along with a final inspection, prevent pigment to collect
-    in the grooves.
+  A: prevent
+  B: prevents
+  C: prevents to collect
+  D: prevent to collect
 key: B
 support:
   quotes:
   - Dried pigment can lodge in its grooves and mark the next sheet
   - A final inspection can catch residue left on the block
-  convention: agreement-and-gerund-complement-after-prevent
+  convention: each-agreement-and-gerund-complement-after-prevent
 rationale:
 - type: paragraph
-  text: Choice B is correct. Sequence is the singular subject; the along-with phrase does
-    not change its number, so the verb is prevents. Prevent then takes from plus the gerund
-    collecting.
+  text: Choice B is correct. Each makes the singular noun cycle the subject, so the verb is prevents. The verb prevent takes from plus the gerund collecting.
 - type: paragraph
-  text: Choice A is incorrect. The subject sequence is singular, so it takes prevents, even
-    with the plural-sounding inspection phrase nearby.
+  text: Choice A is incorrect. Each cycle is singular, so it takes prevents.
 - type: paragraph
-  text: Choice C is incorrect. Sequence takes prevents, but prevent requires from before the
-    gerund collecting.
+  text: Choice C is incorrect. Although prevents agrees with each cycle, prevent takes from before the gerund collecting, not to.
 - type: paragraph
-  text: Choice D is incorrect. It uses the plural verb prevent with singular sequence and
-    also omits from before collecting.
+  text: Choice D is incorrect. It uses the plural verb prevent with singular each cycle and also uses to instead of from before collecting.
 distractors:
 - option: A
-  error: intervening-phrase-agreement
-  note: The singular subject sequence takes prevents; the along-with phrase does not change
-    its number.
+  error: each-subject-agreement
+  note: Each cycle is singular and takes prevents.
 - option: C
   error: missing-preposition-before-gerund
-  note: Prevent takes from before the gerund collecting.
+  note: Prevent takes from before the gerund collecting, not to.
 - option: D
   error: agreement-and-complement
-  note: Sequence takes prevents, and prevent takes from before collecting.
+  note: Each cycle takes prevents, and prevent takes from before collecting.
